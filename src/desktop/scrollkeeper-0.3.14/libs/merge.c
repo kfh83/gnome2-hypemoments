@@ -1,6 +1,6 @@
-/* copyright (C) 2001 Sun Microsystems, Inc.*/
+/* copyright (C) 2001 Sun Microsystems, Inc. */
 
-/*    
+/*
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
  * License as published by the Free Software Foundation; either
@@ -17,228 +17,111 @@
  */
 
 #include <config.h>
-#include <libxml/tree.h>
-#include <libxml/parser.h>
-#include <stdlib.h>
-#include <scrollkeeper.h>
-#include <string.h>
 
-/* the returned value must not be modified outside this routine
-*/
-static xmlChar *get_doc_uid(xmlNodePtr doc_node)
+#include <config.h>
+#include <string.h>
+#include <libxml/parser.h>
+#include <scrollkeeper.h>
+
+/* The returned text belongs to the node. */
+static const xmlChar *
+get_series_id (const xmlNode *doc)
 {
-	xmlNodePtr node;
-	
-	for(node = doc_node->children; node != NULL; node = node->next) {
-		if (!xmlStrcmp(node->name, (xmlChar *)"docseriesid") &&
-		    node->children != NULL &&
-		    node->children->type == XML_TEXT_NODE &&
-		    node->children->content != NULL) {
-		    return node->children->content;
-		}
+	const xmlNode *node = sk_find_child (doc, "docseriesid");
+	return node != NULL && node->children != NULL ? node->children->content : NULL;
+}
+
+static gboolean
+has_series (const xmlNode *section, const xmlChar *series_id)
+{
+	for (const xmlNode *node = section->children; node != NULL; node = node->next) {
+		const xmlChar *id = sk_is_element (node, "doc") ? get_series_id (node) : NULL;
+		if (id != NULL && xmlStrcmp (id, series_id) == 0)
+			return TRUE;
 	}
-	
+	return FALSE;
+}
+
+static xmlNodePtr
+find_section (const xmlNode *parent, const xmlChar *code)
+{
+	for (xmlNodePtr node = parent->children; node != NULL; node = node->next) {
+		xmlChar *node_code;
+		gboolean found;
+		xmlNodePtr section;
+
+		if (!sk_is_element (node, "sect"))
+			continue;
+
+		node_code = xmlGetProp (node, (const xmlChar *) "categorycode");
+		found = node_code != NULL && xmlStrcmp (node_code, code) == 0;
+		xmlFree (node_code);
+		if (found)
+			return node;
+
+		section = find_section (node, code);
+		if (section != NULL)
+			return section;
+	}
 	return NULL;
 }
 
-static int find_uid_in_sect(xmlNodePtr sect_node, xmlChar *orig_uid)
+/* Adds each document of the other list whose series the same section here lacks. */
+static void
+merge_sections (xmlNodePtr parent, const xmlNode *other_root)
 {
-	xmlNodePtr node;
-	xmlChar *uid;
-	
-	for(node = sect_node->children; node != NULL; node = node->next) {
-		if (xmlStrcmp(node->name, (xmlChar *)"doc")) {
+	for (xmlNodePtr section = parent->children; section != NULL; section = section->next) {
+		xmlChar *code;
+		const xmlNode *other;
+
+		if (!sk_is_element (section, "sect"))
 			continue;
+
+		code = xmlGetProp (section, (const xmlChar *) "categorycode");
+		other = code != NULL ? find_section (other_root, code) : NULL;
+		xmlFree (code);
+
+		for (xmlNodePtr node = other != NULL ? other->children : NULL; node != NULL; node = node->next) {
+			const xmlChar *id = sk_is_element (node, "doc") ? get_series_id (node) : NULL;
+			if (id != NULL && !has_series (section, id))
+				xmlAddChild (section, xmlDocCopyNode (node, section->doc, 1));
 		}
-	
-		uid = get_doc_uid(node);
-		if (uid != NULL) {
-			if (!xmlStrcmp(orig_uid, uid)) {
-				return 1;
-			}
-		}
+
+		merge_sections (section, other_root);
 	}
-	
-	return 0;
 }
 
-static void merge_two_sections(xmlNodePtr sect_node, xmlNodePtr other_sect_node)
+static xmlDocPtr
+read_content_list (const char *database_dir, const char *locale, const char *basename)
 {
-	xmlNodePtr node, new_node;
-	xmlChar *uid;
-	
-	for(node = other_sect_node->children; node != NULL; node = node->next) {
-		if (xmlStrcmp(node->name, (xmlChar *)"doc")) {
+	char *path = g_build_filename (database_dir, locale, basename, NULL);
+	xmlDocPtr list = g_file_test (path, G_FILE_TEST_IS_REGULAR) ? xmlReadFile (path, NULL, 0) : NULL;
+
+	g_free (path);
+	return list;
+}
+
+/* The content list of the locale, completed with documents in the user's other languages. NULL when no list exists. */
+xmlDocPtr
+sk_merge_content_lists (const char *database_dir, const char *base_locale, const char *basename)
+{
+	const char *const *languages = g_get_language_names ();
+	xmlDocPtr merged = read_content_list (database_dir, base_locale, basename);
+
+	for (gsize i = 0; languages[i] != NULL; i++) {
+		xmlDocPtr list;
+
+		if (strcmp (languages[i], base_locale) == 0)
 			continue;
-		}
-	
-		uid = get_doc_uid(node);
-		if (uid != NULL) {
-			if (!find_uid_in_sect(sect_node, uid)) {
-				new_node = xmlCopyNode(node, 1);
-				check_ptr(new_node, "");
-				xmlAddChild(sect_node, new_node);
-			}
-		}
-	}
-}
 
-static int find_sect_with_code(xmlNodePtr tree, xmlChar *sect_code, 
-				xmlNodePtr *sect_return)
-{
-	xmlNodePtr sect_node;
-	xmlChar *code;
-	
-	for(sect_node = tree; sect_node != NULL; sect_node = sect_node->next) {
-		if (!xmlStrcmp(sect_node->name, (xmlChar *)"sect")) {
-			code = xmlGetProp(sect_node, (xmlChar *)"categorycode");
-			if (code != NULL) {
-				if (!xmlStrcmp(sect_code, code)) {
-					*sect_return = sect_node;
-					xmlFree(code);
-					return 1;
-				}
-				xmlFree(code);
-			}
-			
-			if (find_sect_with_code(sect_node->children, 
-						sect_code, sect_return)) {
-				return 1;
-			}
+		list = read_content_list (database_dir, languages[i], basename);
+		if (merged == NULL)
+			merged = list;
+		else if (list != NULL) {
+			merge_sections (xmlDocGetRootElement (merged), xmlDocGetRootElement (list));
+			xmlFreeDoc (list);
 		}
 	}
 
-	return 0;
-}
-
-static void merge_sections(xmlNodePtr sect_node, xmlChar *code, 
-				xmlDocPtr *tree_tab, int tree_num)
-{
-	int i;
-	xmlNodePtr other_sect_node;
-	
-	for(i = 0; i < tree_num; i++) {
-		if (tree_tab[i] == NULL) {
-			continue;
-		}
-	
-		if (find_sect_with_code(tree_tab[i]->children->children, 
-					code, &other_sect_node)) {
-			merge_two_sections(sect_node, other_sect_node);
-		}
-	}
-}
-
-static void merge_trees(xmlNodePtr tree, xmlDocPtr *tree_tab, int tree_num)
-{
-	xmlNodePtr sect_node;
-	xmlChar *code;
-    
-    	for(sect_node = tree; sect_node != NULL; sect_node = sect_node->next) {
-        	if (!xmlStrcmp(sect_node->name, (xmlChar *)"sect"))
-		{
-			code = xmlGetProp(sect_node, (xmlChar *)"categorycode");
-			if (code != NULL) {
-				merge_sections(sect_node, code, tree_tab, tree_num);
-				xmlFree(code);
-			}
-			
-			merge_trees(sect_node->children, tree_tab, tree_num);
-		}
-    	}
-}
-
-static xmlDocPtr merge_locale_trees_in_first(xmlDocPtr *tree_tab, int tree_num)
-{
-	xmlDocPtr new_tree;
-	int i;
-
-	if (tree_tab == NULL || tree_num == 0)
-		return NULL;
-		
-	for(i = 0; i < tree_num; i++) {
-		if (tree_tab[i] != NULL) {
-			break;
-		}
-	}
-	
-	if (i == tree_num) {
-		return NULL;
-	}
-		
-	new_tree = xmlCopyDoc(tree_tab[i], 1);
-	check_ptr(new_tree, "");
-	
-	if (tree_num > 0) {
-		merge_trees(new_tree->children->children, &(tree_tab[i+1]), tree_num-i-1);
-	}
-
-	return new_tree;
-}
-
-static char *create_content_list_file_path(char *scrollkeeper_dir, char *locale, 
-						char *base)
-{
-	char *str;
-		
-	str = malloc(sizeof(char)*
-			(strlen(scrollkeeper_dir)+1+strlen(locale)+1+strlen(base)+1));	
-	check_ptr(str, "");
-	
-	sprintf(str, "%s/%s/%s", scrollkeeper_dir, locale, base);
-	
-	return str;
-}
-
-xmlDocPtr merge_locale_trees(char *scrollkeeper_dir, char *base_locale, char *basename)
-{
-	char **lang_tab, *path;
-	int i, lang_num, count;
-	xmlDocPtr merged_tree, *tree_tab;
-	
-	lang_tab = sk_get_language_list();
-	
-	if (lang_tab == NULL) {
-		return NULL;
-	}
-	
-	for(i = 0, lang_num = 0; lang_tab[i] != NULL; i++) {
-		lang_num++;
-	}
-	
-	tree_tab = (xmlDocPtr *)malloc(sizeof(xmlDocPtr)*(lang_num+1));
-	
-	path = create_content_list_file_path(scrollkeeper_dir,
-				base_locale, basename);
-	tree_tab[0] = xmlParseFile(path);
-	free(path);
-	
-	for(i = 0, count = 1; i < lang_num; i++) {
-		if (!strcmp(base_locale, lang_tab[i])) {
-			continue;
-		}
-		
-		path = create_content_list_file_path(scrollkeeper_dir,
-				lang_tab[i], basename);
-		tree_tab[count] = xmlParseFile(path);
-		free(path);
-		count++;
-	}
- 
-	merged_tree = merge_locale_trees_in_first(tree_tab, count);
-	
-	for(i = 0; lang_tab[i] != NULL; i++) {
-		free(lang_tab[i]);
-	}
-	
-	for(i = 0; i < count; i++) {
-		if (tree_tab[i] != NULL) {
-			xmlFreeDoc(tree_tab[i]);
-		}
-	}
-	
-	free(lang_tab);
-	free(tree_tab);
-	
-	return merged_tree;
+	return merged;
 }

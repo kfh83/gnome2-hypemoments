@@ -1,6 +1,6 @@
-/* copyright (C) 2000 Sun Microsystems, Inc.*/
+/* copyright (C) 2000 Sun Microsystems, Inc. */
 
-/*    
+/*
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
  * License as published by the Free Software Foundation; either
@@ -17,261 +17,96 @@
  */
 
 #include <config.h>
-#include <libxml/tree.h>
-#include <libxml/parser.h>
-#include <stdlib.h>
+
+#include <config.h>
 #include <string.h>
-#include <unistd.h>
-#include <sys/stat.h>
-#include <libintl.h>
-#include <locale.h>
+#include <glib/gi18n.h>
+#include <glib/gstdio.h>
+#include <libxml/parser.h>
 #include <scrollkeeper.h>
 
-#define _(String) gettext (String)
-
-#define PATHLEN		256
-
-struct IdTab {
-    int id;
-    char *locale;
-};
-
-
-static void remove_doc_from_content_list(xmlNodePtr, struct IdTab *, int, int);
-
-static void remove_tocs_and_index(struct IdTab *tab, int num, char *scrollkeeper_dir)
+static void
+remove_docs (xmlNodePtr parent, GHashTable *ids)
 {
-    char toc_dir[PATHLEN], toc_file[PATHLEN], index_dir[PATHLEN], index_file[PATHLEN];
-    int i;
+	xmlNodePtr next;
 
-    snprintf(toc_dir, PATHLEN, "%s/TOC", scrollkeeper_dir);
-    snprintf(index_dir, PATHLEN, "%s/index", scrollkeeper_dir);
-        
-    for(i = 0; i  < num; i++)
-    {
-        snprintf(toc_file, PATHLEN, "%s/%d", toc_dir, tab[i].id);
-        snprintf(index_file, PATHLEN, "%s/%d", index_dir, tab[i].id);
-	unlink(toc_file);
-	unlink(index_file);
-    }
+	for (xmlNodePtr node = parent->children; node != NULL; node = next) {
+		next = node->next;
 
-}
+		if (sk_is_element (node, "doc")) {
+			xmlChar *text = xmlGetProp (node, (const xmlChar *) "docid");
+			SkDocId id = text != NULL ? g_ascii_strtoll ((const char *) text, NULL, 10) : -1;
 
-static int compare(const void *elem1, const void *elem2)
-{
-    struct IdTab *el1 = (struct IdTab *)elem1;
-    struct IdTab *el2 = (struct IdTab *)elem2;
-    
-    return strcmp(el1->locale, el2->locale);
-}
-
-static void remove_docs_from_content_list(struct IdTab *id_tab, int id_num, char *scrollkeeper_dir, char outputprefs)
-{
-    int start, end;    
-    char cl_filename[PATHLEN], cl_ext_filename[PATHLEN];
-    xmlDocPtr cl_doc, cl_ext_doc;
-    
-    if (id_tab == NULL)
-        return;
-		
-    end = 0;
-        
-    while (1)
-    {
-        start = end;
-    
-        while (start < id_num && end < id_num &&
-		!strcmp(id_tab[start].locale, id_tab[end].locale))
-	    end++;
-	    
-	if (start >= id_num) 
-	    break;
-	    
-	snprintf(cl_filename, PATHLEN, "%s/%s/scrollkeeper_cl.xml", scrollkeeper_dir, id_tab[start].locale);
-	snprintf(cl_ext_filename, PATHLEN, "%s/%s/scrollkeeper_extended_cl.xml", scrollkeeper_dir, 
-			id_tab[start].locale);
-		    
-	cl_doc = xmlParseFile(cl_filename);
-    	if (cl_doc == NULL)
-    	{
-            sk_message(outputprefs, SKOUT_VERBOSE, SKOUT_QUIET,"(remove_docs_from_content_list)", _("wrong content list file %s\n"), cl_filename);
-            continue;
-    	}
-	
-	cl_ext_doc = xmlParseFile(cl_ext_filename);
-    	if (cl_ext_doc == NULL)
-    	{
-            sk_message(outputprefs, SKOUT_VERBOSE, SKOUT_QUIET, "(remove_docs_from_content_list)",_("wrong extended content list file %s\n"), cl_ext_filename);
-            continue;
-    	}
-
-
-	remove_doc_from_content_list(cl_doc->children, id_tab, start, end);
-	remove_doc_from_content_list(cl_ext_doc->children, id_tab, start, end);    
-	
-	xmlSaveFile(cl_filename, cl_doc);
-	xmlFreeDoc(cl_doc);
-	xmlSaveFile(cl_ext_filename, cl_ext_doc);
-	xmlFreeDoc(cl_ext_doc);
-
-    }
- }
-
-static void remove_doc_from_content_list(xmlNodePtr cl_node, struct IdTab *id_tab,
-		int start, int end)
-{
-    xmlNodePtr node, next;
-    char *str_id;
-    int id, i;
-
-    if (cl_node == NULL)
-        return;
-
-    for(node = cl_node; node != NULL; node = next)
-    {        
-        next = node->next;
-    
-        if (node->type == XML_ELEMENT_NODE &&
-	    !xmlStrcmp(node->name, (xmlChar *)"doc"))
-	{
-	    str_id = (char *)xmlGetProp(node, (xmlChar *)"docid");
-	    id = atoi(str_id);
-	    xmlFree(str_id);
-	    
-	    for(i = start; id_tab[i].id != id && i < end; i++)
-	        ;
-	    
-	    if (i < end && id_tab[i].id == id)
-	    {
-	        xmlUnlinkNode(node);
-	        xmlFreeNode((void *)node);
-	    }	    
+			xmlFree (text);
+			if (g_hash_table_contains (ids, &id)) {
+				xmlUnlinkNode (node);
+				xmlFreeNode (node);
+			}
+		}
+		else if (node->type == XML_ELEMENT_NODE)
+			remove_docs (node, ids);
 	}
-	else
-	    remove_doc_from_content_list(node->children, id_tab, start, end);
-    }
 }
 
-static int get_next_doc_info(FILE *fid, char *omf_name, int *id,
-				char *doc_name, long *timestamp,
-				char *locale)
+static void
+remove_from_content_list (const char *database_dir, const char *locale, const char *name, GHashTable *ids, SkOutput output)
 {
-	char line[2056], *token, sep[5];
-	int ret;
-	
-	fgets(line, 2056, fid);
-	if ((ret = feof(fid))) {
-		return (!ret);
+	char *path = g_build_filename (database_dir, locale, name, NULL);
+	xmlDocPtr list = xmlReadFile (path, NULL, 0);
+
+	if (list == NULL)
+		sk_message (output, SK_OUTPUT_VERBOSE, "(remove_docs_from_content_list)", _("wrong content list file %s\n"), path);
+	else {
+		remove_docs ((xmlNodePtr) list, ids);
+		xmlSaveFile (path, list);
+		xmlFreeDoc (list);
 	}
-	
-	sep[0] = ' ';
-	sep[1] = '\n';
-	sep[2] = '\t';
-	sep[3] = '\0';
-	
-	token = strtok(line, sep);	
-	snprintf(omf_name, PATHLEN, "%s", token);
-	token = strtok(NULL, sep);
-	*id = atoi(token);
-	token = strtok(NULL, sep);
-	snprintf(doc_name, PATHLEN, "%s", token);
-	token = strtok(NULL, sep);
-	*timestamp = atol(token);
-	token = strtok(NULL, sep);
-	snprintf(locale, 32, "%s", token);
-	
-	return (!ret);
+	g_free (path);
 }
 
-static void remove_doc_from_scrollkeeper_docs(char *omf_name, 
-						struct IdTab **id_tab, int *id_num,
-						char *scrollkeeper_dir, char outputprefs)
+static void
+remove_extracted (const char *database_dir, const char *type, SkDocId id)
 {
-    int id, count;
-    struct IdTab *l_id_tab = NULL;
-    FILE *fid, *tmp_fid;
-    char l_omf_name[PATHLEN], doc_name[PATHLEN], tmp[PATHLEN], locale[32];
-    char scrollkeeper_docs[PATHLEN];
-    long timestamp;
-    
-    snprintf(scrollkeeper_docs, PATHLEN, "%s/scrollkeeper_docs", scrollkeeper_dir);
-            
-    fid = fopen(scrollkeeper_docs, "r");
-    if (fid == NULL)
-    {
-        sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "(remove_doc_from_scrollkeeper_docs)", _("%s missing\n"), scrollkeeper_docs);
-        return;
-    }
-    
-    snprintf(tmp, PATHLEN, "%s.tmp", scrollkeeper_docs);
-    
-    tmp_fid = fopen(tmp, "w");
-    if (tmp_fid == NULL)
-    {
-        sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "(remove_doc_from_scrollkeeper_docs)", _("cannot create temporary file %s\n"), tmp);
-        return;
-    }
-    
-    count = 0;
-        
-    while (get_next_doc_info(fid, l_omf_name, &id, doc_name, &timestamp, locale))
-    {			   
-	if (strcmp(omf_name, l_omf_name))
-	    fprintf(tmp_fid, "%s\t%d\t%s\t%ld\t%s\n", l_omf_name, id, doc_name, 
-	    		timestamp, locale);
-	else
-	{	
-	    if (l_id_tab == NULL)                                                     
-	    {
-		count = 0;
-	        l_id_tab = (struct IdTab *)calloc(2, sizeof(struct IdTab)); 
-		l_id_tab[count].id = id;
-		l_id_tab[count].locale = strdup(locale);
-		count++;
-	    }
-            else
-	    {		     
-                l_id_tab = (struct IdTab *)realloc(
-					l_id_tab, (count + 2)*sizeof(struct IdTab));
-		l_id_tab[count].id = id;
-		l_id_tab[count].locale = strdup(locale);
-		count++;
-	    }	       
-	}
-    }
-    
-    fclose(fid);
-    fclose(tmp_fid);
-    
-    unlink(scrollkeeper_docs);
-    rename(tmp, scrollkeeper_docs);
-    
-    *id_tab = l_id_tab;
-    *id_num = count;
+	char *name = g_strdup_printf ("%" G_GINT64_FORMAT, id);
+	char *path = g_build_filename (database_dir, type, name, NULL);
+
+	g_unlink (path);
+	g_free (path);
+	g_free (name);
 }
 
 void
-uninstall (char *omf_name, char *scrollkeeper_dir, char outputprefs)
+sk_uninstall (const char *omf_name, const char *database_dir, SkOutput output)
 {
-    struct IdTab *removed_id_tab;
-    int removed_id_num = 0, i;
-    	        
-    removed_id_tab = NULL;
-    remove_doc_from_scrollkeeper_docs(omf_name, &removed_id_tab, &removed_id_num, scrollkeeper_dir, outputprefs);
-    
-    if (removed_id_tab == NULL)
-        return;
-    
-    qsort((void *)removed_id_tab, removed_id_num, 
-	    			sizeof(struct IdTab), compare);
-    remove_docs_from_content_list(removed_id_tab, removed_id_num, scrollkeeper_dir, outputprefs);
-    
-    remove_tocs_and_index(removed_id_tab, removed_id_num, scrollkeeper_dir);
-	    
-    for(i = 0; i < removed_id_num; i++)
-	free((void *)removed_id_tab[i].locale);
-	    
-    free((void *)removed_id_tab);
-    
-}
+	GPtrArray *docs = sk_docs_read (database_dir);
+	GHashTable *ids = g_hash_table_new_full (g_int64_hash, g_int64_equal, g_free, NULL);
+	GHashTable *locales = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
+	GHashTableIter iter;
+	gpointer locale;
 
+	for (gsize i = docs->len; i-- > 0; ) {
+		const SkDoc *doc = g_ptr_array_index (docs, i);
+
+		if (strcmp (doc->omf_name, omf_name) != 0)
+			continue;
+
+		remove_extracted (database_dir, "TOC", doc->id);
+		remove_extracted (database_dir, "index", doc->id);
+		g_hash_table_add (ids, g_memdup2 (&doc->id, sizeof doc->id));
+		g_hash_table_add (locales, g_strdup (doc->locale));
+		g_ptr_array_remove_index (docs, (guint) i);
+	}
+
+	g_hash_table_iter_init (&iter, locales);
+	while (g_hash_table_iter_next (&iter, &locale, NULL)) {
+		remove_from_content_list (database_dir, locale, "scrollkeeper_cl.xml", ids, output);
+		remove_from_content_list (database_dir, locale, "scrollkeeper_extended_cl.xml", ids, output);
+	}
+
+	if (g_hash_table_size (ids) > 0 && !sk_docs_write (database_dir, docs))
+		sk_message (output, SK_OUTPUT_DEFAULT, "(uninstall)", _("[!] Cannot write to the database: %s\n"), database_dir);
+
+	g_hash_table_unref (locales);
+	g_hash_table_unref (ids);
+	g_ptr_array_unref (docs);
+}

@@ -1,6 +1,6 @@
 /* copyright (C) 2000 Sun Microsystems, Inc.*/
 
-/*    
+/*
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
  * License as published by the Free Software Foundation; either
@@ -17,74 +17,50 @@
  */
 
 #include <config.h>
-#include <libxml/tree.h>
-#include <libxml/parser.h>
 #include <stdlib.h>
-#include <string.h>
 #include <unistd.h>
-#include <sys/stat.h>
-#include <libintl.h>
-#include <locale.h>
+#include <glib/gi18n.h>
 #include <scrollkeeper.h>
 
-static void usage()
+static void G_GNUC_NORETURN
+usage (void)
 {
-    printf(_("Usage: scrollkeeper-uninstall [-v] [-q] [-p <SCROLLKEEPER_DB_DIR>] <OMF FILE>\n"));
-    exit(EXIT_FAILURE);
+	g_printerr (_("Usage: scrollkeeper-uninstall [-v] [-q] [-p <SCROLLKEEPER_DB_DIR>] <OMF FILE>\n"));
+	exit (EXIT_FAILURE);
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char **argv)
 {
-    char *omf_name, scrollkeeper_dir[PATHLEN];
-    FILE *fid;
-    char outputprefs=0;
-    int i;
- 
-    setlocale (LC_ALL, "");
-    bindtextdomain (PACKAGE, SCROLLKEEPERLOCALEDIR);
-    textdomain (PACKAGE);
-    
-    if (argc == 1)
-	usage();
+	const char *database_dir = sk_database_dir;
+	SkOutput output = SK_OUTPUT_DEFAULT;
+	char *omf_name;
 
-    scrollkeeper_dir[0] = '\0';
+	sk_init ();
 
-    while ((i = getopt (argc, argv, "p:vq")) != -1)
-    {
-        switch (i)
-        {
-        case 'p':
-            strncpy (scrollkeeper_dir, optarg, PATHLEN);
-	    break;
+	for (int option; (option = getopt (argc, argv, "p:vq")) != -1; ) {
+		switch (option) {
+		case 'p':
+			database_dir = optarg;
+			break;
+		case 'v':
+			output = SK_OUTPUT_VERBOSE;
+			break;
+		case 'q':
+			output = SK_OUTPUT_QUIET;
+			break;
+		default:
+			usage ();
+		}
+	}
+	if (argc - optind != 1)
+		usage ();
 
-        case 'v':
-            outputprefs = outputprefs | SKOUT_STD_VERBOSE | SKOUT_LOG_VERBOSE;
-            break;
+	omf_name = g_canonicalize_filename (argv[optind], NULL);
+	sk_message (output, SK_OUTPUT_DEFAULT, "scrollkeeper-uninstall", _("Unregistering %s\n"), omf_name);
+	sk_uninstall (omf_name, database_dir, output);
 
-        case 'q':
-            outputprefs = outputprefs | SKOUT_STD_QUIET;
-            break;
-
-        default:
-            usage (argv);
-            exit (EXIT_FAILURE);
-        }
-    }
-    
-    umask(0022);
-
-    omf_name = argv[argc - 1];
-
-    if (scrollkeeper_dir[0] == '\0')
-    {
-	fid = popen("scrollkeeper-config --pkglocalstatedir", "r");
-    	fscanf(fid, "%s", scrollkeeper_dir);
-    	pclose(fid);
-    }
-	        
-    sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "scrollkeeper-uninstall", _("Unregistering %s\n"), omf_name);
-    uninstall(omf_name, scrollkeeper_dir, outputprefs);
-       
-    return 0;
+	g_free (omf_name);
+	sk_cleanup ();
+	return EXIT_SUCCESS;
 }

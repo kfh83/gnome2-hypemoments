@@ -17,39 +17,32 @@
  */
 
 #include <config.h>
-#include <libintl.h>
-#include <locale.h>
-#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+#include <glib/gi18n.h>
 #include <uuid.h>
 #include <scrollkeeper.h>
 
 int
-main (int argc, char *argv[])
+main (int argc, char **argv)
 {
-	char   str[256];
-	uuid_t uu;
+	char text[UUID_STR_LEN];
+	uuid_t uuid;
 
-	if (argc > 1)
-	{
-	     setlocale (LC_ALL, "");
-	     bindtextdomain (PACKAGE, SCROLLKEEPERLOCALEDIR);
-	     textdomain (PACKAGE);
+	sk_init ();
 
-	     if (strcmp (argv[1], "--help") == 0)
-	     {
-		  printf (_("Usage: %s\n"), *argv);
-		  return 0;
-	     }
-	     fprintf (stderr, _("Usage: %s\n"), *argv);
-	     return 1;
+	if (argc > 1) {
+		gboolean help = strcmp (argv[1], "--help") == 0;
+
+		if (help)
+			g_print (_("Usage: %s\n"), argv[0]);
+		else
+			g_printerr (_("Usage: %s\n"), argv[0]);
+		return help ? EXIT_SUCCESS : EXIT_FAILURE;
 	}
-	
-	uuid_generate_time(uu);
-	
-	uuid_unparse(uu, str);
 
-	printf("%s\n", str);
-
-	return 0;
+	uuid_generate_time (uuid);
+	uuid_unparse (uuid, text);
+	g_print ("%s\n", text);
+	return EXIT_SUCCESS;
 }

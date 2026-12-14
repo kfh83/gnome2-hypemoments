@@ -28,6 +28,7 @@ libkrb5-dev
 libpcre2-dev
 libpopt-dev
 libssl-dev
+uuid-dev
 zlib1g-dev
 
 # Fonts and images
@@ -104,6 +105,9 @@ librsvg2-common
 
 # The engine of the themes Smokey-Blue and Grand-Canyon
 gtk2-engines-pixbuf
+
+# Lets ScrollKeeper read SGML manuals
+opensp
 
 # Accessibility modules that programs load
 libatk-adaptor

@@ -10,788 +10,788 @@
 -->
 
   <sect>
-    <_title>Applications</_title>
+    <title>Applications</title>
     <sect>
-      <_title>Amusement</_title>
+      <title>Amusement</title>
     </sect>
     <sect>
-      <_title>Education</_title>
+      <title>Education</title>
       <sect>
-        <_title>Arts</_title>
+        <title>Arts</title>
       </sect>
       <sect>
-        <_title>Computer Science</_title>
+        <title>Computer Science</title>
       </sect>
       <sect>
-        <_title>English</_title>
+        <title>English</title>
       </sect>
       <sect>
-        <_title>Language</_title>
+        <title>Language</title>
       </sect>
       <sect>
-        <_title>Maths</_title>
+        <title>Maths</title>
       </sect>
       <sect>
-        <_title>Music</_title>
+        <title>Music</title>
       </sect>
       <sect>
-        <_title>Science</_title>
+        <title>Science</title>
       </sect>
       <sect>
-        <_title>Technology</_title>
+        <title>Technology</title>
       </sect>
       <sect>
-        <_title>Testing</_title>
+        <title>Testing</title>
       </sect>
       <sect>
-        <_title>Other</_title>
-      </sect>
-    </sect>
-    <sect>
-      <_title>Games</_title>
-      <sect>
-        <_title>Arcade</_title>
-      </sect>
-      <sect>
-        <_title>Board</_title>
-      </sect>
-      <sect>
-        <_title>First Person Shooters</_title>
-      </sect>
-      <sect>
-        <_title>Puzzles</_title>
-      </sect>
-      <sect>
-        <_title>Fighting</_title>
-      </sect>
-      <sect>
-        <_title>Role-Playing</_title>
-      </sect>
-      <sect>
-        <_title>Simulation</_title>
-      </sect>
-      <sect>
-        <_title>Strategy</_title>
-      </sect>
-      <sect>
-        <_title>Other</_title>
+        <title>Other</title>
       </sect>
     </sect>
     <sect>
-      <_title>Internet</_title>
+      <title>Games</title>
       <sect>
-        <_title>Chat</_title>
+        <title>Arcade</title>
       </sect>
       <sect>
-        <_title>Email</_title>
+        <title>Board</title>
       </sect>
       <sect>
-        <_title>Fax</_title>
+        <title>First Person Shooters</title>
       </sect>
       <sect>
-        <_title>File Sharing</_title>
+        <title>Puzzles</title>
       </sect>
       <sect>
-        <_title>FTP</_title>
+        <title>Fighting</title>
       </sect>
       <sect>
-        <_title>Internet Phone</_title>
+        <title>Role-Playing</title>
       </sect>
       <sect>
-        <_title>Messaging</_title>
+        <title>Simulation</title>
       </sect>
       <sect>
-        <_title>News</_title>
+        <title>Strategy</title>
       </sect>
       <sect>
-        <_title>Video Conferencing</_title>
-      </sect>
-      <sect>
-        <_title>Web</_title>
-      </sect>
-      <sect>
-        <_title>Other</_title>
+        <title>Other</title>
       </sect>
     </sect>
     <sect>
-      <_title>Multimedia</_title>
+      <title>Internet</title>
       <sect>
-        <_title>Graphics</_title>
-        <sect>
-          <_title>3D Modelling</_title>
-        </sect>
-        <sect>
-          <_title>3D Rendering</_title>
-        </sect>
-        <sect>
-          <_title>CAD</_title>
-        </sect>
-        <sect>
-          <_title>Capture</_title>
-        </sect>
-        <sect>
-          <_title>Conversion</_title>
-        </sect>
-        <sect>
-          <_title>Drawing</_title>
-        </sect>
-        <sect>
-          <_title>Editing</_title>
-        </sect>
-        <sect>
-          <_title>Viewing</_title>
-        </sect>
-        <sect>
-          <_title>Other</_title>
-        </sect>
+        <title>Chat</title>
       </sect>
       <sect>
-        <_title>Sound</_title>
-        <sect>
-          <_title>Analysis</_title>
-        </sect>
-        <sect>
-          <_title>CD Mastering</_title>
-        </sect>
-        <sect>
-          <_title>Conversion</_title>
-        </sect>
-        <sect>
-          <_title>Editing</_title>
-        </sect>
-        <sect>
-          <_title>MIDI</_title>
-        </sect>
-        <sect>
-          <_title>Mixers</_title>
-        </sect>
-        <sect>
-          <_title>Players</_title>
-        </sect>
-        <sect>
-          <_title>Recording</_title>
-        </sect>
-        <sect>
-          <_title>Speech</_title>
-        </sect>
-        <sect>
-          <_title>Other</_title>
-        </sect>
+        <title>Email</title>
       </sect>
       <sect>
-        <_title>Video</_title>
-        <sect>
-          <_title>Capture</_title>
-        </sect>
-        <sect>
-          <_title>Conversion</_title>
-        </sect>
-        <sect>
-          <_title>Display</_title>
-        </sect>
-        <sect>
-          <_title>Editing</_title>
-        </sect>
-        <sect>
-          <_title>Other</_title>
-        </sect>
+        <title>Fax</title>
       </sect>
       <sect>
-        <_title>Other</_title>
+        <title>File Sharing</title>
+      </sect>
+      <sect>
+        <title>FTP</title>
+      </sect>
+      <sect>
+        <title>Internet Phone</title>
+      </sect>
+      <sect>
+        <title>Messaging</title>
+      </sect>
+      <sect>
+        <title>News</title>
+      </sect>
+      <sect>
+        <title>Video Conferencing</title>
+      </sect>
+      <sect>
+        <title>Web</title>
+      </sect>
+      <sect>
+        <title>Other</title>
       </sect>
     </sect>
     <sect>
-      <_title>Office</_title>
+      <title>Multimedia</title>
       <sect>
-        <_title>Calendar</_title>
-      </sect>
-      <sect>
-        <_title>Data Processing</_title>
-      </sect>
-      <sect>
-        <_title>Database</_title>
-      </sect>
-      <sect>
-        <_title>Email</_title>
-      </sect>
-      <sect>
-        <_title>Financial</_title>
-      </sect>
-      <sect>
-        <_title>PIM</_title>
-      </sect>
-      <sect>
-        <_title>Plotting</_title>
-      </sect>
-      <sect>
-        <_title>Presentation</_title>
-      </sect>
-      <sect>
-        <_title>Publishing</_title>
+        <title>Graphics</title>
         <sect>
-          <_title>Web Publishing</_title>
+          <title>3D Modelling</title>
+        </sect>
+        <sect>
+          <title>3D Rendering</title>
+        </sect>
+        <sect>
+          <title>CAD</title>
+        </sect>
+        <sect>
+          <title>Capture</title>
+        </sect>
+        <sect>
+          <title>Conversion</title>
+        </sect>
+        <sect>
+          <title>Drawing</title>
+        </sect>
+        <sect>
+          <title>Editing</title>
+        </sect>
+        <sect>
+          <title>Viewing</title>
+        </sect>
+        <sect>
+          <title>Other</title>
         </sect>
       </sect>
       <sect>
-        <_title>Word Processing</_title>
+        <title>Sound</title>
+        <sect>
+          <title>Analysis</title>
+        </sect>
+        <sect>
+          <title>CD Mastering</title>
+        </sect>
+        <sect>
+          <title>Conversion</title>
+        </sect>
+        <sect>
+          <title>Editing</title>
+        </sect>
+        <sect>
+          <title>MIDI</title>
+        </sect>
+        <sect>
+          <title>Mixers</title>
+        </sect>
+        <sect>
+          <title>Players</title>
+        </sect>
+        <sect>
+          <title>Recording</title>
+        </sect>
+        <sect>
+          <title>Speech</title>
+        </sect>
+        <sect>
+          <title>Other</title>
+        </sect>
       </sect>
       <sect>
-        <_title>Other</_title>
-      </sect>
-    </sect>
-    <sect>
-      <_title>Scientific</_title>
-      <sect>
-        <_title>Astronomy</_title>
-      </sect>
-      <sect>
-        <_title>Astrophysics</_title>
-      </sect>
-      <sect>
-        <_title>Biology</_title>
-      </sect>
-      <sect>
-        <_title>Chemistry</_title>
-      </sect>
-      <sect>
-        <_title>EDA</_title>
+        <title>Video</title>
+        <sect>
+          <title>Capture</title>
+        </sect>
+        <sect>
+          <title>Conversion</title>
+        </sect>
+        <sect>
+          <title>Display</title>
+        </sect>
+        <sect>
+          <title>Editing</title>
+        </sect>
+        <sect>
+          <title>Other</title>
+        </sect>
       </sect>
       <sect>
-        <_title>Genetics</_title>
-      </sect>
-      <sect>
-        <_title>Math</_title>
-      </sect>
-      <sect>
-        <_title>Physics</_title>
-      </sect>
-      <sect>
-        <_title>Visualisation</_title>
-      </sect>
-      <sect>
-        <_title>Other</_title>
-      </sect>
-    </sect>
-    <sect>
-      <_title>Security</_title>
-      <sect>
-        <_title>Cryptography</_title>
-      </sect>
-      <sect>
-        <_title>Other</_title>
-      </sect>
-    </sect>
-    <sect>
-      <_title>Text Editors</_title>
-      <sect>
-        <_title>CLI</_title>
-      </sect>
-      <sect>
-        <_title>GUI</_title>
-      </sect>
-      <sect>
-        <_title>Other</_title>
+        <title>Other</title>
       </sect>
     </sect>
     <sect>
-      <_title>Utilities</_title>
+      <title>Office</title>
       <sect>
-        <_title>Archiving</_title>
+        <title>Calendar</title>
       </sect>
       <sect>
-        <_title>Calculating</_title>
+        <title>Data Processing</title>
       </sect>
       <sect>
-        <_title>Clocks</_title>
+        <title>Database</title>
       </sect>
       <sect>
-        <_title>Compression</_title>
+        <title>Email</title>
       </sect>
       <sect>
-        <_title>File Utilities</_title>
+        <title>Financial</title>
       </sect>
       <sect>
-        <_title>Monitors</_title>
+        <title>PIM</title>
       </sect>
       <sect>
-        <_title>Printing</_title>
+        <title>Plotting</title>
       </sect>
       <sect>
-        <_title>Terminals</_title>
+        <title>Presentation</title>
       </sect>
       <sect>
-        <_title>Text Utilities</_title>
+        <title>Publishing</title>
+        <sect>
+          <title>Web Publishing</title>
+        </sect>
       </sect>
       <sect>
-        <_title>Other</_title>
+        <title>Word Processing</title>
+      </sect>
+      <sect>
+        <title>Other</title>
       </sect>
     </sect>
     <sect>
-      <_title>X</_title>
+      <title>Scientific</title>
       <sect>
-        <_title>Configuration</_title>
+        <title>Astronomy</title>
       </sect>
       <sect>
-        <_title>Fonts</_title>
+        <title>Astrophysics</title>
       </sect>
       <sect>
-        <_title>Login Managers</_title>
+        <title>Biology</title>
       </sect>
       <sect>
-        <_title>Screensavers</_title>
+        <title>Chemistry</title>
       </sect>
       <sect>
-        <_title>Window Managers</_title>
+        <title>EDA</title>
       </sect>
       <sect>
-        <_title>Other</_title>
+        <title>Genetics</title>
+      </sect>
+      <sect>
+        <title>Math</title>
+      </sect>
+      <sect>
+        <title>Physics</title>
+      </sect>
+      <sect>
+        <title>Visualisation</title>
+      </sect>
+      <sect>
+        <title>Other</title>
+      </sect>
+    </sect>
+    <sect>
+      <title>Security</title>
+      <sect>
+        <title>Cryptography</title>
+      </sect>
+      <sect>
+        <title>Other</title>
+      </sect>
+    </sect>
+    <sect>
+      <title>Text Editors</title>
+      <sect>
+        <title>CLI</title>
+      </sect>
+      <sect>
+        <title>GUI</title>
+      </sect>
+      <sect>
+        <title>Other</title>
+      </sect>
+    </sect>
+    <sect>
+      <title>Utilities</title>
+      <sect>
+        <title>Archiving</title>
+      </sect>
+      <sect>
+        <title>Calculating</title>
+      </sect>
+      <sect>
+        <title>Clocks</title>
+      </sect>
+      <sect>
+        <title>Compression</title>
+      </sect>
+      <sect>
+        <title>File Utilities</title>
+      </sect>
+      <sect>
+        <title>Monitors</title>
+      </sect>
+      <sect>
+        <title>Printing</title>
+      </sect>
+      <sect>
+        <title>Terminals</title>
+      </sect>
+      <sect>
+        <title>Text Utilities</title>
+      </sect>
+      <sect>
+        <title>Other</title>
+      </sect>
+    </sect>
+    <sect>
+      <title>X</title>
+      <sect>
+        <title>Configuration</title>
+      </sect>
+      <sect>
+        <title>Fonts</title>
+      </sect>
+      <sect>
+        <title>Login Managers</title>
+      </sect>
+      <sect>
+        <title>Screensavers</title>
+      </sect>
+      <sect>
+        <title>Window Managers</title>
+      </sect>
+      <sect>
+        <title>Other</title>
       </sect>
     </sect>
   </sect>
 
   <sect>
-    <_title>CDE</_title>
+    <title>CDE</title>
   </sect>
 
   <sect>
-    <_title>Development</_title>
+    <title>Development</title>
     <sect>
-      <_title>Databases</_title>
+      <title>Databases</title>
     </sect>
     <sect>
-      <_title>Development Tools</_title>
+      <title>Development Tools</title>
       <sect>
-        <_title>Build Tools</_title>
+        <title>Build Tools</title>
       </sect>
       <sect>
-        <_title>Code Generators</_title>
+        <title>Code Generators</title>
       </sect>
       <sect>
-        <_title>Configuration</_title>
+        <title>Configuration</title>
       </sect>
       <sect>
-        <_title>Debuggers</_title>
+        <title>Debuggers</title>
       </sect>
       <sect>
-        <_title>IDEs</_title>
+        <title>IDEs</title>
       </sect>
       <sect>
-        <_title>Packaging</_title>
+        <title>Packaging</title>
       </sect>
       <sect>
-        <_title>Profiling</_title>
+        <title>Profiling</title>
       </sect>
       <sect>
-        <_title>RAD</_title>
+        <title>RAD</title>
       </sect>
       <sect>
-        <_title>Version Control</_title>
+        <title>Version Control</title>
       </sect>
       <sect>
-        <_title>Other</_title>
-      </sect>
-    </sect>
-    <sect>
-      <_title>Environments</_title>
-      <sect>
-        <_title>ADA</_title>
-      </sect>
-      <sect>
-        <_title>C</_title>
-      </sect>
-      <sect>
-        <_title>C++</_title>
-      </sect>
-      <sect>
-        <_title>GNOME</_title>
-      </sect>
-      <sect>
-        <_title>GTK+</_title>
-      </sect>
-      <sect>
-        <_title>gtk++</_title>
-      </sect>
-      <sect>
-        <_title>Java</_title>
-      </sect>
-      <sect>
-        <_title>KDE</_title>
-      </sect>
-      <sect>
-        <_title>Perl</_title>
-      </sect>
-      <sect>
-        <_title>Python</_title>
-      </sect>
-      <sect>
-        <_title>Qt</_title>
-      </sect>
-      <sect>
-        <_title>Tcl/Tk</_title>
-      </sect>
-      <sect>
-        <_title>WebML</_title>
-      </sect>
-      <sect>
-        <_title>Other</_title>
+        <title>Other</title>
       </sect>
     </sect>
     <sect>
-      <_title>Kernels</_title>
+      <title>Environments</title>
       <sect>
-        <_title>FreeBSD</_title>
+        <title>ADA</title>
       </sect>
       <sect>
-        <_title>Linux</_title>
+        <title>C</title>
       </sect>
       <sect>
-        <_title>NetBSD</_title>
+        <title>C++</title>
       </sect>
       <sect>
-        <_title>Other</_title>
+        <title>GNOME</title>
+      </sect>
+      <sect>
+        <title>GTK+</title>
+      </sect>
+      <sect>
+        <title>gtk++</title>
+      </sect>
+      <sect>
+        <title>Java</title>
+      </sect>
+      <sect>
+        <title>KDE</title>
+      </sect>
+      <sect>
+        <title>Perl</title>
+      </sect>
+      <sect>
+        <title>Python</title>
+      </sect>
+      <sect>
+        <title>Qt</title>
+      </sect>
+      <sect>
+        <title>Tcl/Tk</title>
+      </sect>
+      <sect>
+        <title>WebML</title>
+      </sect>
+      <sect>
+        <title>Other</title>
       </sect>
     </sect>
     <sect>
-      <_title>Libraries</_title>
+      <title>Kernels</title>
+      <sect>
+        <title>FreeBSD</title>
+      </sect>
+      <sect>
+        <title>Linux</title>
+      </sect>
+      <sect>
+        <title>NetBSD</title>
+      </sect>
+      <sect>
+        <title>Other</title>
+      </sect>
     </sect>
     <sect>
-      <_title>System Calls</_title>
+      <title>Libraries</title>
     </sect>
     <sect>
-      <_title>Other</_title>
+      <title>System Calls</title>
+    </sect>
+    <sect>
+      <title>Other</title>
     </sect>
   </sect>
   <sect>
-    <_title>General</_title>
+    <title>General</title>
     <sect>
-      <_title>Licenses</_title>
+      <title>Licenses</title>
     </sect>
     <sect>
-      <_title>Linux</_title>
+      <title>Linux</title>
       <sect>
-        <_title>Distributions</_title>
+        <title>Distributions</title>
         <sect>
-          <_title>Caldera</_title>
+          <title>Caldera</title>
         </sect>
         <sect>
-          <_title>Debian</_title>
+          <title>Debian</title>
         </sect>
         <sect>
-          <_title>Mandrake</_title>
+          <title>Mandrake</title>
         </sect>
         <sect>
-          <_title>Red Flag</_title>
+          <title>Red Flag</title>
         </sect>
         <sect>
-          <_title>Red Hat</_title>
+          <title>Red Hat</title>
         </sect>
         <sect>
-          <_title>Slackware</_title>
+          <title>Slackware</title>
         </sect>
         <sect>
-          <_title>SuSE</_title>
+          <title>SuSE</title>
         </sect>
         <sect>
-          <_title>Other</_title>
+          <title>Other</title>
         </sect>
       </sect>
       <sect>
-        <_title>General</_title>
+        <title>General</title>
       </sect>
       <sect>
-        <_title>Other</_title>
+        <title>Other</title>
       </sect>
     </sect>
     <sect>
-      <_title>Other</_title>
-    </sect>
-  </sect>
-
-  <sect>
-    <_title>GNOME</_title>
-    <sect>
-      <_title>Accessibility</_title>
-    </sect>
-    <sect>
-      <_title>Core Desktop</_title>
-    </sect>
-    <sect>
-      <_title>Desktop</_title>
-      <sect>
-        <_title>User Guides</_title>
-      </sect>
-    </sect>
-    <sect>
-      <_title>Applets</_title>
-      <sect>
-        <_title>Accessories</_title>
-      </sect>
-      <sect>
-        <_title>Amusement</_title>
-      </sect>
-      <sect>
-        <_title>Clock</_title>
-      </sect>
-      <sect>
-        <_title>Internet</_title>
-      </sect>
-      <sect>
-        <_title>Monitors</_title>
-      </sect>
-      <sect>
-        <_title>Multimedia</_title>
-      </sect>
-      <sect>
-        <_title>Network</_title>
-      </sect>
-      <sect>
-        <_title>Utility</_title>
-      </sect>
-    </sect>
-    <sect>
-      <_title>Applications</_title>
-      <sect>
-        <_title>Accessories</_title>
-      </sect>
-      <sect>
-        <_title>Desktop Preferences</_title>
-      </sect>
-      <sect>
-        <_title>Games</_title>
-      </sect>
-      <sect>
-        <_title>Graphics</_title>
-      </sect>
-      <sect>
-        <_title>Internet</_title>
-      </sect>
-      <sect>
-        <_title>Office</_title>
-      </sect>
-      <sect>
-        <_title>Programming</_title>
-      </sect>
-      <sect>
-        <_title>Sound and Video</_title>
-      </sect>
-      <sect>
-        <_title>System Tools</_title>
-      </sect>
-    </sect>
-    <sect>
-      <_title>Preferences</_title>
-    </sect>
-    <sect>
-      <_title>System Administration</_title>
-    </sect>
-    <sect>
-      <_title>Utilities</_title>
-    </sect>
-    <sect>
-      <_title>Development</_title>
-      <sect>
-        <_title>Applications</_title>
-      </sect>
-      <sect>
-        <_title>Introductory</_title>
-      </sect>
-      <sect>
-        <_title>Tutorials</_title>
-      </sect>
-      <sect>
-        <_title>White Papers</_title>
-      </sect>
-    </sect>
-    <sect>
-      <_title>Games</_title>
-    </sect>
-    <sect>
-      <_title>Graphics</_title>
-    </sect>
-    <sect>
-      <_title>Internet</_title>
-    </sect>
-    <sect>
-      <_title>Multimedia</_title>
-    </sect>
-    <sect>
-      <_title>Settings</_title>
-    </sect>
-    <sect>
-      <_title>System</_title>
-    </sect>
-    <sect>
-      <_title>Other</_title>
+      <title>Other</title>
     </sect>
   </sect>
 
   <sect>
-    <_title>KDE</_title>
+    <title>GNOME</title>
     <sect>
-      <_title>Utilities</_title>
+      <title>Accessibility</title>
     </sect>
     <sect>
-      <_title>Applications</_title>
+      <title>Core Desktop</title>
     </sect>
     <sect>
-      <_title>Games</_title>
+      <title>Desktop</title>
+      <sect>
+        <title>User Guides</title>
+      </sect>
     </sect>
     <sect>
-      <_title>Graphics</_title>
+      <title>Applets</title>
+      <sect>
+        <title>Accessories</title>
+      </sect>
+      <sect>
+        <title>Amusement</title>
+      </sect>
+      <sect>
+        <title>Clock</title>
+      </sect>
+      <sect>
+        <title>Internet</title>
+      </sect>
+      <sect>
+        <title>Monitors</title>
+      </sect>
+      <sect>
+        <title>Multimedia</title>
+      </sect>
+      <sect>
+        <title>Network</title>
+      </sect>
+      <sect>
+        <title>Utility</title>
+      </sect>
     </sect>
     <sect>
-      <_title>Internet</_title>
+      <title>Applications</title>
+      <sect>
+        <title>Accessories</title>
+      </sect>
+      <sect>
+        <title>Desktop Preferences</title>
+      </sect>
+      <sect>
+        <title>Games</title>
+      </sect>
+      <sect>
+        <title>Graphics</title>
+      </sect>
+      <sect>
+        <title>Internet</title>
+      </sect>
+      <sect>
+        <title>Office</title>
+      </sect>
+      <sect>
+        <title>Programming</title>
+      </sect>
+      <sect>
+        <title>Sound and Video</title>
+      </sect>
+      <sect>
+        <title>System Tools</title>
+      </sect>
     </sect>
     <sect>
-      <_title>Multimedia</_title>
+      <title>Preferences</title>
     </sect>
     <sect>
-      <_title>Settings</_title>
+      <title>System Administration</title>
     </sect>
     <sect>
-      <_title>System</_title>
+      <title>Utilities</title>
     </sect>
     <sect>
-      <_title>Programs</_title>
+      <title>Development</title>
+      <sect>
+        <title>Applications</title>
+      </sect>
+      <sect>
+        <title>Introductory</title>
+      </sect>
+      <sect>
+        <title>Tutorials</title>
+      </sect>
+      <sect>
+        <title>White Papers</title>
+      </sect>
     </sect>
     <sect>
-      <_title>Development</_title>
+      <title>Games</title>
     </sect>
     <sect>
-      <_title>Other</_title>
+      <title>Graphics</title>
+    </sect>
+    <sect>
+      <title>Internet</title>
+    </sect>
+    <sect>
+      <title>Multimedia</title>
+    </sect>
+    <sect>
+      <title>Settings</title>
+    </sect>
+    <sect>
+      <title>System</title>
+    </sect>
+    <sect>
+      <title>Other</title>
     </sect>
   </sect>
 
   <sect>
-    <_title>System</_title>
+    <title>KDE</title>
     <sect>
-      <_title>Administration</_title>
+      <title>Utilities</title>
+    </sect>
+    <sect>
+      <title>Applications</title>
+    </sect>
+    <sect>
+      <title>Games</title>
+    </sect>
+    <sect>
+      <title>Graphics</title>
+    </sect>
+    <sect>
+      <title>Internet</title>
+    </sect>
+    <sect>
+      <title>Multimedia</title>
+    </sect>
+    <sect>
+      <title>Settings</title>
+    </sect>
+    <sect>
+      <title>System</title>
+    </sect>
+    <sect>
+      <title>Programs</title>
+    </sect>
+    <sect>
+      <title>Development</title>
+    </sect>
+    <sect>
+      <title>Other</title>
+    </sect>
+  </sect>
+
+  <sect>
+    <title>System</title>
+    <sect>
+      <title>Administration</title>
       <sect>
-        <_title>Backups</_title>
+        <title>Backups</title>
         <sect>
-          <_title>Local</_title>
+          <title>Local</title>
         </sect>
         <sect>
-          <_title>Remote</_title>
+          <title>Remote</title>
         </sect>
       </sect>
       <sect>
-        <_title>Filesystems</_title>
+        <title>Filesystems</title>
       </sect>
       <sect>
-        <_title>Networking</_title>
+        <title>Networking</title>
         <sect>
-          <_title>AppleTalk</_title>
+          <title>AppleTalk</title>
         </sect>
         <sect>
-          <_title>PPP</_title>
+          <title>PPP</title>
         </sect>
         <sect>
-          <_title>SMB</_title>
+          <title>SMB</title>
         </sect>
         <sect>
-          <_title>TCP/IP</_title>
+          <title>TCP/IP</title>
         </sect>
         <sect>
-          <_title>DNS</_title>
+          <title>DNS</title>
         </sect>
         <sect>
-          <_title>Other</_title>
+          <title>Other</title>
         </sect>
       </sect>
       <sect>
-        <_title>Users</_title>
+        <title>Users</title>
       </sect>
       <sect>
-        <_title>Other</_title>
+        <title>Other</title>
       </sect>
     </sect>
     <sect>
-      <_title>Configuration</_title>
+      <title>Configuration</title>
       <sect>
-        <_title>Config Files</_title>
+        <title>Config Files</title>
       </sect>
       <sect>
-        <_title>Configuration Tools</_title>
+        <title>Configuration Tools</title>
       </sect>
       <sect>
-        <_title>Other</_title>
-      </sect>
-    </sect>
-    <sect>
-      <_title>Hardware</_title>
-      <sect>
-        <_title>Processor</_title>
-      </sect>
-      <sect>
-        <_title>Storage</_title>
-      </sect>
-      <sect>
-        <_title>Video</_title>
-      </sect>
-      <sect>
-        <_title>Input Devices</_title>
-      </sect>
-      <sect>
-        <_title>Networking</_title>
-      </sect>
-      <sect>
-        <_title>PCI/ISA/PCMCIA</_title>
-      </sect>
-      <sect>
-        <_title>Other</_title>
+        <title>Other</title>
       </sect>
     </sect>
     <sect>
-      <_title>Package Management</_title>
-    </sect>
-    <sect>
-      <_title>Security</_title>
+      <title>Hardware</title>
       <sect>
-        <_title>Firewall</_title>
+        <title>Processor</title>
       </sect>
       <sect>
-        <_title>Intrusion Detection</_title>
+        <title>Storage</title>
       </sect>
       <sect>
-        <_title>Virus</_title>
+        <title>Video</title>
       </sect>
       <sect>
-        <_title>Other</_title>
-      </sect>
-    </sect>
-    <sect>
-      <_title>Services</_title>
-      <sect>
-        <_title>HTTP</_title>
+        <title>Input Devices</title>
       </sect>
       <sect>
-        <_title>FTP</_title>
+        <title>Networking</title>
       </sect>
       <sect>
-        <_title>SMB</_title>
+        <title>PCI/ISA/PCMCIA</title>
       </sect>
       <sect>
-        <_title>SSH</_title>
-      </sect>
-      <sect>
-        <_title>Telnet</_title>
-      </sect>
-      <sect>
-        <_title>Syslog</_title>
-      </sect>
-      <sect>
-        <_title>BIND</_title>
-      </sect>
-      <sect>
-        <_title>Printing</_title>
-      </sect>
-      <sect>
-        <_title>Other</_title>
+        <title>Other</title>
       </sect>
     </sect>
     <sect>
-      <_title>Other</_title>
+      <title>Package Management</title>
+    </sect>
+    <sect>
+      <title>Security</title>
+      <sect>
+        <title>Firewall</title>
+      </sect>
+      <sect>
+        <title>Intrusion Detection</title>
+      </sect>
+      <sect>
+        <title>Virus</title>
+      </sect>
+      <sect>
+        <title>Other</title>
+      </sect>
+    </sect>
+    <sect>
+      <title>Services</title>
+      <sect>
+        <title>HTTP</title>
+      </sect>
+      <sect>
+        <title>FTP</title>
+      </sect>
+      <sect>
+        <title>SMB</title>
+      </sect>
+      <sect>
+        <title>SSH</title>
+      </sect>
+      <sect>
+        <title>Telnet</title>
+      </sect>
+      <sect>
+        <title>Syslog</title>
+      </sect>
+      <sect>
+        <title>BIND</title>
+      </sect>
+      <sect>
+        <title>Printing</title>
+      </sect>
+      <sect>
+        <title>Other</title>
+      </sect>
+    </sect>
+    <sect>
+      <title>Other</title>
     </sect>
   </sect>
 </ScrollKeeperContentsList>

@@ -1,6 +1,6 @@
-/* copyright (C) 2000 Sun Microsystems, Inc.*/
+/* copyright (C) 2000 Sun Microsystems, Inc. */
 
-/*    
+/*
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
  * License as published by the Free Software Foundation; either
@@ -17,560 +17,292 @@
  */
 
 #include <config.h>
-#include <libxml/tree.h>
-#include <libxml/parser.h>
-#include <stdlib.h>
+
+#include <config.h>
 #include <string.h>
-#include <locale.h>
-#include <unistd.h>
-#include <sys/stat.h>
-#include <errno.h>
-#include <libintl.h>
-#include <dirent.h>
+#include <glib/gi18n.h>
+#include <libxml/parser.h>
+#include <libxml/valid.h>
 #include <scrollkeeper.h>
 
-#define _(String) gettext (String)
+/* What the content lists say about a document */
+typedef struct {
+	const char *omf_name;
+	SkDocId id;
+	char *url;
+	char *title;
+	char *format;
+	char *series_id;
+} DocEntry;
 
-#define SEP		"|"
-#define PATHLEN		256
+static const char *const list_names[] = { "scrollkeeper_cl.xml", "scrollkeeper_extended_cl.xml" };
 
-#ifdef SOLARIS
-/*extern char *strtok_r(char *, const char *, char **);*/
-#endif
+#define EXTENDED_LIST 1
 
-static int get_unique_doc_id(char *);
-static void add_doc_to_scrollkeeper_docs(char *, char *, char *, int, char *);
-static void add_doc_to_content_list(xmlNodePtr, char *, char **, char *, char *,
-				    char *, char *, char *, int, int, char, char **);
-static char *get_doc_property(xmlNodePtr, char *, char *);
-static char *get_doc_parameter_value(xmlNodePtr, char *);
-static char* remove_leading_and_trailing_white_spaces(char *);
-
-static int get_best_locale_dir(char *locale_dir, char *locale_name, 
-				char *scrollkeeper_dir, char *locale)
+static char *
+get_child_property (xmlNodePtr parent, const char *name, const char *property)
 {
-    char *loc, *dest_dir, *ptr;
-        
-    dest_dir = malloc (strlen (scrollkeeper_dir) + strlen (locale) + 2);
-    check_ptr(dest_dir, "scrollkeeper-install");
-    snprintf(dest_dir, PATHLEN, "%s/%s", scrollkeeper_dir, locale);
-    
-    if (is_dir(dest_dir))
-    {
-        strncpy(locale_dir, dest_dir, PATHLEN);
-	strncpy(locale_name, locale, PATHLEN);
-	free(dest_dir);
-	return 1;
-    }
-    
-    loc = strdup(locale);
-    check_ptr(loc, "scrollkeeper-install");
-
-    ptr = strrchr(loc, '.');
-    if (ptr != NULL)
-    {
-        *ptr = '\0';
-	snprintf(dest_dir, PATHLEN, "%s/%s", scrollkeeper_dir, loc);
-	if (is_dir(dest_dir))
-    	{
-            strncpy(locale_dir, dest_dir, PATHLEN);
-	    strncpy(locale_name, loc, PATHLEN);
-	    free(dest_dir);
-	    free(loc);
-	    return 1;
-    	}
-    } 
-    
-    ptr = strrchr(loc, '_');
-    if (ptr != NULL)
-    {
-        *ptr = '\0';
-	snprintf(dest_dir, PATHLEN, "%s/%s", scrollkeeper_dir, loc);
-	if (is_dir(dest_dir))
-    	{
-            strncpy(locale_dir, dest_dir, PATHLEN);
-	    strncpy(locale_name, loc, PATHLEN);
-	    free(dest_dir);
-	    free(loc);
-	    return 1;
-    	}
-    } 
-    
-    free(dest_dir);
-    free(loc);
-    return 0;
+	xmlNodePtr node = sk_find_child (parent, name);
+	return node != NULL ? (char *) xmlGetProp (node, (const xmlChar *) property) : NULL;
 }
 
-static xmlNodePtr create_toc_tree(char *docpath, char outputprefs)
+/* The database's directory for the locale, or for the locale without its encoding and its country */
+static char *
+get_best_locale (const char *database_dir, const char *locale)
 {
-    xmlDocPtr toc_doc;
-    FILE *config_fid;
-    char command[1024], tocpath[PATHLEN];
-    xmlNodePtr toc_tree;
-    errorSAXFunc xml_error_handler;
-    warningSAXFunc xml_warning_handler;
-    fatalErrorSAXFunc xml_fatal_error_handler;
-    
-    snprintf(command, 1024, "scrollkeeper-get-toc-from-docpath %s", docpath);
-    config_fid = popen(command, "r");
+	static const char separators[] = { '.', '_' };
+	char *best = g_strdup (locale);
 
-    if (config_fid == NULL)
+	for (gsize i = 0; ; i++) {
+		char *path = g_build_filename (database_dir, best, "scrollkeeper_cl.xml", NULL);
+		gboolean found = g_file_test (path, G_FILE_TEST_IS_REGULAR);
+		char *end;
+
+		g_free (path);
+		if (found)
+			return best;
+		if (i == G_N_ELEMENTS (separators))
+			break;
+
+		end = strrchr (best, separators[i]);
+		if (end != NULL)
+			*end = '\0';
+	}
+
+	g_free (best);
 	return NULL;
-
-    fscanf(config_fid, "%s", tocpath);
-    if (pclose(config_fid))
-        return NULL;
-   
-    xml_error_handler = xmlDefaultSAXHandler.error;
-    xmlDefaultSAXHandler.error = NULL;
-    xml_warning_handler = xmlDefaultSAXHandler.warning;
-    xmlDefaultSAXHandler.warning = NULL;
-    xml_fatal_error_handler = xmlDefaultSAXHandler.fatalError;
-    xmlDefaultSAXHandler.fatalError = NULL;
-    toc_doc = xmlParseFile(tocpath);
-    xmlDefaultSAXHandler.error = xml_error_handler;
-    xmlDefaultSAXHandler.warning = xml_warning_handler;
-    xmlDefaultSAXHandler.fatalError = xml_fatal_error_handler;
-    if (toc_doc == NULL)
-    {
-        sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "(install)", _("TOC file does not exist, is not readable, or is not well-formed XML: %s\n"), tocpath);
-        return NULL;
-    }
-    toc_tree = toc_doc->children;
-		      	          
-    
-    /* XXX this is not documented, but xmlUnlinkNode() does not work for the toplevel node
-       while this one works according to the current libxml source
-    */
-    toc_doc->children = NULL;
-    
-    xmlFreeDoc(toc_doc);
-    return toc_tree;
 }
 
-
-/* 
- * FIXME: This function should be rewritten to provide warnings/errors for all
- * cases in which it doesn't install an OMF entry. Currently it may fail
- *  silently for a variety of reasons. 
- */
-int install(char *omf_name, char *scrollkeeper_dir, char *data_dir, char outputprefs)
-{    
-    xmlDocPtr omf_doc;
-    xmlDtdPtr dtd;
-    xmlNodePtr node, omf_node, s_node;
-    char *docpath, *title, *format, str[1024];
-    char cl_filename[PATHLEN], cl_ext_filename[PATHLEN];
-    char locale_dir[PATHLEN], locale_name[PATHLEN], *locale, *ptr;
-    int unique_id;
-    xmlDocPtr cl_doc, cl_ext_doc;
-    char scrollkeeper_docs[PATHLEN];
-    char **stylesheets=NULL, **output_files=NULL, *toc_name;
-    char *toc_stylesheet_name, *index_name, *index_stylesheet_name, *uid;
-
-    /*
-     * Read in OMF file
-     */
-    omf_doc = xmlParseFile(omf_name);
-    if (omf_doc == NULL)
-    {
-        sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "(install)", _("OMF file does not exist, is not readable, or is not well-formed XML: %s\n"), omf_name);
-        return 0;
-    }
-
-    /*
-     * Validate OMF file against ScrollKeeper-OMF DTD
-     */
-    dtd = xmlParseDTD(NULL, (const xmlChar *)SCROLLKEEPER_OMF_DTD);
-    if (dtd == NULL) {
-        sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "(install)", _("Could not parse ScrollKeeper-OMF DTD: %s\n"), SCROLLKEEPER_OMF_DTD); 
-        return 0;
-    } else {
-        xmlValidCtxt cvp;
-        cvp.userData = (char *) &outputprefs;
-        cvp.error    = (xmlValidityErrorFunc) sk_dtd_validation_message;
-        cvp.warning  = (xmlValidityWarningFunc) sk_dtd_validation_message;
-        if (!xmlValidateDtd(&cvp, omf_doc, dtd)) {
-            sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "(install)", _("OMF file [%s] does not validate against ScrollKeeper-OMF DTD: %s\n"), omf_name, SCROLLKEEPER_OMF_DTD); 
-            return 0;
-        }
-    }
-    xmlFreeDtd(dtd);
-		      	          
-    snprintf(scrollkeeper_docs, PATHLEN, "%s/scrollkeeper_docs", scrollkeeper_dir);
-    
-    /* We assume that this file is a concatenation of "resource" tags so
-     * they should start from the top node's children.
-     */
-
-    /* Well, sort of. Let's do the right thing when comments are involved. */
-    for(omf_node = omf_doc->children; (omf_node != NULL) && (omf_node->type != XML_ELEMENT_NODE); omf_node = omf_node->next) ;;
-
-    if (!omf_node) {
-        /* This should not happen */
-        sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "(install)", _("Failed to locate an <OMF> element.\n"));
-        return 0;
-    }
-    if (!omf_node->children) {
-        /* This should not happen */
-        sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "(install)", _("<OMF> node has no children.\n"));
-        return 0;
-    }
-
-    for(node = omf_node->children; node != NULL; node = node->next)
-    {
-        if (!xmlStrcmp(node->name, (xmlChar *)"resource"))
-	{
-	    /* create full content list path names and read trees */
-    	    locale = get_doc_property(node, "language", "code");
-	    if (locale == NULL)
-		continue;
-	    if (!get_best_locale_dir(locale_dir, locale_name, scrollkeeper_dir, locale)) {
-		xmlFree(locale);
-	        continue;
-	    }
-	    xmlFree(locale);
-    	    snprintf(cl_filename, PATHLEN, "%s/scrollkeeper_cl.xml", locale_dir);
-	    snprintf(cl_ext_filename, PATHLEN, "%s/scrollkeeper_extended_cl.xml", locale_dir);
-	    
-	    if (!is_file(cl_filename))
-	        continue;
-		
-	    if (!is_file(cl_ext_filename))
-	        continue;
-	    
-	    cl_doc = xmlParseFile(cl_filename);
-    	    if (cl_doc == NULL)
-    	    {
-        	sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "(install)", _("Content list file does not exist, is not readable, or is not well-formed XML: %s\n"), cl_filename);
-        	continue;
-    	    }
-	    
-	    cl_ext_doc = xmlParseFile(cl_ext_filename);
-    	    if (cl_ext_doc == NULL)
-    	    {
-        	sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "(install)", _("Extended content list file does not exist, is not readable, or is not well-formed XML: %s\n"), cl_ext_filename);
-        	continue;
-    	    }
-
-	    docpath = get_doc_property(node, "identifier", "url");
-	    if (docpath == NULL)
-		continue;
-	    
-	    /* add to scrollkeeper_docs */
-	    unique_id = get_unique_doc_id(scrollkeeper_docs);
-            add_doc_to_scrollkeeper_docs(scrollkeeper_docs, docpath, omf_name, unique_id,
-	    					locale_name);
-						
-	    format = get_doc_property(node, "format", "mime");
-	    if (format && !strcmp(format, "text/xml"))
-	    {
-	        /* create TOC file and index file */
-
-		if (!strncmp("file:", docpath, 5))
-		    ptr = docpath+5;
-		else
-		    ptr = docpath;
-				
-		toc_name = malloc((strlen(scrollkeeper_dir)+32)*sizeof(char));
-		check_ptr(toc_name, "scrollkeeper-install");
-		sprintf(toc_name, "%s/TOC/%d", scrollkeeper_dir, unique_id);
-		
-		toc_stylesheet_name = malloc(
-			(strlen(data_dir)+strlen("/stylesheets/toc.xsl")+1)*sizeof(char));
-		check_ptr(toc_stylesheet_name, "scrollkeeper-install");
-		sprintf(toc_stylesheet_name, "%s/stylesheets/toc.xsl", data_dir);
-		
-		index_name = malloc((strlen(scrollkeeper_dir)+32)*sizeof(char));
-		check_ptr(index_name, "scrollkeeper-install");
-		sprintf(index_name, "%s/index/%d", scrollkeeper_dir, unique_id);
-		
-		index_stylesheet_name = malloc(
-			(strlen(data_dir)+strlen("/stylesheets/index.xsl")+1)*sizeof(char));
-		check_ptr(index_stylesheet_name, "scrollkeeper-install");
-		sprintf(index_stylesheet_name, "%s/stylesheets/index.xsl", data_dir);
-                /* create stylesheets table and output_files table as
-                   parameters to apply_stylesheets                     */
-       
-                stylesheets=(char **)calloc(2, sizeof(char *));
-                check_ptr(stylesheets, "scrollkeeper-install");
-                output_files=(char **)calloc(2, sizeof(char *));
-                check_ptr(output_files, "scrollkeeper-install");
-
-                stylesheets[0] = toc_stylesheet_name;
-                stylesheets[1] = index_stylesheet_name;
-
-                output_files[0] = toc_name;
-                output_files[1] = index_name;
-
-		apply_stylesheets(ptr, format+5, 2, 
-					stylesheets, output_files, outputprefs);
-		
-		free(toc_name);
-		free(toc_stylesheet_name);
-		free(index_name);
-		free(index_stylesheet_name);
-                free(stylesheets);
-                free(output_files);
-	    }
-	    
-	    uid = get_doc_property(node, "relation", "seriesid");
-	    if (uid == NULL)
-		continue;
-	    
-	    title = get_doc_parameter_value(node, "title");
-    	    strncpy(str, title, 1024);
-	    title = remove_leading_and_trailing_white_spaces(str);
-	    	    
-	    /* add the doc to the content list */
-	    for(s_node = node->children; s_node != NULL; s_node = s_node->next)
-	    {
-	        /* look for subject nodes */
-	        if (!xmlStrcmp(s_node->name, (xmlChar *)"subject"))
-		{
-		    char *category, *token, *rest, *complete_cat_token = NULL;
-
-		    category = (char *)xmlGetProp(s_node, (xmlChar *)"category");
-		    if (category == NULL)
-			continue;
-		    token = strtok_r(category, SEP, &rest);
-		    add_doc_to_content_list(cl_doc->children->children, token, &rest,
-		    docpath, omf_name, title, format, uid, unique_id, 0, outputprefs,
-			&complete_cat_token);
-		    xmlFree(category);
-		    free((void *)complete_cat_token);
-		    category = (char *)xmlGetProp(s_node, (xmlChar *)"category");
-		    token = strtok_r(category, SEP, &rest);
-			complete_cat_token = NULL;
-		    add_doc_to_content_list(cl_ext_doc->children->children, token, &rest,
-		    docpath, omf_name, title, format, uid, unique_id, 1, outputprefs,
-			&complete_cat_token);
-		    xmlFree(category);
-		    free((void *)complete_cat_token);
-		}
-	    }
-	    
-	    xmlSaveFile(cl_filename, cl_doc);
-	    xmlFreeDoc(cl_doc);
-	    xmlSaveFile(cl_ext_filename, cl_ext_doc);
-	    xmlFreeDoc(cl_ext_doc);
-        xmlFree(docpath);
-	xmlFree(format);
-	xmlFree(uid);
-	}
-    }
-    
-    return 1;
-}
-
-static char* remove_leading_and_trailing_white_spaces(char *str)
+static void G_GNUC_PRINTF (2, 3)
+validation_message (void *data, const char *format, ...)
 {
-    int i, len;
-    
-    len = strlen(str);
-    
-    for(i = len-1; i >= 0; i--)
-    {
-        if (str[i] == ' ' || str[i] == '\t' ||
-	    str[i] == '\n' || str[i] == '\r')
-	    str[i] = '\0';
-	else
-	    break;
-    }
-        
-    while (*str == ' ' || *str == '\t' ||
-	   *str == '\n' || *str == '\r')
-	   str++;
-	   
-    return str;
+	const SkOutput *output = data;
+	va_list args;
+	char *message;
+
+	va_start (args, format);
+	message = g_strdup_vprintf (format, args);
+	va_end (args);
+
+	sk_message (*output, SK_OUTPUT_VERBOSE, "(install)", _("OMF validation error: %s"), message);
+	g_free (message);
 }
 
-static void add_doc_to_scrollkeeper_docs(char *filename, char *doc_name, char *omf_name, 
-						int unique_id, char *locale)
+static gboolean
+validate (xmlDocPtr omf_doc, const char *omf_name, SkOutput output)
 {
-    FILE *fid;
-    struct stat buf;
-    
-    fid = fopen(filename, "a");
-    if (fid == NULL)
-        fid = fopen(filename, "w");
-    if (fid == NULL) {
-	perror (filename);
-	exit (EXIT_FAILURE);
-    }
-	
-    stat(omf_name, &buf);
-    
-    fprintf(fid, "%s\t%d\t%s\t%ld\t%s\n", omf_name, unique_id, doc_name, buf.st_mtime,
-    		locale);
-    
-    fclose(fid);
-}
+	char *path = g_build_filename (sk_dtd_dir, "scrollkeeper-omf.dtd", NULL);
+	xmlDtdPtr dtd = xmlParseDTD (NULL, (const xmlChar *) path);
+	gboolean valid = FALSE;
 
-static int get_unique_doc_id(char *filename)
-{
-/* TODO implement a method that returns the first unused doc id, rather than incrementing the 
-   highest used one
-*/
-
-    FILE *fid;
-    int id = 1, unique_id = 0;
-    
-    fid = fopen(filename, "r");
-    
-    /* this is the first doc added so just return */
-    if (fid == NULL)
-        return unique_id;
-
-    while (1)
-    {
-        fscanf(fid, "%*s%d%*s%*d%*s", &id);
-	if (feof(fid))
-	    break;
-	    
-	if (id > unique_id)
-	    unique_id = id;
-    }
-
-   fclose (fid);
-   return unique_id + 1;
-}
-
-/* do not modify the return value of this routine */
-static char *get_doc_property(xmlNodePtr omf_node, char *tag, char *prop)
-{
-    xmlNodePtr node;
-
-    if (omf_node == NULL)
-        return NULL;
-    
-    for(node = omf_node->children; node != NULL; node = node->next)
-    {    
-        if (node->type == XML_ELEMENT_NODE &&
-	    !xmlStrcmp(node->name, (xmlChar *)tag))
-	    return (char *)xmlGetProp(node, (xmlChar *)prop); 
-    }
-    
-    return NULL;
-}
-
-/* do not modify the return value of this routine */
-static char *get_doc_parameter_value(xmlNodePtr omf_node, char *tag)
-{
-    xmlNodePtr node;
-
-    if (omf_node == NULL)
-        return NULL;
-
-    for(node = omf_node->children; node != NULL; node = node->next)
-    {    
-        if (node->type == XML_ELEMENT_NODE &&
-	    !xmlStrcmp(node->name, (xmlChar *)tag) &&
-	    node->children != NULL)
-	    return (char *)node->children->content;
-    }
-    
-    return NULL;
-}
-
-static xmlNodePtr create_new_doc_node(xmlDocPtr cl_doc, char *docpath, char *omf_name,
-					char *title, char *format, char *uid, int id)
-{
-    char str[32];
-    xmlNodePtr node;
-
-    node = xmlNewDocNode(cl_doc, NULL, (xmlChar *)"doc", NULL);
-    snprintf(str, 32, "%d", id);
-    xmlSetProp(node, (xmlChar *)"docid", (xmlChar *)str);
-    xmlNewChild(node, NULL, (xmlChar *)"doctitle", (xmlChar *)title);
-    xmlNewChild(node, NULL, (xmlChar *)"docomf", (xmlChar *)omf_name);
-    xmlNewChild(node, NULL, (xmlChar *)"docsource", (xmlChar *)docpath);
-    xmlNewChild(node, NULL, (xmlChar *)"docformat", (xmlChar *)format);
-    if (uid != NULL) {
-   	xmlNewChild(node, NULL, (xmlChar *)"docseriesid", (xmlChar *)uid);
-    }
-    
-    return node;
-}
-
-static void add_doc_to_content_list(xmlNodePtr sect_node, char *cat_token, char **rest,
-				    char *docpath, char *omf_name,
-				    char *title, char *format, char *uid,
-				    int id, int add_toc, char outputprefs, char **complete_cat_token)
-{
-    xmlNodePtr node, new_node, s_node;
-
-    if (sect_node == NULL ||
-        cat_token == NULL)
-        return;
-
-	if (*complete_cat_token == NULL)
-		*complete_cat_token = strdup(cat_token);
+	if (dtd == NULL)
+		sk_message (output, SK_OUTPUT_DEFAULT, "(install)", _("Could not parse ScrollKeeper-OMF DTD: %s\n"), path);
 	else {
-		char *ptr;
-		ptr = malloc(strlen(*complete_cat_token) + strlen(cat_token) + 2);
-		sprintf(ptr, "%s%s", *complete_cat_token, cat_token);
-		free(*complete_cat_token);
-		*complete_cat_token = ptr;
+		xmlValidCtxtPtr context = xmlNewValidCtxt ();
+
+		context->userData = &output;
+		context->error = validation_message;
+		context->warning = validation_message;
+		valid = xmlValidateDtd (context, omf_doc, dtd) == 1;
+		if (!valid)
+			sk_message (output, SK_OUTPUT_DEFAULT, "(install)", _("OMF file [%s] does not validate against ScrollKeeper-OMF DTD: %s\n"), omf_name, path);
+		xmlFreeValidCtxt (context);
+		xmlFreeDtd (dtd);
 	}
 
-    /* these should all be <sect> nodes */	    
-    for(node = sect_node; node != NULL; node = node->next)
-    {
-    	if (xmlStrcmp(node->name, (xmlChar *)"sect"))
-	    continue;
-	
-	xmlChar *categorycode;
-	
-	categorycode = xmlGetProp(node, (xmlChar *)"categorycode");
-	if (categorycode == NULL)
-	    continue;
-	
-	/* these should be the actual titles */
-	if (!xmlStrcmp((xmlChar *)(*complete_cat_token), categorycode))
-	{
-	        cat_token = strtok_r(NULL, SEP, rest);
-		if (cat_token == NULL)
-		{
-		    /* we have a match so create a node */
-		     
-	    	    new_node = create_new_doc_node(node->children->doc, docpath, omf_name, title, 
-					format, uid, id);
-					
-		    if (add_toc)
-		    {
-		    	xmlNodePtr toc_tree;
-		    
-		   	toc_tree = create_toc_tree(docpath, outputprefs);
-			if (toc_tree != NULL)
-		   	    xmlAddChild(new_node, toc_tree);
-		    }
+	g_free (path);
+	return valid;
+}
 
-	            xmlAddChild(node, new_node);
-		    
-		    return;
-	    	}
-		else
-		{
-		    /* partial match, continue on this branch only if there are
-		       any more <sect> nodes
-		    */
-		    
-		    for(s_node = node->children; s_node != NULL; s_node = s_node->next)
-		    {
-		    	if (s_node->type == XML_ELEMENT_NODE &&
-	    		    !xmlStrcmp(s_node->name, (xmlChar *)"sect"))
-		    	    break;
-		    }
-		    
-		    if (s_node != NULL)
-		        add_doc_to_content_list(s_node, cat_token, rest, 
-						docpath, omf_name, title, format,
-						uid, id, add_toc, outputprefs, complete_cat_token);
-		    return;
+/* Follows a category such as GNOME|Applications through the tree. Each section's code joins the names on its path. */
+static xmlNodePtr
+find_section (xmlNodePtr root, const char *category)
+{
+	char **names = g_strsplit (category, "|", -1);
+	GString *code = g_string_new (NULL);
+	xmlNodePtr section = root;
+
+	for (gsize i = 0; names[i] != NULL && section != NULL; i++) {
+		xmlNodePtr node;
+
+		if (names[i][0] == '\0')
+			continue;
+
+		g_string_append (code, names[i]);
+		for (node = section->children; node != NULL; node = node->next) {
+			xmlChar *node_code = sk_is_element (node, "sect") ? xmlGetProp (node, (const xmlChar *) "categorycode") : NULL;
+			gboolean found = node_code != NULL && xmlStrcmp (node_code, (const xmlChar *) code->str) == 0;
+
+			xmlFree (node_code);
+			if (found)
+				break;
 		}
-	}	
-	
-	xmlFree(categorycode);
-    }
+		section = node;
+	}
+
+	g_string_free (code, TRUE);
+	g_strfreev (names);
+	return section != root ? section : NULL;
+}
+
+static void
+add_to_section (xmlNodePtr section, const DocEntry *entry, const xmlNode *toc)
+{
+	xmlNodePtr node = xmlNewChild (section, NULL, (const xmlChar *) "doc", NULL);
+	char *id = g_strdup_printf ("%" G_GINT64_FORMAT, entry->id);
+
+	xmlNewProp (node, (const xmlChar *) "docid", (const xmlChar *) id);
+	xmlNewTextChild (node, NULL, (const xmlChar *) "doctitle", (const xmlChar *) entry->title);
+	xmlNewTextChild (node, NULL, (const xmlChar *) "docomf", (const xmlChar *) entry->omf_name);
+	xmlNewTextChild (node, NULL, (const xmlChar *) "docsource", (const xmlChar *) entry->url);
+	xmlNewTextChild (node, NULL, (const xmlChar *) "docformat", (const xmlChar *) entry->format);
+	xmlNewTextChild (node, NULL, (const xmlChar *) "docseriesid", (const xmlChar *) entry->series_id);
+	if (toc != NULL)
+		xmlAddChild (node, xmlDocCopyNode ((xmlNodePtr) toc, node->doc, 1));
+	g_free (id);
+}
+
+/* Only the extended list has tables of contents. */
+static gboolean
+add_to_content_list (const char *path, const xmlNode *resource, const DocEntry *entry, xmlDocPtr toc, gboolean extended, SkOutput output)
+{
+	xmlDocPtr list = xmlReadFile (path, NULL, 0);
+	xmlNodePtr root = list != NULL ? xmlDocGetRootElement (list) : NULL;
+	gboolean saved = FALSE;
+
+	if (root == NULL)
+		sk_message (output, SK_OUTPUT_DEFAULT, "(install)", _("Content list file does not exist, is not readable, or is not well-formed XML: %s\n"), path);
+	else {
+		for (xmlNodePtr node = resource->children; node != NULL; node = node->next) {
+			xmlChar *category = sk_is_element (node, "subject") ? xmlGetProp (node, (const xmlChar *) "category") : NULL;
+			xmlNodePtr section;
+
+			if (category == NULL)
+				continue;
+
+			section = find_section (root, (const char *) category);
+			if (section != NULL)
+				add_to_section (section, entry, extended && toc != NULL ? xmlDocGetRootElement (toc) : NULL);
+			else if (!extended)
+				sk_message (output, SK_OUTPUT_VERBOSE, "(install)", _("[!] %s: unknown category: %s\n"), entry->omf_name, (const char *) category);
+			xmlFree (category);
+		}
+
+		saved = xmlSaveFile (path, list) >= 0;
+		if (!saved)
+			sk_message (output, SK_OUTPUT_DEFAULT, "(install)", _("[!] Cannot write content list file: %s\n"), path);
+	}
+
+	xmlFreeDoc (list);
+	return saved;
+}
+
+/* Writes the document's table of contents and index into the database. Returns the table of contents. */
+static xmlDocPtr
+extract (const DocEntry *entry, const char *database_dir, SkOutput output)
+{
+	char *id = g_strdup_printf ("%" G_GINT64_FORMAT, entry->id);
+	char *toc_stylesheet = g_build_filename (sk_stylesheet_dir, "toc.xsl", NULL);
+	char *index_stylesheet = g_build_filename (sk_stylesheet_dir, "index.xsl", NULL);
+	char *toc_path = g_build_filename (database_dir, "TOC", id, NULL);
+	char *index_path = g_build_filename (database_dir, "index", id, NULL);
+	const SkTransform transforms[] = {
+		{ toc_stylesheet, toc_path },
+		{ index_stylesheet, index_path },
+	};
+	const char *document = g_str_has_prefix (entry->url, "file:") ? entry->url + strlen ("file:") : entry->url;
+	xmlDocPtr toc = NULL;
+
+	sk_apply_stylesheets (document, "xml", transforms, G_N_ELEMENTS (transforms), output);
+	if (g_file_test (toc_path, G_FILE_TEST_IS_REGULAR))
+		toc = xmlReadFile (toc_path, NULL, XML_PARSE_NOERROR | XML_PARSE_NOWARNING);
+
+	g_free (index_path);
+	g_free (toc_path);
+	g_free (index_stylesheet);
+	g_free (toc_stylesheet);
+	g_free (id);
+	return toc;
+}
+
+static gboolean
+install_resource (xmlNodePtr resource, const char *omf_name, const char *database_dir, SkOutput output)
+{
+	DocEntry entry = { .omf_name = omf_name };
+	xmlNodePtr title = sk_find_child (resource, "title");
+	char *language = get_child_property (resource, "language", "code");
+	char *locale = language != NULL ? get_best_locale (database_dir, language) : NULL;
+	xmlDocPtr toc = NULL;
+	gboolean installed = FALSE;
+
+	entry.url = get_child_property (resource, "identifier", "url");
+	entry.format = get_child_property (resource, "format", "mime");
+	entry.series_id = get_child_property (resource, "relation", "seriesid");
+	entry.title = title != NULL ? (char *) xmlNodeGetContent (title) : NULL;
+
+	if (locale == NULL) {
+		sk_message (output, SK_OUTPUT_VERBOSE, "(install)", _("[!] %s: no categories for the language: %s\n"), omf_name, language != NULL ? language : "");
+		installed = TRUE;
+		goto done;
+	}
+	if (entry.url == NULL || entry.format == NULL || entry.title == NULL)
+		goto done;
+	g_strstrip (entry.title);
+
+	entry.id = sk_docs_add (database_dir, omf_name, entry.url, locale);
+	if (entry.id < 0) {
+		sk_message (output, SK_OUTPUT_DEFAULT, "(install)", _("[!] Cannot write to the database: %s\n"), database_dir);
+		goto done;
+	}
+
+	if (strcmp (entry.format, "text/xml") == 0)
+		toc = extract (&entry, database_dir, output);
+
+	installed = TRUE;
+	if (entry.series_id == NULL) {
+		sk_message (output, SK_OUTPUT_VERBOSE, "(install)", _("[!] %s: not listed, because it has no series id\n"), omf_name);
+		goto done;
+	}
+
+	for (gsize i = 0; i < G_N_ELEMENTS (list_names); i++) {
+		char *path = g_build_filename (database_dir, locale, list_names[i], NULL);
+
+		if (!add_to_content_list (path, resource, &entry, toc, i == EXTENDED_LIST, output))
+			installed = FALSE;
+		g_free (path);
+	}
+
+done:
+	xmlFreeDoc (toc);
+	xmlFree (entry.title);
+	xmlFree (entry.series_id);
+	xmlFree (entry.format);
+	xmlFree (entry.url);
+	g_free (locale);
+	xmlFree (language);
+	return installed;
+}
+
+gboolean
+sk_install (const char *omf_name, const char *database_dir, SkOutput output)
+{
+	xmlDocPtr omf_doc = xmlReadFile (omf_name, NULL, XML_PARSE_NOENT);
+	gboolean installed = TRUE;
+
+	if (omf_doc == NULL) {
+		sk_message (output, SK_OUTPUT_DEFAULT, "(install)", _("OMF file does not exist, is not readable, or is not well-formed XML: %s\n"), omf_name);
+		return FALSE;
+	}
+	if (!validate (omf_doc, omf_name, output)) {
+		xmlFreeDoc (omf_doc);
+		return FALSE;
+	}
+
+	for (xmlNodePtr node = xmlDocGetRootElement (omf_doc)->children; node != NULL; node = node->next) {
+		if (sk_is_element (node, "resource") && !install_resource (node, omf_name, database_dir, output))
+			installed = FALSE;
+	}
+
+	xmlFreeDoc (omf_doc);
+	return installed;
 }

@@ -1,4 +1,4 @@
-/* copyright (C) 2001 Sun Microsystems, Inc.*/
+/* copyright (C) 2001 Sun Microsystems, Inc. */
 
 /*
  * This library is free software; you can redistribute it and/or
@@ -15,174 +15,89 @@
  * License along with this library; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
- 
+
 #include <config.h>
-#include <stdlib.h>
-#include <string.h>
-#include <stddef.h>
-#include <unistd.h>
-#include <sys/stat.h>
+
+#include <config.h>
 #include <errno.h>
-#include <libintl.h>
-#include <dirent.h>
+#include <glib/gi18n.h>
 #include <scrollkeeper.h>
 
-#define PATHLEN		256
-
-
-/*
- * Create a directory.  Send errors to appropriate places (STDOUT and log 
- * file) according to command-line flags.
- */
-static int sk_mkdir(char *path, mode_t options, char outputprefs)
+static gboolean
+make_directory (const char *path, SkOutput output)
 {
-    if (mkdir(path, options) != 0) {
-        sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "", 
-                  _("Could not create directory %s : %s\n"),path,strerror(errno));
-        return 1;
-    }
-    return 0;
+	if (g_mkdir_with_parents (path, 0755) == 0)
+		return TRUE;
+
+	sk_message (output, SK_OUTPUT_DEFAULT, "(create_database)", _("Could not create directory %s : %s\n"), path, g_strerror (errno));
+	return FALSE;
 }
 
-
-/*
- * Create a directory and any parent directories as necessary.  Send errors
- * to appropriate places (STDOUT and log file) according to command-line
- * flags.
- *
- * This function uses strtok, which is pretty lame.  It would be nice to
- * replace it with something which doesn't write over its input variables.
- */
-int sk_mkdir_with_parents(char *fullpath, mode_t options, char outputprefs)
+static gboolean
+copy_file (const char *source, const char *dir, const char *name, SkOutput output)
 {
-    char path[1024];
-    char slash[]="/";
-    char delim[]="/";
-    char *token, *pathcopy;
-    struct stat buf;
+	char *target = g_build_filename (dir, name, NULL);
+	char *contents = NULL;
+	gsize length;
+	GError *error = NULL;
+	gboolean copied;
 
-    pathcopy = strdup(fullpath); /* Copy b/c strtok edits the string it operates on */
-    path[0] = '\0';              /* Initialize with end of string null character */
-    if (pathcopy[0] == slash[0]) sprintf(path, "/"); /* preserve any starting slash */
-     
-    token = strtok (pathcopy, delim);
-    delim[0]=slash[0];
-    while(token != NULL) {
-        if (strlen(path) == 0 || ((strlen(path) == 1) && (path[0] == slash[0]))) {
-                sprintf(path, "%s%s", path, token);
-        } else {
-                sprintf(path, "%s/%s", path, token);
-        }
-        if (stat(path, &buf) == -1) {
-            if (sk_mkdir(path, options, outputprefs) != 0) {
-                return 1;
-                }
-            }
-        delim[0]=slash[0];
-        token = strtok (NULL, delim);
-        }
-
-    return 0;
-}
-
-
-/* check if the database directory exists, if not create it
-   with the locale directories having similar structure in
-   $localstatedir as in $datadir/Templates
-*/
-int create_database_directory(char *scrollkeeper_dir, char *scrollkeeper_data_dir, char outputprefs)
-{
-    DIR *dir;
-    char source_path[PATHLEN], target_path[PATHLEN]; 
-    struct dirent *dir_ent;
-    struct stat buf;
-    int empty;
-    char *data_dir, dirname[PATHLEN];
-        
-    /* check if it's empty */
-    
-    empty = 1;
-    dir = opendir(scrollkeeper_dir);
-    if (dir == NULL) {
-    	if (sk_mkdir_with_parents(scrollkeeper_dir, S_IRUSR|S_IWUSR|S_IRGRP|
-                            S_IROTH|S_IXUSR|S_IXGRP|S_IXOTH, outputprefs) != 0) {
-            return 1;
-        }
-	dir = opendir(scrollkeeper_dir);
-    }
-    
-    
-    while((dir_ent = readdir(dir)) != NULL && empty)
-    {
-        if (dir_ent->d_name[0] == '.')
-	    continue;
-	    
-	empty = 0;
-    }
-    closedir(dir);
-    
-    if (!empty)
-        return 0;
-        
-    data_dir = malloc((strlen(scrollkeeper_data_dir)+strlen("/Templates")+1)*
-    			sizeof(char));
-    check_ptr(data_dir, "scrollkeeper-install");
-    sprintf(data_dir, "%s/Templates", scrollkeeper_data_dir);
-    
-    /* create locale directories and symlinks */
-    
-    dir = opendir(data_dir);
-    
-    while((dir_ent = readdir(dir)) != NULL)
-    {
-        if (dir_ent->d_name[0] == '.')
-	    continue;
-	    
-	snprintf(source_path, PATHLEN, "%s/%s", data_dir, dir_ent->d_name);	
-    
-        lstat(source_path, &buf);
-    
-        if (S_ISDIR(buf.st_mode)) /* copy the directory */
-	{
-	    char source_file[PATHLEN], target_file[PATHLEN];
-	
-	    snprintf(dirname, PATHLEN, "%s/%s", scrollkeeper_dir, dir_ent->d_name);
-	    mkdir(dirname, S_IRUSR|S_IWUSR|S_IRGRP|S_IROTH|S_IXUSR|S_IXGRP|S_IXOTH);
-	    
-	    snprintf(source_file, PATHLEN, "%s/scrollkeeper_cl.xml", source_path);
-	    snprintf(target_file, PATHLEN, "%s/%s/scrollkeeper_cl.xml", 
-	    		scrollkeeper_dir, dir_ent->d_name);
-	    copy_file(source_file, target_file);
-	    snprintf(target_file, PATHLEN, "%s/%s/scrollkeeper_extended_cl.xml", 
-	    		scrollkeeper_dir, dir_ent->d_name);
-	    copy_file(source_file, target_file);
+	copied = g_file_get_contents (source, &contents, &length, &error) &&
+		g_file_set_contents (target, contents, (gssize) length, &error);
+	if (!copied) {
+		sk_message (output, SK_OUTPUT_DEFAULT, "(create_database)", "%s\n", error->message);
+		g_error_free (error);
 	}
-	else /* link the directory */
-	{
-	    char *target_locale;
-	    char aux_path[PATHLEN];
 
-	    realpath(source_path, aux_path);
-	    target_locale = strrchr(aux_path, '/');
-	    target_locale++;
-	    	    
-	    snprintf(source_path, PATHLEN, "%s/%s", scrollkeeper_dir, dir_ent->d_name);
-	    snprintf(target_path, PATHLEN, "%s", target_locale);
-	    	   
-	    symlink(target_path, source_path); 
-	}
-    }
-    
-    closedir(dir);
-    free(data_dir);
-    
-    /* create TOC and index directory */
-    
-    snprintf(dirname, PATHLEN, "%s/TOC", scrollkeeper_dir);
-    mkdir(dirname, S_IRUSR|S_IWUSR|S_IRGRP|S_IROTH|S_IXUSR|S_IXGRP|S_IXOTH);
-
-    snprintf(dirname, PATHLEN, "%s/index", scrollkeeper_dir);
-    mkdir(dirname, S_IRUSR|S_IWUSR|S_IRGRP|S_IROTH|S_IXUSR|S_IXGRP|S_IXOTH);
-    return 0;
+	g_free (contents);
+	g_free (target);
+	return copied;
 }
 
+/* Fills an empty database with the category trees of every language. */
+gboolean
+sk_database_create (const char *database_dir, SkOutput output)
+{
+	static const char *const document_dirs[] = { "TOC", "index" };
+	const char *name;
+	gboolean created = TRUE;
+	GError *error = NULL;
+	GDir *dir;
+
+	if (!make_directory (database_dir, output))
+		return FALSE;
+
+	dir = g_dir_open (database_dir, 0, NULL);
+	name = dir != NULL ? g_dir_read_name (dir) : NULL;
+	if (dir != NULL)
+		g_dir_close (dir);
+	if (name != NULL)
+		return TRUE;
+
+	dir = g_dir_open (sk_template_dir, 0, &error);
+	if (dir == NULL) {
+		sk_message (output, SK_OUTPUT_DEFAULT, "(create_database)", "%s\n", error->message);
+		g_error_free (error);
+		return FALSE;
+	}
+
+	while (created && (name = g_dir_read_name (dir)) != NULL) {
+		char *source = g_build_filename (sk_template_dir, name, "scrollkeeper_cl.xml", NULL);
+		char *target = g_build_filename (database_dir, name, NULL);
+
+		created = make_directory (target, output) &&
+			copy_file (source, target, "scrollkeeper_cl.xml", output) &&
+			copy_file (source, target, "scrollkeeper_extended_cl.xml", output);
+		g_free (source);
+		g_free (target);
+	}
+	g_dir_close (dir);
+
+	for (gsize i = 0; created && i < G_N_ELEMENTS (document_dirs); i++) {
+		char *path = g_build_filename (database_dir, document_dirs[i], NULL);
+		created = make_directory (path, output);
+		g_free (path);
+	}
+
+	return created;
+}

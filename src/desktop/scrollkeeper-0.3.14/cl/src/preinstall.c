@@ -1,6 +1,6 @@
 /* copyright (C) 2000 Sun Microsystems, Inc.*/
 
-/*    
+/*
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
  * License as published by the Free Software Foundation; either
@@ -17,84 +17,60 @@
  */
 
 #include <config.h>
-#include <libxml/tree.h>
-#include <libxml/parser.h>
 #include <stdlib.h>
-#include <string.h>
 #include <unistd.h>
-#include <sys/stat.h>
-#include <libintl.h>
-#include <locale.h>
+#include <glib/gi18n.h>
 #include <scrollkeeper.h>
 
-static xmlExternalEntityLoader defaultEntityLoader = NULL;
-
-static void usage()
+static void G_GNUC_NORETURN
+usage (void)
 {
-    printf(_("Usage: scrollkeeper-preinstall [-n] <DOC FILE> <OMF FILE> <NEW OMF FILE>\n"));
-    exit(EXIT_FAILURE);
+	g_printerr (_("Usage: scrollkeeper-preinstall [-n] <DOC FILE> <OMF FILE> <NEW OMF FILE>\n"));
+	exit (EXIT_FAILURE);
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char **argv)
 {
-    char *omf_name, *url, *omf_new_name;
-    int i;
-    
-    setlocale (LC_ALL, "");
-    bindtextdomain (PACKAGE, SCROLLKEEPERLOCALEDIR);
-    textdomain (PACKAGE);
-    
-	
-    if (argc < 3) {
-	usage();    
-    }
+	const char *document, *omf_name, *new_omf_name;
+	char *url, *dir;
+	gboolean updated;
 
-    defaultEntityLoader = xmlGetExternalEntityLoader();
-    xmlSetExternalEntityLoader(xmlNoNetExternalEntityLoader);
+	sk_init ();
 
-    while ((i = getopt (argc, argv, "n")) != -1) 
-     {
-        switch (i)
-         {
-           case 'n': 
-		xmlSetExternalEntityLoader(defaultEntityLoader);
-                break;
-	   default : usage ();
-                     break;
-         }
-    }
+	for (int option; (option = getopt (argc, argv, "n")) != -1; ) {
+		if (option != 'n')
+			usage ();
+		sk_allow_network ();
+	}
+	if (argc - optind != 3)
+		usage ();
 
-    omf_name = argv[argc - 2];
+	document = argv[optind];
+	omf_name = argv[optind + 1];
+	new_omf_name = argv[optind + 2];
 
-    if (!strncmp("file:", argv[argc - 3], 5))
-    {
-	url = argv[argc - 3];
-    }
-    else
-    {
-	url = calloc(strlen(argv[argc - 3]) + 7, sizeof(char));
-	check_ptr(url, argv[0]);
-	strcpy(url, "file:");
-	strcat(url, argv[argc - 3]); 
-    }
-    
-    omf_new_name = argv[argc - 1];
+	dir = g_path_get_dirname (new_omf_name);
+	g_mkdir_with_parents (dir, 0755);
+	g_free (dir);
 
-    if (!update_doc_url_in_omf_file(omf_name, url, omf_new_name)) {
-    	fprintf(stderr, _("Unable to update URL in OMF file %s.  Copying OMF file unchanged.\n"), omf_name);
+	url = g_str_has_prefix (document, "file:") ? g_strdup (document) : g_strconcat ("file:", document, NULL);
+	updated = sk_update_url (omf_name, url, new_omf_name);
+	g_free (url);
 
-        /*
-         *  Copy the old file to the new name, since the missing file will
-	 *  break some packaging systems.  In these cases, it is better to
-	 *  at least get a package, even if a doc or two isn't registered
-	 *  properly than to not get a package built at all.
-         */
-	copy_file(omf_name, omf_new_name);
+	if (!updated) {
+		char *contents;
+		gsize length;
 
-	return 1;
-    }
-            
-    return 0;
+		g_printerr (_("Unable to update URL in OMF file %s.  Copying OMF file unchanged.\n"), omf_name);
+
+		/* A missing file would break some packaging systems, which is worse than one document that isn't registered properly. */
+		if (g_file_get_contents (omf_name, &contents, &length, NULL)) {
+			g_file_set_contents (new_omf_name, contents, (gssize) length, NULL);
+			g_free (contents);
+		}
+	}
+
+	sk_cleanup ();
+	return updated ? EXIT_SUCCESS : EXIT_FAILURE;
 }
-

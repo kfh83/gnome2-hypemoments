@@ -6,7 +6,7 @@ System-wide configuration of ScrollKeeper
 
 .SH DESCRIPTION
 The system-wide scrollkeeper.conf file is typically installed at 
-/etc/scrollkeeper.conf.
+@config_file@.
 It stores the default OMF paths which are searched by 
 .I scrollkeeper-update (8)
 to update the ScrollKeeper documentation catalog.  The paths are held by the
@@ -20,7 +20,7 @@ A typical scrollkeeper.conf file will look like:
 .sp
 .ft CW
 # Comment
-OMF_DIR=/usr/share/omf:/usr/local/share/omf:/opt/gnome/share/omf:/opt/gnome-2.0/share/omf:/opt/kde/omf
+OMF_DIR=@omf_dirs@
 .sp
 .fi
 

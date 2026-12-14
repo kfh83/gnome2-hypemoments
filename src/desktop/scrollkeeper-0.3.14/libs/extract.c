@@ -1,6 +1,6 @@
-/* copyright (C) 2001 Sun Microsystems */
+/* copyright (C) 2001 Sun Microsystems, Inc. */
 
-/*    
+/*
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
  * License as published by the Free Software Foundation; either
@@ -17,208 +17,140 @@
  */
 
 #include <config.h>
-#include <locale.h>
-#include <libintl.h>
-#include <libxslt/xslt.h>
-#include <libxslt/xsltInternals.h>
-#include <libxslt/transform.h>
-#include <libxslt/xsltutils.h>
-#include <libxml/xmlmemory.h>
-#include <libxml/DOCBparser.h>
-#include <libxml/xinclude.h>
-#include <scrollkeeper.h>
+
+#include <config.h>
 #include <string.h>
-#include <stdlib.h>
-#include <unistd.h>
-#include <errno.h>
-#include <sys/stat.h>
+#include <glib/gi18n.h>
+#include <libxml/parser.h>
+#include <libxml/xinclude.h>
+#include <libxslt/transform.h>
+#include <libxslt/xsltInternals.h>
+#include <libxslt/xsltutils.h>
+#include <scrollkeeper.h>
 
-extern int xmlLoadExtDtdDefaultValue;
+#define PARSE_OPTIONS (XML_PARSE_NOENT | XML_PARSE_DTDLOAD)
+#define DOCBOOK_PUBLIC_ID "-//OASIS//DTD DocBook XML V4.2//EN"
+#define DOCBOOK_SYSTEM_ID "http://www.oasis-open.org/docbook/xml/4.2/docbookx.dtd"
 
-int apply_stylesheets (char *input_file, char *type, int stylesheet_num,
-			char **stylesheets, char **outputs, char outputprefs)
+/* The name of the document's root element, from its document type declaration */
+static char *
+get_doctype (const char *input_file)
 {
- 	xmlDocPtr res;
-	docbDocPtr doc;
-	xsltStylesheetPtr cur;
-	int i;
-	int returnval = 1;
-	FILE *fid;
-	struct stat buf;
-#ifndef SOLARIS
-	char line[1024], *start, *end;
-	int num;
-	FILE *res_fid;
-	char *doctype;
-	char command[1024];
-	char temp1[PATHLEN], temp2[PATHLEN], errors[PATHLEN];
-	int temp1_fd, temp2_fd, errors_fd;
-#endif
+	char *contents, *start, *doctype = NULL;
 
-	if (input_file == NULL ||
-	    stylesheets == NULL ||
-	    outputs == NULL) {
-		return 0;
+	if (!g_file_get_contents (input_file, &contents, NULL, NULL))
+		return NULL;
+
+	start = strstr (contents, "DOCTYPE");
+	if (start != NULL) {
+		start += strlen ("DOCTYPE");
+		start += strspn (start, " \t\r\n");
+		doctype = g_strndup (start, strcspn (start, " \t\r\n>["));
 	}
 
-	xmlSubstituteEntitiesDefault(1);
-	xmlLoadExtDtdDefaultValue = 1;
-	xmlIndentTreeOutput = 1;
+	g_free (contents);
+	return doctype;
+}
 
-	if (strcmp(type, "sgml") == 0) {
-		
-#ifdef SOLARIS
-		doc = docbParseFile(input_file, NULL);
-#else
-		snprintf(temp1, PATHLEN, SCROLLKEEPER_STATEDIR "/tmp/scrollkeeper-extract-1.xml.XXXXXX");
-		snprintf(temp2, PATHLEN, SCROLLKEEPER_STATEDIR "/tmp/scrollkeeper-extract-2.xml.XXXXXX");
-		snprintf(errors, PATHLEN, SCROLLKEEPER_STATEDIR "/tmp/scrollkeeper-extract-errors.XXXXXX");
+static xmlDocPtr
+read_sgml (const char *input_file, SkOutput output)
+{
+	char *program, *doctype, *xml = NULL, *line_end;
+	GError *error = NULL;
+	xmlDocPtr doc = NULL;
 
-		temp1_fd = mkstemp(temp1);
-		printf ("%s\n", temp1);
-		if (temp1_fd == -1) {
-			sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "(apply_stylesheets)", _("Cannot create temporary file: %s : %s\n"),temp1, strerror(errno));
-			return 0;
-		}
-		  
-		errors_fd = mkstemp(errors);
-		if (errors_fd == -1) {
-			sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "(apply_stylesheets)", _("Cannot create temporary file: %s : %s\n"),errors, strerror(errno));
-			return 0;
-		}
-		close(errors_fd);
+	doctype = get_doctype (input_file);
+	if (doctype == NULL)
+		return NULL;
 
-		snprintf(command, 1024, "sgml2xml -xlower -f%s %s > %s", errors, input_file, temp1);
-		system(command);
-		
-		unlink(errors);
-		
-		fid = fopen(input_file, "r");
-		if (fid == NULL) {
-			sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "(apply_stylesheets)", _("Cannot read file: %s : %s\n"),input_file, strerror(errno));
-		        close(temp1_fd);
-			return 0;
-		}
-
-		doctype = NULL;
-		while(fgets(line, 1024, fid) != NULL) {
-			if ((start = strstr(line, "DOCTYPE")) != NULL) {
-				start += 7;
-				while (*start == ' ') {
-					start++;
-				}
-				end = start;
-				while (*end != ' ') {
-					end++;
-				}
-				doctype = malloc(end-start+1);
-				check_ptr(doctype, "");
-				strncpy(doctype, start, end-start);
-				doctype[end-start] = '\0';
-				break;
-			}
-		}
-
-		fclose (fid);
-
-		if (doctype == NULL) {
-		        close(temp1_fd);
-			unlink(temp1);
-			return 0;		
-		}
-
-		temp2_fd = mkstemp(temp2);
-		if (temp2_fd == -1) {
-		        close(temp1_fd);
-			unlink(temp1);
-			sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "(apply_stylesheets)", _("Cannot create temporary file: %s : %s\n"),temp2, strerror(errno));
-			return 0;
-		}
-
-		fid = fdopen(temp1_fd, "r");
-		res_fid = fdopen(temp2_fd, "w");
-		if (fid == NULL || res_fid == NULL) {
-		        close(temp1_fd);
-			unlink(temp1);
-		        close(temp2_fd);
-			unlink(temp2);
-			if (fid)
-				fclose (fid);
-			if (res_fid)
-				fclose (res_fid);
-			return 0;
-		}
-		
-		num = 0;
-		while (fgets(line, 1024, fid) != NULL) {
-			fputs(line, res_fid);
-			if (num == 0) {
-				num = 1;
-				fprintf(res_fid, "<!DOCTYPE %s PUBLIC " DB_PUBLIC_ID DB_SYSTEM_ID ">\n", doctype);
-			}
-		}
-		fclose(fid);
-		fclose(res_fid);
-		
-		doc = xmlParseFile(temp2);
-		unlink(temp1);
-		unlink(temp2);
-		if (doc == NULL) {
-			sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "(apply_stylesheets)", _("Document is not well-formed XML: %s\n"), temp2);
-			return 0;
-		}
-#endif /*SOLARIS */
-		
-	}
-	else if (strcmp(type, "xml") == 0) {
-		if (stat(input_file, &buf) == -1) {
-			sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "(apply_stylesheets)", _("Cannot stat file: %s : %s\n"), input_file, strerror(errno));
-			return 0;
-		}
-
-		doc = xmlParseFile(input_file);
-		xmlXIncludeProcess(doc);
-		if (doc == NULL) {
-			sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "(apply_stylesheets)", _("Document is not well-formed XML: %s\n"), input_file);
-			return 0;
-		}
-	} else {
-		sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "(apply_stylesheets)", _("Cannot apply stylesheet to document of type: %s\n"), type);
-		return 0;
+	/* OpenSP and SP name the converter differently. */
+	program = g_find_program_in_path ("osx");
+	if (program == NULL)
+		program = g_find_program_in_path ("sgml2xml");
+	if (program == NULL) {
+		sk_message (output, SK_OUTPUT_DEFAULT, "(apply_stylesheets)", _("[!] Cannot read %s: the OpenSP program osx is not installed.\n"), input_file);
+		g_free (doctype);
+		return NULL;
 	}
 
-	for(i = 0; i < stylesheet_num; i++) {
-		if (stylesheets[i] == NULL ||
-		    outputs[i] == NULL) {
-			continue;
-		}
+	{
+		char *path = g_canonicalize_filename (input_file, NULL);
+		char *argv[] = { program, "-xlower", path, NULL };
 
-		fid = fopen(outputs[i], "w");
-		if (fid == NULL) {
-			sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "(apply_stylesheets)", _("Cannot open output file: %s : %s \n"), outputs[i], strerror(errno));
-			returnval = 0;
-			continue;
+		if (!g_spawn_sync (NULL, argv, NULL, G_SPAWN_STDERR_TO_DEV_NULL, NULL, NULL, &xml, NULL, NULL, &error)) {
+			sk_message (output, SK_OUTPUT_DEFAULT, "(apply_stylesheets)", "%s\n", error->message);
+			g_error_free (error);
 		}
-
-		if (stat(stylesheets[i], &buf) == -1) {
-			sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "(apply_stylesheets)", _("Cannot stat stylesheet file: %s : %s\n"), stylesheets[i], strerror(errno));
-			returnval = 0;
-			fclose(fid);
-			continue;
-		}
-
-		cur = xsltParseStylesheetFile((const xmlChar *)(stylesheets[i]));
-		res = xsltApplyStylesheet(cur, doc, NULL);
-		xsltSaveResultToFile(fid, res, cur);
-	        xmlFreeDoc(res);
-        	xsltFreeStylesheet(cur);
-		fclose(fid);
+		g_free (path);
 	}
-	
-	xmlFreeDoc(doc);
-	
-	xmlCleanupParser();
-    	xmlMemoryDump();
-	
-	return returnval;
+
+	/* The converter leaves out the document type, which belongs after the XML declaration in the first line. */
+	line_end = xml != NULL ? strchr (xml, '\n') : NULL;
+	if (line_end != NULL) {
+		char *text;
+
+		*line_end = '\0';
+		text = g_strdup_printf ("%s\n<!DOCTYPE %s PUBLIC \"%s\" \"%s\">\n%s", xml, doctype, DOCBOOK_PUBLIC_ID, DOCBOOK_SYSTEM_ID, line_end + 1);
+		doc = xmlReadDoc ((const xmlChar *) text, input_file, NULL, PARSE_OPTIONS);
+		g_free (text);
+	}
+
+	g_free (xml);
+	g_free (program);
+	g_free (doctype);
+	return doc;
+}
+
+static gboolean
+apply_stylesheet (xmlDocPtr doc, const SkTransform *transform, SkOutput output)
+{
+	xsltStylesheetPtr stylesheet;
+	xmlDocPtr result;
+	gboolean saved = FALSE;
+
+	stylesheet = xsltParseStylesheetFile ((const xmlChar *) transform->stylesheet);
+	if (stylesheet == NULL) {
+		sk_message (output, SK_OUTPUT_DEFAULT, "(apply_stylesheets)", _("[!] Cannot read stylesheet file: %s\n"), transform->stylesheet);
+		return FALSE;
+	}
+
+	result = xsltApplyStylesheet (stylesheet, doc, NULL);
+	if (result != NULL)
+		saved = xsltSaveResultToFilename (transform->output, result, stylesheet, 0) >= 0;
+	if (!saved)
+		sk_message (output, SK_OUTPUT_DEFAULT, "(apply_stylesheets)", _("[!] Cannot write output file: %s\n"), transform->output);
+
+	xmlFreeDoc (result);
+	xsltFreeStylesheet (stylesheet);
+	return saved;
+}
+
+gboolean
+sk_apply_stylesheets (const char *input_file, const char *type, const SkTransform *transforms, gsize count, SkOutput output)
+{
+	xmlDocPtr doc;
+	gboolean applied = TRUE;
+
+	if (strcmp (type, "sgml") == 0)
+		doc = read_sgml (input_file, output);
+	else if (strcmp (type, "xml") == 0)
+		doc = xmlReadFile (input_file, NULL, PARSE_OPTIONS);
+	else {
+		sk_message (output, SK_OUTPUT_DEFAULT, "(apply_stylesheets)", _("Cannot apply stylesheet to document of type: %s\n"), type);
+		return FALSE;
+	}
+
+	if (doc == NULL) {
+		sk_message (output, SK_OUTPUT_DEFAULT, "(apply_stylesheets)", _("Document is not well-formed XML: %s\n"), input_file);
+		return FALSE;
+	}
+	xmlXIncludeProcess (doc);
+
+	for (gsize i = 0; i < count; i++) {
+		if (!apply_stylesheet (doc, &transforms[i], output))
+			applied = FALSE;
+	}
+
+	xmlFreeDoc (doc);
+	return applied;
 }

@@ -16,7 +16,7 @@ necessary.  It is useful however if the database becomes corrupt, which
 could be caused by interruption of ScrollKeeper during an update of
 the database.
 
-Errors and warnings are logged to /var/log/scrollkeeper.log.
+Errors and warnings are logged to @log_file@.
 
 .SH OPTIONS
 .TP
@@ -25,7 +25,7 @@ Use \fIpath\fP as the ScrollKeeper database directory.
 .TP
 .I \-v 
 Verbose.  Show warnings and error messages in addition to 
-logging them to /var/log/scrollkeeper.log.
+logging them to @log_file@.
 .TP
 .I \-q
 Run in quiet mode, suppressing output of all but the most serious warning and
@@ -34,15 +34,15 @@ unchanged.
 
 .SH FILES
 .PD 0
-.B /var/lib/scrollkeeper/scrollkeeper_docs
+.B @pkglocalstatedir@/scrollkeeper_docs
 .br
-.B /var/lib/scrollkeeper/TOC/<docnumber>
+.B @pkglocalstatedir@/TOC/<docnumber>
 .br
-.B /var/lib/scrollkeeper/<locale>/scrollkeeper_cl.xml
+.B @pkglocalstatedir@/<locale>/scrollkeeper_cl.xml
 .br
-.B /var/lib/scrollkeeper/<locale>/scrollkeeper_extended_cl.xml
+.B @pkglocalstatedir@/<locale>/scrollkeeper_extended_cl.xml
 .br
-.B /var/log/scrollkeeper.log
+.B @log_file@
 
 .SH AUTHOR
 Laszlo Kovacs   <laszlo.kovacs@sun.com>

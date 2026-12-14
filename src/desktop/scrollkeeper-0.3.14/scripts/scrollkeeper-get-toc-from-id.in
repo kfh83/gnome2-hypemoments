@@ -1,27 +1,13 @@
 #! /bin/sh
 
-prefix=@prefix@
-localstatedir=@localstatedir@
-
-usage()
-{
-    cat <<EOF
-Usage: scrollkeeper-get-toc-from-id <DOCID>
-EOF
-
-    exit $1
-}
-
 if test $# -ne 1; then
-    usage 1
+	echo "Usage: scrollkeeper-get-toc-from-id <DOCID>" >&2
+	exit 1
 fi
 
-scrollkeeper_dir=`scrollkeeper-config --pkglocalstatedir`
-
-if test -f $scrollkeeper_dir/TOC/$1; then
-    echo $scrollkeeper_dir/TOC/$1
-else
-    echo No Table of Contents for id $1!!!
+if test ! -f "@pkglocalstatedir@/TOC/$1"; then
+	echo "No Table of Contents for id $1!!!"
+	exit 1
 fi
 
-exit 0
+echo "@pkglocalstatedir@/TOC/$1"

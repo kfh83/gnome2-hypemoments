@@ -1,6 +1,6 @@
 /* copyright (C) 2000 Sun Microsystems, Inc.*/
 
-/*    
+/*
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
  * License as published by the Free Software Foundation; either
@@ -17,99 +17,63 @@
  */
 
 #include <config.h>
-#include <libxml/tree.h>
-#include <libxml/parser.h>
 #include <stdlib.h>
-#include <string.h>
-#include <locale.h>
 #include <unistd.h>
-#include <sys/stat.h>
-#include <errno.h>
-#include <libintl.h>
-#include <dirent.h>
+#include <glib/gi18n.h>
 #include <scrollkeeper.h>
 
-static xmlExternalEntityLoader defaultEntityLoader = NULL;
+#define ORIGIN "scrollkeeper-install"
 
-static void usage()
+static void G_GNUC_NORETURN
+usage (void)
 {
-    printf(_("Usage: scrollkeeper-install [-n] [-v] [-q] [-p <SCROLLKEEPER_DB_DIR>] <OMF FILE>\n"));
-    exit(EXIT_FAILURE);
+	g_printerr (_("Usage: scrollkeeper-install [-n] [-v] [-q] [-p <SCROLLKEEPER_DB_DIR>] <OMF FILE>\n"));
+	exit (EXIT_FAILURE);
 }
 
 int
-main (int argc, char *argv[])
+main (int argc, char **argv)
 {
-    char *omf_name;
-    char scrollkeeper_dir[PATHLEN];
-    char scrollkeeper_data_dir[PATHLEN];
-    FILE *fid;
-    char outputprefs=0;
-    int i;
-    
-    setlocale (LC_ALL, "");
-    bindtextdomain (PACKAGE, SCROLLKEEPERLOCALEDIR);
-    textdomain (PACKAGE);
+	const char *database_dir = sk_database_dir;
+	char *omf_name;
+	SkOutput output = SK_OUTPUT_DEFAULT;
+	gboolean installed;
 
-    if (argc == 1) {
-	usage();
-    }
+	sk_init ();
 
-    defaultEntityLoader = xmlGetExternalEntityLoader();
-    xmlSetExternalEntityLoader(xmlNoNetExternalEntityLoader);
+	for (int option; (option = getopt (argc, argv, "p:vqn")) != -1; ) {
+		switch (option) {
+		case 'p':
+			database_dir = optarg;
+			break;
+		case 'v':
+			output = SK_OUTPUT_VERBOSE;
+			break;
+		case 'q':
+			output = SK_OUTPUT_QUIET;
+			break;
+		case 'n':
+			sk_allow_network ();
+			break;
+		default:
+			usage ();
+		}
+	}
+	if (argc - optind != 1)
+		usage ();
+	omf_name = g_canonicalize_filename (argv[optind], NULL);
 
-    scrollkeeper_dir[0] = '\0';
-    while ((i = getopt (argc, argv, "p:vqn")) != -1)
-    {
-        switch (i)
-        {
-        case 'p':
-            strncpy (scrollkeeper_dir, optarg, PATHLEN);
-            break;
+	if (!sk_database_create (database_dir, output)) {
+		sk_message (output, SK_OUTPUT_DEFAULT, ORIGIN, _("Could not create database.  Aborting install.\n"));
+		return EXIT_FAILURE;
+	}
 
-        case 'v':
-            outputprefs = outputprefs | SKOUT_STD_VERBOSE | SKOUT_LOG_VERBOSE;
-            break;
+	sk_message (output, SK_OUTPUT_DEFAULT, ORIGIN, _("Registering %s\n"), omf_name);
+	installed = sk_install (omf_name, database_dir, output);
+	if (!installed)
+		sk_message (output, SK_OUTPUT_DEFAULT, ORIGIN, _("Unable to register %s\n"), omf_name);
 
-        case 'n':
-	    xmlSetExternalEntityLoader(defaultEntityLoader);
-            break;
-
-        case 'q':
-            outputprefs = outputprefs | SKOUT_STD_QUIET;
-            break;
-
-        default:
-            usage (argv);
-            exit (EXIT_FAILURE);
-        }
-    }
-    
-    umask(0022);
-
-    omf_name = argv[argc - 1];
-        
-    if (scrollkeeper_dir[0] == '\0')
-    {
-	fid = popen("scrollkeeper-config --pkglocalstatedir", "r");
-    	fscanf(fid, "%s", scrollkeeper_dir);
-    	pclose(fid);
-    }
-    
-    fid = popen("scrollkeeper-config --pkgdatadir", "r");
-    fscanf(fid, "%s", scrollkeeper_data_dir);
-    pclose(fid);
-    
-    if (create_database_directory(scrollkeeper_dir, scrollkeeper_data_dir, outputprefs) != 0) {
-        sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "scrollkeeper-install", _("Could not create database.  Aborting install.\n"));
-        return 1;
-    }
-    
-    sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "scrollkeeper-install", _("Registering %s\n"), omf_name);
-    if (! install(omf_name, scrollkeeper_dir, scrollkeeper_data_dir, outputprefs)) {
-    	sk_message(outputprefs, SKOUT_DEFAULT, SKOUT_QUIET, "scrollkeeper-install", _("Unable to register %s\n"), omf_name);
-    	exit(EXIT_FAILURE);
-    }
-     
-    return 0;
+	g_free (omf_name);
+	sk_cleanup ();
+	return installed ? EXIT_SUCCESS : EXIT_FAILURE;
 }

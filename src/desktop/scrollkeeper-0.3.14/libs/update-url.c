@@ -1,6 +1,6 @@
-/* copyright (C) 2001 Sun Microsystems, Inc.*/
+/* copyright (C) 2001 Sun Microsystems, Inc. */
 
-/*    
+/*
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
  * License as published by the Free Software Foundation; either
@@ -17,73 +17,35 @@
  */
 
 #include <config.h>
-#include <libxml/tree.h>
+
+#include <config.h>
+#include <glib/gi18n.h>
 #include <libxml/parser.h>
-#include <stdlib.h>
-#include <string.h>
-#include <unistd.h>
-#include <sys/stat.h>
-#include <libintl.h>
 #include <scrollkeeper.h>
 
-#define _(String) gettext (String)
-
-int update_doc_url_in_omf_file(char *omf_name, char *url, char *omf_new_name)
+gboolean
+sk_update_url (const char *omf_name, const char *url, const char *new_omf_name)
 {
-    xmlNodePtr node;
-    xmlDocPtr omf_doc;
-        
+	xmlDocPtr omf_doc = xmlReadFile (omf_name, NULL, 0);
+	const xmlNode *root, *resource;
+	xmlNodePtr identifier;
+	gboolean updated = FALSE;
 
-    /* Parse file and make sure it is well-formed */
-    omf_doc = xmlParseFile(omf_name);
-    if (omf_doc == NULL || omf_doc->children == NULL) {
-	printf(_("OMF file was not well-formed.\n"));
-        return 0;
-    }
-
-
-    /* Look for root element and make sure it is <omf> */
-    node = xmlDocGetRootElement(omf_doc);
-    if (node == NULL) {
-        printf(_("Could not find root element of OMF file.\n"));
-        return 0;
-    }
-    if (xmlStrcmp(node->name, (xmlChar *)"omf")) {
-        printf(_("Root element of OMF file is not <omf>.\n"));
-        return 0;
-    }
-
-
-    /* Look for <resource> */    
-    for(node = node->children; node != NULL; node = node->next) {
-	if (!xmlStrcmp(node->name, (xmlChar *)"resource")) {
-		break;
+	if (omf_doc == NULL) {
+		g_printerr (_("OMF file was not well-formed.\n"));
+		return FALSE;
 	}
-    }
-    if (node == NULL) {
-        printf(_("OMF file does not have <resource> element.\n"));
-    	return 0;
-    }    	
-    
 
-    /* Modify <url> element */
-    for(node = node->children; node != NULL; node = node->next)
-    {    
-        if (node->type == XML_ELEMENT_NODE &&
-	    !xmlStrcmp(node->name, (xmlChar *)"identifier"))
-	{
-	    xmlSetProp(node, (xmlChar *)"url", (xmlChar *)url);
-	    break;
+	root = xmlDocGetRootElement (omf_doc);
+	if (!sk_is_element (root, "omf"))
+		g_printerr (_("Root element of OMF file is not <omf>.\n"));
+	else if ((resource = sk_find_child (root, "resource")) == NULL)
+		g_printerr (_("OMF file does not have <resource> element.\n"));
+	else if ((identifier = sk_find_child (resource, "identifier")) != NULL) {
+		xmlSetProp (identifier, (const xmlChar *) "url", (const xmlChar *) url);
+		updated = xmlSaveFile (new_omf_name, omf_doc) >= 0;
 	}
-    }
-    
-    /* Save the modified XML tree to file */
-    xmlSaveFile(omf_new_name, omf_doc);
-    xmlFreeDoc(omf_doc);
 
-    if (node != NULL) {
-   	return 1;
-    }
-  
-    return 0;
+	xmlFreeDoc (omf_doc);
+	return updated;
 }

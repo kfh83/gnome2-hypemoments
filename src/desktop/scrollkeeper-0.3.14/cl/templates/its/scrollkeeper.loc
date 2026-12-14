@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<locatingRules>
+  <locatingRule name="ScrollKeeper category tree" pattern="scrollkeeper_cl.xml*">
+    <documentRule localName="ScrollKeeperContentsList" target="scrollkeeper.its"/>
+  </locatingRule>
+</locatingRules>

@@ -1,26 +1,20 @@
-This is the Scrollkeeper Open Documentation Cataloging System. 
+[!] ScrollKeeper is a catalog of the manuals on a system. Programs register their manuals with it, and help browsers such as Yelp read the list from it.
 
-For information about Scrollkeeper in general, please visit the project's home
-page at http://scrollkeeper.sourceforge.net/ .
-
-The following modules are included:
-
-Scrollkeeper_cl, the Content List handling system in the cl subdir.
-
-Scrollkeeper_toc, the Table Of Contents extraction utility from DocBook 
-files in the toc subdir.
-
-Installation
-------------
-For installation instructions, see the INSTALL file.
-
-Reporting Problems
+[!] Build and test
 ------------------
-Any bug reports or feature requests should be filed in the Sourceforge bug
-tracker for this project. Go to 
+[!] From the top of the GNOME 2.10 tree, build everything as docs/debian-13.md says. To build ScrollKeeper alone, run:
 
-   http://sourceforge.net/tracker/?func=browse&group_id=11543&atid=111543
+    meson setup build --prefix=/opt/gnome-2.10
+    ninja -C build
+    meson test -C build
+    sudo meson install -C build
 
-and enter any details. It would be a good idea to log into your Sourceforge
-account (create one if you do not already have one) if you would like to
-receive updates about the bug's resolution.
+[!] Installing registers every manual that is in place. A package built with DESTDIR has to run scrollkeeper-rebuilddb after it is installed.
+
+[!] Build options
+-----------------
+[!] -Domfdirs= sets the directories to search for OMF files, separated by colons. It can be changed later in etc/scrollkeeper.conf below the prefix.
+
+[!] Finding out why a manual is missing
+---------------------------------------
+[!] Run "scrollkeeper-update -v", or read var/log/scrollkeeper.log below the prefix.

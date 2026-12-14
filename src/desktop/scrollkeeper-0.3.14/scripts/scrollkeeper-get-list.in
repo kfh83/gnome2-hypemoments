@@ -1,0 +1,8 @@
+#! /bin/sh
+
+if test $# -ne 1; then
+	echo "Usage: @name@ <LOCALE>" >&2
+	exit 1
+fi
+
+exec "@bindir@/scrollkeeper-get-cl" "$1" @file@

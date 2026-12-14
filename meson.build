@@ -22,6 +22,7 @@ foreach component : [
 	'gnome-icon-theme',
 	'gtk-engines',
 	'gnome-themes',
+	'scrollkeeper',
 ]
 	subproject(component)
 endforeach

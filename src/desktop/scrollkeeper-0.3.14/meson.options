@@ -1,0 +1,1 @@
+option('omfdirs', type: 'string', description: 'Directories to search for OMF files, separated by colons. Earlier ones come first. Empty for the one of the installation and those of the system.')

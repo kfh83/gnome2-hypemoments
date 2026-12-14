@@ -1,52 +1,35 @@
 #! /bin/sh
 
-prefix=@prefix@
-localstatedir=@localstatedir@
+log_file="@log_file@"
+database="@pkglocalstatedir@"
+verbose=
+quiet=
 
-usage()
+log()
 {
-    cat <<EOF
-Usage: scrollkeeper-rebuilddb [-v] [-q] [-p <SCROLLKEEPER_DB_DIR>] 
-EOF
-
-    exit $1
+	echo "`date +"%b %d %X"` scrollkeeper-rebuilddb: $1" 2>/dev/null >> "$log_file"
 }
 
-
-# Initialize variables with default setting
-scrollkeeper_db_dir=`scrollkeeper-config --pkglocalstatedir`
-verbose=""
-quiet=""
-
 while getopts "p:qv" opt; do
-    case $opt in
-    p ) scrollkeeper_db_dir=$OPTARG ;;
-    q ) quiet="-q" ;;
-    v ) verbose="-v" ;;
-    \? ) usage 1 ;;
-    esac
+	case $opt in
+	p) database=$OPTARG ;;
+	q) quiet=-q ;;
+	v) verbose=-v ;;
+	*)
+		echo "Usage: scrollkeeper-rebuilddb [-v] [-q] [-p <SCROLLKEEPER_DB_DIR>]" >&2
+		exit 1
+		;;
+	esac
 done
 
-shift `expr $OPTIND - 1`
-
-datestring=`date +"%b %d %X"`
-if [ -z "$scrollkeeper_db_dir" ]; then 
-    echo "$datestring scrollkeeper-rebuilddb: Empty database path returned from scrollkeeper-config." >> @localstatedir@/log/scrollkeeper.log
-    echo "$datestring scrollkeeper-rebuilddb: Cannot rebuild ScrollKeeper database." >> @localstatedir@/log/scrollkeeper.log
-    if [ ! $quiet ] || [ $quiet != "-q" ]; then
-        echo "scrollkeeper-rebuilddb: Empty database path returned from scrollkeeper-config."
-        echo "scrollkeeper-rebuilddb: Cannot rebuild ScrollKeeper database."
-    fi
-    exit 1; 
-else
-    rm -rf $scrollkeeper_db_dir
+if test -z "$database"; then
+	echo "scrollkeeper-rebuilddb: Cannot rebuild ScrollKeeper database." >&2
+	exit 1
 fi
 
-echo "$datestring scrollkeeper-rebuilddb: Rebuilding ScrollKeeper database..." >> @localstatedir@/log/scrollkeeper.log
+log "Rebuilding ScrollKeeper database..."
+rm -rf -- "$database" && "@bindir@/scrollkeeper-update" $quiet $verbose -p "$database"
+status=$?
+log "Done rebuilding ScrollKeeper database."
 
-scrollkeeper-update $quiet $verbose -p $scrollkeeper_db_dir
-
-datestring=`date +"%b %d %X"`
-echo "$datestring scrollkeeper-rebuilddb: Done rebuilding ScrollKeeper database." >> @localstatedir@/log/scrollkeeper.log
-
-exit 0
+exit $status
