@@ -72,6 +72,7 @@ libart-2.0-dev
 libatspi2.0-dev
 libaudiofile-dev
 libavahi-glib-dev
+libcanberra-dev
 libdbus-glib-1-dev
 libgail-dev
 libgdk-pixbuf-xlib-2.0-dev
@@ -86,6 +87,9 @@ libvte-dev
 libxklavier-dev
 libxml2-dev
 libxslt1-dev
+
+# Event sounds through PulseAudio or PipeWire
+libcanberra-pulse
 
 # Services that gnome-vfs uses when they run
 avahi-daemon

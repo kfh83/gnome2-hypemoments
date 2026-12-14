@@ -42,10 +42,12 @@ gconf_dep = dependency('gconf-2.0', version: '>= 1.1.1')
 bonobo_dep = dependency('libbonobo-2.0', version: '>= 2.0.0')
 vfs_dep = dependency('gnome-vfs-2.0', version: '>= 2.5.3')
 popt_dep = dependency('popt')
+canberra_dep = dependency('libcanberra', required: get_option('sound'))
 intltool_merge = find_program('intltool-merge')
 
 config = configuration_data()
 config.set('ENABLE_NLS', true)
+config.set('HAVE_CANBERRA', canberra_dep.found())
 config.set('HAVE_SYS_FSUID_H', cc.has_header('sys/fsuid.h'))
 foreach function : ['bind_textdomain_codeset', 'clearenv', 'getc_unlocked', 'setfsgid']
 	config.set('HAVE_' + function.to_upper(), cc.has_function(function))

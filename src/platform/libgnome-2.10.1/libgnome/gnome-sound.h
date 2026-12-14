@@ -30,19 +30,19 @@
 
 G_BEGIN_DECLS
 
-/* Use this with the Esound functions */
+/* Always -1, because there is no Esound connection */
 int gnome_sound_connection_get (void);
 
-/* Initialize esd connection */
+/* Let this program play sounds. The host name is ignored */
 void gnome_sound_init(const char *hostname);
 
-/* Closes esd connection */
+/* Stop all sounds and turn sound off */
 void gnome_sound_shutdown(void);
 
-/* Returns the Esound sample ID for the sample */
+/* Always -1, because there is no Esound server to load the sample */
 int gnome_sound_sample_load(const char *sample_name, const char *filename);
 
-/* Loads sample, plays sample, frees sample */
+/* Plays a file and returns at once */
 void gnome_sound_play (const char * filename);
 
 G_END_DECLS

@@ -21,6 +21,9 @@ test_env = environment({
 	'GNOME_ACCESSIBILITY': '0',
 	'LC_ALL': 'C.UTF-8',
 	'LANGUAGE': '',
+	# Sounds go to a file instead of a device.
+	'CANBERRA_DRIVER': 'alsa',
+	'ALSA_CONFIG_PATH': meson.current_source_dir() / 'alsa.conf',
 })
 test_env.set('BONOBO_ACTIVATION_PATH', meson.current_build_dir())
 test_env.prepend('LD_LIBRARY_PATH', meson.current_build_dir())
@@ -29,6 +32,9 @@ test_programs = {}
 foreach name : ['config', 'exec', 'help', 'moniker', 'program', 'triggers']
 	test_programs += {name: executable('test-' + name, 'test-' + name + '.c', dependencies: libgnome_dep)}
 endforeach
+if canberra_dep.found()
+	test_programs += {'sound': executable('test-sound', 'test-sound.c', dependencies: libgnome_dep)}
+endif
 # The folder of the scores is fixed when the library is built, so the test compiles the code in with a folder of its own.
 test_programs += {'score': executable('test-score',
 	'test-score.c',

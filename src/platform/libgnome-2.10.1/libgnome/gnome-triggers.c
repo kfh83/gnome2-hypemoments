@@ -32,9 +32,7 @@
 #include "gnome-config.h"
 #include "gnome-util.h"
 #include "gnome-sound.h"
-#ifdef HAVE_ESD
- #include <esd.h>
-#endif
+#include "gnome-soundP.h"
 
 #include <unistd.h>
 #include <stdio.h>
@@ -248,36 +246,6 @@ gnome_triggers_do(const char *msg, const char *level, ...)
   g_free (strings);
 }
 
-/* The "add one to the sample ID" is because sample ID's start at 0,
-   and we need a way to distinguish between "not found in sound_ids"
-   and "sample #0" */
-static void
-gnome_triggers_play_sound(const char *sndname)
-{
-#ifdef HAVE_ESD
-  int sid;
-  static GHashTable *sound_ids = NULL;
-
-  if(gnome_sound_connection_get () < 0) return;
-
-  if(!sound_ids)
-    sound_ids = g_hash_table_new(g_str_hash, g_str_equal);
-
-  sid = GPOINTER_TO_INT(g_hash_table_lookup(sound_ids, sndname));
-
-  if(!sid) {
-    sid = esd_sample_getid(gnome_sound_connection_get (), sndname);
-    if(sid >= 0) sid++;
-    g_hash_table_insert(sound_ids, g_strdup(sndname), GINT_TO_POINTER(sid));
-  }
-
-  if(sid < 0) return;
-  sid--;
-  esd_sample_play(gnome_sound_connection_get (), sid);
-#endif
-  /* If there's no esound, this is just a no-op */
-}
-
 /**
  * gnome_triggers_vdo:
  * @msg: The human-readable message describing the event (can be %NULL).
@@ -296,15 +264,15 @@ gnome_triggers_vdo(const char *msg, const char *level, const char *supinfo[])
   char buf[256], *ctmp;
 
   if(level) {
-    g_snprintf(buf, sizeof(buf), "gnome/%s", level);
-    gnome_triggers_play_sound(buf);
+    g_snprintf(buf, sizeof(buf), "gnome-2/%s", level);
+    _gnome_sound_play_event(buf);
   }
 
   if(!supinfo)
     return;
 
   ctmp = g_strjoinv("/", (char **)supinfo);
-  gnome_triggers_play_sound(ctmp);
+  _gnome_sound_play_event(ctmp);
   g_free(ctmp);
 
   for(i = 0; curnode && supinfo[i]; i++)
@@ -405,14 +373,6 @@ gnome_trigger_do_mediaplay(GnomeTrigger* t,
 			   const char *level,
 			   const char *supinfo[])
 {
-#if defined(HAVE_ESD)
-  if(gnome_sound_connection_get () == -1)
-    return;
-
-  if(t->u.media.cache_id >= 0)
-    esd_sample_play(gnome_sound_connection_get (), t->u.media.cache_id);
-  else if(t->u.media.cache_id == -1)
+  if(t->u.media.file && _gnome_sound_events_enabled())
     gnome_sound_play(t->u.media.file);
-#endif
 }
-
