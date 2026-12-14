@@ -4,6 +4,9 @@ project('gnome-2.10', 'c',
 	default_options: ['buildtype=debugoptimized', 'prefix=/opt/gnome-2.10'],
 )
 
+# Runs a test on a display of its own, so no window appears on the user's.
+meson.override_find_program('with-display', files('tools/with_display.py'))
+
 # Each entry under subprojects/ links to a component in src/. A component comes after the ones it uses.
 foreach component : [
 	'ORBit2',
@@ -11,6 +14,7 @@ foreach component : [
 	'libbonobo',
 	'gnome-mime-data',
 	'gnome-vfs',
+	'libglade',
 ]
 	subproject(component)
 endforeach

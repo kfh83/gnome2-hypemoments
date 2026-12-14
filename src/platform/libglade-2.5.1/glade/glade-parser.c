@@ -137,7 +137,7 @@ static gchar *
 alloc_propname(GladeInterface *interface, const gchar *string)
 {
     static GString *norm_str;
-    gint i;
+    gsize i;
 
     if (!norm_str)
 	norm_str = g_string_new_len(NULL, 64);
@@ -153,7 +153,7 @@ alloc_propname(GladeInterface *interface, const gchar *string)
 }
 
 static GladeWidgetInfo *
-create_widget_info(GladeInterface *interface, const xmlChar **attrs)
+create_widget_info(GladeInterface *interface, const char **attrs)
 {
     GladeWidgetInfo *info = g_new0(GladeWidgetInfo, 1);
     int i;
@@ -168,6 +168,11 @@ create_widget_info(GladeInterface *interface, const xmlChar **attrs)
     }
     if (info->classname == NULL || info->name == NULL)
 	g_warning("<widget> element missing required attributes!");
+    /* the rest of the library relies on both being there */
+    if (info->classname == NULL)
+	info->classname = alloc_string(interface, "");
+    if (info->name == NULL)
+	info->name = alloc_string(interface, "");
     g_hash_table_insert(interface->names, info->name, info);
     return info;
 }
@@ -259,10 +264,10 @@ flush_accels(GladeParseState *state)
 }
 
 static inline void
-handle_atk_action(GladeParseState *state, const xmlChar **attrs)
+handle_atk_action(GladeParseState *state, const char **attrs)
 {
     gint i;
-    GladeAtkActionInfo info = { NULL };
+    GladeAtkActionInfo info = { 0 };
 
     flush_properties(state);
 
@@ -286,10 +291,10 @@ handle_atk_action(GladeParseState *state, const xmlChar **attrs)
 }
 
 static inline void
-handle_atk_relation(GladeParseState *state, const xmlChar **attrs)
+handle_atk_relation(GladeParseState *state, const char **attrs)
 {
     gint i;
-    GladeAtkRelationInfo info = { NULL };
+    GladeAtkRelationInfo info = { 0 };
 
     flush_properties(state);
 
@@ -312,9 +317,9 @@ handle_atk_relation(GladeParseState *state, const xmlChar **attrs)
 }
 
 static inline void
-handle_signal(GladeParseState *state, const xmlChar **attrs)
+handle_signal(GladeParseState *state, const char **attrs)
 {
-    GladeSignalInfo info = { NULL };
+    GladeSignalInfo info = { 0 };
     gint i;
 
     flush_properties(state);
@@ -345,7 +350,7 @@ handle_signal(GladeParseState *state, const xmlChar **attrs)
 }
 
 static inline void
-handle_accel(GladeParseState *state, const xmlChar **attrs)
+handle_accel(GladeParseState *state, const char **attrs)
 {
     GladeAccelInfo info = { 0 };
     gint i;
@@ -359,7 +364,7 @@ handle_accel(GladeParseState *state, const xmlChar **attrs)
 	if (!strcmp(attrs[i], "key"))
 	    info.key = gdk_keyval_from_name(attrs[i+1]);
 	else if (!strcmp(attrs[i], "modifiers")) {
-	    const xmlChar *pos = attrs[i+1];
+	    const char *pos = attrs[i+1];
 
 	    info.modifiers = 0;
 	    while (pos[0])
@@ -427,7 +432,7 @@ handle_accel(GladeParseState *state, const xmlChar **attrs)
 }
 
 static inline void
-handle_child(GladeParseState *state, const xmlChar **attrs)
+handle_child(GladeParseState *state, const char **attrs)
 {
     GladeChildInfo *info;
     gint i;
@@ -497,7 +502,7 @@ glade_parser_end_document(GladeParseState *state)
 
 static void
 glade_parser_start_element(GladeParseState *state,
-			   const xmlChar *name, const xmlChar **attrs)
+			   const char *name, const char **attrs)
 {
     int i;
 
@@ -508,17 +513,6 @@ glade_parser_start_element(GladeParseState *state,
     case PARSER_START:
 	if (!strcmp(name, "glade-interface")) {
 	    state->state = PARSER_GLADE_INTERFACE;
-#if 0
-	    /* check for correct XML namespace */
-	    for (i = 0; attrs && attrs[i] != NULL; i += 2) {
-		if (!strcmp(attrs[i], "xmlns") &&
-		    !strcmp(attrs[i+1], "...")) {
-		    g_warning("bad XML namespace `%s'.", attrs[i+1]);
-		} else
-		    g_warning("unknown attribute `%s' for <glade-interface>",
-			      attrs[i]);
-	    }
-#endif
 	} else {
 	    g_warning("Expected <glade-interface>.  Got <%s>.", name);
 	    state->prev_state = state->state;
@@ -582,6 +576,7 @@ glade_parser_start_element(GladeParseState *state,
 		state->prop_type != PROP_WIDGET)
 		g_warning("non widget properties defined here (oh no!)");
 	    state->translate_prop = FALSE;
+	    state->context_prop = FALSE;
 	    for (i = 0; attrs && attrs[i] != NULL; i += 2) {
 		if (!strcmp(attrs[i], "name"))
 		    state->prop_name = alloc_propname(state->interface,
@@ -591,7 +586,7 @@ glade_parser_start_element(GladeParseState *state,
 		else if (!strcmp(attrs[i], "context"))
 		    state->context_prop = !strcmp(attrs[i+1], "yes");
 		else if (!strcmp(attrs[i], "agent"))
-		    bad_agent = strcmp(attrs[i], "libglade") != 0;
+		    bad_agent = strcmp(attrs[i+1], "libglade") != 0;
 		else if (!strcmp(attrs[i], "comments"))
 		    /* Do nothing. */;
 		else
@@ -642,6 +637,7 @@ glade_parser_start_element(GladeParseState *state,
 		g_warning("non atk properties defined here (oh no!)");
 	    state->prop_type = PROP_ATK;
 	    state->translate_prop = FALSE;
+	    state->context_prop = FALSE;
 	    for (i = 0; attrs && attrs[i] != NULL; i += 2) {
 		if (!strcmp(attrs[i], "name"))
 		    state->prop_name = alloc_propname(state->interface,
@@ -795,6 +791,7 @@ glade_parser_start_element(GladeParseState *state,
 		state->prop_type != PROP_CHILD)
 		g_warning("non child properties defined here (oh no!)");
 	    state->translate_prop = FALSE;
+	    state->context_prop = FALSE;
 	    for (i = 0; attrs && attrs[i] != NULL; i += 2) {
 		if (!strcmp(attrs[i], "name"))
 		    state->prop_name = alloc_propname(state->interface,
@@ -804,7 +801,7 @@ glade_parser_start_element(GladeParseState *state,
 		else if (!strcmp(attrs[i], "context"))
 		    state->context_prop = !strcmp(attrs[i+1], "yes");
 		else if (!strcmp(attrs[i], "agent"))
-		    bad_agent = strcmp(attrs[i], "libglade") != 0;
+		    bad_agent = strcmp(attrs[i+1], "libglade") != 0;
 		else if (!strcmp(attrs[i], "comments"))
 		    /* Do nothing. */;
 		else
@@ -866,7 +863,7 @@ glade_parser_start_element(GladeParseState *state,
 }
 
 static void
-glade_parser_end_element(GladeParseState *state, const xmlChar *name)
+glade_parser_end_element(GladeParseState *state, const char *name)
 {
     GladeProperty prop;
 
@@ -1049,7 +1046,7 @@ glade_parser_end_element(GladeParseState *state, const xmlChar *name)
 }
 
 static void
-glade_parser_characters(GladeParseState *state, const xmlChar *chars, int len)
+glade_parser_characters(GladeParseState *state, const char *chars, int len)
 {
     switch (state->state) {
     case PARSER_WIDGET_PROPERTY:
@@ -1064,9 +1061,9 @@ glade_parser_characters(GladeParseState *state, const xmlChar *chars, int len)
 }
 
 static xmlEntityPtr
-glade_parser_get_entity(GladeParseState *state, const xmlChar *name)
+glade_parser_get_entity(GladeParseState *state, const char *name)
 {
-    return xmlGetPredefinedEntity(name);
+    return xmlGetPredefinedEntity(BAD_CAST name);
 }
 
 static void
@@ -1100,36 +1097,21 @@ glade_parser_fatal_error(GladeParseState *state, const char *msg, ...)
 }
 
 static xmlSAXHandler glade_parser = {
-    (internalSubsetSAXFunc)NULL,                       /* internalSubset */
-    (isStandaloneSAXFunc)NULL,                         /* isStandalone */
-    (hasInternalSubsetSAXFunc)NULL,                    /* hasInternalSubset */
-    (hasExternalSubsetSAXFunc)NULL,                    /* hasExternalSubset */
-    (resolveEntitySAXFunc)NULL,                        /* resolveEntity */
-    (getEntitySAXFunc)glade_parser_get_entity,         /* getEntity */
-    (entityDeclSAXFunc)NULL,                           /* entityDecl */
-    (notationDeclSAXFunc)NULL,                         /* notationDecl */
-    (attributeDeclSAXFunc)NULL,                        /* attributeDecl */
-    (elementDeclSAXFunc)NULL,                          /* elementDecl */
-    (unparsedEntityDeclSAXFunc)NULL,                   /* unparsedEntityDecl */
-    (setDocumentLocatorSAXFunc)NULL,                   /* setDocumentLocator */
-    (startDocumentSAXFunc)glade_parser_start_document, /* startDocument */
-    (endDocumentSAXFunc)glade_parser_end_document,     /* endDocument */
-    (startElementSAXFunc)glade_parser_start_element,   /* startElement */
-    (endElementSAXFunc)glade_parser_end_element,       /* endElement */
-    (referenceSAXFunc)NULL,                            /* reference */
-    (charactersSAXFunc)glade_parser_characters,        /* characters */
-    (ignorableWhitespaceSAXFunc)NULL,               /* ignorableWhitespace */
-    (processingInstructionSAXFunc)NULL,             /* processingInstruction */
-    (commentSAXFunc)NULL,                              /* comment */
-    (warningSAXFunc)glade_parser_warning,              /* warning */
-    (errorSAXFunc)glade_parser_error,                  /* error */
-    (fatalErrorSAXFunc)glade_parser_fatal_error,       /* fatalError */
+    .getEntity = (getEntitySAXFunc)glade_parser_get_entity,
+    .startDocument = (startDocumentSAXFunc)glade_parser_start_document,
+    .endDocument = (endDocumentSAXFunc)glade_parser_end_document,
+    .startElement = (startElementSAXFunc)glade_parser_start_element,
+    .endElement = (endElementSAXFunc)glade_parser_end_element,
+    .characters = (charactersSAXFunc)glade_parser_characters,
+    .warning = (warningSAXFunc)glade_parser_warning,
+    .error = (errorSAXFunc)glade_parser_error,
+    .fatalError = (fatalErrorSAXFunc)glade_parser_fatal_error,
 };
 
 static void
 widget_info_free(GladeWidgetInfo *info)
 {
-    gint i;
+    guint i;
 
     g_return_if_fail(info != NULL);
 
@@ -1142,7 +1124,9 @@ widget_info_free(GladeWidgetInfo *info)
 
     for (i = 0; i < info->n_children; i++) {
 	g_free(info->children[i].properties);
-	widget_info_free(info->children[i].child);
+	/* a file that ends early leaves a child without its widget */
+	if (info->children[i].child)
+	    widget_info_free(info->children[i].child);
     }
     g_free(info->children);
     g_free(info);
@@ -1157,7 +1141,7 @@ widget_info_free(GladeWidgetInfo *info)
 void
 glade_interface_destroy(GladeInterface *interface)
 {
-    gint i;
+    guint i;
 
     g_return_if_fail(interface != NULL);
 
@@ -1264,122 +1248,107 @@ glade_parser_parse_buffer(const gchar *buffer, gint len, const gchar *domain)
 }
 
 static void
-dump_widget(xmlNode *parent, GladeWidgetInfo *info, gint indent)
+dump_property(xmlNode *parent, const char *element, const GladeProperty *prop)
 {
-    xmlNode *widget = xmlNewNode(NULL, "widget");
-    gint i, j;
+    xmlNode *node = xmlNewTextChild(parent, NULL, BAD_CAST element,
+				    BAD_CAST prop->value);
 
-    xmlSetProp(widget, "class", info->classname);
-    xmlSetProp(widget, "id", info->name);
-    xmlAddChild(parent, widget);
-    xmlNodeAddContent(widget, "\n");
+    xmlSetProp(node, BAD_CAST "name", BAD_CAST prop->name);
+}
 
-    for (i = 0; i < info->n_properties; i++) { 
-	xmlNode *node;
+static void
+dump_accel(xmlNode *parent, const GladeAccelInfo *accel)
+{
+    xmlNode *node = xmlNewChild(parent, NULL, BAD_CAST "accelerator", NULL);
+    GFlagsClass *modifiers = g_type_class_ref(GDK_TYPE_MODIFIER_TYPE);
+    GString *names = g_string_new(NULL);
+    guint left = accel->modifiers;
+    GFlagsValue *value;
 
-	for (j = 0; j < indent + 1; j++)
-	    xmlNodeAddContent(widget, "  ");
-	node = xmlNewNode(NULL, "property");
-	xmlSetProp(node, "name", info->properties[i].name);
-	xmlNodeSetContent(node, info->properties[i].value);
-	xmlAddChild(widget, node);
-	xmlNodeAddContent(widget, "\n");
+    while (left != 0 && (value = g_flags_get_first_value(modifiers, left))) {
+	if (names->len > 0)
+	    g_string_append(names, " | ");
+	g_string_append(names, value->value_name);
+	left &= ~value->value;
     }
+    xmlSetProp(node, BAD_CAST "key", BAD_CAST gdk_keyval_name(accel->key));
+    xmlSetProp(node, BAD_CAST "modifiers", BAD_CAST names->str);
+    xmlSetProp(node, BAD_CAST "signal", BAD_CAST accel->signal);
 
-    if (info->n_atk_props != 0) {
-	xmlNode *atk;
+    g_string_free(names, TRUE);
+    g_type_class_unref(modifiers);
+}
 
-	for (j = 0; j < indent + 1; j++)
-	    xmlNodeAddContent(widget, "  ");
-	atk = xmlNewNode(NULL, "accessibility");
-	xmlAddChild(widget, atk);
-	xmlNodeAddContent(widget, "\n");
-	xmlNodeAddContent(atk, "\n");
+static void
+dump_widget(xmlNode *parent, GladeWidgetInfo *info)
+{
+    xmlNode *widget = xmlNewChild(parent, NULL, BAD_CAST "widget", NULL);
+    guint i, j;
 
-	for (i = 0; i < info->n_atk_props; i++) {
-	    xmlNode *node;
+    xmlSetProp(widget, BAD_CAST "class", BAD_CAST info->classname);
+    xmlSetProp(widget, BAD_CAST "id", BAD_CAST info->name);
 
-	    for (j = 0; j < indent + 2; j++)
-		xmlNodeAddContent(atk, "  ");
-	    node = xmlNewNode(NULL, "property");
-	    xmlSetProp(node, "name", info->atk_props[i].name);
-	    xmlNodeSetContent(node, info->atk_props[i].value);
-	    xmlAddChild(atk, node);
-	    xmlNodeAddContent(atk, "\n");
+    for (i = 0; i < info->n_properties; i++)
+	dump_property(widget, "property", &info->properties[i]);
+
+    if (info->n_atk_props || info->n_atk_actions || info->n_relations) {
+	xmlNode *atk = xmlNewChild(widget, NULL, BAD_CAST "accessibility",
+				   NULL);
+
+	for (i = 0; i < info->n_atk_props; i++)
+	    dump_property(atk, "atkproperty", &info->atk_props[i]);
+	for (i = 0; i < info->n_atk_actions; i++) {
+	    GladeAtkActionInfo *action = &info->atk_actions[i];
+	    xmlNode *node = xmlNewChild(atk, NULL, BAD_CAST "atkaction", NULL);
+
+	    xmlSetProp(node, BAD_CAST "action_name",
+		       BAD_CAST action->action_name);
+	    if (action->description)
+		xmlSetProp(node, BAD_CAST "description",
+			   BAD_CAST action->description);
 	}
-	for (j = 0; j < indent + 1; j++)
-	    xmlNodeAddContent(atk, "  ");
+	for (i = 0; i < info->n_relations; i++) {
+	    GladeAtkRelationInfo *relation = &info->relations[i];
+	    xmlNode *node = xmlNewChild(atk, NULL, BAD_CAST "atkrelation",
+					NULL);
+
+	    xmlSetProp(node, BAD_CAST "target", BAD_CAST relation->target);
+	    xmlSetProp(node, BAD_CAST "type", BAD_CAST relation->type);
+	}
     }
 
     for (i = 0; i < info->n_signals; i++) {
-	xmlNode *node;
+	GladeSignalInfo *sig = &info->signals[i];
+	xmlNode *node = xmlNewChild(widget, NULL, BAD_CAST "signal", NULL);
 
-	for (j = 0; j < indent + 1; j++)
-	    xmlNodeAddContent(widget, "  ");
-
-	node = xmlNewNode(NULL, "signal");
-	xmlSetProp(node, "name", info->signals[i].name);
-	xmlSetProp(node, "handler", info->signals[i].handler);
-	if (info->signals[i].after)
-	    xmlSetProp(node, "after", "yes");
-	if (info->signals[i].object)
-	    xmlSetProp(node, "object", info->signals[i].object);
-	xmlAddChild(widget, node);
-	xmlNodeAddContent(widget, "\n");
+	xmlSetProp(node, BAD_CAST "name", BAD_CAST sig->name);
+	xmlSetProp(node, BAD_CAST "handler", BAD_CAST sig->handler);
+	if (sig->after)
+	    xmlSetProp(node, BAD_CAST "after", BAD_CAST "yes");
+	if (sig->object)
+	    xmlSetProp(node, BAD_CAST "object", BAD_CAST sig->object);
     }
 
-    for (i = 0; i < info->n_accels; i++) {
-	xmlNode *node;
-
-	for (j = 0; j < indent + 1; j++)
-	    xmlNodeAddContent(widget, "  ");
-
-	node = xmlNewNode(NULL, "accelerator");
-	xmlSetProp(node, "key", gdk_keyval_name(info->accels[i].key));
-	xmlSetProp(node, "modifier", "something"/*info->accels[i].modifiers*/);
-	xmlSetProp(node, "signal", info->accels[i].signal);
-	xmlAddChild(widget, node);
-	xmlNodeAddContent(widget, "\n");
-    }
+    for (i = 0; i < info->n_accels; i++)
+	dump_accel(widget, &info->accels[i]);
 
     for (i = 0; i < info->n_children; i++) {
-	xmlNode *child;
 	GladeChildInfo *childinfo = &info->children[i];
-	gint k;
+	xmlNode *child = xmlNewChild(widget, NULL, BAD_CAST "child", NULL);
 
-	for (j = 0; j < indent + 1; j++)
-	    xmlNodeAddContent(widget, "  ");
-
-	child = xmlNewNode(NULL, "child");
 	if (childinfo->internal_child)
-	    xmlSetProp(child, "internal-child", childinfo->internal_child);
-	xmlAddChild(widget, child);
-	xmlNodeAddContent(widget, "\n");
-	xmlNodeAddContent(child, "\n");
+	    xmlSetProp(child, BAD_CAST "internal-child",
+		       BAD_CAST childinfo->internal_child);
+	dump_widget(child, childinfo->child);
 
-	for (k = 0; k < childinfo->n_properties; k++) { 
-	    xmlNode *node;
+	if (childinfo->n_properties) {
+	    xmlNode *packing = xmlNewChild(child, NULL, BAD_CAST "packing",
+					   NULL);
 
-	    for (j = 0; j < indent + 2; j++)
-		xmlNodeAddContent(child, "  ");
-	    node = xmlNewNode(NULL, "property");
-	    xmlSetProp(node, "name", childinfo->properties[i].name);
-	    xmlNodeSetContent(node, childinfo->properties[i].value);
-	    xmlAddChild(child, node);
-	    xmlNodeAddContent(child, "\n");
+	    for (j = 0; j < childinfo->n_properties; j++)
+		dump_property(packing, "property", &childinfo->properties[j]);
 	}
-
-	for (j = 0; j < indent + 2; j++)
-	    xmlNodeAddContent(child, "  ");
-	dump_widget(child, childinfo->child, indent + 2);
-	xmlNodeAddContent(child, "\n");
-
-	for (j = 0; j < indent + 1; j++)
-	    xmlNodeAddContent(child, "  ");
     }
-
-    for (j = 0; j < indent; j++)
-	xmlNodeAddContent(widget, "  ");
 }
 
 /**
@@ -1395,52 +1364,24 @@ glade_interface_dump(GladeInterface *interface, const gchar *filename)
 {
     xmlDoc *doc;
     xmlNode *root;
-    gint i;
+    guint i;
 
-    doc = xmlNewDoc("1.0");
+    doc = xmlNewDoc(BAD_CAST "1.0");
     doc->standalone = FALSE;
-    xmlCreateIntSubset(doc, "glade-interface",
-		       NULL, "glade-2.0.dtd");
-    root = xmlNewNode(NULL, "glade-interface");
+    xmlCreateIntSubset(doc, BAD_CAST "glade-interface",
+		       NULL, BAD_CAST "glade-2.0.dtd");
+    root = xmlNewNode(NULL, BAD_CAST "glade-interface");
     xmlDocSetRootElement(doc, root);
 
-    xmlNodeAddContent(root, "\n");
-
     for (i = 0; i < interface->n_requires; i++) {
-	xmlNode *node = xmlNewNode(NULL, "requires");
+	xmlNode *node = xmlNewChild(root, NULL, BAD_CAST "requires", NULL);
 
-	xmlSetProp(node, "lib", interface->requires[i]);
-
-	xmlNodeAddContent(root, "  ");
-	xmlAddChild(root, node);
-	xmlNodeAddContent(root, "\n");
+	xmlSetProp(node, BAD_CAST "lib", BAD_CAST interface->requires[i]);
     }
 
-    for (i = 0; i < interface->n_toplevels; i++) {
-	xmlNodeAddContent(root, "  ");
-	dump_widget(root, interface->toplevels[i], 1);
-	xmlNodeAddContent(root, "\n");
-    }
+    for (i = 0; i < interface->n_toplevels; i++)
+	dump_widget(root, interface->toplevels[i]);
 
-    /* output */
-    
-    xmlSaveFileEnc(filename, doc, "UTF-8");
+    xmlSaveFormatFileEnc(filename, doc, "UTF-8", 1);
     xmlFreeDoc(doc);
 }
-
-#if 0
-int
-main(int argc, char **argv) {
-    gtk_init(&argc, &argv);
-    if (argc > 1) {
-	GladeInterface *interface = glade_parser_parse_file(argv[1]);
-	g_message("output: %p", interface);
-	if (interface) {
-	    glade_interface_dump(interface, "/dev/stdout");
-	    glade_interface_destroy(interface);
-	}
-    } else
-	g_message("need filename");
-    return 0;
-}
-#endif

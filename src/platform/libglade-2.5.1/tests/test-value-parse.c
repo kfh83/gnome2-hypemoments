@@ -53,6 +53,16 @@ main(int argc, char **argv)
     }
     g_print("passed\n");
 
+    g_print ("Testing flags with empty components... ");
+    if ((glade_flags_from_string(GTK_TYPE_ATTACH_OPTIONS, "expand||fill") !=
+	 (GTK_EXPAND | GTK_FILL)) ||
+	(glade_flags_from_string(GTK_TYPE_ATTACH_OPTIONS, "|fill|") !=
+	 GTK_FILL)) {
+	g_print("failed\n");
+	return 1;
+    }
+    g_print("passed\n");
+
     g_print ("All tests passed\n");
 
     return 0;

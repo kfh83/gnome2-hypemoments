@@ -35,6 +35,7 @@
 #include <gtk/gtkwidget.h>
 #include <gtk/gtkcontainer.h>
 #include <gtk/gtklabel.h>
+#include <gtk/gtkspinbutton.h>
 #include <atk/atk.h>
 
 #ifdef ENABLE_NLS
@@ -70,24 +71,26 @@ static GType glade_xml_real_lookup_type(GladeXML*self, const char *gtypename);
 GType
 glade_xml_get_type(void)
 {
-    static GType xml_type = 0;
+    static gsize xml_type = 0;
 
-    if (!xml_type) {
+    if (g_once_init_enter (&xml_type)) {
 	static const GTypeInfo xml_info = {
 	    sizeof(GladeXMLClass),
 	    (GBaseInitFunc) NULL,
 	    (GBaseFinalizeFunc) NULL,
-	    (GClassInitFunc) glade_xml_class_init,
+	    (GClassInitFunc) G_CALLBACK (glade_xml_class_init),
 	    (GClassFinalizeFunc) NULL,
 	    NULL,
 
 	    sizeof (GladeXML),
 	    0, /* n_preallocs */
-	    (GInstanceInitFunc) glade_xml_init,
+	    (GInstanceInitFunc) G_CALLBACK (glade_xml_init),
+	    NULL,
 	};
 
-	xml_type = g_type_register_static(G_TYPE_OBJECT, "GladeXML",
-					  &xml_info, 0);
+	g_once_init_leave (&xml_type,
+			   g_type_register_static(G_TYPE_OBJECT, "GladeXML",
+						  &xml_info, 0));
     }
     return xml_type;
 }
@@ -572,7 +575,8 @@ glade_xml_relative_file(GladeXML *self, const gchar *filename)
     g_return_val_if_fail(self != NULL, NULL);
     g_return_val_if_fail(filename != NULL, NULL);
 
-    if (g_path_is_absolute(filename)) /* an absolute pathname */
+    /* an interface from a buffer has no file to be relative to */
+    if (g_path_is_absolute(filename) || self->filename == NULL)
 	return g_strdup(filename);
     /* prepend XML file's dir onto filename */
     dirname = g_path_get_dirname(self->filename);	
@@ -717,7 +721,7 @@ glade_xml_ensure_accel(GladeXML *xml)
 static void
 glade_xml_add_signals(GladeXML *xml, GtkWidget *w, GladeWidgetInfo *info)
 {
-    gint i;
+    guint i;
 
     for (i = 0; i < info->n_signals; i++) {
 	GladeSignalInfo *sig = &info->signals[i];
@@ -739,7 +743,8 @@ glade_xml_add_signals(GladeXML *xml, GtkWidget *w, GladeWidgetInfo *info)
 static void
 glade_xml_add_atk_actions(GladeXML *xml, GtkWidget *w, GladeWidgetInfo *info)
 {
-    gint i, n_actions;
+    guint i;
+    gint n_actions;
     AtkObject *accessible;
     AtkAction *action;
 
@@ -780,7 +785,7 @@ glade_xml_add_atk_actions(GladeXML *xml, GtkWidget *w, GladeWidgetInfo *info)
 static void
 glade_xml_add_atk_relations(GladeXML *xml, GtkWidget *w, GladeWidgetInfo *info)
 {
-    gint i;
+    guint i;
     AtkObject *accessible;
     AtkRelationSet *relations;
 
@@ -821,7 +826,7 @@ glade_xml_add_atk_relations(GladeXML *xml, GtkWidget *w, GladeWidgetInfo *info)
 static void
 glade_xml_add_accels(GladeXML *xml, GtkWidget *w, GladeWidgetInfo *info)
 {
-    gint i;
+    guint i;
     for (i = 0; i < info->n_accels; i++) {
 	GladeAccelInfo *accel = &info->accels[i];
 
@@ -838,7 +843,7 @@ glade_xml_add_accels(GladeXML *xml, GtkWidget *w, GladeWidgetInfo *info)
 static void
 glade_xml_add_accessibility_info(GladeXML *xml, GtkWidget *w, GladeWidgetInfo *info)
 {
-    gint i;
+    guint i;
     AtkObject *accessible = gtk_widget_get_accessible (w);
     
     for (i = 0; i < info->n_atk_props; i++) {
@@ -876,15 +881,20 @@ glade_xml_add_accessibility_info(GladeXML *xml, GtkWidget *w, GladeWidgetInfo *i
 }
 
 static void
-glade_xml_destroy_signals(char *key, GList *signal_datas)
+glade_xml_destroy_signals(gpointer key, gpointer signal_datas,
+			  gpointer user_data)
 {
-    GList *tmp;
+    g_list_free_full(signal_datas, g_free);
+}
 
-    for (tmp = signal_datas; tmp; tmp = tmp->next) {
-	GladeSignalData *data = tmp->data;
-	g_free(data);
-    }
-    g_list_free(signal_datas);
+static void
+free_deferred_prop(gpointer data)
+{
+    GladeDeferredProperty *dprop = data;
+
+    if (dprop->type == DEFERRED_REL)
+	g_object_unref(dprop->d.rel.relation_set);
+    g_free(dprop);
 }
 
 static void
@@ -913,8 +923,11 @@ glade_xml_finalize(GObject *object)
 	g_hash_table_destroy(priv->name_hash);
 
 	g_hash_table_foreach(priv->signals,
-			     (GHFunc)glade_xml_destroy_signals, NULL);
+			     glade_xml_destroy_signals, NULL);
 	g_hash_table_destroy(priv->signals);
+
+	/* properties that name a widget the interface doesn't have */
+	g_list_free_full(priv->deferred_props, free_deferred_prop);
 
 	if (priv->tooltips)
 	    g_object_unref(priv->tooltips);
@@ -1003,7 +1016,7 @@ custom_new (GladeXML *xml, GladeWidgetInfo *info)
     GtkWidget *wid = NULL;
     gchar *func_name = NULL, *string1 = NULL, *string2 = NULL;
     gint int1 = 0, int2 = 0;
-    int i;
+    guint i;
     
     for (i = 0; i < info->n_properties; i++) {
 	char *name  = info->properties[i].name;
@@ -1106,8 +1119,8 @@ glade_flags_from_string (GType type, const char *string)
             endptr = &flagstr [i];
 
 	    if (!eos) {
-		flagstr [i++] = '\0';
-		j = i;
+		flagstr [i] = '\0';
+		j = i + 1;
 	    }
 
             /* trim spaces */
@@ -1158,9 +1171,8 @@ static void
 glade_xml_build_interface(GladeXML *self, GladeInterface *iface,
 			  const char *root)
 {
-    gint i;
+    guint i;
     GladeWidgetInfo *wid;
-    GtkWidget *w;
 
     /* make sure required modules are loaded */
     for (i = 0; i < iface->n_requires; i++)
@@ -1169,12 +1181,11 @@ glade_xml_build_interface(GladeXML *self, GladeInterface *iface,
     if (root) {
 	wid = g_hash_table_lookup(iface->names, root);
 	g_return_if_fail(wid != NULL);
-	w = glade_xml_build_widget(self, wid);
+	glade_xml_build_widget(self, wid);
     } else {
 	/* build all toplevel nodes */
-	for (i = 0; i < iface->n_toplevels; i++) {
-	    w = glade_xml_build_widget(self, iface->toplevels[i]);
-	}
+	for (i = 0; i < iface->n_toplevels; i++)
+	    glade_xml_build_widget(self, iface->toplevels[i]);
     }
 }
 
@@ -1384,7 +1395,7 @@ get_custom_prop_info(GType type)
     if (parent == G_TYPE_INVALID) {/* hit the top */
 	if (array) {
 	    length = array->len;
-	    prop_info = g_memdup(array->data,
+	    prop_info = g_memdup2(array->data,
 				 sizeof(CustomPropInfo) * (length + 1));
 	}
     } else { /* merge parent info with our info */
@@ -1447,7 +1458,7 @@ glade_xml_set_value_from_string (GladeXML *xml,
     g_value_init(value, prop_type);
     switch (G_TYPE_FUNDAMENTAL(prop_type)) {
     case G_TYPE_CHAR:
-	g_value_set_char(value, string[0]);
+	g_value_set_schar(value, string[0]);
 	break;
     case G_TYPE_UCHAR:
 	g_value_set_uchar(value, (guchar)string[0]);
@@ -1515,6 +1526,10 @@ glade_xml_set_value_from_string (GladeXML *xml,
 	    adj->step_increment = g_strtod(ptr, &ptr);
 	    adj->page_increment = g_strtod(ptr, &ptr);
 	    adj->page_size = g_strtod(ptr, &ptr);
+	    /* a spin button shows no page, and GTK+ warns about a page size,
+	     * which Glade writes for every adjustment */
+	    if (g_type_is_a(pspec->owner_type, GTK_TYPE_SPIN_BUTTON))
+		adj->page_size = 0;
 
 	    g_value_set_object(value, adj);
 	    gtk_object_sink(GTK_OBJECT(adj));
@@ -1586,18 +1601,21 @@ GtkWidget *
 glade_standard_build_widget(GladeXML *xml, GType widget_type,
 			    GladeWidgetInfo *info)
 {
-    static GArray *props_array = NULL;
-    static GArray *custom_props_array = NULL;
+    GPtrArray *prop_names;
+    GArray *prop_values;
+    GArray *custom_props_array;
     GObjectClass *oclass;
     CustomPropInfo *custom_props;
     GtkWidget *widget;
     GList *deferred_props = NULL, *tmp;
     guint i;
 
-    if (!props_array) {
-	props_array = g_array_new(FALSE, FALSE, sizeof(GParameter));
-	custom_props_array = g_array_new(FALSE, FALSE, sizeof(CustomPropData));
-    }
+    /* a widget may build another interface while it is being constructed, so
+     * these can't be shared between calls */
+    prop_names = g_ptr_array_new();
+    prop_values = g_array_new(FALSE, FALSE, sizeof(GValue));
+    g_array_set_clear_func(prop_values, (GDestroyNotify) g_value_unset);
+    custom_props_array = g_array_new(FALSE, FALSE, sizeof(CustomPropData));
 
     /* we ref the class here as a slight optimisation */
     oclass = g_type_class_ref(widget_type);
@@ -1607,7 +1625,7 @@ glade_standard_build_widget(GladeXML *xml, GType widget_type,
     /* collect properties */
     for (i = 0; i < info->n_properties; i++) {
 	GQuark name_quark;
-	GParameter param = { NULL };
+	GValue value = G_VALUE_INIT;
 	GParamSpec *pspec;
 
 	if (custom_props &&
@@ -1637,9 +1655,9 @@ glade_standard_build_widget(GladeXML *xml, GType widget_type,
 
 	if (glade_xml_set_value_from_string(xml, pspec,
 					    info->properties[i].value,
-					    &param.value)) {
-	    param.name = info->properties[i].name;
-	    g_array_append_val(props_array, param);
+					    &value)) {
+	    g_ptr_array_add(prop_names, info->properties[i].name);
+	    g_array_append_val(prop_values, value);
 	} else if (g_type_is_a(GTK_TYPE_WIDGET, G_PARAM_SPEC_VALUE_TYPE(pspec)) ||
 		   g_type_is_a(G_PARAM_SPEC_VALUE_TYPE(pspec), GTK_TYPE_WIDGET)) {
 	    /* if the pspec could hold a widget, then try to handle it
@@ -1648,14 +1666,11 @@ glade_standard_build_widget(GladeXML *xml, GType widget_type,
 					    &info->properties[i]);
 	}
     }
-    widget = g_object_newv(widget_type, props_array->len,
-			   (GParameter *)props_array->data);
-
-    /* clean up props_array */
-    for (i = 0; i < props_array->len; i++) {
-	g_array_index(props_array, GParameter, i).name = NULL;
-	g_value_unset(&g_array_index(props_array, GParameter, i).value);
-    }
+    widget = GTK_WIDGET(g_object_new_with_properties(widget_type,
+	prop_names->len, (const char **) prop_names->pdata,
+	(const GValue *) prop_values->data));
+    g_ptr_array_free(prop_names, TRUE);
+    g_array_free(prop_values, TRUE);
 
     /* do custom props */
     for (i = 0; i < custom_props_array->len; i++) {
@@ -1675,8 +1690,7 @@ glade_standard_build_widget(GladeXML *xml, GType widget_type,
     }
     g_list_free(deferred_props);
 
-    g_array_set_size(props_array, 0);
-    g_array_set_size(custom_props_array, 0);
+    g_array_free(custom_props_array, TRUE);
     g_type_class_unref(oclass);
 
     return widget;
@@ -1732,7 +1746,7 @@ void
 glade_standard_build_children(GladeXML *self, GtkWidget *parent,
 			      GladeWidgetInfo *info)
 {
-    gint i, j;
+    guint i, j;
 
     g_object_ref(G_OBJECT(parent));
     for (i = 0; i < info->n_children; i++) {

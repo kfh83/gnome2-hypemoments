@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<!-- Maps the address in the header of a .glade file to the DTD in this folder. -->
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+	<system systemId="http://glade.gnome.org/glade-2.0.dtd" uri="glade-2.0.dtd"/>
+</catalog>

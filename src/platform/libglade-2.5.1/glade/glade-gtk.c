@@ -178,11 +178,18 @@ static void
 clist_set_column_widths (GladeXML *xml, GtkWidget *w,
 			 const char *name, const char *value)
 {
-    char *pos = (char *)value;
+    const char *pos = value;
     int cols = 0;
-    while (pos && *pos) {
-	int width = strtol (pos, &pos, 10);
-	if (*pos == ',') pos++;
+
+    while (*pos) {
+	char *end;
+	int width = strtol (pos, &end, 10);
+
+	if (end == pos) {
+	    g_warning ("[!] invalid column widths `%s'", value);
+	    break;
+	}
+	pos = *end == ',' ? end + 1 : end;
 	gtk_clist_set_column_width (GTK_CLIST (w), cols++, width);
     }
 }
@@ -421,7 +428,7 @@ static void
 entry_set_invisible_char (GladeXML *xml, GtkWidget *w,
 			  const gchar *name, const gchar *value)
 {
-    gtk_entry_set_invisible_char (GTK_ENTRY (w), value [0]);
+    gtk_entry_set_invisible_char (GTK_ENTRY (w), g_utf8_get_char (value));
 }
 
 static void
@@ -477,6 +484,7 @@ combo_box_set_items (GladeXML *xml, GtkWidget *w,
        one column of text. */
     store = gtk_list_store_new (1, G_TYPE_STRING);
     gtk_combo_box_set_model (GTK_COMBO_BOX (w), GTK_TREE_MODEL (store));
+    g_object_unref (store);
 
     /* GtkComboBoxEntry creates the cell renderer itself, but we have to set
        the column containing the text. */
@@ -512,7 +520,7 @@ static void
 menuitem_build_children(GladeXML *self, GtkWidget *w,
 			GladeWidgetInfo *info)
 {
-    gint i;
+    guint i;
 
     g_object_ref(G_OBJECT(w));
     for (i = 0; i < info->n_children; i++) {
@@ -573,7 +581,7 @@ static void
 frame_build_children(GladeXML *self, GtkWidget *parent,
 		     GladeWidgetInfo *info)
 {
-    gint i, j;
+    guint i, j;
     enum {
 	FRAME_ITEM,
 	LABEL_ITEM
@@ -610,14 +618,14 @@ expander_build_children (GladeXML        *self,
 			 GtkWidget       *parent,
 			 GladeWidgetInfo *info)
 {
-    int i;
+    guint i;
 
     g_object_ref (parent);
     for (i = 0; i < info->n_children; i++) {
 	GladeWidgetInfo *childinfo = info->children [i].child;
 	GtkWidget       *child;
 	gboolean         label_item = FALSE;
-	int              j;
+	guint            j;
 	
 	child = glade_xml_build_widget (self, childinfo);
 
@@ -644,7 +652,8 @@ static void
 notebook_build_children(GladeXML *self, GtkWidget *parent,
 			GladeWidgetInfo *info)
 {
-    gint i, j, tab = 0;
+    guint i, j;
+    gint tab = 0;
     enum {
 	PANE_ITEM,
 	TAB_ITEM,
@@ -689,7 +698,7 @@ build_preview (GladeXML *xml, GType widget_type,
     GtkPreviewType type = GTK_PREVIEW_COLOR;
     gboolean expand = TRUE;
 
-    int i;
+    guint i;
 
     for (i = 0; i < info->n_properties; i++) {
 	const char *name  = info->properties[i].name;
@@ -711,7 +720,8 @@ static void
 option_menu_build_children (GladeXML *xml, GtkWidget *parent,
 			    GladeWidgetInfo *info)
 {
-    int i, history = 0;
+    guint i;
+    int history = 0;
 
     for (i = 0; i < info->n_children; i++) {
 	GtkWidget *child;
@@ -746,7 +756,7 @@ static void
 clist_build_children(GladeXML *self, GtkWidget *parent,
 		     GladeWidgetInfo *info)
 {
-    int i;
+    guint i;
 
     g_object_ref (G_OBJECT (parent));
     for (i = 0; i < info->n_children; i++) {
@@ -757,7 +767,7 @@ clist_build_children(GladeXML *self, GtkWidget *parent,
 
 	/* treat GtkLabels specially */
 	if (!strcmp (childinfo->classname, "GtkLabel")) {
-	    int j;
+	    guint j;
 	    const char *label = NULL;
 
 	    for (j = 0; j < childinfo->n_properties; j++) {
@@ -791,7 +801,7 @@ static void
 toolbar_build_children (GladeXML *xml, GtkWidget *parent,
 			GladeWidgetInfo *info)
 {
-    int i;
+    guint i;
 
     g_object_ref (G_OBJECT (parent));
 
@@ -810,7 +820,7 @@ toolbar_build_children (GladeXML *xml, GtkWidget *parent,
 	    gboolean use_stock = FALSE, active = FALSE, new_group = FALSE;
 	    gboolean use_underline = FALSE;
 	    GtkWidget *iconw = NULL;
-	    int j;
+	    guint j;
 
 	    for (j = 0; j < childinfo->child->n_properties; j++) {
 		const char *name  = childinfo->child->properties[j].name;
@@ -819,7 +829,7 @@ toolbar_build_children (GladeXML *xml, GtkWidget *parent,
 		if (!strcmp (name, "label")) {
 		    label = value;
 		} else if (!strcmp (name, "use_stock")) {
-		    use_stock = TRUE;
+		    use_stock = BOOL (value);
 		} else if (!strcmp (name, "icon")) {
 		    g_free (icon);
 		    stock = NULL;
@@ -862,8 +872,8 @@ toolbar_build_children (GladeXML *xml, GtkWidget *parent,
 		    g_warning ("Could not create stock item: %s", stock);
 	    } else if (icon) {
 		iconw = gtk_image_new_from_file (icon);
-		g_free (icon);
 	    }
+	    g_free (icon);
 
 	    if (iconw)
 		gtk_widget_show (iconw);
@@ -916,12 +926,14 @@ toolbar_build_children (GladeXML *xml, GtkWidget *parent,
 		gtk_toolbar_append_widget (GTK_TOOLBAR (parent), child, NULL, NULL);
 	}
     }
+
+    g_object_unref (G_OBJECT (parent));
 }
 
 static void
 paned_build_children (GladeXML *xml, GtkWidget *w, GladeWidgetInfo *info)
 {
-    int i;
+    guint i;
     GtkWidget *child;
     gboolean resize, shrink;
     GladeChildInfo *cinfo;
@@ -972,12 +984,13 @@ paned_build_children (GladeXML *xml, GtkWidget *w, GladeWidgetInfo *info)
 static void
 layout_build_children (GladeXML *xml, GtkWidget *w, GladeWidgetInfo *info)
 {
-    gint i;
+    guint i;
 
     for (i = 0; i < info->n_children; i++) {
 	GladeWidgetInfo *childinfo = info->children[i].child;
 	GtkWidget *child = NULL;
-	gint j, x = 0, y = 0;
+	guint j;
+	gint x = 0, y = 0;
 
 	if (info->children[i].internal_child) {
 	    glade_xml_handle_internal_child(xml, w, &info->children[i]);
