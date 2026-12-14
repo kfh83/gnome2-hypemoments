@@ -39,6 +39,7 @@ glib_dep = [
 	dependency('glib-2.0', version: '>= 2.68'),
 	dependency('gobject-2.0'),
 	dependency('gmodule-2.0'),
+	dependency('gio-unix-2.0'),
 ]
 gconf_dep = dependency('gconf-2.0', version: '>= 1.1.1')
 activation_dep = dependency('bonobo-activation-2.0', version: '>= 1.0.0')
@@ -59,12 +60,14 @@ cdda_dep = [
 ]
 orbit_idl = find_program('orbit-idl-2')
 intltool_merge = find_program('intltool-merge')
+udisks2_dep = dependency('udisks2', required: get_option('udisks2'))
 ssh = find_program('ssh', required: false)
 
 config = configuration_data()
 config.set('ENABLE_NLS', true)
 config.set('ENABLE_IPV6', get_option('ipv6') ? 1 : false)
 config.set('HAVE_OPENSSL', openssl_dep.found() ? 1 : false)
+config.set('HAVE_UDISKS2', udisks2_dep.found() ? 1 : false)
 config.set('HAVE_LIBXML', true)
 config.set('USE_DAV_LOCKS', true)
 config.set('NEON_SSL', true)

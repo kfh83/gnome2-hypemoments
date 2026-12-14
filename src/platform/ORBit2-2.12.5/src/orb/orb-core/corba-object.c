@@ -129,7 +129,9 @@ CORBA_Object_release_cb (ORBit_RootObject robj)
 		ORBit_RootObject_release_T (obj->adaptor_obj);
 	}
 
-	
+	if (obj->invoke_policy)
+		ORBit_RootObject_release_T (obj->invoke_policy);
+
 	if (obj->connection) {
 		LINK_MUTEX_UNLOCK (ORBit_RootObject_lifecycle_lock);
 		giop_connection_unref (obj->connection);

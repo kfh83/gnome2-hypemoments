@@ -34,9 +34,7 @@
 #include "gnome-vfs-cdrom.h"
 #include "gnome-vfs-filesystem-type.h"
 
-#ifdef USE_HAL
-#include "gnome-vfs-hal-mounts.h"
-#endif /* USE_HAL */
+#include "gnome-vfs-udisks2-mounts.h"
 
 static void gnome_vfs_volume_monitor_daemon_class_init (GnomeVFSVolumeMonitorDaemonClass *klass);
 static void gnome_vfs_volume_monitor_daemon_init       (GnomeVFSVolumeMonitorDaemon      *volume_monitor_daemon);
@@ -44,6 +42,7 @@ static void gnome_vfs_volume_monitor_daemon_finalize   (GObject                 
 
 static void update_fstab_drives (GnomeVFSVolumeMonitorDaemon *volume_monitor_daemon);
 static void update_mtab_volumes (GnomeVFSVolumeMonitorDaemon *volume_monitor_daemon);
+static void update_unknown_volumes (GnomeVFSVolumeMonitorDaemon *volume_monitor_daemon);
 
 static void update_connected_servers (GnomeVFSVolumeMonitorDaemon *volume_monitor_daemon);
 
@@ -55,16 +54,6 @@ typedef struct {
 } GnomeVFSConnectedServer;
 
 static GnomeVFSVolumeMonitorClass *parent_class = NULL;
-
-/* In the event we can't connect to the HAL daemon this boolean is TRUE
- * and we fall back to the usual fstab/mtab monitoring. 
- *
- * This is also useful for maintaing the non-HAL code on a system with
- * HAL installed.
- */
-#ifdef USE_HAL
-static gboolean dont_use_hald = TRUE;
-#endif /* USE_HAL */
 
 /* Locking strategy:
  *
@@ -154,17 +143,19 @@ connected_servers_changed (GConfClient* client,
 
 
 static void
+update_local_drives_and_volumes (GnomeVFSVolumeMonitorDaemon *volume_monitor_daemon)
+{
+	_gnome_vfs_udisks2_remove_old_drives (volume_monitor_daemon);
+	update_fstab_drives (volume_monitor_daemon);
+	_gnome_vfs_udisks2_add_new_drives (volume_monitor_daemon);
+	update_mtab_volumes (volume_monitor_daemon);
+	update_unknown_volumes (volume_monitor_daemon);
+}
+
+static void
 gnome_vfs_volume_monitor_daemon_init (GnomeVFSVolumeMonitorDaemon *volume_monitor_daemon)
 {
-#ifdef USE_HAL
-	if (_gnome_vfs_hal_mounts_init (volume_monitor_daemon)) {
-		/* It worked, do use HAL */
-		dont_use_hald = FALSE;
-	} else {
-		/* Couldn't connect to HAL daemon, don't use HAL */
-		dont_use_hald = TRUE;
-	}
-#endif /* USE_HAL */
+	_gnome_vfs_udisks2_init (volume_monitor_daemon, update_local_drives_and_volumes);
 
 	_gnome_vfs_monitor_unix_mounts (fstab_changed,
 					volume_monitor_daemon,
@@ -186,8 +177,7 @@ gnome_vfs_volume_monitor_daemon_init (GnomeVFSVolumeMonitorDaemon *volume_monito
 					 NULL);
 								       
 	
-	update_fstab_drives (volume_monitor_daemon);
-	update_mtab_volumes (volume_monitor_daemon);
+	update_local_drives_and_volumes (volume_monitor_daemon);
 	update_connected_servers (volume_monitor_daemon);
 }
 
@@ -198,8 +188,7 @@ gnome_vfs_volume_monitor_daemon_force_probe (GnomeVFSVolumeMonitor *volume_monit
 	
 	volume_monitor_daemon = GNOME_VFS_VOLUME_MONITOR_DAEMON (volume_monitor);
 	
-	update_fstab_drives (volume_monitor_daemon);
-	update_mtab_volumes (volume_monitor_daemon);
+	update_local_drives_and_volumes (volume_monitor_daemon);
 	update_connected_servers (volume_monitor_daemon);
 }
 
@@ -213,6 +202,7 @@ gnome_vfs_volume_monitor_daemon_finalize (GObject *object)
 	volume_monitor_daemon = GNOME_VFS_VOLUME_MONITOR_DAEMON (object);
 		
 	_gnome_vfs_stop_monitoring_unix_mounts ();
+	_gnome_vfs_udisks2_shutdown (volume_monitor_daemon);
 
 	g_list_free_full (volume_monitor_daemon->last_mtab, (GDestroyNotify) _gnome_vfs_unix_mount_free);
 	
@@ -542,7 +532,7 @@ get_drive_name (GnomeVFSVolumeMonitor *volume_monitor,
 		GnomeVFSDrive *drive,
 		GnomeVFSUnixMountPoint *mount)
 {
-	char *name, *utf8_name, *rest, *end;
+	char *name, *utf8_name, *unique_name, *rest, *end;
 	int i, index;
 	struct { char *machine; char *readable; } readable_table[] = {
 		{ "floppy", N_("Floppy") },
@@ -613,7 +603,9 @@ get_drive_name (GnomeVFSVolumeMonitor *volume_monitor,
 	utf8_name = make_utf8 (name);
 	g_free (name);
 	
-	return _gnome_vfs_volume_monitor_uniquify_drive_name (volume_monitor, utf8_name);
+	unique_name = _gnome_vfs_volume_monitor_uniquify_drive_name (volume_monitor, utf8_name);
+	g_free (utf8_name);
+	return unique_name;
 }
 
 
@@ -696,7 +688,7 @@ update_fstab_drives (GnomeVFSVolumeMonitorDaemon *volume_monitor_daemon)
 {
 	GList *new_fstab;
 	GList *removed, *added;
-	GList *l;
+	GList *l, *next;
 	GnomeVFSUnixMountPoint *mount;
 	char *uri;
 	GnomeVFSDrive *drive;
@@ -705,6 +697,15 @@ update_fstab_drives (GnomeVFSVolumeMonitorDaemon *volume_monitor_daemon)
 	volume_monitor = GNOME_VFS_VOLUME_MONITOR (volume_monitor_daemon);
 
 	if (_gnome_vfs_get_unix_mount_table (&new_fstab)) {
+		for (l = new_fstab; l != NULL; l = next) {
+			next = l->next;
+			mount = l->data;
+			if (_gnome_vfs_udisks2_has_fstab_device (volume_monitor_daemon, mount->device_path)) {
+				_gnome_vfs_unix_mount_point_free (mount);
+				new_fstab = g_list_delete_link (new_fstab, l);
+			}
+		}
+
 		new_fstab = g_list_sort (new_fstab, (GCompareFunc) _gnome_vfs_unix_mount_point_compare);
 		
 		diff_sorted_lists (volume_monitor_daemon->last_fstab,
@@ -717,10 +718,9 @@ update_fstab_drives (GnomeVFSVolumeMonitorDaemon *volume_monitor_daemon)
 
 			drive = _gnome_vfs_volume_monitor_find_fstab_drive_by_activation_uri (volume_monitor, uri);
 
-			if (drive != NULL) {
+			/* Most lines have no drive, because users can't mount them. */
+			if (drive != NULL && drive->priv->hal_udi == NULL) {
 				_gnome_vfs_volume_monitor_disconnected (volume_monitor, drive);
-			} else {
-				g_warning ("removed drive not in old fstab list??");
 			}
 
 			g_free (uri);
@@ -732,12 +732,6 @@ update_fstab_drives (GnomeVFSVolumeMonitorDaemon *volume_monitor_daemon)
 			drive = create_drive_from_mount_point (volume_monitor, mount);
 
 			if (drive != NULL) {
-
-#ifdef USE_HAL
-				if (!dont_use_hald)
-					_gnome_vfs_hal_mounts_modify_drive (volume_monitor_daemon, drive);
-#endif /* USE_HAL */
-					
 				_gnome_vfs_volume_monitor_connected (volume_monitor, drive);
 				gnome_vfs_drive_unref (drive);
 			}
@@ -1001,10 +995,7 @@ update_mtab_volumes (GnomeVFSVolumeMonitorDaemon *volume_monitor_daemon)
 		
 			vol = create_vol_from_mount (volume_monitor, mount);
 			vol->priv->unix_device = unix_device;
-#ifdef USE_HAL
-			if (!dont_use_hald)
-				_gnome_vfs_hal_mounts_modify_volume (volume_monitor_daemon, vol);
-#endif /* USE_HAL */
+			_gnome_vfs_udisks2_modify_volume (volume_monitor_daemon, vol);
 			_gnome_vfs_volume_monitor_mounted (volume_monitor, vol);
 			gnome_vfs_volume_unref (vol);
 		}
@@ -1015,6 +1006,29 @@ update_mtab_volumes (GnomeVFSVolumeMonitorDaemon *volume_monitor_daemon)
 		g_list_free_full (volume_monitor_daemon->last_mtab, (GDestroyNotify) _gnome_vfs_unix_mount_free);
 		volume_monitor_daemon->last_mtab = new_mtab;
 	}
+}
+
+/* A mount can show up here before UDisks2 reports its device. */
+static void
+update_unknown_volumes (GnomeVFSVolumeMonitorDaemon *volume_monitor_daemon)
+{
+	GnomeVFSVolumeMonitor *volume_monitor = GNOME_VFS_VOLUME_MONITOR (volume_monitor_daemon);
+	GList *volumes, *l;
+
+	volumes = gnome_vfs_volume_monitor_get_mounted_volumes (volume_monitor);
+	for (l = volumes; l != NULL; l = l->next) {
+		GnomeVFSVolume *vol = l->data;
+
+		if (vol->priv->hal_udi == NULL && vol->priv->device_path != NULL &&
+		    _gnome_vfs_udisks2_has_device (volume_monitor_daemon, vol)) {
+			/* Clients have a copy, so announce the volume again. */
+			_gnome_vfs_volume_monitor_unmounted (volume_monitor, vol);
+			_gnome_vfs_udisks2_modify_volume (volume_monitor_daemon, vol);
+			_gnome_vfs_volume_monitor_mounted (volume_monitor, vol);
+		}
+		gnome_vfs_volume_unref (vol);
+	}
+	g_list_free (volumes);
 }
 
 /************************* connected server ***********************************/

@@ -47,7 +47,7 @@ print_drive (GnomeVFSDrive *drive)
 	g_print ("drive(%p)[dev: %s, mount: %s, device type: %d, icon: %s, name: %s, user_visible: %d, volume: %p]\n",
 		 drive,
 		 path?path:"(nil)",
-		 uri,
+		 uri != NULL ? uri : "",
 		 gnome_vfs_drive_get_device_type (drive),
 		 icon,
 		 name,

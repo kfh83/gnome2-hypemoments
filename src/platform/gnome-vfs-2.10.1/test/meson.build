@@ -9,7 +9,9 @@ foreach name : [
 	'directory',
 	'directory-visit',
 	'dirop',
+	'disconnect',
 	'dns-sd',
+	'drives',
 	'escape',
 	'find-directory',
 	'info',
@@ -68,6 +70,7 @@ foreach name, arguments : {
 	'queue': [],
 	'seek': [files('test.input', 'test.input')],
 	'address': [],
+	'disconnect': [],
 	'socket-buffer': [],
 	'types': [],
 	'uri': [],
@@ -106,18 +109,37 @@ configure_file(
 	output: 'GNOME_VFS_Daemon.server',
 	configuration: paths + {'LIBEXECDIR': meson.project_build_root() / 'daemon'},
 )
+daemon_env = {
+	'BONOBO_ACTIVATION_SERVER': activation_server.full_path(),
+	'BONOBO_ACTIVATION_PATH': meson.current_build_dir(),
+	'GNOME_VFS_MODULE_PATH': meson.project_build_root() / 'modules',
+	'GNOME_VFS_MODULE_CONFIG_PATH': meson.current_source_dir() / 'daemon-modules',
+	'VFS_PROGRAMS': meson.project_build_root() / 'programs',
+}
 test('daemon', run_bonobo,
 	args: [python, '--', files('check_daemon.py')],
-	env: {
-		'BONOBO_ACTIVATION_SERVER': activation_server.full_path(),
-		'BONOBO_ACTIVATION_PATH': meson.current_build_dir(),
-		'GNOME_VFS_MODULE_PATH': meson.project_build_root() / 'modules',
-		'GNOME_VFS_MODULE_CONFIG_PATH': meson.current_source_dir() / 'daemon-modules',
-		'VFS_PROGRAMS': meson.project_build_root() / 'programs',
-	},
+	env: daemon_env,
 	depends: [modules, vfs_daemon, vfs_programs, test_programs['shell'], activation_server],
 	timeout: 120,
 )
+
+# A fake service mounts file systems, which a private namespace allows without root.
+unshare = find_program('unshare', required: false)
+dbus_daemon = find_program('dbus-daemon', required: false)
+if udisks2_dep.found() and unshare.found() and dbus_daemon.found() and \
+		run_command(unshare, '--user', '--map-root-user', '--mount', 'true', check: false).returncode() == 0
+	fake_udisks2 = executable('fake-udisks2', 'fake-udisks2.c', dependencies: udisks2_dep)
+	test('drives', unshare,
+		args: ['--user', '--map-root-user', '--mount', python, files('support/with_system_bus.py'),
+			run_bonobo, python, '--', files('check_drives.py')],
+		env: daemon_env + {
+			'FAKE_UDISKS2': fake_udisks2.full_path(),
+			'TEST_DRIVES': test_programs['drives'].full_path(),
+		},
+		depends: [modules, vfs_daemon, fake_udisks2, test_programs['drives'], activation_server],
+		timeout: 240,
+	)
+endif
 
 # The module names the ssh program when it is built, so the test has its own copy.
 fs = import('fs')

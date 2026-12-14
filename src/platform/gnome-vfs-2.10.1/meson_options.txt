@@ -2,4 +2,5 @@ option('openssl', type: 'feature', value: 'enabled', description: 'Encrypted con
 option('gssapi', type: 'feature', value: 'enabled', description: 'Kerberos authentication for FTP and HTTP')
 option('samba', type: 'feature', value: 'enabled', description: 'Windows shares')
 option('cdda', type: 'feature', value: 'enabled', description: 'Audio CDs')
+option('udisks2', type: 'feature', value: 'enabled', description: 'Drives and removable media')
 option('ipv6', type: 'boolean', value: true, description: 'IPv6 connections')

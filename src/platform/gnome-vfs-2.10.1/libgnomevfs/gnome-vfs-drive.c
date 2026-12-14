@@ -379,25 +379,36 @@ gnome_vfs_drive_get_device_path (GnomeVFSDrive *drive)
  * gnome_vfs_drive_get_activation_uri:
  * @drive:
  *
+ * The location of the drive's mounted volume, or the place where the drive
+ * will be mounted when that is known before.
  *
- *
- * Returns: a newly allocated string
+ * Returns: a newly allocated string, or %NULL when the drive is not mounted
+ * and has no fixed place
  *
  * Since: 2.6
  */
 char *
 gnome_vfs_drive_get_activation_uri (GnomeVFSDrive *drive)
 {
-	return g_strdup (drive->priv->activation_uri);
+	GnomeVFSVolume *volume;
+	char *uri;
+
+	volume = gnome_vfs_drive_get_mounted_volume (drive);
+	if (volume == NULL)
+		return g_strdup (drive->priv->activation_uri);
+
+	uri = gnome_vfs_volume_get_activation_uri (volume);
+	gnome_vfs_volume_unref (volume);
+	return uri;
 }
 
 /** 
  * gnome_vfs_drive_get_hal_udi:
  * @drive:
  *
+ * The D-Bus path of the block device in UDisks2, which replaces HAL.
  *
- *
- * Returns: a newly allocated string
+ * Returns: a newly allocated string, or %NULL when UDisks2 does not know the drive
  *
  * Since: 2.6
  */

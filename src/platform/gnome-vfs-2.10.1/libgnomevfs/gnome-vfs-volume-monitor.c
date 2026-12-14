@@ -287,30 +287,6 @@ _gnome_vfs_volume_monitor_shutdown (void)
 
 
 
-#ifdef USE_HAL
-GnomeVFSVolume *
-_gnome_vfs_volume_monitor_find_volume_by_hal_udi (GnomeVFSVolumeMonitor *volume_monitor,
-						  const char *hal_udi)
-{
-	GList *l;
-	GnomeVFSVolume *vol, *ret;
-
-	/* Doesn't need locks, only called internally on main thread and doesn't write */
-	
-	ret = NULL;
-	for (l = volume_monitor->priv->mtab_volumes; l != NULL; l = l->next) {
-		vol = l->data;
-		if (vol->priv != NULL && vol->priv->hal_udi != NULL && 
-		    vol->priv->activation_uri != NULL && /* Hmm */
-		    strcmp (vol->priv->hal_udi, hal_udi) == 0) {
-			ret = vol;
-			break;
-		}
-	}
-	
-	return ret;
-}
-
 GnomeVFSDrive *
 _gnome_vfs_volume_monitor_find_drive_by_hal_udi (GnomeVFSVolumeMonitor *volume_monitor,
 						 const char           *hal_udi)
@@ -324,7 +300,6 @@ _gnome_vfs_volume_monitor_find_drive_by_hal_udi (GnomeVFSVolumeMonitor *volume_m
 	for (l = volume_monitor->priv->fstab_drives; l != NULL; l = l->next) {
 		drive = l->data;
 		if (drive->priv != NULL && drive->priv->hal_udi != NULL &&
-		    drive->priv->activation_uri != NULL && /* Hmm */
 		    strcmp (drive->priv->hal_udi, hal_udi) == 0) {
 			ret = drive;
 			break;
@@ -333,7 +308,6 @@ _gnome_vfs_volume_monitor_find_drive_by_hal_udi (GnomeVFSVolumeMonitor *volume_m
 
 	return ret;
 }
-#endif /* USE_HAL */
 
 GnomeVFSVolume *
 _gnome_vfs_volume_monitor_find_volume_by_device_path (GnomeVFSVolumeMonitor *volume_monitor,
@@ -679,13 +653,13 @@ _gnome_vfs_volume_monitor_disconnected (GnomeVFSVolumeMonitor *volume_monitor,
 
 	for (current_vol = vol_list; current_vol != NULL; current_vol = current_vol->next) {  
 		GnomeVFSVolume *volume;
-		volume = GNOME_VFS_VOLUME (vol_list->data);
+		volume = GNOME_VFS_VOLUME (current_vol->data);
 
 		_gnome_vfs_volume_unset_drive (volume, drive);
 		_gnome_vfs_drive_remove_volume (drive, volume);
 	}
 
-	g_list_free (vol_list);
+	gnome_vfs_drive_volume_list_free (vol_list);
 
 	g_signal_emit (volume_monitor, volume_monitor_signals[DRIVE_DISCONNECTED], 0, drive);
 

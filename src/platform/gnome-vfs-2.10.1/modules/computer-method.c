@@ -522,7 +522,7 @@ get_data_for_drive (GnomeVFSDrive *drive)
 				"X-Gnome-Drive=%ld",
 				name,
 				icon,
-				uri,
+				uri != NULL ? uri : "",
 				gnome_vfs_drive_get_id (drive));
 	g_free (uri);
 	g_free (name);

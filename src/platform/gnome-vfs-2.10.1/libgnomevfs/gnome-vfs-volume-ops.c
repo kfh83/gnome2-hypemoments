@@ -35,6 +35,8 @@
 #include "gnome-vfs-drive.h"
 #include "gnome-vfs-client.h"
 #include "gnome-vfs-private.h"
+#include "gnome-vfs-udisks2-ops.h"
+#include <gio/gio.h>
 
 #ifdef USE_VOLRMMOUNT
 
@@ -86,6 +88,7 @@ typedef struct {
 	char *argv[4];
 	char *mount_point;
 	char *device_path;
+	char *udisks2_block; /* NULL for what UDisks2 does not know */
 	GnomeVFSDeviceType device_type;
 	gboolean should_mount;
 	gboolean should_unmount;
@@ -100,7 +103,7 @@ typedef struct {
 } MountThreadInfo;
 
 static char *
-generate_mount_error_message (char *standard_error,
+generate_mount_error_message (const char *standard_error,
 			      GnomeVFSDeviceType device_type)
 {
 	char *message;
@@ -137,7 +140,7 @@ generate_mount_error_message (char *standard_error,
 }
 
 static char *
-generate_unmount_error_message (char *standard_error,
+generate_unmount_error_message (const char *standard_error,
 				GnomeVFSDeviceType device_type)
 {
 	char *message;
@@ -185,11 +188,6 @@ report_mount_result (gpointer callback_data)
 
 	info = callback_data;
 
-	/* We want to force probing here so that the daemon
-	   can refresh and tell us (and everyone else) of the new
-	   volume before we call the callback */
-	force_probe ();
-	
 	(info->callback) (info->succeeded,
 			  info->error_message,
 			  info->detailed_error_message,
@@ -202,11 +200,58 @@ report_mount_result (gpointer callback_data)
 	}
 	g_free (info->mount_point);
 	g_free (info->device_path);
+	g_free (info->udisks2_block);
 	g_free (info->error_message);
 	g_free (info->detailed_error_message);
 	g_free (info);
 	
 	return FALSE;
+}
+
+static gboolean
+probe_after_mount (gpointer callback_data)
+{
+	/* We want to force probing here so that the daemon
+	   can refresh and tell us (and everyone else) of the new
+	   volume before we call the callback */
+	force_probe ();
+
+	/* What the daemon tells waits for the main loop to be idle, so
+	   the callback has to wait longer. */
+	g_idle_add_full (G_PRIORITY_LOW, report_mount_result, callback_data, NULL);
+	return FALSE;
+}
+
+static void
+run_udisks2_operation (MountThreadInfo *info)
+{
+	GError *error = NULL;
+
+	if (info->should_eject) {
+		info->succeeded = _gnome_vfs_udisks2_eject (info->udisks2_block, &error);
+	} else if (info->should_mount) {
+		info->succeeded = _gnome_vfs_udisks2_mount (info->udisks2_block, &error);
+	} else {
+		info->succeeded = _gnome_vfs_udisks2_unmount (info->udisks2_block, &error);
+	}
+	if (info->succeeded) {
+		return;
+	}
+
+	if (info->should_eject) {
+		info->error_message = g_strdup (_("Unable to eject media"));
+	} else if (info->should_mount) {
+		/* Only a block device with a file system can be mounted. */
+		gboolean is_empty = g_error_matches (error, G_DBUS_ERROR, G_DBUS_ERROR_UNKNOWN_METHOD)
+			|| g_error_matches (error, G_DBUS_ERROR, G_DBUS_ERROR_UNKNOWN_INTERFACE);
+
+		info->error_message = generate_mount_error_message (is_empty ? "No medium found" : error->message,
+								    info->device_type);
+	} else {
+		info->error_message = generate_unmount_error_message (error->message, info->device_type);
+	}
+	info->detailed_error_message = g_strdup (error->message);
+	g_error_free (error);
 }
 
 static void *
@@ -227,7 +272,9 @@ mount_unmount_thread (void *arg)
 	info->error_message = NULL;
 	info->detailed_error_message = NULL;
 
-	if (info->should_mount || info->should_unmount) {
+	if (info->udisks2_block != NULL) {
+		run_udisks2_operation (info);
+	} else if (info->should_mount || info->should_unmount) {
 		error = NULL;
 		if (g_spawn_sync (NULL,
 				   info->argv,
@@ -260,7 +307,7 @@ mount_unmount_thread (void *arg)
 		}
 	}
 
-	if (info->should_eject) {
+	if (info->udisks2_block == NULL && info->should_eject) {
 #ifdef __FreeBSD__
 	    	char *argv[5] = {
 		    	"cdcontrol",
@@ -317,7 +364,7 @@ mount_unmount_thread (void *arg)
 		}
 	}
 
-	g_idle_add (report_mount_result, info);	
+	g_idle_add (probe_after_mount, info);	
 	
 	pthread_exit (NULL); 	
 	
@@ -328,6 +375,7 @@ mount_unmount_thread (void *arg)
 static void
 mount_unmount_operation (const char *mount_point,
 			 const char *device_path,
+			 const char *udisks2_block,
 			 GnomeVFSDeviceType device_type,
 			 gboolean should_mount,
 			 gboolean should_unmount,
@@ -382,6 +430,7 @@ mount_unmount_operation (const char *mount_point,
 	
 	mount_info->mount_point = g_strdup (mount_point);
 	mount_info->device_path = g_strdup (device_path);
+	mount_info->udisks2_block = g_strdup (udisks2_block);
 	mount_info->device_type = device_type;
 	mount_info->should_mount = should_mount;
 	mount_info->should_unmount = should_unmount;
@@ -537,6 +586,7 @@ gnome_vfs_volume_unmount (GnomeVFSVolume *volume,
 		device_path = gnome_vfs_volume_get_device_path (volume);
 		mount_unmount_operation (mount_path,
 					 device_path,
+					 volume->priv->hal_udi,
 					 gnome_vfs_volume_get_device_type (volume),
 					 FALSE, TRUE, FALSE,
 					 callback, user_data);
@@ -576,6 +626,7 @@ gnome_vfs_volume_eject (GnomeVFSVolume *volume,
 		device_path = gnome_vfs_volume_get_device_path (volume);
 		mount_unmount_operation (mount_path,
 					 device_path,
+					 volume->priv->hal_udi,
 					 gnome_vfs_volume_get_device_type (volume),
 					 FALSE, TRUE, TRUE,
 					 callback, user_data);
@@ -604,11 +655,12 @@ gnome_vfs_drive_mount (GnomeVFSDrive  *drive,
 	char *mount_path, *device_path, *uri;
 	
 	uri = gnome_vfs_drive_get_activation_uri (drive);
-	mount_path = gnome_vfs_get_local_path_from_uri (uri);
+	mount_path = uri != NULL ? gnome_vfs_get_local_path_from_uri (uri) : NULL;
 	g_free (uri);
 	device_path = gnome_vfs_drive_get_device_path (drive);
 	mount_unmount_operation (mount_path,
 				 device_path,
+				 drive->priv->hal_udi,
 				 GNOME_VFS_DEVICE_TYPE_UNKNOWN,
 				 TRUE, FALSE, FALSE,
 				 callback, user_data);
@@ -696,11 +748,12 @@ gnome_vfs_drive_eject (GnomeVFSDrive  *drive,
 		char *mount_path, *device_path, *uri;
 	
 		uri = gnome_vfs_drive_get_activation_uri (drive);
-		mount_path = gnome_vfs_get_local_path_from_uri (uri);
+		mount_path = uri != NULL ? gnome_vfs_get_local_path_from_uri (uri) : NULL;
 		g_free (uri);
 		device_path = gnome_vfs_drive_get_device_path (drive);
 		mount_unmount_operation (mount_path,
 					 device_path,
+					 drive->priv->hal_udi,
 					 GNOME_VFS_DEVICE_TYPE_UNKNOWN,
 					 FALSE, FALSE, TRUE,
 					 callback, user_data);

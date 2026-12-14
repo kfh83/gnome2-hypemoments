@@ -88,6 +88,7 @@ libxml2-dev
 libxslt1-dev
 
 # Tests
+dbus-daemon
 libclang-rt-19-dev
 openssh-sftp-server
 openssl

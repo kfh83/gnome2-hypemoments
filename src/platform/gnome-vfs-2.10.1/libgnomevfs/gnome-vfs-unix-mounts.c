@@ -234,33 +234,15 @@ get_mtab_monitor_file (void)
 gboolean
 _gnome_vfs_get_current_unix_mounts (GList **return_list)
 {
-	static time_t last_mtime = 0;
-	static off_t last_size = 0;
 	struct mntent *mntent;
 	FILE *file;
 	char *read_file;
-	char *stat_file;
-	struct stat sb;
 	GnomeVFSUnixMount *mount_entry;
 	GHashTable *mounts_hash;
 	
 	read_file = get_mtab_read_file ();
-	stat_file = get_mtab_monitor_file ();
 
 	*return_list = NULL;
-
-	if (stat (stat_file, &sb) < 0) {
-		g_warning ("Unable to stat %s: %s", stat_file,
-			   g_strerror (errno));
-		return TRUE;
-	}
-
-	if (sb.st_mtime == last_mtime && sb.st_size == last_size) {
-		return FALSE;
-	}
-
-	last_mtime = sb.st_mtime;
-	last_size = sb.st_size;
 
 	file = setmntent (read_file, "r");
 	if (file == NULL) {
@@ -532,32 +514,15 @@ get_fstab_file (void)
 gboolean
 _gnome_vfs_get_unix_mount_table (GList **return_list)
 {
-	static time_t last_mtime = 0;
-	static off_t last_size = 0;
 	struct mntent *mntent;
 	FILE *file;
 	char *read_file;
-	char *stat_file;
 	char *opt, *opt_end;
-	struct stat sb;
 	GnomeVFSUnixMountPoint *mount_entry;
 	
-	stat_file = read_file = get_fstab_file ();
+	read_file = get_fstab_file ();
 
 	*return_list = NULL;
-
-	if (stat (stat_file, &sb) < 0) {
-		g_warning ("Unable to stat %s: %s", stat_file,
-			   g_strerror (errno));
-		return TRUE;
-	}
-
-	if (sb.st_mtime == last_mtime && sb.st_size == last_size) {
-		return FALSE;
-	}
-
-	last_mtime = sb.st_mtime;
-	last_size = sb.st_size;
 
 	file = setmntent (read_file, "r");
 	if (file == NULL) {

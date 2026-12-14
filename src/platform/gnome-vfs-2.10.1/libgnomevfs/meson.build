@@ -167,6 +167,7 @@ libgnomevfs = library('gnomevfs-2',
 	'gnome-vfs-ssl.c',
 	'gnome-vfs-thread-pool.c',
 	'gnome-vfs-transform.c',
+	'gnome-vfs-udisks2-ops.c',
 	'gnome-vfs-uri.c',
 	'gnome-vfs-utils.c',
 	'gnome-vfs-volume-monitor-client.c',
@@ -202,9 +203,9 @@ meson.override_dependency('gnome-vfs-module-2.0', vfs_dep)
 
 # What the daemon alone does to watch the drives.
 libgnomevfsdaemon = static_library('gnomevfsdaemon-2',
-	'gnome-vfs-hal-mounts.c',
+	'gnome-vfs-udisks2-mounts.c',
 	'gnome-vfs-unix-mounts.c',
 	'gnome-vfs-volume-monitor-daemon.c',
 	c_args: [path_args, '-DG_LOG_DOMAIN="libgnomevfs"'],
-	dependencies: vfs_dep,
+	dependencies: [vfs_dep, udisks2_dep],
 )

@@ -60,7 +60,7 @@ struct _GnomeVFSVolumePrivate {
 	char *device_path;
 	dev_t unix_device;
 
-	/* Only for HAL devices: */
+	/* Only for UDisks2 devices, the D-Bus path of the block device: */
 	char *hal_udi;
 
 	/* Only for connected servers */
@@ -83,7 +83,7 @@ struct _GnomeVFSDrivePrivate {
 	gboolean is_user_visible;
 	gboolean is_connected;
 
-	/* Only for HAL devices: */
+	/* Only for UDisks2 devices, the D-Bus path of the block device: */
 	char *hal_udi;
 
 	gboolean must_eject_at_unmount;
@@ -132,13 +132,8 @@ GnomeVFSDrive * _gnome_vfs_volume_monitor_find_fstab_drive_by_activation_uri (Gn
 GnomeVFSVolume *_gnome_vfs_volume_monitor_find_connected_server_by_gconf_id  (GnomeVFSVolumeMonitor *volume_monitor,
 									      const char            *id);
 
-#ifdef USE_HAL
-GnomeVFSVolume *_gnome_vfs_volume_monitor_find_volume_by_hal_udi (GnomeVFSVolumeMonitor *volume_monitor,
-								  const char            *hal_udi);
 GnomeVFSDrive *_gnome_vfs_volume_monitor_find_drive_by_hal_udi   (GnomeVFSVolumeMonitor *volume_monitor,
 								  const char            *hal_udi);
-
-#endif /* USE_HAL */
 
 GnomeVFSVolume *_gnome_vfs_volume_monitor_find_volume_by_device_path (GnomeVFSVolumeMonitor *volume_monitor,
 								      const char            *device_path);

@@ -291,9 +291,9 @@ gnome_vfs_volume_get_activation_uri (GnomeVFSVolume *volume)
  * gnome_vfs_volume_get_hal_udi:
  * @volume:
  *
+ * The D-Bus path of the block device in UDisks2, which replaces HAL.
  *
- *
- * Returns: a newly allocated string
+ * Returns: a newly allocated string, or %NULL when UDisks2 does not know the volume
  *
  * Since: 2.6
  */
