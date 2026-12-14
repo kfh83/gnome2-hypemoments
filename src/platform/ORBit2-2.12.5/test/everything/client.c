@@ -1867,6 +1867,13 @@ testPingPong (test_TestFactory   factory,
 	g_assert (ORBit_small_get_servant (l_objref) != NULL);
 	g_assert (ev->_major == CORBA_NO_EXCEPTION);
 	
+	/* A method of a known interface that the local object doesn't have */
+	g_assert (test_BaseServer__classid != 0);
+	test_BaseServer__get_attribPolymorphic (l_objref, ev);
+	g_assert (ev->_major == CORBA_SYSTEM_EXCEPTION);
+	g_assert (!strcmp (ev->_id, ex_CORBA_BAD_OPERATION));
+	CORBA_exception_free (ev);
+
 	before_remote_hash = CORBA_Object_hash (l_objref, 0, ev);
 
 

@@ -2576,6 +2576,10 @@ get_c_method (CORBA_Object                 obj,
 	    class_id >= VEPV_CACHE_SIZE (pobj->vepvmap_cache) )
 		return NULL;
 
+	/* Entry 0 belongs to ServantBase: the servant lacks the interface */
+	if (!pobj->vepvmap_cache [class_id])
+		return NULL;
+
 	epv_start = (guchar *) (*servant)->vepv [ pobj->vepvmap_cache [class_id] ];
 
 	if (!epv_start)

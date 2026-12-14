@@ -952,8 +952,11 @@ ORBit_small_invoke_adaptor (ORBit_OAObject     adaptor_obj,
 	giop_send_buffer_write (send_buffer, recv_buffer->connection, FALSE);
 	giop_send_buffer_unuse (send_buffer);
 
-	if (m_data->ret && tc->kind != CORBA_tk_void) {
-		switch (m_data->ret->kind) {
+	if ((tc = m_data->ret) && tc->kind != CORBA_tk_void) {
+		while (tc->kind == CORBA_tk_alias)
+			tc = tc->subtypes [0];
+
+		switch (tc->kind) {
 		case BASE_TYPES:
 			break;
 		case CORBA_tk_objref:
