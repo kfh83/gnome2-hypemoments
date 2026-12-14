@@ -9,6 +9,7 @@ foreach component : [
 	'ORBit2',
 	'GConf',
 	'libbonobo',
+	'gnome-mime-data',
 ]
 	subproject(component)
 endforeach

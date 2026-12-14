@@ -2044,7 +2044,7 @@ text/x-literate-haskell
 
 text/x-lua
 	can_be_executable=TRUE
-	description=Lua source code
+	_description=Lua source code
 	_category=Software Development/Source Code
 
 text/x-lyx
