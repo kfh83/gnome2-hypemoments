@@ -25,7 +25,7 @@
 
 #include <glib.h>
 
-GIOChannel *    yelp_io_channel_new_file    (gchar    *file,
-					     GError  **error);
+GIOChannel *    yelp_io_channel_new_file    (const gchar *file,
+					     GError     **error);
 
 #endif /* __YELP_IO_CHANNEL_H__ */

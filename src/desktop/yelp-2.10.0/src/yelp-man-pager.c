@@ -40,15 +40,12 @@
 #include "yelp-man-parser.h"
 #include "yelp-settings.h"
 
-#define STYLESHEET_PATH DATADIR"/yelp/xslt/"
-#define MAN_STYLESHEET  STYLESHEET_PATH"man2html.xsl"
+#define MAN_STYLESHEET  "xslt/man2html.xsl"
 
 struct _YelpManPagerPriv {
     gpointer unused;
 };
 
-static void           man_pager_class_init   (YelpManPagerClass *klass);
-static void           man_pager_init         (YelpManPager      *pager);
 static void           man_pager_dispose      (GObject           *gobject);
 
 static xmlDocPtr      man_pager_parse        (YelpPager        *pager);
@@ -58,40 +55,14 @@ static const gchar *  man_pager_resolve_frag (YelpPager        *pager,
 					      const gchar      *frag_id);
 static GtkTreeModel * man_pager_get_sections (YelpPager        *pager);
 
-static YelpPagerClass *parent_class;
-
-GType
-yelp_man_pager_get_type (void)
-{
-    static GType type = 0;
-
-    if (!type) {
-	static const GTypeInfo info = {
-	    sizeof (YelpManPagerClass),
-	    NULL,
-	    NULL,
-	    (GClassInitFunc) man_pager_class_init,
-	    NULL,
-	    NULL,
-	    sizeof (YelpManPager),
-	    0,
-	    (GInstanceInitFunc) man_pager_init,
-	};
-	type = g_type_register_static (YELP_TYPE_XSLT_PAGER,
-				       "YelpManPager", 
-				       &info, 0);
-    }
-    return type;
-}
+G_DEFINE_TYPE (YelpManPager, yelp_man_pager, YELP_TYPE_XSLT_PAGER)
 
 static void
-man_pager_class_init (YelpManPagerClass *klass)
+yelp_man_pager_class_init (YelpManPagerClass *klass)
 {
     GObjectClass   *object_class = G_OBJECT_CLASS (klass);
     YelpPagerClass *pager_class  = YELP_PAGER_CLASS (klass);
     YelpXsltPagerClass *xslt_class = YELP_XSLT_PAGER_CLASS (klass);
-
-    parent_class = g_type_class_peek_parent (klass);
 
     object_class->dispose = man_pager_dispose;
 
@@ -105,7 +76,7 @@ man_pager_class_init (YelpManPagerClass *klass)
 }
 
 static void
-man_pager_init (YelpManPager *pager)
+yelp_man_pager_init (YelpManPager *pager)
 {
     YelpManPagerPriv *priv;
 
@@ -119,8 +90,9 @@ man_pager_dispose (GObject *object)
     YelpManPager *pager = YELP_MAN_PAGER (object);
 
     g_free (pager->priv);
+    pager->priv = NULL;
 
-    G_OBJECT_CLASS (parent_class)->dispose (object);
+    G_OBJECT_CLASS (yelp_man_pager_parent_class)->dispose (object);
 }
 
 /******************************************************************************/
@@ -146,9 +118,9 @@ man_pager_parse (YelpPager *pager)
     gchar         *filename;
     YelpManParser *parser;
     xmlDocPtr      doc;
-    GError        *error;
+    GError        *error = NULL;
 
-    g_return_val_if_fail (YELP_IS_MAN_PAGER (pager), FALSE);
+    g_return_val_if_fail (YELP_IS_MAN_PAGER (pager), NULL);
 
     doc_info = yelp_pager_get_doc_info (pager);
     filename = yelp_doc_info_get_filename (doc_info);
@@ -156,17 +128,18 @@ man_pager_parse (YelpPager *pager)
     g_object_ref (pager);
 
     parser = yelp_man_parser_new ();
-    doc = yelp_man_parser_parse_file (parser, filename);
+    doc = filename ? yelp_man_parser_parse_file (parser, filename) : NULL;
     yelp_man_parser_free (parser);
 
     if (doc == NULL) {
 	g_set_error (&error, YELP_ERROR, YELP_ERROR_NO_DOC,
 		     _("The file ‘%s’ could not be parsed.  Either the file "
 		       "does not exist, or it is formatted incorrectly."),
-		     filename);
+		     filename ? filename : "");
 	yelp_pager_error (pager, error);
     }
 
+    g_free (filename);
     g_object_unref (pager);
 
     return doc;
@@ -178,11 +151,20 @@ man_pager_params (YelpPager *pager)
     gchar **params;
     gint params_i = 0;
     gint params_max = 10;
+    gchar *xslt_dir;
 
     params = g_new0 (gchar *, params_max);
+    yelp_settings_params (&params, &params_i, &params_max);
 
+    if (params_i + 4 >= params_max) {
+	params_max += 10;
+	params = g_renew (gchar *, params, params_max);
+    }
+
+    xslt_dir = yelp_settings_get_data_file ("xslt");
     params[params_i++] = "stylesheet_path";
-    params[params_i++] = g_strdup_printf ("\"file://%s\"", STYLESHEET_PATH);
+    params[params_i++] = g_strdup_printf ("\"file://%s/\"", xslt_dir);
+    g_free (xslt_dir);
 
     params[params_i] = NULL;
 

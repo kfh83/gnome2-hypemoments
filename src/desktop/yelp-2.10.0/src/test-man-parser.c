@@ -19,6 +19,9 @@
  * Author: Shaun McCance <shaunm@gnome.org>
  */
 
+#include <stdio.h>
+#include <libgnomevfs/gnome-vfs.h>
+
 #include "yelp-man-parser.h"
 #include "yelp-utils.h"
 
@@ -34,18 +37,23 @@ main (gint argc, gchar **argv)
 	return 1;
     }
 
+    gnome_vfs_init ();
+
     parser = yelp_man_parser_new ();
     doc_info = yelp_doc_info_get (argv[1]);
     if (!doc_info) {
 	printf ("Failed to load URI: %s\n", argv[1]);
+	yelp_man_parser_free (parser);
 	return -1;
     }
     doc = yelp_man_parser_parse_doc (parser, doc_info);
 
     yelp_man_parser_free (parser);
 
-    xmlDocDump (stdout, doc);
-    xmlFreeDoc (doc);
+    if (doc) {
+	xmlDocDump (stdout, doc);
+	xmlFreeDoc (doc);
+    }
 
     return 0;
 }

@@ -37,7 +37,6 @@
 #include <libgnomeui/gnome-client.h>
 #include <string.h>
 #include <stdlib.h>
-#include <gtkmozembed.h>
 
 #include "GNOME_Yelp.h"
 #include "yelp-window.h"
@@ -75,7 +74,7 @@ static int            main_save_session       (GnomeClient          *client,
 static void           main_client_die         (GnomeClient          *client, 
 					       gpointer              cdata);
 
-static gboolean	      main_restore_session    (void);
+static gboolean	      main_restore_session    (gpointer              data);
 
 struct poptOption options[] = {
 	{
@@ -244,13 +243,13 @@ main_save_session (GnomeClient        *client,
 		/* Get the URI of each window */
 		urls = g_strdup_printf ("--open-urls=\"%s", list->_buffer[0]);
 		
-		for (i=1; i < list->_length; i++) {
-			gchar *tmp;
-			
-			tmp = g_strconcat (urls, ";", list->_buffer[i], NULL);
-			g_free (urls);
-			urls = tmp;
-		}
+	for (guint j = 1; j < list->_length; j++) {
+		gchar *tmp;
+		
+		tmp = g_strconcat (urls, ";", list->_buffer[j], NULL);
+		g_free (urls);
+		urls = tmp;
+	}
 
 		argv[arg_len - 1] = g_strconcat (urls, "\"", NULL);
 		g_free (urls);
@@ -263,6 +262,7 @@ main_save_session (GnomeClient        *client,
 		g_free (argv[i]);
 	}
 	
+	CORBA_free (list);
 	g_free (argv);
 
 	return TRUE;
@@ -276,7 +276,7 @@ main_client_die (GnomeClient *client,
 }
 
 static gboolean
-main_restore_session (void)
+main_restore_session (gpointer data)
 {
 	CORBA_Object yelp_base;
 
@@ -333,8 +333,6 @@ main (int argc, char **argv)
 
 	gnome_vfs_init ();
 
-	gtk_moz_embed_set_comp_path (MOZILLA_HOME);
-	
 	/* Commandline parsing is done here */
 	g_object_get (G_OBJECT (program),
 		      GNOME_PARAM_POPT_CONTEXT, &poptCon,
@@ -378,7 +376,7 @@ main (int argc, char **argv)
         
 	        /* If started by session, restore from last session */
 		if (session_started) {
-			g_idle_add ((GSourceFunc) main_restore_session, NULL);
+			g_idle_add (main_restore_session, NULL);
 		} else {
 			g_idle_add ((GSourceFunc) main_idle_start, url);
 		}

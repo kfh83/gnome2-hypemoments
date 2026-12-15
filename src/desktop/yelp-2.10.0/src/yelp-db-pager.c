@@ -47,9 +47,8 @@
 #define d(x)
 #endif
 
-#define STYLESHEET_PATH DATADIR"/yelp/xslt/"
-#define DB_STYLESHEET   STYLESHEET_PATH"db2html.xsl"
-#define DB_TITLE        STYLESHEET_PATH"db-title.xsl"
+#define DB_STYLESHEET   "xslt/db2html.xsl"
+#define DB_TITLE        "xslt/db-title.xsl"
 
 #define BOOK_CHUNK_DEPTH 2
 #define ARTICLE_CHUNK_DEPTH 1
@@ -83,8 +82,6 @@ struct _DBWalker {
     xsltStylesheetPtr       titleStylesheet;
 };
 
-static void           db_pager_class_init   (YelpDBPagerClass *klass);
-static void           db_pager_init         (YelpDBPager      *pager);
 static void           db_pager_dispose      (GObject          *gobject);
 
 static void           db_pager_cancel       (YelpPager        *pager);
@@ -101,40 +98,14 @@ static gboolean        node_is_chunk        (DBWalker         *walker);
 static gboolean        node_is_division     (DBWalker         *walker);
 static gchar *         node_get_title       (DBWalker         *walker);
 
-static YelpPagerClass *parent_class;
-
-GType
-yelp_db_pager_get_type (void)
-{
-    static GType type = 0;
-
-    if (!type) {
-	static const GTypeInfo info = {
-	    sizeof (YelpDBPagerClass),
-	    NULL,
-	    NULL,
-	    (GClassInitFunc) db_pager_class_init,
-	    NULL,
-	    NULL,
-	    sizeof (YelpDBPager),
-	    0,
-	    (GInstanceInitFunc) db_pager_init,
-	};
-	type = g_type_register_static (YELP_TYPE_XSLT_PAGER,
-				       "YelpDBPager", 
-				       &info, 0);
-    }
-    return type;
-}
+G_DEFINE_TYPE (YelpDBPager, yelp_db_pager, YELP_TYPE_XSLT_PAGER)
 
 static void
-db_pager_class_init (YelpDBPagerClass *klass)
+yelp_db_pager_class_init (YelpDBPagerClass *klass)
 {
     GObjectClass   *object_class = G_OBJECT_CLASS (klass);
     YelpPagerClass *pager_class  = YELP_PAGER_CLASS (klass);
     YelpXsltPagerClass *xslt_class = YELP_XSLT_PAGER_CLASS (klass);
-
-    parent_class = g_type_class_peek_parent (klass);
 
     object_class->dispose = db_pager_dispose;
 
@@ -150,7 +121,7 @@ db_pager_class_init (YelpDBPagerClass *klass)
 }
 
 static void
-db_pager_init (YelpDBPager *pager)
+yelp_db_pager_init (YelpDBPager *pager)
 {
     YelpDBPagerPriv *priv;
 
@@ -170,13 +141,18 @@ db_pager_dispose (GObject *object)
 {
     YelpDBPager *pager = YELP_DB_PAGER (object);
 
-    g_object_unref (pager->priv->sects);
-    g_hash_table_destroy (pager->priv->frags_hash);
+    if (pager->priv) {
+	if (pager->priv->sects)
+	    g_object_unref (pager->priv->sects);
+	if (pager->priv->frags_hash)
+	    g_hash_table_destroy (pager->priv->frags_hash);
 
-    g_free (pager->priv->root_id);
-    g_free (pager->priv);
+	g_free (pager->priv->root_id);
+	g_free (pager->priv);
+	pager->priv = NULL;
+    }
 
-    G_OBJECT_CLASS (parent_class)->dispose (object);
+    G_OBJECT_CLASS (yelp_db_pager_parent_class)->dispose (object);
 }
 
 /******************************************************************************/
@@ -208,21 +184,22 @@ db_pager_parse (YelpPager *pager)
 {
     YelpDBPagerPriv *priv;
     YelpDocInfo     *doc_info;
-    gchar           *filename;
+    gchar           *filename = NULL;
+    gchar           *title_xsl = NULL;
 
-    xmlParserCtxtPtr parserCtxt;
-    xmlDocPtr doc;
+    xmlParserCtxtPtr parserCtxt = NULL;
+    xmlDocPtr doc = NULL;
 
-    DBWalker    *walker;
-    xmlChar     *id;
+    DBWalker    *walker = NULL;
+    xmlChar     *id = NULL;
     GError      *error = NULL;
 
     d (g_print ("db_pager_parse\n"));
 
-    doc_info = yelp_pager_get_doc_info (pager);
-
     g_return_val_if_fail (pager != NULL, NULL);
     g_return_val_if_fail (YELP_IS_DB_PAGER (pager), NULL);
+
+    doc_info = yelp_pager_get_doc_info (pager);
     priv = YELP_DB_PAGER (pager)->priv;
 
     g_object_ref (pager);
@@ -231,6 +208,14 @@ db_pager_parse (YelpPager *pager)
 	goto done;
 
     filename = yelp_doc_info_get_filename (doc_info);
+    if (!filename) {
+	g_set_error (&error, YELP_ERROR, YELP_ERROR_NO_DOC,
+		     _("The file ‘%s’ could not be parsed. Either the file "
+		       "does not exist, or it is not well-formed XML."),
+		     "");
+	yelp_pager_error (pager, error);
+	goto done;
+    }
 
     parserCtxt = xmlNewParserCtxt ();
     doc = xmlCtxtReadFile (parserCtxt,
@@ -255,18 +240,33 @@ db_pager_parse (YelpPager *pager)
     walker->doc       = doc;
     walker->cur       = xmlDocGetRootElement (walker->doc);
 
-    walker->titleStylesheet = xsltParseStylesheetFile (DB_TITLE);
+    if (!walker->cur) {
+	g_set_error (&error, YELP_ERROR, YELP_ERROR_NO_DOC,
+		     _("The file ‘%s’ could not be parsed. Either the file "
+		       "does not exist, or it is not well-formed XML."),
+		     filename);
+	yelp_pager_error (pager, error);
+	xmlFreeDoc (doc);
+	doc = NULL;
+	goto done;
+    }
 
-    if (!xmlStrcmp (xmlDocGetRootElement (doc)->name, BAD_CAST "book"))
+    title_xsl = yelp_settings_get_data_file (DB_TITLE);
+    walker->titleStylesheet = xsltParseStylesheetFile (BAD_CAST title_xsl);
+
+    if (!xmlStrcmp (walker->cur->name, BAD_CAST "book"))
 	priv->max_depth = walker->max_depth = BOOK_CHUNK_DEPTH;
     else
 	priv->max_depth = walker->max_depth = ARTICLE_CHUNK_DEPTH;
 
-    id = xmlGetProp (walker->cur, "id");
-    if (id)
-	priv->root_id = g_strdup (id);
-    else
+    id = xmlGetProp (walker->cur, BAD_CAST "id");
+    g_free (priv->root_id);
+    if (id) {
+	priv->root_id = g_strdup ((const gchar *) id);
+	xmlFree (id);
+    } else {
 	priv->root_id = g_strdup ("index");
+    }
 
     EVENTS_PENDING;
     CANCEL_CHECK;
@@ -274,10 +274,14 @@ db_pager_parse (YelpPager *pager)
     walker_walk_xml (walker);
 
  done:
-    xsltFreeStylesheet (walker->titleStylesheet);
+    if (walker) {
+	if (walker->titleStylesheet)
+	    xsltFreeStylesheet (walker->titleStylesheet);
+	g_free (walker);
+    }
 
+    g_free (title_xsl);
     g_free (filename);
-    g_free (walker);
 
     if (parserCtxt)
 	xmlFreeParserCtxt (parserCtxt);
@@ -291,17 +295,14 @@ static gchar **
 db_pager_params (YelpPager *pager)
 {
     YelpDBPagerPriv *priv;
-    YelpDocInfo     *doc_info;
     gchar **params;
     gint params_i = 0;
     gint params_max = 20;
 
     d (g_print ("db_pager_process\n"));
 
-    doc_info = yelp_pager_get_doc_info (pager);
-
-    g_return_val_if_fail (pager != NULL, FALSE);
-    g_return_val_if_fail (YELP_IS_DB_PAGER (pager), FALSE);
+    g_return_val_if_fail (pager != NULL, NULL);
+    g_return_val_if_fail (YELP_IS_DB_PAGER (pager), NULL);
     priv = YELP_DB_PAGER (pager)->priv;
 
     if (yelp_pager_get_state (pager) >= YELP_PAGER_STATE_ERROR)
@@ -337,12 +338,12 @@ db_pager_cancel (YelpPager *pager)
     yelp_pager_set_state (pager, YELP_PAGER_STATE_INVALID);
 
     gtk_tree_store_clear (GTK_TREE_STORE (priv->sects));
-    g_hash_table_foreach_remove (priv->frags_hash, (GHRFunc) gtk_true, NULL);
+    g_hash_table_remove_all (priv->frags_hash);
 
     g_free (priv->root_id);
     priv->root_id = NULL;
 
-    YELP_PAGER_CLASS (parent_class)->cancel (pager);
+    YELP_PAGER_CLASS (yelp_db_pager_parent_class)->cancel (pager);
 }
 
 static const gchar *
@@ -380,12 +381,12 @@ static void
 walker_walk_xml (DBWalker *walker)
 {
     xmlChar     *id    = NULL;
-    xmlChar     *title = NULL;
-    gchar       *old_id;
+    gchar       *title = NULL;
+    gchar       *old_id = NULL;
     xmlNodePtr   cur;
     xmlNodePtr   old_cur;
     GtkTreeIter  iter;
-    GtkTreeIter *old_iter;
+    GtkTreeIter *old_iter = NULL;
     YelpDBPagerPriv *priv = walker->pager->priv;
 
     if (walker->depth == 0) {
@@ -394,16 +395,16 @@ walker_walk_xml (DBWalker *walker)
 	    if (cur->type == XML_PI_NODE)
 		if (!xmlStrcmp (cur->name,
 				(const xmlChar *) "yelp:chunk-depth")) {
-		    gint max = atoi (cur->content);
+		    gint max = atoi ((const char*) cur->content);
 		    if (max)
 			priv->max_depth = walker->max_depth = max;
 		    break;
 		}
     }
 
-    id = xmlGetProp (walker->cur, "id");
+    id = xmlGetProp (walker->cur, BAD_CAST "id");
     if (!id && walker->cur->parent->type == XML_DOCUMENT_NODE) {
-	id = xmlStrdup ("__yelp_toc");
+	id = xmlStrdup (BAD_CAST "__yelp_toc");
     }
 
     if (node_is_chunk (walker)) {
@@ -420,7 +421,7 @@ walker_walk_xml (DBWalker *walker)
 				-1);
 
 	    old_id          = walker->page_id;
-	    walker->page_id = id;
+	    walker->page_id = (char*) id;
 
 	    old_iter     = walker->iter;
 
@@ -438,7 +439,7 @@ walker_walk_xml (DBWalker *walker)
 
     if (id) {
 	g_hash_table_insert (priv->frags_hash,
-			     g_strdup (id),
+			     g_strdup ((const gchar *) id),
 			     g_strdup (walker->page_id));
     }
 
@@ -462,8 +463,7 @@ walker_walk_xml (DBWalker *walker)
 
     if (id != NULL)
 	xmlFree (id);
-    if (title != NULL)
-	xmlFree (title);
+    g_free (title);
 }
 
 static gchar *
@@ -471,26 +471,32 @@ node_get_title (DBWalker *walker)
 {
     gchar *title;
     xmlDocPtr doc;
-    xmlChar *params[3];
-    xmlChar *outstr;
-    int outlen;
+    const char *params[3];
+    xmlChar *node_path;
+    xmlChar *outstr = NULL;
+    int outlen = 0;
 
+    if (!walker->titleStylesheet)
+	return g_strdup (_("Unknown Section"));
+
+    node_path = xmlGetNodePath (walker->cur);
     params[0] = "node";
-    params[1] = xmlGetNodePath (walker->cur);
+    params[1] = (const char *) node_path;
     params[2] = NULL;
 
     doc = xsltApplyStylesheet (walker->titleStylesheet,
 			       walker->doc,
-			       (const char **)params);
-    if (xsltSaveResultToString (&outstr, &outlen, doc, walker->titleStylesheet) < 0)
-	title = _("Unknown Section");
-    else {
-	title = g_strdup (outstr);
+			       params);
+    if (!doc || xsltSaveResultToString (&outstr, &outlen, doc, walker->titleStylesheet) < 0) {
+	title = g_strdup (_("Unknown Section"));
+    } else {
+	title = g_strdup ((const gchar *) outstr);
 	xmlFree (outstr);
     }
 
-    xmlFreeDoc (doc);
-    xmlFree (params[1]);
+    if (doc)
+	xmlFreeDoc (doc);
+    xmlFree (node_path);
 
     return title;
 }

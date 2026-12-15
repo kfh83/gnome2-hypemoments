@@ -62,8 +62,6 @@ enum {
     LAST_SIGNAL
 };
 
-static void    pager_class_init        (YelpPagerClass  *klass);
-static void    pager_init              (YelpPager       *pager);
 static void    pager_set_property      (GObject         *object,
 					guint            prop_id,
 					const GValue    *value,
@@ -74,40 +72,14 @@ static void    pager_get_property      (GObject         *object,
 					GParamSpec      *pspec);
 static void    pager_dispose           (GObject         *object);
 
+static guint signals[LAST_SIGNAL] = { 0 };
 
-static GObjectClass *parent_class;
-static gint          signals[LAST_SIGNAL] = { 0 };
-
-GType
-yelp_pager_get_type (void)
-{
-    static GType type = 0;
-
-    if (!type) {
-	static const GTypeInfo info = {
-	    sizeof (YelpPagerClass),
-	    NULL,
-	    NULL,
-	    (GClassInitFunc) pager_class_init,
-	    NULL,
-	    NULL,
-	    sizeof (YelpPager),
-	    0,
-	    (GInstanceInitFunc) pager_init,
-	};
-	type = g_type_register_static (G_TYPE_OBJECT,
-				       "YelpPager", 
-				       &info, 0);
-    }
-    return type;
-}
+G_DEFINE_TYPE (YelpPager, yelp_pager, G_TYPE_OBJECT)
 
 static void
-pager_class_init (YelpPagerClass *klass)
+yelp_pager_class_init (YelpPagerClass *klass)
 {
     GObjectClass   *object_class = G_OBJECT_CLASS (klass);
-
-    parent_class = g_type_class_peek_parent (klass);
 
     object_class->set_property = pager_set_property;
     object_class->get_property = pager_get_property;
@@ -172,7 +144,7 @@ pager_class_init (YelpPagerClass *klass)
 }
 
 static void
-pager_init (YelpPager *pager)
+yelp_pager_init (YelpPager *pager)
 {
     YelpPagerPriv *priv;
 
@@ -233,17 +205,21 @@ pager_dispose (GObject *object)
 {
     YelpPager *pager = YELP_PAGER (object);
 
-    if (pager->priv->doc_info)
-	yelp_doc_info_unref (pager->priv->doc_info);
+    if (pager->priv) {
+	if (pager->priv->doc_info)
+	    yelp_doc_info_unref (pager->priv->doc_info);
 
-    if (pager->priv->error)
-	g_error_free (pager->priv->error);
+	if (pager->priv->error)
+	    g_error_free (pager->priv->error);
 
-    g_hash_table_destroy (pager->priv->page_hash);
+	if (pager->priv->page_hash)
+	    g_hash_table_destroy (pager->priv->page_hash);
 
-    g_free (pager->priv);
+	g_free (pager->priv);
+	pager->priv = NULL;
+    }
 
-    G_OBJECT_CLASS (parent_class)->dispose (object);
+    G_OBJECT_CLASS (yelp_pager_parent_class)->dispose (object);
 }
 
 /******************************************************************************/
@@ -355,6 +331,9 @@ yelp_pager_page_contains_frag (YelpPager   *pager,
 {
     const gchar *frag_page_id =
 	YELP_PAGER_GET_CLASS (pager)->resolve_frag (pager, frag_id);
+
+    if (!frag_page_id || !page_id)
+	return FALSE;
 
     return !strcmp (frag_page_id, page_id);
 }

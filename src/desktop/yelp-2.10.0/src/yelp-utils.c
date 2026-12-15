@@ -30,6 +30,7 @@
 #include <libgnomevfs/gnome-vfs-mime-utils.h>
 #include <libgnome/gnome-program.h>
 
+#include "yelp-settings.h"
 #include "yelp-utils.h"
 
 #include <string.h>
@@ -39,6 +40,23 @@
 #else
 #define d(x)
 #endif
+
+const gchar * const mandirs[] = {
+    "man0p",
+    "man1",
+    "man1p",
+    "man2",
+    "man3",
+    "man3p",
+    "man4",
+    "man5",
+    "man6",
+    "man7",
+    "man8",
+    "man9",
+    "mann",
+    NULL
+};
 
 GHashTable *doc_info_table;
 
@@ -78,8 +96,8 @@ yelp_doc_info_new (const gchar *uri)
     YelpDocInfo *doc;
     gchar       *doc_uri  = NULL;
     gchar       *full_uri = NULL;
-    YelpDocType  doc_type;
-    YelpURIType  uri_type;
+    YelpDocType  doc_type = YELP_DOC_TYPE_ERROR;
+    YelpURIType  uri_type = YELP_URI_TYPE_ANY;
     gchar *cur;
 
     g_return_val_if_fail (uri != NULL, NULL);
@@ -117,7 +135,9 @@ yelp_doc_info_new (const gchar *uri)
 	uri_type = YELP_URI_TYPE_INFO;
     }
     else if (g_str_has_prefix (full_uri, "x-yelp-toc:")) {
-	doc_uri = g_strdup ("file://" DATADIR "/yelp/toc.xml");
+	gchar *toc_file = yelp_settings_get_data_file ("toc.xml");
+	doc_uri = g_strconcat ("file://", toc_file, NULL);
+	g_free (toc_file);
 	doc_type = YELP_DOC_TYPE_TOC;
 	uri_type = YELP_URI_TYPE_TOC;
     }
@@ -184,7 +204,7 @@ yelp_doc_info_get (const gchar *uri)
     if (!doc) {
 	doc = yelp_doc_info_new (doc_uri);
 	if (doc && doc->type != YELP_DOC_TYPE_EXTERNAL) {
-	    YelpDocInfo *old_doc;
+	    YelpDocInfo *old_doc = NULL;
 
 	    for (i = 0; i < doc->num_uris; i++) {
 		old_doc = g_hash_table_lookup (doc_info_table,
@@ -240,16 +260,20 @@ yelp_doc_info_free (YelpDocInfo *doc)
 {
     gint i;
 
-    d (g_print ("yelp_doc_info_free\n"));
-    d (g_print ("  uri = \"%s\"\n", doc->uris->uri));
-
     if (!doc)
 	return;
+
+    d (g_print ("yelp_doc_info_free\n"));
+    d (g_print ("  uri = \"%s\"\n", doc->uris->uri));
 
     if (doc->pager)
 	g_object_unref (doc->pager);
 
+    g_free (doc->id);
     g_free (doc->title);
+    g_free (doc->description);
+    g_free (doc->category);
+    g_free (doc->lang);
     for (i = 0; i < doc->num_uris; i++)
 	g_free ((doc->uris + i)->uri);
     g_free (doc->uris);
@@ -356,10 +380,12 @@ yelp_doc_info_set_language (YelpDocInfo *doc, gchar *language)
     doc->lang = g_strdup (language);
 
     doc->lang_priority = INT_MAX;
-    for (i = 0; langs[i] != NULL; i++) {
-	if (g_str_equal (language, langs[i])) {
-	    doc->lang_priority = i;
-	    break;
+    if (language) {
+	for (i = 0; langs[i] != NULL; i++) {
+	    if (g_str_equal (language, langs[i])) {
+		doc->lang_priority = i;
+		break;
+	    }
 	}
     }
 }
@@ -417,7 +443,7 @@ yelp_doc_info_get_filename (YelpDocInfo *doc) {
 	    break;
 	}
 
-    if (g_str_has_prefix (base, "file://"))
+    if (base && g_str_has_prefix (base, "file://"))
 	filename = g_strdup (base + 7);
 
     return filename;
@@ -484,13 +510,19 @@ yelp_uri_get_fragment (const gchar *uri)
 }
 
 gchar *
-yelp_uri_get_relative (gchar *base, gchar *ref)
+yelp_uri_get_relative (const gchar *base, const gchar *ref)
 {
     GnomeVFSURI *vfs_base, *vfs_uri;
     gchar *uri;
 
     vfs_base = gnome_vfs_uri_new (base);
+    if (!vfs_base)
+	return NULL;
     vfs_uri  = gnome_vfs_uri_resolve_relative (vfs_base, ref);
+    if (!vfs_uri) {
+	gnome_vfs_uri_unref (vfs_base);
+	return NULL;
+    }
 
     uri = gnome_vfs_uri_to_string (vfs_uri, GNOME_VFS_URI_HIDE_NONE);
 
@@ -515,9 +547,12 @@ get_doc_type (gchar *uri)
     if (mime_type == NULL)
 	return YELP_DOC_TYPE_ERROR;
 
-    if (g_str_equal (mime_type, "text/xml"))
+    if (g_str_equal (mime_type, "text/xml") ||
+	g_str_equal (mime_type, "application/xml") ||
+	g_str_equal (mime_type, "application/docbook+xml"))
 	type = YELP_DOC_TYPE_DOCBOOK_XML;
-    else if (g_str_equal (mime_type, "text/sgml"))
+    else if (g_str_equal (mime_type, "text/sgml") ||
+	     g_str_equal (mime_type, "application/sgml"))
 	type = YELP_DOC_TYPE_DOCBOOK_SGML;
     else if (g_str_equal (mime_type, "text/html"))
 	type = YELP_DOC_TYPE_HTML;
@@ -564,9 +599,9 @@ yelp_doc_info_add_uri (YelpDocInfo *doc_info,
 /** Convert fancy URIs to file URIs *******************************************/
 
 static gchar *
-locate_file_lang (gchar *path, gchar *file, const gchar *lang)
+locate_file_lang (const gchar *path, const gchar *file, const gchar *lang)
 {
-    gchar *exts[] = {".xml", ".docbook", ".sgml", ".html", "", NULL};
+    static const gchar * const exts[] = {".xml", ".docbook", ".sgml", ".html", "", NULL};
     gint   i;
     gchar *full, *uri = NULL;
 
@@ -668,10 +703,7 @@ convert_ghelp_uri (gchar *uri)
     }
 
  done:
-    if (locations) {
-	g_slist_foreach (locations, (GFunc) g_free, NULL);
-	g_slist_free (locations);
-    }
+    g_slist_free_full (locations, g_free);
     g_free (doc_id);
     g_free (doc_name);
 
@@ -692,7 +724,10 @@ convert_man_uri (gchar *uri)
     const gchar * const * langs = g_get_language_names ();
     gint langs_i;
 
-    static gchar **manpath = NULL;
+    static gchar **default_manpath = NULL;
+    gchar **env_manpath = NULL;
+    gchar **manpath = NULL;
+    const gchar *env_manp;
     gint i, j;
 
     GDir  *dir;
@@ -713,20 +748,34 @@ convert_man_uri (gchar *uri)
 	goto done;
     }
 
-    /* Get the manpath, either from the 'manpath' command, for from the
-       MANPATH envar.  manpath is static, so this should only run once
-       for each program invocation.
-    */
-    if (!manpath) {
-	gchar *manp;
-
-	if (!g_spawn_command_line_sync ("manpath", &manp, NULL, NULL, NULL))
-	    manp = g_strdup (g_getenv ("MANPATH"));
-
+    /* Get the manpath from MANPATH if set, or from the 'manpath' command. */
+    env_manp = g_getenv ("MANPATH");
+    if (env_manp != NULL) {
+	gchar *manp = g_strdup (env_manp);
 	g_strstrip (manp);
-	manpath = g_strsplit (manp, ":", -1);
-
+	if (*manp != '\0')
+	    env_manpath = g_strsplit (manp, ":", -1);
+	else
+	    env_manpath = g_new0 (gchar *, 1);
 	g_free (manp);
+	manpath = env_manpath;
+    } else {
+	if (!default_manpath) {
+	    gchar *manp = NULL;
+	    gchar *man_err = NULL;
+
+	    if (g_spawn_command_line_sync ("manpath", &manp, &man_err, NULL, NULL) && manp) {
+		g_strstrip (manp);
+		if (*manp != '\0')
+		    default_manpath = g_strsplit (manp, ":", -1);
+	    }
+	    g_free (manp);
+	    g_free (man_err);
+
+	    if (!default_manpath)
+		default_manpath = g_new0 (gchar *, 1);
+	}
+	manpath = default_manpath;
     }
 
     /* The URI is either man:frobnicate or man:frobnicate(1).  If the former,
@@ -738,7 +787,7 @@ convert_man_uri (gchar *uri)
 	path = cur + 1;
 	if ((cur = strchr (path, ')')))
 	    man_num = g_strndup (path, cur - path);
-	if (man_num[0]) {
+	if (man_num && man_num[0]) {
 	    man_dir = g_new (gchar, 5);
 	    g_snprintf (man_dir, 5, "man%c", man_num[0]);
 	}
@@ -771,7 +820,7 @@ convert_man_uri (gchar *uri)
 		dir = g_dir_open (dirname, 0, NULL);
 		if (dir) {
 		    while ((filename = g_dir_read_name (dir))) {
-			if (g_pattern_match_string (pspec, filename)) {
+			if (g_pattern_spec_match_string (pspec, filename)) {
 			    doc_uri = g_strconcat ("file://",
 						   dirname, "/",
 						   filename,
@@ -791,6 +840,7 @@ convert_man_uri (gchar *uri)
  done:
     if (pspec)
 	g_pattern_spec_free (pspec);
+    g_strfreev (env_manpath);
     g_free (man_dir);
     g_free (man_num);
     g_free (man_name);
@@ -806,8 +856,10 @@ convert_info_uri (gchar   *uri)
     gchar *info_name = NULL;
     gchar *info_dot_info = NULL;
 
-    static gchar **infopath = NULL;
-    static gchar *infopath_d[] = {"/usr/info", "/usr/share/info", NULL};
+    static const gchar * const infopath_d[] = {"/usr/info", "/usr/share/info", NULL};
+    gchar **env_infopath = NULL;
+    const gchar * const *infopath = NULL;
+    const gchar *env_infop;
 
     gint i;
 
@@ -831,17 +883,18 @@ convert_info_uri (gchar   *uri)
     /* Get the infopath, either from the INFOPATH envar,
        or from the default infopath_d.
     */
-    if (!infopath) {
-	gchar *infop;
-
-	infop = g_strdup (g_getenv ("INFOPATH"));
-	if (infop) {
-	    g_strstrip (infop);
-	    infopath = g_strsplit (infop, ":", -1);
-	    g_free (infop);
-	} else {
-	    infopath = infopath_d;
-	}
+    env_infop = g_getenv ("INFOPATH");
+    if (env_infop != NULL) {
+	gchar *infop = g_strdup (env_infop);
+	g_strstrip (infop);
+	if (*infop != '\0')
+	    env_infopath = g_strsplit (infop, ":", -1);
+	else
+	    env_infopath = g_new0 (gchar *, 1);
+	g_free (infop);
+	infopath = (const gchar * const *) env_infopath;
+    } else {
+	infopath = infopath_d;
     }
 
     /* The URI is one of the following:
@@ -877,7 +930,7 @@ convert_info_uri (gchar   *uri)
 	if (dir) {
 	    while ((filename = g_dir_read_name (dir))) {
 		if (g_str_equal (info_dot_info, filename)  ||
-		    g_pattern_match_string (pspec, filename) ) {
+		    g_pattern_spec_match_string (pspec, filename) ) {
 		    doc_uri = g_strconcat ("file://",
 					   infopath[i], "/",
 					   filename,
@@ -893,6 +946,7 @@ convert_info_uri (gchar   *uri)
  done:
     if (pspec)
 	g_pattern_spec_free (pspec);
+    g_strfreev (env_infopath);
     g_free (info_dot_info);
     g_free (info_name);
     return doc_uri;

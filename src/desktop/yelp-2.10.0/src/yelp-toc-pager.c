@@ -54,8 +54,7 @@
 
 #define YELP_NAMESPACE "http://www.gnome.org/yelp/ns"
 
-#define STYLESHEET_PATH DATADIR"/yelp/xslt/"
-#define TOC_STYLESHEET  STYLESHEET_PATH"toc2html.xsl"
+#define TOC_STYLESHEET  "xslt/toc2html.xsl"
 
 typedef gboolean      (*ProcessFunction)        (YelpTocPager      *pager);
 
@@ -88,6 +87,8 @@ struct _YelpTocPagerPriv {
     xmlParserCtxtPtr  parser;
 
     ProcessFunction   pending_func;
+    gint              process_i;
+    guint             idle_id;
 
     gboolean      cancel;
     gint          pause_count;
@@ -96,29 +97,20 @@ struct _YelpTocPagerPriv {
     xsltTransformContextPtr transformContext;
 };
 
-struct _YelpListing {
-    gchar       *id;
-    gchar       *title;
-
-    GSList      *listings;
-    GSList      *documents;
-
-    gboolean     has_listings;
-};
-
-static void          toc_pager_class_init      (YelpTocPagerClass *klass);
-static void          toc_pager_init            (YelpTocPager      *pager);
+static void          toc_pager_class_init      (gpointer           klass,
+						gpointer           class_data);
+static void          toc_pager_init            (GTypeInstance     *instance,
+						gpointer           g_class);
 static void          toc_pager_dispose         (GObject           *gobject);
 
 static void          toc_pager_error           (YelpPager        *pager);
 static void          toc_pager_cancel          (YelpPager        *pager);
 static void          toc_pager_finish          (YelpPager        *pager);
 
-gboolean             toc_pager_process         (YelpPager         *pager);
-void                 toc_pager_cancel          (YelpPager         *pager);
-const gchar *        toc_pager_resolve_frag    (YelpPager         *pager,
+static gboolean      toc_pager_process         (YelpPager         *pager);
+static const gchar * toc_pager_resolve_frag    (YelpPager         *pager,
 						const gchar       *frag_id);
-GtkTreeModel *       toc_pager_get_sections    (YelpPager         *pager);
+static GtkTreeModel *toc_pager_get_sections    (YelpPager         *pager);
 
 static gboolean      toc_process_pending       (YelpTocPager      *pager);
 
@@ -152,29 +144,31 @@ static YelpTocPager   *toc_pager;
 GType
 yelp_toc_pager_get_type (void)
 {
-    static GType type = 0;
+    static gsize type = 0;
 
-    if (!type) {
+    if (g_once_init_enter (&type)) {
 	static const GTypeInfo info = {
 	    sizeof (YelpTocPagerClass),
 	    NULL,
 	    NULL,
-	    (GClassInitFunc) toc_pager_class_init,
+	    toc_pager_class_init,
 	    NULL,
 	    NULL,
 	    sizeof (YelpTocPager),
 	    0,
-	    (GInstanceInitFunc) toc_pager_init,
+	    toc_pager_init,
+	    NULL
 	};
-	type = g_type_register_static (YELP_TYPE_PAGER,
-				       "YelpTocPager", 
-				       &info, 0);
+	GType t = g_type_register_static (YELP_TYPE_PAGER,
+					  "YelpTocPager",
+					  &info, 0);
+	g_once_init_leave (&type, t);
     }
     return type;
 }
 
 static void
-toc_pager_class_init (YelpTocPagerClass *klass)
+toc_pager_class_init (gpointer klass, gpointer class_data)
 {
     GObjectClass   *object_class = G_OBJECT_CLASS (klass);
     YelpPagerClass *pager_class  = YELP_PAGER_CLASS (klass);
@@ -188,14 +182,14 @@ toc_pager_class_init (YelpTocPagerClass *klass)
     pager_class->finish       = toc_pager_finish;
 
     pager_class->process      = toc_pager_process;
-    pager_class->cancel       = toc_pager_cancel;
     pager_class->resolve_frag = toc_pager_resolve_frag;
     pager_class->get_sections = toc_pager_get_sections;
 }
 
 static void
-toc_pager_init (YelpTocPager *pager)
+toc_pager_init (GTypeInstance *instance, gpointer g_class)
 {
+    YelpTocPager *pager = YELP_TOC_PAGER (instance);
     YelpTocPagerPriv *priv;
 
     priv = g_new0 (YelpTocPagerPriv, 1);
@@ -207,17 +201,68 @@ toc_pager_init (YelpTocPager *pager)
     priv->category_hash = g_hash_table_new_full (g_str_hash, g_str_equal,
 						 g_free,     NULL);
 
-    priv->cancel       = 0;
+    priv->cancel       = FALSE;
     priv->pause_count  = 0;
     priv->pending_func = NULL;
+    priv->process_i    = 0;
 }
 
 static void
 toc_pager_dispose (GObject *object)
 {
     YelpTocPager *pager = YELP_TOC_PAGER (object);
+    YelpTocPagerPriv *priv = pager->priv;
 
-    g_free (pager->priv);
+    if (priv) {
+	if (priv->idle_id) {
+	    g_source_remove (priv->idle_id);
+	    priv->idle_id = 0;
+	}
+	if (priv->omf_pending) {
+	    g_slist_free_full (priv->omf_pending, g_free);
+	    priv->omf_pending = NULL;
+	}
+#ifdef ENABLE_MAN
+	if (priv->manpaths) {
+	    g_strfreev (priv->manpaths);
+	    priv->manpaths = NULL;
+	}
+	if (priv->man_secthash) {
+	    g_hash_table_destroy (priv->man_secthash);
+	    priv->man_secthash = NULL;
+	}
+	if (priv->man_manhash) {
+	    g_hash_table_destroy (priv->man_manhash);
+	    priv->man_manhash = NULL;
+	}
+#endif
+	if (priv->toc_doc) {
+	    xmlFreeDoc (priv->toc_doc);
+	    priv->toc_doc = NULL;
+	}
+	if (priv->unique_hash) {
+	    g_hash_table_destroy (priv->unique_hash);
+	    priv->unique_hash = NULL;
+	}
+	if (priv->category_hash) {
+	    g_hash_table_destroy (priv->category_hash);
+	    priv->category_hash = NULL;
+	}
+	if (priv->parser) {
+	    xmlFreeParserCtxt (priv->parser);
+	    priv->parser = NULL;
+	}
+	if (priv->stylesheet) {
+	    xsltFreeStylesheet (priv->stylesheet);
+	    priv->stylesheet = NULL;
+	}
+	if (priv->transformContext) {
+	    xsltFreeTransformContext (priv->transformContext);
+	    priv->transformContext = NULL;
+	}
+	g_free (priv);
+	pager->priv = NULL;
+    }
 
     G_OBJECT_CLASS (parent_class)->dispose (object);
 }
@@ -269,10 +314,11 @@ yelp_toc_pager_unpause (YelpTocPager *pager)
 	pager->priv->pause_count = 0;
     }
 
-    if (pager->priv->pause_count < 1) {
-	gtk_idle_add_priority (G_PRIORITY_LOW,
-			       (GtkFunction) toc_process_pending,
-			       pager);
+    if (pager->priv->pause_count < 1 && !pager->priv->idle_id) {
+	pager->priv->idle_id = g_idle_add_full (G_PRIORITY_LOW,
+						(GSourceFunc) toc_process_pending,
+						pager,
+						NULL);
     }
 }
 
@@ -303,7 +349,7 @@ toc_pager_finish (YelpPager   *pager)
     yelp_pager_set_state (pager, YELP_PAGER_STATE_FINISHED);
 }
 
-gboolean
+static gboolean
 toc_pager_process (YelpPager *pager)
 {
     YelpTocPagerPriv *priv = YELP_TOC_PAGER (pager)->priv;
@@ -317,15 +363,20 @@ toc_pager_process (YelpPager *pager)
     yelp_pager_set_state (pager, YELP_PAGER_STATE_RUNNING);
     g_signal_emit_by_name (pager, "start");
 
+    priv->cancel = FALSE;
+    priv->process_i = 0;
     priv->pending_func = (ProcessFunction) process_read_menu;
 
-    gtk_idle_add_priority (G_PRIORITY_LOW,
-			   (GtkFunction) toc_process_pending,
-			   pager);
+    if (priv->idle_id)
+	g_source_remove (priv->idle_id);
+    priv->idle_id = g_idle_add_full (G_PRIORITY_LOW,
+				     (GSourceFunc) toc_process_pending,
+				     pager,
+				     NULL);
     return FALSE;
 }
 
-const gchar *
+static const gchar *
 toc_pager_resolve_frag (YelpPager *pager, const gchar *frag_id)
 {
     if (!frag_id)
@@ -334,7 +385,7 @@ toc_pager_resolve_frag (YelpPager *pager, const gchar *frag_id)
 	return frag_id;
 }
 
-GtkTreeModel *
+static GtkTreeModel *
 toc_pager_get_sections (YelpPager *pager)
 {
     return NULL;
@@ -347,7 +398,7 @@ toc_process_pending (YelpTocPager *pager)
 {
     gboolean readd;
     YelpTocPagerPriv *priv = pager->priv;
-    static gpointer process_funcs[] = {
+    static const ProcessFunction process_funcs[] = {
 	process_read_menu,
 	process_read_scrollkeeper,
 	process_omf_pending,
@@ -362,25 +413,29 @@ toc_process_pending (YelpTocPager *pager)
 #endif
 	NULL
     };
-    static gint process_i = 0;
 
     if (priv->cancel || !priv->pending_func) {
-	/* FIXME: clean stuff up. */
+	priv->idle_id = 0;
 	return FALSE;
     }
 
-    readd = priv->pending_func(pager);
+    readd = priv->pending_func (pager);
 
     if (!readd)
-	priv->pending_func = process_funcs[++process_i];
+	priv->pending_func = process_funcs[++priv->process_i];
 
-    if (priv->pending_func == NULL)
-	g_signal_emit_by_name (pager, "finish");
-
-    if ((priv->pending_func != NULL) && (priv->pause_count < 1))
-	return TRUE;
-    else
+    if (priv->pending_func == NULL) {
+	priv->idle_id = 0;
+	if (!priv->cancel && yelp_pager_get_state (YELP_PAGER (pager)) < YELP_PAGER_STATE_ERROR)
+	    g_signal_emit_by_name (pager, "finish");
 	return FALSE;
+    }
+
+    if (priv->pause_count < 1)
+	return TRUE;
+
+    priv->idle_id = 0;
+    return FALSE;
 }
 
 /** process_read_scrollkeeper *************************************************/
@@ -391,7 +446,7 @@ sk_startElement (void           *pager,
 		 const xmlChar **attrs)
 {
     YelpTocPagerPriv *priv = YELP_TOC_PAGER (pager)->priv;
-    if (xmlStrEqual((const xmlChar*) name, "docomf"))
+    if (xmlStrEqual((const xmlChar*) name, BAD_CAST "docomf"))
 	priv->sk_docomf = TRUE;
 }
 
@@ -400,7 +455,7 @@ sk_endElement (void          *pager,
 	       const xmlChar *name)
 {
     YelpTocPagerPriv *priv = YELP_TOC_PAGER (pager)->priv;
-    if (xmlStrEqual((const xmlChar*) name, "docomf"))
+    if (xmlStrEqual((const xmlChar*) name, BAD_CAST "docomf"))
 	priv->sk_docomf = FALSE;
 }
 
@@ -413,7 +468,7 @@ sk_characters (void          *pager,
     YelpTocPagerPriv *priv = YELP_TOC_PAGER (pager)->priv;
 
     if (priv->sk_docomf) {
-	omf = g_strndup (ch, len);
+	omf = g_strndup ((const char*) ch, len);
 	priv->omf_pending = g_slist_prepend (priv->omf_pending, omf);
     }
 }
@@ -421,34 +476,53 @@ sk_characters (void          *pager,
 static gboolean
 process_read_scrollkeeper (YelpTocPager *pager)
 {
-    gchar  *content_list;
-    gchar  *stderr;
-    gchar  *lang;
-    gchar  *command;
-    static xmlSAXHandler sk_sax_handler = { 0, };
+    gchar  *content_list = NULL;
+    gchar  *sk_stderr = NULL;
+    const gchar *lang;
+    gchar  *prog;
+    gchar  *argv[3];
+    gint    exit_status = -1;
+    static xmlSAXHandler sk_sax_handler;
 
     const gchar * const * langs = g_get_language_names ();
     if (langs && langs[0])
-	lang = (gchar *) langs[0];
+	lang = langs[0];
     else
 	lang = "C";
 
-    command = g_strconcat("scrollkeeper-get-content-list ", lang, NULL);
+    prog = g_find_program_in_path ("scrollkeeper-get-content-list");
+    if (!prog) {
+	gchar *fallback = g_build_filename (BINDIR, "scrollkeeper-get-content-list", NULL);
+	if (g_file_test (fallback, G_FILE_TEST_IS_EXECUTABLE))
+	    prog = fallback;
+	else
+	    g_free (fallback);
+    }
 
-    if (g_spawn_command_line_sync (command, &content_list, &stderr, NULL, NULL)) {
-	if (!sk_sax_handler.startElement) {
-	    sk_sax_handler.startElement = sk_startElement;
-	    sk_sax_handler.endElement   = sk_endElement;
-	    sk_sax_handler.characters   = sk_characters;
-	    sk_sax_handler.initialized  = TRUE;
+    if (prog) {
+	argv[0] = prog;
+	argv[1] = (gchar *) lang;
+	argv[2] = NULL;
+
+	if (g_spawn_sync (NULL, argv, NULL, 0, NULL, NULL,
+			  &content_list, &sk_stderr, &exit_status, NULL) &&
+	    exit_status == 0 && content_list) {
+	    content_list = g_strstrip (content_list);
+	    if (*content_list != '\0') {
+		if (!sk_sax_handler.startElement) {
+		    sk_sax_handler.startElement = sk_startElement;
+		    sk_sax_handler.endElement   = sk_endElement;
+		    sk_sax_handler.characters   = sk_characters;
+		    sk_sax_handler.initialized  = TRUE;
+		}
+		xmlSAXUserParseFile (&sk_sax_handler, pager, content_list);
+	    }
 	}
-	content_list = g_strstrip (content_list);
-	xmlSAXUserParseFile (&sk_sax_handler, pager, content_list);
     }
 
     g_free (content_list);
-    g_free (stderr);
-    g_free (command);
+    g_free (sk_stderr);
+    g_free (prog);
     return FALSE;
 }
 
@@ -494,25 +568,25 @@ process_omf_pending (YelpTocPager *pager)
 
     omf_xpath = xmlXPathNewContext (omf_doc);
     omf_url =
-	xmlXPathEvalExpression ("string(/omf/resource/identifier/@url)", omf_xpath);
+	xmlXPathEvalExpression (BAD_CAST "string(/omf/resource/identifier/@url)", omf_xpath);
     omf_title =
-	xmlXPathEvalExpression ("string(/omf/resource/title)", omf_xpath);
+	xmlXPathEvalExpression (BAD_CAST "string(/omf/resource/title)", omf_xpath);
     omf_description =
-	xmlXPathEvalExpression ("string(/omf/resource/description)", omf_xpath);
+	xmlXPathEvalExpression (BAD_CAST "string(/omf/resource/description)", omf_xpath);
     omf_category =
-	xmlXPathEvalExpression ("string(/omf/resource/subject/@category)", omf_xpath);
+	xmlXPathEvalExpression (BAD_CAST "string(/omf/resource/subject/@category)", omf_xpath);
     omf_language =
-	xmlXPathEvalExpression ("string(/omf/resource/language/@code)", omf_xpath);
+	xmlXPathEvalExpression (BAD_CAST "string(/omf/resource/language/@code)", omf_xpath);
     omf_seriesid =
-	xmlXPathEvalExpression ("string(/omf/resource/relation/@seriesid)", omf_xpath);
+	xmlXPathEvalExpression (BAD_CAST "string(/omf/resource/relation/@seriesid)", omf_xpath);
 
-    doc_info = yelp_doc_info_get (omf_url->stringval);
+    doc_info = yelp_doc_info_get ((const char*) omf_url->stringval);
     if (!doc_info)
 	goto done;
-    yelp_doc_info_set_title (doc_info, omf_title->stringval);
-    yelp_doc_info_set_language (doc_info, omf_language->stringval);
-    yelp_doc_info_set_category (doc_info, omf_category->stringval);
-    yelp_doc_info_set_description (doc_info, omf_description->stringval);
+    yelp_doc_info_set_title (doc_info, (gchar *) omf_title->stringval);
+    yelp_doc_info_set_language (doc_info, (gchar *) omf_language->stringval);
+    yelp_doc_info_set_category (doc_info, (gchar *) omf_category->stringval);
+    yelp_doc_info_set_description (doc_info, (gchar *) omf_description->stringval);
 
     id = g_strconcat ("scrollkeeper.", (gchar *) omf_seriesid->stringval, NULL);
     yelp_doc_info_set_id (doc_info, id);
@@ -562,9 +636,11 @@ static gboolean
 process_mandir_pending (YelpTocPager *pager)
 {
     xmlNodePtr tmp;
-    gchar *manpath;
+    gchar *manpath = NULL;
+    gchar *man_err = NULL;
 
-    gchar *dirname, *filename;
+    gchar *dirname = NULL;
+    const gchar *filename;
     GDir  *dir;
 
     const gchar * const * langs = g_get_language_names ();
@@ -574,23 +650,36 @@ process_mandir_pending (YelpTocPager *pager)
     if (!priv->toc_doc) {
 	xmlXPathContextPtr xpath;
 	xmlXPathObjectPtr  obj;
+	gchar *man_xml;
 	gint i;
-	priv->toc_doc = xmlCtxtReadFile (priv->parser, DATADIR "/yelp/man.xml", NULL,
+
+	man_xml = yelp_settings_get_data_file ("man.xml");
+	priv->toc_doc = xmlCtxtReadFile (priv->parser, man_xml, NULL,
 					 XML_PARSE_NOBLANKS | XML_PARSE_NOCDATA  |
 					 XML_PARSE_NOENT    | XML_PARSE_NOERROR  |
 					 XML_PARSE_NONET    );
-	priv->man_secthash = g_hash_table_new (g_str_hash, g_str_equal);
+	g_free (man_xml);
+	if (!priv->toc_doc)
+	    return FALSE;
+
+	priv->man_secthash = g_hash_table_new_full (g_str_hash, g_str_equal,
+						    (GDestroyNotify) xmlFree, NULL);
 
 	xpath = xmlXPathNewContext (priv->toc_doc);
-	obj = xmlXPathEvalExpression ("//toc", xpath);
-	for (i = 0; i < obj->nodesetval->nodeNr; i++) {
-	    xmlNodePtr node = obj->nodesetval->nodeTab[i];
-	    xmlChar *sect = xmlGetProp (node, "sect");
-	    if (sect)
-		g_hash_table_insert (priv->man_secthash, sect, node);
+	obj = xmlXPathEvalExpression (BAD_CAST "//toc", xpath);
+	if (obj && obj->nodesetval) {
+	    for (i = 0; i < obj->nodesetval->nodeNr; i++) {
+		xmlNodePtr node = obj->nodesetval->nodeTab[i];
+		xmlChar *sect = xmlGetProp (node, BAD_CAST "sect");
+		if (sect)
+		    g_hash_table_insert (priv->man_secthash, sect, node);
 
-	    xml_trim_titles (node);
+		xml_trim_titles (node);
+	    }
 	}
+	if (obj)
+	    xmlXPathFreeObject (obj);
+	xmlXPathFreeContext (xpath);
     }
 
     if (priv->langs_i == 0 && priv->manpaths_i == 0) {
@@ -601,15 +690,33 @@ process_mandir_pending (YelpTocPager *pager)
     }
 
     if (!priv->manpaths) {
-	if (!g_spawn_command_line_sync ("manpath", &manpath, NULL, NULL, NULL))
-	    manpath = g_strdup (g_getenv ("MANPATH"));
+	const gchar *env_manp = g_getenv ("MANPATH");
+	if (env_manp != NULL) {
+	    manpath = g_strdup (env_manp);
+	} else {
+	    g_spawn_command_line_sync ("manpath", &manpath, &man_err, NULL, NULL);
+	    g_free (man_err);
+	}
 
 	if (manpath) {
 	    g_strstrip (manpath);
-	    priv->manpaths = g_strsplit (manpath, G_SEARCHPATH_SEPARATOR_S, -1);
+	    if (*manpath != '\0')
+		priv->manpaths = g_strsplit (manpath, G_SEARCHPATH_SEPARATOR_S, -1);
 	    g_free (manpath);
-	} else {
-	    goto done;
+	}
+
+	if (!priv->manpaths || priv->manpaths[0] == NULL) {
+	    g_strfreev (priv->manpaths);
+	    priv->manpaths = NULL;
+	    if (priv->man_manhash) {
+		g_hash_table_destroy (priv->man_manhash);
+		priv->man_manhash = NULL;
+	    }
+	    if (priv->man_secthash) {
+		g_hash_table_destroy (priv->man_secthash);
+		priv->man_secthash = NULL;
+	    }
+	    return FALSE;
 	}
     }
 
@@ -624,7 +731,7 @@ process_mandir_pending (YelpTocPager *pager)
 				    NULL);
     dir = g_dir_open (dirname, 0, NULL);
     if (dir) {
-	while ((filename = (gchar *) g_dir_read_name (dir))) {
+	while ((filename = g_dir_read_name (dir))) {
 	    gchar *c1 = NULL, *c2 = NULL, *manname, *mansect, *manman;
 
 	    c1 = g_strrstr (filename, ".bz2");
@@ -643,15 +750,15 @@ process_mandir_pending (YelpTocPager *pager)
 		c2 = g_strrstr (filename, ".");
 
 	    if (c2) {
-		manname = g_strndup (filename, c2 - filename);
+		manname = g_strndup (filename, (gsize) (c2 - filename));
 		if (c1)
-		    mansect = g_strndup (c2 + 1, c1 - c2 - 1);
+		    mansect = g_strndup (c2 + 1, (gsize) (c1 - c2 - 1));
 		else
 		    mansect = g_strdup (c2 + 1);
 	    } else {
 		mansect = g_strdup (mandirs[priv->mandirs_i] + 3);
 		if (c1)
-		    manname = g_strndup (filename, c1 - filename);
+		    manname = g_strndup (filename, (gsize) (c1 - filename));
 		else
 		    manname = g_strdup (filename);
 	    }
@@ -663,6 +770,7 @@ process_mandir_pending (YelpTocPager *pager)
 		if (tmp == NULL && strlen (mansect) > 1) {
 		    gchar *mansect0 = g_strndup (mansect, 1);
 		    tmp = g_hash_table_lookup (priv->man_secthash, mansect0);
+		    g_free (mansect0);
 		}
 
 		if (tmp) {
@@ -675,12 +783,12 @@ process_mandir_pending (YelpTocPager *pager)
 
 		    if (info) {
 			yelp_doc_info_add_uri (info, url_short, YELP_URI_TYPE_MAN);
-			tmp = xmlNewChild (tmp, NULL, "doc", NULL);
-			xmlNewNsProp (tmp, NULL, "href", url_full);
+			tmp = xmlNewChild (tmp, NULL, BAD_CAST "doc", NULL);
+			xmlNewNsProp (tmp, NULL, BAD_CAST "href", BAD_CAST url_full);
 
-			xmlNewChild (tmp, NULL, "title", manname);
+			xmlNewChild (tmp, NULL, BAD_CAST "title", BAD_CAST manname);
 			tooltip = g_strdup_printf (_("Read man page for %s"), manname);
-			xmlNewChild (tmp, NULL, "tooltip", tooltip);
+			xmlNewChild (tmp, NULL, BAD_CAST "tooltip", BAD_CAST tooltip);
 			g_free (tooltip);
 		    }
 
@@ -701,7 +809,6 @@ process_mandir_pending (YelpTocPager *pager)
 	g_dir_close (dir);
     }
 
- done:
     g_free (dirname);
 
     priv->manpaths_i++;
@@ -731,7 +838,7 @@ process_mandir_pending (YelpTocPager *pager)
 
     return TRUE;
 }
-#endif // ENABLE_MAN
+#endif /* ENABLE_MAN */
 
 #ifdef ENABLE_INFO
 static gboolean
@@ -745,7 +852,7 @@ process_info_pending (YelpTocPager *pager)
 {
     return FALSE;
 }
-#endif // ENABLE_INFO
+#endif /* ENABLE_INFO */
 
 static gboolean
 process_read_menu (YelpTocPager *pager)
@@ -754,11 +861,14 @@ process_read_menu (YelpTocPager *pager)
     xmlXPathContextPtr xpath;
     xmlXPathObjectPtr  obj;
     GError  *error = NULL;
+    gchar   *toc_xml;
+    gchar   *sk_xml;
     gint i, ret;
 
     YelpTocPagerPriv *priv = pager->priv;
 
-    priv->toc_doc = xmlCtxtReadFile (priv->parser, DATADIR "/yelp/toc.xml", NULL,
+    toc_xml = yelp_settings_get_data_file ("toc.xml");
+    priv->toc_doc = xmlCtxtReadFile (priv->parser, toc_xml, NULL,
 				     XML_PARSE_NOBLANKS | XML_PARSE_NOCDATA  |
 				     XML_PARSE_NOENT    | XML_PARSE_NOERROR  |
 				     XML_PARSE_NONET    );
@@ -766,95 +876,107 @@ process_read_menu (YelpTocPager *pager)
 	g_set_error (&error, YELP_ERROR, YELP_ERROR_NO_TOC,
 		     _("The table of contents could not be loaded. The file "
 		       "‘%s’ is either missing or is not well-formed XML."),
-		     DATADIR "/yelp/toc.xml");
+		     toc_xml);
+	g_free (toc_xml);
 	yelp_pager_error (YELP_PAGER (pager), error);
 	priv->cancel = TRUE;
 	return FALSE;
     }
+    g_free (toc_xml);
 
     xpath = xmlXPathNewContext (priv->toc_doc);
-    obj = xmlXPathEvalExpression ("//toc", xpath);
-    for (i = 0; i < obj->nodesetval->nodeNr; i++) {
-	xmlNodePtr node = obj->nodesetval->nodeTab[i];
-	xmlChar *icon = NULL;
+    obj = xmlXPathEvalExpression (BAD_CAST "//toc", xpath);
+    if (obj && obj->nodesetval) {
+	for (i = 0; i < obj->nodesetval->nodeNr; i++) {
+	    xmlNodePtr node = obj->nodesetval->nodeTab[i];
+	    xmlChar *icon = NULL;
 
 #ifdef ENABLE_MAN
-	xmlChar *id = NULL;
-	id = xmlGetProp (node, "id");
-	if (!xmlStrcmp (id, "index")) {
-	    xmlNodePtr new = xmlNewChild (node, NULL, "toc", NULL);
-	    xmlNewNsProp (new, NULL, "id", "Man");
-	    xmlNewChild (new, NULL, "title", _("Man Pages"));
-	}
+	    xmlChar *id = xmlGetProp (node, BAD_CAST "id");
+	    if (id && !xmlStrcmp (id, BAD_CAST "index")) {
+		xmlNodePtr new = xmlNewChild (node, NULL, BAD_CAST "toc", NULL);
+		xmlNewNsProp (new, NULL, BAD_CAST "id", BAD_CAST "Man");
+		xmlNewChild (new, NULL, BAD_CAST "title", BAD_CAST _("Man Pages"));
+	    }
+	    xmlFree (id);
 #endif
 
-	xml_trim_titles (node);
+	    xml_trim_titles (node);
 
-	icon = xmlGetProp (node, "icon");
-	if (icon) {
-	    GtkIconInfo *info;
-	    GtkIconTheme *theme = 
-		(GtkIconTheme *) yelp_settings_get_icon_theme ();
-	    info = gtk_icon_theme_lookup_icon (theme, icon, 48, 0);
-	    if (info) {
-		xmlNodePtr new = xmlNewChild (node, NULL, "icon", NULL);
-		xmlNewNsProp (new, NULL, "file", gtk_icon_info_get_filename (info));
-		gtk_icon_info_free (info);
+	    icon = xmlGetProp (node, BAD_CAST "icon");
+	    if (icon) {
+		GtkIconInfo *info;
+		GtkIconTheme *theme =
+		    (GtkIconTheme *) yelp_settings_get_icon_theme ();
+		info = gtk_icon_theme_lookup_icon (theme, (const char*) icon, 48, 0);
+		if (info) {
+		    xmlNodePtr new = xmlNewChild (node, NULL, BAD_CAST "icon", NULL);
+		    xmlNewNsProp (new, NULL, BAD_CAST "file", BAD_CAST gtk_icon_info_get_filename (info));
+		    gtk_icon_info_free (info);
+		}
 	    }
+	    xmlFree (icon);
 	}
-	xmlFree (icon);
-
     }
-    xmlXPathFreeObject (obj);
+    if (obj)
+	xmlXPathFreeObject (obj);
 
-    reader = xmlReaderForFile (DATADIR "/yelp/scrollkeeper.xml", NULL,
+    sk_xml = yelp_settings_get_data_file ("scrollkeeper.xml");
+    reader = xmlReaderForFile (sk_xml, NULL,
 			       XML_PARSE_NOBLANKS | XML_PARSE_NOCDATA  |
 			       XML_PARSE_NOENT    | XML_PARSE_NOERROR  |
 			       XML_PARSE_NONET    );
-    ret = xmlTextReaderRead (reader);
-    while (ret == 1) {
-	if (!xmlStrcmp (xmlTextReaderConstLocalName (reader),
-			BAD_CAST "toc")) {
-	    xmlChar *id = xmlTextReaderGetAttribute (reader, "id");
-	    xmlNodePtr node;
-	    gchar *xpath_s;
+    g_free (sk_xml);
+    if (reader) {
+	ret = xmlTextReaderRead (reader);
+	while (ret == 1) {
+	    if (!xmlStrcmp (xmlTextReaderConstLocalName (reader),
+			    BAD_CAST "toc")) {
+		xmlChar *id = xmlTextReaderGetAttribute (reader, BAD_CAST "id");
+		xmlNodePtr node = NULL;
+		gchar *xpath_s;
 
-	    if (!id) {
-		ret = xmlTextReaderRead (reader);
-		continue;
-	    }
-
-	    xpath_s = g_strdup_printf ("//toc[@id = '%s']", id);
-	    obj = xmlXPathEvalExpression (xpath_s, xpath);
-	    g_free (xpath_s);
-
-	    node = obj->nodesetval->nodeTab[0];
-	    xmlXPathFreeObject (obj);
-
-	    ret = xmlTextReaderRead (reader);
-	    while (ret == 1) {
-		if (!xmlStrcmp (xmlTextReaderConstLocalName (reader),
-				BAD_CAST "subject")) {
-		    xmlChar *cat = xmlTextReaderGetAttribute (reader, "category");
-		    g_hash_table_insert (priv->category_hash,
-					 g_strdup (cat),
-					 node);
-		    xmlFree (cat);
+		if (!id) {
+		    ret = xmlTextReaderRead (reader);
+		    continue;
 		}
-		else if (!xmlStrcmp (xmlTextReaderConstLocalName (reader),
-				     BAD_CAST "toc")) {
-		    break;
+
+		xpath_s = g_strdup_printf ("//toc[@id = '%s']", (const gchar *) id);
+		obj = xmlXPathEvalExpression (BAD_CAST xpath_s, xpath);
+		g_free (xpath_s);
+
+		if (obj && obj->nodesetval && obj->nodesetval->nodeNr > 0)
+		    node = obj->nodesetval->nodeTab[0];
+		if (obj)
+		    xmlXPathFreeObject (obj);
+
+		ret = xmlTextReaderRead (reader);
+		while (ret == 1) {
+		    if (!xmlStrcmp (xmlTextReaderConstLocalName (reader),
+				    BAD_CAST "subject")) {
+			xmlChar *cat = xmlTextReaderGetAttribute (reader, BAD_CAST "category");
+			if (cat && node) {
+			    g_hash_table_insert (priv->category_hash,
+						 g_strdup ((const gchar *) cat),
+						 node);
+			}
+			xmlFree (cat);
+		    }
+		    else if (!xmlStrcmp (xmlTextReaderConstLocalName (reader),
+					 BAD_CAST "toc")) {
+			break;
+		    }
+		    ret = xmlTextReaderRead (reader);
 		}
+
+		xmlFree (id);
+		ret = xmlTextReaderRead (reader);
+	    } else {
 		ret = xmlTextReaderRead (reader);
 	    }
-
-	    xmlFree (id);
-	    ret = xmlTextReaderRead (reader);
-	} else {
-	    ret = xmlTextReaderRead (reader);
 	}
+	xmlFreeTextReader (reader);
     }
-    xmlFreeTextReader (reader);
     xmlXPathFreeContext (xpath);
 
     return FALSE;
@@ -864,22 +986,28 @@ static gboolean
 process_xslt (YelpTocPager *pager)
 {
     GError *error = NULL;
-    xmlDocPtr outdoc;
+    xmlDocPtr outdoc = NULL;
     YelpTocPagerPriv *priv = pager->priv;
-    gchar **params;
+    gchar **params = NULL;
+    gchar *stylesheet_path = NULL;
     gint  params_i = 0;
     gint  params_max = 10;
     GtkIconInfo *info;
     GtkIconTheme *theme = (GtkIconTheme *) yelp_settings_get_icon_theme ();
 
-    priv->stylesheet = xsltParseStylesheetFile (TOC_STYLESHEET);
+    if (!priv->toc_doc)
+	return FALSE;
+
+    stylesheet_path = yelp_settings_get_data_file (TOC_STYLESHEET);
+    priv->stylesheet = xsltParseStylesheetFile (BAD_CAST stylesheet_path);
     if (!priv->stylesheet) {
 	g_set_error (&error, YELP_ERROR, YELP_ERROR_PROC,
 		     _("The table of contents could not be processed. The "
 		       "file ‘%s’ is either missing or is not a valid XSLT "
 		       "stylesheet."),
-		     TOC_STYLESHEET);
+		     stylesheet_path);
 	yelp_pager_error (YELP_PAGER (pager), error);
+	priv->cancel = TRUE;
 	goto done;
     }
 
@@ -887,8 +1015,8 @@ process_xslt (YelpTocPager *pager)
 						      priv->toc_doc);
     priv->transformContext->_private = pager;
     xsltRegisterExtElement (priv->transformContext,
-			    "document",
-			    YELP_NAMESPACE,
+			    BAD_CAST "document",
+			    BAD_CAST YELP_NAMESPACE,
 			    (xsltTransformFunction) xslt_yelp_document);
 
     params = g_new0 (gchar *, params_max);
@@ -916,12 +1044,15 @@ process_xslt (YelpTocPager *pager)
 				      priv->toc_doc,
 				      (const gchar **)params, NULL, NULL,
 				      priv->transformContext);
-    g_signal_emit_by_name (pager, "finish");
 
  done:
-    for (params_i = 0; params[params_i] != NULL; params_i++)
-	if (params_i % 2 == 1)
-	    g_free ((gchar *) params[params_i]);
+    g_free (stylesheet_path);
+    if (params) {
+	for (params_i = 0; params[params_i] != NULL; params_i++)
+	    if (params_i % 2 == 1)
+		g_free (params[params_i]);
+	g_free (params);
+    }
     if (outdoc)
 	xmlFreeDoc (outdoc);
     if (priv->toc_doc) {
@@ -945,7 +1076,8 @@ toc_add_doc_info (YelpTocPager *pager, YelpDocInfo *doc_info)
 {
     xmlNodePtr node;
     xmlNodePtr new;
-    gchar     *text;
+    gchar     *uri;
+    const gchar *text;
 
     YelpTocPagerPriv *priv = pager->priv;
 
@@ -955,45 +1087,28 @@ toc_add_doc_info (YelpTocPager *pager, YelpDocInfo *doc_info)
 
     node = g_hash_table_lookup (priv->category_hash,
 				yelp_doc_info_get_category (doc_info));
+    if (!node)
+	node = g_hash_table_lookup (priv->category_hash, "General|Other");
+    if (!node)
+	return;
 
-    text = yelp_doc_info_get_uri (doc_info, NULL, YELP_URI_TYPE_FILE);
-    new = xmlNewChild (node, NULL, "doc", NULL);
-    xmlNewNsProp (new, NULL, "href", text);
-    g_free (text);
+    uri = yelp_doc_info_get_uri (doc_info, NULL, YELP_URI_TYPE_FILE);
+    new = xmlNewChild (node, NULL, BAD_CAST "doc", NULL);
+    xmlNewNsProp (new, NULL, BAD_CAST "href", BAD_CAST uri);
+    g_free (uri);
 
-    text = (gchar *) yelp_doc_info_get_title (doc_info);
-    xmlNewTextChild (new, NULL, "title", text);
-    g_free (text);
+    text = yelp_doc_info_get_title (doc_info);
+    xmlNewTextChild (new, NULL, BAD_CAST "title", BAD_CAST text);
 
-    text = (gchar *) yelp_doc_info_get_description (doc_info);
-    xmlNewTextChild (new, NULL, "description", text);
-    g_free (text);
+    text = yelp_doc_info_get_description (doc_info);
+    xmlNewTextChild (new, NULL, BAD_CAST "description", BAD_CAST text);
 }
 
 static void
 toc_remove_doc_info (YelpTocPager *pager, YelpDocInfo *doc_info)
 {
-#if 0
-    GSList *category;
-    YelpTocPagerPriv *priv = pager->priv;
-
-    g_hash_table_remove (pager->priv->unique_hash, meta->id);
-
-    for (category = meta->categories; category; category = category->next) {
-	gchar  *catstr = (gchar *) category->data;
-	GSList *metas =
-	    (GSList *) g_hash_table_lookup (pager->priv->category_hash, catstr);
-
-	metas = g_slist_remove (metas, meta);
-	if (metas)
-	    g_hash_table_insert (pager->priv->category_hash,
-				 g_strdup (catstr), metas);
-	else
-	    g_hash_table_remove (pager->priv->category_hash, catstr);
-    }
-
-    priv->idx_pending = g_slist_remove (priv->idx_pending, meta);
-#endif
+    g_hash_table_remove (pager->priv->unique_hash,
+			 yelp_doc_info_get_id (doc_info));
 }
 
 static void
@@ -1048,7 +1163,7 @@ xslt_yelp_document (xsltTransformContextPtr ctxt,
 
     style->omitXmlDeclaration = TRUE;
 
-    new_doc = xmlNewDoc ("1.0");
+    new_doc = xmlNewDoc (BAD_CAST "1.0");
     new_doc->charset = XML_CHAR_ENCODING_UTF8;
     new_doc->dict = ctxt->dict;
     xmlDictReference (new_doc->dict);
@@ -1074,31 +1189,38 @@ xslt_yelp_document (xsltTransformContextPtr ctxt,
     page = g_new0 (YelpPage, 1);
 
     if (page_id) {
-	page->page_id = g_strdup (page_id);
+	page->page_id = g_strdup ((const gchar *) page_id);
 	xmlFree (page_id);
+	page_id = NULL;
     }
     if (page_title) {
-	page->title = g_strdup (page_title);
+	page->title = g_strdup ((const gchar *) page_title);
 	xmlFree (page_title);
     } else {
 	page->title = g_strdup (_("Help Contents"));
     }
-    page->contents = page_buf;
+    page->contents = (char*) page_buf;
 
     cur = xmlDocGetRootElement (new_doc);
-    for (cur = cur->children; cur; cur = cur->next) {
+    for (cur = cur ? cur->children : NULL; cur; cur = cur->next) {
 	if (!xmlStrcmp (cur->name, (xmlChar *) "head")) {
 	    for (cur = cur->children; cur; cur = cur->next) {
 		if (!xmlStrcmp (cur->name, (xmlChar *) "link")) {
-		    xmlChar *rel = xmlGetProp (cur, "rel");
+		    xmlChar *rel = xmlGetProp (cur, BAD_CAST "rel");
+		    xmlChar *href = NULL;
 
-		    if (!xmlStrcmp (rel, (xmlChar *) "Previous"))
-			page->prev_id = xmlGetProp (cur, "href");
-		    else if (!xmlStrcmp (rel, (xmlChar *) "Next"))
-			page->next_id = xmlGetProp (cur, "href");
-		    else if (!xmlStrcmp (rel, (xmlChar *) "Top"))
-			page->toc_id = xmlGetProp (cur, "href");
+		    if (!xmlStrcmp (rel, (xmlChar *) "Previous")) {
+			href = xmlGetProp (cur, BAD_CAST "href");
+			page->prev_id = g_strdup ((const gchar *) href);
+		    } else if (!xmlStrcmp (rel, (xmlChar *) "Next")) {
+			href = xmlGetProp (cur, BAD_CAST "href");
+			page->next_id = g_strdup ((const gchar *) href);
+		    } else if (!xmlStrcmp (rel, (xmlChar *) "Top")) {
+			href = xmlGetProp (cur, BAD_CAST "href");
+			page->toc_id = g_strdup ((const gchar *) href);
+		    }
 
+		    xmlFree (href);
 		    xmlFree (rel);
 		}
 	    }
@@ -1110,6 +1232,8 @@ xslt_yelp_document (xsltTransformContextPtr ctxt,
     g_signal_emit_by_name (pager, "page", page->page_id);
 
  done:
+    if (page_id)
+	xmlFree (page_id);
     if (new_doc)
 	xmlFreeDoc (new_doc);
     if (style)
@@ -1132,7 +1256,7 @@ xml_trim_titles (xmlNodePtr node)
 	    cur_lang = xmlNodeGetLang (cur);
 	    if (cur_lang) {
 		for (j = 0; langs[j]; j++) {
-		    if (g_str_equal (cur_lang, langs[j])) {
+		    if (g_str_equal ((const gchar *) cur_lang, langs[j])) {
 			cur_pri = j;
 			break;
 		    }

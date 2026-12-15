@@ -29,7 +29,7 @@
 #include "yelp-pager.h"
 #include "yelp-db-pager.h"
 #include "yelp-man-pager.h"
-#include "yelp-settings.c"
+#include "yelp-settings.h"
 #include "yelp-toc-pager.h"
 #include "yelp-utils.h"
 
@@ -115,7 +115,7 @@ pager_page_cb (YelpPager    *pager,
     printf ("pager_page_cb:\n"
 	    "   id:     %s\n"
 	    "   title:  %s\n"
-	    "   strlen: %d\n",
+	    "   strlen: %zu\n",
 	    page->page_id,
 	    page->title,
 	    strlen (page->contents));

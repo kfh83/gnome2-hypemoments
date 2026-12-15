@@ -81,6 +81,8 @@ typedef enum {
 
 void                  yelp_settings_init                 (void);
 void                  yelp_settings_open_preferences     (void);
+const gchar *         yelp_settings_get_datadir          (void);
+gchar *               yelp_settings_get_data_file        (const gchar      *relpath);
 
 guint                 yelp_settings_notify_add           (YelpSettingsType type,
 							  GHookFunc        func,

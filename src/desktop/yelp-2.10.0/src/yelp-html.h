@@ -23,15 +23,13 @@
 #ifndef __YELP_HTML_H__
 #define __YELP_HTML_H__
 
-#include <gtk/gtkobject.h>
-#include <gtk/gtktypeutils.h>
-#include <gtk/gtkmarshal.h>
+#include <gtk/gtk.h>
 
 #define YELP_TYPE_HTML         (yelp_html_get_type ())
-#define YELP_HTML(o)           (GTK_CHECK_CAST ((o), YELP_TYPE_HTML, YelpHtml))
-#define YELP_HTML_CLASS(k)     (GTK_CHECK_FOR_CAST((k), YELP_TYPE_HTML, YelpHtmlClass))
-#define YELP_IS_HTML(o)        (GTK_CHECK_TYPE ((o), YELP_TYPE_HTML))
-#define YELP_IS_HTML_CLASS(k)  (GTK_CHECK_CLASS_TYPE ((k), YELP_TYPE_HTML))
+#define YELP_HTML(o)           (G_TYPE_CHECK_INSTANCE_CAST ((o), YELP_TYPE_HTML, YelpHtml))
+#define YELP_HTML_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST ((k), YELP_TYPE_HTML, YelpHtmlClass))
+#define YELP_IS_HTML(o)        (G_TYPE_CHECK_INSTANCE_TYPE ((o), YELP_TYPE_HTML))
+#define YELP_IS_HTML_CLASS(k)  (G_TYPE_CHECK_CLASS_TYPE ((k), YELP_TYPE_HTML))
 #define YELP_HTML_GET_CLASS(o) (G_TYPE_INSTANCE_GET_CLASS ((o), YELP_TYPE_HTML, YelpHtmlClass))
 
 typedef struct _YelpHtml        YelpHtml;
@@ -45,21 +43,16 @@ struct _YelpHtml {
 };
 
 struct _YelpHtmlClass {
-        GObjectClass  parent_class;
-
-	guint font_handler;
-	guint color_handler;
-	guint a11y_handler;
+	GObjectClass  parent_class;
 
 	/* Signals */
-	void (*uri_selected)   (YelpHtml    *view,
-				gchar       *uri,
-				gboolean     handled);
-	void (*title_changed)  (YelpHtml    *view,
-				const gchar *new_title);
-	void (*popupmenu_requested) (YelpHtml *view,
+	void (*uri_selected)        (YelpHtml    *view,
+				     gchar       *uri,
+				     gboolean     handled);
+	void (*title_changed)       (YelpHtml    *view,
+				     const gchar *new_title);
+	void (*popupmenu_requested) (YelpHtml    *view,
 				     const gchar *link);
-
 };
 
 GType           yelp_html_get_type       (void);
@@ -72,9 +65,9 @@ void            yelp_html_open_stream    (YelpHtml    *html,
 void            yelp_html_write          (YelpHtml    *html,
 					  const gchar *data,
 					  gint         len);
-void            yelp_html_printf         (YelpHtml    *html, 
-					  char        *format, 
-					  ...);
+void            yelp_html_printf         (YelpHtml    *html,
+					  const gchar *format,
+					  ...) G_GNUC_PRINTF (2, 3);
 void            yelp_html_close          (YelpHtml    *html);
 
 GtkWidget *     yelp_html_get_widget     (YelpHtml    *html);
@@ -85,7 +78,7 @@ gboolean        yelp_html_find           (YelpHtml    *html,
 					  gboolean     wrap,
 					  gboolean     forward);
 void            yelp_html_jump_to_anchor (YelpHtml    *html,
-					  gchar       *anchor);
+					  const gchar *anchor);
 
 void            yelp_html_copy_selection (YelpHtml    *html);
 

@@ -65,7 +65,7 @@ print_doc_info (YelpDocInfo *doc)
 	break;
     }
 
-    printf ("Address:  %i\n", (guint) doc);
+    printf ("Address:  %p\n", (void *) doc);
     printf ("Type:     %s\n", type);
 
     max = 0;
@@ -93,7 +93,6 @@ print_doc_info (YelpDocInfo *doc)
 int
 main (int argc, char **argv)
 {
-    GnomeProgram *program;
     YelpDocInfo  *doc;
     gint i;
 	
@@ -102,10 +101,10 @@ main (int argc, char **argv)
 	return 1;
     }
 
-    program = gnome_program_init (PACKAGE, VERSION,
-				  LIBGNOME_MODULE, argc, argv,
-				  GNOME_PROGRAM_STANDARD_PROPERTIES,
-				  NULL);
+    gnome_program_init (PACKAGE, VERSION,
+			LIBGNOME_MODULE, argc, argv,
+			GNOME_PROGRAM_STANDARD_PROPERTIES,
+			NULL);
 
     gnome_vfs_init ();
 

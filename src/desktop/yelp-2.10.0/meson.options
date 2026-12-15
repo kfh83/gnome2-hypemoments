@@ -1,0 +1,2 @@
+option('man', type: 'boolean', value: true, description: 'Enable man page support')
+option('info', type: 'boolean', value: true, description: 'Enable GNU info page support')

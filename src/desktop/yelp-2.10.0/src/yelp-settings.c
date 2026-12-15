@@ -121,6 +121,23 @@ gulong variable_font_handler = 0;
 gulong fixed_font_handler    = 0;
 gulong use_caret_handler     = 0;
 
+const gchar *
+yelp_settings_get_datadir (void)
+{
+    const gchar *env = g_getenv ("YELP_DATA_DIR");
+
+    if (env && *env != '\0')
+	return env;
+
+    return DATADIR "/yelp";
+}
+
+gchar *
+yelp_settings_get_data_file (const gchar *relpath)
+{
+    return g_build_filename (yelp_settings_get_datadir (), relpath, NULL);
+}
+
 void
 yelp_settings_init (void)
 {
@@ -223,8 +240,11 @@ yelp_settings_init (void)
 		      NULL);
 
     icon_theme = gtk_icon_theme_get_default ();
-    gtk_icon_theme_append_search_path (icon_theme,
-				       DATADIR "/yelp/icons");
+    {
+	gchar *icon_dir = yelp_settings_get_data_file ("icons");
+	gtk_icon_theme_append_search_path (icon_theme, icon_dir);
+	g_free (icon_dir);
+    }
     g_signal_connect (icon_theme,
 		      "changed",
 		      (GCallback) icon_theme_changed,
@@ -241,14 +261,16 @@ yelp_settings_open_preferences (void)
 
     if (!prefs_dialog) {
 	GladeXML *glade;
-	glade = glade_xml_new (DATADIR "/yelp/ui/yelp.glade",
+	gchar *glade_file = yelp_settings_get_data_file ("ui/yelp.glade");
+	glade = glade_xml_new (glade_file,
 			       "prefs_dialog",
 			       NULL);
 	if (!glade) {
-	    g_warning ("Could not find necessary glade file "
-		       DATADIR "/yelp/ui/yelp.glade");
+	    g_warning ("Could not find necessary glade file %s", glade_file);
+	    g_free (glade_file);
 	    return;
 	}
+	g_free (glade_file);
 
 	prefs_dialog  = glade_xml_get_widget (glade, "prefs_dialog");
 	use_caret_widget     = glade_xml_get_widget (glade, "use_caret");
@@ -257,16 +279,21 @@ yelp_settings_open_preferences (void)
 	variable_font_widget = glade_xml_get_widget (glade, "variable_font");
 	fixed_font_widget    = glade_xml_get_widget (glade, "fixed_font");
 
+	use = gconf_client_get_bool (gconf_client, KEY_YELP_USE_CARET, NULL);
+	gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (use_caret_widget), use);
+
 	use = gconf_client_get_bool (gconf_client, KEY_YELP_SYSTEM_FONTS, NULL);
 	gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (system_fonts_widget), use);
 	gtk_widget_set_sensitive (font_table_widget, !use);
 
 	font = gconf_client_get_string (gconf_client, KEY_YELP_VARIABLE_FONT, NULL);
-	gtk_font_button_set_font_name (GTK_FONT_BUTTON (variable_font_widget), font);
+	if (font)
+	    gtk_font_button_set_font_name (GTK_FONT_BUTTON (variable_font_widget), font);
 	g_free (font);
 
 	font = gconf_client_get_string (gconf_client, KEY_YELP_FIXED_FONT, NULL);
-	gtk_font_button_set_font_name (GTK_FONT_BUTTON (fixed_font_widget), font);
+	if (font)
+	    gtk_font_button_set_font_name (GTK_FONT_BUTTON (fixed_font_widget), font);
 	g_free (font);
 
 	use_caret_handler =
@@ -304,6 +331,8 @@ yelp_settings_notify_add (YelpSettingsType type,
 
     for (i = 0; i < YELP_SETTINGS_NUM_TYPES; i++) {
 	if (type & (1 << i)) {
+	    if (!hook_lists[i])
+		return 0;
 	    hook = g_hook_alloc (hook_lists[i]);
 	    hook->func = func;
 	    hook->data = data;
@@ -321,7 +350,7 @@ yelp_settings_notify_remove (YelpSettingsType type, guint id)
     gint   i;
 
     for (i = 0; i < YELP_SETTINGS_NUM_TYPES; i++)
-	if (type & (1 << i))
+	if ((type & (1 << i)) && hook_lists[i])
 	    g_hook_destroy (hook_lists[i], id);
 }
 
@@ -339,6 +368,8 @@ yelp_settings_get_icon (YelpIconType icon)
     GtkIconInfo *info;
 
     g_return_val_if_fail (icon < YELP_NUM_ICONS, NULL);
+    if (!icon_theme || !icon_names[icon])
+	return NULL;
 
     info = gtk_icon_theme_lookup_icon (icon_theme,
 				       icon_names[icon],
@@ -351,6 +382,9 @@ yelp_settings_get_font (YelpFontType font)
 {
     gchar *key;
     gboolean use;
+
+    if (!gconf_client)
+	return NULL;
 
     use = gconf_client_get_bool (gconf_client,
 				 KEY_YELP_SYSTEM_FONTS,
@@ -388,6 +422,10 @@ gboolean
 yelp_settings_get_caret (void)
 {
     gboolean caret;
+
+    if (!gconf_client)
+	return FALSE;
+
     caret = gconf_client_get_bool (gconf_client,
 				   KEY_YELP_USE_CARET,
 				   NULL);
@@ -466,11 +504,16 @@ gconf_system_fonts_cb (GConfClient   *client,
 		       GConfEntry    *entry,
 		       gpointer       data)
 {
+    GConfValue *value;
     gboolean use;
 
     d (g_print ("gconf_system_fonts_cb\n"));
 
-    use = gconf_value_get_bool (gconf_entry_get_value (entry));
+    if (!entry)
+	return;
+    value = gconf_entry_get_value (entry);
+    use = (value && value->type == GCONF_VALUE_BOOL)
+	? gconf_value_get_bool (value) : FALSE;
 
     if (prefs_dialog) {
 	g_signal_handler_block (system_fonts_widget, system_fonts_handler);
@@ -489,13 +532,18 @@ gconf_font_cb (GConfClient   *client,
 {
     GtkFontButton *button;
     gulong handler;
+    GConfValue *value;
     const gchar *font;
 
     d (g_print ("gconf_font_cb\n"));
 
-    font = gconf_value_get_string (gconf_entry_get_value (entry));
+    if (!entry)
+	return;
+    value = gconf_entry_get_value (entry);
+    font = (value && value->type == GCONF_VALUE_STRING)
+	? gconf_value_get_string (value) : NULL;
 
-    if (prefs_dialog) {
+    if (prefs_dialog && font) {
 	if (g_str_equal (gconf_entry_get_key (entry), KEY_YELP_VARIABLE_FONT)) {
 	    button = GTK_FONT_BUTTON (variable_font_widget);
 	    handler = variable_font_handler;
@@ -522,9 +570,14 @@ gconf_use_caret_cb (GConfClient  *client,
 		    GConfEntry   *entry,
 		    gpointer      data)
 {
+    GConfValue *value;
     gboolean caret;
 
-    caret = gconf_value_get_bool (gconf_entry_get_value (entry));
+    if (!entry)
+	return;
+    value = gconf_entry_get_value (entry);
+    caret = (value && value->type == GCONF_VALUE_BOOL)
+	? gconf_value_get_bool (value) : FALSE;
 
     if (prefs_dialog) {
 	g_signal_handler_block (use_caret_widget, use_caret_handler);
@@ -645,7 +698,9 @@ settings_update (YelpSettingsType type)
 		    color->blue >> 8);
 	if (color != &blue)
 	    gdk_color_free (color);
-	gtk_object_sink (GTK_OBJECT (widget));
+	g_object_ref_sink (widget);
+	gtk_widget_destroy (widget);
+	g_object_unref (widget);
     }
 
     for (i = 0; i < YELP_SETTINGS_NUM_TYPES; i++)
@@ -662,8 +717,8 @@ yelp_settings_params (gchar ***params,
     gchar *icon_file;
     gint colors_i, icons_i;
 
-    if ((*params_i + 2 * (YELP_NUM_COLORS + YELP_NUM_ICONS)) >= *params_max) {
-	*params_max += 2 * (YELP_NUM_COLORS + YELP_NUM_ICONS);
+    if ((*params_i + 2 * (YELP_NUM_COLORS + YELP_NUM_ICONS)) >= *params_max - 1) {
+	*params_max += 2 * (YELP_NUM_COLORS + YELP_NUM_ICONS) + 2;
 	*params = g_renew (gchar *, *params, *params_max);
     }
 

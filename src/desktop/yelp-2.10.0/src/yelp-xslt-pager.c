@@ -60,15 +60,13 @@ struct _YelpXsltPagerPriv {
     xsltTransformContextPtr transformContext;
 };
 
-static void      xslt_pager_class_init   (YelpXsltPagerClass *klass);
-static void      xslt_pager_init         (YelpXsltPager      *pager);
 static void      xslt_pager_dispose      (GObject            *gobject);
 
 static void      xslt_pager_error        (YelpPager          *pager);
 static void      xslt_pager_cancel       (YelpPager          *pager);
 static void      xslt_pager_finish       (YelpPager          *pager);
 
-gboolean         xslt_pager_process      (YelpPager          *pager);
+static gboolean  xslt_pager_process      (YelpPager          *pager);
 
 static void      xslt_yelp_document    (xsltTransformContextPtr ctxt,
 					xmlNodePtr              node,
@@ -79,39 +77,13 @@ static void      xslt_yelp_cache       (xsltTransformContextPtr ctxt,
 					xmlNodePtr              inst,
 					xsltStylePreCompPtr     comp);
 
-static YelpPagerClass *parent_class;
-
-GType
-yelp_xslt_pager_get_type (void)
-{
-    static GType type = 0;
-
-    if (!type) {
-	static const GTypeInfo info = {
-	    sizeof (YelpXsltPagerClass),
-	    NULL,
-	    NULL,
-	    (GClassInitFunc) xslt_pager_class_init,
-	    NULL,
-	    NULL,
-	    sizeof (YelpXsltPager),
-	    0,
-	    (GInstanceInitFunc) xslt_pager_init,
-	};
-	type = g_type_register_static (YELP_TYPE_PAGER,
-				       "YelpXsltPager", 
-				       &info, 0);
-    }
-    return type;
-}
+G_DEFINE_TYPE (YelpXsltPager, yelp_xslt_pager, YELP_TYPE_PAGER)
 
 static void
-xslt_pager_class_init (YelpXsltPagerClass *klass)
+yelp_xslt_pager_class_init (YelpXsltPagerClass *klass)
 {
     GObjectClass   *object_class = G_OBJECT_CLASS (klass);
     YelpPagerClass *pager_class  = YELP_PAGER_CLASS (klass);
-
-    parent_class = g_type_class_peek_parent (klass);
 
     object_class->dispose     = xslt_pager_dispose;
 
@@ -123,7 +95,7 @@ xslt_pager_class_init (YelpXsltPagerClass *klass)
 }
 
 static void
-xslt_pager_init (YelpXsltPager *pager)
+yelp_xslt_pager_init (YelpXsltPager *pager)
 {
     YelpXsltPagerPriv *priv;
 
@@ -137,32 +109,36 @@ xslt_pager_dispose (GObject *object)
     YelpXsltPager *pager = YELP_XSLT_PAGER (object);
     YelpXsltPagerPriv *priv = pager->priv;
 
-    if (priv->inputDoc)
-	xmlFreeDoc (priv->inputDoc);
-    if (priv->outputDoc)
-	xmlFreeDoc (priv->outputDoc);
-    if (priv->stylesheet)
-	xsltFreeStylesheet (priv->stylesheet);
-    if (priv->transformContext)
-	xsltFreeTransformContext (priv->transformContext);
+    if (priv) {
+	if (priv->inputDoc)
+	    xmlFreeDoc (priv->inputDoc);
+	if (priv->outputDoc)
+	    xmlFreeDoc (priv->outputDoc);
+	if (priv->stylesheet)
+	    xsltFreeStylesheet (priv->stylesheet);
+	if (priv->transformContext)
+	    xsltFreeTransformContext (priv->transformContext);
 
-    g_free (pager->priv);
+	g_free (pager->priv);
+	pager->priv = NULL;
+    }
 
-    G_OBJECT_CLASS (parent_class)->dispose (object);
+    G_OBJECT_CLASS (yelp_xslt_pager_parent_class)->dispose (object);
 }
 
 /******************************************************************************/
 
-gboolean
+static gboolean
 xslt_pager_process (YelpPager *pager)
 {
     YelpXsltPagerPriv  *priv;
     YelpXsltPagerClass *klass;
 
     YelpDocInfo     *doc_info;
-    gchar           *filename;
+    gchar           *filename = NULL;
+    gchar           *stylesheet_path = NULL;
 
-    gchar **params;
+    gchar **params = NULL;
     gint    params_i = 0;
 
     GError *error = NULL;
@@ -178,7 +154,7 @@ xslt_pager_process (YelpPager *pager)
     doc_info = yelp_pager_get_doc_info (pager);
 
     if (yelp_pager_get_state (pager) >= YELP_PAGER_STATE_ERROR)
-	goto done;
+	return FALSE;
 
     filename = yelp_doc_info_get_filename (doc_info);
 
@@ -193,7 +169,7 @@ xslt_pager_process (YelpPager *pager)
 	g_set_error (&error, YELP_ERROR, YELP_ERROR_NO_DOC,
 		     _("The file ‘%s’ could not be parsed. Either the file "
 		       "does not exist, or it is improperly formatted."),
-		     filename);
+		     filename ? filename : "");
 	yelp_pager_error (pager, error);
 	goto done;
     }
@@ -209,14 +185,19 @@ xslt_pager_process (YelpPager *pager)
 
     params = klass->params (pager);
 
-    priv->stylesheet = xsltParseStylesheetFile (klass->stylesheet);
+    if (g_path_is_absolute (klass->stylesheet))
+	stylesheet_path = g_strdup (klass->stylesheet);
+    else
+	stylesheet_path = yelp_settings_get_data_file (klass->stylesheet);
+
+    priv->stylesheet = xsltParseStylesheetFile (BAD_CAST stylesheet_path);
     if (!priv->stylesheet) {
 	g_set_error (&error, YELP_ERROR, YELP_ERROR_PROC,
 		     _("The document ‘%s’ could not be processed. The file "
 		       "‘%s’ is either missing, or it is not a valid XSLT "
 		       "stylesheet."),
-		     filename,
-		     klass->stylesheet);
+		     filename ? filename : "",
+		     stylesheet_path);
 	yelp_pager_error (pager, error);
 	goto done;
     }
@@ -228,20 +209,20 @@ xslt_pager_process (YelpPager *pager)
 		     _("The document ‘%s’ could not be processed. The file "
 		       "‘%s’ is either missing, or it is not a valid XSLT "
 		       "stylesheet."),
-		     filename,
-		     klass->stylesheet);
+		     filename ? filename : "",
+		     stylesheet_path);
 	yelp_pager_error (pager, error);
 	goto done;
     }
 
     priv->transformContext->_private = pager;
     xsltRegisterExtElement (priv->transformContext,
-			    "document",
-			    YELP_NAMESPACE,
+			    BAD_CAST "document",
+			    BAD_CAST YELP_NAMESPACE,
 			    (xsltTransformFunction) xslt_yelp_document);
     xsltRegisterExtElement (priv->transformContext,
-			    "cache",
-			    YELP_NAMESPACE,
+			    BAD_CAST "cache",
+			    BAD_CAST YELP_NAMESPACE,
 			    (xsltTransformFunction) xslt_yelp_cache);
 
     EVENTS_PENDING;
@@ -256,10 +237,13 @@ xslt_pager_process (YelpPager *pager)
     g_signal_emit_by_name (pager, "finish");
 
  done:
-    for (params_i = 0; params[params_i] != NULL; params_i++)
-	if (params_i % 2 == 1)
-	    g_free (params[params_i]);
-    g_free (params);
+    if (params) {
+	for (params_i = 0; params[params_i] != NULL; params_i++)
+	    if (params_i % 2 == 1)
+		g_free (params[params_i]);
+	g_free (params);
+    }
+    g_free (stylesheet_path);
     g_free (filename);
 
     if (priv->inputDoc) {
@@ -327,7 +311,7 @@ xslt_pager_finish (YelpPager *pager)
 
 /** XSLT Extension Elements ***************************************************/
 
-void
+static void
 xslt_yelp_document (xsltTransformContextPtr ctxt,
 		    xmlNodePtr              node,
 		    xmlNodePtr              inst,
@@ -336,7 +320,7 @@ xslt_yelp_document (xsltTransformContextPtr ctxt,
     GError  *error;
     YelpPage *page;
     xmlChar *page_id = NULL;
-    xmlChar *page_title = NULL;
+    gchar   *page_title = NULL;
     xmlChar *page_buf;
     gint     buf_size;
     YelpPager *pager;
@@ -386,7 +370,7 @@ xslt_yelp_document (xsltTransformContextPtr ctxt,
 
     style->omitXmlDeclaration = TRUE;
 
-    new_doc = xmlNewDoc ("1.0");
+    new_doc = xmlNewDoc (BAD_CAST "1.0");
     new_doc->charset = XML_CHAR_ENCODING_UTF8;
     new_doc->dict = ctxt->dict;
     xmlDictReference (new_doc->dict);
@@ -411,27 +395,33 @@ xslt_yelp_document (xsltTransformContextPtr ctxt,
 
     page = g_new0 (YelpPage, 1);
 
-    page->page_id  = g_strdup (page_id);
+    page->page_id  = g_strdup ((const gchar *) page_id);
     xmlFree (page_id);
     page_id = NULL;
 
     page->title    = page_title;
-    page->contents = page_buf;
+    page->contents = (char*) page_buf;
 
     cur = xmlDocGetRootElement (new_doc);
-    for (cur = cur->children; cur; cur = cur->next) {
+    for (cur = cur ? cur->children : NULL; cur; cur = cur->next) {
 	if (!xmlStrcmp (cur->name, (xmlChar *) "head")) {
 	    for (cur = cur->children; cur; cur = cur->next) {
 		if (!xmlStrcmp (cur->name, (xmlChar *) "link")) {
-		    xmlChar *rel = xmlGetProp (cur, "rel");
+		    xmlChar *rel = xmlGetProp (cur, BAD_CAST "rel");
+		    xmlChar *href = NULL;
 
-		    if (!xmlStrcmp (rel, (xmlChar *) "previous"))
-			page->prev_id = xmlGetProp (cur, "href");
-		    else if (!xmlStrcmp (rel, (xmlChar *) "next"))
-			page->next_id = xmlGetProp (cur, "href");
-		    else if (!xmlStrcmp (rel, (xmlChar *) "top"))
-			page->toc_id = xmlGetProp (cur, "href");
+		    if (!xmlStrcmp (rel, (xmlChar *) "previous")) {
+			href = xmlGetProp (cur, BAD_CAST "href");
+			page->prev_id = g_strdup ((const gchar *) href);
+		    } else if (!xmlStrcmp (rel, (xmlChar *) "next")) {
+			href = xmlGetProp (cur, BAD_CAST "href");
+			page->next_id = g_strdup ((const gchar *) href);
+		    } else if (!xmlStrcmp (rel, (xmlChar *) "top")) {
+			href = xmlGetProp (cur, BAD_CAST "href");
+			page->toc_id = g_strdup ((const gchar *) href);
+		    }
 
+		    xmlFree (href);
 		    xmlFree (rel);
 		}
 	    }
@@ -448,13 +438,15 @@ xslt_yelp_document (xsltTransformContextPtr ctxt,
     CANCEL_CHECK;
 
  done:
+    if (page_id)
+	xmlFree (page_id);
     if (new_doc)
 	xmlFreeDoc (new_doc);
     if (style)
 	xsltFreeStylesheet (style);
 }
 
-void
+static void
 xslt_yelp_cache (xsltTransformContextPtr ctxt,
 		 xmlNodePtr              node,
 		 xmlNodePtr              inst,

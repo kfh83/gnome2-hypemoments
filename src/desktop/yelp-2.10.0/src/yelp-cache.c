@@ -27,13 +27,12 @@
 #include <string.h>
 #include "yelp-cache.h"
 
-GHashTable *cache_table;
-GMutex     *cache_mutex;
+static GHashTable *cache_table;
+static GMutex      cache_mutex;
 
 void
 yelp_cache_init (void)
 {
-    cache_mutex = g_mutex_new ();
     cache_table = g_hash_table_new_full (g_str_hash,
 					 g_str_equal,
 					 g_free,
@@ -45,11 +44,11 @@ yelp_cache_lookup (const gchar *path)
 {
     GObject *object;
 
-    g_mutex_lock (cache_mutex);
+    g_mutex_lock (&cache_mutex);
 
     object = (GObject *) g_hash_table_lookup (cache_table, path);
 
-    g_mutex_unlock (cache_mutex);
+    g_mutex_unlock (&cache_mutex);
 
     return object;
 }
@@ -57,9 +56,9 @@ yelp_cache_lookup (const gchar *path)
 void
 yelp_cache_add (const gchar *path, GObject *object)
 {
-    g_mutex_lock (cache_mutex);
+    g_mutex_lock (&cache_mutex);
 
     g_hash_table_insert (cache_table, (gchar *) path, object);
 
-    g_mutex_unlock (cache_mutex);
+    g_mutex_unlock (&cache_mutex);
 }

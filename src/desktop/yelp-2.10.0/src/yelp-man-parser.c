@@ -35,8 +35,11 @@
 
 #define d(x)
 
-#define PARSER_CUR (*(parser->cur) != '\0' \
-    && (parser->cur - parser->buffer < parser->length))
+#define PARSER_CUR (parser->buffer != NULL \
+    && parser->cur != NULL \
+    && *(parser->cur) != '\0' \
+    && parser->cur >= parser->buffer \
+    && (gsize) (parser->cur - parser->buffer) < parser->length)
 
 static void        parser_parse_line        (YelpManParser *parser);
 static void        parser_handle_linetag    (YelpManParser *parser);
@@ -45,18 +48,18 @@ static void        parser_ensure_P          (YelpManParser *parser);
 static void        parser_read_until        (YelpManParser *parser,
 					     gchar          delim);
 static void        parser_escape_tags       (YelpManParser *parser,
-					     gchar        **tags,
+					     const gchar  **tags,
 					     gint           ntags);
 static void        parser_append_token      (YelpManParser *parser);
 static xmlNodePtr  parser_append_text       (YelpManParser *parser);
 static xmlNodePtr  parser_append_given_text (YelpManParser *parser,
-					     gchar         *text);
+					     const gchar   *text);
 static xmlNodePtr  parser_append_node       (YelpManParser *parser,
-					     gchar         *name);
+					     const gchar   *name);
 static void        parser_stack_push_node   (YelpManParser *parser,
 					     xmlNodePtr     node);
 static xmlNodePtr  parser_stack_pop_node    (YelpManParser *parser,
-					     gchar         *name);
+					     const gchar   *name);
 static void        parser_parse_table       (YelpManParser *parser);
 static void        parser_make_link         (YelpManParser *parser);
 
@@ -68,7 +71,7 @@ struct _YelpManParser {
     GIOChannel   *channel;       /* GIOChannel for the entire document */
 
     gchar        *buffer;        /* The buffer, line at a time */
-    gint          length;        /* The buffer length */
+    gsize         length;        /* The buffer length */
 
     gchar        *anc;           /* The anchor point in the document */
     gchar        *cur;           /* Our current position in the document */
@@ -95,7 +98,7 @@ yelp_man_parser_parse_file (YelpManParser   *parser,
     if (!parser->channel)
 	return NULL;
 
-    parser->doc = xmlNewDoc ("1.0");
+    parser->doc = xmlNewDoc (BAD_CAST "1.0");
     parser->ins = xmlNewNode (NULL, BAD_CAST "Man");
     xmlDocSetRootElement (parser->doc, parser->ins);
 
@@ -110,6 +113,8 @@ yelp_man_parser_parse_file (YelpManParser   *parser,
 	parser_parse_line (parser);
 
 	g_free (parser->buffer);
+	parser->buffer = NULL;
+	parser->length = 0;
     }
 
     g_io_channel_shutdown (parser->channel, FALSE, NULL);
@@ -125,8 +130,8 @@ yelp_man_parser_parse_doc (YelpManParser *parser,
     xmlDocPtr  doc;
 
     g_return_val_if_fail (parser != NULL, NULL);
-    g_return_val_if_fail (doc != NULL, NULL);
-    g_return_val_if_fail (doc->type != YELP_DOC_TYPE_MAN, NULL);
+    g_return_val_if_fail (doc_info != NULL, NULL);
+    g_return_val_if_fail (yelp_doc_info_get_type (doc_info) == YELP_DOC_TYPE_MAN, NULL);
 
     file = yelp_doc_info_get_filename (doc_info);
 
@@ -143,7 +148,13 @@ yelp_man_parser_parse_doc (YelpManParser *parser,
 void
 yelp_man_parser_free (YelpManParser *parser)
 {
-    g_io_channel_unref (parser->channel);
+    if (!parser)
+	return;
+
+    if (parser->channel)
+	g_io_channel_unref (parser->channel);
+    g_free (parser->buffer);
+    g_slist_free (parser->nodeStack);
     g_free (parser);
 }
 
@@ -151,6 +162,9 @@ yelp_man_parser_free (YelpManParser *parser)
 
 static void
 parser_parse_line (YelpManParser *parser) {
+    if (!parser->buffer || parser->length == 0)
+	return;
+
     parser->anc = parser->buffer;
     parser->cur = parser->buffer;
     
@@ -164,9 +178,13 @@ parser_parse_line (YelpManParser *parser) {
     case '\'':
 	parser->cur = parser->buffer + parser->length - 1;
 	parser->anc = parser->cur;
+	break;
     default:
 	break;
     }
+
+    if (!parser->buffer)
+	return;
     
     parser_read_until (parser, '\n');
     
@@ -207,7 +225,6 @@ parser_handle_linetag (YelpManParser *parser) {
 	     g_str_equal (str, "SM")) {
 	parser_ensure_P (parser);
 	parser->ins = parser_append_node (parser, str);
-	g_free (str);
 
 	parser_append_token (parser);
 	parser->ins = parser->ins->parent;
@@ -310,7 +327,6 @@ parser_handle_linetag (YelpManParser *parser) {
 	    parser->ins = tmpNode->parent;
 
 	parser->ins = parser_append_node (parser, "IP");
-	g_free (str);
 	
 	if (PARSER_CUR && *(parser->cur) != '\n') {
             parser->ins = parser_append_node (parser, "Indent");
@@ -320,6 +336,10 @@ parser_handle_linetag (YelpManParser *parser) {
         }
 
 	g_free (parser->buffer);
+	parser->buffer = NULL;
+	parser->length = 0;
+	parser->anc = NULL;
+	parser->cur = NULL;
 
 	if (g_io_channel_read_line (parser->channel,
 				&(parser->buffer),
@@ -340,7 +360,6 @@ parser_handle_linetag (YelpManParser *parser) {
 	    parser->ins = tmpNode->parent;
 
         parser->ins = parser_append_node (parser, str);
-        g_free (str);
 
 	if (PARSER_CUR && *(parser->cur) != '\n') {
 	    parser->ins = parser_append_node (parser, "Tag");
@@ -360,7 +379,6 @@ parser_handle_linetag (YelpManParser *parser) {
 	parser_stack_pop_node (parser, "IP");
 
 	parser->ins = parser_append_node (parser, str);
-        g_free (str);
 
         if (PARSER_CUR && *(parser->cur) != '\n') {
             parser->ins = parser_append_node (parser, "Indent");
@@ -370,7 +388,6 @@ parser_handle_linetag (YelpManParser *parser) {
     }
     else if (g_str_equal (str, "RS")) {
 	parser->ins = parser_append_node (parser, str);
-	g_free (str);
 
 	parser_stack_push_node (parser, parser->ins);
 
@@ -389,11 +406,9 @@ parser_handle_linetag (YelpManParser *parser) {
 	    g_warning ("Found unexpected tag: '%s'\n", str);
 	else
 	    parser->ins = tmpNode;
-
-	g_free (str);
     }
     else if (g_str_equal (str, "UR")) {
-	gchar *buf;
+	gchar *buf = NULL;
 
 	while (PARSER_CUR
 	   && *(parser->cur) != ' '
@@ -403,7 +418,7 @@ parser_handle_linetag (YelpManParser *parser) {
 	c = *(parser->cur);
 	*(parser->cur) = '\0';
 	
-	buf = g_strdup (parser->anc + 1);
+	buf = g_strdup (parser->anc[0] ? parser->anc + 1 : "");
 	*(parser->cur) = c;
 
 	/* 
@@ -424,7 +439,6 @@ parser_handle_linetag (YelpManParser *parser) {
 	    }
 	}
 
-	g_free (str);
 	g_free (buf);
     }
     else if (g_str_equal (str, "UE")) {
@@ -437,12 +451,9 @@ parser_handle_linetag (YelpManParser *parser) {
 		parser->ins = tmpNode;
 	} else
 	    parser->make_links = TRUE;
-
-        g_free (str);
     }
     else if (g_str_equal (str, "UN")) {
 	parser->ins = parser_append_node (parser, str);
-        g_free (str);
 
 	parser_append_token (parser);
 	parser->ins = parser->ins->parent;
@@ -455,8 +466,6 @@ parser_handle_linetag (YelpManParser *parser) {
      * we will use this to create the TH tag.
      */
     else if (g_str_equal (str, "Dd")) {
-	g_free (str);
-
 	parser->ins = parser_append_node (parser, "TH");
 
 	if (PARSER_CUR && *(parser->cur) != '\n') {
@@ -466,8 +475,6 @@ parser_handle_linetag (YelpManParser *parser) {
         }
     }
     else if (g_str_equal (str, "Dt")) {
-	g_free (str);
-
 	if (PARSER_CUR && *(parser->cur) != '\n') {
             parser->ins = parser_append_node (parser, "Title");
             parser_append_token (parser);
@@ -475,8 +482,6 @@ parser_handle_linetag (YelpManParser *parser) {
         }
     }
     else if (g_str_equal (str, "Os")) {
-	g_free (str);
-
 	if (PARSER_CUR && *(parser->cur) != '\n') {
             parser->ins = parser_append_node (parser, "Os");
             parser_append_token (parser);
@@ -484,11 +489,11 @@ parser_handle_linetag (YelpManParser *parser) {
         }
 
 	/* Leave the TH tag */
-	parser->ins = parser->ins->parent;
+	if (parser->ins->parent && parser->ins->parent != (xmlNodePtr) parser->doc)
+	    parser->ins = parser->ins->parent;
     }
     else if (g_str_equal (str, "Bl")) {
         parser->ins = parser_append_node (parser, str);
-        g_free (str);
 
         parser_stack_push_node (parser, parser->ins);
     }
@@ -499,27 +504,26 @@ parser_handle_linetag (YelpManParser *parser) {
             g_warning ("Found unexpected tag: '%s'\n", str);
         else
             parser->ins = tmpNode;
-
-        g_free (str);
     }
     else if (g_str_equal (str, "It")) {
 	parser->ins = parser_append_node (parser, str);
-	g_free(str);
     }
 
     /* Table (tbl) macros */
     else if (g_str_equal (str, "TS")) {
 	parser->ins = parser_append_node (parser, "TABLE");
-        g_free (str);
 
 	parser_stack_push_node (parser, parser->ins);
 	g_free (parser->buffer);
+	parser->buffer = NULL;
+	parser->length = 0;
+	parser->anc = NULL;
+	parser->cur = NULL;
 	parser_parse_table (parser);
     }
     else if (g_str_equal (str, "TE")) {
 	/* We should only see this from within parser_parse_table */
 	g_warning ("Found unexpected tag: '%s'\n", str);
-        g_free (str);
     }
 
     /* 
@@ -543,6 +547,8 @@ parser_handle_linetag (YelpManParser *parser) {
     else {
 	g_warning ("No rule matching the tag '%s'\n", str);
     }
+
+    g_free (str);
 }
 
 static void
@@ -572,7 +578,7 @@ parser_read_until (YelpManParser *parser,
 
 static void
 parser_escape_tags (YelpManParser *parser,
-		    gchar        **tags,
+		    const gchar  **tags,
 		    gint           ntags)
 {
     gint i;
@@ -610,9 +616,11 @@ parser_escape_tags (YelpManParser *parser,
 		    break;
 		}
 	    if (insert)
-		parser->ins = parser_append_node (parser, (gchar *) cur->name);
+		parser->ins = parser_append_node (parser, (const gchar *) cur->name);
 	}
     }
+
+    g_slist_free (path);
 }
 
 static void
@@ -638,7 +646,7 @@ static void
 parser_handle_inline (YelpManParser *parser)
 {
     gchar c, *str;
-    gchar **escape;
+    const gchar *escape[2] = { "fB", "fI" };
 
     parser_append_text (parser);
     parser->anc = ++parser->cur;
@@ -662,11 +670,7 @@ parser_handle_inline (YelpManParser *parser)
 	str = g_strdup (parser->anc);
 	*(parser->cur) = c;
 
-	escape = g_new0 (gchar *, 2);
-	escape[0] = "fB";
-	escape[1] = "fI";
 	parser_escape_tags (parser, escape, 2);
-	g_free (escape);
 
 	if (g_str_equal (str, "fI") || g_str_equal (str, "fB"))
 	    parser->ins = parser_append_node (parser, str);
@@ -790,7 +794,7 @@ parser_append_text (YelpManParser *parser)
 
 static xmlNodePtr
 parser_append_given_text (YelpManParser *parser,
-			  gchar         *text)
+			  const gchar   *text)
 {
     xmlNodePtr  node;
 
@@ -804,11 +808,11 @@ parser_append_given_text (YelpManParser *parser,
 
 static xmlNodePtr
 parser_append_node (YelpManParser *parser,
-		    gchar         *name)
+		    const gchar   *name)
 {
     xmlNodePtr node;
 
-    node = xmlNewChild (parser->ins, NULL, name, NULL);
+    node = xmlNewChild (parser->ins, NULL, BAD_CAST name, NULL);
 
     return node;
 }
@@ -822,7 +826,7 @@ parser_stack_push_node (YelpManParser *parser,
 
 static xmlNodePtr  
 parser_stack_pop_node (YelpManParser *parser,
-		       gchar         *name)
+		       const gchar   *name)
 {
     xmlNodePtr popped;
 
@@ -847,6 +851,8 @@ parser_handle_table_options (YelpManParser *parser)
 {
     /* FIXME: do something with the options */
     g_free (parser->buffer);
+    parser->buffer = NULL;
+    parser->length = 0;
 
     return;
 }
@@ -864,10 +870,14 @@ parser_handle_row_options (YelpManParser *parser)
 	
 	if (*(parser->cur) == '.') {
 	    g_free (parser->buffer);
+	    parser->buffer = NULL;
+	    parser->length = 0;
 	    break;
 	}
 	
 	g_free (parser->buffer);
+	parser->buffer = NULL;
+	parser->length = 0;
 
     } while (g_io_channel_read_line (parser->channel,
 				     &(parser->buffer),
@@ -926,7 +936,8 @@ parser_parse_table (YelpManParser *parser)
 
 	    switch (*(parser->buffer)) {
 	    case '.':
-		if (*(parser->buffer + 1) == 'T'
+		if (parser->length >= 3
+		    && *(parser->buffer + 1) == 'T'
 		    && *(parser->buffer + 2) == 'E') {
 		    if (parser_stack_pop_node (parser, "TABLE") == NULL)
 			g_warning ("Found unexpected tag: 'TE'\n");
@@ -937,11 +948,15 @@ parser_parse_table (YelpManParser *parser)
 			parser->cur = parser->buffer + 3;
 			return;
 		    }
-		} else if (*(parser->buffer + 1) == 'T'
+		    empty_row = TRUE;
+		    break;
+		} else if (parser->length >= 3
+			   && *(parser->buffer + 1) == 'T'
 			   && *(parser->buffer + 2) == 'H') {
 		    /* Do nothing */
 		    empty_row = TRUE;
-		}else {
+		    break;
+		} else {
 		    parser_handle_linetag (parser);
 		    break;
 		}
@@ -952,19 +967,23 @@ parser_parse_table (YelpManParser *parser)
 		break;
 	    }
 	    
-	    if (!empty_row) {
+	    if (!empty_row && parser->buffer) {
 		parser->ins = parser_append_node (parser, "ROW");
 		while (PARSER_CUR && *(parser->cur) != '\n') {
 		    parser_read_until (parser, '\t');
 		    parser->ins = parser_append_node (parser, "CELL");
 		    parser_append_text (parser);
 		    parser->ins = parser->ins->parent;
-		    parser->anc++;
-		    parser->cur++;
+		    if (PARSER_CUR && *(parser->cur) == '\t') {
+			parser->cur++;
+			parser->anc = parser->cur;
+		    }
 		}
 	    }
 
 	    g_free (parser->buffer);
+	    parser->buffer = NULL;
+	    parser->length = 0;
 
 	    parser->ins = table_start;
 	}

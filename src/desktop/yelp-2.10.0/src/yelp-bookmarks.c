@@ -25,6 +25,7 @@
 #endif
 
 #include "yelp-bookmarks.h"
+#include "yelp-settings.h"
 #include "yelp-utils.h"
 #include "yelp-window.h"
 
@@ -103,14 +104,13 @@ static void      bookmark_add_response_cb   (GtkDialog      *dialog,
 static void      window_remove_bookmark_menu(YelpWindowData *data);
 static void      window_remove_action       (YelpWindowData *data,
 					     gchar          *name);
-static gboolean  bookmarks_unregister       (YelpWindow     *window,
-					     GdkEvent       *event,
-					     gpointer        user_data);
+static void      bookmarks_unregister       (GtkObject         *window,
+					     gpointer           user_data);
 static void      action_activated_cb        (GtkActionGroup *group,
 					     GtkAction      *action,
 					     YelpWindowData *data);
 static void      bookmarks_rebuild_menus    (void);
-static void      bookmarks_key_event_cb     (GtkWidget         *widget,
+static gboolean  bookmarks_key_event_cb     (GtkWidget         *widget,
 					     GdkEventKey       *event,
 					     gpointer           user_data);
 static void      bookmarks_open_button_cb   (GtkWidget         *widget,
@@ -169,16 +169,17 @@ static const GtkActionEntry popup_entries[] = {
 void
 yelp_bookmarks_init (void)
 {
-    gboolean read;
-
-    windows = NULL;
+    if (actions_store)
+	g_object_unref (actions_store);
+    have_toc = FALSE;
+    have_doc = FALSE;
     actions_store = gtk_tree_store_new (4,
 					G_TYPE_STRING,
 					G_TYPE_STRING,
 					G_TYPE_BOOLEAN,
 					G_TYPE_BOOLEAN);
 
-    read = bookmarks_read ();
+    bookmarks_read ();
 }
 
 void
@@ -191,7 +192,7 @@ yelp_bookmarks_register (YelpWindow *window)
 
     ui_manager = yelp_window_get_ui_manager (window);
 
-    g_signal_connect (window, "delete-event",
+    g_signal_connect (window, "destroy",
 		      G_CALLBACK (bookmarks_unregister), NULL);
 
     data = g_new0 (YelpWindowData, 1);
@@ -243,12 +244,14 @@ yelp_bookmarks_register (YelpWindow *window)
 static void
 bookmarks_ensure_valid (void)
 {
-	if (!gtk_tree_model_iter_has_child (GTK_TREE_MODEL (actions_store),
+	if (have_toc &&
+	    !gtk_tree_model_iter_has_child (GTK_TREE_MODEL (actions_store),
 					    &toc_iter)) {
 	    gtk_tree_store_remove (actions_store, &toc_iter);
 	    have_toc = FALSE;
 	}
-	if (!gtk_tree_model_iter_has_child (GTK_TREE_MODEL (actions_store),
+	if (have_doc &&
+	    !gtk_tree_model_iter_has_child (GTK_TREE_MODEL (actions_store),
 					    &doc_iter)) {
 	    gtk_tree_store_remove (actions_store, &doc_iter);
 	    have_doc = FALSE;
@@ -285,10 +288,11 @@ yelp_bookmarks_add (const gchar *uri, YelpWindow *window)
     GladeXML    *glade;
     GtkWidget   *dialog;
     GtkEntry    *entry;
-    gchar       *title;
+    const gchar *title;
     gchar       *dup_uri;
+    gchar       *glade_file;
 
-    title = (gchar *) gtk_window_get_title (GTK_WINDOW (window));
+    title = gtk_window_get_title (GTK_WINDOW (window));
     dup_uri = g_strdup (uri);
     
     if (dup_title)
@@ -297,33 +301,38 @@ yelp_bookmarks_add (const gchar *uri, YelpWindow *window)
     gtk_tree_model_foreach (GTK_TREE_MODEL (actions_store),
 			    bookmarks_dup_finder, dup_uri);
     if (dup_title) {
-	GtkWidget *dialog;
+	gchar *escaped = g_markup_escape_text (dup_title, -1);
 	dialog = gtk_message_dialog_new_with_markup
 	    (GTK_WINDOW (window),
 	     GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT,
 	     GTK_MESSAGE_INFO,
 	     GTK_BUTTONS_OK,
 	     _("A bookmark titled <b>%s</b> already exists for this page."),
-	     dup_title);
+	     escaped);
 	gtk_dialog_run (GTK_DIALOG (dialog));
 	gtk_widget_destroy (dialog);
+	g_free (escaped);
 	g_free (dup_title);
 	dup_title = NULL;
+	g_free (dup_uri);
 	return;
     }
 
-    glade = glade_xml_new (DATADIR "/yelp/ui/yelp.glade",
+    glade_file = yelp_settings_get_data_file ("ui/yelp.glade");
+    glade = glade_xml_new (glade_file,
 			   "add_bookmark_dialog",
 			   NULL);
     if (!glade) {
-	g_warning ("Could not find necessary glade file "
-		   DATADIR "/yelp/ui/yelp.glade");
+	g_warning ("Could not find necessary glade file %s", glade_file);
+	g_free (glade_file);
+	g_free (dup_uri);
 	return;
     }
+    g_free (glade_file);
 
     dialog = glade_xml_get_widget (glade, "add_bookmark_dialog");
     entry = GTK_ENTRY (glade_xml_get_widget (glade, "bookmark_title_entry"));
-    gtk_entry_set_text (entry, title);
+    gtk_entry_set_text (entry, title ? title : "");
     gtk_editable_select_region (GTK_EDITABLE (entry), 0, -1);
 
     g_object_set_data (G_OBJECT (dialog), "title_entry", entry);
@@ -370,15 +379,17 @@ bookmarks_add_bookmark (const gchar  *uri,
 			    bookmarks_dup_finder, (gpointer) uri);
     if (dup_title) {
 	GtkWidget *dialog;
+	gchar *escaped = g_markup_escape_text (dup_title, -1);
 	dialog = gtk_message_dialog_new_with_markup
 	    (NULL,
 	     GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT,
 	     GTK_MESSAGE_ERROR,
 	     GTK_BUTTONS_OK,
 	     _("A bookmark titled <b>%s</b> already exists for this page."),
-	     dup_title);
+	     escaped);
 	gtk_dialog_run (GTK_DIALOG (dialog));
 	gtk_widget_destroy (dialog);
+	g_free (escaped);
 	g_free (dup_title);
 	dup_title = NULL;
 	return;
@@ -387,32 +398,26 @@ bookmarks_add_bookmark (const gchar  *uri,
     tocQ = g_str_has_prefix (uri, "x-yelp-toc:");
     if (tocQ) {
 	if (!have_toc) {
-	    gchar *label = g_markup_printf_escaped ("<b>%s</b>",
-						    _("Help Topics"));
 	    gtk_tree_store_prepend (actions_store, &toc_iter, NULL);
 	    gtk_tree_store_set (actions_store, &toc_iter,
 				COL_NAME,   "",
-				COL_LABEL,  label,
+				COL_LABEL,  _("Help Topics"),
 				COL_EDIT,   FALSE,
 				COL_HEADER, TRUE,
 				-1);
 	    have_toc = TRUE;
-	    g_free (label);
 	}
 	gtk_tree_store_append (actions_store, &iter, &toc_iter);
     } else {
 	if (!have_doc) {
-	    gchar *label = g_markup_printf_escaped ("<b>%s</b>",
-						    _("Document Sections"));
 	    gtk_tree_store_append (actions_store, &doc_iter, NULL);
 	    gtk_tree_store_set (actions_store, &doc_iter,
 				COL_NAME,   "",
-				COL_LABEL,  label,
+				COL_LABEL,  _("Document Sections"),
 				COL_EDIT,   FALSE,
 				COL_HEADER, TRUE,
 				-1);
 	    have_doc = TRUE;
-	    g_free (label);
 	}
 	gtk_tree_store_append (actions_store, &iter, &doc_iter);
     }
@@ -503,7 +508,7 @@ bookmarks_rebuild_menus (void)
     yelp_bookmarks_write ();
 }
 
-static void
+static gboolean
 bookmarks_key_event_cb (GtkWidget   *widget,
 			GdkEventKey *event,
 			gpointer     user_data)
@@ -513,6 +518,7 @@ bookmarks_key_event_cb (GtkWidget   *widget,
     GtkTreeSelection *sel;
     GtkTreeModel *model;
     GtkTreeIter iter;
+    gboolean handled = FALSE;
     
     model = gtk_tree_view_get_model (view);
     sel = gtk_tree_view_get_selection (view);
@@ -526,23 +532,30 @@ bookmarks_key_event_cb (GtkWidget   *widget,
 	    gtk_tree_store_remove (actions_store, &iter);
 	    bookmarks_ensure_valid ();
 	    bookmarks_rebuild_menus ();
+	    handled = TRUE;
 	    break;
 	case GDK_Return:
 	case GDK_KP_Enter:
 	    bookmarks_open_cb (view, path, NULL, NULL);
+	    handled = TRUE;
 	    break;
 	case GDK_Up:
 	    gtk_tree_path_prev (path);
 	    gtk_tree_selection_select_path (sel, path);
+	    handled = TRUE;
 	    break;
 	case GDK_Down:
 	    gtk_tree_path_next (path);
 	    gtk_tree_selection_select_path (sel, path);
+	    handled = TRUE;
 	    break;
 	default:
 	    break;
 	}
+	gtk_tree_path_free (path);
     }
+
+    return handled;
 }
 
 static void
@@ -550,9 +563,8 @@ bookmarks_open_cb (GtkTreeView *view, GtkTreePath *path,
 		   GtkTreeViewColumn *col, gpointer user_data)
 {
     GtkTreeIter iter;
-    gchar *name;
-    gchar *title;
-    GSList *cur;
+    gchar *name = NULL;
+    gchar *title = NULL;
     YelpWindowData *data;
 
     gtk_tree_model_get_iter (GTK_TREE_MODEL (actions_store), &iter, path);
@@ -560,11 +572,13 @@ bookmarks_open_cb (GtkTreeView *view, GtkTreePath *path,
 			COL_NAME, &name,
 			COL_LABEL, &title, -1);
 
-    cur = windows;
-    data = cur->data;
+    if (windows && name && *name != '\0') {
+	data = windows->data;
+	g_signal_emit_by_name (data->window, "new_window_requested", name, NULL);
+    }
 
-    g_signal_emit_by_name (data->window, "new_window_requested", name, NULL);
-
+    g_free (name);
+    g_free (title);
 }
 
 
@@ -575,12 +589,27 @@ bookmarks_cell_edited_cb (GtkCellRendererText *cell, const gchar *path_string,
     GtkTreePath *path = gtk_tree_path_new_from_string (path_string);
     GtkTreeIter it;
 
-    gtk_tree_model_get_iter (GTK_TREE_MODEL (actions_store), &it, path);
+    if (gtk_tree_model_get_iter (GTK_TREE_MODEL (actions_store), &it, path)) {
+	gtk_tree_store_set (actions_store, &it,
+			    COL_LABEL, new_title, -1);
+	bookmarks_rebuild_menus ();
+    }
+    gtk_tree_path_free (path);
+}
 
-    gtk_tree_store_set (actions_store, &it,
-			COL_LABEL, new_title, -1);
-    bookmarks_rebuild_menus ();
+static void
+bookmarks_cell_data_func (GtkTreeViewColumn *column,
+			  GtkCellRenderer   *renderer,
+			  GtkTreeModel      *model,
+			  GtkTreeIter       *iter,
+			  gpointer           data)
+{
+    gboolean is_header = FALSE;
 
+    gtk_tree_model_get (model, iter, COL_HEADER, &is_header, -1);
+    g_object_set (renderer,
+		  "weight", is_header ? PANGO_WEIGHT_BOLD : PANGO_WEIGHT_NORMAL,
+		  NULL);
 }
 
 void
@@ -590,17 +619,20 @@ yelp_bookmarks_edit (void)
     GtkTreeView *view;
     GtkTreeSelection *select;
     GtkCellRenderer *renderer;
+    GtkTreeViewColumn *column;
     gint width, height;
     
     if (!bookmarks_dialog) {
-	glade = glade_xml_new (DATADIR "/yelp/ui/yelp.glade",
+	gchar *glade_file = yelp_settings_get_data_file ("ui/yelp.glade");
+	glade = glade_xml_new (glade_file,
 			       "bookmarks_dialog",
 			       NULL);
 	if (!glade) {
-	    g_warning ("Could not find necessary glade file "
-		       DATADIR "/yelp/ui/yelp.glade");
+	    g_warning ("Could not find necessary glade file %s", glade_file);
+	    g_free (glade_file);
 	    return;
 	}
+	g_free (glade_file);
 
 	bookmarks_dialog = glade_xml_get_widget (glade, "bookmarks_dialog");
 	view = GTK_TREE_VIEW (glade_xml_get_widget (glade, "bookmarks_view"));
@@ -615,12 +647,15 @@ yelp_bookmarks_edit (void)
 			  G_CALLBACK (gtk_widget_hide), NULL);
 	renderer = gtk_cell_renderer_text_new ();
     
-	gtk_tree_view_insert_column_with_attributes
-	    (view, -1,
-	     NULL, renderer,
-	     "markup", COL_LABEL,
+	column = gtk_tree_view_column_new_with_attributes
+	    (NULL, renderer,
+	     "text", COL_LABEL,
 	     "editable", COL_EDIT,
 	     NULL);
+	gtk_tree_view_column_set_cell_data_func (column, renderer,
+						 bookmarks_cell_data_func,
+						 NULL, NULL);
+	gtk_tree_view_append_column (view, column);
 	gtk_tree_view_set_model (view, GTK_TREE_MODEL (actions_store));
 
 	select = gtk_tree_view_get_selection (GTK_TREE_VIEW (view));
@@ -734,6 +769,7 @@ bookmarks_rename_button_cb (GtkWidget *widget, GtkTreeView *view)
 	col = gtk_tree_view_get_column (view, 0);
 	
 	gtk_tree_view_set_cursor (view, path, col, TRUE);
+	gtk_tree_path_free (path);
     }
 }
 
@@ -753,13 +789,13 @@ bookmarks_remove_button_cb (GtkWidget *widget, GtkTreeView *view)
 }
 
 static void
-bookmarks_popup_menu (GtkWidget *widget,GdkEventButton *event)
+bookmarks_popup_menu (GtkWidget *widget, GdkEventButton *event)
 {
     GtkWidget *menu;
     gint button, event_time;
     GtkActionGroup *action_group;
     GtkUIManager *ui_manager;
-    GError *error;
+    GError *error = NULL;
 
     action_group = gtk_action_group_new ("PopupActions");
     gtk_action_group_set_translation_domain (action_group,
@@ -769,14 +805,18 @@ bookmarks_popup_menu (GtkWidget *widget,GdkEventButton *event)
 
     ui_manager = gtk_ui_manager_new ();
     gtk_ui_manager_insert_action_group (ui_manager, action_group, 0);
+    g_object_unref (action_group);
 
     if (!gtk_ui_manager_add_ui_from_string (ui_manager,
                                            ui_description, -1, &error)) {
-       g_message ("Building menus failed: %s", error->message);
+       g_warning ("Building menus failed: %s", error->message);
        g_error_free (error);
-       exit (EXIT_FAILURE);
+       g_object_unref (ui_manager);
+       return;
     }
     menu = gtk_ui_manager_get_widget (ui_manager, "/popup");
+    g_signal_connect_swapped (menu, "selection-done",
+                              G_CALLBACK (g_object_unref), ui_manager);
 
     if (event) {
        button = event->button;
@@ -787,7 +827,6 @@ bookmarks_popup_menu (GtkWidget *widget,GdkEventButton *event)
     }
     gtk_menu_popup (GTK_MENU (menu), NULL, NULL, NULL, NULL,
                    button, event_time);
-
 }
 
 static void
@@ -806,6 +845,7 @@ bookmarks_menu_edit_cb (GtkAction *action, GtkWidget *widget)
 	col = gtk_tree_view_get_column (view, 0);
 	
 	gtk_tree_view_set_cursor (view, path, col, TRUE);
+	gtk_tree_path_free (path);
     }
 }
 
@@ -838,6 +878,7 @@ bookmarks_menu_open_cb (GtkAction *action, GtkWidget *widget)
 	path = gtk_tree_model_get_path (model, &iter);
 	
 	bookmarks_open_cb (view, path, NULL, NULL);
+	gtk_tree_path_free (path);
     }
 }
 
@@ -871,30 +912,32 @@ void
 yelp_bookmarks_write (void)
 {
     xmlTextWriterPtr file;
-    gint rc;
     GtkTreeIter top_iter, sub_iter;
     gboolean top_valid, sub_valid;
+    gchar *dir;
     gchar *filename;
 
-    filename = g_build_filename (g_get_home_dir (), ".gnome2", 
-				 "yelp-bookmarks.xbel", NULL);
+    dir = g_build_filename (g_get_home_dir (), ".gnome2", NULL);
+    g_mkdir_with_parents (dir, 0700);
+    filename = g_build_filename (dir, "yelp-bookmarks.xbel", NULL);
+    g_free (dir);
 
-    file = xmlNewTextWriterFilename (filename, 
-				     0);
-    if(!file) {
+    file = xmlNewTextWriterFilename (filename, 0);
+    if (!file) {
 	g_warning ("Could not create bookmark file %s", filename);
+	g_free (filename);
 	return;
     }
 
-    rc = xmlTextWriterStartDocument (file, NULL, NULL, NULL);
-    rc = xmlTextWriterStartElement (file, BAD_CAST "xbel");
-    rc = xmlTextWriterWriteAttribute(file, BAD_CAST "version",
-                                     BAD_CAST "1.0");
+    xmlTextWriterStartDocument (file, NULL, NULL, NULL);
+    xmlTextWriterStartElement (file, BAD_CAST "xbel");
+    xmlTextWriterWriteAttribute (file, BAD_CAST "version",
+				 BAD_CAST "1.0");
 
-    rc = xmlTextWriterStartElement (file, BAD_CAST "info");
-    rc = xmlTextWriterStartElement (file, BAD_CAST "metadata");
-    rc = xmlTextWriterWriteAttribute(file, BAD_CAST "owner",
-                                     BAD_CAST "http://live.gnome.org/Yelp");
+    xmlTextWriterStartElement (file, BAD_CAST "info");
+    xmlTextWriterStartElement (file, BAD_CAST "metadata");
+    xmlTextWriterWriteAttribute (file, BAD_CAST "owner",
+				 BAD_CAST "http://live.gnome.org/Yelp");
     xmlTextWriterEndElement (file);
     xmlTextWriterEndElement (file);
 
@@ -914,15 +957,15 @@ yelp_bookmarks_write (void)
 				    COL_LABEL, &label,
 				    -1);
 		xmlTextWriterStartElement (file, BAD_CAST "bookmark");
- 		xmlTextWriterWriteAttribute (file, "href", name);
+		xmlTextWriterWriteAttribute (file, BAD_CAST "href", BAD_CAST name);
 
-		rc = xmlTextWriterWriteElement (file,
-						BAD_CAST "title",
-						label);
+		xmlTextWriterWriteElement (file,
+					   BAD_CAST "title",
+					   BAD_CAST label);
 
-		rc = xmlTextWriterStartElement (file, BAD_CAST "info");
-		rc = xmlTextWriterStartElement (file, BAD_CAST "metadata");
-		rc = xmlTextWriterWriteAttribute
+		xmlTextWriterStartElement (file, BAD_CAST "info");
+		xmlTextWriterStartElement (file, BAD_CAST "metadata");
+		xmlTextWriterWriteAttribute
 		    (file, BAD_CAST "owner",
 		     BAD_CAST "http://live.gnome.org/Yelp");
 		xmlTextWriterEndElement (file); /* metadata */
@@ -940,8 +983,8 @@ yelp_bookmarks_write (void)
 					      &top_iter);
     }
 
-    rc = xmlTextWriterEndDocument(file);
-    xmlFreeTextWriter(file);
+    xmlTextWriterEndDocument (file);
+    xmlFreeTextWriter (file);
     g_free (filename);
     return;
 }
@@ -975,22 +1018,26 @@ bookmarks_read (void)
     }
 
     xpath = xmlXPathNewContext (doc);
-    obj = xmlXPathEvalExpression ("/xbel/bookmark", xpath);
-    for (i = 0; i < obj->nodesetval->nodeNr; i++) {
-	xmlNodePtr node = obj->nodesetval->nodeTab[i];
-	gchar *uri;
-	uri = xmlGetProp (node, "href");
-	if (uri) {
-	    xmlXPathObjectPtr title_obj;
-	    xpath->node = node;
-	    title_obj = xmlXPathEvalExpression ("string(title[1])", xpath);
-	    xpath->node = NULL;
+    obj = xmlXPathEvalExpression (BAD_CAST "/xbel/bookmark", xpath);
+    if (obj && obj->nodesetval) {
+	for (i = 0; i < obj->nodesetval->nodeNr; i++) {
+	    xmlNodePtr node = obj->nodesetval->nodeTab[i];
+	    xmlChar *uri = xmlGetProp (node, BAD_CAST "href");
+	    if (uri) {
+		xmlXPathObjectPtr title_obj;
+		xpath->node = node;
+		title_obj = xmlXPathEvalExpression (BAD_CAST "string(title[1])", xpath);
+		xpath->node = NULL;
 
-	    if (title_obj->stringval)
-		bookmarks_add_bookmark (uri, title_obj->stringval, FALSE);
+		if (title_obj && title_obj->stringval)
+		    bookmarks_add_bookmark ((const gchar *) uri,
+					    (const gchar *) title_obj->stringval,
+					    FALSE);
 
-	    xmlXPathFreeObject (title_obj);
-	    xmlFree (uri);
+		if (title_obj)
+		    xmlXPathFreeObject (title_obj);
+		xmlFree (uri);
+	    }
 	}
     }
     
@@ -1031,16 +1078,15 @@ window_add_bookmark (YelpWindowData *data,
     g_object_unref (action);
 }
 
-static gboolean
-bookmarks_unregister (YelpWindow *window,
-		      GdkEvent   *event,
-		      gpointer    user_data)
+static void
+bookmarks_unregister (GtkObject *window,
+		      gpointer   user_data)
 {
     GSList *cur;
 
     for (cur = windows; cur != NULL; cur = cur->next) {
-	YelpWindowData *data = (YelpWindowData *) cur->data;;
-	if (data->window == window) {
+	YelpWindowData *data = (YelpWindowData *) cur->data;
+	if (GTK_OBJECT (data->window) == window) {
 	    g_object_unref (data->toc_actions);
 	    g_object_unref (data->doc_actions);
 	    g_free (data);
@@ -1048,8 +1094,6 @@ bookmarks_unregister (YelpWindow *window,
 	    break;
 	}
     }
-
-    return FALSE;
 }
 
 static void

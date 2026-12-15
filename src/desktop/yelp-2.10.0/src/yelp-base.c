@@ -165,23 +165,13 @@ yelp_base_window_finalized_cb (YelpBase *base, YelpWindow *window)
 YelpBase *
 yelp_base_new (void)
 {
-        YelpBase     *base;
-	YelpBasePriv *priv;
+	YelpBase *base;
 	
-        base = g_object_new (YELP_TYPE_BASE, NULL);
-	priv = base->priv;
+	base = g_object_new (YELP_TYPE_BASE, NULL);
 	
 	yelp_toc_pager_init ();
 
-	/*
-	yelp_scrollkeeper_init (priv->toc_tree, &priv->index);
-	yelp_man_init (base->priv->toc_tree, &priv->index);
-	yelp_info_init (base->priv->toc_tree, &priv->index);
-	
-	priv->index = g_list_sort (priv->index, yelp_section_compare);
-	*/
-
-        return base;
+	return base;
 }
 
 GtkWidget *

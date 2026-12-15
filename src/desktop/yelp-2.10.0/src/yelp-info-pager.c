@@ -41,16 +41,13 @@
 #include "yelp-info-parser.h"
 #include "yelp-settings.h"
 
-#define STYLESHEET_PATH DATADIR"/yelp/xslt/"
-#define INFO_STYLESHEET STYLESHEET_PATH"info2html.xsl"
+#define INFO_STYLESHEET "xslt/info2html.xsl"
 
 struct _YelpInfoPagerPriv {
     GtkTreeStore  *tree;
     GHashTable    *frags_hash;
 };
 
-static void           info_pager_class_init   (YelpInfoPagerClass *klass);
-static void           info_pager_init         (YelpInfoPager      *pager);
 static void           info_pager_dispose      (GObject           *gobject);
 
 static xmlDocPtr      info_pager_parse        (YelpPager        *pager);
@@ -65,40 +62,14 @@ static gboolean       tree_hash_id            (GtkTreeModel     *model,
 					       GtkTreeIter      *iter,
 					       YelpInfoPager    *pager);
 
-static YelpPagerClass *parent_class;
-
-GType
-yelp_info_pager_get_type (void)
-{
-    static GType type = 0;
-
-    if (!type) {
-	static const GTypeInfo info = {
-	    sizeof (YelpInfoPagerClass),
-	    NULL,
-	    NULL,
-	    (GClassInitFunc) info_pager_class_init,
-	    NULL,
-	    NULL,
-	    sizeof (YelpInfoPager),
-	    0,
-	    (GInstanceInitFunc) info_pager_init,
-	};
-	type = g_type_register_static (YELP_TYPE_XSLT_PAGER,
-				       "YelpInfoPager", 
-				       &info, 0);
-    }
-    return type;
-}
+G_DEFINE_TYPE (YelpInfoPager, yelp_info_pager, YELP_TYPE_XSLT_PAGER)
 
 static void
-info_pager_class_init (YelpInfoPagerClass *klass)
+yelp_info_pager_class_init (YelpInfoPagerClass *klass)
 {
     GObjectClass   *object_class = G_OBJECT_CLASS (klass);
     YelpPagerClass *pager_class  = YELP_PAGER_CLASS (klass);
     YelpXsltPagerClass *xslt_class = YELP_XSLT_PAGER_CLASS (klass);
-
-    parent_class = g_type_class_peek_parent (klass);
 
     object_class->dispose = info_pager_dispose;
 
@@ -112,7 +83,7 @@ info_pager_class_init (YelpInfoPagerClass *klass)
 }
 
 static void
-info_pager_init (YelpInfoPager *pager)
+yelp_info_pager_init (YelpInfoPager *pager)
 {
     YelpInfoPagerPriv *priv;
 
@@ -129,12 +100,17 @@ info_pager_dispose (GObject *object)
 {
     YelpInfoPager *pager = YELP_INFO_PAGER (object);
 
-    g_object_unref (pager->priv->tree);
-    g_hash_table_destroy (pager->priv->frags_hash);
+    if (pager->priv) {
+	if (pager->priv->tree)
+	    g_object_unref (pager->priv->tree);
+	if (pager->priv->frags_hash)
+	    g_hash_table_destroy (pager->priv->frags_hash);
 
-    g_free (pager->priv);
+	g_free (pager->priv);
+	pager->priv = NULL;
+    }
 
-    G_OBJECT_CLASS (parent_class)->dispose (object);
+    G_OBJECT_CLASS (yelp_info_pager_parent_class)->dispose (object);
 }
 
 /******************************************************************************/
@@ -158,12 +134,10 @@ info_pager_parse (YelpPager *pager)
 {
     YelpDocInfo   *doc_info;
     gchar         *filename;
-    xmlDocPtr      doc;
-    xmlNodePtr     node;
-    GError        *error;
+    xmlDocPtr      doc = NULL;
     YelpInfoPagerPriv *priv;
 
-    g_return_val_if_fail (YELP_IS_INFO_PAGER (pager), FALSE);
+    g_return_val_if_fail (YELP_IS_INFO_PAGER (pager), NULL);
     priv = YELP_INFO_PAGER (pager)->priv;
 
     doc_info = yelp_pager_get_doc_info (pager);
@@ -171,17 +145,16 @@ info_pager_parse (YelpPager *pager)
 
     g_object_ref (pager);
 
-    /* DO STUFF HERE */
-    /* parse into a GtkTreeStore */
-    priv->tree = yelp_info_parser_parse_file (filename);
+    priv->tree = filename ? yelp_info_parser_parse_file (filename) : NULL;
+    if (priv->tree) {
+	doc = yelp_info_parser_parse_tree (priv->tree);
 
-    /* create the XML file */
-    doc = yelp_info_parser_parse_tree (priv->tree);
+	gtk_tree_model_foreach (GTK_TREE_MODEL (priv->tree),
+				(GtkTreeModelForeachFunc) tree_hash_id,
+				pager);
+    }
 
-    gtk_tree_model_foreach (GTK_TREE_MODEL (priv->tree),
-			    (GtkTreeModelForeachFunc) tree_hash_id,
-			    pager);
-    
+    g_free (filename);
     g_object_unref (pager);
 
     return doc;
@@ -193,11 +166,20 @@ info_pager_params (YelpPager *pager)
     gchar **params;
     gint params_i = 0;
     gint params_max = 10;
+    gchar *xslt_dir;
 
     params = g_new0 (gchar *, params_max);
+    yelp_settings_params (&params, &params_i, &params_max);
 
+    if (params_i + 4 >= params_max) {
+	params_max += 10;
+	params = g_renew (gchar *, params, params_max);
+    }
+
+    xslt_dir = yelp_settings_get_data_file ("xslt");
     params[params_i++] = "stylesheet_path";
-    params[params_i++] = g_strdup_printf ("\"file://%s\"", STYLESHEET_PATH);
+    params[params_i++] = g_strdup_printf ("\"file://%s/\"", xslt_dir);
+    g_free (xslt_dir);
 
     params[params_i] = NULL;
 
@@ -220,7 +202,7 @@ info_pager_get_sections (YelpPager *pager)
 {
     g_return_val_if_fail (YELP_IS_INFO_PAGER (pager), NULL);
 
-    return YELP_INFO_PAGER (pager)->priv->tree;
+    return GTK_TREE_MODEL (YELP_INFO_PAGER (pager)->priv->tree);
 }
 
 static gboolean

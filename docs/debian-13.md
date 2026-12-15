@@ -84,5 +84,5 @@ GNOME 2.10 components refer to these libraries, and Debian 13 has no development
 | PWLib, OpenH323  | gnomemeeting                                                        |
 | libcroco         | librsvg                                                             |
 | libmusicbrainz 2 | gst-plugins                                                         |
-| Mozilla Gecko    | epiphany, librsvg, totem and yelp                                   |
+| [!] Mozilla Gecko | [!] epiphany, librsvg and totem                                    |
 | Python 2         | pygtk                                                               |

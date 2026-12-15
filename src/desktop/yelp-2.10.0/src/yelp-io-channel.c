@@ -70,8 +70,8 @@ static GIOFuncs yelp_channel_funcs = {
 };
 
 GIOChannel *
-yelp_io_channel_new_file (gchar    *file,
-			  GError  **error)
+yelp_io_channel_new_file (const gchar *file,
+			  GError     **error)
 {
     YelpIOChannel *channel;
     GIOChannel    *iochannel;
@@ -83,7 +83,7 @@ yelp_io_channel_new_file (gchar    *file,
 
 #ifdef HAVE_LIBBZ2
     if (g_str_has_suffix (file, ".bz2"))
-	channel->bzin = bzopen (file, "r");
+	channel->bzin = BZ2_bzopen (file, "r");
     else
 #endif
 	channel->gzin = gzopen (file, "r");
@@ -93,6 +93,7 @@ yelp_io_channel_new_file (gchar    *file,
 #else
     if (!channel->gzin) {
 #endif
+	g_free (channel);
 	if (error)
 	    g_set_error (error, YELP_ERROR, YELP_ERROR_IO,
 			 _("The file ‘%s’ could not be read and decoded. "
@@ -102,11 +103,10 @@ yelp_io_channel_new_file (gchar    *file,
 	return NULL;
     }
 
+    g_io_channel_init (iochannel);
     iochannel->is_readable  = TRUE;
     iochannel->is_seekable  = FALSE;
     iochannel->is_writeable = FALSE;
-
-    g_io_channel_init (iochannel);
     iochannel->close_on_unref = TRUE;
     iochannel->funcs = &yelp_channel_funcs;
 
@@ -121,20 +121,27 @@ yelp_io_read          (GIOChannel    *channel,
 		       GError       **error)
 {
     YelpIOChannel *yelp_channel = (YelpIOChannel *) channel;
+    int n;
 
 #ifdef HAVE_LIBBZ2
     if (yelp_channel->bzin)
-	*bytes_read = bzread (yelp_channel->bzin, buffer, count);
+	n = BZ2_bzread (yelp_channel->bzin, buffer, (int) count);
     else
 #endif
-	*bytes_read = gzread (yelp_channel->gzin, buffer, count);
+	n = gzread (yelp_channel->gzin, buffer, (unsigned int) count);
 
-    if (*bytes_read < 0)
+    if (n < 0) {
+	*bytes_read = 0;
+	g_set_error (error,
+		     G_IO_CHANNEL_ERROR,
+		     G_IO_CHANNEL_ERROR_FAILED,
+		     "Failed to read compressed stream");
 	return G_IO_STATUS_ERROR;
-    else if (*bytes_read == 0)
+    }
+    *bytes_read = (gsize) n;
+    if (n == 0)
 	return G_IO_STATUS_EOF;
-    else
-	return G_IO_STATUS_NORMAL;
+    return G_IO_STATUS_NORMAL;
 }
 
 static GIOStatus
@@ -144,13 +151,16 @@ yelp_io_close         (GIOChannel    *channel,
     YelpIOChannel *yelp_channel = (YelpIOChannel *) channel;
 
 #ifdef HAVE_LIBBZ2
-    if (yelp_channel->bzin)
-	bzclose (yelp_channel->bzin);
+    if (yelp_channel->bzin) {
+	BZ2_bzclose (yelp_channel->bzin);
+	yelp_channel->bzin = NULL;
+    }
 #endif
-    if (yelp_channel->gzin)
+    if (yelp_channel->gzin) {
 	gzclose (yelp_channel->gzin);
+	yelp_channel->gzin = NULL;
+    }
 
-    /* FIXME: return error on error */
     return G_IO_STATUS_NORMAL;
 }
 
@@ -160,9 +170,15 @@ yelp_io_free          (GIOChannel    *channel)
     YelpIOChannel *yelp_channel = (YelpIOChannel *) channel;
 
 #ifdef HAVE_LIBBZ2
-    if (yelp_channel->bzin)
-	g_free (yelp_channel->bzin);
+    if (yelp_channel->bzin) {
+	BZ2_bzclose (yelp_channel->bzin);
+	yelp_channel->bzin = NULL;
+    }
 #endif
+    if (yelp_channel->gzin) {
+	gzclose (yelp_channel->gzin);
+	yelp_channel->gzin = NULL;
+    }
 
     g_free (yelp_channel);
 }

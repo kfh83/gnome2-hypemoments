@@ -36,7 +36,6 @@
 #include <libgnome/gnome-program.h>
 #include <libgnome/gnome-config.h>
 #include <glade/glade.h>
-#include <gconf/gconf-client.h>
 #include <string.h>
 
 #include "yelp-bookmarks.h"
@@ -88,8 +87,7 @@ typedef enum {
 } YelpFindAction;
 
 
-static void        window_init		          (YelpWindow        *window);
-static void        window_class_init	          (YelpWindowClass   *klass);
+static void        window_finalize                (GObject           *object);
 
 static void        window_error                   (YelpWindow        *window,
 						   GError            *error,
@@ -133,7 +131,7 @@ static void        pager_cancel_cb                (YelpPager         *pager,
 static void        pager_finish_cb                (YelpPager         *pager,
 						   gpointer           user_data);
 
-/** Gecko Callbacks **/
+/** HTML Callbacks **/
 static void        html_uri_selected_cb           (YelpHtml          *html,
 						   gchar             *uri,
 						   gboolean           handled,
@@ -210,13 +208,11 @@ static void        window_find_clicked_cb         (GtkWidget         *button,
 static gboolean    tree_model_iter_following      (GtkTreeModel      *model,
 						   GtkTreeIter       *iter);
 
-static GConfClient *gconf_client = NULL;
-
 enum {
     NEW_WINDOW_REQUESTED,
     LAST_SIGNAL
 };
-static gint signals[LAST_SIGNAL] = { 0 };
+static guint signals[LAST_SIGNAL] = { 0 };
 
 struct _YelpWindowPriv {
     /* Main Widgets */
@@ -289,11 +285,11 @@ enum {
 };
 
 static const GtkActionEntry entries[] = {
-    { "FileMenu",      NULL, N_("_File")      },
-    { "EditMenu",      NULL, N_("_Edit")      },
-    { "GoMenu",        NULL, N_("_Go")        },
-    { "BookmarksMenu", NULL, N_("_Bookmarks") },
-    { "HelpMenu",      NULL, N_("_Help")      },
+    { "FileMenu",      NULL, N_("_File"),      NULL, NULL, NULL },
+    { "EditMenu",      NULL, N_("_Edit"),      NULL, NULL, NULL },
+    { "GoMenu",        NULL, N_("_Go"),        NULL, NULL, NULL },
+    { "BookmarksMenu", NULL, N_("_Bookmarks"), NULL, NULL, NULL },
+    { "HelpMenu",      NULL, N_("_Help"),      NULL, NULL, NULL },
 
     { "NewWindow", GTK_STOCK_NEW,
       N_("_New Window"),
@@ -408,34 +404,10 @@ static const GtkActionEntry entries[] = {
       G_CALLBACK (window_about_cb) }
 };
 
-GType
-yelp_window_get_type (void)
-{
-    static GType window_type = 0;
-
-    if (!window_type) {
-	static const GTypeInfo window_info = {
-	    sizeof (YelpWindowClass),
-	    NULL,
-	    NULL,
-	    (GClassInitFunc) window_class_init,
-	    NULL,
-	    NULL,
-	    sizeof (YelpWindow),
-	    0,
-	    (GInstanceInitFunc) window_init,
-	};
-
-	window_type = g_type_register_static (GTK_TYPE_WINDOW,
-					      "YelpWindow", 
-					      &window_info, 0);
-    }
-
-    return window_type;
-}
+G_DEFINE_TYPE (YelpWindow, yelp_window, GTK_TYPE_WINDOW)
 
 static void
-window_init (YelpWindow *window)
+yelp_window_init (YelpWindow *window)
 {
     YelpWindowPriv *priv;
     gint width, height;
@@ -457,10 +429,22 @@ window_init (YelpWindow *window)
 }
 
 static void
-window_class_init (YelpWindowClass *klass)
+window_finalize (GObject *object)
 {
-    if (!gconf_client)
-	gconf_client = gconf_client_get_default ();
+    YelpWindow *window = YELP_WINDOW (object);
+
+    g_free (window->priv);
+    window->priv = NULL;
+
+    G_OBJECT_CLASS (yelp_window_parent_class)->finalize (object);
+}
+
+static void
+yelp_window_class_init (YelpWindowClass *klass)
+{
+    GObjectClass *object_class = G_OBJECT_CLASS (klass);
+
+    object_class->finalize = window_finalize;
 
     signals[NEW_WINDOW_REQUESTED] =
 	g_signal_new ("new_window_requested",
@@ -534,10 +518,8 @@ history_clear_forward (YelpWindow *window)
     priv = window->priv;
 
     if (priv->history_forward) {
-	g_slist_foreach (priv->history_forward,
-			 (GFunc) history_entry_free,
-			 NULL);
-	g_slist_free (priv->history_forward);
+	g_slist_free_full (priv->history_forward,
+			   (GDestroyNotify) history_entry_free);
 	priv->history_forward = NULL;
     }
     action = gtk_action_group_get_action (priv->action_group, "GoForward");
@@ -651,12 +633,9 @@ load_data_free (YelpLoadData *data)
 GtkWidget *
 yelp_window_new (GNode *doc_tree, GList *index)
 {
-    YelpWindow     *window;
-    YelpWindowPriv *priv;
+    YelpWindow *window;
 
     window = g_object_new (YELP_TYPE_WINDOW, NULL);
-
-    priv   = window->priv;
 
     d (g_print ("yelp_window_new\n"));
 
@@ -753,22 +732,18 @@ window_do_load (YelpWindow  *window,
 		YelpDocInfo *doc_info,
 		gchar       *frag_id)
 {
-    YelpWindowPriv *priv;
     GError         *error = NULL;
-    gboolean        handled = FALSE;
     gchar          *uri;
 
     g_return_if_fail (YELP_IS_WINDOW (window));
     g_return_if_fail (doc_info != NULL);
 
-    d (g_print ("window_do_laod\n"));
-
-    priv = window->priv;
+    d (g_print ("window_do_load\n"));
 
     switch (yelp_doc_info_get_type (doc_info)) {
     case YELP_DOC_TYPE_MAN:
 #ifdef ENABLE_MAN
-	handled = window_do_load_pager (window, doc_info, frag_id);
+	window_do_load_pager (window, doc_info, frag_id);
 	break;
 #else
 	g_set_error (&error, YELP_ERROR, YELP_ERROR_FORMAT,
@@ -778,7 +753,7 @@ window_do_load (YelpWindow  *window,
 
     case YELP_DOC_TYPE_INFO:
 #ifdef ENABLE_INFO
-	handled = window_do_load_pager (window, doc_info, frag_id);
+	window_do_load_pager (window, doc_info, frag_id);
 	break;
 #else
 	g_set_error (&error, YELP_ERROR, YELP_ERROR_FORMAT,
@@ -788,7 +763,7 @@ window_do_load (YelpWindow  *window,
 
     case YELP_DOC_TYPE_DOCBOOK_XML:
     case YELP_DOC_TYPE_TOC:
-	handled = window_do_load_pager (window, doc_info, frag_id);
+	window_do_load_pager (window, doc_info, frag_id);
 	break;
     case YELP_DOC_TYPE_DOCBOOK_SGML:
 	g_set_error (&error, YELP_ERROR, YELP_ERROR_FORMAT,
@@ -797,7 +772,7 @@ window_do_load (YelpWindow  *window,
 	break;
     case YELP_DOC_TYPE_HTML:
     case YELP_DOC_TYPE_XHTML:
-	handled = window_do_load_html (window, doc_info, frag_id);
+	window_do_load_html (window, doc_info, frag_id);
 	break;
     case YELP_DOC_TYPE_EXTERNAL:
 	history_step_back (window);
@@ -900,10 +875,14 @@ window_populate (YelpWindow *window)
     g_signal_connect (G_OBJECT (priv->ui_manager), "add-widget",
 		      G_CALLBACK (window_add_widget), priv->main_box);
 
-    if (!gtk_ui_manager_add_ui_from_file (priv->ui_manager,
-					  DATADIR "/yelp/ui/yelp-ui.xml",
-					  &error)) {
-	window_error (window, error, FALSE);
+    {
+	gchar *ui_file = yelp_settings_get_data_file ("ui/yelp-ui.xml");
+	if (!gtk_ui_manager_add_ui_from_file (priv->ui_manager,
+					      ui_file,
+					      &error)) {
+	    window_error (window, error, FALSE);
+	}
+	g_free (ui_file);
     }
 
     yelp_bookmarks_register (window);
@@ -919,12 +898,12 @@ window_populate (YelpWindow *window)
     priv->popup = gtk_ui_manager_get_widget(priv->ui_manager, "ui/popup");
 
     priv->pane = gtk_hpaned_new ();
-    gtk_widget_ref (priv->pane);
+    g_object_ref (priv->pane);
     /* We should probably remember the last position and set to that. */
     gtk_paned_set_position (GTK_PANED (priv->pane), 180);
 
     priv->side_sw = gtk_scrolled_window_new (NULL, NULL);
-    gtk_widget_ref (priv->side_sw);
+    g_object_ref (priv->side_sw);
     gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (priv->side_sw),
 				    GTK_POLICY_AUTOMATIC,
 				    GTK_POLICY_AUTOMATIC);
@@ -940,14 +919,6 @@ window_populate (YelpWindow *window)
 	 NULL, gtk_cell_renderer_text_new (),
 	 "text", YELP_PAGER_COLUMN_TITLE,
 	 NULL);
-
-    /* DISABLE FOR NOW
-    gtk_tree_view_enable_model_drag_source (GTK_TREE_VIEW (priv->side_sects),
-					    GDK_BUTTON1_MASK,
-					    row_targets,
-					    G_N_ELEMENTS (row_targets),
-					    GDK_ACTION_LINK);
-    */
 
     selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (priv->side_sects));
 
@@ -1025,24 +996,20 @@ window_populate_find (YelpWindow *window, GtkWidget *find_bar)
 
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), priv->find_entry);
 
-    box = gtk_hbox_new (FALSE, 0);
     arrow = gtk_arrow_new (GTK_ARROW_RIGHT, GTK_SHADOW_NONE);
-    label = gtk_label_new_with_mnemonic (_("Find _Next"));
-    gtk_box_pack_start (GTK_BOX (box), arrow, FALSE, FALSE, 0);
-    gtk_box_pack_start (GTK_BOX (box), label, TRUE, TRUE, 0);
-    priv->find_next = gtk_tool_button_new (box, NULL);
+    priv->find_next = gtk_tool_button_new (arrow, _("Find _Next"));
+    gtk_tool_button_set_use_underline (GTK_TOOL_BUTTON (priv->find_next), TRUE);
+    gtk_tool_item_set_is_important (priv->find_next, TRUE);
     g_signal_connect (priv->find_next,
 		      "clicked",
 		      G_CALLBACK (window_find_clicked_cb),
 		      window);
     gtk_toolbar_insert (GTK_TOOLBAR (find_bar), priv->find_next, -1);
 
-    box = gtk_hbox_new (FALSE, 0);
     arrow = gtk_arrow_new (GTK_ARROW_LEFT, GTK_SHADOW_NONE);
-    label = gtk_label_new_with_mnemonic (_("Find _Previous"));
-    gtk_box_pack_start (GTK_BOX (box), arrow, FALSE, FALSE, 0);
-    gtk_box_pack_start (GTK_BOX (box), label, TRUE, TRUE, 0);
-    priv->find_prev = gtk_tool_button_new (box, NULL);
+    priv->find_prev = gtk_tool_button_new (arrow, _("Find _Previous"));
+    gtk_tool_button_set_use_underline (GTK_TOOL_BUTTON (priv->find_prev), TRUE);
+    gtk_tool_item_set_is_important (priv->find_prev, TRUE);
     g_signal_connect (priv->find_prev,
 		      "clicked",
 		      G_CALLBACK (window_find_clicked_cb),
@@ -1108,22 +1075,27 @@ window_do_load_pager (YelpWindow  *window,
     pager = yelp_doc_info_get_pager (doc_info);
 
     if (!pager) {
+	gboolean created = FALSE;
 	switch (yelp_doc_info_get_type (doc_info)) {
 	case YELP_DOC_TYPE_DOCBOOK_XML:
 	    pager = yelp_db_pager_new (doc_info);
+	    created = TRUE;
 	    break;
 	case YELP_DOC_TYPE_INFO:
 #ifdef ENABLE_INFO
 	    pager = yelp_info_pager_new (doc_info);
+	    created = TRUE;
 	    break;
 #else
-	g_set_error (&error, YELP_ERROR, YELP_ERROR_FORMAT,
-		     _("GNU info pages are not supported in this version"));
+	    g_set_error (&error, YELP_ERROR, YELP_ERROR_FORMAT,
+			 _("GNU info pages are not supported in this version"));
+	    break;
 #endif
 
 	case YELP_DOC_TYPE_MAN:
 #ifdef ENABLE_MAN
 	    pager = yelp_man_pager_new (doc_info);
+	    created = TRUE;
 	    break;
 #else
 	    g_set_error (&error, YELP_ERROR, YELP_ERROR_FORMAT,
@@ -1137,8 +1109,11 @@ window_do_load_pager (YelpWindow  *window,
 	default:
 	    break;
 	}
-	if (pager)
+	if (pager) {
 	    yelp_doc_info_set_pager (doc_info, pager);
+	    if (created)
+		g_object_unref (pager);
+	}
     }
 
     if (!pager) {
@@ -1189,7 +1164,7 @@ window_do_load_pager (YelpWindow  *window,
     case YELP_PAGER_STATE_NEW:
     case YELP_PAGER_STATE_INVALID:
 	startnow = TRUE;
-	/* no break */
+	/* fall through */
     case YELP_PAGER_STATE_STARTED:
     case YELP_PAGER_STATE_PARSING:
 	priv->start_handler =
@@ -1224,7 +1199,7 @@ window_do_load_pager (YelpWindow  *window,
 			      window);
 	priv->cancel_handler =
 	    g_signal_connect (pager,
-			      "error",
+			      "cancel",
 			      G_CALLBACK (pager_cancel_cb),
 			      window);
 	priv->finish_handler =
@@ -1235,7 +1210,7 @@ window_do_load_pager (YelpWindow  *window,
 
 	if (startnow) {
 	    handled = yelp_pager_start (pager);
-	    if (handled) {
+	    if (handled && yelp_toc_pager_get ()) {
 		yelp_toc_pager_pause (yelp_toc_pager_get ());
 		priv->toc_pause++;
 	    }
@@ -1245,6 +1220,8 @@ window_do_load_pager (YelpWindow  *window,
     }
 
  done:
+    if (pager)
+	g_object_unref (pager);
     g_free (uri);
 
     return handled;
@@ -1256,7 +1233,7 @@ window_do_load_html (YelpWindow    *window,
 		     gchar         *frag_id)
 {
     YelpWindowPriv  *priv;
-    GnomeVFSHandle  *handle;
+    GnomeVFSHandle  *handle = NULL;
     GnomeVFSResult   result;
     GnomeVFSFileSize n;
     gchar            buffer[BUFFER_SIZE];
@@ -1270,7 +1247,7 @@ window_do_load_html (YelpWindow    *window,
 
     priv = window->priv;
 
-    uri = yelp_doc_info_get_uri (doc_info, frag_id, YELP_URI_TYPE_FILE);
+    uri = yelp_doc_info_get_uri (doc_info, NULL, YELP_URI_TYPE_FILE);
 
     window_set_sections (window, NULL);
 
@@ -1311,9 +1288,12 @@ window_do_load_html (YelpWindow    *window,
 	g_assert_not_reached ();
     }
 
+    if (frag_id && *frag_id != '\0')
+	yelp_html_jump_to_anchor (priv->html_view, frag_id);
+
     while ((result = gnome_vfs_read
 	    (handle, buffer, BUFFER_SIZE, &n)) == GNOME_VFS_OK) {
-	yelp_html_write (priv->html_view, buffer, n);
+	yelp_html_write (priv->html_view, buffer, (gint) n);
     }
 
     yelp_html_close (priv->html_view);
@@ -1333,15 +1313,17 @@ window_set_loading (YelpWindow *window)
     YelpWindowPriv *priv;
     GtkAction *action;
     GdkCursor *cursor;
-    gchar *loading = _("Loading...");
+    const gchar *loading = _("Loading...");
 
     g_return_if_fail (YELP_IS_WINDOW (window));
 
     priv = window->priv;
 
-    cursor = gdk_cursor_new (GDK_WATCH);
-    gdk_window_set_cursor (GTK_WIDGET (window)->window, cursor);
-    gdk_cursor_unref (cursor);
+    if (GTK_WIDGET (window)->window) {
+	cursor = gdk_cursor_new (GDK_WATCH);
+	gdk_window_set_cursor (GTK_WIDGET (window)->window, cursor);
+	gdk_cursor_unref (cursor);
+    }
 
     action = gtk_action_group_get_action (priv->action_group, "GoPrevious");
     if (action)
@@ -1353,22 +1335,7 @@ window_set_loading (YelpWindow *window)
     if (action)
 	g_object_set (G_OBJECT (action), "sensitive", FALSE, NULL);
 
-    gtk_window_set_title (GTK_WINDOW (window),
-			  (const gchar *) loading);
-
-    /*
-    yelp_html_set_base_uri (priv->html_view, NULL);
-    yelp_html_clear (priv->html_view);
-    yelp_html_printf
-	(priv->html_view,
-	 "<html><head><meta http-equiv='Content-Type'"
-	 " content='text/html=; charset=utf-8'>"
-	 "<title>%s</title></head>"
-	 "<body><center>%s</center></body>"
-	 "</html>",
-	 loading, loading);
-    yelp_html_close (priv->html_view);
-    */
+    gtk_window_set_title (GTK_WINDOW (window), loading);
 }
 
 static void
@@ -1472,15 +1439,13 @@ window_handle_page (YelpWindow   *window,
     yelp_html_set_base_uri (priv->html_view, uri);
     yelp_html_open_stream (priv->html_view, "application/xhtml+xml");
 
-    priv->idle_write = gtk_idle_add ((GtkFunction) idle_write, context);
+    if (priv->current_frag && priv->current_frag[0] != '\0')
+	yelp_html_jump_to_anchor (priv->html_view, priv->current_frag);
 
-    /*
-    if (gnome_vfs_uri_get_fragment_identifier (uri->uri)) {
-	yelp_html_jump_to_anchor
-	    (priv->html_view,
-	     (gchar *) gnome_vfs_uri_get_fragment_identifier (uri->uri));
-    }
-    */
+    priv->idle_write = g_idle_add_full (G_PRIORITY_DEFAULT_IDLE,
+					(GSourceFunc) idle_write,
+					context,
+					g_free);
 
     g_free (uri);
 }
@@ -1489,22 +1454,25 @@ static void
 window_disconnect (YelpWindow *window)
 {
     YelpWindowPriv *priv;
-    YelpPager      *pager;
+    YelpPager      *pager = NULL;
 
     g_return_if_fail (YELP_IS_WINDOW (window));
 
     priv = window->priv;
-    pager = yelp_doc_info_get_pager (priv->current_doc);
 
     if (GTK_WIDGET (window)->window)
 	gdk_window_set_cursor (GTK_WIDGET (window)->window, NULL);
 
     if (window->priv->toc_pause > 0) {
 	window->priv->toc_pause--;
-	yelp_toc_pager_unpause (yelp_toc_pager_get ());
+	if (yelp_toc_pager_get ())
+	    yelp_toc_pager_unpause (yelp_toc_pager_get ());
     }
 
-    if (window->priv->current_doc) {
+    if (priv->current_doc)
+	pager = yelp_doc_info_get_pager (priv->current_doc);
+
+    if (pager) {
 	if (priv->start_handler) {
 	    g_signal_handler_disconnect (pager,
 					 priv->start_handler);
@@ -1532,7 +1500,7 @@ window_disconnect (YelpWindow *window)
 	}
     }
     if (priv->idle_write) {
-	gtk_idle_remove (priv->idle_write);
+	g_source_remove (priv->idle_write);
 	priv->idle_write = 0;
     }
 }
@@ -1547,16 +1515,56 @@ yelp_window_destroyed (GtkWidget *window,
 
     g_return_if_fail (YELP_IS_WINDOW (window));
 
-    priv = YELP_WINDOW(window)->priv;
+    priv = YELP_WINDOW (window)->priv;
+    if (!priv)
+	return;
 
     window_disconnect (YELP_WINDOW (window));
 
-    if (priv->current_doc)
+    if (priv->current_doc) {
 	yelp_doc_info_unref (priv->current_doc);
+	priv->current_doc = NULL;
+    }
     g_free (priv->current_frag);
+    priv->current_frag = NULL;
 
-    g_object_unref (priv->pane);
-    g_object_unref (priv->side_sw);
+    g_free (priv->uri);
+    priv->uri = NULL;
+
+    g_free (priv->find_string);
+    priv->find_string = NULL;
+
+    if (priv->history_back) {
+	g_slist_free_full (priv->history_back,
+			   (GDestroyNotify) history_entry_free);
+	priv->history_back = NULL;
+    }
+    if (priv->history_forward) {
+	g_slist_free_full (priv->history_forward,
+			   (GDestroyNotify) history_entry_free);
+	priv->history_forward = NULL;
+    }
+
+    if (priv->html_view) {
+	g_object_unref (priv->html_view);
+	priv->html_view = NULL;
+    }
+    if (priv->pane) {
+	g_object_unref (priv->pane);
+	priv->pane = NULL;
+    }
+    if (priv->side_sw) {
+	g_object_unref (priv->side_sw);
+	priv->side_sw = NULL;
+    }
+    if (priv->action_group) {
+	g_object_unref (priv->action_group);
+	priv->action_group = NULL;
+    }
+    if (priv->ui_manager) {
+	g_object_unref (priv->ui_manager);
+	priv->ui_manager = NULL;
+    }
 }
 
 static gboolean
@@ -1639,8 +1647,6 @@ pager_error_cb (YelpPager   *pager,
 
     window_disconnect (window);
     window_error (window, error, TRUE);
-
-    history_step_back (window);
 }
 
 static void
@@ -1675,7 +1681,7 @@ pager_finish_cb (YelpPager   *pager,
     /* FIXME: Remove the URI from the history and go back */
 }
 
-/** Gecko Callbacks ***********************************************************/
+/** HTML Callbacks ************************************************************/
 
 static void
 html_uri_selected_cb (YelpHtml  *html,
@@ -1708,9 +1714,11 @@ html_popupmenu_requested_cb (YelpHtml *html,
 {
     YelpWindow *window = YELP_WINDOW (user_data);
 
+    g_free (window->priv->uri);
     window->priv->uri = g_strdup (uri);
-    gtk_menu_popup (GTK_MENU (window->priv->popup),
-		    NULL, NULL, NULL, NULL, 3, gtk_get_current_event_time());
+    if (window->priv->popup)
+	gtk_menu_popup (GTK_MENU (window->priv->popup),
+			NULL, NULL, NULL, NULL, 3, gtk_get_current_event_time ());
 }
 
 /** GtkTreeView Callbacks *****************************************************/
@@ -1735,6 +1743,7 @@ tree_selection_changed_cb (GtkTreeSelection *selection,
 			    -1);
 	uri = yelp_doc_info_get_uri (priv->current_doc, id, YELP_URI_TYPE_ANY);
 	yelp_window_load (window, uri);
+	g_free (id);
 	g_free (uri);
     }
 }
@@ -1751,7 +1760,8 @@ tree_drag_data_get_cb (GtkWidget         *widget,
     GtkTreeSelection *tree_selection;
     GtkTreeModel     *model;
     GtkTreeIter       iter;
-    gchar *id, *uri;
+    gchar *id = NULL;
+    gchar *uri = NULL;
 
     g_return_if_fail (YELP_IS_WINDOW (window));
 
@@ -1772,13 +1782,15 @@ tree_drag_data_get_cb (GtkWidget         *widget,
 	if (!uri)
 	    uri = yelp_doc_info_get_uri (priv->current_doc, id,
 					 YELP_URI_TYPE_FILE);
+	g_free (id);
     }
 
     switch (info) {
     case TARGET_URI_LIST:
-	gtk_selection_data_set (selection,
-				selection->target,
-				8, uri, strlen (uri));
+	if (uri)
+	    gtk_selection_data_set (selection,
+				    selection->target,
+				    8, (const guchar *) uri, (gint) strlen (uri));
 	break;
     default:
 	g_assert_not_reached ();
@@ -1847,13 +1859,18 @@ window_open_location_cb (GtkAction *action, YelpWindow *window)
 	uri = NULL;
     }
 
-    glade = glade_xml_new (DATADIR "/yelp/ui/yelp.glade",
-			   "location_dialog",
-			   NULL);
-    if (!glade) {
-	g_warning ("Could not find necessary glade file "
-		   DATADIR "/yelp/ui/yelp.glade");
-	return;
+    {
+	gchar *glade_file = yelp_settings_get_data_file ("ui/yelp.glade");
+	glade = glade_xml_new (glade_file,
+			       "location_dialog",
+			       NULL);
+	if (!glade) {
+	    g_warning ("Could not find necessary glade file %s", glade_file);
+	    g_free (glade_file);
+	    g_free (uri);
+	    return;
+	}
+	g_free (glade_file);
     }
 
     dialog = glade_xml_get_widget (glade, "location_dialog");
@@ -1865,6 +1882,7 @@ window_open_location_cb (GtkAction *action, YelpWindow *window)
     if (uri) {
 	gtk_entry_set_text (GTK_ENTRY (entry), uri);
 	gtk_editable_select_region (GTK_EDITABLE (entry), 0, -1);
+	g_free (uri);
     }
 
     gtk_window_set_transient_for (GTK_WINDOW (dialog),
@@ -2125,29 +2143,40 @@ window_add_bookmark_cb (GtkAction *action, YelpWindow *window)
     g_free (uri);
 }
 
-static void window_copy_link_cb (GtkAction *action, YelpWindow *window) 
+static void
+window_copy_link_cb (GtkAction *action, YelpWindow *window) 
 {
-    gtk_clipboard_set_text (gtk_clipboard_get (gdk_atom_intern ("CLIPBOARD", 
-								TRUE)),
-			    window->priv->uri,
-			    -1);
-    g_free (window->priv->uri);
-};
+    gchar *uri = window->priv->uri;
+    window->priv->uri = NULL;
+    if (uri) {
+	gtk_clipboard_set_text (gtk_clipboard_get (gdk_atom_intern ("CLIPBOARD",
+								    TRUE)),
+				uri, -1);
+	g_free (uri);
+    }
+}
 
 static void
 window_open_link_cb (GtkAction *action, YelpWindow *window)
 {
-    yelp_window_load (window, window->priv->uri);
-    g_free (window->priv->uri);
-};
+    gchar *uri = window->priv->uri;
+    window->priv->uri = NULL;
+    if (uri) {
+	yelp_window_load (window, uri);
+	g_free (uri);
+    }
+}
 
 static void
 window_open_link_new_cb (GtkAction *action, YelpWindow *window)
 {
-    g_signal_emit (window, signals[NEW_WINDOW_REQUESTED], 0,
-		   window->priv->uri);
-    g_free (window->priv->uri);
-};
+    gchar *uri = window->priv->uri;
+    window->priv->uri = NULL;
+    if (uri) {
+	g_signal_emit (window, signals[NEW_WINDOW_REQUESTED], 0, uri);
+	g_free (uri);
+    }
+}
 
 static void
 window_about_cb (GtkAction *action, YelpWindow *window)
@@ -2374,7 +2403,6 @@ idle_write (IdleWriterContext *context)
 				 context->buffer + context->cur,
 				 context->length - context->cur);
 	    yelp_html_close (priv->html_view);
-	    g_free (context);
 	    priv->idle_write = 0;
 	    return FALSE;
 	}

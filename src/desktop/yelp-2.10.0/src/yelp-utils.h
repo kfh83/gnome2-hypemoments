@@ -40,22 +40,7 @@ typedef enum {
     YELP_DOC_TYPE_EXTERNAL
 } YelpDocType;
 
-static gchar *mandirs[] = {
-    "man0p",
-    "man1",
-    "man1p",
-    "man2",
-    "man3",
-    "man3p",
-    "man4",
-    "man5",
-    "man6",
-    "man7",
-    "man8",
-    "man9",
-    "mann",
-    NULL
-};
+extern const gchar * const mandirs[];
 
 typedef enum {
     YELP_URI_TYPE_ERROR    = 0,
@@ -136,7 +121,7 @@ gboolean            yelp_doc_info_equal         (YelpDocInfo   *doc1,
 void                yelp_doc_page_free          (YelpDocPage   *page);
 
 gchar *             yelp_uri_get_fragment       (const gchar   *uri);
-gchar *             yelp_uri_get_relative       (gchar         *base,
-						 gchar         *ref);
+gchar *             yelp_uri_get_relative       (const gchar   *base,
+						 const gchar   *ref);
 
 #endif /* __YELP_UTILS_H__ */

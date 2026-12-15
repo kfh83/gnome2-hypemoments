@@ -45,6 +45,7 @@ foreach component : [
 	'metacity',
 	'gnome-doc-utils',
 	'libgtkhtml',
+	'yelp',
 ]
 	subproject(component)
 endforeach
