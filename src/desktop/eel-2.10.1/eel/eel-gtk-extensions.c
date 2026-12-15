@@ -842,6 +842,15 @@ get_first_callback (GtkWidget *widget, gpointer callback_data)
 	}
 }
 
+/* Destroys every child of the container. */
+void
+eel_gtk_container_destroy_children (GtkContainer *container)
+{
+	g_return_if_fail (GTK_IS_CONTAINER (container));
+
+	g_list_free_full (gtk_container_get_children (container), (GDestroyNotify) gtk_widget_destroy);
+}
+
 GtkWidget *
 eel_gtk_container_get_first_child (GtkContainer *container)
 {

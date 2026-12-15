@@ -845,7 +845,9 @@ eel_compare_integer (gconstpointer a,
 GList *
 eel_g_object_list_ref (GList *list)
 {
-	for (GList *node = list; node != NULL; node = node->next) {
+	/* The call may remove the node from the list. */
+	for (GList *node = list, *next; node != NULL; node = next) {
+		next = node->next;
 		g_object_ref (node->data);
 	}
 	return list;
@@ -860,7 +862,9 @@ eel_g_object_list_ref (GList *list)
 void
 eel_g_object_list_unref (GList *list)
 {
-	for (GList *node = list; node != NULL; node = node->next) {
+	/* The call may remove the node from the list. */
+	for (GList *node = list, *next; node != NULL; node = next) {
+		next = node->next;
 		g_object_unref (node->data);
 	}
 }

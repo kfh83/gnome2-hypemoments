@@ -103,6 +103,7 @@ GtkWidget *           eel_gtk_container_get_first_child               (GtkContai
 void                  eel_gtk_container_foreach_deep                  (GtkContainer         *container,
 								       GtkCallback           callback,
 								       gpointer              callback_data);
+void                  eel_gtk_container_destroy_children              (GtkContainer         *container);
 
 /* GtkWindow */
 void                  eel_gtk_window_set_initial_geometry             (GtkWindow            *window,
