@@ -607,7 +607,9 @@ gnome_vfs_remove_optional_escapes (char *uri)
 				return GNOME_VFS_ERROR_INVALID_URI;
 			}
 
-			if (uri_character_kind [character] == UNRESERVED) {
+			/* The table covers ASCII. No other byte is unreserved. */
+			if (character < (int) G_N_ELEMENTS (uri_character_kind)
+			    && uri_character_kind [character] == UNRESERVED) {
 				/* This character does not need to be escaped, convert it
 				 * to a non-escaped form.
 				 */

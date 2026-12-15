@@ -610,6 +610,9 @@ main (int argc, char **argv)
 	test_make_canonical ("file:///?", "file:///%3F");
 	test_make_canonical ("file:///&", "file:///%26");
 	test_make_canonical ("file:///x", "file:///x");
+	test_make_canonical ("file:///%80", "file:///%80");
+	test_make_canonical ("file:///%E6", "file:///%E6");
+	test_make_canonical ("file:///%FF", "file:///%FF");
 	test_make_canonical ("glorb:///%3F", "glorb:///%3F");
 	test_make_canonical ("glorb:///%78", "glorb:///x");
 	test_make_canonical ("glorb:///?", "glorb:///%3F");
