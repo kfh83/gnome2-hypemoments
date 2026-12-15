@@ -1,0 +1,11 @@
+gp_backend_modules += shared_module('gnomeprintcups',
+	'gnome-print-cups.c',
+	'gnome-print-cups-transport.c',
+	c_args: ['-DG_LOG_DOMAIN="GnomePrintCupsPlugin"'],
+	include_directories: [top_inc, include_directories('../../gpa')],
+	link_with: libgnomeprint,
+	dependencies: gp_deps + [cups_dep],
+	install: true,
+	install_dir: gp_modules_dir,
+	install_rpath: install_rpath,
+)

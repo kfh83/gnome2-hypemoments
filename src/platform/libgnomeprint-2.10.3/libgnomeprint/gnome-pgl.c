@@ -48,12 +48,10 @@ gnome_pgl_from_gl (const GnomeGlyphList * gl, const gdouble * transform, guint f
 	gint lastglyph;
 	gboolean advance;
 	ArtPoint letterspace;
-	gdouble kerning;
 	GnomeFont * font;
 	guint32 color;
 	gboolean needstring;
 	gint currentstring;
-	gint sptr;
 	ArtPoint p;
 
 	g_return_val_if_fail (gl != NULL, NULL);
@@ -92,7 +90,6 @@ gnome_pgl_from_gl (const GnomeGlyphList * gl, const gdouble * transform, guint f
 	allocated_strings = 1;
 
 	/* State machine */
-	sptr = 0;
 	pen.x = transform[4];
 	pen.y = transform[5];
 	usemetrics = FALSE;
@@ -100,7 +97,6 @@ gnome_pgl_from_gl (const GnomeGlyphList * gl, const gdouble * transform, guint f
 	advance = TRUE;
 	letterspace.x = 0.0;
 	letterspace.y = 0.0;
-	kerning = 0.0;
 	font = NULL;
 	color = 0x000000ff;
 	needstring = TRUE;
@@ -141,7 +137,6 @@ gnome_pgl_from_gl (const GnomeGlyphList * gl, const gdouble * transform, guint f
 				letterspace.y = p.x * transform[1] + p.y * transform[3];
 				break;
 			case GGL_KERNING:
-				kerning = gl->rules[cr].value.dval;
 				break;
 			case GGL_FONT:
 				font = gl->rules[cr].value.font;

@@ -949,7 +949,7 @@ gnome_print_show (GnomePrintContext *pc, const guchar *text)
 	g_return_val_if_fail (pc->haspage, GNOME_PRINT_ERROR_NOPAGE);
 	g_return_val_if_fail (text != NULL, GNOME_PRINT_ERROR_BADVALUE);
 
-	return gnome_print_show_sized (pc, text, strlen (text));
+	return gnome_print_show_sized (pc, text, strlen ((const char*) text));
 }
 
 /**
@@ -986,7 +986,7 @@ gnome_print_show_sized (GnomePrintContext *pc, const guchar *text, int bytes)
 	if (bytes < 1)
 		return GNOME_PRINT_OK;
 
-	g_return_val_if_fail (g_utf8_validate (text, bytes, &invalid), GNOME_PRINT_ERROR_TEXTCORRUPT);
+	g_return_val_if_fail (g_utf8_validate ((const gchar *) text, bytes, &invalid), GNOME_PRINT_ERROR_TEXTCORRUPT);
 
 	font = gp_gc_get_font (pc->gc);
 	g_return_val_if_fail (font != NULL, GNOME_PRINT_ERROR_UNKNOWN);

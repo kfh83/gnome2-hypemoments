@@ -16,7 +16,7 @@
 static char *prog_name;
 static const char *input_file;
 static char *text;
-static int len;
+static gsize len;
 static gchar*   options_font = NULL;
 static gboolean options_markup = FALSE;
 static gchar*   options_output = NULL;
@@ -38,9 +38,9 @@ static const struct poptOption options[] = {
 	{ "pdf",       'p', POPT_ARG_NONE,    &options_pdf,   0,
 	  "Generate a pdf file instead of a Postscript one",  NULL},
 	{ "rotate",    'r', POPT_ARG_INT,    &options_rotate, 0,
-	  "Angle at which to rotate results" },
+	  "Angle at which to rotate results", NULL },
 	POPT_AUTOHELP
-	{ NULL }
+	POPT_TABLEEND
 };
 
 static void
@@ -51,6 +51,7 @@ fail (const char *format, ...)
   va_list vap;
   va_start (vap, format);
   msg = g_strdup_vprintf (format, vap);
+  va_end (vap);
   g_printerr ("%s: %s\n", prog_name, msg);
 
   exit (1);
@@ -61,7 +62,7 @@ my_draw (GnomePrintContext *gpc)
 {
 	PangoLayout *layout;
 	int width, height;
-	gnome_print_beginpage (gpc, "1");
+	gnome_print_beginpage (gpc, (const guchar *) "1");
 
 	layout = gnome_print_pango_create_layout (gpc);
 	if (options_font) {
@@ -102,17 +103,17 @@ my_print (void)
 	config = gnome_print_job_get_config (job);
 
 	if (options_pdf) {
-		if (!gnome_print_config_set (config, "Printer", "PDF"))
+		if (!gnome_print_config_set (config, (const guchar *) "Printer", (const guchar *) "PDF"))
 			fail ("Could not set the printer to PDF\n");
 	} else {
-		gnome_print_config_set (config, "Printer", "GENERIC");
+		gnome_print_config_set (config, (const guchar *) "Printer", (const guchar *) "GENERIC");
 	}
 	
 	out_file = options_output ? g_strdup (options_output) : g_strdup_printf ("o.%s", options_pdf ? "pdf" : "ps");
 	gnome_print_job_print_to_file (job, out_file);
 	g_free (out_file);
 	
-	gnome_print_config_set (config, GNOME_PRINT_KEY_PAPER_SIZE, "USLetter");
+	gnome_print_config_set (config, (const guchar *) GNOME_PRINT_KEY_PAPER_SIZE, (const guchar *) "USLetter");
 	
 	/* Layout size */
 	gnome_print_job_get_page_size (job, &page_width, &page_height);
@@ -146,8 +147,6 @@ main (int argc, char * argv[])
 {
 	GError *error = NULL;
 	int ret;
-
-	g_type_init ();
 
 	prog_name = g_path_get_basename (argv[0]);
 	

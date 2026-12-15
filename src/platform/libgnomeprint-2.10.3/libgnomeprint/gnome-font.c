@@ -54,8 +54,8 @@ enum {
 	PROP_SIZE
 };
 
-static void gnome_font_class_init (GnomeFontClass *klass);
-static void gnome_font_init (GnomeFont *font);
+static void gnome_font_class_init (gpointer g_class, gpointer class_data);
+static void gnome_font_init (GTypeInstance *instance, gpointer g_class);
 static void gnome_font_finalize (GObject *object);
 static void gnome_font_get_prop (GObject *o, guint id, GValue *value, GParamSpec *pspec);
 
@@ -66,25 +66,29 @@ static GObjectClass *parent_class = NULL;
 GType
 gnome_font_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GnomeFontClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_font_class_init,
+			gnome_font_class_init,
 			NULL, NULL,
 			sizeof (GnomeFont),
 			0,
-			(GInstanceInitFunc) gnome_font_init
+			gnome_font_init,
+			NULL
 		};
-		type = g_type_register_static (G_TYPE_OBJECT, "GnomeFont", &info, 0);
+		GType type = g_type_register_static (G_TYPE_OBJECT, "GnomeFont", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gnome_font_class_init (GnomeFontClass *klass)
+gnome_font_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomeFontClass *klass = (GnomeFontClass *) g_class;
+
 	GObjectClass *object_class;
 
 	object_class = (GObjectClass*) klass;
@@ -127,8 +131,10 @@ gnome_font_class_init (GnomeFontClass *klass)
 }
 
 static void
-gnome_font_init (GnomeFont *font)
+gnome_font_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomeFont *font = (GnomeFont *) instance;
+
 	font->face = NULL;
 	font->size = 0.0;
 	font->name = NULL;
@@ -174,13 +180,13 @@ gnome_font_get_prop (GObject *o, guint id, GValue *value, GParamSpec *pspec)
 
 	switch (id) {
 	case PROP_FONTNAME:
-		g_value_set_string (value, gnome_font_face_get_ps_name (font->face));
+		g_value_set_string (value, (const char*) gnome_font_face_get_ps_name (font->face));
 		break;
 	case PROP_FULLNAME:
-		g_value_set_string (value, gnome_font_face_get_name (font->face));
+		g_value_set_string (value, (const char*) gnome_font_face_get_name (font->face));
 		break;
 	case PROP_FAMILYNAME:
-		g_value_set_string (value, gnome_font_face_get_family_name (font->face));
+		g_value_set_string (value, (const char*) gnome_font_face_get_family_name (font->face));
 		break;
 	case PROP_WEIGHT:                      
                 /* FIXME: we  should be using GnomeFontWeight */
@@ -306,7 +312,7 @@ gnome_font_find_from_full_name (const guchar *name)
 
 	g_return_val_if_fail(name != NULL, NULL);
 
-	copy = g_strdup (name);
+	copy = g_strdup ((const gchar *) name);
 	str_size = strrchr (copy, ' ');
 	if (str_size) {
 		*str_size = 0;
@@ -316,7 +322,7 @@ gnome_font_find_from_full_name (const guchar *name)
 		size = 12;
 	}
 
-	font = gnome_font_find (copy, size);
+	font = gnome_font_find ((const guchar *) copy, size);
 	g_free (copy);
 
 	return font;
@@ -332,7 +338,7 @@ gnome_font_find_closest_from_full_name (const guchar *name)
 
 	g_return_val_if_fail (name != NULL, NULL);
 
-	copy = g_strdup (name);
+	copy = g_strdup ((const gchar *) name);
 	str_size = strrchr (copy, ' ');
 	if (str_size) {
 		*str_size = 0;
@@ -342,7 +348,7 @@ gnome_font_find_closest_from_full_name (const guchar *name)
 		size = 12;
 	}
 
-	font = gnome_font_find_closest (copy, size);
+	font = gnome_font_find_closest ((const guchar *) copy, size);
 	g_free (copy);
 
 	return font;
@@ -591,7 +597,7 @@ gnome_font_get_full_name (GnomeFont *font)
 	g_return_val_if_fail (font != NULL, NULL);
 	g_return_val_if_fail (GNOME_IS_FONT (font), NULL);
 
-	return g_strdup_printf("%s %f", gnome_font_get_name (font), font->size);
+	return (guchar *) g_strdup_printf("%s %f", gnome_font_get_name (font), font->size);
 }
 
 const guchar *

@@ -52,8 +52,8 @@ struct _GnomePrintConfigClass {
 	GObjectClass parent_class;
 };
 
-static void gnome_print_config_class_init (GnomePrintConfigClass *klass);
-static void gnome_print_config_init (GnomePrintConfig *pc);
+static void gnome_print_config_class_init (gpointer g_class, gpointer class_data);
+static void gnome_print_config_init (GTypeInstance *instance, gpointer g_class);
 static void gnome_print_config_finalize (GObject *object);
 
 static GObjectClass *parent_class = NULL;
@@ -61,25 +61,28 @@ static GObjectClass *parent_class = NULL;
 GType
 gnome_print_config_get_type (void)
 {
-	static GType type;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GnomePrintConfigClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_print_config_class_init,
+			gnome_print_config_class_init,
 			NULL, NULL,
 			sizeof (GnomePrintConfig),
 			0,
-			(GInstanceInitFunc) gnome_print_config_init
+			gnome_print_config_init,
+			NULL
 		};
-		type = g_type_register_static (G_TYPE_OBJECT, "GnomePrintConfig", &info, 0);
+		GType type = g_type_register_static (G_TYPE_OBJECT, "GnomePrintConfig", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gnome_print_config_class_init (GnomePrintConfigClass *klass)
+gnome_print_config_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomePrintConfigClass *klass = (GnomePrintConfigClass *) g_class;
 	GObjectClass *object_class;
 
 	object_class = (GObjectClass*) klass;
@@ -90,8 +93,9 @@ gnome_print_config_class_init (GnomePrintConfigClass *klass)
 }
 
 static void
-gnome_print_config_init (GnomePrintConfig *config)
+gnome_print_config_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomePrintConfig *config = (GnomePrintConfig *) instance;
 	config->node = NULL;	
 }
 
@@ -222,7 +226,7 @@ gnome_print_config_keys_compat (const gchar *key)
 	gint i = 0;
 
 	while (old[i]) {
-		if (strcmp (old[i], new[i]) == 0) {
+		if (strcmp (old[i], key) == 0) {
 			g_print ("Replace %s with %s\n",
 				 old[i], new[i]);
 			return g_strdup (new[i]);
@@ -253,7 +257,7 @@ gnome_print_config_get (GnomePrintConfig *config, const guchar *key)
 	g_return_val_if_fail (key != NULL, NULL);
 	g_return_val_if_fail (*key != '\0', NULL);
 
-	real_key = gnome_print_config_keys_compat (key);
+	real_key = (guchar *) gnome_print_config_keys_compat ((const char*) key);
 
 	val = gpa_node_get_path_value (config->node, real_key);
 
@@ -314,10 +318,10 @@ gnome_print_config_get_boolean (GnomePrintConfig *config, const guchar *key, gbo
 	v = gnome_print_config_get (config, key);
 
 	if (v != NULL) {
-		if (!g_ascii_strcasecmp (v, "true") ||
-		    !g_ascii_strcasecmp (v, "y") ||
-		    !g_ascii_strcasecmp (v, "yes") ||
-		    (atoi (v) != 0)) {
+		if (!g_ascii_strcasecmp ((const char*) v, "true") ||
+		    !g_ascii_strcasecmp ((const char*) v, "y") ||
+		    !g_ascii_strcasecmp ((const char*) v, "yes") ||
+		    (atoi ((const char*) v) != 0)) {
 			*val = TRUE;
 		} else
 			*val = FALSE;
@@ -356,7 +360,7 @@ gnome_print_config_get_int (GnomePrintConfig *config, const guchar *key, gint *v
 	if (v == NULL) 
 		return FALSE;
 	
-	*val = atoi (v);
+	*val = atoi ((const char*) v);
 	g_free (v);
 	return TRUE;
 }
@@ -390,7 +394,7 @@ gnome_print_config_get_double (GnomePrintConfig *config, const guchar *key, gdou
 	if (v == NULL) 
 		return FALSE;
 
-	*val = g_ascii_strtod (v, NULL);
+	*val = g_ascii_strtod ((const char*) v, NULL);
 	if (errno != 0) {
 		result = FALSE;
 		g_warning ("g_ascii_strtod error: %i", errno);
@@ -431,7 +435,7 @@ gnome_print_config_get_length (GnomePrintConfig *config, const guchar *key, gdou
 	if (v == NULL)
 		return FALSE;
 
-	*val = g_ascii_strtod (v, (gchar **) &e);
+	*val = g_ascii_strtod ((const char*) v, (gchar **) &e);
 
 	if ((errno != 0) || (e == v)) {
 		g_free (v);
@@ -475,7 +479,7 @@ gnome_print_config_set_boolean (GnomePrintConfig *config, const guchar *key, gbo
 	g_return_val_if_fail (key != NULL, FALSE);
 	g_return_val_if_fail (*key != '\0', FALSE);
 
-	return gnome_print_config_set (config, key, (val) ? "true" : "false");
+	return gnome_print_config_set (config, key, (const guchar *) ((val) ? "true" : "false"));
 }
 
 /**
@@ -498,7 +502,7 @@ gnome_print_config_set_int (GnomePrintConfig *config, const guchar *key, gint va
 	g_return_val_if_fail (key != NULL, FALSE);
 	g_return_val_if_fail (*key != '\0', FALSE);
 
-	g_snprintf (c, G_ASCII_DTOSTR_BUF_SIZE, "%d", val);
+	g_snprintf ((gchar *) c, G_ASCII_DTOSTR_BUF_SIZE, "%d", val);
 
 	return gnome_print_config_set (config, key, c);
 }
@@ -523,7 +527,7 @@ gnome_print_config_set_double (GnomePrintConfig *config, const guchar *key, gdou
 	g_return_val_if_fail (key != NULL, FALSE);
 	g_return_val_if_fail (*key != '\0', FALSE);
 
-	g_ascii_dtostr (c, sizeof (c), val);
+	g_ascii_dtostr ((gchar *) c, sizeof (c), val);
 
 	return gnome_print_config_set (config, key, c);
 }
@@ -553,14 +557,10 @@ gnome_print_config_set_length (GnomePrintConfig *config, const guchar *key, gdou
 	g_return_val_if_fail (*key != '\0', FALSE);
 	g_return_val_if_fail (unit != NULL, FALSE);
 
-	g_ascii_dtostr (c, sizeof (c), val);
-	c_abbr = g_strconcat (c, unit->abbr, NULL);
+	g_ascii_dtostr ((gchar *) c, sizeof (c), val);
+	c_abbr = g_strconcat ((const char*) c, unit->abbr, NULL);
 
-#if 0
-	g_warning ("gnome_print_config_set_length %s %s", key, unit->abbr);
-#endif
-
-	result = gnome_print_config_set (config, key, c_abbr);
+	result = gnome_print_config_set (config, key, (const guchar *) c_abbr);
 	g_free (c_abbr);
 
 	return result;
@@ -647,20 +647,20 @@ gnome_print_config_insert_boolean (GnomePrintConfig *config, const guchar *key, 
 	g_return_val_if_fail (GNOME_IS_PRINT_CONFIG (config), FALSE);
 	g_return_val_if_fail (key != NULL, FALSE);
 
-	if (strncmp (key, "Settings.Application.", strlen ("Settings.Application."))) {
+	if (strncmp ((const char*) key, "Settings.Application.", strlen ("Settings.Application."))) {
 		g_warning ("Applications can only append nodes inside the \"Settings.Application\"\n"
 			   "subtree. Node \"%s\" not could not be apppended.", key);
 		return FALSE;
 	}
 
-	app = gpa_node_lookup (config->node, "Settings.Application");
+	app = gpa_node_lookup (config->node, (const guchar *) "Settings.Application");
 	if (!app) {
 		g_warning ("Could not find Settings.Application");
 		return FALSE;
 	}
 
 	key += strlen ("Settings.Application.");
-	gpa_key_insert (app, key, def ? "true" : "false");
+	gpa_key_insert (app, key, (const guchar *) (def ? "true" : "false"));
 
 	return TRUE;
 }
@@ -675,20 +675,20 @@ gnome_print_config_insert_options (GnomePrintConfig *config, const guchar *key,
 	g_return_val_if_fail (options != NULL, FALSE);
 	g_return_val_if_fail (key != NULL, FALSE);
 
-	if (strncmp (key, "Settings.Application.", strlen ("Settings.Application."))) {
+	if (strncmp ((const char*) key, "Settings.Application.", strlen ("Settings.Application."))) {
 		g_warning ("Applications can only append nodes inside the \"Settings.Application\"\n"
 			   "subtree. Node \"%s\" not could not be apppended.", key);
 		return FALSE;
 	}
 
-	app = gpa_node_lookup (config->node, "Settings.Application");
+	app = gpa_node_lookup (config->node, (const guchar *) "Settings.Application");
 	if (!app) {
 		g_warning ("Could not find Settings.Application");
 		return FALSE;
 	}
 
 	key += strlen ("Settings.Application.");
-	gpa_key_insert (app, key, def);
+	gpa_key_insert (app, key, (const guchar *) def);
 
 	return TRUE;
 }
@@ -708,16 +708,20 @@ gnome_print_config_get_option (GnomePrintConfig *config, const guchar *key,
 	
 	*index = 0;
 
-	value = gnome_print_config_get (config, key);
+	value = (gchar *) gnome_print_config_get (config, key);
+	if (value == NULL)
+		return FALSE;
 
 	option = options[i++];
 	while (option.description) {
-		if (strcmp (option.id, value) == 0) {
+		if (strcmp (option.id, (const char *) value) == 0) {
 			*index = option.index;
 			break;
 		}
 		option = options[i++];
 	}
+
+	g_free (value);
 
 	return TRUE;
 }
@@ -732,7 +736,7 @@ gnome_print_config_get_transform (GnomePrintConfig *config, const guchar *key, g
 	g_return_val_if_fail (config != NULL, FALSE);
 	g_return_val_if_fail (key != NULL, FALSE);
 	g_return_val_if_fail (*key != '\0', FALSE);
-	g_return_val_if_fail (config != NULL, FALSE);
+	g_return_val_if_fail (transform != NULL, FALSE);
 
 	v = gnome_print_config_get (config, key);
 	if (!v) {
@@ -771,13 +775,13 @@ gnome_print_config_get_layout_data (GnomePrintConfig *config,
 	g_return_val_if_fail (config != NULL, NULL);
 
 	if (!pagekey)
-		pagekey = GNOME_PRINT_KEY_PAPER_SIZE;
+		pagekey = (const guchar *) GNOME_PRINT_KEY_PAPER_SIZE;
 	if (!porientkey)
-		porientkey = GNOME_PRINT_KEY_PAPER_ORIENTATION;
+		porientkey = (const guchar *) GNOME_PRINT_KEY_PAPER_ORIENTATION;
 	if (!lorientkey)
-		lorientkey = GNOME_PRINT_KEY_PAGE_ORIENTATION;
+		lorientkey = (const guchar *) GNOME_PRINT_KEY_PAGE_ORIENTATION;
 	if (!layoutkey)
-		layoutkey = GNOME_PRINT_KEY_LAYOUT;
+		layoutkey = (const guchar *) GNOME_PRINT_KEY_LAYOUT;
 
 
 	/* Initialize */
@@ -793,30 +797,30 @@ gnome_print_config_get_layout_data (GnomePrintConfig *config,
 	/* Now the fun part */
 
 	/* Physical size */
-	g_snprintf (key, 1024, "%s.Width", pagekey);
+	g_snprintf ((gchar *) key, 1024, "%s.Width", pagekey);
 	if (gnome_print_config_get_length (config, key, &pw, &unit)) {
 		gnome_print_convert_distance (&pw, unit, GNOME_PRINT_PS_UNIT);
 	}
-	g_snprintf (key, 1024, "%s.Height", pagekey);
+	g_snprintf ((gchar *) key, 1024, "%s.Height", pagekey);
 	if (gnome_print_config_get_length (config, key, &ph, &unit)) {
 		gnome_print_convert_distance (&ph, unit, GNOME_PRINT_PS_UNIT);
 	}
 	/* Physical orientation */
-	g_snprintf (key, 1024, "%s.Paper2PrinterTransform", porientkey);
+	g_snprintf ((gchar *) key, 1024, "%s.Paper2PrinterTransform", porientkey);
 	gnome_print_config_get_transform (config, key, porient);
 	/* Logical orientation */
-	g_snprintf (key, 1024, "%s.Page2LayoutTransform", lorientkey);
+	g_snprintf ((gchar *) key, 1024, "%s.Page2LayoutTransform", lorientkey);
 	gnome_print_config_get_transform (config, key, lorient);
 	/* Layout size */
-	g_snprintf (key, 1024, "%s.Width", layoutkey);
+	g_snprintf ((gchar *) key, 1024, "%s.Width", layoutkey);
 	gnome_print_config_get_double (config, key, &lyw);
-	g_snprintf (key, 1024, "%s.Height", layoutkey);
+	g_snprintf ((gchar *) key, 1024, "%s.Height", layoutkey);
 	gnome_print_config_get_double (config, key, &lyh);
 
 	/* Get the layout tree from the config database */
 	layout = gpa_node_get_child_from_path (GNOME_PRINT_CONFIG_NODE (config), layoutkey);
 	if (!layout) {
-		layout = gpa_node_get_child_from_path (NULL, "Globals.Document.Page.Layout.Plain");
+		layout = gpa_node_get_child_from_path (NULL, (const guchar *) "Globals.Document.Page.Layout.Plain");
 		if (!layout) {
 			g_warning ("Could not get Globals.Document.Page.Layout.Plain");
 			return NULL;
@@ -825,9 +829,9 @@ gnome_print_config_get_layout_data (GnomePrintConfig *config,
 
 	/* Now come the affines */
 	numlp = 0;
-	if (gpa_node_get_int_path_value (layout, "LogicalPages", &numlp) && (numlp > 0)) {
+	if (gpa_node_get_int_path_value (layout, (const guchar *) "LogicalPages", &numlp) && (numlp > 0)) {
 		GPANode *pnodes;
-		pnodes = gpa_node_get_child_from_path (layout, "Pages");
+		pnodes = gpa_node_get_child_from_path (layout, (const guchar *) "Pages");
 		if (pnodes) {
 			GPANode *page;
 			gint pagenum;

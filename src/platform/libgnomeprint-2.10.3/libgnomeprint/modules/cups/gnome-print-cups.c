@@ -1,33 +1,28 @@
-/* vim: set sw=8: -*- Mode: C; tab-width: 8; indent-tabs-mode: t; c-basic-offset: 8 -*- */
+/* -*- Mode: C; tab-width: 8; indent-tabs-mode: t; c-basic-offset: 8 -*- */
 /*
- *  gnome-print-cups.c: A cups backend thingy
+ *  gnome-print-cups.c: CUPS backend using libcups2
  *
  *  This program is free software; you can redistribute it and/or
  *  modify it under the terms of the GNU Library General Public License
  *  as published by the Free Software Foundation; either version 2 of
  *  the License, or (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useoful,
+ *  This program is distributed in the hope that it will be useful,
  *  but WITHOUT ANY WARRANTY; without even the implied warranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU Library General Public License for more details.
  *
  *  You should have received a copy of the GNU Library General Public
  *  License along with this program; if not, write to the Free Software
- *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
- *
- *  Authors:
- *    Chema Celorio <chema@celorio.com>
- *    Dave Camp <dave@ximian.com>
- *
- *  Copyright 2002  Ximian, Inc. and authors
- *
+ *  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  */
 
 #include <config.h>
 #include <glib.h>
 #include <gmodule.h>
-#include <locale.h>
+#include <string.h>
+
+#include <cups/cups.h>
 
 #include <libgnomeprint/gnome-print-module.h>
 #include <libgnomeprint/gpa/gpa-model.h>
@@ -37,17 +32,12 @@
 #include <libgnomeprint/gpa/gpa-state.h>
 #include <libgnomeprint/gpa/gpa-utils.h>
 
-#include <cups/ppd.h>
-
-#include <libgnomecups/gnome-cups-init.h>
-#include <libgnomecups/gnome-cups-printer.h>
-
 #include "libgnomeprint/gnome-print-i18n.h"
 
-static 	GModule *handle = NULL;
-/* Argument order: id, name */
+static GModule *module_handle = NULL;
 
-static const xmlChar *model_xml_template =
+/* Argument order: escaped id, escaped display name */
+static const gchar *model_xml_template =
 "<?xml version=\"1.0\"?>"
 "<Model Id=\"%s\" Version=\"1.0\">"
 "  <Name>%s</Name>"
@@ -82,17 +72,11 @@ static const xmlChar *model_xml_template =
 "        <Option Id=\"FileName\" Type=\"String\" Default=\"output.ps\"/>"
 "      </Option>"
 "    </Option>"
-#if 0
-"    <Option Id=\"Icon\">"
-"      <Option Id=\"Filename\" Type=\"String\" Default=\"" DATADIR "/pixmaps/nautilus/default/i-printer.png\"/>"
-"    </Option>"
-#endif
 "  </Options>"
 "</Model>";
 
-/* Argument order: id */
-
-static const xmlChar *model_unknown_xml_template =
+/* Argument order: escaped id */
+static const gchar *model_unknown_xml_template =
 "<?xml version=\"1.0\"?>"
 "<Model Id=\"%s\" Version=\"1.0\">"
 "  <Name>Unavailable PPD File</Name>"
@@ -132,606 +116,597 @@ static const xmlChar *model_unknown_xml_template =
 "        <Option Id=\"FileName\" Type=\"String\" Default=\"output.ps\"/>"
 "      </Option>"
 "    </Option>"
-#if 0
-"    <Option Id=\"Icon\">"
-"      <Option Id=\"Filename\" Type=\"String\" Default=\"" DATADIR "/pixmaps/nautilus/default/i-printer.png\"/>"
-"    </Option>"
-#endif
 "  </Options>"
 "</Model>";
 
 typedef struct {
-	GPAList *list;
-	char *module_path;
-} GnomePrintCupsNewPrinterCbData;
+	gchar *id;
+	gchar *name;
+	gint width_pt;
+	gint length_pt;
+} CupsMediaEntry;
 
 typedef struct {
-	GnomeCupsPrinter *printer;
-	GPAList *list;
-	char *module_path;
-} GnomePrintCupsLoadPrinterData;
+	gchar *id;
+	gchar *name;
+} CupsSourceEntry;
 
-G_MODULE_EXPORT void gpa_module_load_data (GPAPrinter *printer);
-
-static void cb_get_ppd (guint id, ppd_file_t *ppd, GError **error, gpointer user_data);
+typedef struct {
+	gchar *model_id;
+	gchar *display_name;
+	GPtrArray *media;       /* CupsMediaEntry * */
+	gchar *default_media;
+	GPtrArray *sources;     /* CupsSourceEntry * */
+	gchar *default_source;
+	gboolean has_duplex;
+	gboolean default_duplex;
+	gboolean default_tumble;
+} CupsModelInfo;
 
 static void
-free_ppd_retrieval_data (gpointer p)
+cups_media_entry_free (gpointer p)
 {
- 	GnomePrintCupsLoadPrinterData *data = p;
- 	g_object_unref (data->printer);
- 	g_free (data->module_path);
- 	g_free (data);
+	CupsMediaEntry *e = p;
+	g_free (e->id);
+	g_free (e->name);
+	g_free (e);
 }
 
 static void
-start_printer_ppd_retrieval (GnomeCupsPrinter *printer,
- 			     GPAList *printers_list,
- 			     const char *module_path)
+cups_source_entry_free (gpointer p)
 {
- 	GnomePrintCupsLoadPrinterData *loaddata;
- 	loaddata = g_new0 (GnomePrintCupsLoadPrinterData, 1);
- 	loaddata->printer = g_object_ref (printer);
- 	loaddata->list = printers_list;
- 	loaddata->module_path = g_strdup (module_path);
- 	gnome_cups_printer_get_ppd_async (printer,
-		cb_get_ppd, loaddata, free_ppd_retrieval_data);
+	CupsSourceEntry *e = p;
+	g_free (e->id);
+	g_free (e->name);
+	g_free (e);
 }
 
 static void
-cb_printer_attributes_changed (GnomeCupsPrinter *printer,
-			       GnomePrintCupsNewPrinterCbData *data)
+cups_model_info_free (CupsModelInfo *info)
 {
-	start_printer_ppd_retrieval (printer, data->list, data->module_path);
-	g_object_unref (printer);
-}
-
-static void
-cb_printer_added (const char *name, GnomePrintCupsNewPrinterCbData *data)
-{
-	GPANode *node;
-	GnomeCupsPrinter *printer;
-
-	if ((node = gpa_printer_get_by_id (name)) != NULL) {
-		gpa_node_unref (node);
+	if (info == NULL)
 		return;
-	}
+	g_free (info->model_id);
+	g_free (info->display_name);
+	if (info->media != NULL)
+		g_ptr_array_unref (info->media);
+	g_free (info->default_media);
+	if (info->sources != NULL)
+		g_ptr_array_unref (info->sources);
+	g_free (info->default_source);
+	g_free (info);
+}
 
-	printer = gnome_cups_printer_get (name);
-	if (!gnome_cups_printer_get_attributes_initialized (printer))
-		g_signal_connect (printer, "attributes-changed",
-			G_CALLBACK (cb_printer_attributes_changed), data);
-	else
-		cb_printer_attributes_changed (printer, data);
+static gint
+cups_hundredths_mm_to_points (int value)
+{
+	if (value <= 0)
+		return 0;
+	return (gint) (((gdouble) value * 72.0 + 1270.0) / 2540.0);
+}
+
+static const gchar *
+cups_state_name_from_option (const gchar *state_str)
+{
+	if (state_str == NULL)
+		return _("Ready");
+
+	switch (g_ascii_strtoll (state_str, NULL, 10)) {
+	case IPP_PSTATE_IDLE:
+		return _("Ready");
+	case IPP_PSTATE_PROCESSING:
+		return _("Printing");
+	case IPP_PSTATE_STOPPED:
+		return _("Paused");
+	default:
+		return _("Unknown");
+	}
 }
 
 static void
-cb_printer_removed (const char *name, GPAList *list)
+cups_parse_sides_value (const gchar *val, gboolean *duplex, gboolean *tumble)
 {
-	GPANode *child = gpa_node_get_child (GPA_NODE (list), NULL);
-	for (; NULL != child ; child = gpa_node_get_child (GPA_NODE (list), child))
-		if (GPA_NODE_ID_COMPARE (child, name))
-			break;
-	if (NULL != child)
-		gpa_node_detach (child);
-}
+	*duplex = FALSE;
+	*tumble = FALSE;
 
-static void
-warn_of_unknown_encoding (char const *encoding)
-{
-	static GHashTable *unknown_encodings = NULL;
-
-	if (encoding == NULL)
-		return;
-
-	if (unknown_encodings == NULL)
-		unknown_encodings = g_hash_table_new_full (
-			g_str_hash, g_str_equal, g_free, NULL);
-	else if (NULL != g_hash_table_lookup (unknown_encodings, encoding))
-		 return;
-	g_hash_table_insert (unknown_encodings, g_strdup (encoding), GINT_TO_POINTER (1));
-	g_warning ("iconv does not support ppd character encoding: %s, trying CSISOLatin1",
-		   encoding);
-}
-
-static char *
-get_paper_text (ppd_file_t *ppd, ppd_size_t *size)
-{
-	/* This is dumb and slow and ugly and crappy and I hate myself. (Dave)*/
-	int i, j, k, len;
-	char *result;
-	ppd_group_t *group;
-
-	for (i = 0; i < ppd->num_groups; i++) {
-		group = &ppd->groups[i];
-		for (j = 0; j < group->num_options; j++) {
-			ppd_option_t *option = &group->options[j];
-			if (strcmp (option->keyword, "PageSize"))
-				continue;
-			for (k = 0; k < option->num_choices; k++) {
-				if (strcmp (option->choices[k].choice, size->name))
-					continue;
-				len = strlen (option->choices[k].text);
-				if (ppd->lang_encoding) {
-					result = g_convert (option->choices[k].text, len,
-							    "UTF8", ppd->lang_encoding,
-							    NULL, NULL, NULL);
-					if (result != NULL)
-						return result;
-					warn_of_unknown_encoding (ppd->lang_encoding);
-				}
-				return g_convert (option->choices[k].text,  len,
-						  "UTF8",	"CSISOLatin1",
-						  NULL, NULL, NULL);
-			}
-		}
-	}
-
-	len = strlen (size->name);
-	result = g_convert (size->name,  len, "UTF8", ppd->lang_encoding,
-			    NULL, NULL, NULL);
-	if (result != NULL)
-		return result;
-	warn_of_unknown_encoding (ppd->lang_encoding);
-	return g_convert (size->name,  len, "UTF8", "CSISOLatin1",
-			  NULL, NULL, NULL);
-}
-
-static GPANode *
-option_list_new_with_default (GPANode      *parent,
-			      const         guchar *id,
-			      ppd_option_t *option)
-{
-	char *defchoice = g_strdup (option->defchoice);
-	char *p = defchoice + strlen (defchoice);
-	ppd_choice_t *choice;
-
-	/* Strip trailing spaces and tabs since CUPS doesn't does this
-	 */
-	while (p > defchoice &&
-	       (*(p - 1) == ' ' || *(p - 1) == '\t')) {
-		*(p - 1) = '\0';
-		p--;
-	}
-
-	choice = ppdFindChoice (option, defchoice);
-	g_free (defchoice);
-
-	if (!choice && option->num_choices > 0)
-		choice = &option->choices[0];
-
-	if (!choice)
-		return NULL;
-
-	return gpa_option_list_new (parent, id, choice->choice);
-}
-
-static GPANode *
-load_paper_sizes (ppd_file_t *ppd, GPANode *parent)
-{
-	ppd_option_t *option;
-	GPANode *node;
-	int i;
-
-	option = ppdFindOption (ppd, "PageSize");
-
-	if (!option)
-		/* Should we not add the PageSize if we can't find it
-		 * or create a default one w/ A4 & USLetter? (Chema)
-		 */
-		return NULL;
-
-	node = option_list_new_with_default (parent, "PhysicalSize",
-					     option);
-	if (!node)
-		return NULL;
-
-	for (i = 0; i < ppd->num_sizes; i++) {
-		gchar *paper_name;
-
-		paper_name = get_paper_text (ppd, &ppd->sizes[i]);
-
-		if (paper_name != NULL) {
-			GPANode *size;
-			gchar *height;
-			gchar *width;
-			size = gpa_option_item_new (node,
-						    ppd->sizes[i].name,
-						    paper_name);
-			g_free (paper_name);
-
-			width  = g_strdup_printf ("%d",
-						  (int)ppd->sizes[i].width);
-			height = g_strdup_printf ("%d",
-						  (int)ppd->sizes[i].length);
-
-			gpa_option_key_new (size, "Width",  width);
-			gpa_option_key_new (size, "Height", height);
-
-			g_free (width);
-			g_free (height);
-		}
-	}
-
-	gpa_node_reverse_children (node);
-
-	return node;
-}
-
-static void
-load_paper_sources (ppd_file_t *ppd, GPANode *parent)
-{
-	ppd_option_t *option;
-	GPANode *node;
-	int i;
-
-	option = ppdFindOption (ppd, "InputSlot");
-	if (!option)
+	if (val == NULL)
 		return;
 
-	node = option_list_new_with_default (parent, "PaperSource",
-					     option);
-	if (!node)
-		return;
-
-	for (i = 0; i < option->num_choices; i++)
-		gpa_option_item_new (node,
-				     option->choices[i].choice,
-				     option->choices[i].text);
+	if (g_ascii_strcasecmp (val, CUPS_SIDES_TWO_SIDED_PORTRAIT) == 0 ||
+	    g_ascii_strcasecmp (val, "DuplexNoTumble") == 0) {
+		*duplex = TRUE;
+		*tumble = FALSE;
+	} else if (g_ascii_strcasecmp (val, CUPS_SIDES_TWO_SIDED_LANDSCAPE) == 0 ||
+		   g_ascii_strcasecmp (val, "DuplexTumble") == 0) {
+		*duplex = TRUE;
+		*tumble = TRUE;
+	}
 }
 
-/* load_cups_hold_types */
-/* we could either make an ipp request for job-hold-until-supported */
-/* or list here the cups supported values */
-/* Sicne these values are in fact not printer specific but cups specific, */
-/* We'll just list them here. */
 static void
 load_cups_hold_types (GPANode *parent)
 {
 	GPANode *node;
 
-	node = gpa_option_list_new (parent, "Hold", "no-hold");
-
-	if (!node)
+	node = gpa_option_list_new (parent, (const guchar *) "Hold", (const guchar *) "no-hold");
+	if (node == NULL)
 		return;
 
-	gpa_option_item_new (node,"weekend",_("on the weekend"));
-	gpa_option_item_new (node,"third-shift",
-			     _("between midnight and 8 a.m."));
-/* 	gpa_option_item_new (node,"night",_("between 6 p.m. and 6 a.m.")); */
-	gpa_option_item_new (node,"evening",_("between 6 p.m. and 6 a.m."));
-	gpa_option_item_new (node,"second-shift",
-			     _("between 4 p.m. and midnight"));
-	gpa_option_item_new (node,"day-time",_("between 6 a.m. and 6 p.m."));
-	gpa_option_item_new (node,"indefinite",_("when manually released"));
-	gpa_option_item_new (node,"no-hold",_("immediately"));
+	gpa_option_item_new (node, (const guchar *) "weekend", (const guchar *) _("on the weekend"));
+	gpa_option_item_new (node, (const guchar *) "third-shift",
+			     (const guchar *) _("between midnight and 8 a.m."));
+	gpa_option_item_new (node, (const guchar *) "evening",
+			     (const guchar *) _("between 6 p.m. and 6 a.m."));
+	gpa_option_item_new (node, (const guchar *) "second-shift",
+			     (const guchar *) _("between 4 p.m. and midnight"));
+	gpa_option_item_new (node, (const guchar *) "day-time",
+			     (const guchar *) _("between 6 a.m. and 6 p.m."));
+	gpa_option_item_new (node, (const guchar *) "indefinite",
+			     (const guchar *) _("when manually released"));
+	gpa_option_item_new (node, (const guchar *) "no-hold",
+			     (const guchar *) _("immediately"));
+}
+
+static GPANode *
+load_paper_sizes_from_info (const CupsModelInfo *info, GPANode *parent)
+{
+	GPANode *node;
+	const gchar *def_id;
+	guint i;
+
+	if (info->media == NULL || info->media->len == 0)
+		return NULL;
+
+	def_id = info->default_media;
+	if (def_id == NULL) {
+		CupsMediaEntry *first = g_ptr_array_index (info->media, 0);
+		def_id = first->id;
+	}
+
+	node = gpa_option_list_new (parent, (const guchar *) "PhysicalSize", (const guchar *) def_id);
+	if (node == NULL)
+		return NULL;
+
+	for (i = 0; i < info->media->len; i++) {
+		CupsMediaEntry *m = g_ptr_array_index (info->media, i);
+		GPANode *size;
+		gchar *width;
+		gchar *height;
+
+		size = gpa_option_item_new (node,
+					    (const guchar *) m->id,
+					    (const guchar *) (m->name ? m->name : m->id));
+		if (size == NULL)
+			continue;
+
+		width = g_strdup_printf ("%d", m->width_pt);
+		height = g_strdup_printf ("%d", m->length_pt);
+		gpa_option_key_new (size, (const guchar *) "Width", (const guchar *) width);
+		gpa_option_key_new (size, (const guchar *) "Height", (const guchar *) height);
+		g_free (width);
+		g_free (height);
+	}
+
+	gpa_node_reverse_children (node);
+	return node;
 }
 
 static void
-load_cups_duplex (GnomeCupsPrinter *printer, GPANode *job)
+load_paper_sources_from_info (const CupsModelInfo *info, GPANode *parent)
 {
-	/* this set is pulled from cups/options.c */
-	char *val = val = gnome_cups_printer_get_option_value (printer, "Duplex");	/* std */
-	if (NULL == val)
-		val = gnome_cups_printer_get_option_value (printer, "JCLDuplex");	/* Samsung */
-	if (NULL == val)
-		val = gnome_cups_printer_get_option_value (printer, "EFDuplex");	/* EFI */
-	if (NULL == val)
-		val = gnome_cups_printer_get_option_value (printer, "KD03Duplex");	/* Kodak */
-	if (NULL != val) {
-		gboolean duplex = FALSE, bind_short_edge = FALSE;
+	GPANode *node;
+	const gchar *def_id;
+	guint i;
 
-		/* we do not really need to ignore case, but it does not hurt */
-		if (g_ascii_strcasecmp (val, "None") == 0) {
-			/* this is the default */
-		} else if (g_ascii_strcasecmp (val, "DuplexNoTumble") == 0) {
-			duplex = TRUE;
-			bind_short_edge = FALSE;
-		} else if (g_ascii_strcasecmp (val, "DuplexTumble") == 0) {
-			duplex = TRUE;
-			bind_short_edge = TRUE;
-		} else {
-			g_warning ("Unknown Duplex setting == '%s'", val);
-		}
-		g_free (val);
-		gpa_option_string_new (job, "Duplex",
-			duplex ? "true" : "false");
-		gpa_option_string_new (job, "Tumble",
-			(duplex && bind_short_edge) ? "true" : "false"); /* be anal */
+	if (info->sources == NULL || info->sources->len == 0)
+		return;
+
+	def_id = info->default_source;
+	if (def_id == NULL) {
+		CupsSourceEntry *first = g_ptr_array_index (info->sources, 0);
+		def_id = first->id;
+	}
+
+	node = gpa_option_list_new (parent, (const guchar *) "PaperSource", (const guchar *) def_id);
+	if (node == NULL)
+		return;
+
+	for (i = 0; i < info->sources->len; i++) {
+		CupsSourceEntry *s = g_ptr_array_index (info->sources, i);
+		gpa_option_item_new (node,
+				     (const guchar *) s->id,
+				     (const guchar *) (s->name ? s->name : s->id));
 	}
 }
 
 static GPAModel *
-get_model (GnomeCupsPrinter *cupsprinter, ppd_file_t *ppd)
+get_model_from_info (const CupsModelInfo *info)
 {
-	GPANode *media;
 	GPANode *model;
 	GPANode *output;
+	GPANode *media;
 	GPANode *job;
-	char *xml;
-	char *id;
+	gchar *escaped_id;
+	gchar *escaped_name;
+	gchar *xml;
 
-	id = g_strdup_printf ("Cups-%s-%s", ppd->manufacturer, ppd->nickname);
-
-	model = gpa_model_get_by_id (id, TRUE);
-
-	if (model) {
-		g_free (id);
+	model = gpa_model_get_by_id ((const guchar *) info->model_id, TRUE);
+	if (model != NULL)
 		return GPA_MODEL (model);
+
+	escaped_id = g_markup_escape_text (info->model_id, -1);
+	escaped_name = g_markup_escape_text (info->display_name ? info->display_name : info->model_id, -1);
+	xml = g_strdup_printf (model_xml_template, escaped_id, escaped_name);
+	g_free (escaped_id);
+	g_free (escaped_name);
+
+	model = gpa_model_new_from_xml_str ((const char*) (const guchar *) xml);
+	g_free (xml);
+	if (model == NULL)
+		return NULL;
+
+	output = gpa_node_lookup (model, (const guchar *) "Options.Output");
+	media = gpa_node_lookup (model, (const guchar *) "Options.Output.Media");
+	job = gpa_node_lookup (model, (const guchar *) "Options.Output.Job");
+
+	if (media != NULL)
+		load_paper_sizes_from_info (info, media);
+	if (output != NULL)
+		load_paper_sources_from_info (info, output);
+	if (job != NULL) {
+		load_cups_hold_types (job);
+		if (info->has_duplex) {
+			gpa_option_string_new (job, (const guchar *) "Duplex",
+					       (const guchar *) (info->default_duplex ? "true" : "false"));
+			gpa_option_string_new (job, (const guchar *) "Tumble",
+					       (const guchar *) ((info->default_duplex && info->default_tumble) ? "true" : "false"));
+		}
 	}
 
-	xml = g_strdup_printf (model_xml_template, id, ppd->nickname);
-	model = gpa_model_new_from_xml_str (xml);
-	g_free (xml);
+	if (output != NULL)
+		gpa_node_unref (output);
+	if (media != NULL)
+		gpa_node_unref (media);
+	if (job != NULL)
+		gpa_node_unref (job);
 
-	output = gpa_node_lookup (model, "Options.Output");
-	media  = gpa_node_lookup (model, "Options.Output.Media");
-	job  = gpa_node_lookup (model, "Options.Output.Job");
-
-	load_paper_sizes   (ppd, media);
-	load_paper_sources (ppd, output);
-	load_cups_hold_types (job);
-	load_cups_duplex (cupsprinter, job);
-
-	gpa_node_unref (output);
-	gpa_node_unref (media);
-	gpa_node_unref (job);
-
-	g_free (id);
-
-	return (GPAModel *)model;
+	return GPA_MODEL (model);
 }
 
 static GPAModel *
-get_model_no_ppd (const gchar *printer)
+get_model_no_ppd (void)
 {
-	GPANode *media;
 	GPANode *model;
+	GPANode *media;
 	GPANode *job;
-	char *xml;
+	gchar *xml;
 
-	model = gpa_model_get_by_id ("Cups-unknown-unknown", TRUE);
-
-	if (model)
+	model = gpa_model_get_by_id ((const guchar *) "Cups-unknown-unknown", TRUE);
+	if (model != NULL)
 		return GPA_MODEL (model);
 
 	xml = g_strdup_printf (model_unknown_xml_template, "Cups-unknown-unknown");
-	model = gpa_model_new_from_xml_str (xml);
+	model = gpa_model_new_from_xml_str ((const char*) (const guchar *) xml);
 	g_free (xml);
+	if (model == NULL)
+		return NULL;
 
-	media  = gpa_node_lookup (model, "Options.Output.Media");
-	job  = gpa_node_lookup (model, "Options.Output.Job");
+	media = gpa_node_lookup (model, (const guchar *) "Options.Output.Media");
+	job = gpa_node_lookup (model, (const guchar *) "Options.Output.Job");
 
-/* 	load_paper_sizes   (ppd, media); */
-	load_cups_hold_types (job);
+	if (job != NULL)
+		load_cups_hold_types (job);
 
-	gpa_node_unref (media);
-	gpa_node_unref (job);
+	if (media != NULL)
+		gpa_node_unref (media);
+	if (job != NULL)
+		gpa_node_unref (job);
 
-	return (GPAModel *)model;
+	return GPA_MODEL (model);
 }
 
-static void
-gnome_print_cups_adjust_settings (GPANode	   *settings,
-				  GnomeCupsPrinter *printer)
+static CupsModelInfo *
+query_cups_model_info (cups_dest_t *dest)
 {
-	char *val = gnome_cups_printer_get_option_value (printer, "PageSize");
-	if (val != NULL) {
-		gpa_node_set_path_value (settings,
-			"Output.Media.PhysicalSize", val);
-		g_free (val);
+	http_t *http;
+	cups_dinfo_t *dinfo;
+	char resource[1024];
+	const char *make_model;
+	CupsModelInfo *info;
+	int count, i;
+	cups_size_t def_size;
+	ipp_attribute_t *attr;
+	GHashTable *seen_media;
+
+	http = cupsConnectDest (dest, CUPS_DEST_FLAGS_NONE, 2000, NULL,
+				resource, sizeof (resource), NULL, NULL);
+	if (http == NULL)
+		return NULL;
+
+	dinfo = cupsCopyDestInfo (http, dest);
+	if (dinfo == NULL) {
+		httpClose (http);
+		return NULL;
 	}
 
+	make_model = cupsGetOption ("printer-make-and-model", dest->num_options, dest->options);
+	if (make_model == NULL || make_model[0] == '\0')
+		make_model = dest->name;
+
+	info = g_new0 (CupsModelInfo, 1);
+	info->model_id = g_strdup_printf ("Cups-%s", make_model);
+	info->display_name = g_strdup (make_model);
+	info->media = g_ptr_array_new_with_free_func (cups_media_entry_free);
+	info->sources = g_ptr_array_new_with_free_func (cups_source_entry_free);
+
+	seen_media = g_hash_table_new (g_str_hash, g_str_equal);
+	count = cupsGetDestMediaCount (http, dest, dinfo, CUPS_MEDIA_FLAGS_DEFAULT);
+	for (i = 0; i < count; i++) {
+		cups_size_t size;
+		const char *localized;
+		CupsMediaEntry *entry;
+
+		if (!cupsGetDestMediaByIndex (http, dest, dinfo, i, CUPS_MEDIA_FLAGS_DEFAULT, &size))
+			continue;
+		if (size.media[0] == '\0' || g_hash_table_contains (seen_media, size.media))
+			continue;
+
+		localized = cupsLocalizeDestMedia (http, dest, dinfo, CUPS_MEDIA_FLAGS_DEFAULT, &size);
+		entry = g_new0 (CupsMediaEntry, 1);
+		entry->id = g_strdup (size.media);
+		entry->name = g_strdup (localized ? localized : size.media);
+		entry->width_pt = cups_hundredths_mm_to_points (size.width);
+		entry->length_pt = cups_hundredths_mm_to_points (size.length);
+		g_ptr_array_add (info->media, entry);
+		g_hash_table_add (seen_media, entry->id);
+	}
+	g_hash_table_destroy (seen_media);
+
+	if (cupsGetDestMediaDefault (http, dest, dinfo, CUPS_MEDIA_FLAGS_DEFAULT, &def_size) &&
+	    def_size.media[0] != '\0') {
+		info->default_media = g_strdup (def_size.media);
+	} else {
+		const char *opt_media = cupsGetOption ("media", dest->num_options, dest->options);
+		if (opt_media == NULL)
+			opt_media = cupsGetOption ("PageSize", dest->num_options, dest->options);
+		if (opt_media != NULL && opt_media[0] != '\0')
+			info->default_media = g_strdup (opt_media);
+	}
+
+	attr = cupsFindDestSupported (http, dest, dinfo, CUPS_MEDIA_SOURCE);
+	if (attr != NULL) {
+		int n = ippGetCount (attr);
+		for (i = 0; i < n; i++) {
+			const char *val = ippGetString (attr, i, NULL);
+			const char *localized;
+			CupsSourceEntry *src;
+
+			if (val == NULL || val[0] == '\0')
+				continue;
+			localized = cupsLocalizeDestValue (http, dest, dinfo, CUPS_MEDIA_SOURCE, val);
+			src = g_new0 (CupsSourceEntry, 1);
+			src->id = g_strdup (val);
+			src->name = g_strdup (localized ? localized : val);
+			g_ptr_array_add (info->sources, src);
+		}
+	}
+	attr = cupsFindDestDefault (http, dest, dinfo, CUPS_MEDIA_SOURCE);
+	if (attr != NULL) {
+		const char *val = ippGetString (attr, 0, NULL);
+		if (val != NULL && val[0] != '\0')
+			info->default_source = g_strdup (val);
+	}
+
+	attr = cupsFindDestSupported (http, dest, dinfo, CUPS_SIDES);
+	if (attr != NULL && ippGetCount (attr) > 1) {
+		const char *def_sides = NULL;
+		ipp_attribute_t *def_attr = cupsFindDestDefault (http, dest, dinfo, CUPS_SIDES);
+		if (def_attr != NULL)
+			def_sides = ippGetString (def_attr, 0, NULL);
+		if (def_sides == NULL)
+			def_sides = cupsGetOption (CUPS_SIDES, dest->num_options, dest->options);
+		if (def_sides == NULL)
+			def_sides = cupsGetOption ("Duplex", dest->num_options, dest->options);
+		info->has_duplex = TRUE;
+		cups_parse_sides_value (def_sides, &info->default_duplex, &info->default_tumble);
+	}
+
+	cupsFreeDestInfo (dinfo);
+	httpClose (http);
+	return info;
 }
 
 static void
-add_printer_location (GnomeCupsPrinter *cupsprinter,
-		      GPAPrinter       *printer)
+set_printer_state_value (GPAPrinter *printer, const gchar *key, const gchar *value)
 {
 	GPANode *state;
-	GPANode *location;
-	const char *str;
+	GPANode *child;
 
 	state = gpa_printer_get_state (printer);
-	location = gpa_node_get_child_from_path (state, "Location");
-	if (location == NULL) {
-		location = GPA_NODE (gpa_state_new ("Location"));
-		gpa_node_attach (state, location);
+	if (state == NULL)
+		return;
+	child = gpa_node_get_child_from_path (state, (const guchar *) key);
+	if (child == NULL) {
+		child = GPA_NODE (gpa_state_new (key));
+		gpa_node_attach (state, child);
+		gpa_node_set_value (child, (const guchar *) (value ? value : ""));
+	} else {
+		gpa_node_set_value (child, (const guchar *) (value ? value : ""));
+		gpa_node_unref (child);
 	}
-	str = gnome_cups_printer_get_location (cupsprinter);
-	gpa_node_set_value (location, str);
 }
 
 static void
-cb_attributes_changed (GnomeCupsPrinter *cupsprinter,
-		       GPAPrinter     *printer)
+update_printer_status (GPAPrinter *printer, cups_dest_t *dest)
 {
-	GPANode *state;
-	GPANode *printerstate;
-	GPANode *jobcount;
-	const char *str;
-	char *len_str;
+	const char *state_opt = NULL;
+	cups_job_t *jobs = NULL;
+	int num_jobs = 0;
+	gchar *len_str;
 
-	state = gpa_printer_get_state (printer);
-	printerstate = gpa_node_get_child_from_path (state, "PrinterState");
-	if (printerstate == NULL) {
-		printerstate = GPA_NODE (gpa_state_new ("PrinterState"));
-		gpa_node_attach (state, printerstate);
-	}
-	str = gnome_cups_printer_get_state_name (cupsprinter);
-	gpa_node_set_value (printerstate, str);
+	if (dest != NULL)
+		state_opt = cupsGetOption ("printer-state", dest->num_options, dest->options);
 
-	jobcount = gpa_node_get_child_from_path (state, "QueueLength");
-	if (jobcount == NULL) {
-		jobcount = GPA_NODE (gpa_state_new ("QueueLength"));
-		gpa_node_attach (state, jobcount);
-	}
-	len_str = g_strdup_printf ("%d", gnome_cups_printer_get_job_count (cupsprinter));
-	gpa_node_set_value (jobcount, len_str);
+	set_printer_state_value (printer, "PrinterState", cups_state_name_from_option (state_opt));
+
+	num_jobs = cupsGetJobs (&jobs, (const char *) printer->name, 0, CUPS_WHICHJOBS_ACTIVE);
+	if (num_jobs < 0)
+		num_jobs = 0;
+	if (jobs != NULL)
+		cupsFreeJobs (num_jobs, jobs);
+
+	len_str = g_strdup_printf ("%d", num_jobs);
+	set_printer_state_value (printer, "QueueLength", len_str);
 	g_free (len_str);
 }
 
-static void
-cb_get_ppd (guint id, ppd_file_t *ppd, GError **error, gpointer user_data)
+static gboolean
+add_cups_printer (GPAList *printers_list,
+		  const gchar *module_path,
+		  cups_dest_t *dest)
 {
-	GnomePrintCupsLoadPrinterData *data = user_data;
-	const char *name;
-	GnomeCupsPrinter *cupsprinter;
-	GPANode *printer  = NULL;
-	GPANode *settings = NULL;
-	gboolean success = FALSE;
+	GPANode *existing;
+	CupsModelInfo *info;
 	GPAModel *model = NULL;
-	GPAList *printers_list;
+	GPANode *settings = NULL;
+	GPANode *printer = NULL;
+	gboolean success = FALSE;
+	const char *location;
 
-	cupsprinter = data->printer;
-	printers_list = data->list;
-	name = gnome_cups_printer_get_name (data->printer);
+	existing = gpa_printer_get_by_id ((const guchar *) dest->name);
+	if (existing != NULL) {
+		gpa_node_unref (existing);
+		return TRUE;
+	}
 
-	if (NULL == ppd) {
-		g_message ("The ppd file for the CUPS printer %s "
-			   "could not be loaded.", name);
-		model = get_model_no_ppd (name);
-	} else
-		model = get_model (cupsprinter, ppd);
+	info = query_cups_model_info (dest);
+	if (info != NULL && info->media->len > 0) {
+		model = get_model_from_info (info);
+	} else {
+		model = get_model_no_ppd ();
+	}
 
 	if (model == NULL) {
-		g_warning ("Couldn't create model for %s!\n", name);
+		g_warning ("Couldn't create model for %s", dest->name);
 		goto out;
 	}
 
-	settings = gpa_settings_new (model, "Default", "SetIdFromCups");
+	settings = gpa_settings_new (model, (const guchar *) "Default", (const guchar *) "SetIdFromCups");
 	if (settings == NULL) {
-		g_warning ("Couldn't create settings for %s!\n", name);
+		g_warning ("Couldn't create settings for %s", dest->name);
 		goto out;
 	}
 
-	printer = gpa_printer_new_stub (name, name, data->module_path);
-
+	printer = gpa_printer_new_stub (dest->name, dest->name, module_path);
 	if (printer != NULL && gpa_node_verify (printer)) {
-		gnome_print_cups_adjust_settings (settings, cupsprinter);
-
+		if (info != NULL && info->default_media != NULL) {
+			gpa_node_set_path_value (settings,
+						 (const guchar *) "Output.Media.PhysicalSize",
+						 (const guchar *) info->default_media);
+		}
 		success = gpa_printer_complete_stub (GPA_PRINTER (printer),
 						     model,
 						     GPA_SETTINGS (settings));
-
 		if (success) {
 			gpa_list_prepend (printers_list, printer);
-			if (gnome_cups_printer_get_is_default (cupsprinter))
+			if (dest->is_default)
 				gpa_list_set_default (printers_list, printer);
 		}
 	} else {
-		g_warning ("The CUPS printer %s could not be created\n", name);
+		g_warning ("The CUPS printer %s could not be created", dest->name);
 		my_gpa_node_unref (printer);
 		goto out;
 	}
 
 	if (success) {
-		add_printer_location (cupsprinter, GPA_PRINTER (printer));
-		cb_attributes_changed (cupsprinter, GPA_PRINTER (printer));
+		location = cupsGetOption ("printer-location", dest->num_options, dest->options);
+		set_printer_state_value (GPA_PRINTER (printer), "Location", location);
+		update_printer_status (GPA_PRINTER (printer), dest);
 	}
 
-	/* Do we have to add any further instances */
-	/* FIXME - punt on instance bits for now */
-	/* 	{ */
-	/* 		char *id = g_strdup_printf ("SetIdFromCups-%s", printer->name); */
-	/* 		settings = gpa_settings_new (model, printer->name, id); */
-	/* 		g_free (id); */
-	/* 		id = NULL; */
-	/* 		if (settings != NULL) { */
-	/* 			gnome_print_cups_adjust_settings (GPA_SETTINGS (settings), */
-	/* 							  cupsprinter); */
-	/* 			gpa_list_prepend (GPA_NODE (printer->settings), */
-	/* 					  GPA_NODE (settings)); */
-	/* 			GPA_SETTINGS (settings)->printer */
-	/* 				= gpa_reference_new (GPA_NODE (printer), "Printer"); */
-	/* 		} */
-	/* 	} */
-
 out:
-	if (success == FALSE) {
-		g_warning ("The data for the CUPS printer %s "
-			   "could not be loaded.", name);
-
+	if (!success) {
 		if (model != NULL)
 			my_gpa_node_unref (GPA_NODE (model));
 		if (settings != NULL)
 			my_gpa_node_unref (settings);
 	}
-
-	if (ppd) {
-		ppdClose (ppd);
-	}
+	cups_model_info_free (info);
+	return success;
 }
 
 static void
 gnome_print_cups_printer_list_append (gpointer printers_list,
 				      const gchar *module_path)
 {
-	GnomePrintCupsNewPrinterCbData *data;
+	cups_dest_t *dests = NULL;
+	int num_dests;
+	int i;
 
 	g_return_if_fail (printers_list != NULL);
 	g_return_if_fail (GPA_IS_LIST (printers_list));
 
-	/* make ourselves resident */
-	if (!handle)
-		handle = g_module_open (module_path, G_MODULE_BIND_LAZY);
+	if (module_handle == NULL)
+		module_handle = g_module_open (module_path, G_MODULE_BIND_LAZY);
 
-	/* install cb_printer_added *before* calling gnome_cups_init(),
-	 * since that gets the list of printers */
-	data = g_new0 (GnomePrintCupsNewPrinterCbData, 1);
-	data->list = printers_list;
-	data->module_path = g_strdup (module_path);
-	gnome_cups_printer_new_printer_notify_add (
-		(GnomeCupsPrinterAddedCallback) cb_printer_added, data);
-	gnome_cups_printer_printer_removed_notify_add (
-		(GnomeCupsPrinterRemovedCallback) cb_printer_removed, printers_list);
-	gnome_cups_init (NULL);
+	num_dests = cupsGetDests (&dests);
+	for (i = 0; i < num_dests; i++) {
+		if (dests[i].instance != NULL)
+			continue;
+		add_cups_printer (GPA_LIST (printers_list), module_path, &dests[i]);
+	}
+	if (dests != NULL)
+		cupsFreeDests (num_dests, dests);
+}
+
+static gboolean
+poll_printer_cb (gpointer user_data)
+{
+	GPAPrinter *printer = GPA_PRINTER (user_data);
+	cups_dest_t *dest;
+
+	dest = cupsGetNamedDest (CUPS_HTTP_DEFAULT, (const char *) printer->name, NULL);
+	update_printer_status (printer, dest);
+	if (dest != NULL)
+		cupsFreeDests (1, dest);
+
+	return TRUE;
 }
 
 static void
-start_polling (GPAPrinter *printer)
+remove_poll_source (gpointer data)
 {
-	GnomeCupsPrinter *cupsprinter;
-
-	cupsprinter = gnome_cups_printer_get (printer->name);
-	cb_attributes_changed (cupsprinter, printer);
-	g_signal_connect_object (cupsprinter, "attributes-changed",
-				 G_CALLBACK (cb_attributes_changed), printer, 0);
+	guint id = GPOINTER_TO_UINT (data);
+	if (id != 0)
+		g_source_remove (id);
 }
 
-static void
-stop_polling (GPAPrinter *printer)
-{
-	GnomeCupsPrinter *cupsprinter;
-
-	cupsprinter = gnome_cups_printer_get (printer->name);
-	g_signal_handlers_disconnect_by_func (cupsprinter,
-					      G_CALLBACK (cb_attributes_changed),
-					      printer);
-	/* Unref twice since _get refs itself */
-	g_object_unref (G_OBJECT (cupsprinter));
-	g_object_unref (G_OBJECT (cupsprinter));
-}
-
-G_MODULE_EXPORT void gpa_module_polling (GPAPrinter *printer,
-					 gboolean polling)
-{
-	if (polling)
-		start_polling (printer);
-	else
-		stop_polling (printer);
-}
-
-
-/*  ------------- GPA load_data ------------- */
-
-G_MODULE_EXPORT void gpa_module_load_data (GPAPrinter *printer)
-{
-}
-
-
-/*  ------------- GPA init ------------- */
+G_MODULE_EXPORT void gpa_module_polling (GPAPrinter *printer, gboolean polling);
+G_MODULE_EXPORT void gpa_module_load_data (GPAPrinter *printer);
 G_MODULE_EXPORT gboolean gpa_module_init (GpaModuleInfo *info);
+
+G_MODULE_EXPORT void
+gpa_module_polling (GPAPrinter *printer, gboolean polling)
+{
+	g_return_if_fail (GPA_IS_PRINTER (printer));
+
+	if (polling) {
+		if (g_object_get_data (G_OBJECT (printer), "cups-poll-id") == NULL) {
+			guint id;
+			poll_printer_cb (printer);
+			id = g_timeout_add_seconds (5, poll_printer_cb, printer);
+			g_object_set_data_full (G_OBJECT (printer), "cups-poll-id",
+						GUINT_TO_POINTER (id), remove_poll_source);
+		}
+	} else {
+		g_object_set_data (G_OBJECT (printer), "cups-poll-id", NULL);
+	}
+}
+
+G_MODULE_EXPORT void
+gpa_module_load_data (GPAPrinter *printer)
+{
+}
 
 G_MODULE_EXPORT gboolean
 gpa_module_init (GpaModuleInfo *info)

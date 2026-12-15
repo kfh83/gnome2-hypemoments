@@ -14,42 +14,17 @@ my_draw (GnomePrintContext *gpc)
 {
 	GnomeFont *font;
 
-	gnome_print_beginpage (gpc, "1");
+	gnome_print_beginpage (gpc, (const guchar *) "1");
 
-#if 0
-	font = gnome_font_find_closest ("Sans Regular", 12);
+	font = gnome_font_find_closest ((const guchar *) "Luxi Sans Bold", 12);
 	gnome_print_setfont (gpc, font);
 	gnome_print_moveto (gpc, 100, 200);
-	gnome_print_show (gpc, TEXT);
-	font = gnome_font_find_closest ("Luxi Sans Regular", 12);
+	gnome_print_show (gpc, (const guchar *) TEXT);
+
+	font = gnome_font_find_closest ((const guchar *) "Sans Bold", 12);
 	gnome_print_setfont (gpc, font);
 	gnome_print_moveto (gpc, 100, 180);
-	gnome_print_show (gpc, TEXT);
-#endif
-
-#if 0
-	font = gnome_font_find_closest ("Luxi Sans Regular", 12);
-	gnome_print_setfont (gpc, font);
-	gnome_print_moveto (gpc, 100, 200);
-	gnome_print_show (gpc, TEXT);
-
-	font = gnome_font_find_closest ("Sans Regular", 12);
-	gnome_print_setfont (gpc, font);
-	gnome_print_moveto (gpc, 100, 180);
-	gnome_print_show (gpc, TEXT);
-#endif
-
-#if 1
-	font = gnome_font_find_closest ("Luxi Sans Bold", 12);
-	gnome_print_setfont (gpc, font);
-	gnome_print_moveto (gpc, 100, 200);
-	gnome_print_show (gpc, TEXT);
-
-	font = gnome_font_find_closest ("Sans Bold", 12);
-	gnome_print_setfont (gpc, font);
-	gnome_print_moveto (gpc, 100, 180);
-	gnome_print_show (gpc, TEXT);
-#endif
+	gnome_print_show (gpc, (const guchar *) TEXT);
 
 	gnome_print_showpage (gpc);
 
@@ -67,9 +42,9 @@ my_print (void)
 	gpc = gnome_print_job_get_context (job);
 	config = gnome_print_job_get_config (job);
 
-	gnome_print_config_set (config, "Printer", "GENERIC");
+	gnome_print_config_set (config, (const guchar *) "Printer", (const guchar *) "GENERIC");
 	gnome_print_job_print_to_file (job, "o.ps");
-	gnome_print_config_set (config, GNOME_PRINT_KEY_PAPER_SIZE, "USLetter");
+	gnome_print_config_set (config, (const guchar *) GNOME_PRINT_KEY_PAPER_SIZE, (const guchar *) "USLetter");
 
 	my_draw (gpc);
 
@@ -84,8 +59,6 @@ my_print (void)
 int
 main (int argc, char * argv[])
 {
-	g_type_init ();
-	
 	my_print ();
 
 	g_print ("Done...\n");

@@ -271,9 +271,9 @@ gp_gc_set_rgbcolor (GPGC * gc, gdouble r, gdouble g, gdouble b)
 
 	if (!GP_GC_EQ (r, ctx->r) || !GP_GC_EQ (g, ctx->g) || !GP_GC_EQ (b, ctx->b)) {
 		ctx->currentcolor = (ctx->currentcolor & 0x000000ff) |
-			((gint) (CLAMP (r, 0.0, 1.0) * 255.999) << 24) |
-			((gint) (CLAMP (g, 0.0, 1.0) * 255.999) << 16) |
-			((gint) (CLAMP (b, 0.0, 1.0) * 255.999) << 8);
+			((guint32) (CLAMP (r, 0.0, 1.0) * 255.999) << 24) |
+			((guint32) (CLAMP (g, 0.0, 1.0) * 255.999) << 16) |
+			((guint32) (CLAMP (b, 0.0, 1.0) * 255.999) << 8);
 		ctx->r = r;
 		ctx->g = g;
 		ctx->b = b;
@@ -914,7 +914,7 @@ gp_ctx_new (void)
 	ctx->dash_flag = GP_GC_FLAG_UNSET;
 	ctx->privatedash = FALSE;
 
-	ctx->font = gnome_font_find_closest ("Sans Regular", 12.0);
+	ctx->font = gnome_font_find_closest ((const guchar *) "Sans Regular", 12.0);
 	ctx->font_flag = GP_GC_FLAG_UNSET;
 
 	g_return_val_if_fail (ctx->font != NULL, NULL);

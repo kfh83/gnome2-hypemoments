@@ -9,6 +9,7 @@
  * Authors: Chema Celoiro <chema@ximian.com>
  */
 
+#include <config.h>
 #include <glib.h>
 #include <glib-object.h>
 #include <popt.h>
@@ -28,7 +29,7 @@ static gint debug;
 static struct poptOption options[] = {
 	{ "debug",   '\0', POPT_ARG_INT, &debug, 0,
 	  "debug level",          "0,1,2,3"},
-	{ NULL }
+	POPT_TABLEEND
 };
 
 static void
@@ -40,14 +41,14 @@ my_error (const gchar *format, ...)
 	va_start (args, format);
 	g_print ("Fatal error:\n    ");
 	vsnprintf (buffer, 2048, format, args);
-	g_print (buffer);
+	g_print ("%s", buffer);
 	va_end (args);
 	g_print ("\nAborting ...\n");
 	exit (-1);
 }
 
 static gboolean inline
-is_valid_char (guchar x)
+is_valid_char (gchar x)
 {
 	if ((x >= '0' && x <= '9') ||
 	    (x >= 'A' && x <= 'Z') ||
@@ -75,12 +76,12 @@ is_valid_char (guchar x)
 #define move_digits_backwards(x) {while (*x >= '0' && *x <= '9') {x--;}}
 #define move_digits_forward(x) {while (*x >= '0' && *x <= '9') {x++;}}
 
-static guchar *
-my_get_next_token (guchar **in_)
+static gchar *
+my_get_next_token (gchar **in_)
 {
-	guchar *in = *in_;
-	guchar *helper;
-	guchar *token;
+	gchar *in = *in_;
+	gchar *helper;
+	gchar *token;
 
 	move_whitespace_forward (in);
 	*in_ = in;
@@ -92,11 +93,11 @@ my_get_next_token (guchar **in_)
 	return token;
 }
 
-static guchar *
-my_get_next_token_backwards (guchar *in)
+static gchar *
+my_get_next_token_backwards (gchar *in)
 {
-	guchar *helper;
-	guchar *token;
+	gchar *helper;
+	gchar *token;
 
 	helper = in;
 	move_digits_backwards (in);
@@ -106,9 +107,9 @@ my_get_next_token_backwards (guchar *in)
 }
 
 static gint
-my_find_xref_pos (guchar *in, gint size)
+my_find_xref_pos (gchar *in, gint size)
 {
-	guchar *end;
+	gchar *end;
 	gchar *eof_str;
 	gint eof_len;
 	gchar *xref_pos_str;
@@ -126,7 +127,7 @@ my_find_xref_pos (guchar *in, gint size)
 		my_error ("Could not find %s", eof_str);
 	}
 	if (debug)
-		g_print ("Found EOF with %d extra chars\n", size + in - end);
+		g_print ("Found EOF with %ld extra chars\n", (long) (size + in - end));
 	end -= eof_len;
 	move_whitespace_backwards (end);
 	
@@ -141,9 +142,9 @@ my_find_xref_pos (guchar *in, gint size)
 }
 
 static gint
-my_xref_guess_location (guchar *in, gint size)
+my_xref_guess_location (gchar *in, gint size)
 {
-	guchar *i;
+	gchar *i;
 
 	i = in;
 	
@@ -153,10 +154,6 @@ my_xref_guess_location (guchar *in, gint size)
 				break;
 			}
 		}
-#if 0	
-		if (i + size <= in)
-			return -1;
-#endif	
 		in++;
 	}
 	
@@ -168,9 +165,9 @@ my_xref_guess_location (guchar *in, gint size)
 						"expected.", y, x);
 
 static GList *
-my_get_offsets (guchar *in, gint size)
+my_get_offsets (gchar *in, gint size)
 {
-	guchar *token, *token2, *token3;
+	gchar *token, *token2, *token3;
 	GList *list = NULL;
 	gint xref_pos;
 
@@ -218,7 +215,7 @@ my_get_offsets (guchar *in, gint size)
 }
 
 static gint
-my_get_size_from_object (guchar *in, gint object, GList *offsets)
+my_get_size_from_object (gchar *in, gint object, GList *offsets)
 {
 	gint offset;
 	gchar *token1, *token2, *token3, *token4;
@@ -241,9 +238,9 @@ my_get_size_from_object (guchar *in, gint object, GList *offsets)
 }
 
 static gint
-my_guess_stream_length (guchar *in, gint stream_len)
+my_guess_stream_length (gchar *in, gint stream_len)
 {
-	guchar *i;
+	gchar *i;
 
 	i = in;
 	
@@ -260,9 +257,9 @@ my_guess_stream_length (guchar *in, gint stream_len)
 }
 
 static void
-my_parse_array (guchar *token, guchar **in_)
+my_parse_array (gchar *token, gchar **in_)
 {
-	guchar *in = *in_;
+	gchar *in = *in_;
 	gint i = 0;
 
 	if (debug > 1)
@@ -292,10 +289,10 @@ my_parse_array (guchar *token, guchar **in_)
 }
 
 static gint
-my_guess_object_pos (guchar *in, gint num, gint in_size)
+my_guess_object_pos (gchar *in, gint num, gint in_size)
 {
 	gchar *s;
-	guchar *i;
+	gchar *i;
 
 	if (debug)
 		   g_print ("Start guess_object_pos\n");
@@ -305,7 +302,7 @@ my_guess_object_pos (guchar *in, gint num, gint in_size)
 	
 	while (TRUE) {
 		if (debug > 2) {
-			g_print ("%d\n", in - i);
+			g_print ("%ld\n", (long) (in - i));
 		}
 		if (in - i > in_size) {
 			g_print ("Object %d missing\n", num);
@@ -324,10 +321,10 @@ my_guess_object_pos (guchar *in, gint num, gint in_size)
 }
 
 static void
-my_check_object (gint num, gint offset, guchar *real_in, GList *offsets, gint in_size)
+my_check_object (gint num, gint offset, gchar *real_in, GList *offsets, gint in_size)
 {
-	guchar *in = real_in;
-	guchar *end = in + in_size;
+	gchar *in = real_in;
+	gchar *end = in + in_size;
 	gchar *string;
 	gint len;
 	gchar *token;
@@ -428,24 +425,19 @@ my_check_object (gint num, gint offset, guchar *real_in, GList *offsets, gint in
 	token = my_get_next_token (&in);
 
 	if (strncmp (token, "stream", 6) == 0) {
-		gint a = 0;
 		if (stream_len < 0)
 			my_error ("We have a stream but we don't have a lenght entry [%d]", num);
 		if (*in == '\n' || *in == '\r' || *in == 13) {
-			in++; a++;
+			in++;
 		}
 		if (*in == '\n' || *in == '\r' || *in == 13) {
-			in++; a++;
+			in++;
 		}
 		if (((in + stream_len + strlen ("endstream") > end))||
 		     (strncmp (in + stream_len, "endstream", strlen ("endstream")) != 0)) {
 			gint real_length;
 			if (debug) {
 				g_print ("We where checking in:\n");
-#if 0
-				for (x = 0; x < 20; x++)
-					g_print (".%c", *(in + stream_len + x));
-#endif	
 			}
 			real_length = my_guess_stream_length (in, stream_len);
 			my_error ("Stream has a bad length in object %d. My guess is that lenght "
@@ -465,7 +457,7 @@ my_check_object (gint num, gint offset, guchar *real_in, GList *offsets, gint in
 }
 
 static gboolean
-my_check_xref (guchar *in, gint size)
+my_check_xref (gchar *in, gint size)
 {
 	GList *offsets;
 	GList *list;
@@ -493,7 +485,7 @@ static gchar *
 my_read_file (gchar *filename, gint *size)
 {
 	struct stat s;
-	guchar *buf;
+	gchar *buf;
 	gint fh;
 	
 	fh = open (filename, O_RDONLY);
@@ -524,7 +516,7 @@ main (int argc, const char * argv[])
 	poptContext popt;
 	const gchar **args;
 	gchar *in_filename;
-	guchar *in;
+	gchar *in;
 	gint size;
 
 	/* Args */
@@ -544,7 +536,6 @@ main (int argc, const char * argv[])
 	g_free (in_filename);
 
 	/* Do your thing */
-	g_type_init ();
 	my_check_xref (in, size);
 
 	return 0;

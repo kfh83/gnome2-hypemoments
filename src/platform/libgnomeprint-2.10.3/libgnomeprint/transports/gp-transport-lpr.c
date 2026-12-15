@@ -48,8 +48,8 @@
 #endif
 #endif
 
-static void gp_transport_lpr_class_init (GPTransportLPRClass *klass);
-static void gp_transport_lpr_init (GPTransportLPR *tlpr);
+static void gp_transport_lpr_class_init (gpointer g_class, gpointer class_data);
+static void gp_transport_lpr_init (GTypeInstance *instance, gpointer g_class);
 
 static void gp_transport_lpr_finalize (GObject *object);
 
@@ -66,25 +66,29 @@ static GnomePrintTransportClass *parent_class = NULL;
 GType
 gp_transport_lpr_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPTransportLPRClass),
 			NULL, NULL,
-			(GClassInitFunc) gp_transport_lpr_class_init,
+			gp_transport_lpr_class_init,
 			NULL, NULL,
 			sizeof (GPTransportLPR),
 			0,
-			(GInstanceInitFunc) gp_transport_lpr_init
+			gp_transport_lpr_init,
+			NULL
 		};
-		type = g_type_register_static (GNOME_TYPE_PRINT_TRANSPORT, "GPTransportLPR", &info, 0);
+		GType type = g_type_register_static (GNOME_TYPE_PRINT_TRANSPORT, "GPTransportLPR", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gp_transport_lpr_class_init (GPTransportLPRClass *klass)
+gp_transport_lpr_class_init (gpointer g_class, gpointer class_data)
 {
+	GPTransportLPRClass *klass = (GPTransportLPRClass *) g_class;
+
 	GObjectClass *object_class;
 	GnomePrintTransportClass *transport_class;
 
@@ -103,8 +107,10 @@ gp_transport_lpr_class_init (GPTransportLPRClass *klass)
 }
 
 static void
-gp_transport_lpr_init (GPTransportLPR *tlpr)
+gp_transport_lpr_init (GTypeInstance *instance, gpointer g_class)
 {
+	GPTransportLPR *tlpr = (GPTransportLPR *) instance;
+
 	tlpr->printer = NULL;
 	tlpr->pipe = NULL;
 }
@@ -138,7 +144,7 @@ gp_transport_lpr_construct (GnomePrintTransport *transport)
 
 	tlpr = GP_TRANSPORT_LPR (transport);
 
-	value = gnome_print_config_get (transport->config, "Settings.Transport.Backend.Printer");
+	value = gnome_print_config_get (transport->config, (const guchar *) "Settings.Transport.Backend.Printer");
 
 	if (value && *value) {
 		tlpr->printer = value;
@@ -223,7 +229,7 @@ gp_transport_lpr_write (GnomePrintTransport *transport, const guchar *buf, gint 
 
 	written = fwrite (buf, sizeof (guchar), len, tlpr->pipe);
 
-	if (written < len) {
+	if (len < 0 || written < (size_t) len) {
 		g_warning ("Writing output pipe failed");
 		return GNOME_PRINT_ERROR_UNKNOWN;
 	}

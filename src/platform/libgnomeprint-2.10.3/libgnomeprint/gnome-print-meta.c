@@ -85,8 +85,8 @@ typedef enum {
 
 #define GPM_ENSURE_SPACE(m,s) (((m)->b_length + (s) <= (m)->b_size) || gpm_ensure_space (m, s))
 
-static void gnome_print_meta_class_init (GnomePrintMetaClass *klass);
-static void gnome_print_meta_init (GnomePrintMeta *meta);
+static void gnome_print_meta_class_init (gpointer g_class, gpointer class_data);
+static void gnome_print_meta_init (GTypeInstance *instance, gpointer g_class);
 
 static void meta_finalize (GObject *object);
 
@@ -123,26 +123,29 @@ static const guchar *gpm_decode_int_header (const guchar *data, gint32 *dest);
 GType
 gnome_print_meta_get_type (void)
 {
-	static GType meta_type = 0;
-	if (!meta_type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo meta_info = {
 			sizeof (GnomePrintMetaClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_print_meta_class_init,
+			gnome_print_meta_class_init,
 			NULL, NULL,
 			sizeof (GnomePrintMeta),
 			0,
-			(GInstanceInitFunc) gnome_print_meta_init
+			gnome_print_meta_init,
+			NULL
 		};
-		meta_type = g_type_register_static (GNOME_TYPE_PRINT_CONTEXT, "GnomePrintMeta", &meta_info, 0);
+		GType meta_type = g_type_register_static (GNOME_TYPE_PRINT_CONTEXT, "GnomePrintMeta", &meta_info, 0);
+		g_once_init_leave (&type_id, meta_type);
 	}
-
-	return meta_type;
+	return (GType) type_id;
 }
 
 static void
-gnome_print_meta_class_init (GnomePrintMetaClass *klass)
+gnome_print_meta_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomePrintMetaClass *klass = (GnomePrintMetaClass *) g_class;
+
 	GObjectClass *object_class;
 	GnomePrintContextClass *pc_class;
 
@@ -169,8 +172,10 @@ gnome_print_meta_class_init (GnomePrintMetaClass *klass)
 }
 
 static void
-gnome_print_meta_init (GnomePrintMeta *meta)
+gnome_print_meta_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomePrintMeta *meta = (GnomePrintMeta *) instance;
+
 	gnome_print_meta_reset (meta);
 }
 
@@ -197,7 +202,7 @@ meta_beginpage (GnomePrintContext *ctx, const guchar *name)
 	meta->page = meta->b_length;
 
 	/* Encode page header */
-	gpm_encode_block (ctx, PAGE_SIGNATURE, PAGE_SIGNATURE_SIZE);
+	gpm_encode_block (ctx, (const guchar *) PAGE_SIGNATURE, PAGE_SIGNATURE_SIZE);
 	gpm_encode_int_header (ctx, 0);
 
 	/* Increase page count */
@@ -206,7 +211,7 @@ meta_beginpage (GnomePrintContext *ctx, const guchar *name)
 	/* Encode beginpage */
 	gpm_encode_int (ctx, GNOME_META_BEGINPAGE);
 	if (!name)
-		name = "";
+		name = (const guchar *) "";
 	gpm_encode_string (ctx, name);
 
 	return GNOME_PRINT_OK;
@@ -458,7 +463,7 @@ gnome_print_meta_reset (GnomePrintMeta *meta)
 	meta->b_length = 0;
 	meta->b_size = BLOCKSIZE;
 
-	gpm_encode_block (GNOME_PRINT_CONTEXT (meta), METAFILE_SIGNATURE,
+	gpm_encode_block (GNOME_PRINT_CONTEXT (meta), (const guchar *) METAFILE_SIGNATURE,
 			  METAFILE_SIGNATURE_SIZE);
 	gpm_encode_int_header (GNOME_PRINT_CONTEXT (meta), 0);
 
@@ -493,28 +498,29 @@ gnome_print_meta_get_pages (const GnomePrintMeta *meta)
 	return meta->pagenum + 1;
 }
 
-static const char *
-decode_int (const char *data, gint32 *dest)
+static const guchar *
+decode_int (const guchar *data, gint32 *dest)
 {
 	guint32 vabs = 0, mask = 0x3f;
 	int bits = 6, shift = 0;
 	int neg;
-	char c;
+	guchar c;
 
 	neg = (*data & 0x40);
 	do {
-		vabs |= ((c = *data++) & mask) << shift;
+		c = *data++;
+		vabs |= ((guint32) (c & mask)) << shift;
 		shift += bits;
 		bits = 7;
 		mask = 0x7f;
 	} while ((c & 0x80) == 0);
 
-	*dest = neg ? -vabs : vabs;
+	*dest = neg ? -(gint32) vabs : (gint32) vabs;
 	return data;
 }
 
-static const char *
-decode_double (const char *data, double *dest)
+static const guchar *
+decode_double (const guchar *data, double *dest)
 {
 	int i;
 	data = decode_int (data, &i);
@@ -592,19 +598,19 @@ gpm_render (GnomePrintContext *dest, const guchar *data, gint pos, gint len, gbo
 			gnome_print_grestore (dest);
 			break;
 		case GNOME_META_CLIP:
-			data = gpm_decode_bpath (data, &bpath);
+			data = (const guchar *) gpm_decode_bpath ((const char*) data, &bpath);
 			data = decode_int (data, &ival);
 			gnome_print_clip_bpath_rule (dest, bpath, ival);
 			g_free (bpath);
 			break;
 		case GNOME_META_FILL:
-			data = gpm_decode_bpath (data, &bpath);
+			data = (const guchar *) gpm_decode_bpath ((const char*) data, &bpath);
 			data = decode_int (data, &ival);
 			gnome_print_fill_bpath_rule (dest, bpath, ival);
 			g_free (bpath);
 			break;
 		case GNOME_META_STROKE:
-			data = gpm_decode_bpath (data, &bpath);
+			data = (const guchar *) gpm_decode_bpath ((const char*) data, &bpath);
 			gnome_print_stroke_bpath (dest, bpath);
 			g_free (bpath);
 			break;
@@ -744,7 +750,7 @@ gpm_render (GnomePrintContext *dest, const guchar *data, gint pos, gint len, gbo
 static void
 search_page (const guchar *b, guint b_len, guint page, guint *pos, guint *len)
 {
-	gint pagenum;
+	guint pagenum;
 
 	g_return_if_fail (b != NULL);
 	g_return_if_fail (pos != NULL);
@@ -755,12 +761,12 @@ search_page (const guchar *b, guint b_len, guint page, guint *pos, guint *len)
 	for (pagenum = 0; *pos < b_len; pagenum++) {
 		gint32 l;
 
-		if (strncmp (b + *pos, PAGE_SIGNATURE, PAGE_SIGNATURE_SIZE))
+		if (strncmp ((const char*) b + *pos, PAGE_SIGNATURE, PAGE_SIGNATURE_SIZE))
 			break;
 		gpm_decode_int_header (b + *pos + PAGE_SIGNATURE_SIZE, &l);
 		*pos += PAGE_HEADER_SIZE;
 		if (pagenum == page) {
-			if (len) *len = MIN (b_len - *pos, l);
+			if (len) *len = MIN (b_len - *pos, (guint) l);
 			return;
 		}
 		*pos += l;
@@ -802,7 +808,7 @@ gnome_print_meta_render (const GnomePrintMeta *meta, GnomePrintContext *dst)
 gint
 gnome_print_meta_get_page_name (const GnomePrintMeta *meta, guint page, guchar **page_name)
 {
-	gint pos;
+	guint pos;
 	gint32 opcode;
 	const guchar *data;
 
@@ -813,7 +819,7 @@ gnome_print_meta_get_page_name (const GnomePrintMeta *meta, guint page, guchar *
 
 	/* Search the page */
 	search_page (meta->buf, meta->b_length, page, &pos, NULL);
-	if (pos >= meta->b_length) return GNOME_PRINT_ERROR_BADVALUE;
+	if (pos >= (guint) meta->b_length) return GNOME_PRINT_ERROR_BADVALUE;
 
 	data = decode_int (meta->buf + pos, &opcode);
 	if (opcode != GNOME_META_BEGINPAGE) return GNOME_PRINT_ERROR_BADCONTEXT;
@@ -860,13 +866,13 @@ gnome_print_meta_render_data (GnomePrintContext *ctx, const guchar *data, gint l
 	g_return_val_if_fail (GNOME_IS_PRINT_CONTEXT (ctx), GNOME_PRINT_ERROR_BADCONTEXT);
 	g_return_val_if_fail (data != NULL, GNOME_PRINT_ERROR_UNKNOWN);
 	g_return_val_if_fail (length >= METAFILE_HEADER_SIZE, GNOME_PRINT_ERROR_UNKNOWN);
-	g_return_val_if_fail (!strncmp (data, METAFILE_SIGNATURE, METAFILE_SIGNATURE_SIZE), GNOME_PRINT_ERROR_UNKNOWN);
+	g_return_val_if_fail (!strncmp ((const char *) data, METAFILE_SIGNATURE, METAFILE_SIGNATURE_SIZE), GNOME_PRINT_ERROR_UNKNOWN);
 
 	pos = METAFILE_HEADER_SIZE;
 
 	while (pos < length) {
 		gint32 len;
-		g_return_val_if_fail (!strncmp (data + pos, PAGE_SIGNATURE, PAGE_SIGNATURE_SIZE), GNOME_PRINT_ERROR_UNKNOWN);
+		g_return_val_if_fail (!strncmp ((const char *) data + pos, PAGE_SIGNATURE, PAGE_SIGNATURE_SIZE), GNOME_PRINT_ERROR_UNKNOWN);
 		gpm_decode_int_header (data + pos + PAGE_SIGNATURE_SIZE, &len);
 		pos += PAGE_HEADER_SIZE;
 		if (len == 0)
@@ -899,7 +905,7 @@ gnome_print_meta_render_data_page (GnomePrintContext *ctx, const guchar *data, g
 	g_return_val_if_fail (GNOME_IS_PRINT_CONTEXT (ctx), GNOME_PRINT_ERROR_BADCONTEXT);
 	g_return_val_if_fail (data != NULL, GNOME_PRINT_ERROR_UNKNOWN);
 	g_return_val_if_fail (length >= METAFILE_HEADER_SIZE, GNOME_PRINT_ERROR_UNKNOWN);
-	g_return_val_if_fail (!strncmp (data, METAFILE_SIGNATURE, METAFILE_SIGNATURE_SIZE), GNOME_PRINT_ERROR_UNKNOWN);
+	g_return_val_if_fail (!strncmp ((const char *) data, METAFILE_SIGNATURE, METAFILE_SIGNATURE_SIZE), GNOME_PRINT_ERROR_UNKNOWN);
 
 	search_page (data, length, page, &pos, &len);
 	if (!len) return GNOME_PRINT_ERROR_BADVALUE;
@@ -973,7 +979,7 @@ gpm_encode_string (GnomePrintContext *pc, const guchar *str)
 {
 	gint bytes;
 
-	bytes = strlen (str);
+	bytes = strlen ((const char*) str);
 
 	gpm_encode_int (pc, bytes);
 	gpm_encode_block (pc, str, bytes);
@@ -989,8 +995,8 @@ gpm_encode_int (GnomePrintContext *pc, gint32 value)
 
 	meta = (GnomePrintMeta *) pc;
 
-	if (!GPM_ENSURE_SPACE (meta, sizeof (value) * 8 / 7 + 1)) {
-		g_warning ("file %s: line %d: Cannot grow metafile buffer (%d bytes)", __FILE__, __LINE__, sizeof (value) * 8 / 7 + 1);
+	if (!GPM_ENSURE_SPACE (meta, (gint) (sizeof (value) * 8 / 7 + 1))) {
+		g_warning ("file %s: line %d: Cannot grow metafile buffer (%zu bytes)", __FILE__, __LINE__, sizeof (value) * 8 / 7 + 1);
 		return;
 	}
 
@@ -1128,31 +1134,31 @@ gpm_decode_bpath (const char *data, ArtBpath **bpath)
 	ArtBpath *p;
 	gint32 len, code;
 
-	data = decode_int (data, &len);
+	data = (const gchar *) decode_int ((const guchar *) data, &len);
 	*bpath = g_new (ArtBpath, len);
 
 	p = *bpath;
-	data = decode_int (data, &code);
+	data = (const gchar *) decode_int ((const guchar *) data, &code);
 	while (code != ART_END) {
 		p->code = code;
 		switch (code) {
 		case ART_CURVETO:
-			data = decode_double (data, &p->x1);
-			data = decode_double (data, &p->y1);
-			data = decode_double (data, &p->x2);
-			data = decode_double (data, &p->y2);
+			data = (const gchar *) decode_double ((const guchar *) data, &p->x1);
+			data = (const gchar *) decode_double ((const guchar *) data, &p->y1);
+			data = (const gchar *) decode_double ((const guchar *) data, &p->x2);
+			data = (const gchar *) decode_double ((const guchar *) data, &p->y2);
 		case ART_MOVETO:
 		case ART_MOVETO_OPEN:
 		case ART_LINETO:
-			data = decode_double (data, &p->x3);
-			data = decode_double (data, &p->y3);
+			data = (const gchar *) decode_double ((const guchar *) data, &p->x3);
+			data = (const gchar *) decode_double ((const guchar *) data, &p->y3);
 			break;
 		default:
 			g_warning ("Illegal pathcode %d", code);
 			break;
 		}
 		p += 1;
-		data = decode_int (data, &code);
+		data = (const gchar *) decode_int ((const guchar *) data, &code);
 	}
 	p->code = ART_END;
 

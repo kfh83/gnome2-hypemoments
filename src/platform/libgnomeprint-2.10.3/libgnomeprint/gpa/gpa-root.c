@@ -44,37 +44,39 @@ struct _GPARootClass {
 	GPANodeClass node_class;
 };
 
-static void gpa_root_class_init (GPARootClass *klass);
-static void gpa_root_init (GPARoot *root);
+static void gpa_root_class_init (gpointer g_class, gpointer class_data);
+static void gpa_root_init (GTypeInstance *instance, gpointer g_class);
 static void gpa_root_finalize (GObject *object);
 
 GType
 gpa_root_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPARootClass),
 			NULL, NULL,
-			(GClassInitFunc) gpa_root_class_init,
+			gpa_root_class_init,
 			NULL, NULL,
 			sizeof (GPARoot),
 			0,
-			(GInstanceInitFunc) gpa_root_init
+			gpa_root_init,
+			NULL
 		};
-		type = g_type_register_static (GPA_TYPE_NODE, "GPARoot", &info, 0);
+		GType type = g_type_register_static (GPA_TYPE_NODE, "GPARoot", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gpa_root_class_init (GPARootClass *klass)
+gpa_root_class_init (gpointer g_class, gpointer class_data)
 {
+	GPARootClass *klass = (GPARootClass *) g_class;
+
 	GObjectClass *object_class;
-	GPANodeClass *node_class;
 
 	object_class = (GObjectClass*) klass;
-	node_class = (GPANodeClass *) klass;
 
 	parent_class = g_type_class_peek_parent (klass);
 
@@ -83,7 +85,7 @@ gpa_root_class_init (GPARootClass *klass)
 
 
 static void
-gpa_root_init (GPARoot *root)
+gpa_root_init (GTypeInstance *instance, gpointer g_class)
 {
 	/* Empty */
 }
@@ -91,10 +93,6 @@ gpa_root_init (GPARoot *root)
 static void
 gpa_root_finalize (GObject *object)
 {
-	GPARoot *root;
-
-	root = (GPARoot *) object;
-
 	G_OBJECT_CLASS (parent_class)->finalize (object);
 }
 
@@ -164,21 +162,24 @@ gpa_init (void)
 
 	initializing = TRUE;
 
-	file = g_build_filename (GPA_DATA_DIR, "globals.xml", NULL);
+	{
+		const gchar *data_dir = g_getenv ("GNOME_PRINT_DATA_DIR");
+		file = g_build_filename (data_dir && data_dir[0] ? data_dir : GPA_DATA_DIR, "globals.xml", NULL);
+	}
 	doc = xmlParseFile (file);
 	if (!doc) {
 		g_warning ("Could not parse %s or file not found, please check your "
 			   "libgnomeprint installation", file);
 		goto init_done;
 	}
-	node = gpa_xml_node_get_child (doc->children, "Option");
+	node = gpa_xml_node_get_child (doc->children, (const guchar *) "Option");
 	if (!node) {
 		g_warning ("node \"Option\" not found in \"%s\", check your libgnomeprint "
 			   "installation", file);
 		goto init_done;
 	}
 
-	gpa_root = (GPARoot*) gpa_node_new (GPA_TYPE_ROOT, "GpaRootNode");
+	gpa_root = (GPARoot*) gpa_node_new (GPA_TYPE_ROOT, (const guchar *) "GpaRootNode");
 	globals = gpa_option_new_from_tree (node, GPA_NODE (gpa_root));
 	if (!globals) {
 		g_warning ("Error while reading \"%s\"", file);

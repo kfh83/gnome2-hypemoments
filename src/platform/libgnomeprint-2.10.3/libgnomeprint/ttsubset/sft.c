@@ -1,5 +1,5 @@
 /*
- * Copyright © 2002, 2003 Sun Microsystems, Inc.
+ * Copyright Â© 2002, 2003 Sun Microsystems, Inc.
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -231,10 +231,6 @@ _inline void *scalloc(size_t n, size_t size)
 
 #if !defined(STSF)
 
-_inline guint32 mkTag(guint8 a, guint8 b, guint8 c, guint8 d) {
-    return (a << 24) | (b << 16) | (c << 8) | d;
-}
-
 /*- Data access macros for data stored in big-endian or little-endian format */
 _inline gint16 GetInt16(const guint8 *ptr, size_t offset, int bigendian)
 {
@@ -266,18 +262,18 @@ _inline guint16 GetUInt16(const guint8 *ptr, size_t offset, int bigendian)
 
 _inline gint32  GetInt32(const guint8 *ptr, size_t offset, int bigendian)
 {
-    gint32 t;
+    guint32 t;
     assert(ptr != 0);
     
     if (bigendian) {
-        t = (ptr+offset)[0] << 24 | (ptr+offset)[1] << 16 |
-            (ptr+offset)[2] << 8  | (ptr+offset)[3];
+        t = ((guint32)(ptr+offset)[0] << 24) | ((guint32)(ptr+offset)[1] << 16) |
+            ((guint32)(ptr+offset)[2] << 8)  | (ptr+offset)[3];
     } else {
-        t = (ptr+offset)[3] << 24 | (ptr+offset)[2] << 16 |
-            (ptr+offset)[1] << 8  | (ptr+offset)[0];
+        t = ((guint32)(ptr+offset)[3] << 24) | ((guint32)(ptr+offset)[2] << 16) |
+            ((guint32)(ptr+offset)[1] << 8)  | (ptr+offset)[0];
     }
         
-    return t;
+    return (gint32) t;
 }
 
 _inline guint32 GetUInt32(const guint8 *ptr, size_t offset, int bigendian)
@@ -287,28 +283,14 @@ _inline guint32 GetUInt32(const guint8 *ptr, size_t offset, int bigendian)
     
 
     if (bigendian) {
-        t = (ptr+offset)[0] << 24 | (ptr+offset)[1] << 16 |
-            (ptr+offset)[2] << 8  | (ptr+offset)[3];
+        t = ((guint32)(ptr+offset)[0] << 24) | ((guint32)(ptr+offset)[1] << 16) |
+            ((guint32)(ptr+offset)[2] << 8)  | (ptr+offset)[3];
     } else {
-        t = (ptr+offset)[3] << 24 | (ptr+offset)[2] << 16 |
-            (ptr+offset)[1] << 8  | (ptr+offset)[0];
+        t = ((guint32)(ptr+offset)[3] << 24) | ((guint32)(ptr+offset)[2] << 16) |
+            ((guint32)(ptr+offset)[1] << 8)  | (ptr+offset)[0];
     }
         
     return t;
-}
-
-_inline void PutInt16(gint16 val, guint8 *ptr, size_t offset, int bigendian)
-{
-    assert(ptr != 0);
-
-    if (bigendian) {
-        ptr[offset] = (val >> 8) & 0xFF;
-        ptr[offset+1] = val & 0xFF;
-    } else {
-        ptr[offset+1] = (val >> 8) & 0xFF;
-        ptr[offset] = val & 0xFF;
-    }
-
 }
 #else
 #include "inlines.h"
@@ -389,56 +371,6 @@ _inline int XUnits(int unitsPerEm, int n)
 {
     return (n * 1000) / unitsPerEm;
 }
-
-_inline const char *UnicodeRangeName(guint16 bit)
-{
-  if (bit > LAST_URANGE_BIT) bit = LAST_URANGE_BIT+1;
-  
-  return ulcodes[bit];
-}
-
-
-#if 0
-/* It would have been nice if it worked, but I found so many fonts that don't
- * follow the TrueType spec (sorted table directory) that I have to re-write this
- * stuff.
- */
-
-static guint8 *getTDEntry(TrueTypeFont *ttf, guint32 tag) /*FOLD01*/
-{
-    int l = 0, r = ttf->ntables-1, i;
-    guint32 t;
-
-    do {
-        i = (l + r) >> 1;
-        t = GetUInt32(ttf->ptr + 12, i << 4, 1);
-        if (tag >= t) l = i + 1;
-        if (tag <= t) r = i - 1;
-    } while (l <= r);
-
-    if (l - r == 2) {
-        return ttf->ptr + 12 + 16 * (l - 1);
-    }
-    return 0;
-}
-    
-static guint8 *getTable(TrueTypeFont *ttf, guint32 tag) /*FOLD01*/
-{
-    guint8 *ptr = getTDEntry(ttf, tag);
-    if (!ptr) return 0;
-    
-    return ttf->ptr + GetUInt32(ptr, 8, 1);
-}
-
-static guint32 getTableSize(TrueTypeFont *ttf, guint32 tag) /*FOLD01*/
-{
-    guint8 *ptr = getTDEntry(ttf, tag);
-    if (!ptr) return 0;
-
-    return GetUInt32(ptr, 12, 1);
-}
-
-#endif
 
 _inline guint8 *getTable(TrueTypeFont *ttf, guint32 ord)
 {
@@ -565,7 +497,7 @@ static void GetMetrics(TrueTypeFont *ttf, guint32 glyphID, TTGlyphMetrics *metri
     metrics->aw = metrics->lsb = metrics->ah = metrics->tsb = 0;
     if (!table || !ttf->numberOfHMetrics) return;
 
-    if (glyphID < ttf->numberOfHMetrics) {
+    if (glyphID < (guint32) ttf->numberOfHMetrics) {
         metrics->aw  = GetUInt16(table, 4 * glyphID, 1);
         metrics->lsb = GetInt16(table, 4 * glyphID + 2, 1);
     } else {
@@ -576,7 +508,7 @@ static void GetMetrics(TrueTypeFont *ttf, guint32 glyphID, TTGlyphMetrics *metri
     table = getTable(ttf, O_vmtx);
     if (!table || !ttf->numOfLongVerMetrics) return;
 
-    if (glyphID < ttf->numOfLongVerMetrics) {
+    if (glyphID < (guint32) ttf->numOfLongVerMetrics) {
         metrics->ah  = GetUInt16(table, 4 * glyphID, 1);
         metrics->tsb = GetInt16(table, 4 * glyphID + 2, 1);
     } else {
@@ -622,7 +554,7 @@ static int GetSimpleTTOutline(TrueTypeFont *ttf, guint32 glyphID, ControlPoint *
 
     /* printf("GetSimpleTTOutline(%d)\n", glyphID); */
 
-    if (glyphID >= ttf->nglyphs) return 0;                            /*- glyph is not present in the font */
+    if (glyphID >= (guint32) ttf->nglyphs) return 0;                            /*- glyph is not present in the font */
     ptr = table + ttf->goffsets[glyphID];
     if ((numberOfContours = GetInt16(ptr, 0, 1)) <= 0) return 0;      /*- glyph is not simple */
 
@@ -713,7 +645,7 @@ static int GetCompoundTTOutline(TrueTypeFont *ttf, guint32 glyphID, ControlPoint
     *pointArray = NULL;
     /* printf("GetCompoundTTOutline(%d)\n", glyphID); */
 
-    if (glyphID >= ttf->nglyphs) {                          /*- incorrect glyphID */
+    if (glyphID >= (guint32) ttf->nglyphs) {                          /*- incorrect glyphID */
         return 0;
     }
     ptr = table + ttf->goffsets[glyphID];
@@ -740,21 +672,21 @@ static int GetCompoundTTOutline(TrueTypeFont *ttf, guint32 glyphID, ControlPoint
         index = GetUInt16(ptr, 2, 1);
         ptr += 4;
 
-        if (listFind(glyphlist, (void *) (int) index)) {
+        if (listFind(glyphlist, GUINT_TO_POINTER ((guint) index))) {
 #ifdef DEBUG
             fprintf(stderr, "Endless loop found in a compound glyph.\n");
             fprintf(stderr, "%d -> ", index);
             listToFirst(glyphlist);
             fprintf(stderr," [");
             do {
-                fprintf(stderr,"%d ", (int) listCurrent(glyphlist));
+                fprintf(stderr,"%d ", (int) GPOINTER_TO_UINT (listCurrent(glyphlist)));
             } while (listNext(glyphlist));
             fprintf(stderr,"]\n");
         /**/
 #endif
         }
 
-        listAppend(glyphlist, (void *) (int) index);
+        listAppend(glyphlist, GUINT_TO_POINTER ((guint) index));
 
 #ifdef DEBUG2
         fprintf(stderr,"glyphlist: += %d\n", index);
@@ -867,9 +799,9 @@ static int GetCompoundTTOutline(TrueTypeFont *ttf, guint32 glyphID, ControlPoint
             F16Dot16 t;
             ControlPoint *cp = malloc(sizeof(ControlPoint));
             cp->flags = nextComponent[i].flags;
-            t = fixedMulDiv(a, nextComponent[i].x << 16, m) + fixedMulDiv(c, nextComponent[i].y << 16, m) + (e << 16);
+            t = fixedMulDiv(a, nextComponent[i].x * 65536, m) + fixedMulDiv(c, nextComponent[i].y * 65536, m) + (e * 65536);
             cp->x = fixedMul(t, m) >> 16;
-            t = fixedMulDiv(b, nextComponent[i].x << 16, n) + fixedMulDiv(d, nextComponent[i].y << 16, n) + (f << 16);
+            t = fixedMulDiv(b, nextComponent[i].x * 65536, n) + fixedMulDiv(d, nextComponent[i].y * 65536, n) + (f * 65536);
             cp->y = fixedMul(t, n) >> 16;
 
 #ifdef DEBUG2
@@ -919,7 +851,7 @@ static int GetTTGlyphOutline(TrueTypeFont *ttf, guint32 glyphID, ControlPoint **
         memset(metrics, 0, sizeof(TTGlyphMetrics));         /*- metrics is initialized to all zeroes */
     }
 
-    if (glyphID >= ttf->nglyphs) return -1;                 /**/
+    if (glyphID >= (guint32) ttf->nglyphs) return -1;                 /**/
     
     ptr = table + ttf->goffsets[glyphID];
     length = ttf->goffsets[glyphID+1] - ttf->goffsets[glyphID];
@@ -938,7 +870,7 @@ static int GetTTGlyphOutline(TrueTypeFont *ttf, guint32 glyphID, ControlPoint **
         if (!glyphlist) {
             glyphlistFlag = 1;
             glyphlist = listNewEmpty();
-            listAppend(glyphlist, (void *) glyphID);
+            listAppend(glyphlist, GUINT_TO_POINTER (glyphID));
         }
         res = GetCompoundTTOutline(ttf, glyphID, pointArray, metrics, glyphlist);
         if (glyphlistFlag) {
@@ -1350,7 +1282,6 @@ static guint16 getGlyph4(const guint8 *cmap, guint16 c) {
     guint16 * idDelta;
     /* guint16 * glyphIdArray; */
     guint16 * idRangeOffset;
-    guint16 * glyphIndexArray;
     guint16  *CMAP4 = (guint16 *) cmap;
     /* guint16  GEbinsearch(guint16 *ar, guint16 length, guint16 toSearch); */
 
@@ -1368,7 +1299,6 @@ static guint16 getGlyph4(const guint8 *cmap, guint16 c) {
     }
     idDelta = startCode + segCount;
     idRangeOffset = idDelta + segCount;
-    glyphIndexArray = idRangeOffset + segCount;
 
     if(Int16FromMOTA(idRangeOffset[i]) != 0) {
         ToReturn = Int16FromMOTA(*(&(idRangeOffset[i]) + (Int16FromMOTA(idRangeOffset[i])/2 + (c - Int16FromMOTA(startCode[i])))));
@@ -1461,7 +1391,7 @@ static void GetKern(TrueTypeFont *ttf)
 {
     guint8 *table = getTable(ttf, O_kern);
     guint8 *ptr;
-    int i;
+    guint i;
 
     if (!table) goto badtable;
 
@@ -1537,7 +1467,7 @@ static void KernGlyphsPrim2(TrueTypeFont *ttf, guint16 *glyphs, int nglyphs, int
             fprintf(stderr, "KernGlyphsPrim2: %d kern tables found.\n", ttf->nkern);
         }
 #endif
-        for (j = 0; j < ttf->nkern; j++) {
+        for (j = 0; (guint32) j < ttf->nkern; j++) {
             guint16 coverage = GetUInt16(ttf->kerntables[j], 4, 1);
             guint8 *ptr;
             int npairs;
@@ -1581,7 +1511,7 @@ static void KernGlyphPairPrim1(guint32 nkern, guint8 **kerntables, int upem, int
 
 static void KernGlyphPairPrim2(guint32 nkern, guint8 **kerntables, int upem, int wmode, guint32 a, guint32 b, int *x, int *y)
 {
-    int j;
+    guint j;
     guint32 gpair;
 
     if (a > 0xFFFF || b > 0xFFFF) return;                   /* 32 bit glyphs are not supported by 'kern' */
@@ -1648,9 +1578,6 @@ int OpenTTFont(const char *fname, guint32 facenum, TrueTypeFont** ttf)
     guint32 version;
     guint8 *table, *offset;
     guint32 length, tag;
-#if 0
-    guint32 tdoffset = 0;               /* offset to TableDirectory in a TTC file. For TTF files is 0 */
-#endif
 
     int indexfmt, k;
 
@@ -1673,7 +1600,7 @@ int OpenTTFont(const char *fname, guint32 facenum, TrueTypeFont** ttf)
     t->fname = strdup(fname);
     assert(t->fname != 0);
 
-    if (gnome_print_buffer_mmap (&t->gp_buf, t->fname) != GNOME_PRINT_OK) {
+    if (gnome_print_buffer_mmap (&t->gp_buf, (const guchar *) t->fname) != GNOME_PRINT_OK) {
         ret = SF_FILEIO;
         goto cleanup;
     }
@@ -1723,7 +1650,7 @@ int OpenTTFont(const char *fname, guint32 facenum, TrueTypeFont** ttf)
     
 
     /* parse the tables */
-    for (i=0; i<t->ntables; i++) {
+    for (i=0; (guint32) i<t->ntables; i++) {
         tag = GetUInt32(t->ptr + t->tdoffset + 12, 16 * i, 1);
         offset = t->ptr + GetUInt32(t->ptr + t->tdoffset + 12, 16 * i + 8, 1);
         length = GetUInt32(t->ptr + t->tdoffset + 12, 16 * i + 12, 1);
@@ -1842,10 +1769,10 @@ int GetTTGlyphComponents(TrueTypeFont *ttf, guint32 glyphID, list glyphlist)
     guint8 *ptr, *glyf = getTable(ttf, O_glyf);
     int n = 1;
 
-    if (glyphID >= ttf->nglyphs) return 0;
+    if (glyphID >= (guint32) ttf->nglyphs) return 0;
     ptr = glyf + ttf->goffsets[glyphID];
 
-    listAppend(glyphlist, (void *) glyphID);
+    listAppend(glyphlist, GUINT_TO_POINTER (glyphID));
 
     if (GetInt16(ptr, 0, 1) == -1) {
         guint16 flags, index;
@@ -1974,7 +1901,7 @@ int  CreateT3FromTTGlyphs(TrueTypeFont *ttf, FILE *outf, const char *fname, /*FO
     fprintf(outf, h14, XUnits(UPEm, GetInt16(table, 36, 1)), XUnits(UPEm, GetInt16(table, 38, 1)), XUnits(UPEm, GetInt16(table, 40, 1)), XUnits(UPEm, GetInt16(table, 42, 1)));
     fprintf(outf, h15);
 
-    for (i = 0; i < nGlyphs; i++) {
+    for (i = 0; i < (guint) nGlyphs; i++) {
         fprintf(outf, h16, encoding[i], i);
     }
 
@@ -1982,7 +1909,7 @@ int  CreateT3FromTTGlyphs(TrueTypeFont *ttf, FILE *outf, const char *fname, /*FO
     fprintf(outf, h31);
     fprintf(outf, h32);
 
-    for (i = 0; i < nGlyphs; i++) {
+    for (i = 0; i < (guint) nGlyphs; i++) {
         fprintf(outf, h33, i);
         r = GetTTGlyphOutline(ttf, glyphArray[i] < ttf->nglyphs ? glyphArray[i] : 0, &pa, &metrics, 0);
         
@@ -2288,7 +2215,7 @@ int  CreateT42FromTTGlyphs(TrueTypeFont  *ttf,
     TrueTypeCreator *ttcr;
     TrueTypeTable *head = NULL, *hhea = NULL, *maxp = NULL, *cvt = NULL, *prep = NULL, *glyf = NULL, *fpgm = NULL;
     guint8 *p;
-    int i;
+    guint i;
     int res;
 
     guint32 ver, rev;
@@ -2345,7 +2272,7 @@ int  CreateT42FromTTGlyphs(TrueTypeFont  *ttf,
     glyf = TrueTypeTableNew_glyf();
     gID = scalloc(nGlyphs, sizeof(guint32));
     
-    for (i = 0; i < nGlyphs; i++) {
+    for (i = 0; i < (guint) nGlyphs; i++) {
         gID[i] = glyfAdd(glyf, GetTTRawGlyphData(ttf, glyphArray[i]), ttf);
     }
 
@@ -2373,7 +2300,7 @@ int  CreateT42FromTTGlyphs(TrueTypeFont  *ttf,
     fprintf(outf, "/Encoding 256 array def\n");
     fprintf(outf, "    0 1 255 {Encoding exch /.notdef put} for\n");
 
-    for (i = 1; i<nGlyphs; i++) {
+    for (i = 1; i < (guint) nGlyphs; i++) {
         fprintf(outf, "Encoding %d /glyph%d put\n", encoding[i], gID[i]);
     }
     fprintf(outf, "/XUID [103 0 1 16#%08X %d 16#%08X 16#%08X] def\n", crc32(ttf->ptr, ttf->fsize), nGlyphs, crc32(glyphArray, nGlyphs * 2), crc32(encoding, nGlyphs));
@@ -2627,27 +2554,10 @@ void GetTTGlobalFontInfo(TrueTypeFont *ttf, TTGlobalFontInfo *info)
     }
 }
 
-#if 0
-
-guint8 *ExtractCmap(TrueTypeFont *ttf)
-{
-    guint8 *ptr = 0;
-    guint32 s;
-
-    if ((s = getTableSize(ttf, O_cmap)) != 0) {
-        ptr = smalloc(s);
-        memcpy(ptr, getTable(ttf, O_cmap), s);
-    }
-
-    return ptr;
-}
-
-#endif
-
 guint8 *ExtractTable(TrueTypeFont *ttf, guint32 tag)
 {
     guint8 *ptr = NULL;
-    int o = tagToOrd(tag);
+    guint o = tagToOrd(tag);
     guint32 s;
 
     if (o != 0xFFFFFFFF) {                        /* Tag is one of the predefined tags */
@@ -2656,7 +2566,7 @@ guint8 *ExtractTable(TrueTypeFont *ttf, guint32 tag)
             memcpy(ptr, getTable(ttf, o), s);
         }
     } else {                                      /* Need to do everything by hand */
-        int i;
+        guint i;
         guint32 t;
         
         for (i=0; i<ttf->ntables; i++) {
@@ -2680,7 +2590,7 @@ guint8 *ExtractTable(TrueTypeFont *ttf, guint32 tag)
 const guint8 *GetTable(TrueTypeFont *ttf, guint32 tag)
 {
     guint8 *ptr = NULL;
-    int o = tagToOrd(tag);
+    guint o = tagToOrd(tag);
     guint32 s;
 
     if (o != 0xFFFFFFFF) {                        /* Tag is one of the predefined tags */
@@ -2688,7 +2598,7 @@ const guint8 *GetTable(TrueTypeFont *ttf, guint32 tag)
             ptr = getTable(ttf, o);
         }
     } else {                                      /* Need to do everything by hand */
-        int i;
+        guint i;
         guint32 t;
         
         for (i=0; i<ttf->ntables; i++) {
@@ -2729,7 +2639,7 @@ GlyphData *GetTTRawGlyphData(TrueTypeFont *ttf, guint32 glyphID)
     ControlPoint *cp;
     int i, n, m;
 
-    if (glyphID >= ttf->nglyphs) return NULL;
+    if (glyphID >= (guint32) ttf->nglyphs) return NULL;
 
     ptr = glyf + ttf->goffsets[glyphID];
     length = ttf->goffsets[glyphID+1] - ttf->goffsets[glyphID];
@@ -2768,7 +2678,7 @@ GlyphData *GetTTRawGlyphData(TrueTypeFont *ttf, guint32 glyphID)
     }
 
     /* get adwance width and left sidebearing */
-    if (glyphID < ttf->numberOfHMetrics) {
+    if (glyphID < (guint32) ttf->numberOfHMetrics) {
         d->aw = GetUInt16(hmtx, 4 * glyphID, 1);
         d->lsb = GetInt16(hmtx, 4 * glyphID + 2, 1);
     } else {
@@ -3224,54 +3134,6 @@ int main(int ac, char **av)
         encoding[i] = i;
     }
 
-#if 0
-    i=0;
-    glyphs[i++] = 2001;
-    glyphs[i++] = 2002;
-    glyphs[i++] = 2003;
-    glyphs[i++] = 2004;
-    glyphs[i++] = 2005;
-    glyphs[i++] = 2006;
-    glyphs[i++] = 2007;
-    glyphs[i++] = 2008;
-    glyphs[i++] = 2009;
-    glyphs[i++] = 2010;
-    glyphs[i++] = 2011;
-    glyphs[i++] = 2012;
-    glyphs[i++] = 2013;
-    glyphs[i++] = 2014;
-    glyphs[i++] = 2015;
-    glyphs[i++] = 2016;
-    glyphs[i++] = 2017;
-    glyphs[i++] = 2018;
-    glyphs[i++] = 2019;
-    glyphs[i++] = 2020;
-
-
-    r = 97;
-    i = 0;
-    encoding[i++] = r++;
-    encoding[i++] = r++;
-    encoding[i++] = r++;
-    encoding[i++] = r++;
-    encoding[i++] = r++;
-    encoding[i++] = r++;
-    encoding[i++] = r++;
-    encoding[i++] = r++;
-    encoding[i++] = r++;
-    encoding[i++] = r++;
-    encoding[i++] = r++;
-    encoding[i++] = r++;
-    encoding[i++] = r++;
-    encoding[i++] = r++;
-    encoding[i++] = r++;
-    encoding[i++] = r++;
-    encoding[i++] = r++;
-    encoding[i++] = r++;
-    encoding[i++] = r++;
-    encoding[i++] = r++;
-#endif
-    
     if (ac < 2) return 0;
 
     if ((r = OpenTTFont(av[1], 0, &fnt)) != SF_OK) {

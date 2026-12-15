@@ -42,8 +42,8 @@ struct _GPASettingsClass {
 	GPANodeClass node_class;
 };
 
-static void gpa_settings_class_init (GPASettingsClass *klass);
-static void gpa_settings_init (GPASettings *settings);
+static void gpa_settings_class_init (gpointer g_class, gpointer class_data);
+static void gpa_settings_init (GTypeInstance *instance, gpointer g_class);
 static void gpa_settings_finalize (GObject *object);
 
 static GPANode * gpa_settings_duplicate (GPANode *node);
@@ -55,25 +55,29 @@ static GPANodeClass *parent_class = NULL;
 GType
 gpa_settings_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPASettingsClass),
 			NULL, NULL,
-			(GClassInitFunc) gpa_settings_class_init,
+			gpa_settings_class_init,
 			NULL, NULL,
 			sizeof (GPASettings),
 			0,
-			(GInstanceInitFunc) gpa_settings_init
+			gpa_settings_init,
+			NULL
 		};
-		type = g_type_register_static (GPA_TYPE_NODE, "GPASettings", &info, 0);
+		GType type = g_type_register_static (GPA_TYPE_NODE, "GPASettings", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gpa_settings_class_init (GPASettingsClass *klass)
+gpa_settings_class_init (gpointer g_class, gpointer class_data)
 {
+	GPASettingsClass *klass = (GPASettingsClass *) g_class;
+
 	GObjectClass *object_class;
 	GPANodeClass *node_class;
 
@@ -90,8 +94,10 @@ gpa_settings_class_init (GPASettingsClass *klass)
 }
 
 static void
-gpa_settings_init (GPASettings *settings)
+gpa_settings_init (GTypeInstance *instance, gpointer g_class)
 {
+	GPASettings *settings = (GPASettings *) instance;
+
 	settings->name    = NULL;
 	settings->printer = NULL;
 	settings->model   = NULL;
@@ -101,11 +107,9 @@ static void
 gpa_settings_finalize (GObject *object)
 {
 	GPASettings *settings;
-	GPANode *node;
 	GPANode *child;
 
 	settings = GPA_SETTINGS (object);
-	node = GPA_NODE (settings);
 
 	if (settings->printer)
 		gpa_node_unref (GPA_NODE (settings->printer));
@@ -174,7 +178,7 @@ gpa_settings_verify (GPANode *node)
 static guchar *
 gpa_settings_get_value (GPANode *node)
 {
-	return g_strdup (GPA_SETTINGS (node)->name);
+	return (guchar *) g_strdup (GPA_SETTINGS (node)->name);
 }
 
 
@@ -191,13 +195,13 @@ gpa_settings_append_stock_nodes (GPANode *settings)
 	GPANode *app;
 	GPANode *key;
 
-	document = gpa_node_lookup (NULL, "Globals.Document");
+	document = gpa_node_lookup (NULL, (const guchar *) "Globals.Document");
 	key = gpa_option_create_key (GPA_OPTION (document),
 				     settings);
 	g_assert (key);
 	gpa_node_attach (settings, key);
 
-	app = gpa_node_new (GPA_TYPE_KEY, "Application");
+	app = gpa_node_new (GPA_TYPE_KEY, (const guchar *) "Application");
 	gpa_node_attach (settings, app);
 }
 
@@ -207,7 +211,6 @@ gpa_settings_new (GPAModel *model, const guchar *name, const guchar *id)
 	GPASettings *settings;
 	GPANode *child;
 	GPANode *key;
-	GSList *list;
 
 	g_return_val_if_fail (model != NULL, NULL);
 	g_return_val_if_fail (GPA_IS_MODEL (model), NULL);
@@ -220,11 +223,10 @@ gpa_settings_new (GPAModel *model, const guchar *name, const guchar *id)
 
 	settings = (GPASettings *) gpa_node_new (GPA_TYPE_SETTINGS, id);
 
-	settings->name  = g_strdup (name);
-	settings->model = gpa_reference_new (GPA_NODE (model), "Model");
+	settings->name  = g_strdup ((const gchar *) name);
+	settings->model = gpa_reference_new (GPA_NODE (model), (const guchar *) "Model");
 	settings->printer = NULL; /* This is set by gpa_printer_new () */
 
-	list = NULL;
 	child = model->options->children;
 	while (child) {
 		key = gpa_option_create_key (GPA_OPTION (child),
@@ -251,16 +253,16 @@ gpa_settings_new_from_model_and_tree (GPANode *model, xmlNodePtr tree)
 	g_return_val_if_fail (model != NULL, NULL);
 	g_return_val_if_fail (GPA_IS_MODEL (model), NULL);
 	g_return_val_if_fail (tree != NULL, NULL);
-	g_return_val_if_fail (!strcmp (tree->name, "Settings"), NULL);
+	g_return_val_if_fail (!strcmp ((const char *) tree->name, "Settings"), NULL);
 
-	settings_id = xmlGetProp (tree, "Id");
+	settings_id = xmlGetProp (tree, BAD_CAST "Id");
 	g_return_val_if_fail (settings_id != NULL, NULL);
 
 	settings = NULL;
 	for (xml_node = tree->xmlChildrenNode; xml_node != NULL; xml_node = xml_node->next) {
 		
 		/* <Name> */
-		if (strcmp (xml_node->name, "Name") == 0) {
+		if (strcmp ((const char*) xml_node->name, "Name") == 0) {
 			xmlChar *settings_name;
 			settings_name = xmlNodeGetContent (xml_node);
 			if (!settings_name || !*settings_name) {
@@ -273,7 +275,7 @@ gpa_settings_new_from_model_and_tree (GPANode *model, xmlNodePtr tree)
 		}
 
 		/* <Key> */
-		if (strcmp (xml_node->name, "Key") == 0) {
+		if (strcmp ((const char*) xml_node->name, "Key") == 0) {
 			xmlChar *key_id;
 			GPANode *key;
 			
@@ -282,7 +284,7 @@ gpa_settings_new_from_model_and_tree (GPANode *model, xmlNodePtr tree)
 				continue;
 			}
 			
-			key_id = xmlGetProp (xml_node, "Id");
+			key_id = xmlGetProp (xml_node, BAD_CAST "Id");
 
 			if (!key_id || !*key_id) {
 				g_warning ("Invalid Key id while parsing settings %s\n", settings_id);
@@ -319,11 +321,11 @@ gpa_settings_to_tree (GPASettings *settings)
 	g_return_val_if_fail (settings != NULL, NULL);
 	g_return_val_if_fail (GPA_IS_SETTINGS (settings), NULL);
 
-	node = xmlNewNode (NULL, "Settings");
-	xmlSetProp  (node, "Id", GPA_NODE_ID (settings));
-	xmlSetProp  (node, "Model",   GPA_NODE_ID (GPA_REFERENCE_REFERENCE (settings->model)));
-	xmlSetProp  (node, "Printer", GPA_NODE_ID (GPA_REFERENCE_REFERENCE (settings->printer)));
-	xmlNewChild (node, NULL, "Name",    settings->name);
+	node = xmlNewNode (NULL, BAD_CAST "Settings");
+	xmlSetProp  (node, BAD_CAST "Id", BAD_CAST GPA_NODE_ID (settings));
+	xmlSetProp  (node, BAD_CAST "Model",   BAD_CAST GPA_NODE_ID (GPA_REFERENCE_REFERENCE (settings->model)));
+	xmlSetProp  (node, BAD_CAST "Printer", BAD_CAST GPA_NODE_ID (GPA_REFERENCE_REFERENCE (settings->printer)));
+	xmlNewChild (node, NULL, BAD_CAST "Name",    BAD_CAST settings->name);
 
 	child = GPA_NODE (settings)->children;
 	while (child) {

@@ -351,7 +351,7 @@
         </Item>
         <Item Id="R270">
           <_Name>Rotated 270 degrees</_Name>
-          <Key Id="Paper2PrinterTransform" Value="matrix(0 1 -1 0 0 1 0)"/>
+          <Key Id="Paper2PrinterTransform" Value="matrix(0 1 -1 0 1 0)"/>
         </Item>
       </Option>
     </Option>

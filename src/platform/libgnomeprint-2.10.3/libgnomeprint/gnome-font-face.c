@@ -36,7 +36,8 @@
 #include <stdarg.h>
 #include <locale.h>
 
-#include <freetype/ftoutln.h>
+#include <ft2build.h>
+#include FT_OUTLINE_H
 
 #include <libgnomeprint/gnome-print-private.h>
 #include <libgnomeprint/gnome-font-private.h>
@@ -64,8 +65,8 @@ enum {
 	PROP_DESCENDER
 };
 
-static void gnome_font_face_class_init (GnomeFontFaceClass * klass);
-static void gnome_font_face_init (GnomeFontFace * face);
+static void gnome_font_face_class_init (gpointer g_class, gpointer class_data);
+static void gnome_font_face_init (GTypeInstance *instance, gpointer g_class);
 static void gnome_font_face_finalize (GObject * object);
 static void gnome_font_face_get_prop (GObject *o, guint id, GValue *value, GParamSpec *pspec);
 
@@ -86,25 +87,29 @@ static GObjectClass * parent_class;
 GType
 gnome_font_face_get_type (void)
 {
-	static GType face_type = 0;
-	if (!face_type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo face_info = {
 			sizeof (GnomeFontFaceClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_font_face_class_init,
+			gnome_font_face_class_init,
 			NULL, NULL,
 			sizeof (GnomeFontFace),
 			0,
-			(GInstanceInitFunc) gnome_font_face_init
+			gnome_font_face_init,
+			NULL
 		};
-		face_type = g_type_register_static (G_TYPE_OBJECT, "GnomeFontFace", &face_info, 0);
+		GType face_type = g_type_register_static (G_TYPE_OBJECT, "GnomeFontFace", &face_info, 0);
+		g_once_init_leave (&type_id, face_type);
 	}
-	return face_type;
+	return (GType) type_id;
 }
 
 static void
-gnome_font_face_class_init (GnomeFontFaceClass * klass)
+gnome_font_face_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomeFontFaceClass *klass = (GnomeFontFaceClass *) g_class;
+
 	GObjectClass *object_class;
 
 	object_class = (GObjectClass *) klass;
@@ -146,8 +151,10 @@ gnome_font_face_class_init (GnomeFontFaceClass * klass)
 }
 
 static void
-gnome_font_face_init (GnomeFontFace * face)
+gnome_font_face_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomeFontFace *face = (GnomeFontFace *) instance;
+
 	face->entry = NULL;
 	face->num_glyphs = 0;
 	face->glyphs = NULL;
@@ -286,7 +293,7 @@ gnome_font_face_get_name (const GnomeFontFace * face)
 	g_return_val_if_fail (face != NULL, NULL);
 	g_return_val_if_fail (GNOME_IS_FONT_FACE (face), NULL);
 
-	return face->entry->name;
+	return (const guchar *) face->entry->name;
 }
 
 /**
@@ -303,7 +310,7 @@ gnome_font_face_get_family_name (const GnomeFontFace * face)
 	g_return_val_if_fail (face != NULL, NULL);
 	g_return_val_if_fail (GNOME_IS_FONT_FACE (face), NULL);
 
-	return face->entry->familyname;
+	return (const guchar *) face->entry->familyname;
 }
 
 /**
@@ -320,7 +327,7 @@ gnome_font_face_get_species_name (const GnomeFontFace * face)
 	g_return_val_if_fail (face != NULL, NULL);
 	g_return_val_if_fail (GNOME_IS_FONT_FACE (face), NULL);
 
-	return face->entry->speciesname;
+	return (const guchar *) face->entry->speciesname;
 }
 
 /**
@@ -338,7 +345,7 @@ gnome_font_face_get_ps_name (const GnomeFontFace * face)
 	g_return_val_if_fail (face != NULL, NULL);
 	g_return_val_if_fail (GNOME_IS_FONT_FACE (face), NULL);
 
-	return face->psname;
+	return (const guchar *) face->psname;
 }
 
 /**
@@ -491,7 +498,7 @@ gnome_font_face_get_glyph_stdkerning (GnomeFontFace *face, gint glyph0, gint gly
 const guchar *
 gnome_font_face_get_sample (GnomeFontFace * face)
 {
-	return _("The quick brown fox jumps over the lazy dog.");
+	return (const guchar *) _("The quick brown fox jumps over the lazy dog.");
 }
 
 /*
@@ -550,7 +557,7 @@ gnome_font_face_find_closest (const guchar *name)
 		face = gnome_font_face_find (name);
 
 	if (!face)
-		face = gnome_font_face_find ("Sans Regular");
+		face = gnome_font_face_find ((const guchar *) "Sans Regular");
 
 	if (!face) {
 		GPFontMap *map = gp_fontmap_get ();
@@ -600,10 +607,10 @@ gnome_font_face_find_closest_from_weight_slant (const guchar *family, GnomeFontW
 
 	for (l = map->fonts; l != NULL; l = l->next) {
 		entry = (GPFontEntry *) l->data;
-		if (!g_strcasecmp (family, entry->familyname)) {
+		if (!g_ascii_strcasecmp ((const gchar *) family, entry->familyname)) {
 			if (entry->type == GP_FONT_ENTRY_ALIAS)
 				entry = ((GPFontEntryAlias *) entry)->ref;
-			dist = abs (weight - entry->Weight) +
+			dist = abs ((gint) weight - (gint) entry->Weight) +
 				100 * (italic != (entry->italic_angle != 0));
 			if (dist < best_dist) {
 				best_dist = dist;
@@ -613,7 +620,7 @@ gnome_font_face_find_closest_from_weight_slant (const guchar *family, GnomeFontW
 	}
 
 	if (best)
-		face = gnome_font_face_find (best->name);
+		face = gnome_font_face_find ((const guchar *) best->name);
 
 	gp_fontmap_release (map);
 
@@ -634,10 +641,10 @@ gnome_font_face_find_from_family_and_style (const guchar *family, const guchar *
 	g_return_val_if_fail (*family != '\0', NULL);
 	g_return_val_if_fail (style != NULL, NULL);
 
-	gff = gnome_font_family_new (family);
+	gff = gnome_font_family_new ((const char*) family);
 	if (!gff)
 		return gnome_font_face_find (NULL);
-	face = gnome_font_family_get_face_by_stylename (gff, style);
+	face = gnome_font_family_get_face_by_stylename (gff, (const char*) style);
 	gnome_font_family_unref (gff);
 	if (!face)
 		return gnome_font_face_find (NULL);
@@ -670,7 +677,7 @@ gnome_font_face_find_from_filename (const guchar *filename, gint index_)
 	 * itself as a key but only the file/index are used as input
 	 * to the hash and equal functions.
 	 */
-	match_e.file = (guchar *)filename;
+	match_e.file = (gchar *) (guchar *)filename;
 	match_e.index = index_;
 
 	map = gp_fontmap_get ();
@@ -757,7 +764,7 @@ gnome_font_face_find_closest_from_pango_description (const PangoFontDescription 
         /* numerical values. */
 
 	return gnome_font_face_find_closest_from_weight_slant 
-		(family_name, weight, italic);
+		((const guchar *) family_name, (GnomeFontWeight) weight, italic);
 }
 
 /* This returns GList of (guchar *) */
@@ -771,7 +778,7 @@ gnome_font_style_list (const guchar *family)
 	g_return_val_if_fail (family != NULL, NULL);
 	g_return_val_if_fail (*family != '\0', NULL);
 
-	gff = gnome_font_family_new (family);
+	gff = gnome_font_family_new ((const char*) family);
 	g_return_val_if_fail (gff != NULL, NULL);
 	fsl = gnome_font_family_style_list (gff);
 	gnome_font_family_unref (gff);
@@ -874,12 +881,12 @@ gnome_font_face_load (GnomeFontFace *face)
 	ft_result = FT_New_Face (ft_library, entry->file, entry->index, &ft_face);
 	g_return_val_if_fail (ft_result == FT_Err_Ok, FALSE);
 
-	psname = FT_Get_Postscript_Name (ft_face);
+	psname = (const guchar *) FT_Get_Postscript_Name (ft_face);
 	if (psname == NULL) {
 		g_warning ("PS name is NULL, for \"%s\" using fallback", entry->file);
 		face->psname = g_strdup ("Helvetica");
 	} else {
-		face->psname = g_strdup (psname);
+		face->psname = g_strdup ((const gchar *) psname);
 	}
 	
 	/* FIXME: scalability (Lauris) */
@@ -995,7 +1002,7 @@ typedef struct {
 	gdouble * t;
 } GFFT2OutlineData;
 
-static int gfft2_move_to (FT_Vector * to, void * user)
+static int gfft2_move_to (const FT_Vector * to, void * user)
 {
 	GFFT2OutlineData * od;
 	ArtPoint p;
@@ -1017,7 +1024,7 @@ static int gfft2_move_to (FT_Vector * to, void * user)
 	return 0;
 }
 
-static int gfft2_line_to (FT_Vector * to, void * user)
+static int gfft2_line_to (const FT_Vector * to, void * user)
 {
 	GFFT2OutlineData * od;
 	ArtBpath * s;
@@ -1040,7 +1047,7 @@ static int gfft2_line_to (FT_Vector * to, void * user)
 	return 0;
 }
 
-static int gfft2_conic_to (FT_Vector * control, FT_Vector * to, void * user)
+static int gfft2_conic_to (const FT_Vector * control, const FT_Vector * to, void * user)
 {
 	GFFT2OutlineData * od;
 	ArtBpath * s, * e;
@@ -1068,7 +1075,7 @@ static int gfft2_conic_to (FT_Vector * control, FT_Vector * to, void * user)
 	return 0;
 }
 
-static int gfft2_cubic_to (FT_Vector * control1, FT_Vector * control2, FT_Vector * to, void * user)
+static int gfft2_cubic_to (const FT_Vector * control1, const FT_Vector * control2, const FT_Vector * to, void * user)
 {
 	GFFT2OutlineData * od;
 
@@ -1141,11 +1148,11 @@ gnome_font_face_pso_new (GnomeFontFace *face, guchar *residentname, gint instanc
 	pso->face = face;
 	g_object_ref (G_OBJECT (face));
 	if (residentname)
-		pso->residentname = g_strdup (residentname);
+		pso->residentname = (guchar *) g_strdup ((const gchar *) residentname);
 	if (instance == 0)
-		pso->encodedname = g_strdup_printf ("GnomeUni-%s", face->psname);
+		pso->encodedname = (guchar *) g_strdup_printf ("GnomeUni-%s", face->psname);
 	else
-		pso->encodedname = g_strdup_printf ("GnomeUni-%s_%03d", face->psname, instance);
+		pso->encodedname = (guchar *) g_strdup_printf ("GnomeUni-%s_%03d", face->psname, instance);
 	pso->bufsize = 0;
 	pso->length = 0;
 	pso->buf = NULL;
@@ -1164,7 +1171,7 @@ gnome_font_face_pso_new (GnomeFontFace *face, guchar *residentname, gint instanc
 	return pso;
 }
 
-#define PSO_GLYPH_MARKED(pso,g) (pso->glyphs[(g) >> 5] & (1 << ((g) & 0x1f)))
+#define PSO_GLYPH_MARKED(pso,g) (pso->glyphs[(g) >> 5] & (1U << ((g) & 0x1f)))
 
 void
 gnome_font_face_pso_mark_glyph (GnomeFontPsObject *pso, gint glyph)
@@ -1176,7 +1183,7 @@ gnome_font_face_pso_mark_glyph (GnomeFontPsObject *pso, gint glyph)
 
 	glyph = CLAMP (glyph, 0, pso->num_glyphs);
 
-	pso->glyphs[glyph >> 5] |= (1 << (glyph & 0x1f));
+	pso->glyphs[glyph >> 5] |= (1U << (glyph & 0x1f));
 }
 
 void
@@ -1223,7 +1230,7 @@ gnome_font_face_ps_embed (GnomeFontPsObject *pso)
 static void
 gnome_font_face_ps_embed_t1 (GnomeFontPsObject *pso)
 {
-	GnomePrintBuffer b;
+	GnomePrintBuffer b = { 0 };
 	guchar * fbuf;
 	const gchar *file_name;
 	const gchar *embeddedname;
@@ -1238,7 +1245,7 @@ gnome_font_face_ps_embed_t1 (GnomeFontPsObject *pso)
 		return;
 	}
 
-	if (GNOME_PRINT_OK != gnome_print_buffer_mmap (&b, file_name)) {
+	if (GNOME_PRINT_OK != gnome_print_buffer_mmap (&b, (const guchar *) file_name)) {
 		g_warning ("file %s: line %d: Cannot open font file %s", __FILE__, __LINE__, file_name);
 		gnome_font_face_ps_embed_empty (pso);
 		return;
@@ -1386,7 +1393,7 @@ gnome_font_face_ps_embed_t1 (GnomeFontPsObject *pso)
 static void
 gnome_font_face_ps_embed_tt (GnomeFontPsObject *pso)
 {
-	GnomePrintBuffer b;
+	GnomePrintBuffer b = { 0 };
 	const gchar *file_name;
 	gint nglyphs, j, k, lower, upper, len;
 	guchar *subfont_file = NULL;
@@ -1398,10 +1405,10 @@ gnome_font_face_ps_embed_tt (GnomeFontPsObject *pso)
 
 	nglyphs = pso->face->num_glyphs;
 
-	len = pso->encodedname ? strlen (pso->encodedname) : 0;
+	len = pso->encodedname ? strlen ((const char*) pso->encodedname) : 0;
 
 	if (len > 4)
-		lower = *(pso->encodedname + len - 4) == '_' ? atoi (pso->encodedname + len - 3) : 0;
+		lower = *(pso->encodedname + len - 4) == '_' ? atoi ((const char*) pso->encodedname + len - 3) : 0;
 	else
 		lower = 0;
 
@@ -1421,11 +1428,12 @@ gnome_font_face_ps_embed_tt (GnomeFontPsObject *pso)
 		}
 	}
 
-	(void) gnome_print_ps_tt_create_subfont (file_name, pso->encodedname, &subfont_file, glyphArray, encoding, k);
+	(void) gnome_print_ps_tt_create_subfont ((const guchar *) file_name, pso->encodedname, &subfont_file, glyphArray, encoding, k);
 
-	if (GNOME_PRINT_OK != gnome_print_buffer_mmap (&b, subfont_file)) {
+	if (subfont_file == NULL || GNOME_PRINT_OK != gnome_print_buffer_mmap (&b, subfont_file)) {
 		gnome_font_face_ps_embed_empty (pso);
-		g_warning ("Could not parse TrueType font from %s\n", subfont_file);
+		g_warning ("Could not parse TrueType font from %s\n",
+			   subfont_file ? (const char *) subfont_file : (const char *) file_name);
 		goto ps_truetype_error;
 	}
 
@@ -1440,7 +1448,7 @@ ps_truetype_error:
 		gnome_print_buffer_munmap (&b);
 
 	if (subfont_file) {
-		unlink (subfont_file);
+		unlink ((const char*) subfont_file);
 		g_free (subfont_file);
 	}
 }	
@@ -1502,7 +1510,7 @@ gf_pso_sprintf (GnomeFontPsObject *pso, const gchar * format, ...)
 	text = g_strdup_vprintf (format, arguments);
 	va_end (arguments);
 
-	gf_pso_print_sized (pso, text, strlen (text));
+	gf_pso_print_sized (pso, (const guchar *) text, strlen (text));
 	g_free (text);
 }
 
@@ -1645,12 +1653,12 @@ gnome_font_face_get_glyph_ps_name (GnomeFontFace *face, gint glyph)
 	FT_Error status;
 	gchar c[256], *name;
 
-	g_return_val_if_fail (face != NULL, ".notdef");
-	g_return_val_if_fail (GNOME_IS_FONT_FACE (face), ".notdef");
+	g_return_val_if_fail (face != NULL, (const guchar *) ".notdef");
+	g_return_val_if_fail (GNOME_IS_FONT_FACE (face), (const guchar *) ".notdef");
 
 	if (!GFF_LOADED (face)) {
 		g_warning ("file %s: line %d: Face %s: Cannot load face", __FILE__, __LINE__, face->entry->name);
-		return ".notdef";
+		return (const guchar *) ".notdef";
 	}
 
 	if (!sgd)
@@ -1661,7 +1669,7 @@ gnome_font_face_get_glyph_ps_name (GnomeFontFace *face, gint glyph)
 
 	status = FT_Get_Glyph_Name (face->ft_face, glyph, c, 256);
 	if (status != FT_Err_Ok)
-		return ".notdef";
+		return (const guchar *) ".notdef";
 
 	name = g_hash_table_lookup (sgd, c);
 	if (!name) {
@@ -1669,6 +1677,6 @@ gnome_font_face_get_glyph_ps_name (GnomeFontFace *face, gint glyph)
 		g_hash_table_insert (sgd, name, name);
 	}
 
-	return name;
+	return (const guchar *) name;
 }
 

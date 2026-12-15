@@ -24,8 +24,6 @@
  * Boston, MA  02111-1307, USA.
  */
 
-#define PANGO_ENABLE_BACKEND	/* Needed to access PangoFcFont.font_pattern */
-
 #include <config.h>
 
 #include <libgnomeprint/gnome-print-pango.h>
@@ -33,6 +31,7 @@
 #include <libgnomeprint/gp-gc-private.h>
 
 #include <pango/pangofc-font.h>
+#include <pango/pangofc-fontmap.h>
 #include <pango/pangoft2.h>
 
 /**
@@ -106,7 +105,7 @@ gnome_print_pango_font_map_new (void)
 	ft2fontmap = PANGO_FT2_FONT_MAP (fontmap);
 	
 	pango_ft2_font_map_set_resolution (ft2fontmap, 72, 72);
-	pango_ft2_font_map_set_default_substitute (ft2fontmap, substitute_func, NULL, NULL);
+	pango_fc_font_map_set_default_substitute (PANGO_FC_FONT_MAP (fontmap), substitute_func, NULL, NULL);
 
 	set_is_gnome_print_object (G_OBJECT (fontmap));
 
@@ -153,7 +152,7 @@ gnome_print_pango_create_context (PangoFontMap *fontmap)
 	g_return_val_if_fail (PANGO_FT2_IS_FONT_MAP (fontmap), NULL);
 	g_return_val_if_fail (is_gnome_print_object (G_OBJECT (fontmap)), NULL);
 
-	context = pango_ft2_font_map_create_context (PANGO_FT2_FONT_MAP (fontmap));
+	context = pango_font_map_create_context (fontmap);
 	set_is_gnome_print_object (G_OBJECT (context));
 
 	return context;
@@ -232,6 +231,7 @@ static GnomeFont *
 font_from_pango_font (PangoFont *font)
 {
 	PangoFcFont *fcfont;
+	FcPattern *pattern;
 	FcChar8 *filename;
 	gint id;
 	gdouble size;
@@ -240,17 +240,18 @@ font_from_pango_font (PangoFont *font)
 		return NULL;
 
 	fcfont = PANGO_FC_FONT (font);
+	pattern = pango_fc_font_get_pattern (fcfont);
+	if (pattern == NULL)
+		return NULL;
 
-	if (FcPatternGetString (fcfont->font_pattern, FC_FILE, 0, &filename) != FcResultMatch)
+	if (FcPatternGetString (pattern, FC_FILE, 0, &filename) != FcResultMatch)
 		return NULL;
       
-	if (FcPatternGetInteger (fcfont->font_pattern, FC_INDEX, 0, &id) != FcResultMatch)
+	if (FcPatternGetInteger (pattern, FC_INDEX, 0, &id) != FcResultMatch)
 		return NULL;
 	
-	if (FcPatternGetDouble (fcfont->font_pattern, FC_SIZE, 0, &size) != FcResultMatch)
-		return NULL;
-	if (FcPatternGetDouble (fcfont->font_pattern, FC_SIZE, 0, &size) != FcResultMatch &&
-	    FcPatternGetDouble (fcfont->font_pattern, FC_PIXEL_SIZE, 0, &size) != FcResultMatch)
+	if (FcPatternGetDouble (pattern, FC_SIZE, 0, &size) != FcResultMatch &&
+	    FcPatternGetDouble (pattern, FC_PIXEL_SIZE, 0, &size) != FcResultMatch)
 		return NULL;
 
 	return gnome_font_find_from_filename (filename, id, size);
@@ -512,15 +513,18 @@ draw_underline (GnomePrintContext *gpc, PangoFontMetrics  *metrics, PangoUnderli
 		g_assert_not_reached();
 		break;
 	case PANGO_UNDERLINE_SINGLE:
+	case PANGO_UNDERLINE_SINGLE_LINE:
 		y_off = underline_position - underline_thickness;
 		break;
 	case PANGO_UNDERLINE_DOUBLE:
+	case PANGO_UNDERLINE_DOUBLE_LINE:
 		y_off = underline_position - underline_thickness;
 		break;
 	case PANGO_UNDERLINE_LOW:
 		y_off = - 2 * underline_thickness - descent;
 		break;
 	case PANGO_UNDERLINE_ERROR:
+	case PANGO_UNDERLINE_ERROR_LINE:
 		draw_error_underline (gpc,
 				      (gdouble) x / PANGO_SCALE,
 				      (gdouble) (underline_position - 3 * underline_thickness) / PANGO_SCALE,
@@ -533,7 +537,7 @@ draw_underline (GnomePrintContext *gpc, PangoFontMetrics  *metrics, PangoUnderli
 		     x, y_off,
 		     width, underline_thickness);
 	
-	if (uline == PANGO_UNDERLINE_DOUBLE)
+	if (uline == PANGO_UNDERLINE_DOUBLE || uline == PANGO_UNDERLINE_DOUBLE_LINE)
 		rect_filled (gpc,
 			     x, y_off - 2 * underline_thickness,
 			     width, underline_thickness);

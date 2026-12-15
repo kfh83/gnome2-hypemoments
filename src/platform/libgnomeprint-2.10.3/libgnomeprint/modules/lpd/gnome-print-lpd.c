@@ -41,7 +41,7 @@
 
 /* Argument order: id  printer */
 
-static const xmlChar *lpd_model_unknown_xml_template = 
+static const char *lpd_model_unknown_xml_template = 
 "<?xml version=\"1.0\"?>"
 "<Model Id=\"%s\" Version=\"1.0\">"
 "  <Name>Unavailable PPD File</Name>"
@@ -97,7 +97,7 @@ append_printer (GPAList *printers_list,  const char *name,
 	gchar *description = NULL;
 	gchar *id = g_strconcat ("LPD-", name, NULL);
 
-	model = gpa_model_get_by_id (id, TRUE);
+	model = gpa_model_get_by_id ((const guchar *) id, TRUE);
 	
 	if (model != NULL) {
 		g_warning ("There is already a printer model '%s'", id);
@@ -112,7 +112,7 @@ append_printer (GPAList *printers_list,  const char *name,
 	if (model == NULL)
 		return FALSE;
 
-	settings = gpa_settings_new (GPA_MODEL (model), "Default", "SettIdFromLPD");
+	settings = gpa_settings_new (GPA_MODEL (model), (const guchar *) "Default", (const guchar *) "SettIdFromLPD");
 	if (settings == NULL) 
 		goto append_printer_exit;
 

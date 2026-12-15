@@ -1,0 +1,1 @@
+option('metadata-printer', type: 'boolean', value: false, description: 'Install the metadata debug printer')

@@ -61,7 +61,7 @@ my_strrstr_len (const gchar *haystack,
 	const gchar *p;
 	gsize i;
 	
-	if (haystack_len < needle_len)
+	if (haystack_len < 0 || (gsize) haystack_len < needle_len)
 		return NULL;
 
 	p = haystack + haystack_len - needle_len;
@@ -91,13 +91,16 @@ gnome_print_pdf_t1_determine_lengths_pfa (GnomePrintPdfT1Font *font)
 
 	/* get the length of segment 1 */
 	buf = font->b.buf;
-	pos = strstr (buf, T1_SEGMENT_1_END) + strlen (T1_SEGMENT_1_END);
+	error = 1;
+	pos = (guchar *) strstr ((const char *) buf, T1_SEGMENT_1_END);
+	if (!pos)
+		goto determine_lengths_pfa_error;
+	pos += strlen (T1_SEGMENT_1_END);
 	i = 0;
 	while ((*pos == '\n' || *pos == '\r') && (i < 2)) {
 		pos++; i++;
 	}
 	len = pos - buf;
-	error = 1;
 	if (len < 1)
 		goto determine_lengths_pfa_error;
 	font->length[0] = len;
@@ -108,7 +111,7 @@ gnome_print_pdf_t1_determine_lengths_pfa (GnomePrintPdfT1Font *font)
 	 */
 
 	error = 2;
-	pos = my_strrstr_len (pos, font->b.buf_size - len, T1_SEGMENT_3_END);
+	pos = (guchar *) my_strrstr_len ((const char*) pos, font->b.buf_size - len, T1_SEGMENT_3_END);
 	if (!pos)
 		goto determine_lengths_pfa_error;
 	
@@ -142,58 +145,72 @@ determine_lengths_pfa_error:
 	return GNOME_PRINT_ERROR_UNKNOWN;
 }
 
-#define	get_length(x) (((x)[3] << 24) + \
-		       ((x)[2] << 16) + \
-		       ((x)[1] << 8)  + \
-		       ((x)[0] << 0))
+#define	get_length(x) (((guint32)(x)[3] << 24) + \
+		       ((guint32)(x)[2] << 16) + \
+		       ((guint32)(x)[1] << 8)  + \
+		       ((guint32)(x)[0] << 0))
 
 static gint
 gnome_print_pdf_t1_determine_lengths_pfb (GnomePrintPdfT1Font *font)
 {
-	const guchar *buf;
+	const guchar *buf, *end;
+	guint32 seg_len;
 	gint error = 0;
 
 	buf = font->b.buf;
+	end = font->b.buf + font->b.buf_size;
 
 	/* Check the header and type of segment 1 */
 	error = 1;
-	if (buf[0] != 0x80)
+	if ((gsize) (end - buf) < T1_SEGMENT_HEADER_SIZE || buf[0] != 0x80)
 		goto get_lengths_error;
 	error = 2;
 	if (buf[1] != 0x01) /* 01 = ASCII */
 		goto get_lengths_error;
 
 	/* Get the length of segment 1 */
-	font->length[0] = get_length (buf + 2);
-	buf += T1_SEGMENT_HEADER_SIZE + font->length[0];
+	seg_len = get_length (buf + 2);
+	buf += T1_SEGMENT_HEADER_SIZE;
+	if (seg_len > (gsize) (end - buf))
+		goto get_lengths_error;
+	font->length[0] = (gint) seg_len;
+	buf += seg_len;
 	
 	/* Check the header and type of segment 2 */
 	error = 4;
-	if (buf[0] != 0x80)
+	if ((gsize) (end - buf) < T1_SEGMENT_HEADER_SIZE || buf[0] != 0x80)
 		goto get_lengths_error;
 	error = 5;
 	if (buf[1] != 0x02) /* 02 = binary */
 		goto get_lengths_error;
 
 	/* Get the length of segment 2 */
-	font->length[1] = get_length (buf + 2);
-	buf += T1_SEGMENT_HEADER_SIZE + font->length[1];
+	seg_len = get_length (buf + 2);
+	buf += T1_SEGMENT_HEADER_SIZE;
+	if (seg_len > (gsize) (end - buf))
+		goto get_lengths_error;
+	font->length[1] = (gint) seg_len;
+	buf += seg_len;
 
 	/* Check the header and type of segment 3 */
 	error = 6;
-	if (buf[0] != 0x80)
+	if ((gsize) (end - buf) < T1_SEGMENT_HEADER_SIZE || buf[0] != 0x80)
 		goto get_lengths_error;
 	error = 7;
 	if (buf[1] != 0x01) /* 01 = ASCII */
 		goto get_lengths_error;
 
 	/* Get the length of segment 3 */
-	font->length[2] = get_length (buf + 2);
-	buf += T1_SEGMENT_HEADER_SIZE + font->length[2];
+	seg_len = get_length (buf + 2);
+	buf += T1_SEGMENT_HEADER_SIZE;
+	if (seg_len > (gsize) (end - buf))
+		goto get_lengths_error;
+	font->length[2] = (gint) seg_len;
+	buf += seg_len;
 
 	/* Check the header and type of end-of-file */
 	error = 8;
-	if (buf[0] != 0x80)
+	if ((gsize) (end - buf) < 2 || buf[0] != 0x80)
 		goto get_lengths_error;
 	error = 9;
 	if (buf[1] != 0x03) /* 03 = end of file */
@@ -288,15 +305,15 @@ gnome_print_pdf_t1_embed (GnomePrintPdf *pdf,
 					 "/Length %d"  EOL "/Length1 %d" EOL
 					 "/Length2 %d" EOL "/Length3 0"  EOL
 					 ">>" EOL "stream" EOL,
-					 stream_size + strlen (EOL),
+					 stream_size + (gint) strlen (EOL),
 					 font->length[0],
 					 font->length[1]);
 
 		gnome_print_pdf_print_sized (pdf,
-					     font->b.buf + T1_SEGMENT_HEADER_SIZE,
+					     (const char*) font->b.buf + T1_SEGMENT_HEADER_SIZE,
 					     font->length[0]);
 		gnome_print_pdf_print_sized (pdf,
-					     font->b.buf + T1_SEGMENT_HEADER_SIZE + font->length[0] + T1_SEGMENT_HEADER_SIZE,
+					     (const char*) font->b.buf + T1_SEGMENT_HEADER_SIZE + font->length[0] + T1_SEGMENT_HEADER_SIZE,
 					     font->length[1]);
 		
 		gnome_print_pdf_fprintf (pdf, EOL "endstream" EOL "endobj" EOL);
@@ -321,7 +338,7 @@ gnome_print_pdf_t1_embed (GnomePrintPdf *pdf,
 					 len_obj_num,
 					 font->length[0],
 					 len2_obj_num);
-		gnome_print_pdf_print_sized (pdf, font->b.buf, font->length[0]);
+		gnome_print_pdf_print_sized (pdf, (const char*) font->b.buf, font->length[0]);
 
 		out_size_total = 0;
 		/* Segment 2, convert it from ASCII to binary */
@@ -336,7 +353,7 @@ gnome_print_pdf_t1_embed (GnomePrintPdf *pdf,
 			out_size = gnome_print_decode_hex (buf, out, &in_size);
 			buf += in_size;
 
-			gnome_print_pdf_print_sized (pdf, out, out_size);
+			gnome_print_pdf_print_sized (pdf, (const char*) out, out_size);
 			out_size_total += out_size;
 		}
 
@@ -349,7 +366,7 @@ gnome_print_pdf_t1_embed (GnomePrintPdf *pdf,
 					 "%d 0 obj" EOL
 					 "%d" EOL
 					 "endobj" EOL,
-					 len2_obj_num, out_size_total + strlen (EOL));
+					 len2_obj_num, out_size_total + (gint) strlen (EOL));
 		gnome_print_pdf_object_end (pdf, len2_obj_num, TRUE);
 
 		/* Write the object for the length of the object, "/Length" */

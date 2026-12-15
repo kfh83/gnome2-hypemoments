@@ -36,8 +36,8 @@
 #include <libgnomeprint/gnome-print-transport.h>
 #include <stdio.h>
 
-static void gnome_print_transport_class_init (GnomePrintTransportClass *klass);
-static void gnome_print_transport_init (GnomePrintTransport *transport);
+static void gnome_print_transport_class_init (gpointer g_class, gpointer class_data);
+static void gnome_print_transport_init (GTypeInstance *instance, gpointer g_class);
 static void gnome_print_transport_finalize (GObject *object);
 static gint gnome_print_transport_real_print_file (GnomePrintTransport *transport, const guchar *file_name);
 
@@ -46,26 +46,29 @@ static GObjectClass *parent_class = NULL;
 GType
 gnome_print_transport_get_type (void)
 {
-	static GType transport_type = 0;
-	if (!transport_type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo transport_info = {
 			sizeof (GnomePrintTransportClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_print_transport_class_init,
+			gnome_print_transport_class_init,
 			NULL, NULL,
 			sizeof (GnomePrintTransport),
 			0,
-			(GInstanceInitFunc) gnome_print_transport_init
+			gnome_print_transport_init,
+			NULL
 		};
-		transport_type = g_type_register_static (G_TYPE_OBJECT, "GnomePrintTransport", &transport_info, 0);
+		GType transport_type = g_type_register_static (G_TYPE_OBJECT, "GnomePrintTransport", &transport_info, 0);
+		g_once_init_leave (&type_id, transport_type);
 	}
-
-	return transport_type;
+	return (GType) type_id;
 }
 
 static void
-gnome_print_transport_class_init (GnomePrintTransportClass *klass)
+gnome_print_transport_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomePrintTransportClass *klass = (GnomePrintTransportClass *) g_class;
+
 	GObjectClass *object_class;
 
 	object_class           = (GObjectClass*) klass;
@@ -78,8 +81,10 @@ gnome_print_transport_class_init (GnomePrintTransportClass *klass)
 }
 
 static void
-gnome_print_transport_init (GnomePrintTransport *transport)
+gnome_print_transport_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomePrintTransport *transport = (GnomePrintTransport *) instance;
+
 	transport->config = NULL;
 	transport->opened = FALSE;
 }
@@ -198,7 +203,7 @@ gnome_print_transport_printf (GnomePrintTransport *transport, const char *format
 
 	ret = GNOME_PRINT_OK;
 
-	gnome_print_transport_write (transport, buf, strlen (buf));
+	gnome_print_transport_write (transport, (const guchar *) buf, strlen (buf));
 
 	g_free (buf);
 
@@ -253,6 +258,25 @@ gnome_print_transport_create (gpointer get_type, GnomePrintConfig *config)
 }
 
 
+static gchar *
+gp_build_module_path (const gchar *directory, const gchar *module_name)
+{
+	gchar *filename;
+	gchar *path;
+	gboolean has_lib;
+	gboolean has_ext;
+
+	has_lib = g_str_has_prefix (module_name, "lib");
+	has_ext = g_str_has_suffix (module_name, "." G_MODULE_SUFFIX);
+	filename = g_strdup_printf ("%s%s%s",
+				    has_lib ? "" : "lib",
+				    module_name,
+				    has_ext ? "" : "." G_MODULE_SUFFIX);
+	path = g_build_filename (directory, filename, NULL);
+	g_free (filename);
+	return path;
+}
+
 static GnomePrintTransport *
 gnome_print_transport_new_from_module_name (const gchar *module_name, GnomePrintConfig *config)
 {
@@ -268,17 +292,21 @@ gnome_print_transport_new_from_module_name (const gchar *module_name, GnomePrint
 	module = g_hash_table_lookup (modules, module_name);
 
 	if (!module) {
-		gchar *dir = g_build_filename (GNOME_PRINT_MODULES_DIR, "transports", NULL);
+		const gchar *modules_dir = g_getenv ("GNOME_PRINT_MODULES_DIR");
+		gchar *dir = g_build_filename (modules_dir && modules_dir[0] ? modules_dir : GNOME_PRINT_MODULES_DIR,
+					       "transports", NULL);
 		insert = TRUE;
-		path = g_module_build_path (dir, module_name);
+		path = gp_build_module_path (dir, module_name);
 		module = g_module_open (path, G_MODULE_BIND_LAZY);
 		g_free (dir);
 	}
 
 	if (!module) {
+		const gchar *modules_dir = g_getenv ("GNOME_PRINT_MODULES_DIR");
 		insert = TRUE;
 		g_free (path);
-		path = g_module_build_path (GNOME_PRINT_MODULES_DIR, module_name);
+		path = gp_build_module_path (modules_dir && modules_dir[0] ? modules_dir : GNOME_PRINT_MODULES_DIR,
+					     module_name);
 		module = g_module_open (path, G_MODULE_BIND_LAZY);
 	}
 	
@@ -288,16 +316,16 @@ gnome_print_transport_new_from_module_name (const gchar *module_name, GnomePrint
 		return NULL;
 	}
 
-	if (insert)
-		g_hash_table_insert (modules, g_strdup (module_name), module);
-
 	if (!g_module_symbol (module, "gnome_print__transport_get_type", &get_type)) {
 		g_warning ("Missing gnome_print__transport_get_type in %s\n", path);
-		g_module_close (module);
-		if (path)
-			g_free (path);
+		if (insert)
+			g_module_close (module);
+		g_free (path);
 		return NULL;
 	}
+
+	if (insert)
+		g_hash_table_insert (modules, g_strdup (module_name), module);
 
 	transport = gnome_print_transport_create (get_type, config);
 	if (transport == NULL) {
@@ -329,19 +357,19 @@ gnome_print_transport_new (GnomePrintConfig *config)
 
 	g_return_val_if_fail (config != NULL, NULL);
 
-	gnome_print_config_get_boolean (config, "Settings.Output.Job.PrintToFile", &print_to_file);
+	gnome_print_config_get_boolean (config, (const guchar *) "Settings.Output.Job.PrintToFile", &print_to_file);
 
 	if (print_to_file) {
-		module_name = g_strdup ("gnomeprint-file");
+		module_name = (guchar *) g_strdup ("gnomeprint-file");
 	} else {
-		module_name = gnome_print_config_get (config, "Settings.Transport.Backend.Module");
+		module_name = gnome_print_config_get (config, (const guchar *) "Settings.Transport.Backend.Module");
 		if (!module_name) {
 			g_warning ("Could not find \"Settings.Transport.Backend.Module\" using default");
-			module_name = g_strdup ("gnomeprint-lpr");
+			module_name = (guchar *) g_strdup ("gnomeprint-lpr");
 		}
 	} 
 
-	transport = gnome_print_transport_new_from_module_name (module_name, config);
+	transport = gnome_print_transport_new_from_module_name ((const char*) module_name, config);
 
 	g_free (module_name);
 
@@ -357,7 +385,7 @@ gnome_print_transport_real_print_file (GnomePrintTransport *transport, const guc
 	char buffer[1024];
 	int retval;
 
-	input = fopen (file_name, "rb");
+	input = fopen ((const char*) file_name, "rb");
 
 	if (input) {
 		int count;
@@ -365,7 +393,7 @@ gnome_print_transport_real_print_file (GnomePrintTransport *transport, const guc
 		gnome_print_transport_open (transport);
 
 		while ((count = fread (buffer, 1, BLOCK_SIZE, input))) {
-			retval = gnome_print_transport_write (transport, buffer, count);
+			retval = gnome_print_transport_write (transport, (const guchar *) buffer, count);
 
 			if (retval != count) {
 				fclose(input);

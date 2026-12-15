@@ -80,7 +80,6 @@ GNOME 2.10 components refer to these libraries, and Debian 13 has no development
 |------------------|---------------------------------------------------------------------|
 | [!] HAL          | [!] gnome-utils, gnome-volume-manager and nautilus-cd-burner        |
 | [!] Howl         | [!] gnome-games and gnomemeeting                                    |
-| libgnomecups     | libgnomeprint                                                       |
 | PWLib, OpenH323  | gnomemeeting                                                        |
 | libcroco         | librsvg                                                             |
 | libmusicbrainz 2 | gst-plugins                                                         |

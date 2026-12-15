@@ -40,32 +40,36 @@ enum {MODIFIED, CHILD_ADDED, CHILD_REMOVED, LAST_SIGNAL};
 static GObjectClass *parent_class;
 static guint node_signals [LAST_SIGNAL] = {0};
 
-static void gpa_node_class_init (GPANodeClass *klass);
-static void gpa_node_init (GPANode *node);
+static void gpa_node_class_init (gpointer g_class, gpointer class_data);
+static void gpa_node_init (GTypeInstance *instance, gpointer g_class);
 static void gpa_node_finalize (GObject *object);
 
 GType
 gpa_node_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPANodeClass),
 			NULL, NULL,
-			(GClassInitFunc) gpa_node_class_init,
+			gpa_node_class_init,
 			NULL, NULL,
 			sizeof (GPANode),
 			0,
-			(GInstanceInitFunc) gpa_node_init
+			gpa_node_init,
+			NULL
 		};
-		type = g_type_register_static (G_TYPE_OBJECT, "GPANode", &info, 0);
+		GType type = g_type_register_static (G_TYPE_OBJECT, "GPANode", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gpa_node_class_init (GPANodeClass *klass)
+gpa_node_class_init (gpointer g_class, gpointer class_data)
 {
+	GPANodeClass *klass = (GPANodeClass *) g_class;
+
 	GObjectClass *object_class;
 
 	object_class = (GObjectClass*) klass;
@@ -98,8 +102,10 @@ gpa_node_class_init (GPANodeClass *klass)
 }
 
 static void
-gpa_node_init (GPANode *node)
+gpa_node_init (GTypeInstance *instance, gpointer g_class)
 {
+	GPANode *node = (GPANode *) instance;
+
 	node->parent   = NULL;
 	node->next     = NULL;
 	node->children = NULL;
@@ -135,7 +141,7 @@ gpa_node_new (GType type, const guchar *id)
 	node = g_object_new (type, NULL);
 
 	if (id)
-		node->qid = g_quark_from_string (id);
+		node->qid = g_quark_from_string ((const char*) id);
 
 	return node;
 }
@@ -162,12 +168,8 @@ gpa_node_duplicate (GPANode *node)
 gboolean
 gpa_node_verify (GPANode *node)
 {
-	gboolean ret;
-
 	g_return_val_if_fail (node != NULL, FALSE);
 	g_return_val_if_fail (GPA_IS_NODE (node), FALSE);
-
-	ret = TRUE;
 
 	if (GPA_NODE_GET_CLASS (node)->verify)
 		return GPA_NODE_GET_CLASS (node)->verify (node);
@@ -230,7 +232,7 @@ gpa_node_lookup_real (GPANode *node, guchar *path)
 	g_assert (node);
 	g_assert (path);
 	
-	dot = strchr (path, '.');
+	dot = (guchar *) strchr ((const char*) path, '.');
 	if (dot != NULL) {
 		next = dot + 1;
 		*dot = 0; /* allows us to compare with quarks */
@@ -283,8 +285,8 @@ gpa_node_lookup (GPANode *node, const guchar *path)
 
 	g_return_val_if_fail (GPA_IS_NODE (node), NULL);
 
-	p = g_strdup (path);
-	ret = gpa_node_lookup_real (node, p);
+	p = g_strdup ((const gchar *) path);
+	ret = gpa_node_lookup_real (node, (guchar *) p);
 	g_free (p);
 
 	return ret;
@@ -324,7 +326,7 @@ gpa_node_id (GPANode *node)
 	g_return_val_if_fail (GPA_IS_NODE (node), NULL);
 
 	if (node->qid)
-		return g_quark_to_string (node->qid);
+		return (const guchar *) g_quark_to_string (node->qid);
 
 	return NULL;
 }
@@ -417,7 +419,7 @@ gpa_node_get_int_path_value (GPANode *node, const guchar *path, gint *value)
 	v = gpa_node_get_path_value (node, path);
 
 	if (v != NULL) {
-		*value = atoi (v);
+		*value = atoi ((const char*) v);
 		g_free (v);
 		return TRUE;
 	}
@@ -446,7 +448,7 @@ gpa_node_get_length_path_value (GPANode *node, const guchar *path, gdouble *valu
 	if (v == NULL)
 		return FALSE;
 	
-	*value = g_ascii_strtod (v, &e);
+	*value = g_ascii_strtod ((const char*) v, &e);
 	/* Should we be skipping spaces between the digits and the unit? */
 	if (e) {
 		if (!g_ascii_strncasecmp (e, "mm", 2)) {

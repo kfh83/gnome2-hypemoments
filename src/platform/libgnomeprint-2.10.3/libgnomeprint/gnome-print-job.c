@@ -89,8 +89,8 @@ enum
 
 #define GNOME_PRINT_JOB_CLOSED(m) ((m)->priv->closed)
 
-static void gnome_print_job_class_init (GnomePrintJobClass *klass);
-static void gnome_print_job_init (GnomePrintJob *job);
+static void gnome_print_job_class_init (gpointer g_class, gpointer class_data);
+static void gnome_print_job_init (GTypeInstance *instance, gpointer g_class);
 static void gnome_print_job_finalize (GObject *object);
 
 static void job_update_layout_data (GnomePrintJob *job);
@@ -112,25 +112,29 @@ static GObjectClass *parent_class;
 GType
 gnome_print_job_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GnomePrintJobClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_print_job_class_init,
+			gnome_print_job_class_init,
 			NULL, NULL,
 			sizeof (GnomePrintJob),
 			0,
-			(GInstanceInitFunc) gnome_print_job_init
+			gnome_print_job_init,
+			NULL
 		};
-		type = g_type_register_static (G_TYPE_OBJECT, "GnomePrintJob", &info, 0);
+		GType type = g_type_register_static (G_TYPE_OBJECT, "GnomePrintJob", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gnome_print_job_class_init (GnomePrintJobClass *klass)
+gnome_print_job_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomePrintJobClass *klass = (GnomePrintJobClass *) g_class;
+
 	GObjectClass *object_class;
 	
 	object_class = (GObjectClass *) klass;
@@ -153,8 +157,10 @@ gnome_print_job_class_init (GnomePrintJobClass *klass)
 }
 
 static void
-gnome_print_job_init (GnomePrintJob *job)
+gnome_print_job_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomePrintJob *job = (GnomePrintJob *) instance;
+
 	job->config = NULL;
 
 	job->meta = g_object_new (GNOME_TYPE_PRINT_META, NULL);
@@ -320,7 +326,7 @@ gnome_print_job_set_file (GnomePrintJob *job, gchar *input_file)
 	g_return_if_fail (input_file != NULL);
 	g_return_if_fail (job->input_file == NULL);
 
-	job->input_file = g_strdup (input_file);
+	job->input_file = (guchar *) g_strdup (input_file);
 }
 
 /**
@@ -450,7 +456,7 @@ gnome_print_job_metadata_printer (GnomePrintJob *job, gint *retval)
 	const guchar *buf;
 	gint blen;
 
-	drivername = gnome_print_config_get (job->config, "Settings.Engine.Backend.Driver");
+	drivername = (gchar *) gnome_print_config_get (job->config, (const guchar *) "Settings.Engine.Backend.Driver");
 
 	if (drivername == NULL)
 		return FALSE;
@@ -462,7 +468,7 @@ gnome_print_job_metadata_printer (GnomePrintJob *job, gint *retval)
 
 	*retval = GNOME_PRINT_ERROR_UNKNOWN;
 	
-	gnome_print_config_get_boolean (job->config, "Settings.Output.Job.PrintToFile", &print_to_file);
+	gnome_print_config_get_boolean (job->config, (const guchar *) "Settings.Output.Job.PrintToFile", &print_to_file);
 	if (!print_to_file) {
 		g_warning ("Metadata printer should always be print to file");
 		goto metadata_printer_done;
@@ -479,7 +485,7 @@ gnome_print_job_metadata_printer (GnomePrintJob *job, gint *retval)
 
 	gnome_print_transport_open  (transport);
 	gnome_print_transport_write (transport, buf, blen);
-	gnome_print_transport_write (transport, "GNOME_METAFILE_END", strlen ("GNOME_METAFILE_END"));
+	gnome_print_transport_write (transport, (const guchar *) "GNOME_METAFILE_END", strlen ("GNOME_METAFILE_END"));
 	gnome_print_transport_close (transport);
 	
 	*retval = GNOME_PRINT_OK;
@@ -555,14 +561,14 @@ gnome_print_job_print (GnomePrintJob *job)
 	}
 
 	collate = FALSE;
-	gnome_print_config_get_boolean (job->config, GNOME_PRINT_KEY_COLLATE, &collate);
+	gnome_print_config_get_boolean (job->config, (const guchar *) GNOME_PRINT_KEY_COLLATE, &collate);
 	copies = 1;
-	gnome_print_config_get_int (job->config, GNOME_PRINT_KEY_NUM_COPIES, &copies);
+	gnome_print_config_get_int (job->config, (const guchar *) GNOME_PRINT_KEY_NUM_COPIES, &copies);
 	hwcopies = FALSE;
 	gnome_print_config_get_boolean (job->config, 
-					collate 
+					(const guchar *) (collate 
 					? GNOME_PRINT_KEY_COLLATED_COPIES_IN_HW
-					: GNOME_PRINT_KEY_NONCOLLATED_COPIES_IN_HW, 
+					: GNOME_PRINT_KEY_NONCOLLATED_COPIES_IN_HW), 
 					&hwcopies);
 
 	if (hwcopies)
@@ -866,28 +872,28 @@ job_parse_config_data (GnomePrintJob *job)
 
 
 	/* Physical size */
-	if (gnome_print_config_get_length (job->config, GNOME_PRINT_KEY_PAPER_WIDTH, &job->priv->pw, &unit)) {
+	if (gnome_print_config_get_length (job->config, (const guchar *) GNOME_PRINT_KEY_PAPER_WIDTH, &job->priv->pw, &unit)) {
 		gnome_print_convert_distance (&job->priv->pw, unit, GNOME_PRINT_PS_UNIT);
 	}
-	if (gnome_print_config_get_length (job->config, GNOME_PRINT_KEY_PAPER_HEIGHT, &job->priv->ph, &unit)) {
+	if (gnome_print_config_get_length (job->config, (const guchar *) GNOME_PRINT_KEY_PAPER_HEIGHT, &job->priv->ph, &unit)) {
 		gnome_print_convert_distance (&job->priv->ph, unit, GNOME_PRINT_PS_UNIT);
 	}
 	/* Physical orientation */
-	gnome_print_config_get_transform (job->config, GNOME_PRINT_KEY_PAPER_ORIENTATION_MATRIX, job->priv->porient);
+	gnome_print_config_get_transform (job->config, (const guchar *) GNOME_PRINT_KEY_PAPER_ORIENTATION_MATRIX, job->priv->porient);
 	/* Logical orientation */
-	gnome_print_config_get_transform (job->config, GNOME_PRINT_KEY_PAGE_ORIENTATION_MATRIX, job->priv->lorient);
+	gnome_print_config_get_transform (job->config, (const guchar *) GNOME_PRINT_KEY_PAGE_ORIENTATION_MATRIX, job->priv->lorient);
 	/* Layout size */
-	gnome_print_config_get_double (job->config, GNOME_PRINT_KEY_LAYOUT_WIDTH, &job->priv->lyw);
-	gnome_print_config_get_double (job->config, GNOME_PRINT_KEY_LAYOUT_HEIGHT, &job->priv->lyh);
+	gnome_print_config_get_double (job->config, (const guchar *) GNOME_PRINT_KEY_LAYOUT_WIDTH, &job->priv->lyw);
+	gnome_print_config_get_double (job->config, (const guchar *) GNOME_PRINT_KEY_LAYOUT_HEIGHT, &job->priv->lyh);
 
 	/* Now come the affines */
-	layout = gpa_node_get_child_from_path (GNOME_PRINT_CONFIG_NODE (job->config), GNOME_PRINT_KEY_LAYOUT);
+	layout = gpa_node_get_child_from_path (GNOME_PRINT_CONFIG_NODE (job->config), (const guchar *) GNOME_PRINT_KEY_LAYOUT);
 	if (layout) {
 		gint numlp;
 		numlp = 0;
-		if (gpa_node_get_int_path_value (layout, "LogicalPages", &numlp) && (numlp > 0)) {
+		if (gpa_node_get_int_path_value (layout, (const guchar *) "LogicalPages", &numlp) && (numlp > 0)) {
 			GPANode *pages;
-			pages = gpa_node_get_child_from_path (layout, "Pages");
+			pages = gpa_node_get_child_from_path (layout, (const guchar *) "Pages");
 			if (pages) {
 				GPANode *page;
 				gdouble *affines;
@@ -898,7 +904,7 @@ job_parse_config_data (GnomePrintJob *job)
 				while (pagenum < numlp) {
 					guchar *transform;
 					guchar *child_id;
-					child_id = g_strdup_printf ("LP%d", pagenum);
+					child_id = (guchar *) g_strdup_printf ("LP%d", pagenum);
 					page = gpa_node_get_child_from_path (pages, child_id);
 					transform = gpa_node_get_value (page);
 					gpa_node_unref (page);
@@ -1101,7 +1107,7 @@ gnome_print_parse_transform (guchar *str, gdouble *transform)
 	art_affine_identity (transform);
 
 	p = str;
-	p = strchr (str, '(');
+	p = (guchar *) strchr ((const char*) str, '(');
 	if (!p)
 		return FALSE;
 	p += 1;
@@ -1109,24 +1115,24 @@ gnome_print_parse_transform (guchar *str, gdouble *transform)
 		return FALSE;
 	for (i = 0; i < 6; i++) {
 		while (*p && g_ascii_isspace (*p)) p += 1;
-		if (!strncmp (p, "SQRT2", 5)) {
+		if (!strncmp ((const char*) p, "SQRT2", 5)) {
 			t[i] = M_SQRT2;
-			e = p + 5;
-		} else if (!strncmp (p, "-SQRT2", 6)) {
+			e = (gchar *) p + 5;
+		} else if (!strncmp ((const char*) p, "-SQRT2", 6)) {
 			t[i] = -M_SQRT2;
-			e = p + 6;
-		} else if (!strncmp (p, "SQRT1_2", 7)) {
+			e = (gchar *) p + 6;
+		} else if (!strncmp ((const char*) p, "SQRT1_2", 7)) {
 			t[i] = M_SQRT1_2;
-			e = p + 7;
-		} else if (!strncmp (p, "-SQRT1_2", 8)) {
+			e = (gchar *) p + 7;
+		} else if (!strncmp ((const char*) p, "-SQRT1_2", 8)) {
 			t[i] = -M_SQRT1_2;
-			e = p + 8;
+			e = (gchar *) p + 8;
 		} else {
-			t[i] = g_ascii_strtod (p, &e);
+			t[i] = g_ascii_strtod ((const char*) p, &e);
 		}
 		if (e == (gchar *) p)
 			return FALSE;
-		p = e;
+		p = (guchar *) e;
 	}
 
 	memcpy (transform, t, 6 * sizeof (gdouble));
@@ -1148,13 +1154,13 @@ gint
 gnome_print_job_print_to_file (GnomePrintJob *job, gchar *output)
 {
 	if (output) {
-		gnome_print_config_set (job->config, "Settings.Transport.Backend",    "file");
-		gnome_print_config_set (job->config, GNOME_PRINT_KEY_OUTPUT_FILENAME, output);
+		gnome_print_config_set (job->config, (const guchar *) "Settings.Transport.Backend",    (const guchar *) "file");
+		gnome_print_config_set (job->config, (const guchar *) GNOME_PRINT_KEY_OUTPUT_FILENAME, (const guchar *) output);
 	} else {
 		/* In the future we might want to use the default or even better,
 		 * go back to the prev. selected printer (Chema)
 		 */
-		gnome_print_config_set (job->config, "Settings.Transport.Backend", "lpr");
+		gnome_print_config_set (job->config, (const guchar *) "Settings.Transport.Backend", (const guchar *) "lpr");
 	}
 	
 	return GNOME_PRINT_OK;

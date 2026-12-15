@@ -28,8 +28,8 @@
 #include "gpa-node-private.h"
 #include "gpa-state.h"
 
-static void gpa_state_class_init (GPAStateClass *klass);
-static void gpa_state_init (GPAState *key);
+static void gpa_state_class_init (gpointer g_class, gpointer class_data);
+static void gpa_state_init (GTypeInstance *instance, gpointer g_class);
 static void gpa_state_finalize (GObject *key);
 static gboolean gpa_state_set_value (GPANode *node, const guchar *value);
 static guchar *gpa_state_get_value (GPANode *node);
@@ -39,25 +39,29 @@ static GPANodeClass *parent_class = NULL;
 GType
 gpa_state_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPAStateClass),
 			NULL, NULL,
-			(GClassInitFunc) gpa_state_class_init,
+			gpa_state_class_init,
 			NULL, NULL,
 			sizeof (GPAState),
 			0,
-			(GInstanceInitFunc) gpa_state_init
+			gpa_state_init,
+			NULL
 		};
-		type = g_type_register_static (GPA_TYPE_NODE, "GPAState", &info, 0);
+		GType type = g_type_register_static (GPA_TYPE_NODE, "GPAState", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gpa_state_class_init (GPAStateClass *klass)
+gpa_state_class_init (gpointer g_class, gpointer class_data)
 {
+	GPAStateClass *klass = (GPAStateClass *) g_class;
+
 	GObjectClass *object_class;
 	GPANodeClass *node_class;
 
@@ -71,7 +75,7 @@ gpa_state_class_init (GPAStateClass *klass)
 }
 
 static void
-gpa_state_init (GPAState *key)
+gpa_state_init (GTypeInstance *instance, gpointer g_class)
 {
 }
 
@@ -79,12 +83,13 @@ static void
 gpa_state_finalize (GObject *obj)
 {
 	g_free (((GPAState *)obj)->value);
+	G_OBJECT_CLASS (parent_class)->finalize (obj);
 }
 
 GPAState *
 gpa_state_new (const char *id)
 {
-	return GPA_STATE (gpa_node_new (GPA_TYPE_STATE, id));
+	return GPA_STATE (gpa_node_new (GPA_TYPE_STATE, (const guchar *) id));
 }
 
 static gboolean
@@ -92,7 +97,7 @@ gpa_state_set_value (GPANode *node, const guchar *value)
 {
 	GPAState *state = GPA_STATE (node);
 	g_free (state->value);
-	state->value = g_strdup (value);
+	state->value = g_strdup ((const gchar *) value);
 	return TRUE;
 }
 
@@ -100,5 +105,5 @@ static guchar *
 gpa_state_get_value (GPANode *node)
 {
 	GPAState *state = GPA_STATE (node);
-	return g_strdup (state->value);
+	return (guchar *) g_strdup (state->value);
 }

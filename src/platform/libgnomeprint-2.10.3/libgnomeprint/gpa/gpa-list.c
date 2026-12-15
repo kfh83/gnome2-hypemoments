@@ -36,8 +36,8 @@ struct _GPAListClass {
 	GPANodeClass node_class;
 };
 
-static void gpa_list_class_init (GPAListClass *klass);
-static void gpa_list_init (GPAList *list);
+static void gpa_list_class_init (gpointer g_class, gpointer class_data);
+static void gpa_list_init (GTypeInstance *instance, gpointer g_class);
 
 static void      gpa_list_finalize  (GObject *object);
 static gboolean  gpa_list_verify    (GPANode *node);
@@ -47,25 +47,29 @@ static GPANodeClass *parent_class = NULL;
 
 GType
 gpa_list_get_type (void) {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPAListClass),
 			NULL, NULL,
-			(GClassInitFunc) gpa_list_class_init,
+			gpa_list_class_init,
 			NULL, NULL,
 			sizeof (GPAList),
 			0,
-			(GInstanceInitFunc) gpa_list_init
+			gpa_list_init,
+			NULL
 		};
-		type = g_type_register_static (GPA_TYPE_NODE, "GPAList", &info, 0);
+		GType type = g_type_register_static (GPA_TYPE_NODE, "GPAList", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gpa_list_class_init (GPAListClass *klass)
+gpa_list_class_init (gpointer g_class, gpointer class_data)
 {
+	GPAListClass *klass = (GPAListClass *) g_class;
+
 	GObjectClass *object_class;
 	GPANodeClass *node_class;
 
@@ -81,8 +85,10 @@ gpa_list_class_init (GPAListClass *klass)
 }
 
 static void
-gpa_list_init (GPAList *list)
+gpa_list_init (GTypeInstance *instance, gpointer g_class)
 {
+	GPAList *list = (GPAList *) instance;
+
 	list->childtype = GPA_TYPE_NODE;
 	list->can_have_default = FALSE;
 	list->def = NULL;
@@ -136,7 +142,7 @@ gpa_list_set_value (GPANode *list, const guchar *value)
 	
 	g_return_val_if_fail (GPA_IS_LIST (list), FALSE);
 
-	if (strchr (value, '.') != NULL) {
+	if (strchr ((const char*) value, '.') != NULL) {
 		g_warning ("Set default from name can't contain \".\"");
 		return FALSE;
 	}
@@ -175,7 +181,7 @@ gpa_list_set_default (GPAList *list, GPANode *def)
 	if (list->def)
 		return gpa_reference_set_reference (GPA_REFERENCE (list->def), def);
 
-	list->def = gpa_reference_new (def, "Default");
+	list->def = gpa_reference_new (def, (const guchar *) "Default");
 
 	return TRUE;
 }
@@ -199,7 +205,7 @@ gpa_list_new (GType childtype, const gchar *list_name, gboolean can_have_default
 	g_return_val_if_fail (g_type_is_a (childtype, GPA_TYPE_NODE), NULL);
 	g_return_val_if_fail (list_name != NULL, NULL);
 
-	list = (GPAList *) gpa_node_new (GPA_TYPE_LIST, list_name);
+	list = (GPAList *) gpa_node_new (GPA_TYPE_LIST, (const guchar *) list_name);
 
 	list->childtype = childtype;
 	list->can_have_default = can_have_default ? TRUE : FALSE;

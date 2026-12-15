@@ -39,19 +39,32 @@ void gnome_glyphlist_rmoveto_x (GnomeGlyphList *gl, gdouble distance);
 void gnome_glyphlist_rmoveto_y (GnomeGlyphList *gl, gdouble distance);
 
 
+static gpointer
+gnome_glyphlist_boxed_copy (gpointer gl)
+{
+	return gnome_glyphlist_ref ((GnomeGlyphList *) gl);
+}
+
+static void
+gnome_glyphlist_boxed_free (gpointer gl)
+{
+	gnome_glyphlist_unref ((GnomeGlyphList *) gl);
+}
+
 GType
 gnome_glyphlist_get_type(void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 	
-	if (type == 0) {
-		type = g_boxed_type_register_static
+	if (g_once_init_enter (&type_id)) {
+		GType type = g_boxed_type_register_static
 			("GnomeGlyphList",
-			 (GBoxedCopyFunc) gnome_glyphlist_ref,
-			 (GBoxedFreeFunc) gnome_glyphlist_unref);
+			 gnome_glyphlist_boxed_copy,
+			 gnome_glyphlist_boxed_free);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return (GType) type_id;
 }
 
 GnomeGlyphList *
@@ -669,7 +682,7 @@ gnome_glyphlist_from_text_sized_dumb (GnomeFont * font, guint32 color,
 
 	for (p = text; p && p < (text + length); p = g_utf8_next_char (p)) {
 		gint unival, glyph;
-		unival = g_utf8_get_char (p);
+		unival = g_utf8_get_char ((const char*) p);
 		glyph = gnome_font_lookup_default (font, unival);
 		gnome_glyphlist_glyph (gl, glyph);
 	}
@@ -700,7 +713,7 @@ gnome_glyphlist_from_text_dumb (GnomeFont * font, guint32 color,
 
 	return gnome_glyphlist_from_text_sized_dumb (font, color,
 						     kerning, letterspace,
-						     text, strlen (text));
+						     text, strlen ((const char*) text));
 }
 
 /**
@@ -739,7 +752,7 @@ gnome_glyphlist_text_sized_dumb (GnomeGlyphList *gl, const guchar *text, gint le
 
 	for (p = text; p && p < (text + length); p = g_utf8_next_char (p)) {
 		gint unival, glyph;
-		unival = g_utf8_get_char (p);
+		unival = g_utf8_get_char ((const char*) p);
 		glyph = gnome_font_lookup_default (font, unival);
 		gnome_glyphlist_glyph (gl, glyph);
 	}
@@ -759,7 +772,7 @@ gnome_glyphlist_text_dumb (GnomeGlyphList *gl, const guchar *text)
 	g_return_if_fail (GNOME_IS_GLYPHLIST (gl));
 	g_return_if_fail (text != NULL);
 
-	gnome_glyphlist_text_sized_dumb (gl, text, strlen (text));
+	gnome_glyphlist_text_sized_dumb (gl, text, strlen ((const char*) text));
 }
 
 static void

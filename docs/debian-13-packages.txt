@@ -70,6 +70,7 @@ ca-certificates
 libasound2-dev
 libavahi-client-dev
 libcdparanoia-dev
+libcups2-dev
 libdbus-1-dev
 libpam0g-dev
 libpulse-dev

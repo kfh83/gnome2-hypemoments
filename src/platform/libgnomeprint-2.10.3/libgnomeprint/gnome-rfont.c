@@ -28,8 +28,8 @@
 
 #include <ft2build.h>
 #include FT_FREETYPE_H
-#include <freetype/ftglyph.h>
-#include <freetype/ftbbox.h>
+#include FT_GLYPH_H
+#include FT_BBOX_H
 #include <libart_lgpl/art_misc.h>
 #include <libart_lgpl/art_affine.h>
 #include <libart_lgpl/art_vpath.h>
@@ -117,8 +117,8 @@ static gint gnome_rfont_get_num_glyphs (GnomeRFont *rfont);
 
 static GHashTable * rfonts = NULL;
 
-static void gnome_rfont_class_init (GnomeRFontClass * klass);
-static void gnome_rfont_init (GnomeRFont * rfont);
+static void gnome_rfont_class_init (gpointer g_class, gpointer class_data);
+static void gnome_rfont_init (GTypeInstance *instance, gpointer g_class);
 
 static void gnome_rfont_finalize (GObject * object);
 
@@ -133,25 +133,29 @@ static GObjectClass * parent_class;
 GType
 gnome_rfont_get_type (void)
 {
-	static GType rfont_type = 0;
-	if (!rfont_type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo rfont_info = {
 			sizeof (GnomeRFontClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_rfont_class_init,
+			gnome_rfont_class_init,
 			NULL, NULL,
 			sizeof (GnomeRFont),
 			0,
-			(GInstanceInitFunc) gnome_rfont_init
+			gnome_rfont_init,
+			NULL
 		};
-		rfont_type = g_type_register_static (G_TYPE_OBJECT, "GnomeRFont", &rfont_info, 0);
+		GType rfont_type = g_type_register_static (G_TYPE_OBJECT, "GnomeRFont", &rfont_info, 0);
+		g_once_init_leave (&type_id, rfont_type);
 	}
-	return rfont_type;
+	return (GType) type_id;
 }
 
 static void
-gnome_rfont_class_init (GnomeRFontClass * klass)
+gnome_rfont_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomeRFontClass *klass = (GnomeRFontClass *) g_class;
+
 	GObjectClass * object_class;
 
 	object_class = (GObjectClass *) klass;
@@ -162,8 +166,10 @@ gnome_rfont_class_init (GnomeRFontClass * klass)
 }
 
 static void
-gnome_rfont_init (GnomeRFont * rfont)
+gnome_rfont_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomeRFont *rfont = (GnomeRFont *) instance;
+
 	art_affine_identity (rfont->transform);
 	rfont->bpaths = g_hash_table_new (NULL, NULL);
 	rfont->svps = g_hash_table_new (NULL, NULL);
@@ -471,7 +477,10 @@ grf_ensure_slot_bbox (GnomeRFont *rfont, gint glyph)
 		status = FT_Get_Glyph (GRF_FT_FACE (rfont)->glyph, (FT_Glyph *) &ol);
 		g_return_val_if_fail (status == FT_Err_Ok, slot);
 		status = FT_Outline_Get_BBox (&ol->outline, &bbox);
-		g_return_val_if_fail (status == FT_Err_Ok, slot);
+		if (status != FT_Err_Ok) {
+			FT_Done_Glyph ((FT_Glyph) ol);
+			return slot;
+		}
 
 		/* FIXME: This is correct only if we do scaled glyphs (always?) (Lauris) */
 		if (!rfont->flipy) {
@@ -517,7 +526,7 @@ grf_ensure_slot_graymap (GnomeRFont *rfont, gint glyph)
 			return slot;
 
 		/* We deliberately allow up to 1 pixel misplacing of greek glyhs */
-		if ((GRF_COORD_INT_UPPER (slot->x1 - slot->x0) * GRF_COORD_INT_UPPER (slot->y1 - slot->y0)) <= GRF_GLYPH_GREEK_TRESHOLD) {
+		if ((GRF_COORD_INT_UPPER (slot->x1 - slot->x0) * GRF_COORD_INT_UPPER (slot->y1 - slot->y0)) <= (gint) GRF_GLYPH_GREEK_TRESHOLD) {
 			/* Render greek glyph in 4x resolution */
 			status = FT_Set_Pixel_Sizes (GRF_FT_FACE (rfont), rfont->pixel_width << 2, rfont->pixel_height << 2);
 			g_return_val_if_fail (status == FT_Err_Ok, slot);
@@ -526,10 +535,15 @@ grf_ensure_slot_graymap (GnomeRFont *rfont, gint glyph)
 			g_return_val_if_fail (status == FT_Err_Ok, slot);
 			status = FT_Get_Glyph (GRF_FT_FACE (rfont)->glyph, (FT_Glyph *) &bm);
 			g_return_val_if_fail (status == FT_Err_Ok, slot);
-			if (((FT_OutlineGlyph) bm)->outline.n_points < 3)
+			if (((FT_OutlineGlyph) bm)->outline.n_points < 3) {
+				FT_Done_Glyph ((FT_Glyph) bm);
 				return slot;
+			}
 			status = FT_Glyph_To_Bitmap ((FT_Glyph *) &bm, ft_render_mode_normal, NULL, 1);
-			g_return_val_if_fail (status == FT_Err_Ok, slot);
+			if (status != FT_Err_Ok) {
+				FT_Done_Glyph ((FT_Glyph) bm);
+				return slot;
+			}
 
 			slot->is_greek = TRUE;
 
@@ -544,7 +558,7 @@ grf_ensure_slot_graymap (GnomeRFont *rfont, gint glyph)
 					val = 0;
 					for (y = (r << 2); y < ((r + 1) << 2); y++) {
 						for (x = (c << 2); x < ((c + 1) << 2); x++) {
-							if ((y < bm->bitmap.rows) && (x < bm->bitmap.width)) {
+							if (((guint) y < bm->bitmap.rows) && ((guint) x < bm->bitmap.width)) {
 								val += bm->bitmap.buffer[y * bm->bitmap.pitch + x];
 							}
 						}
@@ -552,6 +566,7 @@ grf_ensure_slot_graymap (GnomeRFont *rfont, gint glyph)
 					slot->bd.d[r * sw + c] = val >> 4;
 				}
 			}
+			FT_Done_Glyph ((FT_Glyph) bm);
 			return slot;
 		}
 
@@ -565,14 +580,19 @@ grf_ensure_slot_graymap (GnomeRFont *rfont, gint glyph)
 		g_return_val_if_fail (status == FT_Err_Ok, slot);
 		status = FT_Get_Glyph (GRF_FT_FACE (rfont)->glyph, (FT_Glyph *) &bm);
 		g_return_val_if_fail (status == FT_Err_Ok, slot);
-		if (((FT_OutlineGlyph) bm)->outline.n_points < 3)
+		if (((FT_OutlineGlyph) bm)->outline.n_points < 3) {
+			FT_Done_Glyph ((FT_Glyph) bm);
 			return slot;
+		}
 		status = FT_Glyph_To_Bitmap ((FT_Glyph *) &bm, ft_render_mode_normal, NULL, 1);
-		g_return_val_if_fail (status == FT_Err_Ok, slot);
+		if (status != FT_Err_Ok) {
+			FT_Done_Glyph ((FT_Glyph) bm);
+			return slot;
+		}
 
 		slot->bd.px = g_new0 (guchar, sw * sh);
-		cw = MIN (bm->bitmap.width, sw);
-		ch = MIN (bm->bitmap.rows, sh);
+		cw = MIN ((gint) bm->bitmap.width, sw);
+		ch = MIN ((gint) bm->bitmap.rows, sh);
 
 		if (!rfont->flipy) {
 			for (r = 0; r < ch; r++) {
@@ -583,6 +603,7 @@ grf_ensure_slot_graymap (GnomeRFont *rfont, gint glyph)
 				memcpy (slot->bd.px + r * sw, bm->bitmap.buffer + r * bm->bitmap.pitch, cw);
 			}
 		}
+		FT_Done_Glyph ((FT_Glyph) bm);
 	}
 
 	return slot;
@@ -1003,7 +1024,7 @@ rfont_hash (gconstpointer key)
 
 	rfont = (GnomeRFont *) key;
 
-	return (guint) rfont->font;
+	return g_direct_hash (rfont->font);
 }
 
 static gint

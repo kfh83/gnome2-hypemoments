@@ -31,6 +31,7 @@
 
 #include "config.h"
 #include <stdio.h>
+#include <gmodule.h>
 #include <libgnomeprint/gnome-print.h>
 #include "gp-transport-custom.h"
 
@@ -48,8 +49,8 @@
 #endif
 #endif
 
-static void gp_transport_custom_class_init (GPTransportCustomClass *klass);
-static void gp_transport_custom_init (GPTransportCustom *tcustom);
+static void gp_transport_custom_class_init (gpointer g_class, gpointer class_data);
+static void gp_transport_custom_init (GTypeInstance *instance, gpointer g_class);
 
 static void gp_transport_custom_finalize (GObject *object);
 
@@ -58,32 +59,36 @@ static gint gp_transport_custom_open (GnomePrintTransport *transport);
 static gint gp_transport_custom_close (GnomePrintTransport *transport);
 static gint gp_transport_custom_write (GnomePrintTransport *transport, const guchar *buf, gint len);
 
-GType gnome_print__transport_get_type (void);
+G_MODULE_EXPORT GType gnome_print__transport_get_type (void);
 
 static GnomePrintTransportClass *parent_class = NULL;
 
 GType
 gp_transport_custom_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPTransportCustomClass),
 			NULL, NULL,
-			(GClassInitFunc) gp_transport_custom_class_init,
+			gp_transport_custom_class_init,
 			NULL, NULL,
 			sizeof (GPTransportCustom),
 			0,
-			(GInstanceInitFunc) gp_transport_custom_init
+			gp_transport_custom_init,
+			NULL
 		};
-		type = g_type_register_static (GNOME_TYPE_PRINT_TRANSPORT, "GPTransportCustom", &info, 0);
+		GType type = g_type_register_static (GNOME_TYPE_PRINT_TRANSPORT, "GPTransportCustom", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gp_transport_custom_class_init (GPTransportCustomClass *klass)
+gp_transport_custom_class_init (gpointer g_class, gpointer class_data)
 {
+	GPTransportCustomClass *klass = (GPTransportCustomClass *) g_class;
+
 	GObjectClass *object_class;
 	GnomePrintTransportClass *transport_class;
 
@@ -101,8 +106,10 @@ gp_transport_custom_class_init (GPTransportCustomClass *klass)
 }
 
 static void
-gp_transport_custom_init (GPTransportCustom *tcustom)
+gp_transport_custom_init (GTypeInstance *instance, gpointer g_class)
 {
+	GPTransportCustom *tcustom = (GPTransportCustom *) instance;
+
 	tcustom->command = NULL;
 	tcustom->pipe = NULL;
 }
@@ -136,7 +143,7 @@ gp_transport_custom_construct (GnomePrintTransport *transport)
 
 	tcustom = GP_TRANSPORT_CUSTOM (transport);
 
-	value = gnome_print_config_get (transport->config, "Settings.Transport.Backend.Command");
+	value = gnome_print_config_get (transport->config, (const guchar *) "Settings.Transport.Backend.Command");
 
 	if (value && *value) {
 		tcustom->command = value;
@@ -154,13 +161,13 @@ gp_transport_custom_open (GnomePrintTransport *transport)
 	tcustom = GP_TRANSPORT_CUSTOM (transport);
 
 	if (tcustom->command) {
-		command = g_strdup (tcustom->command);
+		command = (guchar *) g_strdup ((const gchar *) tcustom->command);
 	} else {
 		/* FIXME: Should we use other default? */
-		command = g_strdup ("lpr");
+		command = (guchar *) g_strdup ("lpr");
 	}
 
-	tcustom->pipe = popen (command,
+	tcustom->pipe = popen ((const char*) command,
 #ifdef G_OS_WIN32
 			       "wb"
 #else
@@ -217,7 +224,7 @@ gp_transport_custom_write (GnomePrintTransport *transport, const guchar *buf, gi
 	return len;
 }
 
-GType
+G_MODULE_EXPORT GType
 gnome_print__transport_get_type (void)
 {
 	return GP_TYPE_TRANSPORT_CUSTOM;

@@ -46,8 +46,8 @@ struct _GnomePrintMultipageClass {
 	GnomePrintContextClass parent_class;
 };
 
-static void gnome_print_multipage_class_init (GnomePrintMultipageClass *klass);
-static void gnome_print_multipage_init (GnomePrintMultipage *multipage);
+static void gnome_print_multipage_class_init (gpointer g_class, gpointer class_data);
+static void gnome_print_multipage_init (GTypeInstance *instance, gpointer g_class);
 
 static void gnome_print_multipage_finalize (GObject *object);
 
@@ -70,25 +70,29 @@ static GnomePrintContextClass *parent_class = NULL;
 GType
 gnome_print_multipage_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GnomePrintMultipageClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_print_multipage_class_init,
+			gnome_print_multipage_class_init,
 			NULL, NULL,
 			sizeof (GnomePrintMultipage),
 			0,
-			(GInstanceInitFunc) gnome_print_multipage_init
+			gnome_print_multipage_init,
+			NULL
 		};
-		type = g_type_register_static (GNOME_TYPE_PRINT_CONTEXT, "GnomePrintMultipage", &info, 0);
+		GType type = g_type_register_static (GNOME_TYPE_PRINT_CONTEXT, "GnomePrintMultipage", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gnome_print_multipage_class_init (GnomePrintMultipageClass *klass)
+gnome_print_multipage_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomePrintMultipageClass *klass = (GnomePrintMultipageClass *) g_class;
+
 	GObjectClass *object_class;
 	GnomePrintContextClass *pc_class;
 
@@ -118,8 +122,10 @@ gnome_print_multipage_class_init (GnomePrintMultipageClass *klass)
 }
 
 static void
-gnome_print_multipage_init (GnomePrintMultipage *multipage)
+gnome_print_multipage_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomePrintMultipage *multipage = (GnomePrintMultipage *) instance;
+
 	multipage->affines = NULL;
 	multipage->subpage = NULL;
 	multipage->subpc = NULL;

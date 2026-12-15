@@ -1,5 +1,5 @@
 /*
- * Copyright © 2002, 2003 Sun Microsystems, Inc.
+ * Copyright Â© 2002, 2003 Sun Microsystems, Inc.
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -94,10 +94,6 @@ typedef struct {
 #define _inline static
 #endif
 
-_inline guint32 mkTag(guint8 a, guint8 b, guint8 c, guint8 d) {
-    return (a << 24) | (b << 16) | (c << 8) | d;
-}
-
 /*- Data access macros for data stored in big-endian or little-endian format */
 _inline gint16 GetInt16(const guint8 *ptr, size_t offset, int bigendian)
 {
@@ -126,40 +122,6 @@ _inline guint16 GetUInt16(const guint8 *ptr, size_t offset, int bigendian)
 
     return t;
 }
-
-_inline gint32  GetInt32(const guint8 *ptr, size_t offset, int bigendian)
-{
-    gint32 t;
-    assert(ptr != 0);
-    
-    if (bigendian) {
-        t = (ptr+offset)[0] << 24 | (ptr+offset)[1] << 16 |
-            (ptr+offset)[2] << 8  | (ptr+offset)[3];
-    } else {
-        t = (ptr+offset)[3] << 24 | (ptr+offset)[2] << 16 |
-            (ptr+offset)[1] << 8  | (ptr+offset)[0];
-    }
-        
-    return t;
-}
-
-_inline guint32 GetUInt32(const guint8 *ptr, size_t offset, int bigendian)
-{
-    guint32 t;
-    assert(ptr != 0);
-    
-
-    if (bigendian) {
-        t = (ptr+offset)[0] << 24 | (ptr+offset)[1] << 16 |
-            (ptr+offset)[2] << 8  | (ptr+offset)[3];
-    } else {
-        t = (ptr+offset)[3] << 24 | (ptr+offset)[2] << 16 |
-            (ptr+offset)[1] << 8  | (ptr+offset)[0];
-    }
-        
-    return t;
-}
-
 
 _inline void PutInt16(gint16 val, guint8 *ptr, size_t offset, int bigendian)
 {
@@ -208,24 +170,6 @@ _inline void PutUInt32(guint32 val, guint8 *ptr, size_t offset, int bigendian)
 
 }
 
-
-_inline void PutInt32(gint32 val, guint8 *ptr, size_t offset, int bigendian)
-{
-    assert(ptr != 0);
-
-    if (bigendian) {
-        ptr[offset] = (val >> 24) & 0xFF;
-        ptr[offset+1] = (val >> 16) & 0xFF;
-        ptr[offset+2] = (val >> 8) & 0xFF;
-        ptr[offset+3] = val & 0xFF;
-    } else {
-        ptr[offset+3] = (val >> 24) & 0xFF;
-        ptr[offset+2] = (val >> 16) & 0xFF;
-        ptr[offset+1] = (val >> 8) & 0xFF;
-        ptr[offset] = val & 0xFF;
-    }
-
-}
 
 static int TableEntryCompareF(const void *l, const void *r)
 {
@@ -398,7 +342,7 @@ int StreamToMemory(TrueTypeCreator *_this, guint8 **ptr, guint32 *length)
     free(te);
 
     p = (guint32 *) ttf;
-    for (i = 0; i < s / 4; i++) checkSumAdjustment += p[i];
+    for (i = 0; (guint32) i < s / 4; i++) checkSumAdjustment += p[i];
     PutUInt32(0xB1B0AFBA - checkSumAdjustment, head, 8, 1);
 
     *ptr = ttf;
@@ -576,7 +520,7 @@ static void TrueTypeTableDispose_cmap(TrueTypeTable *_this)
 {
     table_cmap *t;
     CmapSubTable *s;
-    int i;
+    guint i;
     
     if (_this) {
         t = (table_cmap *) _this->data;
@@ -737,7 +681,7 @@ static guint8 *PackCmapType0(CmapSubTable *s, guint32 *length)
 {
     guint8 *ptr = smalloc(262);
     guint8 *p = ptr + 6;
-    int i, j;
+    guint32 i, j;
     guint16 g;
 
     PutUInt16(0, ptr, 0, 1);
@@ -769,7 +713,7 @@ static int GetRawData_cmap(TrueTypeTable *_this, guint8 **ptr, guint32 *len, gui
     table_cmap *t;
     guint8 **subtables;
     guint32 *sizes;            /* of subtables */
-    int i;
+    guint i;
     guint32 tlen = 0;
     guint32 l;
     guint32 cmapsize;
@@ -1190,7 +1134,7 @@ TrueTypeTable *TrueTypeTableNew_post(guint32 format,
 void TrueTypeTableDispose(TrueTypeTable *_this)
 {
     /* XXX do a binary search */
-    int i;
+    gsize i;
 
     assert(_this != 0);
 
@@ -1208,7 +1152,7 @@ void TrueTypeTableDispose(TrueTypeTable *_this)
 int GetRawData(TrueTypeTable *_this, guint8 **ptr, guint32 *len, guint32 *tag)
 {
     /* XXX do a binary search */
-    int i;
+    gsize i;
 
     assert(_this != 0);
     assert(ptr != 0);
@@ -1245,7 +1189,7 @@ void cmapAdd(TrueTypeTable *table, guint32 id, guint32 c, guint32 g)
 
     found = 0;
 
-    for (i = 0; i < t->n; i++) {
+    for (i = 0; (guint32) i < t->n; i++) {
         if (s[i].id == id) {
             found = 1;
             break;
@@ -1255,8 +1199,7 @@ void cmapAdd(TrueTypeTable *table, guint32 id, guint32 c, guint32 g)
     if (!found) {
         if (t->n == t->m) {
             CmapSubTable *tmp;
-            tmp = scalloc(t->m + CMAP_SUBTABLE_INCR, sizeof(CmapSubTable)); 
-            memset(tmp, 0, t->m + CMAP_SUBTABLE_INCR * sizeof(CmapSubTable));
+            tmp = scalloc(t->m + CMAP_SUBTABLE_INCR, sizeof(CmapSubTable));
             memcpy(tmp, s, sizeof(CmapSubTable) * t->m);
             t->m += CMAP_SUBTABLE_INCR;
             free(s);
@@ -1264,12 +1207,12 @@ void cmapAdd(TrueTypeTable *table, guint32 id, guint32 c, guint32 g)
             t->s = s;
         }
 
-        for (i = 0; i < t->n; i++) {
+        for (i = 0; (guint32) i < t->n; i++) {
             if (s[i].id > id) break;
         }
 
-        if (i < t->n) {
-            memmove(s+i+1, s+i, t->n-i);
+        if ((guint32) i < t->n) {
+            memmove(s+i+1, s+i, (t->n - i) * sizeof(CmapSubTable));
         }
 
         t->n++;
@@ -1331,7 +1274,7 @@ guint32 glyfAdd(TrueTypeTable *table, GlyphData *glyphdata, TrueTypeFont *fnt)
         listPositionAt(glyphlist, 1);       /* glyphData->glyphID is always the first glyph on the list */
         do {
             int found = 0;
-            currentID = (guint32) listCurrent(glyphlist);
+            currentID = GPOINTER_TO_UINT (listCurrent(glyphlist));
             /* XXX expensive! should be rewritten with sorted arrays! */
             listToFirst(l);
             do {
@@ -1438,7 +1381,7 @@ static void ProcessTables(TrueTypeCreator *tt)
         /* XXX if (gd->nbytes & 1) glyfLen++; */
 
 
-        assert(gd->newID == i);
+        assert(gd->newID == (guint32) i);
         gid[i++] = gd->glyphID;
         /* gd->glyphID = i++; */
 
@@ -1486,7 +1429,7 @@ static void ProcessTables(TrueTypeCreator *tt)
             guint16 flags, index;
             guint8 *ptr = gd->ptr + 10;
             do {
-                int j;
+                guint j;
                 flags = GetUInt16(ptr, 0, 1);
                 index = GetUInt16(ptr, 2, 1);
                 /* XXX use the sorted array of old to new glyphID mapping and do a binary search */
@@ -1566,19 +1509,6 @@ static void ProcessTables(TrueTypeCreator *tt)
     PutUInt16(maxCompositePoints, maxp->data, 10, 1);
     PutUInt16(maxCompositeContours, maxp->data, 12, 1);
 
-#if 0
-    /* XXX do not overwrite the existing data. Fix: re-calculate these numbers here */
-    PutUInt16(2, maxp->data, 14, 1);                        /* maxZones is always 2       */
-    PutUInt16(0, maxp->data, 16, 1);                        /* maxTwilightPoints          */
-    PutUInt16(0, maxp->data, 18, 1);                        /* maxStorage                 */
-    PutUInt16(0, maxp->data, 20, 1);                        /* maxFunctionDefs            */
-    PutUint16(0, maxp->data, 22, 1);                        /* maxInstructionDefs         */
-    PutUint16(0, maxp->data, 24, 1);                        /* maxStackElements           */
-    PutUint16(0, maxp->data, 26, 1);                        /* maxSizeOfInstructions      */
-    PutUint16(0, maxp->data, 28, 1);                        /* maxComponentElements       */
-    PutUint16(0, maxp->data, 30, 1);                        /* maxComponentDepth          */
-#endif
-
     /*
      * Generate an htmx table and update hhea table
      */
@@ -1594,8 +1524,8 @@ static void ProcessTables(TrueTypeCreator *tt)
     hmtxPtr = ttmalloc(hmtxSize);
     p1 = hmtxPtr;
 
-    for (i = 0; i < nGlyphs; i++) {
-        if (i < nGlyphs - nlsb) {
+    for (i = 0; (guint32) i < nGlyphs; i++) {
+        if ((guint32) i < nGlyphs - nlsb) {
             PutUInt16(met[i].adv, p1, 0, 1);
             PutUInt16(met[i].sb, p1, 2, 1);
             p1 += 4;

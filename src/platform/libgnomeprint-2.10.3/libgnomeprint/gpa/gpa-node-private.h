@@ -40,7 +40,7 @@ G_BEGIN_DECLS
 #define GPA_NODE_UNSET_FLAGS(n,f) (GPA_NODE(n)->flags &= (~f))
 
 #define GPA_NODE_ID(n)           (n ? g_quark_to_string (GPA_NODE (n)->qid) : NULL)
-#define GPA_NODE_ID_COMPARE(n,s) ((s) && (g_quark_try_string (s) == GPA_NODE (n)->qid))
+#define GPA_NODE_ID_COMPARE(n,s) ((s) && (g_quark_try_string ((const gchar *) (s)) == GPA_NODE (n)->qid))
 #define GPA_NODE_PARENT(n)       (GPA_NODE (n)->parent)
 
 typedef enum {

@@ -14,17 +14,7 @@
  *
  *  You should have received a copy of the GNU Library General Public
  *  License along with this program; if not, write to the Free Software
- *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
- *
- *  Authors:
- *    Dave Camp <dave@ximian.com>
- *    Chema Celorio <chema@celorio.com>
- *    Lauris Kaplinski <lauris@ximian.com>
- *    Miguel de Icaza <miguel@kernel.org>
- *    Raph Levien <raph@acm.org>
- *
- *  Copyright (C) 1999-2002 Ximian Inc. and authors
- *
+ *  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  */
 
 #define __GP_TRANSPORT_CUPS_C__
@@ -34,9 +24,11 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <fcntl.h>
+#include <stdio.h>
 #include <unistd.h>
 #include <locale.h>
 
+#include <gmodule.h>
 #include <cups/cups.h>
 #include <libgnomeprint/gnome-print.h>
 #include <libgnomeprint/gnome-print-transport.h>
@@ -64,53 +56,49 @@ struct _GPTransportCupsClass {
 };
 
 GType gp_transport_cups_get_type (void);
+G_MODULE_EXPORT GType gnome_print__transport_get_type (void);
 
-
-static void gp_transport_cups_class_init (GPTransportCupsClass *klass);
-static void gp_transport_cups_init (GPTransportCups *transport);
-
+static void gp_transport_cups_class_init (gpointer g_class, gpointer class_data);
+static void gp_transport_cups_init (GTypeInstance *instance, gpointer g_class);
 static void gp_transport_cups_finalize (GObject *object);
 
 static gint gp_transport_cups_construct (GnomePrintTransport *transport);
 static gint gp_transport_cups_open (GnomePrintTransport *transport);
 static gint gp_transport_cups_close (GnomePrintTransport *transport);
 static gint gp_transport_cups_write (GnomePrintTransport *transport, const guchar *buf, gint len);
-
 static gint gp_transport_cups_print_file (GnomePrintTransport *transport, const guchar *filename);
-
-GType gnome_print__transport_get_type (void);
 
 static GnomePrintTransportClass *parent_class = NULL;
 
 GType
 gp_transport_cups_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPTransportCupsClass),
 			NULL, NULL,
-			(GClassInitFunc) gp_transport_cups_class_init,
+			gp_transport_cups_class_init,
 			NULL, NULL,
 			sizeof (GPTransportCups),
 			0,
-			(GInstanceInitFunc) gp_transport_cups_init
+			gp_transport_cups_init,
+			NULL
 		};
-		type = g_type_register_static (GNOME_TYPE_PRINT_TRANSPORT, "GPTransportCups", &info, 0);
+		GType type = g_type_register_static (GNOME_TYPE_PRINT_TRANSPORT, "GPTransportCups", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return type_id;
 }
 
 static void
-gp_transport_cups_class_init (GPTransportCupsClass *klass)
+gp_transport_cups_class_init (gpointer g_class, gpointer class_data)
 {
-	GnomePrintTransportClass *transport_class;
-	GObjectClass *object_class;
+	GnomePrintTransportClass *transport_class = GNOME_PRINT_TRANSPORT_CLASS (g_class);
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 
-	object_class                = (GObjectClass *) klass;
-	transport_class             = (GnomePrintTransportClass *) klass;
-
-	parent_class                = g_type_class_peek_parent (klass);
+	parent_class                = g_type_class_peek_parent (g_class);
 
 	object_class->finalize      = gp_transport_cups_finalize;
 
@@ -118,13 +106,14 @@ gp_transport_cups_class_init (GPTransportCupsClass *klass)
 	transport_class->open       = gp_transport_cups_open;
 	transport_class->close      = gp_transport_cups_close;
 	transport_class->write      = gp_transport_cups_write;
-
 	transport_class->print_file = gp_transport_cups_print_file;
 }
 
 static void
-gp_transport_cups_init (GPTransportCups *transport)
+gp_transport_cups_init (GTypeInstance *instance, gpointer g_class)
 {
+	GPTransportCups *transport = GP_TRANSPORT_CUPS (instance);
+
 	transport->file = NULL;
 	transport->printer = NULL;
 	transport->temp_file = NULL;
@@ -133,18 +122,16 @@ gp_transport_cups_init (GPTransportCups *transport)
 static void
 gp_transport_cups_finalize (GObject *object)
 {
-	GPTransportCups *transport;
-
-	transport = GP_TRANSPORT_CUPS (object);
+	GPTransportCups *transport = GP_TRANSPORT_CUPS (object);
 
 	if (transport->file != NULL) {
 		g_warning ("Destroying GPTransportCups with open file descriptor");
+		fclose (transport->file);
+		transport->file = NULL;
 	}
 
-	if (transport->temp_file) {
-		g_free (transport->temp_file);
-		transport->temp_file = NULL;
-	}
+	g_free (transport->temp_file);
+	transport->temp_file = NULL;
 
 	g_free (transport->printer);
 	transport->printer = NULL;
@@ -155,22 +142,19 @@ gp_transport_cups_finalize (GObject *object)
 static gint
 gp_transport_cups_construct (GnomePrintTransport *gp_transport)
 {
-	GPTransportCups *transport;
+	GPTransportCups *transport = GP_TRANSPORT_CUPS (gp_transport);
 	guchar *printer;
 
-	transport = GP_TRANSPORT_CUPS (gp_transport);
-
-	/* FIXME: this used to be Settings.Transport.Backend.Printer */
-	printer = gnome_print_config_get (gp_transport->config, "Printer");
-	if (!printer) {
+	printer = gnome_print_config_get (gp_transport->config, (const guchar *) "Printer");
+	if (printer == NULL) {
 		g_warning ("Could not find \"Settings.Transport.Backend.Printer\"");
 		return GNOME_PRINT_ERROR_UNKNOWN;
 	}
-	
-	transport->printer = printer;
-	transport->temp_file = g_build_filename(g_get_tmp_dir (), 
-						"gnome-print-cups-XXXXXX", 
-						NULL);
+
+	transport->printer = (char *) printer;
+	transport->temp_file = g_build_filename (g_get_tmp_dir (),
+						 "gnome-print-cups-XXXXXX",
+						 NULL);
 
 	return GNOME_PRINT_OK;
 }
@@ -178,10 +162,8 @@ gp_transport_cups_construct (GnomePrintTransport *gp_transport)
 static gint
 gp_transport_cups_open (GnomePrintTransport *gp_transport)
 {
-	GPTransportCups *transport;
+	GPTransportCups *transport = GP_TRANSPORT_CUPS (gp_transport);
 	gint fd;
-
-	transport = GP_TRANSPORT_CUPS (gp_transport);
 
 	g_return_val_if_fail (transport->temp_file != NULL, GNOME_PRINT_ERROR_UNKNOWN);
 
@@ -192,8 +174,9 @@ gp_transport_cups_open (GnomePrintTransport *gp_transport)
 	}
 
 	transport->file = fdopen (fd, "r+");
-
 	if (transport->file == NULL) {
+		close (fd);
+		unlink (transport->temp_file);
 		g_warning ("Opening file %s for output failed", transport->temp_file);
 		return GNOME_PRINT_ERROR_UNKNOWN;
 	}
@@ -204,113 +187,121 @@ gp_transport_cups_open (GnomePrintTransport *gp_transport)
 static gint
 get_job_options (GnomePrintConfig *config, cups_option_t **options)
 {
-	gchar *value;
+	guchar *value;
+	gboolean duplex = FALSE;
+	gboolean tumble = FALSE;
 	gint num = 0;
 
-	value = gnome_print_config_get (config, GNOME_PRINT_KEY_PAPER_SOURCE);
+	*options = NULL;
 
+	value = gnome_print_config_get (config, (const guchar *) GNOME_PRINT_KEY_PAPER_SOURCE);
 	if (value != NULL) {
-		num = cupsAddOption ("InputSlot", value, num, options);
+		num = cupsAddOption (CUPS_MEDIA_SOURCE, (const char *) value, num, options);
+		num = cupsAddOption ("InputSlot", (const char *) value, num, options);
 		g_free (value);
 	}
-	
-	value = gnome_print_config_get (config, GNOME_PRINT_KEY_HOLD);
 
+	value = gnome_print_config_get (config, (const guchar *) GNOME_PRINT_KEY_HOLD);
 	if (value != NULL) {
-		num = cupsAddOption ("job-hold-until", value, num, options);
+		num = cupsAddOption ("job-hold-until", (const char *) value, num, options);
 		g_free (value);
 	}
-	
+
+	if (gnome_print_config_get_boolean (config, (const guchar *) GNOME_PRINT_KEY_DUPLEX, &duplex)) {
+		gnome_print_config_get_boolean (config, (const guchar *) GNOME_PRINT_KEY_TUMBLE, &tumble);
+		if (duplex)
+			num = cupsAddOption (CUPS_SIDES,
+					     tumble ? CUPS_SIDES_TWO_SIDED_LANDSCAPE : CUPS_SIDES_TWO_SIDED_PORTRAIT,
+					     num, options);
+		else
+			num = cupsAddOption (CUPS_SIDES, CUPS_SIDES_ONE_SIDED, num, options);
+	}
+
 	return num;
 }
-	
 
 static gint
 gp_transport_cups_close (GnomePrintTransport *gp_transport)
 {
-	GPTransportCups *transport;
-	cups_option_t *options;
+	GPTransportCups *transport = GP_TRANSPORT_CUPS (gp_transport);
+	cups_option_t *options = NULL;
 	gint num_options;
-	char *title;
+	guchar *title;
+	int job_id;
 
-	transport = GP_TRANSPORT_CUPS (gp_transport);
-
-	g_return_val_if_fail (transport->file != NULL,
-			      GNOME_PRINT_ERROR_UNKNOWN);
+	g_return_val_if_fail (transport->file != NULL, GNOME_PRINT_ERROR_UNKNOWN);
 
 	if (fclose (transport->file) < 0) {
+		transport->file = NULL;
+		unlink (transport->temp_file);
 		g_warning ("Closing output file failed");
 		return GNOME_PRINT_ERROR_UNKNOWN;
 	}
 	transport->file = NULL;
 
-	title = gnome_print_config_get (gp_transport->config, 
-					GNOME_PRINT_KEY_DOCUMENT_NAME);
+	title = gnome_print_config_get (gp_transport->config,
+					(const guchar *) GNOME_PRINT_KEY_DOCUMENT_NAME);
 	num_options = get_job_options (gp_transport->config, &options);
-	
-	cupsPrintFile (transport->printer, 
-		       transport->temp_file, 
-		       title, num_options, options);
+
+	job_id = cupsPrintFile (transport->printer,
+				transport->temp_file,
+				title ? (const char *) title : "Untitled",
+				num_options, options);
 	cupsFreeOptions (num_options, options);
 
 	unlink (transport->temp_file);
 	g_free (title);
-	
-	return GNOME_PRINT_OK;
+
+	return job_id > 0 ? GNOME_PRINT_OK : GNOME_PRINT_ERROR_UNKNOWN;
 }
 
 static gint
 gp_transport_cups_write (GnomePrintTransport *gp_transport, const guchar *buf, gint len)
 {
-	GPTransportCups *transport;
-	gint l;
+	GPTransportCups *transport = GP_TRANSPORT_CUPS (gp_transport);
+	gint remaining;
 
-	transport = GP_TRANSPORT_CUPS (gp_transport);
+	g_return_val_if_fail (transport->file != NULL, GNOME_PRINT_ERROR_UNKNOWN);
+	g_return_val_if_fail (len >= 0, GNOME_PRINT_ERROR_UNKNOWN);
 
-	g_return_val_if_fail (transport->file != NULL,
-			      GNOME_PRINT_ERROR_UNKNOWN);
-
-	l = len;
-	while (l > 0) {
-		size_t written;
-		written = fwrite (buf, sizeof (guchar), len, transport->file);
-		if (written < 0) {
+	remaining = len;
+	while (remaining > 0) {
+		size_t written = fwrite (buf, 1, (size_t) remaining, transport->file);
+		if (written == 0 && ferror (transport->file)) {
 			g_warning ("Writing output file failed");
 			return GNOME_PRINT_ERROR_UNKNOWN;
 		}
 		buf += written;
-		l -= written;
+		remaining -= (gint) written;
 	}
 
 	return len;
 }
 
-
 static gint
 gp_transport_cups_print_file (GnomePrintTransport *gp_transport, const guchar *filename)
 {
-	GPTransportCups *transport;
-	cups_option_t *options;
+	GPTransportCups *transport = GP_TRANSPORT_CUPS (gp_transport);
+	cups_option_t *options = NULL;
 	gint num_options;
-	char *title;
+	guchar *title;
+	int job_id;
 
-	transport = GP_TRANSPORT_CUPS (gp_transport);
-
-	title = gnome_print_config_get (gp_transport->config, 
-					GNOME_PRINT_KEY_DOCUMENT_NAME);
+	title = gnome_print_config_get (gp_transport->config,
+					(const guchar *) GNOME_PRINT_KEY_DOCUMENT_NAME);
 	num_options = get_job_options (gp_transport->config, &options);
-	
-	cupsPrintFile (transport->printer, 
-		       filename, title, 
-		       num_options, options);
-	cupsFreeOptions (num_options, options);
 
+	job_id = cupsPrintFile (transport->printer,
+				(const char *) filename,
+				title ? (const char *) title : "Untitled",
+				num_options, options);
+	cupsFreeOptions (num_options, options);
 	g_free (title);
-	
-	return GNOME_PRINT_OK;
+
+	return job_id > 0 ? GNOME_PRINT_OK : GNOME_PRINT_ERROR_UNKNOWN;
 }
 
-GType
+G_MODULE_EXPORT GType
 gnome_print__transport_get_type (void)
 {
 	return GP_TYPE_TRANSPORT_CUPS;

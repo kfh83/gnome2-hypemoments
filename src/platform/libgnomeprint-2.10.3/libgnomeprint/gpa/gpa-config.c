@@ -40,8 +40,8 @@ struct _GPAConfigClass {
 	GPANodeClass node_class;
 };
 
-static void gpa_config_class_init (GPAConfigClass *klass);
-static void gpa_config_init (GPAConfig *config);
+static void gpa_config_class_init (gpointer g_class, gpointer class_data);
+static void gpa_config_init (GTypeInstance *instance, gpointer g_class);
 
 static void gpa_config_finalize (GObject *object);
 
@@ -53,25 +53,29 @@ static GPANodeClass *parent_class;
 GType
 gpa_config_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPAConfigClass),
 			NULL, NULL,
-			(GClassInitFunc) gpa_config_class_init,
+			gpa_config_class_init,
 			NULL, NULL,
 			sizeof (GPAConfig),
 			0,
-			(GInstanceInitFunc) gpa_config_init
+			gpa_config_init,
+			NULL
 		};
-		type = g_type_register_static (GPA_TYPE_NODE, "GPAConfig", &info, 0);
+		GType type = g_type_register_static (GPA_TYPE_NODE, "GPAConfig", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gpa_config_class_init (GPAConfigClass *klass)
+gpa_config_class_init (gpointer g_class, gpointer class_data)
 {
+	GPAConfigClass *klass = (GPAConfigClass *) g_class;
+
 	GObjectClass *object_class;
 	GPANodeClass *node_class;
 
@@ -120,12 +124,14 @@ gpa_config_printer_modified (GPANode *node)
 }
 
 static void
-gpa_config_init (GPAConfig *config)
+gpa_config_init (GTypeInstance *instance, gpointer g_class)
 {
+	GPAConfig *config = (GPAConfig *) instance;
+
 	GPANode *p, *s;
 
-	p = GPA_NODE (gpa_reference_new_emtpy ("Printer"));
-	s = GPA_NODE (gpa_reference_new_emtpy ("Settings"));
+	p = GPA_NODE (gpa_reference_new_emtpy ((const guchar *) "Printer"));
+	s = GPA_NODE (gpa_reference_new_emtpy ((const guchar *) "Settings"));
 
 	config->printer  = gpa_node_attach (GPA_NODE (config), p);
 	config->settings = gpa_node_attach (GPA_NODE (config), s);
@@ -170,7 +176,7 @@ gpa_config_new_full (GPAPrinter *printer, GPASettings * settings)
 	g_return_val_if_fail (GPA_IS_PRINTER (printer), NULL);
 	g_return_val_if_fail (GPA_IS_SETTINGS (settings), NULL);
 	
-	config = (GPAConfig *) gpa_node_new (GPA_TYPE_CONFIG, "GpaConfigRootNode");
+	config = (GPAConfig *) gpa_node_new (GPA_TYPE_CONFIG, (const guchar *) "GpaConfigRootNode");
 
 	gpa_reference_set_reference (GPA_REFERENCE (config->printer),  GPA_NODE (printer));
 	gpa_reference_set_reference (GPA_REFERENCE (config->settings), GPA_NODE (settings));
@@ -247,11 +253,11 @@ gpa_config_to_string (GPAConfig *config, guint flags)
 	g_return_val_if_fail (GPA_IS_PRINTER  (printer),  NULL);
 	g_return_val_if_fail (GPA_IS_SETTINGS (settings), NULL);
 
-	doc = xmlNewDoc ("1.0");
-	root = xmlNewDocNode (doc, NULL, "GnomePrintConfig", NULL);
-	xmlSetProp (root, "Version", "2.1");
-	xmlSetProp (root, "LibgnomeprintVersion", VERSION);
-	xmlSetProp (root, "SelectedSettings", gpa_node_id (settings));
+	doc = xmlNewDoc (BAD_CAST "1.0");
+	root = xmlNewDocNode (doc, NULL, BAD_CAST "GnomePrintConfig", NULL);
+	xmlSetProp (root, BAD_CAST "Version", BAD_CAST "2.1");
+	xmlSetProp (root, BAD_CAST "LibgnomeprintVersion", BAD_CAST VERSION);
+	xmlSetProp (root, BAD_CAST "SelectedSettings", gpa_node_id (settings));
 	xmlDocSetRootElement (doc, root);
 
 	node = gpa_settings_to_tree (GPA_SETTINGS (settings));
@@ -259,7 +265,7 @@ gpa_config_to_string (GPAConfig *config, guint flags)
 	xmlAddChild (root, node);
 
 	xmlDocDumpFormatMemory	(doc, &xml_str, &size, TRUE);
-	str = g_strndup (xml_str, size);
+	str = g_strndup ((const char*) xml_str, size);
 	xmlFree (xml_str);
 
 	xmlFreeDoc (doc);
@@ -287,25 +293,25 @@ gpa_config_from_string (const gchar *str, guint flags)
 	if (!str || !str[0])
 		goto config_from_string_done;
 	
-	doc = xmlParseDoc ((char*) str);
+	doc = xmlParseDoc (BAD_CAST (char*) str);
 	if (!doc) {
 		g_warning ("Could not parse GPAConfig from string");
 		goto config_from_string_done;
 	}
 
 	tree = doc->xmlRootNode;
-	if (strcmp (tree->name, "GnomePrintConfig")) {
+	if (strcmp ((const char*) tree->name, "GnomePrintConfig")) {
 		g_warning ("Root node should be <GnomePrintConfig>, node found is <%s>", tree->name);
 		goto config_from_string_done;
 	}
 	
-	version = xmlGetProp (tree, "Version");
-	if (!version || strcmp (version, "2.1")) {
+	version = xmlGetProp (tree, BAD_CAST "Version");
+	if (!version || strcmp ((const char*) version, "2.1")) {
 		g_warning ("Invalid GnomePrintConfig version");
 		goto config_from_string_done;
 	}
 
-	settings_id = xmlGetProp (tree, "SelectedSettings");
+	settings_id = xmlGetProp (tree, BAD_CAST "SelectedSettings");
         if (!settings_id) {
 		g_warning ("Settings ID not found, invalid GnomePrintConfig");
 		goto config_from_string_done;
@@ -318,15 +324,15 @@ gpa_config_from_string (const gchar *str, guint flags)
 		if (!node->name)
 			continue;
 		
-		if (strcmp (node->name, "Settings"))
+		if (strcmp ((const char*) node->name, "Settings"))
 			continue;
 
-		child_id = xmlGetProp (node, "Id");
+		child_id = xmlGetProp (node, BAD_CAST "Id");
 
 		if (!child_id)
 			continue;
 
-		if (strcmp (child_id, settings_id)) {
+		if (strcmp ((const char*) child_id, (const char*) settings_id)) {
 			my_xmlFree (child_id);
 			continue;
 		}
@@ -339,14 +345,14 @@ gpa_config_from_string (const gchar *str, guint flags)
 		goto config_from_string_done;
 	}
 
-	model_id   = xmlGetProp (node, "Model");
-	printer_id = xmlGetProp (node, "Printer");
+	model_id   = xmlGetProp (node, BAD_CAST "Model");
+	printer_id = xmlGetProp (node, BAD_CAST "Printer");
 	if (!model_id || !printer_id || !model_id[0] || !printer_id[0]) {
 		g_warning ("Model or Printer id missing or invalid from GnomePrintConfig");
 		goto config_from_string_done;
 	}
 	
-	model = (GPAModel *) gpa_model_hash_lookup (model_id);
+	model = (GPAModel *) gpa_model_hash_lookup ((const char*) model_id);
 	if (!model) {
 		/* Right now we just drop the old config, this will happen when a printer
 		 * is removed from the system or if we are loading a seralized GnomePrintConfig

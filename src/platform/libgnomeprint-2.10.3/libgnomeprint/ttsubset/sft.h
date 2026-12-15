@@ -1,5 +1,5 @@
 /*
- * Copyright © 2002, 2003 Sun Microsystems, Inc.
+ * Copyright Â© 2002, 2003 Sun Microsystems, Inc.
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -93,54 +93,6 @@
 
 #ifdef __cplusplus
 extern "C" {
-#endif
-
-#if 0	/* Use glib's G_BYTE_ORDER == G_BIG_ENDIAN instead */
-#ifdef __sparc
-#ifndef G_BIG_ENDIAN
-#define G_BIG_ENDIAN
-#endif
-#endif
-
-#if defined(__powerpc__) || defined(POWERPC)
-#ifndef G_BIG_ENDIAN
-#define G_BIG_ENDIAN
-#endif
-#endif
-
-#ifdef __i386
-#ifndef G_LITTLE_ENDIAN
-#define G_LITTLE_ENDIAN
-#endif
-#endif
-
-#ifdef __mips
-#ifndef G_BIG_ENDIAN
-#define G_BIG_ENDIAN
-#endif
-#endif
-
-#ifdef __BIG_ENDIAN__
-#define G_BIG_ENDIAN
-#endif
-
-#ifdef __LITTLE_ENDIAN__
-#define G_LITTLE_ENDIAN
-#endif
-
-#if !defined(G_BIG_ENDIAN) && !defined(G_LITTLE_ENDIAN)
-#error "Either G_BIG_ENDIAN or G_LITTLE_ENDIAN should be defined."
-#endif
-
-#if defined(G_BIG_ENDIAN) && defined(G_LITTLE_ENDIAN)
-#error "This is bizarre"
-#endif
-#endif
-
-#if 0  /* These should be defined in the makefile */
-#define DEBUG      /* Generate debugging output */
-#define DEBUG2     /* More detailed debugging output */
-#define DEBUG3     /* Dump of TrueType outlines */
 #endif
 
     
@@ -677,9 +629,6 @@ int CheckSymbolEncoding(TrueTypeFont* ttf);
  * Extracts a 'cmap' table from a font, allocates memory for it and returns a pointer to it.
  * DEPRECATED - use ExtractTable instead
  */
-#if 0
-guint8 *ExtractCmap(TrueTypeFont *ttf);
-#endif
 
 /*
  * Extracts a table from a font, allocates memort for it and returns a pointer to it.

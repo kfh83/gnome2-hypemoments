@@ -54,8 +54,8 @@ struct _GpaModuleInfo {
 	GPAList *printers;
 };
 
-static void gpa_printer_class_init (GPAPrinterClass *klass);
-static void gpa_printer_init (GPAPrinter *printer);
+static void gpa_printer_class_init (gpointer g_class, gpointer class_data);
+static void gpa_printer_init (GTypeInstance *instance, gpointer g_class);
 
 static void gpa_printer_finalize (GObject *object);
 
@@ -67,25 +67,29 @@ static GPANodeClass *parent_class = NULL;
 
 GType
 gpa_printer_get_type (void) {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPAPrinterClass),
 			NULL, NULL,
-			(GClassInitFunc) gpa_printer_class_init,
+			gpa_printer_class_init,
 			NULL, NULL,
 			sizeof (GPAPrinter),
 			0,
-			(GInstanceInitFunc) gpa_printer_init
+			gpa_printer_init,
+			NULL
 		};
-		type = g_type_register_static (GPA_TYPE_NODE, "GPAPrinter", &info, 0);
+		GType type = g_type_register_static (GPA_TYPE_NODE, "GPAPrinter", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gpa_printer_class_init (GPAPrinterClass *klass)
+gpa_printer_class_init (gpointer g_class, gpointer class_data)
 {
+	GPAPrinterClass *klass = (GPAPrinterClass *) g_class;
+
 	GObjectClass *object_class;
 	GPANodeClass *node_class;
 
@@ -101,8 +105,10 @@ gpa_printer_class_init (GPAPrinterClass *klass)
 }
 
 static void
-gpa_printer_init (GPAPrinter *printer)
+gpa_printer_init (GTypeInstance *instance, gpointer g_class)
 {
+	GPAPrinter *printer = (GPAPrinter *) instance;
+
 	printer->name     = NULL;
 	printer->model    = NULL;
 	printer->settings = NULL;
@@ -118,8 +124,10 @@ gpa_printer_finalize (GObject *object)
 	printer = GPA_PRINTER (object);
 
 	my_g_free (printer->name);
-	gpa_node_detach_unref (printer->settings);
-	gpa_node_detach_unref (printer->model);
+	if (printer->settings)
+		gpa_node_detach_unref (printer->settings);
+	if (printer->model)
+		gpa_node_detach_unref (printer->model);
 	printer->name     = NULL;
 	printer->settings = NULL;
 	printer->model    = NULL;
@@ -139,10 +147,8 @@ gpa_printer_load_data (GPAPrinter *printer)
 	gboolean (*init) (GpaModuleInfo *info);
 	void (*load_data) (GPAPrinter *printer);
 
-	if (printer->is_complete)
+	if (printer->is_complete || printer->module_path == NULL)
 		return;
-
-	g_return_if_fail (printer->module_path != NULL);
 
 	if ((handle = printer->module_handle) != NULL &&
 	     g_module_symbol (handle, "gpa_module_init", 
@@ -186,7 +192,7 @@ gpa_printer_get_value (GPANode *node)
 	g_return_val_if_fail (node != NULL, NULL);
 	g_return_val_if_fail (GPA_IS_PRINTER (node), NULL);
 
-	return g_strdup (GPA_PRINTER (node)->name);
+	return (guchar *) g_strdup (GPA_PRINTER (node)->name);
 }
 
 /**
@@ -211,19 +217,19 @@ gpa_printer_new_from_tree (xmlNodePtr tree)
 	settings = printer = model = NULL;
 	name = id = version = NULL;
 	
-	if (strcmp (tree->name, "Printer")) {
+	if (strcmp ((const char*) tree->name, "Printer")) {
 		g_warning ("Base node is <%s>, should be <Printer>", tree->name);
 		goto gpa_printer_new_from_tree_error;
 	}
 	
-	id = xmlGetProp (tree, "Id");
+	id = xmlGetProp (tree, BAD_CAST "Id");
 	if (!id) {
 		g_warning ("Printer node does not have Id, could not load printer");
 		goto gpa_printer_new_from_tree_error;
 	}
 
-	version = xmlGetProp (tree, "Version");
-	if (!version || strcmp (version, "1.0")) {
+	version = xmlGetProp (tree, BAD_CAST "Version");
+	if (!version || strcmp ((const char*) version, "1.0")) {
 		g_warning ("Wrong printer version \"%s\" should be \"1.0\" "
 			   "for printer \"%s\"", version, id);
 		goto gpa_printer_new_from_tree_error;
@@ -235,10 +241,10 @@ gpa_printer_new_from_tree (xmlNodePtr tree)
 	node = tree->xmlChildrenNode;
 	for (; node != NULL; node = node->next) {
 
-		if (strcmp (node->name, "Name") == 0) {
+		if (strcmp ((const char*) node->name, "Name") == 0) {
 			xmlChar *node_lang;
 			node_lang = xmlNodeGetLang (node);
-			if (node_lang && lang && !strcmp (lang, node_lang)) {
+			if (node_lang && lang && !strcmp (lang, (const char*) node_lang)) {
 				my_xmlFree (name);
 				name = xmlNodeGetContent (node);
 			}
@@ -249,14 +255,14 @@ gpa_printer_new_from_tree (xmlNodePtr tree)
 			continue;
 		}
 
-		if (strcmp (node->name, "Model") == 0) {
+		if (strcmp ((const char*) node->name, "Model") == 0) {
 			xmlChar *model_id = xmlNodeGetContent (node);
 			model = gpa_model_get_by_id (model_id, FALSE);
 			my_xmlFree (model_id);
 			continue;
 		}
 		
-		if (strcmp (node->name, "Settings") == 0) {
+		if (strcmp ((const char*) node->name, "Settings") == 0) {
 			/* We don't support multiple settings per printer yet */
 			g_assert (settings == NULL);
 			if (!model) {
@@ -282,7 +288,7 @@ gpa_printer_new_from_tree (xmlNodePtr tree)
 		goto gpa_printer_new_from_tree_error;
 	}
 
-	printer = gpa_printer_new (id, name, GPA_MODEL (model), GPA_SETTINGS (settings));
+	printer = gpa_printer_new ((const char*) id, (const char*) name, GPA_MODEL (model), GPA_SETTINGS (settings));
 
 gpa_printer_new_from_tree_error:
 	my_xmlFree (name);
@@ -495,10 +501,15 @@ gpa_printer_list_load (void)
 
 	printers = gpa_list_new (GPA_TYPE_PRINTER, "Printers", TRUE);
 
-	path = g_build_filename (GPA_DATA_DIR, "printers", NULL);
-	gpa_printer_list_load_from_dir        (printers, path);
-	g_free (path);
-	gpa_printer_list_load_from_module_dir (printers, GPA_MODULES_DIR);
+	{
+		const gchar *data_dir = g_getenv ("GNOME_PRINT_DATA_DIR");
+		const gchar *modules_dir = g_getenv ("GNOME_PRINT_MODULES_DIR");
+		path = g_build_filename (data_dir && data_dir[0] ? data_dir : GPA_DATA_DIR, "printers", NULL);
+		gpa_printer_list_load_from_dir        (printers, path);
+		g_free (path);
+		gpa_printer_list_load_from_module_dir (printers,
+						       modules_dir && modules_dir[0] ? modules_dir : GPA_MODULES_DIR);
+	}
 
 	if (GPA_NODE (printers)->children == NULL) {
 		g_warning ("Could not load any Printer. Check your libgnomeprint installation\n");
@@ -508,7 +519,9 @@ gpa_printer_list_load (void)
 
 	p = gpa_node_get_child (GPA_NODE (printers), NULL);
 	while (p) {
-		gpa_printer_get_default_settings (GPA_PRINTER (p));
+		GPANode *def = gpa_printer_get_default_settings (GPA_PRINTER (p));
+		if (def)
+			gpa_node_unref (def);
 		p = gpa_node_get_child (GPA_NODE (printers), p);
 	}
 	gpa_list_reverse (printers);
@@ -634,7 +647,7 @@ gpa_printer_new_stub (const gchar *id, const gchar *name,
 	g_return_val_if_fail (name && name[0], NULL);
 	g_return_val_if_fail (gpa_initialized (), NULL);
 
-	check = gpa_printer_get_by_id (id);
+	check = gpa_printer_get_by_id ((const guchar *) id);
 	if (check) {
 		g_warning ("Can't create printer \"%s\" because the id \"%s\" is already used", name, id);
 		gpa_node_unref (check);
@@ -642,7 +655,7 @@ gpa_printer_new_stub (const gchar *id, const gchar *name,
 	}
 
 
-	printer = (GPAPrinter *) gpa_node_new (GPA_TYPE_PRINTER, id);
+	printer = (GPAPrinter *) gpa_node_new (GPA_TYPE_PRINTER, (const guchar *) id);
 	printer->name     = g_strdup (name);
 
 	if (path != NULL) {
@@ -672,7 +685,7 @@ gpa_printer_complete_stub (GPAPrinter *printer,
 	state = gpa_list_new (GPA_TYPE_NODE, "State", TRUE);
 	
 	printer->model    = gpa_node_attach (GPA_NODE (printer),
-					     GPA_NODE (gpa_reference_new (GPA_NODE (model), "Model")));
+					     GPA_NODE (gpa_reference_new (GPA_NODE (model), (const guchar *) "Model")));
 	printer->settings = gpa_node_attach (GPA_NODE (printer),
 					     GPA_NODE (list));
 	printer->state = gpa_node_attach (GPA_NODE (printer),
@@ -685,7 +698,7 @@ gpa_printer_complete_stub (GPAPrinter *printer,
 	gpa_list_prepend     (list, GPA_NODE (settings));
 	gpa_list_set_default (list, GPA_NODE (settings));
 
-	settings->printer = gpa_reference_new (GPA_NODE (printer), "Printer");
+	settings->printer = gpa_reference_new (GPA_NODE (printer), (const guchar *) "Printer");
 	/* We sink the model reference because we have a GPAReference to it
 	 * we take ownership of the settings, so we don't unref them
 	 */

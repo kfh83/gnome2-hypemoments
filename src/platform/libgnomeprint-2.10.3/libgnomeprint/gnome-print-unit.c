@@ -33,27 +33,27 @@
 
 static const GnomePrintUnit gp_units[] = {
 	/* Do not insert any elements before/between first 4 */
-	{0, GNOME_PRINT_UNIT_DIMENSIONLESS, 1.0, N_("Unit"), "", N_("Units"), ""},
-	{0, GNOME_PRINT_UNIT_ABSOLUTE, 1.0, N_("Point"), N_("Pt"), N_("Points"), N_("Pts")},
-	{0, GNOME_PRINT_UNIT_USERSPACE, 1.0, N_("Userspace unit"), N_("User"), N_("Userspace units"), N_("User")},
-	{0, GNOME_PRINT_UNIT_DEVICE, 1.0, N_("Pixel"), N_("Px"), N_("Pixels"), N_("Px")},
+	{0, GNOME_PRINT_UNIT_DIMENSIONLESS, 1.0, (guchar *) N_("Unit"), (guchar *) "", (guchar *) N_("Units"), (guchar *) ""},
+	{0, GNOME_PRINT_UNIT_ABSOLUTE, 1.0, (guchar *) N_("Point"), (guchar *) N_("Pt"), (guchar *) N_("Points"), (guchar *) N_("Pts")},
+	{0, GNOME_PRINT_UNIT_USERSPACE, 1.0, (guchar *) N_("Userspace unit"), (guchar *) N_("User"), (guchar *) N_("Userspace units"), (guchar *) N_("User")},
+	{0, GNOME_PRINT_UNIT_DEVICE, 1.0, (guchar *) N_("Pixel"), (guchar *) N_("Px"), (guchar *) N_("Pixels"), (guchar *) N_("Px")},
 	/* You can add new elements from this point forward */
-	{0, GNOME_PRINT_UNIT_DIMENSIONLESS, 0.01, N_("Percent"), N_("%"), N_("Percents"), N_("%")},
-	{0, GNOME_PRINT_UNIT_ABSOLUTE, (72.0 / 25.4), N_("Millimeter"), N_("mm"), N_("Millimeters"), N_("mm")},
-	{0, GNOME_PRINT_UNIT_ABSOLUTE, (72.0 / 2.54), N_("Centimeter"), N_("cm"), N_("Centimeters"), N_("cm")},
-	{0, GNOME_PRINT_UNIT_ABSOLUTE, (72.0), N_("Inch"), N_("in"), N_("Inches"), N_("in")}
+	{0, GNOME_PRINT_UNIT_DIMENSIONLESS, 0.01, (guchar *) N_("Percent"), (guchar *) N_("%"), (guchar *) N_("Percents"), (guchar *) N_("%")},
+	{0, GNOME_PRINT_UNIT_ABSOLUTE, (72.0 / 25.4), (guchar *) N_("Millimeter"), (guchar *) N_("mm"), (guchar *) N_("Millimeters"), (guchar *) N_("mm")},
+	{0, GNOME_PRINT_UNIT_ABSOLUTE, (72.0 / 2.54), (guchar *) N_("Centimeter"), (guchar *) N_("cm"), (guchar *) N_("Centimeters"), (guchar *) N_("cm")},
+	{0, GNOME_PRINT_UNIT_ABSOLUTE, (72.0), (guchar *) N_("Inch"), (guchar *) N_("in"), (guchar *) N_("Inches"), (guchar *) N_("in")}
 };
 
 #define gp_num_units (sizeof (gp_units) / sizeof (gp_units[0]))
 
-static GnomePrintUnit *
-gnome_print_unit_copy (GnomePrintUnit *unit)
+static gpointer
+gnome_print_unit_copy (gpointer unit)
 {
 	return unit;
 }
 
 static void
-gnome_print_unit_free (GnomePrintUnit *unit)
+gnome_print_unit_free (gpointer unit)
 {
      /* Empty */
 }
@@ -61,16 +61,17 @@ gnome_print_unit_free (GnomePrintUnit *unit)
 GType
 gnome_print_unit_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 	
-	if (type == 0) {
-		type = g_boxed_type_register_static
+	if (g_once_init_enter (&type_id)) {
+		GType type = g_boxed_type_register_static
 			("GnomePrintUnit",
-			 (GBoxedCopyFunc) gnome_print_unit_copy,
-			 (GBoxedFreeFunc) gnome_print_unit_free);
+			 gnome_print_unit_copy,
+			 gnome_print_unit_free);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return (GType) type_id;
 }
 
 /**
@@ -128,14 +129,14 @@ gnome_print_unit_get_default (void)
 const GnomePrintUnit *
 gnome_print_unit_get_by_name (const guchar *name)
 {
-	gint i;
+	gsize i;
 
 	g_return_val_if_fail (name != NULL, NULL);
 
 	for (i = 0; i < gp_num_units; i++) {
-		if (!g_ascii_strcasecmp (name, gp_units[i].name))
+		if (!g_ascii_strcasecmp ((const char*) name, (const char*) gp_units[i].name))
 			return &gp_units[i];
-		if (!g_ascii_strcasecmp (name, gp_units[i].plural))
+		if (!g_ascii_strcasecmp ((const char*) name, (const char*) gp_units[i].plural))
 			return &gp_units[i];
 	}
 
@@ -153,14 +154,14 @@ gnome_print_unit_get_by_name (const guchar *name)
 const GnomePrintUnit *
 gnome_print_unit_get_by_abbreviation (const guchar *abbreviation)
 {
-	gint i;
+	gsize i;
 
 	g_return_val_if_fail (abbreviation != NULL, NULL);
 
 	for (i = 0; i < gp_num_units; i++) {
-		if (!g_ascii_strcasecmp (abbreviation, gp_units[i].abbr))
+		if (!g_ascii_strcasecmp ((const char*) abbreviation, (const char*) gp_units[i].abbr))
 			return &gp_units[i];
-		if (!g_ascii_strcasecmp (abbreviation, gp_units[i].abbr_plural))
+		if (!g_ascii_strcasecmp ((const char*) abbreviation, (const char*) gp_units[i].abbr_plural))
 			return &gp_units[i];
 	}
 
@@ -182,7 +183,7 @@ GList *
 gnome_print_unit_get_list (guint bases)
 {
 	GList *units;
-	gint i;
+	gsize i;
 
 	g_return_val_if_fail ((bases & ~GNOME_PRINT_UNITS_ALL) == 0, NULL);
 
@@ -344,7 +345,7 @@ gnome_print_unit_get_name (const GnomePrintUnit *unit, gboolean plural, gboolean
 {
 	gchar *name;
 
-	name = g_strdup (_((abbreviation) ? (plural) ? unit->abbr_plural : unit->abbr : (plural) ? unit->plural : unit->name));
+	name = g_strdup (_((const char *) ((abbreviation) ? (plural) ? unit->abbr_plural : unit->abbr : (plural) ? unit->plural : unit->name)));
 
 	return name;
 }

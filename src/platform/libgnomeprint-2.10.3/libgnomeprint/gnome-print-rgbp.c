@@ -34,8 +34,8 @@
 #include <libgnomeprint/gnome-print-rbuf.h>
 #include <libgnomeprint/gnome-print-rgbp.h>
 
-static void rgbp_init (GnomePrintRGBP *rgbp);
-static void rgbp_class_init (GnomePrintRGBPClass *klass);
+static void rgbp_init (GTypeInstance *instance, gpointer g_class);
+static void rgbp_class_init (gpointer g_class, gpointer class_data);
 
 static void rgbp_finalize (GObject *object);
 
@@ -60,31 +60,37 @@ static GnomePrintContextClass *parent_class;
 GType
 gnome_print_rgbp_get_type (void)
 {
-	static GType rgbp_type = 0;
-	if (!rgbp_type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo rgbp_info = {
 			sizeof (GnomePrintRGBPClass),
 			NULL, NULL,
-			(GClassInitFunc) rgbp_class_init,
+			rgbp_class_init,
 			NULL, NULL,
 			sizeof (GnomePrintRGBP),
 			0,
-			(GInstanceInitFunc) rgbp_init
+			rgbp_init,
+			NULL
 		};
-		rgbp_type = g_type_register_static (GNOME_TYPE_PRINT_CONTEXT, "GnomePrintRGBP", &rgbp_info, 0);
+		GType rgbp_type = g_type_register_static (GNOME_TYPE_PRINT_CONTEXT, "GnomePrintRGBP", &rgbp_info, 0);
+		g_once_init_leave (&type_id, rgbp_type);
 	}
-	return rgbp_type;
+	return (GType) type_id;
 }
 
 static void
-rgbp_init (GnomePrintRGBP *rgbp)
+rgbp_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomePrintRGBP *rgbp = (GnomePrintRGBP *) instance;
+
 	rgbp->meta = NULL;
 }
 
 static void
-rgbp_class_init (GnomePrintRGBPClass *klass)
+rgbp_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomePrintRGBPClass *klass = (GnomePrintRGBPClass *) g_class;
+
 	GObjectClass *object_class;
 	GnomePrintContextClass *pc_class;
 

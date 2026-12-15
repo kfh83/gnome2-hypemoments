@@ -72,8 +72,8 @@
 #endif
 
 
-static void gnome_print_context_class_init (GnomePrintContextClass *klass);
-static void gnome_print_context_init (GnomePrintContext *pc);
+static void gnome_print_context_class_init (gpointer g_class, gpointer class_data);
+static void gnome_print_context_init (GTypeInstance *instance, gpointer g_class);
 static void gnome_print_context_finalize (GObject *object);
 
 static GObjectClass *parent_class = NULL;
@@ -81,25 +81,29 @@ static GObjectClass *parent_class = NULL;
 GType
 gnome_print_context_get_type (void)
 {
-	static GType pc_type = 0;
-	if (!pc_type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo pc_info = {
 			sizeof (GnomePrintContextClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_print_context_class_init,
+			gnome_print_context_class_init,
 			NULL, NULL,
 			sizeof (GnomePrintContext),
 			0,
-			(GInstanceInitFunc) gnome_print_context_init
+			gnome_print_context_init,
+			NULL
 		};
-		pc_type = g_type_register_static (G_TYPE_OBJECT, "GnomePrintContext", &pc_info, 0);
+		GType pc_type = g_type_register_static (G_TYPE_OBJECT, "GnomePrintContext", &pc_info, 0);
+		g_once_init_leave (&type_id, pc_type);
 	}
-	return pc_type;
+	return (GType) type_id;
 }
 
 static void
-gnome_print_context_class_init (GnomePrintContextClass *klass)
+gnome_print_context_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomePrintContextClass *klass = (GnomePrintContextClass *) g_class;
+
 	GObjectClass *object_class;
 
 	object_class = (GObjectClass*) klass;
@@ -110,8 +114,10 @@ gnome_print_context_class_init (GnomePrintContextClass *klass)
 }
 
 static void
-gnome_print_context_init (GnomePrintContext *pc)
+gnome_print_context_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomePrintContext *pc = (GnomePrintContext *) instance;
+
 	pc->config = NULL;
 	pc->transport = NULL;
 
@@ -209,7 +215,7 @@ gnome_print_beginpage (GnomePrintContext *pc, const guchar *name)
 
 	pc->pages++;
 	if (name == NULL) {
-		real_name = g_strdup_printf ("%d", pc->pages);
+		real_name = (guchar *) g_strdup_printf ("%d", pc->pages);
 	} else {
 		real_name = (guchar *) name;
 	}
@@ -502,12 +508,12 @@ gnome_print_context_new (GnomePrintConfig *config)
 
 	g_return_val_if_fail (config != NULL, NULL);
 
-	drivername = gnome_print_config_get (config, "Settings.Engine.Backend.Driver");
+	drivername = gnome_print_config_get (config, (const guchar *) "Settings.Engine.Backend.Driver");
 	if (drivername == NULL) {
-		drivername = g_strdup ("gnome-print-ps");
+		drivername = (guchar *) g_strdup ("gnome-print-ps");
 	}
 
-	if (strcmp (drivername, "gnome-print-ps") == 0) {
+	if (strcmp ((const char*) drivername, "gnome-print-ps") == 0) {
 		GnomePrintContext *ps;
 		ps = gnome_print_ps2_new (config);
 		if (ps == NULL)
@@ -520,7 +526,7 @@ gnome_print_context_new (GnomePrintConfig *config)
 		return pc;
 	}
 
-	if (strcmp (drivername, "gnome-print-pdf") == 0) {
+	if (strcmp ((const char*) drivername, "gnome-print-pdf") == 0) {
 		pc = gnome_print_pdf_new (config);
 		if (pc == NULL)
 			return NULL;
@@ -580,12 +586,15 @@ gnome_print_buffer_mmap (GnomePrintBuffer *b,
 	struct stat s;
 	gint fh;
 
+	g_return_val_if_fail (b != NULL, GNOME_PRINT_ERROR_UNKNOWN);
+	g_return_val_if_fail (file_name != NULL, GNOME_PRINT_ERROR_UNKNOWN);
+
 	b->buf = NULL;
 	b->buf_size = 0;
 	b->was_mmaped = FALSE;
 	b->fd = -1;
 
-	fh = open (file_name, O_RDONLY | O_BINARY);
+	fh = open ((const char *) file_name, O_RDONLY | O_BINARY);
 	if (fh < 0) {
 		g_warning ("Can't open \"%s\"", file_name);
 		return GNOME_PRINT_ERROR_UNKNOWN;

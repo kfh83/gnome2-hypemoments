@@ -69,7 +69,7 @@ static struct poptOption options[] = {
 	{ "output",    'o', POPT_ARG_STRING, &options_output,   0,
 	  "Specify the output file",  NULL},
 	POPT_AUTOHELP
-	{ NULL }
+	POPT_TABLEEND
 };
 
 
@@ -117,8 +117,8 @@ print_font_info (GPFontEntry *entry, GnomePrintContext *gpc)
 	gdouble x, y, row_size;
 	gchar *c, *d;
 
-	font = gnome_font_find (entry->name, FONT_SAMPLE_SIZE);
-	if (!font || (strcmp (gnome_font_get_name (font), entry->name) != 0)) {
+	font = gnome_font_find ((const guchar *) entry->name, FONT_SAMPLE_SIZE);
+	if (!font || (strcmp ((const char*) gnome_font_get_name (font), entry->name) != 0)) {
 		g_print ("Could not get font: %s\n", entry->name);
 		exit (-2);
 	}
@@ -128,29 +128,29 @@ print_font_info (GPFontEntry *entry, GnomePrintContext *gpc)
 	x = 20;
 	row_size = 20;
 	
-	gnome_print_beginpage (gpc, "1");
+	gnome_print_beginpage (gpc, (const guchar *) "1");
 	gnome_print_setfont (gpc, font);
 
 	gnome_print_moveto (gpc, x, y);
-	gnome_print_show (gpc, "Name:");
+	gnome_print_show (gpc, (const guchar *) "Name:");
 	y -= row_size;
 	gnome_print_moveto (gpc, x, y);
-	gnome_print_show (gpc, "Family Name:");
+	gnome_print_show (gpc, (const guchar *) "Family Name:");
 	y -= row_size;
 	gnome_print_moveto (gpc, x, y);
-	gnome_print_show (gpc, "Speciesname:");
+	gnome_print_show (gpc, (const guchar *) "Speciesname:");
 	y -= row_size;
 	gnome_print_moveto (gpc, x, y);
-	gnome_print_show (gpc, "Weight:");
+	gnome_print_show (gpc, (const guchar *) "Weight:");
 	y -= row_size;
 	gnome_print_moveto (gpc, x, y);
-	gnome_print_show (gpc, "Italic Angle:");
+	gnome_print_show (gpc, (const guchar *) "Italic Angle:");
 	y -= row_size;
 	gnome_print_moveto (gpc, x, y);
-	gnome_print_show (gpc, "Type:");
+	gnome_print_show (gpc, (const guchar *) "Type:");
 	y -= row_size;
 	gnome_print_moveto (gpc, x, y);
-	gnome_print_show (gpc, "File:");
+	gnome_print_show (gpc, (const guchar *) "File:");
 	y -= row_size;
 
 	y = 600;
@@ -160,33 +160,33 @@ print_font_info (GPFontEntry *entry, GnomePrintContext *gpc)
 	d = g_strdup_printf ("%d", entry->Weight);
 
 	gnome_print_moveto (gpc, x, y);
-	gnome_print_show (gpc, entry->name);
+	gnome_print_show (gpc, (const guchar *) entry->name);
 	y -= row_size;
 	gnome_print_moveto (gpc, x, y);
-	gnome_print_show (gpc, entry->familyname);
+	gnome_print_show (gpc, (const guchar *) entry->familyname);
 	y -= row_size;
 	gnome_print_moveto (gpc, x, y);
-	gnome_print_show (gpc, entry->speciesname);
+	gnome_print_show (gpc, (const guchar *) entry->speciesname);
 	y -= row_size;
 	gnome_print_moveto (gpc, x, y);
-	gnome_print_show (gpc, d);
+	gnome_print_show (gpc, (const guchar *) d);
 	y -= row_size;
 	gnome_print_moveto (gpc, x, y);
-	gnome_print_show (gpc, c);
+	gnome_print_show (gpc, (const guchar *) c);
 	y -= row_size;
 	gnome_print_moveto (gpc, x, y);
 
 	if (entry->type == GP_FONT_ENTRY_TRUETYPE) {
-		gnome_print_show (gpc, "TrueType");
+		gnome_print_show (gpc, (const guchar *) "TrueType");
 	} else if (entry->type == GP_FONT_ENTRY_TYPE1) {
-		gnome_print_show (gpc, "Type1");
+		gnome_print_show (gpc, (const guchar *) "Type1");
 	} else {
-		gnome_print_show (gpc, "Unknown");
+		gnome_print_show (gpc, (const guchar *) "Unknown");
 	}
 	
 	y -= row_size;
 	gnome_print_moveto (gpc, x, y);
-	gnome_print_show (gpc, entry->file);
+	gnome_print_show (gpc, (const guchar *) entry->file);
 	y -= row_size;
 
 	g_free (c);
@@ -239,17 +239,17 @@ generate_font_info (gint num)
 	config = gnome_print_job_get_config (job);
 
 	if (options_pdf) {
-		if (!gnome_print_config_set (config, "Printer", "PDF"))
+		if (!gnome_print_config_set (config, (const guchar *) "Printer", (const guchar *) "PDF"))
 			g_print ("Could not set the printer to PDF\n");
 	} else {
-		gnome_print_config_set (config, "Printer", "GENERIC");
+		gnome_print_config_set (config, (const guchar *) "Printer", (const guchar *) "GENERIC");
 	}
 
 	out_file = options_output ? g_strdup (options_output) : g_strdup_printf ("o%03d.%s", num, options_pdf ? "pdf" : "ps");
 	gnome_print_job_print_to_file (job, out_file);
 	g_free (out_file);
 
-	if (!gnome_print_config_set (config, GNOME_PRINT_KEY_PAPER_SIZE, "USLetter"))
+	if (!gnome_print_config_set (config, (const guchar *) GNOME_PRINT_KEY_PAPER_SIZE, (const guchar *) "USLetter"))
 		g_print ("Could not set the Paper Size\n");
 	
 	print_font_info (entry, gpc);
@@ -267,7 +267,7 @@ catalog_beginpage (GnomePrintContext *pc)
 	gchar *page_name;
 
 	page_name = g_strdup_printf ("%d\n", page);
-	gnome_print_beginpage (pc, page_name);
+	gnome_print_beginpage (pc, (const guchar *) page_name);
 	g_free (page_name);
 }
 
@@ -321,37 +321,37 @@ generate_header (GnomePrintConfig *config, GnomePrintContext *gpc, double x, dou
 	gdouble save, row_size;
 	guchar *s;
 
-	font1 = gnome_font_find_closest (HEADER_FONT_TITLE,  HEADER_FONT_TITLE_SIZE);
-	font2 = gnome_font_find_closest (HEADER_FONT_KEYS,   HEADER_FONT_KEYS_SIZE);
-	font3 = gnome_font_find_closest (HEADER_FONT_VALUES, HEADER_FONT_VALUES_SIZE);
+	font1 = gnome_font_find_closest ((const guchar *) HEADER_FONT_TITLE,  HEADER_FONT_TITLE_SIZE);
+	font2 = gnome_font_find_closest ((const guchar *) HEADER_FONT_KEYS,   HEADER_FONT_KEYS_SIZE);
+	font3 = gnome_font_find_closest ((const guchar *) HEADER_FONT_VALUES, HEADER_FONT_VALUES_SIZE);
 
 	row_size = 10;
 	
 	gnome_print_setfont (gpc, font1);
 	gnome_print_moveto (gpc, x, y);
-	gnome_print_show (gpc, "GNOME PRINT FONT CATALOG");
+	gnome_print_show (gpc, (const guchar *) "GNOME PRINT FONT CATALOG");
 	y -= row_size * 2;
 
 	save = y;
 	gnome_print_setfont (gpc, font2);
 
 	gnome_print_moveto (gpc, x, y);
-	gnome_print_show (gpc, "Libgnomeprint Ver.");
+	gnome_print_show (gpc, (const guchar *) "Libgnomeprint Ver.");
 	y -= row_size;
 	gnome_print_moveto (gpc, x, y);
-	gnome_print_show (gpc, "Hostname");
+	gnome_print_show (gpc, (const guchar *) "Hostname");
 	y -= row_size;
 	gnome_print_moveto (gpc, x, y);
-	gnome_print_show (gpc, "Date");
+	gnome_print_show (gpc, (const guchar *) "Date");
 	y -= row_size;
 	gnome_print_moveto (gpc, x, y);
-	gnome_print_show (gpc, "No. of fonts");
+	gnome_print_show (gpc, (const guchar *) "No. of fonts");
 	y -= row_size;
 	gnome_print_moveto (gpc, x, y);
-	gnome_print_show (gpc, "Media Size");
+	gnome_print_show (gpc, (const guchar *) "Media Size");
 	y -= row_size;
 	gnome_print_moveto (gpc, x, y);
-	gnome_print_show (gpc, "Format");
+	gnome_print_show (gpc, (const guchar *) "Format");
 	y -= row_size;
 
 	gnome_print_setfont (gpc, font3);
@@ -359,34 +359,34 @@ generate_header (GnomePrintConfig *config, GnomePrintContext *gpc, double x, dou
 	x += 72;
 
 	gnome_print_moveto (gpc, x, y);
-	gnome_print_show (gpc, VERSION);
+	gnome_print_show (gpc, (const guchar *) VERSION);
 	y -= row_size;
 	gnome_print_moveto (gpc, x, y);
 	s = g_malloc (256);
-	gethostname (s, 256);
+	gethostname ((gchar *) s, 256);
 	gnome_print_show (gpc, s);
 	g_free (s);
 	y -= row_size;
 	gnome_print_moveto (gpc, x, y);
-	s = get_date ();
+	s = (guchar *) get_date ();
 	gnome_print_show (gpc, s);
 	g_free (s);
 	y -= row_size;
 	gnome_print_moveto (gpc, x, y);
 	if (options_max == -1)
-		s = g_strdup_printf ("%d", number_of_fonts ());
+		s = (guchar *) g_strdup_printf ("%d", number_of_fonts ());
 	else	
-		s = g_strdup_printf ("%d (max %d)", number_of_fonts (), options_max);
+		s = (guchar *) g_strdup_printf ("%d (max %d)", number_of_fonts (), options_max);
 	gnome_print_show (gpc, s);
 	g_free (s);
 	y -= row_size;
 	gnome_print_moveto (gpc, x, y);
-	s = gnome_print_config_get (config, GNOME_PRINT_KEY_PAPER_SIZE);	
+	s = gnome_print_config_get (config, (const guchar *) GNOME_PRINT_KEY_PAPER_SIZE);	
 	gnome_print_show (gpc, s);
 	g_free (s);
 	y -= row_size;
 	gnome_print_moveto (gpc, x, y);
-	gnome_print_show (gpc, options_pdf ? "PDF" : "Postscript");
+	gnome_print_show (gpc, (const guchar *) (options_pdf ? "PDF" : "Postscript"));
  	
 	g_object_unref (G_OBJECT (font1));
 	g_object_unref (G_OBJECT (font2));
@@ -412,9 +412,9 @@ generate_catalog (void)
 	job = gnome_print_job_new (config);
 	gpc = gnome_print_job_get_context (job);
 
-	gnome_print_config_set (config, "Printer", "GENERIC");
+	gnome_print_config_set (config, (const guchar *) "Printer", (const guchar *) "GENERIC");
 	if (options_pdf) {
-		if (!gnome_print_config_set (config, "Printer", "PDF"))
+		if (!gnome_print_config_set (config, (const guchar *) "Printer", (const guchar *) "PDF"))
 			g_print ("Could not set the printer to PDF\n");
 	}
 	gnome_print_job_print_to_file (job, options_output ? options_output :
@@ -425,8 +425,8 @@ generate_catalog (void)
 	list = g_slist_copy (map->fonts);
 	l = list;
 
-	font1 = gnome_font_find_closest (FONT_NAME, FONT_NAME_SIZE);
-	font2 = gnome_font_find_closest (FONT_INFO, FONT_INFO_SIZE);
+	font1 = gnome_font_find_closest ((const guchar *) FONT_NAME, FONT_NAME_SIZE);
+	font2 = gnome_font_find_closest ((const guchar *) FONT_INFO, FONT_INFO_SIZE);
 
 	y = height - TOP_MARGIN;
 	x = 20;
@@ -452,13 +452,13 @@ generate_catalog (void)
 		info = g_strdup_printf ("#%d [%s]", i + 1, entry->file);
 		gnome_print_setfont (gpc, font1);
 		gnome_print_moveto (gpc, x, y);
-		gnome_print_show (gpc, entry->name);
+		gnome_print_show (gpc, (const guchar *) entry->name);
 		gnome_print_setfont (gpc, font2);
 		gnome_print_moveto (gpc, x, y - DELTA_INFO);
-		gnome_print_show (gpc, info);
+		gnome_print_show (gpc, (const guchar *) info);
 
-		font = gnome_font_find (entry->name, FONT_SAMPLE_SIZE);
-		if (!font || (strcmp (gnome_font_get_name (font), entry->name) != 0)) {
+		font = gnome_font_find ((const guchar *) entry->name, FONT_SAMPLE_SIZE);
+		if (!font || (strcmp ((const char*) gnome_font_get_name (font), entry->name) != 0)) {
 			g_print ("Could not get font: %s\n", entry->name);
 			exit (-2);
 		}
@@ -648,13 +648,12 @@ main (int argc, const char *argv[])
 	struct sigaction sig;
 
 	/* We need to catch crashes */
+	memset (&sig, 0, sizeof (sig));
 	sig.sa_handler = handle_sigsegv;
 	sig.sa_flags = 0;
 	sigaction (SIGSEGV, &sig, NULL);
 	
 	check_options (argc, argv);
-
-	g_type_init ();
 
 	if (options_dump)
 		dump_short_list ();

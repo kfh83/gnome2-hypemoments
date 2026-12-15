@@ -62,8 +62,15 @@ static struct poptOption options[] = {
 	{ "debug",    '\0', POPT_ARG_NONE, &debug, 0,
 	  "Print debugging output",          NULL},
 	POPT_AUTOHELP
-	{ NULL }
+	POPT_TABLEEND
 };
+
+static gboolean
+quit_main_loop (gpointer data)
+{
+	g_main_loop_quit ((GMainLoop *) data);
+	return FALSE;
+}
 
 typedef enum {
 	TEST_GPA_CRASH = -3,
@@ -97,14 +104,14 @@ static GpaTestRetval test_gpa_config_callbacks (void);
 static GpaTestRetval test_gpa_settings (void);
 
 static const GpaTestNum num_table[] = {
-	{ &test_,                     "Sanity check test, also servers as a template"},
-	{ &test_config_load,          "Create a default GnomePrintConfig and unref it"},
-	{ &test_config_dump,          "Dump the contents of a GnomePrintConfig to the console"},
-	{ &test_globals,              "Check the precence of the Global nodes."},
-	{ &test_gpa_list,             "Test the GPAList object"},
-	{ &test_gpa_list_callbacks,   "Test the GPAList callbacks"},
-	{ &test_gpa_config_callbacks, "Test the GPAConfig callbacks"},
-	{ &test_gpa_settings,         "Test that the settings contain the required nodes"},
+	{ &test_,                     (const guchar *) "Sanity check test, also servers as a template"},
+	{ &test_config_load,          (const guchar *) "Create a default GnomePrintConfig and unref it"},
+	{ &test_config_dump,          (const guchar *) "Dump the contents of a GnomePrintConfig to the console"},
+	{ &test_globals,              (const guchar *) "Check the precence of the Global nodes."},
+	{ &test_gpa_list,             (const guchar *) "Test the GPAList object"},
+	{ &test_gpa_list_callbacks,   (const guchar *) "Test the GPAList callbacks"},
+	{ &test_gpa_config_callbacks, (const guchar *) "Test the GPAConfig callbacks"},
+	{ &test_gpa_settings,         (const guchar *) "Test that the settings contain the required nodes"},
 };
 
 static GpaTestRetval gpa_test_pairs (GPANode *config, const GpaTestPair *tests, gint max);
@@ -150,44 +157,9 @@ test_gpa_settings (void)
 		"Output.Media.PhysicalSize",
 		"Output.Media.PhysicalSize.Width",
 		"Output.Media.PhysicalSize.Height",
-#if 0
-		"Output.Media.PhysicalOrientation",
-		"Output.Media.PhysicalOrientation.Paper2PrinterTransform",
-		"Output.Media.Margins",
-		"Output.Media.Margins.Top",
-		"Output.Media.Margins.Bottom",
-		"Output.Media.Margins.Right",
-		"Output.Media.Margins.Left",
-		"Output.Media.Resolution",
-		/* Might need to add DPI, DPI.X & DPI.Y here, but it doesn't
-		 * apply to "Infinite Resolution" printers (Chema)
-		 */
-#endif
-#if 0	
-		"Output.Media.Job",
-		"Output.Media.Job.NumCopies",
-		"Output.Media.Job.Collate",
-#endif
 		"Document",
 		"Document.Page",
 		"Document.Page.Layout",
-#if 0	
-		"Document.Page.Layout.ValidPhysicalSizes", /* what is this for? */
-		"Document.Page.Layout.LogicalPages",
-		"Document.Page.Layout.PhysicalPages",
-		"Document.Page.Layout.Width",
-		"Document.Page.Layout.Height",
-		"Document.Page.Layout.Pages",
-		"Document.Page.LogicalOrientation",
-		"Document.Page.LogicalOrientation.Page2LayoutTransform",
-		"Document.Page.Margins",
-		"Document.Page.Margins.Top",
-		"Document.Page.Margins.Bottom",
-		"Document.Page.Margins.Right",
-		"Document.Page.Margins.Left",
-		"Document.PreferedUnit", /* Required ? hmm */
-		"Document.Name", /* Required ? hmm */
-#endif
 	};
 	gint max, i;
 	GPANode *config;
@@ -203,7 +175,7 @@ test_gpa_settings (void)
 
 	max = sizeof (nodes) / sizeof (gchar *);
 	/* Create a GSList of settings*/
-	printers_list = gpa_node_lookup (config, "Globals.Printers");
+	printers_list = gpa_node_lookup (config, (const guchar *) "Globals.Printers");
 	if (!printers_list) {
 		g_warning ("Could not find Globals.Printers");
 		return TEST_GPA_ERROR;
@@ -230,7 +202,7 @@ test_gpa_settings (void)
 		
 		g_print ("Checking printer %s\n", gpa_node_id (printer));
 		/* Get a GSList of settings */
-		settings_list = gpa_node_lookup (printer, "Settings");
+		settings_list = gpa_node_lookup (printer, (const guchar *) "Settings");
 		if (!settings_list) {
 			g_warning ("Could not find SettingsList for printer %s\n",
 				   gpa_node_id (printer));
@@ -260,7 +232,7 @@ test_gpa_settings (void)
 			g_print ("Testing setting %s\n", gpa_node_id (settings));
 			
 			for (i = 0; i < max; i++) {
-				child = gpa_node_lookup (settings, nodes[i]);
+				child = gpa_node_lookup (settings, (const guchar *) nodes[i]);
 				if (!child) {
 					g_warning ("Could not find node %s for printer %s and settings %s",
 						   nodes[i], gpa_node_id (printer), gpa_node_id (settings));
@@ -291,15 +263,15 @@ test_gpa_list_callbacks (void)
 		return TEST_GPA_ERROR;
 
 	/* Set to generic */
-	gpa_node_set_path_value (config, "Globals.Printers", "GENERIC");
-	value = gpa_node_get_path_value (config, "Globals.Printers");
+	gpa_node_set_path_value (config, (const guchar *) "Globals.Printers", (const guchar *) "GENERIC");
+	value = (gchar *) gpa_node_get_path_value (config, (const guchar *) "Globals.Printers");
 	if (!value || (strcmp (value, "GENERIC") != 0)) {
 		g_warning ("Could not set a default for a via _set_path_value.\n");
 		return TEST_GPA_ERROR;
 	}
 
 	/* Listen for changes */
-	node = gpa_node_lookup (config, "Globals.Printers");
+	node = gpa_node_lookup (config, (const guchar *) "Globals.Printers");
 	gpa_utils_dump_tree (node, 0);
 	g_print ("Connecting to Node: %d\n", GPOINTER_TO_INT (node));
 	g_signal_connect (G_OBJECT (node), "modified",
@@ -307,10 +279,10 @@ test_gpa_list_callbacks (void)
 
 	/* Change the node */
 	callback_count = 0;
-	gpa_node_set_path_value (config, "Globals.Printers", "PDF");
+	gpa_node_set_path_value (config, (const guchar *) "Globals.Printers", (const guchar *) "PDF");
 
 	/* Run the loop for a couple of seconds */
-	g_timeout_add (400, (GSourceFunc) g_main_loop_quit, loop);
+	g_timeout_add (400, quit_main_loop, loop);
 	g_main_loop_run (loop);
 		
 	/* Verify that we got one modified signal emmision */
@@ -342,23 +314,23 @@ test_gpa_list (void)
 	guchar *value;
 	const GpaTestPair tests[] = {
 		/* Check that we catch invalid paths */
-		{ "Globals.Printers.?",          NULL},
-		{ "Globals.Printers..SomeChild",   NULL},
-		{ "Globals.Printers. Default",   NULL},
+		{ (const guchar *) "Globals.Printers.?",          NULL},
+		{ (const guchar *) "Globals.Printers..SomeChild",   NULL},
+		{ (const guchar *) "Globals.Printers. Default",   NULL},
 		/* Check a List node that doesn't exist */
-		{ "Globals.Printers.SomeRandomNodeThatDoesNotExist",  NULL},
+		{ (const guchar *) "Globals.Printers.SomeRandomNodeThatDoesNotExist",  NULL},
 		/* Check a List node that doesn't exist and has childs*/
-		{ "Globals.Printers.SomeRandomNodeThatDoesNotExist.Name",  NULL},
+		{ (const guchar *) "Globals.Printers.SomeRandomNodeThatDoesNotExist.Name",  NULL},
 		/* Now some tests for stuff we use below, tests explicit childs too */
-		{ "Globals.Printers.GENERIC",    "GENERIC"},
-		{ "Globals.Printers.PDF",        "PDF"},
+		{ (const guchar *) "Globals.Printers.GENERIC",    (const guchar *) "GENERIC"},
+		{ (const guchar *) "Globals.Printers.PDF",        (const guchar *) "PDF"},
 	};
 
 	return TEST_GPA_SUCCESS;
 
 	config = my_get_config ();
 	
-	gpa_node_set_path_value (config, "Globals.Printers", "GENERIC");
+	gpa_node_set_path_value (config, (const guchar *) "Globals.Printers", (const guchar *) "GENERIC");
 	
 	ret = gpa_test_pairs (config, tests, sizeof (tests) / sizeof (tests [0]));
 
@@ -367,36 +339,18 @@ test_gpa_list (void)
 		return ret;
 	}
 
-#if 0 /* Vendor no longer exists, test this fucntionality with a different node */
-	/* Check that .Default fails for lists which can't have a Default */
-	list = gpa_node_lookup (config, "Globals.Vendors");
-	node = gpa_node_lookup (config, "Globals.Vendors.GNOME");
-	if (!list || !node) {
-		g_warning ("Can't get Globas.Vendors or Globals.Vendors.GNOME\n");
-		return TEST_GPA_ERROR;
-	}
-	if (!gpa_node_verify (list)) {
-		g_warning ("Can't verify the Vendors list\n");
-		return TEST_GPA_ERROR;
-	}
-	if (gpa_list_set_default (GPA_LIST (list), node)) {
-		g_warning ("Lists with can_have_default == NO, should not allow a default to be set\n");
-		return TEST_GPA_ERROR;
-	}
-#endif	
-
 	/* Set the default value with  set_path_value */
-	gpa_node_set_path_value (config, "Globals.Printers", "PDF");
+	gpa_node_set_path_value (config, (const guchar *) "Globals.Printers", (const guchar *) "PDF");
 	/* can't check if _set_path_value failed always TRUE  because it is done in a "changed_value" callback */
-	value = gpa_node_get_path_value (config, "Globals.Printers");
-	if (!value || (strcmp (value, "PDF") != 0)) {
+	value = gpa_node_get_path_value (config, (const guchar *) "Globals.Printers");
+	if (!value || (strcmp ((const char*) value, "PDF") != 0)) {
 		g_warning ("Could not set a default for a via _set_path_value.\n");
 		return TEST_GPA_ERROR;
 	}
 
 	/* Now set the default but this time with a GPANode */
-	list = gpa_node_lookup (config, "Globals.Printers");
-	node = gpa_node_lookup (config, "Globals.Printers.GENERIC");
+	list = gpa_node_lookup (config, (const guchar *) "Globals.Printers");
+	node = gpa_node_lookup (config, (const guchar *) "Globals.Printers.GENERIC");
 	if (!list || !node) {
 		g_warning ("Can't get Globas.Printers or Globals.Printers.GENERIC\n");
 		return TEST_GPA_ERROR;
@@ -409,8 +363,8 @@ test_gpa_list (void)
 		g_warning ("Could not set a default for a GPAList, _set_value returned FALSE\n");
 		return TEST_GPA_ERROR;
 	}
-	value = gpa_node_get_path_value (config, "Globals.Printers");
-	if (!value || (strcmp (value, "GENERIC") != 0)) {
+	value = gpa_node_get_path_value (config, (const guchar *) "Globals.Printers");
+	if (!value || (strcmp ((const char*) value, "GENERIC") != 0)) {
 		g_warning ("Could not set a default for a GPAList, strings don't match)\n");
 		return TEST_GPA_ERROR;
 	}
@@ -453,25 +407,25 @@ test_gpa_config_callbacks (void)
 		return TEST_GPA_ERROR;
 
 	/* Set to generic */
-	gpa_node_set_path_value (config, "Printer", "GENERIC");
-	value = gpa_node_get_path_value (config, "Printer");
+	gpa_node_set_path_value (config, (const guchar *) "Printer", (const guchar *) "GENERIC");
+	value = (gchar *) gpa_node_get_path_value (config, (const guchar *) "Printer");
 	if (!value || (strcmp (value, "GENERIC") != 0)) {
 		g_warning ("Could not set the config->Printer via _set_path_value.\n");
 		return TEST_GPA_ERROR;
 	}
 
 	/* Listen for changes */
-	node = gpa_node_lookup (config, "Printer");
+	node = gpa_node_lookup (config, (const guchar *) "Printer");
 	g_print ("Connecting to Node: %d\n", GPOINTER_TO_INT (node));
 	g_signal_connect (G_OBJECT (node), "modified",
 			  (GCallback) increment_callback_count, NULL);
 
 	/* Change the node */
 	callback_count = 0;
-	gpa_node_set_path_value (config, "Printer", "PDF");
+	gpa_node_set_path_value (config, (const guchar *) "Printer", (const guchar *) "PDF");
 
 	/* Run the loop for a couple of seconds */
-	g_timeout_add (400, (GSourceFunc) g_main_loop_quit, loop);
+	g_timeout_add (400, quit_main_loop, loop);
 	g_main_loop_run (loop);
 		
 	/* Verify that we got one modified signal emmision */
@@ -517,7 +471,7 @@ test_globals (void)
 
 		g_print ("Check for \"%s\"\n", path);
 			
-		result = gnome_print_config_get (config, path);
+		result = (gchar *) gnome_print_config_get (config, (const guchar *) path);
 
 		g_print ("Result: %s\n", result);
 
@@ -587,7 +541,7 @@ gpa_test_pairs (GPANode *config, const GpaTestPair *tests, gint max)
 
 		g_print ("\nCheck for \"%s\", expected \"%s\"\n", path, expected);
 			
-		result = gpa_node_get_path_value (config, path);
+		result = (gchar *) gpa_node_get_path_value (config, path);
 
 		g_print ("Result: %s\n", result);
 
@@ -611,13 +565,13 @@ gpa_test_pairs (GPANode *config, const GpaTestPair *tests, gint max)
 		}
 		
 		len_result   = strlen (result);
-		len_expected = strlen (expected);
+		len_expected = strlen ((const char*) expected);
 
 		g_print ("Result:%s Expected:%s\n",
 			 result, expected);
 		
 		if (len_result != len_expected ||
-		    strncmp (result, expected, len_result) != 0) {
+		    strncmp (result, (const char*) expected, len_result) != 0) {
 			ret = TEST_GPA_ERROR;
 			g_print ("Error while checking path \"%s\". Expected:\"%s\" Result:\"%s\"\n",
 				 path, expected, result);
@@ -702,10 +656,10 @@ parse_command_line (int argc, const char ** argv, gint *num)
 		list->next = NULL;
 	}
 	
-	if (*num < 0 || (*num > max_num)) {
+	if (*num < 0 || ((guint) *num > max_num)) {
 		gchar *error;
-		error = g_strdup_printf ("Num number out of range. Valid range is -1 to %d",
-					 max_num);
+		error = g_strdup_printf ("Num number out of range. Valid range is -1 to %lu",
+					 (unsigned long) max_num);
 		usage (error);
 	}
 	
@@ -729,7 +683,7 @@ main (int argc, const char * argv[])
 	GpaTestRetval ret;
 	struct sigaction sig;
 
-	g_type_init ();
+	memset (&sig, 0, sizeof (sig));
 	loop = g_main_loop_new (NULL, FALSE);
 
 	parse_command_line (argc, argv, &num);
@@ -763,7 +717,7 @@ main (int argc, const char * argv[])
 			path = l->data;
 			g_print ("Looking for %s\n", path);
 
-			node = gpa_node_lookup (NULL, path);
+			node = gpa_node_lookup (NULL, (const guchar *) path);
 			if (node) {
 				gpa_utils_dump_tree (node, 2);
 				gpa_node_unref (node);

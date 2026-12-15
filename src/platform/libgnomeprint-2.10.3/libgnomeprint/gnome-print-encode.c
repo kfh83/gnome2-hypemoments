@@ -612,11 +612,11 @@ gnome_print_encode_ascii85 (const guchar *in, guchar *out, gint in_size)
 	p1 = 0;
 	p2 = 0;
 	
-	while ( (p1 + 4) <= in_size)
+	while ( (p1 + 4) <= (guint) in_size)
 	{
-		v1 = (in [p1]   << 24) +
-		     (in [p1+1] << 16) +
-		     (in [p1+2] << 8 ) +
+		v1 = ((guint32) in [p1]   << 24) +
+		     ((guint32) in [p1+1] << 16) +
+		     ((guint32) in [p1+2] << 8 ) +
 		      in [p1+3];
 
 		p1 += 4;
@@ -650,14 +650,14 @@ gnome_print_encode_ascii85 (const guchar *in, guchar *out, gint in_size)
 			out [p2++] = '\n';
 	}
 
-	if (p1 != in_size)
+	if (p1 != (guint) in_size)
 	{
 		v1 = (in [p1++]);
 		remove = 0;
 		for (n=0; n < 3; n++)
 		{
 			v1 = v1 << 8;
-			if (p1 < in_size)
+			if (p1 < (guint) in_size)
 				v1 += in[p1++];
 			else
 				remove++;
@@ -725,12 +725,12 @@ gnome_print_decode_ascii85 (const guchar *in, guchar *out, gint in_size)
         gint p2 = 0;
 	guint32 v1;
 
-	if ( (in [in_size-2] != '~') ||
-	     (in [in_size-1] != '>') ) {
-		in = g_strdup ("Ascii85 error. The buffer should end with ~>");
-		g_warning (in);
-		in_size = strlen (in);
- 	}
+	if (in_size < 2 ||
+	    (in [in_size-2] != '~') ||
+	    (in [in_size-1] != '>')) {
+		g_warning ("Ascii85 error. The buffer should end with ~>");
+		return 0;
+	}
 	
 	while ( (p1 + 5) <= (in_size-2))
 	{
@@ -826,7 +826,7 @@ gnome_print_encode_deflate (const guchar *in, guchar *out, gint in_size, gint ou
 	c_stream.avail_out = out_size;
 
 	while (c_stream.total_in != (uLong)in_size &&
-	       c_stream.total_out < out_size) {
+	       c_stream.total_out < (uLong)out_size) {
 		err = deflate(&c_stream, Z_NO_FLUSH);
 		CHECK_ERR(err, "deflate");
 	}

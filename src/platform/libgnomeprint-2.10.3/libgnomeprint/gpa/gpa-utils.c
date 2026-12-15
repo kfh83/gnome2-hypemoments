@@ -45,7 +45,7 @@ gpa_xml_node_get_name (xmlNodePtr node)
 	g_return_val_if_fail (node != NULL, NULL);
 
 	for (child = node->xmlChildrenNode; child != NULL; child = child->next) {
-		if (!strcmp (child->name, "Name")) {
+		if (!strcmp ((const char*) child->name, "Name")) {
 			return xmlNodeGetContent (child);
 		}
 	}
@@ -62,7 +62,7 @@ gpa_xml_node_get_child (xmlNodePtr node, const guchar *name)
 	g_return_val_if_fail (name != NULL, NULL);
 
 	for (child = node->xmlChildrenNode; child != NULL; child = child->next)
-		if (!strcmp (child->name, name))
+		if (!strcmp ((const char*) child->name, (const char*) name))
 			return child;
 
 	return NULL;
@@ -107,8 +107,8 @@ gpa_utils_dump_tree_with_level (GPANode *node, gint level, gint follow_reference
 		else
 			g_print ("     empty reference\n");
 
-		if (level <= follow_references) {
-			gpa_utils_dump_tree_with_level (GPA_REFERENCE (node)->ref,
+		if (tmp && level <= follow_references) {
+			gpa_utils_dump_tree_with_level (tmp,
 							level + 1, follow_references);
 		}
 		return;

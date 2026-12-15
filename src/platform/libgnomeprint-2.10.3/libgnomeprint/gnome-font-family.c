@@ -40,8 +40,8 @@ struct _GnomeFontFamilyClass {
 	GObjectClass parent_class;
 };
 
-static void gnome_font_family_class_init (GnomeFontFamilyClass * klass);
-static void gnome_font_family_init (GnomeFontFamily * family);
+static void gnome_font_family_class_init (gpointer g_class, gpointer class_data);
+static void gnome_font_family_init (GTypeInstance *instance, gpointer g_class);
 
 static void gnome_font_family_finalize (GObject * object);
 
@@ -49,25 +49,29 @@ static GObjectClass * parent_class = NULL;
 
 GType
 gnome_font_family_get_type (void) {
-	static GType family_type = 0;
-	if (!family_type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo family_info = {
 			sizeof (GnomeFontFamilyClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_font_family_class_init,
+			gnome_font_family_class_init,
 			NULL, NULL,
 			sizeof (GnomeFontFamily),
 			0,
-			(GInstanceInitFunc) gnome_font_family_init
+			gnome_font_family_init,
+			NULL
 		};
-		family_type = g_type_register_static (G_TYPE_OBJECT, "GnomeFontFamily", &family_info, 0);
+		GType family_type = g_type_register_static (G_TYPE_OBJECT, "GnomeFontFamily", &family_info, 0);
+		g_once_init_leave (&type_id, family_type);
 	}
-	return family_type;
+	return (GType) type_id;
 }
 
 static void
-gnome_font_family_class_init (GnomeFontFamilyClass * klass)
+gnome_font_family_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomeFontFamilyClass *klass = (GnomeFontFamilyClass *) g_class;
+
 	GObjectClass * object_class;
 
 	object_class = (GObjectClass *) klass;
@@ -78,8 +82,10 @@ gnome_font_family_class_init (GnomeFontFamilyClass * klass)
 }
 
 static void
-gnome_font_family_init (GnomeFontFamily * family)
+gnome_font_family_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomeFontFamily *family = (GnomeFontFamily *) instance;
+
 	family->name = NULL;
 }
 
@@ -196,7 +202,7 @@ gnome_font_family_get_face_by_stylename (GnomeFontFamily * family, const gchar *
 			GPFontEntry * e;
 			e = (GPFontEntry *) l->data;
 			if (!strcmp (style, e->speciesname)) {
-				face = gnome_font_face_find (e->name);
+				face = gnome_font_face_find ((const guchar *) e->name);
 			}
 		}
 	}

@@ -61,7 +61,7 @@ static struct poptOption options[] = {
 	{ "debug",    '\0', POPT_ARG_NONE, &debug, 0,
 	  "Print debugging output",          NULL},
 	POPT_AUTOHELP
-	{ NULL }
+	POPT_TABLEEND
 };
 
 static void parse_command_line (int argc, const char ** argv, BackendType *backend,
@@ -71,7 +71,7 @@ static void
 my_error (gchar *err_message)
 {
 	gchar *m = g_strdup_printf ("%s failed", err_message);
-	g_warning (m);
+	g_warning ("%s", m);
 	g_free (m);
 	exit (1);
 }
@@ -144,7 +144,7 @@ my_draw_paths (GnomePrintContext *pc)
 {
 	gint ret = 0;
 	
-	ret += gnome_print_beginpage (pc, "1");
+	ret += gnome_print_beginpage (pc, (const guchar *) "1");
 
 	/* Some line figures */
 	ret += gnome_print_gsave (pc);
@@ -175,7 +175,7 @@ my_draw_simple (GnomePrintContext *pc)
 {
 	gint ret = 0;
 	
-	ret += gnome_print_beginpage (pc, "1");
+	ret += gnome_print_beginpage (pc, (const guchar *) "1");
 	ret += gnome_print_moveto (pc, 100, 100);
 	ret += gnome_print_lineto (pc, 200, 200);
 	ret += gnome_print_stroke (pc);
@@ -236,14 +236,14 @@ my_draw_image (GnomePrintContext *pc, gboolean color)
 				img[y][x] = ((x+y)*pixels/pixels)/2;
 	}
 		
-	gnome_print_beginpage   (pc, "1");
+	gnome_print_beginpage   (pc, (const guchar *) "1");
 	gnome_print_gsave (pc);
 	gnome_print_concat (pc, matrix);
 	gnome_print_moveto (pc, 0, 0);
 	if (color)
-		gnome_print_rgbimage  (pc, (char *) colorimg, pixels, pixels, pixels * 3);
+		gnome_print_rgbimage  (pc, (const guchar *) (char *) colorimg, pixels, pixels, pixels * 3);
 	else
-		gnome_print_grayimage (pc, (char *)img, pixels, pixels, pixels);
+		gnome_print_grayimage (pc, (const guchar *) (char *)img, pixels, pixels, pixels);
 	gnome_print_grestore (pc);
 	gnome_print_showpage    (pc);
 	
@@ -255,7 +255,7 @@ my_clip_region (GnomePrintContext *pc)
 {
 	gint ret = 0;
 
-	ret += gnome_print_beginpage (pc, "1");
+	ret += gnome_print_beginpage (pc, (const guchar *) "1");
 
 	gnome_print_newpath (pc);
 	gnome_print_moveto (pc, 0, 0);
@@ -267,7 +267,7 @@ my_clip_region (GnomePrintContext *pc)
 	gnome_print_newpath (pc);
 
 	gnome_print_moveto (pc, 300, 300);
-	ret += gnome_print_show (pc, "Test");
+	ret += gnome_print_show (pc, (const guchar *) "Test");
 		
 	ret += gnome_print_showpage (pc);
 	
@@ -284,7 +284,7 @@ my_draw_text (GnomePrintContext *pc)
 	gint start = 0;
 	gint end = 3;
 
-	ret += gnome_print_beginpage (pc, "1");
+	ret += gnome_print_beginpage (pc, (const guchar *) "1");
 
 	for (i = start; i <= end; i++) {
 		     switch (i) {
@@ -303,7 +303,7 @@ my_draw_text (GnomePrintContext *pc)
 			     break;
 		     }
 
-		     font = gnome_font_find_closest (font_name, 12);
+		     font = gnome_font_find_closest ((const guchar *) font_name, 12);
 		     g_print ("Using font. %s, which has %d glyphs\n",
 			      gnome_font_get_ps_name (font),
 			      gnome_font_face_get_num_glyphs (gnome_font_get_face (font)));
@@ -315,13 +315,13 @@ my_draw_text (GnomePrintContext *pc)
 		     ret += gnome_print_translate (pc, 0, 100);
 		     ret += gnome_print_setfont (pc, font);
 		     ret += gnome_print_moveto (pc, 10, 100);
-		     ret += gnome_print_show (pc, "ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+		     ret += gnome_print_show (pc, (const guchar *) "ABCDEFGHIJKLMNOPQRSTUVWXYZ");
 		     ret += gnome_print_moveto (pc, 10, 120);
-		     ret += gnome_print_show (pc, "abcdefghijklmnopqrstuvwxyz");
+		     ret += gnome_print_show (pc, (const guchar *) "abcdefghijklmnopqrstuvwxyz");
 		     ret += gnome_print_moveto (pc, 10, 140);
-		     ret += gnome_print_show (pc, "1234567890~`!@#$%^&*()-_+=[]{}\\|'\";:/.></?");
+		     ret += gnome_print_show (pc, (const guchar *) "1234567890~`!@#$%^&*()-_+=[]{}\\|'\";:/.></?");
 		     ret += gnome_print_moveto (pc, 10, 160);
-		     ret += gnome_print_show (pc, font_name);
+		     ret += gnome_print_show (pc, (const guchar *) font_name);
 	}
 
 	ret += gnome_print_showpage (pc);
@@ -336,11 +336,11 @@ my_draw_glyphlist (GnomePrintContext *pc)
 	gint ret = 0;
 	gchar *p, *end;
 
-	ret += gnome_print_beginpage (pc, "1");
+	ret += gnome_print_beginpage (pc, (const guchar *) "1");
 
-	font = gnome_font_find_closest ("Albany AMT", 12);
+	font = gnome_font_find_closest ((const guchar *) "Albany AMT", 12);
 	gnome_print_setfont (pc, font);
-	gl = gnome_glyphlist_from_text_dumb (font, 0x000000ff, 0.0, 0.0, "");
+	gl = gnome_glyphlist_from_text_dumb (font, 0x000000ff, 0.0, 0.0, (const guchar *) "");
 	
 	gnome_glyphlist_advance (gl, TRUE);
 	gnome_glyphlist_moveto (gl, 100, 100);
@@ -398,12 +398,12 @@ my_draw_error (GnomePrintContext *gpc, gint sequence)
 		break;
 	case 1:
 		/* Beginpage without closing previous beginpage */
-		ret += gnome_print_beginpage (gpc, "1");
-		ret += gnome_print_beginpage (gpc, "2");
+		ret += gnome_print_beginpage (gpc, (const guchar *) "1");
+		ret += gnome_print_beginpage (gpc, (const guchar *) "2");
 		break;
 	case 2:
 		/* Stroke without having a path */
-		ret += gnome_print_beginpage (gpc, "1");
+		ret += gnome_print_beginpage (gpc, (const guchar *) "1");
 		ret += gnome_print_stroke (gpc);
 		break;
 	case 4:
@@ -421,10 +421,6 @@ my_draw_error (GnomePrintContext *gpc, gint sequence)
 	 * then add to run-tests.pl a flag to run a number of
 	 * errors
 	 */
-#if 0
-FIXME:
-	test a crash;
-#endif	
 	
 	return ret;
 }
@@ -477,7 +473,7 @@ my_replay (GnomePrintContext *gpc, const gchar *metafile)
 {
 	gint ret = 0;
 
-	gnome_print_meta_render_file (gpc, metafile);
+	gnome_print_meta_render_file (gpc, (const guchar *) metafile);
 	
 	return ret;
 }
@@ -502,8 +498,6 @@ main (int argc, const char * argv[])
 	int len;
 	
 	parse_command_line (argc, argv, &backend, &sequence, &output, &metafile);
-
-	g_type_init ();
 	
 	job = gnome_print_job_new (NULL);
 	if (!job)
@@ -533,15 +527,15 @@ main (int argc, const char * argv[])
 		fclose (f);
 		goto clean_and_exit;
 	case BACKEND_PS:
-		if (!gnome_print_config_set (config, "Printer", "GENERIC"))
+		if (!gnome_print_config_set (config, (const guchar *) "Printer", (const guchar *) "GENERIC"))
 			my_error ("gnome_print_config_set Printer-GENERIC");
 		break;
 	case BACKEND_PDF:
 		if (debug)
 			g_print ("Setting printer to PDF\n");
-		if (!gnome_print_config_set (config, "Printer", "PDF"))
+		if (!gnome_print_config_set (config, (const guchar *) "Printer", (const guchar *) "PDF"))
 			my_error ("gnome_print_config_set Printer-PDF");
-		test = gnome_print_config_get (config, "Printer");
+		test = (gchar *) gnome_print_config_get (config, (const guchar *) "Printer");
 		if (!test)
 			my_error ("gnome_print_config_get Printer returned NULL\n");
 		if (strcmp (test, "PDF") != 0)

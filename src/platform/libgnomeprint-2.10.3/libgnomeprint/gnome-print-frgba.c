@@ -51,8 +51,8 @@ struct _GnomePrintFRGBAClass {
 	GnomePrintContextClass parent_class;
 };
 
-static void gnome_print_frgba_class_init (GnomePrintFRGBAClass *class);
-static void gnome_print_frgba_init (GnomePrintFRGBA *frgba);
+static void gnome_print_frgba_class_init (gpointer g_class, gpointer class_data);
+static void gnome_print_frgba_init (GTypeInstance *instance, gpointer g_class);
 static void gnome_print_frgba_finalize (GObject *object);
 
 static gint gpf_beginpage (GnomePrintContext * pc, const guchar * name);
@@ -88,26 +88,29 @@ static GnomePrintContextClass *parent_class;
 GType
 gnome_print_frgba_get_type (void)
 {
-	static GType frgba_type = 0;
-	if (!frgba_type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo frgba_info = {
 			sizeof (GnomePrintFRGBAClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_print_frgba_class_init,
+			gnome_print_frgba_class_init,
 			NULL, NULL,
 			sizeof (GnomePrintFRGBA),
 			0,
-			(GInstanceInitFunc) gnome_print_frgba_init
+			gnome_print_frgba_init,
+			NULL
 		};
-		frgba_type = g_type_register_static (GNOME_TYPE_PRINT_CONTEXT, "GnomePrintFRGBA", &frgba_info, 0);
+		GType frgba_type = g_type_register_static (GNOME_TYPE_PRINT_CONTEXT, "GnomePrintFRGBA", &frgba_info, 0);
+		g_once_init_leave (&type_id, frgba_type);
 	}
-
-	return frgba_type;
+	return (GType) type_id;
 }
 
 static void
-gnome_print_frgba_class_init (GnomePrintFRGBAClass *klass)
+gnome_print_frgba_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomePrintFRGBAClass *klass = (GnomePrintFRGBAClass *) g_class;
+
 	GObjectClass * object_class;
 	GnomePrintContextClass * pc_class;
 
@@ -137,8 +140,10 @@ gnome_print_frgba_class_init (GnomePrintFRGBAClass *klass)
 }
 
 static void
-gnome_print_frgba_init (GnomePrintFRGBA * frgba)
+gnome_print_frgba_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomePrintFRGBA *frgba = (GnomePrintFRGBA *) instance;
+
 	frgba->ctx = NULL;
 	frgba->meta = NULL;
 }

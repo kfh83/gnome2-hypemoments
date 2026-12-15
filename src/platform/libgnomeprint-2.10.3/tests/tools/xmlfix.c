@@ -12,7 +12,7 @@ static gint debug;
 static struct poptOption options[] = {
 	{ "debug",   '\0', POPT_ARG_INT, &debug, 0,
 	  "debug level",          "0,1,2,3"},
-	{ NULL }
+	POPT_TABLEEND
 };
 
 static void
@@ -24,7 +24,7 @@ my_error (const gchar *format, ...)
 	va_start (args, format);
 	g_print ("Fatal error:\n    ");
 	vsnprintf (buffer, 2048, format, args);
-	g_print (buffer);
+	g_print ("%s", buffer);
 	va_end (args);
 	g_print ("\nAborting ...\n");
 	exit (-1);
@@ -68,7 +68,7 @@ xmlStaticCopyNode
 	switch (node->type) {
         case XML_TEXT_NODE:
 		i = 0;
-		s = node->content;
+		s = (char*) node->content;
 		ignore = FALSE;
 		while (s[i] != 0) {
 			if (s[i] != ' ' &&

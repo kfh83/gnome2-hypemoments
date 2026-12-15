@@ -34,8 +34,8 @@
 #include "gpa-option.h"
 #include "gpa-key.h"
 
-static void gpa_key_class_init (GPAKeyClass *klass);
-static void gpa_key_init (GPAKey *key);
+static void gpa_key_class_init (gpointer g_class, gpointer class_data);
+static void gpa_key_init (GTypeInstance *instance, gpointer g_class);
 
 static void gpa_key_finalize (GObject *object);
 
@@ -53,25 +53,29 @@ static GPANodeClass *parent_class = NULL;
 GType
 gpa_key_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPAKeyClass),
 			NULL, NULL,
-			(GClassInitFunc) gpa_key_class_init,
+			gpa_key_class_init,
 			NULL, NULL,
 			sizeof (GPAKey),
 			0,
-			(GInstanceInitFunc) gpa_key_init
+			gpa_key_init,
+			NULL
 		};
-		type = g_type_register_static (GPA_TYPE_NODE, "GPAKey", &info, 0);
+		GType type = g_type_register_static (GPA_TYPE_NODE, "GPAKey", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gpa_key_class_init (GPAKeyClass *klass)
+gpa_key_class_init (gpointer g_class, gpointer class_data)
 {
+	GPAKeyClass *klass = (GPAKeyClass *) g_class;
+
 	GObjectClass *object_class;
 	GPANodeClass *node_class;
 
@@ -89,8 +93,10 @@ gpa_key_class_init (GPAKeyClass *klass)
 }
 
 static void
-gpa_key_init (GPAKey *key)
+gpa_key_init (GTypeInstance *instance, gpointer g_class)
 {
+	GPAKey *key = (GPAKey *) instance;
+
 	key->option   = NULL;
 	key->value    = NULL;
 }
@@ -144,7 +150,7 @@ gpa_key_duplicate (GPANode *node)
 	}
 	
 	if (key->value)
-		new->value = g_strdup (key->value);
+		new->value = (guchar *) g_strdup ((const gchar *) key->value);
 	if (key->option)
 		new->option = gpa_node_ref (key->option);
 
@@ -177,7 +183,7 @@ gpa_key_get_value (GPANode *node)
 	key = GPA_KEY (node);
 
 	if (key->value)
-		return g_strdup (key->value);
+		return (guchar *) g_strdup ((const gchar *) key->value);
 
 	return NULL;
 }
@@ -199,13 +205,13 @@ gpa_key_set_value (GPANode *node, const guchar *value)
 
 	if (option == NULL) {
 		   g_free (key->value);
-		   key->value = g_strdup (value);
+		   key->value = (guchar *) g_strdup ((const gchar *) value);
 		   return TRUE;
 	}
 	
 	g_return_val_if_fail (option != NULL, FALSE);
 
-	if (strcmp (key->value, value) == 0)
+	if (strcmp ((const char*) key->value, (const char*) value) == 0)
 		return FALSE;
 
 	switch (option->type) {
@@ -216,14 +222,14 @@ gpa_key_set_value (GPANode *node, const guchar *value)
 			return FALSE;
 		}
 		g_free (key->value);
-		key->value = g_strdup (value);
+		key->value = (guchar *) g_strdup ((const gchar *) value);
 		gpa_key_merge_children_from_option (key, GPA_OPTION (child));
 		gpa_node_unref (child);
 		break;
 	case GPA_OPTION_TYPE_STRING:
 	case GPA_OPTION_TYPE_KEY:
 		g_free (key->value);
-		key->value = g_strdup (value);
+		key->value = (guchar *) g_strdup ((const gchar *) value);
 		break;
 	default:
 		g_warning ("Cant set value of %s to %s, set value for type not set. Current val:%s (%d)",
@@ -242,10 +248,10 @@ gpa_key_to_tree (GPAKey *key)
 
 	g_return_val_if_fail (GPA_IS_KEY (key), NULL);
 	
-	node = xmlNewNode (NULL, "Key");
-	xmlSetProp (node, "Id", GPA_NODE_ID (key));
+	node = xmlNewNode (NULL, BAD_CAST "Key");
+	xmlSetProp (node, BAD_CAST "Id", BAD_CAST GPA_NODE_ID (key));
 	if (key->value)
-		xmlSetProp (node, "Value", key->value);
+		xmlSetProp (node, BAD_CAST "Value", key->value);
 
 	child = GPA_NODE (key)->children;
 	while (child) {
@@ -267,14 +273,14 @@ gpa_key_merge_from_tree (GPANode *key, xmlNodePtr tree)
 	g_return_val_if_fail (key != NULL, FALSE);
 	g_return_val_if_fail (GPA_IS_KEY (key), FALSE);
 	g_return_val_if_fail (tree != NULL, FALSE);
-	g_return_val_if_fail (strcmp (tree->name, "Key") == 0, FALSE);
+	g_return_val_if_fail (strcmp ((const char *) tree->name, "Key") == 0, FALSE);
 
-	id = xmlGetProp (tree, "Id");
+	id = xmlGetProp (tree, BAD_CAST "Id");
 	g_assert (id);
 	g_assert (GPA_NODE_ID_COMPARE (key, id));
 	xmlFree (id);
 
-	value = xmlGetProp (tree, "Value");
+	value = xmlGetProp (tree, BAD_CAST "Value");
 	if (value) {
 		gpa_node_set_value (key, value);
 		xmlFree (value);
@@ -284,10 +290,10 @@ gpa_key_merge_from_tree (GPANode *key, xmlNodePtr tree)
 		GPANode *child;
 		xmlChar *child_id;
 		
-		if (strcmp (node->name, "Key"))
+		if (strcmp ((const char*) node->name, "Key"))
 			continue;
 		
-		child_id = xmlGetProp (node, "Id");
+		child_id = xmlGetProp (node, BAD_CAST "Id");
 		if (!child_id || !child_id[0]) {
 			g_warning ("Invalid or missing key id while loading a GPAKey [%s]\n",
 				   gpa_node_id (key));
@@ -369,7 +375,7 @@ gpa_key_merge_from_key (GPAKey *dst, GPAKey *src)
 
 	if (dst->value)
 		g_free (dst->value);
-	dst->value = g_strdup (src->value);
+	dst->value = (guchar *) g_strdup ((const gchar *) src->value);
 
 	if (dst->option)
 		gpa_node_unref (dst->option);
@@ -435,7 +441,7 @@ gpa_key_merge_children_from_option (GPAKey *key, GPAOption *option)
 					g_warning ("merge key from option, key->value is NULL, should not happen");
 				else
 					g_free (GPA_KEY (l->data)->value);
-				key->value = g_strdup (GPA_OPTION (options->data)->value);
+				key->value = (guchar *) g_strdup ((const gchar *) GPA_OPTION (options->data)->value);
 				if (GPA_NODE (options->data)->children) {
 					gpa_key_merge_from_option (GPA_KEY (l->data),
 								   GPA_OPTION (options->data));
@@ -494,7 +500,7 @@ gpa_key_merge_from_option (GPAKey *key, GPAOption *option)
 			key->value = NULL;
 		}
 		if (option->value)
-			key->value = g_strdup (option->value);
+			key->value = (guchar *) g_strdup ((const gchar *) option->value);
 		gpa_key_merge_children_from_option (key, option);
 		return TRUE;
 	}
@@ -509,7 +515,7 @@ gpa_key_merge_from_option (GPAKey *key, GPAOption *option)
 
 	if (key->value)
 		g_free (key->value);
-	key->value = g_strdup (option->value);
+	key->value = (guchar *) g_strdup ((const gchar *) option->value);
 	och = gpa_option_get_child_by_id (option, key->value);
 	if (!och) {
 		g_warning ("List does not contain default item %s", key->value);
@@ -534,7 +540,7 @@ gpa_key_insert (GPANode *parent, const guchar *path, const guchar *value)
 	g_return_val_if_fail (path != NULL, FALSE);
 
 	/* For now, only insert first level keys. (Chema) */
-	dot = strchr (path, '.');
+	dot = (const guchar *) strchr ((const char*) path, '.');
 	if (dot) {
 		g_print ("We only support top level key_inserts");
 		return FALSE;
@@ -542,7 +548,7 @@ gpa_key_insert (GPANode *parent, const guchar *path, const guchar *value)
 
 	new = gpa_node_new (GPA_TYPE_KEY, path);
 	if (value)
-		GPA_KEY (new)->value = g_strdup (value);
+		GPA_KEY (new)->value = (guchar *) g_strdup ((const gchar *) value);
 	gpa_node_attach (parent, new);
 
 	return TRUE;

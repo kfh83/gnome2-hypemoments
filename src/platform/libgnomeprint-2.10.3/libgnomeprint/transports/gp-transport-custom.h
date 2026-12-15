@@ -9,7 +9,7 @@
  *   Miguel de Icaza (miguel@kernel.org)
  *   Lauris Kaplinski <lauris@ximian.com>
  *   Chema Celorio (chema@celorio.com)
- *   Carlos Perelló Marín <carlos@gnome-db.org>
+ *   Carlos PerellÃ³ MarÃ­n <carlos@gnome-db.org>
  *
  * Copyright (C) 1999-2001 Ximian, Inc. and authors
  *

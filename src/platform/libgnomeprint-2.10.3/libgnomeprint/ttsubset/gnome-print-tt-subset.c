@@ -39,6 +39,10 @@ gnome_print_tmpnam (void)
 	   we can't trust tmpnam(NULL) to behave properly. */
 	tmp = g_build_filename (g_get_tmp_dir (), "gnome-print-subset-XXXXXX", NULL);
 	fd = g_mkstemp (tmp);
+	if (fd < 0) {
+		g_free (tmp);
+		return NULL;
+	}
 	close (fd);
 
 	return tmp;
@@ -52,14 +56,23 @@ void gnome_print_pdf_tt_create_subfont (const unsigned char *file_name,
     TrueTypeFont *fnt;
     int r;
 
-    if ((r = OpenTTFont(file_name, 0, &fnt)) != SF_OK) {
-        fprintf(stderr, "Error %d opening font file: `%s`.\n", r, file_name);
+    if ((r = OpenTTFont((const char *) file_name, 0, &fnt)) != SF_OK) {
+        fprintf(stderr, "Error %d opening font file: `%s`.\n", r, (const char *) file_name);
 	return;
     }
 
-    *subfont_file = gnome_print_tmpnam ();
+    *subfont_file = (unsigned char *) gnome_print_tmpnam ();
+    if (*subfont_file == NULL) {
+        CloseTTFont(fnt);
+        return;
+    }
 
-    CreateTTFromTTGlyphs (fnt, *subfont_file, glyphArray, encoding, len, 0, NULL, TTCF_AutoName | TTCF_IncludeOS2);
+    r = CreateTTFromTTGlyphs (fnt, (const char *) *subfont_file, glyphArray, encoding, len, 0, NULL, TTCF_AutoName | TTCF_IncludeOS2);
+    if (r != SF_OK) {
+        unlink ((const char *) *subfont_file);
+        g_free (*subfont_file);
+        *subfont_file = NULL;
+    }
 
     CloseTTFont(fnt);
 
@@ -76,14 +89,25 @@ gnome_print_ps_tt_create_subfont (const unsigned char *file_name,
     FILE *subf;
     int r;
 
-    if ((r = OpenTTFont(file_name, 0, &fnt)) != SF_OK) {
-        fprintf(stderr, "Error %d opening font file: `%s`.\n", r, file_name);
+    if ((r = OpenTTFont((const char *) file_name, 0, &fnt)) != SF_OK) {
+        fprintf(stderr, "Error %d opening font file: `%s`.\n", r, (const char *) file_name);
 	return;
     }
 
-    *subfont_file = gnome_print_tmpnam();
-    subf = fopen (*subfont_file, "wb");
-    CreateT42FromTTGlyphs (fnt, subf, encoded_font_name, (guint16 *)glyphArray, (guint8 *)encoding, len);
+    *subfont_file = (unsigned char *) gnome_print_tmpnam();
+    if (*subfont_file == NULL) {
+        CloseTTFont(fnt);
+        return;
+    }
+    subf = fopen ((const char *) *subfont_file, "wb");
+    if (subf == NULL) {
+        unlink ((const char *) *subfont_file);
+        g_free (*subfont_file);
+        *subfont_file = NULL;
+        CloseTTFont(fnt);
+        return;
+    }
+    CreateT42FromTTGlyphs (fnt, subf, (const char *) encoded_font_name, (guint16 *)glyphArray, (guint8 *)encoding, len);
     fclose (subf);
 
     CloseTTFont(fnt);

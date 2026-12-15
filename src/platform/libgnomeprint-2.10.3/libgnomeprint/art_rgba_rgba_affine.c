@@ -82,7 +82,7 @@ gnome_print_art_rgba_rgba_affine (art_u8 *dst,
   ArtPoint pt, src_pt;
   int src_x, src_y;
   int alpha;
-  art_u8 bg_r, bg_g, bg_b, bg_a, cr, cg, cb;
+  art_u8 bg_r, bg_g, bg_b, bg_a;
   art_u8 fg_r, fg_g, fg_b;
   int tmp;
   int run_x0, run_x1;
@@ -124,10 +124,6 @@ gnome_print_art_rgba_rgba_affine (art_u8 *dst,
 		  bg_g = dst_p[1];
 		  bg_b = dst_p[2];
 		  bg_a = dst_p[3];
-		  
-			cr = (bg_r * bg_a + 0x80) >> 8;
-			cg = (bg_g * bg_g + 0x80) >> 8;
-			cb = (bg_b * bg_b + 0x80) >> 8;
 
 		  tmp = (src_p[0] - bg_r) * alpha;
 		  fg_r = bg_r + ((tmp + (tmp >> 8) + 0x80) >> 8);

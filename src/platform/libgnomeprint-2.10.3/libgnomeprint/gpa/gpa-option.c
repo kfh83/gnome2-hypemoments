@@ -41,8 +41,8 @@ struct _GPAOptionClass {
 	GPANodeClass node_class;
 };
 
-static void gpa_option_class_init (GPAOptionClass *klass);
-static void gpa_option_init (GPAOption *option);
+static void gpa_option_class_init (gpointer g_class, gpointer class_data);
+static void gpa_option_init (GTypeInstance *instance, gpointer g_class);
 static void gpa_option_finalize (GObject *object);
 
 static GPANode * gpa_option_duplicate (GPANode *node);
@@ -70,25 +70,29 @@ static GPANodeClass *parent_class;
 GType
 gpa_option_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPAOptionClass),
 			NULL, NULL,
-			(GClassInitFunc) gpa_option_class_init,
+			gpa_option_class_init,
 			NULL, NULL,
 			sizeof (GPAOption),
 			0,
-			(GInstanceInitFunc) gpa_option_init
+			gpa_option_init,
+			NULL
 		};
-		type = g_type_register_static (GPA_TYPE_NODE, "GPAOption", &info, 0);
+		GType type = g_type_register_static (GPA_TYPE_NODE, "GPAOption", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gpa_option_class_init (GPAOptionClass *klass)
+gpa_option_class_init (gpointer g_class, gpointer class_data)
 {
+	GPAOptionClass *klass = (GPAOptionClass *) g_class;
+
 	GObjectClass *object_class;
 	GPANodeClass *node_class;
 
@@ -105,8 +109,10 @@ gpa_option_class_init (GPAOptionClass *klass)
 }
 
 static void
-gpa_option_init (GPAOption *option)
+gpa_option_init (GTypeInstance *instance, gpointer g_class)
 {
+	GPAOption *option = (GPAOption *) instance;
+
 	option->type = GPA_OPTION_TYPE_NONE;
 	option->value    = NULL;
 }
@@ -145,7 +151,7 @@ gpa_option_duplicate (GPANode *node)
 	new->type = option->type;
 
 	if (option->value)
-		new->value = g_strdup (option->value);
+		new->value = (guchar *) g_strdup ((const gchar *) option->value);
 
 	child = GPA_NODE (option)->children;
 	while (child) {
@@ -223,7 +229,7 @@ gpa_option_get_value (GPANode *node)
 	option = GPA_OPTION (node);
 
 	if (option->value)
-		return g_strdup (option->value);
+		return (guchar *) g_strdup ((const gchar *) option->value);
 
 	return NULL;
 }
@@ -237,11 +243,11 @@ gpa_option_create_key (GPAOption *option, GPANode *parent)
 
 	g_return_val_if_fail (option != NULL, NULL);
 
-	key_node = gpa_node_new (GPA_TYPE_KEY, GPA_NODE_ID (option));
+	key_node = gpa_node_new (GPA_TYPE_KEY, (const guchar *) GPA_NODE_ID (option));
 	key = (GPAKey *) key_node;
 	key->option = gpa_node_ref (GPA_NODE (option));
 	if (option->value)
-		key->value = g_strdup (option->value);
+		key->value = (guchar *) g_strdup ((const gchar *) option->value);
 
 	if (option->type == GPA_OPTION_TYPE_LIST) {
 		child = gpa_option_get_child_by_id (option, option->value);
@@ -283,7 +289,7 @@ gpa_option_new_from_fill_tag (xmlNodePtr node, GPANode *parent, xmlChar *def, gb
 	GPANode *ref = NULL;
 	gboolean retval = TRUE;
 
-	value = xmlGetProp (node, "Ref");
+	value = xmlGetProp (node, BAD_CAST "Ref");
 			
 	if (!value) {
 		g_warning ("Invalid \"Fill\" node, must contain a \"Ref\" property");
@@ -298,7 +304,7 @@ gpa_option_new_from_fill_tag (xmlNodePtr node, GPANode *parent, xmlChar *def, gb
 	 * so that you can say, the Paper size of this printer, take it form this other
 	 * one (Chema)
 	 */
-	if (strncmp (value, "Globals.", strlen ("Globals.")) != 0) {
+	if (strncmp ((const char*) value, "Globals.", strlen ("Globals.")) != 0) {
 		g_warning ("Invalid \"Ref\" property. Should contain the \"Globals.\""
 			   "prefix (%s)\n", value);
 		retval = FALSE;
@@ -345,49 +351,49 @@ gpa_option_new_from_tree (xmlNodePtr tree, GPANode *parent)
 
 	g_return_val_if_fail (tree != NULL, NULL);
 
-	id = xmlGetProp (tree, "Id");
+	id = xmlGetProp (tree, BAD_CAST "Id");
 	if (id == NULL) {
 		g_warning ("Option node does not have Id");
 		goto new_from_tree_done;
 	}
 
-	if (!strcmp (tree->name, "Key")) {
+	if (!strcmp ((const char*) tree->name, "Key")) {
 		option = gpa_option_key_new_from_tree (tree, parent, id);
 		goto new_from_tree_done;
 	}
 
-	if (!strcmp (tree->name, "Item")) {
+	if (!strcmp ((const char*) tree->name, "Item")) {
 		option = gpa_option_item_new_from_tree (tree, parent, id);
 		goto new_from_tree_done;
 	}
 	
-	if (strcmp (tree->name, "Option")) {
+	if (strcmp ((const char*) tree->name, "Option")) {
 		g_warning ("Unexpected XML node loading option. (%s)\n", tree->name);
 		goto new_from_tree_done;
 	}
 
-	type = xmlGetProp (tree, "Type");
+	type = xmlGetProp (tree, BAD_CAST "Type");
 	
 	if (!type || !type[0]) {
 		option = gpa_option_node_new_from_tree (tree, parent, id);
 		goto new_from_tree_option_loaded;
 	}
 
-	if (strcmp (type, "List") == 0) {
+	if (strcmp ((const char*) type, "List") == 0) {
 		option = gpa_option_list_new_from_tree (tree, parent, id);
 		goto new_from_tree_option_loaded;
 	}
 
-	if (strcmp (type, "String") == 0) {
+	if (strcmp ((const char*) type, "String") == 0) {
 		option = gpa_option_string_new_from_tree (tree, parent, id);
 		goto new_from_tree_option_loaded;
 	}
 
 new_from_tree_option_loaded:
-	locked = xmlGetProp (tree, "Locked");
+	locked = xmlGetProp (tree, BAD_CAST "Locked");
 	
 	if (option) {
-		if (locked && !strcmp (locked, "true")) {
+		if (locked && !strcmp ((const char*) locked, "true")) {
 			GPA_NODE_SET_FLAGS (option, NODE_FLAG_LOCKED);
 		} else {
 			GPA_NODE_UNSET_FLAGS (option, NODE_FLAG_LOCKED);
@@ -409,7 +415,7 @@ gpa_option_node_new_from_tree (xmlNodePtr tree, GPANode *parent, const guchar *i
 	xmlNodePtr xmlc;
 	gboolean sucesss = FALSE;
 
-	if (!gpa_option_xml_check (tree, id, GPA_NOT, GPA_NOT, GPA_NOT, GPA_MUST)) {
+	if (!gpa_option_xml_check (tree, (const char*) id, GPA_NOT, GPA_NOT, GPA_NOT, GPA_MUST)) {
 		g_warning ("Option node structure is not correct");
 		return NULL;
 	}
@@ -418,7 +424,7 @@ gpa_option_node_new_from_tree (xmlNodePtr tree, GPANode *parent, const guchar *i
 
 	for (xmlc = tree->xmlChildrenNode; xmlc != NULL; xmlc = xmlc->next) {
 		if (xmlc->type == XML_ELEMENT_NODE) {
-			if (!strcmp (xmlc->name, "Option") || !strcmp (xmlc->name, "Key")) {
+			if (!strcmp ((const char*) xmlc->name, "Option") || !strcmp ((const char*) xmlc->name, "Key")) {
 				GPANode *cho;
 				cho = gpa_option_new_from_tree (xmlc, option);
 				if (cho)
@@ -446,12 +452,12 @@ gpa_option_key_new_from_tree (xmlNodePtr tree, GPANode *parent, const guchar *id
 	xmlNodePtr node;
 	xmlChar *value;
 
-	if (!gpa_option_xml_check (tree, id, GPA_NOT, GPA_MAYBE, GPA_NOT, GPA_MAYBE)) {
+	if (!gpa_option_xml_check (tree, (const char*) id, GPA_NOT, GPA_MAYBE, GPA_NOT, GPA_MAYBE)) {
 		g_warning ("Option key structure is not correct");
 		return NULL;
 	}
 
-	value = xmlGetProp (tree, "Value");
+	value = xmlGetProp (tree, BAD_CAST "Value");
 	if (!value && !tree->xmlChildrenNode) {
 		g_warning ("Key node should have value or children or both");
 		return NULL;
@@ -467,7 +473,7 @@ gpa_option_key_new_from_tree (xmlNodePtr tree, GPANode *parent, const guchar *id
 		if (node->type != XML_ELEMENT_NODE)
 			continue;
 
-		if (strcmp (node->name, "Key") != 0)
+		if (strcmp ((const char*) node->name, "Key") != 0)
 			continue;
 
 		gpa_option_new_from_tree (node, option);
@@ -486,12 +492,12 @@ gpa_option_list_new_from_tree (xmlNodePtr tree, GPANode *parent, const guchar *i
 	GPANode *option;
 	gboolean has_default = FALSE;
 
-	if (!gpa_option_xml_check (tree, id, GPA_MUST, GPA_NOT, GPA_NOT, GPA_MUST)) {
+	if (!gpa_option_xml_check (tree, (const char*) id, GPA_MUST, GPA_NOT, GPA_NOT, GPA_MUST)) {
 		g_warning ("Option list structure is not correct");
 		return NULL;
 	}
 
-	def = xmlGetProp (tree, "Default");
+	def = xmlGetProp (tree, BAD_CAST "Default");
 
 	option = gpa_option_list_new (parent, id, def);
 
@@ -501,7 +507,7 @@ gpa_option_list_new_from_tree (xmlNodePtr tree, GPANode *parent, const guchar *i
 		if (node->type != XML_ELEMENT_NODE)
 			continue;
 
-		if (!strcmp (node->name, "Item")) {
+		if (!strcmp ((const char*) node->name, "Item")) {
 			GPANode *item;
 			item = gpa_option_new_from_tree (node, option);
 			if (!item) {
@@ -514,13 +520,9 @@ gpa_option_list_new_from_tree (xmlNodePtr tree, GPANode *parent, const guchar *i
 			continue;
 		}
 		
-		if (!strcmp (node->name, "Fill")) {
+		if (!strcmp ((const char*) node->name, "Fill")) {
 			if (!gpa_option_new_from_fill_tag (node, option, def, &has_default))
 				option = NULL;
-#if 0
-			/* FIXME: we need to deatach the option correctly */
-			gpa_node_detach_unref (parent, option);
-#endif	
 			goto option_list_new_from_tree_done;
 		}
 
@@ -530,9 +532,6 @@ gpa_option_list_new_from_tree (xmlNodePtr tree, GPANode *parent, const guchar *i
 	if (!has_default) {
 		g_warning ("Invalid default value in %s, default was set to "
 			   "\"%s\" but could not be found", id, def);
-#if 0	
-		gpa_node_unref (option);
-#endif
 		option = NULL;
 	}
 
@@ -552,7 +551,7 @@ gpa_option_item_new_from_tree (xmlNodePtr tree, GPANode *parent, const guchar *i
 	GPANode *option;
 	xmlChar *value;
 
-	if (!gpa_option_xml_check (tree, id, GPA_NOT, GPA_NOT, GPA_MUST, GPA_MAYBE)) {
+	if (!gpa_option_xml_check (tree, (const char*) id, GPA_NOT, GPA_NOT, GPA_MUST, GPA_MAYBE)) {
 		g_warning ("Option item structure is not correct");
 		return NULL;
 	}
@@ -568,13 +567,13 @@ gpa_option_item_new_from_tree (xmlNodePtr tree, GPANode *parent, const guchar *i
 		if (node->type != XML_ELEMENT_NODE)
 			continue;
 
-		if (!strcmp (node->name, "Option") ||
-		    !strcmp (node->name, "Key")) {
+		if (!strcmp ((const char*) node->name, "Option") ||
+		    !strcmp ((const char*) node->name, "Key")) {
 			gpa_option_new_from_tree (node, option);
 			continue;
 		}
 
-		if (!strcmp (node->name, "Name"))
+		if (!strcmp ((const char*) node->name, "Name"))
 			continue;
 		
 		g_warning ("Invalid XML node as a child of <Option Type=\"Item\"> (%s)", node->name);
@@ -592,12 +591,12 @@ gpa_option_string_new_from_tree (xmlNodePtr tree, GPANode *parent, const guchar 
 	GPANode *option;
 	xmlChar *value;
 
-	if (!gpa_option_xml_check (tree, id, GPA_MUST, GPA_NOT, GPA_NOT, GPA_NOT)) {
+	if (!gpa_option_xml_check (tree, (const char*) id, GPA_MUST, GPA_NOT, GPA_NOT, GPA_NOT)) {
 		g_warning ("Option string structure is not correct");
 		return NULL;
 	}
 
-	value = xmlGetProp (tree, "Default");
+	value = xmlGetProp (tree, BAD_CAST "Default");
 	option = gpa_option_string_new (parent, id, value);
 	xmlFree (value);
 	
@@ -645,7 +644,7 @@ gpa_option_new (GPANode *parent, GPAOptionType type,
 	option->type = type;
 
 	if (value)
-		option->value = g_strdup (value);
+		option->value = (guchar *) g_strdup ((const gchar *) value);
 
 	gpa_node_attach (parent, GPA_NODE (option));
 	
@@ -687,7 +686,7 @@ static gboolean
 gpa_option_xml_check (xmlNodePtr node, const gchar* id, gint def, gint val, gint name, gint children)
 {
 	if (GPA_UNAMBIGUOUS (def)) {
-		xmlChar *xmlval = xmlGetProp (node, "Default");
+		xmlChar *xmlval = xmlGetProp (node, BAD_CAST "Default");
 		if (xmlval && GPA_FORBIDDEN (def)) {
 			g_warning ("Node should not have the \"Default\" attribute (%s)", id);
 			xmlFree (xmlval);
@@ -701,7 +700,7 @@ gpa_option_xml_check (xmlNodePtr node, const gchar* id, gint def, gint val, gint
 	}
 
 	if (GPA_UNAMBIGUOUS (val)) {
-		xmlChar *xmlval = xmlGetProp (node, "Value");
+		xmlChar *xmlval = xmlGetProp (node, BAD_CAST "Value");
 		if (xmlval && GPA_FORBIDDEN (val)) {
 			g_warning ("Node does not have \"Value\" attribute");
 			xmlFree (xmlval);
@@ -734,10 +733,10 @@ gpa_option_xml_check (xmlNodePtr node, const gchar* id, gint def, gint val, gint
 		/* This is quick check, as we do not verify the children */
 		haschild = FALSE;
 		for (child = node->xmlChildrenNode; child != NULL; child = child->next) {
-			if (!strcmp (child->name, "Option") ||
-			    !strcmp (child->name, "Item") ||
-			    !strcmp (child->name, "Key") ||
-			    !strcmp (child->name, "Fill")) {
+			if (!strcmp ((const char*) child->name, "Option") ||
+			    !strcmp ((const char*) child->name, "Item") ||
+			    !strcmp ((const char*) child->name, "Key") ||
+			    !strcmp ((const char*) child->name, "Fill")) {
 				if (GPA_FORBIDDEN (children)) {
 					g_warning ("Node should not have children (%s)", id);
 					return FALSE;
@@ -775,5 +774,5 @@ gpa_option_get_name (GPANode *node)
 	if (option->value == NULL)
 		return NULL;
 
-	return g_strdup (_(option->value));
+	return g_strdup (_((const gchar *) option->value));
 }

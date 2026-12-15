@@ -94,8 +94,8 @@ struct _GnomePrintPs2Page {
 	GSList *usedfonts;
 };
 
-static void gnome_print_ps2_class_init (GnomePrintPs2Class *klass);
-static void gnome_print_ps2_init (GnomePrintPs2 *ps2);
+static void gnome_print_ps2_class_init (gpointer g_class, gpointer class_data);
+static void gnome_print_ps2_init (GTypeInstance *instance, gpointer g_class);
 static void gnome_print_ps2_finalize (GObject *object);
 
 static gint gnome_print_ps2_construct (GnomePrintContext *ctx);
@@ -142,25 +142,29 @@ gnome_print_ps2_putc (GnomePrintPs2 *ps2, int c)
 GType
 gnome_print_ps2_get_type (void)
 {
-	static GType ps2_type = 0;
-	if (!ps2_type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo ps2_info = {
 			sizeof (GnomePrintPs2Class),
 			NULL, NULL,
-			(GClassInitFunc) gnome_print_ps2_class_init,
+			gnome_print_ps2_class_init,
 			NULL, NULL,
 			sizeof (GnomePrintPs2),
 			0,
-			(GInstanceInitFunc) gnome_print_ps2_init
+			gnome_print_ps2_init,
+			NULL
 		};
-		ps2_type = g_type_register_static (GNOME_TYPE_PRINT_CONTEXT, "GnomePrintPs2", &ps2_info, 0);
+		GType ps2_type = g_type_register_static (GNOME_TYPE_PRINT_CONTEXT, "GnomePrintPs2", &ps2_info, 0);
+		g_once_init_leave (&type_id, ps2_type);
 	}
-	return ps2_type;
+	return (GType) type_id;
 }
 
 static void
-gnome_print_ps2_class_init (GnomePrintPs2Class *klass)
+gnome_print_ps2_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomePrintPs2Class *klass = (GnomePrintPs2Class *) g_class;
+
 	GnomePrintContextClass *pc_class;
 	GObjectClass *object_class;
 
@@ -186,8 +190,10 @@ gnome_print_ps2_class_init (GnomePrintPs2Class *klass)
 }
 
 static void
-gnome_print_ps2_init (GnomePrintPs2 *ps2)
+gnome_print_ps2_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomePrintPs2 *ps2 = (GnomePrintPs2 *) instance;
+
 	ps2->gsave_level = 0;
 	ps2->fonts = NULL;
 	ps2->fonts_hash = g_hash_table_new (g_str_hash, g_str_equal);
@@ -274,13 +280,13 @@ gnome_print_ps2_construct (GnomePrintContext *ctx)
 	ps2->bbox.x1 = 210 * 72.0 / 25.4;
 	ps2->bbox.y1 = 297 * 72.0 / 25.4;
 
-	gnome_print_config_get_length (ctx->config, GNOME_PRINT_KEY_PAPER_WIDTH,  &ps2->bbox.x1, NULL);
-	gnome_print_config_get_length (ctx->config, GNOME_PRINT_KEY_PAPER_HEIGHT, &ps2->bbox.y1, NULL);
+	gnome_print_config_get_length (ctx->config, (const guchar *) GNOME_PRINT_KEY_PAPER_WIDTH,  &ps2->bbox.x1, NULL);
+	gnome_print_config_get_length (ctx->config, (const guchar *) GNOME_PRINT_KEY_PAPER_HEIGHT, &ps2->bbox.y1, NULL);
 
 	if (ctx->config) {
 		gdouble pp2pa[6];
 		art_affine_identity (pp2pa);
-		if (gnome_print_config_get_transform (ctx->config, GNOME_PRINT_KEY_PAPER_ORIENTATION_MATRIX, pp2pa)) {
+		if (gnome_print_config_get_transform (ctx->config, (const guchar *) GNOME_PRINT_KEY_PAPER_ORIENTATION_MATRIX, pp2pa)) {
 			art_drect_affine_transform (&ps2->bbox, &ps2->bbox, pp2pa);
 			ps2->bbox.x1 -= ps2->bbox.x0;
 			ps2->bbox.y1 -= ps2->bbox.y0;
@@ -399,7 +405,7 @@ gnome_print_ps2_image (GnomePrintContext *pc, const gdouble *ctm, const guchar *
 	hex = g_new (gchar, gnome_print_encode_hex_wcs (w * ch));
 
 	for (r = 0; r < h; r++) {
-		hex_size = gnome_print_encode_hex (px + r * rowstride, hex, w * ch);
+		hex_size = gnome_print_encode_hex (px + r * rowstride, (guchar *) hex, w * ch);
 		problem |= fwrite (hex, sizeof (gchar), hex_size, ps2->buf);
 		problem |= gnome_print_ps2_puts (ps2, EOL);
 	}
@@ -613,16 +619,16 @@ gnome_print_ps2_setpagedevice_policies (GnomePrintContext *pc)
 	gint y = (ps2->bbox.y1 - ps2->bbox.y0);
 
 	gnome_print_config_get_int (pc->config,
-				    GNOME_PRINT_KEY_NUM_COPIES,
+				    (const guchar *) GNOME_PRINT_KEY_NUM_COPIES,
 				    &numcopies);
 	gnome_print_config_get_boolean (pc->config,
-					GNOME_PRINT_KEY_COLLATE,
+					(const guchar *) GNOME_PRINT_KEY_COLLATE,
 					&collate);
 	gnome_print_config_get_boolean (pc->config,
-					GNOME_PRINT_KEY_DUPLEX,
+					(const guchar *) GNOME_PRINT_KEY_DUPLEX,
 					&duplex);
 	gnome_print_config_get_boolean (pc->config,
-					GNOME_PRINT_KEY_TUMBLE,
+					(const guchar *) GNOME_PRINT_KEY_TUMBLE,
 					&tumble);
 	if (collate)
 		numcopies = 1;
@@ -653,16 +659,16 @@ gnome_print_ps2_requirements (GnomePrintContext *pc)
 	int numcopies = 1;
 
 	gnome_print_config_get_int (pc->config,
-				    GNOME_PRINT_KEY_NUM_COPIES,
+				    (const guchar *) GNOME_PRINT_KEY_NUM_COPIES,
 				    &numcopies);
 	gnome_print_config_get_boolean (pc->config,
-					GNOME_PRINT_KEY_COLLATE,
+					(const guchar *) GNOME_PRINT_KEY_COLLATE,
 					&collate);
 	gnome_print_config_get_boolean (pc->config,
-					GNOME_PRINT_KEY_DUPLEX,
+					(const guchar *) GNOME_PRINT_KEY_DUPLEX,
 					&duplex);
 	gnome_print_config_get_boolean (pc->config,
-					GNOME_PRINT_KEY_TUMBLE,
+					(const guchar *) GNOME_PRINT_KEY_TUMBLE,
 					&tumble);
 	if (collate)
 		numcopies = 1;
@@ -694,10 +700,10 @@ gnome_print_ps2_setpagedevice (GnomePrintContext *pc, gboolean allow_duplex)
 
 	if (allow_duplex) {
 		gnome_print_config_get_boolean (pc->config,
-						GNOME_PRINT_KEY_DUPLEX,
+						(const guchar *) GNOME_PRINT_KEY_DUPLEX,
 						&duplex);
 		gnome_print_config_get_boolean (pc->config,
-						GNOME_PRINT_KEY_TUMBLE,
+						(const guchar *) GNOME_PRINT_KEY_TUMBLE,
 						&tumble);
 	}
 
@@ -730,7 +736,7 @@ gnome_print_ps2_beginpage (GnomePrintContext *pc, const guchar *name)
 
 	page = g_new (GnomePrintPs2Page, 1);
 	page->next = ps2->pages;
-	page->name = g_strdup (name);
+	page->name = g_strdup ((const gchar *) name);
 	page->number = number + 1;
 	page->shown = FALSE;
 	page->usedfonts = NULL;
@@ -747,7 +753,7 @@ gnome_print_ps2_beginpage (GnomePrintContext *pc, const guchar *name)
 	if (ps2->new_copy) {
 		gboolean duplex = FALSE;
 		gnome_print_config_get_boolean (pc->config,
-						GNOME_PRINT_KEY_DUPLEX,
+						(const guchar *) GNOME_PRINT_KEY_DUPLEX,
 						&duplex);
 
 		if (duplex) {
@@ -832,7 +838,7 @@ gnome_print_ps2_close (GnomePrintContext *pc)
 
 	/* Orientation ([2] Page 43) */
 	gnome_print_transport_printf (pc->transport, "%%%%Orientation: ");
-	orientation = gnome_print_config_get (pc->config, GNOME_PRINT_KEY_ORIENTATION);
+	orientation = (gchar *) gnome_print_config_get (pc->config, (const guchar *) GNOME_PRINT_KEY_ORIENTATION);
 	if (!orientation || strcmp ("R0", orientation) == 0) {
 		gnome_print_transport_printf (pc->transport, "Portrait");
 	} else if (strcmp ("R90", orientation) == 0) {
@@ -856,7 +862,7 @@ gnome_print_ps2_close (GnomePrintContext *pc)
 	gnome_print_transport_printf (pc->transport, "%%%%Pages: %d" EOL, ps2->pages->number);
 	gnome_print_transport_printf (pc->transport, "%%%%PageOrder: Ascend" EOL);
 
-	name = gnome_print_config_get (pc->config,  GNOME_PRINT_KEY_DOCUMENT_NAME);
+	name = (gchar *) gnome_print_config_get (pc->config,  (const guchar *) GNOME_PRINT_KEY_DOCUMENT_NAME);
 	if (name) {
 		gnome_print_transport_printf (pc->transport, "%%%%Title: %s" EOL, name);
 		g_free (name);
@@ -999,10 +1005,7 @@ gnome_print_ps2_set_dash (GnomePrintPs2 *ps2)
 static gboolean
 gnome_print_ps2_set_color_real (GnomePrintPs2 *ps2, gdouble r, gdouble g, gdouble b)
 {
-	GnomePrintContext *ctx;
 	gboolean problem;
-
-	ctx = GNOME_PRINT_CONTEXT (ps2);
 
 	if ((ps2->private_color_flag == GP_GC_FLAG_CLEAR)
 	    && (r == ps2->r) && (g == ps2->g) && (b == ps2->b))
@@ -1029,7 +1032,6 @@ gnome_print_ps2_set_font_real (GnomePrintPs2 *ps2, const GnomeFont *gnome_font, 
 	const GnomeFontFace *face;
 	GnomePrintPs2Font *font;
 	GSList *l;
-	gint instance = 0;
 	guchar *encodedstring = NULL; /* placate gcc */
 	gboolean problem;
 
@@ -1047,15 +1049,15 @@ gnome_print_ps2_set_font_real (GnomePrintPs2 *ps2, const GnomeFont *gnome_font, 
 
 	if (subfont_flag) {
                 if (subfont_number == 0)
-                        encodedstring = g_strdup_printf ("GnomeUni-%s",gnome_font->face->psname);
+                        encodedstring = (guchar *) g_strdup_printf ("GnomeUni-%s",gnome_font->face->psname);
                 else
-                        encodedstring = g_strdup_printf ("GnomeUni-%s_%03d",gnome_font->face->psname, subfont_number);
+                        encodedstring = (guchar *) g_strdup_printf ("GnomeUni-%s_%03d",gnome_font->face->psname, subfont_number);
 
 		if (ps2->selected_font &&
 		    ps2->selected_font->pso &&
 		    ps2->selected_font->pso->encodedname) {
 
-			if (!strcmp (encodedstring, ps2->selected_font->pso->encodedname) && (gnome_font_get_size (gnome_font) == ps2->selected_font->currentsize)) {
+			if (!strcmp ((const char*) encodedstring, (const char*) ps2->selected_font->pso->encodedname) && (gnome_font_get_size (gnome_font) == ps2->selected_font->currentsize)) {
 				g_free (encodedstring);
 				return FALSE;
 			}
@@ -1079,21 +1081,12 @@ gnome_print_ps2_set_font_real (GnomePrintPs2 *ps2, const GnomeFont *gnome_font, 
 
 	for (font = ps2->fonts; font != NULL; font = font->next) {
 		if (subfont_flag) {
-			if  (!strcmp (font->pso->encodedname, encodedstring)) {
+			if  (!strcmp ((const char*) font->pso->encodedname, (const char*) encodedstring)) {
 				g_free (encodedstring);
 				break;
 			}
 		} else if (font->face == face)
 			break;
-	}
-
-	if (!font) {
-		/* See #105063 */
-		GnomePrintPs2Font *clone;
-		clone = g_hash_table_lookup (ps2->fonts_hash, face->psname);
-		if (clone) {
-			instance = clone->instance + 1;
-		}
 	}
 
 	/*

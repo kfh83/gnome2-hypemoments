@@ -91,8 +91,8 @@ struct _GnomePrintRBufPrivate {
 	guint32 alpha : 1;
 };
 
-static void gpb_class_init (GnomePrintRBufClass *class);
-static void gpb_init (GnomePrintRBuf *rbuf);
+static void gpb_class_init (gpointer g_class, gpointer class_data);
+static void gpb_init (GTypeInstance *instance, gpointer g_class);
 static void gpb_finalize (GObject *object);
 
 static gint gpb_beginpage (GnomePrintContext * pc, const guchar *name);
@@ -126,25 +126,29 @@ static GnomePrintContextClass *parent_class;
 GType
 gnome_print_rbuf_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GnomePrintRBufClass),
 			NULL, NULL,
-			(GClassInitFunc) gpb_class_init,
+			gpb_class_init,
 			NULL, NULL,
 			sizeof (GnomePrintRBuf),
 			0,
-			(GInstanceInitFunc) gpb_init
+			gpb_init,
+			NULL
 		};
-		type = g_type_register_static (GNOME_TYPE_PRINT_CONTEXT, "GnomePrintRBuf", &info, 0);
+		GType type = g_type_register_static (GNOME_TYPE_PRINT_CONTEXT, "GnomePrintRBuf", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gpb_class_init (GnomePrintRBufClass *klass)
+gpb_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomePrintRBufClass *klass = (GnomePrintRBufClass *) g_class;
+
 	GObjectClass * object_class;
 	GnomePrintContextClass * pc_class;
 
@@ -170,8 +174,10 @@ gpb_class_init (GnomePrintRBufClass *klass)
 }
 
 static void
-gpb_init (GnomePrintRBuf * rbuf)
+gpb_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomePrintRBuf *rbuf = (GnomePrintRBuf *) instance;
+
 	rbuf->private = g_new (GnomePrintRBufPrivate, 1);
 
 	rbuf->private->pixels = NULL;
@@ -203,22 +209,12 @@ gpb_finalize (GObject *object)
 static gint
 gpb_beginpage (GnomePrintContext *pc, const guchar *name)
 {
-	GnomePrintRBuf * rbuf;
-	GnomePrintRBufPrivate * rbp;
-
-	rbuf = GNOME_PRINT_RBUF (pc);
-	rbp = rbuf->private;
-
 	return GNOME_PRINT_OK;
 }
 
 static gint
 gpb_showpage (GnomePrintContext * pc)
 {
-	GnomePrintRBuf * rbuf;
-
-	rbuf = GNOME_PRINT_RBUF (pc);
-
 	return GNOME_PRINT_OK;
 }
 
@@ -226,17 +222,6 @@ static gint
 gpb_clip (GnomePrintContext * pc, const ArtBpath *bpath, ArtWindRule rule)
 {
 	/* FIXME: Why are we not clipping? (Chema) */
-#if 0
-	GnomePrintRBuf * rbuf;
-
-	rbuf = GNOME_PRINT_RBUF (pc);
-
-	if (rule == ART_WIND_RULE_NONZERO) {
-		gp_gc_clip (pc->gc);
-	} else {
-		gp_gc_eoclip (pc->gc);
-	}
-#endif
 
 	return GNOME_PRINT_OK;
 }
@@ -312,14 +297,9 @@ gpb_stroke (GnomePrintContext * pc, const ArtBpath *bpath)
 static gint
 gpb_image (GnomePrintContext * pc, const gdouble *affine, const guchar *px, gint w, gint h, gint rowstride, gint ch)
 {
-	GnomePrintRBuf * rbuf;
-	GnomePrintRBufPrivate * rbp;
 	art_u8 * ib, * ipd;
 	const art_u8 * ips;
 	gint x, y;
-
-	rbuf = GNOME_PRINT_RBUF (pc);
-	rbp = rbuf->private;
 
 	if (ch == 1) {
 		ib = g_new (art_u8, w * h * 4);
@@ -495,14 +475,11 @@ gp_svp_uncross_to_render (GnomePrintContext * pc, const ArtSVP * svp, ArtWindRul
 static void
 gp_vpath_to_render (GnomePrintContext * pc, const ArtBpath * bpath, ArtWindRule rule)
 {
-	GnomePrintRBufPrivate * rbp;
 	ArtVpath * vpath1, * vpath2;
 	ArtSVP * svp;
 
 	g_assert (pc != NULL);
 	g_assert (bpath != NULL);
-
-	rbp = GNOME_PRINT_RBUF (pc)->private;
 
 	vpath1 = art_bez_path_to_vec (bpath, 0.25);
 	g_assert (vpath1 != NULL);

@@ -29,8 +29,8 @@
 #include "gpa-reference.h"
 #include "gpa-list.h"
 
-static void gpa_reference_class_init (GPAReferenceClass *klass);
-static void gpa_reference_init (GPAReference *reference);
+static void gpa_reference_class_init (gpointer g_class, gpointer class_data);
+static void gpa_reference_init (GTypeInstance *instance, gpointer g_class);
 static void gpa_reference_finalize (GObject *object);
 
 static GPANode * gpa_reference_duplicate (GPANode *node);
@@ -42,25 +42,29 @@ static GPANodeClass *parent_class = NULL;
 
 GType
 gpa_reference_get_type (void) {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPAReferenceClass),
 			NULL, NULL,
-			(GClassInitFunc) gpa_reference_class_init,
+			gpa_reference_class_init,
 			NULL, NULL,
 			sizeof (GPAReference),
 			0,
-			(GInstanceInitFunc) gpa_reference_init
+			gpa_reference_init,
+			NULL
 		};
-		type = g_type_register_static (GPA_TYPE_NODE, "GPAReference", &info, 0);
+		GType type = g_type_register_static (GPA_TYPE_NODE, "GPAReference", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gpa_reference_class_init (GPAReferenceClass *klass)
+gpa_reference_class_init (gpointer g_class, gpointer class_data)
 {
+	GPAReferenceClass *klass = (GPAReferenceClass *) g_class;
+
 	GObjectClass *object_class;
 	GPANodeClass *node_class;
 
@@ -78,8 +82,10 @@ gpa_reference_class_init (GPAReferenceClass *klass)
 }
 
 static void
-gpa_reference_init (GPAReference *reference)
+gpa_reference_init (GTypeInstance *instance, gpointer g_class)
 {
+	GPAReference *reference = (GPAReference *) instance;
+
 	reference->ref = NULL;
 }
 
@@ -90,8 +96,10 @@ gpa_reference_finalize (GObject *object)
 
 	reference = GPA_REFERENCE (object);
 
-	gpa_node_unref (reference->ref);
-	reference->ref = NULL;
+	if (reference->ref) {
+		gpa_node_unref (reference->ref);
+		reference->ref = NULL;
+	}
 
 	G_OBJECT_CLASS (parent_class)->finalize (object);
 }
@@ -159,9 +167,9 @@ gpa_reference_get_value (GPANode *node)
 	reference = GPA_REFERENCE (node);
 
 	if (!reference->ref)
-		return g_strdup ("");
+		return (guchar *) g_strdup ("");
 
-	return g_strdup (gpa_node_id (reference->ref));
+	return (guchar *) g_strdup ((const gchar *) gpa_node_id (reference->ref));
 }
 
 GPAReference *

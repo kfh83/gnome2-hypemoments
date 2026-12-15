@@ -38,8 +38,8 @@
 #include "gpa-node.h"
 #include "gpa-utils.h"
 
-static void gpa_model_class_init (GPAModelClass *klass);
-static void gpa_model_init (GPAModel *model);
+static void gpa_model_class_init (gpointer g_class, gpointer class_data);
+static void gpa_model_init (GTypeInstance *instance, gpointer g_class);
 static void gpa_model_finalize (GObject *object);
 
 static gboolean  gpa_model_verify    (GPANode *node);
@@ -52,25 +52,29 @@ GHashTable *gpa_models_dict = NULL;
 GType
 gpa_model_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPAModelClass),
 			NULL, NULL,
-			(GClassInitFunc) gpa_model_class_init,
+			gpa_model_class_init,
 			NULL, NULL,
 			sizeof (GPAModel),
 			0,
-			(GInstanceInitFunc) gpa_model_init
+			gpa_model_init,
+			NULL
 		};
-		type = g_type_register_static (GPA_TYPE_NODE, "GPAModel", &info, 0);
+		GType type = g_type_register_static (GPA_TYPE_NODE, "GPAModel", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gpa_model_class_init (GPAModelClass *klass)
+gpa_model_class_init (gpointer g_class, gpointer class_data)
 {
+	GPAModelClass *klass = (GPAModelClass *) g_class;
+
 	GObjectClass *object_class;
 	GPANodeClass *node_class;
 
@@ -85,8 +89,10 @@ gpa_model_class_init (GPAModelClass *klass)
 }
 
 static void
-gpa_model_init (GPAModel *model)
+gpa_model_init (GTypeInstance *instance, gpointer g_class)
 {
+	GPAModel *model = (GPAModel *) instance;
+
 	model->name    = NULL;
 	model->options = NULL;
 }
@@ -98,7 +104,8 @@ gpa_model_finalize (GObject *object)
 
 	model = GPA_MODEL (object);
 
-	g_hash_table_remove (gpa_models_dict, GPA_NODE_ID (model));
+	if (gpa_models_dict && g_hash_table_lookup (gpa_models_dict, GPA_NODE_ID (model)) == model)
+		g_hash_table_remove (gpa_models_dict, GPA_NODE_ID (model));
 
 	my_g_free (model->name);
 	model->name    = NULL;
@@ -134,7 +141,7 @@ gpa_model_hash_lookup (const gchar *id)
 	GPANode *model;
 	
 	if (!gpa_models_dict) {
-		gpa_models_dict = g_hash_table_new (g_str_hash, g_str_equal);
+		gpa_models_dict = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
 		return NULL;
 	}
 
@@ -158,7 +165,7 @@ gpa_model_hash_insert (GPAModel *model)
 	const gchar *id = GPA_NODE_ID (model);
 		
 	if (!gpa_models_dict)
-		gpa_models_dict = g_hash_table_new (g_str_hash, g_str_equal);
+		gpa_models_dict = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
 
 	check = gpa_model_hash_lookup (id);
 	if (check) {
@@ -188,25 +195,25 @@ gpa_model_new_from_tree (xmlNodePtr tree)
 	g_return_val_if_fail (tree != NULL, NULL);
 	g_return_val_if_fail (tree->name != NULL, NULL);
 
-	if (strcmp (tree->name, "Model")) {
+	if (strcmp ((const char*) tree->name, "Model")) {
 		g_warning ("Root node should be <Model>, node found is <%s>", tree->name);
 		goto new_from_tree_done;
 	}
 	
-	id = xmlGetProp (tree, "Id");
+	id = xmlGetProp (tree, BAD_CAST "Id");
 	if (!id) {
 		g_warning ("Model node does not have Id");
 		goto new_from_tree_done;
 	}
 
-	model = (GPAModel *) gpa_model_hash_lookup (id);
+	model = (GPAModel *) gpa_model_hash_lookup ((const char*) id);
 	if (model) {
 		g_warning ("Model %s already loded", id);
 		goto new_from_tree_done;
 	}
 
-	version = xmlGetProp (tree, "Version");
-	if (!version || strcmp (version, "1.0")) {
+	version = xmlGetProp (tree, BAD_CAST "Version");
+	if (!version || strcmp ((const char*) version, "1.0")) {
 		g_warning ("Wrong model version %s, should be 1.0.",version);
 		goto new_from_tree_done;
 	}
@@ -217,21 +224,21 @@ gpa_model_new_from_tree (xmlNodePtr tree)
 		if (!node->name)
 			continue;
 		
-		if (!strcmp (node->name, "Name")) {
+		if (!strcmp ((const char*) node->name, "Name")) {
 			xmlChar *name;
 			name = xmlNodeGetContent (node);
 			if (model->name != NULL)
 				g_free (model->name);
-			model->name = g_strdup (name);
+			model->name = g_strdup ((const gchar *) name);
 			xmlFree (name);
 			continue;
 		}
 
-		if (!strcmp (node->name, "Options")) {
+		if (!strcmp ((const char*) node->name, "Options")) {
 			GPANode *options;
 			options = gpa_option_node_new_from_tree (node,
 								 GPA_NODE (model),
-								 "Options");
+								 (const guchar *) "Options");
 			if (model->options != NULL)
 				gpa_node_unref(model->options);
 			model->options = options;
@@ -272,7 +279,7 @@ gpa_model_new_from_xml_str (char const *string)
 	xmlNodePtr root;
 	xmlDocPtr doc;
 
-	doc = xmlParseDoc ((char *)string);
+	doc = xmlParseDoc (BAD_CAST (char *)string);
 	if (!doc) {
 		g_warning ("Could not parse model xml");
 		return NULL;
@@ -308,13 +315,16 @@ gpa_model_get_by_id (const guchar *id, gboolean quiet)
 	g_return_val_if_fail (id != NULL, NULL);
 	g_return_val_if_fail (*id != '\0', NULL);
 
-	model = gpa_model_hash_lookup (id);
+	model = gpa_model_hash_lookup ((const char*) id);
 	if (model) {
 		goto get_by_id_done;
 	}
 
-	file = g_strconcat (id, ".xml", NULL);
-	path = g_build_filename (GPA_DATA_DIR, "models", file, NULL);
+	file = g_strconcat ((const char*) id, ".xml", NULL);
+	{
+		const gchar *data_dir = g_getenv ("GNOME_PRINT_DATA_DIR");
+		path = g_build_filename (data_dir && data_dir[0] ? data_dir : GPA_DATA_DIR, "models", file, NULL);
+	}
 	g_free (file);
 	if (!g_file_test (path, G_FILE_TEST_IS_REGULAR)) {
 		if (!quiet)

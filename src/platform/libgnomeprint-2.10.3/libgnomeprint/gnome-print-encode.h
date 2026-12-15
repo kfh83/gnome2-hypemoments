@@ -27,7 +27,7 @@
 
 #include <glib.h>
 
-G_END_DECLS
+G_BEGIN_DECLS
 
 int gnome_print_encode_blank    (const guchar *in, gint in_size);
 int gnome_print_encode_rlc      (const guchar *in, guchar *out, gint in_size);

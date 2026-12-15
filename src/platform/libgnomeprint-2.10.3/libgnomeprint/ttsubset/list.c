@@ -1,5 +1,5 @@
 /*
- * Copyright © 2002, 2003 Sun Microsystems, Inc.
+ * Copyright Â© 2002, 2003 Sun Microsystems, Inc.
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -167,7 +167,7 @@ list listNewCopy(list l)                          /*- copy ctor */
 
 list listNewConcat(list lhs, list rhs)
 {
-    lnode *ptr, *c;
+    lnode *ptr;
     list this;
 
     assert(lhs != 0);
@@ -183,13 +183,13 @@ list listNewConcat(list lhs, list rhs)
 
     ptr = lhs->head;
     while (ptr) {
-        c = appendPrim(this, ptr->value);
+        appendPrim(this, ptr->value);
         ptr = ptr->next;
     }
 
     ptr = rhs->head;
     while (ptr) {
-        c = appendPrim(this, ptr->value);
+        appendPrim(this, ptr->value);
         ptr = ptr->next;
     }
 

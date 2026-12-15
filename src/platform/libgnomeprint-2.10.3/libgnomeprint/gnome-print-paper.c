@@ -40,7 +40,7 @@
  * WARNING! Do not mess up with that - we use hardcoded numbers for base units!
  */
 
-static const GnomePrintPaper gp_paper_default = {0, N_("A4"), 21.0 * 72.0 / 2.54, 29.7 * 72.0 / 2.54};
+static const GnomePrintPaper gp_paper_default = {0, (guchar *) N_("A4"), 21.0 * 72.0 / 2.54, 29.7 * 72.0 / 2.54};
 
 GList *gp_papers = NULL;
 
@@ -55,15 +55,15 @@ gnome_print_papers_load (void)
 
 	if (config) {
 		GPANode *papers;
-		papers = gpa_node_get_child_from_path (config, "Globals.Media.PhysicalSizes");
+		papers = gpa_node_get_child_from_path (config, (const guchar *) "Globals.Media.PhysicalSizes");
 		if (papers) {
 			GPANode *paper;
 			for (paper = gpa_node_get_child (papers, NULL); paper != NULL; paper = gpa_node_get_child (papers, paper)) {
 				guchar *name;
 				gdouble width, height;
-				name = gpa_node_get_path_value (paper, "Name");
-				gpa_node_get_length_path_value (paper, "Width", &width);
-				gpa_node_get_length_path_value (paper, "Height", &height);
+				name = gpa_node_get_path_value (paper, (const guchar *) "Name");
+				gpa_node_get_length_path_value (paper, (const guchar *) "Width", &width);
+				gpa_node_get_length_path_value (paper, (const guchar *) "Height", &height);
 				if (name && (width >= 1.0) && (height >= 1.0)) {
 					GnomePrintPaper *gpp;
 					gpp = g_new (GnomePrintPaper, 1);
@@ -127,7 +127,7 @@ gnome_print_paper_get_by_name (const guchar *name)
 	if (!gp_papers) gnome_print_papers_load ();
 
 	for (l = gp_papers; l != NULL; l = l->next) {
-		if (!g_ascii_strcasecmp (name, ((GnomePrintPaper *) l->data)->name)) return l->data;
+		if (!g_ascii_strcasecmp ((const char*) name, (const char*) ((GnomePrintPaper *) l->data)->name)) return l->data;
 	}
 
 	return NULL;

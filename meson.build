@@ -48,6 +48,7 @@ foreach component : [
 	'yelp',
 	'control-center',
 	'gnome2-user-docs',
+	'libgnomeprint',
 ]
 	subproject(component)
 endforeach

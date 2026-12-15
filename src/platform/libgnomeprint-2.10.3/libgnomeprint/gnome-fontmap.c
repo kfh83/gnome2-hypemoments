@@ -155,11 +155,11 @@ fcpattern_to_gp_font_entry (FcPattern *font)
 	FcResult result;
 	FcChar8 *fc_family, *fc_style, *dup_fc_style = NULL, *fc_file;
 	int italic_angle, weight, face_index;
-	gboolean outline;
+	FcBool outline = FcFalse;
 	gchar *c;
 
 	result = FcPatternGetBool (font, FC_OUTLINE, 0, &outline);
-	if (!outline)
+	if (result != FcResultMatch || !outline)
 		return NULL;
 
 	result = FcPatternGetString (font, FC_FAMILY, 0, &fc_family);
@@ -199,6 +199,7 @@ fcpattern_to_gp_font_entry (FcPattern *font)
 	result = FcPatternGetString (font, FC_FILE, 0, &fc_file);
 	if (result != FcResultMatch || fc_file == NULL) {
 		g_warning ("Can't create GPFontEntry for %s-%s, FC_FILE not found\n", fc_family, dup_fc_style ? dup_fc_style : fc_style);
+		g_free (dup_fc_style);
 		return NULL;
 	}
 
@@ -213,9 +214,10 @@ fcpattern_to_gp_font_entry (FcPattern *font)
 	 * which isn't prety either (Chema)
  	 */
 	c = strrchr ((gchar *) fc_file, '.');
-	if (!c)
+	if (!c) {
+		g_free (dup_fc_style);
 		return NULL;
-	else if (g_ascii_strcasecmp (c, ".pfb") == 0)
+	} else if (g_ascii_strcasecmp (c, ".pfb") == 0)
 		font_type = GP_FONT_ENTRY_TYPE1;
 	else if (g_ascii_strcasecmp (c, ".pfa") == 0)
 		font_type = GP_FONT_ENTRY_TYPE1;
@@ -226,6 +228,7 @@ fcpattern_to_gp_font_entry (FcPattern *font)
 	else if (g_ascii_strcasecmp (c, ".font") == 0) /* See #102400 */
 		font_type = GP_FONT_ENTRY_TRUETYPE;
 	else {
+		g_free (dup_fc_style);
 		return NULL;
 	}
 
@@ -304,7 +307,7 @@ gp_fontmap_add_aliases (GPFontMap *map)
 		{ "Monospace Bold",        "monospace",  FC_SLANT_ROMAN,  FC_WEIGHT_BOLD },
 		{ "Monospace Italic",      "monospace",  FC_SLANT_ITALIC, FC_WEIGHT_MEDIUM },
 		{ "Monospace Bold Italic", "monospace",  FC_SLANT_ITALIC, FC_WEIGHT_BOLD },
-		{ NULL }
+		{ NULL, NULL, 0, 0 }
 	};
 	FcResult res;
 	gint i;
@@ -315,13 +318,12 @@ gp_fontmap_add_aliases (GPFontMap *map)
 						FC_SLANT,  FcTypeInteger, aliases[i].slant,
 						FC_WEIGHT, FcTypeInteger, aliases[i].weight,
 						NULL);
-		FcConfigSubstitute (NULL, match_pattern, FcMatchPattern);
-		FcDefaultSubstitute (match_pattern);
-
 		if (!match_pattern) {
 			g_warning ("Could not create match patern for alias %s\n", aliases[i].name);
 			continue;
 		}
+		FcConfigSubstitute (NULL, match_pattern, FcMatchPattern);
+		FcDefaultSubstitute (match_pattern);
 		
 		result_pattern = FcFontMatch (NULL, match_pattern, &res);
 
@@ -571,7 +573,7 @@ gnome_font_family_list_free (GList * fontlist)
 static gint
 gp_fe_sortname (gconstpointer a, gconstpointer b)
 {
-	return g_strcasecmp (((GPFontEntry *) a)->name, ((GPFontEntry *) b)->name);
+	return g_ascii_strcasecmp (((GPFontEntry *) a)->name, ((GPFontEntry *) b)->name);
 }
 
 static gint
@@ -582,13 +584,13 @@ gp_fe_sortspecies (gconstpointer a, gconstpointer b)
 	if (((GPFontEntry *)b)->speciesname == NULL)
 		return 1;
 	
-	return g_strcasecmp (((GPFontEntry *) a)->speciesname, ((GPFontEntry *) b)->speciesname);
+	return g_ascii_strcasecmp (((GPFontEntry *) a)->speciesname, ((GPFontEntry *) b)->speciesname);
 }
 
 static gint
 gp_familyentry_sortname (gconstpointer a, gconstpointer b)
 {
-	return g_strcasecmp (((GPFamilyEntry *) a)->name, ((GPFamilyEntry *) b)->name);
+	return g_ascii_strcasecmp (((GPFamilyEntry *) a)->name, ((GPFamilyEntry *) b)->name);
 }
 
 GnomeFontWeight

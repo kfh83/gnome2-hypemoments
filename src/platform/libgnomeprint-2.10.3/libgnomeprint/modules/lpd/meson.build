@@ -1,0 +1,10 @@
+gp_backend_modules += shared_module('gnomeprintlpd',
+	'gnome-print-lpd.c',
+	c_args: ['-DG_LOG_DOMAIN="GnomePrintLpdPlugin"'],
+	include_directories: [top_inc, include_directories('../../gpa')],
+	link_with: libgnomeprint,
+	dependencies: gp_deps,
+	install: true,
+	install_dir: gp_modules_dir,
+	install_rpath: install_rpath,
+)

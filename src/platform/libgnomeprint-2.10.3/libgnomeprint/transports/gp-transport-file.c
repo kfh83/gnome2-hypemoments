@@ -48,8 +48,8 @@
 
 #include "gp-transport-file.h"
 
-static void gp_transport_file_class_init (GPTransportFileClass *klass);
-static void gp_transport_file_init (GPTransportFile *tf);
+static void gp_transport_file_class_init (gpointer g_class, gpointer class_data);
+static void gp_transport_file_init (GTypeInstance *instance, gpointer g_class);
 
 static void gp_transport_file_finalize (GObject *object);
 
@@ -65,25 +65,29 @@ static GnomePrintTransportClass *parent_class = NULL;
 GType
 gp_transport_file_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPTransportFileClass),
 			NULL, NULL,
-			(GClassInitFunc) gp_transport_file_class_init,
+			gp_transport_file_class_init,
 			NULL, NULL,
 			sizeof (GPTransportFile),
 			0,
-			(GInstanceInitFunc) gp_transport_file_init
+			gp_transport_file_init,
+			NULL
 		};
-		type = g_type_register_static (GNOME_TYPE_PRINT_TRANSPORT, "GPTransportFile", &info, 0);
+		GType type = g_type_register_static (GNOME_TYPE_PRINT_TRANSPORT, "GPTransportFile", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gp_transport_file_class_init (GPTransportFileClass *klass)
+gp_transport_file_class_init (gpointer g_class, gpointer class_data)
 {
+	GPTransportFileClass *klass = (GPTransportFileClass *) g_class;
+
 	GObjectClass *object_class;
 	GnomePrintTransportClass *transport_class;
 
@@ -101,8 +105,10 @@ gp_transport_file_class_init (GPTransportFileClass *klass)
 }
 
 static void
-gp_transport_file_init (GPTransportFile *tf)
+gp_transport_file_init (GTypeInstance *instance, gpointer g_class)
 {
+	GPTransportFile *tf = (GPTransportFile *) instance;
+
 	tf->name = NULL;
 	tf->fd = -1;
 }
@@ -134,7 +140,7 @@ gp_transport_file_construct (GnomePrintTransport *transport)
 
 	tf = GP_TRANSPORT_FILE (transport);
 
-	value = gnome_print_config_get (transport->config, "Settings.Output.Job.FileName");
+	value = gnome_print_config_get (transport->config, (const guchar *) "Settings.Output.Job.FileName");
 
 	if (!value) {
 		g_warning ("Configuration does not specify filename");
@@ -158,7 +164,7 @@ gp_transport_file_open (GnomePrintTransport *transport)
 #if defined(G_OS_WIN32) && (defined(__MINGW32__) || defined _MSC_VER)
 	tf->fd = open (tf->name, O_CREAT | O_TRUNC | O_WRONLY | O_BINARY, _S_IREAD | _S_IWRITE);
 #else
-	tf->fd = open (tf->name, O_CREAT | O_TRUNC | O_WRONLY | O_BINARY, S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP | S_IROTH | S_IWOTH);
+	tf->fd = open ((const char*) tf->name, O_CREAT | O_TRUNC | O_WRONLY | O_BINARY, S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP | S_IROTH | S_IWOTH);
 #endif
 
 	if (tf->fd < 0) {

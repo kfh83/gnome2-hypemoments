@@ -139,8 +139,8 @@ struct _GnomePrintPdfPage {
 
 };
 
-static void gnome_print_pdf_class_init (GnomePrintPdfClass *klass);
-static void gnome_print_pdf_init (GnomePrintPdf *pdf);
+static void gnome_print_pdf_class_init (gpointer g_class, gpointer class_data);
+static void gnome_print_pdf_init (GTypeInstance *instance, gpointer g_class);
 static void gnome_print_pdf_finalize (GObject *object);
 
 static gint gnome_print_pdf_construct (GnomePrintContext *ctx);
@@ -179,32 +179,34 @@ static GnomePrintContextClass *parent_class;
 GType
 gnome_print_pdf_get_type (void)
 {
-	static GType pdf_type = 0;
-	if (!pdf_type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo pdf_info = {
 			sizeof (GnomePrintPdfClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_print_pdf_class_init,
+			gnome_print_pdf_class_init,
 			NULL, NULL,
 			sizeof (GnomePrintPdf),
 			0,
-			(GInstanceInitFunc) gnome_print_pdf_init
+			gnome_print_pdf_init,
+			NULL
 		};
-		pdf_type = g_type_register_static (GNOME_TYPE_PRINT_CONTEXT, "GnomePrintPdf", &pdf_info, 0);
+		GType pdf_type = g_type_register_static (GNOME_TYPE_PRINT_CONTEXT, "GnomePrintPdf", &pdf_info, 0);
+		g_once_init_leave (&type_id, pdf_type);
 	}
-	return pdf_type;
+	return (GType) type_id;
 }
 
 static void
-gnome_print_pdf_class_init (GnomePrintPdfClass *klass)
+gnome_print_pdf_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomePrintPdfClass *klass = (GnomePrintPdfClass *) g_class;
+
 	GnomePrintContextClass *pc_class;
-	GnomePrintPdfClass *pdf_class;
 	GObjectClass *object_class;
 
 	object_class = (GObjectClass *) klass;
 	pc_class = (GnomePrintContextClass *)klass;
-	pdf_class = (GnomePrintPdfClass *)klass;
 
 	parent_class = g_type_class_peek_parent (klass);
 
@@ -225,8 +227,10 @@ gnome_print_pdf_class_init (GnomePrintPdfClass *klass)
 }
 
 static void
-gnome_print_pdf_init (GnomePrintPdf *pdf)
+gnome_print_pdf_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomePrintPdf *pdf = (GnomePrintPdf *) instance;
+
 	pdf->selected_font    = NULL;
 	pdf->color_set_fill   = FALSE;
 	pdf->color_set_stroke = FALSE;
@@ -263,11 +267,21 @@ gnome_print_pdf_finalize (GObject *object)
 			g_warning ("Page %d %s was not shown", page->number, page->name);
 		if (page->name)
 			g_free (page->name);
+		g_list_free (page->images);
 		g_list_free (page->fonts);
 		g_free (page);
 		list = list->next;
 	}
 	g_list_free (pdf->pages);
+
+	/* Free objects */
+	list = pdf->objects;
+	while (list) {
+		g_free (list->data);
+		list = list->next;
+	}
+	g_list_free (pdf->objects);
+	pdf->objects = NULL;
 
 	/* Free fonts */
 	list = pdf->fonts;
@@ -314,13 +328,13 @@ gnome_print_pdf_construct (GnomePrintContext *ctx)
 	pdf->bbox.x1 = 210 * 72.0 / 25.4;
 	pdf->bbox.y1 = 297 * 72.0 / 25.4;
 
-	gnome_print_config_get_length (ctx->config, GNOME_PRINT_KEY_PAPER_WIDTH,  &pdf->bbox.x1, NULL);
-	gnome_print_config_get_length (ctx->config, GNOME_PRINT_KEY_PAPER_HEIGHT, &pdf->bbox.y1, NULL);
+	gnome_print_config_get_length (ctx->config, (const guchar *) GNOME_PRINT_KEY_PAPER_WIDTH,  &pdf->bbox.x1, NULL);
+	gnome_print_config_get_length (ctx->config, (const guchar *) GNOME_PRINT_KEY_PAPER_HEIGHT, &pdf->bbox.y1, NULL);
 
 	if (ctx->config) {
 		gdouble pp2pa[6];
 		art_affine_identity (pp2pa);
-		if (gnome_print_config_get_transform (ctx->config, GNOME_PRINT_KEY_PAPER_ORIENTATION_MATRIX, pp2pa)) {
+		if (gnome_print_config_get_transform (ctx->config, (const guchar *) GNOME_PRINT_KEY_PAPER_ORIENTATION_MATRIX, pp2pa)) {
 			art_drect_affine_transform (&pdf->bbox, &pdf->bbox, pp2pa);
 			pdf->bbox.x1 -= pdf->bbox.x0;
 			pdf->bbox.y1 -= pdf->bbox.y0;
@@ -340,11 +354,9 @@ static gint
 gnome_print_pdf_page_write (GnomePrintPdf *pdf, gchar *text)
 {
 	gint len;
-	GnomePrintPdfPage *page;
 	gint grow_size = GNOME_PRINT_PDF_INITIAL_BUFFER_SIZE;
 
 	len = strlen (text);
-	page = pdf->pages->data;
 	if ((pdf->stream_used + len + 1) > pdf->stream_allocated) {
 		while ((pdf->stream_used + len + 1) > pdf->stream_allocated) {
 			pdf->stream_allocated += grow_size;
@@ -501,7 +513,7 @@ gnome_print_pdf_rgba_image_mask (GnomePrintContext *pc, gint object_num, const g
 {
 	GnomePrintPdfPage *page;
 	GnomePrintPdf *pdf;
-	gint hex_size, row, ret = 0;
+	gint hex_size, row;
 	guchar *hex;
 	gint length_object_num, len = 0;
 
@@ -540,14 +552,14 @@ gnome_print_pdf_rgba_image_mask (GnomePrintContext *pc, gint object_num, const g
 			hex_size--; /* encode_hex always (annoyingly) appends a \n at the end */
 		}
 
-		len += gnome_print_pdf_print_sized (pdf, hex, hex_size * sizeof (gchar));
+		len += gnome_print_pdf_print_sized (pdf, (const char*) hex, hex_size * sizeof (gchar));
 		len += gnome_print_pdf_fprintf (pdf, EOL);
 	}
 	g_free (hex);
 	/* END: The image data */
 
 	gnome_print_pdf_fprintf (pdf,  "endstream" EOL "endobj" EOL);
-	ret += gnome_print_pdf_object_end (pdf, object_num, TRUE);
+	gnome_print_pdf_object_end (pdf, object_num, TRUE);
 
 	/* The length object,
 	 * which we write at the end so that we don't
@@ -633,14 +645,14 @@ gnome_print_pdf_image (GnomePrintContext *pc, const gdouble *ctm, const guchar *
 			}
 		}
 
-		len += gnome_print_pdf_print_sized (pdf, hex, hex_size * sizeof (gchar));
+		len += gnome_print_pdf_print_sized (pdf, (const char*) hex, hex_size * sizeof (gchar));
 		len += gnome_print_pdf_fprintf (pdf, EOL);
 	}
 	g_free (hex);
 	/* END: The image data */
 
 	gnome_print_pdf_fprintf (pdf,  "endstream" EOL "endobj" EOL);
-	ret += gnome_print_pdf_object_end (pdf, object_num, TRUE);
+	gnome_print_pdf_object_end (pdf, object_num, TRUE);
 
 	/* The length object,
 	 * which we write at the end so that we don't
@@ -783,12 +795,6 @@ gnome_print_pdf_glyphlist (GnomePrintContext *pc, const gdouble *ctm, GnomeGlyph
 					   (int) ((1000. *(glyph->x - prev_x) / font->size) + .5);
 				y_adjust = (int)  (advance.y + .5) -
 					   (int) ((1000. *(glyph->y - base_y) / font->size) + .5);
-#if 0
-				fprintf (stderr, "advance [%d].x = %4.0f\tvs a delta of\t%g\n", i,
-					 advance.x, 1000. *(glyph->x - prev_x) / font->scale);
-				fprintf (stderr, "advance [%d].y = %4.0f\tvs a delta of\t%g\n", i,
-					 advance.y, 1000. *(glyph->y - base_y) / font->scale);
-#endif
 					if (x_adjust != 0) {
 					gnome_print_pdf_page_fprintf (pdf, ") %d" EOL, x_adjust);
 					state = IN_ARRAY;
@@ -862,7 +868,7 @@ gnome_print_pdf_beginpage (GnomePrintContext *pc, const guchar *name)
 	number = g_list_length (pdf->pages) + 1;
         /* Create the page */
 	page = g_new (GnomePrintPdfPage, 1);
-	page->name = g_strdup (name);
+	page->name = g_strdup ((const gchar *) name);
 	page->number = number;
 	page->shown  = FALSE;
 	page->gs_set = FALSE;
@@ -893,47 +899,11 @@ gnome_print_pdf_beginpage (GnomePrintContext *pc, const guchar *name)
 static gint
 gnome_print_pdf_page_write_contents (GnomePrintPdf *pdf, GnomePrintPdfPage *page)
 {
-	PdfCompressionType compr_type;
 	/* FIXME: Not doing compresion yet */
-#if 0
-	const gchar *compr_string;
-	gchar *compressed_stream = NULL;
-	gint compressed_stream_length;
-	gint stream_length;
-#endif
 	gint ret = 0;
-	gint real_length = 0;
-#if 0
-	compr_string = gpa_settings_query_options (pdf->gpa_settings, "TextCompression");
-	compr_type = gnome_print_pdf_compr_from_string (compr_string);
-#endif
-	compr_type = PDF_COMPRESSION_NONE;
-
-	switch (compr_type) {
-#if 0
-	case PDF_COMPRESSION_FLATE:
-		stream_length =  page->stream_used;
-		compressed_stream_length = gnome_print_encode_deflate_wcs (stream_length);
-		compressed_stream	= g_malloc (compressed_stream_length);
-		real_length = gnome_print_encode_deflate (page->stream, compressed_stream,
-		break;
-#endif
-	case PDF_COMPRESSION_NONE:
-	default:
-		real_length = pdf->stream_used;
-	}
 
 	ret += gnome_print_pdf_object_start (pdf, page->object_number_contents, FALSE);
 
-#if 0
-	if (compr_type != PDF_COMPRESSION_NONE) {
-		pdf->offset += gnome_print_pdf_write_stream (pdf,
-							     compressed_stream,
-							     real_length,
-							     compr_type);
-		ret += gnome_print_pdf_write  (pc, EOL);
-	}
-#endif
 	gnome_print_pdf_fprintf (pdf,"/Length %d" EOL, pdf->stream_used);
 	gnome_print_pdf_fprintf (pdf,">>" EOL);
 	gnome_print_pdf_fprintf (pdf,"stream" EOL);
@@ -941,11 +911,6 @@ gnome_print_pdf_page_write_contents (GnomePrintPdf *pdf, GnomePrintPdfPage *page
 	gnome_print_pdf_fprintf (pdf, "endstream" EOL);
 	gnome_print_pdf_fprintf (pdf, "endobj" EOL);
 	ret += gnome_print_pdf_object_end (pdf, page->object_number_contents, TRUE);
-
-#if 0
-	if (compr_type != PDF_COMPRESSION_NONE)
-		g_free (compressed_stream);
-#endif
 
 	return ret;
 }
@@ -1034,6 +999,7 @@ gnome_print_pdf_showpage (GnomePrintContext *pc)
 	page->shown = TRUE;
 
 	g_list_free (page->images);
+	page->images = NULL;
 
 	gnome_print_pdf_graphic_mode_set (pdf, PDF_GRAPHIC_MODE_GRAPHICS);
 
@@ -1183,9 +1149,9 @@ gnome_print_pdf_write_pages (GnomePrintPdf *pdf, gint object_number_catalog)
 	}
 
 	gnome_print_config_get_length (GNOME_PRINT_CONTEXT (pdf)->config,
-				       GNOME_PRINT_KEY_PAPER_WIDTH,  &p.x, NULL);
+				       (const guchar *) GNOME_PRINT_KEY_PAPER_WIDTH,  &p.x, NULL);
 	gnome_print_config_get_length (GNOME_PRINT_CONTEXT (pdf)->config,
-				       GNOME_PRINT_KEY_PAPER_HEIGHT, &p.y, NULL);
+				       (const guchar *) GNOME_PRINT_KEY_PAPER_HEIGHT, &p.y, NULL);
 	gnome_print_pdf_fprintf (pdf,
 					"]" EOL
 					"/Count %d" EOL
@@ -1367,7 +1333,7 @@ gnome_print_pdf_close (GnomePrintContext *pc)
 {
 	GnomePrintPdfPage *page;
 	GnomePrintPdf *pdf;
-	gint ret;
+	gint ret = GNOME_PRINT_OK;
 
 	pdf = GNOME_PRINT_PDF (pc);
 
@@ -1388,7 +1354,7 @@ gnome_print_pdf_close (GnomePrintContext *pc)
 	g_object_unref (G_OBJECT (pc->transport));
 	pc->transport = NULL;
 
-	return GNOME_PRINT_OK;
+	return ret < 0 ? ret : GNOME_PRINT_OK;
 }
 
 static gint
@@ -1462,10 +1428,7 @@ gnome_print_pdf_set_color_real (GnomePrintPdf *pdf,
 				PdfColorGroup color_group,
 				gdouble r, gdouble g, gdouble b)
 {
-	GnomePrintContext *ctx;
 	gboolean fill, stroke;
-
-	ctx = GNOME_PRINT_CONTEXT (pdf);
 
 	fill   = (color_group == PDF_COLOR_GROUP_FILL   || color_group == PDF_COLOR_GROUP_BOTH);
 	stroke = (color_group == PDF_COLOR_GROUP_STROKE || color_group == PDF_COLOR_GROUP_BOTH);
@@ -1570,7 +1533,7 @@ gnome_print_pdf_font_print_encoding (GnomePrintPdf *pdf, GnomePrintPdfFont *font
 	i = 1;
 	while (font->code_to_glyph [i] >= 0) {
 		const gchar *name;
-		name = gnome_font_face_get_glyph_ps_name (face, font->code_to_glyph [i]);
+		name = (const gchar *) gnome_font_face_get_glyph_ps_name (face, font->code_to_glyph [i]);
 		if (col > MAX_COL) {
 			gnome_print_pdf_fprintf (pdf, EOL);
 			col = 0;
@@ -1661,7 +1624,7 @@ gnome_print_pdf_font_print_descriptor (GnomePrintPdf *pdf, GnomePrintPdfFont *fo
 {
 	ArtDRect *rect, new_rect;
 	GnomeFontFace *face;
-	gint ascent, descent, flags, stemv, stemh;
+	gint ascent, descent, flags, stemv;
 	gint italic_angle, capheight, xheight;
 	gdouble val;
 	gint fontfile_object_number;
@@ -1673,10 +1636,10 @@ gnome_print_pdf_font_print_descriptor (GnomePrintPdf *pdf, GnomePrintPdfFont *fo
 
 	file_name = font->face->entry->file;
 	if (font->is_type_1) {
-		embed_result = gnome_print_pdf_t1_embed (pdf, file_name, &fontfile_object_number);
+		embed_result = gnome_print_pdf_t1_embed (pdf, (const guchar *) file_name, &fontfile_object_number);
 	} else {
 		/* We always subset tt fonts */
-		embed_result = gnome_print_pdf_tt_subset_embed (pdf, font, file_name, &fontfile_object_number);
+		embed_result = gnome_print_pdf_tt_subset_embed (pdf, font, (const guchar *) file_name, &fontfile_object_number);
 	}
 
 	if (embed_result != GNOME_PRINT_OK) {
@@ -1693,9 +1656,12 @@ gnome_print_pdf_font_print_descriptor (GnomePrintPdf *pdf, GnomePrintPdfFont *fo
 		flags = gnome_font_face_get_pdf_flags (face);
 	}
 #ifdef GET_STEMS
-	gnome_print_pdf_type1_get_stems (face, &stemv, &stemh);
+	{
+		gint stemh;
+		gnome_print_pdf_type1_get_stems (face, &stemv, &stemh);
+	}
 #else
-	stemv = 0; stemh = 0;
+	stemv = 0;
 #endif
 	g_object_get (G_OBJECT (face), "ItalicAngle", &val, NULL);
 	italic_angle = (gint) val;
@@ -1765,7 +1731,7 @@ gnome_print_pdf_get_subfont_name (guchar *basefont, guint unique_subfont_id)
 	if (!basefont)
 		return NULL;
 	/* 6 letters, a '+' and ending NUL */
-	full_basefont = (guchar *)g_malloc (strlen(basefont) + 6 + 1 + 1);
+	full_basefont = (guchar *)g_malloc (strlen((const char*) basefont) + 6 + 1 + 1);
 
 	for (i = 0; i < 6; i++) {
 		int offset = unique_subfont_id%26;
@@ -1773,7 +1739,7 @@ gnome_print_pdf_get_subfont_name (guchar *basefont, guint unique_subfont_id)
 		full_basefont[i] = 'A'+offset;
 	}
 	full_basefont[6] = '+';
-	strcpy(full_basefont + 7, basefont);
+	strcpy((gchar *) full_basefont + 7, (const char*) basefont);
 	return (full_basefont);
 }
 
@@ -1845,9 +1811,9 @@ gnome_print_pdf_set_font_real (GnomePrintPdf *pdf, const GnomeFont *gnome_font, 
 
 	if (subfont_flag) {
 		if (subfont_number == 0)
-			encodedname = g_strdup_printf ("GnomeUni-%s", face->psname);
+			encodedname = (guchar *) g_strdup_printf ("GnomeUni-%s", face->psname);
 		else
-			encodedname = g_strdup_printf ("GnomeUni-%s_%03d", face->psname, subfont_number);
+			encodedname = (guchar *) g_strdup_printf ("GnomeUni-%s_%03d", face->psname, subfont_number);
 	}
 
 	/* Check if the font is aready in Memory  */
@@ -1855,7 +1821,7 @@ gnome_print_pdf_set_font_real (GnomePrintPdf *pdf, const GnomeFont *gnome_font, 
 	while (needle) {
 		font = needle->data;
 		if (subfont_flag) {
-			if  (!strcmp(font->pso->encodedname, encodedname))
+			if  (!strcmp((const char*) font->pso->encodedname, (const char*) encodedname))
 				break;
 		} else if (font->face == face)
 			break;
@@ -2061,7 +2027,7 @@ gnome_print_pdf_fprintf (GnomePrintPdf *pdf, const char *format, ...)
  	va_end (arguments);
 
 	len = strlen (text);
-	gnome_print_transport_write (GNOME_PRINT_CONTEXT (pdf)->transport, text, len);
+	gnome_print_transport_write (GNOME_PRINT_CONTEXT (pdf)->transport, (const guchar *) text, len);
 	pdf->offset += len;
 	g_free (text);
 
@@ -2083,7 +2049,7 @@ gnome_print_pdf_print_double (GnomePrintPdf *pdf, const gchar *format, gdouble x
 
 	g_ascii_formatd (text, G_ASCII_DTOSTR_BUF_SIZE, format, x);
 	len = strlen (text);
-	gnome_print_transport_write (GNOME_PRINT_CONTEXT (pdf)->transport, text, len);
+	gnome_print_transport_write (GNOME_PRINT_CONTEXT (pdf)->transport, (const guchar *) text, len);
 	pdf->offset += len;
 	return len;
 }
@@ -2092,7 +2058,7 @@ gnome_print_pdf_print_double (GnomePrintPdf *pdf, const gchar *format, gdouble x
 gint
 gnome_print_pdf_print_sized (GnomePrintPdf *pdf, const char *content, gint len)
 {
-	gnome_print_transport_write (GNOME_PRINT_CONTEXT (pdf)->transport, content, len);
+	gnome_print_transport_write (GNOME_PRINT_CONTEXT (pdf)->transport, (const guchar *) content, len);
 	pdf->offset += len;
 	return len;
 }

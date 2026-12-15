@@ -1,0 +1,17 @@
+libttsubset = static_library('ttsubset',
+	'sft.c',
+	'list.c',
+	'ttcr.c',
+	'crc32.c',
+	'gnome-print-tt-subset.c',
+	c_args: [
+		'-DBINDIR="@0@"'.format(bindir),
+		'-DDATADIR="@0@"'.format(datadir),
+		'-DGPA_MODULES_DIR="@0@"'.format(gp_modules_dir),
+		'-DGPA_DATA_DIR="@0@"'.format(gp_data_dir),
+		'-DNO_MAPPERS',
+		'-DNO_TYPE3',
+	],
+	include_directories: [top_inc, include_directories('..')],
+	dependencies: gp_deps,
+)
