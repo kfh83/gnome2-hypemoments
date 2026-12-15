@@ -28,7 +28,6 @@
 #include <gpdf-recent-facade.h>
 
 #define TEST_INITIALIZATION	\
-g_type_init ();			\
 gnome_vfs_init ();
 
 #include <unit-test.h>

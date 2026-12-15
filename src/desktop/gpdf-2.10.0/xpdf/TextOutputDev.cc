@@ -2763,7 +2763,6 @@ GString *TextPage::getText(double xMin, double yMin,
 			   double xMax, double yMax) {
   GString *s;
   UnicodeMap *uMap;
-  GBool isUnicode;
   TextBlock *blk;
   TextLine *line;
   TextLineFrag *frags;
@@ -2786,7 +2785,6 @@ GString *TextPage::getText(double xMin, double yMin,
   if (!(uMap = globalParams->getTextEncoding())) {
     return s;
   }
-  isUnicode = uMap->isUnicode();
   spaceLen = uMap->mapUnicode(0x20, space, sizeof(space));
   eolLen = 0; // make gcc happy
   switch (globalParams->getTextEOL()) {

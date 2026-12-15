@@ -345,7 +345,15 @@ SampledFunction::~SampledFunction() {
 SampledFunction::SampledFunction(SampledFunction *func) {
   int nSamples, i;
 
-  memcpy(this, func, sizeof(SampledFunction));
+  m = func->m;
+  n = func->n;
+  memcpy(domain, func->domain, sizeof(domain));
+  memcpy(range, func->range, sizeof(range));
+  hasRange = func->hasRange;
+  memcpy(sampleSize, func->sampleSize, sizeof(sampleSize));
+  memcpy(encode, func->encode, sizeof(encode));
+  memcpy(decode, func->decode, sizeof(decode));
+  ok = func->ok;
 
   nSamples = n;
   for (i = 0; i < m; ++i) {
@@ -499,7 +507,15 @@ ExponentialFunction::~ExponentialFunction() {
 }
 
 ExponentialFunction::ExponentialFunction(ExponentialFunction *func) {
-  memcpy(this, func, sizeof(ExponentialFunction));
+  m = func->m;
+  n = func->n;
+  memcpy(domain, func->domain, sizeof(domain));
+  memcpy(range, func->range, sizeof(range));
+  hasRange = func->hasRange;
+  memcpy(c0, func->c0, sizeof(c0));
+  memcpy(c1, func->c1, sizeof(c1));
+  e = func->e;
+  ok = func->ok;
 }
 
 void ExponentialFunction::transform(double *in, double *out) {
@@ -720,7 +736,7 @@ enum PSOp {
 // Note: 'if' and 'ifelse' are parsed separately.
 // The rest are listed here in alphabetical order.
 // The index in this table is equivalent to the entry in PSOp.
-char *psOpNames[] = {
+const char *psOpNames[] = {
   "abs",
   "add",
   "and",
@@ -1015,7 +1031,13 @@ PostScriptFunction::PostScriptFunction(Object *funcObj, Dict *dict) {
 }
 
 PostScriptFunction::PostScriptFunction(PostScriptFunction *func) {
-  memcpy(this, func, sizeof(PostScriptFunction));
+  m = func->m;
+  n = func->n;
+  memcpy(domain, func->domain, sizeof(domain));
+  memcpy(range, func->range, sizeof(range));
+  hasRange = func->hasRange;
+  codeSize = func->codeSize;
+  ok = func->ok;
   code = (PSObject *)gmalloc(codeSize * sizeof(PSObject));
   memcpy(code, func->code, codeSize * sizeof(PSObject));
 }

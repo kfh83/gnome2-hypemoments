@@ -204,11 +204,7 @@ gpdf_link_canvas_item_set_property (GObject *object, guint param_id,
 static void
 gpdf_link_canvas_item_dispose (GObject *object)
 {
-	GPdfLinkCanvasItem *link_item;
-
 	g_return_if_fail (GPDF_IS_LINK_CANVAS_ITEM (object));
-
-	link_item = GPDF_LINK_CANVAS_ITEM (object);
 
 	/* empty */
 

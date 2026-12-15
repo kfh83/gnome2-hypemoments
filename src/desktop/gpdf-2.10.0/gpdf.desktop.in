@@ -1,7 +1,7 @@
 [Desktop Entry]
 Encoding=UTF-8
-_Name=PDF Viewer
-_Comment=View PDF files
+Name=PDF Viewer
+Comment=View PDF files
 Exec=gpdf %F
 Icon=gnome-pdf
 Terminal=false

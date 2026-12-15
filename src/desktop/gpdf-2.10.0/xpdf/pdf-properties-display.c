@@ -329,7 +329,7 @@ static void
 gpdf_properties_display_boldify_labels (GPdfPropertiesDisplay *pdisplay,
 					GladeXML *xml)
 {
-	int i;
+	gsize i;
 
 	for (i = 0; i < G_N_ELEMENTS (bold_labels); ++i) {
 		GtkWidget *widget;

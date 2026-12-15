@@ -26,7 +26,7 @@ FoFiType1 *FoFiType1::make(char *fileA, int lenA) {
   return new FoFiType1(fileA, lenA, gFalse);
 }
 
-FoFiType1 *FoFiType1::load(char *fileName) {
+FoFiType1 *FoFiType1::load(const char *fileName) {
   char *fileA;
   int lenA;
 
@@ -50,7 +50,7 @@ FoFiType1::~FoFiType1() {
   if (name) {
     gfree(name);
   }
-  if (encoding && encoding != fofiType1StandardEncoding) {
+  if (encoding && (const char **)encoding != fofiType1StandardEncoding) {
     for (i = 0; i < 256; ++i) {
       gfree(encoding[i]);
     }
@@ -90,16 +90,16 @@ void FoFiType1::writeEncoded(char **newEncoding,
   (*outputFunc)(outputStream, (char *)file, line - (char *)file);
 
   // write the new encoding
-  (*outputFunc)(outputStream, "/Encoding 256 array\n", 20);
-  (*outputFunc)(outputStream,
-		"0 1 255 {1 index exch /.notdef put} for\n", 40);
+  writeOutput(outputFunc, outputStream, "/Encoding 256 array\n", 20);
+  writeOutput(outputFunc, outputStream,
+	      "0 1 255 {1 index exch /.notdef put} for\n", 40);
   for (i = 0; i < 256; ++i) {
     if (newEncoding[i]) {
       sprintf(buf, "dup %d /%s put\n", i, newEncoding[i]);
       (*outputFunc)(outputStream, buf, strlen(buf));
     }
   }
-  (*outputFunc)(outputStream, "readonly def\n", 13);
+  writeOutput(outputFunc, outputStream, "readonly def\n", 13);
   
   // copy everything after the encoding
   if (!strncmp(line, "/Encoding StandardEncoding def", 30)) {
@@ -153,7 +153,7 @@ void FoFiType1::parse() {
     // get encoding
     } else if (!encoding &&
 	       !strncmp(line, "/Encoding StandardEncoding def", 30)) {
-      encoding = fofiType1StandardEncoding;
+      encoding = const_cast<char **>(fofiType1StandardEncoding);
     } else if (!encoding &&
 	       !strncmp(line, "/Encoding 256 array", 19)) {
       encoding = (char **)gmalloc(256 * sizeof(char *));
@@ -199,8 +199,6 @@ void FoFiType1::parse() {
     } else {
       line = getNextLine(line);
     }
-
-    ++i;
   }
 
   parsed = gTrue;

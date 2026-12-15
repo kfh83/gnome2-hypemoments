@@ -236,7 +236,8 @@ gesture_analyze (GestureHandlerPriv *ghp)
 static gboolean
 gesture_path_compare (GArray *path, const char * compare)
 {
-	gint       i, j;
+	guint      i;
+	gint       j;
 	gchar    **gestures;
 	gboolean   ans;
 

@@ -60,7 +60,7 @@ struct _GPdfThumbnailsViewClass {
 	void (*ready) (GPdfThumbnailsView *gpdf_thumbnails);
 };
 
-GType	   gpdf_thumbnails_view_get_type       (void) G_GNUC_CONST;
+GType	   gpdf_thumbnails_view_get_type       (void);
 GtkWidget* gpdf_thumbnails_view_new	       (GPdfControl *, GtkWidget *);
 void	   gpdf_thumbnails_view_set_pdf_doc    (GPdfThumbnailsView*, PDFDoc*);
 GtkWidget* gpdf_thumbnails_view_get_tools_menu (GPdfThumbnailsView*);

@@ -41,8 +41,8 @@
  */
 
 Thumb::Thumb(XRef *xrefA, Object *obj) :
-  xref(xrefA),
   str(NULL),
+  colorMap(NULL),
   ok_flag(0)
 {
 	Object obj1, obj2;

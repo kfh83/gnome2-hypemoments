@@ -86,7 +86,7 @@ eel_gconf_client_get_global (void)
 	
 	if (global_gconf_client == NULL) {
 		global_gconf_client = gconf_client_get_default ();
-		g_atexit (global_client_free);
+		atexit (global_client_free);
 	}
 	
 	return global_gconf_client;
@@ -587,8 +587,14 @@ gpdf_notification_add (const char *key,
 					callback_data);
 	if (notifiers != NULL) {
 		*notifiers = g_list_append(*notifiers, 
-					   (gpointer)id);
+					   GUINT_TO_POINTER (id));
 	}
+}
+
+static void
+notification_remove_foreach (gpointer data, gpointer user_data)
+{
+	eel_gconf_notification_remove (GPOINTER_TO_UINT (data));
 }
 
 /* Removes all the notifiers listed in notifiers */
@@ -597,7 +603,7 @@ void
 gpdf_notification_remove (GList **notifiers)
 {
 	g_list_foreach(*notifiers, 
-		       (GFunc)eel_gconf_notification_remove, 
+		       notification_remove_foreach, 
 		       NULL);
 	g_list_free(*notifiers);
 	*notifiers = NULL;

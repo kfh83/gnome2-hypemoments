@@ -504,7 +504,7 @@ void Splash::strokeWide(SplashXPath *xPath) {
 SplashXPath *Splash::makeDashedPath(SplashXPath *xPath) {
   SplashXPath *dPath;
   GBool lineDashStartOn, lineDashOn;
-  GBool atSegStart, atSegEnd, atDashStart, atDashEnd;
+  GBool atSegEnd, atDashStart, atDashEnd;
   int lineDashStartIdx, lineDashIdx, subpathStart;
   SplashCoord lineDashTotal, lineDashStartPhase, lineDashDist;
   int segIdx;
@@ -539,7 +539,6 @@ SplashXPath *Splash::makeDashedPath(SplashXPath *xPath) {
   lineDashOn = lineDashStartOn;
   lineDashIdx = lineDashStartIdx;
   lineDashDist = state->lineDash[lineDashIdx] - lineDashStartPhase;
-  atSegStart = gTrue;
   atDashStart = gTrue;
   subpathStart = dPath->length;
 
@@ -604,9 +603,6 @@ SplashXPath *Splash::makeDashedPath(SplashXPath *xPath) {
 	  subpathStart = dPath->length;
 	}
       }
-      atSegStart = gTrue;
-    } else {
-      atSegStart = gFalse;
     }
   }
 

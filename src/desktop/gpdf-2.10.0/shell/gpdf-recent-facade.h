@@ -1,33 +1,12 @@
-/* -*- Mode: C; tab-width: 8; indent-tabs-mode: t; c-basic-offset: 8 -*- */
-/* Facade for egg Recent Files
- *
- * Copyright (C) 2003 Martin Kretzschmar
- *
- * Author:
- *   Martin Kretzschmar <Martin.Kretzschmar@inf.tu-dresden.de>
- *
- * GPdf is free software; you can redistribute it and/or modify it
- * under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
- *
- * GPdf is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
- * or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
- * License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307, USA.
- */
-
 #ifndef GPDF_RECENT_FACADE_H
 #define GPDF_RECENT_FACADE_H
 
 #include <glib-object.h>
-#include <recent-files/egg-recent-model.h>
+#include <gtk/gtk.h>
 
 G_BEGIN_DECLS
+
+#define GPDF_MAX_RECENTS 5
 
 #define GPDF_TYPE_RECENT_FACADE            (gpdf_recent_facade_get_type ())
 #define GPDF_RECENT_FACADE(obj)            (G_TYPE_CHECK_INSTANCE_CAST ((obj), GPDF_TYPE_RECENT_FACADE, GPdfRecentFacade))
@@ -41,21 +20,23 @@ typedef struct _GPdfRecentFacadeClass   GPdfRecentFacadeClass;
 typedef struct _GPdfRecentFacadePrivate GPdfRecentFacadePrivate;
 
 struct _GPdfRecentFacade {
-        GObject parent;
-        
-        GPdfRecentFacadePrivate *priv;
+	GObject parent;
+
+	GPdfRecentFacadePrivate *priv;
 };
 
 struct _GPdfRecentFacadeClass {
-        GObjectClass parent_class;
+	GObjectClass parent_class;
 
-	void                  (*add_uri)   (GPdfRecentFacade *facade, const char *uri);
-	const EggRecentModel *(*get_model) (GPdfRecentFacade *facade);
+	void              (*add_uri)     (GPdfRecentFacade *facade, const char *uri);
+	GtkRecentManager *(*get_manager) (GPdfRecentFacade *facade);
 };
 
-GType                 gpdf_recent_facade_get_type  (void);
-void                  gpdf_recent_facade_add_uri   (GPdfRecentFacade *facade, const char *uri);
-const EggRecentModel *gpdf_recent_facade_get_model (GPdfRecentFacade *facade);
+GType             gpdf_recent_facade_get_type      (void);
+void              gpdf_recent_facade_add_uri       (GPdfRecentFacade *facade, const char *uri);
+GtkRecentManager *gpdf_recent_facade_get_manager   (GPdfRecentFacade *facade);
+GtkRecentFilter  *gpdf_recent_facade_create_filter (void);
+GList            *gpdf_recent_facade_get_items     (GPdfRecentFacade *facade);
 
 #define TYPE_MOCK_RECENT_FACADE            (mock_recent_facade_get_type ())
 #define MOCK_RECENT_FACADE(obj)            (G_TYPE_CHECK_INSTANCE_CAST ((obj), TYPE_MOCK_RECENT_FACADE, MockRecentFacade))
@@ -68,13 +49,13 @@ typedef struct _MockRecentFacadeClass   MockRecentFacadeClass;
 typedef struct _MockRecentFacadePrivate MockRecentFacadePrivate;
 
 struct _MockRecentFacade {
-        GPdfRecentFacade parent;
-        
-        MockRecentFacadePrivate *priv;
+	GPdfRecentFacade parent;
+
+	MockRecentFacadePrivate *priv;
 };
 
 struct _MockRecentFacadeClass {
-        GPdfRecentFacadeClass parent_class;
+	GPdfRecentFacadeClass parent_class;
 };
 
 GType mock_recent_facade_get_type (void);

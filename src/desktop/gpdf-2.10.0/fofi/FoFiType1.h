@@ -29,7 +29,7 @@ public:
   static FoFiType1 *make(char *fileA, int lenA);
 
   // Create a FoFiType1 object from a file on disk.
-  static FoFiType1 *load(char *fileName);
+  static FoFiType1 *load(const char *fileName);
 
   virtual ~FoFiType1();
 

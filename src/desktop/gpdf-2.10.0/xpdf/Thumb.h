@@ -53,7 +53,6 @@ class Thumb {
 	char ok() {return ok_flag != 0; }; 
 
       private:
-        XRef *xref;
 	Stream *str;
 	GfxImageColorMap *colorMap;
         int width, height, bits;

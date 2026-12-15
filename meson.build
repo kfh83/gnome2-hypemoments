@@ -73,6 +73,7 @@ foreach component : [
 	'nautilus-cd-burner',
 	'ggv',
 	'gnome-utils',
+	'gpdf',
 ]
 	subproject(component)
 endforeach

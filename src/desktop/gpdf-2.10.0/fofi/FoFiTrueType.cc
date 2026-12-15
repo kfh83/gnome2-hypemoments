@@ -133,7 +133,7 @@ static int cmpTrueTypeTableTag(const void *p1, const void *p2) {
 //------------------------------------------------------------------------
 
 struct T42Table {
-  char *tag;			// 4-byte tag
+  const char *tag;		// 4-byte tag
   GBool required;		// required by the TrueType spec?
 };
 
@@ -161,7 +161,7 @@ static T42Table t42Tables[nT42Tables] = {
 
 // Glyph names in some arbitrary standard order that Apple uses for
 // their TrueType fonts.
-static char *macGlyphNames[258] = {
+static const char *macGlyphNames[258] = {
   ".notdef",        "null",           "CR",             "space",
   "exclam",         "quotedbl",       "numbersign",     "dollar",
   "percent",        "ampersand",      "quotesingle",    "parenleft",
@@ -244,7 +244,7 @@ FoFiTrueType *FoFiTrueType::make(char *fileA, int lenA) {
   return ff;
 }
 
-FoFiTrueType *FoFiTrueType::load(char *fileName) {
+FoFiTrueType *FoFiTrueType::load(const char *fileName) {
   FoFiTrueType *ff;
   char *fileA;
   int lenA;
@@ -374,7 +374,7 @@ Gushort FoFiTrueType::mapCodeToGID(int i, int c) {
   return gid;
 }
 
-int FoFiTrueType::mapNameToGID(char *name) {
+int FoFiTrueType::mapNameToGID(const char *name) {
   if (!nameToGID) {
     return 0;
   }
@@ -415,19 +415,19 @@ void FoFiTrueType::convertToType42(char *psName, char **encoding,
   // write the header
   ok = gTrue;
   sprintf(buf, "%%!PS-TrueTypeFont-%g\n", (double)getS32BE(0, &ok) / 65536.0);
-  (*outputFunc)(outputStream, buf, strlen(buf));
+  writeOutput(outputFunc, outputStream, buf, strlen(buf));
 
   // begin the font dictionary
-  (*outputFunc)(outputStream, "10 dict begin\n", 14);
-  (*outputFunc)(outputStream, "/FontName /", 11);
-  (*outputFunc)(outputStream, psName, strlen(psName));
-  (*outputFunc)(outputStream, " def\n", 5);
-  (*outputFunc)(outputStream, "/FontType 42 def\n", 17);
-  (*outputFunc)(outputStream, "/FontMatrix [1 0 0 1 0 0] def\n", 30);
+  writeOutput(outputFunc, outputStream, "10 dict begin\n", 14);
+  writeOutput(outputFunc, outputStream, "/FontName /", 11);
+  writeOutput(outputFunc, outputStream, psName, strlen(psName));
+  writeOutput(outputFunc, outputStream, " def\n", 5);
+  writeOutput(outputFunc, outputStream, "/FontType 42 def\n", 17);
+  writeOutput(outputFunc, outputStream, "/FontMatrix [1 0 0 1 0 0] def\n", 30);
   sprintf(buf, "/FontBBox [%d %d %d %d] def\n",
 	  bbox[0], bbox[1], bbox[2], bbox[3]);
-  (*outputFunc)(outputStream, buf, strlen(buf));
-  (*outputFunc)(outputStream, "/PaintType 0 def\n", 17);
+  writeOutput(outputFunc, outputStream, buf, strlen(buf));
+  writeOutput(outputFunc, outputStream, "/PaintType 0 def\n", 17);
 
   // write the guts of the dictionary
   cvtEncoding(encoding, outputFunc, outputStream);
@@ -435,7 +435,7 @@ void FoFiTrueType::convertToType42(char *psName, char **encoding,
   cvtSfnts(outputFunc, outputStream, NULL);
 
   // end the dictionary and define the font
-  (*outputFunc)(outputStream, "FontName currentdict end definefont pop\n", 40);
+  writeOutput(outputFunc, outputStream, "FontName currentdict end definefont pop\n", 40);
 }
 
 void FoFiTrueType::convertToCIDType2(char *psName,
@@ -450,100 +450,100 @@ void FoFiTrueType::convertToCIDType2(char *psName,
   // write the header
   ok = gTrue;
   sprintf(buf, "%%!PS-TrueTypeFont-%g\n", (double)getS32BE(0, &ok) / 65536.0);
-  (*outputFunc)(outputStream, buf, strlen(buf));
+  writeOutput(outputFunc, outputStream, buf, strlen(buf));
 
   // begin the font dictionary
-  (*outputFunc)(outputStream, "20 dict begin\n", 14);
-  (*outputFunc)(outputStream, "/CIDFontName /", 14);
-  (*outputFunc)(outputStream, psName, strlen(psName));
-  (*outputFunc)(outputStream, " def\n", 5);
-  (*outputFunc)(outputStream, "/CIDFontType 2 def\n", 19);
-  (*outputFunc)(outputStream, "/FontType 42 def\n", 17);
-  (*outputFunc)(outputStream, "/CIDSystemInfo 3 dict dup begin\n", 32);
-  (*outputFunc)(outputStream, "  /Registry (Adobe) def\n", 24);
-  (*outputFunc)(outputStream, "  /Ordering (Identity) def\n", 27);
-  (*outputFunc)(outputStream, "  /Supplement 0 def\n", 20);
-  (*outputFunc)(outputStream, "  end def\n", 10);
-  (*outputFunc)(outputStream, "/GDBytes 2 def\n", 15);
+  writeOutput(outputFunc, outputStream, "20 dict begin\n", 14);
+  writeOutput(outputFunc, outputStream, "/CIDFontName /", 14);
+  writeOutput(outputFunc, outputStream, psName, strlen(psName));
+  writeOutput(outputFunc, outputStream, " def\n", 5);
+  writeOutput(outputFunc, outputStream, "/CIDFontType 2 def\n", 19);
+  writeOutput(outputFunc, outputStream, "/FontType 42 def\n", 17);
+  writeOutput(outputFunc, outputStream, "/CIDSystemInfo 3 dict dup begin\n", 32);
+  writeOutput(outputFunc, outputStream, "  /Registry (Adobe) def\n", 24);
+  writeOutput(outputFunc, outputStream, "  /Ordering (Identity) def\n", 27);
+  writeOutput(outputFunc, outputStream, "  /Supplement 0 def\n", 20);
+  writeOutput(outputFunc, outputStream, "  end def\n", 10);
+  writeOutput(outputFunc, outputStream, "/GDBytes 2 def\n", 15);
   if (cidMap) {
     sprintf(buf, "/CIDCount %d def\n", nCIDs);
-    (*outputFunc)(outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
     if (nCIDs > 32767) {
-      (*outputFunc)(outputStream, "/CIDMap [", 9);
+      writeOutput(outputFunc, outputStream, "/CIDMap [", 9);
       for (i = 0; i < nCIDs; i += 32768 - 16) {
-	(*outputFunc)(outputStream, "<\n", 2);
+	writeOutput(outputFunc, outputStream, "<\n", 2);
 	for (j = 0; j < 32768 - 16 && i+j < nCIDs; j += 16) {
-	  (*outputFunc)(outputStream, "  ", 2);
+	  writeOutput(outputFunc, outputStream, "  ", 2);
 	  for (k = 0; k < 16 && i+j+k < nCIDs; ++k) {
 	    cid = cidMap[i+j+k];
 	    sprintf(buf, "%02x%02x", (cid >> 8) & 0xff, cid & 0xff);
-	    (*outputFunc)(outputStream, buf, strlen(buf));
+	    writeOutput(outputFunc, outputStream, buf, strlen(buf));
 	  }
-	  (*outputFunc)(outputStream, "\n", 1);
+	  writeOutput(outputFunc, outputStream, "\n", 1);
 	}
-	(*outputFunc)(outputStream, "  >", 3);
+	writeOutput(outputFunc, outputStream, "  >", 3);
       }
-      (*outputFunc)(outputStream, "\n", 1);
-      (*outputFunc)(outputStream, "] def\n", 6);
+      writeOutput(outputFunc, outputStream, "\n", 1);
+      writeOutput(outputFunc, outputStream, "] def\n", 6);
     } else {
-      (*outputFunc)(outputStream, "/CIDMap <\n", 10);
+      writeOutput(outputFunc, outputStream, "/CIDMap <\n", 10);
       for (i = 0; i < nCIDs; i += 16) {
-	(*outputFunc)(outputStream, "  ", 2);
+	writeOutput(outputFunc, outputStream, "  ", 2);
 	for (j = 0; j < 16 && i+j < nCIDs; ++j) {
 	  cid = cidMap[i+j];
 	  sprintf(buf, "%02x%02x", (cid >> 8) & 0xff, cid & 0xff);
-	  (*outputFunc)(outputStream, buf, strlen(buf));
+	  writeOutput(outputFunc, outputStream, buf, strlen(buf));
 	}
-	(*outputFunc)(outputStream, "\n", 1);
+	writeOutput(outputFunc, outputStream, "\n", 1);
       }
-      (*outputFunc)(outputStream, "> def\n", 6);
+      writeOutput(outputFunc, outputStream, "> def\n", 6);
     }
   } else {
     // direct mapping - just fill the string(s) with s[i]=i
     sprintf(buf, "/CIDCount %d def\n", nGlyphs);
-    (*outputFunc)(outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
     if (nGlyphs > 32767) {
-      (*outputFunc)(outputStream, "/CIDMap [\n", 10);
+      writeOutput(outputFunc, outputStream, "/CIDMap [\n", 10);
       for (i = 0; i < nGlyphs; i += 32767) {
 	j = nGlyphs - i < 32767 ? nGlyphs - i : 32767;
 	sprintf(buf, "  %d string 0 1 %d {\n", 2 * j, j - 1);
-	(*outputFunc)(outputStream, buf, strlen(buf));
+	writeOutput(outputFunc, outputStream, buf, strlen(buf));
 	sprintf(buf, "    2 copy dup 2 mul exch %d add -8 bitshift put\n", i);
-	(*outputFunc)(outputStream, buf, strlen(buf));
+	writeOutput(outputFunc, outputStream, buf, strlen(buf));
 	sprintf(buf, "    1 index exch dup 2 mul 1 add exch %d add"
 		" 255 and put\n", i);
-	(*outputFunc)(outputStream, buf, strlen(buf));
-	(*outputFunc)(outputStream, "  } for\n", 8);
+	writeOutput(outputFunc, outputStream, buf, strlen(buf));
+	writeOutput(outputFunc, outputStream, "  } for\n", 8);
       }
-      (*outputFunc)(outputStream, "] def\n", 6);
+      writeOutput(outputFunc, outputStream, "] def\n", 6);
     } else {
       sprintf(buf, "/CIDMap %d string\n", 2 * nGlyphs);
-      (*outputFunc)(outputStream, buf, strlen(buf));
+      writeOutput(outputFunc, outputStream, buf, strlen(buf));
       sprintf(buf, "  0 1 %d {\n", nGlyphs - 1);
-      (*outputFunc)(outputStream, buf, strlen(buf));
-      (*outputFunc)(outputStream,
+      writeOutput(outputFunc, outputStream, buf, strlen(buf));
+      writeOutput(outputFunc, outputStream,
 		    "    2 copy dup 2 mul exch -8 bitshift put\n", 42);
-      (*outputFunc)(outputStream,
+      writeOutput(outputFunc, outputStream,
 		    "    1 index exch dup 2 mul 1 add exch 255 and put\n", 50);
-      (*outputFunc)(outputStream, "  } for\n", 8);
-      (*outputFunc)(outputStream, "def\n", 4);
+      writeOutput(outputFunc, outputStream, "  } for\n", 8);
+      writeOutput(outputFunc, outputStream, "def\n", 4);
     }
   }
-  (*outputFunc)(outputStream, "/FontMatrix [1 0 0 1 0 0] def\n", 30);
+  writeOutput(outputFunc, outputStream, "/FontMatrix [1 0 0 1 0 0] def\n", 30);
   sprintf(buf, "/FontBBox [%d %d %d %d] def\n",
 	  bbox[0], bbox[1], bbox[2], bbox[3]);
-  (*outputFunc)(outputStream, buf, strlen(buf));
-  (*outputFunc)(outputStream, "/PaintType 0 def\n", 17);
-  (*outputFunc)(outputStream, "/Encoding [] readonly def\n", 26);
-  (*outputFunc)(outputStream, "/CharStrings 1 dict dup begin\n", 30);
-  (*outputFunc)(outputStream, "  /.notdef 0 def\n", 17);
-  (*outputFunc)(outputStream, "  end readonly def\n", 19);
+  writeOutput(outputFunc, outputStream, buf, strlen(buf));
+  writeOutput(outputFunc, outputStream, "/PaintType 0 def\n", 17);
+  writeOutput(outputFunc, outputStream, "/Encoding [] readonly def\n", 26);
+  writeOutput(outputFunc, outputStream, "/CharStrings 1 dict dup begin\n", 30);
+  writeOutput(outputFunc, outputStream, "  /.notdef 0 def\n", 17);
+  writeOutput(outputFunc, outputStream, "  end readonly def\n", 19);
 
   // write the guts of the dictionary
   cvtSfnts(outputFunc, outputStream, NULL);
 
   // end the dictionary and define the font
-  (*outputFunc)(outputStream,
+  writeOutput(outputFunc, outputStream,
 		"CIDFontName currentdict end /CIDFont defineresource pop\n",
 		56);
 }
@@ -563,60 +563,60 @@ void FoFiTrueType::convertToType0(char *psName, Gushort *cidMap, int nCIDs,
   // write the descendant Type 42 fonts
   n = cidMap ? nCIDs : nGlyphs;
   for (i = 0; i < n; i += 256) {
-    (*outputFunc)(outputStream, "10 dict begin\n", 14);
-    (*outputFunc)(outputStream, "/FontName /", 11);
-    (*outputFunc)(outputStream, psName, strlen(psName));
+    writeOutput(outputFunc, outputStream, "10 dict begin\n", 14);
+    writeOutput(outputFunc, outputStream, "/FontName /", 11);
+    writeOutput(outputFunc, outputStream, psName, strlen(psName));
     sprintf(buf, "_%02x def\n", i >> 8);
-    (*outputFunc)(outputStream, buf, strlen(buf));
-    (*outputFunc)(outputStream, "/FontType 42 def\n", 17);
-    (*outputFunc)(outputStream, "/FontMatrix [1 0 0 1 0 0] def\n", 30);
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, "/FontType 42 def\n", 17);
+    writeOutput(outputFunc, outputStream, "/FontMatrix [1 0 0 1 0 0] def\n", 30);
     sprintf(buf, "/FontBBox [%d %d %d %d] def\n",
 	    bbox[0], bbox[1], bbox[2], bbox[3]);
-    (*outputFunc)(outputStream, buf, strlen(buf));
-    (*outputFunc)(outputStream, "/PaintType 0 def\n", 17);
-    (*outputFunc)(outputStream, "/sfnts ", 7);
-    (*outputFunc)(outputStream, psName, strlen(psName));
-    (*outputFunc)(outputStream, "_sfnts def\n", 11);
-    (*outputFunc)(outputStream, "/Encoding 256 array\n", 20);
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, "/PaintType 0 def\n", 17);
+    writeOutput(outputFunc, outputStream, "/sfnts ", 7);
+    writeOutput(outputFunc, outputStream, psName, strlen(psName));
+    writeOutput(outputFunc, outputStream, "_sfnts def\n", 11);
+    writeOutput(outputFunc, outputStream, "/Encoding 256 array\n", 20);
     for (j = 0; j < 256 && i+j < n; ++j) {
       sprintf(buf, "dup %d /c%02x put\n", j, j);
-      (*outputFunc)(outputStream, buf, strlen(buf));
+      writeOutput(outputFunc, outputStream, buf, strlen(buf));
     }
-    (*outputFunc)(outputStream, "readonly def\n", 13);
-    (*outputFunc)(outputStream, "/CharStrings 257 dict dup begin\n", 32);
-    (*outputFunc)(outputStream, "/.notdef 0 def\n", 15);
+    writeOutput(outputFunc, outputStream, "readonly def\n", 13);
+    writeOutput(outputFunc, outputStream, "/CharStrings 257 dict dup begin\n", 32);
+    writeOutput(outputFunc, outputStream, "/.notdef 0 def\n", 15);
     for (j = 0; j < 256 && i+j < n; ++j) {
       sprintf(buf, "/c%02x %d def\n", j, cidMap ? cidMap[i+j] : i+j);
-      (*outputFunc)(outputStream, buf, strlen(buf));
+      writeOutput(outputFunc, outputStream, buf, strlen(buf));
     }
-    (*outputFunc)(outputStream, "end readonly def\n", 17);
-    (*outputFunc)(outputStream,
+    writeOutput(outputFunc, outputStream, "end readonly def\n", 17);
+    writeOutput(outputFunc, outputStream,
 		  "FontName currentdict end definefont pop\n", 40);
   }
 
   // write the Type 0 parent font
-  (*outputFunc)(outputStream, "16 dict begin\n", 14);
-  (*outputFunc)(outputStream, "/FontName /", 11);
-  (*outputFunc)(outputStream, psName, strlen(psName));
-  (*outputFunc)(outputStream, " def\n", 5);
-  (*outputFunc)(outputStream, "/FontType 0 def\n", 16);
-  (*outputFunc)(outputStream, "/FontMatrix [1 0 0 1 0 0] def\n", 30);
-  (*outputFunc)(outputStream, "/FMapType 2 def\n", 16);
-  (*outputFunc)(outputStream, "/Encoding [\n", 12);
+  writeOutput(outputFunc, outputStream, "16 dict begin\n", 14);
+  writeOutput(outputFunc, outputStream, "/FontName /", 11);
+  writeOutput(outputFunc, outputStream, psName, strlen(psName));
+  writeOutput(outputFunc, outputStream, " def\n", 5);
+  writeOutput(outputFunc, outputStream, "/FontType 0 def\n", 16);
+  writeOutput(outputFunc, outputStream, "/FontMatrix [1 0 0 1 0 0] def\n", 30);
+  writeOutput(outputFunc, outputStream, "/FMapType 2 def\n", 16);
+  writeOutput(outputFunc, outputStream, "/Encoding [\n", 12);
   for (i = 0; i < n; i += 256) {
     sprintf(buf, "%d\n", i >> 8);
-    (*outputFunc)(outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
   }
-  (*outputFunc)(outputStream, "] def\n", 6);
-  (*outputFunc)(outputStream, "/FDepVector [\n", 14);
+  writeOutput(outputFunc, outputStream, "] def\n", 6);
+  writeOutput(outputFunc, outputStream, "/FDepVector [\n", 14);
   for (i = 0; i < n; i += 256) {
-    (*outputFunc)(outputStream, "/", 1);
-    (*outputFunc)(outputStream, psName, strlen(psName));
+    writeOutput(outputFunc, outputStream, "/", 1);
+    writeOutput(outputFunc, outputStream, psName, strlen(psName));
     sprintf(buf, "_%02x findfont\n", i >> 8);
-    (*outputFunc)(outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
   }
-  (*outputFunc)(outputStream, "] def\n", 6);
-  (*outputFunc)(outputStream, "FontName currentdict end definefont pop\n", 40);
+  writeOutput(outputFunc, outputStream, "] def\n", 6);
+  writeOutput(outputFunc, outputStream, "FontName currentdict end definefont pop\n", 40);
 }
 
 void FoFiTrueType::writeTTF(FoFiOutputFunc outputFunc,
@@ -711,7 +711,7 @@ void FoFiTrueType::writeTTF(FoFiOutputFunc outputFunc,
   // if nothing is broken, just write the TTF file as is
   if (!missingCmap && !missingName && !missingPost && !unsortedLoca &&
       !badCmapLen && nZeroLengthTables == 0) {
-    (*outputFunc)(outputStream, (char *)file, len);
+    writeOutput(outputFunc, outputStream, (char *)file, len);
     goto done1;
   }
 
@@ -833,16 +833,16 @@ void FoFiTrueType::writeTTF(FoFiOutputFunc outputFunc,
     tableDir[pos+15] = (char) newTables[i].len;
     pos += 16;
   }
-  (*outputFunc)(outputStream, tableDir, 12 + nNewTables * 16);
+  writeOutput(outputFunc, outputStream, tableDir, 12 + nNewTables * 16);
 
   // write the tables
   for (i = 0; i < nNewTables; ++i) {
     if (newTables[i].tag == cmapTag && missingCmap) {
-      (*outputFunc)(outputStream, cmapTab, newTables[i].len);
+      writeOutput(outputFunc, outputStream, cmapTab, newTables[i].len);
     } else if (newTables[i].tag == nameTag && missingName) {
-      (*outputFunc)(outputStream, nameTab, newTables[i].len);
+      writeOutput(outputFunc, outputStream, nameTab, newTables[i].len);
     } else if (newTables[i].tag == postTag && missingPost) {
-      (*outputFunc)(outputStream, postTab, newTables[i].len);
+      writeOutput(outputFunc, outputStream, postTab, newTables[i].len);
     } else if (newTables[i].tag == locaTag && unsortedLoca) {
       for (j = 0; j <= nGlyphs; ++j) {
 	if (locaFmt) {
@@ -850,11 +850,11 @@ void FoFiTrueType::writeTTF(FoFiOutputFunc outputFunc,
 	  locaBuf[1] = (char)(locaTable[j].newOffset >> 16);
 	  locaBuf[2] = (char)(locaTable[j].newOffset >>  8);
 	  locaBuf[3] = (char) locaTable[j].newOffset;
-	  (*outputFunc)(outputStream, locaBuf, 4);
+	  writeOutput(outputFunc, outputStream, locaBuf, 4);
 	} else {
 	  locaBuf[0] = (char)(locaTable[j].newOffset >> 9);
 	  locaBuf[1] = (char)(locaTable[j].newOffset >> 1);
-	  (*outputFunc)(outputStream, locaBuf, 2);
+	  writeOutput(outputFunc, outputStream, locaBuf, 2);
 	}
       }
     } else if (newTables[i].tag == glyfTag && unsortedLoca) {
@@ -864,29 +864,29 @@ void FoFiTrueType::writeTTF(FoFiOutputFunc outputFunc,
 	if (n > 0) {
 	  k = locaTable[j].origOffset;
 	  if (checkRegion(pos + k, n)) {
-	    (*outputFunc)(outputStream, (char *)file + pos + k, n);
+	    writeOutput(outputFunc, outputStream, (char *)file + pos + k, n);
 	  } else {
 	    for (k = 0; k < n; ++k) {
-	      (*outputFunc)(outputStream, "\0", 1);
+	      writeOutput(outputFunc, outputStream, "\0", 1);
 	    }
 	  }
 	  if ((k = locaTable[j].len & 3)) {
-	    (*outputFunc)(outputStream, "\0\0\0\0", 4 - k);
+	    writeOutput(outputFunc, outputStream, "\0\0\0\0", 4 - k);
 	  }
 	}
       }
     } else {
       if (checkRegion(newTables[i].origOffset, newTables[i].len)) {
-	(*outputFunc)(outputStream, (char *)file + newTables[i].origOffset,
+	writeOutput(outputFunc, outputStream, (char *)file + newTables[i].origOffset,
 		      newTables[i].len);
       } else {
 	for (j = 0; j < newTables[i].len; ++j) {
-	  (*outputFunc)(outputStream, "\0", 1);
+	  writeOutput(outputFunc, outputStream, "\0", 1);
 	}
       }
     }
     if (newTables[i].len & 3) {
-      (*outputFunc)(outputStream, "\0\0\0", 4 - (newTables[i].len & 3));
+      writeOutput(outputFunc, outputStream, "\0\0\0", 4 - (newTables[i].len & 3));
     }
   }
 
@@ -899,28 +899,28 @@ void FoFiTrueType::writeTTF(FoFiOutputFunc outputFunc,
 void FoFiTrueType::cvtEncoding(char **encoding,
 			       FoFiOutputFunc outputFunc,
 			       void *outputStream) {
-  char *name;
+  const char *name;
   char buf[64];
   int i;
 
-  (*outputFunc)(outputStream, "/Encoding 256 array\n", 20);
+  writeOutput(outputFunc, outputStream, "/Encoding 256 array\n", 20);
   if (encoding) {
     for (i = 0; i < 256; ++i) {
       if (!(name = encoding[i])) {
 	name = ".notdef";
       }
       sprintf(buf, "dup %d /", i);
-      (*outputFunc)(outputStream, buf, strlen(buf));
-      (*outputFunc)(outputStream, name, strlen(name));
-      (*outputFunc)(outputStream, " put\n", 5);
+      writeOutput(outputFunc, outputStream, buf, strlen(buf));
+      writeOutput(outputFunc, outputStream, name, strlen(name));
+      writeOutput(outputFunc, outputStream, " put\n", 5);
     }
   } else {
     for (i = 0; i < 256; ++i) {
       sprintf(buf, "dup %d /c%02x put\n", i, i);
-      (*outputFunc)(outputStream, buf, strlen(buf));
+      writeOutput(outputFunc, outputStream, buf, strlen(buf));
     }
   }
-  (*outputFunc)(outputStream, "readonly def\n", 13);
+  writeOutput(outputFunc, outputStream, "readonly def\n", 13);
 }
 
 void FoFiTrueType::cvtCharStrings(char **encoding,
@@ -932,8 +932,8 @@ void FoFiTrueType::cvtCharStrings(char **encoding,
   int i, k;
 
   // always define '.notdef'
-  (*outputFunc)(outputStream, "/CharStrings 256 dict dup begin\n", 32);
-  (*outputFunc)(outputStream, "/.notdef 0 def\n", 15);
+  writeOutput(outputFunc, outputStream, "/CharStrings 256 dict dup begin\n", 32);
+  writeOutput(outputFunc, outputStream, "/.notdef 0 def\n", 15);
 
   // if there's no 'cmap' table, punt
   if (nCmaps == 0) {
@@ -961,16 +961,16 @@ void FoFiTrueType::cvtCharStrings(char **encoding,
       // which point to nonexistent glyphs, hence the (k < nGlyphs)
       // test
       if (k > 0 && k < nGlyphs) {
-	(*outputFunc)(outputStream, "/", 1);
-	(*outputFunc)(outputStream, name, strlen(name));
+	writeOutput(outputFunc, outputStream, "/", 1);
+	writeOutput(outputFunc, outputStream, name, strlen(name));
 	sprintf(buf, " %d def\n", k);
-	(*outputFunc)(outputStream, buf, strlen(buf));
+	writeOutput(outputFunc, outputStream, buf, strlen(buf));
       }
     }
   }
 
  err:
-  (*outputFunc)(outputStream, "end readonly def\n", 17);
+  writeOutput(outputFunc, outputStream, "end readonly def\n", 17);
 }
 
 void FoFiTrueType::cvtSfnts(FoFiOutputFunc outputFunc,
@@ -1158,11 +1158,11 @@ void FoFiTrueType::cvtSfnts(FoFiOutputFunc outputFunc,
 
   // start the sfnts array
   if (name) {
-    (*outputFunc)(outputStream, "/", 1);
-    (*outputFunc)(outputStream, name->getCString(), name->getLength());
-    (*outputFunc)(outputStream, " [\n", 3);
+    writeOutput(outputFunc, outputStream, "/", 1);
+    writeOutput(outputFunc, outputStream, name->getCString(), name->getLength());
+    writeOutput(outputFunc, outputStream, " [\n", 3);
   } else {
-    (*outputFunc)(outputStream, "/sfnts [\n", 9);
+    writeOutput(outputFunc, outputStream, "/sfnts [\n", 9);
   }
 
   // write the table directory
@@ -1199,7 +1199,7 @@ void FoFiTrueType::cvtSfnts(FoFiOutputFunc outputFunc,
   }
 
   // end the sfnts array
-  (*outputFunc)(outputStream, "] def\n", 6);
+  writeOutput(outputFunc, outputStream, "] def\n", 6);
 
   gfree(locaData);
   gfree(locaTable);
@@ -1211,26 +1211,26 @@ void FoFiTrueType::dumpString(Guchar *s, int length,
   char buf[64];
   int pad, i, j;
 
-  (*outputFunc)(outputStream, "<", 1);
+  writeOutput(outputFunc, outputStream, "<", 1);
   for (i = 0; i < length; i += 32) {
     for (j = 0; j < 32 && i+j < length; ++j) {
       sprintf(buf, "%02X", s[i+j] & 0xff);
-      (*outputFunc)(outputStream, buf, strlen(buf));
+      writeOutput(outputFunc, outputStream, buf, strlen(buf));
     }
     if (i % (65536 - 32) == 65536 - 64) {
-      (*outputFunc)(outputStream, ">\n<", 3);
+      writeOutput(outputFunc, outputStream, ">\n<", 3);
     } else if (i+32 < length) {
-      (*outputFunc)(outputStream, "\n", 1);
+      writeOutput(outputFunc, outputStream, "\n", 1);
     }
   }
   if (length & 3) {
     pad = 4 - (length & 3);
     for (i = 0; i < pad; ++i) {
-      (*outputFunc)(outputStream, "00", 2);
+      writeOutput(outputFunc, outputStream, "00", 2);
     }
   }
   // add an extra zero byte because the Adobe Type 42 spec says so
-  (*outputFunc)(outputStream, "00>\n", 4);
+  writeOutput(outputFunc, outputStream, "00>\n", 4);
 }
 
 Guint FoFiTrueType::computeTableChecksum(Guchar *data, int length) {
@@ -1421,7 +1421,7 @@ void FoFiTrueType::readPostTable() {
   }
 }
 
-int FoFiTrueType::seekTable(char *tag) {
+int FoFiTrueType::seekTable(const char *tag) {
   Guint tagI;
   int i;
 

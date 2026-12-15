@@ -23,7 +23,6 @@
 
 #include <gpdf-g-switch.h>
 #  include <glib.h>
-#  include <glib/ghash.h>
 #  include <gdk-pixbuf/gdk-pixbuf.h>
 #  include <gtk/gtk.h>
 #  include <libgnome/gnome-i18n.h>
@@ -381,7 +380,7 @@ gpdf_thumbnails_view_scroll_region_coord(GPdfThumbnailsView *thumbnails_view,
 				      GPDF_THUMBNAILS_INNER_MARGIN_RIGHT) +
 		(priv->page_per_row -1) * GPDF_THUMBNAILS_COL_SEP;
 
-	npage_h = (labs(page / priv->page_per_row) + (page % priv->page_per_row ? 1 : 0));
+	npage_h = (page / priv->page_per_row) + (page % priv->page_per_row ? 1 : 0);
 	*y = GPDF_THUMBNAILS_MARGIN_TOP + GPDF_THUMBNAILS_MARGIN_BOTTOM +
 		npage_h * (priv->max_page_height +
 			   GPDF_THUMBNAILS_INNER_MARGIN_TOP +
@@ -562,7 +561,7 @@ gpdf_thumbnails_view_set_selected_page (GPdfThumbnailsView *thumbnails_view,
 	gnome_canvas_item_set (thumb->item,
 			       "pixbuf", enlighten,
 			       NULL);
-	gdk_pixbuf_unref (enlighten); 
+	g_object_unref (enlighten);
 }
 
 static void
@@ -664,7 +663,7 @@ gpdf_thumbnails_view_dispose (GObject *object)
 	}
 	if (priv->thumbs) {
 		for (n = 0; n < priv->n_pixbufs; n++)
-		  gdk_pixbuf_unref (priv->thumbs[n].pixbuf); 
+		  g_object_unref (priv->thumbs[n].pixbuf);
 		g_free (priv->thumbs);
 		priv->thumbs = NULL; 
 	}
@@ -685,12 +684,10 @@ static void
 gpdf_thumbnails_view_finalize (GObject *object)
 {
 	GPdfThumbnailsView *thumbnails_view;
-	GPdfThumbnailsViewPrivate *priv;
     
 	g_return_if_fail (GPDF_IS_NON_NULL_THUMBNAILS_VIEW (object));
     
 	thumbnails_view = GPDF_THUMBNAILS_VIEW (object);
-	priv = thumbnails_view->priv;
     
 	thumbnails_view->priv->parent = NULL;
 	
@@ -710,8 +707,8 @@ gpdf_thumbnails_view_instance_init (GPdfThumbnailsView *thumbnails_view)
 	thumbnails_view->priv->zoom = (double)1.0;
 	thumbnails_view->priv->page_per_row = GPDF_THUMBNAILS_PER_ROW;
 	thumbnails_view->priv->popup_menu_uiinfo =
-	  (GnomeUIInfo*)g_memdup (tools_popup_menu_items_init,
-				  sizeof (tools_popup_menu_items_init));	  
+	  (GnomeUIInfo*)g_memdup2 (tools_popup_menu_items_init,
+				   sizeof (tools_popup_menu_items_init));
 }
 
 static void
@@ -812,7 +809,6 @@ gpdf_thumbnails_view_canvas_outline_event_cb (GnomeCanvasItem *outline,
 	gint ptr_x, ptr_y;
 	GdkModifierType mod;
 	double outline_x, outline_y;
-	double world_x, world_y;
 	guint page;
 	double view_x1, view_y1; 
 	double view_x2, view_y2;
@@ -836,12 +832,12 @@ gpdf_thumbnails_view_canvas_outline_event_cb (GnomeCanvasItem *outline,
 	if (event->type == GDK_MOTION_NOTIFY && ((GdkEventMotion *)event)->is_hint) {
 		gdk_window_get_pointer (gtk_widget_get_parent_window (priv->canvas_widget),
 					&ptr_x, &ptr_y, &mod);
-		world_x = outline_x = (double)ptr_x;
-		world_y = outline_y = (double)ptr_y;
+		outline_x = (double)ptr_x;
+		outline_y = (double)ptr_y;
 	}
 	else {
-		world_x = outline_x = event->button.x;
-		world_y = outline_y = event->button.y;
+		outline_x = event->button.x;
+		outline_y = event->button.y;
 	}
 	gnome_canvas_item_w2i (outline->parent, &outline_x, &outline_y);
 	
@@ -1317,7 +1313,9 @@ gpdf_thumbnails_view_populate_idle (GPdfThumbnailsView *thumbnails_view)
 							     thumb);
 	}
 	else {
+#if CAN_GENERATE_THUMBNAILS
 		GtkWidget *item;
+#endif
 		guint width, height;
 		
 		/*
@@ -1347,7 +1345,6 @@ gpdf_thumbnails_view_populate_idle (GPdfThumbnailsView *thumbnails_view)
 		
 	if (priv->current_gen_thumb == priv->num_pages)
 	{
-		GdkDisplay *display;
 		GdkWindow *parent_window;
 		
 		/* All thumbs are setup, let listen page canvas adjustments to update page outline */
@@ -1369,7 +1366,6 @@ gpdf_thumbnails_view_populate_idle (GPdfThumbnailsView *thumbnails_view)
 		
 		priv->thumbs_initialized = TRUE;
 		
-		display = gtk_widget_get_display (priv->canvas_widget);
 		parent_window = GTK_WIDGET (priv->canvas_widget)->window;
 		if (GDK_IS_WINDOW (parent_window))
 			gdk_window_set_cursor (parent_window, NULL); 

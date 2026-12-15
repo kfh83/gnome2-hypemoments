@@ -39,7 +39,7 @@ FoFiType1C *FoFiType1C::make(char *fileA, int lenA) {
   return ff;
 }
 
-FoFiType1C *FoFiType1C::load(char *fileName) {
+FoFiType1C *FoFiType1C::load(const char *fileName) {
   FoFiType1C *ff;
   char *fileA;
   int lenA;
@@ -72,8 +72,8 @@ FoFiType1C::~FoFiType1C() {
     delete name;
   }
   if (encoding &&
-      encoding != fofiType1StandardEncoding &&
-      encoding != fofiType1ExpertEncoding) {
+      (const char **)encoding != fofiType1StandardEncoding &&
+      (const char **)encoding != fofiType1ExpertEncoding) {
     for (i = 0; i < 256; ++i) {
       gfree(encoding[i]);
     }
@@ -142,107 +142,107 @@ void FoFiType1C::convertToType1(char **newEncoding, GBool ascii,
 
   // write header and font dictionary, up to encoding
   ok = gTrue;
-  (*outputFunc)(outputStream, "%!FontType1-1.0: ", 17);
-  (*outputFunc)(outputStream, name->getCString(), name->getLength());
+  writeOutput(outputFunc, outputStream, "%!FontType1-1.0: ", 17);
+  writeOutput(outputFunc, outputStream, name->getCString(), name->getLength());
   if (topDict.versionSID != 0) {
     getString(topDict.versionSID, buf, &ok);
-    (*outputFunc)(outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
   }
-  (*outputFunc)(outputStream, "\n", 1);
+  writeOutput(outputFunc, outputStream, "\n", 1);
   // the dictionary needs room for 12 entries: the following 9, plus
   // Private and CharStrings (in the eexec section) and FID (which is
   // added by definefont)
-  (*outputFunc)(outputStream, "12 dict begin\n", 14);
-  (*outputFunc)(outputStream, "/FontInfo 10 dict dup begin\n", 28);
+  writeOutput(outputFunc, outputStream, "12 dict begin\n", 14);
+  writeOutput(outputFunc, outputStream, "/FontInfo 10 dict dup begin\n", 28);
   if (topDict.versionSID != 0) {
-    (*outputFunc)(outputStream, "/version (", 10);
-    (*outputFunc)(outputStream, buf, strlen(buf));
-    (*outputFunc)(outputStream, ") readonly def\n", 15);
+    writeOutput(outputFunc, outputStream, "/version (", 10);
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, ") readonly def\n", 15);
   }
   if (topDict.noticeSID != 0) {
     getString(topDict.noticeSID, buf, &ok);
-    (*outputFunc)(outputStream, "/Notice (", 9);
-    (*outputFunc)(outputStream, buf, strlen(buf));
-    (*outputFunc)(outputStream, ") readonly def\n", 15);
+    writeOutput(outputFunc, outputStream, "/Notice (", 9);
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, ") readonly def\n", 15);
   }
   if (topDict.copyrightSID != 0) {
     getString(topDict.copyrightSID, buf, &ok);
-    (*outputFunc)(outputStream, "/Copyright (", 12);
-    (*outputFunc)(outputStream, buf, strlen(buf));
-    (*outputFunc)(outputStream, ") readonly def\n", 15);
+    writeOutput(outputFunc, outputStream, "/Copyright (", 12);
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, ") readonly def\n", 15);
   }
   if (topDict.fullNameSID != 0) {
     getString(topDict.fullNameSID, buf, &ok);
-    (*outputFunc)(outputStream, "/FullName (", 11);
-    (*outputFunc)(outputStream, buf, strlen(buf));
-    (*outputFunc)(outputStream, ") readonly def\n", 15);
+    writeOutput(outputFunc, outputStream, "/FullName (", 11);
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, ") readonly def\n", 15);
   }
   if (topDict.familyNameSID != 0) {
     getString(topDict.familyNameSID, buf, &ok);
-    (*outputFunc)(outputStream, "/FamilyName (", 13);
-    (*outputFunc)(outputStream, buf, strlen(buf));
-    (*outputFunc)(outputStream, ") readonly def\n", 15);
+    writeOutput(outputFunc, outputStream, "/FamilyName (", 13);
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, ") readonly def\n", 15);
   }
   if (topDict.weightSID != 0) {
     getString(topDict.weightSID, buf, &ok);
-    (*outputFunc)(outputStream, "/Weight (", 9);
-    (*outputFunc)(outputStream, buf, strlen(buf));
-    (*outputFunc)(outputStream, ") readonly def\n", 15);
+    writeOutput(outputFunc, outputStream, "/Weight (", 9);
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, ") readonly def\n", 15);
   }
   if (topDict.isFixedPitch) {
-    (*outputFunc)(outputStream, "/isFixedPitch true def\n", 23);
+    writeOutput(outputFunc, outputStream, "/isFixedPitch true def\n", 23);
   } else {
-    (*outputFunc)(outputStream, "/isFixedPitch false def\n", 24);
+    writeOutput(outputFunc, outputStream, "/isFixedPitch false def\n", 24);
   }
   sprintf(buf, "/ItalicAngle %g def\n", topDict.italicAngle);
-  (*outputFunc)(outputStream, buf, strlen(buf));
+  writeOutput(outputFunc, outputStream, buf, strlen(buf));
   sprintf(buf, "/UnderlinePosition %g def\n", topDict.underlinePosition);
-  (*outputFunc)(outputStream, buf, strlen(buf));
+  writeOutput(outputFunc, outputStream, buf, strlen(buf));
   sprintf(buf, "/UnderlineThickness %g def\n", topDict.underlineThickness);
-  (*outputFunc)(outputStream, buf, strlen(buf));
-  (*outputFunc)(outputStream, "end readonly def\n", 17);
-  (*outputFunc)(outputStream, "/FontName /", 11);
-  (*outputFunc)(outputStream, name->getCString(), name->getLength());
-  (*outputFunc)(outputStream, " def\n", 5);
+  writeOutput(outputFunc, outputStream, buf, strlen(buf));
+  writeOutput(outputFunc, outputStream, "end readonly def\n", 17);
+  writeOutput(outputFunc, outputStream, "/FontName /", 11);
+  writeOutput(outputFunc, outputStream, name->getCString(), name->getLength());
+  writeOutput(outputFunc, outputStream, " def\n", 5);
   sprintf(buf, "/PaintType %d def\n", topDict.paintType);
-  (*outputFunc)(outputStream, buf, strlen(buf));
-  (*outputFunc)(outputStream, "/FontType 1 def\n", 16);
+  writeOutput(outputFunc, outputStream, buf, strlen(buf));
+  writeOutput(outputFunc, outputStream, "/FontType 1 def\n", 16);
   sprintf(buf, "/FontMatrix [%g %g %g %g %g %g] readonly def\n",
 	  topDict.fontMatrix[0], topDict.fontMatrix[1], topDict.fontMatrix[2],
 	  topDict.fontMatrix[3], topDict.fontMatrix[4], topDict.fontMatrix[5]);
-  (*outputFunc)(outputStream, buf, strlen(buf));
+  writeOutput(outputFunc, outputStream, buf, strlen(buf));
   sprintf(buf, "/FontBBox [%g %g %g %g] readonly def\n",
 	  topDict.fontBBox[0], topDict.fontBBox[1],
 	  topDict.fontBBox[2], topDict.fontBBox[3]);
-  (*outputFunc)(outputStream, buf, strlen(buf));
+  writeOutput(outputFunc, outputStream, buf, strlen(buf));
   sprintf(buf, "/StrokeWidth %g def\n", topDict.strokeWidth);
-  (*outputFunc)(outputStream, buf, strlen(buf));
+  writeOutput(outputFunc, outputStream, buf, strlen(buf));
   if (topDict.uniqueID != 0) {
     sprintf(buf, "/UniqueID %d def\n", topDict.uniqueID);
-    (*outputFunc)(outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
   }
 
   // write the encoding
-  (*outputFunc)(outputStream, "/Encoding ", 10);
-  if (!newEncoding && encoding == fofiType1StandardEncoding) {
-    (*outputFunc)(outputStream, "StandardEncoding def\n", 21);
+  writeOutput(outputFunc, outputStream, "/Encoding ", 10);
+  if (!newEncoding && (const char **)encoding == fofiType1StandardEncoding) {
+    writeOutput(outputFunc, outputStream, "StandardEncoding def\n", 21);
   } else {
-    (*outputFunc)(outputStream, "256 array\n", 10);
-    (*outputFunc)(outputStream,
+    writeOutput(outputFunc, outputStream, "256 array\n", 10);
+    writeOutput(outputFunc, outputStream,
 		  "0 1 255 {1 index exch /.notdef put} for\n", 40);
     enc = newEncoding ? newEncoding : encoding;
     for (i = 0; i < 256; ++i) {
       if (enc[i]) {
 	sprintf(buf, "dup %d /%s put\n", i, enc[i]);
-	(*outputFunc)(outputStream, buf, strlen(buf));
+	writeOutput(outputFunc, outputStream, buf, strlen(buf));
       }
     }
-    (*outputFunc)(outputStream, "readonly def\n", 13);
+    writeOutput(outputFunc, outputStream, "readonly def\n", 13);
   }
-  (*outputFunc)(outputStream, "currentdict end\n", 16);
+  writeOutput(outputFunc, outputStream, "currentdict end\n", 16);
 
   // start the binary section
-  (*outputFunc)(outputStream, "currentfile eexec\n", 18);
+  writeOutput(outputFunc, outputStream, "currentfile eexec\n", 18);
   eb.outputFunc = outputFunc;
   eb.outputStream = outputStream;
   eb.ascii = ascii;
@@ -375,12 +375,12 @@ void FoFiType1C::convertToType1(char **newEncoding, GBool ascii,
 
   // trailer
   if (ascii && eb.line > 0) {
-    (*outputFunc)(outputStream, "\n", 1);
+    writeOutput(outputFunc, outputStream, "\n", 1);
   }
   for (i = 0; i < 8; ++i) {
-    (*outputFunc)(outputStream, "0000000000000000000000000000000000000000000000000000000000000000\n", 65);
+    writeOutput(outputFunc, outputStream, "0000000000000000000000000000000000000000000000000000000000000000\n", 65);
   }
-  (*outputFunc)(outputStream, "cleartomark\n", 12);
+  writeOutput(outputFunc, outputStream, "cleartomark\n", 12);
 }
 
 void FoFiType1C::convertToCIDType0(char *psName,
@@ -447,170 +447,170 @@ void FoFiType1C::convertToCIDType0(char *psName,
   }
 
   // begin the font dictionary
-  (*outputFunc)(outputStream, "/CIDInit /ProcSet findresource begin\n", 37);
-  (*outputFunc)(outputStream, "20 dict begin\n", 14);
-  (*outputFunc)(outputStream, "/CIDFontName /", 14);
-  (*outputFunc)(outputStream, psName, strlen(psName));
-  (*outputFunc)(outputStream, " def\n", 5);
-  (*outputFunc)(outputStream, "/CIDFontType 0 def\n", 19);
-  (*outputFunc)(outputStream, "/CIDSystemInfo 3 dict dup begin\n", 32);
+  writeOutput(outputFunc, outputStream, "/CIDInit /ProcSet findresource begin\n", 37);
+  writeOutput(outputFunc, outputStream, "20 dict begin\n", 14);
+  writeOutput(outputFunc, outputStream, "/CIDFontName /", 14);
+  writeOutput(outputFunc, outputStream, psName, strlen(psName));
+  writeOutput(outputFunc, outputStream, " def\n", 5);
+  writeOutput(outputFunc, outputStream, "/CIDFontType 0 def\n", 19);
+  writeOutput(outputFunc, outputStream, "/CIDSystemInfo 3 dict dup begin\n", 32);
   if (topDict.registrySID > 0 && topDict.orderingSID > 0) {
     ok = gTrue;
     getString(topDict.registrySID, buf, &ok);
     if (ok) {
-      (*outputFunc)(outputStream, "  /Registry (", 13);
-      (*outputFunc)(outputStream, buf, strlen(buf));
-      (*outputFunc)(outputStream, ") def\n", 6);
+      writeOutput(outputFunc, outputStream, "  /Registry (", 13);
+      writeOutput(outputFunc, outputStream, buf, strlen(buf));
+      writeOutput(outputFunc, outputStream, ") def\n", 6);
     }
     ok = gTrue;
     getString(topDict.orderingSID, buf, &ok);
     if (ok) {
-      (*outputFunc)(outputStream, "  /Ordering (", 13);
-      (*outputFunc)(outputStream, buf, strlen(buf));
-      (*outputFunc)(outputStream, ") def\n", 6);
+      writeOutput(outputFunc, outputStream, "  /Ordering (", 13);
+      writeOutput(outputFunc, outputStream, buf, strlen(buf));
+      writeOutput(outputFunc, outputStream, ") def\n", 6);
     }
   } else {
-    (*outputFunc)(outputStream, "  /Registry (Adobe) def\n", 24);
-    (*outputFunc)(outputStream, "  /Ordering (Identity) def\n", 27);
+    writeOutput(outputFunc, outputStream, "  /Registry (Adobe) def\n", 24);
+    writeOutput(outputFunc, outputStream, "  /Ordering (Identity) def\n", 27);
   }
   sprintf(buf, "  /Supplement %d def\n", topDict.supplement);
-  (*outputFunc)(outputStream, buf, strlen(buf));
-  (*outputFunc)(outputStream, "end def\n", 8);
+  writeOutput(outputFunc, outputStream, buf, strlen(buf));
+  writeOutput(outputFunc, outputStream, "end def\n", 8);
   sprintf(buf, "/FontMatrix [%g %g %g %g %g %g] def\n",
 	  topDict.fontMatrix[0], topDict.fontMatrix[1], topDict.fontMatrix[2],
 	  topDict.fontMatrix[3], topDict.fontMatrix[4], topDict.fontMatrix[5]);
-  (*outputFunc)(outputStream, buf, strlen(buf));
+  writeOutput(outputFunc, outputStream, buf, strlen(buf));
   sprintf(buf, "/FontBBox [%g %g %g %g] def\n",
 	  topDict.fontBBox[0], topDict.fontBBox[1],
 	  topDict.fontBBox[2], topDict.fontBBox[3]);
-  (*outputFunc)(outputStream, buf, strlen(buf));
-  (*outputFunc)(outputStream, "/FontInfo 1 dict dup begin\n", 27);
-  (*outputFunc)(outputStream, "  /FSType 8 def\n", 16);
-  (*outputFunc)(outputStream, "end def\n", 8);
+  writeOutput(outputFunc, outputStream, buf, strlen(buf));
+  writeOutput(outputFunc, outputStream, "/FontInfo 1 dict dup begin\n", 27);
+  writeOutput(outputFunc, outputStream, "  /FSType 8 def\n", 16);
+  writeOutput(outputFunc, outputStream, "end def\n", 8);
 
   // CIDFont-specific entries
   sprintf(buf, "/CIDCount %d def\n", nCIDs);
-  (*outputFunc)(outputStream, buf, strlen(buf));
-  (*outputFunc)(outputStream, "/FDBytes 1 def\n", 15);
+  writeOutput(outputFunc, outputStream, buf, strlen(buf));
+  writeOutput(outputFunc, outputStream, "/FDBytes 1 def\n", 15);
   sprintf(buf, "/GDBytes %d def\n", gdBytes);
-  (*outputFunc)(outputStream, buf, strlen(buf));
-  (*outputFunc)(outputStream, "/CIDMapOffset 0 def\n", 20);
+  writeOutput(outputFunc, outputStream, buf, strlen(buf));
+  writeOutput(outputFunc, outputStream, "/CIDMapOffset 0 def\n", 20);
   if (topDict.paintType != 0) {
     sprintf(buf, "/PaintType %d def\n", topDict.paintType);
-    (*outputFunc)(outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
     sprintf(buf, "/StrokeWidth %g def\n", topDict.strokeWidth);
-    (*outputFunc)(outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
   }
 
   // FDArray entry
   sprintf(buf, "/FDArray %d array\n", nFDs);
-  (*outputFunc)(outputStream, buf, strlen(buf));
+  writeOutput(outputFunc, outputStream, buf, strlen(buf));
   for (i = 0; i < nFDs; ++i) {
     sprintf(buf, "dup %d 10 dict begin\n", i);
-    (*outputFunc)(outputStream, buf, strlen(buf));
-    (*outputFunc)(outputStream, "/FontType 1 def\n", 16);
-    (*outputFunc)(outputStream, "/FontMatrix [1 0 0 1 0 0] def\n", 30);
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, "/FontType 1 def\n", 16);
+    writeOutput(outputFunc, outputStream, "/FontMatrix [1 0 0 1 0 0] def\n", 30);
     sprintf(buf, "/PaintType %d def\n", topDict.paintType);
-    (*outputFunc)(outputStream, buf, strlen(buf));
-    (*outputFunc)(outputStream, "/Private 32 dict begin\n", 23);
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, "/Private 32 dict begin\n", 23);
     if (privateDicts[i].nBlueValues) {
-      (*outputFunc)(outputStream, "/BlueValues [", 13);
+      writeOutput(outputFunc, outputStream, "/BlueValues [", 13);
       for (j = 0; j < privateDicts[i].nBlueValues; ++j) {
 	sprintf(buf, "%s%d", j > 0 ? " " : "", privateDicts[i].blueValues[j]);
-	(*outputFunc)(outputStream, buf, strlen(buf));
+	writeOutput(outputFunc, outputStream, buf, strlen(buf));
       }
-      (*outputFunc)(outputStream, "] def\n", 6);
+      writeOutput(outputFunc, outputStream, "] def\n", 6);
     }
     if (privateDicts[i].nOtherBlues) {
-      (*outputFunc)(outputStream, "/OtherBlues [", 13);
+      writeOutput(outputFunc, outputStream, "/OtherBlues [", 13);
       for (j = 0; j < privateDicts[i].nOtherBlues; ++j) {
 	sprintf(buf, "%s%d", j > 0 ? " " : "", privateDicts[i].otherBlues[j]);
-	(*outputFunc)(outputStream, buf, strlen(buf));
+	writeOutput(outputFunc, outputStream, buf, strlen(buf));
       }
-      (*outputFunc)(outputStream, "] def\n", 6);
+      writeOutput(outputFunc, outputStream, "] def\n", 6);
     }
     if (privateDicts[i].nFamilyBlues) {
-      (*outputFunc)(outputStream, "/FamilyBlues [", 14);
+      writeOutput(outputFunc, outputStream, "/FamilyBlues [", 14);
       for (j = 0; j < privateDicts[i].nFamilyBlues; ++j) {
 	sprintf(buf, "%s%d", j > 0 ? " " : "", privateDicts[i].familyBlues[j]);
-	(*outputFunc)(outputStream, buf, strlen(buf));
+	writeOutput(outputFunc, outputStream, buf, strlen(buf));
       }
-      (*outputFunc)(outputStream, "] def\n", 6);
+      writeOutput(outputFunc, outputStream, "] def\n", 6);
     }
     if (privateDicts[i].nFamilyOtherBlues) {
-      (*outputFunc)(outputStream, "/FamilyOtherBlues [", 19);
+      writeOutput(outputFunc, outputStream, "/FamilyOtherBlues [", 19);
       for (j = 0; j < privateDicts[i].nFamilyOtherBlues; ++j) {
 	sprintf(buf, "%s%d", j > 0 ? " " : "",
 		privateDicts[i].familyOtherBlues[j]);
-	(*outputFunc)(outputStream, buf, strlen(buf));
+	writeOutput(outputFunc, outputStream, buf, strlen(buf));
       }
-      (*outputFunc)(outputStream, "] def\n", 6);
+      writeOutput(outputFunc, outputStream, "] def\n", 6);
     }
     if (privateDicts[i].blueScale != 0.039625) {
       sprintf(buf, "/BlueScale %g def\n", privateDicts[i].blueScale);
-      (*outputFunc)(outputStream, buf, strlen(buf));
+      writeOutput(outputFunc, outputStream, buf, strlen(buf));
     }
     if (privateDicts[i].blueShift != 7) {
       sprintf(buf, "/BlueShift %d def\n", privateDicts[i].blueShift);
-      (*outputFunc)(outputStream, buf, strlen(buf));
+      writeOutput(outputFunc, outputStream, buf, strlen(buf));
     }
     if (privateDicts[i].blueFuzz != 1) {
       sprintf(buf, "/BlueFuzz %d def\n", privateDicts[i].blueFuzz);
-      (*outputFunc)(outputStream, buf, strlen(buf));
+      writeOutput(outputFunc, outputStream, buf, strlen(buf));
     }
     if (privateDicts[i].hasStdHW) {
       sprintf(buf, "/StdHW [%g] def\n", privateDicts[i].stdHW);
-      (*outputFunc)(outputStream, buf, strlen(buf));
+      writeOutput(outputFunc, outputStream, buf, strlen(buf));
     }
     if (privateDicts[i].hasStdVW) {
       sprintf(buf, "/StdVW [%g] def\n", privateDicts[i].stdVW);
-      (*outputFunc)(outputStream, buf, strlen(buf));
+      writeOutput(outputFunc, outputStream, buf, strlen(buf));
     }
     if (privateDicts[i].nStemSnapH) {
-      (*outputFunc)(outputStream, "/StemSnapH [", 12);
+      writeOutput(outputFunc, outputStream, "/StemSnapH [", 12);
       for (j = 0; j < privateDicts[i].nStemSnapH; ++j) {
 	sprintf(buf, "%s%g", j > 0 ? " " : "", privateDicts[i].stemSnapH[j]);
-	(*outputFunc)(outputStream, buf, strlen(buf));
+	writeOutput(outputFunc, outputStream, buf, strlen(buf));
       }
-      (*outputFunc)(outputStream, "] def\n", 6);
+      writeOutput(outputFunc, outputStream, "] def\n", 6);
     }
     if (privateDicts[i].nStemSnapV) {
-      (*outputFunc)(outputStream, "/StemSnapV [", 12);
+      writeOutput(outputFunc, outputStream, "/StemSnapV [", 12);
       for (j = 0; j < privateDicts[i].nStemSnapV; ++j) {
 	sprintf(buf, "%s%g", j > 0 ? " " : "", privateDicts[i].stemSnapV[j]);
-	(*outputFunc)(outputStream, buf, strlen(buf));
+	writeOutput(outputFunc, outputStream, buf, strlen(buf));
       }
-      (*outputFunc)(outputStream, "] def\n", 6);
+      writeOutput(outputFunc, outputStream, "] def\n", 6);
     }
     if (privateDicts[i].hasForceBold) {
       sprintf(buf, "/ForceBold %s def\n",
 	      privateDicts[i].forceBold ? "true" : "false");
-      (*outputFunc)(outputStream, buf, strlen(buf));
+      writeOutput(outputFunc, outputStream, buf, strlen(buf));
     }
     if (privateDicts[i].forceBoldThreshold != 0) {
       sprintf(buf, "/ForceBoldThreshold %g def\n",
 	      privateDicts[i].forceBoldThreshold);
-      (*outputFunc)(outputStream, buf, strlen(buf));
+      writeOutput(outputFunc, outputStream, buf, strlen(buf));
     }
     if (privateDicts[i].languageGroup != 0) {
       sprintf(buf, "/LanguageGroup %d def\n", privateDicts[i].languageGroup);
-      (*outputFunc)(outputStream, buf, strlen(buf));
+      writeOutput(outputFunc, outputStream, buf, strlen(buf));
     }
     if (privateDicts[i].expansionFactor != 0.06) {
       sprintf(buf, "/ExpansionFactor %g def\n",
 	      privateDicts[i].expansionFactor);
-      (*outputFunc)(outputStream, buf, strlen(buf));
+      writeOutput(outputFunc, outputStream, buf, strlen(buf));
     }
-    (*outputFunc)(outputStream, "currentdict end def\n", 20);
-    (*outputFunc)(outputStream, "currentdict end put\n", 20);
+    writeOutput(outputFunc, outputStream, "currentdict end def\n", 20);
+    writeOutput(outputFunc, outputStream, "currentdict end put\n", 20);
   }
-  (*outputFunc)(outputStream, "def\n", 4);
+  writeOutput(outputFunc, outputStream, "def\n", 4);
 
   // start the binary section
   offset = (nCIDs + 1) * (1 + gdBytes);
   sprintf(buf, "(Hex) %d StartData\n",
 	  offset + charStrings->getLength());
-  (*outputFunc)(outputStream, buf, strlen(buf));
+  writeOutput(outputFunc, outputStream, buf, strlen(buf));
 
   // write the charstring offset (CIDMap) table
   for (i = 0; i <= nCIDs; i += 6) {
@@ -627,10 +627,10 @@ void FoFiType1C::convertToCIDType0(char *psName,
       }
       for (k = 0; k <= gdBytes; ++k) {
 	sprintf(buf2, "%02x", buf[k] & 0xff);
-	(*outputFunc)(outputStream, buf2, 2);
+	writeOutput(outputFunc, outputStream, buf2, 2);
       }
     }
-    (*outputFunc)(outputStream, "\n", 1);
+    writeOutput(outputFunc, outputStream, "\n", 1);
   }
 
   // write the charstring data
@@ -638,12 +638,12 @@ void FoFiType1C::convertToCIDType0(char *psName,
   for (i = 0; i < n; i += 32) {
     for (j = 0; j < 32 && i+j < n; ++j) {
       sprintf(buf, "%02x", charStrings->getChar(i+j) & 0xff);
-      (*outputFunc)(outputStream, buf, strlen(buf));
+      writeOutput(outputFunc, outputStream, buf, strlen(buf));
     }
     if (i + 32 >= n) {
-      (*outputFunc)(outputStream, ">", 1);
+      writeOutput(outputFunc, outputStream, ">", 1);
     }
-    (*outputFunc)(outputStream, "\n", 1);
+    writeOutput(outputFunc, outputStream, "\n", 1);
   }
 
   gfree(charStringOffsets);
@@ -693,41 +693,41 @@ void FoFiType1C::convertToType0(char *psName,
     }
 
     // font dictionary (unencrypted section)
-    (*outputFunc)(outputStream, "16 dict begin\n", 14);
-    (*outputFunc)(outputStream, "/FontName /", 11);
-    (*outputFunc)(outputStream, psName, strlen(psName));
+    writeOutput(outputFunc, outputStream, "16 dict begin\n", 14);
+    writeOutput(outputFunc, outputStream, "/FontName /", 11);
+    writeOutput(outputFunc, outputStream, psName, strlen(psName));
     sprintf(buf, "_%02x def\n", i >> 8);
-    (*outputFunc)(outputStream, buf, strlen(buf));
-    (*outputFunc)(outputStream, "/FontType 1 def\n", 16);
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, "/FontType 1 def\n", 16);
     sprintf(buf, "/FontMatrix [%g %g %g %g %g %g] def\n",
 	    topDict.fontMatrix[0], topDict.fontMatrix[1],
 	    topDict.fontMatrix[2], topDict.fontMatrix[3],
 	    topDict.fontMatrix[4], topDict.fontMatrix[5]);
-    (*outputFunc)(outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
     sprintf(buf, "/FontBBox [%g %g %g %g] def\n",
 	    topDict.fontBBox[0], topDict.fontBBox[1],
 	    topDict.fontBBox[2], topDict.fontBBox[3]);
-    (*outputFunc)(outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
     sprintf(buf, "/PaintType %d def\n", topDict.paintType);
-    (*outputFunc)(outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
     if (topDict.paintType != 0) {
       sprintf(buf, "/StrokeWidth %g def\n", topDict.strokeWidth);
-      (*outputFunc)(outputStream, buf, strlen(buf));
+      writeOutput(outputFunc, outputStream, buf, strlen(buf));
     }
-    (*outputFunc)(outputStream, "/Encoding 256 array\n", 20);
+    writeOutput(outputFunc, outputStream, "/Encoding 256 array\n", 20);
     for (j = 0; j < 256 && i+j < nCIDs; ++j) {
       sprintf(buf, "dup %d /c%02x put\n", j, j);
-      (*outputFunc)(outputStream, buf, strlen(buf));
+      writeOutput(outputFunc, outputStream, buf, strlen(buf));
     }
     if (j < 256) {
       sprintf(buf, "%d 1 255 { 1 index exch /.notdef put } for\n", j);
-      (*outputFunc)(outputStream, buf, strlen(buf));
+      writeOutput(outputFunc, outputStream, buf, strlen(buf));
     }
-    (*outputFunc)(outputStream, "readonly def\n", 13);
-    (*outputFunc)(outputStream, "currentdict end\n", 16);
+    writeOutput(outputFunc, outputStream, "readonly def\n", 13);
+    writeOutput(outputFunc, outputStream, "currentdict end\n", 16);
 
     // start the binary section
-    (*outputFunc)(outputStream, "currentfile eexec\n", 18);
+    writeOutput(outputFunc, outputStream, "currentfile eexec\n", 18);
     eb.outputFunc = outputFunc;
     eb.outputStream = outputStream;
     eb.ascii = gTrue;
@@ -873,42 +873,42 @@ void FoFiType1C::convertToType0(char *psName,
 
     // trailer
     if (eb.line > 0) {
-      (*outputFunc)(outputStream, "\n", 1);
+      writeOutput(outputFunc, outputStream, "\n", 1);
     }
     for (j = 0; j < 8; ++j) {
-      (*outputFunc)(outputStream, "0000000000000000000000000000000000000000000000000000000000000000\n", 65);
+      writeOutput(outputFunc, outputStream, "0000000000000000000000000000000000000000000000000000000000000000\n", 65);
     }
-    (*outputFunc)(outputStream, "cleartomark\n", 12);
+    writeOutput(outputFunc, outputStream, "cleartomark\n", 12);
   }
 
   // write the Type 0 parent font
-  (*outputFunc)(outputStream, "16 dict begin\n", 14);
-  (*outputFunc)(outputStream, "/FontName /", 11);
-  (*outputFunc)(outputStream, psName, strlen(psName));
-  (*outputFunc)(outputStream, " def\n", 5);
-  (*outputFunc)(outputStream, "/FontType 0 def\n", 16);
-  (*outputFunc)(outputStream, "/FontMatrix [1 0 0 1 0 0] def\n", 30);
-  (*outputFunc)(outputStream, "/FMapType 2 def\n", 16);
-  (*outputFunc)(outputStream, "/Encoding [\n", 12);
+  writeOutput(outputFunc, outputStream, "16 dict begin\n", 14);
+  writeOutput(outputFunc, outputStream, "/FontName /", 11);
+  writeOutput(outputFunc, outputStream, psName, strlen(psName));
+  writeOutput(outputFunc, outputStream, " def\n", 5);
+  writeOutput(outputFunc, outputStream, "/FontType 0 def\n", 16);
+  writeOutput(outputFunc, outputStream, "/FontMatrix [1 0 0 1 0 0] def\n", 30);
+  writeOutput(outputFunc, outputStream, "/FMapType 2 def\n", 16);
+  writeOutput(outputFunc, outputStream, "/Encoding [\n", 12);
   for (i = 0; i < nCIDs; i += 256) {
     sprintf(buf, "%d\n", i >> 8);
-    (*outputFunc)(outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
   }
-  (*outputFunc)(outputStream, "] def\n", 6);
-  (*outputFunc)(outputStream, "/FDepVector [\n", 14);
+  writeOutput(outputFunc, outputStream, "] def\n", 6);
+  writeOutput(outputFunc, outputStream, "/FDepVector [\n", 14);
   for (i = 0; i < nCIDs; i += 256) {
-    (*outputFunc)(outputStream, "/", 1);
-    (*outputFunc)(outputStream, psName, strlen(psName));
+    writeOutput(outputFunc, outputStream, "/", 1);
+    writeOutput(outputFunc, outputStream, psName, strlen(psName));
     sprintf(buf, "_%02x findfont\n", i >> 8);
-    (*outputFunc)(outputStream, buf, strlen(buf));
+    writeOutput(outputFunc, outputStream, buf, strlen(buf));
   }
-  (*outputFunc)(outputStream, "] def\n", 6);
-  (*outputFunc)(outputStream, "FontName currentdict end definefont pop\n", 40);
+  writeOutput(outputFunc, outputStream, "] def\n", 6);
+  writeOutput(outputFunc, outputStream, "FontName currentdict end definefont pop\n", 40);
 
   gfree(cidMap);
 }
 
-void FoFiType1C::eexecCvtGlyph(Type1CEexecBuf *eb, char *glyphName,
+void FoFiType1C::eexecCvtGlyph(Type1CEexecBuf *eb, const char *glyphName,
 			       int offset, int nBytes,
 			       Type1CIndex *subrIdx,
 			       Type1CPrivateDict *pDict) {
@@ -1600,23 +1600,23 @@ void FoFiType1C::cvtNum(double x, GBool isFP, GString *charBuf) {
   charBuf->append((char *)buf, n);
 }
 
-void FoFiType1C::eexecWrite(Type1CEexecBuf *eb, char *s) {
-  Guchar *p;
+void FoFiType1C::eexecWrite(Type1CEexecBuf *eb, const char *s) {
+  const Guchar *p;
   Guchar x;
 
-  for (p = (Guchar *)s; *p; ++p) {
+  for (p = (const Guchar *)s; *p; ++p) {
     x = *p ^ (eb->r1 >> 8);
     eb->r1 = (x + eb->r1) * 52845 + 22719;
     if (eb->ascii) {
-      (*eb->outputFunc)(eb->outputStream, &hexChars[x >> 4], 1);
-      (*eb->outputFunc)(eb->outputStream, &hexChars[x & 0x0f], 1);
+      writeOutput(eb->outputFunc, eb->outputStream, &hexChars[x >> 4], 1);
+      writeOutput(eb->outputFunc, eb->outputStream, &hexChars[x & 0x0f], 1);
       eb->line += 2;
       if (eb->line == 64) {
-	(*eb->outputFunc)(eb->outputStream, "\n", 1);
+	writeOutput(eb->outputFunc, eb->outputStream, "\n", 1);
 	eb->line = 0;
       }
     } else {
-      (*eb->outputFunc)(eb->outputStream, (char *)&x, 1);
+      writeOutput(eb->outputFunc, eb->outputStream, (char *)&x, 1);
     }
   }
 }
@@ -1631,15 +1631,15 @@ void FoFiType1C::eexecWriteCharstring(Type1CEexecBuf *eb,
     x = s[i] ^ (eb->r1 >> 8);
     eb->r1 = (x + eb->r1) * 52845 + 22719;
     if (eb->ascii) {
-      (*eb->outputFunc)(eb->outputStream, &hexChars[x >> 4], 1);
-      (*eb->outputFunc)(eb->outputStream, &hexChars[x & 0x0f], 1);
+      writeOutput(eb->outputFunc, eb->outputStream, &hexChars[x >> 4], 1);
+      writeOutput(eb->outputFunc, eb->outputStream, &hexChars[x & 0x0f], 1);
       eb->line += 2;
       if (eb->line == 64) {
-	(*eb->outputFunc)(eb->outputStream, "\n", 1);
+	writeOutput(eb->outputFunc, eb->outputStream, "\n", 1);
 	eb->line = 0;
       }
     } else {
-      (*eb->outputFunc)(eb->outputStream, (char *)&x, 1);
+      writeOutput(eb->outputFunc, eb->outputStream, (char *)&x, 1);
     }
   }
 }
@@ -2043,10 +2043,10 @@ void FoFiType1C::buildEncoding() {
   int pos, c, sid, nLeft, nSups, i, j;
 
   if (topDict.encodingOffset == 0) {
-    encoding = fofiType1StandardEncoding;
+    encoding = const_cast<char **>(fofiType1StandardEncoding);
 
   } else if (topDict.encodingOffset == 1) {
-    encoding = fofiType1ExpertEncoding;
+    encoding = const_cast<char **>(fofiType1ExpertEncoding);
 
   } else {
     encoding = (char **)gmalloc(256 * sizeof(char *));

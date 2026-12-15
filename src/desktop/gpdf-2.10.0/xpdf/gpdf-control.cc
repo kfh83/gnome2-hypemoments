@@ -188,18 +188,20 @@ gpdf_control_private_set_status (GPdfControl * control,
 }
 
 /* Reset status after some time */
-static void
+static gboolean
 gpdf_control_private_status_timeout (gpointer data)
 {
 	GPdfControlPrivate *priv;
 
-	g_return_if_fail (GPDF_IS_NON_NULL_CONTROL (data));
+	g_return_val_if_fail (GPDF_IS_NON_NULL_CONTROL (data), FALSE);
 	priv = GPDF_CONTROL (data)->priv;
 
 	gnome_appbar_clear_stack (priv->gnome_appbar);
 	gtk_progress_bar_set_fraction (priv->progress, 0.0);
 
 	g_object_set_data (G_OBJECT (data), "status-timeout-id", NULL);
+
+	return FALSE;
 }
 
 /* Push a status text in status bar */
@@ -213,9 +215,9 @@ gpdf_control_private_push (GPdfControl * control,
 	g_return_if_fail (GPDF_IS_NON_NULL_CONTROL (control));
 	priv = control->priv;
 
-	if ((to_id = (unsigned int)
+	if ((to_id = GPOINTER_TO_UINT (
 	     g_object_get_data (G_OBJECT (control),
-				"status-timeout-id")) != 0) {
+				"status-timeout-id"))) != 0) {
 		g_object_set_data (G_OBJECT (control),
 				   "status-timeout-id",
 				   NULL);
@@ -226,12 +228,12 @@ gpdf_control_private_push (GPdfControl * control,
 	gnome_appbar_push (priv->gnome_appbar, status);
 	to_id = g_timeout_add_full (0,
 				    20,
-				    (GtkFunction)gpdf_control_private_status_timeout,
+				    gpdf_control_private_status_timeout,
 				    (gpointer)control,
 				    NULL);
 	g_object_set_data (G_OBJECT (control),
 			   "status-timeout-id",
-			   (gpointer)to_id);
+			   GUINT_TO_POINTER (to_id));
 }
 
 /* Pop a text from status stack */
@@ -547,11 +549,8 @@ gpdf_control_private_display_help (BonoboControl *control,
 				   const gchar *section_id)
 {
 	GPdfControl *gpdf_control = GPDF_CONTROL (control);
-	GPdfControlPrivate *priv;
 
 	g_return_if_fail (GPDF_IS_NON_NULL_CONTROL (gpdf_control));
-	
-	priv = gpdf_control->priv;
 	
 	if (gnome_help_display_desktop (gnome_program_get (),
 				        GPDF_GNOME_HELP_DOC_ID,
@@ -885,7 +884,6 @@ static void
 gpdf_control_no_postscript_printer_alert (GPdfControl *control,
 					  GnomePrintConfig *config)
 {
-	GtkWidget *dlg;
 	const guchar *driver;
 	gchar *secondary;
 
@@ -913,7 +911,7 @@ static void
 gpdf_control_get_range_page (GPdfControl *control, GnomePrintDialog *dialog,
 			     gint *start, gint *end)
 {
-	switch (gnome_print_dialog_get_range (dialog)) {
+	switch ((int) gnome_print_dialog_get_range (dialog)) {
 	case GNOME_PRINT_RANGE_ALL:
 		*start = 1;
 		*end = control->priv->pdf_doc->getNumPages ();
@@ -1628,7 +1626,7 @@ gc_ui_set_menu_toolbar_pixbufs (GtkWidget *w,
 		menu_pixbuf,
 		NULL);
 
-	gdk_pixbuf_unref (pixbuf);	
+	g_object_unref (pixbuf);
 }
 
 static void
@@ -1700,7 +1698,6 @@ static void
 gc_unset_ui_container (GPdfControl *control)
 {
 	BonoboUIComponent *ui_component;
-	GPdfControlPrivate *priv;
 
 	g_return_if_fail (GPDF_IS_NON_NULL_CONTROL (control));
 
@@ -1709,8 +1706,6 @@ gc_unset_ui_container (GPdfControl *control)
 	g_assert (ui_component != NULL);
 
 	bonobo_ui_component_unset_container (ui_component, NULL);
-
-	priv = control->priv;
 }
 
 static void
@@ -1809,10 +1804,8 @@ static GPdfBookmarksView *
 gpdf_control_get_bookmarks_view (GPdfControl *gpdf_control)
 {
 	GPdfControlPrivate *priv;
-	GPdfView *gpdf_view;
 
 	priv = gpdf_control->priv;
-	gpdf_view = GPDF_VIEW (priv->gpdf_view);
 
 	/* If not existant, create & connect it */
 	if (!priv->gpdf_bookmarks_view)
@@ -1841,10 +1834,8 @@ static GPdfThumbnailsView *
 gpdf_control_get_thumbnails_view (GPdfControl *gpdf_control)
 {
 	GPdfControlPrivate *priv;
-	GPdfView *gpdf_view;
 
 	priv = gpdf_control->priv;
-	gpdf_view = GPDF_VIEW (priv->gpdf_view);
 
 	/* If not existant, create & connect it */
 	if (!priv->gpdf_thumbnails_view)
@@ -1916,7 +1907,9 @@ gpdf_control_pdf_doc_changed (GPdfControl *gpdf_control)
 	GPdfView *gpdf_view;
 	GPdfBookmarksView *gpdf_bookmarks_view;
 	GPdfThumbnailsView *gpdf_thumbnails_view;
+#ifdef USE_ANNOTS_VIEW
 	GPdfAnnotsView *gpdf_annots_view;
+#endif
 	GPdfPageControl *page_control;
 
 	priv = gpdf_control->priv;
@@ -2014,7 +2007,6 @@ persist_file_loading_failed_cb (GPdfPersistFile *persist_file,
 				gpointer user_data)
 {
 	GPdfControl *control;
-	GtkWidget *dlg;
 	gchar *primary;
 
 	g_return_if_fail (GPDF_IS_NON_NULL_CONTROL (user_data));
@@ -2083,11 +2075,6 @@ gpdf_control_set_property (GObject *object, guint param_id,
  * BonoboStream will be closed while we're still trying to read from
  * it.  (At least with Nautilus.)
  */
-#if 0
-		bonobo_object_ref (BONOBO_OBJECT (pstream));
-		bonobo_object_add_interface (BONOBO_OBJECT (gpdf_control),
-					     BONOBO_OBJECT (pstream));
-#endif
 		break;
 	}
 	case PROP_PERSIST_FILE: {
@@ -2346,10 +2333,6 @@ gpdf_control_setup_view_widgets (GPdfControl *control)
 	GtkWidget *sw;
 	GtkWidget *appbar;
 	GtkWidget *gpdf_view;
-	BonoboUIComponent *ui_component;
-	
-	ui_component =
-	  bonobo_control_get_ui_component (BONOBO_CONTROL (control));
 
 	vbox = gtk_vbox_new (FALSE, 0);
 	gtk_widget_show (vbox);

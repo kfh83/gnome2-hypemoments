@@ -1794,11 +1794,23 @@ gpdf_view_class_init_trampoline (gpointer klass, gpointer data)
 	gpdf_view_class_init ((GPdfViewClass *)klass);
 }
 
+static void
+gpdf_view_instance_init_trampoline (GTypeInstance *instance, gpointer g_class)
+{
+	gpdf_view_instance_init (GPDF_VIEW (instance));
+}
+
+static void
+ggv_document_interface_init_trampoline (gpointer g_iface, gpointer iface_data)
+{
+	ggv_document_interface_init ((GgvDocumentClass *) g_iface, iface_data);
+}
+
 GType
 gpdf_view_get_type (void)
 {
-	static GType object_type = 0;
-	if (object_type == 0) {
+	static gsize object_type = 0;
+	if (g_once_init_enter (&object_type)) {
 		static const GTypeInfo object_info = {
 		    sizeof (GPdfViewClass),
 		    NULL,		/* base_init */
@@ -1808,22 +1820,25 @@ gpdf_view_get_type (void)
 		    NULL,               /* class_data */
 		    sizeof (GPdfView),
 		    0,                  /* n_preallocs */
-		    (GInstanceInitFunc) gpdf_view_instance_init
+		    gpdf_view_instance_init_trampoline,
+		    NULL                /* value_table */
 		};
 
 		static const GInterfaceInfo ggv_document_info = {
-			(GInterfaceInitFunc) ggv_document_interface_init,
+			ggv_document_interface_init_trampoline,
 			NULL,
 			NULL
 		};
 
-		object_type = g_type_register_static (PARENT_TYPE, "GPdfView",
-						      &object_info,
-						      (GTypeFlags)0);
+		GType type = g_type_register_static (PARENT_TYPE, "GPdfView",
+						     &object_info,
+						     (GTypeFlags)0);
 
-		g_type_add_interface_static (object_type,
+		g_type_add_interface_static (type,
 					     GGV_DOCUMENT_TYPE,
 					     &ggv_document_info);
+
+		g_once_init_leave (&object_type, type);
 	}
 	return object_type;
 }

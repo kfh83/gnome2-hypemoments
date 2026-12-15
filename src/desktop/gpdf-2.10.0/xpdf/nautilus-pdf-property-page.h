@@ -51,7 +51,7 @@ struct _GPdfNautilusPropertyPageClass {
         BonoboControlClass parent_class;
 };
 
-GType gpdf_nautilus_property_page_get_type ();
+GType gpdf_nautilus_property_page_get_type (void);
 
 G_END_DECLS
 

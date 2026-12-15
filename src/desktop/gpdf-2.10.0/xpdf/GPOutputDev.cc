@@ -68,9 +68,11 @@ const struct {
   {"ZapfDingbats",          "Dingbats Regular"}      //"ITC Zapf Dingbats"}
 };
 
+#ifdef HAVE_FONT_EMBEDDING
 static void fileWrite(void *stream, char *data, int len) {
   fwrite(data, 1, len, (FILE *)stream);
 }
+#endif
 
 GPOFontMap::GPOFontMap() : embeddedFonts(NULL)
 {
@@ -746,9 +748,11 @@ static gint lookupGlyph(GnomeFont *font, CharCode c)
   gint code_to_gid_len;
   const gushort *code_to_gid;
 
-  code_to_gid = (const gushort *)g_object_get_data((GObject *)font->face,
+  GnomeFontFace *face = gnome_font_get_face(font);
+
+  code_to_gid = (const gushort *)g_object_get_data((GObject *)face,
 						   "code-to-gid");
-  code_to_gid_len = GPOINTER_TO_INT(g_object_get_data((GObject *)font->face,
+  code_to_gid_len = GPOINTER_TO_INT(g_object_get_data((GObject *)face,
 						      "code-to-gid-len"));
 
   if (code_to_gid && (gint)c < code_to_gid_len)

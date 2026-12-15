@@ -60,7 +60,7 @@ struct _GPdfBookmarksViewClass {
 	void (*ready) (GPdfBookmarksView *gpdf_bookmarks);
 };
 
-GType	   gpdf_bookmarks_view_get_type	      (void) G_GNUC_CONST;
+GType	   gpdf_bookmarks_view_get_type	      (void);
 GtkWidget* gpdf_bookmarks_view_new	      (GPdfControl *control, GtkWidget *);
 void	   gpdf_bookmarks_view_set_pdf_doc    (GPdfBookmarksView*,
 					       PDFDoc*);

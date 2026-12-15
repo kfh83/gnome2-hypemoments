@@ -366,7 +366,7 @@ void JPXStream::fillReadBuf() {
   } while (readBufLen < 8);
 }
 
-GString *JPXStream::getPSFilter(int psLevel, char *indent) {
+GString *JPXStream::getPSFilter(int psLevel, const char *indent) {
   return NULL;
 }
 
@@ -2316,7 +2316,7 @@ void JPXStream::inverseTransform(JPXTileComp *tileComp) {
 	    }
 	    if (qStyle == 0) {
 	      if (tileComp->transform == 0) {
-		val &= -1 << fracBits;
+		val &= (int)(~0u << fracBits);
 	      }
 	    } else {
 	      val = (int)((double)val * mu);
@@ -2438,7 +2438,7 @@ void JPXStream::inverseTransformLevel(JPXTileComp *tileComp,
 	      }
 	      if (qStyle == 0) {
 		if (tileComp->transform == 0) {
-		  val &= -1 << fracBits;
+		  val &= (int)(~0u << fracBits);
 		}
 	      } else {
 		val = (int)((double)val * mu);

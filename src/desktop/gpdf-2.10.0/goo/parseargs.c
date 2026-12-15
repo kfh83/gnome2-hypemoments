@@ -40,9 +40,9 @@ GBool parseArgs(ArgDesc *args, int *argc, char *argv[]) {
   return ok;
 }
 
-void printUsage(char *program, char *otherArgs, ArgDesc *args) {
+void printUsage(const char *program, const char *otherArgs, ArgDesc *args) {
   ArgDesc *arg;
-  char *typ;
+  const char *typ;
   int w, w1;
 
   w = 0;
@@ -152,7 +152,7 @@ static GBool grabArg(ArgDesc *arg, int i, int *argc, char *argv[]) {
   return ok;
 }
 
-GBool isInt(char *s) {
+GBool isInt(const char *s) {
   if (*s == '-' || *s == '+')
     ++s;
   while (isdigit(*s))
@@ -162,7 +162,7 @@ GBool isInt(char *s) {
   return gTrue;
 }
 
-GBool isFP(char *s) {
+GBool isFP(const char *s) {
   int n;
 
   if (*s == '-' || *s == '+')

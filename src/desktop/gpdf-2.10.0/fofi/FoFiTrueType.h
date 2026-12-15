@@ -33,7 +33,7 @@ public:
   static FoFiTrueType *make(char *fileA, int lenA);
 
   // Create a FoFiTrueType object from a file on disk.
-  static FoFiTrueType *load(char *fileName);
+  static FoFiTrueType *load(const char *fileName);
 
   virtual ~FoFiTrueType();
 
@@ -56,7 +56,7 @@ public:
   // Returns the GID corresponding to <name> according to the post
   // table.  Returns 0 if there is no mapping for <name> or if the
   // font does not have a post table.
-  int mapNameToGID(char *name);
+  int mapNameToGID(const char *name);
 
   // Returns the least restrictive embedding licensing right (as
   // defined by the TrueType spec):
@@ -116,7 +116,7 @@ private:
   Guint computeTableChecksum(Guchar *data, int length);
   void parse();
   void readPostTable();
-  int seekTable(char *tag);
+  int seekTable(const char *tag);
 
   TrueTypeTable *tables;
   int nTables;

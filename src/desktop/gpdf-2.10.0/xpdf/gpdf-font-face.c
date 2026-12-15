@@ -26,7 +26,7 @@
 #include "gpdf-font-face.h"
 #include <unistd.h>
 
-static GObjectClass* parent_class;
+G_DEFINE_TYPE (GPdfFontFace, gpdf_font_face, GNOME_TYPE_FONT_FACE)
 
 static void gpdf_font_face_init (GPdfFontFace* gff) {}
 
@@ -39,30 +39,12 @@ gpdf_font_face_finalize (GObject* object) {
 		face->font_data = NULL;
 	}
 
-	G_OBJECT_CLASS (parent_class)->finalize (object);
+	G_OBJECT_CLASS (gpdf_font_face_parent_class)->finalize (object);
 }
 
 static void
 gpdf_font_face_class_init (GPdfFontFaceClass* klass) {
-	parent_class = g_type_class_peek_parent (klass);
 	G_OBJECT_CLASS (klass)->finalize = gpdf_font_face_finalize;
-}
-
-GType
-gpdf_font_face_get_type (void) {
-	static GType gff_type = 0;
-
-	if (!gff_type) {
-		static const GTypeInfo gff_info = {
-			sizeof (GPdfFontFaceClass), NULL, NULL,
-			(GClassInitFunc) gpdf_font_face_class_init,
-			NULL, NULL, sizeof (GPdfFontFace), 0,
-			(GInstanceInitFunc) gpdf_font_face_init
-		};
-
-		gff_type = g_type_register_static (GNOME_TYPE_FONT_FACE, "GPdfFontFace", &gff_info, (GTypeFlags) 0);
-	}
-	return gff_type;
 }
 
 /* from /usr/share/misc/magic of debian's file 3.40 */

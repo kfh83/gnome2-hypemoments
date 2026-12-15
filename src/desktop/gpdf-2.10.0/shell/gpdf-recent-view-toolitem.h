@@ -1,35 +1,10 @@
-/* -*- Mode: C; tab-width: 8; indent-tabs-mode: t; c-basic-offset: 8 -*- */
-/* Toolitem (button with dropdown menu) for recent files
- *
- * Copyright (C) 2003-2004 Martin Kretzschmar
- *
- * Author:
- *   Martin Kretzschmar <martink@gnome.org>
- *
- * GPdf is free software; you can redistribute it and/or modify it
- * under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
- *
- * GPdf is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
- * or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
- * License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307, USA.
- */
-
 #ifndef GPDF_RECENT_VIEW_TOOLITEM_H
 #define GPDF_RECENT_VIEW_TOOLITEM_H
 
-#include <glib/gmacros.h>
+#include <glib.h>
+#include <gtk/gtk.h>
 
 G_BEGIN_DECLS
-
-#include <gtk/gtkmenutoolbutton.h>
-#include <recent-files/egg-recent-model.h>
 
 #define GPDF_TYPE_RECENT_VIEW_TOOLITEM            (gpdf_recent_view_toolitem_get_type ())
 #define GPDF_RECENT_VIEW_TOOLITEM(obj)            (G_TYPE_CHECK_INSTANCE_CAST ((obj), GPDF_TYPE_RECENT_VIEW_TOOLITEM, GPdfRecentViewToolitem))
@@ -43,18 +18,19 @@ typedef struct _GPdfRecentViewToolitemPrivate GPdfRecentViewToolitemPrivate;
 
 struct _GPdfRecentViewToolitem {
 	GtkMenuToolButton parent;
-	
+
 	GPdfRecentViewToolitemPrivate *priv;
 };
 
 struct _GPdfRecentViewToolitemClass {
 	GtkMenuToolButtonClass parent_class;
 
-	void (*item_activate) (GPdfRecentViewToolitem *toolitem, EggRecentItem *item);
+	void (*item_activate) (GPdfRecentViewToolitem *toolitem, const gchar *uri);
 };
 
-GType gpdf_recent_view_toolitem_get_type  (void);
-void  gpdf_recent_view_toolitem_set_model (GPdfRecentViewToolitem *toolitem, EggRecentModel *model);
+GType gpdf_recent_view_toolitem_get_type    (void);
+void  gpdf_recent_view_toolitem_set_manager (GPdfRecentViewToolitem *toolitem,
+                                             GtkRecentManager       *manager);
 
 G_END_DECLS
 

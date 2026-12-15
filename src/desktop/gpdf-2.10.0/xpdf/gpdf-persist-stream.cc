@@ -98,7 +98,7 @@ gpdf_persist_stream_on_entry_activate (GtkEntry *entry,
 
 static void
 gpdf_persist_stream_on_dialog_response_cb (GtkDialog *dialog1,
-					   guint resp, gpointer user_data)
+					   gint resp, gpointer user_data)
 {
 	BonoboControl *control = BONOBO_CONTROL (user_data);
 	GtkWidget *entry1 = GTK_WIDGET (g_object_get_data (G_OBJECT (dialog1), "entry1"));

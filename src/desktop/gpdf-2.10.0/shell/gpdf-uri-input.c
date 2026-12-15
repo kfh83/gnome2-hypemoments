@@ -25,16 +25,13 @@
 #include "gpdf-uri-input.h"
 #include "eel-vfs-extensions.h"
 
-#include <libgnome/gnome-macros.h>
 #include <libgnomevfs/gnome-vfs-uri.h>
-
-#define PARENT_TYPE G_TYPE_OBJECT
-GNOME_CLASS_BOILERPLATE (GPdfURIInput, gpdf_uri_input,
-			 GObject, PARENT_TYPE)
 
 struct _GPdfURIInputPrivate {
 	GPdfRecentFacade *recent_facade;
 };
+
+G_DEFINE_TYPE_WITH_PRIVATE (GPdfURIInput, gpdf_uri_input, G_TYPE_OBJECT)
 
 enum {
 	OPEN_REQUEST_SIGNAL,
@@ -54,17 +51,21 @@ gpdf_uri_input_open_uri (GPdfURIInput *uri_in, const char *uri)
 }
 
 static void
-open_vfs_uri_with_uri_in (GnomeVFSURI *vfs_uri, GPdfURIInput *uri_in)
+open_vfs_uri_with_uri_in (gpointer data, gpointer user_data)
 {
-	gpdf_uri_input_open_uri (
-		uri_in,
-		gnome_vfs_uri_to_string (vfs_uri, GNOME_VFS_URI_HIDE_NONE));
+	GnomeVFSURI *vfs_uri = data;
+	GPdfURIInput *uri_in = user_data;
+	char *uri;
+
+	uri = gnome_vfs_uri_to_string (vfs_uri, GNOME_VFS_URI_HIDE_NONE);
+	gpdf_uri_input_open_uri (uri_in, uri);
+	g_free (uri);
 }
 
 void
 gpdf_uri_input_open_uri_glist (GPdfURIInput *uri_in, GList *uri_glist)
 {
-	g_list_foreach (uri_glist, (GFunc)open_vfs_uri_with_uri_in, uri_in);
+	g_list_foreach (uri_glist, open_vfs_uri_with_uri_in, uri_in);
 }
 
 void
@@ -100,15 +101,30 @@ gpdf_uri_input_set_recent_facade (GPdfURIInput *uri_in,
 }
 
 static void
-gpdf_uri_input_instance_init (GPdfURIInput *uri_in)
+gpdf_uri_input_dispose (GObject *object)
 {
-	uri_in->priv = g_new0 (GPdfURIInputPrivate, 1);
+	GPdfURIInput *uri_in = GPDF_URI_INPUT (object);
+
+	if (uri_in->priv->recent_facade) {
+		g_object_unref (G_OBJECT (uri_in->priv->recent_facade));
+		uri_in->priv->recent_facade = NULL;
+	}
+
+	G_OBJECT_CLASS (gpdf_uri_input_parent_class)->dispose (object);
+}
+
+static void
+gpdf_uri_input_init (GPdfURIInput *uri_in)
+{
+	uri_in->priv = gpdf_uri_input_get_instance_private (uri_in);
 }
 
 static void
 gpdf_uri_input_class_init (GPdfURIInputClass *klass)
 {
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
+
+	object_class->dispose = gpdf_uri_input_dispose;
 
 	gpdf_uri_input_signals [OPEN_REQUEST_SIGNAL] = g_signal_new (
 		"open_request",

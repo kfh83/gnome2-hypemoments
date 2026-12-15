@@ -25,7 +25,13 @@
 #define GPDF_STOCK_ICONS_H
 
 #include <aconf.h>
-#include <glib/gmacros.h>
+#if defined(__cplusplus) && !defined(GPDF_GOO)
+#  include "gpdf-g-switch.h"
+#  include <glib.h>
+#  include "gpdf-g-switch.h"
+#else
+#  include <glib.h>
+#endif
 
 G_BEGIN_DECLS
 

@@ -16,7 +16,7 @@
 #include "SplashTypes.h"
 
 class SplashBitmap;
-class SplashGlyphBitmap;
+struct SplashGlyphBitmap;
 class SplashState;
 class SplashPattern;
 class SplashScreen;

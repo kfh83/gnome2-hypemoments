@@ -6,10 +6,6 @@
 //
 //========================================================================
 
-#ifdef __GNUC__
-#pragma implementation
-#endif
-
 #include <aconf.h>
 #include "config.h"
 
@@ -24,11 +20,7 @@
 
 typedef Bonobo_Stream BaseFile;
 
-#if 0
-#  define DBG_MORE(x) x
-#else
-#  define DBG_MORE(x)
-#endif
+#define DBG_MORE(x)
 
 static inline size_t
 bfread (void *ptr, size_t size, size_t nmemb, BaseFile file)
@@ -84,12 +76,6 @@ bfseek (BaseFile file, long offset, int whence)
   ans = Bonobo_Stream_seek (file, offset, t, &ev);
   CORBA_exception_free (&ev);
   return ans;
-}
-
-static inline void
-brewind (BaseFile file)
-{
-  bfseek (file, 0, SEEK_SET);
 }
 
 static inline long

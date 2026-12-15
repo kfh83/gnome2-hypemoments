@@ -275,7 +275,6 @@ static void
 gpdf_bookmarks_view_construct (GPdfBookmarksView *bookmarks_view)
 {
 	GPdfBookmarksViewPrivate *priv;
-	GtkWidget *bkwidget; 
 
 	g_return_if_fail (GPDF_IS_NON_NULL_BOOKMARKS_VIEW (bookmarks_view)); 
 
@@ -297,9 +296,6 @@ gpdf_bookmarks_view_construct (GPdfBookmarksView *bookmarks_view)
 
 	gtk_widget_show (priv->treeview);
 	gtk_container_add (GTK_CONTAINER (bookmarks_view), priv->treeview);
-	
-	bkwidget = GTK_WIDGET (bookmarks_view);
-
 }
 
 gboolean
@@ -310,11 +306,11 @@ gpdf_bookmarks_view_update_bkvisual (GtkTreeModel *model,
 {
 	GPdfBookmarksView *bookmarks_view;
 	GPdfBookmarksViewPrivate *priv;
-	GValue page_nr_value = {0, };
+	GValue page_nr_value = G_VALUE_INIT;
 	OutlineItem *anItem;
-	GValue an_item_value = {0, };
+	GValue an_item_value = G_VALUE_INIT;
 	gint page_nr;
-	gboolean page_displayed, is_expanded; 
+	gboolean page_displayed;
 	
 	bookmarks_view = GPDF_BOOKMARKS_VIEW (data);
 
@@ -341,10 +337,8 @@ gpdf_bookmarks_view_update_bkvisual (GtkTreeModel *model,
 					  &page_nr_value);
 		page_nr = g_value_get_int ((const GValue *)&page_nr_value);
 		
-		/* Get its displayed/expanded states */
+		/* Get its displayed state */
 		page_displayed = (page_nr == priv->current_page);
-		is_expanded = (gtk_tree_view_row_expanded (GTK_TREE_VIEW (priv->treeview),
-							   path));
 		
 		/* For convinience, expand and scroll to current page bookmarks */
 		if (page_displayed)
@@ -470,12 +464,10 @@ static void
 gpdf_bookmarks_view_finalize (GObject *object)
 {
 	GPdfBookmarksView *bookmarks_view;
-	GPdfBookmarksViewPrivate *priv;
     
 	g_return_if_fail (GPDF_IS_NON_NULL_BOOKMARKS_VIEW (object));
     
 	bookmarks_view = GPDF_BOOKMARKS_VIEW (object);
-	priv = bookmarks_view->priv;
     
 	if (bookmarks_view->priv) {
 		g_free (bookmarks_view->priv);
@@ -490,8 +482,8 @@ gpdf_bookmarks_view_instance_init (GPdfBookmarksView *bookmarks_view)
 {
 	bookmarks_view->priv = g_new0 (GPdfBookmarksViewPrivate, 1);
 	bookmarks_view->priv->popup_menu_uiinfo =
-	  (GnomeUIInfo*)g_memdup (tools_popup_menu_items_init,
-				  sizeof (tools_popup_menu_items_init));
+	  (GnomeUIInfo*)g_memdup2 (tools_popup_menu_items_init,
+				   sizeof (tools_popup_menu_items_init));
 }
 
 static gchar *
@@ -580,12 +572,10 @@ gpdf_bookmarks_view_flat_recurse_outlines (GPdfBookmarksView *bookmarks_view)
 	LinkNamed *link_named = NULL;
 	LinkGoTo *link_goto = NULL;
 	LinkDest *link_dest = NULL;
-	LinkURI *link_uri = NULL;
 	GString *named_dest; 
 	Ref page_ref;
 	gchar *action_name; 
 	int i, page = 0;
-	gboolean is_expanded; 
 	gchar *status = NULL;
 	double ratio = 0.0;
 	gboolean page_valid = FALSE;
@@ -611,13 +601,6 @@ gpdf_bookmarks_view_flat_recurse_outlines (GPdfBookmarksView *bookmarks_view)
 			gtk_tree_store_append (GTK_TREE_STORE (priv->model),
 					       &child_iter,
 					       priv->generation_state->parent_iter);
-			
-			is_expanded =
-				(gtk_tree_view_row_expanded (
-					GTK_TREE_VIEW (priv->treeview),
-					gtk_tree_model_get_path (
-						GTK_TREE_MODEL (priv->model),
-						&child_iter)));
 
 			switch (link_action->getKind ()) {
 
@@ -670,7 +653,6 @@ gpdf_bookmarks_view_flat_recurse_outlines (GPdfBookmarksView *bookmarks_view)
 				break;
 
 			case actionURI:
-				link_uri = dynamic_cast <LinkURI *> (link_action);
 				break;
 
 			default:
@@ -703,13 +685,6 @@ gpdf_bookmarks_view_flat_recurse_outlines (GPdfBookmarksView *bookmarks_view)
 			gtk_tree_store_append (GTK_TREE_STORE (priv->model),
 					       &child_iter,
 					       priv->generation_state->parent_iter);
-			
-			is_expanded =
-				(gtk_tree_view_row_expanded (
-					GTK_TREE_VIEW (priv->treeview),
-					gtk_tree_model_get_path (
-						GTK_TREE_MODEL (priv->model),
-						&child_iter)));
 
 			gtk_tree_store_set (GTK_TREE_STORE (priv->model), &child_iter,
 					    GPDF_BKVIEW_COLUMN_MARKUP, unicode_to_char (anItem, priv->umap), 
@@ -848,7 +823,7 @@ gpdf_bookmarks_view_selection_changed_cb (GtkTreeSelection *selection, gpointer 
 	GtkTreeIter iterator;
 	GtkTreeModel *model;
 	OutlineItem *item;
-	GValue selection_item = {0,};
+	GValue selection_item = G_VALUE_INIT;
 
 	g_return_if_fail (GPDF_IS_NON_NULL_BOOKMARKS_VIEW (bookmarks_view));
 	
@@ -925,10 +900,8 @@ gpdf_bookmarks_view_populate_idle (GPdfBookmarksView *bookmarks_view)
 	}
 
 	if (priv->generation_terminated) {
-		GdkDisplay *display;
 		GdkWindow *parent_window;
 
-		display = gtk_widget_get_display (priv->treeview);
 		parent_window = GTK_WIDGET (priv->treeview)->window;
 		if (GDK_IS_WINDOW (parent_window))
 			gdk_window_set_cursor (parent_window, NULL); 

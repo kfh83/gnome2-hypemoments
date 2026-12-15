@@ -1,45 +1,16 @@
-/* -*- Mode: C; tab-width: 8; indent-tabs-mode: t; c-basic-offset: 8 -*- */
-/* Toolitem (button with dropdown menu) for recent files
- *
- * Copyright (C) 2002-2004 Authors
- *
- * Authors:
- *   James Willcox <jwillcox@gnome.org> (code from gedit)
- *   Martin Kretzschmar <martink@gnome.org>
- *
- * GPdf is free software; you can redistribute it and/or modify it
- * under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
- *
- * GPdf is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
- * or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
- * License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307, USA.
- */
-
 #include <aconf.h>
 #include "gpdf-recent-view-toolitem.h"
+#include "gpdf-recent-facade.h"
 
-#include <libgnome/gnome-macros.h>
 #include <glib/gi18n.h>
-#include <recent-files/egg-recent-model.h>
-#include <recent-files/egg-recent-view.h>
-#include <recent-files/egg-recent-view-gtk.h>
-
-#define PARENT_TYPE GTK_TYPE_MENU_TOOL_BUTTON
-GNOME_CLASS_BOILERPLATE (GPdfRecentViewToolitem, gpdf_recent_view_toolitem,
-                         GtkToggleButton, PARENT_TYPE)
 
 struct _GPdfRecentViewToolitemPrivate {
 	GtkTooltips *tooltips;
 	GtkWidget *menu;
-	EggRecentViewGtk *recent_view;
 };
+
+G_DEFINE_TYPE_WITH_PRIVATE (GPdfRecentViewToolitem, gpdf_recent_view_toolitem,
+                            GTK_TYPE_MENU_TOOL_BUTTON)
 
 enum {
 	ITEM_ACTIVATE_SIGNAL,
@@ -49,26 +20,56 @@ enum {
 static guint gpdf_recent_view_toolitem_signals [LAST_SIGNAL];
 
 static void
-activate_cb (EggRecentViewGtk *view, EggRecentItem *item, gpointer user_data)
+activate_cb (GtkRecentChooser *chooser, gpointer user_data)
 {
+	gchar *uri;
+
 	g_return_if_fail (GPDF_IS_RECENT_VIEW_TOOLITEM (user_data));
-	
-	egg_recent_item_ref (item);
-	g_signal_emit (
-		G_OBJECT (user_data),
-		gpdf_recent_view_toolitem_signals [ITEM_ACTIVATE_SIGNAL],
-		0, item);
-	egg_recent_item_unref (item);
+
+	uri = gtk_recent_chooser_get_current_uri (chooser);
+	if (uri != NULL) {
+		g_signal_emit (
+			G_OBJECT (user_data),
+			gpdf_recent_view_toolitem_signals [ITEM_ACTIVATE_SIGNAL],
+			0, uri);
+		g_free (uri);
+	}
 }
 
 void
-gpdf_recent_view_toolitem_set_model (GPdfRecentViewToolitem *toolitem,
-				     EggRecentModel *model)
+gpdf_recent_view_toolitem_set_manager (GPdfRecentViewToolitem *toolitem,
+                                       GtkRecentManager       *manager)
 {
-	EggRecentViewGtk *view;
+	GPdfRecentViewToolitemPrivate *priv;
 
-	view = toolitem->priv->recent_view;
-	egg_recent_view_set_model (EGG_RECENT_VIEW (view), model);
+	g_return_if_fail (GPDF_IS_RECENT_VIEW_TOOLITEM (toolitem));
+
+	priv = toolitem->priv;
+	if (priv->menu != NULL) {
+		g_object_unref (priv->menu);
+		priv->menu = NULL;
+	}
+
+	if (manager != NULL)
+		priv->menu = gtk_recent_chooser_menu_new_for_manager (manager);
+	else
+		priv->menu = gtk_recent_chooser_menu_new ();
+
+	g_object_ref_sink (priv->menu);
+	gtk_recent_chooser_add_filter (GTK_RECENT_CHOOSER (priv->menu),
+				       gpdf_recent_facade_create_filter ());
+	gtk_recent_chooser_set_limit (GTK_RECENT_CHOOSER (priv->menu),
+				      GPDF_MAX_RECENTS);
+	gtk_recent_chooser_set_sort_type (GTK_RECENT_CHOOSER (priv->menu),
+					  GTK_RECENT_SORT_MRU);
+	gtk_recent_chooser_set_show_icons (GTK_RECENT_CHOOSER (priv->menu), TRUE);
+	gtk_recent_chooser_set_show_numbers (GTK_RECENT_CHOOSER (priv->menu), FALSE);
+	g_signal_connect_object (G_OBJECT (priv->menu), "item-activated",
+				 G_CALLBACK (activate_cb), toolitem, 0);
+	gtk_widget_show (priv->menu);
+
+	gtk_menu_tool_button_set_menu (GTK_MENU_TOOL_BUTTON (toolitem),
+				       priv->menu);
 }
 
 static void
@@ -86,40 +87,21 @@ gpdf_recent_view_toolitem_dispose (GObject *object)
 		toolitem->priv->menu = NULL;
 	}
 
-	if (toolitem->priv->recent_view) {
-		g_object_unref (toolitem->priv->recent_view);
-		toolitem->priv->recent_view = NULL;
-	}
-
-	GNOME_CALL_PARENT (G_OBJECT_CLASS, dispose, (object));
+	G_OBJECT_CLASS (gpdf_recent_view_toolitem_parent_class)->dispose (object);
 }
 
 static void
-gpdf_recent_view_toolitem_finalize (GObject *object)
-{
-	GPdfRecentViewToolitem *toolitem = GPDF_RECENT_VIEW_TOOLITEM (object);
-
-	if (toolitem->priv) {
-		g_free (toolitem->priv);
-		toolitem->priv = NULL;
-	}
-
-	GNOME_CALL_PARENT (G_OBJECT_CLASS, finalize, (object));
-}
-
-static void
-gpdf_recent_view_toolitem_instance_init (GPdfRecentViewToolitem *toolitem)
+gpdf_recent_view_toolitem_init (GPdfRecentViewToolitem *toolitem)
 {
 	GPdfRecentViewToolitemPrivate *priv;
 	AtkObject *atk_obj;
 
-	GTK_WIDGET_UNSET_FLAGS (toolitem, GTK_CAN_FOCUS);  
+	GTK_WIDGET_UNSET_FLAGS (toolitem, GTK_CAN_FOCUS);
 
-	toolitem->priv = priv = g_new0 (GPdfRecentViewToolitemPrivate, 1);
+	toolitem->priv = priv = gpdf_recent_view_toolitem_get_instance_private (toolitem);
 
 	priv->tooltips = gtk_tooltips_new ();
-	g_object_ref (priv->tooltips);
-	gtk_object_sink (GTK_OBJECT (priv->tooltips));
+	g_object_ref_sink (priv->tooltips);
 	gtk_tool_item_set_tooltip (GTK_TOOL_ITEM (toolitem), priv->tooltips,
 				   _("Open a file"), NULL);
 	gtk_menu_tool_button_set_arrow_tooltip (
@@ -129,26 +111,13 @@ gpdf_recent_view_toolitem_instance_init (GPdfRecentViewToolitem *toolitem)
 	atk_obj = gtk_widget_get_accessible (GTK_WIDGET (toolitem));
 	atk_object_set_name (atk_obj, _("Recent"));
 
-	priv->menu = gtk_menu_new ();
-	g_object_ref (priv->menu);
-	gtk_object_sink (GTK_OBJECT (priv->menu));
-	gtk_widget_show (priv->menu);
-
-	gtk_menu_tool_button_set_menu (GTK_MENU_TOOL_BUTTON (toolitem),
-				       priv->menu);
-
-	priv->recent_view = egg_recent_view_gtk_new (priv->menu, NULL);
-	egg_recent_view_gtk_show_icons (priv->recent_view, TRUE);
-	egg_recent_view_gtk_show_numbers (priv->recent_view, FALSE);
-	g_signal_connect_object (G_OBJECT (priv->recent_view), "activate",
-				 G_CALLBACK (activate_cb), toolitem, 0);
+	priv->menu = NULL;
 }
 
 static void
 gpdf_recent_view_toolitem_class_init (GPdfRecentViewToolitemClass *klass)
 {
 	G_OBJECT_CLASS (klass)->dispose = gpdf_recent_view_toolitem_dispose;
-	G_OBJECT_CLASS (klass)->finalize = gpdf_recent_view_toolitem_finalize;
 
 	gpdf_recent_view_toolitem_signals [ITEM_ACTIVATE_SIGNAL] = g_signal_new (
 		"item_activate",
@@ -156,9 +125,9 @@ gpdf_recent_view_toolitem_class_init (GPdfRecentViewToolitemClass *klass)
 		G_SIGNAL_RUN_LAST,
 		G_STRUCT_OFFSET (GPdfRecentViewToolitemClass, item_activate),
 		NULL, NULL,
-		g_cclosure_marshal_VOID__BOXED,
+		g_cclosure_marshal_VOID__STRING,
 		G_TYPE_NONE, 1,
-		EGG_TYPE_RECENT_ITEM);
+		G_TYPE_STRING);
 
 	klass->item_activate = NULL;
 }

@@ -69,8 +69,10 @@ handle_cmdline_args (gpointer data)
 }
 
 static gint
-no_contents (const GPdfWindow *window, gconstpointer dummy)
+no_contents (gconstpointer data, gconstpointer dummy)
 {
+	const GPdfWindow *window = data;
+
 	g_assert (GPDF_IS_WINDOW (window));
 
 	return gpdf_window_has_contents (window)
@@ -84,8 +86,7 @@ find_empty_or_create_new_window (GList *windows)
 	GPdfWindow *window;
 	GList *node;
 
-	node = g_list_find_custom (windows, NULL,
-				   (GCompareFunc)no_contents);
+	node = g_list_find_custom (windows, NULL, no_contents);
 	if (node == NULL)
 		window = GPDF_WINDOW (gpdf_window_new ());
 	else
@@ -123,8 +124,7 @@ int
 main (int argc, char **argv)
 {
 	GnomeProgram *program;
-	GnomeClient *client;
-	GValue value = { 0 };
+	GValue value = G_VALUE_INIT;
 	poptContext ctx;
 
 #ifdef ENABLE_NLS
@@ -139,12 +139,10 @@ main (int argc, char **argv)
 				      NULL);
 
 	if (bonobo_ui_init ("GNOME PDF Viewer", VERSION, &argc, argv) == FALSE)
-		g_error (_("Could not initialize Bonobo!\n"));
+		g_error ("%s", _("Could not initialize Bonobo!\n"));
 
 	gtk_window_set_default_icon_from_file (GNOMEICONDIR "/gnome-pdf.png", NULL);
 
-	client = gnome_master_client ();
-	
 	g_value_init (&value, G_TYPE_POINTER);
 	g_object_get_property (G_OBJECT (program), GNOME_PARAM_POPT_CONTEXT,
 			       &value);
@@ -169,16 +167,9 @@ main (int argc, char **argv)
 
 
 /* GPdfWindow class */
-#include <recent-files/egg-recent-view.h>
-#include <recent-files/egg-recent-view-bonobo.h>
-#include <recent-files/egg-recent-view-gtk.h>
 #include "gpdf-recent-view-toolitem.h"
 
 #define GPDF_CONTROL_IID    "OAFIID:GNOME_PDF_Control"
-
-#define PARENT_TYPE BONOBO_TYPE_WINDOW
-
-GNOME_CLASS_BOILERPLATE (GPdfWindow, gpdf_window, BonoboWindow, PARENT_TYPE);
 
 struct _GPdfWindowPrivate {
 	BonoboWidget *bonobo_widget;
@@ -186,10 +177,13 @@ struct _GPdfWindowPrivate {
   
 	GtkWidget *slot;
 
-	EggRecentView *recent_view;
+	GPdfRecentFacade *recent_facade;
+	GPdfURIInput *recent_uri_in;
 
 	GtkWidget *exit_fullscreen_popup;
 };
+
+G_DEFINE_TYPE_WITH_PRIVATE (GPdfWindow, gpdf_window, BONOBO_TYPE_WINDOW)
 
 /* Drag target types */
 enum {
@@ -483,7 +477,7 @@ gpdf_window_focus_in_event (GtkWidget *widget, GdkEventFocus *event)
 		gtk_widget_show (gpdf_window->priv->exit_fullscreen_popup);
 	}
 
-	return GTK_WIDGET_CLASS (parent_class)->focus_in_event (widget, event);
+	return GTK_WIDGET_CLASS (gpdf_window_parent_class)->focus_in_event (widget, event);
 }
 
 static gboolean
@@ -495,7 +489,7 @@ gpdf_window_focus_out_event (GtkWidget *widget, GdkEventFocus *event)
 		gtk_widget_hide (gpdf_window->priv->exit_fullscreen_popup);
 	}
 
-	return GTK_WIDGET_CLASS (parent_class)->focus_out_event (widget, event);
+	return GTK_WIDGET_CLASS (gpdf_window_parent_class)->focus_out_event (widget, event);
 }
 
 static gboolean
@@ -630,18 +624,76 @@ gw_open_file (GtkToolButton *toolbutton, gpointer data)
 	gw_open_dialog (GPDF_WINDOW (data));
 }
 
-static gboolean
-gw_open_recent_file (EggRecentView *view, EggRecentItem *item, gpointer data)
+static void
+gw_open_recent_uri (GPdfRecentViewToolitem *toolitem, const gchar *uri, gpointer data)
 {
-	GPdfURIInput *uri_in;
-	gchar *uri;   
+	GPdfURIInput *uri_in = GPDF_URI_INPUT (data);
 
-	uri_in = GPDF_URI_INPUT (data);
+	if (uri != NULL)
+		gpdf_uri_input_open_uri (uri_in, uri);
+}
 
-	uri = egg_recent_item_get_uri_utf8 (item);
-	gpdf_uri_input_open_uri (uri_in, uri);
+static void
+gw_recent_bonobo_verb_cb (BonoboUIComponent *uic, gpointer data, const char *cname)
+{
+	GPdfWindow *gpdf_window = GPDF_WINDOW (data);
+	const gchar *uri;
 
-	return TRUE;
+	uri = g_object_get_data (G_OBJECT (gpdf_window), cname);
+	if (uri != NULL && gpdf_window->priv->recent_uri_in != NULL)
+		gpdf_uri_input_open_uri (gpdf_window->priv->recent_uri_in, uri);
+}
+
+static void
+gw_update_recent_menu (GPdfWindow *gpdf_window)
+{
+	GList *items, *l;
+	gint idx = 0;
+
+	if (gpdf_window->priv->ui_component == NULL ||
+	    gpdf_window->priv->recent_facade == NULL)
+		return;
+
+	bonobo_ui_component_freeze (gpdf_window->priv->ui_component, NULL);
+	bonobo_ui_component_rm (gpdf_window->priv->ui_component,
+				"/menu/File/Recents/*", NULL);
+
+	items = gpdf_recent_facade_get_items (gpdf_window->priv->recent_facade);
+	for (l = items; l != NULL; l = l->next, idx++) {
+		GtkRecentInfo *info = (GtkRecentInfo *) l->data;
+		const gchar *uri = gtk_recent_info_get_uri (info);
+		const gchar *display = gtk_recent_info_get_display_name (info);
+		gchar *verb_name = g_strdup_printf ("GPdfRecent%d", idx);
+		gchar *escaped_label = g_markup_escape_text (display ? display : uri, -1);
+		gchar *label = g_strdup_printf ("_%d. %s", idx + 1, escaped_label);
+		gchar *xml = g_strdup_printf (
+			"<menuitem name=\"%s\" verb=\"%s\" label=\"%s\"/>",
+			verb_name, verb_name, label);
+
+		g_object_set_data_full (G_OBJECT (gpdf_window), verb_name,
+					g_strdup (uri), g_free);
+		bonobo_ui_component_add_verb (gpdf_window->priv->ui_component,
+					      verb_name,
+					      gw_recent_bonobo_verb_cb,
+					      gpdf_window);
+		bonobo_ui_component_set_translate (gpdf_window->priv->ui_component,
+						   "/menu/File/Recents",
+						   xml, NULL);
+
+		g_free (xml);
+		g_free (label);
+		g_free (escaped_label);
+		g_free (verb_name);
+		gtk_recent_info_unref (info);
+	}
+	g_list_free (items);
+	bonobo_ui_component_thaw (gpdf_window->priv->ui_component, NULL);
+}
+
+static void
+gw_recent_manager_changed_cb (GtkRecentManager *manager, gpointer data)
+{
+	gw_update_recent_menu (GPDF_WINDOW (data));
 }
 
 
@@ -735,7 +787,7 @@ verb_HelpAbout_cb (BonoboUIComponent *uic, gpointer user_data,
 		"icon-name", "gnome-pdf",
 		"authors", authors,
 		"documenters", documenters,
-		"translator-credits", _("translator-credits"),
+		"translator-credits", translators,
 		NULL);
 
 	g_free (tmp_str);
@@ -765,22 +817,11 @@ gw_destroy (GtkObject *object)
 		priv->bonobo_widget = NULL;
 	}
 
-	if (priv->recent_view != NULL) {
-		g_object_unref (G_OBJECT (priv->recent_view));
-		priv->recent_view = NULL;
-	}
+	priv->recent_facade = NULL;
+	priv->recent_uri_in = NULL;
 		
-	GNOME_CALL_PARENT (GTK_OBJECT_CLASS, destroy, (object));
-}
-
-static void
-gw_finalize (GObject *object)
-{
-	g_return_if_fail (GPDF_IS_NON_NULL_WINDOW (object));
-
-	g_free (GPDF_WINDOW (object)->priv);
-
-	GNOME_CALL_PARENT (G_OBJECT_CLASS, finalize, (object));
+	if (GTK_OBJECT_CLASS (gpdf_window_parent_class)->destroy)
+		GTK_OBJECT_CLASS (gpdf_window_parent_class)->destroy (object);
 }
 
 static void
@@ -788,7 +829,6 @@ gpdf_window_class_init (GPdfWindowClass *klass)
 {
 	GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-	G_OBJECT_CLASS (klass)->finalize = gw_finalize;
 	GTK_OBJECT_CLASS (klass)->destroy = gw_destroy;
 
 	widget_class->delete_event = gw_delete_event;
@@ -798,11 +838,11 @@ gpdf_window_class_init (GPdfWindowClass *klass)
 }
 
 static void
-gpdf_window_instance_init (GPdfWindow *gpdf_window)
+gpdf_window_init (GPdfWindow *gpdf_window)
 {
 	g_return_if_fail (GPDF_IS_NON_NULL_WINDOW (gpdf_window));
 	
-	gpdf_window->priv = g_new0 (GPdfWindowPrivate, 1);
+	gpdf_window->priv = gpdf_window_get_instance_private (gpdf_window);
 	window_list = g_list_prepend (window_list, gpdf_window);
 }
 
@@ -880,19 +920,19 @@ static void
 gw_setup_recent_menu (GPdfWindow *gpdf_window, GPdfRecentFacade *facade,
 		      GPdfURIInput *uri_in)
 {
-	const EggRecentModel *model;
-	EggRecentView *view;
+	GtkRecentManager *manager;
 
-	model = gpdf_recent_facade_get_model (facade);
-	view = EGG_RECENT_VIEW (egg_recent_view_bonobo_new (
-					gpdf_window->priv->ui_component,
-					"/menu/File/Recents"));
-	egg_recent_view_bonobo_show_icons (EGG_RECENT_VIEW_BONOBO (view),
-					   FALSE);
-	egg_recent_view_set_model (view, (EggRecentModel *)model);
-	g_signal_connect (G_OBJECT (view), "activate",
-			  G_CALLBACK (gw_open_recent_file), uri_in);
-	gpdf_window->priv->recent_view = view;
+	gpdf_window->priv->recent_facade = facade;
+	gpdf_window->priv->recent_uri_in = uri_in;
+
+	gw_update_recent_menu (gpdf_window);
+
+	manager = gpdf_recent_facade_get_manager (facade);
+	if (manager != NULL) {
+		g_signal_connect_object (G_OBJECT (manager), "changed",
+					 G_CALLBACK (gw_recent_manager_changed_cb),
+					 gpdf_window, 0);
+	}
 }
 
 static void
@@ -900,22 +940,22 @@ gw_setup_recent_toolitem (GPdfWindow *gpdf_window, GPdfRecentFacade *facade,
 			  GPdfURIInput *uri_in)
 {
 	GtkWidget *toolitem;
-	const EggRecentModel *model;
+	GtkRecentManager *manager;
 
 	toolitem = GTK_WIDGET (g_object_new (GPDF_TYPE_RECENT_VIEW_TOOLITEM,
 					     "stock_id", GTK_STOCK_OPEN,
 					     NULL));
 	gtk_widget_show_all (GTK_WIDGET (toolitem));
 
-	model = gpdf_recent_facade_get_model (facade);
+	manager = gpdf_recent_facade_get_manager (facade);
 
-	gpdf_recent_view_toolitem_set_model (
-		GPDF_RECENT_VIEW_TOOLITEM (toolitem), (EggRecentModel *)model);
+	gpdf_recent_view_toolitem_set_manager (
+		GPDF_RECENT_VIEW_TOOLITEM (toolitem), manager);
 	g_signal_connect_object (G_OBJECT (toolitem), "clicked",
 				 G_CALLBACK (gw_open_file),
 				 gpdf_window, 0);
 	g_signal_connect_object (G_OBJECT (toolitem), "item_activate",
-				 G_CALLBACK (gw_open_recent_file),
+				 G_CALLBACK (gw_open_recent_uri),
 				 uri_in, 0);
 
 	bonobo_ui_component_widget_set (gpdf_window->priv->ui_component,

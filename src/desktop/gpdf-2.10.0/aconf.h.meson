@@ -1,0 +1,33 @@
+#ifndef ACONF_H
+#define ACONF_H
+
+#include <aconf2.h>
+
+#mesondefine ENABLE_NLS
+#mesondefine GETTEXT_PACKAGE
+#mesondefine HAVE_BIND_TEXTDOMAIN_CODESET
+#mesondefine HAVE_DCGETTEXT
+#mesondefine HAVE_DIRENT_H
+#mesondefine HAVE_FREETYPE_217_OR_OLDER
+#mesondefine HAVE_FSEEKO
+#mesondefine HAVE_GETTEXT
+#mesondefine HAVE_LC_MESSAGES
+#mesondefine HAVE_LOCALE_H
+#mesondefine HAVE_MKSTEMP
+#mesondefine HAVE_MKSTEMPS
+#mesondefine HAVE_POPEN
+#mesondefine HAVE_REWINDDIR
+#mesondefine HAVE_STRINGS_H
+#mesondefine HAVE_SYS_SELECT_H
+#mesondefine MULTITHREADED
+#mesondefine PACKAGE
+#mesondefine PACKAGE_NAME
+#mesondefine PACKAGE_STRING
+#mesondefine PACKAGE_TARNAME
+#mesondefine PACKAGE_VERSION
+#mesondefine STDC_HEADERS
+#mesondefine SYSTEM_XPDFRC
+#mesondefine TEXTOUT_WORD_LIST
+#mesondefine VERSION
+
+#endif

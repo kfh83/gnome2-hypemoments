@@ -12,12 +12,10 @@
 #include <config.h>
 
 #include "gpdf-g-switch.h"
-extern "C" { /* Aargh */
-#  include <bonobo/bonobo-ui-main.h>
-#  include <bonobo/bonobo-generic-factory.h>
-#  include <libgnomeui/gnome-ui-init.h>
-#  include <libgnomeui/gnome-client.h>
-}
+#include <bonobo/bonobo-ui-main.h>
+#include <bonobo/bonobo-generic-factory.h>
+#include <libgnomeui/gnome-ui-init.h>
+#include <libgnomeui/gnome-client.h>
 #include "gpdf-g-switch.h"
 #include "gpdf-persist-stream.h"
 #include "gpdf-persist-file.h"
@@ -96,7 +94,7 @@ main (int argc, char *argv [])
         BONOBO_FACTORY_INIT ("gnome-pdf-viewer", VERSION, &argc, argv);
   
 	//FIXME
-	globalParams = new GlobalParams("");
+	globalParams = new GlobalParams(NULL);
         gpdf_stock_icons_init ();
 
 	retval = bonobo_generic_factory_main ("OAFIID:GNOME_PDF_Factory",

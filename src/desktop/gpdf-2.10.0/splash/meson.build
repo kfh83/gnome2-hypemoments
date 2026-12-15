@@ -1,0 +1,27 @@
+splash_inc = include_directories('.')
+
+libsplash = static_library('splash',
+	[
+		'Splash.cc',
+		'SplashBitmap.cc',
+		'SplashClip.cc',
+		'SplashFTFont.cc',
+		'SplashFTFontEngine.cc',
+		'SplashFTFontFile.cc',
+		'SplashFont.cc',
+		'SplashFontEngine.cc',
+		'SplashFontFile.cc',
+		'SplashFontFileID.cc',
+		'SplashPath.cc',
+		'SplashPattern.cc',
+		'SplashScreen.cc',
+		'SplashState.cc',
+		'SplashT1Font.cc',
+		'SplashT1FontEngine.cc',
+		'SplashT1FontFile.cc',
+		'SplashXPath.cc',
+		'SplashXPathScanner.cc',
+	],
+	include_directories: [top_inc, goo_inc, fofi_inc],
+	dependencies: [freetype_dep],
+)

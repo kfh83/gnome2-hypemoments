@@ -9,7 +9,13 @@
 #define END_EXTERN_C }
 
 
-#include <bonobo/bonobo-macros.h>
+#if defined(__cplusplus) && !defined(GPDF_GOO)
+#  include "gpdf-g-switch.h"
+#  include <bonobo/bonobo-macros.h>
+#  include "gpdf-g-switch.h"
+#else
+#  include <bonobo/bonobo-macros.h>
+#endif
 
 /* FIXME kill when GNOME's macros are fixed */
 /*
