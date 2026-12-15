@@ -132,6 +132,30 @@ test_places (void)
 	g_object_unref (item);
 }
 
+/* The bookmarks of GTK's newer file take the place of the older file's. */
+static void
+test_places_shared_file (void)
+{
+	g_autofree char *shared = g_build_filename (g_get_user_config_dir (), "gtk-3.0", "bookmarks", NULL);
+	g_autofree char *folder = g_path_get_dirname (shared);
+	g_autofree char *legacy = g_build_filename (g_get_home_dir (), ".gtk-bookmarks", NULL);
+	g_autofree char *home_uri = g_filename_to_uri (g_get_home_dir (), NULL, NULL);
+	g_autofree char *shared_contents = g_strconcat (home_uri, " Shared bookmark\n", NULL);
+	g_autofree char *legacy_contents = g_strconcat (home_uri, " Old bookmark\n", NULL);
+	GtkWidget *item, *menu;
+
+	g_assert_cmpint (g_mkdir_with_parents (folder, 0700), ==, 0);
+	g_assert_true (g_file_set_contents (shared, shared_contents, -1, NULL));
+	g_assert_true (g_file_set_contents (legacy, legacy_contents, -1, NULL));
+	item = g_object_ref_sink (panel_place_menu_item_new (TRUE));
+	menu = gtk_menu_item_get_submenu (GTK_MENU_ITEM (item));
+	g_assert_nonnull (session_find_widget (menu, GTK_TYPE_MENU_ITEM, "Shared bookmark"));
+	g_assert_null (session_find_widget (menu, GTK_TYPE_MENU_ITEM, "Old bookmark"));
+	gtk_widget_destroy (item);
+	g_object_unref (item);
+	g_assert_cmpint (g_unlink (shared), ==, 0);
+}
+
 static gboolean
 has_height (gconstpointer height)
 {
@@ -172,6 +196,7 @@ main (int argc, char **argv)
 	g_test_add_func ("/panel/drop-link", test_drop_link);
 	g_test_add_func ("/panel/drop-folder", test_drop_folder);
 	g_test_add_func ("/panel/places", test_places);
+	g_test_add_func ("/panel/places-shared-file", test_places_shared_file);
 	g_test_add_func ("/panel/size", test_size);
 	g_test_add_func ("/panel/orientation", test_orientation);
 	return session_run ();

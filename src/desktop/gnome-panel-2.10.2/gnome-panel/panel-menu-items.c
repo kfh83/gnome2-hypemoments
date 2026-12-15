@@ -37,6 +37,7 @@
 
 #include <string.h>
 #include <glib/gi18n.h>
+#include <gnome-compat/bookmarks-file.h>
 
 #include <libgnomevfs/gnome-vfs.h>
 #include <libgnomeui/gnome-url.h>
@@ -49,7 +50,6 @@
 #include "panel-stock-icons.h"
 #include "panel-util.h"
 
-#define BOOKMARKS_FILENAME      ".gtk-bookmarks"
 #define DESKTOP_IS_HOME_DIR_DIR "/apps/nautilus/preferences"
 #define DESKTOP_IS_HOME_DIR_KEY "/apps/nautilus/preferences/desktop_is_home_dir"
 #define MAX_ITEMS_OR_SUBMENU    5
@@ -59,7 +59,7 @@ struct _PanelPlaceMenuItemPrivate {
 	GtkWidget   *menu;
 	PanelWidget *panel;
 
-	GnomeVFSMonitorHandle *bookmarks_monitor;
+	GnomeCompatBookmarksMonitor *bookmarks_monitor;
 
 	gulong       volume_mounted_id;
 	gulong       volume_unmounted_id;
@@ -241,68 +241,52 @@ panel_place_menu_item_append_gtk_bookmarks (GtkWidget *menu)
 
 	GtkWidget   *add_menu;
 	char        *filename;
-	char        *contents;
-	gchar      **lines;
+	GList       *entries, *entry;
 	GHashTable  *table;
-	int          i;
 	GSList      *add_bookmarks, *l;
 	PanelBookmark *bookmark;
 
-	filename = g_build_filename (g_get_home_dir (),
-				     BOOKMARKS_FILENAME, NULL);
-
-	if (!g_file_get_contents (filename, &contents, NULL, NULL)) {
-		g_free (filename);
-		return;
-	}
-
+	filename = gnome_compat_bookmarks_get_path ();
+	entries = gnome_compat_bookmarks_read (filename);
 	g_free (filename);
 
-	lines = g_strsplit (contents, "\n", -1);
-	g_free (contents);
-
-	table = g_hash_table_new (g_str_hash, g_str_equal);
+	/* A bookmark that repeats an earlier one with the same label is shown once. */
+	table = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
 	add_bookmarks = NULL;
 
 	//FIXME gnome_vfs_uri_exists: could there be an authentication
 	//dialog if there's a bookmarks to sftp://something?
-	for (i = 0; lines[i]; i++) {
-		if (lines[i][0] && !g_hash_table_lookup (table, lines[i])) {
-			GnomeVFSURI *uri;
-			char        *space;
-			char        *label;
-			char        *unescaped_uri;
+	for (entry = entries; entry != NULL; entry = entry->next) {
+		const GnomeCompatBookmark *line = entry->data;
+		GnomeVFSURI *uri;
+		char        *key;
+		char        *unescaped_uri;
 
-			space = strchr (lines[i], ' ');
-			if (space) {
-				*space = '\0';
-				label = g_strdup (space + 1);
-			} else {
-				label = NULL;
-			}
-
-			unescaped_uri = gnome_vfs_unescape_string (lines[i],
-								   "");
-			uri = gnome_vfs_uri_new (unescaped_uri);
-			g_free (unescaped_uri);
-
-			if (!gnome_vfs_uri_exists (uri)) {
-				if (label)
-					g_free (label);
-				gnome_vfs_uri_unref (uri);
-				continue;
-			}
-
-			bookmark = g_malloc (sizeof (PanelBookmark));
-			bookmark->uri = uri;
-			bookmark->label = label;
-			add_bookmarks = g_slist_prepend (add_bookmarks, bookmark);
-			g_hash_table_insert (table, lines[i], lines[i]);
+		key = line->label != NULL ? g_strconcat (line->uri, " ", line->label, NULL) : g_strdup (line->uri);
+		if (g_hash_table_contains (table, key)) {
+			g_free (key);
+			continue;
 		}
+
+		unescaped_uri = gnome_vfs_unescape_string (line->uri, "");
+		uri = gnome_vfs_uri_new (unescaped_uri);
+		g_free (unescaped_uri);
+
+		if (!gnome_vfs_uri_exists (uri)) {
+			g_free (key);
+			gnome_vfs_uri_unref (uri);
+			continue;
+		}
+
+		bookmark = g_malloc (sizeof (PanelBookmark));
+		bookmark->uri = uri;
+		bookmark->label = g_strdup (line->label);
+		add_bookmarks = g_slist_prepend (add_bookmarks, bookmark);
+		g_hash_table_add (table, key);
 	}
 
 	g_hash_table_destroy (table);
-	g_strfreev (lines);
+	g_list_free_full (entries, (GDestroyNotify) gnome_compat_bookmark_free);
 
 	add_bookmarks = g_slist_reverse (add_bookmarks);
 
@@ -540,11 +524,7 @@ panel_place_menu_item_is_home_dir_changed (GConfClient *client,
 }
 
 static void
-panel_place_menu_item_gtk_bookmarks_changed (GnomeVFSMonitorHandle *handle,
-					     const gchar *monitor_uri,
-					     const gchar *info_uri,
-					     GnomeVFSMonitorEventType event_type,
-					     gpointer user_data)
+panel_place_menu_item_gtk_bookmarks_changed (gpointer user_data)
 {
 	panel_place_menu_item_recreate_menu (GTK_WIDGET (user_data));
 }
@@ -647,8 +627,7 @@ panel_place_menu_item_finalize (GObject *object)
 				 DESKTOP_IS_HOME_DIR_DIR,
 				 NULL);
 
-	if (menuitem->priv->bookmarks_monitor != NULL)
-		gnome_vfs_monitor_cancel (menuitem->priv->bookmarks_monitor);
+	gnome_compat_bookmarks_monitor_free (menuitem->priv->bookmarks_monitor);
 	menuitem->priv->bookmarks_monitor = NULL;
 
 	if (menuitem->priv->volume_mounted_id)
@@ -678,9 +657,6 @@ panel_desktop_menu_item_finalize (GObject *object)
 static void
 panel_place_menu_item_init (PanelPlaceMenuItem *menuitem)
 {
-	char *bookmarks_filename;
-	char *bookmarks_uri;
-
 	menuitem->priv = panel_place_menu_item_get_instance_private (menuitem);
 
 	gconf_client_add_dir (panel_gconf_get_client (),
@@ -692,28 +668,8 @@ panel_place_menu_item_init (PanelPlaceMenuItem *menuitem)
 					    (GConfClientNotifyFunc) panel_place_menu_item_is_home_dir_changed,
 					    G_OBJECT (menuitem));
 
-	bookmarks_filename = g_build_filename (g_get_home_dir (),
-					       BOOKMARKS_FILENAME, NULL);
-	bookmarks_uri = gnome_vfs_get_uri_from_local_path (bookmarks_filename);
-
-	if (bookmarks_uri) {
-		GnomeVFSResult result;
-		result = gnome_vfs_monitor_add (&menuitem->priv->bookmarks_monitor,
-						bookmarks_uri,
-						GNOME_VFS_MONITOR_FILE,
-						panel_place_menu_item_gtk_bookmarks_changed,
-						menuitem);
-		if (result != GNOME_VFS_OK)
-			g_warning ("Failed to add file monitor for %s: %s\n",
-				   bookmarks_uri,
-				   gnome_vfs_result_to_string (result));
-
-		g_free (bookmarks_uri);
-	} else {
-		g_warning ("Could not make URI of ~/"BOOKMARKS_FILENAME);
-	}
-
-	g_free (bookmarks_filename);
+	menuitem->priv->bookmarks_monitor =
+		gnome_compat_bookmarks_monitor_new (panel_place_menu_item_gtk_bookmarks_changed, menuitem);
 
 	if (!volume_monitor)
 		volume_monitor = gnome_vfs_get_volume_monitor ();

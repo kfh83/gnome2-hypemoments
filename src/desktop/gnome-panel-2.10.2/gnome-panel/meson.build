@@ -7,6 +7,7 @@ panel_args = [
 ]
 panel_deps = [
 	glib_dep, gtk_dep, x11_dep, orbit_dep, gconf_dep, bonoboui_dep, libglade_dep, gnomeui_dep, vfs_dep, desktop_dep, menu_dep, popt_dep,
+	dependency('gnome-compat'),
 	dependency('libgnomecanvas-2.0', include_type: 'system'),
 	cc.find_library('m', required: false),
 ]
