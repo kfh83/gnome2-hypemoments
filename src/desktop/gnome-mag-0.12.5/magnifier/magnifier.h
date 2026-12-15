@@ -149,7 +149,7 @@ typedef struct timing {
 	int   last_dy;
 } TimingStruct;
 
-TimingStruct mag_timing;
+extern TimingStruct mag_timing;
 
 GdkDrawable *magnifier_get_cursor    (Magnifier *magnifier);
 GType        magnifier_get_type      (void);

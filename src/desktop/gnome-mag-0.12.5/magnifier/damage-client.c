@@ -31,17 +31,18 @@
 #endif
 #include "magnifier.h"
 #include "magnifier-private.h"
+#include "damage-client.h"
 
-Display *damage_client_connection = NULL;
-guint   damage_client_gsource = 0;
+static Display *damage_client_connection = NULL;
+static guint   damage_client_gsource = 0;
 
 #ifdef HAVE_DAMAGE
-Damage _magnifier_client_damage;
+static Damage _magnifier_client_damage;
 #endif
-int damage_event_base, damage_error_base;
+static int damage_event_base, damage_error_base;
 
 #ifdef HAVE_XFIXES
-XserverRegion region;
+static XserverRegion region;
 #endif
 
 gboolean
@@ -49,14 +50,16 @@ magnifier_damage_reset (gpointer data)
 {
 #ifdef HAVE_DAMAGE
 #ifdef HAVE_XFIXES
-  XDamageSubtract (damage_client_connection, _magnifier_client_damage, None, region);
-  XFlush (damage_client_connection);
+  if (damage_client_connection) {
+    XDamageSubtract (damage_client_connection, _magnifier_client_damage, None, region);
+    XFlush (damage_client_connection);
+  }
 #endif
 #endif
     return FALSE;
 }
 
-gboolean
+static gboolean
 magnifier_damage_handler (GIOChannel *source, GIOCondition condition, gpointer data)
 {
 #ifdef HAVE_DAMAGE
@@ -70,8 +73,8 @@ magnifier_damage_handler (GIOChannel *source, GIOCondition condition, gpointer d
       XNextEvent(damage_client_connection, &ev);
       if (ev.type == damage_event_base + XDamageNotify) 
       {
-	  XDamageNotifyEvent  *dev = (XDamageNotifyEvent *) &ev;
 #ifdef DEBUG_DAMAGE
+	  XDamageNotifyEvent  *dev = (XDamageNotifyEvent *) &ev;
 	  g_message ("Damage %3d, %3d x %3d, %3d\n",
 		     (int) dev->area.x, (int) dev->area.x + dev->area.width,
 		     (int) dev->area.y, (int) dev->area.y + dev->area.height);
@@ -124,28 +127,33 @@ magnifier_damage_client_init (Magnifier *magnifier)
 #ifdef HAVE_DAMAGE
     GIOChannel *ioc;
     int fd;
-    Display *dpy;
     Window rootwin;
 
     if (damage_client_connection)
     {
         /* remove the old watch */
-	if (damage_client_gsource) 
+	if (damage_client_gsource) {
 	  g_source_remove (damage_client_gsource);
+	  damage_client_gsource = 0;
+	}
 	XCloseDisplay (damage_client_connection);
+	damage_client_connection = NULL;
     }
 
     if (magnifier)
     {
 	/* we need our own connection here to keep from gumming up the works */
 	damage_client_connection = 
-	  XOpenDisplay (magnifier->source_display_name); 
+	  XOpenDisplay (magnifier->source_display_name);
+	if (!damage_client_connection)
+	    return FALSE;
 	rootwin = GDK_WINDOW_XWINDOW (magnifier->priv->root);
     }
     else 
     {
-	dpy = GDK_DISPLAY ();
 	damage_client_connection = XOpenDisplay (NULL);
+	if (!damage_client_connection)
+	    return FALSE;
 	rootwin = RootWindow (damage_client_connection, DefaultScreen (damage_client_connection));
 	g_message ("warning - using DefaultScreen for DAMAGE connection.");
     }
@@ -154,11 +162,15 @@ magnifier_damage_client_init (Magnifier *magnifier)
 				&damage_event_base, &damage_error_base))
     {
 	g_warning ("Damage extension not currently active.\n");
+	XCloseDisplay (damage_client_connection);
+	damage_client_connection = NULL;
 	return FALSE;
     }
     else if (g_getenv ("MAGNIFIER_IGNORE_DAMAGE"))
     {
 	g_warning ("Damage extension being ignored at user request.");
+	XCloseDisplay (damage_client_connection);
+	damage_client_connection = NULL;
 	return FALSE;
     }
     else
@@ -170,6 +182,8 @@ magnifier_damage_client_init (Magnifier *magnifier)
 	region = XFixesCreateRegion (damage_client_connection, 
 				     0, 0);
 #else
+	XCloseDisplay (damage_client_connection);
+	damage_client_connection = NULL;
 	return FALSE;
 #endif
 	fd = ConnectionNumber (damage_client_connection);

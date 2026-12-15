@@ -23,7 +23,6 @@
 #include "config.h"
 #include <stdlib.h>
 #include <string.h>
-#include <strings.h>
 #include <popt.h>
 #include <gdk/gdk.h>
 #include <gdk-pixbuf/gdk-pixbuf-io.h>
@@ -94,7 +93,9 @@ enum {
 	MAGNIFIER_CROSSWIRE_SIZE_PROP,
 	MAGNIFIER_CROSSWIRE_CLIP_PROP,
 	MAGNIFIER_CROSSWIRE_COLOR_PROP
-} PropIdx;
+};
+
+TimingStruct mag_timing;
 
 typedef struct
 {
@@ -115,7 +116,7 @@ typedef struct
 } MagnifierZoomRegionSaveProps;
 
 #ifdef DEBUG_CLIENT_CALLS
-gchar* mag_prop_names[MAGNIFIER_CROSSWIRE_COLOR_PROP + 1] = {
+static const gchar *mag_prop_names[MAGNIFIER_CROSSWIRE_COLOR_PROP + 1] = {
     "SOURCE_DISPLAY",
     "TARGET_DISPLAY",
     "SOURCE_SIZE",
@@ -139,11 +140,10 @@ static guint    cursor_client_gsource = 0;
 static Magnifier *_this_magnifier = NULL;
 
 static void magnifier_transform_cursor (Magnifier *magnifier);
-static void magnifier_init_cursor_set (Magnifier *magnifier, gchar *cursor_set);
+static void magnifier_init_cursor_set (Magnifier *magnifier, const gchar *cursor_set);
 static void magnifier_init_window (Magnifier *magnifier, GdkScreen *screen);
 static gboolean magnifier_check_set_struts (Magnifier *magnifier);
 static gboolean magnifier_reset_struts_at_idle (gpointer data);
-static void magnifier_init_window (Magnifier *magnifier, GdkScreen *screen);
 static void magnifier_adjust_source_size (Magnifier *magnifier);
 static gboolean _is_override_redirect = FALSE;
 
@@ -202,7 +202,7 @@ mag_login_helper_set_magnifier (MagLoginHelper *helper, Magnifier *mag)
 	helper->mag = mag;
 }
 
-BONOBO_TYPE_FUNC (MagLoginHelper, 
+static BONOBO_TYPE_FUNC (MagLoginHelper, 
 		  LOGIN_HELPER_TYPE,
 		  mag_login_helper)
 
@@ -284,24 +284,29 @@ magnifier_zoom_regions_mark_dirty (Magnifier *magnifier, GNOME_Magnifier_RectBou
 		zoom_region = list->data;
 		CORBA_exception_init (&ev);
 		if (zoom_region)
-			GNOME_Magnifier_ZoomRegion_markDirty (CORBA_Object_duplicate (zoom_region, &ev),
+			GNOME_Magnifier_ZoomRegion_markDirty (zoom_region,
 							      &rect_bounds,
 							      &ev);
+		CORBA_exception_free (&ev);
 		list = g_list_next (list);
 	}
 }
 
-void
+static void
 magnifier_set_cursor_from_pixbuf (Magnifier *magnifier, GdkPixbuf *cursor_pixbuf)
 {
 	GdkPixmap *pixmap, *mask;
 	gint width, height;
 	GdkGC *gc;
-	GdkDrawable *drawable = magnifier->priv->w->window;
+	GdkDrawable *drawable = magnifier->priv->w ? magnifier->priv->w->window : NULL;
 
 	if (magnifier->priv->cursor) {
 		g_object_unref (magnifier->priv->cursor);
 		magnifier->priv->cursor = NULL;
+	}
+	if (magnifier->priv->cursor_mask) {
+		g_object_unref (magnifier->priv->cursor_mask);
+		magnifier->priv->cursor_mask = NULL;
 	}
 	if (drawable && cursor_pixbuf)
 	{
@@ -309,18 +314,22 @@ magnifier_set_cursor_from_pixbuf (Magnifier *magnifier, GdkPixbuf *cursor_pixbuf
 		width = gdk_pixbuf_get_width (cursor_pixbuf);
 		height = gdk_pixbuf_get_height (cursor_pixbuf);
 		pixmap = gdk_pixmap_new (drawable, width, height, -1);
-		gc = gdk_gc_new (pixmap);
-		if (GDK_IS_DRAWABLE (pixmap))
-		    gdk_draw_pixbuf (pixmap, gc, cursor_pixbuf, 0, 0, 0, 0, 
-				     width, height,
-				     GDK_RGB_DITHER_NONE, 0, 0);
-		else
-		    DBG (g_warning ("empty cursor pixmap created."));
+		if (pixmap) {
+			gc = gdk_gc_new (pixmap);
+			if (GDK_IS_DRAWABLE (pixmap))
+			    gdk_draw_pixbuf (pixmap, gc, cursor_pixbuf, 0, 0, 0, 0, 
+					     width, height,
+					     GDK_RGB_DITHER_NONE, 0, 0);
+			else
+			    DBG (g_warning ("empty cursor pixmap created."));
+			g_object_unref (gc);
+		}
 		mask = gdk_pixmap_new (drawable, width, height, 1);
-		gdk_pixbuf_render_threshold_alpha (cursor_pixbuf, mask, 0, 0, 0, 0, 
-						   width, height,
-						   200);
-		g_object_unref (gc);
+		if (mask) {
+			gdk_pixbuf_render_threshold_alpha (cursor_pixbuf, mask, 0, 0, 0, 0, 
+							   width, height,
+							   200);
+		}
 		magnifier->priv->cursor = pixmap;
 		magnifier->priv->cursor_mask = mask;
 		xhot_string = gdk_pixbuf_get_option (cursor_pixbuf,"x_hot");
@@ -339,46 +348,67 @@ magnifier_set_cursor_from_pixbuf (Magnifier *magnifier, GdkPixbuf *cursor_pixbuf
 }
 
 
-void
+static void
 magnifier_free_cursor_pixels (guchar *pixels, gpointer data)
 {
-    /* XFree (data); FIXME why doesn't this work properly? */
+	g_free (pixels);
 }
 
 #ifdef HAVE_XFIXES
-static void
-magnifier_cursor_convert_to_rgba (Magnifier *magnifier, XFixesCursorImage *cursor_image)
+static guchar *
+magnifier_cursor_convert_to_rgba (XFixesCursorImage *cursor_image)
 {
 	int i, count = cursor_image->width * cursor_image->height;
+	guchar *rgba = g_malloc (count * 4);
 	for (i = 0; i < count; ++i) 
 	{
-		guint32 pixval = GUINT_TO_LE (cursor_image->pixels[i]);
-		cursor_image->pixels[i] = pixval;
+		guint32 pixval = (guint32) cursor_image->pixels[i];
+		guchar a = (pixval >> 24) & 0xff;
+		guchar r = (pixval >> 16) & 0xff;
+		guchar g = (pixval >> 8) & 0xff;
+		guchar b = pixval & 0xff;
+
+		if (a > 0 && a < 255) {
+			r = MIN (255, (r * 255) / a);
+			g = MIN (255, (g * 255) / a);
+			b = MIN (255, (b * 255) / a);
+		}
+		rgba[i * 4 + 0] = r;
+		rgba[i * 4 + 1] = g;
+		rgba[i * 4 + 2] = b;
+		rgba[i * 4 + 3] = a;
 	}
+	return rgba;
 }
 #endif
 
-GdkPixbuf *
+static GdkPixbuf *
 magnifier_get_source_pixbuf (Magnifier *magnifier)
 {
 #ifdef HAVE_XFIXES
-	XFixesCursorImage *cursor_image = XFixesGetCursorImage (cursor_client_connection);
-        GdkPixbuf *cursor_pixbuf = NULL;
-	gchar s[6];
+	XFixesCursorImage *cursor_image;
+	GdkPixbuf *cursor_pixbuf = NULL;
+	gchar s[16];
+
+	if (!cursor_client_connection)
+		return NULL;
+
+	cursor_image = XFixesGetCursorImage (cursor_client_connection);
 	if (cursor_image)
 	{
-	        magnifier_cursor_convert_to_rgba (magnifier, cursor_image);
-		cursor_pixbuf = gdk_pixbuf_new_from_data ((guchar *) cursor_image->pixels, 
+		guchar *rgba = magnifier_cursor_convert_to_rgba (cursor_image);
+		cursor_pixbuf = gdk_pixbuf_new_from_data (rgba, 
 							  GDK_COLORSPACE_RGB, 
 							  TRUE, 8,  
 							  cursor_image->width, cursor_image->height,
 							  cursor_image->width * 4, 
 							  magnifier_free_cursor_pixels, 
-							  cursor_image );
-		gdk_pixbuf_set_option (cursor_pixbuf, "x_hot", 
-				       g_ascii_dtostr (s, 6, (gdouble) cursor_image->xhot));
-		gdk_pixbuf_set_option (cursor_pixbuf, "y_hot", 
-				       g_ascii_dtostr (s, 6, (gdouble) cursor_image->yhot));
+							  NULL);
+		g_snprintf (s, sizeof (s), "%u", cursor_image->xhot);
+		gdk_pixbuf_set_option (cursor_pixbuf, "x_hot", s);
+		g_snprintf (s, sizeof (s), "%u", cursor_image->yhot);
+		gdk_pixbuf_set_option (cursor_pixbuf, "y_hot", s);
+		XFree (cursor_image);
 	}
 	return cursor_pixbuf;
 #else
@@ -386,18 +416,18 @@ magnifier_get_source_pixbuf (Magnifier *magnifier)
 #endif
 }
 
-GdkPixbuf *
+static GdkPixbuf *
 magnifier_get_pixbuf_for_name (Magnifier *magnifier, const gchar *cursor_name)
 {
     GdkPixbuf *retval = NULL;
-    if (magnifier->priv->cursorlist) 
+    if (magnifier->priv->cursorlist && cursor_name) 
 	    retval = g_hash_table_lookup (magnifier->priv->cursorlist, cursor_name);
     if (retval) 
 	    g_object_ref (retval);
     return retval;
 }
 
-void
+static void
 magnifier_set_cursor_pixmap_by_name (Magnifier *magnifier, const gchar *cursor_name, 
 				     gboolean source_fallback)
 {
@@ -420,7 +450,7 @@ magnifier_set_cursor_pixmap_by_name (Magnifier *magnifier, const gchar *cursor_n
 	if (pixbuf) g_object_unref (pixbuf);
 }
 
-gboolean
+static gboolean
 magnifier_cursor_notify (GIOChannel *source, GIOCondition condition, gpointer data)
 {
 #ifdef HAVE_XFIXES
@@ -446,8 +476,10 @@ magnifier_cursor_notify (GIOChannel *source, GIOCondition condition, gpointer da
   }
   else
   {
+      const gchar *cname = (cev && cev->cursor_name != None) ?
+	      gdk_x11_get_xatom_name (cev->cursor_name) : NULL;
       magnifier_set_cursor_pixmap_by_name (magnifier, 
-					   cev ? gdk_x11_get_xatom_name (cev->cursor_name) : "default",
+					   cname ? cname : "default",
 					   TRUE);
   }
 
@@ -465,7 +497,7 @@ magnifier_cursor_notify (GIOChannel *source, GIOCondition condition, gpointer da
 #endif
 }
 
-gboolean
+static gboolean
 magnifier_cursor_notification_init (Magnifier *magnifier)
 {
 #ifdef HAVE_XFIXES
@@ -478,17 +510,24 @@ magnifier_cursor_notification_init (Magnifier *magnifier)
     if (cursor_client_connection)
     {
         /* remove the old watch */
-	if (cursor_client_gsource) 
+	if (cursor_client_gsource) {
 	  g_source_remove (cursor_client_gsource);
+	  cursor_client_gsource = 0;
+	}
 	XCloseDisplay (cursor_client_connection);
+	cursor_client_connection = NULL;
     }
 
     cursor_client_connection = XOpenDisplay (magnifier->source_display_name);
+    if (!cursor_client_connection)
+	return FALSE;
     rootwin = GDK_WINDOW_XWINDOW (magnifier->priv->root);
 
     if (!XFixesQueryExtension (cursor_client_connection, &fixes_event_base, &fixes_error_base))
     {
 	g_warning ("XFixes extension not currently active.\n");
+	XCloseDisplay (cursor_client_connection);
+	cursor_client_connection = NULL;
 	return FALSE;
     }
     else
@@ -537,32 +576,28 @@ magnifier_set_extension_listeners (Magnifier *magnifier, GdkWindow *root)
 }
 
 static void
-magnifier_size_allocate (GtkWidget *widget)
+magnifier_size_allocate (GtkWidget *widget, GtkAllocation *allocation, gpointer user_data)
 {
 	magnifier_check_set_struts (_this_magnifier);
 }
 
 static void
-magnifier_realize (GtkWidget *widget)
+magnifier_realize (GtkWidget *widget, gpointer user_data)
 {
 	XWMHints wm_hints;
 	Atom wm_window_protocols[2];
 	Atom wm_type_atoms[1];
 	Atom net_wm_window_type;
 	GdkDisplay *target_display = gdk_drawable_get_display (widget->window);
-	
-	static gboolean initialized = FALSE;
 
 #ifndef MAG_WINDOW_OVERRIDE_REDIRECT	
-	if (!initialized) {
-		wm_window_protocols[0] = gdk_x11_get_xatom_by_name_for_display (target_display,
-										"WM_DELETE_WINDOW");
-		wm_window_protocols[1] = gdk_x11_get_xatom_by_name_for_display (target_display,
-										"_NET_WM_PING");
-		/* use DOCK until Metacity RFE for new window type goes in */
-                wm_type_atoms[0] = gdk_x11_get_xatom_by_name_for_display (target_display,
-									  "_NET_WM_WINDOW_TYPE_DOCK");
-	}
+	wm_window_protocols[0] = gdk_x11_get_xatom_by_name_for_display (target_display,
+									"WM_DELETE_WINDOW");
+	wm_window_protocols[1] = gdk_x11_get_xatom_by_name_for_display (target_display,
+									"_NET_WM_PING");
+	/* use DOCK until Metacity RFE for new window type goes in */
+	wm_type_atoms[0] = gdk_x11_get_xatom_by_name_for_display (target_display,
+								  "_NET_WM_WINDOW_TYPE_DOCK");
   
 	wm_hints.flags = InputHint;
 	wm_hints.input = False;
@@ -615,9 +650,10 @@ magnifier_parse_display_name (Magnifier *magnifier, gchar *full_display_string,
 		*display_name = strings [0];
 		if (strings [1] != NULL)
 			g_free (strings [1]);
+		g_free (strings);
 	}
 
-	screen_ptr = rindex (full_display_string, '.');
+	screen_ptr = strrchr (full_display_string, '.');
 	if (screen_ptr != NULL) {
 		return (gint) strtol (++screen_ptr, NULL, 10);
 	}
@@ -627,29 +663,18 @@ magnifier_parse_display_name (Magnifier *magnifier, gchar *full_display_string,
 static void
 magnifier_get_display_rect_bounds (Magnifier *magnifier, GNOME_Magnifier_RectBounds *rect_bounds, gboolean is_target)
 {
-    if (is_target)
-    {
-	rect_bounds->x1 = 0;
-	rect_bounds->x2 = gdk_screen_get_width (
-	    gdk_display_get_screen (magnifier->target_display,
-				    magnifier->target_screen_num));
-	rect_bounds->y1 = 0;
-	rect_bounds->y2 = gdk_screen_get_height (
-	    gdk_display_get_screen (magnifier->target_display,
-				    magnifier->target_screen_num));
+    GdkDisplay *display = is_target ? magnifier->target_display : magnifier->source_display;
+    int screen_num = is_target ? magnifier->target_screen_num : magnifier->source_screen_num;
 
-    }
-    else 
-    {
-	rect_bounds->x1 = 0;
-	rect_bounds->x2 = gdk_screen_get_width (
-	    gdk_display_get_screen (magnifier->source_display,
-				    magnifier->source_screen_num));
-	rect_bounds->y1 = 0;
-	rect_bounds->y2 = gdk_screen_get_height (
-	    gdk_display_get_screen (magnifier->source_display,
-				    magnifier->source_screen_num));
-
+    rect_bounds->x1 = 0;
+    rect_bounds->y1 = 0;
+    if (display) {
+	GdkScreen *screen = gdk_display_get_screen (display, screen_num);
+	rect_bounds->x2 = gdk_screen_get_width (screen);
+	rect_bounds->y2 = gdk_screen_get_height (screen);
+    } else {
+	rect_bounds->x2 = 0;
+	rect_bounds->y2 = 0;
     }
 }
 
@@ -851,40 +876,39 @@ magnifier_init_display (Magnifier *magnifier, gchar *display_name, gboolean is_t
 }
 
 static void
-magnifier_exit (GtkObject *object)
+magnifier_exit (GtkObject *object, gpointer user_data)
 {
 	gtk_main_quit ();
 	exit (0);
 }
 
-#define GET_PIXEL(a,i,j,s,b) \
-(*(guint32 *)(memcpy (b,(a) + ((j) * s + (i) * pixel_size_t), pixel_size_t)))
-
-#define PUT_PIXEL(a,i,j,s,b) \
-(memcpy (a + ((j) * s + (i) * pixel_size_t), &(b), pixel_size_t))
-
 static void
 magnifier_recolor_pixbuf (Magnifier *magnifier, GdkPixbuf *pixbuf)
 {
 	int rowstride = gdk_pixbuf_get_rowstride (pixbuf);
+	int n_channels = gdk_pixbuf_get_n_channels (pixbuf);
 	int i, j;
 	int w = gdk_pixbuf_get_width (pixbuf);
 	int h = gdk_pixbuf_get_height (pixbuf);
 	guchar *pixels = gdk_pixbuf_get_pixels (pixbuf);
-	guint32 pixval = 0, cursor_color = 0;
-	size_t pixel_size_t = 3; /* FIXME: invalid assumption ? */
+	guchar r = (magnifier->cursor_color >> 16) & 0xFF;
+	guchar g = (magnifier->cursor_color >> 8) & 0xFF;
+	guchar b = magnifier->cursor_color & 0xFF;
 
-	cursor_color = ((magnifier->cursor_color & 0xFF0000) >> 16) +
-		(magnifier->cursor_color & 0x00FF00) +
-		((magnifier->cursor_color & 0x0000FF) << 16);
+	if (n_channels < 3)
+		return;
+
 	for (j = 0; j < h; ++j) {
+		guchar *row = pixels + j * rowstride;
 		for (i = 0; i < w; ++i) {
-			pixval = GET_PIXEL (pixels, i, j, rowstride, &pixval);
-			if ((pixval & 0x808080) == 0)
+			guchar *p = row + i * n_channels;
+			if (((p[0] & 0x80) == 0) &&
+			    ((p[1] & 0x80) == 0) &&
+			    ((p[2] & 0x80) == 0))
 			{
-				pixval = cursor_color;
-				PUT_PIXEL (pixels, i, j, rowstride,
-					   pixval);
+				p[0] = r;
+				p[1] = g;
+				p[2] = b;
 			}
 		}
 	}
@@ -899,6 +923,7 @@ magnifier_transform_cursor (Magnifier *magnifier)
 		int size_x, size_y;
 		GdkPixbuf *scaled_cursor_pixbuf;
 		GdkPixbuf *scaled_mask_pixbuf;
+		GdkPixbuf *alpha_mask_pixbuf;
 		GdkPixbuf *cursor_pixbuf;
 		GdkPixbuf *mask_pixbuf;
 		GdkPixmap *cursor_pixmap = magnifier->priv->cursor;
@@ -918,6 +943,8 @@ magnifier_transform_cursor (Magnifier *magnifier)
 			size_y = magnifier->priv->cursor_default_size_y * 
 			       magnifier->cursor_scale_factor;
 		}
+		if (size_x <= 0 || size_y <= 0)
+			return;
 		gdk_drawable_get_size (magnifier->priv->cursor, &width, &height);
 		if ((size_x == width) && (size_y == height) 
 		    && (magnifier->cursor_color == 0xFF000000)) {
@@ -937,10 +964,12 @@ magnifier_transform_cursor (Magnifier *magnifier)
 		scaled_cursor_pixbuf = gdk_pixbuf_scale_simple (
 			cursor_pixbuf, size_x, size_y, GDK_INTERP_NEAREST);
 		
-		magnifier->cursor_hotspot.x = magnifier->priv->cursor_hotspot_x * size_x 
-					    / magnifier->priv->cursor_default_size_x;
-		magnifier->cursor_hotspot.y = magnifier->priv->cursor_hotspot_y * size_y 
-					    / magnifier->priv->cursor_default_size_y;
+		if (magnifier->priv->cursor_default_size_x > 0)
+			magnifier->cursor_hotspot.x = magnifier->priv->cursor_hotspot_x * size_x 
+						    / magnifier->priv->cursor_default_size_x;
+		if (magnifier->priv->cursor_default_size_y > 0)
+			magnifier->cursor_hotspot.y = magnifier->priv->cursor_hotspot_y * size_y 
+						    / magnifier->priv->cursor_default_size_y;
 					    
 		scaled_mask_pixbuf = gdk_pixbuf_scale_simple (
 			mask_pixbuf, size_x, size_y, GDK_INTERP_NEAREST);
@@ -955,6 +984,11 @@ magnifier_transform_cursor (Magnifier *magnifier)
 		if (!GDK_IS_DRAWABLE (magnifier->priv->cursor)) 
 		{
 		    DBG (g_warning ("NULL magnifier cursor pixmap."));
+		    magnifier->priv->cursor_mask = NULL;
+		    g_object_unref (scaled_cursor_pixbuf);
+		    g_object_unref (scaled_mask_pixbuf);
+		    g_object_unref (mgc);
+		    g_object_unref (cgc);
 		    return;
 		}
 		magnifier->priv->cursor_mask = gdk_pixmap_new (
@@ -970,30 +1004,34 @@ magnifier_transform_cursor (Magnifier *magnifier)
 		}
 		else
 		    DBG (g_warning ("cursor pixmap is non-drawable."));
-		scaled_mask_pixbuf = gdk_pixbuf_add_alpha (
+		alpha_mask_pixbuf = gdk_pixbuf_add_alpha (
 			scaled_mask_pixbuf, True, 0, 0, 0);
-		gdk_pixbuf_render_threshold_alpha (scaled_mask_pixbuf,
+		g_object_unref (scaled_mask_pixbuf);
+		gdk_pixbuf_render_threshold_alpha (alpha_mask_pixbuf,
 						   magnifier->priv->cursor_mask,
 						   0, 0, 0, 0, size_x, size_y,
 						   0x80);
 		g_object_unref (scaled_cursor_pixbuf);
-		g_object_unref (scaled_mask_pixbuf);
+		g_object_unref (alpha_mask_pixbuf);
 		g_object_unref (mgc);
 		g_object_unref (cgc);
 	}	
 }
 
 static void
-magnifier_init_cursor_set (Magnifier *magnifier, gchar *cursor_set)
+magnifier_init_cursor_set (Magnifier *magnifier, const gchar *cursor_set)
 {
 	/*
 	 * we check the cursor-set property string here,
 	 * and create/apply the appropriate cursor settings
 	 */
-	magnifier->cursor_set = cursor_set;
+	if (magnifier->cursor_set != cursor_set) {
+		g_free (magnifier->cursor_set);
+		magnifier->cursor_set = g_strdup (cursor_set);
+	}
 #ifdef HAVE_XFIXES	
 	magnifier->priv->use_source_cursor = 
-	    (!strcmp (cursor_set, "default") && 
+	    (!strcmp (magnifier->cursor_set, "default") && 
 	     (fixes_event_base != 0));
 #else
 	magnifier->priv->use_source_cursor = FALSE;
@@ -1001,7 +1039,14 @@ magnifier_init_cursor_set (Magnifier *magnifier, gchar *cursor_set)
 	if (magnifier->priv->use_source_cursor) return;
 
 	if (!strcmp (magnifier->cursor_set, "none")) {
-		magnifier->priv->cursor = NULL;
+		if (magnifier->priv->cursor) {
+			g_object_unref (magnifier->priv->cursor);
+			magnifier->priv->cursor = NULL;
+		}
+		if (magnifier->priv->cursor_mask) {
+			g_object_unref (magnifier->priv->cursor_mask);
+			magnifier->priv->cursor_mask = NULL;
+		}
 		return;
 	}
 	else 
@@ -1074,7 +1119,7 @@ magnifier_check_set_struts (Magnifier *magnifier)
 	{
 		Atom atom_strut = gdk_x11_get_xatom_by_name ("_NET_WM_STRUT");
 		Atom atom_strut_partial = gdk_x11_get_xatom_by_name ("_NET_WM_STRUT_PARTIAL");
-		guint32 struts[12] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+		gulong struts[12] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 		GtkWidget *widget = magnifier->priv->w;
 		gint width = gdk_screen_get_width (
 			gdk_display_get_screen (magnifier->target_display,
@@ -1140,10 +1185,10 @@ magnifier_check_set_struts (Magnifier *magnifier)
 		gdk_error_trap_pop ();
 
 #ifdef DEBUG_STRUTS
-		g_message ("struts TOP %d (%d - %d)", struts[STRUT_TOP], struts[STRUT_TOP_START], struts[STRUT_TOP_END]);
-		g_message ("struts BOTTOM %d (%d - %d)", struts[STRUT_BOTTOM], struts[STRUT_BOTTOM_START], struts[STRUT_BOTTOM_END]);
-		g_message ("struts LEFT %d (%d - %d)", struts[STRUT_LEFT], struts[STRUT_LEFT_START], struts[STRUT_LEFT_END]);
-		g_message ("struts RIGHT %d (%d - %d)", struts[STRUT_RIGHT], struts[STRUT_RIGHT_START], struts[STRUT_RIGHT_END]);
+		g_message ("struts TOP %lu (%lu - %lu)", struts[STRUT_TOP], struts[STRUT_TOP_START], struts[STRUT_TOP_END]);
+		g_message ("struts BOTTOM %lu (%lu - %lu)", struts[STRUT_BOTTOM], struts[STRUT_BOTTOM_START], struts[STRUT_BOTTOM_END]);
+		g_message ("struts LEFT %lu (%lu - %lu)", struts[STRUT_LEFT], struts[STRUT_LEFT_START], struts[STRUT_LEFT_END]);
+		g_message ("struts RIGHT %lu (%lu - %lu)", struts[STRUT_RIGHT], struts[STRUT_RIGHT_START], struts[STRUT_RIGHT_END]);
 #endif
 		return TRUE;
 	}
@@ -1160,7 +1205,8 @@ magnifier_get_property (BonoboPropertyBag *bag,
 	Magnifier *magnifier = user_data;
 	int csize = 0;
 
-	DBG (fprintf (stderr, "Get property: \t%s\n", mag_prop_names[arg_id]));
+	DBG (fprintf (stderr, "Get property: \t%s\n",
+		      arg_id < G_N_ELEMENTS (mag_prop_names) ? mag_prop_names[arg_id] : "UNKNOWN"));
 	
 	switch (arg_id) {
 	case MAGNIFIER_SOURCE_SIZE_PROP:
@@ -1243,6 +1289,7 @@ magnifier_set_property (BonoboPropertyBag *bag,
 						      NULL);
 		    magnifier->source_display =
 			gdk_display_open (full_display_string);
+		    g_free (magnifier->source_display_name);
 		    magnifier->source_display_name = g_strdup (full_display_string);
 		    zoom_region_params = magnifier_zoom_regions_save (magnifier);
 		    magnifier->priv->root =
@@ -1269,6 +1316,7 @@ magnifier_set_property (BonoboPropertyBag *bag,
 						      NULL);
 		    magnifier->target_display =
 			gdk_display_open (full_display_string);
+		    g_free (magnifier->target_display_name);
 		    magnifier->target_display_name = g_strdup (full_display_string);
 		    if (GTK_IS_WINDOW (magnifier->priv->w)) 
 		    {
@@ -1348,7 +1396,7 @@ magnifier_set_property (BonoboPropertyBag *bag,
 		    magnifier_adjust_source_size (magnifier);
 		break;
 	case MAGNIFIER_CURSOR_SET_PROP:
-		magnifier_init_cursor_set (magnifier, g_strdup (BONOBO_ARG_GET_STRING (arg)));
+		magnifier_init_cursor_set (magnifier, BONOBO_ARG_GET_STRING (arg));
 		DBG (fprintf (stderr, "Setting cursor set: \t%s\n", BONOBO_ARG_GET_STRING (arg)));
 		break;
 	case MAGNIFIER_CURSOR_SIZE_PROP:
@@ -1586,7 +1634,7 @@ impl_magnifier_get_properties (PortableServer_Servant servant,
 		BONOBO_OBJREF (magnifier->property_bag), ev);
 }
 
-GNOME_Magnifier_ZoomRegionList *
+static GNOME_Magnifier_ZoomRegionList *
 impl_magnifier_get_zoom_regions (PortableServer_Servant servant,
 				 CORBA_Environment * ev)
 {
@@ -1678,6 +1726,8 @@ magnifier_properties_init (Magnifier *magnifier)
 
 	def = bonobo_arg_new (BONOBO_ARG_STRING);
 	display_env = getenv ("DISPLAY");
+	if (!display_env)
+		display_env = ":0.0";
 	BONOBO_ARG_SET_STRING (def, display_env);
 
 	bonobo_property_bag_add (magnifier->property_bag,
@@ -1845,10 +1895,10 @@ magnifier_init (Magnifier *magnifier)
 	magnifier->priv = g_new0 (MagnifierPrivate, 1);
 	magnifier_properties_init (magnifier);
 	magnifier->zoom_regions = NULL;
-	magnifier->source_screen_num = 0;
-	magnifier->target_screen_num = 0;
-	magnifier->source_display_name = g_strdup (":0.0");
-	magnifier->target_display_name = g_strdup (":0.0");
+	if (!magnifier->source_display_name)
+		magnifier->source_display_name = g_strdup (":0.0");
+	if (!magnifier->target_display_name)
+		magnifier->target_display_name = g_strdup (":0.0");
 	magnifier->cursor_size_x = 0;
 	magnifier->cursor_size_y = 0;
 	magnifier->cursor_scale_factor = 1.0F;
@@ -1862,9 +1912,10 @@ magnifier_init (Magnifier *magnifier)
 	magnifier->priv->w = NULL;
 	magnifier->priv->use_source_cursor = TRUE;
 	magnifier->priv->cursorlist = NULL;
-	magnifier_init_window (magnifier, 
-			       gdk_display_get_screen (magnifier->target_display, 
-						       magnifier->target_screen_num));
+	if (magnifier->target_display)
+		magnifier_init_window (magnifier, 
+				       gdk_display_get_screen (magnifier->target_display, 
+							       magnifier->target_screen_num));
 	magnifier_init_cursor_set (magnifier, "default");
 
 	mag_timing.process = g_timer_new ();

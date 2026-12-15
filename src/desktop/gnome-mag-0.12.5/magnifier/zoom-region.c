@@ -75,10 +75,10 @@ enum {
 	ZOOM_REGION_TIMING_OUTPUT_PROP,
 	ZOOM_REGION_TIMING_PAN_RATE_PROP,
 	ZOOM_REGION_EXIT_MAGNIFIER
-} PropIdx;
+};
 
 #ifdef DEBUG_CLIENT_CALLS
-gchar* prop_names[ZOOM_REGION_EXIT_MAGNIFIER + 1] = 
+static const gchar *prop_names[ZOOM_REGION_EXIT_MAGNIFIER + 1] = 
 {
     "MANAGED",
     "SMOOTHSCROLL",
@@ -143,8 +143,8 @@ static GdkRectangle zoom_region_rect_from_bounds (ZoomRegion *zoom_region,
 						  const GNOME_Magnifier_RectBounds *bounds);
 static ZoomRegionPixmapCreationError zoom_region_create_pixmap (ZoomRegion *zoom_region);
 
-void
-reset_timing_stats()
+static void
+reset_timing_stats (void)
 {
 	timing_scale_max               = 0;
 	timing_idle_max                = 0;
@@ -160,12 +160,12 @@ reset_timing_stats()
 	mag_timing.idle_total          = 0;
 	mag_timing.frame_total         = 0;
 	mag_timing.update_pixels_total = 0;
-	mag_timing.update_pixels_total = 0;
 	mag_timing.dx_total            = 0;
 	mag_timing.dy_total            = 0;
 	mag_timing.last_frame_val      = 0;
 	mag_timing.last_dy             = 0;
-	g_timer_start (mag_timing.process);
+	if (mag_timing.process)
+		g_timer_start (mag_timing.process);
 }
 
 /** DEBUG STUFF **/
@@ -433,8 +433,17 @@ _coalesce_update_rects (GList *q, int min_coalesce_length)
 	GdkRectangle *v = NULL, *h = NULL;
 	GList *compact_queue = NULL;
 /*	fprintf (stderr, "starting queue length = %d\n", g_list_length (q)); */
-	if (g_list_length (q) < min_coalesce_length) 
-		return g_list_copy (q);
+	if (min_coalesce_length > 0 && g_list_length (q) < (guint) min_coalesce_length)
+	{
+		GList *l;
+		for (l = q; l != NULL; l = l->next)
+		{
+			GdkRectangle *copy = g_new (GdkRectangle, 1);
+			*copy = *(GdkRectangle *) l->data;
+			compact_queue = g_list_prepend (compact_queue, copy);
+		}
+		return g_list_reverse (compact_queue);
+	}
 	while (q)
 	{
 		if (_is_vertical_rect ((GdkRectangle *) (q->data)))
@@ -456,7 +465,11 @@ _coalesce_update_rects (GList *q, int min_coalesce_length)
 			}
 		}
 		else
-			compact_queue = g_list_prepend (compact_queue, q->data);
+		{
+			GdkRectangle *copy = g_new (GdkRectangle, 1);
+			*copy = *(GdkRectangle *) q->data;
+			compact_queue = g_list_prepend (compact_queue, copy);
+		}
 		q = q->next;
 	};
 	if (v)
@@ -494,19 +507,6 @@ _smartbutbroken_coalesce_update_rects (GList *q, int lookahead_n)
 #endif
 
 /** COORDINATE CONVERSIONS **/
-
-/** clip an area in source coords to the exposed target area **/
-static GdkRectangle
-_rectangle_clip_to_rectangle (GdkRectangle area,
-			      GdkRectangle clip_rect)
-{
-        GdkRectangle clipped;
-        clipped.x = MAX (area.x, clip_rect.x);
-        clipped.y = MAX (area.y, clip_rect.y);
-        clipped.width = MIN ((area.x + area.width), (clip_rect.x + clip_rect.width)) - clipped.x;
-        clipped.height = MIN ((area.y + area.height), (clip_rect.y + clip_rect.height)) - clipped.y;
-	return clipped;
-}
 
 static GdkRectangle
 _rectangle_clip_to_bounds (GdkRectangle area,
@@ -559,42 +559,13 @@ zoom_region_clip_to_exposed_target (ZoomRegion *zoom_region,
 }
 
 static GdkRectangle
-zoom_region_clip_to_scaled_pixmap (ZoomRegion *zoom_region,
-				   GdkRectangle area)
-{
-        GdkRectangle pixmap_area = {0, 0, 0, 0};
-	if (zoom_region->priv && zoom_region->priv->pixmap)
-	{
-	    gdk_drawable_get_size (zoom_region->priv->pixmap, &pixmap_area.width, &pixmap_area.height);
-	    return _rectangle_clip_to_rectangle (area, pixmap_area);
-	}
-	else
-	    return area;
-}
-
-static GdkRectangle
 zoom_region_clip_to_window (ZoomRegion *zoom_region,
 			    GdkRectangle area)
 {
-	GdkRectangle window_rect;
-
-	/* we can just return ATM because _rectangle_clip_to_rectangle is unimplemented now */
-
 	return area;
-
-	if (zoom_region->priv->w->window)
-		gdk_drawable_get_size (GDK_DRAWABLE (zoom_region->priv->w->window),
-				       &window_rect.x,
-				       &window_rect.y);
-	else 
-	{
-		window_rect.x = 0;
-		window_rect.y = 0;
-	}
-	return _rectangle_clip_to_rectangle (area, window_rect);
 }
 
-static const GdkRectangle
+static GdkRectangle
 zoom_region_source_rect_from_view_bounds (ZoomRegion *zoom_region,
 					  const GNOME_Magnifier_RectBounds *view_bounds)
 {
@@ -972,11 +943,11 @@ zoom_region_coalesce_updates (ZoomRegion *zoom_region)
 	/* TODO: lock the queue ? */
 	GList *q;
 	int lookahead_n = 4; /* 'distance' to look ahead in queue */
-	int max_qlen = 50;
+	guint max_qlen = 50;
 
 	if (zoom_region->priv && zoom_region->priv->q && g_list_length (zoom_region->priv->q) > max_qlen)
 	{
-		g_list_free (zoom_region->priv->q);
+		g_list_free_full (zoom_region->priv->q, g_free);
 		zoom_region->priv->q = NULL; /* just discard and update everything */
 		/* CAUTION: this can be an expensive operation! */
 		zoom_region_queue_update (zoom_region, zoom_region_rect_from_bounds
@@ -996,7 +967,7 @@ zoom_region_coalesce_updates (ZoomRegion *zoom_region)
 				GList *new;
 				coalesce_copy = (*zoom_region->coalesce_func) (q, lookahead_n);
 				new = g_list_reverse (coalesce_copy);
-				g_list_free (zoom_region->priv->q);
+				g_list_free_full (zoom_region->priv->q, g_free);
 				zoom_region->priv->q = new;
 			}
 			g_list_free (q);
@@ -1141,8 +1112,8 @@ zoom_region_create_pixmap (ZoomRegion *zoom_region)
 	return ZOOM_REGION_ERROR_NO_TARGET_DRAWABLE;
 }
 
-static void
-zoom_region_expose_handler (GtkWindow * w,
+static gboolean
+zoom_region_expose_handler (GtkWidget *w,
 			    GdkEventExpose *event,
 			    gpointer data)
 {
@@ -1167,6 +1138,7 @@ zoom_region_expose_handler (GtkWindow * w,
 		    g_warning ("create-pixmap: no target drawable");
 	}
 	zoom_region_paint (zoom_region, &event->area);
+	return FALSE;
 }
 
 static void
@@ -1395,7 +1367,7 @@ zoom_region_update_pointer (ZoomRegion *zoom_region, gboolean draw_cursor)
 {
 	Magnifier *magnifier;
 	gint mouse_x_return, mouse_y_return;
-	guint mask_return;
+	GdkModifierType mask_return;
 
 #ifdef ZOOM_REGION_DEBUG
 	g_assert (zoom_region->alive);
@@ -1503,30 +1475,26 @@ zoom_region_moveto (ZoomRegion *zoom_region,
 	}
 }
 
-#define invert_rgb(a) \
-(~(a & 0x00FFFFFF) | (a & 0xFF000000))
-
-#define GET_PIXEL(a,i,j,s,b) \
-(*(guint32 *)(memcpy (b,(a) + ((j) * s + (i) * pixel_size_t), pixel_size_t)))
-
-#define PUT_PIXEL(a,i,j,s,b) \
-(memcpy (a + ((j) * s + (i) * pixel_size_t), &(b), pixel_size_t))
-
 static void
 _zoom_region_invert_pixbuf (GdkPixbuf *pixbuf)
 {
 	int rowstride = gdk_pixbuf_get_rowstride (pixbuf);
+	int n_channels = gdk_pixbuf_get_n_channels (pixbuf);
 	int i, j;
 	int w = gdk_pixbuf_get_width (pixbuf);
 	int h = gdk_pixbuf_get_height (pixbuf);
 	guchar *pixels = gdk_pixbuf_get_pixels (pixbuf);
-	guint32 pixval = 0;
-	size_t pixel_size_t = 3; /* FIXME: invalid assumption ? */
+
+	if (n_channels < 3)
+		return;
 
 	for (j = 0; j < h; ++j) {
+		guchar *row = pixels + j * rowstride;
 		for (i = 0; i < w; ++i) {
-			pixval = invert_rgb (GET_PIXEL (pixels, i, j, rowstride, &pixval));
-			PUT_PIXEL (pixels, i, j, rowstride, pixval);
+			guchar *p = row + i * n_channels;
+			p[0] = ~p[0];
+			p[1] = ~p[1];
+			p[2] = ~p[2];
 		}
 	}
 }
@@ -1597,13 +1565,15 @@ zoom_region_get_source_subwindow (ZoomRegion *zoom_region,
 					0, 0,
 					0, 0,
 					width, height);
+			g_object_unref (test_image);
 		}
 		else
 		{
-			zoom_region->priv->source_drawable = gdk_screen_get_root_window (
-				gdk_display_get_screen (
-					magnifier->source_display,
-					magnifier->source_screen_num));
+			zoom_region->priv->source_drawable = g_object_ref (
+				gdk_screen_get_root_window (
+					gdk_display_get_screen (
+						magnifier->source_display,
+						magnifier->source_screen_num)));
 		}
 		if (zoom_region->cache_source)
 		{
@@ -1777,8 +1747,10 @@ zoom_region_update (ZoomRegion *zoom_region,
 			}
 		}
 	} else {
-		if (subimage)
+		if (subimage) {
 			fprintf (stderr, "update on uninitialized zoom region!\n");
+			g_object_unref (subimage);
+		}
 	}
 }
 
@@ -1835,11 +1807,12 @@ zoom_region_process_updates (gpointer data)
 		fprintf (stderr, "qlen=%d\n", g_list_length (zoom_region->priv->q));
 #endif
 		if (last) {
+			GdkRectangle rect = *(GdkRectangle *) last->data;
 			zoom_region->priv->q = g_list_remove_link (zoom_region->priv->q,
 								   last);
-			zoom_region_update (zoom_region,
-					    * (GdkRectangle *) last->data);
+			g_free (last->data);
 			g_list_free (last);
+			zoom_region_update (zoom_region, rect);
 #ifdef DEBUG
 			fputs (".\n", stderr); /* debug output, means we actually did something. */
 #endif
@@ -1854,8 +1827,8 @@ zoom_region_process_updates (gpointer data)
 	}
 }
 
-void
-timing_report(ZoomRegion *zoom_region)
+static void
+timing_report (ZoomRegion *zoom_region)
 {
 	float frame_avg;
 	float x_scroll_incr, y_scroll_incr;
@@ -2125,7 +2098,7 @@ zoom_region_set_viewport (ZoomRegion *zoom_region,
 	if (!zoom_region->priv->w) {
 		zoom_region_init_window (zoom_region);
 	} else {
-	        CORBA_any *any;
+	        CORBA_any *any = NULL;
 		CORBA_Environment ev;
 		Bonobo_PropertyBag properties;
 		Magnifier *magnifier = (Magnifier *) zoom_region->priv->parent;
@@ -2147,9 +2120,14 @@ zoom_region_set_viewport (ZoomRegion *zoom_region,
 		if (!BONOBO_EX (&ev))
 			any = Bonobo_PropertyBag_getValue (
 				properties, "source-display-bounds", &ev);
-		if (!BONOBO_EX (&ev))
+		if (!BONOBO_EX (&ev) && any)
 			zoom_region->priv->source_area =
 				*((GNOME_Magnifier_RectBounds *) any->_value);
+		if (any)
+			CORBA_free (any);
+		if (properties != CORBA_OBJECT_NIL)
+			bonobo_object_release_unref (properties, NULL);
+		CORBA_exception_free (&ev);
 		if (zoom_region->priv->pixmap) 
 			g_object_unref (zoom_region->priv->pixmap);
 		zoom_region_create_pixmap (zoom_region);
@@ -2180,7 +2158,8 @@ zoom_region_get_property (BonoboPropertyBag *bag,
 #ifdef ZOOM_REGION_DEBUG
 	g_assert (zoom_region->alive);
 #endif
-	DBG (fprintf (stderr, "Get zoom-region property: %s\n", prop_names[arg_id]));
+	DBG (fprintf (stderr, "Get zoom-region property: %s\n",
+		      arg_id < G_N_ELEMENTS (prop_names) ? prop_names[arg_id] : "UNKNOWN"));
 
 	switch (arg_id) {
 	case ZOOM_REGION_MANAGED_PROP:
@@ -2257,7 +2236,8 @@ zoom_region_set_property (BonoboPropertyBag *bag,
 #ifdef ZOOM_REGION_DEBUG
 	g_assert (zoom_region->alive);
 #endif
-	DBG (fprintf (stderr, "Set zoom-region property: %s\n", prop_names[arg_id]));
+	DBG (fprintf (stderr, "Set zoom-region property: %s\n",
+		      arg_id < G_N_ELEMENTS (prop_names) ? prop_names[arg_id] : "UNKNOWN"));
 
 	switch (arg_id) {
 	case ZOOM_REGION_MANAGED_PROP:
@@ -2271,8 +2251,9 @@ zoom_region_set_property (BonoboPropertyBag *bag,
 		zoom_region->smooth_scroll_policy = BONOBO_ARG_GET_SHORT (arg);
 		break;
 	case ZOOM_REGION_SMOOTHING_PROP:
-		zoom_region->smoothing = BONOBO_ARG_GET_STRING (arg);
-		if (!strncmp (zoom_region->smoothing, "bilinear", 8))
+		g_free (zoom_region->smoothing);
+		zoom_region->smoothing = g_strdup (BONOBO_ARG_GET_STRING (arg));
+		if (zoom_region->smoothing && !strncmp (zoom_region->smoothing, "bilinear", 8))
 			zoom_region->priv->gdk_interp_type = GDK_INTERP_BILINEAR;
 		else 
 			zoom_region->priv->gdk_interp_type = GDK_INTERP_NEAREST;
@@ -2280,8 +2261,10 @@ zoom_region_set_property (BonoboPropertyBag *bag,
 		break;
 	case ZOOM_REGION_TESTPATTERN_PROP:
 		zoom_region->priv->test = BONOBO_ARG_GET_BOOLEAN (arg);
-		if (zoom_region->priv->source_drawable)
+		if (zoom_region->priv->source_drawable) {
 			g_object_unref (zoom_region->priv->source_drawable);
+			zoom_region->priv->source_drawable = NULL;
+		}
 		zoom_region_update_current (zoom_region);
 		break;
 	case ZOOM_REGION_CONTRAST_PROP:
@@ -2394,9 +2377,12 @@ zoom_region_pan_test (gpointer data)
 	else
 		pixels_at_speed = 0.0;
 
-    /* Wait until it is actually necessary to update the screen */
-    if ((int)(last_pixels_at_speed) == (int)(pixels_at_speed))
-        return TRUE;
+	/* Wait until it is actually necessary to update the screen */
+	if ((int)(last_pixels_at_speed) == (int)(pixels_at_speed))
+		return TRUE;
+
+	if (screen_height <= height)
+		return FALSE;
 
 	pixel_position = (int)(pixels_at_speed) % (screen_height - height);
 	counter = (int)(pixels_at_speed) / (screen_height - height);
@@ -2426,6 +2412,7 @@ zoom_region_pan_test (gpointer data)
 	if (counter > zoom_region->timing_iterations - 1)
 		zoom_region->exit_magnifier = TRUE;
 
+	CORBA_exception_init (&ev);
 	zoom_regions = GNOME_Magnifier_Magnifier_getZoomRegions (
 		BONOBO_OBJREF (magnifier), &ev);
 
@@ -2433,6 +2420,8 @@ zoom_region_pan_test (gpointer data)
 		GNOME_Magnifier_ZoomRegion_setROI (
 			zoom_regions->_buffer[0], &roi, &ev);
 	}
+	CORBA_free (zoom_regions);
+	CORBA_exception_free (&ev);
 
 	if (!finished_update) {
 		zoom_region_process_updates(zoom_region);
@@ -2462,7 +2451,11 @@ impl_zoom_region_set_roi (PortableServer_Servant servant,
 		      bounds->x1, bounds->y1, bounds->x2, bounds->y2));
 
 	/* if these bounds are clearly bogus, warn and ignore */
-	if (!bounds || (bounds->x2 <= bounds->x1)
+	if (!bounds) {
+	    g_warning ("Bad bounds request (NULL), ignoring.\n");
+	    return;
+	}
+	if ((bounds->x2 <= bounds->x1)
 	    || (bounds->y2 < bounds->y1) || 
 	    ((bounds->x1 + bounds->x2)/2 < 0) || 
 	    ((bounds->y1 + bounds->y2)/2 < 0))
@@ -2541,11 +2534,13 @@ impl_zoom_region_set_mag_factor (PortableServer_Servant servant,
 				(Magnifier *) zoom_region->priv->parent), ev);
 	any = Bonobo_PropertyBag_getValue (
 		properties, "source-display-bounds", ev);
-	if (!BONOBO_EX (ev))
+	if (!BONOBO_EX (ev) && any)
 		zoom_region->priv->source_area =
 			*((GNOME_Magnifier_RectBounds *) any->_value);
 	else
 		retval = CORBA_FALSE;
+	if (any)
+		CORBA_free (any);
 
 	zoom_region->xscale = mag_factor_x;
 	zoom_region->yscale = mag_factor_y;
@@ -2676,10 +2671,14 @@ zoom_region_do_dispose (ZoomRegion *zoom_region)
 			zoom_region->priv->expose_handler_id);
 		zoom_region->priv->expose_handler_id = 0;
 	}
-	if (zoom_region->priv && zoom_region->priv->update_pointer_id)
+	if (zoom_region->priv && zoom_region->priv->update_pointer_id) {
 	    g_source_remove (zoom_region->priv->update_pointer_id);
-	if (zoom_region->priv && zoom_region->priv->update_handler_id)
+	    zoom_region->priv->update_pointer_id = 0;
+	}
+	if (zoom_region->priv && zoom_region->priv->update_handler_id) {
 	    g_source_remove (zoom_region->priv->update_handler_id);
+	    zoom_region->priv->update_handler_id = 0;
+	}
 	g_idle_remove_by_data (zoom_region);
 	
 #ifdef ZOOM_REGION_DEBUG
@@ -3007,12 +3006,16 @@ zoom_region_init (ZoomRegion *zoom_region)
 		GNOME_Magnifier_ZoomRegion_SCROLL_SMOOTH;
 	zoom_region->invert = FALSE;
 	zoom_region->cache_source = FALSE;
+	zoom_region->smoothing = g_strdup ("none");
+	zoom_region->contrast = 1.0;
+	zoom_region->xscale = 1.0;
+	zoom_region->yscale = 1.0;
 	zoom_region->border_size = 0;
 	zoom_region->border_color = 0;
 	zoom_region->roi.x1 = 0;
-	zoom_region->roi.x1 = 0;
+	zoom_region->roi.y1 = 0;
 	zoom_region->roi.x2 = 1;
-	zoom_region->roi.x2 = 1;
+	zoom_region->roi.y2 = 1;
 	zoom_region->x_align_policy = GNOME_Magnifier_ZoomRegion_ALIGN_CENTER;
 	zoom_region->y_align_policy = GNOME_Magnifier_ZoomRegion_ALIGN_CENTER;
 	zoom_region->coalesce_func = _coalesce_update_rects;
@@ -3046,32 +3049,47 @@ zoom_region_finalize (GObject *region)
 
 	DBG(g_message ("finalizing region %p", zoom_region));
 
-	if (zoom_region->priv && zoom_region->priv->q) 
-	{
-		g_list_free (zoom_region->priv->q);
-		zoom_region->priv->q = NULL;
+	if (zoom_region->priv) {
+		if (zoom_region->priv->q) 
+		{
+			g_list_free_full (zoom_region->priv->q, g_free);
+			zoom_region->priv->q = NULL;
+		}
+		if (GTK_IS_WIDGET (zoom_region->priv->w) &&
+		    GTK_IS_CONTAINER (zoom_region->priv->border))
+			gtk_container_remove (GTK_CONTAINER (zoom_region->priv->border),
+					      GTK_WIDGET (zoom_region->priv->w));
+		if (GTK_IS_WIDGET (zoom_region->priv->border) &&
+		    zoom_region->priv->parent &&
+		    GTK_IS_CONTAINER (((Magnifier *) zoom_region->priv->parent)->priv->canvas))
+			gtk_container_remove (GTK_CONTAINER (((Magnifier *) 
+							      zoom_region->priv->parent)->priv->canvas),
+					      GTK_WIDGET (zoom_region->priv->border));
+		if (zoom_region->priv->source_drawable)
+		    g_object_unref (zoom_region->priv->source_drawable);
+		if (zoom_region->priv->source_pixbuf_cache) 
+		    g_object_unref (zoom_region->priv->source_pixbuf_cache);
+		if (zoom_region->priv->scaled_pixbuf) 
+		    g_object_unref (zoom_region->priv->scaled_pixbuf);
+		if (zoom_region->priv->pixmap) 
+		    g_object_unref (zoom_region->priv->pixmap);
+		zoom_region->priv->pixmap = NULL;
+		zoom_region->priv->parent = NULL;
+		if (zoom_region->priv->cursor_backing_pixels) 
+		    g_object_unref (zoom_region->priv->cursor_backing_pixels);
+		if (zoom_region->priv->border_gc) 
+		    g_object_unref (zoom_region->priv->border_gc);
+		if (zoom_region->priv->default_gc)
+		    g_object_unref (zoom_region->priv->default_gc);
+		if (zoom_region->priv->paint_cursor_gc)
+		    g_object_unref (zoom_region->priv->paint_cursor_gc);
+		if (zoom_region->priv->crosswire_gc)
+		    g_object_unref (zoom_region->priv->crosswire_gc);
+		g_free (zoom_region->priv);
+		zoom_region->priv = NULL;
 	}
-	if (GTK_IS_WIDGET (zoom_region->priv->w))
-		gtk_container_remove (GTK_CONTAINER (zoom_region->priv->border),
-				      GTK_WIDGET (zoom_region->priv->w));
-	if (GTK_IS_WIDGET (zoom_region->priv->border))
-		gtk_container_remove (GTK_CONTAINER (((Magnifier *) 
-						      zoom_region->priv->parent)->priv->canvas),
-				      GTK_WIDGET (zoom_region->priv->border));
-	if (zoom_region->priv->source_pixbuf_cache) 
-	    g_object_unref (zoom_region->priv->source_pixbuf_cache);
-	if (zoom_region->priv->scaled_pixbuf) 
-	    g_object_unref (zoom_region->priv->scaled_pixbuf);
-	if (zoom_region->priv->pixmap) 
-	    g_object_unref (zoom_region->priv->pixmap);
-	zoom_region->priv->pixmap = NULL;
-	zoom_region->priv->parent = NULL;
-	if (zoom_region->priv->cursor_backing_pixels) 
-	    g_object_unref (zoom_region->priv->cursor_backing_pixels);
-	if (zoom_region->priv->border_gc) 
-	    g_object_unref (zoom_region->priv->border_gc);
-	g_free (zoom_region->priv);
-	zoom_region->priv = NULL;
+	g_free (zoom_region->smoothing);
+	zoom_region->smoothing = NULL;
 #ifdef ZOOM_REGION_DEBUG
 	zoom_region->alive = FALSE;
 #endif

@@ -35,7 +35,7 @@
 
 #define ENV_STRING_MAX_SIZE 128
 
-GNOME_Magnifier_ZoomRegion zoom_region;
+static GNOME_Magnifier_ZoomRegion zoom_region;
 
 typedef struct {
 	gchar *target_display;
@@ -49,7 +49,7 @@ typedef struct {
 	int   mouse_poll_time;
 	int   cursor_size;
 	float cursor_scale_factor;
-	guint32 cursor_color;
+	unsigned long cursor_color;
 	int   vertical_split;
 	int   horizontal_split;
 	int   fullscreen;
@@ -100,7 +100,7 @@ static MagnifierOptions global_options = { ":0.0",
 					   0
                                          };
 
-struct poptOption magnifier_options [] = {
+static struct poptOption magnifier_options [] = {
 	{"target-display", 't', POPT_ARG_STRING, &global_options.target_display, 't', "specify display on which to show magnified view", NULL},
 	{"source-display", 's', POPT_ARG_STRING, &global_options.source_display, 's', "specify display to magnify", NULL},
 	{"cursor-set", '\0', POPT_ARG_STRING, &global_options.cursor_set, '\0', "cursor set to use in target display", NULL},
@@ -129,7 +129,7 @@ struct poptOption magnifier_options [] = {
 	{"override-redirect", '\0', POPT_ARG_NONE, &global_options.is_override_redirect, '\0', "make the magnifier window totally unmanaged by the window manager", NULL},
 	{"ignore-damage", '\0', POPT_ARG_NONE, &global_options.ignore_damage, '\0', "ignore the X server DAMAGE extension, if present", NULL},
 	POPT_AUTOHELP
-	{NULL, 0, 0, NULL, 0, 0}
+	{NULL, 0, 0, NULL, 0, NULL, NULL}
 };
 
 static void
@@ -164,11 +164,15 @@ magnifier_main_test_image (gpointer data)
 		if (timing_counter > global_options.timing_iterations) {
   			CORBA_exception_init (&ev);
 	  		properties = GNOME_Magnifier_ZoomRegion_getProperties (zoom_region, &ev);
-			if (BONOBO_EX (&ev))
+			if (BONOBO_EX (&ev)) {
 				fprintf (stderr, "EXCEPTION\n");
-
-	  		bonobo_pbclient_set_boolean (properties, "exit-magnifier",
-				       TRUE, &ev);
+				CORBA_exception_free (&ev);
+			} else {
+		  		bonobo_pbclient_set_boolean (properties, "exit-magnifier",
+					       TRUE, &ev);
+				CORBA_exception_free (&ev);
+				bonobo_object_release_unref (properties, NULL);
+			}
 		}
 	}
 
@@ -226,6 +230,8 @@ magnifier_main_test_image (gpointer data)
 		GNOME_Magnifier_ZoomRegion_setROI (
 			zoom_regions->_buffer[0], &roi, &ev);
 	}
+	CORBA_free (zoom_regions);
+	CORBA_exception_free (&ev);
 
 	return TRUE;
 }
@@ -237,11 +243,10 @@ magnifier_main_pan_image (gpointer data)
 {
   Magnifier *magnifier = (Magnifier *) data;
   GNOME_Magnifier_ZoomRegionList *zoom_regions;
-  GNOME_Magnifier_ZoomRegion zoom_region;
+  GNOME_Magnifier_ZoomRegion region;
   CORBA_Environment ev;
   GNOME_Magnifier_RectBounds roi;
   int mouse_x_return, mouse_y_return;
-  int w, h;
   GdkModifierType mask_return;
 
   CORBA_exception_init (&ev);
@@ -258,8 +263,6 @@ magnifier_main_pan_image (gpointer data)
 	  {
 		  last_x = mouse_x_return;
 		  last_y = mouse_y_return;
-		  w = (magnifier->target_bounds.x2 - magnifier->target_bounds.x1);
-		  h = (magnifier->target_bounds.y2 - magnifier->target_bounds.y1);
 		  roi.x1 = mouse_x_return;
 		  roi.y1 = mouse_y_return;
 		  roi.x2 = roi.x1 + 1;
@@ -271,32 +274,36 @@ magnifier_main_pan_image (gpointer data)
 				  &ev);
 		  if (zoom_regions && (zoom_regions->_length > 0))
 		  {
-			  int i;
+			  CORBA_unsigned_long i;
 			  for (i = 0; i < zoom_regions->_length; ++i)
 			  {
 				  /* fprintf (stderr, "panning region %d\n", i);*/
-				  zoom_region =
+				  region =
 					  CORBA_Object_duplicate (
 						  ( (CORBA_Object *)
 						    (zoom_regions->_buffer))[i], &ev);
-				  if (zoom_region != CORBA_OBJECT_NIL) {
-					  GNOME_Magnifier_ZoomRegion_setROI (zoom_region,
+				  if (region != CORBA_OBJECT_NIL) {
+					  GNOME_Magnifier_ZoomRegion_setROI (region,
 									     &roi,
 									     &ev);
+					  CORBA_Object_release (region, &ev);
 				  } else fprintf (stderr, "nil region!\n");
 			  }
 		  }
+		  CORBA_free (zoom_regions);
 	  }
+	  CORBA_exception_free (&ev);
 	  return TRUE;
   }
   
+  CORBA_exception_free (&ev);
   return FALSE;
 }
 
 static int
 magnifier_main_refresh_all (gpointer data)
 {
-	int i;
+	CORBA_unsigned_long i;
 	Magnifier *magnifier = data;
 	CORBA_any *dirty_bounds_any;
 	CORBA_Environment ev;
@@ -314,7 +321,7 @@ magnifier_main_refresh_all (gpointer data)
 		&ev);
 
 #ifdef DEBUG_REFRESH
-	fprintf (stderr, "refreshing %d regions\n", regions->_length);
+	fprintf (stderr, "refreshing %d regions\n", regions ? regions->_length : 0);
 #endif
 
 	properties = GNOME_Magnifier_Magnifier_getProperties (BONOBO_OBJREF (magnifier), &ev);
@@ -322,6 +329,9 @@ magnifier_main_refresh_all (gpointer data)
 	dirty_bounds_any = Bonobo_PropertyBag_getValue (properties, "source-display-bounds", &ev);
 	if (BONOBO_EX (&ev)) {
 		g_warning ("Error getting source-display-bounds");
+		CORBA_exception_free (&ev);
+		bonobo_object_release_unref (properties, NULL);
+		CORBA_free (regions);
 		bonobo_main_quit ();
 		return FALSE;
 	}
@@ -331,11 +341,16 @@ magnifier_main_refresh_all (gpointer data)
 	  fprintf (stderr, "region to update: %d %d %d %d\n",
 		 dirty_bounds->x1, dirty_bounds->y1, dirty_bounds->x2, dirty_bounds->y2);
 
-	for (i = 0; i < regions->_length; ++i)
-		GNOME_Magnifier_ZoomRegion_markDirty (
-			regions->_buffer [i], dirty_bounds, &ev);
+	if (regions) {
+		for (i = 0; i < regions->_length; ++i)
+			GNOME_Magnifier_ZoomRegion_markDirty (
+				regions->_buffer [i], dirty_bounds, &ev);
+	}
 
+	CORBA_free (dirty_bounds_any);
+	CORBA_free (regions);
 	bonobo_object_release_unref (properties, NULL);
+	CORBA_exception_free (&ev);
 
 	return TRUE;
 }
@@ -376,9 +391,7 @@ main (int argc, char** argv)
    * servers yet.
    **/
   if (global_options.target_display) {
-	  gchar *string;
-	  string = g_strconcat ("DISPLAY=", global_options.target_display, NULL);
-	  putenv (string);
+	  g_setenv ("DISPLAY", global_options.target_display, TRUE);
   }
 
   if (global_options.timing_pan_rate && global_options.timing_iterations == 0)
@@ -398,7 +411,10 @@ main (int argc, char** argv)
   
   properties = GNOME_Magnifier_Magnifier_getProperties (
 	  BONOBO_OBJREF (magnifier), &ev);
-  if (ev._major != CORBA_NO_EXCEPTION) fprintf (stderr, "EXCEPTION\n");
+  if (ev._major != CORBA_NO_EXCEPTION) {
+	  fprintf (stderr, "EXCEPTION\n");
+	  CORBA_exception_free (&ev);
+  }
 
   if (global_options.source_display)
 	  bonobo_pbclient_set_string (properties, "source-display-screen",
@@ -425,7 +441,7 @@ main (int argc, char** argv)
 
   if (global_options.cursor_color)
 	  bonobo_pbclient_set_ulong (properties, "cursor-color",
-				     global_options.cursor_color, 
+				     (CORBA_unsigned_long) global_options.cursor_color, 
 				     NULL);
 
   fullwidth = screen_width = gdk_screen_get_width (
@@ -486,8 +502,10 @@ main (int argc, char** argv)
 			  &ev);
 	  
 	  properties = GNOME_Magnifier_ZoomRegion_getProperties (zoom_region, &ev);
-	  if (BONOBO_EX (&ev))
+	  if (BONOBO_EX (&ev)) {
 		  fprintf (stderr, "EXCEPTION\n");
+		  CORBA_exception_free (&ev);
+	  }
 
 	  scroll_policy = global_options.smooth_scroll ?
 		  GNOME_Magnifier_ZoomRegion_SCROLL_SMOOTHEST :
@@ -528,11 +546,11 @@ main (int argc, char** argv)
   if (global_options.timing_pan_rate)
   {
 	  GNOME_Magnifier_ZoomRegionList *zoom_regions;
-	  GNOME_Magnifier_RectBounds roi;
-	  roi.x1 = 100;
-	  roi.x2 = 100 + (screen_width / global_options.zoom_factor);
-	  roi.y1 = 0;
-	  roi.y2 = screen_height / global_options.zoom_factor;
+	  GNOME_Magnifier_RectBounds pan_roi;
+	  pan_roi.x1 = 100;
+	  pan_roi.x2 = 100 + (screen_width / global_options.zoom_factor);
+	  pan_roi.y1 = 0;
+	  pan_roi.y2 = screen_height / global_options.zoom_factor;
 	  
 	  zoom_regions = GNOME_Magnifier_Magnifier_getZoomRegions (
 		  BONOBO_OBJREF (magnifier), &ev);
@@ -540,8 +558,9 @@ main (int argc, char** argv)
 	  if (zoom_regions && (zoom_regions->_length > 0))
 	  {
 		  GNOME_Magnifier_ZoomRegion_setROI (
-			  zoom_regions->_buffer[0], &roi, &ev);
+			  zoom_regions->_buffer[0], &pan_roi, &ev);
 	  }
+	  CORBA_free (zoom_regions);
   }
   else if (global_options.timing_iterations)
   {
@@ -571,6 +590,10 @@ main (int argc, char** argv)
   
   if (pan_handle)
 	  g_source_remove (pan_handle);
+
+  CORBA_free (roi);
+  CORBA_free (viewport);
+  CORBA_exception_free (&ev);
 
   return 0;
 }

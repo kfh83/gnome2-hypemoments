@@ -81,6 +81,7 @@ foreach component : [
 	'gnome-volume-manager',
 	'system-tools-backends',
 	'gnome-speech',
+	'gnome-mag',
 ]
 	subproject(component)
 endforeach

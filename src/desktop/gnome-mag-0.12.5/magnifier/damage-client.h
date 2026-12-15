@@ -19,8 +19,12 @@
  * Boston, MA 02111-1307, USA.
  */
 
+#ifndef DAMAGE_CLIENT_H_
+#define DAMAGE_CLIENT_H_
+
 #include <gdk/gdkx.h>
 #include <gtk/gtk.h>
+#include "magnifier.h"
 
 gboolean
 magnifier_damage_reset (gpointer data);
@@ -28,5 +32,4 @@ magnifier_damage_reset (gpointer data);
 gboolean
 magnifier_damage_client_init (Magnifier *magnifier);
 
-GdkFilterReturn
-magnifier_damage_filter (GdkXEvent *xevent, GdkEvent *event, gpointer data);
+#endif /* DAMAGE_CLIENT_H_ */
