@@ -53,8 +53,10 @@
 #define BOTTOM_PANE_KEY		"BottomPane"
 #define WINDOW_INFO_KEY		"BonoboMDIWindowInfo"
 
-static void            bonobo_mdi_class_init     (BonoboMDIClass  *);
-static void            bonobo_mdi_instance_init  (BonoboMDI *);
+static void            bonobo_mdi_class_init     (gpointer g_class,
+						  gpointer class_data);
+static void            bonobo_mdi_instance_init  (GTypeInstance *instance,
+						  gpointer g_class);
 static void            bonobo_mdi_finalize       (GObject *);
 
 static void            child_list_activated_cb   (BonoboUIComponent *uic, gpointer user_data, 
@@ -117,7 +119,7 @@ struct _BonoboMDIPrivate
 	GtkPositionType tab_pos;
 
 	guint 		 signal_id;
-	gint 		 in_drag : 1;
+	guint 		 in_drag : 1;
 	gint		 x_start, y_start;
 
 	gchar 		*mdi_name; 
@@ -157,35 +159,38 @@ static guint mdi_signals [LAST_SIGNAL] = { 0 };
 GType
 bonobo_mdi_get_type (void)
 {
-	static GType bonobo_mdi_type = 0;
+	static gsize bonobo_mdi_type = 0;
 
-  	if (bonobo_mdi_type == 0)
+  	if (g_once_init_enter (&bonobo_mdi_type))
     	{
       		static const GTypeInfo our_info =
       		{
         		sizeof (BonoboMDIClass),
         		NULL,		/* base_init */
         		NULL,		/* base_finalize */
-        		(GClassInitFunc) bonobo_mdi_class_init,
+        		bonobo_mdi_class_init,
         		NULL,           /* class_finalize */
         		NULL,           /* class_data */
         		sizeof (BonoboMDI),
         		0,              /* n_preallocs */
-        		(GInstanceInitFunc) bonobo_mdi_instance_init
+        		bonobo_mdi_instance_init,
+        		NULL            /* value_table */
       		};
 
-      		bonobo_mdi_type = g_type_register_static (G_TYPE_OBJECT,
-                				    "BonoboMDI",
-                                       	 	    &our_info,
-                                       		    0);
+      		GType type = g_type_register_static (G_TYPE_OBJECT,
+                				     "BonoboMDI",
+                                        	     &our_info,
+                                        	     0);
+		g_once_init_leave (&bonobo_mdi_type, type);
     	}
 
-	return bonobo_mdi_type;
+	return (GType) bonobo_mdi_type;
 }
 
 static void 
-bonobo_mdi_class_init (BonoboMDIClass *class)
+bonobo_mdi_class_init (gpointer g_class, gpointer class_data)
 {
+	BonoboMDIClass *class = (BonoboMDIClass *) g_class;
 	GObjectClass *object_class;
 	
 	object_class = (GObjectClass*) class;
@@ -369,8 +374,10 @@ bonobo_mdi_destroy (BonoboMDI *mdi)
 	
 
 static void 
-bonobo_mdi_instance_init (BonoboMDI *mdi)
+bonobo_mdi_instance_init (GTypeInstance *instance, gpointer g_class)
 {
+	BonoboMDI *mdi = (BonoboMDI *) instance;
+
 	gedit_debug (DEBUG_MDI, "");
 
 	g_return_if_fail (BONOBO_IS_MDI (mdi));
@@ -1659,7 +1666,7 @@ bonobo_mdi_add_views (BonoboMDI *mdi, GSList *children, gboolean set_view)
 
 		if (bonobo_mdi_add_view_real (mdi, 
 					      BONOBO_MDI_CHILD (children->data), 
-					      set_view && (i == 0)));
+					      set_view && (i == 0)))
 		{
 			++i;
 		}

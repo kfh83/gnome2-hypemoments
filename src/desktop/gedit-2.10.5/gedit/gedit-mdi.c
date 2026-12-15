@@ -56,9 +56,6 @@
 #include "gedit-utils.h"
 #include "gedit-plugins-engine.h"
 #include "gedit-output-window.h"
-#include "recent-files/egg-recent-view-bonobo.h"
-#include "recent-files/egg-recent-view-gtk.h"
-#include "recent-files/egg-recent-model.h"
 #include "gedit-languages-manager.h"
 #include "dialogs/gedit-close-confirmation-dialog.h"
 
@@ -67,7 +64,6 @@
 
 #include <gconf/gconf-client.h>
 
-#define RECENT_KEY 		"GeditRecent"
 #define OUTPUT_WINDOW_KEY	"GeditOutputWindow"
 
 struct _GeditMDIPrivate
@@ -87,8 +83,10 @@ struct _GeditWindowPrefs
 	gboolean output_window_visible;
 };
 
-static void gedit_mdi_class_init 	(GeditMDIClass	*klass);
-static void gedit_mdi_init 		(GeditMDI 	*mdi);
+static void gedit_mdi_class_init 	(gpointer 	 g_class,
+					 gpointer 	 class_data);
+static void gedit_mdi_init 		(GTypeInstance 	*instance,
+					 gpointer 	 g_class);
 static void gedit_mdi_finalize 		(GObject 	*object);
 
 static void gedit_mdi_app_created_handler	(BonoboMDI *mdi, BonoboWindow *win);
@@ -167,38 +165,40 @@ static gint n_drag_types = sizeof (drag_types) / sizeof (drag_types [0]);
 GType
 gedit_mdi_get_type (void)
 {
-	static GType mdi_type = 0;
+	static gsize mdi_type = 0;
 
-  	if (mdi_type == 0)
+  	if (g_once_init_enter (&mdi_type))
     	{
       		static const GTypeInfo our_info =
       		{
         		sizeof (GeditMDIClass),
         		NULL,		/* base_init */
         		NULL,		/* base_finalize */
-        		(GClassInitFunc) gedit_mdi_class_init,
+        		gedit_mdi_class_init,
         		NULL,           /* class_finalize */
         		NULL,           /* class_data */
         		sizeof (GeditMDI),
         		0,              /* n_preallocs */
-        		(GInstanceInitFunc) gedit_mdi_init
+        		gedit_mdi_init,
+        		NULL            /* value_table */
       		};
 
-      		mdi_type = g_type_register_static (BONOBO_TYPE_MDI,
-                				    "GeditMDI",
-                                       	 	    &our_info,
-                                       		    0);
+      		GType type = g_type_register_static (BONOBO_TYPE_MDI,
+                				     "GeditMDI",
+                                        	     &our_info,
+                                        	     0);
+		g_once_init_leave (&mdi_type, type);
     	}
 
-	return mdi_type;
+	return (GType) mdi_type;
 }
 
 static void
-gedit_mdi_class_init (GeditMDIClass *klass)
+gedit_mdi_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *object_class = G_OBJECT_CLASS (klass);
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 
-  	parent_class = g_type_class_peek_parent (klass);
+  	parent_class = g_type_class_peek_parent (g_class);
 
   	object_class->finalize = gedit_mdi_finalize;
 
@@ -237,70 +237,22 @@ menu_position_under_widget (GtkMenu *menu, int *x, int *y,
 	*y = CLAMP (*y, 0, MAX (0, screen_height - requisition.height));
 }
 
-#define MAX_URI_LEN 100
-
-static void
-tooltip_func (GtkTooltips   *tooltips,
-	      GtkWidget     *menu,
-	      EggRecentItem *item,
-	      gpointer       user_data)
-{
-	gchar *tip;
-	gchar *uri_for_display;
-	gchar *trunc_uri;
-
-	uri_for_display = egg_recent_item_get_uri_for_display (item);
-	g_return_if_fail (uri_for_display != NULL);
-
-	trunc_uri = gedit_utils_str_middle_truncate (uri_for_display, 
-						     MAX_URI_LEN);
-	g_free (uri_for_display);
-							     
-	/* Translators: %s is a URI */
-	tip = g_strdup_printf (_("Open '%s'"), trunc_uri);
-
-	g_free (trunc_uri);
-
-	gtk_tooltips_set_tip (tooltips, GTK_WIDGET (menu), tip, NULL);
-
-	g_free (tip);
-}
-
 static gboolean
 open_button_pressed_cb (GtkWidget *widget,
 			GdkEventButton *event,
 			gpointer *user_data)
 {
 	static GtkWidget *menu;
-	GeditMDI *mdi;
 
 	g_return_val_if_fail (GTK_IS_BUTTON (widget), FALSE);
 	g_return_val_if_fail (GEDIT_IS_MDI (user_data), FALSE);
-
-	mdi = GEDIT_MDI (user_data);
 
 	gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (widget), TRUE);
 
 	if (menu == NULL)
 	{
-		EggRecentViewGtk *view;
-		EggRecentModel *model;
-
-		model = gedit_recent_get_model ();
-
-		menu = gtk_menu_new ();
+		menu = gedit_recent_create_menu ();
 		gtk_widget_show (menu);
-		view = egg_recent_view_gtk_new (menu, NULL);
-		g_signal_connect (view, "activate",
-				  G_CALLBACK (gedit_file_open_recent), NULL);
-		egg_recent_view_gtk_show_icons (view, TRUE);
-		egg_recent_view_gtk_show_numbers (view, FALSE);
-		egg_recent_view_gtk_set_tooltip_func (view, tooltip_func, NULL);
-
-		/* elipsize if if gets too large */
-		egg_recent_view_gtk_set_label_width (view, 50);
-
-		egg_recent_view_set_model (EGG_RECENT_VIEW (view), model);
 	}
 
 	gnome_popup_menu_do_popup_modal (menu,
@@ -362,8 +314,10 @@ gedit_mdi_add_open_button (GeditMDI *mdi, BonoboUIComponent *ui_component,
 }
 
 static void 
-gedit_mdi_init (GeditMDI  *mdi)
+gedit_mdi_init (GTypeInstance *instance, gpointer g_class)
 {
+	GeditMDI *mdi = (GeditMDI *) instance;
+
 	gedit_debug (DEBUG_MDI, "START");
 
 	bonobo_mdi_construct (BONOBO_MDI (mdi), 
@@ -450,23 +404,6 @@ gedit_mdi_new (void)
 	return mdi;
 }
 
-static gchar* 
-tip_func (EggRecentItem *item, gpointer user_data)
-{
-	gchar *tip;
-	gchar *uri_for_display;
-
-	uri_for_display = egg_recent_item_get_uri_for_display (item);
-	g_return_val_if_fail (uri_for_display != NULL, NULL);
-	
-	/* Translators: %s is a URI */
-	tip = g_strdup_printf (_("Open '%s'"), uri_for_display);
-
-	g_free (uri_for_display);
-
-	return tip;
-}
-
 static void
 gedit_mdi_app_created_handler (BonoboMDI *mdi, BonoboWindow *win)
 {
@@ -474,8 +411,6 @@ gedit_mdi_app_created_handler (BonoboMDI *mdi, BonoboWindow *win)
 
 	BonoboControl *control;
 	BonoboUIComponent *ui_component;
-	EggRecentView *view;
-	EggRecentModel *model;
 	GeditWindowPrefs *prefs;
 	GdkWindowState state;
 	
@@ -575,20 +510,8 @@ gedit_mdi_app_created_handler (BonoboMDI *mdi, BonoboWindow *win)
 			(BonoboUIListenerFn)gedit_mdi_view_menu_item_toggled_handler, 
 			(gpointer)win);
 	
-	/* add a GeditRecentView object */
-	model = gedit_recent_get_model ();
-	view = EGG_RECENT_VIEW (egg_recent_view_bonobo_new (
-					ui_component, "/menu/File/Recents"));
-	egg_recent_view_bonobo_show_icons (EGG_RECENT_VIEW_BONOBO (view), FALSE);
-	egg_recent_view_bonobo_set_tooltip_func (EGG_RECENT_VIEW_BONOBO (view), tip_func, NULL);
-	
-	egg_recent_view_set_model (view, model);
-
-	g_signal_connect (G_OBJECT (view), "activate",
-			  G_CALLBACK (gedit_file_open_recent), NULL);
-	
-	g_object_set_data_full (G_OBJECT (win), RECENT_KEY, view,
-				g_object_unref);
+	/* add recent files menu */
+	gedit_recent_attach_bonobo_ui (ui_component, "/menu/File/Recents", G_OBJECT (win));
 
 		
 	/* Set window state and size, but only if the session is not being restored */
@@ -780,7 +703,7 @@ gedit_mdi_drag_data_received_handler (GtkWidget *widget,
 					    view);
 	}
 					
-	list = gnome_vfs_uri_list_parse (selection_data->data);
+	list = gnome_vfs_uri_list_parse ((const char*) selection_data->data);
 	p = list;
 
 	while (p != NULL)
@@ -801,8 +724,7 @@ gedit_mdi_drag_data_received_handler (GtkWidget *widget,
 
 	gedit_file_open_uri_list (file_list, NULL, 0, FALSE);	
 	
-	g_slist_foreach (file_list, (GFunc)g_free, NULL);	
-	g_slist_free (file_list);
+	g_slist_free_full (file_list, g_free);
 }
 
 /*
@@ -1748,24 +1670,9 @@ gedit_mdi_set_active_window_find_verbs_sensitivity (BonoboMDI *mdi)
 }
 
 
-EggRecentView *
-gedit_mdi_get_recent_view_from_window (BonoboWindow *win)
-{
-	gpointer r;
-	gedit_debug (DEBUG_MDI, "");
-
-	r = g_object_get_data (G_OBJECT (win), RECENT_KEY);
-	
-	return (r != NULL) ? EGG_RECENT_VIEW (r) : NULL;
-}
-
 static void
 gedit_mdi_close_output_window_cb (GtkWidget *widget, gpointer user_data)
 {
-	BonoboWindow *bw;
-	
-	bw = BONOBO_WINDOW (user_data);
-
 	gtk_widget_hide (widget);
 }
 
@@ -1999,8 +1906,7 @@ replace_spaces_with_underscores (const gchar* text)
 static void
 slist_deep_free (GSList *list)
 {
-	g_slist_foreach (list, (GFunc) g_free, NULL);
-	g_slist_free (list);
+	g_slist_free_full (list, g_free);
 }
 	
 static gboolean

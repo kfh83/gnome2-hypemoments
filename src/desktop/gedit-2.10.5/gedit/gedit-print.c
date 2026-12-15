@@ -216,7 +216,7 @@ get_print_dialog (GeditPrintJobInfo *pji)
 	dialog = g_object_new (GNOME_TYPE_PRINT_DIALOG, "print_config", config, NULL);
 	
 	gnome_print_dialog_construct (GNOME_PRINT_DIALOG (dialog), 
-				      _("Print"),
+				      (const guchar *) _("Print"),
 			              GNOME_PRINT_DIALOG_RANGE | GNOME_PRINT_DIALOG_COPIES);
 
 	lines = gtk_text_buffer_get_line_count (GTK_TEXT_BUFFER (pji->doc));
@@ -225,7 +225,7 @@ get_print_dialog (GeditPrintJobInfo *pji)
 						  GNOME_PRINT_RANGE_ALL |
 						  GNOME_PRINT_RANGE_RANGE |
 						  selection_flag,
-						  1, lines, "A", _("Lines"));
+						  1, lines, (const guchar *) "A", (const guchar *) _("Lines"));
 
 	gtk_window_set_transient_for (GTK_WINDOW (dialog),
 				      GTK_WINDOW (gedit_get_active_window ()));
@@ -378,7 +378,7 @@ preview_finished_cb (GtkSourcePrintJob *job, GeditPrintJobInfo *pji)
 
 	gjob = gtk_source_print_job_get_print_job (job);
 
-	preview = gnome_print_job_preview_new (gjob, _("Print preview"));
+	preview = gnome_print_job_preview_new (gjob, (const guchar *) _("Print preview"));
 	if (pji->parent != NULL)
 	{
 		gtk_window_set_transient_for (GTK_WINDOW (preview), pji->parent);
@@ -518,8 +518,8 @@ gedit_print_job_info_new (GeditDocument* doc)
 	config = load_gedit_print_config_from_file ();
 	g_return_val_if_fail (config != NULL, NULL);
 
-	gnome_print_config_set_int (config, GNOME_PRINT_KEY_NUM_COPIES, 1);
-	gnome_print_config_set_boolean (config, GNOME_PRINT_KEY_COLLATE, FALSE);
+	gnome_print_config_set_int (config, (const guchar *) GNOME_PRINT_KEY_NUM_COPIES, 1);
+	gnome_print_config_set_boolean (config, (const guchar *) GNOME_PRINT_KEY_COLLATE, FALSE);
 
 	pjob = gtk_source_print_job_new_with_buffer (config, 
 			GTK_SOURCE_BUFFER (doc));

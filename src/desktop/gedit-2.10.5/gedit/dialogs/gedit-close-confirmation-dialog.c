@@ -69,12 +69,22 @@ struct _GeditCloseConfirmationDialogPrivate
 	GtkTreeModel *list_store;
 };
 
-#define GEDIT_CLOSE_CONFIRMATION_DIALOG_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), GEDIT_TYPE_CLOSE_CONFIRMATION_DIALOG, GeditCloseConfirmationDialogPrivate))
+static gint gedit_close_confirmation_dialog_private_offset;
+
+static inline GeditCloseConfirmationDialogPrivate *
+gedit_close_confirmation_dialog_get_instance_private (GeditCloseConfirmationDialog *self)
+{
+	return (GeditCloseConfirmationDialogPrivate *) G_STRUCT_MEMBER_P (self, gedit_close_confirmation_dialog_private_offset);
+}
+
+#define GEDIT_CLOSE_CONFIRMATION_DIALOG_GET_PRIVATE(o) (gedit_close_confirmation_dialog_get_instance_private (GEDIT_CLOSE_CONFIRMATION_DIALOG (o)))
 
 #define GET_MODE(priv) (((priv->unsaved_documents != NULL) && (priv->unsaved_documents->next == NULL)) ? SINGLE_DOC_MODE : MULTIPLE_DOCS_MODE)
 
-static void gedit_close_confirmation_dialog_init		(GeditCloseConfirmationDialog        *dlg);
-static void gedit_close_confirmation_dialog_class_init		(GeditCloseConfirmationDialogClass   *klass);
+static void gedit_close_confirmation_dialog_init		(GTypeInstance                       *instance,
+								 gpointer                             g_class);
+static void gedit_close_confirmation_dialog_class_init		(gpointer                             g_class,
+								 gpointer                             class_data);
 static void gedit_close_confirmation_dialog_finalize		(GObject                             *object);
 static void gedit_close_confirmation_dialog_set_property	(GObject                             *object, 
 								 guint                                prop_id, 
@@ -93,40 +103,43 @@ static GtkDialogClass *parent_class = NULL;
 GType
 gedit_close_confirmation_dialog_get_type (void)
 {
-	static GType close_confirmation_dialog_type = 0;
+	static gsize close_confirmation_dialog_type = 0;
 
-	if (!close_confirmation_dialog_type) 
+	if (g_once_init_enter (&close_confirmation_dialog_type)) 
 	{
 		static const GTypeInfo close_confirmation_dialog_info = 
 		{
 			sizeof (GeditCloseConfirmationDialogClass),	/* size of your class struct */
 			NULL,						/* init method for base class */
 			NULL,						/* finalize method for base class */
-			(GClassInitFunc) gedit_close_confirmation_dialog_class_init,
+			gedit_close_confirmation_dialog_class_init,
 			NULL,						/* finalize method for your class*/
 			NULL,	
 			sizeof (GeditCloseConfirmationDialog),	
 			0,
-			(GInstanceInitFunc) gedit_close_confirmation_dialog_init
+			gedit_close_confirmation_dialog_init,
+			NULL
 		};
 
-		close_confirmation_dialog_type = 
+		GType type = 
 				g_type_register_static (GTK_TYPE_DIALOG,
                 				    	"GeditCloseConfirmationDialog",
 							&close_confirmation_dialog_info,
 							0);
+		gedit_close_confirmation_dialog_private_offset =
+				g_type_add_instance_private (type, sizeof (GeditCloseConfirmationDialogPrivate));
+		g_once_init_leave (&close_confirmation_dialog_type, type);
 	}
 
-	return  close_confirmation_dialog_type;
+	return (GType) close_confirmation_dialog_type;
 }
 
 static void 
-gedit_close_confirmation_dialog_init (GeditCloseConfirmationDialog *dlg)
+gedit_close_confirmation_dialog_init (GTypeInstance *instance,
+				      gpointer       g_class)
 {
-	GeditCloseConfirmationDialogPrivate *priv;
+	GeditCloseConfirmationDialog *dlg = (GeditCloseConfirmationDialog *) instance;
 	AtkObject *atk_obj;
-
-	priv = GEDIT_CLOSE_CONFIRMATION_DIALOG_GET_PRIVATE (dlg);
 
 	gtk_container_set_border_width (GTK_CONTAINER (dlg), 5);		
 	gtk_box_set_spacing (GTK_BOX (GTK_DIALOG (dlg)->vbox), 14);
@@ -153,17 +166,17 @@ gedit_close_confirmation_dialog_init (GeditCloseConfirmationDialog *dlg)
 }
 
 static void 
-gedit_close_confirmation_dialog_class_init (GeditCloseConfirmationDialogClass *klass)
+gedit_close_confirmation_dialog_class_init (gpointer g_class,
+					    gpointer class_data)
 {
-	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
+	GObjectClass *gobject_class = G_OBJECT_CLASS (g_class);
 
-	parent_class = g_type_class_peek_parent (klass);
+	parent_class = g_type_class_peek_parent (g_class);
+	g_type_class_adjust_private_offset (g_class, &gedit_close_confirmation_dialog_private_offset);
 
 	gobject_class->set_property = gedit_close_confirmation_dialog_set_property;
 	gobject_class->get_property = gedit_close_confirmation_dialog_get_property;
 	gobject_class->finalize = gedit_close_confirmation_dialog_finalize;
-
-	g_type_class_add_private (klass, sizeof (GeditCloseConfirmationDialogPrivate));
 
 	g_object_class_install_property (gobject_class,
 					 PROP_UNSAVED_DOCUMENTS,

@@ -32,7 +32,7 @@
 #define __GEDIT2_H__
 
 #include <gmodule.h>
-#include <glib/glist.h>
+#include <glib.h>
 #include <bonobo/bonobo-object.h>
 #include <bonobo/bonobo-window.h>
 
@@ -43,8 +43,8 @@
 extern GeditMDI* gedit_mdi;
 extern BonoboObject *gedit_app_server;
 
-#define GBOOLEAN_TO_POINTER(i) ((gpointer)  ((i) ? 2 : 1))
-#define GPOINTER_TO_BOOLEAN(i) ((gboolean)  ((((gint)(i)) == 2) ? TRUE : FALSE))
+#define GBOOLEAN_TO_POINTER(i) GINT_TO_POINTER ((i) ? 2 : 1)
+#define GPOINTER_TO_BOOLEAN(i) ((gboolean) ((GPOINTER_TO_INT (i) == 2) ? TRUE : FALSE))
 
 BonoboWindow		*gedit_get_active_window 		(void);
 GeditDocument		*gedit_get_active_document 		(void);

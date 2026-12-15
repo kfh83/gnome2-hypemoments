@@ -154,11 +154,11 @@ parseItem (xmlDocPtr doc, xmlNodePtr cur)
 	if (xmlStrcmp (cur->name, (const xmlChar *)"document") != 0)
 			return;
 
-	uri = xmlGetProp (cur, "uri");
+	uri = xmlGetProp (cur, BAD_CAST "uri");
 	if (uri == NULL)
 		return;
 	
-	atime = xmlGetProp (cur, "atime");
+	atime = xmlGetProp (cur, BAD_CAST "atime");
 	if (atime == NULL)
 	{
 		xmlFree (uri);
@@ -167,7 +167,7 @@ parseItem (xmlDocPtr doc, xmlNodePtr cur)
 
 	item = g_new0 (Item, 1);
 
-	item->atime = atoi (atime);
+	item->atime = atoi ((const char*) atime);
 	
 	item->values = g_hash_table_new_full (g_str_hash, 
 					      g_str_equal, 
@@ -183,13 +183,13 @@ parseItem (xmlDocPtr doc, xmlNodePtr cur)
 			xmlChar *key;
 			xmlChar *value;
 			
-			key = xmlGetProp (cur, "key");
-			value = xmlGetProp (cur, "value");
+			key = xmlGetProp (cur, BAD_CAST "key");
+			value = xmlGetProp (cur, BAD_CAST "value");
 
 			if ((key != NULL) && (value != NULL))
 				g_hash_table_insert (item->values,
-						     g_strdup (key), 
-						     g_strdup (value));
+						     g_strdup ((const gchar *) key), 
+						     g_strdup ((const gchar *) value));
 
 			if (key != NULL)
 				xmlFree (key);
@@ -201,7 +201,7 @@ parseItem (xmlDocPtr doc, xmlNodePtr cur)
 	}
 
 	g_hash_table_insert (gedit_metadata_manager->items,
-			     g_strdup (uri),
+			     g_strdup ((const gchar *) uri),
 			     item);
 
 	xmlFree (uri);
@@ -333,12 +333,7 @@ gedit_metadata_manager_set (const gchar *uri,
 
 	if (!gedit_metadata_manager->values_loaded)
 	{
-		gboolean res;
-
-		res = load_values ();
-
-		if (!res)
-			return;
+		load_values ();
 	}
 
 	item = (Item *)g_hash_table_lookup (gedit_metadata_manager->items,
@@ -383,10 +378,10 @@ save_values (const gchar *key, const gchar *value, xmlNodePtr parent)
 	if (value == NULL)
 		return;
 		
-	xml_node = xmlNewChild (parent, NULL, "entry", NULL);
+	xml_node = xmlNewChild (parent, NULL, BAD_CAST "entry", NULL);
 
-	xmlSetProp (xml_node, "key", key);
-	xmlSetProp (xml_node, "value", value);
+	xmlSetProp (xml_node, BAD_CAST "key", BAD_CAST key);
+	xmlSetProp (xml_node, BAD_CAST "value", BAD_CAST value);
 
 	gedit_debug (DEBUG_METADATA, "entry: %s = %s", key, value);
 }
@@ -405,15 +400,15 @@ save_item (const gchar *key, const gpointer *data, xmlNodePtr parent)
 	if (item == NULL)
 		return;
 		
-	xml_node = xmlNewChild (parent, NULL, "document", NULL);
+	xml_node = xmlNewChild (parent, NULL, BAD_CAST "document", NULL);
 	
-	xmlSetProp (xml_node, "uri", key);
+	xmlSetProp (xml_node, BAD_CAST "uri", BAD_CAST key);
 
 	gedit_debug (DEBUG_METADATA, "uri: %s", key);
 
 	/* FIXME: is the cast right? - Paolo */
 	atime = g_strdup_printf ("%d", (int)item->atime);
-	xmlSetProp (xml_node, "atime", atime);	
+	xmlSetProp (xml_node, BAD_CAST "atime", BAD_CAST atime);	
 
 	gedit_debug (DEBUG_METADATA, "atime: %s", atime);
 
@@ -481,12 +476,12 @@ gedit_metadata_manager_save (gpointer data)
 		
 	xmlIndentTreeOutput = TRUE;
 
-	doc = xmlNewDoc ("1.0");
+	doc = xmlNewDoc (BAD_CAST "1.0");
 	if (doc == NULL)
 		return TRUE;
 
 	/* Create metadata root */
-	root = xmlNewDocNode (doc, NULL, "metadata", NULL);
+	root = xmlNewDocNode (doc, NULL, BAD_CAST "metadata", NULL);
 	xmlDocSetRootElement (doc, root);
 
     	g_hash_table_foreach (gedit_metadata_manager->items,

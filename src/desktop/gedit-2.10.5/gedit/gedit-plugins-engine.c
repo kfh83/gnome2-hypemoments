@@ -34,7 +34,7 @@
 #include <string.h>
 
 #include <glib/gi18n.h>
-#include <glib/gkeyfile.h>
+#include <glib.h>
 #include <libgnome/gnome-util.h>
 #include <gconf/gconf-client.h>
 
@@ -329,8 +329,7 @@ gedit_plugins_engine_shutdown (void)
 		g_free (info);
 	}
 
-	g_slist_foreach (active_plugins, (GFunc)g_free, NULL);
-	g_slist_free (active_plugins);
+	g_slist_free_full (active_plugins, g_free);
 
 	active_plugins = NULL;
 
@@ -367,6 +366,26 @@ gedit_plugins_engine_find_plugin_info (GeditPlugin *plugin)
 	return NULL;
 }
 
+static gchar *
+build_module_path (const gchar *directory, const gchar *module_name)
+{
+	gchar *filename;
+	gchar *path;
+	gboolean has_lib;
+	gboolean has_ext;
+
+	has_lib = g_str_has_prefix (module_name, "lib");
+	has_ext = g_str_has_suffix (module_name, SOEXT);
+	filename = g_strdup_printf ("%s%s%s",
+				    has_lib ? "" : "lib",
+				    module_name,
+				    has_ext ? "" : SOEXT);
+	path = g_build_filename (directory, filename, NULL);
+	g_free (filename);
+
+	return path;
+}
+
 static gboolean
 load_plugin_module (GeditPlugin *plugin)
 {
@@ -381,7 +400,7 @@ load_plugin_module (GeditPlugin *plugin)
 	dirname = g_path_get_dirname (plugin->file);	
 	g_return_val_if_fail (dirname != NULL, FALSE);
 
-	path = g_module_build_path (dirname, plugin->location);
+	path = build_module_path (dirname, plugin->location);
 	g_free (dirname);
 	g_return_val_if_fail (path != NULL, FALSE);
 	

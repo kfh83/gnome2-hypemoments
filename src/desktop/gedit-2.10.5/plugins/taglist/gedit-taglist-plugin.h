@@ -31,7 +31,7 @@
 #define __GEDIT_TAGLIST_PLUGIN_H__
 
 #include <libxml/tree.h>
-#include <glib/glist.h>
+#include <glib.h>
 
 #define MENU_ITEM_NAME		"TagList"	
 

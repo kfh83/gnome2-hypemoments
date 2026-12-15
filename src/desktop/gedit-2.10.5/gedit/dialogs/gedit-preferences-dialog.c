@@ -871,8 +871,7 @@ language_changed_cb (GtkOptionMenu *optionmenu,
 		l = g_slist_next (l);
 	}
 	
-	g_slist_foreach (tags, (GFunc)g_object_unref, NULL);
-	g_slist_free (tags);
+	g_slist_free_full (tags, g_object_unref);
 	
 	/* Trigger styles_cb on first item so color & font widgets get set. */
 	path = gtk_tree_path_new_first ();

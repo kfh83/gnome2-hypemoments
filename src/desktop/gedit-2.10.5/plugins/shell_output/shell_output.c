@@ -186,7 +186,7 @@ dialog_response_handler (GtkDialog *dlg, gint res_id, ShellOutputDialog *dialog)
 		gnome_help_display ("gedit.xml", "gedit-shell-command-plugin", &error);
 		if (error != NULL)
 		{
-			g_warning (error->message);
+			g_warning ("%s", error->message);
 			g_error_free (error);
 		}
 		break;
@@ -572,7 +572,7 @@ handle_command_output (GIOChannel *ioc, GIOCondition condition, gpointer data)
 		if (running == MAKE_IT_CLOSE)
 			return FALSE;
 	
-		if ((running == MAKE_IT_STOP))
+		if (running == MAKE_IT_STOP)
 			line = g_strdup_printf ("<i>%s</i>.", _("Stopped"));
 		else
 		{

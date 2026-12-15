@@ -118,26 +118,28 @@ static guint signals [LAST_SIGNAL] = { 0 };
 GType
 gedit_spell_checker_dialog_get_type (void)
 {
-	static GType gedit_spell_checker_dialog_type = 0;
+	static gsize gedit_spell_checker_dialog_type = 0;
 
-	if(!gedit_spell_checker_dialog_type) 
+	if (g_once_init_enter (&gedit_spell_checker_dialog_type))
 	{
 		static const GTypeInfo gedit_spell_checker_dialog_info = 
 		{
 			sizeof (GeditSpellCheckerDialogClass),
 			NULL, /* base init */
 			NULL, /* base finalize */
-			(GClassInitFunc) gedit_spell_checker_dialog_class_init, /* class init */
+			(GClassInitFunc) (void (*)(void)) gedit_spell_checker_dialog_class_init, /* class init */
 			NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (GeditSpellCheckerDialog),
 			0,
-			(GInstanceInitFunc) gedit_spell_checker_dialog_init
+			(GInstanceInitFunc) (void (*)(void)) gedit_spell_checker_dialog_init,
+			NULL
 		};
 
-		gedit_spell_checker_dialog_type = g_type_register_static (GTK_TYPE_WINDOW,
-							"GeditSpellCheckerDialog",
-							&gedit_spell_checker_dialog_info, 0);
+		GType type = g_type_register_static (GTK_TYPE_WINDOW,
+						     "GeditSpellCheckerDialog",
+						     &gedit_spell_checker_dialog_info, 0);
+		g_once_init_leave (&gedit_spell_checker_dialog_type, type);
 	}
 
 	return gedit_spell_checker_dialog_type;

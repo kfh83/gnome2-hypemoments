@@ -100,7 +100,7 @@ struct _GeditDocumentPrivate
 	guint		     auto_save_timeout;
 	gboolean	     last_save_was_manually; 
 
-	GTimeVal 	     time_of_last_save_or_load;
+	gint64	 	     time_of_last_save_or_load;
 
 	gboolean 	     readonly;
 
@@ -123,8 +123,10 @@ enum {
 	LAST_SIGNAL
 };
 
-static void gedit_document_class_init 		(GeditDocumentClass 	*klass);
-static void gedit_document_init 		(GeditDocument 		*document);
+static void gedit_document_class_init 		(gpointer		 g_class,
+						 gpointer		 class_data);
+static void gedit_document_init 		(GTypeInstance		*instance,
+						 gpointer		 g_class);
 static void gedit_document_finalize 		(GObject 		*object);
 
 static void gedit_document_real_name_changed		(GeditDocument *document);
@@ -195,36 +197,39 @@ gedit_document_release_untitled_number (gint n)
 GType
 gedit_document_get_type (void)
 {
-	static GType document_type = 0;
+	static gsize document_type = 0;
 
-  	if (document_type == 0)
+  	if (g_once_init_enter (&document_type))
     	{
       		static const GTypeInfo our_info =
       		{
         		sizeof (GeditDocumentClass),
         		NULL, 		/* base_init,*/
         		NULL, 		/* base_finalize, */
-        		(GClassInitFunc) gedit_document_class_init,
+        		gedit_document_class_init,
         		NULL,           /* class_finalize */
         		NULL,           /* class_data */
         		sizeof (GeditDocument),
         		0,              /* n_preallocs */
-        		(GInstanceInitFunc) gedit_document_init
+        		gedit_document_init,
+        		NULL            /* value_table */
       		};
 
-      		document_type = g_type_register_static (GTK_TYPE_SOURCE_BUFFER,
-                					"GeditDocument",
-                                           	 	&our_info,
-                                           		0);
+      		GType type = g_type_register_static (GTK_TYPE_SOURCE_BUFFER,
+                				     "GeditDocument",
+                                            	     &our_info,
+                                            	     0);
+		g_once_init_leave (&document_type, type);
     	}
 
-	return document_type;
+	return (GType) document_type;
 }
 
 	
 static void
-gedit_document_class_init (GeditDocumentClass *klass)
+gedit_document_class_init (gpointer g_class, gpointer class_data)
 {
+	GeditDocumentClass *klass = (GeditDocumentClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
   	parent_class = g_type_class_peek_parent (klass);
@@ -401,8 +406,9 @@ update_uri_for_display (GeditDocument *doc)
 }
 
 static void
-gedit_document_init (GeditDocument *document)
+gedit_document_init (GTypeInstance *instance, gpointer g_class)
 {
+	GeditDocument *document = (GeditDocument *) instance;
 	const GeditEncoding *enc;
 	
 	gedit_debug (DEBUG_DOCUMENT, "");
@@ -418,7 +424,7 @@ gedit_document_init (GeditDocument *document)
 
 	document->priv->last_save_was_manually = TRUE;
 
-	g_get_current_time (&document->priv->time_of_last_save_or_load);
+	document->priv->time_of_last_save_or_load = g_get_monotonic_time ();
 
 	enc = gedit_encoding_get_utf8 ();
 		
@@ -825,7 +831,7 @@ gedit_document_auto_save (GeditDocument *doc)
 					 &error))
 	{
 		doc->priv->last_save_was_manually = FALSE;
-		g_get_current_time (&doc->priv->time_of_last_save_or_load);
+		doc->priv->time_of_last_save_or_load = g_get_monotonic_time ();
 	}
 
 	if (error) 
@@ -967,7 +973,7 @@ update_document_contents (GeditDocument        *doc,
 
 	gtk_text_buffer_set_modified (GTK_TEXT_BUFFER (doc), FALSE);
 
-	g_get_current_time (&doc->priv->time_of_last_save_or_load);
+	doc->priv->time_of_last_save_or_load = g_get_monotonic_time ();
 	
 	return TRUE;
 }
@@ -992,7 +998,6 @@ file_loaded_cb (GnomeVFSResult    result,
                 gpointer          callback_data)
 {
 	GError *error = NULL;
-	gboolean ret;
 	GeditDocument *doc;
 
 	gedit_debug (DEBUG_DOCUMENT, "");
@@ -1014,9 +1019,9 @@ file_loaded_cb (GnomeVFSResult    result,
 		
 		g_free (file_contents);
 
-		error = g_error_new (GEDIT_DOCUMENT_IO_ERROR,
-				     result,
-				     gnome_vfs_result_to_string (result));
+		error = g_error_new_literal (GEDIT_DOCUMENT_IO_ERROR,
+					     result,
+					     gnome_vfs_result_to_string (result));
 
 		g_signal_emit (G_OBJECT (doc), document_signals[LOADED], 0, error);
 
@@ -1025,12 +1030,12 @@ file_loaded_cb (GnomeVFSResult    result,
                 return;
         }
 
-	ret = update_document_contents (doc, 
-					doc->priv->temp_uri, 
-					file_contents, 
-					file_size, 
-					doc->priv->temp_encoding, 
-					&error);
+	update_document_contents (doc, 
+				  doc->priv->temp_uri, 
+				  file_contents, 
+				  file_size, 
+				  doc->priv->temp_encoding, 
+				  &error);
 
 	PROFILE (
 		g_message ("Update Document %s: %.3f", doc->priv->uri, g_timer_elapsed (timer, NULL));
@@ -1112,9 +1117,9 @@ get_info_cb (GnomeVFSAsyncHandle *handle,
 
 		reset_temp_data (doc);
 
-		error =  g_error_new (GEDIT_DOCUMENT_IO_ERROR, 
-				      info_result->result,
-				      gnome_vfs_result_to_string (info_result->result));
+		error =  g_error_new_literal (GEDIT_DOCUMENT_IO_ERROR, 
+					      info_result->result,
+					      gnome_vfs_result_to_string (info_result->result));
 
 		g_signal_emit (G_OBJECT (doc), 
 			       document_signals[LOADED], 
@@ -1188,7 +1193,6 @@ load_local (GeditDocument *doc)
 	GnomeVFSResult res;
 	gint file_size;
 	gchar *file_contents;
-	gboolean ret;
 
 	PROFILE (
 		g_message ("Start loading entire file %s: %.3f", 
@@ -1210,9 +1214,9 @@ load_local (GeditDocument *doc)
 
 		gnome_vfs_file_info_unref (info);
 
-		error = g_error_new (GEDIT_DOCUMENT_IO_ERROR, 
-				     res,
-				     gnome_vfs_result_to_string (res));
+		error = g_error_new_literal (GEDIT_DOCUMENT_IO_ERROR, 
+					     res,
+					     gnome_vfs_result_to_string (res));
 
 		g_signal_emit (G_OBJECT (doc), 
 			       document_signals[LOADED], 
@@ -1270,9 +1274,9 @@ load_local (GeditDocument *doc)
 		
 		g_free (file_contents);
 
-		error = g_error_new (GEDIT_DOCUMENT_IO_ERROR, 
-				     res,
-				     gnome_vfs_result_to_string (res));
+		error = g_error_new_literal (GEDIT_DOCUMENT_IO_ERROR, 
+					     res,
+					     gnome_vfs_result_to_string (res));
 
 		g_signal_emit (G_OBJECT (doc), 
 			       document_signals[LOADED], 
@@ -1284,12 +1288,12 @@ load_local (GeditDocument *doc)
 		return FALSE;
 	}
 
-	ret = update_document_contents (doc, 
-					doc->priv->temp_uri, 
-					file_contents, 
-					file_size, 
-					doc->priv->temp_encoding, 
-					&error);
+	update_document_contents (doc, 
+				  doc->priv->temp_uri, 
+				  file_contents, 
+				  file_size, 
+				  doc->priv->temp_encoding, 
+				  &error);
 
 	PROFILE (
 		g_message ("Update Document %s: %.3f", doc->priv->uri, g_timer_elapsed (timer, NULL));
@@ -1332,9 +1336,9 @@ emit_invalid_uri (GeditDocument *doc)
 	
 	res = GNOME_VFS_ERROR_INVALID_URI;
 
-	error = g_error_new (GEDIT_DOCUMENT_IO_ERROR, 
-			     res,
-			     gnome_vfs_result_to_string (res));
+	error = g_error_new_literal (GEDIT_DOCUMENT_IO_ERROR, 
+				     res,
+				     gnome_vfs_result_to_string (res));
 
 	g_signal_emit (G_OBJECT (doc), 
 		       document_signals[LOADED], 
@@ -1509,7 +1513,7 @@ gedit_document_load_from_stdin (GeditDocument* doc, GError **error)
 
 	gedit_document_set_readonly (doc, FALSE);
 	gtk_text_buffer_set_modified (GTK_TEXT_BUFFER (doc), TRUE);
-	g_get_current_time (&doc->priv->time_of_last_save_or_load);
+	doc->priv->time_of_last_save_or_load = g_get_monotonic_time ();
 
 	g_signal_emit (G_OBJECT (doc), document_signals [LOADED], 0, NULL);
 
@@ -1623,7 +1627,7 @@ gedit_document_save (GeditDocument *doc, GError **error)
 	if (ret)
 	{
 		doc->priv->last_save_was_manually = TRUE;
-		g_get_current_time (&doc->priv->time_of_last_save_or_load);
+		doc->priv->time_of_last_save_or_load = g_get_monotonic_time ();
 	}
 
 	if (doc->priv->auto_save && (doc->priv->auto_save_timeout <= 0)) 
@@ -1667,7 +1671,7 @@ gedit_document_save_as (GeditDocument* doc, const gchar *uri,
 		gedit_document_set_uri (doc, uri);
 		gedit_document_set_readonly (doc, FALSE);
 		
-		g_get_current_time (&doc->priv->time_of_last_save_or_load);
+		doc->priv->time_of_last_save_or_load = g_get_monotonic_time ();
 		doc->priv->last_save_was_manually = TRUE;
 		
 		gedit_document_set_encoding (doc, encoding);
@@ -1864,7 +1868,7 @@ gedit_document_save_as_real (GeditDocument* doc, const gchar *uri, const GeditEn
 			error_message = g_strdup_printf (
 				_("gedit cannot handle this kind of location in write mode."));
 
-		g_set_error (error, GEDIT_DOCUMENT_IO_ERROR, EROFS, error_message);
+		g_set_error_literal (error, GEDIT_DOCUMENT_IO_ERROR, EROFS, error_message);
 		g_free (error_message);
 		return FALSE;
 	}
@@ -2042,7 +2046,7 @@ gedit_document_save_as_real (GeditDocument* doc, const gchar *uri, const GeditEn
 				break;
 		}
 
-		g_set_error (error, GEDIT_DOCUMENT_IO_ERROR, errno, msg);
+		g_set_error_literal (error, GEDIT_DOCUMENT_IO_ERROR, errno, msg);
 		close (fd);
 		unlink (temp_filename);
 		goto out;
@@ -2724,13 +2728,13 @@ gedit_document_set_encoding (GeditDocument *doc, const GeditEncoding *encoding)
 glong
 gedit_document_get_seconds_since_last_save_or_load (GeditDocument *doc)
 {
-	GTimeVal current_time;
+	gint64 current_time;
 
 	g_return_val_if_fail (GEDIT_IS_DOCUMENT (doc), -1);
 
-	g_get_current_time(&current_time);
+	current_time = g_get_monotonic_time ();
 
-	return (current_time.tv_sec - doc->priv->time_of_last_save_or_load.tv_sec);
+	return (glong) ((current_time - doc->priv->time_of_last_save_or_load) / G_USEC_PER_SEC);
 }
 
 void

@@ -32,7 +32,7 @@
 
 #include <gdk/gdkcolor.h>
 #include <gtk/gtkenums.h>
-#include <glib/gslist.h>
+#include <glib.h>
 
 #define GEDIT_BASE_KEY	"/apps/gedit-2"
 

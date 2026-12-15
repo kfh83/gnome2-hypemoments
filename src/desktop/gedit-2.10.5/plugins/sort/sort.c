@@ -96,7 +96,7 @@ dialog_response_handler (GtkDialog * dlg, gint res_id, SortDialog * dialog)
 				    &error);
 
 		if (error != NULL) {
-			g_warning (error->message);
+			g_warning ("%s", error->message);
 			g_error_free (error);
 		}
 
@@ -369,7 +369,7 @@ sort_document (SortDialog * dlg)
 
 	gedit_debug (DEBUG_PLUGINS, "Sort list...");
 
-	g_qsort_with_data (lines, cont, sizeof (gpointer), my_compare, sort_info);
+	g_sort_array (lines, cont, sizeof (gpointer), my_compare, sort_info);
 
 	gedit_debug (DEBUG_PLUGINS, "Rebuilding document...");
 

@@ -292,7 +292,7 @@ selected_group_changed (GtkEntry *entry, TagListWindow *w)
 		return;
 
 	if ((w->selected_tag_group == NULL) || 
-	    (strcmp (group_name, w->selected_tag_group->name) != 0))
+	    (strcmp (group_name, (const char*) w->selected_tag_group->name) != 0))
 	{
 		w->selected_tag_group = find_tag_group (group_name);
 		g_return_if_fail (w->selected_tag_group != NULL);
@@ -317,10 +317,10 @@ find_tag_group (const gchar *name)
 
 	while (list)
 	{
-		if (strcmp (name, ((TagGroup*)list->data)->name) == 0)
+		if (strcmp (name, (const char*) ((TagGroup*)list->data)->name) == 0)
 			return (TagGroup*)list->data;
 
-			list = g_list_next (list);
+		list = g_list_next (list);
 	}
 
 	return NULL;
@@ -363,7 +363,7 @@ create_model (void)
 	{
 		const gchar* tag_name;
 
-		tag_name = ((Tag*)list->data)->name;
+		tag_name = (char*) ((Tag*)list->data)->name;
 
 		gedit_debug (DEBUG_PLUGINS, "%d : %s", i, tag_name);
 		
@@ -474,7 +474,7 @@ insert_tag (Tag *tag, gboolean focus_to_document)
 		sel = gtk_text_buffer_get_selection_bounds (GTK_TEXT_BUFFER (doc),
 						 	    &start, &end);
 
-		gtk_text_buffer_insert (GTK_TEXT_BUFFER (doc), &start, tag->begin, -1);
+		gtk_text_buffer_insert (GTK_TEXT_BUFFER (doc), &start, (const char*) tag->begin, -1);
 
 		/* get iterators again since they have been invalidated and move
 		 * the cursor after the selection */
@@ -487,7 +487,7 @@ insert_tag (Tag *tag, gboolean focus_to_document)
 		sel = gtk_text_buffer_get_selection_bounds (GTK_TEXT_BUFFER (doc),
 							    &start, &end);
 
-		gtk_text_buffer_insert (GTK_TEXT_BUFFER (doc), &end, tag->end, -1);
+		gtk_text_buffer_insert (GTK_TEXT_BUFFER (doc), &end, (const char*) tag->end, -1);
 
 		/* if there is no selection and we have a paired tag, move the
 		 * cursor between the pair, otherwise move it at the end */
@@ -496,7 +496,7 @@ insert_tag (Tag *tag, gboolean focus_to_document)
 			gint offset;
 
 			offset = gtk_text_iter_get_offset (&end) -
-				 g_utf8_strlen (tag->end, -1);
+				 g_utf8_strlen ((const char*) tag->end, -1);
 
 			gtk_text_buffer_get_iter_at_offset (GTK_TEXT_BUFFER (doc),
 							    &end, offset);
@@ -541,7 +541,7 @@ tag_list_window_key_press_event_cb (GtkTreeView *tag_list, GdkEventKey *event)
 	
 		if (error != NULL)
 		{
-			g_warning (error->message);
+			g_warning ("%s", error->message);
 	
 			g_error_free (error);
 		}

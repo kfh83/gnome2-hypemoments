@@ -32,8 +32,6 @@
 #define __GEDIT_FILE_H__
 
 #include <gedit/gedit-mdi-child.h>
-#include <gedit/recent-files/egg-recent-view.h>
-#include <gedit/recent-files/egg-recent-item.h>
 #include <gedit/gedit-encodings.h>
 
 void 		gedit_file_new 		(void);
@@ -47,7 +45,7 @@ void		gedit_file_exit 	(void);
 void		gedit_file_revert 	(GeditMDIChild *child);
 
 gboolean 	gedit_file_open_uri_list (GSList* uri_list, const GeditEncoding *encoding, gint line_pos, gboolean create);
-gboolean 	gedit_file_open_recent   (EggRecentView *view, EggRecentItem *item, gpointer data);
+gboolean 	gedit_file_open_recent_uri (const gchar *uri);
 gboolean 	gedit_file_open_single_uri (const gchar* uri, const GeditEncoding *encoding);
 
 gboolean	gedit_file_open_from_stdin (GeditMDIChild *active_child);

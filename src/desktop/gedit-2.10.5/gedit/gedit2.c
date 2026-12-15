@@ -75,7 +75,7 @@ struct _CommandLineData
 	gint line_pos;
 };
 
-static void gedit_load_file_list (CommandLineData *data);
+static gboolean gedit_load_file_list (gpointer user_data);
 
 static const struct poptOption options [] =
 {
@@ -91,34 +91,35 @@ static const struct poptOption options [] =
 	{ "new-document", '\0', POPT_ARG_NONE, &new_document_option, 0,
 	  N_("Create a new document in an existing instance of gedit"), NULL },
 
-	{NULL, '\0', 0, NULL, 0}
+	{NULL, '\0', 0, NULL, 0, NULL, NULL}
 };
 
-static void 
-gedit_load_file_list (CommandLineData *data)
+static gboolean 
+gedit_load_file_list (gpointer user_data)
 {	
-	gboolean res;
+	CommandLineData *data = user_data;
 
 	/* Update UI */
 	while (gtk_events_pending ())
 		gtk_main_iteration ();
 
-	res = gedit_file_open_from_stdin (NULL);
+	gedit_file_open_from_stdin (NULL);
 
 	if ((data == NULL) || (data->file_list == NULL)) 
 	{
 		gedit_file_new ();
 		g_free (data);
-		return;
+		return FALSE;
 	}
 
 	/* Load files */
 	gedit_file_open_uri_list (data->file_list, data->encoding, data->line_pos, TRUE);
 	
-	g_slist_foreach (data->file_list, (GFunc)g_free, NULL);
-	g_slist_free (data->file_list);
+	g_slist_free_full (data->file_list, g_free);
 	
 	g_free (data);
+
+	return FALSE;
 }
 
 static CommandLineData *
@@ -288,8 +289,7 @@ gedit_handle_automation (GnomeProgram *program)
 
 	if (data != NULL)
 	{
-		g_slist_foreach (data->file_list, (GFunc)g_free, NULL);
-		g_slist_free (data->file_list);
+		g_slist_free_full (data->file_list, g_free);
 		g_free (data);
 	}
 
@@ -424,7 +424,7 @@ main (int argc, char **argv)
 
 		data = gedit_get_command_line_data (program);
 		
-		gtk_init_add ((GtkFunction)gedit_load_file_list, (gpointer)data);
+		gtk_init_add (gedit_load_file_list, (gpointer)data);
 
 		/* Open the first top level window */
 		bonobo_mdi_open_toplevel (BONOBO_MDI (gedit_mdi), NULL);

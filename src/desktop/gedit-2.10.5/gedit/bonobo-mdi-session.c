@@ -182,27 +182,6 @@ restore_window (BonoboMDI *mdi, const gchar *section, GPtrArray *child_list,
 					      (glong) child_list->pdata [j],
 					      &init, role);
 
-#if 0
-
-	g_snprintf (key, sizeof(key), "%s/mdi_window_layout_%lx", section, window);
-	string = gnome_config_get_string (key);
-	if (!string) return;
-
-	{
-		BonoboWindow *app = bonobo_mdi_get_active_window (mdi);
-		BonoboDockLayout *layout;
-
-		printf("app->layout == %08lx\n", app->layout);
-
-		/* this should be a nasty hack before dock-layout gets a bit better
-		   don't even know if it works, though ;) */
-		layout = bonobo_dock_get_layout(BONOBO_DOCK(app->dock));
-		bonobo_dock_layout_parse_string(bonobo_mdi_get_active_window (mdi)->layout, string);
-		gtk_container_forall(GTK_CONTAINER(app->dock), remove_items, app->dock);
-		bonobo_dock_add_from_layout(BONOBO_DOCK(app->dock), layout);
-		g_object_unref (G_OBJECT(layout));
-	}
-#endif
 	if (role != NULL)
 		g_free (role);
 }
@@ -255,11 +234,8 @@ bonobo_mdi_restore_state (BonoboMDI *mdi, const gchar *section,
 
 	g_snprintf (key, sizeof(key), "%s/mdi_mode=-1", section);
 	mode = gnome_config_get_int (key);
-	if (gnome_config_get_int (key) == -1)
+	if (mode == -1)
 		goto out;
-#if 0
-	bonobo_mdi_set_mode (mdi, mode);
-#endif
 	child_hash = g_hash_table_new (NULL, NULL);
 	child_windows = g_hash_table_new (NULL, NULL);
 	child_views = g_hash_table_new (NULL, NULL);
@@ -419,9 +395,6 @@ bonobo_mdi_save_state (BonoboMDI *mdi, const gchar *section)
 
 	/* save MDI mode */
 	g_snprintf (key, sizeof(key), "%s/mdi_mode", section);
-#if 0
-	gnome_config_set_int (key, bonobo_mdi_get_mode (mdi));
-#endif
 	/* This *is* the value of BONOBO_MDI_DEFAULT_MODE from
 	 * ghex/src/bonobo-mdi.h.  Unbelievable, eh?
 	 */

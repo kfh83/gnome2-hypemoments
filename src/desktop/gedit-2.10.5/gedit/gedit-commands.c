@@ -510,7 +510,7 @@ gedit_cmd_help_contents (BonoboUIComponent *uic, gpointer user_data, const gchar
 	
 	if (error != NULL)
 	{
-		g_warning (error->message);
+		g_warning ("%s", error->message);
 
 		g_error_free (error);
 	}

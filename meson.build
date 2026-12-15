@@ -59,6 +59,7 @@ foreach component : [
 	'gdm',
 	'evolution-data-server',
 	'eog',
+	'gedit',
 ]
 	subproject(component)
 endforeach

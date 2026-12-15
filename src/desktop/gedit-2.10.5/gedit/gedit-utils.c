@@ -43,7 +43,7 @@
 #include <X11/Xatom.h>
 
 #include <gdk/gdkx.h>
-#include <glib/gunicode.h>
+#include <glib.h>
 #include <glib/gi18n.h>
 #include <libgnomevfs/gnome-vfs.h>
 
@@ -531,7 +531,6 @@ gedit_utils_get_stdin (void)
 	GString * file_contents;
 	gchar *tmp_buf = NULL;
 	guint buffer_length;
-	GnomeVFSResult	res;
 	fd_set rfds;
 	struct timeval tv;
 	
@@ -558,8 +557,6 @@ gedit_utils_get_stdin (void)
 
 		if (ferror (stdin) != 0)
 		{
-			res = gnome_vfs_result_from_errno (); 
-		
 			g_free (tmp_buf);
 			g_string_free (file_contents, TRUE);
 			return NULL;

@@ -48,7 +48,6 @@
 #include "gedit-file.h"
 #include "gedit2.h"
 #include "gedit-print.h"
-#include "recent-files/egg-recent-util.h"
 #include "gedit-encodings.h"
 #include "gedit-tooltips.h"
 #include "gedit-utils.h"
@@ -65,13 +64,15 @@ enum {
 	LAST_SIGNAL
 };
 
-static void gedit_mdi_child_class_init 	(GeditMDIChildClass	*klass);
-static void gedit_mdi_child_init	(GeditMDIChild 		*mdi);
+static void gedit_mdi_child_class_init 	(gpointer 		 g_class,
+					 gpointer 		 class_data);
+static void gedit_mdi_child_init	(GTypeInstance 		*instance,
+					 gpointer 		 g_class);
 static void gedit_mdi_child_finalize 	(GObject 		*obj);
 
 static void gedit_mdi_child_real_state_changed (GeditMDIChild* child);
 
-static GtkWidget *gedit_mdi_child_create_view (BonoboMDIChild *child);
+static GtkWidget *gedit_mdi_child_create_view (BonoboMDIChild *child, gpointer data);
 
 static void gedit_mdi_child_document_state_changed_handler (GeditDocument *document, 
 							   GeditMDIChild* child);
@@ -99,35 +100,38 @@ static guint mdi_child_signals[LAST_SIGNAL] = { 0 };
 GType
 gedit_mdi_child_get_type (void)
 {
-	static GType mdi_child_type = 0;
+	static gsize mdi_child_type = 0;
 
-  	if (mdi_child_type == 0)
+  	if (g_once_init_enter (&mdi_child_type))
     	{
       		static const GTypeInfo our_info =
       		{
         		sizeof (GeditMDIChildClass),
         		NULL,		/* base_init */
         		NULL,		/* base_finalize */
-        		(GClassInitFunc) gedit_mdi_child_class_init,
+        		gedit_mdi_child_class_init,
         		NULL,           /* class_finalize */
         		NULL,           /* class_data */
         		sizeof (GeditMDIChild),
         		0,              /* n_preallocs */
-        		(GInstanceInitFunc) gedit_mdi_child_init
+        		gedit_mdi_child_init,
+        		NULL            /* value_table */
       		};
 
-      		mdi_child_type = g_type_register_static (BONOBO_TYPE_MDI_CHILD,
-                				    	  "GeditMDIChild",
-                                       	 	    	  &our_info,
-                                       		    	  0);
+      		GType type = g_type_register_static (BONOBO_TYPE_MDI_CHILD,
+                				     "GeditMDIChild",
+                                        	     &our_info,
+                                        	     0);
+		g_once_init_leave (&mdi_child_type, type);
     	}
 
-	return mdi_child_type;
+	return (GType) mdi_child_type;
 }
 
 static void
-gedit_mdi_child_class_init (GeditMDIChildClass *klass)
+gedit_mdi_child_class_init (gpointer g_class, gpointer class_data)
 {
+	GeditMDIChildClass *klass = (GeditMDIChildClass *) g_class;
 	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -169,19 +173,21 @@ gedit_mdi_child_class_init (GeditMDIChildClass *klass)
 			      0);
                     
 	BONOBO_MDI_CHILD_CLASS (klass)->create_view = 
-		(BonoboMDIChildViewCreator)(gedit_mdi_child_create_view);
+		gedit_mdi_child_create_view;
 
 	BONOBO_MDI_CHILD_CLASS (klass)->get_config_string = 
-		(BonoboMDIChildConfigFunc)(gedit_mdi_child_get_config_string);
+		gedit_mdi_child_get_config_string;
 
 	BONOBO_MDI_CHILD_CLASS (klass)->set_label = 
-		(BonoboMDIChildLabelFunc)(gedit_mdi_child_set_label);
+		gedit_mdi_child_set_label;
 
 }
 
 static void 
-gedit_mdi_child_init (GeditMDIChild  *child)
+gedit_mdi_child_init (GTypeInstance *instance, gpointer g_class)
 {
+	GeditMDIChild *child = (GeditMDIChild *) instance;
+
 	gedit_debug (DEBUG_MDI, "START");
 
 	child->priv = g_new0 (GeditMDIChildPrivate, 1);
@@ -425,7 +431,7 @@ gedit_mdi_child_get_from_document (GeditDocument *doc)
 }
 
 static GtkWidget *
-gedit_mdi_child_create_view (BonoboMDIChild *child)
+gedit_mdi_child_create_view (BonoboMDIChild *child, gpointer data)
 {
 	GeditView  *new_view;
 
@@ -546,6 +552,12 @@ gedit_mdi_child_tab_move_window_clicked (GtkWidget *button,  GtkWidget *view)
 	bonobo_mdi_move_view_to_new_window (BONOBO_MDI (gedit_mdi), view);
 }
 
+static void
+set_widget_sensitive_cb (GtkWidget *widget, gpointer data)
+{
+	gtk_widget_set_sensitive (widget, GPOINTER_TO_INT (data));
+}
+
 static void 
 menu_show (GtkWidget *widget, GtkWidget *view)
 {
@@ -557,7 +569,7 @@ menu_show (GtkWidget *widget, GtkWidget *view)
 	if (gedit_mdi_get_state (gedit_mdi) != GEDIT_STATE_NORMAL)
 	{
 		gtk_container_foreach (GTK_CONTAINER (widget),
-				       (GtkCallback)gtk_widget_set_sensitive,
+				       set_widget_sensitive_cb,
 				       GINT_TO_POINTER (FALSE));
 	}
 	else
@@ -565,7 +577,7 @@ menu_show (GtkWidget *widget, GtkWidget *view)
 		GtkWidget *menu_item;
 
 		gtk_container_foreach (GTK_CONTAINER (widget),
-				       (GtkCallback)gtk_widget_set_sensitive,
+				       set_widget_sensitive_cb,
 				       GINT_TO_POINTER (TRUE));
 
 		if (bonobo_mdi_n_views_for_window (

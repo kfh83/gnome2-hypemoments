@@ -70,8 +70,10 @@ enum
 	NUM_COLUMNS
 };
 
-static void gedit_output_window_class_init 	(GeditOutputWindowClass	*klass);
-static void gedit_output_window_init 		(GeditOutputWindow 	*output_window);
+static void gedit_output_window_class_init 	(gpointer 	 g_class,
+						 gpointer 	 class_data);
+static void gedit_output_window_init 		(GTypeInstance 	*instance,
+						 gpointer 	 g_class);
 static void gedit_output_window_finalize 	(GObject 	*object);
 static void gedit_output_window_destroy	 	(GtkObject 	*object);
 
@@ -81,42 +83,44 @@ static GtkHBoxClass *parent_class = NULL;
 GType
 gedit_output_window_get_type (void)
 {
-	static GType output_window_type = 0;
+	static gsize output_window_type = 0;
 
-  	if (output_window_type == 0)
+  	if (g_once_init_enter (&output_window_type))
     	{
       		static const GTypeInfo our_info =
       		{
         		sizeof (GeditOutputWindowClass),
         		NULL,		/* base_init */
         		NULL,		/* base_finalize */
-        		(GClassInitFunc) gedit_output_window_class_init,
+        		gedit_output_window_class_init,
         		NULL,           /* class_finalize */
         		NULL,           /* class_data */
         		sizeof (GeditOutputWindow),
         		0,              /* n_preallocs */
-        		(GInstanceInitFunc) gedit_output_window_init
+        		gedit_output_window_init,
+        		NULL            /* value_table */
       		};
 
-      		output_window_type = g_type_register_static (GTK_TYPE_HBOX,
-                				    "GeditOutputWindow",
-                                       	 	    &our_info,
-                                       		    0);
+      		GType type = g_type_register_static (GTK_TYPE_HBOX,
+                				     "GeditOutputWindow",
+                                        	     &our_info,
+                                        	     0);
+		g_once_init_leave (&output_window_type, type);
     	}
 
-	return output_window_type;
+	return (GType) output_window_type;
 }
 
 static void
-gedit_output_window_class_init (GeditOutputWindowClass *klass)
+gedit_output_window_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *object_class = G_OBJECT_CLASS (klass);
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 
-  	parent_class = g_type_class_peek_parent (klass);
+  	parent_class = g_type_class_peek_parent (g_class);
 
   	object_class->finalize = gedit_output_window_finalize;
 	
-	GTK_OBJECT_CLASS (klass)->destroy = gedit_output_window_destroy;
+	GTK_OBJECT_CLASS (g_class)->destroy = gedit_output_window_destroy;
 
 	signals[CLOSE_REQUESTED] = 
 		g_signal_new ("close_requested",
@@ -335,8 +339,9 @@ gedit_output_window_treeview_row_activated (GtkTreeView       *tree_view,
 }
 
 static void 
-gedit_output_window_init (GeditOutputWindow  *output_window)
+gedit_output_window_init (GTypeInstance *instance, gpointer g_class)
 {
+	GeditOutputWindow *output_window = (GeditOutputWindow *) instance;
 	GtkSettings 		*settings;
 	gint 			 w, h;
 	GtkWidget 		*vbox1;

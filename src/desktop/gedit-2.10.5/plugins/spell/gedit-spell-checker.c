@@ -36,7 +36,7 @@
 #include <pspell/pspell.h>
 
 #include <glib/gi18n.h>
-#include <glib/gstrfuncs.h>
+#include <glib.h>
 
 #include "gedit-spell-checker.h"
 
@@ -185,26 +185,28 @@ gedit_spell_checker_error_quark (void)
 GType
 gedit_spell_checker_get_type (void)
 {
-	static GType gedit_spell_checker_type = 0;
+	static gsize gedit_spell_checker_type = 0;
 
-	if(!gedit_spell_checker_type) 
+	if (g_once_init_enter (&gedit_spell_checker_type))
 	{
 		static const GTypeInfo gedit_spell_checker_info = 
 		{
 			sizeof (GeditSpellCheckerClass),
 			NULL, /* base init */
 			NULL, /* base finalize */
-			(GClassInitFunc) gedit_spell_checker_class_init, /* class init */
+			(GClassInitFunc) (void (*)(void)) gedit_spell_checker_class_init, /* class init */
 			NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (GeditSpellChecker),
 			0,
-			(GInstanceInitFunc) gedit_spell_checker_init
+			(GInstanceInitFunc) (void (*)(void)) gedit_spell_checker_init,
+			NULL
 		};
 
-		gedit_spell_checker_type = g_type_register_static (G_TYPE_OBJECT,
-							"GeditSpellChecker",
-							&gedit_spell_checker_info, 0);
+		GType type = g_type_register_static (G_TYPE_OBJECT,
+						     "GeditSpellChecker",
+						     &gedit_spell_checker_info, 0);
+		g_once_init_leave (&gedit_spell_checker_type, type);
 	}
 
 	return gedit_spell_checker_type;

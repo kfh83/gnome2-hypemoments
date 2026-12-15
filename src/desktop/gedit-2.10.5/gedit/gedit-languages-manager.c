@@ -107,15 +107,6 @@ get_gconf_key (GtkSourceLanguage *language, const gchar *tag_id)
 	return key;
 }
 
-static gchar * 
-gdk_color_to_string (GdkColor color)
-{
-	return g_strdup_printf ("#%04x%04x%04x",
-				color.red, 
-				color.green,
-				color.blue);
-}
-
 static gchar *
 tag_style_to_string (const GtkSourceTagStyle *style)
 {
@@ -123,8 +114,8 @@ tag_style_to_string (const GtkSourceTagStyle *style)
 	gchar *background;
 	gchar *foreground;
 
-	background = gdk_color_to_string (style->background);
-	foreground = gdk_color_to_string (style->foreground);
+	background = gdk_color_to_string (&style->background);
+	foreground = gdk_color_to_string (&style->foreground);
 
 	res = g_strdup_printf ("%d/%s/%s/%d/%d/%d/%d",
 			style->mask,
@@ -319,8 +310,7 @@ gedit_language_init_tag_styles (GtkSourceLanguage *language)
 		l = g_slist_next (l);
 	}
 
-	g_slist_foreach (tags, (GFunc)g_object_unref, NULL);
-	g_slist_free (tags);
+	g_slist_free_full (tags, g_object_unref);
 
 	initialized_languages =	g_slist_prepend (initialized_languages, language);
 }

@@ -45,7 +45,7 @@
 #ifndef __GEDIT_FILE_SELECTOR_UTIL_H_
 #define __GEDIT_FILE_SELECTOR_UTIL_H_
 
-#include <glib/gmacros.h>
+#include <glib.h>
 #include <gtk/gtkwindow.h>
 
 #include <gedit/gedit-encodings.h>

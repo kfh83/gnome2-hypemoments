@@ -69,8 +69,10 @@ enum
 
 static guint signals[LAST_SIGNAL] = { 0 };
 
-static void gedit_view_class_init 	(GeditViewClass	*klass);
-static void gedit_view_init 		(GeditView 	*view);
+static void gedit_view_class_init 	(gpointer 	 g_class,
+					 gpointer 	 class_data);
+static void gedit_view_init 		(GTypeInstance 	*instance,
+					 gpointer 	 g_class);
 static void gedit_view_finalize 	(GObject 	*object);
 
 static void gedit_view_update_cursor_position_statusbar 
@@ -91,30 +93,32 @@ static GtkVBoxClass *parent_class = NULL;
 GType
 gedit_view_get_type (void)
 {
-	static GType view_type = 0;
+	static gsize view_type = 0;
 
-  	if (view_type == 0)
+  	if (g_once_init_enter (&view_type))
     	{
       		static const GTypeInfo our_info =
       		{
         		sizeof (GeditViewClass),
         		NULL,		/* base_init */
         		NULL,		/* base_finalize */
-        		(GClassInitFunc) gedit_view_class_init,
+        		gedit_view_class_init,
         		NULL,           /* class_finalize */
         		NULL,           /* class_data */
         		sizeof (GeditView),
         		0,              /* n_preallocs */
-        		(GInstanceInitFunc) gedit_view_init
+        		gedit_view_init,
+        		NULL            /* value_table */
       		};
 
-      		view_type = g_type_register_static (GTK_TYPE_VBOX,
-                				    "GeditView",
-                                       	 	    &our_info,
-                                       		    0);
+      		GType type = g_type_register_static (GTK_TYPE_VBOX,
+                				     "GeditView",
+                                        	     &our_info,
+                                        	     0);
+		g_once_init_leave (&view_type, type);
     	}
 
-	return view_type;
+	return (GType) view_type;
 }
 
 static void 
@@ -152,8 +156,9 @@ gedit_view_doc_readonly_changed_handler (GeditDocument *document, gboolean reado
 }
 
 static void
-gedit_view_class_init (GeditViewClass *klass)
+gedit_view_class_init (gpointer g_class, gpointer class_data)
 {
+	GeditViewClass *klass = (GeditViewClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
   	parent_class = g_type_class_peek_parent (klass);
@@ -267,8 +272,9 @@ gedit_view_move_cursor (GtkTextView    *text_view,
 }
 
 static void 
-gedit_view_init (GeditView  *view)
+gedit_view_init (GTypeInstance *instance, gpointer g_class)
 {
+	GeditView *view = (GeditView *) instance;
 	GtkSourceView *text_view;
 	GtkWidget *sw; /* the scrolled window */
 	GdkColor background, text, selection, sel_text;
@@ -586,7 +592,7 @@ gedit_view_scroll_to_cursor (GeditView *view)
 }
 
 /* assign a unique name */
-static G_CONST_RETURN gchar *
+static const gchar *
 get_widget_name (GtkWidget *w)
 {
 	const gchar *name;	
@@ -599,7 +605,7 @@ get_widget_name (GtkWidget *w)
 		static guint d = 0;
 		gchar *n;
 
-		n = g_strdup_printf ("%s_%u_%u", name, d, (guint) g_random_int);
+		n = g_strdup_printf ("%s_%u_%u", name, d, (guint) g_random_int ());
 		d++;
 
 		gtk_widget_set_name (w, n);

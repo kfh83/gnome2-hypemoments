@@ -1015,7 +1015,7 @@ replace_dlg_replace_button_pressed (GeditDialogReplace *dialog)
 	    (case_sensitive && (strcmp (selected_text, converted_search_string) != 0)) || 
 	    (!case_sensitive && !g_utf8_caselessnmatch (selected_text, search_string, 
 						        strlen (selected_text), 
-						        strlen (search_string)) != 0))
+						        strlen (search_string))))
 	{
 		gedit_debug (DEBUG_SEARCH, "selected_text (%s) != search_string (%s)", 
 			     selected_text ? selected_text : "NULL",

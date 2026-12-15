@@ -46,7 +46,6 @@
 #include "gedit-file-selector-util.h"
 #include "gedit-io-error-dialogs.h"
 #include "gedit-plugins-engine.h"
-#include "recent-files/egg-recent-model.h"
 #include "gedit-prefs-manager-app.h"
 #include "gedit-metadata-manager.h"
 
@@ -75,8 +74,8 @@ static gchar* gedit_default_path = NULL;
 /* type of the elements of the uris_to_open list */
 typedef struct {
 	gchar *uri;
-	gint create: 1;
-	gint first: 1;
+	guint create: 1;
+	guint first: 1;
 } UriToLoad;
 
 /* Global variables for managing async loading */
@@ -715,7 +714,7 @@ gedit_file_revert (GeditMDIChild *child)
 }
 
 gboolean 
-gedit_file_open_recent (EggRecentView *view, EggRecentItem *item, gpointer data)
+gedit_file_open_recent_uri (const gchar *uri)
 {
 	gboolean ret = FALSE;
 	GtkWidget *active_view;
@@ -723,8 +722,8 @@ gedit_file_open_recent (EggRecentView *view, EggRecentItem *item, gpointer data)
 
 	if (gedit_mdi_get_state (gedit_mdi) != GEDIT_STATE_NORMAL)
 		return TRUE;
-	
-	uri_utf8 = egg_recent_item_get_uri_utf8 (item);
+
+	uri_utf8 = gnome_vfs_format_uri_for_display (uri);
 
 	gedit_debug (DEBUG_FILE, "Open : %s", uri_utf8);
 
@@ -735,11 +734,7 @@ gedit_file_open_recent (EggRecentView *view, EggRecentItem *item, gpointer data)
 
 	if (!ret)
 	{
-		gchar *uri;
-
-		uri = egg_recent_item_get_uri (item);
 		gedit_recent_remove (uri);
-		g_free (uri);
 	}
 
 	active_view = gedit_get_active_view ();
@@ -1152,9 +1147,12 @@ document_loaded_cb (GeditDocument *document,
 }
 
 static gboolean
-unref_real (GSList *children)
+unref_real (gpointer data)
 {
-	g_slist_foreach (children, (GFunc)g_object_unref, NULL);
+	GSList *l;
+
+	for (l = data; l != NULL; l = l->next)
+		g_object_unref (l->data);
 
 	return FALSE;
 }
@@ -1170,7 +1168,7 @@ unref_not_opened_children ()
 	children = g_slist_copy (children_to_unref);
 
 	g_idle_add_full (G_PRIORITY_DEFAULT_IDLE,
-			 (GSourceFunc)unref_real,
+			 unref_real,
 			 children,
 			 (GDestroyNotify)g_slist_free);
 }

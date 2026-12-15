@@ -40,8 +40,10 @@
 
 #define ENCODING_KEY "Enconding"
 
-static void 	  gedit_encodings_option_menu_class_init 	(GeditEncodingsOptionMenuClass 	*klass);
-static void	  gedit_encodings_option_menu_init		(GeditEncodingsOptionMenu 	*menu);
+static void 	  gedit_encodings_option_menu_class_init 	(gpointer 			 g_class,
+								 gpointer 			 class_data);
+static void	  gedit_encodings_option_menu_init		(GTypeInstance 			*instance,
+								 gpointer 			 g_class);
 static void	  gedit_encodings_option_menu_finalize 		(GObject 			*object);
 
 static void	  update_menu 					(GeditEncodingsOptionMenu       *option_menu);
@@ -65,27 +67,29 @@ static GObjectClass 	 *parent_class  = NULL;
 GType
 gedit_encodings_option_menu_get_type (void)
 {
-	static GType our_type = 0;
+	static gsize our_type = 0;
 
-	if (our_type == 0) {
+	if (g_once_init_enter (&our_type)) {
 		static const GTypeInfo our_info = {
 			sizeof (GeditEncodingsOptionMenuClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) gedit_encodings_option_menu_class_init,
+			NULL,	/* base_init */
+			NULL,	/* base_finalize */
+			gedit_encodings_option_menu_class_init,
 			NULL,	/* class_finalize */
 			NULL,	/* class_data */
 			sizeof (GeditEncodingsOptionMenu),
 			0,	/* n_preallocs */
-			(GInstanceInitFunc) gedit_encodings_option_menu_init
+			gedit_encodings_option_menu_init,
+			NULL	/* value_table */
 		};
 
-		our_type =
+		GType type =
 		    g_type_register_static (GTK_TYPE_OPTION_MENU,
 					    "GeditEncodingsOptionMenu", &our_info, 0);
+		g_once_init_leave (&our_type, type);
 	}
 
-	return our_type;
+	return (GType) our_type;
 }
 
 static void
@@ -137,11 +141,11 @@ gedit_encodings_option_menu_get_property (GObject 	*object,
 }
 
 static void
-gedit_encodings_option_menu_class_init (GeditEncodingsOptionMenuClass *klass)
+gedit_encodings_option_menu_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *object_class = G_OBJECT_CLASS (klass);
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 
-	parent_class		= g_type_class_peek_parent (klass);
+	parent_class		= g_type_class_peek_parent (g_class);
 	object_class->finalize	= gedit_encodings_option_menu_finalize;
 
 	object_class->set_property = gedit_encodings_option_menu_set_property;
@@ -319,8 +323,10 @@ update_menu (GeditEncodingsOptionMenu *option_menu)
 }
 
 static void
-gedit_encodings_option_menu_init (GeditEncodingsOptionMenu *menu)
+gedit_encodings_option_menu_init (GTypeInstance *instance, gpointer g_class)
 {
+	GeditEncodingsOptionMenu *menu = (GeditEncodingsOptionMenu *) instance;
+
 	menu->priv = g_new0 (GeditEncodingsOptionMenuPrivate, 1);
 }
 

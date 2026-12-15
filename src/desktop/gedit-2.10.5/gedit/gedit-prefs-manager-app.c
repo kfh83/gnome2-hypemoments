@@ -994,10 +994,9 @@ gedit_prefs_manager_max_recents_changed (GConfClient *client,
 
 	if (strcmp (entry->key, GPM_MAX_RECENTS) == 0)
 	{
-		EggRecentModel *model;
 		gint max;
 
-		if (entry->value->type == GCONF_VALUE_INT)
+		if (entry->value != NULL && entry->value->type == GCONF_VALUE_INT)
 		{
 			max = gconf_value_get_int (entry->value);
 
@@ -1007,9 +1006,7 @@ gedit_prefs_manager_max_recents_changed (GConfClient *client,
 		else
 			max = GPM_DEFAULT_MAX_RECENTS;
 
-		model = gedit_recent_get_model ();
-
-		egg_recent_model_set_limit (model, max);
+		gedit_recent_set_limit (max);
 	}
 }
 

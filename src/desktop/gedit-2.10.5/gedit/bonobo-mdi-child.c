@@ -40,8 +40,10 @@ enum {
 	LAST_SIGNAL
 };
 
-static void       bonobo_mdi_child_class_init       (BonoboMDIChildClass *klass);
-static void       bonobo_mdi_child_instance_init    (BonoboMDIChild *);
+static void       bonobo_mdi_child_class_init       (gpointer g_class,
+						     gpointer class_data);
+static void       bonobo_mdi_child_instance_init    (GTypeInstance *instance,
+						     gpointer g_class);
 static void       bonobo_mdi_child_finalize         (GObject *);
 
 static GtkWidget *bonobo_mdi_child_set_label        (BonoboMDIChild *, GtkWidget *, GtkWidget *, gpointer);
@@ -55,35 +57,38 @@ static guint mdi_child_signals [LAST_SIGNAL] = { 0 };
 GType
 bonobo_mdi_child_get_type (void)
 {
-	static GType bonobo_mdi_child_type = 0;
+	static gsize bonobo_mdi_child_type = 0;
 
-  	if (bonobo_mdi_child_type == 0)
+  	if (g_once_init_enter (&bonobo_mdi_child_type))
     	{
       		static const GTypeInfo our_info =
       		{
         		sizeof (BonoboMDIChildClass),
         		NULL,		/* base_init */
         		NULL,		/* base_finalize */
-        		(GClassInitFunc) bonobo_mdi_child_class_init,
+        		bonobo_mdi_child_class_init,
         		NULL,           /* class_finalize */
         		NULL,           /* class_data */
         		sizeof (BonoboMDIChild),
         		0,              /* n_preallocs */
-        		(GInstanceInitFunc) bonobo_mdi_child_instance_init
+        		bonobo_mdi_child_instance_init,
+        		NULL            /* value_table */
       		};
 
-      		bonobo_mdi_child_type = g_type_register_static (G_TYPE_OBJECT,
-                				    "BonoboMDIChild",
-                                       	 	    &our_info,
-                                       		    0);
+      		GType type = g_type_register_static (G_TYPE_OBJECT,
+                				     "BonoboMDIChild",
+                                        	     &our_info,
+                                        	     0);
+		g_once_init_leave (&bonobo_mdi_child_type, type);
     	}
 
-	return bonobo_mdi_child_type;
+	return (GType) bonobo_mdi_child_type;
 }
 
 static void 
-bonobo_mdi_child_class_init (BonoboMDIChildClass *klass)
+bonobo_mdi_child_class_init (gpointer g_class, gpointer class_data)
 {
+	BonoboMDIChildClass *klass = (BonoboMDIChildClass *) g_class;
 	GObjectClass *gobject_class;
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -111,8 +116,10 @@ bonobo_mdi_child_class_init (BonoboMDIChildClass *klass)
 }
 
 static void
-bonobo_mdi_child_instance_init (BonoboMDIChild *mdi_child)
+bonobo_mdi_child_instance_init (GTypeInstance *instance, gpointer g_class)
 {
+	BonoboMDIChild *mdi_child = (BonoboMDIChild *) instance;
+
 	g_return_if_fail (BONOBO_IS_MDI_CHILD (mdi_child));
 
 	mdi_child->priv = g_new0 (BonoboMDIChildPrivate, 1);

@@ -46,8 +46,10 @@
 					 * to normal
 					 */
 
-static void gedit_tooltips_class_init (GeditTooltipsClass * klass);
-static void gedit_tooltips_init (GeditTooltips * tooltips);
+static void gedit_tooltips_class_init (gpointer g_class,
+				       gpointer class_data);
+static void gedit_tooltips_init (GTypeInstance * instance,
+				 gpointer g_class);
 static void gedit_tooltips_destroy (GtkObject * object);
 
 static void gedit_tooltips_event_handler (GtkWidget * widget,
@@ -72,45 +74,49 @@ static const gchar *tooltips_data_key = "_GeditTooltipsData";
 GType
 gedit_tooltips_get_type (void)
 {
-	static GType tooltips_type = 0;
+	static gsize tooltips_type = 0;
 
-	if (!tooltips_type) {
+	if (g_once_init_enter (&tooltips_type)) {
 		static const GTypeInfo tooltips_info = {
 			sizeof (GeditTooltipsClass),
 			NULL,	/* base_init */
 			NULL,	/* base_finalize */
-			(GClassInitFunc) gedit_tooltips_class_init,
+			gedit_tooltips_class_init,
 			NULL,	/* class_finalize */
 			NULL,	/* class_data */
 			sizeof (GeditTooltips),
 			0,	/* n_preallocs */
-			(GInstanceInitFunc) gedit_tooltips_init,
+			gedit_tooltips_init,
+			NULL	/* value_table */
 		};
 
-		tooltips_type =
+		GType type =
 		    g_type_register_static (GTK_TYPE_OBJECT,
 					    "GeditTooltips",
 					    &tooltips_info, 0);
+		g_once_init_leave (&tooltips_type, type);
 	}
 
-	return tooltips_type;
+	return (GType) tooltips_type;
 }
 
 static void
-gedit_tooltips_class_init (GeditTooltipsClass * class)
+gedit_tooltips_class_init (gpointer g_class, gpointer class_data)
 {
 	GtkObjectClass *object_class;
 
-	object_class = (GtkObjectClass *) class;
+	object_class = (GtkObjectClass *) g_class;
 
-	parent_class = g_type_class_peek_parent (class);
+	parent_class = g_type_class_peek_parent (g_class);
 
 	object_class->destroy = gedit_tooltips_destroy;
 }
 
 static void
-gedit_tooltips_init (GeditTooltips * tooltips)
+gedit_tooltips_init (GTypeInstance * instance, gpointer g_class)
 {
+	GeditTooltips *tooltips = (GeditTooltips *) instance;
+
 	tooltips->tip_window = NULL;
 	tooltips->active_tips_data = NULL;
 	tooltips->tips_data_list = NULL;
@@ -119,8 +125,7 @@ gedit_tooltips_init (GeditTooltips * tooltips)
 	tooltips->enabled = TRUE;
 	tooltips->timer_tag = 0;
 	tooltips->use_sticky_delay = FALSE;
-	tooltips->last_popdown.tv_sec = -1;
-	tooltips->last_popdown.tv_usec = -1;
+	tooltips->last_popdown = -1;
 }
 
 GeditTooltips *
@@ -395,7 +400,6 @@ gedit_tooltips_draw_tips (GeditTooltips * tooltips)
 {
 	GtkRequisition requisition;
 	GtkWidget *widget;
-	GtkStyle *style;
 	gint x, y, w, h, scr_w, scr_h;
 	GeditTooltipsData *data;
 	gboolean keyboard_mode;
@@ -404,10 +408,9 @@ gedit_tooltips_draw_tips (GeditTooltips * tooltips)
 	if (!tooltips->tip_window)
 		gedit_tooltips_force_window (tooltips);
 	else if (GTK_WIDGET_VISIBLE (tooltips->tip_window))
-		g_get_current_time (&tooltips->last_popdown);
+		tooltips->last_popdown = g_get_monotonic_time ();
 
 	gtk_widget_ensure_style (tooltips->tip_window);
-	style = tooltips->tip_window->style;
 
 	widget = tooltips->active_tips_data->widget;
 
@@ -478,7 +481,7 @@ gedit_tooltips_set_active_widget (GeditTooltips * tooltips,
 {
 	if (tooltips->tip_window) {
 		if (GTK_WIDGET_VISIBLE (tooltips->tip_window))
-			g_get_current_time (&tooltips->last_popdown);
+			tooltips->last_popdown = g_get_monotonic_time ();
 		gtk_widget_hide (tooltips->tip_window);
 	}
 	if (tooltips->timer_tag) {
@@ -541,12 +544,14 @@ gedit_tooltips_hide_tip (GtkWidget * widget)
 static gboolean
 gedit_tooltips_recently_shown (GeditTooltips * tooltips)
 {
-	GTimeVal now;
-	glong msec;
+	gint64 now;
+	gint64 msec;
 
-	g_get_current_time (&now);
-	msec = (now.tv_sec - tooltips->last_popdown.tv_sec) * 1000 +
-	    (now.tv_usec - tooltips->last_popdown.tv_usec) / 1000;
+	if (tooltips->last_popdown < 0)
+		return FALSE;
+
+	now = g_get_monotonic_time ();
+	msec = (now - tooltips->last_popdown) / 1000;
 	return (msec < STICKY_REVERT_DELAY);
 }
 
@@ -678,26 +683,6 @@ gedit_tooltips_event_handler (GtkWidget * widget, GdkEvent * event)
 				    use_sticky_delay;
 			}
 			break;
-#if 0
-		case GDK_MOTION_NOTIFY:
-
-			/* Handle menu items specially ... pend popup for each motion
-			 * on other widgets, we ignore motion.
-			 */
-			if (GTK_IS_MENU_ITEM (widget)
-			    && !GTK_MENU_ITEM (widget)->submenu) {
-				/* Completely evil hack to make sure we get the LEAVE_NOTIFY
-				 */
-				GTK_PRIVATE_SET_FLAG (widget,
-						      GTK_LEAVE_PENDING);
-				gedit_tooltips_set_active_widget (tooltips,
-								  NULL);
-				gedit_tooltips_start_delay (tooltips,
-							    widget);
-				break;
-			}
-			break;	/* ignore */
-#endif
 		case GDK_BUTTON_PRESS:
 		case GDK_BUTTON_RELEASE:
 		case GDK_KEY_PRESS:

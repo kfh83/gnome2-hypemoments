@@ -117,7 +117,7 @@ set_perms_same_as_local_file (GeditDocument *doc, guint *perms)
 	if (vfs_res != GNOME_VFS_OK)
 		return;
 
-	if (!info->valid_fields & GNOME_VFS_FILE_INFO_FIELDS_PERMISSIONS)
+	if (!(info->valid_fields & GNOME_VFS_FILE_INFO_FIELDS_PERMISSIONS))
 		return;
 
 	/* How am I supposed to use bitfield operations to combine perms (which
@@ -223,6 +223,7 @@ real_save_copy (GeditDocument *doc,
 		g_set_error (error,
 			     GEDIT_DOCUMENT_IO_ERROR, 
 			     vfs_res,
+			     "%s",
 			     gnome_vfs_result_to_string (vfs_res));
 
 		return FALSE;
@@ -235,6 +236,7 @@ real_save_copy (GeditDocument *doc,
 		g_set_error (error,
 			     GEDIT_DOCUMENT_IO_ERROR,
 			     vfs_res,
+			     "%s",
 			     gnome_vfs_result_to_string (vfs_res));
 
 		gnome_vfs_close (handle);
@@ -317,7 +319,7 @@ run_copy_error_dialog (GtkWindow *parent,
 
 	if (details != NULL && strcmp (details, " ") != 0)
 		gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-							  details);
+							  "%s", details);
 
 	gtk_dialog_set_default_response (GTK_DIALOG (dialog), GTK_RESPONSE_OK);
 	gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);

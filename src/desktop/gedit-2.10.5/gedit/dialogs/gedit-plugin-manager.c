@@ -186,9 +186,7 @@ active_toggled_cb (GtkCellRendererToggle *cell,
 	g_return_if_fail (model != NULL);
 
 	/* get toggled iter */
-	gtk_tree_model_get_iter (model, &iter, path);
-
-	if (&iter != NULL) {
+	if (gtk_tree_model_get_iter (model, &iter, path)) {
 		plugin_manager_toggle_active (&iter, model);
 	}
   

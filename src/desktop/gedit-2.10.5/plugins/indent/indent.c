@@ -33,7 +33,7 @@
 
 #include <string.h> /* For strlen */
 
-#include <glib/gutils.h>
+#include <glib.h>
 #include <glib/gi18n.h>
 #include <libgnomeui/gnome-stock-icons.h>
 
