@@ -27,7 +27,7 @@
 #ifndef EEL_GLIB_EXTENSIONS_H
 #define EEL_GLIB_EXTENSIONS_H
 
-#include <glib.h>
+#include <glib-object.h>
 
 /* A gboolean variant for bit fields. */
 typedef guint eel_boolean_bit;
@@ -95,6 +95,12 @@ GList *     eel_g_object_list_ref                       (GList                 *
 void        eel_g_object_list_unref                     (GList                 *list);
 void        eel_g_object_list_free                      (GList                 *list);
 GList *     eel_g_object_list_copy                      (GList                 *list);
+
+/* Closure notifiers that free the closure's data, for g_signal_connect_data and g_cclosure_new */
+void        eel_closure_free_data                       (gpointer               data,
+							 GClosure              *closure);
+void        eel_closure_unref_data                      (gpointer               data,
+							 GClosure              *closure);
 
 /* GHashTable functions */
 GHashTable *eel_g_hash_table_new_free_at_exit           (GHashFunc              hash_function,

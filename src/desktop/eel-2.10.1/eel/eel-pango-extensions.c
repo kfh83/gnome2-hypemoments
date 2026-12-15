@@ -554,12 +554,18 @@ eel_pango_font_description_get_largest_fitting_font_size (const PangoFontDescrip
 PangoContext *
 eel_pango_ft2_get_context (void)
 {
+	/* Every context shares one font map, and each call sets its resolution */
+	static PangoFontMap *font_map;
 	PangoContext *context;
 	double dpi_x, dpi_y;
-			
+
+	if (font_map == NULL) {
+		font_map = pango_ft2_font_map_new ();
+	}
 	dpi_x = gdk_screen_width () * 25.4 / gdk_screen_width_mm ();
 	dpi_y = gdk_screen_height () * 25.4 / gdk_screen_height_mm ();
-	context = pango_ft2_get_context (dpi_x, dpi_y);
+	pango_ft2_font_map_set_resolution (PANGO_FT2_FONT_MAP (font_map), dpi_x, dpi_y);
+	context = pango_font_map_create_context (font_map);
 
 	pango_context_set_language (context, gtk_get_default_language ());
 

@@ -95,7 +95,7 @@ void           eel_string_list_append_string_list        (EelStringList         
 void           eel_string_list_clear                     (EelStringList                *string_list);
 
 /* Access the nth string in the collection.  */
-G_CONST_RETURN char *eel_string_list_peek_nth            (const EelStringList          *string_list,
+const char *eel_string_list_peek_nth            (const EelStringList          *string_list,
 							  guint                         n);
 
 /* Access the nth string in the collection.  Returns an strduped string. */

@@ -203,12 +203,10 @@ eel_image_table_finalize (GObject *object)
 static void
 eel_image_table_realize (GtkWidget *widget)
 {
-	EelImageTable *image_table;
 	GtkWidget *windowed_ancestor;
 
 	g_return_if_fail (EEL_IS_IMAGE_TABLE (widget));
 	
-	image_table = EEL_IMAGE_TABLE (widget);
 
 	/* Chain realize */
 	EEL_CALL_PARENT (GTK_WIDGET_CLASS, realize, (widget));

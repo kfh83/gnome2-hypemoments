@@ -65,31 +65,7 @@ static void eel_alert_dialog_get_property (GObject             *object,
 static void eel_alert_dialog_add_buttons  (EelAlertDialog      *alert_dialog,
 					   GtkButtonsType       buttons);
 
-GType
-eel_alert_dialog_get_type (void)
-{
-	static GType dialog_type = 0;
-
-	if (!dialog_type) {
-	
-		static const GTypeInfo dialog_info =
-		{
-			sizeof (EelAlertDialogClass),
-			NULL,
-			NULL,
-			(GClassInitFunc) eel_alert_dialog_class_init,
-			NULL,
-			NULL,
-			sizeof (EelAlertDialog),
-			0,
-			(GInstanceInitFunc) eel_alert_dialog_init,
-		};
-	
-		dialog_type = g_type_register_static (GTK_TYPE_DIALOG, "EelAlertDialog",
-	                                              &dialog_info, 0);
-	}
-	return dialog_type;
-}
+G_DEFINE_TYPE (EelAlertDialog, eel_alert_dialog, GTK_TYPE_DIALOG)
 
 static void
 eel_alert_dialog_class_init (EelAlertDialogClass *class)

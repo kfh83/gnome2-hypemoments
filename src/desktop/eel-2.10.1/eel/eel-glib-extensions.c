@@ -53,38 +53,18 @@ typedef struct {
 
 static GList *hash_tables_to_free_at_exit;
 
-/* We will need this for eel_unsetenv if there is no unsetenv. */
-#if !defined (HAVE_UNSETENV)
-extern char **environ;
-#endif
-
 /**
  * eel_setenv:
  * 
  * Adds "*name=*value" to the environment
  *
- * Returns: see "putenv" - 
+ * Returns: 0 on success, -1 on failure.
  * 
  **/
 int
 eel_setenv (const char *name, const char *value, gboolean overwrite)
 {
-#if defined (HAVE_SETENV)
-	return setenv (name, value, overwrite);
-#else
-	char *string;
-	
-	if (! overwrite && g_getenv (name) != NULL) {
-		return 0;
-	}
-	
-	/* This results in a leak when you overwrite existing
-	 * settings. It would be fairly easy to fix this by keeping
-	 * our own parallel array or hash table.
-	 */
-	string = g_strconcat (name, "=", value, NULL);
-	return putenv (string);
-#endif
+	return g_setenv (name, value, overwrite) ? 0 : -1;
 }
 
 /**
@@ -96,27 +76,7 @@ eel_setenv (const char *name, const char *value, gboolean overwrite)
 void
 eel_unsetenv (const char *name)
 {
-#if defined (HAVE_UNSETENV)
-	unsetenv (name);
-#else
-	int i, len;
-
-	len = strlen (name);
-	
-	/* Mess directly with the environ array.
-	 * This seems to be the only portable way to do this.
-	 */
-	for (i = 0; environ[i] != NULL; i++) {
-		if (strncmp (environ[i], name, len) == 0
-		    && environ[i][len] == '=') {
-			break;
-		}
-	}
-	while (environ[i] != NULL) {
-		environ[i] = environ[i + 1];
-		i++;
-	}
-#endif
+	g_unsetenv (name);
 }
 
 /**
@@ -443,7 +403,7 @@ eel_g_list_free_deep_custom (GList *list, GFunc element_free_func, gpointer user
 void
 eel_g_list_free_deep (GList *list)
 {
-	eel_g_list_free_deep_custom (list, (GFunc) g_free, NULL);
+	g_list_free_full (list, g_free);
 }
 
 /**
@@ -471,7 +431,7 @@ eel_g_slist_free_deep_custom (GSList *list, GFunc element_free_func, gpointer us
 void
 eel_g_slist_free_deep (GSList *list)
 {
-	eel_g_slist_free_deep_custom (list, (GFunc) g_free, NULL);
+	g_slist_free_full (list, g_free);
 }
 
 
@@ -885,7 +845,9 @@ eel_compare_integer (gconstpointer a,
 GList *
 eel_g_object_list_ref (GList *list)
 {
-	g_list_foreach (list, (GFunc) g_object_ref, NULL);
+	for (GList *node = list; node != NULL; node = node->next) {
+		g_object_ref (node->data);
+	}
 	return list;
 }
 
@@ -898,7 +860,21 @@ eel_g_object_list_ref (GList *list)
 void
 eel_g_object_list_unref (GList *list)
 {
-	g_list_foreach (list, (GFunc) g_object_unref, NULL);
+	for (GList *node = list; node != NULL; node = node->next) {
+		g_object_unref (node->data);
+	}
+}
+
+void
+eel_closure_free_data (gpointer data, GClosure *closure)
+{
+	g_free (data);
+}
+
+void
+eel_closure_unref_data (gpointer data, GClosure *closure)
+{
+	g_object_unref (data);
 }
 
 /**
@@ -985,23 +961,6 @@ eel_remove_weak_pointer (gpointer pointer_location)
 
 /* Get the filename encoding, returns TRUE if utf8 */
 
-typedef struct _EelFilenameCharsetCache EelFilenameCharsetCache;
-
-struct _EelFilenameCharsetCache {
-  gboolean is_utf8;
-  gchar *charset;
-  gchar *filename_charset;
-};
-
-static void
-filename_charset_cache_free (gpointer data)
-{
-  EelFilenameCharsetCache *cache = data;
-  g_free (cache->charset);
-  g_free (cache->filename_charset);
-  g_free (cache);
-}
-
 /*
  * eel_get_filename_charset:
  * @charset: return location for the name of the filename encoding 
@@ -1023,61 +982,14 @@ filename_charset_cache_free (gpointer data)
 gboolean
 eel_get_filename_charset (const gchar **filename_charset)
 {
-  static GStaticPrivate cache_private = G_STATIC_PRIVATE_INIT;
-  EelFilenameCharsetCache *cache = g_static_private_get (&cache_private);
-  const gchar *charset;
-  
-  if (!cache)
-    {
-      cache = g_new0 (EelFilenameCharsetCache, 1);
-      g_static_private_set (&cache_private, cache, filename_charset_cache_free);
-    }
+	const gchar **charsets;
+	gboolean is_utf8;
 
-  g_get_charset (&charset);
-
-  if (!(cache->charset && strcmp (cache->charset, charset) == 0))
-    {
-      const gchar *new_charset;
-      gchar *p, *q;
-
-      g_free (cache->charset);
-      g_free (cache->filename_charset);
-      cache->charset = g_strdup (charset);
-      
-      p = getenv ("G_FILENAME_ENCODING");
-      if (p != NULL) 
-	{
-	  q = strchr (p, ',');
-	  if (!q) 
-	    q = p + strlen (p);
-
-	  if (strncmp ("@locale", p, q - p) == 0)
-	    {
-	      cache->is_utf8 = g_get_charset (&new_charset);
-	      cache->filename_charset = g_strdup (new_charset);
-	    }
-	  else
-	    {
-	      cache->filename_charset = g_strndup (p, q - p);
-	      cache->is_utf8 = (strcmp (cache->filename_charset, "UTF-8") == 0);
-	    }
+	is_utf8 = g_get_filename_charsets (&charsets);
+	if (filename_charset) {
+		*filename_charset = charsets[0];
 	}
-      else if (getenv ("G_BROKEN_FILENAMES") != NULL)
-	{
-	  cache->is_utf8 = g_get_charset (&new_charset);
-	  cache->filename_charset = g_strdup (new_charset);
-	}
-      else 
-	{
-	  cache->filename_charset = g_strdup ("UTF-8");
-	  cache->is_utf8 = TRUE;
-	}
-    }
-
-  if (filename_charset)
-    *filename_charset = cache->filename_charset;
-
-  return cache->is_utf8;
+	return is_utf8;
 }
 
 #if !defined (EEL_OMIT_SELF_CHECK)

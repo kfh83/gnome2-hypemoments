@@ -100,9 +100,7 @@ eel_mime_application_chooser_finalize (GObject *object)
 static void
 eel_mime_application_chooser_destroy (GtkObject *object)
 {
-	EelMimeApplicationChooser *chooser;
 
-	chooser = EEL_MIME_APPLICATION_CHOOSER (object);
 	
 	GTK_OBJECT_CLASS (parent_class)->destroy (object);
 }
@@ -303,7 +301,7 @@ mime_monitor_data_changed_cb (GnomeVFSMIMEMonitor *monitor,
 }
 
 static void
-eel_mime_application_chooser_instance_init (EelMimeApplicationChooser *chooser)
+eel_mime_application_chooser_init (EelMimeApplicationChooser *chooser)
 {
 	GtkWidget *box;
 	GtkWidget *scrolled;
@@ -559,28 +557,4 @@ eel_mime_application_chooser_new (const char *uri,
 	return chooser;
 }
 
-GType
-eel_mime_application_chooser_get_type (void)
-{
-	static GType type = 0;
-	
-	if (!type) {
-		static const GTypeInfo info = {
-			sizeof (EelMimeApplicationChooserClass),
-			NULL, 
-			NULL,
-			(GClassInitFunc)eel_mime_application_chooser_class_init,
-			NULL,
-			NULL,
-			sizeof (EelMimeApplicationChooser),
-			0,
-			(GInstanceInitFunc)eel_mime_application_chooser_instance_init,
-		};
-		
-		type = g_type_register_static (GTK_TYPE_VBOX, 
-					       "EelMimeApplicationChooser",
-					       &info, 0);
-	}
-	
-	return type;		       
-}
+G_DEFINE_TYPE (EelMimeApplicationChooser, eel_mime_application_chooser, GTK_TYPE_VBOX)

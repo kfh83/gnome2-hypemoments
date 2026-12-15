@@ -11,19 +11,19 @@ static const char pixbuf_name[] = "/usr/share/pixmaps/gnome-globe.png";
 static const char *names[] =
 {
 	"Tomaso Albinoni",
-	"Isaac Albéniz",
+	"Isaac AlbÃ©niz",
 	"Georges Bizet",
 	"Luigi Boccherini",
 	"Alexander Borodin",
 	"Johannes Brahms",
 	"Max Bruch",
 	"Anton Bruckner",
-	"Frédéric Chopin",
+	"FrÃ©dÃ©ric Chopin",
 	"Aaron Copland",
 	"John Corigliano",
 	"Claude Debussy",
-	"Léo Delibes",
-	"Antonín Dvorák",
+	"LÃ©o Delibes",
+	"AntonÃ­n DvorÃ¡k",
 	"Edward Elgar",
 	"Manuel de Falla",
 	"George Gershwin",
@@ -82,14 +82,8 @@ image_table_child_enter_callback (GtkWidget *image_table,
 			       GtkWidget *item,
 			       gpointer callback_data)
 {
-	char *text;
-
 	g_return_if_fail (EEL_IS_IMAGE_TABLE (image_table));
 	g_return_if_fail (EEL_IS_LABELED_IMAGE (item));
-
-	text = eel_labeled_image_get_text (EEL_LABELED_IMAGE (item));
-
-/*	g_print ("%s(%s)\n", G_GNUC_FUNCTION, text); */
 }
 
 static void
@@ -97,14 +91,8 @@ image_table_child_leave_callback (GtkWidget *image_table,
 			       GtkWidget *item,
 			       gpointer callback_data)
 {
-	char *text;
-
 	g_return_if_fail (EEL_IS_IMAGE_TABLE (image_table));
 	g_return_if_fail (EEL_IS_LABELED_IMAGE (item));
-
-	text = eel_labeled_image_get_text (EEL_LABELED_IMAGE (item));
-
-/*	g_print ("%s(%s)\n", G_GNUC_FUNCTION, text); */
 }
 
 static void
@@ -119,7 +107,7 @@ image_table_child_pressed_callback (GtkWidget *image_table,
 
 	text = eel_labeled_image_get_text (EEL_LABELED_IMAGE (item));
 
-	g_print ("%s(%s)\n", G_GNUC_FUNCTION, text);
+	g_print ("%s(%s)\n", __func__, text);
 }
 
 static void
@@ -134,7 +122,7 @@ image_table_child_released_callback (GtkWidget *image_table,
 
 	text = eel_labeled_image_get_text (EEL_LABELED_IMAGE (item));
 
-	g_print ("%s(%s)\n", G_GNUC_FUNCTION, text);
+	g_print ("%s(%s)\n", __func__, text);
 }
 
 static void
@@ -149,7 +137,7 @@ image_table_child_clicked_callback (GtkWidget *image_table,
 
 	text = eel_labeled_image_get_text (EEL_LABELED_IMAGE (item));
 
-	g_print ("%s(%s)\n", G_GNUC_FUNCTION, text);
+	g_print ("%s(%s)\n", __func__, text);
 }
 
 static int
@@ -160,7 +148,7 @@ foo_timeout (gpointer callback_data)
 
 	recursion_count++;
 
-	g_print ("%s(%d)\n", G_GNUC_FUNCTION, recursion_count);
+	g_print ("%s(%d)\n", __func__, recursion_count);
 	gtk_widget_queue_resize (GTK_WIDGET (callback_data));
 
 	recursion_count--;
@@ -188,7 +176,7 @@ image_table_size_allocate (GtkWidget *image_table,
 	if (0) gtk_widget_size_allocate (GTK_WIDGET (image_table),
 					 &GTK_WIDGET (image_table)->allocation);
 	
-	g_print ("%s(%d)\n", G_GNUC_FUNCTION, recursion_count);
+	g_print ("%s(%d)\n", __func__, recursion_count);
 
 	recursion_count--;
 }

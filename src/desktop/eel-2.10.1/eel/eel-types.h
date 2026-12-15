@@ -26,7 +26,5 @@
 
 #include <eel/eel-type-builtins.h>
 
-void eel_type_init (void);
-
 #endif /* EEL_TYPES_H */
 

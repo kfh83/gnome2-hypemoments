@@ -23,7 +23,7 @@
 */
 
 #include <config.h>
-#include <glib/gmacros.h>
+#include <glib.h>
 #include "eel-i18n.h"
 
 #ifdef ENABLE_NLS
@@ -32,7 +32,7 @@
 
 
 
-G_CONST_RETURN char *
+const char *
 _eel_gettext (const char *str)
 {
 	static gboolean _eel_gettext_initialized = FALSE;

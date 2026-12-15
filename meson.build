@@ -38,6 +38,7 @@ foreach component : [
 	'gnome-session',
 	'gnome-terminal',
 	'gnome-applets',
+	'eel',
 ]
 	subproject(component)
 endforeach

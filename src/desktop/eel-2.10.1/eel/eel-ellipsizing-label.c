@@ -134,10 +134,8 @@ real_size_allocate (GtkWidget *widget, GtkAllocation *allocation)
 static gboolean
 real_expose_event (GtkWidget *widget, GdkEventExpose *event)
 {
-	EelEllipsizingLabel *label;
 	GtkRequisition req;
 	
-	label = EEL_ELLIPSIZING_LABEL (widget);
 
 	/* push/pop the actual size so expose draws in the right
 	 * place, yes this is bad hack central. Here we assume the

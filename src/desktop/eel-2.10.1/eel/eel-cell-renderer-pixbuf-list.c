@@ -60,8 +60,11 @@ static void eel_cell_renderer_pixbuf_list_render     (GtkCellRenderer           
 
 enum {
 	PROP_ZERO,
-	PROP_PIXBUFS
+	PROP_PIXBUFS,
+	N_PROPS
 };
+
+static GParamSpec *properties[N_PROPS];
 
 EEL_CLASS_BOILERPLATE (EelCellRendererPixbufList, eel_cell_renderer_pixbuf_list, GTK_TYPE_CELL_RENDERER)
 
@@ -69,6 +72,19 @@ static void
 eel_cell_renderer_pixbuf_list_init (EelCellRendererPixbufList *cell)
 {
 	cell->details = g_new0 (EelCellRendererPixbufListDetails, 1);
+}
+
+static void
+eel_cell_renderer_pixbuf_list_finalize (GObject *object)
+{
+	EelCellRendererPixbufList *cell = EEL_CELL_RENDERER_PIXBUF_LIST (object);
+
+	if (cell->details->value_array != NULL) {
+		g_boxed_free (G_PARAM_SPEC_VALUE_TYPE (properties[PROP_PIXBUFS]), cell->details->value_array);
+	}
+	g_free (cell->details);
+
+	EEL_CALL_PARENT (G_OBJECT_CLASS, finalize, (object));
 }
 
 static void
@@ -80,19 +96,19 @@ eel_cell_renderer_pixbuf_list_class_init (EelCellRendererPixbufListClass *klass)
 	cell_class = (GtkCellRendererClass *)klass;
 	object_class = (GObjectClass *)klass;
 	
+	object_class->finalize = eel_cell_renderer_pixbuf_list_finalize;
 	object_class->get_property = eel_cell_renderer_pixbuf_list_get_property;
 	object_class->set_property = eel_cell_renderer_pixbuf_list_set_property;
 
 	cell_class->get_size = eel_cell_renderer_pixbuf_list_get_size;
 	cell_class->render = eel_cell_renderer_pixbuf_list_render;
 
-	g_object_class_install_property (object_class,
-					 PROP_PIXBUFS,
-					 g_param_spec_value_array ("pixbufs", NULL, NULL,
-								   g_param_spec_object ("pixbuf", NULL, NULL,
-											GDK_TYPE_PIXBUF,
-											G_PARAM_READWRITE),
-								   G_PARAM_READWRITE));
+	properties[PROP_PIXBUFS] = g_param_spec_value_array ("pixbufs", NULL, NULL,
+							     g_param_spec_object ("pixbuf", NULL, NULL,
+										  GDK_TYPE_PIXBUF,
+										  G_PARAM_READWRITE),
+							     G_PARAM_READWRITE);
+	g_object_class_install_properties (object_class, N_PROPS, properties);
 					 
 }
 
@@ -123,14 +139,9 @@ eel_cell_renderer_pixbuf_list_set_property (GObject *object, guint param_id, con
 	switch (param_id) {
 	case PROP_PIXBUFS:
 		if (cell->details->value_array != NULL) {
-			g_value_array_free (cell->details->value_array);
+			g_boxed_free (G_PARAM_SPEC_VALUE_TYPE (properties[PROP_PIXBUFS]), cell->details->value_array);
 		}
-
-		if (g_value_get_boxed (value) == NULL) {
-			return;
-		}
-		
-		cell->details->value_array = g_value_array_copy (g_value_get_boxed (value));
+		cell->details->value_array = g_value_dup_boxed (value);
 		g_object_notify (object, "pixbufs");
 		break;
 	default:

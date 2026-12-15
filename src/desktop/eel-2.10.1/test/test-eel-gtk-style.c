@@ -111,7 +111,6 @@ color_box_expose_event (GtkWidget *widget,
 {
 	guint col;
 	guint row;
-	GtkWidget *child;
 	ArtIRect dirty_area;
 	GdkColor color;
 	GdkGC *gc;
@@ -122,7 +121,6 @@ color_box_expose_event (GtkWidget *widget,
 	col = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (widget), "col"));
 	row = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (widget), "row"));
 
-	child = GTK_BIN (widget)->child;
 
 	color = style_get_color (widget->style, row, col);
 
@@ -152,7 +150,6 @@ gc_box_expose_event (GtkWidget *widget,
 {
 	guint col;
 	guint row;
-	GtkWidget *child;
 	ArtIRect dirty_area;
 	GdkGC *gc;
 
@@ -162,7 +159,6 @@ gc_box_expose_event (GtkWidget *widget,
 	col = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (widget), "col"));
 	row = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (widget), "row"));
 
-	child = GTK_BIN (widget)->child;
 
 	gc = style_get_gc (widget->style, row, col);
 	g_return_val_if_fail (gc != NULL, FALSE);
@@ -184,8 +180,6 @@ pixmap_box_expose_event (GtkWidget *widget,
 			 gpointer callback_data)
 {
 	guint col;
-	guint row;
-	GtkWidget *child;
 	ArtIRect dirty_area;
 	GdkPixmap *pixmap;
 	GdkPixbuf *pixbuf;
@@ -197,9 +191,7 @@ pixmap_box_expose_event (GtkWidget *widget,
  	g_return_val_if_fail (event != NULL, FALSE);
 
 	col = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (widget), "col"));
-	row = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (widget), "row"));
 
-	child = GTK_BIN (widget)->child;
 
 	pixmap = style_get_pixmap (widget->style, col);
 

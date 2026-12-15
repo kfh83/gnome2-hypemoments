@@ -28,6 +28,7 @@
 #include <gtk/gtkoptionmenu.h>
 #include <gtk/gtktogglebutton.h>
 
+#include "eel-glib-extensions.h"
 #include "eel-preferences.h"
 #include "eel-string-list.h"
 
@@ -150,7 +151,7 @@ eel_preferences_glade_connect_bool_slave (GladeXML *dialog,
 	
 	g_signal_connect_data (G_OBJECT (toggle_button), "toggled",
 			       G_CALLBACK (eel_preferences_glade_bool_toggled),
-			       g_strdup (key), (GClosureNotify) g_free, 0);
+			       g_strdup (key), eel_closure_free_data, 0);
 }
 
 /* string enum (OptionMenu) preference */
@@ -257,7 +258,7 @@ eel_preferences_glade_connect_string_enum_option_menu_slave (GladeXML *dialog,
 
 	g_signal_connect_data (G_OBJECT (option_menu), "changed",
 			       G_CALLBACK (eel_preferences_glade_string_enum_option_menu_changed),
-			       g_strdup (key), (GClosureNotify) g_free, 0);
+			       g_strdup (key), eel_closure_free_data, 0);
 }
 
 /* int enum preference */

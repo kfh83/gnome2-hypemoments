@@ -60,9 +60,9 @@ eel_xml_get_child_by_name_and_property (xmlNodePtr parent,
 		return NULL;
 	}
 	for (child = eel_xml_get_children (parent); child != NULL; child = child->next) {
-		if (strcmp (child->name, child_name) == 0) {
-			property = xmlGetProp (child, property_name);
-			match = eel_strcmp (property, property_value) == 0;
+		if (strcmp ((const char*) child->name, child_name) == 0) {
+			property = xmlGetProp (child, BAD_CAST property_name);
+			match = eel_strcmp ((const char*) property, property_value) == 0;
 			xmlFree (property);
 			if (match) {
 				return child;
@@ -84,7 +84,7 @@ eel_xml_get_child_by_name (xmlNodePtr parent,
 		return NULL;
 	}
 	for (child = eel_xml_get_children (parent); child != NULL; child = child->next) {
-		if (strcmp (child->name, child_name) == 0) {
+		if (strcmp ((const char*) child->name, child_name) == 0) {
 			return child;
 		}
 	}
@@ -132,11 +132,11 @@ eel_xml_get_property_for_children (xmlNodePtr parent,
 	for (child = eel_xml_get_children (parent);
 	     child != NULL;
 	     child = child->next) {
-		if (strcmp (child->name, child_name) == 0) {
-			property = xmlGetProp (child, property_name);
+		if (strcmp ((const char*) child->name, child_name) == 0) {
+			property = xmlGetProp (child, BAD_CAST property_name);
 			if (property != NULL) {
 				properties = g_list_prepend (properties,
-							     g_strdup (property));
+							     g_strdup ((const char*) property));
 				xmlFree (property);
 			}
 		}
@@ -155,21 +155,21 @@ eel_xml_get_property_translated (xmlNodePtr parent,
 	const char *translated_property;
 
 	/* Try for the already-translated version. */
-	property = xmlGetProp (parent, property_name);
+	property = xmlGetProp (parent, BAD_CAST property_name);
 	if (property != NULL) {
 		return property;
 	}
 
 	/* Try for the untranslated version. */
 	untranslated_property_name = g_strconcat ("_", property_name, NULL);
-	untranslated_property = xmlGetProp (parent, untranslated_property_name);
+	untranslated_property = xmlGetProp (parent, BAD_CAST untranslated_property_name);
 	g_free (untranslated_property_name);
 	if (untranslated_property == NULL) {
 		return NULL;
 	}
 
 	/* Try to translate. */
-	translated_property = gettext (untranslated_property);
+	translated_property = gettext ((const char*) untranslated_property);
 
 	/* If not translation is found, return untranslated property as-is. */
 	if (translated_property == (char *) untranslated_property) {
@@ -180,5 +180,5 @@ eel_xml_get_property_translated (xmlNodePtr parent,
 	 * behavior of this function (returning a string you xmlFree).
 	 */
 	xmlFree (untranslated_property);
-	return xmlStrdup (translated_property);
+	return xmlStrdup (BAD_CAST translated_property);
 }

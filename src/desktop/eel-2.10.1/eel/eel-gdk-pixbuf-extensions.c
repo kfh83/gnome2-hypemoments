@@ -81,7 +81,7 @@ static void load_done            (EelPixbufLoadHandle *handle,
 void
 eel_gdk_pixbuf_list_ref (GList *pixbuf_list)
 {
-	g_list_foreach (pixbuf_list, (GFunc) g_object_ref, NULL);
+	eel_g_object_list_ref (pixbuf_list);
 }
 
 /**
@@ -93,7 +93,7 @@ eel_gdk_pixbuf_list_ref (GList *pixbuf_list)
 void
 eel_gdk_pixbuf_list_free (GList *pixbuf_list)
 {
-	eel_g_list_free_deep_custom (pixbuf_list, (GFunc) g_object_unref, NULL);
+	eel_g_object_list_free (pixbuf_list);
 }
 
 GdkPixbuf *
@@ -101,7 +101,7 @@ eel_gdk_pixbuf_load (const char *uri)
 {
 	GnomeVFSResult result;
 	GnomeVFSHandle *handle;
-	char buffer[LOAD_BUFFER_SIZE];
+	guchar buffer[LOAD_BUFFER_SIZE];
 	GnomeVFSFileSize bytes_read;
 	GdkPixbufLoader *loader;
 	GdkPixbuf *pixbuf;	
@@ -1257,7 +1257,7 @@ eel_gdk_pixbuf_draw_layout_clipped (GdkPixbuf   *pixbuf,
 	PangoRectangle ink_rect;
 	FT_Bitmap ink_bitmap;
 	GdkPixbuf *ink_pixbuf;
-	int bx, by;
+	guint bx, by;
 	int pixbuf_width, pixbuf_height;
 	const guint8 *ps;
 	guint8 *pd;
@@ -1336,8 +1336,8 @@ eel_gdk_pixbuf_draw_layout_clipped (GdkPixbuf   *pixbuf,
 
 	gdk_pixbuf_composite (ink_pixbuf, pixbuf,
 			      ink_rect.x, ink_rect.y,
-			      MIN (region.x1 - region.x0, ink_bitmap.width),
-			      MIN (region.y1 - region.y0, ink_bitmap.rows),
+			      MIN (region.x1 - region.x0, (int) ink_bitmap.width),
+			      MIN (region.y1 - region.y0, (int) ink_bitmap.rows),
 			      ink_rect.x, ink_rect.y,
 			      1.0, 1.0, GDK_INTERP_BILINEAR, 0xFF);
 

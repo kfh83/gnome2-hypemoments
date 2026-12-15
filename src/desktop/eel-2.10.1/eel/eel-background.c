@@ -74,8 +74,7 @@ typedef struct {
 } EelCanvasBuf;
 
 static void     eel_background_class_init                (gpointer       klass);
-static void     eel_background_init                      (gpointer       object,
-							  gpointer       klass);
+static void     eel_background_init                      (EelBackground *background);
 static void     eel_background_finalize                  (GObject       *object);
 static void     eel_background_start_loading_image       (EelBackground *background,
 							  gboolean       emit_appearance_change,
@@ -165,12 +164,8 @@ static void
 eel_background_class_init (gpointer klass)
 {
 	GObjectClass *object_class;
-	EelBackgroundClass *background_class;
 
 	object_class = G_OBJECT_CLASS (klass);
-	background_class = EEL_BACKGROUND_CLASS (klass);
-
-	eel_type_init ();
 
 	signals[APPEARANCE_CHANGED] =
 		g_signal_new ("appearance_changed",
@@ -228,12 +223,8 @@ eel_background_class_init (gpointer klass)
 }
 
 static void
-eel_background_init (gpointer object, gpointer klass)
+eel_background_init (EelBackground *background)
 {
-	EelBackground *background;
-
-	background = EEL_BACKGROUND (object);
-
 	background->details = g_new0 (EelBackgroundDetails, 1);
 	background->details->constant_size = FALSE;
 	background->details->is_solid_color = TRUE;

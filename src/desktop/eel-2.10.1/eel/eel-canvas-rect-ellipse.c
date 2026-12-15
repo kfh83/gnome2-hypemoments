@@ -98,32 +98,7 @@ static EelCanvasItemClass *re_parent_class;
 static EelCanvasREClass *rect_parent_class;
 
 
-GType
-eel_canvas_re_get_type (void)
-{
-	static GType re_type = 0;
-
-	if (!re_type) {
-		GTypeInfo re_info = {
-		  sizeof (EelCanvasREClass),
-		  (GBaseInitFunc) NULL,
-		  (GBaseFinalizeFunc) NULL,
-		  (GClassInitFunc) eel_canvas_re_class_init,
-		  NULL,           /* class_finalize */
-		  NULL,           /* class_data */
-		  sizeof (EelCanvasRE),
-		  0,              /* n_preallocs */
-		  (GInstanceInitFunc) eel_canvas_re_init
-		};
-
-		re_type = g_type_register_static (eel_canvas_item_get_type (),
-						  "EelCanvasRE",
-						  &re_info,
-						  0);
-	}
-
-	return re_type;
-}
+G_DEFINE_TYPE (EelCanvasRE, eel_canvas_re, eel_canvas_item_get_type ())
 
 static void
 eel_canvas_re_class_init (EelCanvasREClass *class)
@@ -767,32 +742,7 @@ struct _EelCanvasRectPrivate {
 #endif
 };
 
-GType
-eel_canvas_rect_get_type (void)
-{
-	static GType rect_type = 0;
-
-	if (!rect_type) {
-		GTypeInfo rect_info = {
-		  sizeof (EelCanvasRectClass),
-		  (GBaseInitFunc) NULL,
-		  (GBaseFinalizeFunc) NULL,
-		  (GClassInitFunc) eel_canvas_rect_class_init,
-		  NULL,           /* class_finalize */
-		  NULL,           /* class_data */
-		  sizeof (EelCanvasRect),
-		  0,              /* n_preallocs */
-		  (GInstanceInitFunc) eel_canvas_rect_init
-		};
-
-		rect_type = g_type_register_static (eel_canvas_re_get_type (),
-						    "EelCanvasRect",
-						    &rect_info,
-						    0);
-	}
-
-	return rect_type;
-}
+G_DEFINE_TYPE (EelCanvasRect, eel_canvas_rect, eel_canvas_re_get_type ())
 
 static void
 eel_canvas_rect_class_init (EelCanvasRectClass *class)
@@ -1231,32 +1181,11 @@ static double eel_canvas_ellipse_point  (EelCanvasItem *item, double x, double y
 					   EelCanvasItem **actual_item);
 
 
-GType
-eel_canvas_ellipse_get_type (void)
+G_DEFINE_TYPE (EelCanvasEllipse, eel_canvas_ellipse, eel_canvas_re_get_type ())
+
+static void
+eel_canvas_ellipse_init (EelCanvasEllipse *ellipse)
 {
-	static GType ellipse_type = 0;
-
-	if (!ellipse_type) {
-		GTypeInfo ellipse_info = {
-		  sizeof (EelCanvasEllipseClass),
-		  (GBaseInitFunc) NULL,
-		  (GBaseFinalizeFunc) NULL,
-		  (GClassInitFunc) eel_canvas_ellipse_class_init,
-		  NULL,           /* class_finalize */
-		  NULL,           /* class_data */
-		  sizeof (EelCanvasEllipse),
-		  0,              /* n_preallocs */
-		  (GInstanceInitFunc) NULL
-
-		};
-
-		ellipse_type = g_type_register_static (eel_canvas_re_get_type (),
-						       "EelCanvasEllipse",
-						       &ellipse_info,
-						       0);
-	}
-
-	return ellipse_type;
 }
 
 static void

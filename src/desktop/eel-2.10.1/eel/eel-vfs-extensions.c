@@ -685,11 +685,12 @@ eel_format_uri_for_display_internal (const char *uri,
 }
 
 static char *
-eel_escape_high_chars (const guchar *string)
+eel_escape_high_chars (const char *text)
 {
+	const guchar *string = (const guchar *) text;
 	char *result;
 	const guchar *scanner;
-	guchar *result_scanner;
+	char *result_scanner;
 	int escape_count;
 	static const gchar hex[16] = "0123456789ABCDEF";
 
@@ -708,7 +709,7 @@ eel_escape_high_chars (const guchar *string)
 	}
 	
 	if (escape_count == 0) {
-		return g_strdup (string);
+		return g_strdup (text);
 	}
 
 	/* allocate two extra characters for every character that
@@ -1531,7 +1532,7 @@ eel_is_valid_uri (const char *uri)
 	}
 
 	/* We expect to have a fully valid set of characters */
-	for (p = uri; *p; p++) {
+	for (p = (const guchar *) uri; *p; p++) {
 		if (*p <= 32 || *p >= 128)
 			return FALSE;
 	}

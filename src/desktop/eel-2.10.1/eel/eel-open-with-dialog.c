@@ -132,9 +132,7 @@ eel_open_with_dialog_finalize (GObject *object)
 static void
 eel_open_with_dialog_destroy (GtkObject *object)
 {
-	EelOpenWithDialog *dialog;
 
-	dialog = EEL_OPEN_WITH_DIALOG (object);
 
 	GTK_OBJECT_CLASS (parent_class)->destroy (object);
 }
@@ -773,7 +771,7 @@ expander_toggled (GtkWidget *expander, EelOpenWithDialog *dialog)
 }
 
 static void
-eel_open_with_dialog_instance_init (EelOpenWithDialog *dialog)
+eel_open_with_dialog_init (EelOpenWithDialog *dialog)
 {
 	GtkWidget *hbox;
 	GtkWidget *vbox;
@@ -1010,28 +1008,4 @@ eel_add_application_dialog_new (const char *uri,
 	return GTK_WIDGET (dialog);
 }
 
-GType
-eel_open_with_dialog_get_type (void)
-{
-	static GType type = 0;
-
-	if (!type) {
-		static const GTypeInfo info = {
-			sizeof (EelOpenWithDialogClass),
-			NULL,
-			NULL,
-			(GClassInitFunc)eel_open_with_dialog_class_init,
-			NULL,
-			NULL,
-			sizeof (EelOpenWithDialog),
-			0,
-			(GInstanceInitFunc)eel_open_with_dialog_instance_init,
-		};
-
-		type = g_type_register_static (GTK_TYPE_DIALOG,
-					       "EelOpenWithDialog",
-					       &info, 0);
-	}
-
-	return type;
-}
+G_DEFINE_TYPE (EelOpenWithDialog, eel_open_with_dialog, GTK_TYPE_DIALOG)

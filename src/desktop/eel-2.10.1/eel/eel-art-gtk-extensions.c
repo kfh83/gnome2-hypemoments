@@ -207,7 +207,6 @@ eel_gdk_window_clip_dirty_area_to_screen (GdkWindow *gdk_window,
 {
 	ArtIRect clipped;
 	EelDimensions screen_dimensions;
-	ArtIRect bounds;
 	ArtIRect screen_relative_bounds;
 	int dirty_width;
 	int dirty_height;
@@ -221,7 +220,6 @@ eel_gdk_window_clip_dirty_area_to_screen (GdkWindow *gdk_window,
 	g_return_val_if_fail (dirty_height > 0, eel_art_irect_empty);
 
 	screen_dimensions = eel_screen_get_dimensions ();
-	bounds = eel_gdk_window_get_bounds (gdk_window);
 	screen_relative_bounds = eel_gdk_window_get_screen_relative_bounds (gdk_window);
 	
 	/* Window is obscured by left edge of screen */

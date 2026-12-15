@@ -112,40 +112,7 @@ static gpointer accessible_item_parent_class;
 static gpointer accessible_parent_class;
 
 
-/**
- * eel_canvas_item_get_type:
- *
- * Registers the &EelCanvasItem class if necessary, and returns the type ID
- * associated to it.
- *
- * Return value:  The type ID of the &EelCanvasItem class.
- **/
-GType
-eel_canvas_item_get_type (void)
-{
-	static GType canvas_item_type = 0;
-
-	if (!canvas_item_type) {
-		static const GTypeInfo canvas_item_info = {
-			sizeof (EelCanvasItemClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) eel_canvas_item_class_init,
-			NULL,           /* class_finalize */
-			NULL,           /* class_data */
-			sizeof (EelCanvasItem),
-			0,              /* n_preallocs */
-			(GInstanceInitFunc) eel_canvas_item_init
-		};
-
-		canvas_item_type = g_type_register_static (gtk_object_get_type (),
-							   "EelCanvasItem",
-							   &canvas_item_info,
-							   0);
-	}
-
-	return canvas_item_type;
-}
+G_DEFINE_TYPE (EelCanvasItem, eel_canvas_item, gtk_object_get_type ())
 
 /* Object initialization function for EelCanvasItem */
 static void
@@ -196,9 +163,7 @@ eel_canvas_item_new (EelCanvasGroup *parent, GType type, const gchar *first_arg_
 static void
 item_post_create_setup (EelCanvasItem *item)
 {
-	GtkObject *obj;
 
-	obj = GTK_OBJECT (item);
 
 	group_add (EEL_CANVAS_GROUP (item->parent), item);
 
@@ -1166,42 +1131,7 @@ static void   eel_canvas_group_bounds      (EelCanvasItem *item, double *x1, dou
 static EelCanvasItemClass *group_parent_class;
 
 
-/**
- * eel_canvas_group_get_type:
- *
- * Registers the &EelCanvasGroup class if necessary, and returns the type ID
- * associated to it.
- *
- * Return value:  The type ID of the &EelCanvasGroup class.
- **/
-GType
-eel_canvas_group_get_type (void)
-{
-	static GType group_type = 0;
-
-	if (!group_type) {
-		static const GTypeInfo group_info = {
-			sizeof (EelCanvasGroupClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) eel_canvas_group_class_init,
-			NULL,           /* class_finalize */
-			NULL,           /* class_data */
-			sizeof (EelCanvasGroup),
-			0,              /* n_preallocs */
-			(GInstanceInitFunc) eel_canvas_group_init
-
-	
-		};
-
-		group_type = g_type_register_static (eel_canvas_item_get_type (),
-						     "EelCanvasGroup",
-						     &group_info,
-						     0);
-	}
-
-	return group_type;
-}
+G_DEFINE_TYPE (EelCanvasGroup, eel_canvas_group, eel_canvas_item_get_type ())
 
 /* Class initialization function for EelCanvasGroupClass */
 static void
@@ -1305,12 +1235,10 @@ static void
 eel_canvas_group_get_property (GObject *gobject, guint param_id,
 				 GValue *value, GParamSpec *pspec)
 {
-	EelCanvasItem *item;
 	EelCanvasGroup *group;
 
 	g_return_if_fail (EEL_IS_CANVAS_GROUP (gobject));
 
-	item = EEL_CANVAS_ITEM (gobject);
 	group = EEL_CANVAS_GROUP (gobject);
 
 	switch (param_id) {
@@ -1735,40 +1663,7 @@ static GtkLayoutClass *canvas_parent_class;
 
 static guint canvas_signals[LAST_SIGNAL];
 
-/**
- * eel_canvas_get_type:
- *
- * Registers the &EelCanvas class if necessary, and returns the type ID
- * associated to it.
- *
- * Return value:  The type ID of the &EelCanvas class.
- **/
-GType
-eel_canvas_get_type (void)
-{
-	static GType canvas_type = 0;
-
-	if (!canvas_type) {
-		static const GTypeInfo canvas_info = {
-			sizeof (EelCanvasClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) eel_canvas_class_init,
-			NULL,           /* class_finalize */
-			NULL,           /* class_data */
-			sizeof (EelCanvas),
-			0,              /* n_preallocs */
-			(GInstanceInitFunc) eel_canvas_init
-		};
-
-		canvas_type = g_type_register_static (gtk_layout_get_type (),
-						      "EelCanvas",
-						      &canvas_info,
-						      0);
-	}
-
-	return canvas_type;
-}
+G_DEFINE_TYPE (EelCanvas, eel_canvas, gtk_layout_get_type ())
 
 static void
 eel_canvas_get_property (GObject    *object, 
@@ -1887,8 +1782,10 @@ eel_canvas_accessible_ref_child (AtkObject *obj,
 }
 
 static void
-eel_canvas_accessible_class_init (AtkObjectClass *klass)
+eel_canvas_accessible_class_init (gpointer g_klass, gpointer data)
 {
+	AtkObjectClass *klass = g_klass;
+
  	accessible_parent_class = g_type_class_peek_parent (klass);
 
 	klass->initialize = eel_canvas_accessible_initialize;
@@ -1917,7 +1814,7 @@ eel_canvas_accessible_get_type (void)
 			return G_TYPE_INVALID;
 		}
 		g_type_query (parent_atk_type, &query);
-		tinfo.class_init = (GClassInitFunc) eel_canvas_accessible_class_init;
+		tinfo.class_init = eel_canvas_accessible_class_init;
 		tinfo.class_size = query.class_size;
 		tinfo.instance_size = query.instance_size;
 		type = g_type_register_static (parent_atk_type,
@@ -1967,8 +1864,10 @@ eel_canvas_accessible_factory_create_accessible (GObject *obj)
 }
 
 static void
-eel_canvas_accessible_factory_class_init (AtkObjectFactoryClass *klass)
+eel_canvas_accessible_factory_class_init (gpointer g_klass, gpointer data)
 {
+	AtkObjectFactoryClass *klass = g_klass;
+
 	klass->create_accessible = eel_canvas_accessible_factory_create_accessible;
 	klass->get_accessible_type = eel_canvas_accessible_factory_get_accessible_type;
 }
@@ -1983,12 +1882,13 @@ eel_canvas_accessible_factory_get_type (void)
 			sizeof (AtkObjectFactoryClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) eel_canvas_accessible_factory_class_init,
+			eel_canvas_accessible_factory_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (AtkObjectFactory),
 			0,		/* n_preallocs */
-			NULL
+			NULL,		/* instance_init */
+			NULL		/* value_table */
 		};
 		type = g_type_register_static (ATK_TYPE_OBJECT_FACTORY,
 					       "EelCanvasAccessibilityFactory",
@@ -2639,9 +2539,7 @@ pick_current_item (EelCanvas *canvas, GdkEvent *event)
 	    && (canvas->current_item != NULL)
 	    && !canvas->left_grabbed_item) {
 		GdkEvent new_event;
-		EelCanvasItem *item;
 
-		item = canvas->current_item;
 
 		new_event = canvas->pick_event;
 		new_event.type = GDK_LEAVE_NOTIFY;
@@ -3758,8 +3656,10 @@ eel_canvas_item_accessible_remove_focus_handler (AtkComponent *component,
 }
 
 static void
-eel_canvas_item_accessible_component_interface_init (AtkComponentIface *iface)
+eel_canvas_item_accessible_component_interface_init (gpointer g_iface, gpointer data)
 {
+	AtkComponentIface *iface = g_iface;
+
 	g_return_if_fail (iface != NULL);
 
 	iface->add_focus_handler = eel_canvas_item_accessible_add_focus_handler;
@@ -3823,8 +3723,10 @@ eel_canvas_item_accessible_ref_state_set (AtkObject *accessible)
 }
 
 static void
-eel_canvas_item_accessible_class_init (AtkObjectClass *klass)
+eel_canvas_item_accessible_class_init (gpointer g_klass, gpointer data)
 {
+	AtkObjectClass *klass = g_klass;
+
  	accessible_item_parent_class = g_type_class_peek_parent (klass);
 
 	klass->initialize = eel_canvas_item_accessible_initialize;
@@ -3838,7 +3740,7 @@ eel_canvas_item_accessible_get_type (void)
 
 	if (!type) {
 		static const GInterfaceInfo atk_component_info = {
-			(GInterfaceInitFunc) eel_canvas_item_accessible_component_interface_init,
+			eel_canvas_item_accessible_component_interface_init,
                  	(GInterfaceFinalizeFunc) NULL,
 			NULL
 		};
@@ -3857,7 +3759,7 @@ eel_canvas_item_accessible_get_type (void)
 			return G_TYPE_INVALID;
 		}
 		g_type_query (parent_atk_type, &query);
-		tinfo.class_init = (GClassInitFunc) eel_canvas_item_accessible_class_init;
+		tinfo.class_init = eel_canvas_item_accessible_class_init;
 		tinfo.class_size = query.class_size;
 		tinfo.instance_size = query.instance_size;
 		type = g_type_register_static (parent_atk_type,
@@ -3911,8 +3813,10 @@ eel_canvas_item_accessible_factory_create_accessible (GObject *obj)
 }
 
 static void
-eel_canvas_item_accessible_factory_class_init (AtkObjectFactoryClass *klass)
+eel_canvas_item_accessible_factory_class_init (gpointer g_klass, gpointer data)
 {
+	AtkObjectFactoryClass *klass = g_klass;
+
 	klass->create_accessible = eel_canvas_item_accessible_factory_create_accessible;
 	klass->get_accessible_type = eel_canvas_item_accessible_factory_get_accessible_type;
 }
@@ -3927,12 +3831,13 @@ eel_canvas_item_accessible_factory_get_type (void)
 			sizeof (AtkObjectFactoryClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) eel_canvas_item_accessible_factory_class_init,
+			eel_canvas_item_accessible_factory_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (AtkObjectFactory),
 			0,		/* n_preallocs */
-			NULL
+			NULL,		/* instance_init */
+			NULL		/* value_table */
 		};
 		type = g_type_register_static (ATK_TYPE_OBJECT_FACTORY,
 					       "EelCanvasItemAccessibilityFactory",

@@ -25,7 +25,7 @@
 #ifndef EEL_DEBUG_H
 #define EEL_DEBUG_H
 
-#include <glib/gtypes.h>
+#include <glib.h>
 
 G_BEGIN_DECLS
 

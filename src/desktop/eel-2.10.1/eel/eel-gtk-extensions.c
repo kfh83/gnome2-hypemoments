@@ -54,7 +54,6 @@
 #include <math.h>
 
 #include "eel-marshal.h"
-#include "eel-marshal.c"
 
 /* This number is fairly arbitrary. Long enough to show a pretty long
  * menu title, but not so long to make a menu grotesquely wide.
@@ -123,6 +122,24 @@ eel_gtk_button_set_padding (GtkButton *button, int pad_amount)
 	}
 }
 
+static void
+call_destroy_notify (gpointer notify_data, GClosure *closure)
+{
+	GDestroyNotify destroy = (GDestroyNotify) notify_data;
+
+	destroy (closure->data);
+}
+
+/* Calls destroy_func with the closure's data when the closure goes away. */
+static GClosure *
+closure_with_destroy (GClosure *closure, GDestroyNotify destroy_func)
+{
+	if (destroy_func != NULL) {
+		g_closure_add_finalize_notifier (closure, (gpointer) destroy_func, call_destroy_notify);
+	}
+	return closure;
+}
+
 /**
  * eel_gtk_signal_connect_free_data_custom:
  * 
@@ -144,7 +161,7 @@ eel_gtk_signal_connect_free_data_custom (GtkObject       *object,
 {
 	return g_signal_connect_closure (
 		object, name,
-		g_cclosure_new (func, data, (GClosureNotify) destroy_func),
+		closure_with_destroy (g_cclosure_new (func, data, NULL), destroy_func),
 		FALSE);
 }
 
@@ -318,7 +335,7 @@ sanity_check_window_position (int *left, int *top)
 }
 
 static void
-sanity_check_window_dimensions (int *width, int *height)
+sanity_check_window_dimensions (guint *width, guint *height)
 {
 	g_assert (width != NULL);
 	g_assert (height != NULL);
@@ -328,8 +345,8 @@ sanity_check_window_dimensions (int *width, int *height)
 	 * be reached (might not be necessary with all window managers,
 	 * but seems reasonable anyway).
 	 */
-	*width = MIN (*width, gdk_screen_width());
-	*height = MIN (*height, gdk_screen_height());
+	*width = MIN (*width, (guint) gdk_screen_width ());
+	*height = MIN (*height, (guint) gdk_screen_height ());
 }
 
 /**
@@ -697,9 +714,9 @@ eel_gtk_signal_connect_full_while_alive (GtkObject *object,
 
 	info->signal_handler = g_signal_connect_closure (
 		object, name,
-		(object_signal
-		 ? g_cclosure_new_swap
-		 : g_cclosure_new) (func, data, (GClosureNotify) destroy_func),
+		closure_with_destroy ((object_signal
+				       ? g_cclosure_new_swap
+				       : g_cclosure_new) (func, data, NULL), destroy_func),
 		after);
 
 	info->disconnect_handler1 = g_signal_connect (G_OBJECT (object),

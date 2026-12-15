@@ -2,7 +2,6 @@
 
 #include <eel/eel-debug-drawing.h>
 
-static const char pixbuf_name[] = DATADIR "/pixmaps/gnome-globe.png";
 static const char tile_name[] = DATADIR "/nautilus/patterns/camouflage.png";
 
 static GdkPixbuf *global_buffer = NULL;

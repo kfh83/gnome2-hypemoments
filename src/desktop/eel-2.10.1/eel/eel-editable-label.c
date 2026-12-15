@@ -194,42 +194,8 @@ static GdkGC *  make_cursor_gc                (GtkWidget   *widget,
 
 static GtkMiscClass *parent_class = NULL;
 
-GType
-eel_editable_label_get_type (void)
-{
-  static GType label_type = 0;
-  
-  if (!label_type)
-    {
-      static const GTypeInfo label_info =
-      {
-	sizeof (EelEditableLabelClass),
-	NULL,           /* base_init */
-	NULL,           /* base_finalize */
-	(GClassInitFunc) eel_editable_label_class_init,
-	NULL,           /* class_finalize */
-	NULL,           /* class_data */
-	sizeof (EelEditableLabel),
-	32,             /* n_preallocs */
-	(GInstanceInitFunc) eel_editable_label_init,
-      };
-
-      static const GInterfaceInfo editable_info =
-      {
-	(GInterfaceInitFunc) eel_editable_label_editable_init,	/* interface_init */
-	NULL,							/* interface_finalize */
-	NULL							/* interface_data */
-      };
-
-      
-      label_type = g_type_register_static (GTK_TYPE_MISC, "EelEditableLabel", &label_info, 0);
-      g_type_add_interface_static (label_type,
-				   GTK_TYPE_EDITABLE,
-				   &editable_info);
-    }
-  
-  return label_type;
-}
+G_DEFINE_TYPE_WITH_CODE (EelEditableLabel, eel_editable_label, GTK_TYPE_MISC,
+                         G_IMPLEMENT_INTERFACE (GTK_TYPE_EDITABLE, eel_editable_label_editable_init))
 
 static void
 add_move_binding (GtkBindingSet  *binding_set,
@@ -734,7 +700,7 @@ eel_editable_label_set_text (EelEditableLabel *label,
  * Return value: the text in the label widget. This is the internal
  *   string used by the label, and must not be modified.
  **/
-G_CONST_RETURN gchar *
+const gchar *
 eel_editable_label_get_text (EelEditableLabel *label)
 {
   g_return_val_if_fail (EEL_IS_EDITABLE_LABEL (label), NULL);
@@ -986,7 +952,6 @@ eel_editable_label_ensure_layout (EelEditableLabel *label,
 {
   GtkWidget *widget;
   PangoRectangle logical_rect;
-  gint rwidth, rheight;
 
   /* Normalize for comparisons */
   include_preedit = include_preedit != 0;
@@ -997,8 +962,6 @@ eel_editable_label_ensure_layout (EelEditableLabel *label,
   
   widget = GTK_WIDGET (label);
 
-  rwidth = label->misc.xpad * 2;
-  rheight = label->misc.ypad * 2;
 
   if (label->layout == NULL)
     {
@@ -1193,9 +1156,7 @@ static void
 eel_editable_label_size_allocate (GtkWidget     *widget,
 				  GtkAllocation *allocation)
 {
-  EelEditableLabel *label;
 
-  label = EEL_EDITABLE_LABEL (widget);
 
   (* GTK_WIDGET_CLASS (parent_class)->size_allocate) (widget, allocation);
 }
@@ -1660,9 +1621,7 @@ eel_editable_label_unrealize (GtkWidget *widget)
 static void
 eel_editable_label_map (GtkWidget *widget)
 {
-  EelEditableLabel *label;
 
-  label = EEL_EDITABLE_LABEL (widget);
   
   (* GTK_WIDGET_CLASS (parent_class)->map) (widget);
 }
@@ -1670,9 +1629,7 @@ eel_editable_label_map (GtkWidget *widget)
 static void
 eel_editable_label_unmap (GtkWidget *widget)
 {
-  EelEditableLabel *label;
 
-  label = EEL_EDITABLE_LABEL (widget);
 
   (* GTK_WIDGET_CLASS (parent_class)->unmap) (widget);
 }
@@ -1683,9 +1640,7 @@ window_to_layout_coords (EelEditableLabel *label,
                          gint     *y)
 {
   gint lx, ly;
-  GtkWidget *widget;
 
-  widget = GTK_WIDGET (label);
   
   /* get layout location in widget->window coords */
   get_layout_location (label, &lx, &ly);
@@ -1851,9 +1806,7 @@ eel_editable_label_button_release (GtkWidget      *widget,
 				   GdkEventButton *event)
 
 {
-  EelEditableLabel *label;
 
-  label = EEL_EDITABLE_LABEL (widget);
   
   if (event->button != 1)
     return FALSE;
@@ -2236,7 +2189,7 @@ eel_editable_label_delete_text (EelEditableLabel *label,
   
   if (start_pos < end_pos)
     {
-      g_memmove (label->text + start_pos, label->text + end_pos, label->n_bytes + 1 - end_pos);
+      memmove (label->text + start_pos, label->text + end_pos, label->n_bytes + 1 - end_pos);
       label->n_bytes -= (end_pos - start_pos);
 
       anchor = label->selection_anchor;
@@ -2279,7 +2232,7 @@ eel_editable_label_insert_text (EelEditableLabel *label,
 
   g_object_freeze_notify (G_OBJECT (label));
 
-  g_memmove (label->text + *index + new_text_length, label->text + *index, label->n_bytes - *index);
+  memmove (label->text + *index + new_text_length, label->text + *index, label->n_bytes - *index);
   memcpy (label->text + *index, new_text, new_text_length);
   
   label->n_bytes += new_text_length;
@@ -2549,7 +2502,7 @@ eel_editable_label_move_line (EelEditableLabel *label,
 			      gint      count)
 {
   int n_lines, i;
-  int x;
+  int x = 0;
   PangoLayoutLine *line;
   int index;
   
@@ -2625,9 +2578,7 @@ eel_editable_label_move_backward_word (EelEditableLabel *label,
 {
   gint new_pos = g_utf8_pointer_to_offset (label->text,
 					   label->text + start);
-  gint length;
 
-  length = g_utf8_strlen (label->text, -1);
   
   if (new_pos > 0)
     {
@@ -3804,8 +3755,10 @@ eel_editable_label_accessible_get_offset_at_point (AtkText      *text,
 }
 
 static void
-atk_text_interface_init (AtkTextIface *iface)
+atk_text_interface_init (gpointer g_iface, gpointer data)
 {
+	AtkTextIface *iface = g_iface;
+
   g_return_if_fail (iface != NULL);
 
   iface->get_text = eel_editable_label_accessible_get_text;
@@ -3967,8 +3920,10 @@ eel_editable_label_accessible_paste_text (AtkEditableText *text,
 }
 
 static void
-atk_editable_text_interface_init (AtkEditableTextIface *iface)
+atk_editable_text_interface_init (gpointer g_iface, gpointer data)
 {
+	AtkEditableTextIface *iface = g_iface;
+
   g_return_if_fail (iface != NULL);
 
   iface->set_text_contents = eel_editable_label_accessible_set_text_contents;
@@ -4160,7 +4115,7 @@ eel_editable_label_accessible_initialize (AtkObject *accessible,
   atk_object_set_role (accessible, ATK_ROLE_TEXT);
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 eel_editable_label_accessible_get_name (AtkObject *accessible)
 {
   if (accessible->name != NULL)
@@ -4233,13 +4188,13 @@ eel_editable_label_get_accessible (GtkWidget *widget)
     {
       static const GInterfaceInfo atk_editable_text_info = 
       {
-        (GInterfaceInitFunc) atk_editable_text_interface_init,
+        atk_editable_text_interface_init,
         (GInterfaceFinalizeFunc) NULL,
         NULL
       };
       static const GInterfaceInfo atk_text_info =
       {
-        (GInterfaceInitFunc) atk_text_interface_init,
+        atk_text_interface_init,
         (GInterfaceFinalizeFunc) NULL,
         NULL
       };

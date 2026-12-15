@@ -59,6 +59,14 @@ eel_accessibility_set_up_label_widget_relation (GtkWidget *label, GtkWidget *wid
  * Hacks to make re-using gail somewhat easier.
  */
 
+static void
+derived_class_init (gpointer klass, gpointer data)
+{
+	EelAccessibilityClassInitFn class_init = (EelAccessibilityClassInitFn) data;
+
+	class_init (klass);
+}
+
 /**
  * eel_accessibility_create_derived_type:
  * @type_name: the name for the new accessible type eg. NautilusIconCanvasItemAccessible
@@ -109,8 +117,10 @@ eel_accessibility_create_derived_type (const char *type_name,
 	 */
 	g_type_query (parent_atk_type, &query);
 
+	/* The caller's function is the class data, and derived_class_init calls it. */
 	if (class_init) {
-		tinfo.class_init = (GClassInitFunc) class_init;
+		tinfo.class_init = derived_class_init;
+		tinfo.class_data = (gconstpointer) class_init;
 	}
 
 	tinfo.class_size    = query.class_size;
@@ -198,8 +208,7 @@ eel_accessibility_get_gobject (AtkObject *object)
 }
 
 static void
-eel_accessibility_destroy (gpointer data,
-			   GObject *where_the_object_was)
+eel_accessibility_destroy (gpointer data)
 {
 	atk_object_notify_state_change
 		(ATK_OBJECT (data), ATK_STATE_DEFUNCT, TRUE); 
@@ -223,7 +232,7 @@ eel_accessibility_set_atk_object_return (gpointer   object,
 	if (!ATK_IS_GOBJECT_ACCESSIBLE (atk_object)) {
 		g_object_set_qdata_full
 			(object, get_quark_accessible (), atk_object,
-			 (GDestroyNotify)eel_accessibility_destroy);
+			 eel_accessibility_destroy);
 		g_object_set_qdata
 			(G_OBJECT (atk_object), get_quark_gobject (), object);
 	}
@@ -344,8 +353,10 @@ eel_accessibility_text_get_character_count (AtkText *text)
 }
 
 static void
-eel_accessibility_simple_text_interface_init (AtkTextIface *iface)
+eel_accessibility_simple_text_interface_init (gpointer g_iface, gpointer data)
 {
+	AtkTextIface *iface = g_iface;
+
 	iface->get_text                = eel_accessibility_text_get_text;
 	iface->get_character_at_offset = eel_accessibility_text_get_character_at_offset;
 	iface->get_text_before_offset  = eel_accessibility_text_get_text_before_offset;
@@ -370,7 +381,6 @@ void
 eel_accessibility_add_simple_text (GType type)
 {
 	static const GInterfaceInfo simple_text_info = {
-		(GInterfaceInitFunc)
 		eel_accessibility_simple_text_interface_init,
 		(GInterfaceFinalizeFunc) NULL,
 		NULL
@@ -392,8 +402,13 @@ eel_accessible_text_get_type (void)
 			sizeof (AtkTextIface),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) NULL,
-			(GClassFinalizeFunc) NULL
+			NULL,	/* class_init */
+			NULL,	/* class_finalize */
+			NULL,	/* class_data */
+			0,	/* instance_size */
+			0,	/* n_preallocs */
+			NULL,	/* instance_init */
+			NULL	/* value_table */
 		};
 
 		type = g_type_register_static (

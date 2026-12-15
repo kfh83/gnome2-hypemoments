@@ -383,11 +383,10 @@ get_override (void)
 	
 	if (!doc) {
 		xmlNodePtr root_node;
-		xmlNsPtr ns;
-		doc = xmlNewDoc ("1.0");
+		doc = xmlNewDoc (BAD_CAST "1.0");
 
-		root_node = xmlNewNode (NULL, "mime-info");
-		ns = xmlNewNs (root_node, "http://www.freedesktop.org/standards/shared-mime-info", NULL);
+		root_node = xmlNewNode (NULL, BAD_CAST "mime-info");
+		xmlNewNs (root_node, BAD_CAST "http://www.freedesktop.org/standards/shared-mime-info", NULL);
 		
 		xmlDocSetRootElement (doc, root_node);
 	}
@@ -416,8 +415,8 @@ create_type_node (xmlDocPtr doc, const char *mime_type)
 
 	root = xmlDocGetRootElement (doc);
 	
-	type_node = xmlNewChild (root, NULL, "mime-type", "");
-	xmlSetNsProp (type_node, NULL, "type", mime_type);
+	type_node = xmlNewChild (root, NULL, BAD_CAST "mime-type", BAD_CAST "");
+	xmlSetNsProp (type_node, NULL, BAD_CAST "type", BAD_CAST mime_type);
 
 	return type_node;
 }
@@ -432,9 +431,9 @@ get_type_node (xmlDocPtr doc, const char *mime_type)
 	
 	node = NULL;
 	for (node = root->children; node != NULL; node = node->next) {
-		if (!strcmp (node->name, "mime-type")) {
+		if (!strcmp ((const char*) node->name, "mime-type")) {
 			char *name;
-			name = xmlGetProp (node, "type");
+			name = (char*) xmlGetProp (node, BAD_CAST "type");
 			if (!strcmp (name, mime_type)) {
 				xmlFree (name);
 				break;
@@ -457,13 +456,13 @@ get_comment_node (xmlDocPtr doc, xmlNodePtr type_node)
 	xmlNodePtr node;
 	
 	for (node = type_node->children; node != NULL; node = node->next) {
-		if (!strcmp (node->name, "comment")) {
+		if (!strcmp ((const char*) node->name, "comment")) {
 			break;
 		}
 	}
 
 	if (!node) {
-		node = xmlNewChild (type_node, NULL, "comment", "");
+		node = xmlNewChild (type_node, NULL, BAD_CAST "comment", BAD_CAST "");
 	}	
 	return node;
 }
@@ -474,9 +473,9 @@ add_glob_node (xmlDocPtr doc, xmlNodePtr type_node, const char *glob)
 	xmlNodePtr node;
 	
 	for (node = type_node->children; node != NULL; node = node->next) {
-		if (!strcmp (node->name, "glob")) {
+		if (!strcmp ((const char*) node->name, "glob")) {
 			char *name;
-			name = xmlGetProp (node, "pattern");
+			name = (char*) xmlGetProp (node, BAD_CAST "pattern");
 			if (!strcmp (name, glob)) {
 				xmlFree (name);
 				return;
@@ -486,8 +485,8 @@ add_glob_node (xmlDocPtr doc, xmlNodePtr type_node, const char *glob)
 		}
 	}
 
-	node = xmlNewChild (type_node, NULL, "glob", NULL);
-	xmlSetNsProp (node, NULL, "pattern", glob);	
+	node = xmlNewChild (type_node, NULL, BAD_CAST "glob", NULL);
+	xmlSetNsProp (node, NULL, BAD_CAST "pattern", BAD_CAST glob);	
 }
 
 gboolean
@@ -508,7 +507,7 @@ eel_mime_add_glob_type (const char *mime_type,
 	type_node = get_type_node (override, mime_type);
 
 	comment_node = get_comment_node (override, type_node);
-	xmlNodeSetContent (comment_node, description);
+	xmlNodeSetContent (comment_node, BAD_CAST description);
 
 	add_glob_node (override, type_node, glob);
 

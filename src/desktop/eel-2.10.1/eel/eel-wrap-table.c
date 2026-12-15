@@ -139,9 +139,6 @@ eel_wrap_table_class_init (EelWrapTableClass *wrap_table_class)
 	container_class->forall = eel_wrap_table_forall;
 	container_class->child_type = eel_wrap_table_child_type;
 
-	/* Register some the enum types we need */
-	eel_type_init ();
-
 	/* Arguments */
 	g_object_class_install_property
 		(gobject_class,

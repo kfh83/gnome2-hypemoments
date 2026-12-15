@@ -49,6 +49,19 @@
                                                                               \
 static gpointer parent_class;                                                 \
                                                                               \
+/* GLib calls these with its own signatures. */                               \
+static void                                                                   \
+prefix##_class_init_any (gpointer klass, gpointer data)                       \
+{                                                                             \
+	prefix##_class_init (klass);                                          \
+}                                                                             \
+                                                                              \
+static void                                                                   \
+prefix##_init_any (GTypeInstance *instance, gpointer klass)                   \
+{                                                                             \
+	prefix##_init ((class_name *) instance);                              \
+}                                                                             \
+                                                                              \
 GtkType                                                                       \
 prefix##_get_type (void)                                                      \
 {                                                                             \
@@ -59,10 +72,10 @@ prefix##_get_type (void)                                                      \
 		static GTypeInfo info = {                                     \
 			sizeof (class_name##Class),                           \
                         NULL, NULL,                                           \
-			(GClassInitFunc) prefix##_class_init,                 \
+			prefix##_class_init_any,                              \
                         NULL, NULL,                                           \
 			sizeof (class_name), 0,                               \
-			(GInstanceInitFunc) prefix##_init,                    \
+			prefix##_init_any,                                    \
 			NULL                                                  \
 		};                                                            \
                                                                               \

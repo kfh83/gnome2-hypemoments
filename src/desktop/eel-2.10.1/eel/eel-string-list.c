@@ -311,7 +311,7 @@ eel_string_list_insert_string_list (EelStringList *string_list,
 	}
 }
 
-G_CONST_RETURN char *
+const char *
 eel_string_list_peek_nth (const EelStringList *string_list,
 			  guint n)
 {
@@ -445,7 +445,7 @@ eel_string_list_remove_nth (EelStringList *string_list,
 	nth = g_slist_nth (string_list->strings, n);
 	g_assert (nth != NULL);
 	g_free (nth->data);
-	string_list->strings = g_slist_remove_link (string_list->strings, nth);
+	string_list->strings = g_slist_delete_link (string_list->strings, nth);
 }
 
 gboolean

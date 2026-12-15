@@ -2125,7 +2125,7 @@ get_image (gpointer object)
 	return EEL_LABELED_IMAGE (widget);
 }
 
-static G_CONST_RETURN gchar *
+static const gchar *
 eel_labeled_image_accessible_get_name (AtkObject *accessible)
 {
 	EelLabeledImage *labeled_image;
@@ -2160,8 +2160,10 @@ eel_labeled_image_accessible_image_get_size (AtkImage *image,
 }
 
 static void
-eel_labeled_image_accessible_image_interface_init (AtkImageIface *iface)
+eel_labeled_image_accessible_image_interface_init (gpointer g_iface, gpointer data)
 {
+	AtkImageIface *iface = g_iface;
+
 	iface->get_image_size = eel_labeled_image_accessible_image_get_size;
 }
 
@@ -2223,7 +2225,7 @@ eel_labeled_image_get_accessible (GtkWidget *widget)
 
 	if (!types [i]) {
 		static const GInterfaceInfo atk_image_info = {
-			(GInterfaceInitFunc) eel_labeled_image_accessible_image_interface_init,
+			eel_labeled_image_accessible_image_interface_init,
 			(GInterfaceFinalizeFunc) NULL,
 			NULL
 		};
@@ -2246,8 +2248,10 @@ eel_labeled_image_get_accessible (GtkWidget *widget)
 }
 
 static void
-eel_labeled_image_button_class_init (GtkWidgetClass *klass)
+eel_labeled_image_button_class_init (gpointer g_klass, gpointer data)
 {
+	GtkWidgetClass *klass = g_klass;
+
 	klass->get_accessible = eel_labeled_image_get_accessible;
 }
 
@@ -2261,12 +2265,13 @@ eel_labeled_image_button_get_type (void)
 			sizeof (GtkButtonClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) eel_labeled_image_button_class_init,
+			eel_labeled_image_button_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (GtkButton),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) NULL
+			NULL, /* instance_init */
+			NULL /* value_table */
 		};
 		
 		type = g_type_register_static
@@ -2287,12 +2292,13 @@ eel_labeled_image_check_button_get_type (void)
 			sizeof (GtkCheckButtonClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) eel_labeled_image_button_class_init,
+			eel_labeled_image_button_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (GtkCheckButton),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) NULL
+			NULL, /* instance_init */
+			NULL /* value_table */
 		};
 		
 		type = g_type_register_static
@@ -2313,12 +2319,13 @@ eel_labeled_image_toggle_button_get_type (void)
 			sizeof (GtkToggleButtonClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) eel_labeled_image_button_class_init,
+			eel_labeled_image_button_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (GtkToggleButton),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) NULL
+			NULL, /* instance_init */
+			NULL /* value_table */
 		};
 		
 		type = g_type_register_static
@@ -2340,12 +2347,13 @@ eel_labeled_image_radio_button_get_type (void)
 			sizeof (GtkRadioButtonClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) eel_labeled_image_button_class_init,
+			eel_labeled_image_button_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (GtkRadioButton),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) NULL
+			NULL, /* instance_init */
+			NULL /* value_table */
 		};
 		
 		type = g_type_register_static
