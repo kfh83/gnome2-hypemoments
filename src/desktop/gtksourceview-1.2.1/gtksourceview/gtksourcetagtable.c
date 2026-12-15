@@ -46,27 +46,29 @@ static guint signals[LAST_SIGNAL] = { 0 };
 GType
 gtk_source_tag_table_get_type (void)
 {
-	static GType tag_table_type = 0;
+	static gsize tag_table_type = 0;
 
-  	if (tag_table_type == 0)
-    	{
+  	if (g_once_init_enter (&tag_table_type))
+{
       		static const GTypeInfo our_info =
       		{
         		sizeof (GtkSourceTagTableClass),
         		NULL,		/* base_init */
         		NULL,		/* base_finalize */
-        		(GClassInitFunc) gtk_source_tag_table_class_init,
+        		(GClassInitFunc) (void (*)(void)) gtk_source_tag_table_class_init,
         		NULL,           /* class_finalize */
         		NULL,           /* class_data */
         		sizeof (GtkSourceTagTable),
         		0,              /* n_preallocs */
-        		(GInstanceInitFunc) gtk_source_tag_table_instance_init
-      		};
+        		(GInstanceInitFunc) (void (*)(void)) gtk_source_tag_table_instance_init,
+      			NULL
+		};
 
-      		tag_table_type = g_type_register_static (GTK_TYPE_TEXT_TAG_TABLE,
+      		GType gtype_id = g_type_register_static (GTK_TYPE_TEXT_TAG_TABLE,
                 					    "GtkSourceTagTable",
 							    &our_info,
 							    0);
+  		g_once_init_leave (&tag_table_type, gtype_id);
     	}
 
 	return tag_table_type;

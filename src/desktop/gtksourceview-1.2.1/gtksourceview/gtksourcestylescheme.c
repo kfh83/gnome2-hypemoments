@@ -30,21 +30,23 @@ static void gtk_source_style_scheme_base_init (gpointer g_class);
 GType
 gtk_source_style_scheme_get_type (void)
 {
-	static GType source_style_scheme_type = 0;
+	static gsize source_style_scheme_type = 0;
 
-	if (!source_style_scheme_type)
+	if (g_once_init_enter (&source_style_scheme_type))
 	{
 		static const GTypeInfo source_style_scheme_info =
 		{
 			sizeof (GtkSourceStyleSchemeClass),  	/* class_size */
 			gtk_source_style_scheme_base_init,	/* base_init */
 			NULL,			    		/* base_finalize */
+			NULL, NULL, NULL, 0, 0, NULL, NULL
 		};
 		
-		source_style_scheme_type = g_type_register_static (G_TYPE_INTERFACE, 
-								   "GtkSourceStyleScheme",
-					      			   &source_style_scheme_info, 
-								   0);
+		GType gtype = g_type_register_static (G_TYPE_INTERFACE, 
+						      "GtkSourceStyleScheme",
+						      &source_style_scheme_info, 
+						      0);
+		g_once_init_leave (&source_style_scheme_type, gtype);
 	}
 
 	return source_style_scheme_type;
@@ -165,40 +167,42 @@ static GSList *gtk_source_default_style_scheme_get_style_names  (GtkSourceStyleS
 static GType
 gtk_source_default_style_scheme_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type)
-	{
+	if (g_once_init_enter (&type))
+{
 		static const GTypeInfo info =
       		{
 			sizeof (GtkSourceDefaultStyleSchemeClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) gtk_source_default_style_scheme_class_init,
+			(GClassInitFunc) (void (*)(void)) gtk_source_default_style_scheme_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (GtkSourceDefaultStyleScheme),
 			0,		/* n_preallocs */
-			(GInstanceInitFunc) gtk_source_default_style_scheme_init,
+			(GInstanceInitFunc) (void (*)(void)) gtk_source_default_style_scheme_init,
+			NULL
 		};
       
 		static const GInterfaceInfo iface_info =
 		{
-			(GInterfaceInitFunc) gtk_source_default_style_scheme_IFace_init, /* interface_init */
+			(GInterfaceInitFunc) (void (*)(void)) gtk_source_default_style_scheme_IFace_init, /* interface_init */
 			NULL,			                         /* interface_finalize */
 			NULL			                         /* interface_data */
 		};
 
-		type = g_type_register_static (G_TYPE_OBJECT, 
+		GType gtype_id = g_type_register_static (G_TYPE_OBJECT, 
 					       "GtkSourceDefaultStyleScheme",
 					       &info, 
 					       0);
 
-		g_type_add_interface_static (type,
+		g_type_add_interface_static (gtype_id,
 					     GTK_TYPE_SOURCE_STYLE_SCHEME,
 					     &iface_info);
+		g_once_init_leave (&type, gtype_id);
 	}
-	
+
 	return type;
 }
 

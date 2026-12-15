@@ -67,24 +67,27 @@ enum {
 GType
 gtk_source_tag_get_type (void)
 {
-	static GType our_type = 0;
+	static gsize our_type = 0;
 
-	if (our_type == 0) {
+	if (g_once_init_enter (&our_type))
+{
 		static const GTypeInfo our_info = {
 			sizeof (GtkSourceTagClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) gtk_source_tag_class_init,
+			(GClassInitFunc) (void (*)(void)) gtk_source_tag_class_init,
 			NULL,	/* class_finalize */
 			NULL,	/* class_data */
 			sizeof (GtkSourceTag),
 			0,	/* n_preallocs */
-			(GInstanceInitFunc) gtk_source_tag_init
+			(GInstanceInitFunc) (void (*)(void)) gtk_source_tag_init,
+			NULL
 		};
 
-		our_type =
+		GType gtype_id =
 		    g_type_register_static (GTK_TYPE_TEXT_TAG,
 					    "GtkSourceTag", &our_info, 0);
+		g_once_init_leave (&our_type, gtype_id);
 	}
 
 	return our_type;
@@ -215,24 +218,27 @@ gtk_source_tag_set_style (GtkSourceTag *tag, const GtkSourceTagStyle *style)
 GType
 gtk_syntax_tag_get_type (void)
 {
-	static GType our_type = 0;
+	static gsize our_type = 0;
 
-	if (our_type == 0) {
+	if (g_once_init_enter (&our_type))
+{
 		static const GTypeInfo our_info = {
 			sizeof (GtkSyntaxTagClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) gtk_syntax_tag_class_init,
+			(GClassInitFunc) (void (*)(void)) gtk_syntax_tag_class_init,
 			NULL,	/* class_finalize */
 			NULL,	/* class_data */
 			sizeof (GtkSyntaxTag),
 			0,	/* n_preallocs */
-			(GInstanceInitFunc) gtk_syntax_tag_init
+			(GInstanceInitFunc) (void (*)(void)) gtk_syntax_tag_init,
+			NULL
 		};
 
-		our_type =
+		GType gtype_id =
 		    g_type_register_static (GTK_TYPE_SOURCE_TAG,
 					    "GtkSyntaxTag", &our_info, 0);
+		g_once_init_leave (&our_type, gtype_id);
 	}
 
 	return our_type;
@@ -326,12 +332,13 @@ gtk_pattern_tag_get_type (void)
 			sizeof (GtkPatternTagClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) gtk_pattern_tag_class_init,
+			(GClassInitFunc) (void (*)(void)) gtk_pattern_tag_class_init,
 			NULL,	/* class_finalize */
 			NULL,	/* class_data */
 			sizeof (GtkPatternTag),
 			0,	/* n_preallocs */
-			(GInstanceInitFunc) gtk_pattern_tag_init
+			(GInstanceInitFunc) (void (*)(void)) gtk_pattern_tag_init,
+			NULL
 		};
 
 		our_type =

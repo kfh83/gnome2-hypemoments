@@ -4,7 +4,7 @@
  *
  * This file is part of the GtkSourceView widget
  *
- * Copyright (C) 2002 Gustavo Gir·ldez <gustavo.giraldez@gmx.net>
+ * Copyright (C) 2002 Gustavo Gir√°ldez <gustavo.giraldez@gmx.net>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -245,7 +245,7 @@ gtk_text_region_add (GtkTextRegion     *region,
 			gtk_text_buffer_delete_mark (region->buffer, q->start);
 			sr->end = q->end;
 			g_free (q);
-			g_list_delete_link (l, l);
+			region->subregions = g_list_delete_link (region->subregions, l);
 		}
 		/* now move marks if that action expands the region */
 		gtk_text_buffer_get_iter_at_mark (region->buffer, &iter, sr->start);
@@ -311,7 +311,9 @@ gtk_text_region_substract (GtkTextRegion     *region,
 			new_sr->end = sr->end;
 			new_sr->start = gtk_text_buffer_create_mark (region->buffer,
 								     NULL, &end, TRUE);
-			g_list_insert_before (start_node, start_node->next, new_sr);
+			region->subregions = g_list_insert_before (region->subregions,
+								   start_node->next,
+								   new_sr);
 
 			sr->end = gtk_text_buffer_create_mark (region->buffer,
 							       NULL, &start, FALSE);

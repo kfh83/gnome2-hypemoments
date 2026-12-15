@@ -92,7 +92,8 @@ struct _GtkSourceUndoAction
 };
 
 /* INVALID is a pointer to an invalid action */
-#define INVALID ((void *) "IA")
+static GtkSourceUndoAction invalid_action;
+#define INVALID (&invalid_action)
 
 struct _GtkSourceUndoManagerPrivate
 {
@@ -165,27 +166,29 @@ static guint 		undo_manager_signals [LAST_SIGNAL] 	= { 0 };
 GType
 gtk_source_undo_manager_get_type (void)
 {
-	static GType undo_manager_type = 0;
+	static gsize undo_manager_type = 0;
 
-  	if (undo_manager_type == 0)
-    	{
+  	if (g_once_init_enter (&undo_manager_type))
+{
       		static const GTypeInfo our_info =
       		{
         		sizeof (GtkSourceUndoManagerClass),
         		NULL,		/* base_init */
         		NULL,		/* base_finalize */
-        		(GClassInitFunc) gtk_source_undo_manager_class_init,
+        		(GClassInitFunc) (void (*)(void)) gtk_source_undo_manager_class_init,
         		NULL,           /* class_finalize */
         		NULL,           /* class_data */
         		sizeof (GtkSourceUndoManager),
         		0,              /* n_preallocs */
-        		(GInstanceInitFunc) gtk_source_undo_manager_init
-      		};
+        		(GInstanceInitFunc) (void (*)(void)) gtk_source_undo_manager_init,
+      			NULL
+		};
 
-      		undo_manager_type = g_type_register_static (G_TYPE_OBJECT,
+      		GType gtype_id = g_type_register_static (G_TYPE_OBJECT,
                 					    "GtkSourceUndoManager",
 							    &our_info,
 							    0);
+  		g_once_init_leave (&undo_manager_type, gtype_id);
     	}
 
 	return undo_manager_type;
@@ -906,7 +909,7 @@ gtk_source_undo_manager_check_list_size (GtkSourceUndoManager *um)
  * the stack with a new undo action. So when we undo for example
  * typing, we can undo the whole word and not each letter by itself.
  * 
- * Return Value: %TRUE is merge was sucessful, %FALSE otherwise.²
+ * Return Value: %TRUE is merge was sucessful, %FALSE otherwise.Â²
  **/
 static gboolean 
 gtk_source_undo_manager_merge_action (GtkSourceUndoManager 	*um, 

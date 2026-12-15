@@ -825,7 +825,6 @@ gtk_source_view_get_lines (GtkTextView  *text_view,
 {
 	GtkTextIter iter;
 	gint count;
-	gint size;
       	gint last_line_num = -1;	
 
 	g_array_set_size (buffer_coords, 0);
@@ -838,7 +837,6 @@ gtk_source_view_get_lines (GtkTextView  *text_view,
 	 * Stop when we pass last_y
 	*/
 	count = 0;
-  	size = 0;
 
   	while (!gtk_text_iter_is_end (&iter))
     	{
@@ -1423,24 +1421,27 @@ gtk_source_view_new_with_buffer (GtkSourceBuffer *buffer)
 GType
 gtk_source_view_get_type (void)
 {
-	static GType our_type = 0;
+	static gsize our_type = 0;
 
-	if (our_type == 0) {
+	if (g_once_init_enter (&our_type))
+{
 		static const GTypeInfo our_info = {
 			sizeof (GtkSourceViewClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) gtk_source_view_class_init,
+			(GClassInitFunc) (void (*)(void)) gtk_source_view_class_init,
 			NULL,	/* class_finalize */
 			NULL,	/* class_data */
 			sizeof (GtkSourceView),
 			0,	/* n_preallocs */
-			(GInstanceInitFunc) gtk_source_view_init
+			(GInstanceInitFunc) (void (*)(void)) gtk_source_view_init,
+			NULL
 		};
 
-		our_type = g_type_register_static (GTK_TYPE_TEXT_VIEW,
+		GType gtype_id = g_type_register_static (GTK_TYPE_TEXT_VIEW,
 						   "GtkSourceView",
 						   &our_info, 0);
+		g_once_init_leave (&our_type, gtype_id);
 	}
 
 	return our_type;

@@ -53,6 +53,7 @@ foreach component : [
 	'gal',
 	'gtkhtml',
 	'libsoup',
+	'gtksourceview',
 ]
 	subproject(component)
 endforeach

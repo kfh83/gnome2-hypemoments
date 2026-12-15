@@ -76,27 +76,29 @@ static void	 gtk_source_languages_manager_set_specs_dirs	(GtkSourceLanguagesMana
 GType
 gtk_source_languages_manager_get_type (void)
 {
-	static GType languages_manager_type = 0;
+	static gsize languages_manager_type = 0;
 
-  	if (languages_manager_type == 0)
-    	{
+  	if (g_once_init_enter (&languages_manager_type))
+{
       		static const GTypeInfo our_info =
       		{
         		sizeof (GtkSourceLanguagesManagerClass),
         		NULL,		/* base_init */
         		NULL,		/* base_finalize */
-        		(GClassInitFunc) gtk_source_languages_manager_class_init,
+        		(GClassInitFunc) (void (*)(void)) gtk_source_languages_manager_class_init,
         		NULL,           /* class_finalize */
         		NULL,           /* class_data */
         		sizeof (GtkSourceLanguagesManager),
         		0,              /* n_preallocs */
-        		(GInstanceInitFunc) gtk_source_languages_manager_instance_init
-      		};
+        		(GInstanceInitFunc) (void (*)(void)) gtk_source_languages_manager_instance_init,
+      			NULL
+		};
 
-      		languages_manager_type = g_type_register_static (G_TYPE_OBJECT,
+      		GType gtype_id = g_type_register_static (G_TYPE_OBJECT,
                 					    "GtkSourceLanguagesManager",
 							    &our_info,
 							    0);
+  		g_once_init_leave (&languages_manager_type, gtype_id);
     	}
 
 	return languages_manager_type;
@@ -202,10 +204,7 @@ gtk_source_languages_manager_finalize (GObject *object)
 	
 	if (lm->priv->available_languages != NULL)
 	{
-		GSList *list = lm->priv->available_languages;
-		
-		g_slist_foreach (list, (GFunc) g_object_unref, NULL);
-		g_slist_free (list);
+		g_slist_free_full (lm->priv->available_languages, g_object_unref);
 	}
 
 	slist_deep_free (lm->priv->language_specs_directories);
@@ -420,7 +419,6 @@ build_file_listing (const gchar *directory, GSList *filenames)
 static void
 slist_deep_free (GSList *list)
 {
-	g_slist_foreach (list, (GFunc) g_free, NULL);
-	g_slist_free (list);
+	g_slist_free_full (list, g_free);
 }
 

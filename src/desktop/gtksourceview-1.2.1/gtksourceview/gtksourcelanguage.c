@@ -46,7 +46,7 @@ enum {
 	LAST_SIGNAL
 };
 
-static GtkSourceTagStyle normal_style = { TRUE, 0 };
+static GtkSourceTagStyle normal_style = { .is_default = TRUE, .mask = 0 };
 
 static guint 	 signals[LAST_SIGNAL] = { 0 };
 
@@ -55,8 +55,7 @@ static GObjectClass 	 *parent_class  = NULL;
 static void
 slist_deep_free (GSList *list)
 {
-	g_slist_foreach (list, (GFunc) g_free, NULL);
-	g_slist_free (list);
+	g_slist_free_full (list, g_free);
 }
 
 GtkSourceLanguage *
@@ -85,7 +84,7 @@ _gtk_source_language_new_from_file (const gchar			*filename,
 
 				name = xmlTextReaderName (reader);
 
-				if (strcmp (name, "language") == 0)
+				if (strcmp ((const char*) name, "language") == 0)
 				{
 
 					lang = process_language_node (reader, filename);
@@ -122,24 +121,27 @@ _gtk_source_language_new_from_file (const gchar			*filename,
 GType
 gtk_source_language_get_type (void)
 {
-	static GType our_type = 0;
+	static gsize our_type = 0;
 
-	if (our_type == 0) {
+	if (g_once_init_enter (&our_type))
+{
 		static const GTypeInfo our_info = {
 			sizeof (GtkSourceLanguageClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) gtk_source_language_class_init,
+			(GClassInitFunc) (void (*)(void)) gtk_source_language_class_init,
 			NULL,	/* class_finalize */
 			NULL,	/* class_data */
 			sizeof (GtkSourceLanguage),
 			0,	/* n_preallocs */
-			(GInstanceInitFunc) gtk_source_language_init
+			(GInstanceInitFunc) (void (*)(void)) gtk_source_language_init,
+			NULL
 		};
 
-		our_type =
+		GType gtype_id =
 		    g_type_register_static (G_TYPE_OBJECT,
 					    "GtkSourceLanguage", &our_info, 0);
+		g_once_init_leave (&our_type, gtype_id);
 	}
 
 	return our_type;
@@ -275,16 +277,16 @@ process_language_node (xmlTextReaderPtr reader, const gchar *filename)
 
 	lang->priv->lang_file_name = g_strdup (filename);
 	
-	lang->priv->translation_domain = xmlTextReaderGetAttribute (reader, "translation-domain");
+	lang->priv->translation_domain = (char*) xmlTextReaderGetAttribute (reader, BAD_CAST "translation-domain");
 	if (lang->priv->translation_domain == NULL)
 	{
-		lang->priv->translation_domain = xmlStrdup (GETTEXT_PACKAGE);
+		lang->priv->translation_domain = (char*) xmlStrdup (BAD_CAST GETTEXT_PACKAGE);
 	}
 	
-	tmp = xmlTextReaderGetAttribute (reader, "_name");
+	tmp = xmlTextReaderGetAttribute (reader, BAD_CAST "_name");
 	if (tmp == NULL)
 	{
-		lang->priv->name = xmlTextReaderGetAttribute (reader, "name");
+		lang->priv->name = (char*) xmlTextReaderGetAttribute (reader, BAD_CAST "name");
 		if (lang->priv->name == NULL)
 		{
 			g_warning ("Impossible to get language name from file '%s'",
@@ -294,23 +296,23 @@ process_language_node (xmlTextReaderPtr reader, const gchar *filename)
 			return NULL;
 		}
 
-		id_temp = xmlStrdup (lang->priv->name);
+		id_temp = xmlStrdup (BAD_CAST lang->priv->name);
 	}
 	else
 	{
 		id_temp = xmlStrdup (tmp);
-		lang->priv->name = xmlStrdup (dgettext (lang->priv->translation_domain, tmp));
+		lang->priv->name = (char*) xmlStrdup (BAD_CAST dgettext (lang->priv->translation_domain, (const char *) tmp));
 		xmlFree (tmp);
 	}
 
 	g_return_val_if_fail (id_temp != NULL, NULL);
-	lang->priv->id = escape_id (id_temp, -1);
+	lang->priv->id = escape_id ((const char*) id_temp, -1);
 	xmlFree (id_temp);
 
-	tmp = xmlTextReaderGetAttribute (reader, "_section");
+	tmp = xmlTextReaderGetAttribute (reader, BAD_CAST "_section");
 	if (tmp == NULL)
 	{
-		lang->priv->section = xmlTextReaderGetAttribute (reader, "section");
+		lang->priv->section = (char*) xmlTextReaderGetAttribute (reader, BAD_CAST "section");
 		if (lang->priv->section == NULL)
 		{
 			g_warning ("Impossible to get language section from file '%s'",
@@ -322,11 +324,11 @@ process_language_node (xmlTextReaderPtr reader, const gchar *filename)
 	}
 	else
 	{
-		lang->priv->section = xmlStrdup (dgettext (lang->priv->translation_domain, tmp));
+		lang->priv->section = (char*) xmlStrdup (BAD_CAST dgettext (lang->priv->translation_domain, (const char *) tmp));
 		xmlFree (tmp);
 	}
 	
-	version = xmlTextReaderGetAttribute (reader, "version");
+	version = (char*) xmlTextReaderGetAttribute (reader, BAD_CAST "version");
 	if (version == NULL)
 	{
 		g_warning ("Impossible to get version number from file '%s'",
@@ -351,7 +353,7 @@ process_language_node (xmlTextReaderPtr reader, const gchar *filename)
 		xmlFree (version);
 	}
 
-	mimetypes = xmlTextReaderGetAttribute (reader, "mimetypes");
+	mimetypes = (char*) xmlTextReaderGetAttribute (reader, BAD_CAST "mimetypes");
 	if (mimetypes == NULL)
 	{
 		g_warning ("Impossible to get mimetypes from file '%s'",
@@ -491,13 +493,13 @@ get_mime_types_from_file (GtkSourceLanguage *language)
 
 				name = xmlTextReaderName (reader);
 
-				if (strcmp (name, "language") == 0)
+				if (strcmp ((const char*) name, "language") == 0)
 				{
 					gchar *mimetypes;
 					gchar** mtl;
 					gint i;
 
-					mimetypes = xmlTextReaderGetAttribute (reader, "mimetypes");
+					mimetypes = (char*) xmlTextReaderGetAttribute (reader, BAD_CAST "mimetypes");
 					
 					if (mimetypes == NULL)
 					{
@@ -641,7 +643,7 @@ parseLineComment (xmlDocPtr doc, xmlNodePtr cur, gchar* id, xmlChar *name)
 			
 		start_regex = xmlNodeListGetString (doc, child->xmlChildrenNode, 1);
 			
-		tag = gtk_line_comment_tag_new (id, name, strconvescape (start_regex));
+		tag = gtk_line_comment_tag_new (id, (const char*) name, strconvescape ((gchar *) start_regex));
 
 		xmlFree (start_regex);
 	}
@@ -700,9 +702,9 @@ parseBlockComment (xmlDocPtr doc, xmlNodePtr cur, gchar* id, xmlChar *name)
 	}
 
 	tag = gtk_block_comment_tag_new (id,
-					 name, 
-					 strconvescape (start_regex), 
-					 strconvescape (end_regex));
+					 (const char*) name, 
+					 strconvescape ((gchar *) start_regex), 
+					 strconvescape ((gchar *) end_regex));
 
 	xmlFree (start_regex);
 	xmlFree (end_regex);
@@ -723,7 +725,7 @@ parseString (xmlDocPtr doc, xmlNodePtr cur, gchar* id, xmlChar *name)
 
 	xmlNodePtr child;
 
-	prop = xmlGetProp (cur, "end-at-line-end");
+	prop = xmlGetProp (cur, BAD_CAST "end-at-line-end");
 	if (prop != NULL)
 	{
 		if (!xmlStrcasecmp (prop, (const xmlChar *)"TRUE") ||
@@ -772,9 +774,9 @@ parseString (xmlDocPtr doc, xmlNodePtr cur, gchar* id, xmlChar *name)
 	}
 
 	tag = gtk_string_tag_new (id,
-				  name, 
-				  strconvescape (start_regex), 
-				  strconvescape (end_regex), 
+				  (const char*) name, 
+				  strconvescape ((gchar *) start_regex), 
+				  strconvescape ((gchar *) end_regex), 
 				  end_at_line_end);
 
 	xmlFree (start_regex);
@@ -800,7 +802,7 @@ parseKeywordList (xmlDocPtr doc, xmlNodePtr cur, gchar* id, xmlChar *name)
 
 	xmlNodePtr child;
 
-	prop = xmlGetProp (cur, "case-sensitive");
+	prop = xmlGetProp (cur, BAD_CAST "case-sensitive");
 	if (prop != NULL)
 	{
 		if (!xmlStrcasecmp (prop, (const xmlChar *)"TRUE") ||
@@ -813,7 +815,7 @@ parseKeywordList (xmlDocPtr doc, xmlNodePtr cur, gchar* id, xmlChar *name)
 		xmlFree (prop);	
 	}
 
-	prop = xmlGetProp (cur, "match-empty-string-at-beginning");
+	prop = xmlGetProp (cur, BAD_CAST "match-empty-string-at-beginning");
 	if (prop != NULL)
 	{
 		if (!xmlStrcasecmp (prop, (const xmlChar *)"TRUE") ||
@@ -826,7 +828,7 @@ parseKeywordList (xmlDocPtr doc, xmlNodePtr cur, gchar* id, xmlChar *name)
 		xmlFree (prop);	
 	}
 
-	prop = xmlGetProp (cur, "match-empty-string-at-end");
+	prop = xmlGetProp (cur, BAD_CAST "match-empty-string-at-end");
 	if (prop != NULL)
 	{
 		if (!xmlStrcasecmp (prop, (const xmlChar *)"TRUE") ||
@@ -839,18 +841,18 @@ parseKeywordList (xmlDocPtr doc, xmlNodePtr cur, gchar* id, xmlChar *name)
 		xmlFree (prop);	
 	}
 
-	prop = xmlGetProp (cur, "beginning-regex");
+	prop = xmlGetProp (cur, BAD_CAST "beginning-regex");
 	if (prop != NULL)
 	{
-		beginning_regex = g_strdup (prop);
+		beginning_regex = g_strdup ((const char *) prop);
 		
 		xmlFree (prop);	
 	}
 
-	prop = xmlGetProp (cur, "end-regex");
+	prop = xmlGetProp (cur, BAD_CAST "end-regex");
 	if (prop != NULL)
 	{
-		end_regex = g_strdup (prop);
+		end_regex = g_strdup ((const char *) prop);
 		
 		xmlFree (prop);	
 	}
@@ -864,7 +866,7 @@ parseKeywordList (xmlDocPtr doc, xmlNodePtr cur, gchar* id, xmlChar *name)
 			xmlChar *keyword;
 			keyword = xmlNodeListGetString (doc, child->xmlChildrenNode, 1);
 			
-			list = g_slist_prepend (list, strconvescape (keyword));
+			list = g_slist_prepend (list, strconvescape ((gchar *) keyword));
 		}
 
 		child = child->next;
@@ -884,19 +886,18 @@ parseKeywordList (xmlDocPtr doc, xmlNodePtr cur, gchar* id, xmlChar *name)
 	}
 
 	tag = gtk_keyword_list_tag_new (id,
-					name, 
+					(const char*) name, 
 					list,
 					case_sensitive,
 					match_empty_string_at_beginning,
 					match_empty_string_at_end,
 					strconvescape (beginning_regex),
-					strconvescape (end_regex));
+					strconvescape ((gchar *) end_regex));
 
 	g_free (beginning_regex),
 	g_free (end_regex);
 
-	g_slist_foreach (list, (GFunc) xmlFree, NULL);
-	g_slist_free (list);
+	g_slist_free_full (list, xmlFree);
 
 	return tag;
 }
@@ -916,7 +917,7 @@ parsePatternItem (xmlDocPtr doc, xmlNodePtr cur, gchar* id, xmlChar *name)
 			
 		regex = xmlNodeListGetString (doc, child->xmlChildrenNode, 1);
 			
-		tag = gtk_pattern_tag_new (id, name, strconvescape (regex));
+		tag = gtk_pattern_tag_new (id, (const char*) name, strconvescape ((gchar *) regex));
 
 		xmlFree (regex);
 	}
@@ -975,9 +976,9 @@ parseSyntaxItem (xmlDocPtr doc, xmlNodePtr cur, gchar* id, xmlChar *name)
 	}
 
 	tag = gtk_syntax_tag_new (id,
-				  name, 
-				  strconvescape (start_regex),
-				  strconvescape (end_regex));
+				  (const char*) name, 
+				  strconvescape ((gchar *) start_regex),
+				  strconvescape ((gchar *) end_regex));
 
 	xmlFree (start_regex);
 	xmlFree (end_regex);
@@ -1025,21 +1026,21 @@ parseTag (GtkSourceLanguage *language,
 	xmlChar *id_temp;
 	gchar   *id;
 	
-	name = xmlGetProp (cur, "_name");
+	name = xmlGetProp (cur, BAD_CAST "_name");
 	if (name == NULL)
 	{
-		name = xmlGetProp (cur, "name");
+		name = xmlGetProp (cur, BAD_CAST "name");
 		id_temp =xmlStrdup (name);
 	}
 	else
 	{
-		xmlChar *tmp = xmlStrdup (dgettext (language->priv->translation_domain, name));
+		xmlChar *tmp = xmlStrdup (BAD_CAST dgettext (language->priv->translation_domain, (const char *) name));
 		id_temp = xmlStrdup (name);
 		xmlFree (name);
 		name = tmp;
 	}
 	
-	style = xmlGetProp (cur, "style");
+	style = xmlGetProp (cur, BAD_CAST "style");
 
 	if (name == NULL)
 	{
@@ -1047,13 +1048,13 @@ parseTag (GtkSourceLanguage *language,
 	}
 
 	g_return_val_if_fail (id_temp != NULL, tag_list);
-	id = escape_id (id_temp, -1);
+	id = escape_id ((const char*) id_temp, -1);
 	xmlFree (id_temp);
 
 	if (style == NULL)
 	{
 		/* FIXME */
-		style = xmlStrdup ("Normal");
+		style = xmlStrdup (BAD_CAST "Normal");
 	}
 	
 	if (!xmlStrcmp (cur->name, (const xmlChar *)"line-comment"))
@@ -1094,7 +1095,7 @@ parseTag (GtkSourceLanguage *language,
 		if (populate_styles_table)
 			g_hash_table_insert (language->priv->tag_id_to_style_name, 
 					     g_strdup (id), 
-					     g_strdup (style));
+					     g_strdup ((const char *) style));
 
 		ts = gtk_source_language_get_tag_style (language, id);
 
@@ -1171,7 +1172,7 @@ language_file_parse (GtkSourceLanguage *language,
 			gunichar esc_char;
 			
 			escape = xmlNodeListGetString (doc, cur->xmlChildrenNode, 1);
-			esc_char = g_utf8_get_char_validated (escape, -1);
+			esc_char = g_utf8_get_char_validated ((const char*) escape, -1);
 			if (esc_char < 0)
 			{
 				g_warning ("Invalid (non UTF8) escape character in file '%s'",
@@ -1254,8 +1255,7 @@ gtk_source_language_lazy_init_hash_tables (GtkSourceLanguage *language)
 
 		list = gtk_source_language_get_tags (language);
 
-		g_slist_foreach (list, (GFunc)g_object_unref, NULL);
-		g_slist_free (list);
+		g_slist_free_full (list, g_object_unref);
 	
 		g_return_val_if_fail (language->priv->tag_id_to_style_name != NULL, FALSE);
 		g_return_val_if_fail (language->priv->tag_id_to_style != NULL, FALSE);
@@ -1399,7 +1399,7 @@ gtk_source_language_get_style_scheme (GtkSourceLanguage *language)
 
 }
 
-static gboolean
+static void
 emit_tag_style_changed_signal (gpointer  key, 
 			       gpointer  value,
 			       gpointer  user_data)
@@ -1410,8 +1410,6 @@ emit_tag_style_changed_signal (gpointer  key,
 		       signals[TAG_STYLE_CHANGED], 
 		       0, 
 		       (gchar*)key);
-
-	return TRUE;
 }
 
 static void
@@ -1454,7 +1452,7 @@ gtk_source_language_set_style_scheme (GtkSourceLanguage    *language,
 		return;
 
 	g_hash_table_foreach (language->priv->tag_id_to_style_name,
-			      (GHFunc) emit_tag_style_changed_signal,
+			      emit_tag_style_changed_signal,
 			      (gpointer) language);
 
 	g_signal_connect (G_OBJECT (scheme), "style_changed",

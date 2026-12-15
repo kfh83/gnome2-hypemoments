@@ -86,13 +86,13 @@ static GtkActionEntry buffer_action_entries[] = {
 };
 
 static GtkActionEntry view_action_entries[] = {
-	{ "FileMenu", NULL, "_File" },
-	{ "ViewMenu", NULL, "_View" },
+	{ "FileMenu", NULL, "_File", NULL, NULL, NULL },
+	{ "ViewMenu", NULL, "_View", NULL, NULL, NULL },
 	{ "PrintPreview", GTK_STOCK_PRINT, "_Print Preview", "<control>P",
 	  "Preview printing of the file", G_CALLBACK (print_preview_cb) },
 	{ "NewView", GTK_STOCK_NEW, "_New View", NULL,
 	  "Create a new view of the file", G_CALLBACK (new_view_cb) },
-	{ "TabsWidth", NULL, "_Tabs Width" },
+	{ "TabsWidth", NULL, "_Tabs Width", NULL, NULL, NULL },
 };
 
 static GtkToggleActionEntry toggle_entries[] = {
@@ -183,7 +183,7 @@ error_dialog (GtkWindow *parent, const gchar *msg, ...)
 					 GTK_DIALOG_DESTROY_WITH_PARENT,
 					 GTK_MESSAGE_ERROR,
 					 GTK_BUTTONS_OK,
-					 tmp);
+					 "%s", tmp);
 	g_free (tmp);
 	
 	gtk_dialog_run (GTK_DIALOG (dialog));
@@ -390,7 +390,7 @@ finished_cb (GtkSourcePrintJob *job, gpointer user_data)
 
 	g_print ("\n");
 	gjob = gtk_source_print_job_get_print_job (job);
-	preview = gnome_print_job_preview_new (gjob, "test-widget print preview");
+	preview = gnome_print_job_preview_new (gjob, (const guchar *) "test-widget print preview");
  	g_object_unref (gjob); 
  	g_object_unref (job);
 	
@@ -1001,8 +1001,7 @@ main (int argc, char *argv[])
 	gtk_main ();
 
 	/* cleanup */
-	g_list_foreach (windows, (GFunc) gtk_widget_destroy, NULL);
-	g_list_free (windows);
+	g_list_free_full (windows, (GDestroyNotify) gtk_widget_destroy);
 	g_object_unref (buffer);
 
 	gnome_vfs_shutdown ();

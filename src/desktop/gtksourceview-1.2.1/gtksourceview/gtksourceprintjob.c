@@ -218,28 +218,30 @@ static void     default_print_footer               (GtkSourcePrintJob      *job,
 GType
 gtk_source_print_job_get_type (void)
 {
-	static GType our_type = 0;
+	static gsize our_type = 0;
 
-	if (our_type == 0)
-	{
+	if (g_once_init_enter (&our_type))
+{
 		static const GTypeInfo our_info = {
 			sizeof (GtkSourcePrintJobClass),
 			NULL,	/* base_init */
 			NULL,	/* base_finalize */
-			(GClassInitFunc) gtk_source_print_job_class_init,
+			(GClassInitFunc) (void (*)(void)) gtk_source_print_job_class_init,
 			NULL,	/* class_finalize */
 			NULL,	/* class_data */
 			sizeof (GtkSourcePrintJob),
 			0,	/* n_preallocs */
-			(GInstanceInitFunc) gtk_source_print_job_instance_init
+			(GInstanceInitFunc) (void (*)(void)) gtk_source_print_job_instance_init,
+			NULL
 		};
 
-		our_type = g_type_register_static (G_TYPE_OBJECT,
+		GType gtype_id = g_type_register_static (G_TYPE_OBJECT,
 						   "GtkSourcePrintJob",
 						   &our_info, 
 						   0);
+		g_once_init_leave (&our_type, gtype_id);
 	}
-	
+
 	return our_type;
 }
 	
@@ -773,13 +775,17 @@ update_page_size_and_margins (GtkSourcePrintJob *job)
 						   &job->priv->page_width,
 						   &job->priv->page_height);
 
-	gnome_print_config_get_length (job->priv->config, GNOME_PRINT_KEY_PAGE_MARGIN_TOP,
+	gnome_print_config_get_length (job->priv->config,
+				       (const guchar *) GNOME_PRINT_KEY_PAGE_MARGIN_TOP,
 				       &job->priv->doc_margin_top, NULL);
-	gnome_print_config_get_length (job->priv->config, GNOME_PRINT_KEY_PAGE_MARGIN_BOTTOM,
+	gnome_print_config_get_length (job->priv->config,
+				       (const guchar *) GNOME_PRINT_KEY_PAGE_MARGIN_BOTTOM,
 				       &job->priv->doc_margin_bottom, NULL);
-	gnome_print_config_get_length (job->priv->config, GNOME_PRINT_KEY_PAGE_MARGIN_LEFT,
+	gnome_print_config_get_length (job->priv->config,
+				       (const guchar *) GNOME_PRINT_KEY_PAGE_MARGIN_LEFT,
 				       &job->priv->doc_margin_left, NULL);
-	gnome_print_config_get_length (job->priv->config, GNOME_PRINT_KEY_PAGE_MARGIN_RIGHT,
+	gnome_print_config_get_length (job->priv->config,
+				       (const guchar *) GNOME_PRINT_KEY_PAGE_MARGIN_RIGHT,
 				       &job->priv->doc_margin_right, NULL);
 
 	/* set default fonts for numbers and header/footer */
@@ -919,7 +925,7 @@ font_description_to_gnome_font_name (PangoFontDescription *desc)
  * gnome_font_face_find_closest() (probably a gnome-print bug)
  */
 static void
-face_and_size_from_full_name (const guchar   *name,
+face_and_size_from_full_name (const char     *name,
 			      GnomeFontFace **face,
 			      gdouble        *size)
 {
@@ -939,7 +945,7 @@ face_and_size_from_full_name (const guchar   *name,
 		*size = 12;
 	}
 
-	*face = gnome_font_face_find_closest (copy);
+	*face = gnome_font_face_find_closest ((const guchar *) copy);
 	g_free (copy);
 }
 
@@ -959,7 +965,7 @@ font_description_from_gnome_font_name (const char *font_name)
 	style = gnome_font_face_is_italic (face) ? PANGO_STYLE_ITALIC : PANGO_STYLE_NORMAL;
 
 	desc = pango_font_description_new ();
-	pango_font_description_set_family (desc, gnome_font_face_get_family_name (face));
+	pango_font_description_set_family (desc, (const char*) gnome_font_face_get_family_name (face));
 	pango_font_description_set_weight (desc, weight);
 	pango_font_description_set_style (desc, style);
 	pango_font_description_set_size (desc, size * PANGO_SCALE);

@@ -109,8 +109,8 @@ struct _PatternMatch
 
 struct _GtkSourceBufferPrivate 
 {
-	gint                   highlight:1;
-	gint                   check_brackets:1;
+	guint                  highlight:1;
+	guint                  check_brackets:1;
 
 	GtkTextTag            *bracket_match_tag;
 	GtkTextMark           *bracket_mark;
@@ -224,27 +224,30 @@ static void	sync_with_tag_table 			(GtkSourceBuffer *buffer);
 GType
 gtk_source_buffer_get_type (void)
 {
-	static GType our_type = 0;
+	static gsize our_type = 0;
 
-	if (!our_type) {
+	if (g_once_init_enter (&our_type))
+{
 		static const GTypeInfo our_info = {
 			sizeof (GtkSourceBufferClass),
 			NULL,	/* base_init */
 			NULL,	/* base_finalize */
-			(GClassInitFunc) gtk_source_buffer_class_init,
+			(GClassInitFunc) (void (*)(void)) gtk_source_buffer_class_init,
 			NULL,	/* class_finalize */
 			NULL,	/* class_data */
 			sizeof (GtkSourceBuffer),
 			0,	/* n_preallocs */
-			(GInstanceInitFunc) gtk_source_buffer_init
+			(GInstanceInitFunc) (void (*)(void)) gtk_source_buffer_init,
+			NULL
 		};
 
-		our_type = g_type_register_static (GTK_TYPE_TEXT_BUFFER,
+		GType gtype_id = g_type_register_static (GTK_TYPE_TEXT_BUFFER,
 						   "GtkSourceBuffer",
 						   &our_info, 
 						   0);
+		g_once_init_leave (&our_type, gtype_id);
 	}
-	
+
 	return our_type;
 }
 	
@@ -431,7 +434,7 @@ gtk_source_buffer_constructor (GType                  type,
 			       GObjectConstructParam *construct_param)
 {
 	GObject *g_object;
-	gint i;
+	guint i;
 
 	/* Check the construction parameters to see if the user
 	 * specified a tag-table, and create and set an empty
@@ -1714,7 +1717,7 @@ adjust_table_offsets (GArray *table, gint start, gint delta)
 	if (!table)
 		return;
 
-	while (start < table->len) {
+	while (start < (gint) table->len) {
 		g_array_index (table, SyntaxDelimiter, start).offset += delta;
 		start++;
 	}
@@ -1994,15 +1997,15 @@ build_syntax_regions_table (GtkSourceBuffer   *source_buffer,
 		}
 
 		/* check if we can use the saved table */
-		if (old_table && old_region < old_table->len) {
+		if (old_table && old_region < (gint) old_table->len) {
 			/* don't fall behind the current match */
-			while (old_region < old_table->len &&
+			while (old_region < (gint) old_table->len &&
 			       g_array_index (old_table,
 					      SyntaxDelimiter,
 					      old_region).offset < delim.offset) {
 				old_region++;
 			}
-			if (old_region < old_table->len &&
+			if (old_region < (gint) old_table->len &&
 			    delimiter_is_equal (&delim,
 						&g_array_index (old_table,
 								SyntaxDelimiter,
@@ -2205,7 +2208,7 @@ update_syntax_regions (GtkSourceBuffer *source_buffer,
 	region = bsearch_offset (table, start_offset);
 	
 	/* calculate ending context: expected_end_index and end_iter */
-	if (region < table->len) {
+	if (region < (gint) table->len) {
 		gint end_offset;
 		
 		/* *corrected* end_offset */
@@ -2231,7 +2234,7 @@ update_syntax_regions (GtkSourceBuffer *source_buffer,
 		if (g_array_index (table, SyntaxDelimiter, region).tag)
 			expected_end_index = region;
 		else
-			expected_end_index = MIN (region + 1, table->len);
+			expected_end_index = MIN (region + 1, (gint) table->len);
 		
 	} else {
 		/* set the ending iter to the end of the buffer */
@@ -2265,7 +2268,7 @@ update_syntax_regions (GtkSourceBuffer *source_buffer,
 		if (delim.offset > start_offset + delta)
 			delim.offset -= delta;
 
-		if (table_index + 1 > table->len ||
+		if (table_index + 1 > (gint) table->len ||
 		    !delimiter_is_equal (&delim,
 					 &g_array_index (table,
 							 SyntaxDelimiter,
@@ -2546,9 +2549,9 @@ highlight_region (GtkSourceBuffer *source_buffer,
 	gint region;
 	gchar *slice, *slice_ptr;
 	guint slice_options;
-	GTimer *timer;
-
-	timer = NULL;
+#ifdef PROFILE_ENABLED
+	GTimer *timer = NULL;
+#endif
 	PROFILE ({
  		timer = g_timer_new ();
  		g_message ("highlighting from %d to %d",
@@ -2571,7 +2574,7 @@ highlight_region (GtkSourceBuffer *source_buffer,
 	/* get starting syntax region */
 	b_off = gtk_text_iter_get_offset (start);
 	region = bsearch_offset (table, b_off);
-	delim = region > 0 && region <= table->len ?
+	delim = region > 0 && region <= (gint) table->len ?
 		&g_array_index (table, SyntaxDelimiter, region - 1) :
 		NULL;
 
@@ -2584,7 +2587,7 @@ highlight_region (GtkSourceBuffer *source_buffer,
 		b_off = e_off;
 		current_tag = delim ? delim->tag : NULL;
 		region++;
-		delim = region <= table->len ?
+		delim = region <= (gint) table->len ?
 			&g_array_index (table, SyntaxDelimiter, region - 1) :
 			NULL;
 
@@ -2656,12 +2659,6 @@ ensure_highlighted (GtkSourceBuffer   *source_buffer,
 		    const GtkTextIter *end)
 {
 	GtkTextRegion *region;
-	
-#if 0
-	DEBUG (g_message ("ensure_highlighted %d to %d",
-			  gtk_text_iter_get_offset (start),
-			  gtk_text_iter_get_offset (end)));
-#endif
 	
 	/* get the subregions not yet highlighted */
 	region = gtk_text_region_intersect (
@@ -2865,7 +2862,8 @@ gtk_source_buffer_remove_all_source_tags (GtkSourceBuffer   *buffer,
 		}
 	}
 
-	g_slist_foreach (tags, (GFunc) g_object_ref, NULL);
+	for (tmp_list = tags; tmp_list != NULL; tmp_list = tmp_list->next)
+		g_object_ref (tmp_list->data);
   
 	tmp_list = tags;
 	while (tmp_list != NULL)
@@ -2880,9 +2878,7 @@ gtk_source_buffer_remove_all_source_tags (GtkSourceBuffer   *buffer,
 		tmp_list = tmp_list->next;
 	}
 
-	g_slist_foreach (tags, (GFunc) g_object_unref, NULL);
-  
-	g_slist_free (tags);
+	g_slist_free_full (tags, g_object_unref);
 }
 
 /**
@@ -2927,8 +2923,7 @@ gtk_source_buffer_set_language (GtkSourceBuffer   *buffer,
 		list = gtk_source_language_get_tags (language);		
  		gtk_source_tag_table_add_tags (table, list);
 
-		g_slist_foreach (list, (GFunc)g_object_unref, NULL);
-		g_slist_free (list);
+		g_slist_free_full (list, g_object_unref);
 
 		gtk_source_buffer_set_escape_char (
 			buffer, gtk_source_language_get_escape_char (language));
@@ -3115,7 +3110,7 @@ markers_linear_lookup (GtkSourceBuffer *buffer,
 		right = markers->len;
 	}
 	
-	while (left >= 0 || right < markers->len)
+	while (left >= 0 || right < (gint) markers->len)
 	{
 		GtkTextIter iter_tmp;
 		
@@ -3143,7 +3138,7 @@ markers_linear_lookup (GtkSourceBuffer *buffer,
 				left--;
 		}
 
-		if (right < markers->len)
+		if (right < (gint) markers->len)
 		{
 			tmp = g_array_index (markers, GtkSourceMarker *, right);
 			if (tmp == marker)
@@ -3489,7 +3484,7 @@ gtk_source_buffer_get_markers_in_region (GtkSourceBuffer   *buffer,
 	else if (cmp > 0)
 		i++;
 
-	if (i >= markers->len)
+	if (i >= (gint) markers->len)
 		/* no markers to return */
 		return NULL;
 
@@ -3633,7 +3628,7 @@ gtk_source_buffer_get_next_marker (GtkSourceBuffer *buffer,
 	else if (cmp > 0)
 		i++;
 
-	if (i < markers->len)
+	if (i < (gint) markers->len)
 	{
 		marker = g_array_index (markers, GtkSourceMarker *, i);
 		gtk_source_buffer_get_iter_at_marker (buffer, iter, marker);
