@@ -37,8 +37,10 @@ gconf_search_dialog_response (GtkDialog *dialog, gint response_id)
 }
 
 static void
-gconf_search_dialog_class_init (GConfSearchDialogClass *klass)
+gconf_search_dialog_class_init (gpointer g_klass, gpointer class_data)
 {
+	GConfSearchDialogClass *klass = g_klass;
+	(void) klass;
 	GtkDialogClass *dialog_class;
 
 	dialog_class = (GtkDialogClass *)klass;
@@ -119,8 +121,9 @@ gconf_search_entry_changed (GtkEntry *entry, GConfSearchDialog *dialog)
 }
 
 static void
-gconf_search_dialog_init (GConfSearchDialog *dialog)
+gconf_search_dialog_init (GTypeInstance *instance, gpointer g_klass)
 {
+	GConfSearchDialog *dialog = GCONF_SEARCH_DIALOG (instance);
 	GtkWidget *hbox;
 	GtkWidget *vbox;
 	GtkWidget *label;
@@ -178,25 +181,27 @@ gconf_search_dialog_init (GConfSearchDialog *dialog)
 GType
 gconf_search_dialog_get_type (void)
 {
-	static GType object_type = 0;
+	static gsize object_type_once = 0;
 
-	if (!object_type) {
+	if (g_once_init_enter (&object_type_once)) {
 		static const GTypeInfo object_info = {
 			sizeof (GConfSearchDialogClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) gconf_search_dialog_class_init,
+			gconf_search_dialog_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (GConfSearchDialog),
 			0,              /* n_preallocs */
-			(GInstanceInitFunc) gconf_search_dialog_init
+			gconf_search_dialog_init,
+			NULL
 		};
 
-		object_type = g_type_register_static (GTK_TYPE_DIALOG, "GConfSearchDialog", &object_info, 0);
+		GType object_type = g_type_register_static (GTK_TYPE_DIALOG, "GConfSearchDialog", &object_info, 0);
+		g_once_init_leave (&object_type_once, object_type);
 	}
 
-	return object_type;
+	return object_type_once;
 }
 
 GtkWidget *

@@ -455,8 +455,9 @@ gconf_tree_model_unref_node (GtkTreeModel *tree_model, GtkTreeIter *iter)
 }
 
 static void
-gconf_tree_model_tree_model_init (GtkTreeModelIface *iface)
+gconf_tree_model_tree_model_init (gpointer g_iface, gpointer iface_data)
 {
+	GtkTreeModelIface *iface = g_iface;
 	iface->get_n_columns = gconf_tree_model_get_n_columns;
 	iface->get_column_type = gconf_tree_model_get_column_type;
 	iface->get_iter = gconf_tree_model_get_iter;
@@ -473,15 +474,16 @@ gconf_tree_model_tree_model_init (GtkTreeModelIface *iface)
 }
 
 static void
-gconf_tree_model_class_init (GConfTreeModelClass *klass)
+gconf_tree_model_class_init (gpointer g_klass, gpointer class_data)
 {
 	closed_icon = gdk_pixbuf_new_from_file (GCONF_EDITOR_IMAGEDIR"/folder-closed.png", NULL);
 	open_icon = gdk_pixbuf_new_from_file (GCONF_EDITOR_IMAGEDIR"/folder-open.png", NULL);
 }
 
 static void
-gconf_tree_model_init (GConfTreeModel *model)
+gconf_tree_model_init (GTypeInstance *instance, gpointer g_klass)
 {
+	GConfTreeModel *model = GCONF_TREE_MODEL (instance);
 	Node *root;
 
 	root = g_new0 (Node, 1);
@@ -502,35 +504,37 @@ gconf_tree_model_set_client (GConfTreeModel *model, GConfClient *client)
 GType
 gconf_tree_model_get_type (void)
 {
-	static GType object_type = 0;
+	static gsize object_type_once = 0;
 
-	if (!object_type) {
+	if (g_once_init_enter (&object_type_once)) {
 		static const GTypeInfo object_info = {
 			sizeof (GConfTreeModelClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) gconf_tree_model_class_init,
+			gconf_tree_model_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (GConfTreeModel),
 			0,              /* n_preallocs */
-			(GInstanceInitFunc) gconf_tree_model_init
+			gconf_tree_model_init,
+			NULL
 		};
 
 		static const GInterfaceInfo tree_model_info = {
-			(GInterfaceInitFunc) gconf_tree_model_tree_model_init,
+			gconf_tree_model_tree_model_init,
 			NULL,
 			NULL
 		};
 
-		object_type = g_type_register_static (G_TYPE_OBJECT, "GConfTreeModel", &object_info, 0);
+		GType object_type = g_type_register_static (G_TYPE_OBJECT, "GConfTreeModel", &object_info, 0);
 
 		g_type_add_interface_static (object_type,
 					     GTK_TYPE_TREE_MODEL,
 					     &tree_model_info);
+		g_once_init_leave (&object_type_once, object_type);
 	}
 
-	return object_type;
+	return object_type_once;
 }
 
 GtkTreeModel *

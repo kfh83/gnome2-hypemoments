@@ -67,8 +67,10 @@ gconf_bookmarks_dialog_destroy (GtkObject *object)
 }
 
 static void
-gconf_bookmarks_dialog_class_init (GConfBookmarksDialogClass *klass)
+gconf_bookmarks_dialog_class_init (gpointer g_klass, gpointer class_data)
 {
+	GConfBookmarksDialogClass *klass = g_klass;
+	(void) klass;
 	GtkDialogClass *dialog_class;
 	GtkObjectClass *object_class;
 
@@ -186,8 +188,9 @@ gconf_bookmarks_dialog_bookmarks_key_changed (GConfClient* client,
 }
 
 static void
-gconf_bookmarks_dialog_init (GConfBookmarksDialog *dialog)
+gconf_bookmarks_dialog_init (GTypeInstance *instance, gpointer g_klass)
 {
+	GConfBookmarksDialog *dialog = GCONF_BOOKMARKS_DIALOG (instance);
 	GtkWidget *scrolled_window, *hbox, *vbox;
 	GtkCellRenderer *cell;
 	GtkTreeViewColumn *column;
@@ -269,25 +272,27 @@ gconf_bookmarks_dialog_init (GConfBookmarksDialog *dialog)
 GType
 gconf_bookmarks_dialog_get_type (void)
 {
-	static GType object_type = 0;
+	static gsize object_type_once = 0;
 
-	if (!object_type) {
+	if (g_once_init_enter (&object_type_once)) {
 		static const GTypeInfo object_info = {
 			sizeof (GConfBookmarksDialogClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) gconf_bookmarks_dialog_class_init,
+			gconf_bookmarks_dialog_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (GConfBookmarksDialog),
 			0,              /* n_preallocs */
-			(GInstanceInitFunc) gconf_bookmarks_dialog_init
+			gconf_bookmarks_dialog_init,
+			NULL
 		};
 
-		object_type = g_type_register_static (GTK_TYPE_DIALOG, "GConfBookmarksDialog", &object_info, 0);
+		GType object_type = g_type_register_static (GTK_TYPE_DIALOG, "GConfBookmarksDialog", &object_info, 0);
+		g_once_init_leave (&object_type_once, object_type);
 	}
 
-	return object_type;
+	return object_type_once;
 }
 
 GtkWidget *

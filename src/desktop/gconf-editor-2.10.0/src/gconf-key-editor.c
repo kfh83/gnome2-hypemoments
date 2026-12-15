@@ -543,13 +543,16 @@ fix_button_align (GtkWidget *button)
 
 
 static void
-gconf_key_editor_class_init (GConfKeyEditorClass *klass)
+gconf_key_editor_class_init (gpointer g_klass, gpointer class_data)
 {
+	GConfKeyEditorClass *klass = g_klass;
+	(void) klass;
 }
 
 static void
-gconf_key_editor_init (GConfKeyEditor *editor)
+gconf_key_editor_init (GTypeInstance *instance, gpointer g_klass)
 {
+	GConfKeyEditor *editor = GCONF_KEY_EDITOR (instance);
 	GtkWidget *hbox, *vbox, *framebox;
 	GtkWidget *label, *image;
 	GtkWidget *value_box;
@@ -793,25 +796,27 @@ gconf_key_editor_init (GConfKeyEditor *editor)
 GType
 gconf_key_editor_get_type (void)
 {
-	static GType object_type = 0;
+	static gsize object_type_once = 0;
 
-	if (!object_type) {
+	if (g_once_init_enter (&object_type_once)) {
 		static const GTypeInfo object_info = {
 			sizeof (GConfKeyEditorClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) gconf_key_editor_class_init,
+			gconf_key_editor_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (GConfKeyEditor),
 			0,              /* n_preallocs */
-			(GInstanceInitFunc) gconf_key_editor_init
+			gconf_key_editor_init,
+			NULL
 		};
 
-		object_type = g_type_register_static (GTK_TYPE_DIALOG, "GConfKeyEditor", &object_info, 0);
+		GType object_type = g_type_register_static (GTK_TYPE_DIALOG, "GConfKeyEditor", &object_info, 0);
+		g_once_init_leave (&object_type_once, object_type);
 	}
 
-	return object_type;
+	return object_type_once;
 }
 
 GtkWidget *
@@ -1009,7 +1014,7 @@ gconf_key_editor_set_writable (GConfKeyEditor *editor, gboolean writable)
 	gtk_widget_set_sensitive (editor->string_box, writable);
 }
 
-G_CONST_RETURN char *
+const char *
 gconf_key_editor_get_key_name (GConfKeyEditor *editor)
 {
 	return gtk_entry_get_text (GTK_ENTRY (editor->name_entry));

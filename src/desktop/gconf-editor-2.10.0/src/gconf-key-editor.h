@@ -85,7 +85,7 @@ char *gconf_key_editor_get_full_key_path (GConfKeyEditor *editor);
 
 void                 gconf_key_editor_set_key_name (GConfKeyEditor *editor,
 						    const char     *path);
-G_CONST_RETURN char *gconf_key_editor_get_key_name (GConfKeyEditor *editor);
+const char *gconf_key_editor_get_key_name (GConfKeyEditor *editor);
 
 void gconf_key_editor_set_writable	(GConfKeyEditor *editor,
 					 gboolean        writable);

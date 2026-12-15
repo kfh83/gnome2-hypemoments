@@ -369,8 +369,9 @@ gconf_list_model_iter_nth_child (GtkTreeModel *tree_model, GtkTreeIter *iter, Gt
 }
 
 static void
-gconf_list_model_tree_model_init (GtkTreeModelIface *iface)
+gconf_list_model_tree_model_init (gpointer g_iface, gpointer iface_data)
 {
+	GtkTreeModelIface *iface = g_iface;
 	iface->get_flags = gconf_list_model_get_flags;
 	iface->get_n_columns = gconf_list_model_get_n_columns;
 	iface->get_column_type = gconf_list_model_get_column_type;
@@ -407,8 +408,9 @@ gconf_list_model_finalize (GObject *object)
 }
 
 static void
-gconf_list_model_class_init (GConfListModelClass *klass)
+gconf_list_model_class_init (gpointer g_klass, gpointer class_data)
 {
+	GConfListModelClass *klass = g_klass;
 	GObjectClass *object_class;
 
 	object_class = (GObjectClass *)klass;
@@ -426,8 +428,9 @@ gconf_list_model_class_init (GConfListModelClass *klass)
 }
 
 static void
-gconf_list_model_init (GConfListModel *model)
+gconf_list_model_init (GTypeInstance *instance, gpointer g_klass)
 {
+	GConfListModel *model = GCONF_LIST_MODEL (instance);
 	model->stamp = g_random_int ();
 	model->key_hash = g_hash_table_new_full (g_str_hash, g_str_equal,
 						 g_free, NULL);
@@ -446,35 +449,37 @@ gconf_list_model_set_client (GConfListModel *model, GConfClient *client)
 GType
 gconf_list_model_get_type (void)
 {
-	static GType object_type = 0;
+	static gsize object_type_once = 0;
 
-	if (!object_type) {
+	if (g_once_init_enter (&object_type_once)) {
 		static const GTypeInfo object_info = {
 			sizeof (GConfListModelClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) gconf_list_model_class_init,
+			gconf_list_model_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (GConfListModel),
 			0,              /* n_preallocs */
-			(GInstanceInitFunc) gconf_list_model_init
+			gconf_list_model_init,
+			NULL
 		};
 
 		static const GInterfaceInfo tree_model_info = {
-			(GInterfaceInitFunc) gconf_list_model_tree_model_init,
+			gconf_list_model_tree_model_init,
 			NULL,
 			NULL
 		};
 		
-		object_type = g_type_register_static (G_TYPE_OBJECT, "GConfListModel", &object_info, 0);
+		GType object_type = g_type_register_static (G_TYPE_OBJECT, "GConfListModel", &object_info, 0);
 
 		g_type_add_interface_static (object_type,
 					     GTK_TYPE_TREE_MODEL,
 					     &tree_model_info);
+		g_once_init_leave (&object_type_once, object_type);
 	}
 
-	return object_type;
+	return object_type_once;
 }
 
 GtkTreeModel *

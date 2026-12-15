@@ -411,8 +411,9 @@ gconf_cell_renderer_render (GtkCellRenderer *cell, GdkWindow *window, GtkWidget 
 }
 
 static void
-gconf_cell_renderer_class_init (GConfCellRendererClass *klass)
+gconf_cell_renderer_class_init (gpointer g_klass, gpointer class_data)
 {
+	GConfCellRendererClass *klass = g_klass;
 	GObjectClass *object_class = (GObjectClass *)klass;
 	GtkCellRendererClass *cell_renderer_class = (GtkCellRendererClass *)klass;
 
@@ -455,8 +456,9 @@ gconf_cell_renderer_class_init (GConfCellRendererClass *klass)
 }
 
 static void
-gconf_cell_renderer_init (GConfCellRenderer *renderer)
+gconf_cell_renderer_init (GTypeInstance *instance, gpointer g_klass)
 {
+	GConfCellRenderer *renderer = GCONF_CELL_RENDERER (instance);
 	GTK_CELL_RENDERER (renderer)->mode = GTK_CELL_RENDERER_MODE_ACTIVATABLE;
 	
 	renderer->text_renderer = gtk_cell_renderer_text_new ();
@@ -471,26 +473,28 @@ gconf_cell_renderer_init (GConfCellRenderer *renderer)
 GType
 gconf_cell_renderer_get_type (void)
 {
-	static GType object_type = 0;
+	static gsize object_type_once = 0;
 
-	if (!object_type) {
+	if (g_once_init_enter (&object_type_once)) {
 		static const GTypeInfo object_info = {
 			sizeof (GConfCellRendererClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) gconf_cell_renderer_class_init,
+			gconf_cell_renderer_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (GConfCellRenderer),
 			0,              /* n_preallocs */
-			(GInstanceInitFunc) gconf_cell_renderer_init
+			gconf_cell_renderer_init,
+			NULL
 		};
 		
-		object_type = g_type_register_static (GTK_TYPE_CELL_RENDERER, "GConfCellRenderer", &object_info, 0);
+		GType object_type = g_type_register_static (GTK_TYPE_CELL_RENDERER, "GConfCellRenderer", &object_info, 0);
+		g_once_init_leave (&object_type_once, object_type);
 
 	}
 
-	return object_type;
+	return object_type_once;
 }
 
 GtkCellRenderer *

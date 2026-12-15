@@ -358,7 +358,7 @@ help_cb (GtkAction *action, GtkWidget *callback_data)
                                                                                 
         if (error != NULL) {
                 gconf_editor_window_popup_error_dialog (GTK_WINDOW (GCONF_EDITOR_WINDOW (callback_data)),
-                                                        _("Couldn't display help: %s"), error->message);
+                                                        _("Couldn't display help: %s"), error);
         }
 }
 
@@ -1131,7 +1131,7 @@ gconf_editor_window_have_tearoffs_notify (GConfClient       *client,
 {
 	gboolean have_tearoffs;
 
-	if (entry->value->type != GCONF_VALUE_BOOL)
+	if (entry->value == NULL || entry->value->type != GCONF_VALUE_BOOL)
 		return;
 
 	have_tearoffs = gconf_value_get_bool (entry->value);
@@ -1170,7 +1170,7 @@ static void
 gconf_editor_window_set_have_icons (GConfEditorWindow *window,
 				    gboolean           have_icons)
 {
-	int i;
+	gsize i;
 
 	for (i = 0; i < G_N_ELEMENTS (image_menu_items_paths); i++)
 		gconf_editor_window_set_item_has_icon (window->ui_manager, image_menu_items_paths [i], have_icons);
@@ -1184,7 +1184,7 @@ gconf_editor_window_have_icons_notify (GConfClient       *client,
 {
 	gboolean have_icons;
 
-	if (entry->value->type != GCONF_VALUE_BOOL)
+	if (entry->value == NULL || entry->value->type != GCONF_VALUE_BOOL)
 		return;
 
 	have_icons = gconf_value_get_bool (entry->value);
@@ -1362,8 +1362,9 @@ gconf_editor_window_finalize (GObject *object)
 }
 
 static void
-gconf_editor_window_class_init (GConfEditorWindowClass *klass)
+gconf_editor_window_class_init (gpointer g_klass, gpointer class_data)
 {
+	GConfEditorWindowClass *klass = g_klass;
 	GObjectClass *object_class = (GObjectClass *) klass;
 
 	object_class->set_property = gconf_editor_window_set_property;
@@ -1386,8 +1387,9 @@ gconf_editor_window_class_init (GConfEditorWindowClass *klass)
 
 
 static void
-gconf_editor_window_init (GConfEditorWindow *window)
+gconf_editor_window_init (GTypeInstance *instance, gpointer g_klass)
 {
+	GConfEditorWindow *window = GCONF_EDITOR_WINDOW (instance);
 	GtkWidget *hpaned, *vpaned, *scrolled_window, *vbox;
 	GtkTreeViewColumn *column;
 	GtkCellRenderer *cell;
@@ -1698,24 +1700,26 @@ gconf_editor_window_init (GConfEditorWindow *window)
 GType
 gconf_editor_window_get_type (void)
 {
-	static GType object_type = 0;
+	static gsize object_type_once = 0;
 
-	if (!object_type) {
+	if (g_once_init_enter (&object_type_once)) {
 		static const GTypeInfo object_info = {
 			sizeof (GConfEditorWindowClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) gconf_editor_window_class_init,
+			gconf_editor_window_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (GConfEditorWindow),
 			0,              /* n_preallocs */
-			(GInstanceInitFunc) gconf_editor_window_init
+			gconf_editor_window_init,
+			NULL
 		};
 
-		object_type = g_type_register_static (GTK_TYPE_WINDOW, "GConfEditorWindow", &object_info, 0);
+		GType object_type = g_type_register_static (GTK_TYPE_WINDOW, "GConfEditorWindow", &object_info, 0);
+		g_once_init_leave (&object_type_once, object_type);
 	}
 
-	return object_type;
+	return object_type_once;
 }
 

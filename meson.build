@@ -61,6 +61,7 @@ foreach component : [
 	'eog',
 	'gedit',
 	'file-roller',
+	'gconf-editor',
 ]
 	subproject(component)
 endforeach

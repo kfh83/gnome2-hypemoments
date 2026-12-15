@@ -69,8 +69,8 @@ enum
 	NUM_COLUMNS
 };
 
-static void gedit_output_window_class_init 	(GeditOutputWindowClass	*klass);
-static void gedit_output_window_init 		(GeditOutputWindow 	*output_window);
+static void gedit_output_window_class_init 	(gpointer g_klass, gpointer class_data);
+static void gedit_output_window_init 		(GTypeInstance *instance, gpointer g_klass);
 static void gedit_output_window_finalize 	(GObject 	*object);
 static void gedit_output_window_destroy	 	(GtkObject 	*object);
 
@@ -80,35 +80,38 @@ static GtkHBoxClass *parent_class = NULL;
 GType
 gedit_output_window_get_type (void)
 {
-	static GType output_window_type = 0;
+	static gsize output_window_type_once = 0;
 
-  	if (output_window_type == 0)
+  	if (g_once_init_enter (&output_window_type_once))
     	{
       		static const GTypeInfo our_info =
       		{
         		sizeof (GeditOutputWindowClass),
         		NULL,		/* base_init */
         		NULL,		/* base_finalize */
-        		(GClassInitFunc) gedit_output_window_class_init,
+        		gedit_output_window_class_init,
         		NULL,           /* class_finalize */
         		NULL,           /* class_data */
         		sizeof (GeditOutputWindow),
         		0,              /* n_preallocs */
-        		(GInstanceInitFunc) gedit_output_window_init
+        		gedit_output_window_init,
+        		NULL
       		};
 
-      		output_window_type = g_type_register_static (GTK_TYPE_HBOX,
+      		GType output_window_type = g_type_register_static (GTK_TYPE_HBOX,
                 				    "GeditOutputWindow",
                                        	 	    &our_info,
                                        		    0);
+      		g_once_init_leave (&output_window_type_once, output_window_type);
     	}
 
-	return output_window_type;
+	return output_window_type_once;
 }
 
 static void
-gedit_output_window_class_init (GeditOutputWindowClass *klass)
+gedit_output_window_class_init (gpointer g_klass, gpointer class_data)
 {
+	GeditOutputWindowClass *klass = g_klass;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
   	parent_class = g_type_class_peek_parent (klass);
@@ -307,8 +310,9 @@ gedit_output_window_treeview_selection_changed (GtkTreeSelection *selection,
 }
 
 static void 
-gedit_output_window_init (GeditOutputWindow  *output_window)
+gedit_output_window_init (GTypeInstance *instance, gpointer g_klass)
 {
+	GeditOutputWindow *output_window = GEDIT_OUTPUT_WINDOW (instance);
 	GtkSettings 		*settings;
 	gint 			 w, h;
 	GtkWidget 		*vbox1;
