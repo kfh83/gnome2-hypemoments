@@ -19,7 +19,12 @@ python3
 # Documentation
 docbook-xml
 docbook-xsl
+docbook2x
+libxml2-utils
 xsltproc
+
+# xml2po, which translates manuals
+python3-libxml2
 
 # Base libraries
 libbz2-dev

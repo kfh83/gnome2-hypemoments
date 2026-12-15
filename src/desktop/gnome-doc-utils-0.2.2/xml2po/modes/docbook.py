@@ -36,7 +36,7 @@
 import re
 import libxml2
 import os
-import md5
+import hashlib
 import sys
 
 class docbookXmlMode:
@@ -105,7 +105,7 @@ class docbookXmlMode:
         return last
 
     def _md5_for_file(self, filename):
-        hash = md5.new()
+        hash = hashlib.md5()
         input = open(filename, "rb")
         read = input.read(4096)
         while read:
@@ -125,7 +125,7 @@ class docbookXmlMode:
                     hash = self._md5_for_file(fullpath)
                 else:
                     hash = "THIS FILE DOESN'T EXIST"
-                    print >>sys.stderr, "Warning: image file '%s' not found." % fullpath
+                    print("Warning: image file '%s' not found." % fullpath, file=sys.stderr)
                     
                 msg.outputMessage("@@image: '%s'; md5=%s" % (attr, hash), node.lineNo(),
                                   "When image changes, this message will be marked fuzzy or untranslated for you.\n"+
@@ -169,7 +169,7 @@ class docbookXmlMode:
             lines = translators.split("\n")
             for line in lines:
                 line = line.strip()
-                match = re.match(r"^([^<,]+)\s*(?:<([^>,]+)>)?,\s*(.*)$", line)
+                match = re.match(r"^([^<,]+)\s*(?:<([^>,]+)>)?,\s*(.*)$", line, re.ASCII)
                 if match:
                     last = self._find_lastcopyright(ai)
                     copy = libxml2.newNode("copyright")
@@ -187,15 +187,15 @@ class docbookXmlMode:
                         holder = match.group(2)
                     else:
                         holder = "???"
-                    copy.newChild(None, "holder", holder.encode('utf-8'))
+                    copy.newChild(None, "holder", holder)
 
 # Perform some tests when ran standalone
 if __name__ == '__main__':
     test = docbookXmlMode()
-    print "Ignored tags       : " + repr(test.getIgnoredTags())
-    print "Final tags         : " + repr(test.getFinalTags())
-    print "Space-preserve tags: " + repr(test.getSpacePreserveTags())
+    print("Ignored tags       : " + repr(test.getIgnoredTags()))
+    print("Final tags         : " + repr(test.getFinalTags()))
+    print("Space-preserve tags: " + repr(test.getSpacePreserveTags()))
 
-    print "Credits from string: '%s'" % test.getStringForTranslators()
-    print "Explanation for credits:\n\t'%s'" % test.getCommentForTranslators()
+    print("Credits from string: '%s'" % test.getStringForTranslators())
+    print("Explanation for credits:\n\t'%s'" % test.getCommentForTranslators())
     

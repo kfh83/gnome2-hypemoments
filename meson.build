@@ -43,6 +43,7 @@ foreach component : [
 	'eel',
 	'nautilus',
 	'metacity',
+	'gnome-doc-utils',
 ]
 	subproject(component)
 endforeach

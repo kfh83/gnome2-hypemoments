@@ -1,0 +1,128 @@
+#!@PYTHON@
+"""Build a DocBook manual the way gnome-doc-utils.make does, for a Meson build.
+
+Usage: gnome-doc-build --module NAME --source DIR --output DIR --omf-output DIR --help-dir DIR --omf-dir DIR
+                       [--entities FILE...] [--includes FILE...] [--figures FILE...]
+                       [--languages LANG...] [--xsldoc FILE...] [--built FILE...]
+
+The output folder is the manual as it is installed under <help dir>/<module>, with a folder for each language. With
+<module>.omf.in in the source folder, the OMF output folder gets <module>-<language>.omf for each language. The
+options take the values of the fragment's variables: entities, includes and figures are relative to the C folder,
+and each language has <language>/<language>.po in the source folder. A file the build made, given with --built,
+takes the place of the C file with its name.
+"""
+import argparse
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+XML2PO = "@XML2PO@"
+XSLTPROC = "@XSLTPROC@"
+XMLLINT = "@XMLLINT@"
+DB2OMF = "@DB2OMF@"
+XSLDOC = "@XSLDOC@"
+
+
+def run(command, **options):
+	"""Runs a command and returns its output, or ends with its error."""
+	result = subprocess.run(command, stdout=subprocess.PIPE, **options)
+	if result.returncode != 0:
+		sys.exit(f"[!] {command[0]} failed with status {result.returncode}: {' '.join(map(str, command))}")
+	return result.stdout
+
+
+def xsldoc_page(xsl, output):
+	"""The reference page of a stylesheet, as the fragment's xsldoc rule writes it."""
+	page_id = re.sub(r"[^A-Za-z0-9_-]", "_", xsl.stem)
+	page = run([XSLTPROC, "--stringparam", "xsldoc.id", page_id, XSLDOC, xsl])
+	output.write_bytes(run([XMLLINT, "--c14n", "-"], input=page))
+
+
+def translate(po, document, output):
+	"""Merges a translation into a document. xml2po writes a scratch catalog to its working folder, so each run
+	gets a folder of its own."""
+	with tempfile.TemporaryDirectory(dir=output.parent) as folder:
+		output.write_bytes(run([XML2PO, "-e", "-p", po.resolve(), document.resolve()], cwd=folder))
+
+
+def public_id(document):
+	"""The public identifier of the document type, which the fragment takes from the first line that names one."""
+	for line in run([XMLLINT, "--format", document]).decode().splitlines():
+		if "PUBLIC" in line:
+			match = re.match(r'.*PUBLIC "([^"]*)".*', line)
+			if match:
+				return match.group(1)
+			break
+	sys.exit(f"[!] {document} has no public document type, which its OMF file needs.")
+
+
+def main():
+	parser = argparse.ArgumentParser(description="[!] Builds a DocBook manual for installing, as gnome-doc-utils.make does.")
+	parser.add_argument("--module", required=True)
+	parser.add_argument("--source", required=True, type=pathlib.Path)
+	parser.add_argument("--output", required=True, type=pathlib.Path)
+	parser.add_argument("--omf-output", required=True, type=pathlib.Path)
+	parser.add_argument("--help-dir", required=True)
+	parser.add_argument("--omf-dir", required=True)
+	parser.add_argument("--entities", nargs="*", default=[])
+	parser.add_argument("--includes", nargs="*", default=[])
+	parser.add_argument("--figures", nargs="*", default=[])
+	parser.add_argument("--languages", nargs="*", default=[])
+	parser.add_argument("--xsldoc", nargs="*", default=[], type=pathlib.Path)
+	parser.add_argument("--built", nargs="*", default=[], type=pathlib.Path)
+	args = parser.parse_args()
+
+	source = args.source
+	output = args.output
+	languages = ["C"] + args.languages
+	shutil.rmtree(output, ignore_errors=True)
+	for language in languages:
+		(output / language).mkdir(parents=True)
+
+	# The C documents: the manual, its entities and includes, and the generated reference pages
+	main_file = args.module + ".xml"
+	built = {path.name: path for path in args.built}
+	for name in [main_file] + args.entities + args.includes:
+		target = output / "C" / name
+		target.parent.mkdir(parents=True, exist_ok=True)
+		shutil.copyfile(built.get(name, source / "C" / name), target)
+	pages = []
+	for xsl in args.xsldoc:
+		page = xsl.stem + ".xml"
+		xsldoc_page(xsl, output / "C" / page)
+		pages.append(page)
+
+	# Figures are installed only when the manual lists them. A language without its own copy gets the C one.
+	for figure in args.figures:
+		for language in languages:
+			own = source / language / figure
+			target = output / language / figure
+			target.parent.mkdir(parents=True, exist_ok=True)
+			shutil.copyfile(own if own.exists() else source / "C" / figure, target)
+
+	# The other languages get the manual, its includes and the reference pages, with entities expanded.
+	for language in args.languages:
+		po = source / language / (language + ".po")
+		for name in [main_file] + [pathlib.Path(name).name for name in args.includes] + pages:
+			translate(po, output / "C" / name, output / language / name)
+
+	omf_in = source / (args.module + ".omf.in")
+	if omf_in.exists():
+		for language in languages:
+			document = output / language / main_file
+			run([XSLTPROC, "-o", args.omf_output / f"{args.module}-{language}.omf",
+			     "--stringparam", "db2omf.basename", args.module,
+			     "--stringparam", "db2omf.format", "docbook",
+			     "--stringparam", "db2omf.dtd", public_id(document),
+			     "--stringparam", "db2omf.lang", language,
+			     "--stringparam", "db2omf.omf_dir", args.omf_dir,
+			     "--stringparam", "db2omf.help_dir", args.help_dir,
+			     "--stringparam", "db2omf.omf_in", omf_in.resolve(),
+			     DB2OMF, document])
+
+
+if __name__ == "__main__":
+	main()

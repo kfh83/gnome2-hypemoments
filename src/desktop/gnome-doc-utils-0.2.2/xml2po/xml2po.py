@@ -1,4 +1,4 @@
-#!/usr/bin/python -u
+#!@PYTHON@ -u
 # Copyright (c) 2004 Danilo Segan <danilo@kvota.net>.
 #
 # This file is part of xml2po.
@@ -19,7 +19,7 @@
 #
 
 # xml2po -- translate XML documents
-VERSION = "1.0.5"
+VERSION = "@VERSION@"
 
 # Versioning system (I use this for a long time, so lets explain it to
 # those Linux-versioning-scheme addicts):
@@ -35,6 +35,13 @@ import libxml2
 import gettext
 import os
 import re
+
+# xml2po was written for byte strings, whose whitespace is the ASCII set only.
+# Unicode spaces such as U+00A0 are text, not whitespace, in messages.
+ASCII_WHITESPACE = ' \t\n\r\x0b\x0c'
+
+def isBlank(text):
+    return text.strip(ASCII_WHITESPACE) == ''
 
 class MessageOutput:
     def __init__(self, with_translations = 0):
@@ -56,7 +63,7 @@ class MessageOutput:
 
     def outputMessage(self, text, lineno = 0, comment = None, spacepreserve = 0, tag = None):
         """Adds a string to the list of messages."""
-        if (text.strip() != ''):
+        if not isBlank(text):
             t = escapePoString(normalizeString(text, not spacepreserve))
             if self.output_msgstr:
                 self.translations.append(t)
@@ -124,7 +131,7 @@ def normalizeNode(node):
         if node.isBlankNode():
             node.setContent('')
         else:
-            node.setContent(re.sub('\s+',' ', node.content))
+            node.setContent(re.sub(r'\s+',' ', node.content, flags=re.ASCII))
 
     elif node.children and node.type == 'element':
         child = node.children
@@ -154,7 +161,7 @@ def normalizeString(text, ignorewhitespace = 1):
         tree = ctxt.doc()
         newnode = tree.getRootElement()
     except:
-        print >> sys.stderr, """Error while normalizing string as XML:\n"%s"\n""" % (text)
+        print("""Error while normalizing string as XML:\n"%s"\n""" % (text), file=sys.stderr)
         return text
 
     normalizeNode(newnode)
@@ -214,14 +221,10 @@ def getTranslation(text, spacepreserve = 0):
     when spaces should be preserved.
     """
     text = normalizeString(text, not spacepreserve)
-    if (text.strip() == ''):
+    if isBlank(text):
         return text
-    file = open(mofile, "rb")
-    if file:
-        gt = gettext.GNUTranslations(file)
-        if gt:
-            return gt.ugettext(text.decode('utf-8'))
-    return text
+    with open(mofile, "rb") as file:
+        return gettext.GNUTranslations(file).gettext(text)
 
 def startTagForNode(node):
     if not node:
@@ -295,10 +298,10 @@ def getCommentForNode(node):
 
     Only whitespace is allowed between comment and current node."""
     prev = node.prev
-    while prev and prev.type == 'text' and prev.content.strip() == '':
+    while prev and prev.type == 'text' and isBlank(prev.content):
         prev = prev.prev
     if prev and prev.type == 'comment':
-        return prev.content.strip()
+        return prev.content.strip(ASCII_WHITESPACE)
     else:
         return None
 
@@ -319,12 +322,12 @@ def replaceNodeContentsWithText(node,text):
             tmp = '<%s>%s</%s>' % (starttag, text, endtag)
 
         try:
-            ctxt = libxml2.createDocParserCtxt(tmp.encode('utf-8'))
+            ctxt = libxml2.createDocParserCtxt(tmp)
             ctxt.replaceEntities(0)
             ctxt.parseDocument()
             newnode = ctxt.doc()
         except:
-            print >> sys.stderr, """Error while parsing translation as XML:\n"%s"\n""" % (text.encode('utf-8'))
+            print("""Error while parsing translation as XML:\n"%s"\n""" % (text), file=sys.stderr)
             return
 
         newelem = newnode.getRootElement()
@@ -345,11 +348,11 @@ def replaceNodeContentsWithText(node,text):
 def autoNodeIsFinal(node):
     """Returns 1 if node is text node, contains non-whitespace text nodes or entities."""
     final = 0
-    if node.isText() and node.content.strip()!='':
+    if node.isText() and not isBlank(node.content):
         return 1
     child = node.children
     while child:
-        if child.type in ['text'] and  child.content.strip()!='':
+        if child.type in ['text'] and not isBlank(child.content):
             final = 1
             break
         child = child.next
@@ -432,7 +435,7 @@ def isExternalGeneralParsedEntity(node):
     if (node and node.type=='entity_ref'):
         try:
             # it would be nice if debugDumpNode could use StringIO, but it apparently cannot
-            tmp = file(".xml2po-entitychecking","w+")
+            tmp = open(".xml2po-entitychecking","w+")
             node.debugDumpNode(tmp,0)
             tmp.seek(0)
             tmpstr = tmp.read()
@@ -521,7 +524,7 @@ def tryToUpdate(allargs, lang):
             sys.stderr.write("Error: Option '-o' is not yet supported when updating translations directly.\n")
             sys.exit(8)
         elif opt in ('-v', '--version'):
-            print VERSION
+            print(VERSION)
             sys.exit(0)
         elif opt in ('-h', '--help'):
             sys.stderr.write("Error: If you want help, please use `%s --help' without '-u' option.\n" % (allargs[0]))
@@ -572,7 +575,7 @@ libxml2.registerErrorHandler(xml_error_handler, None)
 if __name__ != '__main__': raise NotImplementedError
 
 # Parameters
-submodes_path = "/home/danilo/cvs/gnom/gnome-doc-utils/xml2po/modes"
+submodes_path = "@MODESDIR@"
 default_mode = 'docbook'
 
 filename = ''
@@ -592,9 +595,9 @@ output  = '-' # this means to stdout
 import getopt, fileinput
 
 def usage (with_help = False):
-        print >> sys.stderr, "Usage:  %s [OPTIONS] [XMLFILE]..." % (sys.argv[0])
-	if (with_help):
-        	print >> sys.stderr, """
+    print("Usage:  %s [OPTIONS] [XMLFILE]..." % (sys.argv[0]), file=sys.stderr)
+    if (with_help):
+        print("""
 OPTIONS may be some of:
     -a    --automatic-tags     Automatically decides if tags are to be considered
                                  "final" or not
@@ -620,8 +623,8 @@ EXAMPLES:
     using -p option for each XML file:
         %s -p de.po chapter1.xml > chapter1.de.xml
         %s -p de.po chapter2.xml > chapter2.de.xml
-""" % (sys.argv[0], sys.argv[0], sys.argv[0])
-        sys.exit(0)
+""" % (sys.argv[0], sys.argv[0], sys.argv[0]), file=sys.stderr)
+    sys.exit(0)
 
 if len(sys.argv) < 2: usage()
 
@@ -643,7 +646,7 @@ for opt, arg in opts:
     elif opt in ('-t', '--translation'):
         mofile = arg
         mode = 'merge'
-        translationlanguage = os.path.splitext(mofile)[0]
+        translationlanguage = os.path.splitext(os.path.basename(mofile))[0]
     elif opt in ('-r', '--reuse'):
         origxml = arg
     elif opt in ('-u', '--update-translation'):
@@ -651,34 +654,35 @@ for opt, arg in opts:
     elif opt in ('-p', '--po-file'):
         mofile = ".xml2po.mo"
         pofile = arg
-        translationlanguage = os.path.splitext(pofile)[0]
+        # The language is the file name without its folder, such as "de" for "../de/de.po".
+        translationlanguage = os.path.splitext(os.path.basename(pofile))[0]
         os.system("msgfmt -o %s %s >/dev/null" % (mofile, pofile)) and sys.exit(7)
         mode = 'merge'
     elif opt in ('-o', '--output'):
         output = arg
     elif opt in ('-v', '--version'):
-        print VERSION
+        print(VERSION)
         sys.exit(0)
     elif opt in ('-h', '--help'):
-    	usage(True)
+        usage(True)
 
 # Treat remaining arguments as XML files
 while args:
     filenames.append(args.pop())
 
 if len(filenames) > 1 and mode=='merge':
-    print  >> sys.stderr, "Error: You can merge translations with only one XML file at a time."
+    print("Error: You can merge translations with only one XML file at a time.", file=sys.stderr)
     sys.exit(2)
 
 try:
     CurrentXmlMode = load_mode(default_mode)()
 except:
     CurrentXmlMode = None
-    print >> sys.stderr, "Warning: cannot load module '%s', using automatic detection (-a)." % (default_mode)
+    print("Warning: cannot load module '%s', using automatic detection (-a)." % (default_mode), file=sys.stderr)
     automatic = 1
 
 if mode=='merge' and mofile=='':
-    print >> sys.stderr, "Error: You must specify MO file when merging translations."
+    print("Error: You must specify MO file when merging translations.", file=sys.stderr)
     sys.exit(3)
 
 ultimate_tags = read_finaltags(ultimate)
@@ -705,10 +709,10 @@ for filename in filenames:
         ctxt.parseDocument()
         doc = ctxt.doc()
         if doc.name != filename:
-            print >> sys.stderr, "Error: I tried to open '%s' but got '%s' -- how did that happen?" % (filename, doc.name)
+            print("Error: I tried to open '%s' but got '%s' -- how did that happen?" % (filename, doc.name), file=sys.stderr)
             sys.exit(4)
     except:
-        print >> sys.stderr, "Error: cannot open file '%s'." % (filename)
+        print("Error: cannot open file '%s'." % (filename), file=sys.stderr)
         sys.exit(1)
 
     msg.setFilename(filename)
@@ -718,11 +722,12 @@ for filename in filenames:
 
 if output == '-':
     out = sys.stdout
+    out.reconfigure(encoding='utf-8')
 else:
     try:
-        out = file(output, 'w')
+        out = open(output, 'w', encoding='utf-8')
     except:
-        print >> sys.stderr, "Error: cannot open file %s for writing." % (output)
+        print("Error: cannot open file %s for writing." % (output), file=sys.stderr)
         sys.exit(5)
 
 if mode != 'merge':
@@ -742,3 +747,6 @@ else:
             outtxt = ''
         CurrentXmlMode.postProcessXmlTranslation(doc, translationlanguage, outtxt)
     out.write(doc.serialize('utf-8', 1))
+
+# Python 3 doesn't promise to write out an unclosed file's buffer at exit.
+out.flush()

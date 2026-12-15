@@ -307,7 +307,10 @@ Free Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
             </xsl:choose>
           </xsl:variable>
           <xsl:if test="@xml:lang or not(../msg:msgstr[@xml:lang = 'C'])">
-            <xsl:element name="{$element}">
+            <!-- The namespace alias doesn't apply to xsl:element, so the
+                 element names its namespace itself. -->
+            <xsl:element name="{$element}"
+                         namespace="http://www.w3.org/1999/XSL/Transform">
               <xsl:if test="$element = 'xslt:when'">
                 <xsl:attribute name="test">
                   <xsl:text>$lang_language = '</xsl:text>

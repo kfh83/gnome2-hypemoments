@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd" [
+<!ENTITY legal SYSTEM "legal.xml">
+]>
+<article id="index" lang="C">
+  <articleinfo>
+    <title>Sample Manual</title>
+    <abstract role="description"><para>A manual for checking the build.</para></abstract>
+    &legal;
+  </articleinfo>
+  <sect1 id="start">
+    <title>Start</title>
+    <para>Hello world.</para>
+    <figure id="shot">
+      <title>Main window</title>
+      <screenshot><mediaobject><imageobject><imagedata fileref="figures/shot.png" format="PNG"/></imageobject></mediaobject></screenshot>
+    </figure>
+  </sect1>
+  <include href="part.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+</article>

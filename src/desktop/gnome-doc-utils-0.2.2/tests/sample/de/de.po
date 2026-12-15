@@ -1,0 +1,49 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-12-14 22:25-0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=ASCII\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: part.xml:2(title)
+msgid "Second part"
+msgstr "Zweiter Teil"
+
+#: part.xml:3(para)
+msgid "More text."
+msgstr "More text."
+
+#. When image changes, this message will be marked fuzzy or untranslated for you.
+#. It doesn't matter what you translate it to: it's not used at all.
+#: sample.xml:16(None)
+msgid "@@image: 'figures/shot.png'; md5=6b3d616a07afb603568e005544541b8b"
+msgstr "@@image: 'figures/shot.png'; md5=6b3d616a07afb603568e005544541b8b"
+
+#: sample.xml:7(title)
+msgid "Sample Manual"
+msgstr "Sample Manual"
+
+#: sample.xml:8(para)
+msgid "A manual for checking the build."
+msgstr "A manual for checking the build."
+
+#: sample.xml:12(title)
+msgid "Start"
+msgstr "Start"
+
+#: sample.xml:13(para)
+msgid "Hello world."
+msgstr "Hallo Welt."
+
+#: sample.xml:15(title)
+msgid "Main window"
+msgstr "Main window"
+
+#. Put one translator per line, in the form of NAME <EMAIL>, YEAR1, YEAR2.
+#: sample.xml:0(None)
+msgid "translator-credits"
+msgstr "translator-credits"
