@@ -32,7 +32,7 @@
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <sys/un.h>
-#include <glib/glist.h>
+#include <glib.h>
 #include <glib/gstdio.h>
 #include <libgnomevfs/gnome-vfs.h>
 

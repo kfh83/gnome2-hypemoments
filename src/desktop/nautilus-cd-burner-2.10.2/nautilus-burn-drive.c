@@ -877,7 +877,7 @@ nautilus_burn_drive_unmount (NautilusBurnDrive *drive)
 					   data);
 	data->command = find_command (umount_known_locations);
 	data->device = g_strdup (drive->device);
-	g_thread_create (unmount_thread_start, data, FALSE, NULL);
+	g_thread_unref (g_thread_new ("unmount-drive", unmount_thread_start, data));
 	
 	GDK_THREADS_LEAVE ();
 	g_main_loop_run (data->loop);
@@ -1236,7 +1236,7 @@ drive_get_name (struct drive_unit *drive,
 		int                n_scsi_units)
 {
 	char *filename, *line, *retval;
-	char  stdname [4], devfsname [15];
+	char  stdname [5], devfsname [15];
 	int   bus, id, lun, i;
 
 	g_return_val_if_fail (drive != NULL, FALSE);
@@ -1251,7 +1251,7 @@ drive_get_name (struct drive_unit *drive,
 		g_free (drive->device);
 		drive->device = g_strdup(devfsname);
 	}
-	stdname [3] = '\0'; devfsname [14] = '\0'; /* just in case */
+	stdname [4] = '\0'; devfsname [14] = '\0'; /* just in case */
 	
 	if (drive->protocol == NAUTILUS_BURN_DRIVE_PROTOCOL_SCSI) {
 		get_cd_scsi_id (drive->device, &bus, &id, &lun);
@@ -1800,25 +1800,6 @@ nautilus_burn_drive_get_file_image (void)
 }
 
 /* This is used for testing different configurations */
-#if 0
-static GList*
-test_cdroms (void)
-{
-	GList   *list = NULL;
-	CDDrive *drive = g_new0 (CDDrive, 1);
-
-	drive->type = CDDRIVE_TYPE_CD_DRIVE | CDDRIVE_TYPE_DVD_DRIVE;
-	drive->display_name = g_strdup ("HL-DT-STDVD-ROM");
-	drive->device = g_strdup ("/dev/hdc");
-	list = g_list_append (list, drive);
-	drive = g_new0 (CDDrive, 1);
-	drive->type = CDDRIVE_TYPE_CD_DRIVE | CDDRIVE_TYPE_DVD_DRIVE | CDDRIVE_TYPE_CD_RECORDER;
-	drive->display_name = g_strdup ("_NEC DVD_RW ND-2500A");
-	drive->device = g_strdup ("/dev/hdd");
-	list = g_list_append (list, drive);
-	return list;
-}
-#endif
 
 /**
  * nautilus_burn_drive_get_list:

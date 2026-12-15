@@ -22,7 +22,7 @@
  * Authors: Alexander Larsson <alexl@redhat.com>
  */
 
-#include <glib/gerror.h>
+#include <glib.h>
 
 G_BEGIN_DECLS
 

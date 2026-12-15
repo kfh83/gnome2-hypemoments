@@ -94,10 +94,8 @@ static void
 nautilus_burn_drive_selection_class_init (NautilusBurnDriveSelectionClass *klass)
 {
 	GObjectClass *object_class;
-	GtkWidgetClass *widget_class;
 
 	object_class = (GObjectClass *) klass;
-	widget_class = (GtkWidgetClass *) klass;
 
 	parent_class = g_type_class_peek_parent (klass);
 

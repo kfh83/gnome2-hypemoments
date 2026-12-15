@@ -24,7 +24,7 @@
 #ifndef _MAPPING_DAEMON_H_
 #define _MAPPING_DAEMON_H_
 
-#include <glib/ghash.h>
+#include <glib.h>
 
 G_BEGIN_DECLS
 

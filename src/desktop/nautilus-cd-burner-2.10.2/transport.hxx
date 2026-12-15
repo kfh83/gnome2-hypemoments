@@ -663,7 +663,7 @@ public:
 #elif defined(__sun) || defined(sun)
 //
 // Licensing terms for commercial distribution for Solaris are to be
-// settled with Inserve Technology, Åvägen 6, 412 50 GÖTEBORG, Sweden,
+// settled with Inserve Technology, Ã…vÃ¤gen 6, 412 50 GÃ–TEBORG, Sweden,
 // tel. +46-(0)31-86 87 88, see http://www.inserve.se/ for further
 // details.
 //
@@ -1213,14 +1213,8 @@ public:
 
 	return ret;
     }
-#if 0	// for now just an idea to test...
-#define RELOAD_NEVER_NEEDED
-    int is_reload_needed ()
-    {  return 0;   }
-#else
     int is_reload_needed ()
     {	return 1;   }
-#endif
 };
 
 #elif defined(_WIN32)
@@ -1300,7 +1294,7 @@ public:
 #endif
 
 #define DUMP_EVENTS 0
-static int handle_events (Scsi_Command &cmd)
+static __attribute__((unused)) int handle_events (Scsi_Command &cmd)
 { unsigned char  event[8];
   unsigned short profile=0,started=0;
   int err,ret=0;
@@ -1431,7 +1425,7 @@ static int wait_for_unit (Scsi_Command &cmd,volatile int *progress=NULL)
 }
 
 #define FEATURE21_BROKEN 1
-static void page05_setup (Scsi_Command &cmd, unsigned short profile=0,
+static __attribute__((unused)) void page05_setup (Scsi_Command &cmd, unsigned short profile=0,
 	unsigned char p32=0xC0)
 	// 5 least significant bits of p32 go to p[2], Test Write&Write Type
 	// 2 most significant bits go to p[3], Multi-session field
@@ -1606,10 +1600,6 @@ static void page05_setup (Scsi_Command &cmd, unsigned short profile=0,
 		exit(FATAL_START(EMEDIUMTYPE));
 	    break;
 	default:
-#if 0
-	    fprintf (stderr,":-( invalid profile %04xh\n",profile);
-	    exit(FATAL_START(EMEDIUMTYPE));
-#endif
 	    break;
     }
 

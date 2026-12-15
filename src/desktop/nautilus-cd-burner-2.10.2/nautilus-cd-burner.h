@@ -25,7 +25,7 @@
 
 #include "config.h"
 #include <libgnome/gnome-i18n.h>
-#include <glib/glist.h>
+#include <glib.h>
 #include <gtk/gtkwindow.h>
 
 #include "nautilus-burn-drive.h"

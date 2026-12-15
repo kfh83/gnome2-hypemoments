@@ -76,8 +76,13 @@ ncb_hig_dialog (GtkMessageType type,
 					GTK_DIALOG_DESTROY_WITH_PARENT,
 					type,
 					GTK_BUTTONS_NONE,
+					"%s",
 					title);
-	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (error_dialog), reason);
+	if (reason != NULL) {
+		gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (error_dialog),
+							  "%s",
+							  reason);
+	}
 	gtk_window_set_title (GTK_WINDOW (error_dialog), "");
 	gtk_window_set_icon_name (GTK_WINDOW (error_dialog), "gnome-dev-cdrom");
 
@@ -221,7 +226,7 @@ nautilus_burn_progress_image_cleanup (void)
 	while (image_list != NULL) {
 		pixbuf = (GdkPixbuf *) image_list->data;
 		if (pixbuf != NULL) {
-			gdk_pixbuf_unref (pixbuf);
+			g_object_unref (pixbuf);
 		}
 		image_list = g_list_remove (image_list, image_list->data);
 	}
@@ -528,7 +533,7 @@ estimate_size (char   *uri,
 	if (data->size == 0) {
 		GList *list;
 
-		if (gnome_vfs_directory_list_load (&list, uri, GNOME_VFS_FILE_INFO_FIELDS_NONE) == GNOME_VFS_OK) {
+		if (gnome_vfs_directory_list_load (&list, uri, GNOME_VFS_FILE_INFO_DEFAULT) == GNOME_VFS_OK) {
 			if (list != NULL) {
 				data->size = 1;
 				gnome_vfs_file_info_list_free (list);
@@ -544,8 +549,7 @@ estimate_size (char   *uri,
 				*unreadable_paths = g_list_append (*unreadable_paths, g_strdup ((char *)l->data));
 		}
 
-		g_list_foreach (data->unreadable_paths, (GFunc)g_free, NULL);
-		g_list_free (data->unreadable_paths);
+		g_list_free_full (data->unreadable_paths, g_free);
 	}
 
 	size = data->size;
@@ -684,7 +688,6 @@ request_media (NautilusBurnDrive *drive,
 	       gboolean          *use_overburn)
 {
 	gint64                media_size;
-	gboolean              reload;
 	gboolean              last_was_unmount;
 	NautilusBurnMediaType type;
 	gboolean              is_rewritable;
@@ -694,7 +697,6 @@ request_media (NautilusBurnDrive *drive,
 	int                   mibs = (required_size + 1024 * 1024 - 1)/ (1024 * 1024);
 
 	last_was_unmount = FALSE;
-	reload           = FALSE;
 
 	if (drive->type == NAUTILUS_BURN_DRIVE_TYPE_FILE)
 		return TRUE;
@@ -705,9 +707,6 @@ request_media (NautilusBurnDrive *drive,
 	media_size = nautilus_burn_drive_get_media_size (drive);
 
 	type = nautilus_burn_drive_get_media_type_full (drive, &is_rewritable, &is_blank, &has_data, &has_audio);
-
-	if (type == NAUTILUS_BURN_MEDIA_TYPE_ERROR)
-		reload = TRUE;
 
 	while ((!media_type_matches (type, is_blank, last_was_unmount))
 	       || ((gint64) required_size > media_size)) {
@@ -744,12 +743,6 @@ request_media (NautilusBurnDrive *drive,
 	retry:
 		type = nautilus_burn_drive_get_media_type_full (drive, &is_rewritable, &is_blank, &has_data, &has_audio);
 
-		reload = FALSE;
-		if (type == NAUTILUS_BURN_MEDIA_TYPE_UNKNOWN
-		    || type == NAUTILUS_BURN_MEDIA_TYPE_ERROR) {
-			reload = TRUE;
-		}
-
 		media_size = nautilus_burn_drive_get_media_size (drive);
 
 	}
@@ -760,6 +753,12 @@ request_media (NautilusBurnDrive *drive,
 	}
 
 	return TRUE;
+}
+
+static void
+track_free_cb (gpointer data)
+{
+	nautilus_burn_recorder_track_free (data);
 }
 
 static int
@@ -842,7 +841,7 @@ burn_cd (const NautilusBurnDrive *drive,
 	}
 
 	if (drive->type != NAUTILUS_BURN_DRIVE_TYPE_FILE) {
-		gboolean try_overburn;
+		gboolean try_overburn = FALSE;
 		gboolean is_locked;
 		gboolean got_media;
 
@@ -976,8 +975,7 @@ burn_cd (const NautilusBurnDrive *drive,
 
  out:
 	g_free (filename);
-	g_list_foreach (tracks, (GFunc)nautilus_burn_recorder_track_free, NULL);
-	g_list_free (tracks);
+	g_list_free_full (tracks, track_free_cb);
 	return res;
 }
 
@@ -1134,7 +1132,7 @@ init_dialog (GladeXML        *xml,
 	} else {
 		now = g_date_new ();
 
-		g_date_set_time (now, time (NULL));
+		g_date_set_time_t (now, time (NULL));
 
 		/*
 		  translators: see strftime man page for meaning of %b, %d and %Y
@@ -1362,14 +1360,12 @@ main (int argc, char *argv[])
 					break;
 				} else {
 					/* cancel */
-					g_list_foreach (unreadable_paths, (GFunc)g_free, NULL);
-					g_list_free (unreadable_paths);
+					g_list_free_full (unreadable_paths, g_free);
 					return 1;
 				}
 			}
 
-			g_list_foreach (unreadable_paths, (GFunc)g_free, NULL);
-			g_list_free (unreadable_paths);
+			g_list_free_full (unreadable_paths, g_free);
 		}
 
 		if (size == 0) {

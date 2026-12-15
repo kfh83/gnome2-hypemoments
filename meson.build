@@ -70,6 +70,7 @@ foreach component : [
 	'gnome-netstatus',
 	'gnome-nettool',
 	'vino',
+	'nautilus-cd-burner',
 ]
 	subproject(component)
 endforeach

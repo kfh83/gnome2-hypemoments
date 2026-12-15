@@ -24,14 +24,15 @@
 #include <string.h>
 
 static int
-write_all (int fd, char *buf, int len)
+write_all (int fd, const void *buf, int len)
 {
+	const char *p = buf;
 	int bytes;
 	int res;
 	
 	bytes = 0;
 	while (bytes < len) {
-		res = write (fd, buf + bytes, len - bytes);
+		res = write (fd, p + bytes, len - bytes);
 		if (res <= 0) {
 			if (res == 0)
 				res = -1;
@@ -44,14 +45,15 @@ write_all (int fd, char *buf, int len)
 }
 
 static int
-read_all (int fd, char *buf, int len)
+read_all (int fd, void *buf, int len)
 {
+	char *p = buf;
 	int bytes;
 	int res;
 	
 	bytes = 0;
 	while (bytes < len) {
-		res = read (fd, buf + bytes, len - bytes);
+		res = read (fd, p + bytes, len - bytes);
 		if (res <= 0) {
 			if (res == 0)
 				res = -1;
@@ -85,10 +87,10 @@ decode_int (int fd, gint32 *out_val)
 	if (res != 0)
 		return res;
 
-	val = ptr[0] << 24 |
-		ptr[1] << 16 |
-		ptr[2] << 8 |
-		ptr[3];
+	val = ((guint32) ptr[0] << 24) |
+		((guint32) ptr[1] << 16) |
+		((guint32) ptr[2] << 8) |
+		(guint32) ptr[3];
 
 	*out_val = (gint32)val;
 	return 0;
@@ -235,9 +237,11 @@ decode_reply (int fd,
 {
 	int res;
 	int i;
+	gint32 result;
 
-	res = decode_int (fd, &reply->result);
+	res = decode_int (fd, &result);
 	if (res != 0) return res;
+	reply->result = (guint32) result;
 	
 	res = decode_string (fd, &reply->path);
 	if (res != 0) return res;

@@ -23,8 +23,7 @@
 
 #include "mapping-protocol.h"
 #include "mapping-method.h"
-#include <glib/ghash.h>
-#include <glib/glist.h>
+#include <glib.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -47,7 +46,7 @@
 #include <libgnomevfs/gnome-vfs-module-shared.h>
 
 int daemon_fd;
-static GMutex *mapping_lock = NULL;
+static GMutex mapping_lock;
 
 #define LAUNCH_DAEMON_TIMEOUT 2*1000
 
@@ -118,15 +117,23 @@ request_op (gint32 operation,
 {
 	int res;
 
-	g_mutex_lock (mapping_lock);
+	memset (reply, 0, sizeof (*reply));
+
+	g_mutex_lock (&mapping_lock);
 	res = encode_request (daemon_fd,
 			      operation,
 			      root,
 			      path1,
 			      path2,
 			      option);
-	res = decode_reply (daemon_fd, reply);
-	g_mutex_unlock (mapping_lock);
+	if (res == 0) {
+		res = decode_reply (daemon_fd, reply);
+	}
+	g_mutex_unlock (&mapping_lock);
+
+	if (res != 0) {
+		return GNOME_VFS_ERROR_IO;
+	}
 
 	return reply->result;
 }
@@ -319,9 +326,16 @@ do_tell (GnomeVFSMethod *method,
 	 GnomeVFSMethodHandle *method_handle,
 	 GnomeVFSFileOffset *offset_return)
 {
+	GnomeVFSFileSize offset;
+	GnomeVFSResult res;
+
 	DEBUG_PRINT (("do_tell: %p\n", method_handle));
-	return gnome_vfs_tell (((VirtualFileHandle *)method_handle)->handle,
-			       offset_return);
+	res = gnome_vfs_tell (((VirtualFileHandle *)method_handle)->handle,
+			      &offset);
+	if (res == GNOME_VFS_OK) {
+		*offset_return = (GnomeVFSFileOffset) offset;
+	}
+	return res;
 }
 
 static GnomeVFSResult
@@ -883,7 +897,8 @@ static GnomeVFSMethod method = {
 	do_create_symbolic_link,
 	NULL, /* do_monitor_add */
 	NULL, /* do_monitor_cancel */
-	do_file_control
+	do_file_control,
+	NULL  /* forget_cache */
 };
 
 static void
@@ -978,7 +993,7 @@ vfs_module_init (const char *method_name, const char *args)
 		}
         }
 
-	mapping_lock = g_mutex_new();
+	g_mutex_init (&mapping_lock);
 	
 	return &method;
 }
@@ -987,5 +1002,5 @@ void
 vfs_module_shutdown (GnomeVFSMethod *method)
 {
 	close (daemon_fd);
-	g_mutex_free (mapping_lock);
+	g_mutex_clear (&mapping_lock);
 }

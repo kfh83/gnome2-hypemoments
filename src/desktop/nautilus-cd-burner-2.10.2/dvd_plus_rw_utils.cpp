@@ -59,6 +59,12 @@ operator delete (void *ptr)
 {
 	free (ptr);
 }
+
+void
+operator delete[] (void *ptr)
+{
+	free (ptr);
+}
 #endif /* LIBSTDCXX_HACK */
 
 /* Returns:
@@ -73,7 +79,6 @@ int get_dvd_r_rw_profile (const char *name)
   Scsi_Command cmd;
   int retval = -1;
   unsigned char page[20];
-  unsigned char *sense=cmd.sense();
   int i;
 
   if (!cmd.associate((char *)name))
@@ -117,7 +122,7 @@ int get_dvd_r_rw_profile (const char *name)
       /* fprintf(stderr,"GET CONFIGURATION failed with "
 		      "SK=%xh/ASC=%02xh/ASCQ=%02xh\n",
 		      sense[2]&0xF,sense[12],sense[13]); */
-      delete list;
+      delete[] list;
       goto bail;
     }
 
@@ -125,7 +130,7 @@ int get_dvd_r_rw_profile (const char *name)
     {
       /* fprintf(stderr, "GET CONFIGURATION with len %d, and list[11] %d\n",
                          len, list[11]); */
-      delete list;
+      delete[] list;
       goto bail;
     }
 
@@ -148,7 +153,7 @@ int get_dvd_r_rw_profile (const char *name)
           retval = 1;
       }
     }
-    delete list;
+    delete[] list;
   }
 
 bail:
@@ -164,8 +169,6 @@ int get_mmc_profile (int fd)
   unsigned char formats[260],disc_info[32];
   unsigned char page[20];
   unsigned char buf[8],inq[128];
-  unsigned char *sense=cmd.sense();
-  int i;
   int profile=0,once=1,blank=0,err;
   unsigned int len;
 
@@ -283,7 +286,6 @@ int get_disc_status (int fd, int *empty, int *is_rewritable, int *is_blank)
   int retval = -1;
   unsigned char page[32];
   unsigned char *sense=cmd.sense();
-  int i;
 
   *empty = 0;
   *is_rewritable = 0;
@@ -356,10 +358,12 @@ int get_disc_size_cd (int fd)
   cmd[9]=0;
   if (cmd.transport(READ,atip,len))
   {
+    delete[] atip;
     goto bail;
   }
 
-  return atip[12]*60+atip[13]+(atip[14]/75+1);
+  retval = atip[12]*60+atip[13]+(atip[14]/75+1);
+  delete[] atip;
 
 bail:
 
@@ -500,7 +504,6 @@ extern "C"
 int get_read_write_speed (int fd, int *read_speed, int *write_speed)
 {
   Scsi_Command cmd(fd);
-  int retval = -1;
   unsigned char header[12], *page2A, *p;
   unsigned int len, bdlen, hlen;
 
@@ -544,6 +547,7 @@ int get_read_write_speed (int fd, int *read_speed, int *write_speed)
   cmd[9]=0;
   if (cmd.transport(READ,page2A,len))
   {
+      delete[] page2A;
       goto bail;
   }
   if (len < ((unsigned int) page2A[0] << 8 | page2A[1]))
@@ -574,6 +578,7 @@ int get_read_write_speed (int fd, int *read_speed, int *write_speed)
   else
     *read_speed = 0;
 
+  delete[] page2A;
   return 0;
 
 bail:

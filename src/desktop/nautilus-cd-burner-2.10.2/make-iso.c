@@ -677,7 +677,7 @@ nautilus_burn_make_iso (const char *filename,
 {
 	GnomeVFSURI          *uri;
 	char                 *filelist = NULL;
-	struct mkisofs_state  state = {NULL};
+	struct mkisofs_state  state = { 0 };
 	char                 *tempdir;
 	GList                *l;
 	int                   stdout_pipe, stderr_pipe;

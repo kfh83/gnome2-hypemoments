@@ -105,7 +105,7 @@ write_iso_activate_cb (NautilusMenuItem *item,
 	argv[1] = image_name;
 	argv[2] = NULL;
 
-	launch_process (argv, GTK_WINDOW (user_data));
+	launch_process (argv, GTK_WINDOW (window));
 	
 	g_free (image_name);
 	
@@ -219,22 +219,27 @@ nautilus_burn_get_toolbar_items (NautilusMenuProvider *provider,
 }
 
 static void
-nautilus_burn_menu_provider_iface_init (NautilusMenuProviderIface *iface)
+nautilus_burn_menu_provider_iface_init (gpointer g_iface,
+					gpointer iface_data)
 {
+	NautilusMenuProviderIface *iface = g_iface;
+
 	iface->get_file_items = nautilus_burn_get_file_items;
 	iface->get_background_items = nautilus_burn_get_background_items;
 	iface->get_toolbar_items = nautilus_burn_get_toolbar_items;
 }
 
 static void 
-nautilus_burn_instance_init (NautilusBurn *cvs)
+nautilus_burn_instance_init (GTypeInstance *instance,
+			     gpointer       g_class)
 {
 }
 
 static void
-nautilus_burn_class_init (NautilusBurnClass *class)
+nautilus_burn_class_init (gpointer g_class,
+			  gpointer class_data)
 {
-	parent_class = g_type_class_peek_parent (class);
+	parent_class = g_type_class_peek_parent (g_class);
 }
 
 static GType burn_type = 0;
@@ -250,18 +255,19 @@ nautilus_burn_register_type (GTypeModule *module)
 {
 	static const GTypeInfo info = {
 		sizeof (NautilusBurnClass),
-		(GBaseInitFunc) NULL,
-		(GBaseFinalizeFunc) NULL,
-		(GClassInitFunc) nautilus_burn_class_init,
+		NULL,
+		NULL,
+		nautilus_burn_class_init,
 		NULL, 
 		NULL,
 		sizeof (NautilusBurn),
 		0,
-		(GInstanceInitFunc) nautilus_burn_instance_init,
+		nautilus_burn_instance_init,
+		NULL
 	};
 
 	static const GInterfaceInfo menu_provider_iface_info = {
-		(GInterfaceInitFunc) nautilus_burn_menu_provider_iface_init,
+		nautilus_burn_menu_provider_iface_init,
 		NULL,
 		NULL
 	};
