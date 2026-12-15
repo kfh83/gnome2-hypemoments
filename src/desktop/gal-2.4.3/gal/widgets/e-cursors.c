@@ -130,6 +130,8 @@ e_cursors_init (void)
 					&e_black, &e_white,
 					cursors [i].hot_x,
 					cursors [i].hot_y);
+			g_object_unref (bitmap);
+			g_object_unref (mask);
 		}
 	}
 

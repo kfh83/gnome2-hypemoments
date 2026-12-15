@@ -112,6 +112,8 @@ et_get_n_children (AtkObject *accessible)
 	int n = 0;
 
 	et = E_TABLE(GTK_ACCESSIBLE (a11y)->widget);
+	if (!et)
+		return 0;
 
 	if (et->group) {
 		if (E_IS_TABLE_GROUP_LEAF (et->group))
@@ -137,9 +139,25 @@ et_ref_child (AtkObject *accessible,
 	gint child_no;
 
 	et = E_TABLE(GTK_ACCESSIBLE (a11y)->widget);
+	if (!et)
+		return NULL;
 
 	child_no = et_get_n_children (accessible);
-	if (i == 0 || i < child_no - 1) {
+	if (i < 0 || i >= child_no)
+		return NULL;
+
+	if (et->use_click_to_add && et->click_to_add && i == child_no - 1) {
+		AtkObject *child_a11y;
+		ETableClickToAdd *etcta;
+
+		etcta = E_TABLE_CLICK_TO_ADD (et->click_to_add);
+		child_a11y = atk_gobject_accessible_for_object (G_OBJECT (etcta));
+		if (child_a11y)
+			g_object_ref (child_a11y);
+		return child_a11y;
+	}
+
+	if (et->group) {
 		if (E_IS_TABLE_GROUP_LEAF (et->group)) {
 			ETableItem *eti = find_first_table_item (et->group);
 			AtkObject *aeti = eti_get_accessible (eti, accessible);
@@ -159,17 +177,6 @@ et_ref_child (AtkObject *accessible,
 				return aeti;
 			}
 		}
-	} else if (i == child_no -1) {
-        	AtkObject * accessible;
-		ETableClickToAdd * etcta;
-
-		if (et && et->use_click_to_add && et->click_to_add) {
-			etcta = E_TABLE_CLICK_TO_ADD(et->click_to_add);
-			accessible = atk_gobject_accessible_for_object (G_OBJECT(etcta));
-			if (accessible)
-				g_object_ref (accessible);
-			return accessible;
-		}
 	}
 
 	return NULL;
@@ -182,9 +189,9 @@ et_get_layer (AtkComponent *component)
 }
 
 static void
-et_class_init (GalA11yETableClass *klass)
+et_class_init (gpointer g_class, gpointer class_data)
 {
-	AtkObjectClass *atk_object_class = ATK_OBJECT_CLASS (klass);
+	AtkObjectClass *atk_object_class = ATK_OBJECT_CLASS (g_class);
 
 	parent_class                              = g_type_class_ref (PARENT_TYPE);
 
@@ -193,18 +200,20 @@ et_class_init (GalA11yETableClass *klass)
 }
 
 static void
-et_atk_component_iface_init (AtkComponentIface *iface)
+et_atk_component_iface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkComponentIface *iface = g_iface;
+
 	iface->ref_accessible_at_point = et_ref_accessible_at_point;
 	iface->get_layer = et_get_layer;
 }
 
 static void
-et_init (GalA11yETable *a11y)
+et_init (GTypeInstance *instance, gpointer g_class)
 {
 	GalA11yETablePrivate *priv;
 
-	priv = GET_PRIVATE (a11y);
+	priv = GET_PRIVATE (instance);
 
 	priv->child_item = NULL;
 }
@@ -221,29 +230,31 @@ et_init (GalA11yETable *a11y)
 GType
 gal_a11y_e_table_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type_id)) {
 		AtkObjectFactory *factory;
 
 		GTypeInfo info = {
 			sizeof (GalA11yETableClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) et_class_init,
-			(GClassFinalizeFunc) NULL,
+			NULL,
+			NULL,
+			et_class_init,
+			NULL,
 			NULL, /* class_data */
 			sizeof (GalA11yETable),
 			0,
-			(GInstanceInitFunc) et_init,
+			et_init,
 			NULL /* value_table */
 		};
 
 		static const GInterfaceInfo atk_component_info = {
-			(GInterfaceInitFunc) et_atk_component_iface_init,
-			(GInterfaceFinalizeFunc) NULL,
+			et_atk_component_iface_init,
+			NULL,
 			NULL
 		};
+
+		GType type;
 
 		factory = atk_registry_get_factory (atk_get_default_registry (), GTK_TYPE_WIDGET);
 		parent_type = atk_object_factory_get_accessible_type (factory);
@@ -251,9 +262,10 @@ gal_a11y_e_table_get_type (void)
 		type = gal_a11y_type_register_static_with_private (PARENT_TYPE, "GalA11yETable", &info, 0,
 								   sizeof (GalA11yETablePrivate), &priv_offset);
 		g_type_add_interface_static (type, ATK_TYPE_COMPONENT, &atk_component_info);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return type_id;
 }
 
 AtkObject *
@@ -266,7 +278,7 @@ gal_a11y_e_table_new (GObject *widget)
 
 	a11y = g_object_new (gal_a11y_e_table_get_type (), NULL);
 
-	GTK_ACCESSIBLE (a11y)->widget = GTK_WIDGET (widget);
+	atk_object_initialize (ATK_OBJECT (a11y), widget);
 
 	/* we need to init all the children for multiple table items */
 	if (table && GTK_WIDGET_MAPPED (GTK_WIDGET (table)) && table->group && E_IS_TABLE_GROUP_CONTAINER (table->group)) {

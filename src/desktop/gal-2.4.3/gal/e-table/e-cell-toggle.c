@@ -176,7 +176,7 @@ check_cache (ECellToggleView *toggle_view, int image_seq, int cache_seq)
 					       width, height,
 					       GDK_RGB_DITHER_NORMAL,
 					       0, 0);
-		gdk_pixbuf_unref (flat);
+		g_object_unref (flat);
 	}
 }
 
@@ -189,7 +189,6 @@ etog_draw (ECellView *ecell_view, GdkDrawable *drawable,
 	  int x1, int y1, int x2, int y2)
 {
 	ECellToggle *toggle = E_CELL_TOGGLE (ecell_view->ecell);
-	gboolean selected;
 	ECellToggleView *toggle_view = (ECellToggleView *) ecell_view;
 	GdkPixmap *pixmap;
 	GdkPixbuf *image;
@@ -198,8 +197,6 @@ etog_draw (ECellView *ecell_view, GdkDrawable *drawable,
 	
 	const int value = GPOINTER_TO_INT (
 		 e_table_model_value_at (ecell_view->e_table_model, model_col, row));
-	
-	selected = flags & E_CELL_SELECTED;
 
 	if (value < 0 || value >= toggle->n_states){
 		g_warning ("Value from the table model is %d, the states we support are [0..%d)\n",
@@ -268,11 +265,6 @@ etog_event (ECellView *ecell_view, GdkEvent *event, int model_col, int view_col,
 	ECellToggleView *toggle_view = (ECellToggleView *) ecell_view;
 	void *_value = e_table_model_value_at (ecell_view->e_table_model, model_col, row);
 	const int value = GPOINTER_TO_INT (_value);
-
-#if 0
-	if (!(flags & E_CELL_EDITING))
-		return FALSE;
-#endif
 
 	switch (event->type){
 	case GDK_KEY_PRESS:
@@ -386,7 +378,7 @@ etog_finalize (GObject *object)
 	int i;
 	
 	for (i = 0; i < etog->n_states; i++)
-		gdk_pixbuf_unref (etog->images [i]);
+		g_object_unref (etog->images [i]);
 
 	g_free (etog->images);
 
@@ -455,7 +447,7 @@ e_cell_toggle_construct (ECellToggle *etog, int border, int n_states, GdkPixbuf 
 
 	for (i = 0; i < n_states; i++){
 		etog->images [i] = images [i];
-		gdk_pixbuf_ref (images [i]);
+		g_object_ref (images [i]);
 
 		if (gdk_pixbuf_get_height (images [i]) > max_height)
 			max_height = gdk_pixbuf_get_height (images [i]);

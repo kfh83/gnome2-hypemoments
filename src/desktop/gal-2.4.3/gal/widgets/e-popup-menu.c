@@ -135,8 +135,8 @@ e_popup_menu_create_with_domain (EPopupMenu *menu_list,
 				/* submenu */
 				GtkMenu *submenu;
 
-				submenu = e_popup_menu_create (menu_list[i].submenu, disable_mask, hide_mask,
-							       default_closure);
+				submenu = e_popup_menu_create_with_domain (menu_list[i].submenu, disable_mask, hide_mask,
+									   default_closure, domain);
 
 				gtk_menu_item_set_submenu (GTK_MENU_ITEM (item), GTK_WIDGET (submenu));
 			}

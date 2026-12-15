@@ -27,20 +27,10 @@ static void
 ect_dispose (GObject *object)
 {
 	GObjectClass *g_class;
-	GalA11yECell *gaec = GAL_A11Y_E_CELL (object);
 	GalA11yECellText *gaet = GAL_A11Y_E_CELL_TEXT (object);
 
-	if (gaet->inserted_id != 0) {
-		ECellText *ect = E_CELL_TEXT (gaec->cell_view->ecell);
-
-		if (ect) {
-			g_signal_handler_disconnect (ect, gaet->inserted_id);
-			g_signal_handler_disconnect (ect, gaet->deleted_id);
-		}
-
-		gaet->inserted_id = 0;
-		gaet->deleted_id = 0;
-	}
+	gaet->inserted_id = 0;
+	gaet->deleted_id = 0;
 
 	g_class = (GObjectClass *)parent_class;
 	if (g_class->dispose)
@@ -72,7 +62,7 @@ ect_check (gpointer a11y)
 	return TRUE;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ect_get_name (AtkObject * a11y)
 {
 	GalA11yECell *gaec;
@@ -108,15 +98,18 @@ ect_get_text (AtkText *text,
 		return NULL;
 
 	full_text = e_cell_text_get_text_by_view (gaec->cell_view, gaec->model_col, gaec->row);
+	if (!full_text)
+		return NULL;
 
-	if (end_offset == -1)
-		end_offset = strlen (full_text);
-	else
-		end_offset = g_utf8_offset_to_pointer (full_text, end_offset) - full_text;
+	{
+		gint len = g_utf8_strlen (full_text, -1);
+		gint start = CLAMP (start_offset, 0, len);
+		gint end = (end_offset == -1) ? len : CLAMP (end_offset, 0, len);
+		gint start_byte = g_utf8_offset_to_pointer (full_text, MIN (start, end)) - full_text;
+		gint end_byte = g_utf8_offset_to_pointer (full_text, MAX (start, end)) - full_text;
 
-	start_offset = g_utf8_offset_to_pointer (full_text, start_offset) - full_text;
-
-	ret_val = g_strndup (full_text + start_offset, end_offset - start_offset);
+		ret_val = g_strndup (full_text + start_byte, end_byte - start_byte);
+	}
 
 	g_free (full_text);
 
@@ -458,11 +451,20 @@ ect_insert_text (AtkEditableText *text,
 	ECellText *ect = E_CELL_TEXT (gaec->cell_view->ecell);
 
 	gchar *full_text = e_cell_text_get_text_by_view (gaec->cell_view, gaec->model_col, gaec->row);
-	gchar *result = g_strdup_printf ("%.*s%.*s%s", *position, full_text, length, string, full_text + *position);
+	gint char_len, pos, byte_pos;
+	gchar *result;
+
+	if (!full_text)
+		return;
+
+	char_len = g_utf8_strlen (full_text, -1);
+	pos = CLAMP (*position, 0, char_len);
+	byte_pos = g_utf8_offset_to_pointer (full_text, pos) - full_text;
+	result = g_strdup_printf ("%.*s%.*s%s", byte_pos, full_text, length, string, full_text + byte_pos);
 
 	e_cell_text_set_value (ect, gaec->item->table_model, gaec->model_col, gaec->row, result);
 
-	*position += length;
+	*position = pos + g_utf8_strlen (string, length);
 
 	g_free (result);
 	g_free (full_text);
@@ -558,8 +560,10 @@ ect_text_deleted_cb (ECellText *text, ECellView *cell_view, int pos, int len, in
 }
 
 static void
-ect_atk_text_iface_init (AtkTextIface *iface)
+ect_atk_text_iface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkTextIface *iface = g_iface;
+
 	iface->get_text                = ect_get_text;
 	iface->get_text_after_offset   = ect_get_text_after_offset;
 	iface->get_text_at_offset      = ect_get_text_at_offset;
@@ -580,8 +584,10 @@ ect_atk_text_iface_init (AtkTextIface *iface)
 }
 
 static void
-ect_atk_editable_text_iface_init (AtkEditableTextIface *iface)
+ect_atk_editable_text_iface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkEditableTextIface *iface = g_iface;
+
 	iface->set_run_attributes = ect_set_run_attributes;
 	iface->set_text_contents  = ect_set_text_contents;
 	iface->insert_text        = ect_insert_text;
@@ -592,10 +598,10 @@ ect_atk_editable_text_iface_init (AtkEditableTextIface *iface)
 }
 
 static void
-ect_class_init (GalA11yECellTextClass *klass)
+ect_class_init (gpointer g_class, gpointer class_data)
 {
-	AtkObjectClass *a11y      = ATK_OBJECT_CLASS (klass);
-	GObjectClass *object_class = G_OBJECT_CLASS (klass);
+	AtkObjectClass *a11y      = ATK_OBJECT_CLASS (g_class);
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 	
 	parent_class              = g_type_class_ref (PARENT_TYPE);
 	a11y->get_name            = ect_get_name;
@@ -627,49 +633,42 @@ ect_action_init (GalA11yECellText *a11y)
 GType
 gal_a11y_e_cell_text_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
-		GTypeInfo info = {
+	if (g_once_init_enter (&type_id)) {
+		static const GTypeInfo info = {
 			sizeof (GalA11yECellTextClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) ect_class_init,
-			(GClassFinalizeFunc) NULL,
+			NULL,
+			NULL,
+			ect_class_init,
+			NULL,
 			NULL, /* class_data */
 			sizeof (GalA11yECellText),
 			0,
-			(GInstanceInitFunc) NULL,
+			NULL,
 			NULL /* value_cell_text */
 		};
 
 		static const GInterfaceInfo atk_text_info = {
-			(GInterfaceInitFunc) ect_atk_text_iface_init,
-			(GInterfaceFinalizeFunc) NULL,
+			ect_atk_text_iface_init,
+			NULL,
 			NULL
 		};
 
 		static const GInterfaceInfo atk_editable_text_info = {
-			(GInterfaceInitFunc) ect_atk_editable_text_iface_init,
-			(GInterfaceFinalizeFunc) NULL,
+			ect_atk_editable_text_iface_init,
+			NULL,
 			NULL
 		};
 
-		type = g_type_register_static (PARENT_TYPE, "GalA11yECellText", &info, 0);
+		GType type = g_type_register_static (PARENT_TYPE, "GalA11yECellText", &info, 0);
 		g_type_add_interface_static (type, ATK_TYPE_TEXT, &atk_text_info);
 		g_type_add_interface_static (type, ATK_TYPE_EDITABLE_TEXT, &atk_editable_text_info);
 		gal_a11y_e_cell_type_add_action_interface (type);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
-}
-
-static void
-cell_text_destroyed (gpointer data)
-{
-	g_return_if_fail (GAL_A11Y_IS_E_CELL_TEXT (data));
-	
-	g_object_unref (data);
+	return type_id;
 }
 
 AtkObject *
@@ -696,17 +695,10 @@ gal_a11y_e_cell_text_new (ETableItem *item,
 				   row);
 	gaet = GAL_A11Y_E_CELL_TEXT (a11y);
 
-	/* will be unrefed in cell_text_destroyed */
-	g_object_ref (a11y);
-
-	gaet->inserted_id = g_signal_connect (E_CELL_TEXT (((ECellView *)cell_view)->ecell),		  
-						"text_inserted", G_CALLBACK (ect_text_inserted_cb), a11y);
-	gaet->deleted_id = g_signal_connect (E_CELL_TEXT (((ECellView *)cell_view)->ecell), 
-					     "text_deleted", G_CALLBACK (ect_text_deleted_cb), a11y);
-
-	g_object_weak_ref (G_OBJECT (((ECellView *)cell_view)->ecell),
-			   (GWeakNotify) cell_text_destroyed,
-			   a11y);
+	gaet->inserted_id = g_signal_connect_object (E_CELL_TEXT (((ECellView *)cell_view)->ecell),
+						     "text_inserted", G_CALLBACK (ect_text_inserted_cb), a11y, 0);
+	gaet->deleted_id = g_signal_connect_object (E_CELL_TEXT (((ECellView *)cell_view)->ecell),
+						    "text_deleted", G_CALLBACK (ect_text_deleted_cb), a11y, 0);
 
 	ect_action_init (gaet);
 

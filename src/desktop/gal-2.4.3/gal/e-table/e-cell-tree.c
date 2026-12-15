@@ -175,7 +175,10 @@ ect_realize (ECellView *ecell_view)
 
 	gdk_gc_set_line_attributes (tree_view->gc, 1, 
 				    GDK_LINE_ON_OFF_DASH, None, None);
-	gdk_gc_set_dashes (tree_view->gc, 0, "\1\1", 2);
+	{
+		gint8 dash_list[2] = { 1, 1 };
+		gdk_gc_set_dashes (tree_view->gc, 0, dash_list, 2);
+	}
 
 	if (parent_class->realize)
 		(* parent_class->realize) (ecell_view);
@@ -576,13 +579,9 @@ ect_max_width (ECellView *ecell_view, int model_col, int view_col)
 		ETreeModel *tree_model = e_cell_tree_get_tree_model(ecell_view->e_table_model, row);
 		ETreePath node;
 		GdkPixbuf *node_image;
-		int node_image_width = 0, node_image_height = 0;
+		int node_image_width = 0;
 		
 		int offset, subcell_offset;
-#if 0
-		gboolean expanded, expandable;
-		ETreeTableAdapter *tree_table_adapter = e_cell_tree_get_tree_table_adapter(ecell_view->e_table_model, row);
-#endif
 		
 		node = e_cell_tree_get_node (ecell_view->e_table_model, row);
 		
@@ -593,7 +592,6 @@ ect_max_width (ECellView *ecell_view, int model_col, int view_col)
 
 		if (node_image) {
 			node_image_width = gdk_pixbuf_get_width (node_image);
-			node_image_height = gdk_pixbuf_get_height (node_image);
 		}
 
 		width = subcell_offset + node_image_width;
@@ -602,25 +600,6 @@ ect_max_width (ECellView *ecell_view, int model_col, int view_col)
 			width += e_cell_max_width_by_row (tree_view->subcell_view, model_col, view_col, row);
 		else
 			width += subcell_max_width;
-
-#if 0
-		expandable = e_tree_model_node_is_expandable (tree_model, node);
-		expanded = e_tree_table_adapter_node_is_expanded (tree_table_adapter, node);
-
-		/* This is unnecessary since this is already handled
-                   by the offset_of_node function.  If that changes,
-                   this will have to change too. */
-
-		if (expandable) {
-			GdkPixbuf *image;
-
-			image = (expanded 
-				 ? E_CELL_TREE(tree_view->cell_view.ecell)->open_pixbuf
-				 : E_CELL_TREE(tree_view->cell_view.ecell)->closed_pixbuf);
-
-			width += gdk_pixbuf_get_width(image);
-		}
-#endif
 
 		max_width = MAX (max_width, width);
 	}
@@ -804,11 +783,11 @@ ect_dispose (GObject *object)
 	ect->subcell = NULL;
 
 	if (ect->open_pixbuf)
-		gdk_pixbuf_unref (ect->open_pixbuf);
+		g_object_unref (ect->open_pixbuf);
 	ect->open_pixbuf = NULL;
 
 	if (ect->closed_pixbuf)
-		gdk_pixbuf_unref (ect->closed_pixbuf);
+		g_object_unref (ect->closed_pixbuf);
 	ect->closed_pixbuf = NULL;
 
 	G_OBJECT_CLASS (parent_class)->dispose (object);

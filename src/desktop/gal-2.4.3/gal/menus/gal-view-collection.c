@@ -83,6 +83,9 @@ static void
 gal_view_collection_item_free (GalViewCollectionItem *item)
 {
 	g_free(item->id);
+	g_free(item->title);
+	g_free(item->type);
+	g_free(item->filename);
 	if (item->view) {
 		if (item->view_changed_id)
 			g_signal_handler_disconnect (item->view,
@@ -361,10 +364,10 @@ load_single_file (GalViewCollection *collection,
 	item->ever_changed = local;
 	item->changed = FALSE;
 	item->built_in = !local;
-	item->id = e_xml_get_string_prop_by_name(node, "id");
-	item->filename = e_xml_get_string_prop_by_name(node, "filename");
-	item->title = e_xml_get_translated_utf8_string_prop_by_name(node, "title");
-	item->type = e_xml_get_string_prop_by_name(node, "type");
+	item->id = e_xml_get_string_prop_by_name(node, BAD_CAST "id");
+	item->filename = e_xml_get_string_prop_by_name(node, BAD_CAST "filename");
+	item->title = e_xml_get_translated_utf8_string_prop_by_name(node, BAD_CAST "title");
+	item->type = e_xml_get_string_prop_by_name(node, BAD_CAST "type");
 	item->collection = collection;
 	item->view_changed_id = 0;
 
@@ -402,15 +405,20 @@ load_single_dir (GalViewCollection *collection,
 		return;
 	}
 	root = xmlDocGetRootElement(doc);
+	if (!root) {
+		xmlFreeDoc (doc);
+		g_free (filename);
+		return;
+	}
 	for (child = root->xmlChildrenNode; child; child = child->next) {
 		gchar *id;
 		gboolean found = FALSE;
 		int i;
 
-		if (!strcmp (child->name, "text"))
+		if (!strcmp ((const char*) child->name, "text"))
 			continue;
 
-		id = e_xml_get_string_prop_by_name(child, "id");
+		id = e_xml_get_string_prop_by_name(child, BAD_CAST "id");
 		for (i = 0; i < collection->view_count; i++) {
 			if (!strcmp(id, collection->view_data[i]->id)) {
 				if (!local)
@@ -445,7 +453,7 @@ load_single_dir (GalViewCollection *collection,
 		g_free(id);
 	}
 
-	default_view = e_xml_get_string_prop_by_name (root, "default-view");
+	default_view = e_xml_get_string_prop_by_name (root, BAD_CAST "default-view");
 	if (default_view) {
 		if (local)
 			collection->default_view_built_in = FALSE;
@@ -506,12 +514,12 @@ gal_view_collection_save              (GalViewCollection *collection)
 	g_return_if_fail (GAL_IS_VIEW_COLLECTION (collection));
 	g_return_if_fail (collection->local_dir != NULL);
 
-	doc = xmlNewDoc("1.0");
-	root = xmlNewNode(NULL, "GalViewCollection");
+	doc = xmlNewDoc(BAD_CAST "1.0");
+	root = xmlNewNode(NULL, BAD_CAST "GalViewCollection");
 	xmlDocSetRootElement(doc, root);
 
 	if (collection->default_view && !collection->default_view_built_in) {
-		e_xml_set_string_prop_by_name(root, "default-view", collection->default_view);
+		e_xml_set_string_prop_by_name(root, BAD_CAST "default-view", collection->default_view);
 	}
 
 	for (i = 0; i < collection->view_count; i++) {
@@ -520,11 +528,11 @@ gal_view_collection_save              (GalViewCollection *collection)
 
 		item = collection->view_data[i];
 		if (item->ever_changed) {
-			child = xmlNewChild(root, NULL, "GalView", NULL);
-			e_xml_set_string_prop_by_name(child, "id", item->id);
-			e_xml_set_string_prop_by_name(child, "title", item->title);
-			e_xml_set_string_prop_by_name(child, "filename", item->filename);
-			e_xml_set_string_prop_by_name(child, "type", item->type);
+			child = xmlNewChild(root, NULL, BAD_CAST "GalView", NULL);
+			e_xml_set_string_prop_by_name(child, BAD_CAST "id", item->id);
+			e_xml_set_string_prop_by_name(child, BAD_CAST "title", item->title);
+			e_xml_set_string_prop_by_name(child, BAD_CAST "filename", item->filename);
+			e_xml_set_string_prop_by_name(child, BAD_CAST "type", item->type);
 
 			if (item->changed) {
 				filename = g_concat_dir_and_file(collection->local_dir, item->filename);
@@ -539,10 +547,10 @@ gal_view_collection_save              (GalViewCollection *collection)
 
 		item = collection->removed_view_data[i];
 
-		child = xmlNewChild(root, NULL, "GalView", NULL);
-		e_xml_set_string_prop_by_name(child, "id", item->id);
-		e_xml_set_string_prop_by_name(child, "title", item->title);
-		e_xml_set_string_prop_by_name(child, "type", item->type);
+		child = xmlNewChild(root, NULL, BAD_CAST "GalView", NULL);
+		e_xml_set_string_prop_by_name(child, BAD_CAST "id", item->id);
+		e_xml_set_string_prop_by_name(child, BAD_CAST "title", item->title);
+		e_xml_set_string_prop_by_name(child, BAD_CAST "type", item->type);
 	}
 	filename = g_concat_dir_and_file(collection->local_dir, "galview.xml");
 	if (e_xml_save_file (filename, doc) == -1)

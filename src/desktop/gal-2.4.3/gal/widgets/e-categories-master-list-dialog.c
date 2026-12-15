@@ -196,18 +196,6 @@ dialog_response (GtkObject *dialog, int id, ECategoriesMasterListDialog *ecmld)
 
 
 
-#if 0
-static void
-connect_button (ECategoriesMasterListDialog *ecmld, GladeXML *gui, const char *widget_name, void *cback)
-{
-	GtkWidget *button = glade_xml_get_widget (gui, widget_name);
-
-	if (button && GTK_IS_BUTTON (button))
-		g_signal_connect(button, "clicked",
-				 G_CALLBACK (cback), ecmld);
-}
-#endif
-
 #ifdef JUST_FOR_TRANSLATORS
 static char *list [] = {
 	N_("* Click here to add a category *"),
@@ -248,16 +236,26 @@ create_ecmld_etable(gchar *name,
 static void
 setup_gui (ECategoriesMasterListDialog *ecmld)
 {
-	GladeXML *gui = glade_xml_new (
-		GAL_GLADEDIR "/e-categories-master-list-dialog.glade", NULL, E_I18N_DOMAIN);
+	const char *gladedir = g_getenv ("GAL_GLADEDIR");
+	char *filename;
+	GladeXML *gui;
 	GtkWidget *dialog;
 
+	if (!gladedir)
+		gladedir = GAL_GLADEDIR;
+	filename = g_build_filename (gladedir, "e-categories-master-list-dialog.glade", NULL);
+	gui = glade_xml_new (filename, NULL, E_I18N_DOMAIN);
+	g_free (filename);
+
 	ecmld->priv->gui = gui;
+	if (!gui)
+		return;
 
 	dialog = glade_xml_get_widget (gui, "dialog-ecmld");
 
-	g_object_weak_ref (G_OBJECT (dialog),
-			   dialog_destroyed, ecmld);
+	if (dialog)
+		g_object_weak_ref (G_OBJECT (dialog),
+				   dialog_destroyed, ecmld);
 	if (dialog && GTK_IS_DIALOG (dialog))
 		g_signal_connect (dialog, "response",
 				  G_CALLBACK (dialog_response), ecmld);

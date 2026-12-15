@@ -183,7 +183,7 @@ find_model_column_by_name (ETableSpecification *spec, const char *s)
 
 		if ((*column)->disabled)
 			continue;
-		if (g_strcasecmp ((*column)->title, s) == 0)
+		if (g_ascii_strcasecmp ((*column)->title, s) == 0)
 			return (*column)->model_col;
 	}
 	return -1;
@@ -242,6 +242,12 @@ update_sort_and_group_config_dialog (ETableConfig *config, gboolean is_sort)
 				 * here, the user has been given a
 				 * warning
 				 */
+				g_signal_handler_unblock (
+					widgets [i].radio_ascending,
+					widgets [i].toggled_id);
+				g_signal_handler_unblock (
+					widgets [i].combo->entry,
+					widgets [i].changed_id);
 				continue;
 			}
 
@@ -365,8 +371,8 @@ setup_fields (ETableConfig *config)
 {
 	int i;
 
-	e_table_model_freeze (config->available_model);
-	e_table_model_freeze (config->shown_model);
+	e_table_model_freeze (E_TABLE_MODEL (config->available_model));
+	e_table_model_freeze (E_TABLE_MODEL (config->shown_model));
 	e_table_without_show_all (config->available_model);
 	e_table_subset_variable_clear (config->shown_model);
 
@@ -381,8 +387,8 @@ setup_fields (ETableConfig *config)
 			e_table_without_hide (config->available_model, GINT_TO_POINTER(idx));
 		}
 	}
-	e_table_model_thaw (config->available_model);
-	e_table_model_thaw (config->shown_model);
+	e_table_model_thaw (E_TABLE_MODEL (config->available_model));
+	e_table_model_thaw (E_TABLE_MODEL (config->shown_model));
 }
 
 static void
@@ -624,18 +630,6 @@ e_table_proxy_gtk_combo_text_new (void)
 {
 	return gal_combo_text_new (TRUE);
 }
-
-#if 0
-static GtkWidget *
-configure_dialog (GladeXML *gui, const char *widget_name, ETableConfig *config)
-{
-	GtkWidget *w;
-	
-	w = glade_xml_get_widget (gui, widget_name);
-
-	return w;
-}
-#endif
 
 static void
 connect_button (ETableConfig *config, GladeXML *gui, const char *widget_name, GCallback cback)
@@ -1076,15 +1070,25 @@ setup_gui (ETableConfig *config)
 {
 	GladeXML *gui;
 
+	const char *gladedir;
+	char *filename;
+
 	create_global_store (config);
 
+	gladedir = g_getenv ("GAL_GLADEDIR");
+	if (!gladedir)
+		gladedir = ETABLE_GLADEDIR;
 	if (e_table_sort_info_get_can_group (config->state->sort_info)) {
-		gui = glade_xml_new (ETABLE_GLADEDIR "/e-table-config.glade", NULL, E_I18N_DOMAIN);
+		filename = g_build_filename (gladedir, "e-table-config.glade", NULL);
 	} else {
-		gui = glade_xml_new (ETABLE_GLADEDIR "/e-table-config-no-group.glade", NULL, E_I18N_DOMAIN);
+		filename = g_build_filename (gladedir, "e-table-config-no-group.glade", NULL);
 	}
+	gui = glade_xml_new (filename, NULL, E_I18N_DOMAIN);
+	g_free (filename);
 
 	g_object_unref (global_store);
+	if (!gui)
+		return;
 	
 	config->dialog_toplevel = glade_xml_get_widget (
 		gui, "e-table-config");

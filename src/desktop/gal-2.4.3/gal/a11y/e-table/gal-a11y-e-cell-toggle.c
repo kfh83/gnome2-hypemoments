@@ -1,3 +1,4 @@
+#include <string.h>
 #include <gtk/gtk.h>
 #include "gal-a11y-e-cell-toggle.h"
 #include <gal/e-table/e-cell-toggle.h>
@@ -8,19 +9,14 @@
 #define PARENT_TYPE  (gal_a11y_e_cell_get_type ())
 static GObjectClass *parent_class;
 
-static void gal_a11y_e_cell_toggle_class_init (GalA11yECellToggleClass *klass);
+static void gal_a11y_e_cell_toggle_class_init (gpointer g_class, gpointer class_data);
 
 static void
 gal_a11y_e_cell_toggle_dispose (GObject *object)
 {
 	GalA11yECellToggle *a11y = GAL_A11Y_E_CELL_TOGGLE (object);
 
-	ETableModel *e_table_model = GAL_A11Y_E_CELL (a11y)->item->table_model;
-
-	if (e_table_model && a11y->model_id > 0) {
-		g_signal_handler_disconnect (e_table_model, a11y->model_id);
-		a11y->model_id = 0;
-	}
+	a11y->model_id = 0;
 
 	if (parent_class->dispose)
 		parent_class->dispose (object);
@@ -29,17 +25,17 @@ gal_a11y_e_cell_toggle_dispose (GObject *object)
 GType
 gal_a11y_e_cell_toggle_get_type (void)
 {
-  static GType type = 0;
+  static gsize type_id = 0;
 
-  if (!type)
+  if (g_once_init_enter (&type_id))
     {
       static const GTypeInfo tinfo =
       {
         sizeof (GalA11yECellToggleClass),
-        (GBaseInitFunc) NULL, /* base init */
-        (GBaseFinalizeFunc) NULL, /* base finalize */
-        (GClassInitFunc) gal_a11y_e_cell_toggle_class_init, /* class init */
-        (GClassFinalizeFunc) NULL, /* class finalize */
+        NULL, /* base init */
+        NULL, /* base finalize */
+        gal_a11y_e_cell_toggle_class_init, /* class init */
+        NULL, /* class finalize */
         NULL, /* class data */
         sizeof (GalA11yECellToggle), /* instance size */
         0, /* nb preallocs */
@@ -48,19 +44,19 @@ gal_a11y_e_cell_toggle_get_type (void)
       };
                                                                                 
 
-      type = g_type_register_static (GAL_A11Y_TYPE_E_CELL,
-                                     "GalA11yECellToggle", &tinfo, 0);
+      GType type = g_type_register_static (GAL_A11Y_TYPE_E_CELL,
+                                           "GalA11yECellToggle", &tinfo, 0);
       gal_a11y_e_cell_type_add_action_interface (type);
-	
+      g_once_init_leave (&type_id, type);
     }
-  return type;
+  return type_id;
 }
 
 
 static void 
-gal_a11y_e_cell_toggle_class_init (GalA11yECellToggleClass *klass)
+gal_a11y_e_cell_toggle_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *object_class = G_OBJECT_CLASS (klass);
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 
 	object_class->dispose      = gal_a11y_e_cell_toggle_dispose;
 	parent_class               = g_type_class_ref (PARENT_TYPE);
@@ -80,6 +76,7 @@ toggle_cell_action (GalA11yECell *cell)
 	e_table_item_get_cell_geometry (cell->item, &row, &col,
 					&x, &y, &width, &height);
 
+	memset (&event, 0, sizeof (event));
 	event.x = x + width / 2 + (int)(GNOME_CANVAS_ITEM (cell->item)->x1);
 	event.y = y + height / 2 + (int)(GNOME_CANVAS_ITEM (cell->item)->y1);
 
@@ -106,8 +103,8 @@ model_change_cb (ETableModel *etm,
 	        value = GPOINTER_TO_INT (
 			e_table_model_value_at (cell->cell_view->e_table_model,
 			 			cell->model_col, cell->row));
-		/* Cheat gnopernicus, or it will ignore the state change signal  */
-                atk_focus_tracker_notify (ATK_OBJECT (cell));
+		/* Notify focus state so assistive tech picks up the state change */
+                atk_object_notify_state_change (ATK_OBJECT (cell), ATK_STATE_FOCUSED, TRUE);
 
 		if (value)
 			gal_a11y_e_cell_add_state (cell, ATK_STATE_CHECKED, TRUE);
@@ -152,10 +149,10 @@ gal_a11y_e_cell_toggle_new (ETableItem *item,
 				    NULL,              /* action keybinding */
 				    toggle_cell_action);
 
-	toggle_cell->model_id = g_signal_connect (item->table_model,
-						  "model_cell_changed",
-						  (GCallback) model_change_cb,
-						  a11y);
+	toggle_cell->model_id = g_signal_connect_object (item->table_model,
+							 "model_cell_changed",
+							 (GCallback) model_change_cb,
+							 a11y, 0);
 
 	value = GPOINTER_TO_INT (
 			e_table_model_value_at (cell->cell_view->e_table_model,

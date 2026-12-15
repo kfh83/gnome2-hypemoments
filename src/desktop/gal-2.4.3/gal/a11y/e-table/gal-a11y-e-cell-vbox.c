@@ -37,7 +37,7 @@ ecv_get_n_children (AtkObject *a11y)
 }
 
 static void
-subcell_destroyed (gpointer data)
+subcell_destroyed (gpointer data, GObject *where_the_object_was)
 {
 	GalA11yECell *cell;
 	AtkObject *parent;
@@ -50,8 +50,13 @@ subcell_destroyed (gpointer data)
 	g_return_if_fail (GAL_A11Y_IS_E_CELL_VBOX (parent));
 	gaev = GAL_A11Y_E_CELL_VBOX (parent);
 
-	if (cell->view_col < gaev->a11y_subcell_count)
-		gaev->a11y_subcells[cell->view_col] = NULL;
+	if (gaev->a11y_subcells) {
+		int i;
+		for (i = 0; i < gaev->a11y_subcell_count; i++) {
+			if (gaev->a11y_subcells[i] == data)
+				gaev->a11y_subcells[i] = NULL;
+		}
+	}
 }
 
 static AtkObject*
@@ -61,7 +66,7 @@ ecv_ref_child (AtkObject *a11y, gint i)
 	GalA11yECell *gaec = GAL_A11Y_E_CELL (a11y);
 	ECellVboxView *ecvv = (ECellVboxView *) (gaec->cell_view);
 	AtkObject *ret;
-	if (i < gaev->a11y_subcell_count) {
+	if (i >= 0 && i < gaev->a11y_subcell_count) {
 		if (gaev->a11y_subcells[i] == NULL) {
 			gint model_col, row;
 			row = gaec->row;
@@ -77,7 +82,7 @@ ecv_ref_child (AtkObject *a11y, gint i)
 			gaev->a11y_subcells[i] = ret;
 			g_object_ref (ret);
 			g_object_weak_ref (G_OBJECT (ret),
-					(GWeakNotify) subcell_destroyed,
+					subcell_destroyed,
 					ret);
 		} else {
 			ret = (AtkObject *) gaev->a11y_subcells[i];
@@ -97,8 +102,19 @@ static void
 ecv_dispose (GObject *object)
 {
 	GalA11yECellVbox *gaev = GAL_A11Y_E_CELL_VBOX (object);
-	if (gaev->a11y_subcells)
+	if (gaev->a11y_subcells) {
+		int i;
+		for (i = 0; i < gaev->a11y_subcell_count; i++) {
+			if (gaev->a11y_subcells[i]) {
+				g_object_weak_unref (G_OBJECT (gaev->a11y_subcells[i]),
+						     subcell_destroyed,
+						     gaev->a11y_subcells[i]);
+				g_object_unref (gaev->a11y_subcells[i]);
+			}
+		}
 		g_free (gaev->a11y_subcells);
+		gaev->a11y_subcells = NULL;
+	}
 
 	if (parent_class->dispose)
 		parent_class->dispose (object);
@@ -135,10 +151,10 @@ ecv_ref_accessible_at_point (AtkComponent *component,
 }
 
 static void
-ecv_class_init (GalA11yECellVboxClass *klass)
+ecv_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *object_class = G_OBJECT_CLASS (klass);
-	AtkObjectClass *a11y_class = ATK_OBJECT_CLASS (klass);
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
+	AtkObjectClass *a11y_class = ATK_OBJECT_CLASS (g_class);
 	parent_class		   = g_type_class_ref (PARENT_TYPE);
 
 	object_class->dispose	   = ecv_dispose;
@@ -148,13 +164,15 @@ ecv_class_init (GalA11yECellVboxClass *klass)
 }
 
 static void
-ecv_init (GalA11yECellVbox *a11y)
+ecv_init (GTypeInstance *instance, gpointer g_class)
 {
 }
 
 static void
-ecv_atk_component_iface_init (AtkComponentIface *iface)
+ecv_atk_component_iface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkComponentIface *iface = g_iface;
+
 	component_parent_iface         = g_type_interface_peek_parent (iface);
 
 	iface->ref_accessible_at_point = ecv_ref_accessible_at_point;
@@ -163,33 +181,35 @@ ecv_atk_component_iface_init (AtkComponentIface *iface)
 GType
 gal_a11y_e_cell_vbox_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
-		GTypeInfo info = {
+	static gsize type_id = 0;
+
+	if (g_once_init_enter (&type_id)) {
+		static const GTypeInfo info = {
 			sizeof (GalA11yECellVboxClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) ecv_class_init,
-			(GClassFinalizeFunc) NULL,
+			NULL,
+			NULL,
+			ecv_class_init,
+			NULL,
 			NULL, /* class_data */
 			sizeof (GalA11yECellVbox),
 			0,
-			(GInstanceInitFunc) ecv_init,
+			ecv_init,
 			NULL /* value_cell */
 		};
 
 		static const GInterfaceInfo atk_component_info = {
-			(GInterfaceInitFunc) ecv_atk_component_iface_init,
-			(GInterfaceFinalizeFunc) NULL,
+			ecv_atk_component_iface_init,
+			NULL,
 			NULL
 		};
 
-		type = g_type_register_static (PARENT_TYPE, "GalA11yECellVbox", &info, 0);
+		GType type = g_type_register_static (PARENT_TYPE, "GalA11yECellVbox", &info, 0);
 		gal_a11y_e_cell_type_add_action_interface (type);
 		g_type_add_interface_static (type, ATK_TYPE_COMPONENT, &atk_component_info);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return type_id;
 }
 
 AtkObject *gal_a11y_e_cell_vbox_new	(ETableItem *item,

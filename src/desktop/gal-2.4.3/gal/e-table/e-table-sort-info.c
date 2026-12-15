@@ -366,17 +366,17 @@ e_table_sort_info_load_from_node (ETableSortInfo *info,
 
 	if (state_version <= 0.05) {
 		i = 0;
-		for (grouping = node->xmlChildrenNode; grouping && !strcmp (grouping->name, "group"); grouping = grouping->xmlChildrenNode) {
+		for (grouping = node->xmlChildrenNode; grouping && !strcmp ((const char*) grouping->name, "group"); grouping = grouping->xmlChildrenNode) {
 			ETableSortColumn column;
-			column.column = e_xml_get_integer_prop_by_name (grouping, "column");
-			column.ascending = e_xml_get_bool_prop_by_name (grouping, "ascending");
+			column.column = e_xml_get_integer_prop_by_name (grouping, BAD_CAST "column");
+			column.ascending = e_xml_get_bool_prop_by_name (grouping, BAD_CAST "ascending");
 			e_table_sort_info_grouping_set_nth(info, i++, column);
 		}
 		i = 0;
-		for (; grouping && !strcmp (grouping->name, "leaf"); grouping = grouping->xmlChildrenNode) {
+		for (; grouping && !strcmp ((const char*) grouping->name, "leaf"); grouping = grouping->xmlChildrenNode) {
 			ETableSortColumn column;
-			column.column = e_xml_get_integer_prop_by_name (grouping, "column");
-			column.ascending = e_xml_get_bool_prop_by_name (grouping, "ascending");
+			column.column = e_xml_get_integer_prop_by_name (grouping, BAD_CAST "column");
+			column.ascending = e_xml_get_bool_prop_by_name (grouping, BAD_CAST "ascending");
 			e_table_sort_info_sorting_set_nth(info, i++, column);
 		}
 	} else {
@@ -388,13 +388,13 @@ e_table_sort_info_load_from_node (ETableSortInfo *info,
 			if (grouping->type != XML_ELEMENT_NODE)
 				continue;
 
-			if (!strcmp (grouping->name, "group")) {
-				column.column = e_xml_get_integer_prop_by_name (grouping, "column");
-				column.ascending = e_xml_get_bool_prop_by_name (grouping, "ascending");
+			if (!strcmp ((const char*) grouping->name, "group")) {
+				column.column = e_xml_get_integer_prop_by_name (grouping, BAD_CAST "column");
+				column.ascending = e_xml_get_bool_prop_by_name (grouping, BAD_CAST "ascending");
 				e_table_sort_info_grouping_set_nth(info, gcnt++, column);
-			} else if (!strcmp (grouping->name, "leaf")) {
-				column.column = e_xml_get_integer_prop_by_name (grouping, "column");
-				column.ascending = e_xml_get_bool_prop_by_name (grouping, "ascending");
+			} else if (!strcmp ((const char*) grouping->name, "leaf")) {
+				column.column = e_xml_get_integer_prop_by_name (grouping, BAD_CAST "column");
+				column.ascending = e_xml_get_bool_prop_by_name (grouping, BAD_CAST "ascending");
 				e_table_sort_info_sorting_set_nth(info, scnt++, column);
 			}
 		}
@@ -417,29 +417,26 @@ e_table_sort_info_save_to_node (ETableSortInfo *info,
 				xmlNode        *parent)
 {
 	xmlNode *grouping;
-	xmlNode *node;
 	int i;
 	const int sort_count = e_table_sort_info_sorting_get_count (info);
 	const int group_count = e_table_sort_info_grouping_get_count (info);
 	
-	grouping = xmlNewChild (parent, NULL, "grouping", NULL);
+	grouping = xmlNewChild (parent, NULL, BAD_CAST "grouping", NULL);
 
 	for (i = 0; i < group_count; i++) {
 		ETableSortColumn column = e_table_sort_info_grouping_get_nth(info, i);
-		xmlNode *new_node = xmlNewChild(grouping, NULL, "group", NULL);
+		xmlNode *new_node = xmlNewChild(grouping, NULL, BAD_CAST "group", NULL);
 
-		e_xml_set_integer_prop_by_name (new_node, "column", column.column);
-		e_xml_set_bool_prop_by_name (new_node, "ascending", column.ascending);
-		node = new_node;
+		e_xml_set_integer_prop_by_name (new_node, BAD_CAST "column", column.column);
+		e_xml_set_bool_prop_by_name (new_node, BAD_CAST "ascending", column.ascending);
 	}
 
 	for (i = 0; i < sort_count; i++) {
 		ETableSortColumn column = e_table_sort_info_sorting_get_nth(info, i);
-		xmlNode *new_node = xmlNewChild(grouping, NULL, "leaf", NULL);
+		xmlNode *new_node = xmlNewChild(grouping, NULL, BAD_CAST "leaf", NULL);
 		
-		e_xml_set_integer_prop_by_name (new_node, "column", column.column);
-		e_xml_set_bool_prop_by_name (new_node, "ascending", column.ascending);
-		node = new_node;
+		e_xml_set_integer_prop_by_name (new_node, BAD_CAST "column", column.column);
+		e_xml_set_bool_prop_by_name (new_node, BAD_CAST "ascending", column.ascending);
 	}
 
 	return grouping;
@@ -454,11 +451,13 @@ e_table_sort_info_duplicate (ETableSortInfo *info)
 
 	new_info->group_count = info->group_count;
 	new_info->groupings = g_new(ETableSortColumn, new_info->group_count);
-	memmove(new_info->groupings, info->groupings, sizeof (ETableSortColumn) * new_info->group_count);
+	if (new_info->group_count > 0)
+		memmove(new_info->groupings, info->groupings, sizeof (ETableSortColumn) * new_info->group_count);
 
 	new_info->sort_count = info->sort_count;
 	new_info->sortings = g_new(ETableSortColumn, new_info->sort_count);
-	memmove(new_info->sortings, info->sortings, sizeof (ETableSortColumn) * new_info->sort_count);
+	if (new_info->sort_count > 0)
+		memmove(new_info->sortings, info->sortings, sizeof (ETableSortColumn) * new_info->sort_count);
 
 	new_info->can_group = info->can_group;
 

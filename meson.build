@@ -50,6 +50,7 @@ foreach component : [
 	'gnome2-user-docs',
 	'libgnomeprint',
 	'libgnomeprintui',
+	'gal',
 ]
 	subproject(component)
 endforeach

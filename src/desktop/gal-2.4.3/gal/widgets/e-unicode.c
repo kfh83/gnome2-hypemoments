@@ -54,9 +54,7 @@
 static gint e_canonical_decomposition (gunichar ch, gunichar * buf);
 static gunichar e_stripped_char (gunichar ch);
 
-#ifndef NO_WARNINGS
-#warning FIXME: this has not been ported fully yet - non ASCII people beware.
-#endif
+/* Note: legacy non-ASCII helper paths remain from upstream GAL 2.4. */
 
 /*
  * This my favourite
@@ -72,7 +70,7 @@ e_utf8_strstrcasedecomp (const gchar *haystack, const gchar *needle)
 	gunichar *nuni;
 	gunichar unival;
 	gint nlen;
-	const guchar *o, *p;
+	const gchar *o, *p;
 
 	if (haystack == NULL) return NULL;
 	if (needle == NULL) return NULL;
@@ -83,7 +81,7 @@ e_utf8_strstrcasedecomp (const gchar *haystack, const gchar *needle)
 
 	nlen = 0;
 	for (p = e_unicode_get_utf8 (needle, &unival); p && unival; p = e_unicode_get_utf8 (p, &unival)) {
-		gint sc;
+		guint sc;
 		sc = e_stripped_char (unival);
 		if (sc) {
 			nuni[nlen++] = sc;
@@ -96,7 +94,7 @@ e_utf8_strstrcasedecomp (const gchar *haystack, const gchar *needle)
 
 	o = haystack;
 	for (p = e_unicode_get_utf8 (o, &unival); p && unival; p = e_unicode_get_utf8 (p, &unival)) {
-		gint sc;
+		guint sc;
 		sc = e_stripped_char (unival);
 		if (sc) {
 			/* We have valid stripped char */
@@ -127,7 +125,7 @@ e_utf8_strstrcase (const gchar *haystack, const gchar *needle)
 	gunichar *nuni;
 	gunichar unival;
 	gint nlen;
-	const guchar *o, *p;
+	const gchar *o, *p;
 
 	if (haystack == NULL) return NULL;
 	if (needle == NULL) return NULL;
@@ -145,7 +143,7 @@ e_utf8_strstrcase (const gchar *haystack, const gchar *needle)
 
 	o = haystack;
 	for (p = e_unicode_get_utf8 (o, &unival); p && unival; p = e_unicode_get_utf8 (p, &unival)) {
-		gint sc;
+		guint sc;
 		sc = g_unichar_tolower (unival);
 		/* We have valid stripped char */
 		if (sc == nuni[0]) {
@@ -167,50 +165,6 @@ e_utf8_strstrcase (const gchar *haystack, const gchar *needle)
 
 	return NULL;
 }
-
-#if 0
-const gchar *
-e_utf8_strstrcase (const gchar *haystack, const gchar *needle)
-{
-	gchar *p;
-	gunichar *huni, *nuni;
-	gunichar unival;
-	gint hlen, nlen, hp, np;
-
-	if (haystack == NULL) return NULL;
-	if (needle == NULL) return NULL;
-	if (strlen (needle) == 0) return haystack;
-
-	huni = alloca (sizeof (gunichar) * strlen (haystack));
-
-	for (hlen = 0, p = e_unicode_get_utf8 (haystack, &unival); p && unival; hlen++, p = e_unicode_get_utf8 (p, &unival)) {
-		huni[hlen] = g_unichar_tolower (unival);
-	}
-
-	if (!p) return NULL;
-	if (hlen == 0) return NULL;
-
-	nuni = alloca (sizeof (gunichar) * strlen (needle));
-
-	for (nlen = 0, p = e_unicode_get_utf8 (needle, &unival); p && unival; nlen++, p = e_unicode_get_utf8 (p, &unival)) {
-		nuni[nlen] = g_unichar_tolower (unival);
-	}
-
-	if (!p) return NULL;
-	if (nlen == 0) return NULL;
-
-	if (hlen < nlen) return NULL;
-
-	for (hp = 0; hp <= hlen - nlen; hp++) {
-		for (np = 0; np < nlen; np++) {
-			if (huni[hp + np] != nuni[np]) break;
-		}
-		if (np == nlen) return haystack + unicode_offset_to_index (haystack, hp);
-	}
-
-	return NULL;
-}
-#endif
 
 gchar *
 e_utf8_from_gtk_event_key (GtkWidget *widget, guint keyval, const gchar *string)
@@ -249,9 +203,9 @@ e_utf8_from_iconv_string_sized (iconv_t ic, const gchar *string, gint bytes)
 		gint i;
 		/* iso-8859-1 */
 		ib = (char *) string;
-		new = ob = g_new (unsigned char, bytes * 2 + 1);
+		new = ob = g_new (char, bytes * 2 + 1);
 		for (i = 0; i < (bytes); i ++) {
-			ob += e_unichar_to_utf8 (ib[i], ob);
+			ob += e_unichar_to_utf8 ((guchar) ib[i], ob);
 		}
 		*ob = '\0';
 		return new;
@@ -275,8 +229,9 @@ e_utf8_from_iconv_string_sized (iconv_t ic, const gchar *string, gint bytes)
 				break;
 			}
 			ib += len;
-			ibl = bytes - (ib - string);
-			if (ibl > bytes) ibl = 0;
+			ibl = (size_t) bytes - (size_t) (ib - string);
+			if (ibl > (size_t) bytes) ibl = 0;
+			if (obl == 0) break;
 			*ob++ = '_';
 			obl--;
 		}
@@ -308,7 +263,7 @@ e_utf8_to_iconv_string_sized (iconv_t ic, const gchar *string, gint bytes)
 		const gchar *u;
 		gunichar uc;
 
-		new = g_new (unsigned char, bytes * 4 + 1);
+		new = g_new (char, bytes * 4 + 1);
 		u = string;
 		len = 0;
 
@@ -338,10 +293,11 @@ e_utf8_to_iconv_string_sized (iconv_t ic, const gchar *string, gint bytes)
 				break;
 			}
 			ib += len;
-			ibl = bytes - (ib - string);
-			if (ibl > bytes) ibl = 0;
+			ibl = (size_t) bytes - (size_t) (ib - string);
+			if (ibl > (size_t) bytes) ibl = 0;
 			
 			/* FIXME: this is wrong... what if the destination charset is 16 or 32 bit? */
+			if (obl == 0) break;
 			*ob++ = '_';
 			obl--;
 		}
@@ -490,7 +446,7 @@ e_utf8_gtk_editable_insert_text (GtkEditable *editable, const gchar *text, gint 
 void
 e_utf8_gtk_editable_set_text (GtkEditable *editable, const gchar *text)
 {
-	int position;
+	int position = 0;
 
 	gtk_editable_delete_text(editable, 0, -1);
 	gtk_editable_insert_text (editable, text, strlen (text), &position);
@@ -513,7 +469,7 @@ gchar *
 e_utf8_xml1_decode (const gchar *text)
 {
 	const guchar *c;
-	guchar *u, *d;
+	gchar *u, *d;
 	int len, s;
 
 	g_return_val_if_fail (text != NULL, NULL);
@@ -522,7 +478,7 @@ e_utf8_xml1_decode (const gchar *text)
 	/* len * 2 is absolute maximum */
 	u = d = g_malloc (len * 2);
 
-	c = text;
+	c = (const guchar *) text;
 	s = 0;
 	while (s < len) {
 		if ((s <= (len - 8)) &&
@@ -536,7 +492,7 @@ e_utf8_xml1_decode (const gchar *text)
 		    (c[s + 7] == '\\')) {
 			/* Valid \U+XXXX\ sequence */
 			unsigned int unival;
-			unival = strtol (c + s + 3, NULL, 16);
+			unival = strtol ((const char*) c + s + 3, NULL, 16);
 			d += e_unichar_to_utf8 (unival, d);
 			s += 8;
 		} else if (c[s] > 127) {
@@ -544,7 +500,7 @@ e_utf8_xml1_decode (const gchar *text)
 			d += e_unichar_to_utf8 (c[s], d);
 			s += 1;
 		} else {
-			*d++ = c[s++];
+			*d++ = (gchar) c[s++];
 		}
 	}
 	*d++ = '\0';
@@ -556,8 +512,8 @@ e_utf8_xml1_decode (const gchar *text)
 gchar *
 e_utf8_xml1_encode (const gchar *text)
 {
-	guchar *u, *d, *c;
-	int unival;
+	gchar *u, *d, *c;
+	gunichar unival;
 	int len;
 
 	g_return_val_if_fail (text != NULL, NULL);
@@ -565,12 +521,12 @@ e_utf8_xml1_encode (const gchar *text)
 	len = 0;
 	for (u = e_unicode_get_utf8 (text, &unival); u && unival; u = e_unicode_get_utf8 (u, &unival)) {
 		if ((unival >= 0x80) || (unival == '\\')) {
-			len += 8;
+			len += g_snprintf (NULL, 0, "\\U+%04x\\", unival);
 		} else {
 			len += 1;
 		}
 	}
-	d = c = g_new (guchar, len + 1);
+	d = c = g_new (gchar, len + 1);
 
 	for (u = e_unicode_get_utf8 (text, &unival); u && unival; u = e_unicode_get_utf8 (u, &unival)) {
 		if ((unival >= 0x80) || (unival == '\\')) {
@@ -580,7 +536,7 @@ e_utf8_xml1_encode (const gchar *text)
 			c += sprintf (c, "%04x", unival);
 			*c++ = '\\';
 		} else {
-			*c++ = unival;
+			*c++ = (gchar) unival;
 		}
 	}
 	*c = '\0';
@@ -655,7 +611,7 @@ gchar *
 e_unicode_get_utf8 (const gchar *text, gunichar *out)
 {
 	*out = g_utf8_get_char (text);
-	return (*out == (gunichar)-1) ? NULL : g_utf8_next_char (text);
+	return (*out == (gunichar)-1) ? NULL : (gchar *) g_utf8_next_char (text);
 }
 
 /*
@@ -668,7 +624,7 @@ e_unicode_get_utf8 (const gchar *text, gunichar *out)
 typedef struct
 {
   unsigned short ch;
-  unsigned char *expansion;
+  const char *expansion;
 } e_decomposition;
 
 static e_decomposition e_decomp_table[] =
@@ -1971,7 +1927,7 @@ e_canonical_decomposition (gunichar ch, gunichar * buf)
 	      len /= 2;
 
 	      for (i = 0; i < len; i ++) {
-			buf[i] = (e_decomp_table[half].expansion[2 * i] << 8) | e_decomp_table[half].expansion[2 * i + 1];
+			buf[i] = ((guchar) e_decomp_table[half].expansion[2 * i] << 8) | (guchar) e_decomp_table[half].expansion[2 * i + 1];
 	      }
 	      break;
 	  } else if (ch > e_decomp_table[half].ch) {
@@ -2010,7 +1966,7 @@ e_stripped_char (gunichar ch)
 	case G_UNICODE_CONTROL:
 	case G_UNICODE_FORMAT:
 	case G_UNICODE_UNASSIGNED:
-	case G_UNICODE_COMBINING_MARK:
+	case G_UNICODE_SPACING_MARK:
 		/* Ignore those */
 		return 0;
 		break;
@@ -2038,15 +1994,15 @@ e_xml_get_translated_utf8_string_prop_by_name (const xmlNode *parent, const xmlC
 
 	prop = xmlGetProp ((xmlNode *) parent, prop_name);
 	if (prop != NULL) {
-		ret_val = g_strdup (prop);
+		ret_val = g_strdup ((const char *) prop);
 		xmlFree (prop);
 		return ret_val;
 	}
 
-	combined_name = g_strdup_printf("_%s", prop_name);
-	prop = xmlGetProp ((xmlNode *) parent, combined_name);
+	combined_name = g_strdup_printf("_%s", (const char *) prop_name);
+	prop = xmlGetProp ((xmlNode *) parent, BAD_CAST combined_name);
 	if (prop != NULL) {
-		ret_val = g_strdup (gettext (prop));
+		ret_val = g_strdup (gettext ((const char *) prop));
 		xmlFree (prop);
 	}
 	g_free(combined_name);

@@ -85,9 +85,26 @@ gal_view_new_dialog_init (GalViewNewDialog *dialog)
 {
 	GladeXML *gui;
 	GtkWidget *widget;
+	const char *gladedir;
+	char *filename;
 
-	gui = glade_xml_new (GAL_GLADEDIR "/gal-view-new-dialog.glade", NULL, E_I18N_DOMAIN);
+	dialog->collection = NULL;
+	dialog->selected_factory = NULL;
+	dialog->gui = NULL;
+	dialog->list = NULL;
+	dialog->entry = NULL;
+	dialog->list_store = NULL;
+
+	gladedir = g_getenv ("GAL_GLADEDIR");
+	if (!gladedir)
+		gladedir = GAL_GLADEDIR;
+	filename = g_build_filename (gladedir, "gal-view-new-dialog.glade", NULL);
+	gui = glade_xml_new (filename, NULL, E_I18N_DOMAIN);
+	g_free (filename);
 	dialog->gui = gui;
+	if (!gui) {
+		return;
+	}
 
 	widget = glade_xml_get_widget(gui, "table-top");
 	if (!widget) {
@@ -106,9 +123,6 @@ gal_view_new_dialog_init (GalViewNewDialog *dialog)
 	gtk_window_set_policy(GTK_WINDOW(dialog), FALSE, TRUE, FALSE);
 	gtk_window_set_modal (GTK_WINDOW(dialog), TRUE);
 	gtk_window_set_title (GTK_WINDOW(dialog), _("Define New View"));
-
-	dialog->collection = NULL;
-	dialog->selected_factory = NULL;
 }
 
 static void
@@ -248,7 +262,7 @@ gal_view_new_dialog_set_property (GObject *object, guint prop_id, const GValue *
 	
 	switch (prop_id){
 	case PROP_NAME:
-		
+		entry = dialog->gui ? glade_xml_get_widget (dialog->gui, "entry-name") : NULL;
 		if (entry && GTK_IS_ENTRY(entry)) {
 			gtk_entry_set_text(GTK_ENTRY(entry), g_value_get_string (value));
 		}

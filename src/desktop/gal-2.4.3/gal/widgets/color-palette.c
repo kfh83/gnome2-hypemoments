@@ -326,13 +326,15 @@ color_palette_button_new(ColorPalette *P, GtkTable* table,
 	return item;
 }
 
-static void
+static int
 cb_custom_colors (GdkColor const * const color, gpointer data)
 {
 	ColorPalette *P = data;
 	
 	if (color)
 		color_palette_change_custom_color (P, color);
+
+	return 0;
 }
 
 /*
@@ -345,7 +347,7 @@ custom_color_history_setup(ColorPalette *P)
 	g_return_if_fail (P->color_group != NULL);
 
 	/* Sync our own palette with all the custom colors in the group */
-	color_group_get_custom_colors (P->color_group, (CbCustomColors) cb_custom_colors, P);
+	color_group_get_custom_colors (P->color_group, cb_custom_colors, P);
 }
 
 /*

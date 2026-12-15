@@ -154,7 +154,6 @@ model_cell_changed(ETableModel *etm, int col, int row, ETableSelectionModel *ets
 	free_hash(etsm);
 }
 
-#if 1
 static void
 model_rows_inserted(ETableModel *etm, int row, int count, ETableSelectionModel *etsm)
 {
@@ -168,21 +167,6 @@ model_rows_deleted(ETableModel *etm, int row, int count, ETableSelectionModel *e
 	e_selection_model_array_delete_rows(E_SELECTION_MODEL_ARRAY(etsm), row, count);
 	free_hash(etsm);
 }
-
-#else
-
-static void
-model_rows_inserted(ETableModel *etm, int row, int count, ETableSelectionModel *etsm)
-{
-	model_changed(etm, etsm);
-}
-
-static void
-model_rows_deleted(ETableModel *etm, int row, int count, ETableSelectionModel *etsm)
-{
-	model_changed(etm, etsm);
-}
-#endif
 
 inline static void
 add_model(ETableSelectionModel *etsm, ETableModel *model)

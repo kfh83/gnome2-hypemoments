@@ -64,25 +64,25 @@ struct {
 	gchar *category;
 	gchar *icon;
 } builtin_categories[] = {
-	{ N_("Birthday"),         GAL_IMAGESDIR "/category_birthday_16.png" },
-	{ N_("Business"),         GAL_IMAGESDIR "/category_business_16.png" },
+	{ N_("Birthday"),         "category_birthday_16.png" },
+	{ N_("Business"),         "category_business_16.png" },
 	{ N_("Competition"),      NULL },
-	{ N_("Favorites"),        GAL_IMAGESDIR "/category_favorites_16.png" },
-	{ N_("Gifts"),            GAL_IMAGESDIR "/category_gifts_16.png" },
-	{ N_("Goals/Objectives"), GAL_IMAGESDIR "/category_goals_16.png" },
-	{ N_("Holiday"),          GAL_IMAGESDIR "/category_holiday_16.png" },
-	{ N_("Holiday Cards"),    GAL_IMAGESDIR "/category_holiday-cards_16.png" },
-	{ N_("Hot Contacts"),     GAL_IMAGESDIR "/category_hot-contacts_16.png" },
-	{ N_("Ideas"),            GAL_IMAGESDIR "/category_ideas_16.png" },
-	{ N_("International"),    GAL_IMAGESDIR "/category_international_16.png" },
-	{ N_("Key Customer"),     GAL_IMAGESDIR "/category_key-customer_16.png" },
-	{ N_("Miscellaneous"),    GAL_IMAGESDIR "/category_miscellaneous_16.png" },
-	{ N_("Personal"),         GAL_IMAGESDIR "/category_personal_16.png" },
-	{ N_("Phone Calls"),      GAL_IMAGESDIR "/category_phonecalls_16.png" },
-	{ N_("Status"),           GAL_IMAGESDIR "/category_status_16.png" },
-	{ N_("Strategies"),       GAL_IMAGESDIR "/category_strategies_16.png" },
-	{ N_("Suppliers"),        GAL_IMAGESDIR "/category_suppliers_16.png" },
-	{ N_("Time & Expenses"),  GAL_IMAGESDIR "/category_time-and-expenses_16.png" },
+	{ N_("Favorites"),        "category_favorites_16.png" },
+	{ N_("Gifts"),            "category_gifts_16.png" },
+	{ N_("Goals/Objectives"), "category_goals_16.png" },
+	{ N_("Holiday"),          "category_holiday_16.png" },
+	{ N_("Holiday Cards"),    "category_holiday-cards_16.png" },
+	{ N_("Hot Contacts"),     "category_hot-contacts_16.png" },
+	{ N_("Ideas"),            "category_ideas_16.png" },
+	{ N_("International"),    "category_international_16.png" },
+	{ N_("Key Customer"),     "category_key-customer_16.png" },
+	{ N_("Miscellaneous"),    "category_miscellaneous_16.png" },
+	{ N_("Personal"),         "category_personal_16.png" },
+	{ N_("Phone Calls"),      "category_phonecalls_16.png" },
+	{ N_("Status"),           "category_status_16.png" },
+	{ N_("Strategies"),       "category_strategies_16.png" },
+	{ N_("Suppliers"),        "category_suppliers_16.png" },
+	{ N_("Time & Expenses"),  "category_time-and-expenses_16.png" },
 	{ N_("VIP"),              NULL },
 	{ N_("Waiting"),          NULL },
 };
@@ -297,14 +297,23 @@ ecmla_commit (ECategoriesMasterList *ecml)
 static void
 ecmla_default (ECategoriesMasterListArray *ecmla)
 {
-	int i;
+	gsize i;
+	const char *imagesdir;
+
+	imagesdir = g_getenv ("GAL_IMAGESDIR");
+	if (!imagesdir)
+		imagesdir = GAL_IMAGESDIR;
 
 	ecmla->priv->count = BUILTIN_CATEGORY_COUNT;
 	ecmla->priv->categories = g_new (ECategoriesMasterListArrayItem *, BUILTIN_CATEGORY_COUNT);
 
 	for (i = 0; i < BUILTIN_CATEGORY_COUNT; i++) {
 		char *category = _(builtin_categories[i].category);
-		ecmla->priv->categories[i] = ecmlai_new (category, builtin_categories[i].icon, NULL);
+		char *icon = builtin_categories[i].icon
+			? g_build_filename (imagesdir, builtin_categories[i].icon, NULL)
+			: NULL;
+		ecmla->priv->categories[i] = ecmlai_new (category, icon, NULL);
+		g_free (icon);
 	}
 }
 
@@ -392,10 +401,19 @@ e_categories_master_list_array_from_string (ECategoriesMasterListArray *ecmla,
 	int i;
 	ECategoriesMasterListArrayItem **categories;
 
+	if (!string)
+		return;
+
 	char *string_copy = g_strdup (string);
 	doc = xmlParseMemory(string_copy, strlen (string_copy));
-	node = xmlDocGetRootElement (doc);
 	g_free (string_copy);
+	if (!doc)
+		return;
+	node = xmlDocGetRootElement (doc);
+	if (!node) {
+		xmlFreeDoc (doc);
+		return;
+	}
 
 	count = 0;
 
@@ -411,9 +429,13 @@ e_categories_master_list_array_from_string (ECategoriesMasterListArray *ecmla,
 	for (children = node->xmlChildrenNode;
 	     children;
 	     children = children->next) {
-		categories[i++] = ecmlai_new (e_xml_get_string_prop_by_name (children, "a"),
-					      e_xml_get_string_prop_by_name (children, "icon"),
-					      e_xml_get_string_prop_by_name (children, "color"));
+		char *cat = e_xml_get_string_prop_by_name (children, BAD_CAST "a");
+		char *icon = e_xml_get_string_prop_by_name (children, BAD_CAST "icon");
+		char *color = e_xml_get_string_prop_by_name (children, BAD_CAST "color");
+		categories[i++] = ecmlai_new (cat, icon, color);
+		g_free (cat);
+		g_free (icon);
+		g_free (color);
 	}
 
 	ecmla_free (ecmla);
@@ -436,20 +458,21 @@ e_categories_master_list_array_to_string (ECategoriesMasterListArray *ecmla)
 	xmlChar *temp;
 	int length;
 
-	doc = xmlNewDoc (XML_DEFAULT_VERSION);
-	node = xmlNewNode (NULL, "catlist");
+	doc = xmlNewDoc (BAD_CAST XML_DEFAULT_VERSION);
+	node = xmlNewNode (NULL, BAD_CAST "catlist");
 	xmlDocSetRootElement (doc, node);
 
 	for (i = 0; i < ecmla->priv->count; i++) {
-		child = xmlNewChild (node, NULL, "cat", NULL);
-		e_xml_set_string_prop_by_name (child, "a", ecmla->priv->categories[i]->category);
+		child = xmlNewChild (node, NULL, BAD_CAST "cat", NULL);
+		e_xml_set_string_prop_by_name (child, BAD_CAST "a", ecmla->priv->categories[i]->category);
 		if (ecmla->priv->categories[i]->color)
-			e_xml_set_string_prop_by_name (child, "color", ecmla->priv->categories[i]->color);
+			e_xml_set_string_prop_by_name (child, BAD_CAST "color", ecmla->priv->categories[i]->color);
 		if (ecmla->priv->categories[i]->icon)
-			e_xml_set_string_prop_by_name (child, "icon", ecmla->priv->categories[i]->icon);
+			e_xml_set_string_prop_by_name (child, BAD_CAST "icon", ecmla->priv->categories[i]->icon);
 	}
 	xmlDocDumpMemory (doc, &temp, &length);
-	string = g_strdup (temp);
+	string = g_strdup ((const char *) temp);
 	xmlFree (temp);
+	xmlFreeDoc (doc);
 	return string;
 }

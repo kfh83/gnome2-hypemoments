@@ -45,9 +45,9 @@
 #define cd(x) 
 
 #ifdef G_THREADS_ENABLED
-static GStaticMutex lock = G_STATIC_MUTEX_INIT;
-#define LOCK() g_static_mutex_lock(&lock)
-#define UNLOCK() g_static_mutex_unlock(&lock)
+static GMutex lock;
+#define LOCK() g_mutex_lock(&lock)
+#define UNLOCK() g_mutex_unlock(&lock)
 #else
 #define LOCK()
 #define UNLOCK()
@@ -100,23 +100,6 @@ struct {
 	char *charset;
 	char *iconv_name;
 } known_iconv_charsets[] = {
-#if 0
-	/* charset name, iconv-friendly charset name */
-	{ "iso-8859-1",     "iso-8859-1" },
-	{ "iso8859-1",      "iso-8859-1" },
-	/* the above mostly serves as an example for iso-style charsets,
-	   but we have code that will populate the iso-*'s if/when they
-	   show up in e_iconv_charset_name() so I'm
-	   not going to bother putting them all in here... */
-	{ "windows-cp1251", "cp1251"     },
-	{ "windows-1251",   "cp1251"     },
-	{ "cp1251",         "cp1251"     },
-	/* the above mostly serves as an example for windows-style
-	   charsets, but we have code that will parse and convert them
-	   to their cp#### equivalents if/when they show up in
-	   e_iconv_charset_name() so I'm not going to bother
-	   putting them all in here either... */
-#endif
 	/* charset name (lowercase!), iconv-friendly name (sometimes case sensitive) */
 	{ "utf-8",          "UTF-8"      },
 
@@ -599,7 +582,7 @@ static struct {
 const char *
 e_iconv_charset_language (const char *charset)
 {
-	int i;
+	gsize i;
 	
 	if (!charset)
 		return NULL;

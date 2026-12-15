@@ -274,7 +274,7 @@ pixbuf_max_width (ECellView *ecell_view, int model_col, int view_col)
     if (model_col == 0) {
         num_rows = e_table_model_row_count (ecell_view->e_table_model);
 
-        for (i = 0; i <= num_rows; i++) {
+        for (i = 0; i < num_rows; i++) {
             GdkPixbuf *pixbuf = (GdkPixbuf *) e_table_model_value_at
                 (ecell_view->e_table_model,
                  model_col,

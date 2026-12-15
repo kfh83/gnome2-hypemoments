@@ -47,9 +47,11 @@ ectr_model_row_changed_cb (ETableModel *etm,
 }
 
 static void
-ectr_subcell_weak_ref (GalA11yECellTree *a11y,
-		       GalA11yECell     *subcell_a11y)
+ectr_subcell_weak_ref (gpointer data,
+		       GObject *where_the_object_was)
 {
+	GalA11yECellTree *a11y = GAL_A11Y_E_CELL_TREE (data);
+
 	g_signal_handler_disconnect (GAL_A11Y_E_CELL (a11y)->item->table_model,
 				     a11y->model_row_changed_id);
 	g_object_unref (a11y);
@@ -102,40 +104,41 @@ ectr_do_action_collapse (AtkAction *action)
 }
 
 static void
-ectr_class_init (GalA11yECellTreeClass *klass)
+ectr_class_init (gpointer g_class, gpointer class_data)
 {
 	a11y_parent_class        = g_type_class_ref (A11Y_PARENT_TYPE);
 }
 
 static void
-ectr_init (GalA11yECellTree *a11y)
+ectr_init (GTypeInstance *instance, gpointer g_class)
 {
 }
 
 GType
 gal_a11y_e_cell_tree_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
-		GTypeInfo info = {
+	if (g_once_init_enter (&type_id)) {
+		static const GTypeInfo info = {
 			sizeof (GalA11yECellTreeClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) ectr_class_init,
-			(GClassFinalizeFunc) NULL,
+			NULL,
+			NULL,
+			ectr_class_init,
+			NULL,
 			NULL, /* class_data */
 			sizeof (GalA11yECellTree),
 			0,
-			(GInstanceInitFunc) ectr_init,
+			ectr_init,
 			NULL /* value_cell_text */
 		};
 
-		type = g_type_register_static (A11Y_PARENT_TYPE, "GalA11yECellTree", &info, 0);
+		GType type = g_type_register_static (A11Y_PARENT_TYPE, "GalA11yECellTree", &info, 0);
 		gal_a11y_e_cell_type_add_action_interface (type);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return type_id;
 }
 
 AtkObject *
@@ -189,6 +192,9 @@ gal_a11y_e_cell_tree_new (ETableItem *item,
 	else
 		subcell_a11y = NULL;
 
+	if (!subcell_a11y)
+		return NULL;
+
 	/* create a companion a11y object, this object has type GalA11yECellTree
 	   and it connects to some signals to determine whether a tree cell is
 	   expanded or collapsed */
@@ -204,7 +210,7 @@ gal_a11y_e_cell_tree_new (ETableItem *item,
 		g_signal_connect (item->table_model, "model_row_changed",
 				  G_CALLBACK (ectr_model_row_changed_cb),
 				  subcell_a11y);
-	g_object_weak_ref (G_OBJECT (subcell_a11y), (GWeakNotify) ectr_subcell_weak_ref, a11y);
+	g_object_weak_ref (G_OBJECT (subcell_a11y), ectr_subcell_weak_ref, a11y);
 
 	return subcell_a11y;
 }

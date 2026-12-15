@@ -240,7 +240,7 @@ e_shortcut_model_free_group	(EShortcutModel	*shortcut_model,
 {
 	EShortcutModelGroup *group;
 	EShortcutModelItem *item;
-	gint item_num;
+	guint item_num;
 
 	group = &g_array_index (shortcut_model->groups,
 				EShortcutModelGroup, group_num);
@@ -252,7 +252,10 @@ e_shortcut_model_free_group	(EShortcutModel	*shortcut_model,
 				       EShortcutModelItem, item_num);
 		g_free (item->name);
 		g_free (item->url);
+		if (item->image)
+			g_object_unref (item->image);
 	}
+	g_array_free (group->items, TRUE);
 }
 
 
@@ -264,7 +267,7 @@ e_shortcut_model_add_group	(EShortcutModel	*shortcut_model,
 	g_return_val_if_fail (E_IS_SHORTCUT_MODEL (shortcut_model), -1);
 	g_return_val_if_fail (group_name != NULL, -1);
 
-	if (position == -1 || position > shortcut_model->groups->len)
+	if (position == -1 || position > (gint) shortcut_model->groups->len)
 		position = shortcut_model->groups->len;
 
 	g_signal_emit (shortcut_model,
@@ -284,7 +287,7 @@ e_shortcut_model_real_add_group	(EShortcutModel	*shortcut_model,
 
 	g_return_if_fail (E_IS_SHORTCUT_MODEL (shortcut_model));
 	g_return_if_fail (group_num >= 0);
-	g_return_if_fail (group_num <= shortcut_model->groups->len);
+	g_return_if_fail (group_num <= (gint) shortcut_model->groups->len);
 	g_return_if_fail (group_name != NULL);
 
 	g_array_insert_val (shortcut_model->groups, group_num, tmp_group);
@@ -304,7 +307,7 @@ e_shortcut_model_remove_group	(EShortcutModel	*shortcut_model,
 {
 	g_return_if_fail (E_IS_SHORTCUT_MODEL (shortcut_model));
 	g_return_if_fail (group_num >= 0);
-	g_return_if_fail (group_num < shortcut_model->groups->len);
+	g_return_if_fail (group_num < (gint) shortcut_model->groups->len);
 
 	g_signal_emit (shortcut_model,
 		       e_shortcut_model_signals[GROUP_REMOVED], 0,
@@ -318,7 +321,7 @@ e_shortcut_model_real_remove_group	(EShortcutModel	*shortcut_model,
 {
 	g_return_if_fail (E_IS_SHORTCUT_MODEL (shortcut_model));
 	g_return_if_fail (group_num >= 0);
-	g_return_if_fail (group_num < shortcut_model->groups->len);
+	g_return_if_fail (group_num < (gint) shortcut_model->groups->len);
 
 	e_shortcut_model_free_group (shortcut_model, group_num);
 	g_array_remove_index (shortcut_model->groups, group_num);
@@ -337,14 +340,14 @@ e_shortcut_model_add_item	(EShortcutModel	*shortcut_model,
 
 	g_return_val_if_fail (E_IS_SHORTCUT_MODEL (shortcut_model), -1);
 	g_return_val_if_fail (group_num >= 0, -1);
-	g_return_val_if_fail (group_num < shortcut_model->groups->len, -1);
+	g_return_val_if_fail (group_num < (gint) shortcut_model->groups->len, -1);
 	g_return_val_if_fail (item_url != NULL, -1);
 	g_return_val_if_fail (item_name != NULL, -1);
 
 	group = &g_array_index (shortcut_model->groups,
 				EShortcutModelGroup, group_num);
 
-	if (position == -1 || position > group->items->len)
+	if (position == -1 || position > (gint) group->items->len)
 		position = group->items->len;
 
 	g_signal_emit (shortcut_model,
@@ -368,7 +371,7 @@ e_shortcut_model_real_add_item	(EShortcutModel	*shortcut_model,
 
 	g_return_if_fail (E_IS_SHORTCUT_MODEL (shortcut_model));
 	g_return_if_fail (group_num >= 0);
-	g_return_if_fail (group_num < shortcut_model->groups->len);
+	g_return_if_fail (group_num < (gint) shortcut_model->groups->len);
 	g_return_if_fail (item_url != NULL);
 	g_return_if_fail (item_name != NULL);
 
@@ -376,7 +379,7 @@ e_shortcut_model_real_add_item	(EShortcutModel	*shortcut_model,
 				EShortcutModelGroup, group_num);
 
 	g_return_if_fail (item_num >= 0);
-	g_return_if_fail (item_num <= group->items->len);
+	g_return_if_fail (item_num <= (gint) group->items->len);
 
 	g_array_insert_val (group->items, item_num, tmp_item);
 
@@ -387,7 +390,7 @@ e_shortcut_model_real_add_item	(EShortcutModel	*shortcut_model,
 	item->url = g_strdup (item_url);
 
 	if (item_image != NULL)
-		item->image = gdk_pixbuf_ref (item_image);
+		item->image = g_object_ref (item_image);
 	else
 		item->image = NULL;
 }
@@ -414,13 +417,13 @@ e_shortcut_model_real_remove_item	(EShortcutModel	 *shortcut_model,
 
 	g_return_if_fail (E_IS_SHORTCUT_MODEL (shortcut_model));
 	g_return_if_fail (group_num >= 0);
-	g_return_if_fail (group_num < shortcut_model->groups->len);
+	g_return_if_fail (group_num < (gint) shortcut_model->groups->len);
 
 	group = &g_array_index (shortcut_model->groups,
 				EShortcutModelGroup, group_num);
 
 	g_return_if_fail (item_num >= 0);
-	g_return_if_fail (item_num < group->items->len);
+	g_return_if_fail (item_num < (gint) group->items->len);
 
 	item = &g_array_index (group->items,
 			       EShortcutModelItem, item_num);
@@ -444,7 +447,7 @@ e_shortcut_model_real_update_item (EShortcutModel *shortcut_model,
 
 	g_return_if_fail (E_IS_SHORTCUT_MODEL (shortcut_model));
 	g_return_if_fail (group_num >= 0);
-	g_return_if_fail (group_num < shortcut_model->groups->len);
+	g_return_if_fail (group_num < (gint) shortcut_model->groups->len);
 	g_return_if_fail (item_url != NULL);
 	g_return_if_fail (item_name != NULL);
 
@@ -452,7 +455,7 @@ e_shortcut_model_real_update_item (EShortcutModel *shortcut_model,
 				EShortcutModelGroup, group_num);
 
 	g_return_if_fail (item_num >= 0);
-	g_return_if_fail (item_num <= group->items->len);
+	g_return_if_fail (item_num < (gint) group->items->len);
 
 	item = &g_array_index (group->items,
 			       EShortcutModelItem, item_num);
@@ -460,16 +463,14 @@ e_shortcut_model_real_update_item (EShortcutModel *shortcut_model,
 	g_free (item->name);
 	g_free (item->url);
 
+	if (item_image != NULL)
+		g_object_ref (item_image);
 	if (item->image != NULL)
-		gdk_pixbuf_unref (item->image);
+		g_object_unref (item->image);
 
 	item->name = g_strdup (item_name);
 	item->url = g_strdup (item_url);
-
-	if (item->image != NULL)
-		item->image = gdk_pixbuf_ref (item_image);
-	else
-		item->image = NULL;
+	item->image = item_image;
 }
 
 void
@@ -483,7 +484,7 @@ e_shortcut_model_update_item (EShortcutModel *shortcut_model,
 
 	g_return_if_fail (E_IS_SHORTCUT_MODEL (shortcut_model));
 	g_return_if_fail (group_num >= 0);
-	g_return_if_fail (group_num < shortcut_model->groups->len);
+	g_return_if_fail (group_num < (gint) shortcut_model->groups->len);
 	g_return_if_fail (item_url != NULL);
 	g_return_if_fail (item_name != NULL);
 			  
@@ -526,7 +527,7 @@ e_shortcut_model_real_get_num_items	(EShortcutModel *shortcut_model,
 	EShortcutModelGroup *group;
 
 	g_return_val_if_fail (group_num >= 0, 0);
-	g_return_val_if_fail (group_num < shortcut_model->groups->len, 0);
+	g_return_val_if_fail (group_num < (gint) shortcut_model->groups->len, 0);
 
 	group = &g_array_index (shortcut_model->groups,
 				EShortcutModelGroup, group_num);
@@ -553,7 +554,7 @@ e_shortcut_model_real_get_group_name	(EShortcutModel *shortcut_model,
 	EShortcutModelGroup *group;
 
 	g_return_val_if_fail (group_num >= 0, NULL);
-	g_return_val_if_fail (group_num < shortcut_model->groups->len, NULL);
+	g_return_val_if_fail (group_num < (gint) shortcut_model->groups->len, NULL);
 
 	group = &g_array_index (shortcut_model->groups,
 				EShortcutModelGroup, group_num);
@@ -590,13 +591,13 @@ e_shortcut_model_real_get_item_info	(EShortcutModel *shortcut_model,
 	EShortcutModelItem *item;
 
 	g_return_if_fail (group_num >= 0);
-	g_return_if_fail (group_num < shortcut_model->groups->len);
+	g_return_if_fail (group_num < (gint) shortcut_model->groups->len);
 
 	group = &g_array_index (shortcut_model->groups,
 				EShortcutModelGroup, group_num);
 
 	g_return_if_fail (item_num >= 0);
-	g_return_if_fail (item_num < group->items->len);
+	g_return_if_fail (item_num < (gint) group->items->len);
 
 	item = &g_array_index (group->items,
 			       EShortcutModelItem, item_num);
@@ -608,6 +609,6 @@ e_shortcut_model_real_get_item_info	(EShortcutModel *shortcut_model,
 		*item_name = g_strdup (item->name);
 
 	if (item_image)
-		*item_image = item->image ? gdk_pixbuf_ref (item->image) : NULL;
+		*item_image = item->image ? g_object_ref (item->image) : NULL;
 }
 

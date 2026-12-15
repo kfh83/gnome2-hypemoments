@@ -106,6 +106,8 @@ ets_dispose (GObject *object)
 		g_object_unref(ets->source);
 	ets->source = NULL;
 
+	ets_clean (ets);
+
 	G_OBJECT_CLASS (parent_class)->dispose (object);
 }
 

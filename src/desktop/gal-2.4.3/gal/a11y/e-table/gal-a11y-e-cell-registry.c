@@ -27,12 +27,15 @@ gal_a11y_e_cell_registry_finalize (GObject *obj)
 
 	g_hash_table_destroy (registry->priv->table);
 	g_free (registry->priv);
+
+	if (parent_class->finalize)
+		parent_class->finalize (obj);
 }
 
 static void
-gal_a11y_e_cell_registry_class_init (GalA11yECellRegistryClass *klass)
+gal_a11y_e_cell_registry_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *object_class = G_OBJECT_CLASS (klass);
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 
 	parent_class = g_type_class_ref (PARENT_TYPE);
 
@@ -40,8 +43,10 @@ gal_a11y_e_cell_registry_class_init (GalA11yECellRegistryClass *klass)
 }
 
 static void
-gal_a11y_e_cell_registry_init (GalA11yECellRegistry *registry)
+gal_a11y_e_cell_registry_init (GTypeInstance *instance, gpointer g_class)
 {
+	GalA11yECellRegistry *registry = GAL_A11Y_E_CELL_REGISTRY (instance);
+
 	registry->priv = g_new (GalA11yECellRegistryPrivate, 1);
 	registry->priv->table = g_hash_table_new (NULL, NULL);
 }
@@ -58,26 +63,27 @@ gal_a11y_e_cell_registry_init (GalA11yECellRegistry *registry)
 GType
 gal_a11y_e_cell_registry_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
-		GTypeInfo info = {
+	if (g_once_init_enter (&type_id)) {
+		static const GTypeInfo info = {
 			sizeof (GalA11yECellRegistryClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) gal_a11y_e_cell_registry_class_init,
-			(GClassFinalizeFunc) NULL,
+			NULL,
+			NULL,
+			gal_a11y_e_cell_registry_class_init,
+			NULL,
 			NULL, /* class_data */
 			sizeof (GalA11yECellRegistry),
 			0,
-			(GInstanceInitFunc) gal_a11y_e_cell_registry_init,
+			gal_a11y_e_cell_registry_init,
 			NULL /* value_cell */
 		};
 
-		type = g_type_register_static (PARENT_TYPE, "GalA11yECellRegistry", &info, 0);
+		GType type = g_type_register_static (PARENT_TYPE, "GalA11yECellRegistry", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return type_id;
 }
 
 static void
@@ -108,7 +114,7 @@ gal_a11y_e_cell_registry_get_object     (GalA11yECellRegistry     *registry,
 
 	type = GTK_OBJECT_TYPE (cell_view->ecell);
 	while (func == NULL && type != 0) {
-		func = g_hash_table_lookup (registry->priv->table, GINT_TO_POINTER (type));
+		func = g_hash_table_lookup (registry->priv->table, GSIZE_TO_POINTER (type));
 		type = g_type_parent (type);
 	}
 
@@ -128,5 +134,5 @@ gal_a11y_e_cell_registry_add_cell_type  (GalA11yECellRegistry     *registry,
 		registry = default_registry;
 	}
 
-	g_hash_table_insert (registry->priv->table, GINT_TO_POINTER (type), func);
+	g_hash_table_insert (registry->priv->table, GSIZE_TO_POINTER (type), func);
 }

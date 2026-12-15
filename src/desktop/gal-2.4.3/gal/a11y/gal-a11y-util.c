@@ -18,14 +18,16 @@ gal_a11y_type_register_static_with_private  (GType            parent_type,
 					     gint            *priv_offset)
 {
 	GTypeQuery query;
+	gint aligned_size;
 
 	g_type_query (parent_type, &query);
 
+	aligned_size = (query.instance_size + sizeof (gpointer) - 1) & ~(sizeof (gpointer) - 1);
 	info->class_size = query.class_size;
-	info->instance_size = query.instance_size + priv_size;
+	info->instance_size = aligned_size + priv_size;
 
 	if (priv_offset)
-		*priv_offset = query.instance_size;
+		*priv_offset = aligned_size;
 
 	return g_type_register_static (parent_type, type_name, info, flags);
 }

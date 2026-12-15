@@ -233,11 +233,23 @@ e_sorter_array_new (ECompareRowsFunc compare, gpointer closure)
 }
 
 static void
+esa_finalize (GObject *object)
+{
+	e_sorter_array_clean (E_SORTER_ARRAY (object));
+
+	if (G_OBJECT_CLASS (parent_class)->finalize)
+		G_OBJECT_CLASS (parent_class)->finalize (object);
+}
+
+static void
 esa_class_init (ESorterArrayClass *klass)
 {
+	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	ESorterClass *sorter_class = E_SORTER_CLASS(klass);
 
 	parent_class                            = g_type_class_ref (PARENT_TYPE);
+
+	object_class->finalize                  = esa_finalize;
 
 	sorter_class->model_to_sorted           = esa_model_to_sorted           ;
 	sorter_class->sorted_to_model           = esa_sorted_to_model           ;

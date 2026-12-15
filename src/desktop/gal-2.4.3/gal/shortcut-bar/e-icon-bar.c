@@ -27,6 +27,7 @@
  */
 
 #include <config.h>
+#include <math.h>
 
 #include "e-icon-bar.h"
 
@@ -280,7 +281,7 @@ static void
 e_icon_bar_dispose (GObject *object)
 {
 	EIconBar *icon_bar;
-	int item_num;
+	guint item_num;
 	EIconBarItem *item;
 
 	icon_bar = E_ICON_BAR (object);
@@ -413,7 +414,7 @@ e_icon_bar_recalc_item_positions (EIconBar *icon_bar)
 
 	/* Now step through the items, setting the y positions. */
 	y = icon_bar->spacing;
-	for (item_num = 0; item_num < icon_bar->items->len; item_num++) {
+	for (item_num = 0; item_num < (gint) icon_bar->items->len; item_num++) {
 		item = &g_array_index (icon_bar->items,
 				       EIconBarItem, item_num);
 
@@ -565,7 +566,7 @@ static void
 e_icon_bar_style_set (GtkWidget *widget, GtkStyle *previous_style) {
 	EIconBar *icon_bar;
 	EIconBarItem *item;
-	gint item_num;	
+	guint item_num;	
 	GdkPixbuf *flattened;
 	GtkStyle *style = widget->style;
 	GdkColormap *colormap;
@@ -592,7 +593,7 @@ e_icon_bar_style_set (GtkWidget *widget, GtkStyle *previous_style) {
 
 		if (flattened)
 			/* the canvas item holds the reference now */
-			gdk_pixbuf_unref (flattened);
+			g_object_unref (flattened);
 
 	}
 
@@ -677,7 +678,7 @@ e_icon_bar_add_item (EIconBar	    *icon_bar,
 
 	item.pixbuf = image;
 	if (image)
-		gdk_pixbuf_ref (image);
+		g_object_ref (image);
 
 	flattened = flatten_alpha (image,
 				   rgb_from_gdk_color (&style->bg [GTK_STATE_ACTIVE]));
@@ -692,7 +693,7 @@ e_icon_bar_add_item (EIconBar	    *icon_bar,
 
 	if (flattened)
 		/* the canvas item holds the reference now */
-		gdk_pixbuf_unref (flattened);
+		g_object_unref (flattened);
 
 	g_signal_connect (item.image, "event",
 			  G_CALLBACK (e_icon_bar_on_item_event),
@@ -737,9 +738,9 @@ e_icon_bar_reorder_item		(EIconBar	  *icon_bar,
 
 	g_return_if_fail (E_IS_ICON_BAR (icon_bar));
 	g_return_if_fail (item_num >= 0);
-	g_return_if_fail (item_num < icon_bar->items->len);
+	g_return_if_fail (item_num < (gint) icon_bar->items->len);
 	g_return_if_fail (new_position >= -1);
-	g_return_if_fail (new_position < icon_bar->items->len);
+	g_return_if_fail (new_position < (gint) icon_bar->items->len);
 
 	tmp_item = g_array_index (icon_bar->items, EIconBarItem, item_num);
 	g_array_remove_index (icon_bar->items, item_num);
@@ -768,7 +769,7 @@ e_icon_bar_remove_item		(EIconBar	  *icon_bar,
 
 	g_return_if_fail (E_IS_ICON_BAR (icon_bar));
 	g_return_if_fail (item_num >= 0);
-	g_return_if_fail (item_num < icon_bar->items->len);
+	g_return_if_fail (item_num < (gint) icon_bar->items->len);
 
 	item = &g_array_index (icon_bar->items, EIconBarItem, item_num);
 
@@ -777,7 +778,7 @@ e_icon_bar_remove_item		(EIconBar	  *icon_bar,
 
 	gtk_object_destroy (GTK_OBJECT (item->text));
 	gtk_object_destroy (GTK_OBJECT (item->image));
-	gdk_pixbuf_unref (item->pixbuf);
+	g_object_unref (item->pixbuf);
 
 	g_array_remove_index (icon_bar->items, item_num);
 
@@ -802,7 +803,7 @@ e_icon_bar_get_item_image	(EIconBar	  *icon_bar,
 
 	g_return_val_if_fail (E_IS_ICON_BAR (icon_bar), NULL);
 	g_return_val_if_fail (item_num >= 0, NULL);
-	g_return_val_if_fail (item_num < icon_bar->items->len, NULL);
+	g_return_val_if_fail (item_num < (gint) icon_bar->items->len, NULL);
 
 	item = &g_array_index (icon_bar->items, EIconBarItem, item_num);
 	g_object_get (item->image,
@@ -831,7 +832,7 @@ e_icon_bar_set_item_image	(EIconBar	  *icon_bar,
 
 	g_return_if_fail (E_IS_ICON_BAR (icon_bar));
 	g_return_if_fail (item_num >= 0);
-	g_return_if_fail (item_num < icon_bar->items->len);
+	g_return_if_fail (item_num < (gint) icon_bar->items->len);
 
 	item = &g_array_index (icon_bar->items, EIconBarItem, item_num);
 
@@ -843,7 +844,7 @@ e_icon_bar_set_item_image	(EIconBar	  *icon_bar,
 			       NULL);
 
 	if (flattened)
-		gdk_pixbuf_unref (flattened);
+		g_object_unref (flattened);
 }
 
 
@@ -865,7 +866,7 @@ e_icon_bar_get_item_text	(EIconBar	  *icon_bar,
 
 	g_return_val_if_fail (E_IS_ICON_BAR (icon_bar), NULL);
 	g_return_val_if_fail (item_num >= 0, NULL);
-	g_return_val_if_fail (item_num < icon_bar->items->len, NULL);
+	g_return_val_if_fail (item_num < (gint) icon_bar->items->len, NULL);
 
 	item = &g_array_index (icon_bar->items, EIconBarItem, item_num);
 	g_object_get (item->text,
@@ -893,7 +894,7 @@ e_icon_bar_set_item_text	(EIconBar	  *icon_bar,
 
 	g_return_if_fail (E_IS_ICON_BAR (icon_bar));
 	g_return_if_fail (item_num >= 0);
-	g_return_if_fail (item_num < icon_bar->items->len);
+	g_return_if_fail (item_num < (gint) icon_bar->items->len);
 
 	item = &g_array_index (icon_bar->items, EIconBarItem, item_num);
 	gnome_canvas_item_set (item->text,
@@ -918,7 +919,7 @@ e_icon_bar_get_item_data	(EIconBar	  *icon_bar,
 
 	g_return_val_if_fail (E_IS_ICON_BAR (icon_bar), NULL);
 	g_return_val_if_fail (item_num >= 0, NULL);
-	g_return_val_if_fail (item_num < icon_bar->items->len, NULL);
+	g_return_val_if_fail (item_num < (gint) icon_bar->items->len, NULL);
 
 	item = &g_array_index (icon_bar->items, EIconBarItem, item_num);
 	return item->data;
@@ -962,7 +963,7 @@ e_icon_bar_set_item_data_full	(EIconBar	  *icon_bar,
 
 	g_return_if_fail (E_IS_ICON_BAR (icon_bar));
 	g_return_if_fail (item_num >= 0);
-	g_return_if_fail (item_num < icon_bar->items->len);
+	g_return_if_fail (item_num < (gint) icon_bar->items->len);
 
 	item = &g_array_index (icon_bar->items, EIconBarItem, item_num);
 
@@ -977,9 +978,6 @@ e_icon_bar_set_item_data_full	(EIconBar	  *icon_bar,
 static void
 e_icon_bar_reflow (ECanvas *canvas)
 {
-#if 0
-	gtk_widget_queue_resize (GTK_WIDGET (canvas));
-#endif
 }
 
 				       
@@ -989,7 +987,7 @@ e_icon_bar_find_item (EIconBar *icon_bar,
 		      GnomeCanvasItem *canvas_item)
 {
 	EIconBarItem *item;
-	gint item_num;
+	guint item_num;
 
 	for (item_num = 0; item_num < icon_bar->items->len; item_num++) {
 		item = &g_array_index (icon_bar->items,
@@ -1148,8 +1146,8 @@ e_icon_bar_item_motion (EIconBar *icon_bar,
 	if (event && event->motion.state & GDK_BUTTON1_MASK
 	    && icon_bar->pressed_item_num != -1) {
 		if (icon_bar->enable_drags
-		    && (abs (event->motion.x - icon_bar->pressed_x) > E_ICON_BAR_DRAG_START_OFFSET
-			|| abs (event->motion.y - icon_bar->pressed_y) > E_ICON_BAR_DRAG_START_OFFSET)) {
+		    && (fabs (event->motion.x - icon_bar->pressed_x) > E_ICON_BAR_DRAG_START_OFFSET
+			|| fabs (event->motion.y - icon_bar->pressed_y) > E_ICON_BAR_DRAG_START_OFFSET)) {
 			icon_bar->dragged_item_num = icon_bar->pressed_item_num;
 
 			/* We ungrab the pointer and emit the item-dragged
@@ -1199,7 +1197,7 @@ e_icon_bar_find_item_at_position (EIconBar *icon_bar,
 				  gint *before_item)
 {
 	EIconBarItem *item = NULL;
-	gint item_num;
+	guint item_num;
 
 	if (before_item)
 		*before_item = -1;
@@ -1370,7 +1368,7 @@ e_icon_bar_start_editing_item (EIconBar *icon_bar,
 
 	g_return_if_fail (E_IS_ICON_BAR (icon_bar));
 	g_return_if_fail (item_num >= 0);
-	g_return_if_fail (item_num < icon_bar->items->len);
+	g_return_if_fail (item_num < (gint) icon_bar->items->len);
 
 	item = &g_array_index (icon_bar->items,
 			       EIconBarItem, item_num);
@@ -1390,15 +1388,11 @@ void
 e_icon_bar_stop_editing_item (EIconBar *icon_bar,
 			      gboolean  accept)
 {
-	EIconBarItem *item;
 	GtkWidget *toplevel;
 
 	g_return_if_fail (E_IS_ICON_BAR (icon_bar));
 
 	if (icon_bar->editing_item_num != -1) {
-		item = &g_array_index (icon_bar->items, EIconBarItem,
-				       icon_bar->editing_item_num);
-
 		toplevel = gtk_widget_get_toplevel (GTK_WIDGET (icon_bar));
 		if (toplevel && GTK_IS_WINDOW (toplevel))
 			gtk_window_set_focus (GTK_WINDOW (toplevel), NULL);
@@ -1540,7 +1534,6 @@ e_icon_bar_drag_motion (GtkWidget      *widget,
 			guint           time)
 {
 	EIconBar *icon_bar;
-	GdkDragAction action;
 	gint item_num, before_item;
 	gint scroll_x, scroll_y;
 
@@ -1560,8 +1553,6 @@ e_icon_bar_drag_motion (GtkWidget      *widget,
 
 	e_icon_bar_item_motion (icon_bar, item_num, NULL);
 	e_icon_bar_set_dragging_before_item (icon_bar, before_item);
-
-	action = 0;
 
 	/* Check if the mouse is at the top or bottom of the bar, and if it is
 	   scroll up/down. */

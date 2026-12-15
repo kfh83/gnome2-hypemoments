@@ -104,8 +104,13 @@ pixmap_clicked (GtkWidget *button, PixmapCombo *pc)
 static GtkWidget *
 image_from_data (guint8 const *data)
 {
-	GdkPixbuf *pixbuf = gdk_pixbuf_new_from_inline (-1,  data, FALSE, NULL);
-	GtkWidget *image = gtk_image_new_from_pixbuf (pixbuf);
+	GdkPixbuf *pixbuf;
+	GtkWidget *image;
+
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+	pixbuf = gdk_pixbuf_new_from_inline (-1, data, FALSE, NULL);
+	G_GNUC_END_IGNORE_DEPRECATIONS
+	image = gtk_image_new_from_pixbuf (pixbuf);
 	g_object_unref (pixbuf);
 	return image;
 }

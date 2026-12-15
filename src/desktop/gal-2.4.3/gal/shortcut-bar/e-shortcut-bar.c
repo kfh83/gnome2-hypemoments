@@ -392,7 +392,7 @@ e_shortcut_bar_set_model (EShortcutBar *shortcut_bar,
 			g_free (item_url);
 			g_free (item_name);
 			if (item_image != NULL)
-				gdk_pixbuf_unref (item_image);
+				g_object_unref (item_image);
 		}
 	}
 }
@@ -492,7 +492,7 @@ e_shortcut_bar_group_button_press (GtkWidget *widget,
 				   EShortcutBar *shortcut_bar)
 {
 	EGroupBar *group_bar;
-	int i;
+	guint i;
 
 	group_bar = E_GROUP_BAR (shortcut_bar);
 
@@ -627,7 +627,7 @@ e_shortcut_bar_add_item		(EShortcutBar	*shortcut_bar,
 
 	g_return_val_if_fail (E_IS_SHORTCUT_BAR (shortcut_bar), -1);
 	g_return_val_if_fail (group_num >= 0, -1);
-	g_return_val_if_fail (group_num < shortcut_bar->groups->len, -1);
+	g_return_val_if_fail (group_num < (gint) shortcut_bar->groups->len, -1);
 	g_return_val_if_fail (item_url != NULL, -1);
 	g_return_val_if_fail (item_name != NULL, -1);
 
@@ -653,7 +653,7 @@ e_shortcut_bar_remove_item	(EShortcutBar	*shortcut_bar,
 
 	g_return_if_fail (E_IS_SHORTCUT_BAR (shortcut_bar));
 	g_return_if_fail (group_num >= 0);
-	g_return_if_fail (group_num < shortcut_bar->groups->len);
+	g_return_if_fail (group_num < (gint) shortcut_bar->groups->len);
 
 	group = &g_array_index (shortcut_bar->groups,
 				EShortcutBarGroup, group_num);
@@ -671,11 +671,10 @@ e_shortcut_bar_update_item (EShortcutBar *shortcut_bar,
 {
 	EShortcutBarGroup *group;
 	EIconBar *icon_bar;
-	EIconBarItem *item;
 
 	g_return_if_fail (E_IS_SHORTCUT_BAR (shortcut_bar));
 	g_return_if_fail (group_num >= 0);
-	g_return_if_fail (group_num < shortcut_bar->groups->len);
+	g_return_if_fail (group_num < (gint) shortcut_bar->groups->len);
 	g_return_if_fail (item_url != NULL);
 	g_return_if_fail (item_name != NULL);
 
@@ -683,8 +682,6 @@ e_shortcut_bar_update_item (EShortcutBar *shortcut_bar,
 				EShortcutBarGroup, group_num);
 
 	icon_bar = E_ICON_BAR (group->icon_bar);
-
-	item = &g_array_index (icon_bar->items, EIconBarItem, item_num);
 
 	e_icon_bar_set_item_image (icon_bar, item_num, image);
 	e_icon_bar_set_item_text (icon_bar, item_num, item_name);
@@ -714,7 +711,7 @@ e_shortcut_bar_set_view_type (EShortcutBar *shortcut_bar,
 
 	g_return_if_fail (E_IS_SHORTCUT_BAR (shortcut_bar));
 	g_return_if_fail (group_num >= 0);
-	g_return_if_fail (group_num < shortcut_bar->groups->len);
+	g_return_if_fail (group_num < (gint) shortcut_bar->groups->len);
 
 	group = &g_array_index (shortcut_bar->groups,
 				EShortcutBarGroup, group_num);
@@ -731,7 +728,7 @@ e_shortcut_bar_get_view_type (EShortcutBar *shortcut_bar,
 
 	g_return_val_if_fail (E_IS_SHORTCUT_BAR (shortcut_bar), E_ICON_BAR_SMALL_ICONS);
 	g_return_val_if_fail (group_num >= 0, E_ICON_BAR_SMALL_ICONS);
-	g_return_val_if_fail (group_num < shortcut_bar->groups->len, E_ICON_BAR_SMALL_ICONS);
+	g_return_val_if_fail (group_num < (gint) shortcut_bar->groups->len, E_ICON_BAR_SMALL_ICONS);
 
 	group = &g_array_index (shortcut_bar->groups,
 				EShortcutBarGroup, group_num);
@@ -764,10 +761,6 @@ e_shortcut_bar_item_dragged (EIconBar *icon_bar,
 			     EShortcutBar *shortcut_bar)
 {
 	GtkTargetList *target_list;
-	gint group_num;
-
-	group_num = e_group_bar_get_group_num (E_GROUP_BAR (shortcut_bar),
-					       GTK_WIDGET (icon_bar)->parent);
 
 	shortcut_bar->dragged_url = g_strdup (e_icon_bar_get_item_data (icon_bar, item_num));
 	shortcut_bar->dragged_name = e_icon_bar_get_item_text (icon_bar, item_num);
@@ -795,7 +788,7 @@ e_shortcut_bar_on_drag_data_get (GtkWidget          *widget,
 		data = g_strdup_printf ("%s%c%s", shortcut_bar->dragged_name,
 					'\0', shortcut_bar->dragged_url);
 		gtk_selection_data_set (selection_data,	selection_data->target,
-					8, data,
+					8, (const guchar *) data,
 					strlen (shortcut_bar->dragged_name)
 					+ strlen (shortcut_bar->dragged_url)
 					+ 2);
@@ -816,7 +809,6 @@ e_shortcut_bar_on_drag_motion (GtkWidget          *widget,
 	gboolean signal_retval;
 	gint group_num, position, before_item;
 	gint scroll_x, scroll_y;
-	GdkDragAction action;
 
 	icon_bar = E_ICON_BAR (widget);
 
@@ -833,8 +825,6 @@ e_shortcut_bar_on_drag_motion (GtkWidget          *widget,
 		gdk_drag_status (context, 0, time);
 		return TRUE;
 	}
- 
-	action = 0;
 
 	/* If we are between icons, we can just choose the action by ourselves
 	   if it's an E-SHORTCUT.  */
@@ -930,7 +920,7 @@ e_shortcut_bar_on_drag_data_received  (GtkWidget          *widget,
 	if (position == -1
 	    && strcmp (target_type, "E-SHORTCUT") == 0
 	    && data->length >= 0 && data->format == 8) {
-		item_name = data->data;
+		item_name = (gchar *) data->data;
 		item_url = item_name + strlen (item_name) + 1;
 
 		g_signal_emit (shortcut_bar,
@@ -997,7 +987,7 @@ e_shortcut_bar_start_editing_item (EShortcutBar *shortcut_bar,
 
 	g_return_if_fail (E_IS_SHORTCUT_BAR (shortcut_bar));
 	g_return_if_fail (group_num >= 0);
-	g_return_if_fail (group_num < shortcut_bar->groups->len);
+	g_return_if_fail (group_num < (gint) shortcut_bar->groups->len);
 
 	group = &g_array_index (shortcut_bar->groups,
 				EShortcutBarGroup, group_num);
@@ -1012,7 +1002,7 @@ e_shortcut_bar_stop_editing (GtkWidget *button,
 			     EShortcutBar *shortcut_bar)
 {
 	EShortcutBarGroup *group;
-	gint group_num;
+	guint group_num;
 
 	for (group_num = 0;
 	     group_num < shortcut_bar->groups->len;
@@ -1031,7 +1021,7 @@ e_shortcut_bar_set_enable_drags    (EShortcutBar	 *shortcut_bar,
 				    gboolean	          enable_drags)
 {
 	EShortcutBarGroup *group;
-	gint group_num;
+	guint group_num;
 
 	g_return_if_fail (E_IS_SHORTCUT_BAR (shortcut_bar));
 

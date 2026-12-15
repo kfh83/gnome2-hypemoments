@@ -292,27 +292,6 @@ eti_get_cell_background_color (ETableItem *eti, int row, int col, gboolean selec
 	return background;
 }
 
-inline static GdkColor *
-eti_get_cell_foreground_color (ETableItem *eti, int row, int col, gboolean selected, gboolean *allocated)
-{
-	GtkWidget *canvas = GTK_WIDGET(GNOME_CANVAS_ITEM(eti)->canvas);
-	GdkColor *foreground;
-
-	if (allocated)
-		*allocated = FALSE;
-
-	if (selected){
-		if (GTK_WIDGET_HAS_FOCUS (canvas))
-			foreground = &canvas->style->fg [GTK_STATE_SELECTED];
-		else
-			foreground = &canvas->style->fg [GTK_STATE_ACTIVE];
-	} else {
-		foreground = &canvas->style->text [GTK_STATE_NORMAL];
-	}
-
-	return foreground;
-}
-
 static void
 eti_free_save_state (ETableItem *eti)
 {
@@ -916,13 +895,7 @@ eti_show_cursor (ETableItem *eti, int delay)
 		return;
 	}
 	
-#if 0
-	g_object_get(eti->selection,
-		     "cursor_row", &cursor_row,
-		     NULL);
-#else
 	cursor_row = e_selection_model_cursor_row (eti->selection);
-#endif
 
 	d(g_print ("%s: cursor row: %d\n", __FUNCTION__, cursor_row));
 
@@ -1462,11 +1435,9 @@ eti_dispose (GObject *object)
 static void
 eti_set_property (GObject *object, guint prop_id, const GValue *value, GParamSpec *pspec)
 {
-	GnomeCanvasItem *item;
 	ETableItem *eti;
 	int cursor_col;
 
-	item = GNOME_CANVAS_ITEM (object);
 	eti = E_TABLE_ITEM (object);
 
 	switch (prop_id){
@@ -1548,11 +1519,9 @@ eti_set_property (GObject *object, guint prop_id, const GValue *value, GParamSpe
 static void
 eti_get_property (GObject *object, guint prop_id, GValue *value, GParamSpec *pspec)
 {
-	GnomeCanvasItem *item;
 	ETableItem *eti;
 	int row;
 
-	item = GNOME_CANVAS_ITEM (object);
 	eti = E_TABLE_ITEM (object);
 
 	switch (prop_id){
@@ -2483,9 +2452,6 @@ eti_event (GnomeCanvasItem *item, GdkEvent *e)
 
 	case GDK_2BUTTON_PRESS: {
 		int model_col, model_row;
-#if 0
-		double x1, y1;
-#endif
 
 		d(g_print("%s: GDK_2BUTTON_PRESS received, button %d\n", __FUNCTION__, e->button.button));
 
@@ -2501,11 +2467,6 @@ eti_event (GnomeCanvasItem *item, GdkEvent *e)
 		if (eti->click_count >= 2) {
 
 			gnome_canvas_item_w2i (item, &e->button.x, &e->button.y);
-
-#if 0
-			if (!find_cell (eti, e->button.x, e->button.y, &current_col, &current_row, &x1, &y1))
-				return TRUE;
-#endif
 
 			g_object_get(eti->selection,
 				     "cursor_row", &model_row,
@@ -2549,8 +2510,8 @@ eti_event (GnomeCanvasItem *item, GdkEvent *e)
 		gnome_canvas_item_w2i (item, &e->motion.x, &e->motion.y);
 
 		if (eti->maybe_in_drag) {
-			if (abs (e->motion.x - eti->drag_x) >= 3 ||
-			    abs (e->motion.y - eti->drag_y) >= 3) {
+			if (fabs (e->motion.x - eti->drag_x) >= 3 ||
+			    fabs (e->motion.y - eti->drag_y) >= 3) {
 				gint drag_handled;
 
 				eti->maybe_in_drag = 0;
@@ -3202,13 +3163,11 @@ static void
 eti_cursor_change (ESelectionModel *selection, int row, int col, ETableItem *eti)
 {
 	int view_row;
-	int view_col;
 
 	if (!(GTK_OBJECT_FLAGS(eti) & GNOME_CANVAS_ITEM_REALIZED))
 		return;
 
 	view_row = model_to_view_row(eti, row);
-	view_col = model_to_view_col(eti, col);
 	
 	if (eti->old_cursor_row != -1 && view_row != eti->old_cursor_row)
 		e_table_item_redraw_row (eti, eti->old_cursor_row);

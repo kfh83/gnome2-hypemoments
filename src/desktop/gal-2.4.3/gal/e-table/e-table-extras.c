@@ -48,13 +48,21 @@ cell_hash_free(gchar	*key,
 }
 
 static void
+key_hash_free (gpointer key,
+	       gpointer value,
+	       gpointer user_data)
+{
+	g_free (key);
+}
+
+static void
 pixbuf_hash_free(gchar	*key,
 		 GdkPixbuf *pixbuf,
 		 gpointer	user_data)
 {
 	g_free(key);
 	if (pixbuf)
-		gdk_pixbuf_unref(pixbuf);
+		g_object_unref(pixbuf);
 }
 
 static void
@@ -68,12 +76,12 @@ ete_finalize (GObject *object)
 	}
 
 	if (ete->compares) {
-		g_hash_table_foreach (ete->compares, (GHFunc) g_free, NULL);
+		g_hash_table_foreach (ete->compares, key_hash_free, NULL);
 		g_hash_table_destroy (ete->compares);
 	}
 
 	if (ete->searches) {
-		g_hash_table_foreach (ete->searches, (GHFunc) g_free, NULL);
+		g_hash_table_foreach (ete->searches, key_hash_free, NULL);
 		g_hash_table_destroy (ete->searches);
 	}
 
@@ -276,11 +284,11 @@ e_table_extras_add_pixbuf     (ETableExtras *extras,
 		g_hash_table_remove (extras->cells, old_key);
 		g_free (old_key);
 		if (old_pixbuf)
-			gdk_pixbuf_unref (old_pixbuf);
+			g_object_unref (old_pixbuf);
 	}
 
 	if (pixbuf)
-		gdk_pixbuf_ref(pixbuf);
+		g_object_ref(pixbuf);
 	g_hash_table_insert (extras->pixbufs, g_strdup(id), pixbuf);
 }
 

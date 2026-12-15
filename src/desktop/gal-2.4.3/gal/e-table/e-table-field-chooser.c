@@ -59,10 +59,8 @@ static void
 e_table_field_chooser_class_init (ETableFieldChooserClass *klass)
 {
 	GObjectClass *object_class;
-	GtkVBoxClass *vbox_class;
 
 	object_class = (GObjectClass*) klass;
-	vbox_class = (GtkVBoxClass *) klass;
 
 	glade_init();
 
@@ -153,9 +151,19 @@ e_table_field_chooser_init (ETableFieldChooser *etfc)
 {
 	GladeXML *gui;
 	GtkWidget *widget;
+	const char *gladedir;
+	char *filename;
 
-	gui = glade_xml_new (ETABLE_GLADEDIR "/e-table-field-chooser.glade", NULL, E_I18N_DOMAIN);
+	gladedir = g_getenv ("GAL_GLADEDIR");
+	if (!gladedir)
+		gladedir = ETABLE_GLADEDIR;
+	filename = g_build_filename (gladedir, "e-table-field-chooser.glade", NULL);
+	gui = glade_xml_new (filename, NULL, E_I18N_DOMAIN);
+	g_free (filename);
 	etfc->gui = gui;
+	if (!gui) {
+		return;
+	}
 
 	widget = glade_xml_get_widget(gui, "vbox-top");
 	if (!widget) {
@@ -287,7 +295,7 @@ e_table_field_chooser_get_property (GObject *object, guint prop_id, GValue *valu
 
 	switch (prop_id) {
 	case PROP_DND_CODE:
-		g_value_set_string (value, g_strdup (etfc->dnd_code));
+		g_value_set_string (value, etfc->dnd_code);
 		break;
 	case PROP_FULL_HEADER:
 		g_value_set_object (value, etfc->full_header);

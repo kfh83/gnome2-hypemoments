@@ -127,9 +127,12 @@ e_table_state_load_from_file    (ETableState *state,
 	doc = xmlParseFile (filename);
 	if (doc) {
 		xmlNode *node = xmlDocGetRootElement(doc);
-		e_table_state_load_from_node(state, node);
+		if (node) {
+			e_table_state_load_from_node(state, node);
+			xmlFreeDoc(doc);
+			return TRUE;
+		}
 		xmlFreeDoc(doc);
-		return TRUE;
 	}
 	return FALSE;
 }
@@ -142,7 +145,8 @@ e_table_state_load_from_string  (ETableState *state,
 	doc = xmlParseMemory ((char *) xml, strlen(xml));
 	if (doc) {
 		xmlNode *node = xmlDocGetRootElement(doc);
-		e_table_state_load_from_node(state, node);
+		if (node)
+			e_table_state_load_from_node(state, node);
 		xmlFreeDoc(doc);
 	}
 }
@@ -162,7 +166,7 @@ e_table_state_load_from_node (ETableState *state,
 	int i;
 
 	state_version = e_xml_get_double_prop_by_name_with_default (
-		node, "state-version", STATE_VERSION);
+		node, BAD_CAST "state-version", STATE_VERSION);
 
 	if (state->sort_info)
 		g_object_unref (state->sort_info);
@@ -170,18 +174,18 @@ e_table_state_load_from_node (ETableState *state,
 	state->sort_info = NULL;
 	children = node->xmlChildrenNode;
 	for (; children; children = children->next) {
-		if (!strcmp (children->name, "column")) {
+		if (!strcmp ((const char*) children->name, "column")) {
 			int_and_double *column_info = g_new(int_and_double, 1);
 
 			column_info->column = e_xml_get_integer_prop_by_name(
-				children, "source");
+				children, BAD_CAST "source");
 			column_info->expansion =
 				e_xml_get_double_prop_by_name_with_default(
-					children, "expansion", 1);
+					children, BAD_CAST "expansion", 1);
 
 			list = g_list_append (list, column_info);
 		} else if (state->sort_info == NULL &&
-			   !strcmp (children->name, "grouping")) {
+			   !strcmp ((const char*) children->name, "grouping")) {
 			state->sort_info = e_table_sort_info_new();
 			e_table_sort_info_load_from_node(
 				state->sort_info, children, state_version);
@@ -210,7 +214,7 @@ e_table_state_save_to_file      (ETableState *state,
 {
 	xmlDoc *doc;
 	
-	if ((doc = xmlNewDoc ("1.0")) == NULL)
+	if ((doc = xmlNewDoc (BAD_CAST "1.0")) == NULL)
 		return;
 	
 	xmlDocSetRootElement (doc, e_table_state_save_to_node (state, NULL));
@@ -228,12 +232,12 @@ e_table_state_save_to_string    (ETableState *state)
 	int length;
 	xmlDoc *doc;
 
-	doc = xmlNewDoc("1.0");
+	doc = xmlNewDoc(BAD_CAST "1.0");
 	xmlDocSetRootElement(doc, e_table_state_save_to_node(state, NULL));
 	xmlDocDumpMemory(doc, &string, &length);
 	xmlFreeDoc(doc);
 
-	ret_val = g_strdup(string);
+	ret_val = g_strdup ((const char *) string);
 	xmlFree(string);
 	return ret_val;
 }
@@ -246,21 +250,21 @@ e_table_state_save_to_node      (ETableState *state,
 	xmlNode *node;
 
 	if (parent)
-		node = xmlNewChild (parent, NULL, "ETableState", NULL);
+		node = xmlNewChild (parent, NULL, BAD_CAST "ETableState", NULL);
 	else
-		node = xmlNewNode (NULL, "ETableState");
+		node = xmlNewNode (NULL, BAD_CAST "ETableState");
 
-	e_xml_set_double_prop_by_name(node, "state-version", STATE_VERSION);
+	e_xml_set_double_prop_by_name(node, BAD_CAST "state-version", STATE_VERSION);
 
 	for (i = 0; i < state->col_count; i++) {
 		int column = state->columns[i];
 		double expansion = state->expansions[i];
 		xmlNode *new_node;
 
-		new_node = xmlNewChild(node, NULL, "column", NULL);
-		e_xml_set_integer_prop_by_name (new_node, "source", column);
+		new_node = xmlNewChild(node, NULL, BAD_CAST "column", NULL);
+		e_xml_set_integer_prop_by_name (new_node, BAD_CAST "source", column);
 		if (expansion >= -1)
-			e_xml_set_double_prop_by_name(new_node, "expansion", expansion);
+			e_xml_set_double_prop_by_name(new_node, BAD_CAST "expansion", expansion);
 	}
 
 

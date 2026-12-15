@@ -72,15 +72,6 @@
 #define ROWS 10
 #define COLS 4
 
-#if 0 /* For translators */
-char *headers [COLS] = {
-  N_("Email"),
-  N_("Full Name"),
-  N_("Address"),
-  N_("Phone"),
-};
-#endif
-
 #define SPEC "<ETableSpecification cursor-mode=\"line\" selection-mode=\"browse\" draw-focus=\"true\" allow-grouping=\"false\">				\
   <ETableColumn model_col=\"0\" _title=\"Email\"   expansion=\"1.0\" minimum_width=\"20\" resizable=\"true\" cell=\"string\"     compare=\"string\"/>	\
   <ETableColumn model_col=\"1\" _title=\"Full Name\" expansion=\"1.0\" minimum_width=\"20\" resizable=\"true\" cell=\"string\"   compare=\"string\"/>	\

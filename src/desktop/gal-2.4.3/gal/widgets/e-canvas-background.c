@@ -96,16 +96,16 @@ ecb_bounds (GnomeCanvasItem *item, double *x1, double *y1, double *x2, double *y
 	art_affine_point (&c2, &i2, i2c);
 
 	if (ecb->priv->x1 < 0)
-		c1.x = -(double)UINT_MAX;
+		c1.x = (double) G_MININT;
 
 	if (ecb->priv->y1 < 0)
-		c1.y = -(double)UINT_MAX;
+		c1.y = (double) G_MININT;
 
 	if (ecb->priv->x2 < 0)
-		c2.x = (double)UINT_MAX;
+		c2.x = (double) (G_MAXINT - 1);
 
 	if (ecb->priv->y2 < 0)
-		c2.y = (double)UINT_MAX;
+		c2.y = (double) (G_MAXINT - 1);
 
 	*x1 = c1.x;
 	*y1 = c1.y;
@@ -207,10 +207,10 @@ ecb_set_property (GObject *object,
 		if (g_value_get_string (value))
 			gdk_color_parse (g_value_get_string (value), &color);
 
-		ecb->priv->rgba = ((color.red & 0xff00) << 16 |
-				   (color.green & 0xff00) << 8 |
-				   (color.blue & 0xff00) |
-				   0xff);
+		ecb->priv->rgba = (((guint32)(color.red & 0xff00) << 16) |
+				   ((guint32)(color.green & 0xff00) << 8) |
+				   ((guint32)(color.blue & 0xff00)) |
+				   0xffU);
 		color_changed = TRUE;
 		break;
 
@@ -220,10 +220,10 @@ ecb_set_property (GObject *object,
 			color = *pcolor;
 		}
 
-		ecb->priv->rgba = ((color.red & 0xff00) << 16 |
-				   (color.green & 0xff00) << 8 |
-				   (color.blue & 0xff00) |
-				   0xff);
+		ecb->priv->rgba = (((guint32)(color.red & 0xff00) << 16) |
+				   ((guint32)(color.green & 0xff00) << 8) |
+				   ((guint32)(color.blue & 0xff00)) |
+				   0xffU);
 		color_changed = TRUE;
 		break;
 
@@ -274,15 +274,13 @@ ecb_get_property (GObject *object,
 		  GValue *value,
 		  GParamSpec *pspec)
 {
-	GnomeCanvasItem *item;
 	ECanvasBackground *ecb;
 
-	item = GNOME_CANVAS_ITEM (object);
 	ecb = E_CANVAS_BACKGROUND (object);
 
 	switch (prop_id){
 	case PROP_FILL_COLOR_GDK:
-		g_value_set_boxed (value, gdk_color_copy (&ecb->priv->color));
+		g_value_set_boxed (value, &ecb->priv->color);
 		break;
         case PROP_FILL_COLOR_RGBA:
 		g_value_set_uint (value, ecb->priv->rgba);

@@ -70,10 +70,10 @@ e_bit_array_delete_real(EBitArray *eba, int row, gboolean move_selection_mode)
 	int i;
 	int last;
 	int selected = FALSE;
-	if(eba->bit_count >= 0) {
+	if (eba->bit_count > 0 && row >= 0 && row < eba->bit_count && eba->data != NULL) {
 		guint32 bitmask;
 		box = row >> 5;
-		last = eba->bit_count >> 5;
+		last = (eba->bit_count - 1) >> 5;
 
 		/* Build bitmasks for the left and right half of the box */
 		bitmask = BITMASK_RIGHT(row) >> 1;
@@ -84,13 +84,12 @@ e_bit_array_delete_real(EBitArray *eba, int row, gboolean move_selection_mode)
 
 		/* Shift all words to the right of our box left one bit. */
 		if (box < last) {
-			eba->data[box] &= eba->data[box + 1] >> 31;
+			eba->data[box] |= eba->data[box + 1] >> 31;
 
 			for (i = box + 1; i < last; i++) {
 				eba->data[i] = (eba->data[i] << 1) | (eba->data[i + 1] >> 31);
 			}
-			/* this over-runs our memory! */
-			/*eba->data[i] = eba->data[i] << 1; */
+			eba->data[last] <<= 1;
 		}
 		eba->bit_count --;
 		/* Remove the last word if not needed. */
@@ -166,7 +165,7 @@ gboolean
 e_bit_array_value_at (EBitArray *eba,
 		      gint             n)
 {
-	if (eba->bit_count < n || eba->bit_count == 0)
+	if (n < 0 || n >= eba->bit_count || eba->data == NULL)
 		return 0;
 	else
 		return (eba->data[BOX(n)] >> OFFSET(n)) & 0x1;
@@ -187,7 +186,12 @@ e_bit_array_foreach (EBitArray *eba,
 		     gpointer         closure)
 {
 	int i;
-	int last = (eba->bit_count + 31) / 32;
+	int last;
+
+	if (!eba->data || eba->bit_count <= 0)
+		return;
+
+	last = (eba->bit_count + 31) / 32;
 	for (i = 0; i < last; i++) {
 		if (eba->data[i]) {
 			int j;
@@ -216,8 +220,8 @@ e_bit_array_clear(EBitArray *eba)
 	eba->bit_count = 0;
 }
 
-#define PART(x,n) (((x) & (0x01010101 << n)) >> n)
-#define SECTION(x, n) (((x) >> (n * 8)) & 0xff)
+#define PART(x,n) (((x) & (0x01010101U << (n))) >> (n))
+#define SECTION(x, n) (((x) >> ((n) * 8)) & 0xff)
 
 /** 
  * e_selection_model_selected_count
@@ -234,7 +238,7 @@ e_bit_array_selected_count (EBitArray *eba)
 	int i;
 	int last;
 
-	if (!eba->data)
+	if (!eba->data || eba->bit_count <= 0)
 		return 0;
 
 	count = 0;
@@ -265,6 +269,9 @@ e_bit_array_select_all (EBitArray *eba)
 {
 	int i;
 	
+	if (eba->bit_count <= 0)
+		return;
+
 	if (!eba->data)
 		eba->data = g_new0 (guint32, (eba->bit_count + 31) / 32);
 	
@@ -275,11 +282,11 @@ e_bit_array_select_all (EBitArray *eba)
 	/* need to zero out the bits corresponding to the rows not
 	   selected in the last full 32 bit mask */
 	if (eba->bit_count % 32) {
-		int unselected_mask = 0;
+		guint32 unselected_mask = 0;
 		int num_unselected_in_last_byte = 32 - eba->bit_count % 32;
 
 		for (i = 0; i < num_unselected_in_last_byte; i ++)
-			unselected_mask |= 1 << i;
+			unselected_mask |= 1U << i;
 
 		eba->data[(eba->bit_count + 31) / 32 - 1] &= ~unselected_mask;
 	}
@@ -297,11 +304,18 @@ e_bit_array_invert_selection (EBitArray *eba)
 {
 	int i;
 
+	if (eba->bit_count <= 0)
+		return;
+
 	if (!eba->data)
 		eba->data = g_new0 (guint32, (eba->bit_count + 31) / 32);
 	
 	for (i = 0; i < (eba->bit_count + 31) / 32; i ++) {
 		eba->data[i] = ~eba->data[i];
+	}
+
+	if (eba->bit_count % 32) {
+		eba->data[(eba->bit_count + 31) / 32 - 1] &= BITMASK_LEFT (eba->bit_count);
 	}
 }
 

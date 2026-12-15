@@ -203,7 +203,6 @@ static void
 e_group_bar_realize (GtkWidget *widget)
 {
 	EGroupBar *group_bar;
-	EGroupBarChild *group;
 	GdkWindowAttr attributes;
 	gint attributes_mask;
 	gint border_width, group_num;
@@ -242,10 +241,8 @@ e_group_bar_realize (GtkWidget *widget)
 
 	/* Create windows for all the buttons & group canvases. */
 	for (group_num = 0;
-	     group_num < group_bar->children->len;
+	     group_num < (gint) group_bar->children->len;
 	     group_num++) {
-		group = &g_array_index (group_bar->children,
-					EGroupBarChild, group_num);
 		e_group_bar_create_group_button_window (group_bar, group_num);
 		e_group_bar_create_group_child_window (group_bar, group_num);
 	}
@@ -257,7 +254,7 @@ e_group_bar_unrealize (GtkWidget *widget)
 {
 	EGroupBar *group_bar;
 	EGroupBarChild *group;
-	gint group_num;
+	guint group_num;
 
 	g_return_if_fail (widget != NULL);
 	g_return_if_fail (E_IS_GROUP_BAR (widget));
@@ -340,7 +337,7 @@ e_group_bar_unmap (GtkWidget *widget)
 {
 	EGroupBar *group_bar;
 	EGroupBarChild *group;
-	gint group_num;
+	guint group_num;
 
 	g_return_if_fail (widget != NULL);
 	g_return_if_fail (E_IS_GROUP_BAR (widget));
@@ -404,7 +401,7 @@ e_group_bar_size_request (GtkWidget      *widget,
 	group_bar->max_button_height = 0;
 	max_child_height = 0;
 	for (group_num = 0;
-	     group_num < group_bar->children->len;
+	     group_num < (gint) group_bar->children->len;
 	     group_num++) {
 		group = &g_array_index (group_bar->children,
 					EGroupBarChild, group_num);
@@ -482,7 +479,7 @@ e_group_bar_size_allocate (GtkWidget *widget, GtkAllocation *allocation)
 	   or child window is in the middle of an animation, we just resize it
 	   and update the target position, and let the animation continue. */
 	for (group_num = 0;
-	     group_num < group_bar->children->len;
+	     group_num < (gint) group_bar->children->len;
 	     group_num++) {
 		group = &g_array_index (group_bar->children,
 					EGroupBarChild, group_num);
@@ -772,7 +769,7 @@ static gint
 e_group_bar_get_child_height (EGroupBar *group_bar)
 {
 	EGroupBarChild *group;
-	gint group_num;
+	guint group_num;
 
 	/* Start with the allocated height of the EGroupBar, less the border.*/
 	group_bar->child_height = GTK_WIDGET (group_bar)->allocation.height;
@@ -936,7 +933,7 @@ e_group_bar_reorder_group	(EGroupBar	*group_bar,
 
 	g_return_if_fail (E_IS_GROUP_BAR (group_bar));
 	g_return_if_fail (group_num >= 0);
-	g_return_if_fail (group_num < group_bar->children->len);
+	g_return_if_fail (group_num < (gint) group_bar->children->len);
 
 	e_group_bar_stop_all_animation (group_bar);
 
@@ -980,7 +977,7 @@ e_group_bar_remove_group	(EGroupBar	*group_bar,
 
 	g_return_if_fail (E_IS_GROUP_BAR (group_bar));
 	g_return_if_fail (group_num >= 0);
-	g_return_if_fail (group_num < group_bar->children->len);
+	g_return_if_fail (group_num < (gint) group_bar->children->len);
 
 	group = &g_array_index (group_bar->children,
 				EGroupBarChild, group_num);
@@ -1004,7 +1001,7 @@ e_group_bar_remove_group	(EGroupBar	*group_bar,
 	g_array_remove_index (group_bar->children, group_num);
 
 	/* Make sure the current group is valid. */
-	if (group_bar->current_group_num >= group_bar->children->len)
+	if (group_bar->current_group_num >= (gint) group_bar->children->len)
 		group_bar->current_group_num = group_bar->children->len - 1;
 
 	gtk_widget_queue_resize (GTK_WIDGET (group_bar));
@@ -1088,7 +1085,7 @@ e_group_bar_get_nth_group	(EGroupBar	*group_bar,
 
 	g_return_val_if_fail (E_IS_GROUP_BAR (group_bar), NULL);
 	g_return_val_if_fail (group_num >= 0, NULL);
-	g_return_val_if_fail (group_num < group_bar->children->len, NULL);
+	g_return_val_if_fail (group_num < (gint) group_bar->children->len, NULL);
 
 	group = &g_array_index (group_bar->children,
 				EGroupBarChild, group_num);
@@ -1109,7 +1106,7 @@ e_group_bar_get_group_num		(EGroupBar	*group_bar,
 					 GtkWidget	*child)
 {
 	EGroupBarChild *group;
-	gint group_num;
+	guint group_num;
 
 	g_return_val_if_fail (E_IS_GROUP_BAR (group_bar), -1);
 	g_return_val_if_fail (child != NULL, -1);
@@ -1147,7 +1144,7 @@ e_group_bar_set_group_button_label	(EGroupBar	*group_bar,
 
 	g_return_if_fail (E_IS_GROUP_BAR (group_bar));
 	g_return_if_fail (group_num >= 0);
-	g_return_if_fail (group_num < group_bar->children->len);
+	g_return_if_fail (group_num < (gint) group_bar->children->len);
 
 	group = &g_array_index (group_bar->children,
 				EGroupBarChild, group_num);
@@ -1230,7 +1227,7 @@ e_group_bar_find_button (EGroupBar *group_bar,
 			 GtkWidget *group_button)
 {
 	EGroupBarChild *group;
-	gint group_num;
+	guint group_num;
 
 	/* Determine which group button was clicked. */
 	for (group_num = 0;
@@ -1319,7 +1316,7 @@ e_group_bar_timeout_handler (gpointer data)
 	GDK_THREADS_ENTER ();
 
 	for (group_num = 0;
-	     group_num < group_bar->children->len;
+	     group_num < (gint) group_bar->children->len;
 	     group_num++) {
 		group = &g_array_index (group_bar->children,
 					EGroupBarChild, group_num);
@@ -1452,7 +1449,7 @@ static void
 e_group_bar_stop_all_animation	(EGroupBar	*group_bar)
 {
 	EGroupBarChild *group;
-	gint group_num;
+	guint group_num;
 
 	if (group_bar->animation_timeout_id) {
 		g_source_remove (group_bar->animation_timeout_id);
@@ -1487,7 +1484,7 @@ e_group_bar_get_group_button		(EGroupBar	*group_bar,
 
 	g_return_val_if_fail (E_IS_GROUP_BAR (group_bar), NULL);
 	g_return_val_if_fail (group_num >= 0, NULL);
-	g_return_val_if_fail (group_num < group_bar->children->len, NULL);
+	g_return_val_if_fail (group_num < (gint) group_bar->children->len, NULL);
 
 	group = &g_array_index (group_bar->children, EGroupBarChild,
 				group_num);

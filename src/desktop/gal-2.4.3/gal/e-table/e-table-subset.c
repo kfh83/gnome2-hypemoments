@@ -389,11 +389,11 @@ etss_proxy_model_rows_deleted (ETableModel *etm, int row, int col, ETableSubset 
 ETableModel *
 e_table_subset_construct (ETableSubset *etss, ETableModel *source, int nvals)
 {
-	unsigned int *buffer;
+	int *buffer;
 	int i;
 
 	if (nvals) {
-		buffer = (unsigned int *) g_malloc (sizeof (unsigned int) * nvals);
+		buffer = g_new (int, nvals);
 		if (buffer == NULL)
 			return NULL;
 	} else

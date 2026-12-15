@@ -35,56 +35,92 @@ extern "C" {
 
 #include <gal/util/e-marshal.h>
 
+static inline void
+_e_make_type_noop (gpointer p)
+{
+	(void) p;
+}
+
+#define _E_MAKE_TYPE_CALL(fn, arg) \
+	__builtin_choose_expr ( \
+		__builtin_types_compatible_p (__typeof__ (fn), void *) || \
+		__builtin_types_compatible_p (__typeof__ (fn), int), \
+		_e_make_type_noop, (fn)) (arg)
+
 #define E_MAKE_TYPE(l,str,t,ci,i,parent) \
+static void l##_e_make_type_class_init (gpointer g_class, gpointer class_data) \
+{ \
+	(void) class_data; \
+	_E_MAKE_TYPE_CALL (ci, g_class); \
+} \
+static void l##_e_make_type_instance_init (GTypeInstance *instance, gpointer g_class) \
+{ \
+	(void) g_class; \
+	_E_MAKE_TYPE_CALL (i, (gpointer) instance); \
+} \
 GType l##_get_type(void)\
 {\
-	static GType type = 0;				\
-	if (!type){					\
-		static GTypeInfo const object_info = {	\
+	static gsize type_id = 0;			\
+	if (g_once_init_enter (&type_id)) {		\
+		static const GTypeInfo object_info = {	\
 			sizeof (t##Class),		\
 							\
-			(GBaseInitFunc) NULL,		\
-			(GBaseFinalizeFunc) NULL,	\
+			NULL,				\
+			NULL,				\
 							\
-			(GClassInitFunc) ci,		\
-			(GClassFinalizeFunc) NULL,	\
+			l##_e_make_type_class_init,	\
+			NULL,				\
 			NULL,	/* class_data */	\
 							\
 			sizeof (t),			\
 			0,	/* n_preallocs */	\
-			(GInstanceInitFunc) i,		\
+			l##_e_make_type_instance_init,	\
+			NULL				\
 		};					\
-		type = g_type_register_static (parent, str, &object_info, 0);	\
+		GType type = g_type_register_static (parent, str, &object_info, 0);	\
+		g_once_init_leave (&type_id, type);	\
 	}						\
-	return type;					\
+	return (GType) type_id;				\
 }
 
 
 #define E_MAKE_X_TYPE(l,str,t,ci,i,parent,poa_init,offset)	\
-GtkType l##_get_type(void)					\
+static void l##_e_make_x_type_class_init (gpointer g_class, gpointer class_data) \
+{ \
+	(void) class_data; \
+	_E_MAKE_TYPE_CALL (ci, g_class); \
+} \
+static void l##_e_make_x_type_instance_init (GTypeInstance *instance, gpointer g_class) \
+{ \
+	(void) g_class; \
+	_E_MAKE_TYPE_CALL (i, (gpointer) instance); \
+} \
+GType l##_get_type(void)					\
 {								\
-	static GtkType type = 0;				\
-	if (!type){						\
+	static gsize type_id = 0;				\
+	if (g_once_init_enter (&type_id)) {			\
 		GTypeInfo info = {				\
 			sizeof (t##Class),			\
 								\
-			(GBaseInitFunc) NULL,			\
-			(GBaseFinalizeFunc) NULL,		\
+			NULL,					\
+			NULL,					\
 								\
-			(GClassInitFunc) ci,			\
-			(GClassFinalizeFunc) NULL,		\
+			l##_e_make_x_type_class_init,		\
+			NULL,					\
 								\
                         NULL, 	/* class_data */		\
 								\
 			sizeof (t),				\
 			0, 	/* n_preallocs */		\
-			(GInstanceInitFunc) i,			\
+			l##_e_make_x_type_instance_init,	\
+			NULL					\
 		};						\
-                type = bonobo_x_type_unique (			\
+		GType type = bonobo_x_type_unique (		\
 			parent, poa_init, NULL,			\
 			offset, &info, str);			\
+		g_once_init_leave (&type_id, type);		\
 	}							\
-	return type;						\
+	return (GType) type_id;					\
 }
 
 #define GET_STRING_ARRAY_FROM_ELLIPSIS(labels, first_string) \
@@ -121,14 +157,8 @@ GtkType l##_get_type(void)					\
         }
 
 
-#if 0
-#  define E_OBJECT_CLASS_ADD_SIGNALS(oc,sigs,last) \
-	gtk_object_class_add_signals (oc, sigs, last)
-#  define E_OBJECT_CLASS_TYPE(oc) (oc)->type
-#else
-#  define E_OBJECT_CLASS_ADD_SIGNALS(oc,sigs,last)
-#  define E_OBJECT_CLASS_TYPE(oc) G_TYPE_FROM_CLASS (oc)
-#endif
+#define E_OBJECT_CLASS_ADD_SIGNALS(oc,sigs,last)
+#define E_OBJECT_CLASS_TYPE(oc) G_TYPE_FROM_CLASS (oc)
 
 
 typedef enum {

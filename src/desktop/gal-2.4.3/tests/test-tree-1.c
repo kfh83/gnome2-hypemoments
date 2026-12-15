@@ -247,20 +247,7 @@ collapse_all (GtkButton *button, gpointer data)
 static void
 print_tree (GtkButton *button, gpointer data)
 {
-#ifndef NO_WARNINGS
-#warning Need to fix printing ...
-#endif
-#if 0
-	EPrintable *printable = e_tree_get_printable (E_TREE (e_tree));
-	GnomePrintContext *gpc;
-
-	gpc = gnome_print_context_new (
-		gnome_printer_new_generic_ps ("tree-out.ps"));
-
-	e_printable_print_page (printable, gpc, 8*72, 10*72, FALSE);
-
-	gnome_print_context_close (gpc);
-#endif
+	/* FIXME: Need to fix printing */
 }
 
 static void

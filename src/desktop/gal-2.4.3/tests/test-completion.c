@@ -71,7 +71,7 @@ find_word (const gchar *str)
 
 	while (b-a > 1) {
 		gint m = (a+b)/2;
-		gint cmp = g_strcasecmp (str, word_array[m]);
+		gint cmp = g_ascii_strcasecmp (str, word_array[m]);
 
 		if (cmp < 0)
 			b = m;
@@ -112,7 +112,7 @@ dict_check (gpointer ptr)
 	while (limit > 0
 	       && i < word_count
 	       && dict_info.count < 50
-	       && g_strncasecmp (dict_info.txt, word_array[i], dict_info.len) == 0) {
+	       && g_ascii_strncasecmp (dict_info.txt, word_array[i], dict_info.len) == 0) {
     
 		ECompletionMatch *match = g_new (ECompletionMatch, 1);
 		e_completion_match_construct (match);

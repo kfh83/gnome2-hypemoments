@@ -27,7 +27,7 @@
 #include <gtk/gtkdialog.h>
 #include <gtk/gtkliststore.h>
 #include <glade/glade.h>
-#include <gal-view-collection.h>
+#include <gal/menus/gal-view-collection.h>
 
 #ifdef __cplusplus
 extern "C" {

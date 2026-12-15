@@ -40,10 +40,6 @@
 #include <libgnome/gnome-util.h>
 #include <math.h>
 
-#if 0
-#include <libgnomevfs/gnome-vfs.h>
-#endif
-
 int
 g_str_compare (const void *x, const void *y)
 {
@@ -168,8 +164,7 @@ e_read_file(const char *filename)
 		} else {
 			if (errno != EINTR) {
 				close(fd);
-				g_list_foreach(list, (GFunc) g_free, NULL);
-				g_list_free(list);
+				g_list_free_full (list, g_free);
 				g_list_free(lengths);
 				return NULL;
 			}
@@ -186,8 +181,7 @@ e_read_file(const char *filename)
 		memcpy(ret_val + length, list_iterator->data, this_length);
 	}
 	close(fd);
-	g_list_foreach(list, (GFunc) g_free, NULL);
-	g_list_free(list);
+	g_list_free_full (list, g_free);
 	g_list_free(lengths);
 	return ret_val;
 }
@@ -268,7 +262,8 @@ e_mkdir_hier(const char *path, mode_t mode)
 		p = copy = g_strdup (path);
 	} else {
 		gchar *current_dir = g_get_current_dir();
-		p = copy = g_concat_dir_and_file (current_dir, path);
+		p = copy = g_build_filename (current_dir, path, NULL);
+		g_free (current_dir);
 	}
 
 	do {
@@ -289,53 +284,9 @@ e_mkdir_hier(const char *path, mode_t mode)
 	return 0;
 }
 
-#if 0
-char *
-e_read_uri(const char *uri)
-{
-	GnomeVFSHandle *handle;
-	GList *list = NULL, *list_iterator;
-	GList *lengths = NULL, *lengths_iterator;
-	gchar buffer[1025];
-	gchar *ret_val;
-	int length = 0;
-	GnomeVFSFileSize bytes;
-
-	gnome_vfs_open(&handle, uri, GNOME_VFS_OPEN_READ);
-	
-	gnome_vfs_read(handle, buffer, 1024, &bytes);
-	while (bytes) {
-		if (bytes) {
-			char *temp = g_malloc(bytes);
-			memcpy (temp, buffer, bytes);
-			list = g_list_prepend(list, temp);
-			lengths = g_list_prepend(lengths, GINT_TO_POINTER((gint) bytes));
-			length += bytes;
-		}
-		gnome_vfs_read(handle, buffer, 1024, &bytes);
-	}
-
-	ret_val = g_new(char, length + 1);
-	ret_val[length] = 0;
-	lengths_iterator = lengths;
-	list_iterator = list;
-	for ( ; list_iterator; list_iterator = list_iterator->next, lengths_iterator = lengths_iterator->next) {
-		int this_length = GPOINTER_TO_INT(lengths_iterator->data);
-		length -= this_length;
-		memcpy(ret_val + length, list_iterator->data, this_length);
-	}
-	gnome_vfs_close(handle);
-	g_list_foreach(list, (GFunc) g_free, NULL);
-	g_list_free(list);
-	g_list_free(lengths);
-	return ret_val;
-}
-#endif
-
 /* Include build marshalers */
 
 #include "e-marshal.h"
-#include "e-marshal.c"
 
 gchar**
 e_strsplit (const gchar *string,
@@ -408,7 +359,7 @@ e_strstrcase (const gchar *haystack, const gchar *needle)
 		return (gchar *) haystack;
 
 	for (ptr = haystack; *(ptr + len - 1) != '\0'; ptr++)
-		if (!g_strncasecmp (ptr, needle, len))
+		if (!g_ascii_strncasecmp (ptr, needle, len))
 			return (gchar *) ptr;
 
 	return NULL;
@@ -452,7 +403,7 @@ e_format_number (gint number)
 	struct lconv *locality;
 	gint char_length = 0;
 	gint group_count = 0;
-	guchar *grouping;
+	const char *grouping;
 	int last_count = 3;
 	int divider;
 	char *value;
@@ -514,7 +465,7 @@ do_format_number_as_float (double number)
 	struct lconv *locality;
 	gint char_length = 0;
 	gint group_count = 0;
-	guchar *grouping;
+	const char *grouping;
 	int last_count = 3;
 	int divider;
 	char *value;
@@ -729,23 +680,11 @@ e_sort (void             *base,
 	ESortCompareFunc  compare,
 	gpointer          closure)
 {
+	if (nmemb == 0 || base == NULL)
+		return;
 	closure_closure = closure;
 	compare_closure = compare;
 	qsort(base, nmemb, size, qsort_callback);
-#if 0
-	void *base_copy;
-	int i;
-	base_copy = g_malloc(nmemb * size);
-
-	for (i = 0; i < nmemb; i++) {
-		int position;
-		e_bsearch(base + (i * size), base_copy, i, size, compare, closure, NULL, &position);
-		memmove(base_copy + (position + 1) * size, base_copy + position * size, (i - position) * size);
-		memcpy(base_copy + position * size, base + i * size, size);
-	}
-	memcpy(base, base_copy, nmemb * size);
-	g_free(base_copy);
-#endif
 }
 
 size_t e_strftime(char *s, size_t max, const char *fmt, const struct tm *tm)
@@ -763,7 +702,7 @@ size_t e_strftime(char *s, size_t max, const char *fmt, const struct tm *tm)
 		ff = c;
 	}
 
-	ff = fmt;
+	ff = ffmt;
 	while ((c = strstr(ff, "%k")) != NULL) {
 		c[1] = 'H';
 		ff = c;
@@ -780,6 +719,9 @@ e_utf8_strftime(char *s, size_t max, const char *fmt, const struct tm *tm)
 {
 	size_t sz, ret;
 	char *locale_fmt, *buf;
+
+	if (max == 0)
+		return 0;
 
 	locale_fmt = g_locale_from_utf8(fmt, -1, NULL, &sz, NULL);
 	if (!locale_fmt)
@@ -842,7 +784,8 @@ size_t e_strftime_fix_am_pm(char *s, size_t max, const char *fmt, const struct t
 		ret=e_strftime(s, max, fmt, tm);
 	} else {
 		/* Get the AM/PM symbol from the locale */
-		e_strftime (buf, 10, "%p", tm);
+		buf[0] = '\0';
+		e_strftime (buf, sizeof (buf), "%p", tm);
 
 		if (buf[0]) {
 			/**
@@ -878,6 +821,9 @@ e_utf8_strftime_fix_am_pm(char *s, size_t max, const char *fmt, const struct tm 
 {
 	size_t sz, ret;
 	char *locale_fmt, *buf;
+
+	if (max == 0)
+		return 0;
 
 	locale_fmt = g_locale_from_utf8(fmt, -1, NULL, &sz, NULL);
 	if (!locale_fmt)
@@ -1031,7 +977,7 @@ e_flexible_strtod (const gchar *nptr,
 	val = strtod (copy, &fail_pos);
 
 	if (fail_pos) {
-		if (fail_pos > decimal_point_pos)
+		if ((fail_pos - copy) > (decimal_point_pos - nptr))
 			fail_pos = (char *)nptr + (fail_pos - copy) - (decimal_point_len - 1);
 		else
 			fail_pos = (char *)nptr + (fail_pos - copy);

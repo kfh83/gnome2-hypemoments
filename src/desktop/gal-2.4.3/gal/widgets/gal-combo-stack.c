@@ -2,10 +2,10 @@
 /*
  * gtk-combo-stack.c - A combo box for displaying stacks (useful for Undo lists)
  *
- * Copyright (C) 2000 ÉRDI Gergõ <cactus@cactus.rulez.org>
+ * Copyright (C) 2000 Ã‰RDI GergÃµ <cactus@cactus.rulez.org>
  *
  * Authors:
- *   ÉRDI Gergõ <cactus@cactus.rulez.org>
+ *   Ã‰RDI GergÃµ <cactus@cactus.rulez.org>
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Library General Public
@@ -65,15 +65,14 @@ gal_combo_stack_class_init (GtkObjectClass *object_class)
 
 	gal_combo_stack_parent_class = g_type_class_ref (PARENT_TYPE);
 
-	gal_combo_stack_signals [POP] = gtk_signal_new (
+	gal_combo_stack_signals [POP] = g_signal_new (
 		"pop",
-		GTK_RUN_LAST,
-		E_OBJECT_CLASS_TYPE (object_class),
-		GTK_SIGNAL_OFFSET (GalComboBoxClass, pop_down_done),
-		gtk_marshal_NONE__INT,
-		GTK_TYPE_NONE, 1, GTK_TYPE_INT);
-
-	E_OBJECT_CLASS_ADD_SIGNALS (object_class, gal_combo_stack_signals, LAST_SIGNAL);
+		G_OBJECT_CLASS_TYPE (object_class),
+		G_SIGNAL_RUN_LAST,
+		0,
+		NULL, NULL,
+		g_cclosure_marshal_VOID__INT,
+		G_TYPE_NONE, 1, G_TYPE_INT);
 }
 
 static void

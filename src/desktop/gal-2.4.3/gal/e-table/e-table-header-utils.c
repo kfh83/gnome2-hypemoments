@@ -190,7 +190,7 @@ make_composite_pixmap (GdkDrawable *drawable, GdkGC *gc,
 
 		tmp = gdk_pixbuf_new (GDK_COLORSPACE_RGB, FALSE, 8, width, height);
 		if (!tmp) {
-			gdk_pixbuf_unref (fade);
+			g_object_unref (fade);
 			return NULL;
 		}
 
@@ -205,7 +205,7 @@ make_composite_pixmap (GdkDrawable *drawable, GdkGC *gc,
 					    16,
 					    color, color);
 
-		gdk_pixbuf_unref (fade);
+		g_object_unref (fade);
 	}
 
 	pixmap = gdk_pixmap_new (drawable, width, height, gdk_rgb_get_visual ()->depth);
@@ -216,7 +216,7 @@ make_composite_pixmap (GdkDrawable *drawable, GdkGC *gc,
 				      gdk_pixbuf_get_pixels (tmp),
 				      gdk_pixbuf_get_rowstride (tmp),
 				      dither_xofs, dither_yofs);
-	gdk_pixbuf_unref (tmp);
+	g_object_unref (tmp);
 
 	return pixmap;
 }
@@ -275,21 +275,25 @@ e_table_draw_elided_string (GdkDrawable *drawable, GdkGC *gc, GtkWidget *widget,
 		int arrow_width;
 		int i;
 
+		int trailing = 0;
+
 		if (max_width < ARROW_WIDTH + 1)
 			arrow_width = max_width - 1;
 		else
 			arrow_width = ARROW_WIDTH;
 
+		if (arrow_width < 0)
+			arrow_width = 0;
 
 		lines = pango_layout_get_lines (layout);
 		line = lines->data;
 
-		if (!pango_layout_line_x_to_index (line,
+		if (max_width <= arrow_width ||
+		    !pango_layout_line_x_to_index (line,
 						   (max_width - arrow_width) * PANGO_SCALE,
 						   &index,
-						   NULL)) {
-			g_warning ("pango_layout_line_x_to_index returned false");
-			return;
+						   &trailing)) {
+			index = 0;
 		}
 
 		pango_layout_set_text (layout, str, index);
@@ -297,10 +301,6 @@ e_table_draw_elided_string (GdkDrawable *drawable, GdkGC *gc, GtkWidget *widget,
 		gdk_draw_layout (drawable, gc, x, y, layout);
 
 		for (i = 0; i < arrow_width; i++) {
-			int h;
-
-			h = 2 * i + 1;
-
 			gdk_draw_line (drawable, gc,
 				       x + max_width - i,
 				       y + height / 2 - i,
@@ -309,8 +309,6 @@ e_table_draw_elided_string (GdkDrawable *drawable, GdkGC *gc, GtkWidget *widget,
 		}
 	}
 }
-
-static GtkWidget *g_label;
 
 /**
  * e_table_header_draw_button:
@@ -351,17 +349,8 @@ e_table_header_draw_button (GdkDrawable *drawable, ETableCol *ecol,
 	g_return_if_fail (GTK_IS_WIDGET (widget));
 	g_return_if_fail (button_width > 0 && button_height > 0);
 
-	if (g_label == NULL) {
-		GtkWidget *button = gtk_button_new_with_label("Hi");
-		GtkWidget *window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-		g_label = GTK_BIN(button)->child;
-		gtk_container_add (GTK_CONTAINER (window), button);
-		gtk_widget_ensure_style (window);
-		gtk_widget_ensure_style (button);
-		gtk_widget_ensure_style (g_label);
-	}
-
-	gc = g_label->style->fg_gc[state];
+	gc = style->fg_gc[state];
+	g_return_if_fail (gc != NULL);
 
 	gdk_gc_set_clip_rectangle (gc, NULL);
 

@@ -92,28 +92,6 @@ e_completion_view_paint (GtkWidget *widget, GdkRectangle *area)
 	
 }
 
-#if 0
-static void
-e_completion_view_draw (GtkWidget *widget, GdkRectangle *area)
-{
-	GtkBin *bin;
-	GdkRectangle child_area;
-
-	g_return_if_fail (widget != NULL);
-	g_return_if_fail (E_IS_COMPLETION_VIEW (widget));
-	g_return_if_fail (area != NULL);
-
-	if (GTK_WIDGET_DRAWABLE (widget)) {
-		bin = GTK_BIN (widget);
-
-		e_completion_view_paint (widget, area);
-
-		if (bin->child && gtk_widget_intersect (bin->child, area, &child_area))
-			gtk_widget_draw (bin->child, &child_area);
-	}
-}
-#endif
-
 static gint
 e_completion_view_expose_event (GtkWidget *widget, GdkEventExpose *event)			  
 {
@@ -340,7 +318,7 @@ e_completion_view_clear_choices (ECompletionView *cv)
 {
 	ECompletionMatch *match;
 	GPtrArray *m;
-	int i;
+	guint i;
 
 	g_return_if_fail (E_IS_COMPLETION_VIEW (cv));
 
@@ -367,7 +345,7 @@ e_completion_view_set_cursor_row (ECompletionView *cv, gint r)
 	/* choices->len is unsigned, but it is reasonable for r to be
 	 * < 0 */
 	if (r > 0) {
-		g_return_if_fail (r < cv->choices->len);
+		g_return_if_fail ((guint) r < cv->choices->len);
 	}
 #endif
 
@@ -393,7 +371,7 @@ e_completion_view_set_cursor_row (ECompletionView *cv, gint r)
 	if (r == 0) {
 		gtk_adjustment_set_value (adj, adj->lower);
 		return;
-	} else if (r == cv->choices->len - 1) {		
+	} else if (cv->choices->len > 0 && (guint) r == cv->choices->len - 1) {		
 		gtk_adjustment_set_value (adj, adj->upper - adj->page_size);
 		return;
 	}
@@ -445,11 +423,11 @@ e_completion_view_key_press_handler (GtkWidget *w, GdkEventKey *key_event, gpoin
 	   The ECompletionView should be able to specify multiple completion/uncompletion keys, or just
 	   have sensible defaults. */
 	
-	if ((cv->complete_key && key_event->keyval == cv->complete_key)
+	if ((cv->complete_key && key_event->keyval == (guint) cv->complete_key)
 	    || ((key_event->keyval == GDK_n || key_event->keyval == GDK_N) && (key_event->state & GDK_CONTROL_MASK)))
 		complete_key = TRUE;
 
-	if ((cv->uncomplete_key && key_event->keyval == cv->uncomplete_key)
+	if ((cv->uncomplete_key && key_event->keyval == (guint) cv->uncomplete_key)
 	    || ((key_event->keyval == GDK_p || key_event->keyval == GDK_P) && (key_event->state & GDK_CONTROL_MASK)))
 		uncomplete_key = TRUE;
 	

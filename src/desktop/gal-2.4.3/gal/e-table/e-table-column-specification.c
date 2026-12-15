@@ -99,20 +99,20 @@ e_table_column_specification_load_from_node (ETableColumnSpecification *etcs,
 {
 	free_strings(etcs);
 
-	etcs->model_col     = e_xml_get_integer_prop_by_name (node, "model_col");
-	etcs->compare_col   = e_xml_get_integer_prop_by_name_with_default (node, "compare_col", etcs->model_col);
-	etcs->title         = e_xml_get_string_prop_by_name (node, "_title");
-	etcs->pixbuf        = e_xml_get_string_prop_by_name (node, "pixbuf");
+	etcs->model_col     = e_xml_get_integer_prop_by_name (node, BAD_CAST "model_col");
+	etcs->compare_col   = e_xml_get_integer_prop_by_name_with_default (node, BAD_CAST "compare_col", etcs->model_col);
+	etcs->title         = e_xml_get_string_prop_by_name (node, BAD_CAST "_title");
+	etcs->pixbuf        = e_xml_get_string_prop_by_name (node, BAD_CAST "pixbuf");
 
-	etcs->expansion     = e_xml_get_double_prop_by_name (node, "expansion");
-	etcs->minimum_width = e_xml_get_integer_prop_by_name (node, "minimum_width");
-	etcs->resizable     = e_xml_get_bool_prop_by_name (node, "resizable");
-	etcs->disabled      = e_xml_get_bool_prop_by_name (node, "disabled");
+	etcs->expansion     = e_xml_get_double_prop_by_name (node, BAD_CAST "expansion");
+	etcs->minimum_width = e_xml_get_integer_prop_by_name (node, BAD_CAST "minimum_width");
+	etcs->resizable     = e_xml_get_bool_prop_by_name (node, BAD_CAST "resizable");
+	etcs->disabled      = e_xml_get_bool_prop_by_name (node, BAD_CAST "disabled");
 
-	etcs->cell          = e_xml_get_string_prop_by_name (node, "cell");
-	etcs->compare       = e_xml_get_string_prop_by_name (node, "compare");
-	etcs->search        = e_xml_get_string_prop_by_name (node, "search");
-	etcs->priority      = e_xml_get_integer_prop_by_name_with_default (node, "priority", 0);
+	etcs->cell          = e_xml_get_string_prop_by_name (node, BAD_CAST "cell");
+	etcs->compare       = e_xml_get_string_prop_by_name (node, BAD_CAST "compare");
+	etcs->search        = e_xml_get_string_prop_by_name (node, BAD_CAST "search");
+	etcs->priority      = e_xml_get_integer_prop_by_name_with_default (node, BAD_CAST "priority", 0);
 
 	if (etcs->title == NULL)
 		etcs->title = g_strdup("");
@@ -124,26 +124,26 @@ e_table_column_specification_save_to_node (ETableColumnSpecification *specificat
 {
 	xmlNode *node;
 	if (parent)
-		node = xmlNewChild(parent, NULL, "ETableColumn", NULL);
+		node = xmlNewChild(parent, NULL, BAD_CAST "ETableColumn", NULL);
 	else
-		node = xmlNewNode(NULL, "ETableColumn");
+		node = xmlNewNode(NULL, BAD_CAST "ETableColumn");
 
-	e_xml_set_integer_prop_by_name(node, "model_col", specification->model_col);
+	e_xml_set_integer_prop_by_name(node, BAD_CAST "model_col", specification->model_col);
 	if (specification->compare_col != specification->model_col)
-		e_xml_set_integer_prop_by_name(node, "compare_col", specification->compare_col);
-	e_xml_set_string_prop_by_name(node, "_title", specification->title);
-	e_xml_set_string_prop_by_name(node, "pixbuf", specification->pixbuf);
+		e_xml_set_integer_prop_by_name(node, BAD_CAST "compare_col", specification->compare_col);
+	e_xml_set_string_prop_by_name(node, BAD_CAST "_title", specification->title);
+	e_xml_set_string_prop_by_name(node, BAD_CAST "pixbuf", specification->pixbuf);
 
-	e_xml_set_double_prop_by_name(node, "expansion", specification->expansion);
-	e_xml_set_integer_prop_by_name(node, "minimum_width", specification->minimum_width);
-	e_xml_set_bool_prop_by_name(node, "resizable", specification->resizable);
-	e_xml_set_bool_prop_by_name(node, "disabled", specification->disabled);
+	e_xml_set_double_prop_by_name(node, BAD_CAST "expansion", specification->expansion);
+	e_xml_set_integer_prop_by_name(node, BAD_CAST "minimum_width", specification->minimum_width);
+	e_xml_set_bool_prop_by_name(node, BAD_CAST "resizable", specification->resizable);
+	e_xml_set_bool_prop_by_name(node, BAD_CAST "disabled", specification->disabled);
 
-	e_xml_set_string_prop_by_name(node, "cell", specification->cell);
-	e_xml_set_string_prop_by_name(node, "compare", specification->compare);
-	e_xml_set_string_prop_by_name(node, "search", specification->search);
+	e_xml_set_string_prop_by_name(node, BAD_CAST "cell", specification->cell);
+	e_xml_set_string_prop_by_name(node, BAD_CAST "compare", specification->compare);
+	e_xml_set_string_prop_by_name(node, BAD_CAST "search", specification->search);
 	if (specification->priority != 0)
-		e_xml_set_integer_prop_by_name (node, "priority", specification->priority);
+		e_xml_set_integer_prop_by_name (node, BAD_CAST "priority", specification->priority);
 
 	return node;
 }

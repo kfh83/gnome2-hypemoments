@@ -179,46 +179,14 @@ my_is_editable (ETreeModel *etm, ETreePath path, int col, void *model_data)
 		return FALSE;
 }
 
-#if 0
-static gint
-ascending_compare (ETreeModel *model,
-		   ETreePath  node1,
-		   ETreePath  node2)
-{
-	char *path1, *path2;
-	ETreeMemory *etmm = E_TREE_MEMORY(model);
-
-	path1 = e_tree_memory_node_get_data (etmm, node1);
-	path2 = e_tree_memory_node_get_data (etmm, node2);
-
-	return g_strcasecmp (path1, path2);
-}
-
-static gint
-descending_compare (ETreeModel *model,
-		    ETreePath  node1,
-		    ETreePath  node2)
-{
-	return - ascending_compare (model, node1, node2);
-}
-#endif
-
 static void
 sort_descending (GtkButton *button, gpointer data)
 {
-#if 0
-	ETreeModel *model = E_TREE_MODEL (data);
-	e_tree_model_node_set_compare_function (model, e_tree_model_get_root (model), ascending_compare);
-#endif
 }
 
 static void
 sort_ascending (GtkButton *button, gpointer data)
 {
-#if 0
-	ETreeModel *model = E_TREE_MODEL (data);
-	e_tree_model_node_set_compare_function (model, e_tree_model_get_root (model), descending_compare);
-#endif
 }
 
 /* We create a window containing our new tree. */

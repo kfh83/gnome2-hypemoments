@@ -80,15 +80,21 @@ et_get_extents (AtkComponent *component,
 static const gchar *
 et_get_full_text (AtkText *text)
 {
-	EText *etext = E_TEXT (atk_gobject_accessible_get_object (ATK_GOBJECT_ACCESSIBLE (text)));
-	ETextModel *model;
-	const char *full_text;
+	GObject *obj = atk_gobject_accessible_get_object (ATK_GOBJECT_ACCESSIBLE (text));
+	ETextModel *model = NULL;
+	const char *full_text = NULL;
 
-	gtk_object_get (GTK_OBJECT (etext),
+	if (!obj)
+		return NULL;
+
+	gtk_object_get (GTK_OBJECT (obj),
 			"model", &model,
 			NULL);
 
-	full_text = e_text_model_get_text (model);
+	if (model) {
+		full_text = e_text_model_get_text (model);
+		g_object_unref (model);
+	}
 
 	return full_text;
 }
@@ -97,14 +103,20 @@ static void
 et_set_full_text (AtkEditableText *text,
 		  const char *full_text)
 {
-	EText *etext = E_TEXT (atk_gobject_accessible_get_object (ATK_GOBJECT_ACCESSIBLE (text)));
-	ETextModel *model;
+	GObject *obj = atk_gobject_accessible_get_object (ATK_GOBJECT_ACCESSIBLE (text));
+	ETextModel *model = NULL;
 
-	gtk_object_get (GTK_OBJECT (etext),
+	if (!obj)
+		return;
+
+	gtk_object_get (GTK_OBJECT (obj),
 			"model", &model,
 			NULL);
 
-	e_text_model_set_text (model, full_text);
+	if (model) {
+		e_text_model_set_text (model, full_text);
+		g_object_unref (model);
+	}
 }
 
 static gchar *
@@ -534,7 +546,14 @@ et_get_character_extents (AtkText *text,
         window = widget->window;
         gdk_window_get_origin (window, &x_widget, &y_widget);
 
-	pango_layout_index_to_pos (etext->layout, offset, &pango_pos);
+	{
+		gint char_len = etext->text ? g_utf8_strlen (etext->text, -1) : 0;
+		gint clamped = CLAMP (offset, 0, char_len);
+		gint byte_offset = etext->text
+			? (gint) (g_utf8_offset_to_pointer (etext->text, clamped) - etext->text)
+			: 0;
+		pango_layout_index_to_pos (etext->layout, byte_offset, &pango_pos);
+	}
 	pango_pos.x = PANGO_PIXELS (pango_pos.x);
 	pango_pos.y = PANGO_PIXELS (pango_pos.y);
 	pango_pos.width = (pango_pos.width + PANGO_SCALE / 2) / PANGO_SCALE;
@@ -649,7 +668,7 @@ et_get_offset_at_point (AtkText *text,
 				  &index,
 				  &trailing);
 
-        return g_utf8_pointer_to_offset (etext->text, etext->text + index + trailing);
+        return g_utf8_pointer_to_offset (etext->text, etext->text + index) + trailing;
 }
 
 
@@ -768,14 +787,12 @@ et_set_selection (AtkText *text,
 		  gint end_offset)
 {
 	GObject *obj;
-	EText *etext;
 
 	g_return_val_if_fail (ATK_IS_GOBJECT_ACCESSIBLE (text), FALSE);
 	obj = atk_gobject_accessible_get_object (ATK_GOBJECT_ACCESSIBLE (text));
 	if (obj == NULL)
 		return FALSE;
 	g_return_val_if_fail (E_IS_TEXT (obj), FALSE);
-	etext = E_TEXT (obj);
 	if (selection_num == 0)
                 return et_add_selection (text, start_offset, end_offset);
         return FALSE;
@@ -802,6 +819,7 @@ et_set_caret_offset (AtkText *text,
 	else {
 		ETextEventProcessorCommand command;
 
+		memset (&command, 0, sizeof (command));
 		if (offset == -1)
 			offset = et_get_character_count (text);
 
@@ -837,18 +855,21 @@ et_insert_text (AtkEditableText *text,
 		gint length,
 		gint *position)
 {
-	/* Utf8 unimplemented */
 	char *result;
+	gint char_len, pos, byte_pos;
 
 	const char *full_text = et_get_full_text (ATK_TEXT (text));
 	if (full_text == NULL)
 		return;
 
-	result = g_strdup_printf ("%.*s%.*s%s", *position, full_text, length, string, full_text + *position);
+	char_len = g_utf8_strlen (full_text, -1);
+	pos = CLAMP (*position, 0, char_len);
+	byte_pos = g_utf8_offset_to_pointer (full_text, pos) - full_text;
+	result = g_strdup_printf ("%.*s%.*s%s", byte_pos, full_text, length, string, full_text + byte_pos);
 
 	et_set_full_text (text, result);
 
-	*position += length;
+	*position = pos + g_utf8_strlen (string, length);
 
 	g_free (result);
 }
@@ -929,14 +950,18 @@ et_paste_text (AtkEditableText *text,
 }
 
 static void
-et_atk_component_iface_init (AtkComponentIface *iface)
+et_atk_component_iface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkComponentIface *iface = g_iface;
+
 	iface->get_extents = et_get_extents;
 }
 
 static void
-et_atk_text_iface_init (AtkTextIface *iface)
+et_atk_text_iface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkTextIface *iface = g_iface;
+
 	iface->get_text                = et_get_text;
 	iface->get_text_after_offset   = et_get_text_after_offset;
 	iface->get_text_at_offset      = et_get_text_at_offset;
@@ -957,8 +982,10 @@ et_atk_text_iface_init (AtkTextIface *iface)
 }
 
 static void
-et_atk_editable_text_iface_init (AtkEditableTextIface *iface)
+et_atk_editable_text_iface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkEditableTextIface *iface = g_iface;
+
 	iface->set_run_attributes = et_set_run_attributes;
 	iface->set_text_contents  = et_set_text_contents;
 	iface->insert_text        = et_insert_text;
@@ -1017,7 +1044,6 @@ static void
 et_real_initialize (AtkObject *obj,
                     gpointer  data)
 {
-	GalA11yEText *a11y;
 	EText *etext;
 
 	ATK_OBJECT_CLASS (parent_class)->initialize (obj, data);
@@ -1025,24 +1051,25 @@ et_real_initialize (AtkObject *obj,
 	g_return_if_fail (GAL_A11Y_IS_E_TEXT (obj));
 	g_return_if_fail (E_IS_TEXT (data));
 
-	a11y = GAL_A11Y_E_TEXT (obj);
 	etext = E_TEXT (data);
 
 	/* Set up signal callbacks */
-	g_signal_connect (etext->model, "reposition",
-		G_CALLBACK (_et_reposition_cb), obj);
+	if (etext->model)
+		g_signal_connect_object (etext->model, "reposition",
+					 G_CALLBACK (_et_reposition_cb), obj, 0);
 
-	g_signal_connect_after (etext->tep, "command",
-		(GCallback) _et_command_cb, obj);
+	if (etext->tep)
+		g_signal_connect_object (etext->tep, "command",
+					 G_CALLBACK (_et_command_cb), obj, G_CONNECT_AFTER);
                                                                               
 	obj->role = ATK_ROLE_TEXT;
 }
 
 static void
-et_class_init (GalA11yETextClass *klass)
+et_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *object_class = G_OBJECT_CLASS (klass);
-	AtkObjectClass *atk_class = ATK_OBJECT_CLASS (klass);
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
+	AtkObjectClass *atk_class = ATK_OBJECT_CLASS (g_class);
 
 	quark_accessible_object               = g_quark_from_static_string ("gtk-accessible-object");
 	parent_class                          = g_type_class_ref (PARENT_TYPE);
@@ -1052,13 +1079,8 @@ et_class_init (GalA11yETextClass *klass)
 }
 
 static void
-et_init (GalA11yEText *a11y)
+et_init (GTypeInstance *instance, gpointer g_class)
 {
-#if 0
-	GalA11yETextPrivate *priv;
-
-	priv = GET_PRIVATE (a11y);
-#endif
 }
 
 /**
@@ -1073,39 +1095,41 @@ et_init (GalA11yEText *a11y)
 GType
 gal_a11y_e_text_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type_id)) {
 		AtkObjectFactory *factory;
 
 		GTypeInfo info = {
 			sizeof (GalA11yETextClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) et_class_init,
-			(GClassFinalizeFunc) NULL,
+			NULL,
+			NULL,
+			et_class_init,
+			NULL,
 			NULL, /* class_data */
 			sizeof (GalA11yEText),
 			0,
-			(GInstanceInitFunc) et_init,
+			et_init,
 			NULL /* value_text */
 		};
 
 		static const GInterfaceInfo atk_component_info = {
-			(GInterfaceInitFunc) et_atk_component_iface_init,
-			(GInterfaceFinalizeFunc) NULL,
+			et_atk_component_iface_init,
+			NULL,
 			NULL
 		};
 		static const GInterfaceInfo atk_text_info = {
-			(GInterfaceInitFunc) et_atk_text_iface_init,
-			(GInterfaceFinalizeFunc) NULL,
+			et_atk_text_iface_init,
+			NULL,
 			NULL
 		};
 		static const GInterfaceInfo atk_editable_text_info = {
-			(GInterfaceInitFunc) et_atk_editable_text_iface_init,
-			(GInterfaceFinalizeFunc) NULL,
+			et_atk_editable_text_iface_init,
+			NULL,
 			NULL
 		};
+
+		GType type;
 
 		factory = atk_registry_get_factory (atk_get_default_registry (), GNOME_TYPE_CANVAS_ITEM);
 		parent_type = atk_object_factory_get_accessible_type (factory);
@@ -1116,9 +1140,10 @@ gal_a11y_e_text_get_type (void)
 		g_type_add_interface_static (type, ATK_TYPE_COMPONENT, &atk_component_info);
 		g_type_add_interface_static (type, ATK_TYPE_TEXT, &atk_text_info);
 		g_type_add_interface_static (type, ATK_TYPE_EDITABLE_TEXT, &atk_editable_text_info);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return type_id;
 }
 
 void

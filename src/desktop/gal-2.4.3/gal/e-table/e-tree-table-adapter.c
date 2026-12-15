@@ -885,8 +885,8 @@ save_expanded_state_func (gpointer keyp, gpointer value, gpointer data)
 
 	if (node->expanded != tar->expanded_default) {
 		gchar *save_id = e_tree_model_get_save_id(tar->model, path);
-		xmlnode = xmlNewChild (tar->root, NULL, "node", NULL);
-		e_xml_set_string_prop_by_name(xmlnode, "id", save_id);
+		xmlnode = xmlNewChild (tar->root, NULL, BAD_CAST "node", NULL);
+		e_xml_set_string_prop_by_name(xmlnode, BAD_CAST "id", save_id);
 		g_free(save_id);
 	}
 }
@@ -900,7 +900,7 @@ e_tree_table_adapter_save_expanded_state (ETreeTableAdapter *etta, const char *f
 	
 	g_return_if_fail(etta != NULL);
 
-	doc = xmlNewDoc ("1.0");
+	doc = xmlNewDoc (BAD_CAST "1.0");
 	root = xmlNewDocNode (doc, NULL, (xmlChar *) "expanded_state", NULL);
 	xmlDocSetRootElement (doc, root);
 
@@ -908,8 +908,8 @@ e_tree_table_adapter_save_expanded_state (ETreeTableAdapter *etta, const char *f
 	tar.root = root;
 	tar.expanded_default = e_tree_model_get_expanded_default(etta->priv->source);
 	
-	e_xml_set_integer_prop_by_name (root, "vers", 2);
-	e_xml_set_bool_prop_by_name (root, "default", tar.expanded_default);
+	e_xml_set_integer_prop_by_name (root, BAD_CAST "vers", 2);
+	e_xml_set_bool_prop_by_name (root, BAD_CAST "default", tar.expanded_default);
 
 	g_hash_table_foreach (etta->priv->nodes, save_expanded_state_func, &tar);
 	
@@ -933,18 +933,18 @@ open_file (ETreeTableAdapter *etta, const char *filename)
 		return NULL;
 
 	root = xmlDocGetRootElement (doc);
-	if (root == NULL || strcmp (root->name, "expanded_state")) {
+	if (root == NULL || strcmp ((const char*) root->name, "expanded_state")) {
 		xmlFreeDoc (doc);
 		return NULL;
 	}
 
-	vers = e_xml_get_integer_prop_by_name_with_default (root, "vers", 0);
+	vers = e_xml_get_integer_prop_by_name_with_default (root, BAD_CAST "vers", 0);
 	if (vers > 2) {
 		xmlFreeDoc (doc);
 		return NULL;
 	}
 	model_default = e_tree_model_get_expanded_default (etta->priv->source);
-	saved_default = e_xml_get_bool_prop_by_name_with_default (root, "default", !model_default);
+	saved_default = e_xml_get_bool_prop_by_name_with_default (root, BAD_CAST "default", !model_default);
 	if (saved_default != model_default) {
 		xmlFreeDoc (doc);
 		return NULL;
@@ -976,12 +976,12 @@ e_tree_table_adapter_load_expanded_state (ETreeTableAdapter *etta, const char *f
 		char *id;
 		ETreePath path;
 
-		if (strcmp (child->name, "node")) {
+		if (strcmp ((const char*) child->name, "node")) {
 			d(g_warning ("unknown node '%s' in %s", child->name, filename));
 			continue;
 		}
 
-		id = e_xml_get_string_prop_by_name_with_default (child, "id", "");
+		id = e_xml_get_string_prop_by_name_with_default (child, BAD_CAST "id", "");
 
 		if (!strcmp(id, "")) {
 			g_free(id);

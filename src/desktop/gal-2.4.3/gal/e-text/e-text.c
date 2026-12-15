@@ -144,29 +144,6 @@ static void e_text_insert(EText *text, const char *string);
 
 static void reset_layout_attrs (EText *text);
 
-#if 0
-/* GtkEditable Methods */
-static void e_text_editable_do_insert_text (GtkEditable    *editable,
-					    const gchar    *text,
-					    gint            length,
-					    gint           *position);
-static void e_text_editable_do_delete_text (GtkEditable    *editable,
-					    gint            start_pos,
-					    gint            end_pos);
-static gchar* e_text_editable_get_chars (GtkEditable    *editable,
-					 gint            start_pos,
-					 gint            end_pos);
-static void e_text_editable_set_selection_bounds (GtkEditable    *editable,
-						  gint            start_pos,
-						  gint            end_pos);
-static gboolean e_text_editable_get_selection_bounds (GtkEditable    *editable,
-						      gint           *start_pos,
-						      gint           *end_pos);
-static void e_text_editable_set_position (GtkEditable    *editable,
-					  gint            position);
-static gint e_text_editable_get_position (GtkEditable    *editable);
-#endif
-			   
 /* IM Context Callbacks */
 static void     e_text_commit_cb               (GtkIMContext *context,
 						const gchar  *str,
@@ -186,19 +163,6 @@ static GdkAtom clipboard_atom = GDK_NONE;
 
 
 /* Dispose handler for the text item */
-
-#if 0
-static void
-e_text_style_set (EText *text, GtkStyle *previous_style)
-{
-	if ( text->line_wrap ) {
-		text->needs_split_into_lines = 1;
-	} else {
-		text->needs_calc_height = 1;
-	}
-	e_canvas_item_request_reflow (GNOME_CANVAS_ITEM (text));
-}
-#endif
 
 static void
 e_text_dispose (GObject *object)
@@ -294,12 +258,13 @@ insert_preedit_text (EText *text)
 	PangoAttrList *attrs = NULL;
 	PangoAttrList *preedit_attrs = NULL;
 	gchar *preedit_string = NULL;
-	GString *tmp_string = g_string_new (NULL);
+	GString *tmp_string;
 	gint length = 0, cpos = 0, preedit_length = 0;
-	gboolean new_attrs = FALSE;
 
 	if (text->layout == NULL || !GTK_IS_IM_CONTEXT (text->im_context))
 		return;
+
+	tmp_string = g_string_new (NULL);
 
 	text->text = e_text_model_get_text(text->model);
 	length = strlen (text->text);
@@ -324,19 +289,17 @@ insert_preedit_text (EText *text)
 		reset_layout_attrs (text);
 
 		attrs = pango_layout_get_attributes (text->layout);
-		if (!attrs) {
+		if (!attrs)
 			attrs = pango_attr_list_new ();
-			new_attrs = TRUE;
-		}
+		else
+			attrs = pango_attr_list_copy (attrs);
 
 		pango_layout_set_text (text->layout, tmp_string->str, tmp_string->len);
 
 		pango_attr_list_splice (attrs, preedit_attrs, cpos, preedit_length);
 
-		if (new_attrs) {
-			pango_layout_set_attributes (text->layout, attrs);
-			pango_attr_list_unref (attrs);
-		}
+		pango_layout_set_attributes (text->layout, attrs);
+		pango_attr_list_unref (attrs);
 	}
 
 	if (preedit_string)
@@ -607,7 +570,7 @@ calc_height (EText *text)
 static void
 calc_ellipsis (EText *text)
 {
-#warning "AIEEEE FIX ME.  a pango layout per calc_ellipsis sucks"
+	/* FIXME: a pango layout per calc_ellipsis is inefficient */
 	int width;
 	PangoLayout *layout = gtk_widget_create_pango_layout (GTK_WIDGET (GNOME_CANVAS_ITEM (text)->canvas),
 							      text->ellipsis ? text->ellipsis : "...");
@@ -666,7 +629,6 @@ e_text_set_property (GObject *object,
 	GdkColor color = { 0, 0, 0, 0, };
 	GdkColor *pcolor;
 	gboolean color_changed;
-	int have_pixel;
 	
 	gboolean needs_update = 0;
 	gboolean needs_reflow = 0;
@@ -675,7 +637,6 @@ e_text_set_property (GObject *object,
 	text = E_TEXT (object);
 
 	color_changed = FALSE;
-	have_pixel = FALSE;
 
 	switch (prop_id) {
 	case PROP_MODEL:
@@ -1021,7 +982,7 @@ e_text_get_property (GObject *object,
 		break;
 
 	case PROP_TEXT:
-		g_value_set_string (value, g_strdup (text->text));
+		g_value_set_string (value, text->text);
 		break;
 
 	case PROP_BOLD:
@@ -1093,7 +1054,7 @@ e_text_get_property (GObject *object,
 		break;
 
 	case PROP_ELLIPSIS:
-		g_value_set_string (value, g_strdup (text->ellipsis));
+		g_value_set_string (value, text->ellipsis);
 		break;
 
 	case PROP_LINE_WRAP:
@@ -1101,7 +1062,7 @@ e_text_get_property (GObject *object,
 		break;
 		
 	case PROP_BREAK_CHARACTERS:
-		g_value_set_string (value, g_strdup (text->break_characters));
+		g_value_set_string (value, text->break_characters);
 		break;
 
 	case PROP_MAX_LINES:
@@ -1234,13 +1195,7 @@ e_text_realize (GnomeCanvasItem *item)
 	create_layout (text);
 
 	text->gc = gdk_gc_new (item->canvas->layout.bin_window);
-#ifndef NO_WARNINGS
-#warning Color brokenness ...
-#endif
-#if 0
-	gdk_color_context_query_color (item->canvas->cc, &text->color);
-	gdk_gc_set_foreground (text->gc, &text->color);
-#endif
+	/* FIXME: Color brokenness ... */
 	
 	text->i_cursor = gdk_cursor_new (GDK_XTERM);
 	text->default_cursor = gdk_cursor_new (GDK_LEFT_PTR);
@@ -1439,11 +1394,6 @@ e_text_draw (GnomeCanvasItem *item, GdkDrawable *drawable,
 			area.height = height;
 
 #define DEFAULT_SPACING   7
-#if 0
-			default_spacing = gtk_style_get_prop_experimental (widget->style,
-									   "GtkButton::default_spacing",
-									   DEFAULT_SPACING);
-#endif
 			default_spacing = 7;
 
 			thisx = 0;
@@ -1912,7 +1862,7 @@ tooltip_destroy(gpointer data, GObject *where_object_was)
 static gboolean
 _do_tooltip (gpointer data)
 {
-#warning "need to sort out tooltip stuff."
+	/* FIXME: need to sort out tooltip stuff. */
 	EText *text = E_TEXT (data);
 	GtkWidget *canvas;
 	int i;
@@ -1927,9 +1877,6 @@ _do_tooltip (gpointer data)
 	double tooltip_height;
 	double tooltip_x;
 	double tooltip_y;
-#if 0
-	double x1, x2, y1, y2;
-#endif
 	GnomeCanvasItem *rect;
 	GtkWidget *tooltip_window;      /* GtkWindow for displaying the tooltip */
 
@@ -2284,17 +2231,12 @@ e_text_event (GnomeCanvasItem *item, GdkEvent *event)
 			e_tep_event.key.keyval = key.keyval;
 
 			/* This is probably ugly hack, but we have to handle UTF-8 input somehow */
-#if 0
-			e_tep_event.key.length = key.length;
-			e_tep_event.key.string = key.string;
-#else
 			e_tep_event.key.string = e_utf8_from_gtk_event_key (GTK_WIDGET (item->canvas), key.keyval, key.string);
 			if (e_tep_event.key.string != NULL) {
 				e_tep_event.key.length = strlen (e_tep_event.key.string);
 			} else {
 				e_tep_event.key.length = 0;
 			}
-#endif
 			_get_tep(text);
 			ret = e_text_event_processor_handle_event (text->tep, &e_tep_event);
 
@@ -2317,26 +2259,6 @@ e_text_event (GnomeCanvasItem *item, GdkEvent *event)
 			text->tooltip_timeout = 0;
 		}
 		e_canvas_hide_tooltip (E_CANVAS(GNOME_CANVAS_ITEM(text)->canvas));
-#if 0
-		if ((!text->editing) 
-		    && text->editable 
-		    && event->type == GDK_BUTTON_RELEASE
-		    && event->button.button == 1) {
-			GdkEventButton button = event->button;
-
-			e_canvas_item_grab_focus (item, TRUE);
-
-			e_tep_event.type = GDK_BUTTON_RELEASE;
-			e_tep_event.button.time = button.time;
-			e_tep_event.button.state = button.state;
-			e_tep_event.button.button = button.button;
-			e_tep_event.button.position = get_position_from_xy(text, button.x, button.y);
-			_get_tep(text);
-			return_val = e_text_event_processor_handle_event (text->tep,
-									  &e_tep_event);
-			e_tep_event.type = GDK_BUTTON_RELEASE;
-		}
-#else
 		if ((!text->editing) 
 		    && text->editable 
 		    && (event->button.button == 1 ||
@@ -2344,7 +2266,6 @@ e_text_event (GnomeCanvasItem *item, GdkEvent *event)
 			e_canvas_item_grab_focus (item, TRUE);
 			start_editing (text);
 		}
-#endif
 
 		/* We follow convention and emit popup events on right-clicks. */
 		if (event->type == GDK_BUTTON_PRESS && event->button.button == 3) {
@@ -2668,6 +2589,8 @@ popup_targets_received (GtkClipboard     *clipboard,
 	gtk_menu_attach_to_widget (GTK_MENU (popup_menu),
 				   GTK_WIDGET(GNOME_CANVAS_ITEM (text)->canvas),
 				   popup_menu_detach);
+	g_signal_connect (popup_menu, "selection-done",
+			  G_CALLBACK (gtk_widget_destroy), NULL);
 
 	/* cut menu item */
 	menuitem = gtk_image_menu_item_new_from_stock (GTK_STOCK_CUT, NULL);
@@ -2759,17 +2682,6 @@ e_text_do_popup (EText *text, GdkEventButton *button, int position)
 					popup_targets_received,
 					closure);
 }
-
-#if 0
-static void
-e_text_reset_im_context (EText *text)
-{
-	if (text->need_im_reset) {
-		text->need_im_reset = 0;
-		gtk_im_context_reset (text->im_context);
-	}
-}
-#endif
 
 /* fixme: */
 
@@ -3325,12 +3237,10 @@ e_text_command(ETextEventProcessor *tep, ETextEventProcessorCommand *command, gp
 		if (cur_line) {
 			int xpos, ypos;
 			double clip_width, clip_height;
-			gboolean trailing = FALSE;
 			PangoRectangle pango_pos;
 
 			if (selection_index > 0 && selection_index == cur_line->start_index + cur_line->length) {
 				selection_index--;
-				trailing = TRUE;
 			}
 
 			pango_layout_index_to_pos (text->layout, selection_index, &pango_pos);
@@ -3443,7 +3353,7 @@ e_text_class_init (ETextClass *klass)
 			      G_SIGNAL_RUN_LAST,
 			      G_STRUCT_OFFSET (ETextClass, keypress),
 			      NULL, NULL,
-			      e_marshal_NONE__INT_INT,
+			      e_marshal_NONE__UINT_UINT,
 			      G_TYPE_NONE, 2, G_TYPE_UINT, G_TYPE_UINT);
 
 	e_text_signals[E_TEXT_POPULATE_POPUP] =

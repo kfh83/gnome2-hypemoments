@@ -2,10 +2,10 @@
 /*
  * gal-combo-stack.h - A combo box for displaying stacks (useful for Undo lists)
  *
- * Copyright (C) 2000 ÉRDI Gergõ <cactus@cactus.rulez.org>
+ * Copyright (C) 2000 Ã‰RDI GergÃµ <cactus@cactus.rulez.org>
  *
  * Authors:
- *   ÉRDI Gergõ <cactus@cactus.rulez.org>
+ *   Ã‰RDI GergÃµ <cactus@cactus.rulez.org>
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Library General Public
@@ -32,7 +32,7 @@ G_BEGIN_DECLS
 
 #define GAL_COMBO_STACK_TYPE         (gal_combo_stack_get_type ())
 #define GAL_COMBO_STACK(obj)	     G_TYPE_CHECK_INSTANCE_CAST (obj, gal_combo_stack_get_type (), GalComboStack)
-#define GAL_COMBO_STACK_CLASS(klass) G_TYPE_CHECK_CLASS_CAST (klass, gal_combo_stack_get_type (), GalComboTextClass)
+#define GAL_COMBO_STACK_CLASS(klass) G_TYPE_CHECK_CLASS_CAST (klass, gal_combo_stack_get_type (), GalComboStackClass)
 #define GAL_IS_COMBO_STACK(obj)      G_TYPE_CHECK_INSTANCE_TYPE (obj, gal_combo_stack_get_type ())
 
 typedef struct _GalComboStack	     GalComboStack;

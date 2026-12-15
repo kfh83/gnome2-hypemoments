@@ -67,7 +67,7 @@ e_printable_class_init (GtkObjectClass *object_class)
 			      G_STRUCT_OFFSET (EPrintableClass, data_left),
 			      NULL, NULL,
 			      e_marshal_BOOLEAN__NONE,
-			      G_TYPE_BOOLEAN, 0, G_TYPE_NONE);
+			      G_TYPE_BOOLEAN, 0);
 
 	e_printable_signals [RESET] =
 		g_signal_new ("reset",
@@ -76,7 +76,7 @@ e_printable_class_init (GtkObjectClass *object_class)
 			      G_STRUCT_OFFSET (EPrintableClass, reset),
 			      NULL, NULL,
 			      e_marshal_NONE__NONE,
-			      G_TYPE_NONE, 0, G_TYPE_NONE);
+			      G_TYPE_NONE, 0);
 
 	e_printable_signals [HEIGHT] =
 		g_signal_new ("height",
@@ -171,8 +171,8 @@ e_printable_height              (EPrintable        *e_printable,
 {
         gdouble ret_val;
 
-	g_return_val_if_fail (e_printable != NULL, -1);
-	g_return_val_if_fail (E_IS_PRINTABLE (e_printable), -1);
+	g_return_val_if_fail (e_printable != NULL, FALSE);
+	g_return_val_if_fail (E_IS_PRINTABLE (e_printable), FALSE);
 
 	g_signal_emit (e_printable,
 		       e_printable_signals [HEIGHT], 0,
@@ -194,8 +194,8 @@ e_printable_will_fit            (EPrintable        *e_printable,
 {
         gboolean ret_val;
 
-	g_return_val_if_fail (e_printable != NULL, -1);
-	g_return_val_if_fail (E_IS_PRINTABLE (e_printable), -1);
+	g_return_val_if_fail (e_printable != NULL, FALSE);
+	g_return_val_if_fail (E_IS_PRINTABLE (e_printable), FALSE);
 
 	g_signal_emit (e_printable,
 		       e_printable_signals [WILL_FIT], 0,

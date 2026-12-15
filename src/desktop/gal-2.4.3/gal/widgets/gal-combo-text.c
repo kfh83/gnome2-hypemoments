@@ -87,7 +87,7 @@ E_MAKE_TYPE (gal_combo_text,
 static gint
 strcase_equal (gconstpointer v, gconstpointer v2)
 {
-	return g_strcasecmp ((const gchar*) v, (const gchar*)v2) == 0;
+	return g_ascii_strcasecmp ((const gchar*) v, (const gchar*)v2) == 0;
 }
 
 

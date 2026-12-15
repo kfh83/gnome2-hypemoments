@@ -654,10 +654,6 @@ show_pango_rectangle (CellEdit *edit, PangoRectangle rect)
 {
 	int x1 = rect.x / PANGO_SCALE;
 	int x2 = (rect.x + rect.width) / PANGO_SCALE;
-#if 0
-	int y1 = rect.y / PANGO_SCALE;
-	int y2 = (rect.y + rect.height) / PANGO_SCALE;
-#endif
 
 	int new_xofs_edit = edit->xofs_edit;
 	int new_yofs_edit = edit->yofs_edit;
@@ -668,15 +664,6 @@ show_pango_rectangle (CellEdit *edit, PangoRectangle rect)
 		new_xofs_edit = 2 + x2 - edit->cell_width;
 	if (new_xofs_edit < 0)
 		new_xofs_edit = 0;
-
-#if 0
-	if (y1 < new_yofs_edit)
-		new_yofs_edit = y1;
-	if (2 + y2 - edit->cell_height > new_yofs_edit)
-		new_yofs_edit = 2 + y2 - edit->cell_height;
-	if (new_yofs_edit < 0)
-		new_yofs_edit = 0;
-#endif
 
 	if (new_xofs_edit != edit->xofs_edit ||
 	    new_yofs_edit != edit->yofs_edit) {
@@ -701,7 +688,7 @@ ect_draw (ECellView *ecell_view, GdkDrawable *drawable,
 	ECellText *ect = E_CELL_TEXT (ecell_view->ecell);
 	CellEdit *edit = text_view->edit;
 	gboolean selected;
-	GdkColor *foreground, *cursor_color;
+	GdkColor *foreground;
 	GtkWidget *canvas = GTK_WIDGET (text_view->canvas);
 	GdkRectangle clip_rect;
 	int x_origin, y_origin;
@@ -713,10 +700,8 @@ ect_draw (ECellView *ecell_view, GdkDrawable *drawable,
 			foreground = &canvas->style->fg [GTK_STATE_SELECTED];
 		else
 			foreground = &canvas->style->fg [GTK_STATE_ACTIVE];
-		cursor_color = foreground;
 	} else {
 		foreground = &canvas->style->text [GTK_STATE_NORMAL];
-		cursor_color = foreground;
 
 		if (ect->color_column != -1) {
 			char *color_spec;
@@ -994,17 +979,12 @@ ect_event (ECellView *ecell_view, GdkEvent *event, int model_col, int view_col, 
 				e_tep_event.key.keyval = key.keyval;
 
 				/* This is probably ugly hack, but we have to handle UTF-8 input somehow */
-#if 0
-				e_tep_event.key.length = key.length;
-				e_tep_event.key.string = key.string;
-#else
 				e_tep_event.key.string = e_utf8_from_gtk_event_key (canvas, key.keyval, key.string);
 				if (e_tep_event.key.string != NULL) {
 					e_tep_event.key.length = strlen (e_tep_event.key.string);
 				} else {
 					e_tep_event.key.length = 0;
 				}
-#endif
 				_get_tep (edit);
 				return_val = e_text_event_processor_handle_event (edit->tep, &e_tep_event);
 				if (e_tep_event.key.string) 
@@ -1093,9 +1073,6 @@ ect_event (ECellView *ecell_view, GdkEvent *event, int model_col, int view_col, 
 		}
 		break;
 	case GDK_ENTER_NOTIFY:
-#if 0
-		edit->pointer_in = TRUE;
-#endif
 		if (edit_display) {
 			if (edit->default_cursor_shown){
 				gdk_window_set_cursor (canvas->window, text_view->i_cursor);
@@ -1104,9 +1081,6 @@ ect_event (ECellView *ecell_view, GdkEvent *event, int model_col, int view_col, 
 		}
 		break;
 	case GDK_LEAVE_NOTIFY:
-#if 0
-		text_view->pointer_in = FALSE;
-#endif
 		if (edit_display) {
 			if (! edit->default_cursor_shown){
 				gdk_window_set_cursor (canvas->window, NULL);
@@ -1206,14 +1180,6 @@ ect_enter_edit (ECellView *ecell_view, int model_col, int view_col, int row)
 	e_cell_text_free_text(ect, temp);
 	edit->text = g_strdup (edit->old_text);
 
-#if 0
-	if (edit->pointer_in){
-		if (edit->default_cursor_shown){
-			gdk_window_set_cursor (GTK_WIDGET(item->canvas)->window, text_view->i_cursor);
-			edit->default_cursor_shown = FALSE;
-		}
-	}
-#endif
 	ect_queue_redraw (text_view, view_col, row);
 	
 	return NULL;
@@ -1290,13 +1256,15 @@ get_font_for_size (double h)
 	GnomeFont *font;
 	double asc, desc, size;
 
-	face = gnome_font_face_find (FONT_NAME);
+	face = gnome_font_face_find_closest ((const guchar *) FONT_NAME);
+	if (!face)
+		return gnome_font_find_closest ((const guchar *) FONT_NAME, h);
 
 	asc = gnome_font_face_get_ascender (face);
-	desc = abs (gnome_font_face_get_descender (face));
-	size = h * 1000 / (asc + desc);
+	desc = fabs (gnome_font_face_get_descender (face));
+	size = (asc + desc) > 0.0 ? h * 1000 / (asc + desc) : h;
 
-	font = gnome_font_find_closest (FONT_NAME, size);
+	font = gnome_font_find_closest ((const guchar *) FONT_NAME, size);
 
 	g_object_unref (face);
 	return font;
@@ -1356,7 +1324,7 @@ ect_print (ECellView *ecell_view, GnomePrintContext *context,
 
 	gnome_print_moveto(context, 2, ty);
 	gnome_print_setfont(context, font);
-	gnome_print_show(context, string);
+	gnome_print_show(context, (const guchar *) string);
 	gnome_print_grestore(context);
 	e_cell_text_free_text(ect, string);
 	g_object_unref (font);
@@ -1474,8 +1442,6 @@ ect_show_tooltip (ECellView *ecell_view,
 	GnomeCanvasItem *tooltip_text;
 	double tooltip_width;
 	double tooltip_height;
-	double tooltip_x;
-	double tooltip_y;
 	GnomeCanvasItem *rect;
 	ECellText *ect = E_CELL_TEXT(ecell_view->ecell);
 	GtkWidget *window;
@@ -1488,6 +1454,7 @@ ect_show_tooltip (ECellView *ecell_view,
 
 	pango_layout_get_pixel_size (layout, &width, &height);
 	if (width < col_width - 8) {
+		g_object_unref (layout);
 		return;
 	}
 
@@ -1537,20 +1504,6 @@ ect_show_tooltip (ECellView *ecell_view,
 
 	tooltip_width = width;
 	tooltip_height = height;
-	tooltip_y = tooltip->y;
-
-	switch (E_CELL_TEXT (text_view->cell_view.ecell)->justify) {
-	case GTK_JUSTIFY_CENTER:
-		tooltip_x = - tooltip_width / 2;
-		break;
-	case GTK_JUSTIFY_RIGHT:
-		tooltip_x = tooltip_width / 2;
-		break;
-	case GTK_JUSTIFY_FILL:
-	case GTK_JUSTIFY_LEFT:
-		tooltip_x = tooltip->x;
-		break;
-	}
 
 	gnome_canvas_item_move (tooltip_text, 3.0, 1.0);
 	gnome_canvas_item_set (rect,
@@ -1569,6 +1522,7 @@ ect_show_tooltip (ECellView *ecell_view,
 
 	e_canvas_popup_tooltip (E_CANVAS(text_view->canvas), window, pixel_origin.x + tooltip->x,
 				pixel_origin.y + tooltip->y - 1);
+	g_object_unref (layout);
 
 	return;
 }
@@ -2242,7 +2196,7 @@ _insert (ECellTextView *text_view, char *string, int value)
 
 	if (value <= 0) return;
 
-	edit->selection_start = MIN (strlen(edit->text), edit->selection_start);
+	edit->selection_start = MIN ((int) strlen(edit->text), edit->selection_start);
 
 	temp = g_new (gchar, strlen (edit->text) + value + 1);
 
@@ -2467,9 +2421,6 @@ _selection_clear_event (GtkInvisible *invisible,
 		edit->primary_length = 0;
 
 		edit->has_selection = FALSE;
-#if 0
-		gnome_canvas_item_request_update (GNOME_CANVAS_ITEM(text));
-#endif
 
 	} else if (event->selection == clipboard_atom) {
 		g_free (edit->clipboard_selection);
@@ -2488,12 +2439,12 @@ _selection_get (GtkInvisible *invisible,
 	switch (info) {
 	case E_SELECTION_PRIMARY:
 		gtk_selection_data_set (selection_data, UTF8_ATOM,
-					8, edit->primary_selection, 
+					8, (const guchar *) edit->primary_selection, 
 					edit->primary_length);
 		break;
 	case E_SELECTION_CLIPBOARD:
 		gtk_selection_data_set (selection_data, UTF8_ATOM,
-					8, edit->clipboard_selection, 
+					8, (const guchar *) edit->clipboard_selection, 
 					edit->clipboard_length);
 		break;
 	}
@@ -2515,7 +2466,7 @@ _selection_received (GtkInvisible *invisible,
 		ETextEventProcessorCommand command;
 		command.action = E_TEP_INSERT;
 		command.position = E_TEP_SELECTION;
-		command.string = selection_data->data;
+		command.string = (char *) selection_data->data;
 		command.value = selection_data->length;
 		command.time = time;
 		e_cell_text_view_command (edit->tep, &command, edit);

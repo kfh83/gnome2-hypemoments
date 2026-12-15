@@ -6,6 +6,7 @@
  */
 
 #include <config.h>
+#include <string.h>
 #include "gal-a11y-util.h"
 #include "gal-a11y-e-table-click-to-add.h"
 #include "gal-a11y-e-table-click-to-add-factory.h"
@@ -34,7 +35,7 @@ etcta_get_n_actions (AtkAction *action)
 	return 1;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 etcta_get_description (AtkAction *action,
                              gint      i)
 {
@@ -44,7 +45,7 @@ etcta_get_description (AtkAction *action,
 	return NULL;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 etcta_action_get_name (AtkAction *action, gint      i)
 {
 	if (i == 0)
@@ -66,6 +67,7 @@ idle_do_action (gpointer data)
 	etcta = E_TABLE_CLICK_TO_ADD (atk_gobject_accessible_get_object (ATK_GOBJECT_ACCESSIBLE (data)));
 	g_return_val_if_fail (etcta, FALSE);
 
+	memset (&event, 0, sizeof (event));
 	event.x = 0;
 	event.y = 0;
                                                                                 
@@ -86,14 +88,17 @@ etcta_do_action (AtkAction * action, gint i)
 {
 	g_return_val_if_fail (i == 0, FALSE);
 
-	g_idle_add (idle_do_action, action);
+	g_idle_add_full (G_PRIORITY_DEFAULT_IDLE, idle_do_action,
+			 g_object_ref (action), g_object_unref);
 
 	return TRUE;
 }
 
 static void
-atk_action_interface_init (AtkActionIface *iface)
+atk_action_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkActionIface *iface = g_iface;
+
 	g_return_if_fail (iface != NULL);
                                                                                 
 	iface->do_action = etcta_do_action;
@@ -103,7 +108,7 @@ atk_action_interface_init (AtkActionIface *iface)
 }
 
 
-static G_CONST_RETURN gchar *
+static const gchar *
 etcta_get_name (AtkObject *obj)
 {
 	ETableClickToAdd * etcta;
@@ -143,7 +148,8 @@ etcta_ref_child (AtkObject *accessible,
 		atk_obj = atk_gobject_accessible_for_object (G_OBJECT(etcta->row));
 	}
 
-	g_object_ref (atk_obj);
+	if (atk_obj)
+		g_object_ref (atk_obj);
 
 	return atk_obj;
 }
@@ -163,9 +169,9 @@ etcta_ref_state_set (AtkObject *accessible)
 }
 
 static void
-etcta_class_init (GalA11yETableClickToAddClass *klass)
+etcta_class_init (gpointer g_class, gpointer class_data)
 {
-	AtkObjectClass *atk_object_class = ATK_OBJECT_CLASS (klass);
+	AtkObjectClass *atk_object_class = ATK_OBJECT_CLASS (g_class);
 
 	parent_class = g_type_class_ref (PARENT_TYPE);
 
@@ -176,7 +182,7 @@ etcta_class_init (GalA11yETableClickToAddClass *klass)
 }
 
 static void
-etcta_init (GalA11yETableClickToAdd *a11y)
+etcta_init (GTypeInstance *instance, gpointer g_class)
 {
 }
 
@@ -192,29 +198,31 @@ etcta_init (GalA11yETableClickToAdd *a11y)
 GType
 gal_a11y_e_table_click_to_add_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type_id)) {
 		AtkObjectFactory *factory;
 
 		GTypeInfo info = {
 			sizeof (GalA11yETableClickToAddClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) etcta_class_init,
-			(GClassFinalizeFunc) NULL,
+			NULL,
+			NULL,
+			etcta_class_init,
+			NULL,
 			NULL, /* class_data */
 			sizeof (GalA11yETableClickToAdd),
 			0,
-			(GInstanceInitFunc) etcta_init,
+			etcta_init,
 			NULL /* value_table */
 		};
 
 		static const GInterfaceInfo atk_action_info = {
-			(GInterfaceInitFunc) atk_action_interface_init,
-			(GInterfaceFinalizeFunc) NULL,
+			atk_action_interface_init,
+			NULL,
 			NULL
 		};
+
+		GType type;
 
                 factory = atk_registry_get_factory (atk_get_default_registry (), GNOME_TYPE_CANVAS_ITEM);
 
@@ -224,10 +232,10 @@ gal_a11y_e_table_click_to_add_get_type (void)
 				sizeof(GalA11yETableClickToAddPrivate), &priv_offset);
                                                                                 
                 g_type_add_interface_static (type, ATK_TYPE_ACTION, &atk_action_info);
-
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return type_id;
 }
 
 static gboolean
@@ -280,7 +288,7 @@ etcta_selection_cursor_changed (ESelectionModel *esm, gint row, gint col,
 	if (row_a11y) {
 		AtkObject *cell_a11y = g_object_get_data (G_OBJECT(row_a11y), "gail-focus-object");
 		if (cell_a11y) {
-			atk_focus_tracker_notify (cell_a11y);
+			atk_object_notify_state_change (cell_a11y, ATK_STATE_FOCUSED, TRUE);
 		}
 	}
 }
@@ -306,11 +314,12 @@ gal_a11y_e_table_click_to_add_new (GObject *widget)
 	priv->row = etcta->row;
 
 
-	g_signal_connect_after (G_OBJECT(widget), "event",
-	    			G_CALLBACK (etcta_event), a11y);
+	g_signal_connect_object (G_OBJECT(widget), "event",
+				 G_CALLBACK (etcta_event), a11y, G_CONNECT_AFTER);
 
-	g_signal_connect (etcta->selection, "cursor_changed",
-			G_CALLBACK (etcta_selection_cursor_changed), a11y);
+	if (etcta->selection)
+		g_signal_connect_object (etcta->selection, "cursor_changed",
+					 G_CALLBACK (etcta_selection_cursor_changed), a11y, 0);
 
 	return ATK_OBJECT (a11y);
 }

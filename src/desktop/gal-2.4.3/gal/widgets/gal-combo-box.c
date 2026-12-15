@@ -143,7 +143,7 @@ gal_combo_box_class_init (GObjectClass *object_class)
 		G_STRUCT_OFFSET (GalComboBoxClass, pop_down_widget),
 		NULL, NULL,
 		e_marshal_POINTER__NONE,
-		G_TYPE_POINTER, 0, G_TYPE_NONE);
+		G_TYPE_POINTER, 0);
 
 	gal_combo_box_signals [POP_DOWN_DONE] = g_signal_new (
 		"pop_down_done",
@@ -217,18 +217,25 @@ gal_combo_box_popup_hide_unconditional (GalComboBox *combo_box)
 	gtk_grab_remove (combo_box->priv->toplevel);
 	gdk_pointer_ungrab (GDK_CURRENT_TIME);
 		
-	g_object_ref (combo_box->priv->pop_down_widget);
-	g_signal_emit (combo_box,
-		       gal_combo_box_signals [POP_DOWN_DONE], 0,
-		       combo_box->priv->pop_down_widget, &popup_info_destroyed);
+	{
+		GtkWidget *pop_down_widget = combo_box->priv->pop_down_widget;
 
-	if (popup_info_destroyed){
-		gtk_container_remove (
-			GTK_CONTAINER (combo_box->priv->frame),
-			combo_box->priv->pop_down_widget);
-		combo_box->priv->pop_down_widget = NULL;
+		if (pop_down_widget)
+			g_object_ref (pop_down_widget);
+		g_signal_emit (combo_box,
+			       gal_combo_box_signals [POP_DOWN_DONE], 0,
+			       pop_down_widget, &popup_info_destroyed);
+
+		if (popup_info_destroyed && pop_down_widget) {
+			if (pop_down_widget->parent)
+				gtk_container_remove (
+					GTK_CONTAINER (pop_down_widget->parent),
+					pop_down_widget);
+			combo_box->priv->pop_down_widget = NULL;
+		}
+		if (pop_down_widget)
+			g_object_unref (pop_down_widget);
 	}
-	g_object_unref (combo_box->priv->pop_down_widget);
 	deactivate_arrow (combo_box);
 
 	g_signal_emit (combo_box, gal_combo_box_signals [POST_POP_HIDE], 0);
@@ -572,7 +579,7 @@ gtk_combo_set_tearoff_state (GalComboBox *combo,
 	g_return_if_fail (combo != NULL);
 	g_return_if_fail (GAL_IS_COMBO_BOX (combo));
 	
-	if (combo->priv->torn_off != torn_off) {
+	if ((gboolean) combo->priv->torn_off != torn_off) {
 		combo->priv->torn_off = torn_off;
 		
 		if (combo->priv->torn_off) {
@@ -659,7 +666,7 @@ gtk_combo_popup_reparent (GtkWidget *popup,
 	gtk_widget_set_usize (new_parent, -1, -1);
   
 	if (was_floating)
-		GTK_OBJECT_SET_FLAGS (object, GTK_FLOATING);
+		g_object_force_floating (G_OBJECT (object));
 	else
 		g_object_unref (object);
 }

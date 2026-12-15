@@ -365,6 +365,7 @@ connect_header (ETree *e_tree, ETableState *state)
 	g_value_init (val, G_TYPE_OBJECT);
 	g_value_set_object (val, e_tree->priv->sort_info);
 	g_object_set_property (G_OBJECT(e_tree->priv->header), "sort_info", val);
+	g_value_unset (val);
 	g_free (val);
 }
 
@@ -717,7 +718,6 @@ static gboolean
 tree_canvas_reflow_idle (ETree *e_tree)
 {
 	gdouble height, width;
-	gdouble item_height;
 	gdouble oldheight, oldwidth;
 	GtkAllocation *alloc = &(GTK_WIDGET (e_tree->priv->table_canvas)->allocation);
 
@@ -725,7 +725,6 @@ tree_canvas_reflow_idle (ETree *e_tree)
 		      "height", &height,
 		      "width", &width,
 		      NULL);
-	item_height = height;
 	height = MAX ((int)height, alloc->height);
 	width = MAX((int)width, alloc->width);
 	/* I have no idea why this needs to be -1, but it works. */
@@ -748,7 +747,6 @@ tree_canvas_size_allocate (GtkWidget *widget, GtkAllocation *alloc,
 {
 	gdouble width;
 	gdouble height;
-	gdouble item_height;
 	GtkAdjustment *adj = GTK_LAYOUT(e_tree->priv->table_canvas)->vadjustment;
 	ETreePath path = e_tree_get_cursor (e_tree);
 	gint x, y, w, h;
@@ -760,7 +758,6 @@ tree_canvas_size_allocate (GtkWidget *widget, GtkAllocation *alloc,
 	g_object_get (e_tree->priv->item,
 		      "height", &height,
 		      NULL);
-	item_height = height;
 	height = MAX ((int)height, alloc->height);
 
 	g_object_set (e_tree->priv->item,
@@ -2242,11 +2239,8 @@ e_tree_drag_get_data (ETree         *tree,
 		      GdkAtom         target,
 		      guint32         time)
 {
-	ETreePath path;
 	g_return_if_fail(tree != NULL);
 	g_return_if_fail(E_IS_TREE(tree));
-
-	path = e_tree_table_adapter_node_at_row(tree->priv->etta, row);
 
 	gtk_drag_get_data(GTK_WIDGET(tree),
 			  context,
@@ -2623,16 +2617,13 @@ do_drag_motion(ETree *et,
 	gboolean ret_val = FALSE;
 	int row, col;
 	ETreePath path;
-	GtkWidget *widget;
-
-	widget = GTK_WIDGET (et);
 
 	e_tree_get_cell_at (et,
 			    x,
 			    y,
 			    &row,
 			    &col);
-	if (row != et->priv->drop_row && col != et->priv->drop_col) {
+	if (row != et->priv->drop_row || col != et->priv->drop_col) {
 		g_signal_emit (et,
 			       et_signals [TREE_DRAG_LEAVE], 0,
 			       et->priv->drop_row,
@@ -2918,7 +2909,7 @@ et_drag_drop(GtkWidget *widget,
 			   &col);
 	path = e_tree_table_adapter_node_at_row(et->priv->etta, row);
 
-	if (row != et->priv->drop_row && col != et->priv->drop_row) {
+	if (row != et->priv->drop_row || col != et->priv->drop_col) {
 		g_signal_emit (et,
 			       et_signals [TREE_DRAG_LEAVE], 0,
 			       et->priv->drop_row,
@@ -2998,11 +2989,9 @@ e_tree_class_init (ETreeClass *class)
 {
 	GObjectClass *object_class;
 	GtkWidgetClass *widget_class;
-	GtkContainerClass *container_class;
 
 	object_class                   = (GObjectClass *) class;
 	widget_class                   = (GtkWidgetClass *) class;
-	container_class                = (GtkContainerClass *) class;
 
 	parent_class                   = g_type_class_ref (PARENT_TYPE);
 
@@ -3128,7 +3117,7 @@ e_tree_class_init (ETreeClass *class)
 			      G_SIGNAL_RUN_LAST,
 			      G_STRUCT_OFFSET (ETreeClass, white_space_event),
 			      NULL, NULL,
-			      e_marshal_INT__POINTER,
+			      e_marshal_INT__BOXED,
 			      G_TYPE_INT, 1, GDK_TYPE_EVENT);
 
 	et_signals[TREE_DRAG_BEGIN] =
@@ -3137,7 +3126,7 @@ e_tree_class_init (ETreeClass *class)
 			      G_SIGNAL_RUN_LAST,
 			      G_STRUCT_OFFSET (ETreeClass, tree_drag_begin),
 			      NULL, NULL,
-			      e_marshal_NONE__INT_POINTER_INT_BOXED,
+			      e_marshal_NONE__INT_POINTER_INT_OBJECT,
 			      G_TYPE_NONE, 4,
 			      G_TYPE_INT,
 			      G_TYPE_POINTER,
@@ -3149,7 +3138,7 @@ e_tree_class_init (ETreeClass *class)
 			      G_SIGNAL_RUN_LAST,
 			      G_STRUCT_OFFSET (ETreeClass, tree_drag_end),
 			      NULL, NULL,
-			      e_marshal_NONE__INT_POINTER_INT_BOXED,
+			      e_marshal_NONE__INT_POINTER_INT_OBJECT,
 			      G_TYPE_NONE, 4,
 			      G_TYPE_INT,
 			      G_TYPE_POINTER,
@@ -3252,7 +3241,7 @@ e_tree_class_init (ETreeClass *class)
 			      G_SIGNAL_RUN_LAST,
 			      G_STRUCT_OFFSET (ETreeClass, set_scroll_adjustments),
 			      NULL, NULL,
-			      e_marshal_NONE__POINTER_POINTER,
+			      e_marshal_NONE__OBJECT_OBJECT,
 			      G_TYPE_NONE, 2, GTK_TYPE_ADJUSTMENT,
 			      GTK_TYPE_ADJUSTMENT);
 

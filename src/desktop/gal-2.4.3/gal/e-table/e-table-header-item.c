@@ -23,6 +23,7 @@
  */
 
 #include <config.h>
+#include <math.h>
 
 #include "e-table-header-item.h"
 
@@ -160,7 +161,6 @@ e_table_header_item_get_height (ETableHeaderItem *ethi)
 	ETableHeader *eth;
 	int numcols, col;
 	int maxheight;
-	GtkStyle *style;
 
 	g_return_val_if_fail (ethi != NULL, 0);
 	g_return_val_if_fail (E_IS_TABLE_HEADER_ITEM (ethi), 0);
@@ -169,8 +169,6 @@ e_table_header_item_get_height (ETableHeaderItem *ethi)
 	numcols = e_table_header_count (eth);
 
 	maxheight = 0;
-
-	style = GTK_WIDGET (GNOME_CANVAS_ITEM (ethi)->canvas)->style;
 
 	for (col = 0; col < numcols; col++) {
 		ETableCol *ecol = e_table_header_get_column (eth, col);
@@ -222,12 +220,6 @@ ethi_update (GnomeCanvasItem *item, double *affine, ArtSVP *clip_path, int flags
 			item->y1 = c1.y;
 			item->x2 = c2.x;
 			item->y2 = c2.y;
-#ifndef NO_WARNINGS
-#warning FOO BAA
-#endif
-#if 0
-			gnome_canvas_group_child_bounds (GNOME_CANVAS_GROUP (item->parent), item);
-#endif
 		}
 	gnome_canvas_request_redraw (item->canvas, item->x1, item->y1, item->x2, item->y2);
 }
@@ -405,7 +397,7 @@ ethi_get_property (GObject *object,
 		g_value_set_object (value, ethi->full_header);
 		break;
 	case PROP_DND_CODE:
-		g_value_set_string (value, g_strdup (ethi->dnd_code));
+		g_value_set_string (value, ethi->dnd_code);
 		break;
 	default:
 		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -490,7 +482,7 @@ make_shaped_window_from_xpm (const char **xpm)
 	
 	pixbuf = gdk_pixbuf_new_from_xpm_data (xpm);
 	gdk_pixbuf_render_pixmap_and_mask (pixbuf, &pixmap, &bitmap, 128);
-	gdk_pixbuf_unref (pixbuf);
+	g_object_unref (pixbuf);
 
 	gtk_widget_push_colormap (gdk_rgb_get_cmap ());
 	win = gtk_window_new (GTK_WINDOW_POPUP);
@@ -585,24 +577,6 @@ ethi_remove_destroy_marker (ETableHeaderItem *ethi)
 	gtk_object_destroy (GTK_OBJECT (ethi->remove_item));
 	ethi->remove_item = NULL;
 }
-
-#if 0
-static gboolean
-moved (ETableHeaderItem *ethi, guint col, guint model_col)
-{
-	if (col == -1)
-		return TRUE;
-	ecol = e_table_header_get_column (ethi->eth, col);
-	if (ecol->col_idx == model_col)
-		return FALSE;
-	if (col > 0) {
-		ecol = e_table_header_get_column (ethi->eth, col - 1);
-		if (ecol->col_idx == model_col)
-			return FALSE;
-	}
-	return TRUE;
-}
-#endif
 
 static void
 do_drag_motion(ETableHeaderItem *ethi,
@@ -801,7 +775,7 @@ ethi_drag_data_received (GtkWidget *canvas,
 
 	if (data->data) {
 		count = e_table_header_count(ethi->eth);
-		column = atoi(data->data);
+		column = atoi((const char*) data->data);
 		drop_col = ethi->drop_col;
 		ethi->drop_col = -1;
 
@@ -845,7 +819,7 @@ ethi_drag_data_get (GtkWidget *canvas,
 		gtk_selection_data_set(selection_data,
 				       GDK_SELECTION_TYPE_STRING,
 				       sizeof(string[0]),
-				       string,
+				       (const guchar *) string,
 				       strlen(string));
 		g_free(string);
 	}
@@ -895,7 +869,6 @@ static void
 ethi_realize (GnomeCanvasItem *item)
 {
 	ETableHeaderItem *ethi = E_TABLE_HEADER_ITEM (item);
-	GdkWindow *window;
 	GtkTargetEntry  ethi_drop_types [] = {
 		{ TARGET_ETABLE_COL_TYPE, 0, TARGET_ETABLE_COL_HEADER },
 	};
@@ -903,8 +876,6 @@ ethi_realize (GnomeCanvasItem *item)
 	
 	if (GNOME_CANVAS_ITEM_CLASS (ethi_parent_class)-> realize)
 		(*GNOME_CANVAS_ITEM_CLASS (ethi_parent_class)->realize)(item);
-
-	window = GTK_WIDGET (item->canvas)->window;
 
 	if (!ethi->font)
 		ethi_font_set (ethi, gtk_style_get_font (GTK_WIDGET (item->canvas)->style));
@@ -1022,8 +993,8 @@ ethi_draw (GnomeCanvasItem *item, GdkDrawable *drawable, int x, int y, int width
 					    x1 - x, -y,
 					    width, height,
 					    x2 - x1, ethi->height,
-					    (ETableColArrow) g_hash_table_lookup (
-						    arrows, GINT_TO_POINTER (ecol->col_idx)));
+					    (ETableColArrow) GPOINTER_TO_INT (g_hash_table_lookup (
+						    arrows, GINT_TO_POINTER (ecol->col_idx))));
 	}
 
 	g_hash_table_destroy (arrows);
@@ -1139,8 +1110,8 @@ ethi_maybe_start_drag (ETableHeaderItem *ethi, GdkEventMotion *event)
 		return FALSE;
 	}
 		
-	if (MAX (abs (ethi->click_x - event->x),
-		 abs (ethi->click_y - event->y)) <= 3)
+	if (MAX (fabs (ethi->click_x - event->x),
+		 fabs (ethi->click_y - event->y)) <= 3)
 		return FALSE;
 
 	return TRUE;
@@ -1155,7 +1126,6 @@ ethi_start_drag (ETableHeaderItem *ethi, GdkEvent *event)
 	ETableCol *ecol;
 	int col_width;
 	GdkPixmap *pixmap;
-	int group_indent = 0;
 	GHashTable *arrows = g_hash_table_new (NULL, NULL);
 
 	GtkTargetEntry  ethi_drag_types [] = {
@@ -1164,8 +1134,10 @@ ethi_start_drag (ETableHeaderItem *ethi, GdkEvent *event)
 
 	ethi->drag_col = ethi_find_col_by_x (ethi, event->motion.x);
 
-	if (ethi->drag_col == -1)
+	if (ethi->drag_col == -1) {
+		g_hash_table_destroy (arrows);
 		return;
+	}
 
 	if (ethi->sort_info) {
 		int length = e_table_sort_info_grouping_get_count(ethi->sort_info);
@@ -1174,7 +1146,6 @@ ethi_start_drag (ETableHeaderItem *ethi, GdkEvent *event)
 			ETableSortColumn column =
 				e_table_sort_info_grouping_get_nth(
 					ethi->sort_info, i);
-			group_indent ++;
 			g_hash_table_insert (
 				arrows, 
 				GINT_TO_POINTER (column.column),
@@ -1216,8 +1187,8 @@ ethi_start_drag (ETableHeaderItem *ethi, GdkEvent *event)
 		0, 0,
 		col_width, ethi->height,
 		col_width, ethi->height,
-		(ETableColArrow) g_hash_table_lookup (
-			arrows, GINT_TO_POINTER (ecol->col_idx)));
+		(ETableColArrow) GPOINTER_TO_INT (g_hash_table_lookup (
+			arrows, GINT_TO_POINTER (ecol->col_idx))));
 	gtk_drag_set_icon_pixmap (
 		context,
 		gdk_window_get_colormap (widget->window),
@@ -1518,13 +1489,11 @@ ethi_header_context_menu (ETableHeaderItem *ethi, GdkEventButton *event)
 
 	popup = e_popup_menu_create_with_domain (ethi_context_menu,
 						 1 +
-						 (col->sortable ? 0 : 2) +
+						 ((col && col->sortable) ? 0 : 2) +
 						 ((ethi->table || ethi->tree) ? 0 : 4) + 
 						 ((e_table_header_count (ethi->eth) > 1) ? 0 : 8),
-						 ((e_table_sort_info_get_can_group (ethi->sort_info)) ? 0 : 16) +
+						 ((ethi->sort_info && e_table_sort_info_get_can_group (ethi->sort_info)) ? 0 : 16) +
 						 128, info, E_I18N_DOMAIN);
-	g_object_ref (popup);
-	gtk_object_sink (GTK_OBJECT (popup));
 	g_signal_connect (popup, "selection-done",
 			  G_CALLBACK (free_popup_info), info);
 	e_popup_menu (popup, (GdkEvent *) event);
@@ -1744,13 +1713,11 @@ ethi_event (GnomeCanvasItem *item, GdkEvent *e)
 			
 			popup = e_popup_menu_create_with_domain (ethi_context_menu,
 								 1 +
-								 (col->sortable ? 0 : 2) +
+								 ((col && col->sortable) ? 0 : 2) +
 								 ((ethi->table || ethi->tree) ? 0 : 4) + 
 								 ((e_table_header_count (ethi->eth) > 1) ? 0 : 8),
-								 ((e_table_sort_info_get_can_group (ethi->sort_info)) ? 0 : 16) +
+								 ((ethi->sort_info && e_table_sort_info_get_can_group (ethi->sort_info)) ? 0 : 16) +
 								 128, info, E_I18N_DOMAIN);
-			g_object_ref (popup);
-			gtk_object_sink (GTK_OBJECT (popup));
 			g_signal_connect (popup, "selection-done",
 					  G_CALLBACK (free_popup_info), info);
 			e_popup_menu (popup, NULL);

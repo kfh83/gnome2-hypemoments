@@ -94,12 +94,10 @@ static void
 create_text (void)
 {
 	EText *etext;
-	GtkWidget *canvas, *window, *frame;
+	GtkWidget *canvas, *window;
 
 	window = gtk_window_new (GTK_WINDOW_TOPLEVEL);
 	gtk_window_set_title (GTK_WINDOW (window), "EText Test");
-
-	frame = gtk_frame_new (NULL);
 
 	canvas = e_canvas_new ();
 
@@ -136,12 +134,10 @@ static void
 create_ro_text (void)
 {
 	EText *etext;
-	GtkWidget *canvas, *window, *frame;
+	GtkWidget *canvas, *window;
 
 	window = gtk_window_new (GTK_WINDOW_TOPLEVEL);
 	gtk_window_set_title (GTK_WINDOW (window), "EText Readonly Test");
-
-	frame = gtk_frame_new (NULL);
 
 	canvas = e_canvas_new ();
 

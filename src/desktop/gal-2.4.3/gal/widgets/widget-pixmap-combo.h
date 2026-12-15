@@ -35,7 +35,7 @@ G_BEGIN_DECLS
 
 #define PIXMAP_COMBO_TYPE     (pixmap_combo_get_type ())
 #define PIXMAP_COMBO(obj)     (G_TYPE_CHECK_INSTANCE_CAST((obj), PIXMAP_COMBO_TYPE, PixmapCombo))
-#define PIXMAP_COMBO_CLASS(k) (G_TYPE_CHECK_CLASS_CAST(k), PIXMAP_COMBO_TYPE)
+#define PIXMAP_COMBO_CLASS(k) (G_TYPE_CHECK_CLASS_CAST((k), PIXMAP_COMBO_TYPE, PixmapComboClass))
 #define IS_PIXMAP_COMBO(obj)  (G_TYPE_CHECK_INSTANCE_TYPE((obj), PIXMAP_COMBO_TYPE))
 
 typedef struct {

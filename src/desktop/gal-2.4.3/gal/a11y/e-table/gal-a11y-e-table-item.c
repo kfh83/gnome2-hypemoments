@@ -184,14 +184,41 @@ eti_a11y_reset_focus_object (GalA11yETableItem *a11y, ETableItem *item, gboolean
 }
 
 static void
+eti_free_columns (ETableCol **cols)
+{
+	int i;
+
+	if (!cols)
+		return;
+	for (i = 0; cols[i] != NULL; i++)
+		g_object_unref (cols[i]);
+	g_free (cols);
+}
+
+static void
 eti_dispose (GObject *object)
 {
 	GalA11yETableItem *a11y = GAL_A11Y_E_TABLE_ITEM (object);
 	GalA11yETableItemPrivate *priv = GET_PRIVATE (a11y);
+	AtkObject *old_cell;
+
+	old_cell = (AtkObject *) g_object_get_data (object, "gail-focus-object");
+	if (old_cell) {
+		g_object_set_data (object, "gail-focus-object", NULL);
+		g_object_unref (old_cell);
+	}
+
+	if (priv->selection)
+		gal_a11y_e_table_item_unref_selection (a11y);
 
 	if (priv->columns) {
-		g_free(priv->columns);
+		eti_free_columns (priv->columns);
 		priv->columns = NULL;
+	}
+
+	if (priv->state_set) {
+		g_object_unref (priv->state_set);
+		priv->state_set = NULL;
 	}
 
 	if (parent_class->dispose)
@@ -218,7 +245,7 @@ eti_ref_child (AtkObject *accessible, gint index)
 
 	g_return_val_if_fail (GAL_A11Y_IS_E_TABLE_ITEM (accessible), NULL);
 	item = E_TABLE_ITEM (eti_a11y_get_gobject (accessible));
-	if (!item)
+	if (!item || item->cols <= 0)
 		return NULL;
 
 	/* don't support column header now */
@@ -253,8 +280,10 @@ eti_get_extents (AtkComponent *component,
 	if (parent && GAL_A11Y_IS_E_TABLE_CLICK_TO_ADD (parent)) {
 		ETableClickToAdd *etcta = E_TABLE_CLICK_TO_ADD (atk_gobject_accessible_get_object (ATK_GOBJECT_ACCESSIBLE (parent)));
 		if (etcta) {
-			*width = etcta->width;
-			*height = etcta->height;
+			if (width)
+				*width = etcta->width;
+			if (height)
+				*height = etcta->height;
 		}
 	}
 }
@@ -275,10 +304,12 @@ eti_ref_accessible_at_point (AtkComponent *component,
 	if (!item)
 		return NULL;
 
-	atk_component_get_position (component,
-				    &x_origin,
-				    &y_origin,
-				    coord_type);
+	atk_component_get_extents (component,
+				   &x_origin,
+				   &y_origin,
+				   NULL,
+				   NULL,
+				   coord_type);
 	x -= x_origin;
 	y -= y_origin;
 
@@ -296,23 +327,6 @@ eti_ref_accessible_at_point (AtkComponent *component,
 	}
 }
 
-
-static void
-cell_destroyed (gpointer data)
-{
-	GalA11yECell * cell;
-
-	g_return_if_fail (GAL_A11Y_IS_E_CELL (data));
-	cell = GAL_A11Y_E_CELL (data);
-
-	g_return_if_fail (cell->item && G_IS_OBJECT (cell->item));
-
-        if (cell->item) {
-                g_object_unref (cell->item);  
-                cell->item = NULL;
-        }
-
-}
 
 /* atk table */
 static AtkObject*
@@ -345,9 +359,6 @@ eti_ref_at (AtkTable *table, gint row, gint column)
 							    column,
 						   	    row);
 		if (ATK_IS_OBJECT (ret)) {
-			g_object_weak_ref (G_OBJECT (ret),
-					   (GWeakNotify) cell_destroyed,
-					   ret);
 			/* if current cell is focused, add FOCUSED state */
 			if (e_selection_model_cursor_row (item->selection) == GAL_A11Y_E_CELL (ret)->row && 
 					e_selection_model_cursor_col (item->selection) == GAL_A11Y_E_CELL (ret)->model_col)
@@ -379,7 +390,7 @@ eti_get_column_at_index (AtkTable *table, gint index)
 	ETableItem *item;
 
 	item = E_TABLE_ITEM (eti_a11y_get_gobject (ATK_OBJECT (table)));
-	if (!item)
+	if (!item || item->cols <= 0)
 		return -1;
 
 	return index % item->cols;
@@ -391,7 +402,7 @@ eti_get_row_at_index (AtkTable *table, gint index)
 	ETableItem *item;
 
 	item = E_TABLE_ITEM (eti_a11y_get_gobject (ATK_OBJECT (table)));
-	if (!item)
+	if (!item || item->cols <= 0)
 		return -1;
 
 	return index / item->cols;
@@ -474,7 +485,7 @@ eti_get_caption (AtkTable *table)
 	return NULL;
 }
 
-static G_CONST_RETURN gchar *
+static const gchar *
 eti_get_column_description (AtkTable *table,
 			    gint column)
 {
@@ -487,7 +498,7 @@ eti_get_column_description (AtkTable *table,
 
 	ecol = e_table_header_get_column (item->header, column);
 
-	return ecol->text;
+	return ecol ? ecol->text : NULL;
 }
 
 static AtkObject *
@@ -514,7 +525,7 @@ eti_get_column_header (AtkTable *table, gint column)
 	return atk_obj;
 }
 
-static G_CONST_RETURN gchar *
+static const gchar *
 eti_get_row_description (AtkTable *table,
 			 gint row)
 {
@@ -625,8 +636,10 @@ table_remove_row_selection (AtkTable *table, gint row)
 }
 
 static void
-eti_atk_table_iface_init (AtkTableIface *iface)
+eti_atk_table_iface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkTableIface *iface = g_iface;
+
 	iface->ref_at = eti_ref_at;
 	iface->get_index_at = eti_get_index_at;
 	iface->get_column_at_index = eti_get_column_at_index;
@@ -650,8 +663,10 @@ eti_atk_table_iface_init (AtkTableIface *iface)
 }
 
 static void
-eti_atk_component_iface_init (AtkComponentIface *iface)
+eti_atk_component_iface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkComponentIface *iface = g_iface;
+
 	component_parent_iface         = g_type_interface_peek_parent (iface);
 
 	iface->ref_accessible_at_point = eti_ref_accessible_at_point;
@@ -774,7 +789,10 @@ eti_header_structure_changed (ETableHeader *eth, AtkObject *a11y)
         cols = e_table_header_get_columns (eth);
 	n_cols = eth->col_count;
                                                                                 
-        g_return_if_fail (cols && prev_cols && n_cols > 0);
+	if (!cols || !prev_cols || n_cols <= 0) {
+		eti_free_columns (cols);
+		return;
+	}
                                                                                 
         /* Init to ETI_HEADER_UNCHANGED. */
         state = g_malloc0 (sizeof (gint) * n_cols);
@@ -807,19 +825,24 @@ eti_header_structure_changed (ETableHeader *eth, AtkObject *a11y)
         /* Now try to find if there are removed columns. */
         for (i = 0 ; i < prev_n_cols && prev_cols[i]; i ++) {
                 for (j = 0 ; j < n_cols && cols[j]; j ++)
-                        if ( prev_cols [j] == cols[i] )
+                        if ( prev_cols [i] == cols[j] )
 				break;
                                                                                 
                 /* Removed columns found. */
                 if ( j == n_cols ) {
 			removed_found = TRUE;
-			prev_state[j] = ETI_HEADER_REMOVED;
+			prev_state[i] = ETI_HEADER_REMOVED;
                 }
         }
 
 	/* If nothing interesting just return. */
-	if (!reorder_found && !added_found && !removed_found)
+	if (!reorder_found && !added_found && !removed_found) {
+		g_free (state);
+		g_free (reorder);
+		g_free (prev_state);
+		g_free (cols);
 		return;
+	}
 
 	/* Emit signals */
 	if (reorder_found)
@@ -852,7 +875,7 @@ eti_header_structure_changed (ETableHeader *eth, AtkObject *a11y)
 	g_free (reorder);
 	g_free (prev_state);
 
-	g_free (priv->columns);
+	eti_free_columns (priv->columns);
 	priv->columns = cols;
 }
 
@@ -869,22 +892,22 @@ eti_real_initialize (AtkObject *obj,
 
 	model = eti->table_model;
 
-	g_signal_connect (model, "model-rows-inserted",
-			  G_CALLBACK (eti_rows_inserted),
-			  obj);
-	g_signal_connect (model, "model-rows-deleted",
-			  G_CALLBACK (eti_rows_deleted),
-			  obj);
-	g_signal_connect (G_OBJECT (eti->header), "structure_change",
-			  G_CALLBACK (eti_header_structure_changed), obj);
+	g_signal_connect_object (model, "model-rows-inserted",
+				 G_CALLBACK (eti_rows_inserted),
+				 obj, 0);
+	g_signal_connect_object (model, "model-rows-deleted",
+				 G_CALLBACK (eti_rows_deleted),
+				 obj, 0);
+	g_signal_connect_object (G_OBJECT (eti->header), "structure_change",
+				 G_CALLBACK (eti_header_structure_changed), obj, 0);
 
 }
 
 static void
-eti_class_init (GalA11yETableItemClass *klass)
+eti_class_init (gpointer g_class, gpointer class_data)
 {
-	AtkObjectClass *atk_object_class = ATK_OBJECT_CLASS (klass);
-	GObjectClass *object_class = G_OBJECT_CLASS (klass);
+	AtkObjectClass *atk_object_class = ATK_OBJECT_CLASS (g_class);
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 
 	quark_accessible_object               = g_quark_from_static_string ("gtk-accessible-object");
 
@@ -899,11 +922,11 @@ eti_class_init (GalA11yETableItemClass *klass)
 }
 
 static void
-eti_init (GalA11yETableItem *a11y)
+eti_init (GTypeInstance *instance, gpointer g_class)
 {
 	GalA11yETableItemPrivate *priv;
 
-	priv = GET_PRIVATE (a11y);
+	priv = GET_PRIVATE (instance);
 
 	priv->selection_change_id = 0;
 	priv->cursor_change_id = 0;
@@ -912,7 +935,8 @@ eti_init (GalA11yETableItem *a11y)
 
 /* atk selection */
 
-static void             atk_selection_interface_init    (AtkSelectionIface      *iface);
+static void             atk_selection_interface_init    (gpointer g_iface,
+							 gpointer iface_data);
 static gboolean         selection_add_selection    (AtkSelection           *selection,
 						    gint                   i);
 static gboolean         selection_clear_selection  (AtkSelection           *selection);
@@ -947,41 +971,42 @@ static void eti_a11y_cursor_changed_cb (ESelectionModel *selection,
 GType
 gal_a11y_e_table_item_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type_id)) {
 		AtkObjectFactory *factory;
 
 		GTypeInfo info = {
 			sizeof (GalA11yETableItemClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) eti_class_init,
-			(GClassFinalizeFunc) NULL,
+			NULL,
+			NULL,
+			eti_class_init,
+			NULL,
 			NULL, /* class_data */
 			sizeof (GalA11yETableItem),
 			0,
-			(GInstanceInitFunc) eti_init,
+			eti_init,
 			NULL /* value_table_item */
 		};
 
 		static const GInterfaceInfo atk_component_info = {
-			(GInterfaceInitFunc) eti_atk_component_iface_init,
-			(GInterfaceFinalizeFunc) NULL,
+			eti_atk_component_iface_init,
+			NULL,
 			NULL
 		};
 		static const GInterfaceInfo atk_table_info = {
-			(GInterfaceInitFunc) eti_atk_table_iface_init,
-			(GInterfaceFinalizeFunc) NULL,
+			eti_atk_table_iface_init,
+			NULL,
 			NULL
 		};
 
 		static const GInterfaceInfo atk_selection_info = {
-			(GInterfaceInitFunc) atk_selection_interface_init,
-			(GInterfaceFinalizeFunc) NULL,
+			atk_selection_interface_init,
+			NULL,
 			NULL
 		};
 
+		GType type;
 
 		factory = atk_registry_get_factory (atk_get_default_registry (), GNOME_TYPE_CANVAS_ITEM);
 		parent_type = atk_object_factory_get_accessible_type (factory);
@@ -992,9 +1017,10 @@ gal_a11y_e_table_item_get_type (void)
 		g_type_add_interface_static (type, ATK_TYPE_COMPONENT, &atk_component_info);
 		g_type_add_interface_static (type, ATK_TYPE_TABLE, &atk_table_info);
 		g_type_add_interface_static (type, ATK_TYPE_SELECTION, &atk_selection_info);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return type_id;
 }
 
 AtkObject *
@@ -1002,7 +1028,6 @@ gal_a11y_e_table_item_new (ETableItem *item)
 {
 	GalA11yETableItem *a11y;
 	AtkObject *accessible;
-	int n;
 	ESelectionModel * esm;
 	AtkObject *parent;
 	const char *name;
@@ -1024,13 +1049,14 @@ gal_a11y_e_table_item_new (ETableItem *item)
 	accessible  = ATK_OBJECT(a11y);
 
 	/* Initialize cell data. */
-	n = item->cols * item->rows;
 	GET_PRIVATE (a11y)->cols = item->cols;
 	GET_PRIVATE (a11y)->rows = item->rows;
 
         GET_PRIVATE (a11y)->columns = e_table_header_get_columns (item->header);                                                                                
-        if ( GET_PRIVATE (a11y)->columns == NULL)
+        if ( GET_PRIVATE (a11y)->columns == NULL) {
+                g_object_unref (a11y);
                 return NULL;
+        }
 
 	if (item) {
 		g_signal_connect (G_OBJECT(item), "selection_model_removed",
@@ -1194,8 +1220,10 @@ eti_a11y_cursor_changed_cb (ESelectionModel *selection,
 
 /* atk selection */
 
-static void atk_selection_interface_init (AtkSelectionIface *iface)
+static void atk_selection_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkSelectionIface *iface = g_iface;
+
 	g_return_if_fail (iface != NULL);
 	iface->add_selection = selection_add_selection;
 	iface->clear_selection = selection_clear_selection;
@@ -1217,8 +1245,8 @@ selection_add_selection (AtkSelection *selection, gint index)
 
 	table = ATK_TABLE (selection);
 
-	row = atk_table_get_row_at_index (table, index);
-	col = atk_table_get_column_at_index (table, index);
+	row = eti_get_row_at_index (table, index);
+	col = eti_get_column_at_index (table, index);
 
 	model_row = view_to_model_row (item, row);
 	model_col = view_to_model_col (item, col);
@@ -1271,8 +1299,8 @@ selection_ref_selection (AtkSelection *selection, gint index)
 	gint row, col;
 
 	table = ATK_TABLE (selection);
-	row = atk_table_get_row_at_index (table, index);
-	col = atk_table_get_column_at_index (table, index);
+	row = eti_get_row_at_index (table, index);
+	col = eti_get_column_at_index (table, index);
 	if (!atk_table_is_row_selected (table, row))
 		return NULL;
 
@@ -1297,7 +1325,7 @@ selection_is_child_selected (AtkSelection *selection, gint i)
 {
 	gint row;
 
-	row = atk_table_get_row_at_index (ATK_TABLE (selection), i);
+	row = eti_get_row_at_index (ATK_TABLE (selection), i);
 	return atk_table_is_row_selected (ATK_TABLE (selection), row);
 }
 

@@ -153,12 +153,11 @@ etw_proxy_model_rows_inserted (ETableSubset *etss, ETableModel *etm, int model_r
 	gboolean shift = FALSE;
 
 	/* i is View row */
-	if (model_row != etss->n_map) {
-		for (i = 0; i < etss->n_map; i++) {
-			if (etss->map_table[i] > model_row)
-				etss->map_table[i] += count;
+	for (i = 0; i < etss->n_map; i++) {
+		if (etss->map_table[i] >= model_row) {
+			etss->map_table[i] += count;
+			shift = TRUE;
 		}
-		shift = TRUE;
 	}
 
 	/* i is Model row */
@@ -355,10 +354,6 @@ e_table_without_show       (ETableWithout *etw,
 		}
 	}
 	if (g_hash_table_lookup_extended (etw->priv->hash, key, &old_key, NULL)) {
-#if 0
-		if (etw->priv->free_duplicated_key_func)
-			etw->priv->free_duplicated_key_func (key, etw->priv->closure);
-#endif
 		g_hash_table_remove (etw->priv->hash, key);
 	}
 }

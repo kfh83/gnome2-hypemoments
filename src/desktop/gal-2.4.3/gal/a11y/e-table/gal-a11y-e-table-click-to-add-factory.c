@@ -38,9 +38,9 @@ gal_a11y_e_table_click_to_add_factory_create_accessible (GObject *obj)
 }
 
 static void
-gal_a11y_e_table_click_to_add_factory_class_init (GalA11yETableClickToAddFactoryClass *klass)
+gal_a11y_e_table_click_to_add_factory_class_init (gpointer g_class, gpointer class_data)
 {
-	AtkObjectFactoryClass *factory_class = ATK_OBJECT_FACTORY_CLASS (klass);
+	AtkObjectFactoryClass *factory_class = ATK_OBJECT_FACTORY_CLASS (g_class);
 
 	parent_class = g_type_class_ref (PARENT_TYPE);
 
@@ -49,7 +49,7 @@ gal_a11y_e_table_click_to_add_factory_class_init (GalA11yETableClickToAddFactory
 }
 
 static void
-gal_a11y_e_table_click_to_add_factory_init (GalA11yETableClickToAddFactory *factory)
+gal_a11y_e_table_click_to_add_factory_init (GTypeInstance *instance, gpointer g_class)
 {
 }
 
@@ -65,24 +65,25 @@ gal_a11y_e_table_click_to_add_factory_init (GalA11yETableClickToAddFactory *fact
 GType
 gal_a11y_e_table_click_to_add_factory_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
-		GTypeInfo info = {
+	if (g_once_init_enter (&type_id)) {
+		static const GTypeInfo info = {
 			sizeof (GalA11yETableClickToAddFactoryClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) gal_a11y_e_table_click_to_add_factory_class_init,
-			(GClassFinalizeFunc) NULL,
+			NULL,
+			NULL,
+			gal_a11y_e_table_click_to_add_factory_class_init,
+			NULL,
 			NULL, /* class_data */
 			sizeof (GalA11yETableClickToAddFactory),
 			0,
-			(GInstanceInitFunc) gal_a11y_e_table_click_to_add_factory_init,
+			gal_a11y_e_table_click_to_add_factory_init,
 			NULL /* value_table */
 		};
 
-		type = g_type_register_static (PARENT_TYPE, "GalA11yETableClickToAddFactory", &info, 0);
+		GType type = g_type_register_static (PARENT_TYPE, "GalA11yETableClickToAddFactory", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return type_id;
 }

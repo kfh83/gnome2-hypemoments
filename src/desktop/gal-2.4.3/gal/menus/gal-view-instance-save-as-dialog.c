@@ -192,11 +192,22 @@ gal_view_instance_save_as_dialog_init (GalViewInstanceSaveAsDialog *dialog)
 	GladeXML *gui;
 	GtkWidget *widget;
 	GtkWidget *table;
+	const char *gladedir;
+	char *filename;
 
 	dialog->instance = NULL;
+	dialog->model = NULL;
 
-	gui = glade_xml_new_with_domain (GAL_GLADEDIR "/gal-view-instance-save-as-dialog.glade", NULL, E_I18N_DOMAIN);
+	gladedir = g_getenv ("GAL_GLADEDIR");
+	if (!gladedir)
+		gladedir = GAL_GLADEDIR;
+	filename = g_build_filename (gladedir, "gal-view-instance-save-as-dialog.glade", NULL);
+	gui = glade_xml_new_with_domain (filename, NULL, E_I18N_DOMAIN);
+	g_free (filename);
 	dialog->gui = gui;
+	if (!gui) {
+		return;
+	}
 
 	widget = glade_xml_get_widget(gui, "vbox-top");
 	if (!widget) {

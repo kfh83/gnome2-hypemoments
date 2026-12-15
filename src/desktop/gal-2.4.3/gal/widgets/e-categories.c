@@ -537,7 +537,16 @@ e_categories_construct (ECategories *categories,
 	g_return_if_fail (E_IS_CATEGORIES (categories));
 	g_return_if_fail (initial_category_list != NULL);
 
-	gui = glade_xml_new_with_domain (GAL_GLADEDIR "/gal-categories.glade", NULL, E_I18N_DOMAIN);
+	{
+		const char *gladedir = g_getenv ("GAL_GLADEDIR");
+		char *filename;
+
+		if (!gladedir)
+			gladedir = GAL_GLADEDIR;
+		filename = g_build_filename (gladedir, "gal-categories.glade", NULL);
+		gui = glade_xml_new_with_domain (filename, NULL, E_I18N_DOMAIN);
+		g_free (filename);
+	}
 
 	gtk_window_set_title (GTK_WINDOW (categories), _("Edit Categories"));
 
@@ -686,7 +695,7 @@ e_categories_get_property    (GObject *object, guint prop_id, GValue *value, GPa
 
 	switch (prop_id) {
 	case PROP_CATEGORIES:
-		g_value_set_string (value, g_strdup(e_categories->priv->categories));
+		g_value_set_string (value, e_categories->priv->categories);
 		break;
 
 	case PROP_HEADER:

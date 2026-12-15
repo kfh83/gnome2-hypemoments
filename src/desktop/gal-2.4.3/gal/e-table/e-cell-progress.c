@@ -114,7 +114,7 @@ eprog_clear (ECellProgress *progress)
 static void
 eprog_draw_border (ECellProgress *progress, guchar red, guchar green, guchar blue)
 {
-  gint i, j, w4, p4, pw4, wpb4, hp1;
+  gint i, j, w4, p4, pw4, wpb4;
 
 /*
  * some speedup
@@ -123,7 +123,6 @@ eprog_draw_border (ECellProgress *progress, guchar red, guchar green, guchar blu
   p4=progress->padding*4;
   pw4=w4*progress->padding;
   wpb4=(progress->width-progress->padding-progress->border)*4;
-  hp1=(progress->height-progress->padding-1);
 
   for (i=progress->padding*4;i<(progress->width-progress->padding)*4;i+=4){
     for (j=0;j<progress->border;j++){
@@ -176,14 +175,10 @@ eprog_draw (ECellView *ecell_view, GdkDrawable *drawable,
 	  int x1, int y1, int x2, int y2)
 {
 	ECellProgress *progress = E_CELL_PROGRESS (ecell_view->ecell);
-	gboolean selected;
-	GdkPixbuf *image;
-	int x, y, width, height;
+	int x, y;
 	
 	const int value = GPOINTER_TO_INT (
 		 e_table_model_value_at (ecell_view->e_table_model, model_col, row));
-	
-	selected = flags & E_CELL_SELECTED;
 
 	if ((value > progress->max)||(value < progress->min)){
 		g_warning ("Value from the table model is %d, the states we support are [%d..%d]\n",
@@ -191,22 +186,16 @@ eprog_draw (ECellView *ecell_view, GdkDrawable *drawable,
 		return;
 	}
 
-	image = progress->image;
-
 	if ((x2 - x1) < progress->width){
 		x = x1;
-		width = x2 - x1;
 	} else {
 		x = x1 + ((x2 - x1) - progress->width) / 2;
-		width = progress->width;
 	}
 
 	if ((y2 - y1) < progress->height){
 		y = y1;
-		height = y2 - y1;
 	} else {
 		y = y1 + ((y2 - y1) - progress->height) / 2;
-		height = progress->height;
 	}
 
 	eprog_clear(progress);
@@ -250,11 +239,6 @@ eprog_event (ECellView *ecell_view, GdkEvent *event, int model_col, int view_col
 	ECellProgressView *progress_view = (ECellProgressView *) ecell_view;
 	void *_value = e_table_model_value_at (ecell_view->e_table_model, model_col, row);
 	const int value = GPOINTER_TO_INT (_value);
-
-#if 0
-	if (!(flags & E_CELL_EDITING))
-		return FALSE;
-#endif
 
 	switch (event->type){
 	case GDK_KEY_PRESS:
@@ -301,9 +285,12 @@ eprog_dispose (GObject *object)
 {
 	ECellProgress *eprog = E_CELL_PROGRESS (object);
 	
-	gdk_pixbuf_unref (eprog->image);
-	g_free (eprog->image);
+	if (eprog->image) {
+		g_object_unref (eprog->image);
+		eprog->image = NULL;
+	}
 	g_free (eprog->buffer);
+	eprog->buffer = NULL;
 
 	G_OBJECT_CLASS (parent_class)->dispose (object);
 }
@@ -404,6 +391,8 @@ e_cell_progress_set_padding (ECellProgress *eprog, int padding)
 	eprog->width = (eprog->width<((padding+eprog->border)*2+5)) ? ((padding+eprog->border)*2+5) : eprog->width;
 	eprog->height = (eprog->height<((padding+eprog->border)*2+5)) ? ((padding+eprog->border)*2+5) : eprog->height;
 
+	if (eprog->image)
+		g_object_unref (eprog->image);
 	g_free (eprog->buffer);
 	eprog->buffer=g_new (guchar, eprog->width*eprog->height*4);
 
@@ -428,6 +417,8 @@ e_cell_progress_set_border (ECellProgress *eprog, int border)
 	eprog->width = (eprog->width<((eprog->padding+border)*2+5)) ? ((eprog->padding+border)*2+5) : eprog->width;
 	eprog->height = (eprog->height<((eprog->padding+border)*2+5)) ? ((eprog->padding+border)*2+5) : eprog->height;
 
+	if (eprog->image)
+		g_object_unref (eprog->image);
 	g_free (eprog->buffer);
 	eprog->buffer=g_new (guchar, eprog->width*eprog->height*4);
 

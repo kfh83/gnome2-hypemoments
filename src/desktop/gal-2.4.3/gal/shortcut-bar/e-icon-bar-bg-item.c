@@ -134,10 +134,8 @@ e_icon_bar_bg_item_set_property (GObject *object,
 				 const GValue *value,
 				 GParamSpec *pspec)
 {
-	GnomeCanvasItem *item;
 	EIconBarBgItem *ibitem;
 
-	item = GNOME_CANVAS_ITEM (object);
 	ibitem = E_ICON_BAR_BG_ITEM (object);
 	
 	switch (prop_id){
@@ -227,7 +225,8 @@ e_icon_bar_bg_item_draw (GnomeCanvasItem *canvas_item, GdkDrawable *drawable,
 
 	/* Draw the bar between items when dragging, if needed. */
 	if (icon_bar->in_drag && icon_bar->dragging_before_item_num != -1) {
-		if (icon_bar->dragging_before_item_num < icon_bar->items->len) {
+		if (icon_bar->dragging_before_item_num >= 0 &&
+		    (guint) icon_bar->dragging_before_item_num < icon_bar->items->len) {
 			item = &g_array_index (icon_bar->items, EIconBarItem,
 					       icon_bar->dragging_before_item_num);
 			bar_y = 0;

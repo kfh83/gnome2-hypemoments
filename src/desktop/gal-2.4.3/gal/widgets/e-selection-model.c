@@ -418,13 +418,13 @@ e_selection_model_do_something (ESelectionModel *selection,
 
 	selection->old_selection = -1;
 
-	if (row == -1 && col != -1)
+	if (row == (guint) -1 && col != (guint) -1)
 		row = 0;
-	if (col == -1 && row != -1)
+	if (col == (guint) -1 && row != (guint) -1)
 		col = 0;
 
 	row_count = e_selection_model_row_count(selection);
-	if (row_count >= 0 && row < row_count) {
+	if (row_count >= 0 && row < (guint) row_count) {
 		switch (selection->mode) {
 		case GTK_SELECTION_SINGLE:
 			e_selection_model_select_single_row (selection, row);
@@ -540,7 +540,7 @@ e_selection_model_select_as_key_press (ESelectionModel *selection,
 		g_assert_not_reached ();
 		break;
 	}
-	if (row != -1) {
+	if (row != (guint) -1) {
 		e_selection_model_change_cursor(selection, row, col);
 		g_signal_emit(selection,
 			      e_selection_model_signals[CURSOR_CHANGED], 0,

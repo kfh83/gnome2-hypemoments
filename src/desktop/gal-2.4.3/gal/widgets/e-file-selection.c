@@ -24,7 +24,8 @@
 #include <gtk/gtksignal.h>
 #include <gtk/gtkentry.h>
 #include <gtk/gtkbox.h>
-#include <gtk/gtkclist.h>
+#include <gtk/gtktreeview.h>
+#include <gtk/gtktreeselection.h>
 #include <gdk/gdkkeysyms.h>
 #include "e-file-selection.h"
 #include "gal/util/e-util.h"
@@ -33,15 +34,6 @@
 
 #define PARENT_TYPE (gtk_file_selection_get_type ())
 static GtkFileSelectionClass *parent_class = NULL;
-
-#if 0
-enum {
-	CHANGED,
-	LAST_SIGNAL
-};
-
-static guint signals [LAST_SIGNAL] = { 0, };
-#endif
 
 enum {
 	PROP_0,
@@ -80,20 +72,28 @@ efs_set_property (GObject *object,
 		  GParamSpec *pspec)
 {
 	EFileSelection *selection = E_FILE_SELECTION (object);
-	GtkWidget *file_list;
 
 	switch (prop_id){
 	case PROP_MULTIPLE:
 		selection->priv->multiple = g_value_get_boolean (value);
-		file_list = GTK_FILE_SELECTION (selection)->file_list;
-		gtk_clist_set_selection_mode (GTK_CLIST (file_list),
-					      selection->priv->multiple ?
-					      GTK_SELECTION_EXTENDED :
-					      GTK_SELECTION_SINGLE);
+		gtk_file_selection_set_select_multiple (GTK_FILE_SELECTION (selection),
+							selection->priv->multiple);
 		break;
 	default:
 		break;
 	}
+}
+
+static void
+efs_finalize (GObject *object)
+{
+	EFileSelection *selection = E_FILE_SELECTION (object);
+
+	g_free (selection->priv);
+	selection->priv = NULL;
+
+	if (G_OBJECT_CLASS (parent_class)->finalize)
+		G_OBJECT_CLASS (parent_class)->finalize (object);
 }
 
 static void
@@ -105,6 +105,7 @@ e_file_selection_class_init (EFileSelectionClass *klass)
 
 	object_class->get_property = efs_get_property;
 	object_class->set_property = efs_set_property;
+	object_class->finalize     = efs_finalize;
 
 	parent_class = g_type_class_ref (PARENT_TYPE);
 
@@ -114,18 +115,6 @@ e_file_selection_class_init (EFileSelectionClass *klass)
 							       _( "Multiple" ),
 							       FALSE,
 							       G_PARAM_READWRITE));
-#if 0
-	klass->changed        = NULL;
-
-	signals [CHANGED] =
-		g_signal_new ("changed",
-			      G_OBJECT_CLASS_TYPE (object_class),
-			      G_SIGNAL_RUN_LAST,
-			      G_STRUCT_OFFSET (EFileSelectionClass, changed),
-			      NULL, NULL,
-			      e_marshal_NONE__INT,
-			      G_TYPE_NONE, 1, G_TYPE_INT);
-#endif
 }
 
 static gint
@@ -168,12 +157,15 @@ static void
 e_file_selection_entry_changed (GtkWidget   *widget,
 				EFileSelection *efs)
 {
+	GtkTreeSelection *sel;
+
 	if (efs->priv->in_entry_changed || efs->priv->in_selection_changed)
 		return;
 
 	efs->priv->in_entry_changed = TRUE;
 
-	gtk_clist_unselect_all (GTK_CLIST (GTK_FILE_SELECTION(efs)->file_list));
+	sel = gtk_tree_view_get_selection (GTK_TREE_VIEW (GTK_FILE_SELECTION (efs)->file_list));
+	gtk_tree_selection_unselect_all (sel);
 
 	efs->priv->in_entry_changed = FALSE;
 }
@@ -181,52 +173,62 @@ e_file_selection_entry_changed (GtkWidget   *widget,
 static void
 selection_changed (EFileSelection *efs)
 {
-	char **strings;
-	GtkCList *file_list;
+	GtkTreeSelection *sel;
+	GtkTreeModel *model = NULL;
+	GList *rows;
 
 	if (efs->priv->in_entry_changed || efs->priv->in_selection_changed)
 		return;
 
 	efs->priv->in_selection_changed = TRUE;
 
-	file_list = GTK_CLIST (GTK_FILE_SELECTION (efs)->file_list);
+	sel = gtk_tree_view_get_selection (GTK_TREE_VIEW (GTK_FILE_SELECTION (efs)->file_list));
+	rows = gtk_tree_selection_get_selected_rows (sel, &model);
 
-	if (file_list->selection) {
-		char *text;
-		int i;
-		int count = 0;
+	if (rows && model) {
+		int count = g_list_length (rows);
+		char **strings = g_new0 (char *, count + 1);
 		GList *node;
+		int i = 0;
+		char *text;
 
-		for (node = file_list->selection; node; node = node->next) {
-			count ++;
+		for (node = rows; node; node = node->next) {
+			GtkTreeIter iter;
+			if (gtk_tree_model_get_iter (model, &iter, node->data))
+				gtk_tree_model_get (model, &iter, 0, &strings[i++], -1);
 		}
-
-		strings = g_new (char *, count + 1);
-
-		for (node = file_list->selection, i = 0; node; node = node->next, i++) {
-			gtk_clist_get_text (file_list, GPOINTER_TO_INT (node->data), 0, &text);
-			strings[i] = text;
-		}
-
-		strings[count] = NULL;
+		strings[i] = NULL;
 
 		text = g_strjoinv (", ", strings);
 		gtk_entry_set_text (GTK_ENTRY (efs->priv->selection_entry), text);
 		g_free (text);
-		g_free (strings);
-
+		g_strfreev (strings);
 	} else {
 		const char *text = gtk_entry_get_text (GTK_ENTRY (GTK_FILE_SELECTION (efs)->selection_entry));
 		gtk_entry_set_text (GTK_ENTRY (efs->priv->selection_entry), text);
+	}
+
+	{
+		GList *l;
+		for (l = rows; l; l = l->next)
+			gtk_tree_path_free (l->data);
+		g_list_free (rows);
 	}
 
 	efs->priv->in_selection_changed = FALSE;
 }
 
 static void
-row_changed (GtkCList *clist, gint row, gint column, GdkEvent *event, EFileSelection *efs)
+tree_selection_changed (GtkTreeSelection *selection, EFileSelection *efs)
 {
 	selection_changed (efs);
+}
+
+static gboolean
+entry_focus_in (GtkWidget *widget, GdkEventFocus *event, GtkWidget *ok_button)
+{
+	gtk_widget_grab_default (ok_button);
+	return FALSE;
 }
 
 static void
@@ -235,24 +237,25 @@ e_file_selection_init (EFileSelection *file_selection)
 	GtkWidget *widget;
 	GtkWidget *parent;
 	GtkWidget *entry;
-	GtkWidget *file_list;
+	GtkTreeSelection *sel;
 
 	file_selection->priv = g_new (EFileSelectionPrivate, 1);
 
 	file_selection->priv->multiple = FALSE;
 	file_selection->priv->in_selection_changed = FALSE;
+	file_selection->priv->in_entry_changed = FALSE;
 	file_selection->priv->selection_entry = entry = gtk_entry_new();
 
 	g_signal_connect (entry, "key_press_event",
 			  G_CALLBACK (e_file_selection_entry_key_press), file_selection);
 	g_signal_connect (entry, "changed",
 			  G_CALLBACK (e_file_selection_entry_changed), file_selection);
-	gtk_signal_connect_object (GTK_OBJECT (entry), "focus_in_event",
-				   (GtkSignalFunc) gtk_widget_grab_default,
-				   GTK_OBJECT (GTK_FILE_SELECTION(file_selection)->ok_button));
-	gtk_signal_connect_object (GTK_OBJECT (entry), "activate",
-				   (GtkSignalFunc) gtk_button_clicked,
-				   GTK_OBJECT (GTK_FILE_SELECTION(file_selection)->ok_button));
+	g_signal_connect (entry, "focus_in_event",
+			  G_CALLBACK (entry_focus_in),
+			  GTK_FILE_SELECTION (file_selection)->ok_button);
+	g_signal_connect_swapped (entry, "activate",
+				  G_CALLBACK (gtk_button_clicked),
+				  GTK_FILE_SELECTION (file_selection)->ok_button);
 
 	widget = GTK_FILE_SELECTION (file_selection)->selection_entry;
 	parent = widget->parent;
@@ -264,12 +267,9 @@ e_file_selection_init (EFileSelection *file_selection)
 	gtk_box_pack_start (GTK_BOX (parent), file_selection->priv->selection_entry, TRUE, TRUE, 0);
 	gtk_widget_show (file_selection->priv->selection_entry);
 
-	file_list = GTK_FILE_SELECTION (file_selection)->file_list;
-
-	g_signal_connect (file_list, "select_row",
-			  G_CALLBACK (row_changed), file_selection);
-	g_signal_connect (file_list, "unselect_row",
-			  G_CALLBACK (row_changed), file_selection);
+	sel = gtk_tree_view_get_selection (GTK_TREE_VIEW (GTK_FILE_SELECTION (file_selection)->file_list));
+	g_signal_connect (sel, "changed",
+			  G_CALLBACK (tree_selection_changed), file_selection);
 }
 
 E_MAKE_TYPE (e_file_selection,
@@ -290,49 +290,64 @@ e_file_selection_new (char *title)
 char **
 e_file_selection_get_filenames (EFileSelection *efs)
 {
+	GtkTreeSelection *sel;
+	GtkTreeModel *model = NULL;
+	GList *rows;
 	char **ret_val;
-	GtkCList *file_list = GTK_CLIST (GTK_FILE_SELECTION (efs)->file_list);
 
-	if (file_list->selection) {
-		char *text;
-		char *filesel_path;
-		int i;
-		GList *sel_list = NULL, *node;
-		int count = 0;
+	sel = gtk_tree_view_get_selection (GTK_TREE_VIEW (GTK_FILE_SELECTION (efs)->file_list));
+	rows = gtk_tree_selection_get_selected_rows (sel, &model);
 
-		node = file_list->selection;
-		while (node) {
-			sel_list = g_list_prepend (sel_list, node->data);
-			count ++;
-			node = node->next;
-		}
+	if (rows && model) {
+		char *filesel_path, *slash;
+		GList *node;
+		int count = g_list_length (rows);
+		int i = 0;
 
 		filesel_path = g_strdup (gtk_file_selection_get_filename (GTK_FILE_SELECTION (efs)));
-		text = strrchr (filesel_path, '/');
-		if (text) text[1] = '\0';   /* one past the / */
+		slash = strrchr (filesel_path, '/');
+		if (slash)
+			slash[1] = '\0';
 
-		ret_val = g_new (char *, count + 1);
-
-		for (node = sel_list, i = count - 1; node; node = node->next, i--) {
-			gtk_clist_get_text (file_list, GPOINTER_TO_INT (node->data), 0, &text);
-			ret_val[i] = (filesel_path && *text != '/') ? g_strconcat (filesel_path, text, NULL) : g_strdup (text);
+		ret_val = g_new0 (char *, count + 1);
+		for (node = rows; node; node = node->next) {
+			GtkTreeIter iter;
+			if (gtk_tree_model_get_iter (model, &iter, node->data)) {
+				char *text = NULL;
+				gtk_tree_model_get (model, &iter, 0, &text, -1);
+				if (text) {
+					ret_val[i++] = (filesel_path && *text != '/')
+						? g_strconcat (filesel_path, text, NULL)
+						: g_strdup (text);
+					g_free (text);
+				}
+			}
 		}
-		ret_val[count] = NULL;
+		ret_val[i] = NULL;
 		g_free (filesel_path);
 	} else {
-		char *text, *filesel_path;
+		const char *text;
+		char *filesel_path, *slash;
 
 		filesel_path = g_strdup (gtk_file_selection_get_filename (GTK_FILE_SELECTION (efs)));
-		text = strrchr (filesel_path, '/');
-		if (text) text[1] = '\0';   /* one past the / */
+		slash = strrchr (filesel_path, '/');
+		if (slash)
+			slash[1] = '\0';
 
-		text = (char *) gtk_entry_get_text (GTK_ENTRY (efs->priv->selection_entry));
+		text = gtk_entry_get_text (GTK_ENTRY (efs->priv->selection_entry));
 
 		ret_val = g_new (char *, 2);
 		ret_val[0] = (filesel_path && *text != '/') ? g_strconcat (filesel_path, text, NULL) : g_strdup (text);
 		ret_val[1] = NULL;
 
 		g_free (filesel_path);
+	}
+
+	{
+		GList *l;
+		for (l = rows; l; l = l->next)
+			gtk_tree_path_free (l->data);
+		g_list_free (rows);
 	}
 
 	return ret_val;

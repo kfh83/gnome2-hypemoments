@@ -24,6 +24,7 @@
  */
 
 #include <config.h>
+#include <string.h>
 #include <gal/e-table/e-cell-popup.h>
 #include "gal-a11y-e-cell-popup.h"
 #include "gal-a11y-e-cell-registry.h"
@@ -36,7 +37,7 @@
 static AtkObjectClass *parent_class = NULL;
 #define PARENT_TYPE (gal_a11y_e_cell_get_type ())
 
-static void gal_a11y_e_cell_popup_class_init (GalA11yECellPopupClass *klass);
+static void gal_a11y_e_cell_popup_class_init (gpointer g_class, gpointer class_data);
 static void popup_cell_action (GalA11yECell *cell);
 
 /**
@@ -51,31 +52,32 @@ static void popup_cell_action (GalA11yECell *cell);
 GType
 gal_a11y_e_cell_popup_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
-		GTypeInfo info = {
+	if (g_once_init_enter (&type_id)) {
+		static const GTypeInfo info = {
 			sizeof (GalA11yECellPopupClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) gal_a11y_e_cell_popup_class_init,
-			(GClassFinalizeFunc) NULL,
+			NULL,
+			NULL,
+			gal_a11y_e_cell_popup_class_init,
+			NULL,
 			NULL, /* class_data */
 			sizeof (GalA11yECellPopup),
 			0,
-			(GInstanceInitFunc) NULL,
+			NULL,
 			NULL /* value_cell_popup */
 		};
 
-		type = g_type_register_static (PARENT_TYPE, "GalA11yECellPopup", &info, 0);
+		GType type = g_type_register_static (PARENT_TYPE, "GalA11yECellPopup", &info, 0);
 		gal_a11y_e_cell_type_add_action_interface (type);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return type_id;
 }
 
 static void
-gal_a11y_e_cell_popup_class_init (GalA11yECellPopupClass *klass)
+gal_a11y_e_cell_popup_class_init (gpointer g_class, gpointer class_data)
 {
 	parent_class = g_type_class_ref (PARENT_TYPE);
 }
@@ -134,8 +136,9 @@ popup_cell_action (GalA11yECell *cell)
 	gint finished;
 	GdkEvent event;
 
+	memset (&event, 0, sizeof (event));
 	event.key.type = GDK_KEY_PRESS; 
-	event.key.window = GTK_LAYOUT(GNOME_CANVAS_ITEM(cell->item)->canvas)->bin_window;;
+	event.key.window = GTK_LAYOUT(GNOME_CANVAS_ITEM(cell->item)->canvas)->bin_window;
 	event.key.send_event = TRUE;
 	event.key.time = GDK_CURRENT_TIME;
 	event.key.state = GDK_MOD1_MASK;

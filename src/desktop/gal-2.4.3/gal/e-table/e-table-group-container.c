@@ -87,6 +87,7 @@ e_table_group_container_list_free (ETableGroupContainer *etgc)
 	for (list = etgc->children; list; list = g_list_next (list)) {
 		child_node = (ETableGroupContainerChildNode *) list->data;
 		e_table_group_container_child_node_free (etgc, child_node);
+		g_free (child_node);
 	}
 
 	g_list_free (etgc->children);
@@ -328,10 +329,6 @@ etgc_realize (GnomeCanvasItem *item)
 static void
 etgc_unrealize (GnomeCanvasItem *item)
 {
-	ETableGroupContainer *etgc;
-
-	etgc = E_TABLE_GROUP_CONTAINER (item);
-	
 	if (GNOME_CANVAS_ITEM_CLASS (etgc_parent_class)->unrealize)
 		(* GNOME_CANVAS_ITEM_CLASS (etgc_parent_class)->unrealize) (item);
 }
@@ -439,7 +436,7 @@ create_child_node (ETableGroupContainer *etgc, void *val)
 			      "selection_model", etgc->selection_model,
 			      "length_threshold", etgc->length_threshold,
 			      "uniform_row_height", etgc->uniform_row_height,
-			      "minimum_width", etgc->minimum_width - GROUP_INDENT,
+			      "minimum_width", MAX (0.0, etgc->minimum_width - GROUP_INDENT),
 			      NULL);
 
 	g_signal_connect (child, "cursor_change",
@@ -744,7 +741,7 @@ etgc_set_property (GObject *object, guint prop_id, const GValue *value, GParamSp
 		for (list = etgc->children; list; list = g_list_next (list)) {
 			ETableGroupContainerChildNode *child_node = (ETableGroupContainerChildNode *)list->data;
 			g_object_set (child_node->child,
-				      "minimum_width", etgc->minimum_width - GROUP_INDENT,
+				      "minimum_width", MAX (0.0, etgc->minimum_width - GROUP_INDENT),
 				      NULL);
 		}
 		break;
@@ -1110,21 +1107,6 @@ typedef struct {
 	EPrintable *child_printable;
 } ETGCPrintContext;
 
-#if 0
-#define CHECK(x) if((x) == -1) return -1;
-
-static gint
-gp_draw_rect (GnomePrintContext *context, gdouble x, gdouble y, gdouble width, gdouble height, gdouble r, gdouble g, gdouble b)
-{
-	CHECK(gnome_print_moveto(context, x, y));
-	CHECK(gnome_print_lineto(context, x + width, y));
-	CHECK(gnome_print_lineto(context, x + width, y - height));
-	CHECK(gnome_print_lineto(context, x, y - height));
-	CHECK(gnome_print_lineto(context, x, y));
-	return gnome_print_fill(context);
-}
-#endif
-
 #define CHECK(x) if((x) == -1) return -1;
 
 static gint
@@ -1155,7 +1137,7 @@ e_table_group_container_print_page  (EPrintable *ep,
 	GList *child;
 	EPrintable *child_printable;
 	gchar *string;
-	GnomeFont *font = gnome_font_find ("Helvetica", TEXT_HEIGHT);
+	GnomeFont *font = gnome_font_find_closest ((const guchar *) "Helvetica", TEXT_HEIGHT);
 
 	child_printable = groupcontext->child_printable;
 	child = groupcontext->child;
@@ -1168,6 +1150,8 @@ e_table_group_container_print_page  (EPrintable *ep,
 		g_object_ref (child_printable);
 	} else {
 		if (!child) {
+			if (font)
+				g_object_unref (font);
 			return;
 		} else {
 			child_node = child->data;
@@ -1234,7 +1218,7 @@ e_table_group_container_print_page  (EPrintable *ep,
 						  child_node->string,
 						  (gint) child_node->count,
 						  child_node->count == 1 ? "" : "s");
-		if (gnome_print_show(context, string))
+		if (gnome_print_show(context, (const guchar *) string))
 			/* FIXME */;
 		g_free(string);
 		if (gnome_print_grestore(context) == -1)
@@ -1271,6 +1255,8 @@ e_table_group_container_print_page  (EPrintable *ep,
 
 		child = child->next;
 		if (!child) {
+			if (child_printable)
+				g_object_unref (child_printable);
 			child_printable = NULL;
 			break;
 		}
@@ -1290,6 +1276,8 @@ e_table_group_container_print_page  (EPrintable *ep,
 		g_object_unref (groupcontext->child_printable);
 	groupcontext->child_printable = child_printable;
 	groupcontext->child = child;
+	if (font)
+		g_object_unref (font);
 			
 }
 

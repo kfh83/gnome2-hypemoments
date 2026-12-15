@@ -33,12 +33,23 @@
 #include <gdk-pixbuf/gdk-pixbuf.h>
 #include <libgnomecanvas/gnome-canvas-pixbuf.h>
 
+static void
+auto_kill_popup_menu_notify (gpointer data, GClosure *closure)
+{
+	g_object_unref (data);
+}
+
 void
 e_auto_kill_popup_menu_on_selection_done (GtkMenu *menu)
 {
 	g_return_if_fail (GTK_IS_MENU (menu));
-	
-	g_signal_connect (menu, "selection_done", G_CALLBACK (gtk_widget_destroy), menu);
+
+	g_object_ref_sink (menu);
+	g_signal_connect_data (menu, "selection_done",
+			       G_CALLBACK (gtk_widget_destroy),
+			       menu,
+			       auto_kill_popup_menu_notify,
+			       0);
 }
 
 void
@@ -92,11 +103,10 @@ e_container_foreach_leaf(GtkContainer *container,
 }
 
 static void
-e_container_change_tab_order_destroy_notify(gpointer data)
+e_container_change_tab_order_destroy_notify (gpointer data, GClosure *closure)
 {
 	GList *list = data;
-	g_list_foreach(list, (GFunc) g_object_unref, NULL);
-	g_list_free(list);
+	g_list_free_full (list, g_object_unref);
 }
 
 
@@ -165,14 +175,15 @@ e_container_change_tab_order_callback(GtkContainer *container,
 gint
 e_container_change_tab_order(GtkContainer *container, GList *widgets)
 {
-	GList *list;
+	GList *list, *l;
 	list = g_list_copy(widgets);
-	g_list_foreach(list, (GFunc) g_object_ref, NULL);
-	return gtk_signal_connect_full(GTK_OBJECT(container), "focus",
-				       GTK_SIGNAL_FUNC(e_container_change_tab_order_callback),
-				       NULL, list,
-				       e_container_change_tab_order_destroy_notify,
-				       FALSE, FALSE);
+	for (l = list; l; l = l->next)
+		g_object_ref (l->data);
+	return g_signal_connect_data (container, "focus",
+				      G_CALLBACK (e_container_change_tab_order_callback),
+				      list,
+				      e_container_change_tab_order_destroy_notify,
+				      0);
 }
 
 struct widgetandint {

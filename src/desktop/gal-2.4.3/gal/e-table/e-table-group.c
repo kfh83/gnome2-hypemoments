@@ -103,7 +103,7 @@ e_table_group_new (GnomeCanvasGroup *parent,
 {
 	g_return_val_if_fail (model != NULL, NULL);
 
-	if (n < e_table_sort_info_grouping_get_count(sort_info)) {
+	if (n < (int) e_table_sort_info_grouping_get_count(sort_info)) {
 		return e_table_group_container_new (parent, full_header, header, model, sort_info, n);
 	} else {
 		return e_table_group_leaf_new (parent, full_header, header, model, sort_info);

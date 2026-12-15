@@ -136,9 +136,12 @@ e_table_specification_load_from_file (ETableSpecification *specification,
 	doc = xmlParseFile (filename);
 	if (doc) {
 		xmlNode *node = xmlDocGetRootElement (doc);
-		e_table_specification_load_from_node (specification, node);
+		if (node) {
+			e_table_specification_load_from_node (specification, node);
+			xmlFreeDoc (doc);
+			return TRUE;
+		}
 		xmlFreeDoc (doc);
-		return TRUE;
 	}
 	return FALSE;
 }
@@ -162,9 +165,12 @@ e_table_specification_load_from_string (ETableSpecification *specification,
 	doc = xmlParseMemory ( (char *) xml, strlen (xml));
 	if (doc) {
 		xmlNode *node = xmlDocGetRootElement (doc);
-		e_table_specification_load_from_node (specification, node);
+		if (node) {
+			e_table_specification_load_from_node (specification, node);
+			xmlFreeDoc (doc);
+			return TRUE;
+		}
 		xmlFreeDoc (doc);
-		return TRUE;
 	}
 
 	return FALSE;
@@ -187,38 +193,38 @@ e_table_specification_load_from_node (ETableSpecification *specification,
 	GList *list = NULL, *list2;
 	int i;
 
-	specification->no_headers = e_xml_get_bool_prop_by_name (node, "no-headers");
-	specification->click_to_add = e_xml_get_bool_prop_by_name (node, "click-to-add");
-	specification->click_to_add_end = e_xml_get_bool_prop_by_name (node, "click-to-add-end") && specification->click_to_add;
-	specification->alternating_row_colors = e_xml_get_bool_prop_by_name_with_default (node, "alternating-row-colors", TRUE);
-	specification->horizontal_draw_grid = e_xml_get_bool_prop_by_name (node, "horizontal-draw-grid");
-	specification->vertical_draw_grid = e_xml_get_bool_prop_by_name (node, "vertical-draw-grid");
-	if (e_xml_get_bool_prop_by_name_with_default(node, "draw-grid", TRUE) ==
-	    e_xml_get_bool_prop_by_name_with_default(node, "draw-grid", FALSE)) {
+	specification->no_headers = e_xml_get_bool_prop_by_name (node, BAD_CAST "no-headers");
+	specification->click_to_add = e_xml_get_bool_prop_by_name (node, BAD_CAST "click-to-add");
+	specification->click_to_add_end = e_xml_get_bool_prop_by_name (node, BAD_CAST "click-to-add-end") && specification->click_to_add;
+	specification->alternating_row_colors = e_xml_get_bool_prop_by_name_with_default (node, BAD_CAST "alternating-row-colors", TRUE);
+	specification->horizontal_draw_grid = e_xml_get_bool_prop_by_name (node, BAD_CAST "horizontal-draw-grid");
+	specification->vertical_draw_grid = e_xml_get_bool_prop_by_name (node, BAD_CAST "vertical-draw-grid");
+	if (e_xml_get_bool_prop_by_name_with_default(node, BAD_CAST "draw-grid", TRUE) ==
+	    e_xml_get_bool_prop_by_name_with_default(node, BAD_CAST "draw-grid", FALSE)) {
 		specification->horizontal_draw_grid =
-			specification->vertical_draw_grid = e_xml_get_bool_prop_by_name (node, "draw-grid");
+			specification->vertical_draw_grid = e_xml_get_bool_prop_by_name (node, BAD_CAST "draw-grid");
 	}
-	specification->draw_focus = e_xml_get_bool_prop_by_name_with_default (node, "draw-focus", TRUE);
-	specification->horizontal_scrolling = e_xml_get_bool_prop_by_name_with_default (node, "horizontal-scrolling", FALSE);
-	specification->horizontal_resize = e_xml_get_bool_prop_by_name_with_default (node, "horizontal-resize", FALSE);
-	specification->allow_grouping = e_xml_get_bool_prop_by_name_with_default (node, "allow-grouping", TRUE);
+	specification->draw_focus = e_xml_get_bool_prop_by_name_with_default (node, BAD_CAST "draw-focus", TRUE);
+	specification->horizontal_scrolling = e_xml_get_bool_prop_by_name_with_default (node, BAD_CAST "horizontal-scrolling", FALSE);
+	specification->horizontal_resize = e_xml_get_bool_prop_by_name_with_default (node, BAD_CAST "horizontal-resize", FALSE);
+	specification->allow_grouping = e_xml_get_bool_prop_by_name_with_default (node, BAD_CAST "allow-grouping", TRUE);
 
 	specification->selection_mode = GTK_SELECTION_MULTIPLE;
-	temp = e_xml_get_string_prop_by_name (node, "selection-mode");
-	if (temp && !g_strcasecmp (temp, "single")) {
+	temp = e_xml_get_string_prop_by_name (node, BAD_CAST "selection-mode");
+	if (temp && !g_ascii_strcasecmp (temp, "single")) {
 		specification->selection_mode = GTK_SELECTION_SINGLE;
-	} else if (temp && !g_strcasecmp (temp, "browse")) {
+	} else if (temp && !g_ascii_strcasecmp (temp, "browse")) {
 		specification->selection_mode = GTK_SELECTION_BROWSE;
-	} else if (temp && !g_strcasecmp (temp, "extended")) {
+	} else if (temp && !g_ascii_strcasecmp (temp, "extended")) {
 		specification->selection_mode = GTK_SELECTION_EXTENDED;
 	}
 	g_free (temp);
 
 	specification->cursor_mode = E_CURSOR_SIMPLE;
-	temp = e_xml_get_string_prop_by_name (node, "cursor-mode");
-	if (temp && !g_strcasecmp (temp, "line")) {
+	temp = e_xml_get_string_prop_by_name (node, BAD_CAST "cursor-mode");
+	if (temp && !g_ascii_strcasecmp (temp, "line")) {
 		specification->cursor_mode = E_CURSOR_LINE;
-	} else 	if (temp && !g_strcasecmp (temp, "spreadsheet")) {
+	} else 	if (temp && !g_ascii_strcasecmp (temp, "spreadsheet")) {
 		specification->cursor_mode = E_CURSOR_SPREADSHEET;
 	}
 	g_free (temp);
@@ -226,12 +232,12 @@ e_table_specification_load_from_node (ETableSpecification *specification,
 	g_free (specification->click_to_add_message);
 	specification->click_to_add_message =
 		e_xml_get_string_prop_by_name (
-			node, "_click-to-add-message");
+			node, BAD_CAST "_click-to-add-message");
 
 	g_free (specification->domain);
 	specification->domain =
 		e_xml_get_string_prop_by_name (
-			node, "gettext-domain");
+			node, BAD_CAST "gettext-domain");
 	if (specification->domain && !*specification->domain) {
 		g_free (specification->domain);
 		specification->domain = NULL;
@@ -249,12 +255,12 @@ e_table_specification_load_from_node (ETableSpecification *specification,
 	specification->columns = NULL;
 
 	for (children = node->xmlChildrenNode; children; children = children->next) {
-		if (!strcmp (children->name, "ETableColumn")) {
+		if (!strcmp ((const char*) children->name, "ETableColumn")) {
 			ETableColumnSpecification *col_spec = e_table_column_specification_new ();
 
 			e_table_column_specification_load_from_node (col_spec, children);
 			list = g_list_append (list, col_spec);
-		} else if (specification->state == NULL && !strcmp (children->name, "ETableState")) {
+		} else if (specification->state == NULL && !strcmp ((const char*) children->name, "ETableState")) {
 			specification->state = e_table_state_new ();
 			e_table_state_load_from_node (specification->state, children);
 			e_table_sort_info_set_can_group (specification->state->sort_info, specification->allow_grouping);
@@ -294,7 +300,7 @@ e_table_specification_save_to_file (ETableSpecification *specification,
 	g_return_val_if_fail (filename != NULL, -1);
 	g_return_val_if_fail (E_IS_TABLE_SPECIFICATION (specification), -1);
 	
-	if ((doc = xmlNewDoc ("1.0")) == NULL)
+	if ((doc = xmlNewDoc (BAD_CAST "1.0")) == NULL)
 		return -1;
 	
 	xmlDocSetRootElement (doc, e_table_specification_save_to_node (specification, doc));
@@ -327,11 +333,11 @@ e_table_specification_save_to_string (ETableSpecification *specification)
 	g_return_val_if_fail (specification != NULL, NULL);
 	g_return_val_if_fail (E_IS_TABLE_SPECIFICATION (specification), NULL);
 	
-	doc = xmlNewDoc ("1.0");
+	doc = xmlNewDoc (BAD_CAST "1.0");
 	xmlDocSetRootElement (doc, e_table_specification_save_to_node (specification, doc));
 	xmlDocDumpMemory (doc, &string, &length);
 
-	ret_val = g_strdup (string);
+	ret_val = g_strdup ((const char *) string);
 	xmlFree (string);
 	return ret_val;
 }
@@ -358,17 +364,17 @@ e_table_specification_save_to_node (ETableSpecification *specification,
 	g_return_val_if_fail (specification != NULL, NULL);
 	g_return_val_if_fail (E_IS_TABLE_SPECIFICATION (specification), NULL);
 
-	node = xmlNewNode (NULL, "ETableSpecification");
-	e_xml_set_bool_prop_by_name (node, "no-headers", specification->no_headers);
-	e_xml_set_bool_prop_by_name (node, "click-to-add", specification->click_to_add);
-	e_xml_set_bool_prop_by_name (node, "click-to-add-end", specification->click_to_add_end && specification->click_to_add);
-	e_xml_set_bool_prop_by_name (node, "alternating-row-colors", specification->alternating_row_colors);
-	e_xml_set_bool_prop_by_name (node, "horizontal-draw-grid", specification->horizontal_draw_grid);
-	e_xml_set_bool_prop_by_name (node, "vertical-draw-grid", specification->vertical_draw_grid);
-	e_xml_set_bool_prop_by_name (node, "draw-focus", specification->draw_focus);
-	e_xml_set_bool_prop_by_name (node, "horizontal-scrolling", specification->horizontal_scrolling);
-	e_xml_set_bool_prop_by_name (node, "horizontal-resize", specification->horizontal_resize);
-	e_xml_set_bool_prop_by_name (node, "allow-grouping", specification->allow_grouping);
+	node = xmlNewNode (NULL, BAD_CAST "ETableSpecification");
+	e_xml_set_bool_prop_by_name (node, BAD_CAST "no-headers", specification->no_headers);
+	e_xml_set_bool_prop_by_name (node, BAD_CAST "click-to-add", specification->click_to_add);
+	e_xml_set_bool_prop_by_name (node, BAD_CAST "click-to-add-end", specification->click_to_add_end && specification->click_to_add);
+	e_xml_set_bool_prop_by_name (node, BAD_CAST "alternating-row-colors", specification->alternating_row_colors);
+	e_xml_set_bool_prop_by_name (node, BAD_CAST "horizontal-draw-grid", specification->horizontal_draw_grid);
+	e_xml_set_bool_prop_by_name (node, BAD_CAST "vertical-draw-grid", specification->vertical_draw_grid);
+	e_xml_set_bool_prop_by_name (node, BAD_CAST "draw-focus", specification->draw_focus);
+	e_xml_set_bool_prop_by_name (node, BAD_CAST "horizontal-scrolling", specification->horizontal_scrolling);
+	e_xml_set_bool_prop_by_name (node, BAD_CAST "horizontal-resize", specification->horizontal_resize);
+	e_xml_set_bool_prop_by_name (node, BAD_CAST "allow-grouping", specification->allow_grouping);
 
 	switch (specification->selection_mode){
 	case GTK_SELECTION_SINGLE:
@@ -381,15 +387,15 @@ e_table_specification_save_to_node (ETableSpecification *specification,
 	case GTK_SELECTION_EXTENDED:
 		s = "extended";
 	}
-	xmlSetProp (node, "selection-mode", s);
+	xmlSetProp (node, BAD_CAST "selection-mode", BAD_CAST s);
 	if (specification->cursor_mode == E_CURSOR_LINE)
 		s = "line";
 	else
 		s = "cell";
-	xmlSetProp (node, "cursor-mode", s);
+	xmlSetProp (node, BAD_CAST "cursor-mode", BAD_CAST s);
 
-	xmlSetProp (node, "_click-to-add-message", specification->click_to_add_message);
-	xmlSetProp (node, "gettext-domain", specification->domain);
+	xmlSetProp (node, BAD_CAST "_click-to-add-message", BAD_CAST specification->click_to_add_message);
+	xmlSetProp (node, BAD_CAST "gettext-domain", BAD_CAST specification->domain);
 
 	if (specification->columns){
 		int i;

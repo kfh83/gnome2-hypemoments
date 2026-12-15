@@ -40,62 +40,62 @@ enum {
 
 static const ETextEventProcessorCommand control_keys[26] =
 {
-	{ E_TEP_START_OF_LINE,      E_TEP_MOVE, 0, "" }, /* a */
-	{ E_TEP_BACKWARD_CHARACTER, E_TEP_MOVE, 0, "" }, /* b */
-	{ E_TEP_SELECTION,          E_TEP_COPY, 0, "" }, /* c */
-	{ E_TEP_FORWARD_CHARACTER,  E_TEP_DELETE, 0, "" }, /* d */
-	{ E_TEP_END_OF_LINE,        E_TEP_MOVE, 0, "" }, /* e */
-	{ E_TEP_FORWARD_CHARACTER,  E_TEP_MOVE, 0, "" }, /* f */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* g */
-	{ E_TEP_BACKWARD_CHARACTER, E_TEP_DELETE, 0, "" }, /* h */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* i */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* j */
-	{ E_TEP_END_OF_LINE,        E_TEP_DELETE, 0, "" }, /* k */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* l */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* m */
-	{ E_TEP_FORWARD_LINE,       E_TEP_MOVE, 0, "" }, /* n */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* o */
-	{ E_TEP_BACKWARD_LINE,      E_TEP_MOVE, 0, "" }, /* p */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* q */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* r */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* s */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* t */
-	{ E_TEP_START_OF_LINE,      E_TEP_DELETE, 0, "" }, /* u */
-	{ E_TEP_SELECTION,          E_TEP_PASTE, 0, "" }, /* v */
-	{ E_TEP_SELECTION,          E_TEP_NOP, 0, "" }, /* w */
-	{ E_TEP_SELECTION,          E_TEP_DELETE, 0, "" }, /* x */
-	{ E_TEP_SELECTION,          E_TEP_PASTE, 0, "" }, /* y */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" }           /* z */
+	{ E_TEP_START_OF_LINE,      E_TEP_MOVE, 0, "", 0 }, /* a */
+	{ E_TEP_BACKWARD_CHARACTER, E_TEP_MOVE, 0, "", 0 }, /* b */
+	{ E_TEP_SELECTION,          E_TEP_COPY, 0, "", 0 }, /* c */
+	{ E_TEP_FORWARD_CHARACTER,  E_TEP_DELETE, 0, "", 0 }, /* d */
+	{ E_TEP_END_OF_LINE,        E_TEP_MOVE, 0, "", 0 }, /* e */
+	{ E_TEP_FORWARD_CHARACTER,  E_TEP_MOVE, 0, "", 0 }, /* f */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* g */
+	{ E_TEP_BACKWARD_CHARACTER, E_TEP_DELETE, 0, "", 0 }, /* h */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* i */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* j */
+	{ E_TEP_END_OF_LINE,        E_TEP_DELETE, 0, "", 0 }, /* k */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* l */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* m */
+	{ E_TEP_FORWARD_LINE,       E_TEP_MOVE, 0, "", 0 }, /* n */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* o */
+	{ E_TEP_BACKWARD_LINE,      E_TEP_MOVE, 0, "", 0 }, /* p */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* q */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* r */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* s */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* t */
+	{ E_TEP_START_OF_LINE,      E_TEP_DELETE, 0, "", 0 }, /* u */
+	{ E_TEP_SELECTION,          E_TEP_PASTE, 0, "", 0 }, /* v */
+	{ E_TEP_SELECTION,          E_TEP_NOP, 0, "", 0 }, /* w */
+	{ E_TEP_SELECTION,          E_TEP_DELETE, 0, "", 0 }, /* x */
+	{ E_TEP_SELECTION,          E_TEP_PASTE, 0, "", 0 }, /* y */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 }           /* z */
 };
 
 static const ETextEventProcessorCommand alt_keys[26] =
 {
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* a */
-	{ E_TEP_BACKWARD_WORD,      E_TEP_MOVE, 0, "" }, /* b */
-	{ E_TEP_SELECTION, E_TEP_CAPS, E_TEP_CAPS_TITLE, "" },/* c */
-	{ E_TEP_FORWARD_WORD,       E_TEP_DELETE, 0, "" }, /* d */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* e */
-	{ E_TEP_FORWARD_WORD,       E_TEP_MOVE, 0, "" }, /* f */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* g */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* h */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* i */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* j */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* k */
-	{ E_TEP_SELECTION, E_TEP_CAPS, E_TEP_CAPS_LOWER, "" },           /* l */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* m */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* n */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* o */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* p */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* q */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* r */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* s */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* t */
-	{ E_TEP_SELECTION, E_TEP_CAPS, E_TEP_CAPS_UPPER, "" },           /* u */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* v */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* w */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* x */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" },           /* y */
-	{ E_TEP_SELECTION, E_TEP_NOP, 0, "" }           /* z */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* a */
+	{ E_TEP_BACKWARD_WORD,      E_TEP_MOVE, 0, "", 0 }, /* b */
+	{ E_TEP_SELECTION, E_TEP_CAPS, E_TEP_CAPS_TITLE, "", 0 },/* c */
+	{ E_TEP_FORWARD_WORD,       E_TEP_DELETE, 0, "", 0 }, /* d */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* e */
+	{ E_TEP_FORWARD_WORD,       E_TEP_MOVE, 0, "", 0 }, /* f */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* g */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* h */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* i */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* j */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* k */
+	{ E_TEP_SELECTION, E_TEP_CAPS, E_TEP_CAPS_LOWER, "", 0 },           /* l */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* m */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* n */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* o */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* p */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* q */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* r */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* s */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* t */
+	{ E_TEP_SELECTION, E_TEP_CAPS, E_TEP_CAPS_UPPER, "", 0 },           /* u */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* v */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* w */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* x */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 },           /* y */
+	{ E_TEP_SELECTION, E_TEP_NOP, 0, "", 0 }           /* z */
 
 };
 
@@ -128,6 +128,7 @@ e_text_event_processor_emacs_like_event (ETextEventProcessor *tep, ETextEventPro
 {
 	ETextEventProcessorCommand command;
 	ETextEventProcessorEmacsLike *tep_el = E_TEXT_EVENT_PROCESSOR_EMACS_LIKE(tep);
+	memset (&command, 0, sizeof (command));
 	command.action = E_TEP_NOP;
 	switch (event->type) {
 	case GDK_BUTTON_PRESS:
@@ -257,7 +258,8 @@ e_text_event_processor_emacs_like_event (ETextEventProcessor *tep, ETextEventPro
 					command.action = E_TEP_COPY;
 					command.position = E_TEP_SELECTION;
 				} else {
-				/* gtk_toggle_insert(text) -- IMPLEMENT -- FIXME */
+					/* gtk_toggle_insert(text) -- IMPLEMENT -- FIXME */
+					command.action = E_TEP_NOP;
 				}
 				break;
 			case GDK_Delete:
@@ -427,9 +429,7 @@ e_text_event_processor_emacs_like_event (ETextEventProcessor *tep, ETextEventPro
 							command.action = control_keys[(int) (key.keyval - 'a')].action;
 						command.value = control_keys[(int) (key.keyval - 'a')].value;
 						command.string = control_keys[(int) (key.keyval - 'a')].string;
-					}
-
-					if (key.keyval == ' ') {
+					} else {
 						command.action = E_TEP_NOP;
 					}
 
@@ -449,10 +449,14 @@ e_text_event_processor_emacs_like_event (ETextEventProcessor *tep, ETextEventPro
 					
 					if ((key.keyval >= 'a') && (key.keyval <= 'z')) {
 						command.position = alt_keys[(int) (key.keyval - 'a')].position;
-						if (alt_keys[(int) (key.keyval - 'a')].action != E_TEP_MOVE)
+						if (alt_keys[(int) (key.keyval - 'a')].action == E_TEP_MOVE)
+							command.action = (key.state & GDK_SHIFT_MASK) ? E_TEP_SELECT : E_TEP_MOVE;
+						else
 							command.action = alt_keys[(int) (key.keyval - 'a')].action;
 						command.value = alt_keys[(int) (key.keyval - 'a')].value;
 						command.string = alt_keys[(int) (key.keyval - 'a')].string;
+					} else {
+						command.action = E_TEP_NOP;
 					}
 				} else if (!(key.state & GDK_MOD1_MASK) && !(key.state & GDK_CONTROL_MASK) && key.length > 0) {
 					if (key.keyval >= GDK_KP_0 && key.keyval <= GDK_KP_9) {

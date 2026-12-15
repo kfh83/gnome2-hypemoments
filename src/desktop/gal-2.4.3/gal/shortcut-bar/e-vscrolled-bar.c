@@ -150,7 +150,7 @@ e_vscrolled_bar_init (EVScrolledBar *vscrolled_bar)
 
 	vscrolled_bar->down_ebox = gtk_event_box_new ();
 	vscrolled_bar->down_button = gtk_button_new ();
-	gtk_widget_set_composite_name (vscrolled_bar->up_button,
+	gtk_widget_set_composite_name (vscrolled_bar->down_button,
 				       "down_button");
 	gtk_widget_set_parent (vscrolled_bar->down_ebox,
 			       GTK_WIDGET (vscrolled_bar));
@@ -250,12 +250,14 @@ e_vscrolled_bar_map (GtkWidget *widget)
   
 	adjustment = vscrolled_bar->adjustment;
 
-	if (GTK_WIDGET_VISIBLE (vscrolled_bar->up_ebox)
+	if (vscrolled_bar->up_ebox
+	    && GTK_WIDGET_VISIBLE (vscrolled_bar->up_ebox)
 	    && adjustment->value != adjustment->lower
 	    && !GTK_WIDGET_MAPPED (vscrolled_bar->up_ebox))
 		gtk_widget_map (vscrolled_bar->up_ebox);
 	
-	if (GTK_WIDGET_VISIBLE (vscrolled_bar->down_ebox)
+	if (vscrolled_bar->down_ebox
+	    && GTK_WIDGET_VISIBLE (vscrolled_bar->down_ebox)
 	    && adjustment->value < adjustment->upper - adjustment->page_size
 	    && !GTK_WIDGET_MAPPED (vscrolled_bar->down_ebox))
 		gtk_widget_map (vscrolled_bar->down_ebox);
@@ -274,10 +276,10 @@ e_vscrolled_bar_unmap (GtkWidget *widget)
 	/* chain parent class handler to unmap self and child */
 	GTK_WIDGET_CLASS (parent_class)->unmap (widget);
   
-	if (GTK_WIDGET_MAPPED (vscrolled_bar->up_ebox))
+	if (vscrolled_bar->up_ebox && GTK_WIDGET_MAPPED (vscrolled_bar->up_ebox))
 		gtk_widget_unmap (vscrolled_bar->up_ebox);
   
-	if (GTK_WIDGET_MAPPED (vscrolled_bar->down_ebox))
+	if (vscrolled_bar->down_ebox && GTK_WIDGET_MAPPED (vscrolled_bar->down_ebox))
 		gtk_widget_unmap (vscrolled_bar->down_ebox);
 }
 
@@ -307,15 +309,19 @@ e_vscrolled_bar_size_request (GtkWidget      *widget,
 	}
 
 	/* We remember the requested heights of the up & down buttons. */
-	gtk_widget_size_request (vscrolled_bar->up_ebox,
-				 &child_requisition);
-	vscrolled_bar->up_button_width = child_requisition.width;
-	vscrolled_bar->up_button_height = child_requisition.height;
+	if (vscrolled_bar->up_ebox) {
+		gtk_widget_size_request (vscrolled_bar->up_ebox,
+					 &child_requisition);
+		vscrolled_bar->up_button_width = child_requisition.width;
+		vscrolled_bar->up_button_height = child_requisition.height;
+	}
 
-	gtk_widget_size_request (vscrolled_bar->down_ebox,
-				 &child_requisition);
-	vscrolled_bar->down_button_width = child_requisition.width;
-	vscrolled_bar->down_button_height = child_requisition.height;
+	if (vscrolled_bar->down_ebox) {
+		gtk_widget_size_request (vscrolled_bar->down_ebox,
+					 &child_requisition);
+		vscrolled_bar->down_button_width = child_requisition.width;
+		vscrolled_bar->down_button_height = child_requisition.height;
+	}
 
 	/* Add on the standard container border widths. */
 	requisition->width += GTK_CONTAINER (widget)->border_width * 2;
@@ -348,25 +354,29 @@ e_vscrolled_bar_size_allocate (GtkWidget *widget,
 	child_allocation.height = allocation->height - 2 * border_width;
 	gtk_widget_size_allocate (bin->child, &child_allocation);
 
-	button_allocation.x = allocation->x + allocation->width - border_width
-		- vscrolled_bar->up_button_width
-		- E_VSCROLLED_BAR_BUTTON_X_OFFSET;
-	button_allocation.y = allocation->y + border_width + E_VSCROLLED_BAR_BUTTON_Y_OFFSET;
-	button_allocation.width = vscrolled_bar->up_button_width;
-	button_allocation.height = vscrolled_bar->up_button_height;
-	gtk_widget_size_allocate (vscrolled_bar->up_ebox,
-				  &button_allocation);
+	if (vscrolled_bar->up_ebox) {
+		button_allocation.x = allocation->x + allocation->width - border_width
+			- vscrolled_bar->up_button_width
+			- E_VSCROLLED_BAR_BUTTON_X_OFFSET;
+		button_allocation.y = allocation->y + border_width + E_VSCROLLED_BAR_BUTTON_Y_OFFSET;
+		button_allocation.width = vscrolled_bar->up_button_width;
+		button_allocation.height = vscrolled_bar->up_button_height;
+		gtk_widget_size_allocate (vscrolled_bar->up_ebox,
+					  &button_allocation);
+	}
 
-	button_allocation.x = allocation->x + allocation->width - border_width
-		- vscrolled_bar->down_button_width
-		- E_VSCROLLED_BAR_BUTTON_X_OFFSET;
-	button_allocation.y = allocation->y + allocation->height - border_width
-		- vscrolled_bar->down_button_height
-		- E_VSCROLLED_BAR_BUTTON_Y_OFFSET;
-	button_allocation.width = vscrolled_bar->down_button_width;
-	button_allocation.height = vscrolled_bar->down_button_height;
-	gtk_widget_size_allocate (vscrolled_bar->down_ebox,
-				  &button_allocation);
+	if (vscrolled_bar->down_ebox) {
+		button_allocation.x = allocation->x + allocation->width - border_width
+			- vscrolled_bar->down_button_width
+			- E_VSCROLLED_BAR_BUTTON_X_OFFSET;
+		button_allocation.y = allocation->y + allocation->height - border_width
+			- vscrolled_bar->down_button_height
+			- E_VSCROLLED_BAR_BUTTON_Y_OFFSET;
+		button_allocation.width = vscrolled_bar->down_button_width;
+		button_allocation.height = vscrolled_bar->down_button_height;
+		gtk_widget_size_allocate (vscrolled_bar->down_ebox,
+					  &button_allocation);
+	}
 }
 
 static int
@@ -380,9 +390,9 @@ e_vscrolled_bar_expose (GtkWidget      *widget,
 	if (GTK_BIN (vscrolled_bar)->child != NULL)
 		gtk_container_propagate_expose (container, GTK_BIN (vscrolled_bar)->child, event);
 
-	if (adjustment->value != adjustment->lower)
+	if (vscrolled_bar->up_ebox && adjustment->value != adjustment->lower)
 		gtk_container_propagate_expose (container, vscrolled_bar->up_ebox, event);
-	if (adjustment->value < adjustment->upper - adjustment->page_size)
+	if (vscrolled_bar->down_ebox && adjustment->value < adjustment->upper - adjustment->page_size)
 		gtk_container_propagate_expose (container, vscrolled_bar->down_ebox, event);
 
 	return FALSE;
@@ -461,8 +471,23 @@ static void
 e_vscrolled_bar_remove (GtkContainer *container,
 			GtkWidget    *child)
 {
+	EVScrolledBar *vscrolled_bar;
+
 	g_return_if_fail (E_IS_VSCROLLED_BAR (container));
 	g_return_if_fail (child != NULL);
+
+	vscrolled_bar = E_VSCROLLED_BAR (container);
+	if (child == vscrolled_bar->up_ebox) {
+		gtk_widget_unparent (vscrolled_bar->up_ebox);
+		vscrolled_bar->up_ebox = NULL;
+		return;
+	}
+	if (child == vscrolled_bar->down_ebox) {
+		gtk_widget_unparent (vscrolled_bar->down_ebox);
+		vscrolled_bar->down_ebox = NULL;
+		return;
+	}
+
 	g_return_if_fail (GTK_BIN (container)->child == child);
 
 	gtk_widget_set_scroll_adjustments (child, NULL, NULL);
@@ -478,13 +503,24 @@ e_vscrolled_bar_forall (GtkContainer *container,
 			GtkCallback   callback,
 			gpointer      callback_data)
 {
+	EVScrolledBar *vscrolled_bar;
+
 	g_return_if_fail (E_IS_VSCROLLED_BAR (container));
 	g_return_if_fail (callback != NULL);
+
+	vscrolled_bar = E_VSCROLLED_BAR (container);
 
 	GTK_CONTAINER_CLASS (parent_class)->forall (container,
 						    include_internals,
 						    callback,
 						    callback_data);
+
+	if (include_internals) {
+		if (vscrolled_bar->up_ebox)
+			(* callback) (vscrolled_bar->up_ebox, callback_data);
+		if (vscrolled_bar->down_ebox)
+			(* callback) (vscrolled_bar->down_ebox, callback_data);
+	}
 }
 
 

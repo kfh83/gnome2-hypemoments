@@ -56,9 +56,6 @@ static void e_completion_dispose    (GObject *object);
 
 static void     e_completion_add_match          (ECompletion *complete, ECompletionMatch *);
 static void     e_completion_clear_matches      (ECompletion *complete);
-#if 0
-static gboolean e_completion_sort               (ECompletion *complete);
-#endif
 
 #define PARENT_TYPE GTK_TYPE_OBJECT
 static GtkObjectClass *parent_class;
@@ -165,7 +162,7 @@ e_completion_clear_matches (ECompletion *complete)
 {
 	ECompletionMatch *match;
 	GPtrArray *m;
-	int i;
+	guint i;
 
 	g_return_if_fail (E_IS_COMPLETION (complete));
 
@@ -247,7 +244,7 @@ void
 e_completion_foreach_match (ECompletion *complete, ECompletionMatchFn fn, gpointer closure)
 {
 	GPtrArray *m;
-	int i;
+	guint i;
 
 	g_return_if_fail (complete != NULL);
 	g_return_if_fail (E_IS_COMPLETION (complete));
@@ -268,39 +265,6 @@ e_completion_new (void)
 	return E_COMPLETION (g_object_new (E_COMPLETION_TYPE, NULL));
 }
 
-#if 0
-static gboolean
-e_completion_sort (ECompletion *complete)
-{
-	GPtrArray *m;
-	int i;
-	GList *sort_list = NULL, *j;
-	gboolean diff;
-
-	m = complete->priv->matches;
-
-	for (i = 0; i < m->len; i++)
-		sort_list = g_list_append (sort_list, 
-					   g_ptr_array_index (m, i));
-	
-	sort_list = g_list_sort (sort_list, (GCompareFunc) e_completion_match_compare_alpha);
-
-	diff = FALSE;
-
-	for (i=0, j=sort_list; i < m->len; i++, j = g_list_next (j)) {
-		if (g_ptr_array_index (m, i) == j->data)
-			continue;
-
-		diff = TRUE;
-		g_ptr_array_index (m, i) = j->data;
-	}
-
-	g_list_free (sort_list);
-
-	return diff;
-}
-#endif
-
 void
 e_completion_found_match (ECompletion *complete, ECompletionMatch *match)
 {
@@ -315,7 +279,7 @@ e_completion_found_match (ECompletion *complete, ECompletionMatch *match)
 
 	/* For now, do nothing when we hit the limit --- just don't
 	 * announce the incoming matches. */
-	if (complete->priv->matches->len >= complete->priv->limit) {
+	if (complete->priv->limit >= 0 && complete->priv->matches->len >= (guint) complete->priv->limit) {
 		e_completion_match_unref (match);
 		return;
 	}

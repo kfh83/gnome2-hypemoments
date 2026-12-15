@@ -56,8 +56,10 @@ type_as_function ## _factory_create_accessible (GObject *obj)			\
 }										\
 										\
 static void									\
-type_as_function ## _factory_class_init (AtkObjectFactoryClass *klass)		\
+type_as_function ## _factory_class_init (gpointer g_class, gpointer class_data)	\
 {										\
+  AtkObjectFactoryClass *klass = (AtkObjectFactoryClass *) g_class;		\
+  (void) class_data;								\
   klass->create_accessible   = type_as_function ## _factory_create_accessible;	\
   klass->get_accessible_type = type_as_function ## _factory_get_accessible_type;\
 }										\
@@ -65,15 +67,16 @@ type_as_function ## _factory_class_init (AtkObjectFactoryClass *klass)		\
 static GType									\
 type_as_function ## _factory_get_type (void)					\
 {										\
-  static GType t = 0;								\
+  static gsize type_id = 0;							\
 										\
-  if (!t)									\
+  if (g_once_init_enter (&type_id))						\
   {										\
     char *name;									\
+    GType t;									\
     static const GTypeInfo tinfo =						\
     {										\
-      sizeof (AtkObjectFactoryClass),					\
-      NULL, NULL, (GClassInitFunc) type_as_function ## _factory_class_init,			\
+      sizeof (AtkObjectFactoryClass),						\
+      NULL, NULL, type_as_function ## _factory_class_init,			\
       NULL, NULL, sizeof (AtkObjectFactory), 0, NULL, NULL			\
     };										\
 										\
@@ -81,9 +84,10 @@ type_as_function ## _factory_get_type (void)					\
     t = g_type_register_static (						\
 	    ATK_TYPE_OBJECT_FACTORY, name, &tinfo, 0);				\
     g_free (name);								\
+    g_once_init_leave (&type_id, t);						\
   }										\
 										\
-  return t;									\
+  return (GType) type_id;							\
 }
 
 #define GAL_A11Y_WIDGET_SET_FACTORY(widget_type, type_as_function)			\

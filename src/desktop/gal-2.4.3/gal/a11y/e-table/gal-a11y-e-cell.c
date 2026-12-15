@@ -26,24 +26,6 @@ static GObjectClass *parent_class;
 #define PARENT_TYPE (atk_object_get_type ())
 
 
-#if 0
-static void
-unref_item (gpointer user_data, GObject *obj_loc)
-{
-	GalA11yECell *a11y = GAL_A11Y_E_CELL (user_data);
-	a11y->item = NULL;
-	g_object_unref (a11y);
-}
-
-static void
-unref_cell (gpointer user_data, GObject *obj_loc)
-{
-	GalA11yECell *a11y = GAL_A11Y_E_CELL (user_data);
-	a11y->cell_view = NULL;
-	g_object_unref (a11y);
-}
-#endif 
-
 static gboolean 
 is_valid (AtkObject *cell)
 {
@@ -65,18 +47,29 @@ is_valid (AtkObject *cell)
 }
 
 static void
+_gal_a11y_e_cell_destroy_action_info (gpointer action_info,
+				      gpointer user_data);
+
+static void
 gal_a11y_e_cell_dispose (GObject *object)
 {
 	GalA11yECell *a11y = GAL_A11Y_E_CELL (object);
 
-#if 0
-	if (a11y->item)
-		g_object_unref (G_OBJECT (a11y->item));  /*, unref_item, a11y); */
-	if (a11y->cell_view)
-		g_object_unref (G_OBJECT (a11y->cell_view)); /*, unref_cell, a11y); */
-	if (a11y->parent)
-		g_object_unref (a11y->parent);
-#endif
+	if (a11y->action_idle_handler) {
+		g_source_remove (a11y->action_idle_handler);
+		a11y->action_idle_handler = 0;
+	}
+
+	if (a11y->action_list) {
+		g_list_foreach (a11y->action_list, _gal_a11y_e_cell_destroy_action_info, NULL);
+		g_list_free (a11y->action_list);
+		a11y->action_list = NULL;
+	}
+
+	if (a11y->item) {
+		g_object_unref (a11y->item);
+		a11y->item = NULL;
+	}
 
 	if (a11y->state_set) {
 		g_object_unref (a11y->state_set);
@@ -89,7 +82,7 @@ gal_a11y_e_cell_dispose (GObject *object)
 }
 
 /* Static functions */
-static G_CONST_RETURN gchar*
+static const gchar*
 gal_a11y_e_cell_get_name (AtkObject * a11y)
 {
 	GalA11yECell *cell = GAL_A11Y_E_CELL (a11y);
@@ -168,8 +161,8 @@ gal_a11y_e_cell_get_extents (AtkComponent *component,
 					width, height);
 	}
 
-	atk_component_get_position (ATK_COMPONENT (a11y->parent),
-				    x, y, coord_type);
+	atk_component_get_extents (ATK_COMPONENT (a11y->parent),
+				   x, y, NULL, NULL, coord_type);
 	if (x && *x != G_MININT)
 		*x += xval;
 	if (y && *y != G_MININT)
@@ -208,17 +201,21 @@ gal_a11y_e_cell_grab_focus (AtkComponent *component)
 /* Table IFace */
 
 static void
-gal_a11y_e_cell_atk_component_iface_init (AtkComponentIface *iface)
+gal_a11y_e_cell_atk_component_iface_init (gpointer g_iface,
+					  gpointer iface_data)
 {
+	AtkComponentIface *iface = g_iface;
+
 	iface->get_extents = gal_a11y_e_cell_get_extents;
 	iface->grab_focus  = gal_a11y_e_cell_grab_focus;
 }
 
 static void
-gal_a11y_e_cell_class_init (GalA11yECellClass *klass)
+gal_a11y_e_cell_class_init (gpointer g_class,
+			    gpointer class_data)
 {
-	AtkObjectClass *atk_object_class = ATK_OBJECT_CLASS (klass);
-	GObjectClass *object_class = G_OBJECT_CLASS (klass);
+	AtkObjectClass *atk_object_class = ATK_OBJECT_CLASS (g_class);
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 
 	parent_class                          = g_type_class_ref (PARENT_TYPE);
 
@@ -231,8 +228,10 @@ gal_a11y_e_cell_class_init (GalA11yECellClass *klass)
 }
 
 static void
-gal_a11y_e_cell_init (GalA11yECell *a11y)
+gal_a11y_e_cell_init (GTypeInstance *instance,
+		      gpointer       g_class)
 {
+	GalA11yECell *a11y = GAL_A11Y_E_CELL (instance);
 	a11y->item = NULL;
 	a11y->cell_view = NULL;
 	a11y->parent = NULL;
@@ -322,7 +321,7 @@ gal_a11y_e_cell_remove_action (GalA11yECell *cell,
 		return FALSE;
 	g_return_val_if_fail (list_node->data != NULL, FALSE);
 	_gal_a11y_e_cell_destroy_action_info (list_node->data, NULL);
-	cell->action_list = g_list_remove_link (cell->action_list, list_node);
+	cell->action_list = g_list_delete_link (cell->action_list, list_node);
 
 	return TRUE;
 }
@@ -337,7 +336,7 @@ gal_a11y_e_cell_remove_action_by_name (GalA11yECell *cell,
 	g_return_val_if_fail (GAL_A11Y_IS_E_CELL (cell), FALSE);
 	for (list_node = cell->action_list; list_node && !action_found;
           	          list_node = list_node->next) {
-		if (!g_strcasecmp (((ActionInfo *)(list_node->data))->name, action_name)) {
+		if (!g_ascii_strcasecmp (((ActionInfo *)(list_node->data))->name, action_name)) {
 			action_found = TRUE;
 			break;
 		}
@@ -345,7 +344,7 @@ gal_a11y_e_cell_remove_action_by_name (GalA11yECell *cell,
 
 	g_return_val_if_fail (action_found, FALSE);
 	_gal_a11y_e_cell_destroy_action_info (list_node->data, NULL);
-	cell->action_list = g_list_remove_link (cell->action_list, list_node);
+	cell->action_list = g_list_delete_link (cell->action_list, list_node);
 
 	return TRUE;
 }
@@ -360,7 +359,7 @@ gal_a11y_e_cell_action_get_n_actions (AtkAction *action)
 		return 0;
 }
 
-static G_CONST_RETURN gchar *
+static const gchar *
 gal_a11y_e_cell_action_get_name (AtkAction *action,
                            gint      index)
 {
@@ -372,7 +371,7 @@ gal_a11y_e_cell_action_get_name (AtkAction *action,
 	return info->name;
 }
 
-static G_CONST_RETURN gchar *
+static const gchar *
 gal_a11y_e_cell_action_get_description (AtkAction *action,
 					gint      index)
 {
@@ -399,7 +398,7 @@ gal_a11y_e_cell_action_set_description (AtkAction   *action,
 	return TRUE;
 }
 
-static G_CONST_RETURN gchar *
+static const gchar *
 gal_a11y_e_cell_action_get_keybinding (AtkAction *action,
 				       gint      index)
 {
@@ -449,8 +448,11 @@ gal_a11y_e_cell_action_do_action (AtkAction *action,
 }
 
 static void
-gal_a11y_e_cell_atk_action_interface_init (AtkActionIface *iface)
+gal_a11y_e_cell_atk_action_interface_init (gpointer g_iface,
+					   gpointer iface_data)
 {
+  AtkActionIface *iface = g_iface;
+
   g_return_if_fail (iface != NULL);
                                                                                 
   iface->get_n_actions = gal_a11y_e_cell_action_get_n_actions;
@@ -466,8 +468,8 @@ gal_a11y_e_cell_type_add_action_interface (GType type)
 {
 	static const GInterfaceInfo atk_action_info =
 	{
-	(GInterfaceInitFunc) gal_a11y_e_cell_atk_action_interface_init,
-	(GInterfaceFinalizeFunc) NULL,
+	gal_a11y_e_cell_atk_action_interface_init,
+	NULL,
 	NULL
 	};
 
@@ -544,33 +546,34 @@ gal_a11y_e_cell_remove_state (GalA11yECell     *cell,
 GType
 gal_a11y_e_cell_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
-		GTypeInfo info = {
+	if (g_once_init_enter (&type_id)) {
+		static const GTypeInfo info = {
 			sizeof (GalA11yECellClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) gal_a11y_e_cell_class_init,
-			(GClassFinalizeFunc) NULL,
+			NULL,
+			NULL,
+			gal_a11y_e_cell_class_init,
+			NULL,
 			NULL, /* class_data */
 			sizeof (GalA11yECell),
 			0,
-			(GInstanceInitFunc) gal_a11y_e_cell_init,
+			gal_a11y_e_cell_init,
 			NULL /* value_cell */
 		};
 
 		static const GInterfaceInfo atk_component_info = {
-			(GInterfaceInitFunc) gal_a11y_e_cell_atk_component_iface_init,
-			(GInterfaceFinalizeFunc) NULL,
+			gal_a11y_e_cell_atk_component_iface_init,
+			NULL,
 			NULL
 		};
 
-		type = g_type_register_static (PARENT_TYPE, "GalA11yECell", &info, 0);
+		GType type = g_type_register_static (PARENT_TYPE, "GalA11yECell", &info, 0);
 		g_type_add_interface_static (type, ATK_TYPE_COMPONENT, &atk_component_info);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return type_id;
 }
 
 AtkObject *
@@ -616,13 +619,4 @@ gal_a11y_e_cell_construct (AtkObject  *object,
 	if (item)
 		g_object_ref (G_OBJECT (item)); 
 
-#if 0
-	if (parent)
-		g_object_ref (parent);
-
-	if (cell_view)
-		g_object_ref (G_OBJECT (cell_view)); 
-
-
-#endif
 }

@@ -47,6 +47,8 @@ et_ref_accessible_at_point  (AtkComponent *component,
 {
 	GalA11yETree *a11y = GAL_A11Y_E_TREE (component);
 	init_child_item (a11y);
+	if (GET_PRIVATE (a11y)->child_item)
+		g_object_ref (GET_PRIVATE (a11y)->child_item);
 	return GET_PRIVATE (a11y)->child_item;
 }
 
@@ -64,7 +66,8 @@ et_ref_child (AtkObject *accessible,
 	if (i != 0)
 		return NULL;
 	init_child_item (a11y);
-	g_object_ref (GET_PRIVATE (a11y)->child_item);
+	if (GET_PRIVATE (a11y)->child_item)
+		g_object_ref (GET_PRIVATE (a11y)->child_item);
 	return GET_PRIVATE (a11y)->child_item;
 }
 
@@ -75,9 +78,9 @@ et_get_layer (AtkComponent *component)
 }
 
 static void
-et_class_init (GalA11yETreeClass *klass)
+et_class_init (gpointer g_class, gpointer class_data)
 {
-	AtkObjectClass *atk_object_class = ATK_OBJECT_CLASS (klass);
+	AtkObjectClass *atk_object_class = ATK_OBJECT_CLASS (g_class);
 
 	parent_class                              = g_type_class_ref (PARENT_TYPE);
 
@@ -86,18 +89,20 @@ et_class_init (GalA11yETreeClass *klass)
 }
 
 static void
-et_atk_component_iface_init (AtkComponentIface *iface)
+et_atk_component_iface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkComponentIface *iface = g_iface;
+
 	iface->ref_accessible_at_point = et_ref_accessible_at_point;
 	iface->get_layer = et_get_layer;
 }
 
 static void
-et_init (GalA11yETree *a11y)
+et_init (GTypeInstance *instance, gpointer g_class)
 {
 	GalA11yETreePrivate *priv;
 
-	priv = GET_PRIVATE (a11y);
+	priv = GET_PRIVATE (instance);
 
 	priv->child_item = NULL;
 }
@@ -114,29 +119,31 @@ et_init (GalA11yETree *a11y)
 GType
 gal_a11y_e_tree_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type_id)) {
 		AtkObjectFactory *factory;
 
 		GTypeInfo info = {
 			sizeof (GalA11yETreeClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) et_class_init,
-			(GClassFinalizeFunc) NULL,
+			NULL,
+			NULL,
+			et_class_init,
+			NULL,
 			NULL, /* class_data */
 			sizeof (GalA11yETree),
 			0,
-			(GInstanceInitFunc) et_init,
+			et_init,
 			NULL /* value_tree */
 		};
 
 		static const GInterfaceInfo atk_component_info = {
-			(GInterfaceInitFunc) et_atk_component_iface_init,
-			(GInterfaceFinalizeFunc) NULL,
+			et_atk_component_iface_init,
+			NULL,
 			NULL
 		};
+
+		GType type;
 
 		factory = atk_registry_get_factory (atk_get_default_registry (), GTK_TYPE_WIDGET);
 		parent_type = atk_object_factory_get_accessible_type (factory);
@@ -144,22 +151,22 @@ gal_a11y_e_tree_get_type (void)
 		type = gal_a11y_type_register_static_with_private (PARENT_TYPE, "GalA11yETree", &info, 0,
 								   sizeof (GalA11yETreePrivate), &priv_offset);
 		g_type_add_interface_static (type, ATK_TYPE_COMPONENT, &atk_component_info);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return type_id;
 }
 
 AtkObject *
 gal_a11y_e_tree_new (GObject *widget)
 {
 	GalA11yETree *a11y;
-	ETree *tree;
 
-	tree = E_TREE (widget);
+	g_return_val_if_fail (E_IS_TREE (widget), NULL);
 
 	a11y = g_object_new (gal_a11y_e_tree_get_type (), NULL);
 
-	GTK_ACCESSIBLE (a11y)->widget = GTK_WIDGET (widget);
+	atk_object_initialize (ATK_OBJECT (a11y), widget);
 
 	return ATK_OBJECT (a11y);
 }

@@ -39,11 +39,11 @@ static ECellTextClass *parent_class;
 static char *
 ecd_get_text(ECellText *cell, ETableModel *model, int col, int row)
 {
-	time_t date = GPOINTER_TO_INT (e_table_model_value_at(model, col, row));
+	time_t date = (time_t) (gintptr) e_table_model_value_at(model, col, row);
 	time_t nowdate = time(NULL);
 	time_t yesdate;
 	struct tm then, now, yesterday;
-	char buf[100];
+	char buf[100] = "";
 	char *temp;
 	gboolean done = FALSE;
 

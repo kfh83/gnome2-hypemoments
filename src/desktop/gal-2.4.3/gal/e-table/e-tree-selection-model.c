@@ -675,7 +675,7 @@ void
 e_tree_selection_model_select_paths (ETreeSelectionModel *etsm, GPtrArray *paths)
 {
 	ETreePath path;
-	int i;
+	guint i;
 
 	for (i=0;i<paths->len;i++) {
 		path = paths->pdata[i];

@@ -130,11 +130,6 @@ main (int argc, char *argv[])
 	gtk_paned_pack1 (GTK_PANED (hpaned), shortcut_bar, FALSE, TRUE);
 	gtk_widget_show (shortcut_bar);
 
-#if 0
-	e_shortcut_bar_set_enable_drags (E_SHORTCUT_BAR (shortcut_bar),
-					 FALSE);
-#endif
-
 	gtk_signal_connect (GTK_OBJECT (shortcut_model), "item_added",
 			    GTK_SIGNAL_FUNC (on_item_added), NULL);
 	gtk_signal_connect (GTK_OBJECT (shortcut_model), "item_removed",
@@ -148,10 +143,6 @@ main (int argc, char *argv[])
 			    GTK_SIGNAL_FUNC (on_shortcut_dragged), NULL);
 	gtk_signal_connect (GTK_OBJECT (shortcut_bar), "shortcut_dropped",
 			    GTK_SIGNAL_FUNC (on_shortcut_dropped), NULL);
-
-#if 0
-	gtk_container_set_border_width (GTK_CONTAINER (shortcut_bar), 4);
-#endif
 
 	gtk_paned_set_position (GTK_PANED (hpaned), 100);
 
@@ -239,7 +230,7 @@ add_test_groups (EShortcutBar *shortcut_bar)
 static void
 add_test_group (EShortcutBar *shortcut_bar, gint i, gchar *group_name)
 {
-	gint group_num, item_num, num_items;
+	gint group_num, num_items;
 	gchar buffer[128];
 	gint shortcut_type, j;
 
@@ -260,8 +251,8 @@ add_test_group (EShortcutBar *shortcut_bar, gint i, gchar *group_name)
 			sprintf (buffer, "Item %i:%i\n", i, j);
 
 		shortcut_type = get_random_int (NUM_SHORTCUT_TYPES);
-		item_num = e_shortcut_model_add_item (shortcut_bar->model,
-						      group_num, -1,
+		e_shortcut_model_add_item (shortcut_bar->model,
+					   group_num, -1,
 						      shortcut_types[shortcut_type],
 						      buffer,
 						      icon_pixbufs [shortcut_type]);
@@ -276,9 +267,6 @@ get_random_int (gint max)
 	gint random_num;
 
 	random_num = (int) (max * (rand () / (RAND_MAX + 1.0)));
-#if 0
-	g_print ("Random num (%i): %i\n", max, random_num);
-#endif
 	return random_num;
 }
 

@@ -43,15 +43,9 @@ E_MAKE_TYPE (e_option_menu,
 static void
 e_option_menu_class_init (EOptionMenuClass *klass)
 {
-	GtkObjectClass *object_class;
-	GtkOptionMenuClass *optionmenu_class;
-
-	object_class     = (GtkObjectClass*) klass;
-	optionmenu_class = (GtkOptionMenuClass *) klass;
-
 	parent_class = g_type_class_ref (PARENT_TYPE);
 
-	E_OBJECT_CLASS_ADD_SIGNALS (object_class, signals, LAST_SIGNAL);
+	E_OBJECT_CLASS_ADD_SIGNALS ((GtkObjectClass *) klass, signals, LAST_SIGNAL);
 }
 
 static void
