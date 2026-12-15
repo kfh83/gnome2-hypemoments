@@ -462,7 +462,7 @@ icalproperty* icalcomponent_get_current_property (icalcomponent* component)
 {
    icalerror_check_arg_rz( (component!=0),"component");
 
-   if ((component->property_iterator==0)){
+   if (component->property_iterator==0){
        return 0;
    }
 
@@ -2065,7 +2065,7 @@ void icalcomponent_merge_component(icalcomponent* comp,
 {
   icalcomponent *subcomp, *next_subcomp;
   icalarray *tzids_to_rename;
-  int i;
+  unsigned int i;
 
   /* Check that both components are VCALENDAR components. */
   assert (icalcomponent_isa(comp) == ICAL_VCALENDAR_COMPONENT);
@@ -2288,7 +2288,7 @@ static void icalcomponent_rename_tzids_callback(icalparameter *param, void *data
 {
     icalarray *rename_table = data;
     const char *tzid;
-    int i;
+    unsigned int i;
 
     tzid = icalparameter_get_tzid (param);
     if (!tzid)

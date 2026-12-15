@@ -116,7 +116,8 @@ camel_offline_store_set_network_state (CamelOfflineStore *store, int state, Came
 		if (((CamelStore *) store)->folders) {
 			GPtrArray *folders;
 			CamelFolder *folder;
-			int i, sync;
+			guint i;
+			int sync;
 			
 			sync = camel_url_get_param (((CamelService *) store)->url, "sync_offline") != NULL;
 			

@@ -454,7 +454,8 @@ camel_read (int fd, char *buf, size_t n)
 ssize_t
 camel_write (int fd, const char *buf, size_t n)
 {
-	ssize_t w, written = 0;
+	ssize_t w;
+	size_t written = 0;
 	int cancel_fd;
 	
 	if (camel_operation_cancel_check (NULL)) {

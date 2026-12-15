@@ -30,7 +30,7 @@
 #define d(x)
 
 static void camel_mime_filter_from_class_init (CamelMimeFilterFromClass *klass);
-static void camel_mime_filter_from_init       (CamelMimeFilterFrom *obj);
+static void camel_mime_filter_from_init       (CamelMimeFilterFrom *obj, CamelObjectClass *klass);
 
 static CamelMimeFilterClass *camel_mime_filter_from_parent;
 
@@ -163,7 +163,7 @@ camel_mime_filter_from_class_init (CamelMimeFilterFromClass *klass)
 }
 
 static void
-camel_mime_filter_from_init (CamelMimeFilterFrom *obj)
+camel_mime_filter_from_init (CamelMimeFilterFrom *obj, CamelObjectClass *klass)
 {
 	;
 }

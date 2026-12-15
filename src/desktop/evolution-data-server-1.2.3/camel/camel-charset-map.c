@@ -224,7 +224,7 @@ camel_charset_step (CamelCharset *cc, const char *in, int len)
 {
 	register unsigned int mask;
 	register int level;
-	const unsigned char *inptr = in, *inend = in+len;
+	const unsigned char *inptr = (const unsigned char *)in, *inend = (const unsigned char *)in + len;
 	register guint32 c;
 
 	mask = cc->mask;
@@ -255,7 +255,7 @@ static const char *
 camel_charset_best_mask(unsigned int mask)
 {
 	const char *locale_lang, *lang;
-	int i;
+	gsize i;
 	
 	locale_lang = e_iconv_locale_language ();
 	for (i = 0; i < G_N_ELEMENTS (camel_charinfo); i++) {

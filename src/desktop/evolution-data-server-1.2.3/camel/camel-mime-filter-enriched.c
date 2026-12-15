@@ -96,7 +96,7 @@ static GHashTable *enriched_hash = NULL;
 
 
 static void camel_mime_filter_enriched_class_init (CamelMimeFilterEnrichedClass *klass);
-static void camel_mime_filter_enriched_init       (CamelMimeFilterEnriched *filter);
+static void camel_mime_filter_enriched_init       (CamelMimeFilterEnriched *filter, CamelObjectClass *klass);
 static void camel_mime_filter_enriched_finalize   (CamelObject *obj);
 
 static void filter_filter (CamelMimeFilter *filter, char *in, size_t len, size_t prespace,
@@ -132,7 +132,7 @@ static void
 camel_mime_filter_enriched_class_init (CamelMimeFilterEnrichedClass *klass)
 {
 	CamelMimeFilterClass *filter_class = (CamelMimeFilterClass *) klass;
-	int i;
+	gsize i;
 	
 	parent_class = CAMEL_MIME_FILTER_CLASS (camel_mime_filter_get_type ());
 	
@@ -155,7 +155,7 @@ camel_mime_filter_enriched_finalize (CamelObject *obj)
 }
 
 static void
-camel_mime_filter_enriched_init (CamelMimeFilterEnriched *filter)
+camel_mime_filter_enriched_init (CamelMimeFilterEnriched *filter, CamelObjectClass *klass)
 {
 	filter->flags = 0;
 	filter->nofill = 0;
@@ -194,7 +194,7 @@ param_parse_colour (const char *inptr, int inlen)
 	const char *inend, *end;
 	guint32 rgb = 0;
 	guint v;
-	int i;
+	gsize i;
 	
 	for (i = 0; i < NUM_VALID_COLOURS; i++) {
 		if (!strncasecmp (inptr, valid_colours[i], inlen))
@@ -262,7 +262,7 @@ param_parse_lang (const char *lang, int inlen)
 static char *
 param_parse (const char *enriched, const char *inptr, int inlen)
 {
-	int i;
+	gsize i;
 	
 	for (i = 0; i < NUM_ENRICHED_TAGS; i++) {
 		if (!g_ascii_strcasecmp (enriched, enriched_tags[i].enriched))

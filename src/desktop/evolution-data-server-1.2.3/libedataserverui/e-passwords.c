@@ -90,8 +90,8 @@ struct _EPassMsg {
 	/* work variables */
 	GtkWidget *entry;
 	GtkWidget *check;
-	int ismain:1;
-	int noreply:1;		/* supress replies; when calling
+	unsigned int ismain:1;
+	unsigned int noreply:1;		/* supress replies; when calling
 				 * dispatch functions from others */
 };
 
@@ -240,7 +240,7 @@ static char *
 password_path (const char *component_name, const char *key)
 {
 	char *keycopy, *path;
-	int i;
+	gsize i;
 	keycopy = g_strdup (key);
 
 	for (i = 0; i < strlen (keycopy); i ++)
@@ -268,7 +268,7 @@ ep_remember_password(EPassMsg *msg)
 		len = strlen (value);
 		pass64 = g_malloc0 ((len + 2) * 4 / 3 + 1);
 		state = save = 0;
-		base64_encode_close (value, len, FALSE, pass64, &state, &save);
+		base64_encode_close (value, len, FALSE, (unsigned char *) pass64, &state, &save);
 
 		gnome_config_private_set_string (path, pass64);
 		g_free (path);
@@ -935,14 +935,16 @@ static char *
 decode_base64 (char *base64)
 {
 	char *plain, *pad = "==";
-	int len, out, state, save;
+	int len, out, state;
+	unsigned int save;
 	
 	len = strlen (base64);
 	plain = g_malloc0 (len);
-	state = save = 0;
-	out = base64_decode_step (base64, len, plain, &state, &save);
+	state = 0;
+	save = 0;
+	out = base64_decode_step ((unsigned char *) base64, len, (unsigned char *) plain, &state, &save);
 	if (len % 4) {
-		base64_decode_step (pad, 4 - len % 4, plain + out,
+		base64_decode_step ((unsigned char *) pad, 4 - len % 4, (unsigned char *) (plain + out),
 				    &state, &save);
 	}
 	

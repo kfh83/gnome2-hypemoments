@@ -13,15 +13,15 @@
 #include "e-book-backend.h"
 
 struct _EBookBackendPrivate {
-	GMutex *open_mutex;
+	GMutex open_mutex;
 
-	GMutex *clients_mutex;
+	GMutex clients_mutex;
 	GList *clients;
 
 	ESource *source;
 	gboolean loaded, writable, removed;
 
-	GMutex *views_mutex;
+	GMutex views_mutex;
 	EList *views;
 };
 
@@ -89,7 +89,7 @@ e_book_backend_open (EBookBackend *backend,
 	g_return_if_fail (E_IS_BOOK_BACKEND (backend));
 	g_return_if_fail (E_IS_DATA_BOOK (book));
 
-	g_mutex_lock (backend->priv->open_mutex);
+	g_mutex_lock (&backend->priv->open_mutex);
 
 	if (backend->priv->loaded) {
 		e_data_book_respond_open (
@@ -106,7 +106,7 @@ e_book_backend_open (EBookBackend *backend,
 			e_data_book_report_writable (book, backend->priv->writable);
 	}
 
-	g_mutex_unlock (backend->priv->open_mutex);
+	g_mutex_unlock (&backend->priv->open_mutex);
 }
 
 void
@@ -342,11 +342,11 @@ e_book_backend_add_book_view (EBookBackend *backend,
 {
 	g_return_if_fail (E_IS_BOOK_BACKEND (backend));
 
-	g_mutex_lock (backend->priv->views_mutex);
+	g_mutex_lock (&backend->priv->views_mutex);
 
 	e_list_append (backend->priv->views, view);
 
-	g_mutex_unlock (backend->priv->views_mutex);
+	g_mutex_unlock (&backend->priv->views_mutex);
 }
 
 void
@@ -355,11 +355,11 @@ e_book_backend_remove_book_view (EBookBackend *backend,
 {
 	g_return_if_fail (E_IS_BOOK_BACKEND (backend));
 
-	g_mutex_lock (backend->priv->views_mutex);
+	g_mutex_lock (&backend->priv->views_mutex);
 
 	e_list_remove (backend->priv->views, view);
 
-	g_mutex_unlock (backend->priv->views_mutex);
+	g_mutex_unlock (&backend->priv->views_mutex);
 }
 
 /**
@@ -384,9 +384,9 @@ e_book_backend_add_client (EBookBackend      *backend,
 
 	ORBit_small_listen_for_broken (e_data_book_get_listener (book), G_CALLBACK (listener_died_cb), book);
 
-	g_mutex_lock (backend->priv->clients_mutex);
+	g_mutex_lock (&backend->priv->clients_mutex);
 	backend->priv->clients = g_list_prepend (backend->priv->clients, book);
-	g_mutex_unlock (backend->priv->clients_mutex);
+	g_mutex_unlock (&backend->priv->clients_mutex);
 
 	return TRUE;
 }
@@ -404,7 +404,7 @@ e_book_backend_remove_client (EBookBackend *backend,
 	g_object_ref (backend);
 
 	/* Disconnect */
-	g_mutex_lock (backend->priv->clients_mutex);
+	g_mutex_lock (&backend->priv->clients_mutex);
 	backend->priv->clients = g_list_remove (backend->priv->clients, book);
 
 	/* When all clients go away, notify the parent factory about it so that
@@ -413,7 +413,7 @@ e_book_backend_remove_client (EBookBackend *backend,
 	if (!backend->priv->clients)
 		last_client_gone (backend);
 	
-	g_mutex_unlock (backend->priv->clients_mutex);
+	g_mutex_unlock (&backend->priv->clients_mutex);
 
 	g_object_unref (backend);
 }
@@ -423,23 +423,23 @@ e_book_backend_has_out_of_proc_clients (EBookBackend *backend)
 {
 	GList *l;
 
-	g_mutex_lock (backend->priv->clients_mutex);
+	g_mutex_lock (&backend->priv->clients_mutex);
 
 	if (!backend->priv->clients) {
-		g_mutex_unlock (backend->priv->clients_mutex);
+		g_mutex_unlock (&backend->priv->clients_mutex);
 		
 		return FALSE;
 	}
 	
 	for (l = backend->priv->clients; l; l = l->next) {
 		if (ORBit_small_get_connection_status (e_data_book_get_listener (l->data)) != ORBIT_CONNECTION_IN_PROC) {
-			g_mutex_unlock (backend->priv->clients_mutex);
+			g_mutex_unlock (&backend->priv->clients_mutex);
 			
 			return TRUE;
 		}
 	}
 	
-	g_mutex_unlock (backend->priv->clients_mutex);
+	g_mutex_unlock (&backend->priv->clients_mutex);
 
 	/* If we get here, all remaining clients are in proc */
 
@@ -663,12 +663,12 @@ e_book_backend_notify_writable (EBookBackend *backend, gboolean is_writable)
 	
 	priv = backend->priv;
 	priv->writable = is_writable;
-	g_mutex_lock (priv->clients_mutex);
+	g_mutex_lock (&priv->clients_mutex);
 	
 	for (clients = priv->clients; clients != NULL; clients = g_list_next (clients))
 		e_data_book_report_writable (E_DATA_BOOK (clients->data), is_writable);
 
-	g_mutex_unlock (priv->clients_mutex);
+	g_mutex_unlock (&priv->clients_mutex);
 
 }
 
@@ -679,12 +679,12 @@ e_book_backend_notify_connection_status (EBookBackend *backend, gboolean is_onli
 	GList *clients;
 	
 	priv = backend->priv;
-	g_mutex_lock (priv->clients_mutex);
+	g_mutex_lock (&priv->clients_mutex);
 	
 	for (clients = priv->clients; clients != NULL; clients = g_list_next (clients))
 		e_data_book_report_connection_status (E_DATA_BOOK (clients->data), is_online);
 
-	g_mutex_unlock (priv->clients_mutex);
+	g_mutex_unlock (&priv->clients_mutex);
 
 
 
@@ -698,26 +698,27 @@ e_book_backend_notify_auth_required (EBookBackend *backend)
 	GList *clients;
 	
 	priv = backend->priv;
-	g_mutex_lock (priv->clients_mutex);
+	g_mutex_lock (&priv->clients_mutex);
 	
 	for (clients = priv->clients; clients != NULL; clients = g_list_next (clients))
 		e_data_book_report_auth_required (E_DATA_BOOK (clients->data));
-	g_mutex_unlock (priv->clients_mutex);
+	g_mutex_unlock (&priv->clients_mutex);
 
 
 }
 
 static void
-e_book_backend_init (EBookBackend *backend)
+e_book_backend_init (GTypeInstance *instance, gpointer g_class)
 {
+	EBookBackend *backend = E_BOOK_BACKEND (instance);
 	EBookBackendPrivate *priv;
 
 	priv          = g_new0 (EBookBackendPrivate, 1);
 	priv->clients = NULL;
 	priv->views   = e_list_new((EListCopyFunc) NULL, (EListFreeFunc) NULL, NULL);
-	priv->open_mutex = g_mutex_new ();
-	priv->clients_mutex = g_mutex_new ();
-	priv->views_mutex = g_mutex_new ();
+	g_mutex_init (&priv->open_mutex);
+	g_mutex_init (&priv->clients_mutex);
+	g_mutex_init (&priv->views_mutex);
 
 	backend->priv = priv;
 }
@@ -737,9 +738,9 @@ e_book_backend_dispose (GObject *object)
 			backend->priv->views = NULL;
 		}
 
-		g_mutex_free (backend->priv->open_mutex);
-		g_mutex_free (backend->priv->clients_mutex);
-		g_mutex_free (backend->priv->views_mutex);
+		g_mutex_clear (&backend->priv->open_mutex);
+		g_mutex_clear (&backend->priv->clients_mutex);
+		g_mutex_clear (&backend->priv->views_mutex);
 
 		g_free (backend->priv);
 		backend->priv = NULL;
@@ -749,7 +750,7 @@ e_book_backend_dispose (GObject *object)
 }
 
 static void
-e_book_backend_class_init (EBookBackendClass *klass)
+e_book_backend_class_init (gpointer klass, gpointer class_data)
 {
 	GObjectClass *object_class;
 
@@ -782,12 +783,13 @@ e_book_backend_get_type (void)
 			sizeof (EBookBackendClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc)  e_book_backend_class_init,
+			e_book_backend_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EBookBackend),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) e_book_backend_init
+			e_book_backend_init,
+			NULL  /* value_table */
 		};
 
 		type = g_type_register_static (G_TYPE_OBJECT, "EBookBackend", &info, 0);

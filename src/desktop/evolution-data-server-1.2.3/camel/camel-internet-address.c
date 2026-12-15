@@ -34,7 +34,7 @@ static int    internet_cat		(CamelAddress *dest, const CamelAddress *source);
 static void   internet_remove		(CamelAddress *, int index);
 
 static void camel_internet_address_class_init (CamelInternetAddressClass *klass);
-static void camel_internet_address_init       (CamelInternetAddress *obj);
+static void camel_internet_address_init       (CamelInternetAddress *obj, CamelObjectClass *klass);
 
 static CamelAddressClass *camel_internet_address_parent;
 
@@ -59,7 +59,7 @@ camel_internet_address_class_init(CamelInternetAddressClass *klass)
 }
 
 static void
-camel_internet_address_init(CamelInternetAddress *obj)
+camel_internet_address_init(CamelInternetAddress *obj, CamelObjectClass *klass)
 {
 }
 
@@ -114,7 +114,7 @@ internet_decode	(CamelAddress *a, const char *raw)
 static char *
 internet_encode	(CamelAddress *a)
 {
-	int i;
+	guint i;
 	GString *out;
 	char *ret;
 	int len = 6;		/* "From: ", assume longer of the address headers */
@@ -211,7 +211,7 @@ internet_unformat(CamelAddress *a, const char *raw)
 static char *
 internet_format	(CamelAddress *a)
 {
-	int i;
+	guint i;
 	GString *out;
 	char *ret;
 	
@@ -241,7 +241,7 @@ internet_format	(CamelAddress *a)
 static int
 internet_cat (CamelAddress *dest, const CamelAddress *source)
 {
-	int i;
+	guint i;
 
 	g_assert(CAMEL_IS_INTERNET_ADDRESS(source));
 
@@ -258,7 +258,7 @@ internet_remove	(CamelAddress *a, int index)
 {
 	struct _address *addr;
 	
-	if (index < 0 || index >= a->addresses->len)
+	if (index < 0 || (guint)index >= a->addresses->len)
 		return;
 	
 	addr = g_ptr_array_index(a->addresses, index);
@@ -327,7 +327,7 @@ camel_internet_address_get (const CamelInternetAddress *a, int index, const char
 
 	g_assert(CAMEL_IS_INTERNET_ADDRESS(a));
 
-	if (index < 0 || index >= ((CamelAddress *)a)->addresses->len)
+	if (index < 0 || (guint)index >= ((CamelAddress *)a)->addresses->len)
 		return FALSE;
 
 	addr = g_ptr_array_index( ((CamelAddress *)a)->addresses, index);
@@ -451,7 +451,7 @@ append:
 char *
 camel_internet_address_encode_address(int *inlen, const char *real, const char *addr)
 {
-	char *name = camel_header_encode_phrase(real);
+	char *name = camel_header_encode_phrase((const unsigned char *)real);
 	char *ret = NULL;
 	int len = 0;
 	GString *out = g_string_new("");

@@ -65,7 +65,7 @@ G_DEFINE_TYPE (ENameSelector, e_name_selector, G_TYPE_OBJECT);
 static void
 source_books_destroy (GArray *source_books)
 {
-	gint i;
+	guint i;
 
 	for (i = 0; i < source_books->len; i++) {
 		SourceBook *source_book = &g_array_index (source_books, SourceBook, i);
@@ -145,8 +145,6 @@ e_name_selector_init (ENameSelector *name_selector)
 static void
 e_name_selector_finalize (GObject *object)
 {
-	ENameSelector *name_selector = E_NAME_SELECTOR (object);
-
 	if (G_OBJECT_CLASS (e_name_selector_parent_class)->finalize)
 		G_OBJECT_CLASS (e_name_selector_parent_class)->finalize (object);
 }
@@ -175,25 +173,10 @@ add_section (ENameSelector *name_selector, const gchar *name)
 	return name_selector->sections->len - 1;
 }
 
-static void
-free_section (ENameSelector *name_selector, gint n)
-{
-	Section *section;
-
-	g_assert (n >= 0);
-	g_assert (n < name_selector->sections->len);
-
-	section = &g_array_index (name_selector->sections, Section, n);
-
-	g_free (section->name);
-	if (section->entry)
-		g_object_unref (section->entry);
-}
-
 static gint
 find_section_by_name (ENameSelector *name_selector, const gchar *name)
 {
-	gint i;
+	guint i;
 
 	g_assert (name != NULL);
 
@@ -258,7 +241,7 @@ e_name_selector_peek_section_entry (ENameSelector *name_selector, const gchar *n
 		GArray        *source_books;
 		EContactStore *contact_store;
 		gchar         *text;
-		gint           i;
+		guint          i;
 
 		section->entry = e_name_selector_entry_new ();
 		if (pango_parse_markup (name, -1, '_', NULL,

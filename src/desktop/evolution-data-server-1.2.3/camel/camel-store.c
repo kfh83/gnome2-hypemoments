@@ -124,7 +124,7 @@ camel_store_class_init (CamelStoreClass *camel_store_class)
 }
 
 static void
-camel_store_init (void *o)
+camel_store_init (void *o, CamelObjectClass *klass)
 {
 	CamelStore *store = o;
 	CamelStoreClass *store_class = (CamelStoreClass *)CAMEL_OBJECT_GET_CLASS (o);
@@ -451,7 +451,7 @@ camel_store_rename_folder (CamelStore *store, const char *old_namein, const char
 	   We need to rename them atomically with renaming the actual folder path */
 	if (store->folders) {
 		folders = camel_object_bag_list(store->folders);
-		for (i=0;i<folders->len;i++) {
+		for (i=0;i<(int)folders->len;i++) {
 			folder = folders->pdata[i];
 			namelen = strlen(folder->full_name);
 			if ((namelen == oldlen &&
@@ -477,7 +477,7 @@ camel_store_rename_folder (CamelStore *store, const char *old_namein, const char
 		guint32 flags = CAMEL_STORE_FOLDER_INFO_RECURSIVE;
 		CamelRenameInfo reninfo;
 
-		for (i=0;i<folders->len;i++) {
+		for (i=0;i<(int)folders->len;i++) {
 			char *new;
 
 			folder = folders->pdata[i];
@@ -503,7 +503,7 @@ camel_store_rename_folder (CamelStore *store, const char *old_namein, const char
 		}
 	} else {
 		/* Failed, just unlock our folders for re-use */
-		for (i=0;i<folders->len;i++) {
+		for (i=0;i<(int)folders->len;i++) {
 			folder = folders->pdata[i];
 			CAMEL_FOLDER_UNLOCK(folder, lock);
 			camel_object_unref(folder);
@@ -551,7 +551,7 @@ get_special(CamelStore *store, enum _camel_vtrash_folder_t type)
 {
 	CamelFolder *folder;
 	GPtrArray *folders;
-	int i;
+	guint i;
 
 	folder = camel_vtrash_folder_new(store, type);
 	folders = camel_object_bag_list(store->folders);
@@ -618,7 +618,7 @@ store_sync (CamelStore *store, int expunge, CamelException *ex)
 		GPtrArray *folders;
 		CamelFolder *folder;
 		CamelException x;
-		int i;
+		guint i;
 
 		/* we don't sync any vFolders, that is used to update certain vfolder queries mainly,
 		   and we're really only interested in storing/expunging the physical mails */
@@ -904,7 +904,8 @@ camel_folder_info_build (GPtrArray *folders, const char *namespace,
 	CamelFolderInfo *fi, *pfi, *top = NULL, *tail = NULL;
 	GHashTable *hash;
 	char *name, *p, *pname;
-	int i, nlen;
+	guint i;
+	int nlen;
 	
 	if (!namespace)
 		namespace = "";

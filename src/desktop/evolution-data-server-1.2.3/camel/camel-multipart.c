@@ -353,7 +353,8 @@ static void
 set_boundary (CamelMultipart *multipart, const char *boundary)
 {
 	CamelDataWrapper *cdw = CAMEL_DATA_WRAPPER (multipart);
-	char *bgen, digest[16], bbuf[27], *p;
+	char *bgen, bbuf[27], *p;
+	guchar digest[16];
 	int state, save;
 
 	g_return_if_fail (cdw->mime_type != NULL);
@@ -368,7 +369,7 @@ set_boundary (CamelMultipart *multipart, const char *boundary)
 		strcpy (bbuf, "=-");
 		p = bbuf + 2;
 		state = save = 0;
-		p += camel_base64_encode_step (digest, 16, FALSE, p, &state, &save);
+		p += camel_base64_encode_step (digest, 16, FALSE, (unsigned char *)p, &state, &save);
 		*p = '\0';
 
 		boundary = bbuf;

@@ -20,8 +20,8 @@
 #ifndef __E_CATEGORIES__
 #define __E_CATEGORIES__
 
-#include <glib/glist.h>
-#include <glib/gmacros.h>
+#include <glib.h>
+#include <glib.h>
 
 G_BEGIN_DECLS
 

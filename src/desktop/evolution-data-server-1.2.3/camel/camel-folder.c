@@ -424,7 +424,7 @@ folder_free(CamelObject *o, guint32 tag, void *val)
 	switch (tag & CAMEL_ARG_TAG) {
 	case CAMEL_FOLDER_ARG_UID_ARRAY: {
 		GPtrArray *array = val;
-		int i;
+		guint i;
 
 		for (i=0; i<array->len; i++)
 			g_free(array->pdata[i]);
@@ -1102,7 +1102,7 @@ camel_folder_get_uids (CamelFolder *folder)
 static void
 free_uids (CamelFolder *folder, GPtrArray *array)
 {
-	int i;
+	guint i;
 
 	for (i=0; i<array->len; i++)
 		g_free(array->pdata[i]);
@@ -1275,7 +1275,7 @@ camel_folder_search_by_uids(CamelFolder *folder, const char *expr, GPtrArray *ui
 static void
 search_free (CamelFolder *folder, GPtrArray *result)
 {
-	int i;
+	guint i;
 
 	for (i = 0; i < result->len; i++)
 		g_free (g_ptr_array_index (result, i));
@@ -1338,7 +1338,7 @@ transfer_messages_to (CamelFolder *source, GPtrArray *uids, CamelFolder *dest, G
 {
 	CamelException local;
 	char **ret_uid = NULL;
-	int i;
+	guint i;
 
 	if (transferred_uids) {
 		*transferred_uids = g_ptr_array_new ();
@@ -1591,7 +1591,8 @@ filter_filter(CamelSession *session, CamelSessionThreadMsg *msg)
 {
 	struct _folder_filter_msg *m = (struct _folder_filter_msg *)msg;
 	CamelMessageInfo *info;
-	int i, status = 0;
+	guint i;
+	int status = 0;
 	CamelURL *uri;
 	char *source_url;
 	CamelException ex;
@@ -1711,7 +1712,7 @@ folder_changed (CamelObject *obj, gpointer event_data)
 	GPtrArray *junk = NULL;
 	GPtrArray *notjunk = NULL;
 	GPtrArray *recents = NULL;
-	int i;
+	guint i;
 
 	d(printf ("folder_changed(%p:'%s', %p), frozen=%d\n", obj, folder->full_name, event_data, folder->priv->frozen));
 	d(printf(" added %d removed %d changed %d recent %d\n",
@@ -1830,7 +1831,7 @@ camel_folder_free_shallow (CamelFolder *folder, GPtrArray *array)
 void
 camel_folder_free_deep (CamelFolder *folder, GPtrArray *array)
 {
-	int i;
+	guint i;
 
 	for (i = 0; i < array->len; i++)
 		g_free (array->pdata[i]);
@@ -1906,7 +1907,7 @@ void
 camel_folder_change_info_add_source_list(CamelFolderChangeInfo *info, const GPtrArray *list)
 {
 	struct _CamelFolderChangeInfoPrivate *p;
-	int i;
+	guint i;
 	
 	g_assert(info != NULL);
 	g_assert(list != NULL);
@@ -1964,7 +1965,7 @@ camel_folder_change_info_add_update(CamelFolderChangeInfo *info, const char *uid
 void
 camel_folder_change_info_add_update_list(CamelFolderChangeInfo *info, const GPtrArray *list)
 {
-	int i;
+	guint i;
 	
 	g_assert(info != NULL);
 	g_assert(list != NULL);
@@ -2021,7 +2022,7 @@ camel_folder_change_info_build_diff(CamelFolderChangeInfo *info)
 static void
 change_info_cat(CamelFolderChangeInfo *info, GPtrArray *source, void (*add)(CamelFolderChangeInfo *info, const char *uid))
 {
-	int i;
+	guint i;
 
 	for (i=0;i<source->len;i++)
 		add(info, source->pdata[i]);

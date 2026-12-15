@@ -57,6 +57,7 @@ foreach component : [
 	'at-spi',
 	'libgail-gnome',
 	'gdm',
+	'evolution-data-server',
 ]
 	subproject(component)
 endforeach

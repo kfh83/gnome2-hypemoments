@@ -183,7 +183,7 @@ e_book_backend_summary_dispose (GObject *object)
 }
 
 static void
-e_book_backend_summary_class_init (EBookBackendSummaryClass *klass)
+e_book_backend_summary_class_init (gpointer klass, gpointer class_data)
 {
 	GObjectClass  *object_class = G_OBJECT_CLASS (klass);
 
@@ -195,8 +195,9 @@ e_book_backend_summary_class_init (EBookBackendSummaryClass *klass)
 }
 
 static void
-e_book_backend_summary_init (EBookBackendSummary *summary)
+e_book_backend_summary_init (GTypeInstance *instance, gpointer g_class)
 {
+	EBookBackendSummary *summary = E_BOOK_BACKEND_SUMMARY (instance);
 	EBookBackendSummaryPrivate *priv;
 
 	priv             = g_new(EBookBackendSummaryPrivate, 1);
@@ -229,12 +230,13 @@ e_book_backend_summary_get_type (void)
 			sizeof (EBookBackendSummaryClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc)  e_book_backend_summary_class_init,
+			e_book_backend_summary_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EBookBackendSummary),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) e_book_backend_summary_init
+			e_book_backend_summary_init,
+			NULL  /* value_table */
 		};
 
 		type = g_type_register_static (G_TYPE_OBJECT, "EBookBackendSummary", &info, 0);
@@ -502,7 +504,7 @@ gboolean
 e_book_backend_summary_load (EBookBackendSummary *summary)
 {
 	EBookBackendSummaryItem *new_item;
-	int i;
+	guint i;
 	
 	if (!e_book_backend_summary_open (summary))
 		return FALSE;
@@ -645,7 +647,7 @@ e_book_backend_summary_save (EBookBackendSummary *summary)
 	struct stat sb;
 	FILE *fp = NULL;
 	char *new_filename = NULL;
-	int i;
+	guint i;
 
 	if (!summary->priv->dirty)
 		return TRUE;
@@ -864,7 +866,7 @@ e_book_backend_summary_is_summary_query (EBookBackendSummary *summary, const cha
 	ESExp *sexp;
 	ESExpResult *r;
 	gboolean retval;
-	int i;
+	gsize i;
 	int esexp_error;
 
 	sexp = e_sexp_new();
@@ -907,7 +909,7 @@ do_compare (EBookBackendSummary *summary, struct _ESExp *f, int argc,
 {
 	GPtrArray *result = g_ptr_array_new ();
 	ESExpResult *r;
-	int i;
+	guint i;
 
 	if (argc == 2
 	    && argv[0]->type == ESEXP_RES_STRING
@@ -1037,7 +1039,7 @@ e_book_backend_summary_search (EBookBackendSummary *summary, const char *query)
 	ESExp *sexp;
 	ESExpResult *r;
 	GPtrArray *retval = g_ptr_array_new();
-	int i;
+	gsize i;
 	int esexp_error;
 
 	sexp = e_sexp_new();
@@ -1063,7 +1065,7 @@ e_book_backend_summary_search (EBookBackendSummary *summary, const char *query)
 
 	if (r && r->type == ESEXP_RES_ARRAY_PTR && r->value.ptrarray) {
 		GPtrArray *ptrarray = r->value.ptrarray;
-		int i;
+		guint i;
 
 		for (i = 0; i < ptrarray->len; i ++)
 			g_ptr_array_add (retval, g_ptr_array_index (ptrarray, i));

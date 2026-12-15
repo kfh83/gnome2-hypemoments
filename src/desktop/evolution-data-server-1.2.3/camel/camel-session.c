@@ -64,13 +64,13 @@ static void session_thread_wait(CamelSession *session, int id);
 static void session_thread_status(CamelSession *session, CamelSessionThreadMsg *msg, const char *text, int pc);
 
 static void
-camel_session_init (CamelSession *session)
+camel_session_init (CamelSession *session, CamelObjectClass *klass)
 {
 	session->online = TRUE;
 	session->priv = g_malloc0(sizeof(*session->priv));
 	
-	session->priv->lock = g_mutex_new();
-	session->priv->thread_lock = g_mutex_new();
+	g_mutex_init(&session->priv->lock);
+	g_mutex_init(&session->priv->thread_lock);
 	session->priv->thread_id = 1;
 	session->priv->thread_active = g_hash_table_new(NULL, NULL);
 	session->priv->thread_queue = NULL;
@@ -87,8 +87,8 @@ camel_session_finalise (CamelObject *o)
 
 	g_free(session->storage_path);
 	
-	g_mutex_free(session->priv->lock);
-	g_mutex_free(session->priv->thread_lock);
+	g_mutex_clear(&session->priv->lock);
+	g_mutex_clear(&session->priv->thread_lock);
 	
 	g_free(session->priv);
 }

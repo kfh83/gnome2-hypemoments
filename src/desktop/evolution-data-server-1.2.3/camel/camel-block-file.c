@@ -111,11 +111,11 @@ block_file_validate_root(CamelBlockFile *bs)
 		if (s != -1 && st.st_size > 0) {
 			g_warning("Invalid root: '%s'", bs->path);
 			g_warning("version: %.8s (%.8s)", bs->root->version, bs->version);
-			g_warning("block size: %d (%d)%s", br->block_size, bs->block_size,
+			g_warning("block size: %d (%zu)%s", br->block_size, bs->block_size,
 				  br->block_size != bs->block_size ? " BAD":" OK");
-			g_warning("free: %ld (%d add size < %ld)%s", (long)br->free, br->free / bs->block_size * bs->block_size, (long)st.st_size,
+			g_warning("free: %ld (%zu add size < %ld)%s", (long)br->free, br->free / bs->block_size * bs->block_size, (long)st.st_size,
 				  (br->free > st.st_size) || (br->free % bs->block_size) != 0 ? " BAD":" OK");
-			g_warning("last: %ld (%d and size: %ld)%s", (long)br->last, br->last / bs->block_size * bs->block_size, (long)st.st_size,
+			g_warning("last: %ld (%zu and size: %ld)%s", (long)br->last, br->last / bs->block_size * bs->block_size, (long)st.st_size,
 				  (br->last != st.st_size) || ((br->last % bs->block_size) != 0) ? " BAD": " OK");
 			g_warning("flags: %s", (br->flags & CAMEL_BLOCK_FILE_SYNC)?"SYNC":"unSYNC");
 		}
@@ -154,7 +154,7 @@ block_hash_func(const void *v)
 }
 
 static void
-camel_block_file_init(CamelBlockFile *bs)
+camel_block_file_init(CamelBlockFile *bs, CamelObjectClass *klass)
 {
 	struct _CamelBlockFilePrivate *p;
 
@@ -559,7 +559,7 @@ CamelBlock *camel_block_file_get_block(CamelBlockFile *bs, camel_block_t id)
 		bl = g_malloc0(sizeof(*bl));
 		bl->id = id;
 		if (lseek(bs->fd, id, SEEK_SET) == -1 ||
-		    camel_read (bs->fd, bl->data, CAMEL_BLOCK_SIZE) == -1) {
+		    camel_read (bs->fd, (char *)bl->data, CAMEL_BLOCK_SIZE) == -1) {
 			block_file_unuse(bs);
 			CAMEL_BLOCK_FILE_UNLOCK(bs, cache_lock);
 			g_free(bl);
@@ -818,7 +818,7 @@ camel_key_file_class_init(CamelKeyFileClass *klass)
 }
 
 static void
-camel_key_file_init(CamelKeyFile *bs)
+camel_key_file_init(CamelKeyFile *bs, CamelObjectClass *klass)
 {
 	struct _CamelKeyFilePrivate *p;
 

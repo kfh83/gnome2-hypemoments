@@ -27,6 +27,7 @@
 #endif
 
 #include <signal.h>
+#include <stdlib.h>
 
 #ifdef HAVE_NSS
 #include <nspr.h>
@@ -114,7 +115,7 @@ camel_init (const char *configdir, gboolean nss_init)
 	
 	camel_object_unref (certdb);
 	
-	g_atexit (camel_shutdown);
+	atexit (camel_shutdown);
 	
 	initialised = TRUE;
 	

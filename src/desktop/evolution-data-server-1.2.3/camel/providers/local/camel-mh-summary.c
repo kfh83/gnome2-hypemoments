@@ -53,7 +53,7 @@ static int mh_summary_sync(CamelLocalSummary *cls, gboolean expunge, CamelFolder
 static char *mh_summary_next_uid_string(CamelFolderSummary *s);
 
 static void camel_mh_summary_class_init	(CamelMhSummaryClass *class);
-static void camel_mh_summary_init	(CamelMhSummary *gspaper);
+static void camel_mh_summary_init	(CamelMhSummary *gspaper, CamelObjectClass *klass);
 static void camel_mh_summary_finalise	(CamelObject *obj);
 
 #define _PRIVATE(x) (((CamelMhSummary *)(x))->priv)
@@ -99,7 +99,7 @@ camel_mh_summary_class_init (CamelMhSummaryClass *class)
 }
 
 static void
-camel_mh_summary_init (CamelMhSummary *o)
+camel_mh_summary_init (CamelMhSummary *o, CamelObjectClass *klass)
 {
 	struct _CamelFolderSummary *s = (CamelFolderSummary *) o;
 

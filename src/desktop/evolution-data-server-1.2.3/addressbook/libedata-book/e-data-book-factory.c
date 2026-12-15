@@ -33,7 +33,7 @@ typedef struct {
 } EDataBookFactoryQueuedRequest;
 
 struct _EDataBookFactoryPrivate {
-	GMutex *map_mutex;
+	GMutex map_mutex;
 
 	GHashTable *backends;
 	GHashTable *active_server_map;
@@ -135,14 +135,14 @@ e_data_book_factory_get_n_backends (EDataBookFactory *factory)
 	g_return_val_if_fail (factory != NULL, -1);
 	g_return_val_if_fail (E_IS_DATA_BOOK_FACTORY (factory), -1);
 
-	g_mutex_lock (factory->priv->map_mutex);
+	g_mutex_lock (&factory->priv->map_mutex);
 	g_hash_table_foreach (factory->priv->active_server_map, out_of_proc_check, &out_of_proc);
 
 	if (!out_of_proc)
 		n_backends = 0;
 	else
 		n_backends = g_hash_table_size (factory->priv->active_server_map);
-	g_mutex_unlock (factory->priv->map_mutex);
+	g_mutex_unlock (&factory->priv->map_mutex);
 
 	return n_backends;
 }
@@ -179,11 +179,11 @@ e_data_book_factory_dump_active_backends (EDataBookFactory *factory)
 {
 	g_message ("Active PAS backends");
 
-	g_mutex_lock (factory->priv->map_mutex);
+	g_mutex_lock (&factory->priv->map_mutex);
 	g_hash_table_foreach (factory->priv->active_server_map,
 			      dump_active_server_map_entry,
 			      NULL);
-	g_mutex_unlock (factory->priv->map_mutex);
+	g_mutex_unlock (&factory->priv->map_mutex);
 }
 
 /* Callback used when a backend loses its last connected client */
@@ -209,7 +209,7 @@ backend_last_client_gone_cb (EBookBackend *backend, gpointer data)
 		gboolean result;
 		char *orig_uri;
 
-		g_mutex_lock (factory->priv->map_mutex);
+		g_mutex_lock (&factory->priv->map_mutex);
 
 		result = g_hash_table_lookup_extended (factory->priv->active_server_map, uri,
 						       &orig_key, NULL);
@@ -222,7 +222,7 @@ backend_last_client_gone_cb (EBookBackend *backend, gpointer data)
 
 		g_object_unref (backend);
 
-		g_mutex_unlock (factory->priv->map_mutex);
+		g_mutex_unlock (&factory->priv->map_mutex);
 	}
 
 	if (g_hash_table_size (factory->priv->active_server_map) == 0) {
@@ -322,7 +322,7 @@ impl_GNOME_Evolution_Addressbook_BookFactory_getBook (PortableServer_Servant    
 	printf (" + %s\n", uri);
 
 	/* Look up the backend and create one if needed */
-	g_mutex_lock (factory->priv->map_mutex);
+	g_mutex_lock (&factory->priv->map_mutex);
 
 	backend = g_hash_table_lookup (factory->priv->active_server_map, uri);
 
@@ -336,7 +336,7 @@ impl_GNOME_Evolution_Addressbook_BookFactory_getBook (PortableServer_Servant    
 					     ex_GNOME_Evolution_Addressbook_BookFactory_ProtocolNotSupported,
 					     NULL);
 
-			g_mutex_unlock (factory->priv->map_mutex);
+			g_mutex_unlock (&factory->priv->map_mutex);
 
 			g_free (uri);
 			return CORBA_OBJECT_NIL;
@@ -348,11 +348,9 @@ impl_GNOME_Evolution_Addressbook_BookFactory_getBook (PortableServer_Servant    
 	g_free (uri);
 
 	if (backend) {
-		GNOME_Evolution_Addressbook_BookListener listener_copy;
+		bonobo_object_dup_ref (listener, NULL);
 
-		listener_copy = bonobo_object_dup_ref (listener, NULL);
-
-		g_mutex_unlock (factory->priv->map_mutex);
+		g_mutex_unlock (&factory->priv->map_mutex);
 
 		book = e_data_book_new (backend, source, listener);
 
@@ -365,7 +363,7 @@ impl_GNOME_Evolution_Addressbook_BookFactory_getBook (PortableServer_Servant    
 		CORBA_exception_set (ev, CORBA_USER_EXCEPTION,
 				     ex_GNOME_Evolution_Addressbook_BookFactory_ProtocolNotSupported,
 				     NULL);
-		g_mutex_unlock (factory->priv->map_mutex);
+		g_mutex_unlock (&factory->priv->map_mutex);
 
 		corba_book = CORBA_OBJECT_NIL;
 	}
@@ -459,10 +457,10 @@ e_data_book_factory_set_backend_mode (EDataBookFactory *factory, int mode)
 	EDataBookFactoryPrivate *priv = factory->priv;
 	
 	
-	g_mutex_lock (priv->map_mutex);
+	g_mutex_lock (&priv->map_mutex);
 	priv->mode = mode;
 	g_hash_table_foreach (priv->active_server_map, set_backend_online_status, GINT_TO_POINTER (priv->mode));
-	g_mutex_unlock (priv->map_mutex);
+	g_mutex_unlock (&priv->map_mutex);
 
 }
 static void
@@ -470,7 +468,7 @@ e_data_book_factory_init (EDataBookFactory *factory)
 {
 	factory->priv = g_new0 (EDataBookFactoryPrivate, 1);
 
-	factory->priv->map_mutex         = g_mutex_new();
+	g_mutex_init (&factory->priv->map_mutex);
 	factory->priv->active_server_map = g_hash_table_new (g_str_hash, g_str_equal);
 	factory->priv->backends          = g_hash_table_new (g_str_hash, g_str_equal);
 	factory->priv->registered        = FALSE;
@@ -506,7 +504,7 @@ e_data_book_factory_dispose (GObject *object)
 	if (factory->priv) {
 		EDataBookFactoryPrivate *priv = factory->priv;
 
-		g_mutex_free (priv->map_mutex);
+		g_mutex_clear (&priv->map_mutex);
 
 		g_hash_table_foreach (priv->active_server_map,
 				      free_active_server_map_entry,

@@ -75,7 +75,7 @@ camel_offline_folder_get_type (void)
 static void
 camel_offline_folder_class_init (CamelOfflineFolderClass *klass)
 {
-	int i;
+	gsize i;
 	
 	parent_class = (CamelFolderClass *) camel_type_get_global_classfuncs (CAMEL_FOLDER_TYPE);
 	
@@ -105,7 +105,7 @@ offline_downsync_sync (CamelSession *session, CamelSessionThreadMsg *mm)
 {
 	struct _offline_downsync_msg *m = (struct _offline_downsync_msg *) mm;
 	CamelMimeMessage *message;
-	int i;
+	guint i;
 	
 	camel_operation_start (NULL, _("Downloading new messages for offline mode"));
 	
@@ -248,7 +248,7 @@ offline_folder_downsync (CamelOfflineFolder *offline, const char *expression, Ca
 	CamelFolder *folder = (CamelFolder *) offline;
 	CamelMimeMessage *message;
 	GPtrArray *uids;
-	int i;
+	guint i;
 	
 	camel_operation_start (NULL, _("Syncing messages in folder '%s' to disk"), folder->full_name);
 	

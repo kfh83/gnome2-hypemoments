@@ -36,7 +36,7 @@
 #define d(x)
 
 static void camel_mime_filter_windows_class_init (CamelMimeFilterWindowsClass *klass);
-static void camel_mime_filter_windows_init       (CamelObject *o);
+static void camel_mime_filter_windows_init       (CamelObject *o, CamelObjectClass *klass);
 static void camel_mime_filter_windows_finalize   (CamelObject *o);
 
 
@@ -71,7 +71,7 @@ camel_mime_filter_windows_finalize (CamelObject *o)
 }
 
 static void
-camel_mime_filter_windows_init (CamelObject *o)
+camel_mime_filter_windows_init (CamelObject *o, CamelObjectClass *klass)
 {
 	CamelMimeFilterWindows *windows = (CamelMimeFilterWindows *) o;
 	

@@ -55,17 +55,15 @@ static EMutex *provider_lock;
 
 /* The vfolder provider is always available */
 static CamelProvider vee_provider = {
-	"vfolder",
-	N_("Virtual folder email provider"),
+	.protocol = "vfolder",
+	.name = N_("Virtual folder email provider"),
 	
-	N_("For reading mail as a query of another set of folders"),
+	.description = N_("For reading mail as a query of another set of folders"),
 	
-	"vfolder",
+	.domain = "vfolder",
 	
-	CAMEL_PROVIDER_IS_STORAGE,
-	CAMEL_URL_NEED_PATH | CAMEL_URL_PATH_IS_ABSOLUTE | CAMEL_URL_FRAGMENT_IS_PATH,
-	
-	/* ... */
+	.flags = CAMEL_PROVIDER_IS_STORAGE,
+	.url_flags = CAMEL_URL_NEED_PATH | CAMEL_URL_PATH_IS_ABSOLUTE | CAMEL_URL_FRAGMENT_IS_PATH,
 };
 
 static pthread_once_t setup_once = PTHREAD_ONCE_INIT;

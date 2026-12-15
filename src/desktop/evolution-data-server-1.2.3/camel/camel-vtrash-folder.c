@@ -55,7 +55,7 @@ static CamelVeeFolderClass *camel_vtrash_folder_parent;
 static void camel_vtrash_folder_class_init (CamelVTrashFolderClass *klass);
 
 static void
-camel_vtrash_folder_init (CamelVTrashFolder *vtrash)
+camel_vtrash_folder_init (CamelVTrashFolder *vtrash, CamelObjectClass *klass)
 {
 	/*CamelFolder *folder = CAMEL_FOLDER (vtrash);*/
 }
@@ -198,7 +198,7 @@ struct _transfer_data {
 static void
 transfer_messages(CamelFolder *folder, struct _transfer_data *md, CamelException *ex)
 {
-	int i;
+	guint i;
 
 	if (!camel_exception_is_set (ex))
 		camel_folder_transfer_messages_to(md->folder, md->uids, md->dest, NULL, md->delete, ex);
@@ -216,7 +216,7 @@ vtrash_transfer_messages_to (CamelFolder *source, GPtrArray *uids,
 			     gboolean delete_originals, CamelException *ex)
 {
 	CamelVeeMessageInfo *mi;
-	int i;
+	guint i;
 	GHashTable *batch = NULL;
 	const char *tuid;
 	struct _transfer_data *md;
@@ -299,7 +299,7 @@ vtrash_search_by_expression(CamelFolder *folder, const char *expression, CamelEx
 	node = p->folders;
 	while (node) {
 		CamelFolder *f = node->data;
-		int i;
+		guint i;
 		char hash[8];
 		GPtrArray *infos = camel_folder_get_summary(f);
 
@@ -348,7 +348,7 @@ vtrash_search_by_uids(CamelFolder *folder, const char *expression, GPtrArray *ui
 	node = p->folders;
 	while (node) {
 		CamelFolder *f = node->data;
-		int i;
+		guint i;
 		char hash[8];
 		
 		camel_vee_folder_hash_folder(f, hash);
@@ -434,7 +434,7 @@ vtrash_folder_changed(CamelVeeFolder *vf, CamelFolder *sub, CamelFolderChangeInf
 	CamelMessageInfo *info;
 	char hash[8];
 	CamelFolderChangeInfo *vf_changes = NULL;
-	int i;
+	guint i;
 
 	camel_vee_folder_hash_folder(sub, hash);
 
@@ -500,7 +500,7 @@ vtrash_add_folder(CamelVeeFolder *vf, CamelFolder *sub)
 	CAMEL_VEE_FOLDER_LOCK(vf, summary_lock);
 
 	infos = camel_folder_get_summary(sub);
-	for (i=0;i<infos->len;i++) {
+	for (i=0;i<(int)infos->len;i++) {
 		CamelMessageInfo *info = infos->pdata[i];
 
 		if ((camel_message_info_flags(info) & ((CamelVTrashFolder *)vf)->bit))
@@ -538,7 +538,7 @@ vtrash_remove_folder(CamelVeeFolder *vf, CamelFolder *sub)
 	start = -1;
 	last = -1;
 	infos = camel_folder_get_summary(sub);
-	for (i=0;i<infos->len;i++) {
+	for (i=0;i<(int)infos->len;i++) {
 		CamelVeeMessageInfo *mi = infos->pdata[i];
 
 		if (mi == NULL)

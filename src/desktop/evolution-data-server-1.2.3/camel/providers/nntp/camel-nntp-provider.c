@@ -39,33 +39,31 @@ static gint nntp_url_equal (gconstpointer a, gconstpointer b);
 
 CamelProviderConfEntry nntp_conf_entries[] = {
 	{ CAMEL_PROVIDER_CONF_SECTION_START, "folders", NULL,
-	  N_("Folders") },
+	  N_("Folders"), NULL },
 	{ CAMEL_PROVIDER_CONF_CHECKBOX, "show_short_notation", NULL,
 	  N_("Show folders in short notation (e.g. c.o.linux rather than comp.os.linux)"), "1" },
 	{ CAMEL_PROVIDER_CONF_CHECKBOX, "folder_hierarchy_relative", NULL,
 	  N_("In the subscription dialog, show relative folder names"), "1" },
-	{ CAMEL_PROVIDER_CONF_SECTION_END },
-	{ CAMEL_PROVIDER_CONF_END }
+	{ CAMEL_PROVIDER_CONF_SECTION_END, NULL, NULL, NULL, NULL },
+	{ CAMEL_PROVIDER_CONF_END, NULL, NULL, NULL, NULL }
 };
 
 static CamelProvider news_provider = {
-	"nntp",
-	N_("USENET news"),
+	.protocol = "nntp",
+	.name = N_("USENET news"),
 
-	N_("This is a provider for reading from and posting to"
+	.description = N_("This is a provider for reading from and posting to"
 	   "USENET newsgroups."),
 
-	"news",
+	.domain = "news",
 
-	CAMEL_PROVIDER_IS_REMOTE | CAMEL_PROVIDER_IS_SOURCE |
+	.flags = CAMEL_PROVIDER_IS_REMOTE | CAMEL_PROVIDER_IS_SOURCE |
 	CAMEL_PROVIDER_IS_STORAGE | CAMEL_PROVIDER_SUPPORTS_SSL,
 
-	CAMEL_URL_NEED_HOST | CAMEL_URL_ALLOW_USER |
+	.url_flags = CAMEL_URL_NEED_HOST | CAMEL_URL_ALLOW_USER |
 	CAMEL_URL_ALLOW_PASSWORD | CAMEL_URL_ALLOW_AUTH,
 
-	nntp_conf_entries
-
-	/* ... */
+	.extra_conf = nntp_conf_entries
 };
 
 CamelServiceAuthType camel_nntp_password_authtype = {

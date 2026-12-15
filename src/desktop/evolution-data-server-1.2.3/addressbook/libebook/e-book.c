@@ -71,8 +71,8 @@ typedef struct {
 	gint32 opid;
 	gint idle_id;
 	gboolean synchronous;
-	GMutex *mutex;
-	GCond *cond;
+	GMutex mutex;
+	GCond cond;
 	EBook *book;
 	EBookStatus status;
 	char *id;
@@ -124,7 +124,7 @@ struct _EBookPrivate {
 	GHashTable *id_to_op;
 	guint32 current_op_id;
 
-	GMutex *mutex;
+	GMutex mutex;
 
 	/* Need to keep URI around, since the getter returns const */
 	gchar *uri;
@@ -159,8 +159,8 @@ e_book_new_op (EBook *book, gboolean sync)
 {
 	EBookOp *op = g_new0 (EBookOp, 1);
 
-	op->mutex = g_mutex_new ();
-	op->cond = g_cond_new ();
+	g_mutex_init (&op->mutex);
+	g_cond_init (&op->cond);
 
 	op->synchronous = sync;
 	op->opid = book->priv->current_op_id++;
@@ -189,8 +189,8 @@ e_book_get_current_sync_op (EBook *book)
 static void
 e_book_op_free (EBookOp *op)
 {
-	g_cond_free (op->cond);
-	g_mutex_free (op->mutex);
+	g_cond_clear (&op->cond);
+	g_mutex_clear (&op->mutex);
 	g_free (op);
 }
 
@@ -207,7 +207,7 @@ e_book_clear_op (EBook *book,
 		 EBookOp *op)
 {
 	e_book_op_remove (book, op);
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 	e_book_op_free (op);
 }
 
@@ -227,10 +227,10 @@ do_add_contact (gboolean          sync,
 
 	d(printf ("do_add_contact\n"));
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	if (book->priv->load_state != E_BOOK_SOURCE_LOADED) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		if (error) {
 			g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_SOURCE_NOT_LOADED,
 				     /* translators: the placeholders will be filled by
@@ -248,7 +248,7 @@ do_add_contact (gboolean          sync,
 	}
 
 	if (sync && e_book_get_current_sync_op (book) != NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_BUSY,
 			     _("book busy"));
 		return FALSE;
@@ -256,9 +256,9 @@ do_add_contact (gboolean          sync,
 
 	our_op = e_book_new_op (book, sync);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 
 	vcard_str = e_vcard_to_string (E_VCARD (contact), EVC_FORMAT_VCARD_30);
 
@@ -275,9 +275,9 @@ do_add_contact (gboolean          sync,
 
 	if (ev._major != CORBA_NO_EXCEPTION) {
 
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		e_book_clear_op (book, our_op);
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		CORBA_exception_free (&ev);
 
@@ -298,15 +298,15 @@ do_add_contact (gboolean          sync,
 	if (sync) {
 		/* wait for something to happen (both cancellation and a
 		   successful response will notity us via our cv */
-		g_cond_wait (our_op->cond, our_op->mutex);
+		g_cond_wait (&our_op->cond, &our_op->mutex);
 
 		status = our_op->status;
 		e_contact_set (contact, E_CONTACT_UID, our_op->id);
 		g_free (our_op->id);
 
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		e_book_clear_op (book, our_op);
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		E_BOOK_CHECK_STATUS (status, error);
 	}
@@ -365,7 +365,7 @@ emit_async_add_contact_response (gpointer data)
 	if (op->cb.id)
 		op->cb.id (book, op->status, op->id, op->closure);
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	g_free (op->id);
 
@@ -374,7 +374,7 @@ emit_async_add_contact_response (gpointer data)
 
 	e_book_clear_op (book, op);
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 	g_object_unref (book);
 
 	return FALSE;
@@ -390,12 +390,12 @@ e_book_response_add_contact (EBook       *book,
 
 	d(printf ("e_book_response_add_contact\n"));
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	op = e_book_get_op (book, opid);
 
 	if (op == NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_warning ("e_book_response_add_contact: Cannot find operation ");
 		return;
 	}
@@ -404,11 +404,11 @@ e_book_response_add_contact (EBook       *book,
 	op->status = status;
 
 	if (op->synchronous) {
-		g_mutex_lock (op->mutex);
+		g_mutex_lock (&op->mutex);
 
-		g_cond_signal (op->cond);
+		g_cond_signal (&op->cond);
 
-		g_mutex_unlock (op->mutex);
+		g_mutex_unlock (&op->mutex);
 	}
 	else {
 		op->book = g_object_ref (book);
@@ -418,7 +418,7 @@ e_book_response_add_contact (EBook       *book,
 							    GINT_TO_POINTER (op->idle_id));
 	}
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 }
 
 
@@ -436,10 +436,10 @@ do_commit_contact (gboolean        sync,
 	CORBA_Environment ev;
 	char *vcard_str;
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	if (book->priv->load_state != E_BOOK_SOURCE_LOADED) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		if (error) {
 			g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_SOURCE_NOT_LOADED,
 				     _("\"%s\" on book before \"%s\""),
@@ -453,7 +453,7 @@ do_commit_contact (gboolean        sync,
 	}
 
 	if (sync && e_book_get_current_sync_op (book) != NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_BUSY,
 			     _("book busy"));
 		return FALSE;
@@ -463,9 +463,9 @@ do_commit_contact (gboolean        sync,
 
 	our_op = e_book_new_op (book, sync);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 
 	CORBA_exception_init (&ev);
 
@@ -480,9 +480,9 @@ do_commit_contact (gboolean        sync,
 
 	if (ev._major != CORBA_NO_EXCEPTION) {
 
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		e_book_clear_op (book, our_op);
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		CORBA_exception_free (&ev);
 
@@ -503,15 +503,15 @@ do_commit_contact (gboolean        sync,
 	if (sync) {
 		/* wait for something to happen (both cancellation and a
 		   successful response will notity us via our cv */
-		g_cond_wait (our_op->cond, our_op->mutex);
+		g_cond_wait (&our_op->cond, &our_op->mutex);
 
 		status = our_op->status;
 		g_free (our_op->id);
 
 		/* remove the op from the book's hash of operations */
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		e_book_clear_op (book, our_op);
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		E_BOOK_CHECK_STATUS (status, error);
 	}
@@ -569,10 +569,10 @@ do_get_required_fields (gboolean             sync,
 	EBookStatus status;
 	CORBA_Environment ev;
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	if (book->priv->load_state != E_BOOK_SOURCE_LOADED) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		if (error) {
 			g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_SOURCE_NOT_LOADED,
 				     _("\"%s\" on book before \"%s\""),
@@ -586,7 +586,7 @@ do_get_required_fields (gboolean             sync,
 	}
 
 	if (sync && e_book_get_current_sync_op (book) != NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_BUSY,
 			     _("book busy"));
 		return FALSE;
@@ -594,9 +594,9 @@ do_get_required_fields (gboolean             sync,
 
 	our_op = e_book_new_op (book, sync);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 
 	CORBA_exception_init (&ev);
 
@@ -609,9 +609,9 @@ do_get_required_fields (gboolean             sync,
 
 	if (ev._major != CORBA_NO_EXCEPTION) {
 
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		e_book_clear_op (book, our_op);
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		CORBA_exception_free (&ev);
 
@@ -634,14 +634,14 @@ do_get_required_fields (gboolean             sync,
 	if (sync) {
 		/* wait for something to happen (both cancellation and a
 		   successful response will notify us via our cv */
-		g_cond_wait (our_op->cond, our_op->mutex);
+		g_cond_wait (&our_op->cond, &our_op->mutex);
 
 		status = our_op->status;
 		*fields = our_op->list;
 
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		e_book_clear_op (book, our_op);
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		E_BOOK_CHECK_STATUS (status, error);
 	}
@@ -662,10 +662,10 @@ do_get_supported_fields (gboolean             sync,
 	EBookStatus status;
 	CORBA_Environment ev;
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	if (book->priv->load_state != E_BOOK_SOURCE_LOADED) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		if (error) {
 			g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_SOURCE_NOT_LOADED,
 				     _("\"%s\" on book before \"%s\""),
@@ -679,7 +679,7 @@ do_get_supported_fields (gboolean             sync,
 	}
 
 	if (sync && e_book_get_current_sync_op (book) != NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_BUSY,
 			     _("book busy"));
 		return FALSE;
@@ -687,9 +687,9 @@ do_get_supported_fields (gboolean             sync,
 
 	our_op = e_book_new_op (book, sync);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 
 	CORBA_exception_init (&ev);
 
@@ -702,9 +702,9 @@ do_get_supported_fields (gboolean             sync,
 
 	if (ev._major != CORBA_NO_EXCEPTION) {
 
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		e_book_clear_op (book, our_op);
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		CORBA_exception_free (&ev);
 
@@ -727,14 +727,14 @@ do_get_supported_fields (gboolean             sync,
 	if (sync) {
 		/* wait for something to happen (both cancellation and a
 		   successful response will notify us via our cv */
-		g_cond_wait (our_op->cond, our_op->mutex);
+		g_cond_wait (&our_op->cond, &our_op->mutex);
 
 		status = our_op->status;
 		*fields = our_op->list;
 
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		e_book_clear_op (book, our_op);
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		E_BOOK_CHECK_STATUS (status, error);
 	}
@@ -813,7 +813,7 @@ emit_async_elist_response (gpointer data)
 	if (op->cb.elist)
 		op->cb.elist (book, op->status, op->elist, op->closure);
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	g_object_unref (op->elist);
 
@@ -822,10 +822,22 @@ emit_async_elist_response (gpointer data)
 
 	e_book_clear_op (book, op);
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 	g_object_unref (book);
 
 	return FALSE;
+}
+
+static gpointer
+copy_string_cb (gconstpointer data, gpointer closure)
+{
+	return g_strdup (data);
+}
+
+static void
+free_string_cb (gpointer data, gpointer closure)
+{
+	g_free (data);
 }
 
 static void
@@ -837,30 +849,30 @@ e_book_response_get_required_fields (EBook       *book,
 {
 	EBookOp *op;
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	op = e_book_get_op (book, opid);
 
 	if (op == NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_warning ("e_book_response_get_required_fields: Cannot find operation ");
 		return;
 	}
 
 	op->status = status;
 	if (op->synchronous) {
-		g_mutex_lock (op->mutex);
+		g_mutex_lock (&op->mutex);
 
 		op->list = fields;
 
-		g_cond_signal (op->cond);
+		g_cond_signal (&op->cond);
 
-		g_mutex_unlock (op->mutex);
+		g_mutex_unlock (&op->mutex);
 	}
 	else {
 		GList *l;
-		EList *efields = e_list_new ((EListCopyFunc) g_strdup, 
-					     (EListFreeFunc) g_free,
+		EList *efields = e_list_new (copy_string_cb,
+					     free_string_cb,
 					     NULL);
 
 		g_object_ref (book);
@@ -876,7 +888,7 @@ e_book_response_get_required_fields (EBook       *book,
 							    GINT_TO_POINTER (op->idle_id));
 	}
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 }
 
 static void
@@ -887,30 +899,30 @@ e_book_response_get_supported_fields (EBook       *book,
 {
 	EBookOp *op;
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	op = e_book_get_op (book, opid);
 
 	if (op == NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_warning ("e_book_response_get_supported_fields: Cannot find operation ");
 		return;
 	}
 
 	op->status = status;
 	if (op->synchronous) {
-		g_mutex_lock (op->mutex);
+		g_mutex_lock (&op->mutex);
 
 		op->list = fields;
 
-		g_cond_signal (op->cond);
+		g_cond_signal (&op->cond);
 
-		g_mutex_unlock (op->mutex);
+		g_mutex_unlock (&op->mutex);
 	}
 	else {
 		GList *l;
-		EList *efields = e_list_new ((EListCopyFunc) g_strdup, 
-					     (EListFreeFunc) g_free,
+		EList *efields = e_list_new (copy_string_cb,
+					     free_string_cb,
 					     NULL);
 
 		g_object_ref (book);
@@ -926,7 +938,7 @@ e_book_response_get_supported_fields (EBook       *book,
 							    GINT_TO_POINTER (op->idle_id));
 	}
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 }
 
 
@@ -942,10 +954,10 @@ do_get_supported_auth_methods (gboolean             sync,
 	EBookStatus status;
 	CORBA_Environment ev;
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	if (book->priv->load_state != E_BOOK_SOURCE_LOADED) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		if (error) {
 			g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_SOURCE_NOT_LOADED,
 				     _("\"%s\" on book before \"%s\""),
@@ -961,7 +973,7 @@ do_get_supported_auth_methods (gboolean             sync,
 	}
 
 	if (sync && e_book_get_current_sync_op (book) != NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_BUSY,
 			     _("book busy"));
 		return FALSE;
@@ -969,9 +981,9 @@ do_get_supported_auth_methods (gboolean             sync,
 
 	our_op = e_book_new_op (book, sync);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 
 	CORBA_exception_init (&ev);
 
@@ -984,9 +996,9 @@ do_get_supported_auth_methods (gboolean             sync,
 
 	if (ev._major != CORBA_NO_EXCEPTION) {
 
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		e_book_clear_op (book, our_op);
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		CORBA_exception_free (&ev);
 
@@ -1006,14 +1018,14 @@ do_get_supported_auth_methods (gboolean             sync,
 	if (sync) {
 		/* wait for something to happen (both cancellation and a
 		   successful response will notity us via our cv */
-		g_cond_wait (our_op->cond, our_op->mutex);
+		g_cond_wait (&our_op->cond, &our_op->mutex);
 
 		status = our_op->status;
 		*auth_methods = our_op->list;
 
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		e_book_clear_op (book, our_op);
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		E_BOOK_CHECK_STATUS (status, error);
 	}
@@ -1066,30 +1078,30 @@ e_book_response_get_supported_auth_methods (EBook                 *book,
 {
 	EBookOp *op;
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	op = e_book_get_op (book, opid);
 
 	if (op == NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_warning ("e_book_response_get_supported_auth_methods: Cannot find operation ");
 		return;
 	}
 
 	op->status = status;
 	if (op->synchronous) {
-		g_mutex_lock (op->mutex);
+		g_mutex_lock (&op->mutex);
 
 		op->list = auth_methods;
 
-		g_cond_signal (op->cond);
+		g_cond_signal (&op->cond);
 
-		g_mutex_unlock (op->mutex);
+		g_mutex_unlock (&op->mutex);
 	}
 	else {
 		GList *l;
-		EList *emethods = e_list_new ((EListCopyFunc) g_strdup, 
-					      (EListFreeFunc) g_free,
+		EList *emethods = e_list_new (copy_string_cb,
+					      free_string_cb,
 					      NULL);
 
 		for (l = auth_methods; l; l = l->next)
@@ -1103,7 +1115,7 @@ e_book_response_get_supported_auth_methods (EBook                 *book,
 							    GINT_TO_POINTER (op->idle_id));
 	}
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 }
 
 
@@ -1122,10 +1134,10 @@ do_authenticate_user (gboolean        sync,
 	EBookStatus status;
 	CORBA_Environment ev;
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	if (book->priv->load_state != E_BOOK_SOURCE_LOADED) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		if (error) {
 			g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_SOURCE_NOT_LOADED,
 				     _("\"%s\" on book before \"%s\""),
@@ -1140,7 +1152,7 @@ do_authenticate_user (gboolean        sync,
 	}
 
 	if (sync && e_book_get_current_sync_op (book) != NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_BUSY,
 			     _("book busy"));
 		return FALSE;
@@ -1148,9 +1160,9 @@ do_authenticate_user (gboolean        sync,
 
 	our_op = e_book_new_op (book, sync);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 
 	CORBA_exception_init (&ev);
 
@@ -1166,9 +1178,9 @@ do_authenticate_user (gboolean        sync,
 
 	if (ev._major != CORBA_NO_EXCEPTION) {
 
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		e_book_clear_op (book, our_op);
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		CORBA_exception_free (&ev);
 
@@ -1188,13 +1200,13 @@ do_authenticate_user (gboolean        sync,
 	if (sync) {
 		/* wait for something to happen (both cancellation and a
 		   successful response will notity us via our cv */
-		g_cond_wait (our_op->cond, our_op->mutex);
+		g_cond_wait (&our_op->cond, &our_op->mutex);
 
 		status = our_op->status;
 
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		e_book_clear_op (book, our_op);
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		E_BOOK_CHECK_STATUS (status, error);
 	}
@@ -1267,10 +1279,10 @@ do_get_contact (gboolean sync,
 	EBookStatus status;
 	CORBA_Environment ev;
 			       
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	if (book->priv->load_state != E_BOOK_SOURCE_LOADED) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		if (error) {
 			g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_SOURCE_NOT_LOADED,
 				     _("\"%s\" on book before \"%s\""),
@@ -1285,7 +1297,7 @@ do_get_contact (gboolean sync,
 	}
 
 	if (sync && e_book_get_current_sync_op (book) != NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_BUSY,
 			     _("book busy"));
 		return FALSE;
@@ -1293,9 +1305,9 @@ do_get_contact (gboolean sync,
 
 	our_op = e_book_new_op (book, TRUE);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 
 	CORBA_exception_init (&ev);
 
@@ -1308,9 +1320,9 @@ do_get_contact (gboolean sync,
 
 	if (ev._major != CORBA_NO_EXCEPTION) {
 
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		e_book_clear_op (book, our_op);
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		CORBA_exception_free (&ev);
 
@@ -1331,14 +1343,14 @@ do_get_contact (gboolean sync,
 	if (sync) {
 		/* wait for something to happen (both cancellation and a
 		   successful response will notity us via our cv */
-		g_cond_wait (our_op->cond, our_op->mutex);
+		g_cond_wait (&our_op->cond, &our_op->mutex);
 
 		status = our_op->status;
 		*contact = our_op->contact;
 
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		e_book_clear_op (book, our_op);
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		E_BOOK_CHECK_STATUS (status, error);
 	}
@@ -1397,7 +1409,7 @@ emit_async_get_contact_response (gpointer data)
 	if (op->cb.contact)
 		op->cb.contact (book, op->status, op->contact, op->closure);
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	g_object_unref (op->contact);
 
@@ -1406,7 +1418,7 @@ emit_async_get_contact_response (gpointer data)
 
 	e_book_clear_op (book, op);
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 	g_object_unref (book);
 
 	return FALSE;
@@ -1422,12 +1434,12 @@ e_book_response_get_contact (EBook       *book,
 
 	d(printf ("e_book_response_get_contact\n"));
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	op = e_book_get_op (book, opid);
 
 	if (op == NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_warning ("e_book_response_get_contact: Cannot find operation ");
 		return;
 	}
@@ -1436,11 +1448,11 @@ e_book_response_get_contact (EBook       *book,
 	op->contact = contact;
 
 	if (op->synchronous) {
-		g_mutex_lock (op->mutex);
+		g_mutex_lock (&op->mutex);
 
-		g_cond_signal (op->cond);
+		g_cond_signal (&op->cond);
 
-		g_mutex_unlock (op->mutex);
+		g_mutex_unlock (&op->mutex);
 	}
 	else {
 		op->book = g_object_ref (book);
@@ -1450,7 +1462,7 @@ e_book_response_get_contact (EBook       *book,
 							    GINT_TO_POINTER (op->idle_id));
 	}
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 }
 
 
@@ -1469,10 +1481,10 @@ do_remove_contacts (gboolean sync,
 	EBookOp *our_op;
 	EBookStatus status;
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	if (book->priv->load_state != E_BOOK_SOURCE_LOADED) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		if (error) {
 			g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_SOURCE_NOT_LOADED,
 				     _("\"%s\" on book before \"%s\""),
@@ -1486,7 +1498,7 @@ do_remove_contacts (gboolean sync,
 	}
 
 	if (sync && e_book_get_current_sync_op (book) != NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_BUSY,
 			     _("book busy"));
 		return FALSE;
@@ -1494,9 +1506,9 @@ do_remove_contacts (gboolean sync,
 
 	our_op = e_book_new_op (book, sync);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 
 	CORBA_exception_init (&ev);
 
@@ -1539,7 +1551,7 @@ do_remove_contacts (gboolean sync,
 	if (sync) {
 		/* wait for something to happen (both cancellation and a
 		   successful response will notity us via our cv */
-		g_cond_wait (our_op->cond, our_op->mutex);
+		g_cond_wait (&our_op->cond, &our_op->mutex);
 
 		status = our_op->status;
 
@@ -1674,10 +1686,10 @@ do_get_book_view (gboolean sync,
 	GList *iter;
 	char *query_string;
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	if (book->priv->load_state != E_BOOK_SOURCE_LOADED) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		if (error) {
 			g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_SOURCE_NOT_LOADED,
 				     _("\"%s\" on book before \"%s\""),
@@ -1691,7 +1703,7 @@ do_get_book_view (gboolean sync,
 	}
 
 	if (sync && e_book_get_current_sync_op (book) != NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_BUSY,
 			     _("book busy"));
 		return FALSE;
@@ -1699,9 +1711,9 @@ do_get_book_view (gboolean sync,
 
 	our_op = e_book_new_op (book, sync);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 
 	CORBA_exception_init (&ev);
 
@@ -1756,7 +1768,7 @@ do_get_book_view (gboolean sync,
 	if (sync) {
 		/* wait for something to happen (both cancellation and a
 		   successful response will notity us via our cv */
-		g_cond_wait (our_op->cond, our_op->mutex);
+		g_cond_wait (&our_op->cond, &our_op->mutex);
 
 		status = our_op->status;
 		*book_view = our_op->view;
@@ -1827,7 +1839,7 @@ emit_async_get_book_view_response (gpointer data)
 	if (op->cb.book_view)
 		op->cb.book_view (book, op->status, op->view, op->closure);
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	g_object_unref (op->view);
 
@@ -1836,7 +1848,7 @@ emit_async_get_book_view_response (gpointer data)
 
 	e_book_clear_op (book, op);
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 	g_object_unref (book);
 
 	return FALSE;
@@ -1853,12 +1865,12 @@ e_book_response_get_book_view (EBook       *book,
 
 	d(printf ("e_book_response_get_book_view\n"));
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	op = e_book_get_op (book, opid);
 
 	if (op == NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_warning ("e_book_response_get_book_view: Cannot find operation ");
 		return;
 	}
@@ -1869,11 +1881,11 @@ e_book_response_get_book_view (EBook       *book,
 	bonobo_object_unref(BONOBO_OBJECT(op->listener));
 
 	if (op->synchronous) {
-		g_mutex_lock (op->mutex);
+		g_mutex_lock (&op->mutex);
 
-		g_cond_signal (op->cond);
+		g_cond_signal (&op->cond);
 
-		g_mutex_unlock (op->mutex);
+		g_mutex_unlock (&op->mutex);
 	}
 	else {
 		op->book = g_object_ref (book);
@@ -1883,7 +1895,7 @@ e_book_response_get_book_view (EBook       *book,
 							    GINT_TO_POINTER (op->idle_id));
 	}
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 }
 
 static gboolean
@@ -1900,10 +1912,10 @@ do_get_contacts (gboolean sync,
 	EBookStatus status;
 	char *query_string;
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	if (book->priv->load_state != E_BOOK_SOURCE_LOADED) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		if (error) {
 			g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_SOURCE_NOT_LOADED,
 				     _("\"%s\" on book before \"%s\""),
@@ -1918,7 +1930,7 @@ do_get_contacts (gboolean sync,
 	}
 
 	if (sync && e_book_get_current_sync_op (book) != NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_BUSY,
 			     _("book busy"));
 		return FALSE;
@@ -1926,9 +1938,9 @@ do_get_contacts (gboolean sync,
 
 	our_op = e_book_new_op (book, sync);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 
 	CORBA_exception_init (&ev);
 
@@ -1944,9 +1956,9 @@ do_get_contacts (gboolean sync,
 
 	if (ev._major != CORBA_NO_EXCEPTION) {
 
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		e_book_clear_op (book, our_op);
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		CORBA_exception_free (&ev);
 
@@ -1968,14 +1980,14 @@ do_get_contacts (gboolean sync,
 	if (sync) {
 		/* wait for something to happen (both cancellation and a
 		   successful response will notity us via our cv */
-		g_cond_wait (our_op->cond, our_op->mutex);
+		g_cond_wait (&our_op->cond, &our_op->mutex);
 
 		status = our_op->status;
 		*contacts = our_op->list;
 
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		e_book_clear_op (book, our_op);
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		E_BOOK_CHECK_STATUS (status, error);
 	}
@@ -2034,17 +2046,16 @@ emit_async_get_contacts_response (gpointer data)
 	if (op->cb.list)
 		op->cb.list (book, op->status, op->list, op->closure);
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
-	g_list_foreach (op->list, (GFunc)g_object_unref, NULL);
-	g_list_free (op->list);
+	g_list_free_full (op->list, g_object_unref);
 
 	book->priv->pending_idles = g_list_remove (book->priv->pending_idles,
 						   GINT_TO_POINTER (op->idle_id));
 
 	e_book_clear_op (book, op);
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 	g_object_unref (book);
 
 	return FALSE;
@@ -2059,27 +2070,29 @@ e_book_response_get_contacts (EBook       *book,
 {
 
 	EBookOp *op;
+	GList *l;
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	op = e_book_get_op (book, opid);
 
 	if (op == NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_warning ("e_book_response_get_contacts: Cannot find operation ");
 		return;
 	}
 
 	op->list = g_list_copy (contact_list);
-	g_list_foreach (op->list, (GFunc)g_object_ref, NULL);
+	for (l = op->list; l != NULL; l = l->next)
+		g_object_ref (l->data);
 	op->status = status;
 
 	if (op->synchronous) {
-		g_mutex_lock (op->mutex);
+		g_mutex_lock (&op->mutex);
 
-		g_cond_signal (op->cond);
+		g_cond_signal (&op->cond);
 
-		g_mutex_unlock (op->mutex);
+		g_mutex_unlock (&op->mutex);
 	}
 	else {
 		op->book = g_object_ref (book);
@@ -2088,7 +2101,7 @@ e_book_response_get_contacts (EBook       *book,
 							    GINT_TO_POINTER (op->idle_id));
 	}
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 }
 
 
@@ -2105,10 +2118,10 @@ do_get_changes (gboolean sync,
 	EBookOp *our_op;
 	EBookStatus status;
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	if (book->priv->load_state != E_BOOK_SOURCE_LOADED) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		if (error) {
 			g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_SOURCE_NOT_LOADED,
 				     _("\"%s\" on book before \"%s\""),
@@ -2122,7 +2135,7 @@ do_get_changes (gboolean sync,
 	}
 
 	if (sync && e_book_get_current_sync_op (book) != NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_BUSY,
 			     _("book busy"));
 		return FALSE;
@@ -2130,9 +2143,9 @@ do_get_changes (gboolean sync,
 
 	our_op = e_book_new_op (book, sync);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 
 	CORBA_exception_init (&ev);
 
@@ -2144,9 +2157,9 @@ do_get_changes (gboolean sync,
 
 	if (ev._major != CORBA_NO_EXCEPTION) {
 
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		e_book_clear_op (book, our_op);
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		CORBA_exception_free (&ev);
 
@@ -2168,14 +2181,14 @@ do_get_changes (gboolean sync,
 	if (sync) {
 		/* wait for something to happen (both cancellation and a
 		   successful response will notity us via our cv */
-		g_cond_wait (our_op->cond, our_op->mutex);
+		g_cond_wait (&our_op->cond, &our_op->mutex);
 
 		status = our_op->status;
 		*changes = our_op->list;
 
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		e_book_clear_op (book, our_op);
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		E_BOOK_CHECK_STATUS (status, error);
 	}
@@ -2222,7 +2235,7 @@ emit_async_get_changes_response (gpointer data)
 	if (op->cb.list)
 		op->cb.list (book, op->status, op->list, op->closure);
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	e_book_free_change_list (op->list);
 
@@ -2231,7 +2244,7 @@ emit_async_get_changes_response (gpointer data)
 
 	e_book_clear_op (book, op);
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 	g_object_unref (book);
 
 	return FALSE;
@@ -2246,12 +2259,12 @@ e_book_response_get_changes (EBook       *book,
 
 	EBookOp *op;
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	op = e_book_get_op (book, opid);
 
 	if (op == NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_warning ("e_book_response_get_changes: Cannot find operation ");
 		return;
 	}
@@ -2260,11 +2273,11 @@ e_book_response_get_changes (EBook       *book,
 	op->list = change_list;
 
 	if (op->synchronous) {
-		g_mutex_lock (op->mutex);
+		g_mutex_lock (&op->mutex);
 
-		g_cond_signal (op->cond);
+		g_cond_signal (&op->cond);
 
-		g_mutex_unlock (op->mutex);
+		g_mutex_unlock (&op->mutex);
 	}
 	else {
 		op->book = g_object_ref (book);
@@ -2273,7 +2286,7 @@ e_book_response_get_changes (EBook       *book,
 							    GINT_TO_POINTER (op->idle_id));
 	}
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 }
 
 void
@@ -2301,14 +2314,14 @@ emit_async_generic_response (gpointer data)
 	if (op->cb.status)
 		op->cb.status (book, op->status, op->closure);
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	book->priv->pending_idles = g_list_remove (book->priv->pending_idles,
 						   GINT_TO_POINTER (op->idle_id));
 
 	e_book_clear_op (book, op);
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 	g_object_unref (book);
 
 	return FALSE;
@@ -2321,23 +2334,23 @@ e_book_response_generic (EBook       *book,
 {
 	EBookOp *op;
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	op = e_book_get_op (book, opid);
 
 	if (op == NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_warning ("e_book_response_generic: Cannot find operation ");
 		return;
 	}
 
 	op->status = status;
 	if (op->synchronous) {
-		g_mutex_lock (op->mutex);
+		g_mutex_lock (&op->mutex);
 
-		g_cond_signal (op->cond);
+		g_cond_signal (&op->cond);
 
-		g_mutex_unlock (op->mutex);
+		g_mutex_unlock (&op->mutex);
 	}
 	else {
 		op->book = g_object_ref (book);
@@ -2346,7 +2359,7 @@ e_book_response_generic (EBook       *book,
 							    GINT_TO_POINTER (op->idle_id));
 	}
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 }
 
 /**
@@ -2371,16 +2384,16 @@ e_book_cancel (EBook   *book,
 	       GError **error)
 {
 	EBookOp *op;
-	EBookStatus status;
+	GNOME_Evolution_Addressbook_CallStatus status;
 	gboolean rv;
 	CORBA_Environment ev;
 
 	e_return_error_if_fail (book && E_IS_BOOK (book),       E_BOOK_ERROR_INVALID_ARG);
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	if (e_book_get_current_sync_op (book) == NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_COULD_NOT_CANCEL,
 			     _("%s: there is no current operation"), "e_book_cacnel");
 		return FALSE;
@@ -2388,15 +2401,17 @@ e_book_cancel (EBook   *book,
 
 	op = e_book_get_current_sync_op (book);
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
+
+	CORBA_exception_init (&ev);
 
 	status = GNOME_Evolution_Addressbook_Book_cancelOperation(book->priv->corba_book, &ev);
 
 	if (ev._major != CORBA_NO_EXCEPTION) {
 
-		g_mutex_unlock (op->mutex);
+		g_mutex_unlock (&op->mutex);
 
 		CORBA_exception_free (&ev);
 
@@ -2408,10 +2423,10 @@ e_book_cancel (EBook   *book,
 
 	CORBA_exception_free (&ev);
 
-	if (status == E_BOOK_ERROR_OK) {
+	if (status == GNOME_Evolution_Addressbook_Success) {
 		op->status = E_BOOK_ERROR_CANCELLED;
 
-		g_cond_signal (op->cond);
+		g_cond_signal (&op->cond);
 
 		rv = TRUE;
 	}
@@ -2421,7 +2436,7 @@ e_book_cancel (EBook   *book,
 		rv = FALSE;
 	}
 
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 
 	return rv;
 }
@@ -2440,10 +2455,10 @@ do_open (gboolean sync,
 	EBookOp *our_op;
 	EBookStatus status;
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	if (book->priv->load_state != E_BOOK_SOURCE_NOT_LOADED) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		if (error) {
 			g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_SOURCE_ALREADY_LOADED,
 				     _("\"%s\" on book after \"%s\""),
@@ -2458,7 +2473,7 @@ do_open (gboolean sync,
 	}
 
 	if (sync && e_book_get_current_sync_op (book) != NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_BUSY,
 			     _("book busy"));
 		return FALSE;
@@ -2466,9 +2481,9 @@ do_open (gboolean sync,
 
 	our_op = e_book_new_op (book, sync);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 
 	CORBA_exception_init (&ev);
 
@@ -2480,9 +2495,9 @@ do_open (gboolean sync,
 
 	if (ev._major != CORBA_NO_EXCEPTION) {
 
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		e_book_clear_op (book, our_op);
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		CORBA_exception_free (&ev);
 
@@ -2504,13 +2519,13 @@ do_open (gboolean sync,
 	if (sync) {
 		/* wait for something to happen (both cancellation and a
 		   successful response will notity us via our cv */
-		g_cond_wait (our_op->cond, our_op->mutex);
+		g_cond_wait (&our_op->cond, &our_op->mutex);
 
 		status = our_op->status;
 
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		e_book_clear_op (book, our_op);
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		if (status == E_BOOK_ERROR_CANCELLED) {
 			/* Cancelled */
@@ -2575,26 +2590,26 @@ emit_async_open_response (gpointer data)
 
 	d(printf ("in async_open_response\n"));
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	if (op->status == E_BOOK_ERROR_OK)
 		book->priv->load_state = E_BOOK_SOURCE_LOADED;
 	else
 		book->priv->load_state = E_BOOK_SOURCE_NOT_LOADED;
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 
 	if (op->cb.status)
 		op->cb.status (book, op->status, op->closure);
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	book->priv->pending_idles = g_list_remove (book->priv->pending_idles,
 						   GINT_TO_POINTER (op->idle_id));
 
 	e_book_clear_op (book, op);
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 	g_object_unref (book);
 
 	return FALSE;
@@ -2609,23 +2624,23 @@ e_book_response_open (EBook       *book,
 
 	d(printf ("in e_book_response_open\n"));
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	op = e_book_get_op (book, opid);
 
 	if (op == NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_warning ("e_book_response_open: Cannot find operation ");
 		return;
 	}
 
 	op->status = status;
 	if (op->synchronous) {
-		g_mutex_lock (op->mutex);
+		g_mutex_lock (&op->mutex);
 
-		g_cond_signal (op->cond);
+		g_cond_signal (&op->cond);
 
-		g_mutex_unlock (op->mutex);
+		g_mutex_unlock (&op->mutex);
 	}
 	else {
 		op->book = g_object_ref (book);
@@ -2634,7 +2649,7 @@ e_book_response_open (EBook       *book,
 							    GINT_TO_POINTER (op->idle_id));
 	}
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 }
 
 
@@ -2649,10 +2664,10 @@ do_remove (gboolean sync,
 	EBookOp *our_op;
 	EBookStatus status;
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	if (sync && e_book_get_current_sync_op (book) != NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_set_error (error, E_BOOK_ERROR, E_BOOK_ERROR_BUSY,
 			     _("book busy"));
 		return FALSE;
@@ -2660,9 +2675,9 @@ do_remove (gboolean sync,
 
 	our_op = e_book_new_op (book, sync);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 
 	CORBA_exception_init (&ev);
 
@@ -2674,9 +2689,9 @@ do_remove (gboolean sync,
 
 	if (ev._major != CORBA_NO_EXCEPTION) {
 
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		e_book_clear_op (book, our_op);
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		CORBA_exception_free (&ev);
 
@@ -2698,13 +2713,13 @@ do_remove (gboolean sync,
 	if (sync) {
 		/* wait for something to happen (both cancellation and a
 		   successful response will notity us via our cv */
-		g_cond_wait (our_op->cond, our_op->mutex);
+		g_cond_wait (&our_op->cond, &our_op->mutex);
 
 		status = our_op->status;
 
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		e_book_clear_op (book, our_op);
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		E_BOOK_CHECK_STATUS (status, error);
 	}
@@ -2757,23 +2772,23 @@ e_book_response_remove (EBook       *book,
 
 	d(printf ("e_book_response_remove\n"));
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 
 	op = e_book_get_op (book, opid);
 
 	if (op == NULL) {
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		g_warning ("e_book_response_remove: Cannot find operation ");
 		return;
 	}
 
 	op->status = status;
 	if (op->synchronous) {
-		g_mutex_lock (op->mutex);
+		g_mutex_lock (&op->mutex);
 
-		g_cond_signal (op->cond);
+		g_cond_signal (&op->cond);
 
-		g_mutex_unlock (op->mutex);
+		g_mutex_unlock (&op->mutex);
 	}
 	else {
 		op->book = g_object_ref (book);
@@ -2782,7 +2797,7 @@ e_book_response_remove (EBook       *book,
 							    GINT_TO_POINTER (op->idle_id));
 	}
 
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 }
 
 static gboolean
@@ -2791,10 +2806,10 @@ e_book_idle_writable (gpointer data)
 	EBook *book = data;
 	gboolean writable;
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 	writable = book->priv->writable;
 	book->priv->writable_idle_id = 0;
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 
 	g_signal_emit (G_OBJECT (book), e_book_signals [WRITABLE_STATUS], 0, writable);
 
@@ -2809,10 +2824,10 @@ e_book_idle_connection (gpointer data)
 	EBook *book = data;
 	gboolean connected;
 
-	g_mutex_lock (book->priv->mutex);
+	g_mutex_lock (&book->priv->mutex);
 	connected = book->priv->connected;
 	book->priv->connection_idle_id = 0;
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 
 	g_signal_emit (G_OBJECT (book), e_book_signals [CONNECTION_STATUS], 0, connected);
 
@@ -2825,12 +2840,10 @@ static gboolean
 e_book_idle_auth_required (gpointer data)
 {
 	EBook *book = data;
-	gboolean connected;
 
-	g_mutex_lock (book->priv->mutex);
-	connected = book->priv->connected;
+	g_mutex_lock (&book->priv->mutex);
 	book->priv->auth_idle_id = 0;
-	g_mutex_unlock (book->priv->mutex);
+	g_mutex_unlock (&book->priv->mutex);
 
 	g_signal_emit (G_OBJECT (book), e_book_signals [AUTH_REQUIRED], 0);
 
@@ -2886,30 +2899,30 @@ e_book_handle_response (EBookListener *listener, EBookListenerResponse *resp, EB
 	case WritableStatusEvent: 
 		book->priv->writable = resp->writable;
 	
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		if (book->priv->writable_idle_id == 0) {
 			g_object_ref (book);
 			book->priv->writable_idle_id = g_idle_add (e_book_idle_writable, book);
 		}
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 
 		break;
 	case LinkStatusEvent:
 		book->priv->connected = resp->connected;
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		if (book->priv->connection_idle_id == 0) {
 			g_object_ref (book);
 			book->priv->connection_idle_id = g_idle_add (e_book_idle_connection, book);
 		}
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		break;
 	case AuthRequiredEvent:
-		g_mutex_lock (book->priv->mutex);
+		g_mutex_lock (&book->priv->mutex);
 		if (book->priv->auth_idle_id == 0) {
 			g_object_ref (book);
 			book->priv->auth_idle_id = g_idle_add (e_book_idle_auth_required, book);
 		}
-		g_mutex_unlock (book->priv->mutex);
+		g_mutex_unlock (&book->priv->mutex);
 		break;
 		
 	default:
@@ -2987,7 +3000,7 @@ activate_factories_for_uri (EBook *book, const char *uri)
 {
 	CORBA_Environment ev;
 	Bonobo_ServerInfoList *info_list = NULL;
-	int i;
+	guint i;
 	char *query;
 	GList *factories = NULL;
 
@@ -3495,10 +3508,10 @@ startup_mainloop (void *arg)
 static void
 e_book_activate()
 {
-	static GStaticMutex e_book_lock = G_STATIC_MUTEX_INIT;
+	static GMutex e_book_lock;
 	static gboolean activated = FALSE;
 
-	g_static_mutex_lock (&e_book_lock);
+	g_mutex_lock (&e_book_lock);
 	if (!activated) {
 		pthread_t ebook_mainloop_thread;
 		activated = TRUE;
@@ -3510,7 +3523,7 @@ e_book_activate()
 
 		pthread_create(&ebook_mainloop_thread, NULL, startup_mainloop, NULL);
 	}
-	g_static_mutex_unlock (&e_book_lock);
+	g_mutex_unlock (&e_book_lock);
 }
 
 
@@ -3710,13 +3723,15 @@ e_book_new_default_addressbook   (GError **error)
 }
 
 static void
-e_book_init (EBook *book)
+e_book_init (GTypeInstance *instance, gpointer g_class)
 {
+	EBook *book = E_BOOK (instance);
+
 	book->priv                = g_new0 (EBookPrivate, 1);
 	book->priv->load_state    = E_BOOK_SOURCE_NOT_LOADED;
 	book->priv->uri           = NULL;
 	book->priv->source        = NULL;
-	book->priv->mutex         = g_mutex_new ();
+	g_mutex_init (&book->priv->mutex);
 	book->priv->id_to_op      = g_hash_table_new (g_int_hash, g_int_equal);
 	book->priv->current_op_id = 1;
 }
@@ -3771,7 +3786,7 @@ e_book_dispose (GObject *object)
 		/* XXX free up the remaining ops? */
 		g_hash_table_destroy (book->priv->id_to_op);
 
-		g_mutex_free (book->priv->mutex);
+		g_mutex_clear (&book->priv->mutex);
 
 		if (book->priv->writable_idle_id)
 			g_source_remove (book->priv->writable_idle_id);
@@ -3785,7 +3800,7 @@ e_book_dispose (GObject *object)
 }
 
 static void
-e_book_class_init (EBookClass *klass)
+e_book_class_init (gpointer klass, gpointer class_data)
 {
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
@@ -3845,12 +3860,13 @@ e_book_get_type (void)
 			sizeof (EBookClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc)  e_book_class_init,
+			e_book_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EBook),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) e_book_init
+			e_book_init,
+			NULL  /* value_table */
 		};
 
 		type = g_type_register_static (G_TYPE_OBJECT, "EBook", &info, 0);

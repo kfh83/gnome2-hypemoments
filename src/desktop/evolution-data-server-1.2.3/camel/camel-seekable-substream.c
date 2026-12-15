@@ -163,7 +163,7 @@ stream_read (CamelStream *stream, char *buffer, size_t n)
 
 	/* Compute how many bytes should be read. */
 	if (seekable_stream->bound_end != CAMEL_STREAM_UNBOUND)
-		n = MIN (seekable_stream->bound_end -  seekable_stream->position, n);
+		n = MIN ((size_t)(seekable_stream->bound_end - seekable_stream->position), n);
 
 	if (n == 0) {
 		stream->eos = TRUE;
@@ -200,7 +200,7 @@ stream_write (CamelStream *stream, const char *buffer, size_t n)
 
 	/* Compute how many bytes should be written. */
 	if (seekable_stream->bound_end != CAMEL_STREAM_UNBOUND)
-		n = MIN (seekable_stream->bound_end -  seekable_stream->position, n);
+		n = MIN ((size_t)(seekable_stream->bound_end - seekable_stream->position), n);
 
 	if (n == 0) {
 		stream->eos = TRUE;

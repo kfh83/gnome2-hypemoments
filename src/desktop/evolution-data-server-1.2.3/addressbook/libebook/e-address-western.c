@@ -141,7 +141,7 @@ e_address_western_is_po_box (gchar *line)
   deemed to be the line in the form of <town, region postal-code>. */
 
 static gboolean
-e_address_western_is_postal (guchar *line)
+e_address_western_is_postal (gchar *line)
 {
 	gboolean retval;
 	int cntr;
@@ -155,26 +155,26 @@ e_address_western_is_postal (guchar *line)
 		 a letter. */
 		index = strcspn (line, ",");
 		index++;
-		while (isspace(line[index]))
+		while (isspace ((guchar) line[index]))
 			index++;
 		
-		if (!isalpha (line[index]))
+		if (!isalpha ((guchar) line[index]))
 			return FALSE;   /* FIXME: ugly control flow. */
 
-		cntr = strlen(line) - 1;
+		cntr = strlen (line) - 1;
 
 		/* Go to the character immediately following the last
 		  whitespace character. */
-		while (cntr >= 0 && isspace(line[cntr]))
+		while (cntr >= 0 && isspace ((guchar) line[cntr]))
 			cntr--;	
 		
-		while (cntr >= 0 && !isspace(line[cntr]))
+		while (cntr >= 0 && !isspace ((guchar) line[cntr]))
 			cntr--;
 
 		if (cntr == 0)
 			retval = FALSE;
 		else {
-			if (isdigit (line[cntr+1]))
+			if (isdigit ((guchar) line[cntr+1]))
 				retval = TRUE;
 			else
 				retval = FALSE;
@@ -304,7 +304,7 @@ e_address_western_parse (const gchar *in_address)
 	gint linecntr, lineindex;
 	gchar *address;
 	gint cntr;
-	gboolean found_po_box, found_postal;
+	gboolean found_postal;
 
 	EAddressWestern *eaw;
 #if 0
@@ -361,14 +361,12 @@ e_address_western_parse (const gchar *in_address)
 	e_address_western_remove_blank_lines (lines, &linecntr);
 
 	/* Let's just test these functions. */
-	found_po_box = FALSE;
 	found_postal = FALSE;
 
    	for (cntr = 0; cntr < linecntr; cntr++)  {
 		if (e_address_western_is_po_box (lines[cntr])) {
 			if (eaw->po_box == NULL)
 				eaw->po_box = e_address_western_extract_po_box (lines[cntr]);
-			found_po_box = TRUE;
 		}
 		else if (e_address_western_is_postal (lines[cntr])) {
 			if (eaw->locality == NULL)

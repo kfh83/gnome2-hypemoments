@@ -83,7 +83,7 @@ static ESExpResult *search_uid(struct _ESExp *f, int argc, struct _ESExpResult *
 static ESExpResult *search_dummy(struct _ESExp *f, int argc, struct _ESExpResult **argv, CamelFolderSearch *search);
 
 static void camel_folder_search_class_init (CamelFolderSearchClass *klass);
-static void camel_folder_search_init       (CamelFolderSearch *obj);
+static void camel_folder_search_init       (CamelFolderSearch *obj, CamelObjectClass *klass);
 static void camel_folder_search_finalize   (CamelObject *obj);
 
 static CamelObjectClass *camel_folder_search_parent;
@@ -114,7 +114,7 @@ camel_folder_search_class_init (CamelFolderSearchClass *klass)
 }
 
 static void
-camel_folder_search_init (CamelFolderSearch *obj)
+camel_folder_search_init (CamelFolderSearch *obj, CamelObjectClass *klass)
 {
 	struct _CamelFolderSearchPrivate *p;
 
@@ -219,7 +219,7 @@ struct {
 void
 camel_folder_search_construct (CamelFolderSearch *search)
 {
-	int i;
+	gsize i;
 	CamelFolderSearchClass *klass = (CamelFolderSearchClass *)CAMEL_OBJECT_GET_CLASS(search);
 
 	for (i=0;i<sizeof(builtins)/sizeof(builtins[0]);i++) {
@@ -289,7 +289,7 @@ camel_folder_search_set_folder(CamelFolderSearch *search, CamelFolder *folder)
 void
 camel_folder_search_set_summary(CamelFolderSearch *search, GPtrArray *summary)
 {
-	int i;
+	guint i;
 
 	search->summary = summary;
 	if (search->summary_hash)
@@ -342,7 +342,7 @@ camel_folder_search_execute_expression(CamelFolderSearch *search, const char *ex
 {
 	ESExpResult *r;
 	GPtrArray *matches;
-	int i;
+	guint i;
 	GHashTable *results;
 	EMemPool *pool;
 	struct _CamelFolderSearchPrivate *p = _PRIVATE(search);
@@ -441,7 +441,7 @@ camel_folder_search_search(CamelFolderSearch *search, const char *expr, GPtrArra
 {
 	ESExpResult *r;
 	GPtrArray *matches = NULL, *summary_set;
-	int i;
+	guint i;
 	GHashTable *results;
 	EMemPool *pool;
 	struct _CamelFolderSearchPrivate *p = _PRIVATE(search);
@@ -549,7 +549,7 @@ fail:
 
 void camel_folder_search_free_result(CamelFolderSearch *search, GPtrArray *result)
 {
-	int i;
+	guint i;
 	struct _CamelFolderSearchPrivate *p = _PRIVATE(search);
 	EMemPool *pool;
 
@@ -586,7 +586,7 @@ static ESExpResult *
 search_not(struct _ESExp *f, int argc, struct _ESExpResult **argv, CamelFolderSearch *search)
 {
 	ESExpResult *r;
-	int i;
+	guint i;
 
 	if (argc>0) {
 		if (argv[0]->type == ESEXP_RES_ARRAY_PTR) {
@@ -650,7 +650,7 @@ search_not(struct _ESExp *f, int argc, struct _ESExpResult **argv, CamelFolderSe
 static ESExpResult *
 search_match_all(struct _ESExp *f, int argc, struct _ESExpTerm **argv, CamelFolderSearch *search)
 {
-	int i;
+	guint i;
 	ESExpResult *r, *r1;
 	GPtrArray *v;
 
@@ -800,12 +800,12 @@ search_match_threads(struct _ESExp *f, int argc, struct _ESExpTerm **argv, Camel
 	}
 
 	results = g_hash_table_new(g_str_hash, g_str_equal);
-	for (i=0;i<r->value.ptrarray->len;i++) {
+	for (i=0;i<(int)r->value.ptrarray->len;i++) {
 		d(printf("adding match: %s\n", (char *)g_ptr_array_index(r->value.ptrarray, i)));
 		g_hash_table_insert(results, g_ptr_array_index(r->value.ptrarray, i), GINT_TO_POINTER (1));
 	}
 
-	for (i=0;i<r->value.ptrarray->len;i++) {
+	for (i=0;i<(int)r->value.ptrarray->len;i++) {
 		struct _CamelFolderThreadNode *node, *scan;
 
 		node = g_hash_table_lookup(p->threads_hash, (char *)g_ptr_array_index(r->value.ptrarray, i));
@@ -891,7 +891,7 @@ check_header(struct _ESExp *f, int argc, struct _ESExpResult **argv, CamelFolder
 					truth = TRUE;
 				} else if (how == CAMEL_SEARCH_MATCH_CONTAINS) {
 					/* doesn't make sense to split words on anything but contains i.e. we can't have an ending match different words */
-					words = camel_search_words_split(argv[i]->value.string);
+					words = camel_search_words_split((const unsigned char *)argv[i]->value.string);
 					truth = TRUE;
 					for (j=0;j<words->len && truth;j++) {
 						truth = camel_search_header_match(header, words->words[j]->word, how, type, NULL);
@@ -963,16 +963,18 @@ struct _glib_sux_donkeys {
 
 /* or, store all unique values */
 static void
-g_lib_sux_htor(char *key, int value, struct _glib_sux_donkeys *fuckup)
+g_lib_sux_htor(gpointer key, gpointer value, gpointer user_data)
 {
+	struct _glib_sux_donkeys *fuckup = user_data;
 	g_ptr_array_add(fuckup->uids, key);
 }
 
 /* and, only store duplicates */
 static void
-g_lib_sux_htand(char *key, int value, struct _glib_sux_donkeys *fuckup)
+g_lib_sux_htand(gpointer key, gpointer value, gpointer user_data)
 {
-	if (value == fuckup->count)
+	struct _glib_sux_donkeys *fuckup = user_data;
+	if (GPOINTER_TO_INT(value) == fuckup->count)
 		g_ptr_array_add(fuckup->uids, key);
 }
 
@@ -1053,7 +1055,7 @@ match_words_index(CamelFolderSearch *search, struct _camel_search_words *words, 
 
 		lambdafoo.uids = result;
 		lambdafoo.count = (1<<words->len) - 1;
-		g_hash_table_foreach(ht, (GHFunc)g_lib_sux_htand, &lambdafoo);
+		g_hash_table_foreach(ht, g_lib_sux_htand, &lambdafoo);
 		g_hash_table_destroy(ht);
 	}
 
@@ -1092,7 +1094,7 @@ match_words_1message (CamelDataWrapper *object, struct _camel_search_words *word
 		camel_stream_write (CAMEL_STREAM (mem), "", 1);
 		for (i=0;i<words->len;i++) {
 			/* FIXME: This is horridly slow, and should use a real search algorithm */
-			if (camel_ustrstrcase(mem->buffer->data, words->words[i]->word) != NULL) {
+			if (camel_ustrstrcase((const char*) mem->buffer->data, words->words[i]->word) != NULL) {
 				*mask |= (1<<i);
 				/* shortcut a match */
 				if (*mask == (1<<(words->len))-1)
@@ -1130,7 +1132,7 @@ match_words_message(CamelFolder *folder, const char *uid, struct _camel_search_w
 static GPtrArray *
 match_words_messages(CamelFolderSearch *search, struct _camel_search_words *words, CamelException *ex)
 {
-	int i;
+	guint i;
 	GPtrArray *matches = g_ptr_array_new();
 
 	if (search->body_index) {
@@ -1181,7 +1183,7 @@ search_body_contains(struct _ESExp *f, int argc, struct _ESExpResult **argv, Cam
 		} else {
 			for (i=0;i<argc && !truth;i++) {
 				if (argv[i]->type == ESEXP_RES_STRING) {
-					words = camel_search_words_split(argv[i]->value.string);
+					words = camel_search_words_split((const unsigned char *)argv[i]->value.string);
 					truth = TRUE;
 					if ((words->type & CAMEL_SEARCH_WORD_COMPLEX) == 0 && search->body_index) {
 						for (j=0;j<words->len && truth;j++)
@@ -1203,7 +1205,7 @@ search_body_contains(struct _ESExp *f, int argc, struct _ESExpResult **argv, Cam
 		if (argc == 1 && argv[0]->value.string[0] == 0) {
 			GPtrArray *v = search->summary_set?search->summary_set:search->summary;
 
-			for (i=0;i<v->len;i++) {
+			for (i=0;i<(int)v->len;i++) {
 				CamelMessageInfo *info = g_ptr_array_index(v, i);
 
 				g_ptr_array_add(r->value.ptrarray, (char *)camel_message_info_uid(info));
@@ -1214,20 +1216,20 @@ search_body_contains(struct _ESExp *f, int argc, struct _ESExpResult **argv, Cam
 
 			for (i=0;i<argc;i++) {
 				if (argv[i]->type == ESEXP_RES_STRING) {
-					words = camel_search_words_split(argv[i]->value.string);
+					words = camel_search_words_split((const unsigned char *)argv[i]->value.string);
 					if ((words->type & CAMEL_SEARCH_WORD_COMPLEX) == 0 && search->body_index) {
 						matches = match_words_index(search, words, ex);
 					} else {
 						matches = match_words_messages(search, words, ex);
 					}
-					for (j=0;j<matches->len;j++)
+					for (j=0;j<(int)matches->len;j++)
 						g_hash_table_insert(ht, matches->pdata[j], matches->pdata[j]);
 					g_ptr_array_free(matches, TRUE);
 					camel_search_words_free(words);
 				}
 			}
 			lambdafoo.uids = r->value.ptrarray;
-			g_hash_table_foreach(ht, (GHFunc)g_lib_sux_htor, &lambdafoo);
+			g_hash_table_foreach(ht, g_lib_sux_htor, &lambdafoo);
 			g_hash_table_destroy(ht);
 		}
 	}

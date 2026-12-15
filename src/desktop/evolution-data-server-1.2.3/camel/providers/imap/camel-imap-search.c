@@ -106,7 +106,7 @@ camel_imap_search_class_init (CamelImapSearchClass *camel_imap_search_class)
 }
 
 static void
-camel_imap_search_init(CamelImapSearch *is)
+camel_imap_search_init(CamelImapSearch *is, CamelObjectClass *klass)
 {
 	e_dlist_init(&is->matches);
 	is->matches_hash = g_hash_table_new(g_str_hash, g_str_equal);
@@ -172,17 +172,17 @@ hash_match(char hash[17], int argc, struct _ESExpResult **argv)
 {
 	MD5Context ctx;
 	unsigned char digest[16];
-	unsigned int state = 0, save = 0;
+	int state = 0, save = 0;
 	int i;
 
 	md5_init(&ctx);
 	for (i=0;i<argc;i++) {
 		if (argv[i]->type == ESEXP_RES_STRING)
-			md5_update(&ctx, argv[i]->value.string, strlen(argv[i]->value.string));
+			md5_update(&ctx, (const guchar *)argv[i]->value.string, strlen(argv[i]->value.string));
 	}
 	md5_final(&ctx, digest);
 
-	camel_base64_encode_close(digest, 12, FALSE, hash, &state, &save);
+	camel_base64_encode_close(digest, 12, FALSE, (unsigned char *)hash, &state, &save);
 
 	for (i=0;i<16;i++) {
 		if (hash[i] == '+')
@@ -236,7 +236,7 @@ save_match(CamelImapSearch *is, struct _match_record *mr)
 static void
 free_match(CamelImapSearch *is, struct _match_record *mr)
 {
-	int i;
+	guint i;
 
 	for (i=0;i<mr->termcount;i++)
 		g_free(mr->terms[i]);
@@ -321,7 +321,7 @@ sync_match(CamelImapSearch *is, struct _match_record *mr)
 	/* TODO: Handle multiple search terms */
 	
 	/* This handles multiple search words within a single term */
-	words = camel_search_words_split (mr->terms[0]);
+	words = camel_search_words_split ((const unsigned char *)mr->terms[0]);
 	search = g_string_new ("");
 	g_string_append_printf (search, "UID %d:%d", mr->lastuid + 1, is->lastuid);
 	for (i = 0; i < words->len; i++) {
@@ -437,7 +437,7 @@ imap_body_contains (struct _ESExp *f, int argc, struct _ESExpResult **argv, Came
 		} else {
 			r = e_sexp_result_new(f, ESEXP_RES_ARRAY_PTR);
 			r->value.ptrarray = g_ptr_array_new ();
-			for (i = 0; i < s->summary->len; i++) {
+			for (i = 0; i < (int)s->summary->len; i++) {
 				info = g_ptr_array_index(s->summary, i);
 				g_ptr_array_add(r->value.ptrarray, (char *)camel_message_info_uid(info));
 			}
@@ -476,7 +476,7 @@ imap_body_contains (struct _ESExp *f, int argc, struct _ESExpResult **argv, Came
 			/* We use a hash to map the uid numbers to uid strings as required by the search api */
 			/* We use the summary's strings so we dont need to alloc more */
 			uid_hash = g_hash_table_new(NULL, NULL);
-			for (i = 0; i < s->summary->len; i++) {
+			for (i = 0; i < (int)s->summary->len; i++) {
 				info = s->summary->pdata[i];
 				uid = (char *)camel_message_info_uid(info);
 				uidn = strtoul(uid, NULL, 10);

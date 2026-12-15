@@ -1,0 +1,12 @@
+shared_module('ecalbackendgroupwise',
+  'e-cal-backend-groupwise-factory.c',
+  'e-cal-backend-groupwise.c',
+  'e-cal-backend-groupwise-utils.c',
+  include_directories: [root_inc, calendar_inc, cal_backend_file_inc, libical_src_inc, libical_inc, groupwise_inc],
+  c_args: ['-DG_LOG_DOMAIN="libecalbackendgroupwise"'],
+  link_with: libecalbackendfile,
+  dependencies: [libedata_cal_dep, libegroupwise_dep, libsoup_dep],
+  install: true,
+  install_dir: extensiondir,
+  install_rpath: extensiondir + ':' + install_rpath,
+)

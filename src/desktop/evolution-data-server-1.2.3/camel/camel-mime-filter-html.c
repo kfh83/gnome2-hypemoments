@@ -35,7 +35,7 @@
 #define d(x)
 
 static void camel_mime_filter_html_class_init (CamelMimeFilterHTMLClass *klass);
-static void camel_mime_filter_html_init       (CamelObject *o);
+static void camel_mime_filter_html_init       (CamelObject *o, CamelObjectClass *klass);
 static void camel_mime_filter_html_finalize   (CamelObject *o);
 
 static CamelMimeFilterClass *camel_mime_filter_html_parent;
@@ -102,7 +102,7 @@ camel_mime_filter_html_finalize(CamelObject *o)
 }
 
 static void
-camel_mime_filter_html_init       (CamelObject *o)
+camel_mime_filter_html_init       (CamelObject *o, CamelObjectClass *klass)
 {
 	CamelMimeFilterHTML *f = (CamelMimeFilterHTML *)o;
 

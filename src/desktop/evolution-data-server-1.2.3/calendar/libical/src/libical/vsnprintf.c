@@ -165,8 +165,6 @@ snprintf(str, n, fmt, va_alist)
 
 /* ANSI C forbids an empty source file... */
 
-static void vsnprintf_dummy_func() {
-   vsnprintf_dummy_func();
-}
+typedef int vsnprintf_dummy_typedef;
 
 #endif

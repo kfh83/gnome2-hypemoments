@@ -34,7 +34,7 @@ struct _ECalBackendFileEventsPrivate {
 
 
 
-static void e_cal_backend_file_events_class_init (ECalBackendFileEventsClass *class);
+static void e_cal_backend_file_events_class_init (ECalBackendFileEventsClass *class, gpointer class_data);
 static void e_cal_backend_file_events_init (ECalBackendFileEvents *cbfile, ECalBackendFileEventsClass *class);
 static void e_cal_backend_file_events_dispose (GObject *object);
 static void e_cal_backend_file_events_finalize (GObject *object);
@@ -66,7 +66,8 @@ e_cal_backend_file_events_get_type (void)
                         NULL, NULL,
                         sizeof (ECalBackendFileEvents),
                         0,
-                        (GInstanceInitFunc) e_cal_backend_file_events_init
+                        (GInstanceInitFunc) e_cal_backend_file_events_init,
+                        NULL
                 };
 		e_cal_backend_file_events_type = g_type_register_static (E_TYPE_CAL_BACKEND_FILE,
 								      "ECalBackendFileEvents", &info, 0);
@@ -77,20 +78,16 @@ e_cal_backend_file_events_get_type (void)
 
 /* Class initialization function for the file backend */
 static void
-e_cal_backend_file_events_class_init (ECalBackendFileEventsClass *klass)
+e_cal_backend_file_events_class_init (ECalBackendFileEventsClass *klass, gpointer class_data)
 {
 	GObjectClass *object_class;
-	ECalBackendClass *backend_class;
 
 	object_class = G_OBJECT_CLASS (klass);
-	backend_class = E_CAL_BACKEND_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
 
 	object_class->dispose = e_cal_backend_file_events_dispose;
 	object_class->finalize = e_cal_backend_file_events_finalize;
-
-//	backend_class->get_uri = e_cal_backend_file_events_get_uri;
 }
 
 /* Object initialization function for the file backend */
@@ -109,12 +106,6 @@ e_cal_backend_file_events_init (ECalBackendFileEvents *cbfile, ECalBackendFileEv
 static void
 e_cal_backend_file_events_dispose (GObject *object)
 {
-	ECalBackendFileEvents *cbfile;
-	ECalBackendFileEventsPrivate *priv;
-
-	cbfile = E_CAL_BACKEND_FILE_EVENTS (object);
-	priv = cbfile->priv;
-
 	if (G_OBJECT_CLASS (parent_class)->dispose)
 		(* G_OBJECT_CLASS (parent_class)->dispose) (object);
 }
@@ -123,14 +114,8 @@ e_cal_backend_file_events_dispose (GObject *object)
 static void
 e_cal_backend_file_events_finalize (GObject *object)
 {
-	ECalBackendFileEvents *cbfile;
-	ECalBackendFileEventsPrivate *priv;
-
 	g_return_if_fail (object != NULL);
 	g_return_if_fail (E_IS_CAL_BACKEND_FILE_EVENTS (object));
-
-	cbfile = E_CAL_BACKEND_FILE_EVENTS (object);
-	priv = cbfile->priv;
 
 	if (G_OBJECT_CLASS (parent_class)->finalize)
 		(* G_OBJECT_CLASS (parent_class)->finalize) (object);

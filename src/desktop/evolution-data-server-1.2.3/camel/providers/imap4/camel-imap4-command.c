@@ -157,16 +157,16 @@ imap4_command_append_string (CamelIMAP4Engine *engine, CamelIMAP4CommandPart **t
 	case IMAP4_STRING_LITERAL:
 		if (engine->capa & CAMEL_IMAP4_CAPABILITY_LITERALPLUS) {
 			/* we have to send a literal, but the server supports LITERAL+ so use that */
-			g_string_append_printf (str, "{%u+}\r\n%s", strlen (string), string);
+			g_string_append_printf (str, "{%zu+}\r\n%s", strlen (string), string);
 		} else {
 			/* we have to make it a literal */
 			literal = g_new (CamelIMAP4Literal, 1);
 			literal->type = CAMEL_IMAP4_LITERAL_STRING;
 			literal->literal.string = g_strdup (string);
 			
-			g_string_append_printf (str, "{%u}\r\n", strlen (string));
+			g_string_append_printf (str, "{%zu}\r\n", strlen (string));
 			
-			(*tail)->buffer = g_strdup (str->str);
+			(*tail)->buffer = (unsigned char *)g_strdup (str->str);
 			(*tail)->buflen = str->len;
 			(*tail)->literal = literal;
 			
@@ -253,9 +253,9 @@ camel_imap4_command_newv (CamelIMAP4Engine *engine, CamelIMAP4Folder *imap4_fold
 				
 				/* FIXME: take advantage of LITERAL+? */
 				len = camel_imap4_literal_length (literal);
-				g_string_append_printf (str, "{%u}\r\n", len);
+				g_string_append_printf (str, "{%zu}\r\n", len);
 				
-				tail->buffer = g_strdup (str->str);
+				tail->buffer = (unsigned char *)g_strdup (str->str);
 				tail->buflen = str->len;
 				tail->literal = literal;
 				
@@ -308,7 +308,7 @@ camel_imap4_command_newv (CamelIMAP4Engine *engine, CamelIMAP4Folder *imap4_fold
 	}
 	
 	g_string_append (str, start);
-	tail->buffer = str->str;
+	tail->buffer = (unsigned char *)str->str;
 	tail->buflen = str->len;
 	tail->literal = NULL;
 	g_string_free (str, FALSE);
@@ -316,7 +316,7 @@ camel_imap4_command_newv (CamelIMAP4Engine *engine, CamelIMAP4Folder *imap4_fold
 	ic = g_new0 (CamelIMAP4Command, 1);
 	((EDListNode *) ic)->next = NULL;
 	((EDListNode *) ic)->prev = NULL;
-	ic->untagged = g_hash_table_new (g_str_hash, g_str_equal);
+	ic->untagged = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
 	ic->status = CAMEL_IMAP4_COMMAND_QUEUED;
 	ic->resp_codes = g_ptr_array_new ();
 	ic->engine = engine;
@@ -364,7 +364,7 @@ void
 camel_imap4_command_unref (CamelIMAP4Command *ic)
 {
 	CamelIMAP4CommandPart *part, *next;
-	int i;
+	guint i;
 	
 	if (ic == NULL)
 		return;
@@ -384,7 +384,6 @@ camel_imap4_command_unref (CamelIMAP4Command *ic)
 		}
 		g_ptr_array_free (ic->resp_codes, TRUE);
 		
-		g_hash_table_foreach (ic->untagged, (GHFunc) g_free, NULL);
 		g_hash_table_destroy (ic->untagged);
 		
 		camel_exception_clear (&ic->ex);
@@ -491,7 +490,7 @@ unexpected_token (camel_imap4_token_t *token)
 	        fprintf (stderr, "\"%s\"", token->v.qstring);
 		break;
 	case CAMEL_IMAP4_TOKEN_LITERAL:
-		fprintf (stderr, "{%u}", token->v.literal);
+		fprintf (stderr, "{%zu}", token->v.literal);
 		break;
 	default:
 		fprintf (stderr, "%c", (unsigned char) (token->token & 0xff));
@@ -545,7 +544,7 @@ camel_imap4_command_step (CamelIMAP4Command *ic)
 	linebuf = ic->part->buffer;
 	len = ic->part->buflen;
 	
-	if ((nwritten = camel_stream_write (engine->ostream, linebuf, len)) == -1) {
+	if ((nwritten = camel_stream_write (engine->ostream, (const char*) linebuf, len)) == -1) {
 		camel_exception_setv (&ic->ex, CAMEL_EXCEPTION_SYSTEM,
 				      _("Failed sending command to IMAP server %s: %s"),
 				      engine->url->host, g_strerror (errno));
@@ -689,7 +688,7 @@ camel_imap4_command_step (CamelIMAP4Command *ic)
 void
 camel_imap4_command_reset (CamelIMAP4Command *ic)
 {
-	int i;
+	guint i;
 	
 	for (i = 0; i < ic->resp_codes->len; i++)
 		camel_imap4_resp_code_free (ic->resp_codes->pdata[i]);

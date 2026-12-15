@@ -30,14 +30,14 @@
 #include <stdio.h>
 #include <string.h>
 
-#include <glib/gunicode.h>
+#include <glib.h>
 #include <ctype.h>
 
 /* if defined, must also compile in dump_tag() below somewhere */
 #define d(x)
 
 static void camel_html_parser_class_init (CamelHTMLParserClass *klass);
-static void camel_html_parser_init       (CamelObject *o);
+static void camel_html_parser_init       (CamelObject *o, CamelObjectClass *klass);
 static void camel_html_parser_finalize   (CamelObject *o);
 
 static CamelObjectClass *camel_html_parser_parent;
@@ -97,7 +97,7 @@ camel_html_parser_finalize(CamelObject *o)
 }
 
 static void
-camel_html_parser_init       (CamelObject *o)
+camel_html_parser_init       (CamelObject *o, CamelObjectClass *klass)
 {
 	CamelHTMLParser *f = (CamelHTMLParser *)o;
 
@@ -158,7 +158,7 @@ const char *camel_html_parser_tag(CamelHTMLParser *hp)
 
 const char *camel_html_parser_attr(CamelHTMLParser *hp, const char *name)
 {
-	int i;
+	guint i;
 	CamelHTMLParserPrivate *p = hp->priv;
 
 	for (i=0;i<p->attrs->len;i++) {
@@ -464,7 +464,7 @@ static GHashTable *entities;
 /* this cannot be called in a thread context */
 static void tokenise_setup(void)
 {
-	int i;
+	gsize i;
 
 	if (entities == NULL) {
 		entities = g_hash_table_new(g_str_hash, g_str_equal);
@@ -496,7 +496,7 @@ static CamelHTMLParserPrivate *tokenise_init(void)
 
 static void tokenise_free(CamelHTMLParserPrivate *p)
 {
-	int i;
+	guint i;
 
 	g_string_free(p->tag, TRUE);
 	g_string_free(p->ent, TRUE);
@@ -661,7 +661,7 @@ static int tokenise_step(CamelHTMLParserPrivate *p, char **datap, int *lenp)
 				goto done;
 			} else if (c == ' ' || c=='\n' || c=='\t') {
 			} else {
-				if (p->attrs->len <= p->attr) {
+				if ((int)p->attrs->len <= p->attr) {
 					g_ptr_array_add(p->attrs, g_string_new(""));
 					g_ptr_array_add(p->values, g_string_new(""));
 				} else {

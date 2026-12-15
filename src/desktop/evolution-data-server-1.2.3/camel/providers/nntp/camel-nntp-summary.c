@@ -65,7 +65,7 @@ static int summary_header_load(CamelFolderSummary *, FILE *);
 static int summary_header_save(CamelFolderSummary *, FILE *);
 
 static void camel_nntp_summary_class_init (CamelNNTPSummaryClass *klass);
-static void camel_nntp_summary_init       (CamelNNTPSummary *obj);
+static void camel_nntp_summary_init       (CamelNNTPSummary *obj, CamelObjectClass *klass);
 static void camel_nntp_summary_finalise   (CamelObject *obj);
 static CamelFolderSummaryClass *camel_nntp_summary_parent;
 
@@ -100,7 +100,7 @@ camel_nntp_summary_class_init(CamelNNTPSummaryClass *klass)
 }
 
 static void
-camel_nntp_summary_init(CamelNNTPSummary *obj)
+camel_nntp_summary_init(CamelNNTPSummary *obj, CamelObjectClass *klass)
 {
 	struct _CamelNNTPSummaryPrivate *p;
 	struct _CamelFolderSummary *s = (CamelFolderSummary *)obj;
@@ -168,11 +168,11 @@ summary_header_load(CamelFolderSummary *s, FILE *in)
 
 	/* Legacy version */
 	if (s->version == 0x20c) {
-		camel_file_util_decode_fixed_int32(in, &cns->high);
-		return camel_file_util_decode_fixed_int32(in, &cns->low);
+		camel_file_util_decode_fixed_int32(in, (gint32 *)&cns->high);
+		return camel_file_util_decode_fixed_int32(in, (gint32 *)&cns->low);
 	}
 
-	if (camel_file_util_decode_fixed_int32(in, &cns->version) == -1)
+	if (camel_file_util_decode_fixed_int32(in, (gint32 *)&cns->version) == -1)
 		return -1;
 
 	if (cns->version > CAMEL_NNTP_SUMMARY_VERSION) {
@@ -181,8 +181,8 @@ summary_header_load(CamelFolderSummary *s, FILE *in)
 		return -1;
 	}
 
-	if (camel_file_util_decode_fixed_int32(in, &cns->high) == -1
-	    || camel_file_util_decode_fixed_int32(in, &cns->low) == -1)
+	if (camel_file_util_decode_fixed_int32(in, (gint32 *)&cns->high) == -1
+	    || camel_file_util_decode_fixed_int32(in, (gint32 *)&cns->low) == -1)
 		return -1;
 
 	return 0;
@@ -212,8 +212,8 @@ add_range_xover(CamelNNTPSummary *cns, CamelNNTPStore *store, unsigned int high,
 	CamelMessageInfoBase *mi;
 	struct _camel_header_raw *headers = NULL;
 	char *line, *tab;
-	int len, ret;
-	unsigned int n, count, total, size;
+	int ret;
+	unsigned int len, n, count, total, size;
 	struct _xover_header *xover;
 
 	s = (CamelFolderSummary *)cns;
@@ -304,9 +304,9 @@ static int
 add_range_head(CamelNNTPSummary *cns, CamelNNTPStore *store, unsigned int high, unsigned int low, CamelFolderChangeInfo *changes, CamelException *ex)
 {
 	CamelFolderSummary *s;
-	int i, ret = -1;
+	int ret = -1;
 	char *line, *msgid;
-	unsigned int n, count, total;
+	unsigned int i, n, count, total;
 	CamelMessageInfo *mi;
 	CamelMimeParser *mp;
 
@@ -471,7 +471,7 @@ update:
 	/* update store summary if we have it */
 	if (folder
 	    && (si = (CamelNNTPStoreInfo *)camel_store_summary_path((CamelStoreSummary *)store->summary, folder))) {
-		int unread = 0;
+		guint unread = 0;
 
 		count = camel_folder_summary_count(s);
 		for (i = 0; i < count; i++) {
@@ -485,7 +485,7 @@ update:
 		}
 		
 		if (si->info.unread != unread
-		    || si->info.total != count
+		    || si->info.total != (guint32)count
 		    || si->first != f
 		    || si->last != l) {
 			si->info.unread = unread;

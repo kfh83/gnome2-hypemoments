@@ -85,12 +85,6 @@ static ECalBackendSyncClass *parent_class;
 static void
 e_cal_backend_http_dispose (GObject *object)
 {
-	ECalBackendHttp *cbhttp;
-	ECalBackendHttpPrivate *priv;
-
-	cbhttp = E_CAL_BACKEND_HTTP (object);
-	priv = cbhttp->priv;
-
 	if (G_OBJECT_CLASS (parent_class)->dispose)
 		(* G_OBJECT_CLASS (parent_class)->dispose) (object);
 }
@@ -603,13 +597,8 @@ e_cal_backend_http_set_mode (ECalBackend *backend, CalMode mode)
 static ECalBackendSyncStatus
 e_cal_backend_http_get_default_object (ECalBackendSync *backend, EDataCal *cal, char **object)
 {
-	ECalBackendHttp *cbhttp;
-	ECalBackendHttpPrivate *priv;
 	icalcomponent *icalcomp;
 	icalcomponent_kind kind;
-
-	cbhttp = E_CAL_BACKEND_HTTP (backend);
-	priv = cbhttp->priv;
 
 	kind = e_cal_backend_get_kind (E_CAL_BACKEND (backend));
 	icalcomp = e_cal_util_new_component (kind);
@@ -660,7 +649,7 @@ e_cal_backend_http_get_timezone (ECalBackendSync *backend, EDataCal *cal, const 
 	g_return_val_if_fail (tzid != NULL, GNOME_Evolution_Calendar_ObjectNotFound);
 
 	/* first try to get the timezone from the cache */
-	zone = e_cal_backend_cache_get_timezone (priv->cache, tzid);
+	zone = (icaltimezone *) e_cal_backend_cache_get_timezone (priv->cache, tzid);
 	if (!zone) {
 		zone = icaltimezone_get_builtin_timezone_from_tzid (tzid);
 		if (!zone)
@@ -711,12 +700,6 @@ e_cal_backend_http_add_timezone (ECalBackendSync *backend, EDataCal *cal, const 
 static ECalBackendSyncStatus
 e_cal_backend_http_set_default_timezone (ECalBackendSync *backend, EDataCal *cal, const char *tzid)
 {
-	ECalBackendHttp *cbhttp;
-	ECalBackendHttpPrivate *priv;
-
-	cbhttp = E_CAL_BACKEND_HTTP (backend);
-	priv = cbhttp->priv;
-	
 	/* FIXME */
 	return GNOME_Evolution_Calendar_Success;
 }
@@ -747,8 +730,7 @@ e_cal_backend_http_get_object_list (ECalBackendSync *backend, EDataCal *cal, con
 		}
 	}
 
-	g_list_foreach (components, (GFunc) g_object_unref, NULL);
-	g_list_free (components);
+	g_list_free_full (components, g_object_unref);
 	g_object_unref (cbsexp);
 
 	return GNOME_Evolution_Calendar_Success;
@@ -786,10 +768,8 @@ e_cal_backend_http_start_query (ECalBackend *backend, EDataCalView *query)
 
 	e_data_cal_view_notify_objects_added (query, (const GList *) objects);
 
-	g_list_foreach (components, (GFunc) g_object_unref, NULL);
-	g_list_free (components);
-	g_list_foreach (objects, (GFunc) g_free, NULL);
-	g_list_free (objects);
+	g_list_free_full (components, g_object_unref);
+	g_list_free_full (objects, g_free);
 	g_object_unref (cbsexp);
 
 	e_data_cal_view_notify_done (query, GNOME_Evolution_Calendar_Success);
@@ -821,12 +801,6 @@ static ECalBackendSyncStatus
 e_cal_backend_http_get_changes (ECalBackendSync *backend, EDataCal *cal, const char *change_id,
 				GList **adds, GList **modifies, GList **deletes)
 {
-	ECalBackendHttp *cbhttp;
-	ECalBackendHttpPrivate *priv;
-
-	cbhttp = E_CAL_BACKEND_HTTP (backend);
-	priv = cbhttp->priv;
-
 	g_return_val_if_fail (change_id != NULL, GNOME_Evolution_Calendar_ObjectNotFound);
 
 	/* FIXME */
@@ -837,12 +811,6 @@ e_cal_backend_http_get_changes (ECalBackendSync *backend, EDataCal *cal, const c
 static ECalBackendSyncStatus
 e_cal_backend_http_discard_alarm (ECalBackendSync *backend, EDataCal *cal, const char *uid, const char *auid)
 {
-	ECalBackendHttp *cbhttp;
-	ECalBackendHttpPrivate *priv;
-
-	cbhttp = E_CAL_BACKEND_HTTP (backend);
-	priv = cbhttp->priv;
-
 	/* FIXME */
 	return GNOME_Evolution_Calendar_Success;
 }
@@ -850,12 +818,6 @@ e_cal_backend_http_discard_alarm (ECalBackendSync *backend, EDataCal *cal, const
 static ECalBackendSyncStatus
 e_cal_backend_http_create_object (ECalBackendSync *backend, EDataCal *cal, char **calobj, char **uid)
 {
-	ECalBackendHttp *cbhttp;
-	ECalBackendHttpPrivate *priv;
-	
-	cbhttp = E_CAL_BACKEND_HTTP (backend);
-	priv = cbhttp->priv;
-
 	return GNOME_Evolution_Calendar_PermissionDenied;
 }
 
@@ -863,12 +825,6 @@ static ECalBackendSyncStatus
 e_cal_backend_http_modify_object (ECalBackendSync *backend, EDataCal *cal, const char *calobj, 
 				CalObjModType mod, char **old_object, char **new_object)
 {
-	ECalBackendHttp *cbhttp;
-	ECalBackendHttpPrivate *priv;
-
-	cbhttp = E_CAL_BACKEND_HTTP (backend);
-	priv = cbhttp->priv;
-
 	g_return_val_if_fail (calobj != NULL, GNOME_Evolution_Calendar_ObjectNotFound);
 
 	return GNOME_Evolution_Calendar_PermissionDenied;
@@ -881,12 +837,6 @@ e_cal_backend_http_remove_object (ECalBackendSync *backend, EDataCal *cal,
 				CalObjModType mod, char **old_object,
 				char **object)
 {
-	ECalBackendHttp *cbhttp;
-	ECalBackendHttpPrivate *priv;
-
-	cbhttp = E_CAL_BACKEND_HTTP (backend);
-	priv = cbhttp->priv;
-
 	g_return_val_if_fail (uid != NULL, GNOME_Evolution_Calendar_ObjectNotFound);
 
 	*old_object = *object = NULL;
@@ -898,12 +848,6 @@ e_cal_backend_http_remove_object (ECalBackendSync *backend, EDataCal *cal,
 static ECalBackendSyncStatus
 e_cal_backend_http_receive_objects (ECalBackendSync *backend, EDataCal *cal, const char *calobj)
 {
-	ECalBackendHttp *cbhttp;
-	ECalBackendHttpPrivate *priv;
-
-	cbhttp = E_CAL_BACKEND_HTTP (backend);
-	priv = cbhttp->priv;
-
 	g_return_val_if_fail (calobj != NULL, GNOME_Evolution_Calendar_InvalidObject);
 
 	return GNOME_Evolution_Calendar_PermissionDenied;
@@ -913,12 +857,6 @@ static ECalBackendSyncStatus
 e_cal_backend_http_send_objects (ECalBackendSync *backend, EDataCal *cal, const char *calobj, GList **users,
 				 char **modified_calobj)
 {
-	ECalBackendHttp *cbhttp;
-	ECalBackendHttpPrivate *priv;
-
-	cbhttp = E_CAL_BACKEND_HTTP (backend);
-	priv = cbhttp->priv;
-
 	*users = NULL;
 	*modified_calobj = NULL;
 
@@ -943,12 +881,7 @@ e_cal_backend_http_internal_get_default_timezone (ECalBackend *backend)
 static icaltimezone *
 e_cal_backend_http_internal_get_timezone (ECalBackend *backend, const char *tzid)
 {
-	ECalBackendHttp *cbhttp;
-	ECalBackendHttpPrivate *priv;
 	icaltimezone *zone;
-
-	cbhttp = E_CAL_BACKEND_HTTP (backend);
-	priv = cbhttp->priv;
 
 	if (!strcmp (tzid, "UTC"))
 	        zone = icaltimezone_get_utc_timezone ();
@@ -977,7 +910,7 @@ e_cal_backend_http_init (ECalBackendHttp *cbhttp, ECalBackendHttpClass *class)
 
 /* Class initialization function for the file backend */
 static void
-e_cal_backend_http_class_init (ECalBackendHttpClass *class)
+e_cal_backend_http_class_init (ECalBackendHttpClass *class, gpointer class_data)
 {
 	GObjectClass *object_class;
 	ECalBackendClass *backend_class;
@@ -1047,7 +980,8 @@ e_cal_backend_http_get_type (void)
                         NULL, NULL,
                         sizeof (ECalBackendHttp),
                         0,
-                        (GInstanceInitFunc) e_cal_backend_http_init
+                        (GInstanceInitFunc) e_cal_backend_http_init,
+                        NULL
                 };
 		e_cal_backend_http_type = g_type_register_static (E_TYPE_CAL_BACKEND_SYNC,
 								  "ECalBackendHttp", &info, 0);

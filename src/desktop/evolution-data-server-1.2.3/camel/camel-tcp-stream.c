@@ -57,7 +57,7 @@ camel_tcp_stream_class_init (CamelTcpStreamClass *camel_tcp_stream_class)
 }
 
 static void
-camel_tcp_stream_init (void *o)
+camel_tcp_stream_init (void *o, CamelObjectClass *klass)
 {
 	;
 }

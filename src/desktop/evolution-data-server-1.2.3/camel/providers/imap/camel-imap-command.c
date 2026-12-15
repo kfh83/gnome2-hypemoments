@@ -413,8 +413,8 @@ imap_read_response (CamelImapStore *store, CamelException *ex)
 static char *
 imap_read_untagged (CamelImapStore *store, char *line, CamelException *ex)
 {
-	int fulllen, ldigits, nread, n, i, sexp = 0;
-	unsigned int length;
+	int fulllen, ldigits, n, sexp = 0;
+	unsigned int length, nread, i;
 	GPtrArray *data;
 	GString *str;
 	char *end, *p, *s, *d;
@@ -571,7 +571,8 @@ imap_read_untagged (CamelImapStore *store, char *line, CamelException *ex)
 void
 camel_imap_response_free (CamelImapStore *store, CamelImapResponse *response)
 {
-	int i, number, exists = 0;
+	guint i;
+	int number, exists = 0;
 	GArray *expunged = NULL;
 	char *resp, *p;
 	
@@ -661,7 +662,8 @@ camel_imap_response_extract (CamelImapStore *store,
 			     const char *type,
 			     CamelException *ex)
 {
-	int len = strlen (type), i;
+	int len = strlen (type);
+	guint i;
 	char *resp;
 	
 	len = strlen (type);

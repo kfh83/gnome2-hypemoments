@@ -97,21 +97,21 @@ struct field_element_mapping {
  
 } mappings [] = { 
   
-	{ E_CONTACT_UID, ELEMENT_TYPE_SIMPLE, "id"},
-	{ E_CONTACT_FILE_AS, ELEMENT_TYPE_SIMPLE, "name" },
+	{ E_CONTACT_UID, ELEMENT_TYPE_SIMPLE, "id", NULL, NULL, NULL },
+	{ E_CONTACT_FILE_AS, ELEMENT_TYPE_SIMPLE, "name", NULL, NULL, NULL },
 	{ E_CONTACT_FULL_NAME, ELEMENT_TYPE_COMPLEX, "full_name", populate_full_name, set_full_name_in_gw_item, set_full_name_changes},
 	{ E_CONTACT_BIRTH_DATE, ELEMENT_TYPE_COMPLEX, "birthday", populate_birth_date, set_birth_date_in_gw_item, set_birth_date_changes },
-	{ E_CONTACT_HOMEPAGE_URL, ELEMENT_TYPE_SIMPLE, "website"},
-	{ E_CONTACT_NOTE, ELEMENT_TYPE_SIMPLE, "comment"},
-	{ E_CONTACT_PHONE_PRIMARY, ELEMENT_TYPE_SIMPLE , "default_phone"},
-	{ E_CONTACT_PHONE_BUSINESS, ELEMENT_TYPE_SIMPLE, "phone_Office"},
-	{ E_CONTACT_PHONE_HOME, ELEMENT_TYPE_SIMPLE, "phone_Home"},
-	{ E_CONTACT_PHONE_MOBILE, ELEMENT_TYPE_SIMPLE, "phone_Mobile"},
-	{ E_CONTACT_PHONE_BUSINESS_FAX, ELEMENT_TYPE_SIMPLE, "phone_Fax" },
-	{ E_CONTACT_PHONE_PAGER, ELEMENT_TYPE_SIMPLE, "phone_Pager"},
-	{ E_CONTACT_ORG, ELEMENT_TYPE_SIMPLE, "organization"},
-	{ E_CONTACT_ORG_UNIT, ELEMENT_TYPE_SIMPLE, "department"},
-	{ E_CONTACT_TITLE, ELEMENT_TYPE_SIMPLE, "title"},
+	{ E_CONTACT_HOMEPAGE_URL, ELEMENT_TYPE_SIMPLE, "website", NULL, NULL, NULL },
+	{ E_CONTACT_NOTE, ELEMENT_TYPE_SIMPLE, "comment", NULL, NULL, NULL },
+	{ E_CONTACT_PHONE_PRIMARY, ELEMENT_TYPE_SIMPLE , "default_phone", NULL, NULL, NULL },
+	{ E_CONTACT_PHONE_BUSINESS, ELEMENT_TYPE_SIMPLE, "phone_Office", NULL, NULL, NULL },
+	{ E_CONTACT_PHONE_HOME, ELEMENT_TYPE_SIMPLE, "phone_Home", NULL, NULL, NULL },
+	{ E_CONTACT_PHONE_MOBILE, ELEMENT_TYPE_SIMPLE, "phone_Mobile", NULL, NULL, NULL },
+	{ E_CONTACT_PHONE_BUSINESS_FAX, ELEMENT_TYPE_SIMPLE, "phone_Fax", NULL, NULL, NULL },
+	{ E_CONTACT_PHONE_PAGER, ELEMENT_TYPE_SIMPLE, "phone_Pager", NULL, NULL, NULL },
+	{ E_CONTACT_ORG, ELEMENT_TYPE_SIMPLE, "organization", NULL, NULL, NULL },
+	{ E_CONTACT_ORG_UNIT, ELEMENT_TYPE_SIMPLE, "department", NULL, NULL, NULL },
+	{ E_CONTACT_TITLE, ELEMENT_TYPE_SIMPLE, "title", NULL, NULL, NULL },
 	{ E_CONTACT_EMAIL, ELEMENT_TYPE_COMPLEX, "members", populate_contact_members, NULL, NULL},
 	{ E_CONTACT_ADDRESS_HOME, ELEMENT_TYPE_COMPLEX, "Home", populate_address, set_address_in_gw_item, set_address_changes },
 	{ E_CONTACT_IM_AIM, ELEMENT_TYPE_COMPLEX, "ims", populate_ims, set_ims_in_gw_item, set_im_changes },
@@ -781,7 +781,6 @@ set_members_in_gw_item (EGwItem  *item, EContact *contact, EBookBackendGroupwise
 	GList *group_members;
 	char *email;
 	EGwFilter *filter;
-	int status;
 	char *id;
 	EGwItem *temp_item;
 	int count = 0;
@@ -822,7 +821,7 @@ set_members_in_gw_item (EGwItem  *item, EContact *contact, EBookBackendGroupwise
 	e_gw_filter_group_conditions (filter, E_GW_FILTER_OP_OR, count);
 	items = NULL;
 	if (count)
-		status = e_gw_connection_get_items (egwb->priv->cnc, egwb->priv->container_id, "name email default members", filter, &items);
+		e_gw_connection_get_items (egwb->priv->cnc, egwb->priv->container_id, "name email default members", filter, &items);
 	for (; items != NULL; items = g_list_next (items )) {
 		GList *emails;
 		GList *ptr;
@@ -839,10 +838,10 @@ set_members_in_gw_item (EGwItem  *item, EContact *contact, EBookBackendGroupwise
 		g_object_unref (temp_item);
 	}
        
-	g_list_foreach (members, (GFunc) e_vcard_attribute_free, NULL);
+	for (temp = members; temp != NULL; temp = temp->next)
+		e_vcard_attribute_free (temp->data);
 	g_list_free (members);
-	g_list_foreach (emails_without_ids, (GFunc) g_free, NULL);
-	g_list_free (emails_without_ids);
+	g_list_free_full (emails_without_ids, g_free);
 	g_list_free (items);
        	e_gw_item_set_member_list (item, group_members);
   
@@ -1745,7 +1744,7 @@ e_book_backend_groupwise_build_gw_filter (EBookBackendGroupwise *ebgw, const cha
 	ESExpResult *r;
 	EBookBackendGroupwiseSExpData *sexp_data;
 	EGwFilter *filter;
-	int i;
+	gsize i;
 
 
 	sexp = e_sexp_new();
@@ -1898,17 +1897,20 @@ e_book_backend_groupwise_get_contact_list (EBookBackend *backend,
 	
 typedef struct {
 	EBookBackendGroupwise *bg;
-	GMutex *mutex;
-	GCond *cond;
+	GMutex mutex;
+	GCond cond;
 	GThread *thread;
 	gboolean stopped;
 } GroupwiseBackendSearchClosure;
 
 static void
-closure_destroy (GroupwiseBackendSearchClosure *closure)
+closure_destroy (gpointer data)
 {
-	g_mutex_free (closure->mutex);
-	g_cond_free (closure->cond);
+	GroupwiseBackendSearchClosure *closure = data;
+	if (closure->thread)
+		g_thread_unref (closure->thread);
+	g_mutex_clear (&closure->mutex);
+	g_cond_clear (&closure->cond);
 	g_free (closure);
 }
 
@@ -1918,13 +1920,13 @@ init_closure (EDataBookView *book_view, EBookBackendGroupwise *bg)
 	GroupwiseBackendSearchClosure *closure = g_new (GroupwiseBackendSearchClosure, 1);
 
 	closure->bg = bg;
-	closure->mutex = g_mutex_new ();
-	closure->cond = g_cond_new ();
+	g_mutex_init (&closure->mutex);
+	g_cond_init (&closure->cond);
 	closure->thread = NULL;
 	closure->stopped = FALSE;
 
 	g_object_set_data_full (G_OBJECT (book_view), "EBookBackendGroupwise.BookView::closure",
-				closure, (GDestroyNotify)closure_destroy);
+				closure, closure_destroy);
 
 	return closure;
 }
@@ -1956,9 +1958,9 @@ book_view_thread (gpointer data)
 	gw_items = NULL;
 
        	bonobo_object_ref (book_view);
-	g_mutex_lock (closure->mutex);
-	g_cond_signal (closure->cond);
-	g_mutex_unlock (closure->mutex);
+	g_mutex_lock (&closure->mutex);
+	g_cond_signal (&closure->cond);
+	g_mutex_unlock (&closure->mutex);
 	
 	query = e_data_book_view_get_card_query (book_view);
 	switch (gwb->priv->mode) {
@@ -1971,9 +1973,9 @@ book_view_thread (gpointer data)
 		contacts = e_book_backend_cache_get_contacts (gwb->priv->cache, query);
 		temp_list = contacts;
 		for (; contacts != NULL; contacts = g_list_next(contacts)) {
-			g_mutex_lock (closure->mutex);
+			g_mutex_lock (&closure->mutex);
 			stopped = closure->stopped;
-			g_mutex_unlock (closure->mutex);
+			g_mutex_unlock (&closure->mutex);
 			if (stopped) {
 				for (;contacts != NULL; contacts = g_list_next (contacts))
 					g_object_unref (contacts->data);
@@ -2056,9 +2058,9 @@ book_view_thread (gpointer data)
 		temp_list = gw_items;
 		for (; gw_items != NULL; gw_items = g_list_next(gw_items)) { 
 			
-			g_mutex_lock (closure->mutex);
+			g_mutex_lock (&closure->mutex);
 			stopped = closure->stopped;
-			g_mutex_unlock (closure->mutex);
+			g_mutex_unlock (&closure->mutex);
 			
 			if (stopped) {
 				for (;gw_items != NULL; gw_items = g_list_next (gw_items))
@@ -2095,12 +2097,12 @@ e_book_backend_groupwise_start_book_view (EBookBackend  *backend,
 {
 	GroupwiseBackendSearchClosure *closure = init_closure (book_view, E_BOOK_BACKEND_GROUPWISE (backend));
 	
-	g_mutex_lock (closure->mutex);
-	closure->thread = g_thread_create (book_view_thread, book_view, FALSE, NULL);
-	g_cond_wait (closure->cond, closure->mutex);
+	g_mutex_lock (&closure->mutex);
+	closure->thread = g_thread_new ("gw-book-view", book_view_thread, book_view);
+	g_cond_wait (&closure->cond, &closure->mutex);
 	
 	/* at this point we know the book view thread is actually running */
-	g_mutex_unlock (closure->mutex);
+	g_mutex_unlock (&closure->mutex);
 }
   
 static void
@@ -2110,10 +2112,10 @@ e_book_backend_groupwise_stop_book_view (EBookBackend  *backend,
 	GroupwiseBackendSearchClosure *closure = get_closure (book_view);
 	
 
-	g_mutex_lock (closure->mutex);
+	g_mutex_lock (&closure->mutex);
 	if (!closure->stopped)
 		closure->stopped = TRUE;
-	g_mutex_unlock (closure->mutex);
+	g_mutex_unlock (&closure->mutex);
 	
 }
 
@@ -2172,8 +2174,9 @@ build_cache (EBookBackendGroupwise *ebgw)
 till it gets fixed we will use get items. cursor implementation is below */
 
 static gpointer
-build_cache (EBookBackendGroupwise *ebgw)
+build_cache (gpointer data)
 {
+	EBookBackendGroupwise *ebgw = data;
 	int status;
 	GList *gw_items = NULL, *l;
 	EContact *contact;
@@ -2185,7 +2188,7 @@ build_cache (EBookBackendGroupwise *ebgw)
 	
 	status = e_gw_connection_create_cursor (priv->cnc, priv->container_id, "name email default members", NULL, &cursor);
 	if (status != E_GW_CONNECTION_STATUS_OK) 
-		return FALSE;
+		return NULL;
 	while (!done) {
 
 		status = e_gw_connection_read_cursor (priv->cnc, priv->container_id, cursor, TRUE, CURSOR_ITEM_LIMIT, position, &gw_items);
@@ -2213,9 +2216,10 @@ build_cache (EBookBackendGroupwise *ebgw)
 	return NULL;
 }
 
-static gboolean
-update_cache (EBookBackendGroupwise *ebgw)
+static gpointer
+update_cache (gpointer data)
 {
+	EBookBackendGroupwise *ebgw = data;
 	int status;
 	GList *gw_items = NULL;
 	EContact *contact;
@@ -2231,13 +2235,13 @@ update_cache (EBookBackendGroupwise *ebgw)
 	stat (cache_file_name, &buf);
 	mod_time = buf.st_mtime;
 	tm = gmtime (&mod_time);
-	strftime (time_string, 100, "%Y-%m-%dT%H:%M:%SZ", tm);
+	strftime (time_string, sizeof (time_string), "%Y-%m-%dT%H:%M:%SZ", tm);
 
 	filter = e_gw_filter_new ();
 	e_gw_filter_add_filter_component (filter, E_GW_FILTER_OP_GREATERTHAN, "modified", time_string);
 	status = e_gw_connection_get_items (ebgw->priv->cnc, ebgw->priv->container_id, "name email default members", filter, &gw_items);
 	if (status != E_GW_CONNECTION_STATUS_OK)
-		return FALSE;
+		return NULL;
 	
 	for (; gw_items != NULL; gw_items = g_list_next(gw_items)) { 
 		const char *id;
@@ -2259,7 +2263,7 @@ update_cache (EBookBackendGroupwise *ebgw)
 	ebgw->priv->is_cache_ready = TRUE;
 	g_object_unref (filter);
 	g_list_free (gw_items);
-	return FALSE;
+	return NULL;
 
 }
 
@@ -2347,10 +2351,10 @@ e_book_backend_groupwise_authenticate_user (EBookBackend *backend,
 	
 		if (e_book_backend_cache_is_populated (priv->cache)) {
 			if (priv->is_writable) 
-				g_thread_create ((GThreadFunc) update_cache, ebgw, FALSE, NULL);
+				g_thread_unref (g_thread_new ("gw-update-cache", update_cache, ebgw));
 		}
 		else if (priv->is_writable || priv->marked_for_offline){ /* for personal books we always cache*/
-			g_thread_create ((GThreadFunc) build_cache, ebgw, FALSE, NULL);
+			g_thread_unref (g_thread_new ("gw-build-cache", build_cache, ebgw));
 		}
 		return;
 	default :
@@ -2365,11 +2369,11 @@ e_book_backend_groupwise_get_required_fields (EBookBackend *backend,
 {
 	GList *fields = NULL;
   
-	fields = g_list_append (fields , e_contact_field_name (E_CONTACT_FILE_AS));
+	fields = g_list_append (fields, g_strdup (e_contact_field_name (E_CONTACT_FILE_AS)));
 	e_data_book_respond_get_supported_fields (book, opid,
 						  GNOME_Evolution_Addressbook_Success,
 						  fields);
-	g_list_free (fields);
+	g_list_free_full (fields, g_free);
  
 }
 
@@ -2417,7 +2421,7 @@ e_book_backend_groupwise_load_source (EBookBackend           *backend,
 	char **tokens;
    	const char *port;
 	EUri *parsed_uri;
-	int i;
+	gsize i;
 	const char *use_ssl;
 	const char *offline;
 
@@ -2628,7 +2632,7 @@ e_book_backend_groupwise_dispose (GObject *object)
 }
                                                                                                                             
 static void
-e_book_backend_groupwise_class_init (EBookBackendGroupwiseClass *klass)
+e_book_backend_groupwise_class_init (gpointer klass, gpointer class_data)
 {
   
 
@@ -2663,8 +2667,9 @@ e_book_backend_groupwise_class_init (EBookBackendGroupwiseClass *klass)
 }
 
 static void
-e_book_backend_groupwise_init (EBookBackendGroupwise *backend)
+e_book_backend_groupwise_init (GTypeInstance *instance, gpointer g_class)
 {
+	EBookBackendGroupwise *backend = E_BOOK_BACKEND_GROUPWISE (instance);
 	EBookBackendGroupwisePrivate *priv;
                                                                                                                              
 	priv= g_new0 (EBookBackendGroupwisePrivate, 1);
@@ -2692,12 +2697,13 @@ e_book_backend_groupwise_get_type (void)
 			sizeof (EBookBackendGroupwiseClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc)  e_book_backend_groupwise_class_init,
+			e_book_backend_groupwise_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EBookBackendGroupwise),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) e_book_backend_groupwise_init
+			e_book_backend_groupwise_init,
+			NULL  /* value_table */
 		};
                                                                                                                              
 		type = g_type_register_static (E_TYPE_BOOK_BACKEND, "EBookBackendGroupwise", &info, 0);

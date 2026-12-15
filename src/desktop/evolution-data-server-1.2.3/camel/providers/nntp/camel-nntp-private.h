@@ -46,12 +46,12 @@ struct _CamelNNTPStorePrivate {
 
 
 struct _CamelNNTPFolderPrivate {
-	GMutex *search_lock;	/* for locking the search object */
-	GMutex *cache_lock;     /* for locking the cache object */
+	GMutex search_lock;	/* for locking the search object */
+	GMutex cache_lock;     /* for locking the cache object */
 };
 
-#define CAMEL_NNTP_FOLDER_LOCK(f, l) (g_mutex_lock(((CamelNNTPFolder *)f)->priv->l))
-#define CAMEL_NNTP_FOLDER_UNLOCK(f, l) (g_mutex_unlock(((CamelNNTPFolder *)f)->priv->l))
+#define CAMEL_NNTP_FOLDER_LOCK(f, l) (g_mutex_lock(&((CamelNNTPFolder *)f)->priv->l))
+#define CAMEL_NNTP_FOLDER_UNLOCK(f, l) (g_mutex_unlock(&((CamelNNTPFolder *)f)->priv->l))
 #else
 #define CAMEL_NNTP_FOLDER_LOCK(f, l)
 #define CAMEL_NNTP_FOLDER_UNLOCK(f, l)

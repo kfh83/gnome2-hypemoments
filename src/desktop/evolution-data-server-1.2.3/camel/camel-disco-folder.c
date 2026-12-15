@@ -99,7 +99,7 @@ static void
 cdf_sync_offline(CamelSession *session, CamelSessionThreadMsg *mm)
 {
 	struct _cdf_sync_msg *m = (struct _cdf_sync_msg *)mm;
-	int i;
+	guint i;
 
 	camel_operation_start(NULL, _("Downloading new messages for offline mode"));
 
@@ -155,7 +155,7 @@ cdf_folder_changed(CamelFolder *folder, CamelFolderChangeInfo *changes, void *du
 }
 
 static void
-camel_disco_folder_init(CamelDiscoFolder *folder)
+camel_disco_folder_init(CamelDiscoFolder *folder, CamelObjectClass *klass)
 {
 	camel_object_hook_event(folder, "folder_changed", (CamelObjectEventHookFunc)cdf_folder_changed, NULL);
 }
@@ -164,7 +164,7 @@ CamelType
 camel_disco_folder_get_type (void)
 {
 	static CamelType camel_disco_folder_type = CAMEL_INVALID_TYPE;
-	int i;
+	gsize i;
 
 	if (camel_disco_folder_type == CAMEL_INVALID_TYPE) {
 		camel_disco_folder_type = camel_type_register (
@@ -338,12 +338,13 @@ static void
 disco_expunge (CamelFolder *folder, CamelException *ex)
 {
 	GPtrArray *uids;
-	int i, count;
+	guint i;
+	int count;
 	CamelMessageInfo *info;
 
 	uids = g_ptr_array_new ();
 	count = camel_folder_summary_count (folder->summary);
-	for (i = 0; i < count; i++) {
+	for (i = 0; i < (guint)count; i++) {
 		info = camel_folder_summary_index (folder->summary, i);
 		if (camel_message_info_flags(info) & CAMEL_MESSAGE_DELETED)
 			g_ptr_array_add (uids, g_strdup (camel_message_info_uid (info)));
@@ -462,7 +463,7 @@ disco_prepare_for_offline (CamelDiscoFolder *disco_folder,
 {
 	CamelFolder *folder = CAMEL_FOLDER (disco_folder);
 	GPtrArray *uids;
-	int i;
+	guint i;
 
 	camel_operation_start(NULL, _("Preparing folder '%s' for offline"), folder->full_name);
 

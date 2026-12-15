@@ -317,7 +317,8 @@ set_status(CamelDiscoStore *disco_store, CamelDiscoStoreStatus status, CamelExce
 		if (((CamelStore *)disco_store)->folders) {
 			GPtrArray *folders;
 			CamelFolder *folder;
-			int i, sync;
+			guint i;
+			int sync;
 			
 			sync =  camel_url_get_param(((CamelService *)disco_store)->url, "offline_sync") != NULL;
 

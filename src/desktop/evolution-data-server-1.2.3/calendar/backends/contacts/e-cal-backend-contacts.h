@@ -1,10 +1,10 @@
 /* Evolution calendar - iCalendar file backend
  *
  * Copyright (C) 2000 Ximian, Inc.
- * Copyright (C) 2003 Gergı …rdi
+ * Copyright (C) 2003 Gerg√µ √ârdi
  *
  * Authors: Federico Mena-Quintero <federico@ximian.com>,
- *          Gergı …rdi <cactus@cactus.rulez.org>
+ *          Gerg√µ √ârdi <cactus@cactus.rulez.org>
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of version 2 of the GNU General Public

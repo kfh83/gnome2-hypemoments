@@ -130,7 +130,7 @@ e_destination_dispose (GObject *obj)
 }
 
 static void
-e_destination_class_init (EDestinationClass *klass)
+e_destination_class_init (gpointer klass, gpointer class_data)
 {
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
@@ -149,8 +149,10 @@ e_destination_class_init (EDestinationClass *klass)
 }
 
 static void
-e_destination_init (EDestination *dest)
+e_destination_init (GTypeInstance *instance, gpointer g_class)
 {
+	EDestination *dest = E_DESTINATION (instance);
+
 	dest->priv = g_new0 (struct _EDestinationPrivate, 1);
 
 	dest->priv->auto_recipient = FALSE;
@@ -166,12 +168,13 @@ e_destination_get_type (void)
 			sizeof (EDestinationClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc)  e_destination_class_init,
+			e_destination_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EDestination),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) e_destination_init
+			e_destination_init,
+			NULL  /* value_table */
 		};
 
 		dest_type = g_type_register_static (G_TYPE_OBJECT, "EDestination", &dest_info, 0);
@@ -251,8 +254,7 @@ e_destination_clear (EDestination *dest)
 	}
 	dest->priv->email_num = -1;
 	
-	g_list_foreach (dest->priv->list_dests, (GFunc) g_object_unref, NULL);
-	g_list_free (dest->priv->list_dests);
+	g_list_free_full (dest->priv->list_dests, g_object_unref);
 	dest->priv->list_dests = NULL;
 }
 
@@ -402,7 +404,8 @@ e_destination_set_contact (EDestination *dest, EContact *contact, gint email_num
 					dest->priv->list_dests = g_list_append (dest->priv->list_dests, list_dest);
 				}
 
-				g_list_foreach (email, (GFunc) e_vcard_attribute_free, NULL);
+				for (iter = email; iter != NULL; iter = iter->next)
+					e_vcard_attribute_free (iter->data);
 				g_list_free (email);
 			}
 		}
@@ -656,8 +659,7 @@ e_destination_get_email (const EDestination *dest)
 					priv->email = g_strdup (e);
 			} 
 			if (email) {
-				g_list_foreach (email, (GFunc)g_free, NULL);
-				g_list_free (email);
+				g_list_free_full (email, g_free);
 			}
 			
 		} else if (priv->raw != NULL) {
@@ -895,34 +897,34 @@ e_destination_xml_encode (const EDestination *dest)
 	
 	g_return_val_if_fail (dest && E_IS_DESTINATION (dest), NULL);
 	
-	dest_node = xmlNewNode (NULL, "destination");
+	dest_node = xmlNewNode (NULL, BAD_CAST "destination");
 	
 	str = e_destination_get_name (dest);
 	if (str)
-		xmlNewTextChild (dest_node, NULL, "name", str);
+		xmlNewTextChild (dest_node, NULL, BAD_CAST "name", BAD_CAST str);
 	
 	if (!e_destination_is_evolution_list (dest)) {
 		str = e_destination_get_email (dest);
 		if (str)
-			xmlNewTextChild (dest_node, NULL, "email", str);
+			xmlNewTextChild (dest_node, NULL, BAD_CAST "email", BAD_CAST str);
 	} else {
 		GList *iter = dest->priv->list_dests;
 		
 		while (iter) {
 			EDestination *list_dest = E_DESTINATION (iter->data);
-			xmlNodePtr list_node = xmlNewNode (NULL, "list_entry");
+			xmlNodePtr list_node = xmlNewNode (NULL, BAD_CAST "list_entry");
 
 			str = e_destination_get_name (list_dest);
 			if (str) {
-				char *escaped = xmlEncodeEntitiesReentrant (NULL, str);
-				xmlNewTextChild (list_node, NULL, "name", escaped);
+				xmlChar *escaped = xmlEncodeEntitiesReentrant (NULL, BAD_CAST str);
+				xmlNewTextChild (list_node, NULL, BAD_CAST "name", BAD_CAST escaped);
 				xmlFree (escaped);
 			}
 			
 			str = e_destination_get_email (list_dest);
 			if (str) {
-				char *escaped = xmlEncodeEntitiesReentrant (NULL, str);
-				xmlNewTextChild (list_node, NULL, "email", str);
+				xmlChar *escaped = xmlEncodeEntitiesReentrant (NULL, BAD_CAST str);
+				xmlNewTextChild (list_node, NULL, BAD_CAST "email", BAD_CAST str);
 				xmlFree (escaped);
 			}
 			
@@ -931,15 +933,15 @@ e_destination_xml_encode (const EDestination *dest)
 			iter = g_list_next (iter);
 		}
 		
-		xmlNewProp (dest_node, "is_list", "yes");
-		xmlNewProp (dest_node, "show_addresses", 
-			    e_destination_list_show_addresses (dest) ? "yes" : "no");
+		xmlNewProp (dest_node, BAD_CAST "is_list", BAD_CAST "yes");
+		xmlNewProp (dest_node, BAD_CAST "show_addresses",
+			    BAD_CAST (e_destination_list_show_addresses (dest) ? "yes" : "no"));
 	}
 	
 	str = e_destination_get_source_uid (dest);
 	if (str) {
-		char *escaped = xmlEncodeEntitiesReentrant (NULL, str);
-		xmlNewTextChild (dest_node, NULL, "source_uid", str);
+		xmlChar *escaped = xmlEncodeEntitiesReentrant (NULL, BAD_CAST str);
+		xmlNewTextChild (dest_node, NULL, BAD_CAST "source_uid", BAD_CAST str);
 		xmlFree (escaped);
 	}
 	
@@ -947,15 +949,15 @@ e_destination_xml_encode (const EDestination *dest)
 	if (str) {
 		char buf[16];
 		
-		xmlNodePtr uri_node = xmlNewTextChild (dest_node, NULL, "card_uid", str);
+		xmlNodePtr uri_node = xmlNewTextChild (dest_node, NULL, BAD_CAST "card_uid", BAD_CAST str);
 		g_snprintf (buf, 16, "%d", e_destination_get_email_num (dest));
-		xmlNewProp (uri_node, "email_num", buf);
+		xmlNewProp (uri_node, BAD_CAST "email_num", BAD_CAST buf);
 	}
 	
-	xmlNewProp (dest_node, "html_mail", e_destination_get_html_mail_pref (dest) ? "yes" : "no");
+	xmlNewProp (dest_node, BAD_CAST "html_mail", BAD_CAST (e_destination_get_html_mail_pref (dest) ? "yes" : "no"));
 	
-	xmlNewProp (dest_node, "auto_recipient",
-		    e_destination_is_auto_recipient (dest) ? "yes" : "no");
+	xmlNewProp (dest_node, BAD_CAST "auto_recipient",
+		    BAD_CAST (e_destination_is_auto_recipient (dest) ? "yes" : "no"));
 	
 	return dest_node;
 }
@@ -973,28 +975,28 @@ e_destination_xml_decode (EDestination *dest, xmlNodePtr node)
 	g_return_val_if_fail (dest && E_IS_DESTINATION (dest), FALSE);
 	g_return_val_if_fail (node != NULL, FALSE);
 	
-	if (strcmp (node->name, "destination"))
+	if (strcmp ((const char*) node->name, "destination"))
 		return FALSE;
 	
-	tmp = xmlGetProp (node, "html_mail");
+	tmp = (char*) xmlGetProp (node, BAD_CAST "html_mail");
 	if (tmp) {
 		html_mail = !strcmp (tmp, "yes");
 		xmlFree (tmp);
 	}
 	
-	tmp = xmlGetProp (node, "is_list");
+	tmp = (char*) xmlGetProp (node, BAD_CAST "is_list");
 	if (tmp) {
 		is_list = !strcmp (tmp, "yes");
 		xmlFree (tmp);
 	}
 	
-	tmp = xmlGetProp (node, "show_addresses");
+	tmp = (char*) xmlGetProp (node, BAD_CAST "show_addresses");
 	if (tmp) {
 		show_addr = !strcmp (tmp, "yes");
 		xmlFree (tmp);
 	}
 	
-	tmp = xmlGetProp (node, "auto_recipient");
+	tmp = (char*) xmlGetProp (node, BAD_CAST "auto_recipient");
 	if (tmp) {
 		auto_recip = !strcmp (tmp, "yes");
 		xmlFree (tmp);
@@ -1002,28 +1004,28 @@ e_destination_xml_decode (EDestination *dest, xmlNodePtr node)
 	
 	node = node->xmlChildrenNode;
 	while (node) {
-		if (!strcmp (node->name, "name")) {
-			tmp = xmlNodeGetContent (node);
+		if (!strcmp ((const char*) node->name, "name")) {
+			tmp = (char*) xmlNodeGetContent (node);
 			g_free (name);
 			name = g_strdup (tmp);
 			xmlFree (tmp);
-		} else if (!is_list && !strcmp (node->name, "email")) {
-			tmp = xmlNodeGetContent (node);
+		} else if (!is_list && !strcmp ((const char*) node->name, "email")) {
+			tmp = (char*) xmlNodeGetContent (node);
 			g_free (email);
 			email = g_strdup (tmp);
 			xmlFree (tmp);
-		} else if (is_list && !strcmp (node->name, "list_entry")) {
+		} else if (is_list && !strcmp ((const char*) node->name, "list_entry")) {
 			xmlNodePtr subnode = node->xmlChildrenNode;
 			char *list_name = NULL, *list_email = NULL;
 			
 			while (subnode) {
-				if (!strcmp (subnode->name, "name")) {
-					tmp = xmlNodeGetContent (subnode);
+				if (!strcmp ((const char*) subnode->name, "name")) {
+					tmp = (char*) xmlNodeGetContent (subnode);
 					g_free (list_name);
 					list_name = g_strdup (tmp);
 					xmlFree (tmp);
-				} else if (!strcmp (subnode->name, "email")) {
-					tmp = xmlNodeGetContent (subnode);
+				} else if (!strcmp ((const char*) subnode->name, "email")) {
+					tmp = (char*) xmlNodeGetContent (subnode);
 					g_free (list_email);
 					list_email = g_strdup (tmp);
 					xmlFree (tmp);
@@ -1045,18 +1047,18 @@ e_destination_xml_decode (EDestination *dest, xmlNodePtr node)
 				
 				list_dests = g_list_append (list_dests, list_dest);
 			}
-		} else if (!strcmp (node->name, "source_uid")) {
-			tmp = xmlNodeGetContent (node);
+		} else if (!strcmp ((const char*) node->name, "source_uid")) {
+			tmp = (char*) xmlNodeGetContent (node);
 			g_free (source_uid);
 			source_uid = g_strdup (tmp);
 			xmlFree (tmp);
-		} else if (!strcmp (node->name, "card_uid")) {
-			tmp = xmlNodeGetContent (node);
+		} else if (!strcmp ((const char*) node->name, "card_uid")) {
+			tmp = (char*) xmlNodeGetContent (node);
 			g_free (card_uid);
 			card_uid = g_strdup (tmp);
 			xmlFree (tmp);
 			
-			tmp = xmlGetProp (node, "email_num");
+			tmp = (char*) xmlGetProp (node, BAD_CAST "email_num");
 			email_num = atoi (tmp);
 			xmlFree (tmp);
 		}
@@ -1104,7 +1106,7 @@ null_terminate_and_remove_extra_whitespace (xmlChar *xml_in, gint size)
 	if (xml_in == NULL || size <= 0) 
 		return NULL;
 	
-	xml = g_strndup (xml_in, size);
+	xml = g_strndup ((const char*) xml_in, size);
 	r = w = xml;
 	
 	while (*r) {
@@ -1144,7 +1146,7 @@ e_destination_export (const EDestination *dest)
 	if (dest_node == NULL)
 		return NULL;
 	
-	dest_doc = xmlNewDoc (XML_DEFAULT_VERSION);
+	dest_doc = xmlNewDoc (BAD_CAST XML_DEFAULT_VERSION);
 	xmlDocSetRootElement (dest_doc, dest_node);
 	
 	xmlDocDumpMemory (dest_doc, &buffer, &size);
@@ -1190,8 +1192,8 @@ e_destination_exportv (EDestination **destv)
 	if (destv == NULL || *destv == NULL)
 		return NULL;
 	
-	destv_doc  = xmlNewDoc (XML_DEFAULT_VERSION);
-	destv_node = xmlNewNode (NULL, "destinations");
+	destv_doc  = xmlNewDoc (BAD_CAST XML_DEFAULT_VERSION);
+	destv_node = xmlNewNode (NULL, BAD_CAST "destinations");
 	xmlDocSetRootElement (destv_doc, destv_node);
 	
 	for (i = 0; destv[i]; i++) {
@@ -1228,7 +1230,7 @@ e_destination_importv (const char *str)
 	
 	node = destv_doc->xmlRootNode;
 	
-	if (strcmp (node->name, "destinations"))
+	if (strcmp ((const char*) node->name, "destinations"))
 		goto finished;
 	
 	node = node->xmlChildrenNode;

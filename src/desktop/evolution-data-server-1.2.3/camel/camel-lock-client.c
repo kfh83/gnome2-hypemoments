@@ -48,7 +48,7 @@ static pthread_mutex_t lock_lock = PTHREAD_MUTEX_INITIALIZER;
 #define LOCK() pthread_mutex_lock(&lock_lock)
 #define UNLOCK() pthread_mutex_unlock(&lock_lock)
 
-static int lock_sequence;
+static guint32 lock_sequence;
 static int lock_helper_pid = -1;
 static int lock_stdin_pipe[2], lock_stdout_pipe[2];
 

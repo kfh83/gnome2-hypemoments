@@ -37,7 +37,7 @@ struct _EBookViewListenerPrivate {
 	guint stopped      : 1;
 	GAsyncQueue *queue;
 
-	GMutex *idle_mutex;
+	GMutex idle_mutex;
 	guint idle_id;
 };
 
@@ -46,10 +46,8 @@ free_response (EBookViewListenerResponse *response)
 {
 	g_return_if_fail (response != NULL);
 
-	g_list_foreach (response->ids, (GFunc)g_free, NULL);
-	g_list_free (response->ids);
-	g_list_foreach (response->contacts, (GFunc) g_object_unref, NULL);
-	g_list_free (response->contacts);
+	g_list_free_full (response->ids, g_free);
+	g_list_free_full (response->contacts, g_object_unref);
 	g_free (response->message);
 	g_free (response);
 }
@@ -62,7 +60,7 @@ main_thread_get_response (gpointer data)
 
 	bonobo_object_ref (listener);
 
-	g_mutex_lock (listener->priv->idle_mutex);
+	g_mutex_lock (&listener->priv->idle_mutex);
 
 	/* remove the idle call */
 
@@ -73,9 +71,9 @@ main_thread_get_response (gpointer data)
 		free_response (response);
 	}
 
-	listener->priv->idle_id = -1;
+	listener->priv->idle_id = 0;
 
-	g_mutex_unlock (listener->priv->idle_mutex);
+	g_mutex_unlock (&listener->priv->idle_mutex);
 
 	bonobo_object_unref (listener);
        
@@ -94,13 +92,13 @@ e_book_view_listener_queue_response (EBookViewListener         *listener,
 		return;
 	}
 
-	g_mutex_lock (listener->priv->idle_mutex);
+	g_mutex_lock (&listener->priv->idle_mutex);
 
 	g_async_queue_push (listener->priv->queue, response);
 
-	if (listener->priv->idle_id == -1)
+	if (listener->priv->idle_id == 0)
 		listener->priv->idle_id = g_idle_add (main_thread_get_response, listener);
-	g_mutex_unlock (listener->priv->idle_mutex);
+	g_mutex_unlock (&listener->priv->idle_mutex);
 }
 
 /* Add, Remove, Modify */
@@ -129,7 +127,7 @@ e_book_view_listener_queue_idlist_event (EBookViewListener          *listener,
 					 const GNOME_Evolution_Addressbook_ContactIdList *ids)
 {
 	EBookViewListenerResponse *resp;
-	int i;
+	guint i;
 
 	if (listener->priv->stopped)
 		return;
@@ -153,7 +151,7 @@ e_book_view_listener_queue_sequence_event (EBookViewListener          *listener,
 					   const GNOME_Evolution_Addressbook_VCardList  *vcards)
 {
 	EBookViewListenerResponse *resp;
-	int i;
+	guint i;
 
 	if (listener->priv->stopped)
 		return;
@@ -291,8 +289,6 @@ e_book_view_listener_new ()
 				 NULL);
 
 	listener->priv->queue = g_async_queue_new();
-	listener->priv->idle_mutex = g_mutex_new();
-	listener->priv->idle_id = -1;
 
 	return listener;
 }
@@ -302,6 +298,8 @@ e_book_view_listener_init (EBookViewListener *listener)
 {
 	listener->priv                 = g_new0 (EBookViewListenerPrivate, 1);
 	listener->priv->stopped        = TRUE;
+	g_mutex_init (&listener->priv->idle_mutex);
+	listener->priv->idle_id        = 0;
 }
 
 void
@@ -319,9 +317,9 @@ e_book_view_listener_stop (EBookViewListener *listener)
 	d(printf ("%p: e_book_view_listener_stop (%p)\n", pthread_self(), listener));
 	listener->priv->stopped = TRUE;
 
-	if (listener->priv->idle_id != -1) {
+	if (listener->priv->idle_id != 0) {
 		g_source_remove (listener->priv->idle_id);
-		listener->priv->idle_id = -1;
+		listener->priv->idle_id = 0;
 	}
 }
 
@@ -333,12 +331,13 @@ e_book_view_listener_dispose (GObject *object)
 	d(printf ("%p: in e_book_view_listener_dispose (%p)\n", pthread_self(), object));
 
 	if (listener->priv) {
-		if (listener->priv->idle_id != -1)
+		if (listener->priv->idle_id != 0)
 			g_source_remove (listener->priv->idle_id);
 
-		g_mutex_free (listener->priv->idle_mutex);
+		g_mutex_clear (&listener->priv->idle_mutex);
 
-		g_async_queue_unref (listener->priv->queue);
+		if (listener->priv->queue)
+			g_async_queue_unref (listener->priv->queue);
 
 		g_free (listener->priv);
 		listener->priv = NULL;

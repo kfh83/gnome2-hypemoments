@@ -1,0 +1,22 @@
+shared_module('camelimap4',
+  'camel-imap4-command.c',
+  'camel-imap4-engine.c',
+  'camel-imap4-folder.c',
+  'camel-imap4-journal.c',
+  'camel-imap4-provider.c',
+  'camel-imap4-search.c',
+  'camel-imap4-specials.c',
+  'camel-imap4-store.c',
+  'camel-imap4-store-summary.c',
+  'camel-imap4-stream.c',
+  'camel-imap4-summary.c',
+  'camel-imap4-utils.c',
+  include_directories: [root_inc, camel_inc],
+  c_args: ['-DG_LOG_DOMAIN="camel-imap4-provider"'],
+  dependencies: [libcamel_provider_dep],
+  install: true,
+  install_dir: camel_providerdir,
+  install_rpath: install_rpath,
+)
+
+install_data('libcamelimap4.urls', install_dir: camel_providerdir)

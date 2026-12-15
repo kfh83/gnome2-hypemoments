@@ -50,8 +50,8 @@ struct _CamelStreamFilterPrivate {
 	char *filtered;		/* the filtered data */
 	size_t filteredlen;
 
-	int last_was_read:1;	/* was the last op read or write? */
-	int flushed:1;          /* were the filters flushed? */
+	unsigned int last_was_read:1;	/* was the last op read or write? */
+	unsigned int flushed:1;          /* were the filters flushed? */
 };
 
 #define READ_PAD (128)		/* bytes padded before buffer */
@@ -60,7 +60,7 @@ struct _CamelStreamFilterPrivate {
 #define _PRIVATE(o) (((CamelStreamFilter *)(o))->priv)
 
 static void camel_stream_filter_class_init (CamelStreamFilterClass *klass);
-static void camel_stream_filter_init       (CamelStreamFilter *obj);
+static void camel_stream_filter_init       (CamelStreamFilter *obj, CamelObjectClass *klass);
 
 static	ssize_t   do_read       (CamelStream *stream, char *buffer, size_t n);
 static	ssize_t   do_write      (CamelStream *stream, const char *buffer, size_t n);
@@ -88,7 +88,7 @@ camel_stream_filter_class_init (CamelStreamFilterClass *klass)
 }
 
 static void
-camel_stream_filter_init (CamelStreamFilter *obj)
+camel_stream_filter_init (CamelStreamFilter *obj, CamelObjectClass *klass)
 {
 	struct _CamelStreamFilterPrivate *p;
 	
@@ -320,7 +320,7 @@ do_write (CamelStream *stream, const char *buf, size_t n)
 			f = f->next;
 		}
 
-		if (camel_stream_write(filter->source, buffer, len) != len)
+		if (camel_stream_write(filter->source, buffer, len) != (ssize_t)len)
 			return -1;
 	}
 

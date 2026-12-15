@@ -127,7 +127,7 @@ struct _CamelFilterDriverPrivate {
 #define _PRIVATE(o) (((CamelFilterDriver *)(o))->priv)
 
 static void camel_filter_driver_class_init (CamelFilterDriverClass *klass);
-static void camel_filter_driver_init       (CamelFilterDriver *obj);
+static void camel_filter_driver_init       (CamelFilterDriver *obj, CamelObjectClass *klass);
 static void camel_filter_driver_finalise   (CamelObject *obj);
 
 static void camel_filter_driver_log (CamelFilterDriver *driver, enum filter_log_t status, const char *desc, ...);
@@ -205,10 +205,10 @@ camel_filter_driver_class_init (CamelFilterDriverClass *klass)
 }
 
 static void
-camel_filter_driver_init (CamelFilterDriver *obj)
+camel_filter_driver_init (CamelFilterDriver *obj, CamelObjectClass *klass)
 {
 	struct _CamelFilterDriverPrivate *p;
-	int i;
+	gsize i;
 	
 	p = _PRIVATE (obj) = g_malloc0 (sizeof (*p));
 
@@ -1217,7 +1217,7 @@ fail:
 	if (mp)
 		camel_object_unref (mp);
 	
-	return -1;
+	return ret;
 }
 
 
@@ -1247,7 +1247,7 @@ camel_filter_driver_filter_folder (CamelFilterDriver *driver, CamelFolder *folde
 	char *source_url, *service_url;
 	int status = 0;
 	CamelURL *url;
-	int i;
+	guint i;
 	
 	service_url = camel_service_get_url (CAMEL_SERVICE (camel_folder_get_parent_store (folder)));
 	url = camel_url_new (service_url, NULL);

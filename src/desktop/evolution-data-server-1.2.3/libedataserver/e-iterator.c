@@ -11,8 +11,8 @@
 #include "e-iterator.h"
 #include "e-data-server-marshal.h"
 
-static void e_iterator_init (EIterator *card);
-static void e_iterator_class_init (EIteratorClass *klass);
+static void e_iterator_init (GTypeInstance *instance, gpointer g_class);
+static void e_iterator_class_init (gpointer g_class, gpointer class_data);
 
 #define PARENT_TYPE G_TYPE_OBJECT
 
@@ -37,30 +37,33 @@ static guint e_iterator_signals [LAST_SIGNAL] = { 0, };
 GType
 e_iterator_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (! type) {
-		GTypeInfo info = {
+	if (g_once_init_enter (&type_id)) {
+		static const GTypeInfo info = {
 			sizeof (EIteratorClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc)  e_iterator_class_init,
+			e_iterator_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EIterator),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) e_iterator_init
+			e_iterator_init,
+			NULL
 		};
 
-		type = g_type_register_static (PARENT_TYPE, "EIterator", &info, 0);
+		GType type = g_type_register_static (PARENT_TYPE, "EIterator", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return type_id;
 }
 
 static void
-e_iterator_class_init (EIteratorClass *klass)
+e_iterator_class_init (gpointer g_class, gpointer class_data)
 {
+	EIteratorClass *klass = E_ITERATOR_CLASS (g_class);
 	GObjectClass *object_class;
 
 	object_class = G_OBJECT_CLASS(klass);
@@ -92,7 +95,7 @@ e_iterator_class_init (EIteratorClass *klass)
  * e_iterator_init:
  */
 static void
-e_iterator_init (EIterator *card)
+e_iterator_init (GTypeInstance *instance, gpointer g_class)
 {
 }
 

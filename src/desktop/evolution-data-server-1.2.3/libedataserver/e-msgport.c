@@ -157,7 +157,8 @@ em_cache_new(time_t timeout, size_t nodesize, GFreeFunc nodefree)
 	emc->key_table = g_hash_table_new(g_str_hash, g_str_equal);
 	emc->node_free = nodefree;
 	e_dlist_init(&emc->lru_list);
-	emc->lock = g_mutex_new();
+	emc->lock = g_new0(GMutex, 1);
+	g_mutex_init(emc->lock);
 	emc->timeout = timeout;
 
 	return emc;
@@ -173,7 +174,8 @@ void
 em_cache_destroy(EMCache *emc)
 {
 	em_cache_clear(emc);
-	g_mutex_free(emc->lock);
+	g_mutex_clear(emc->lock);
+	g_free(emc->lock);
 	g_free(emc);
 }
 
@@ -361,8 +363,10 @@ EMsgPort *e_msgport_new(void)
 
 	mp = g_malloc(sizeof(*mp));
 	e_dlist_init(&mp->queue);
-	mp->lock = g_mutex_new();
-	mp->cond = g_cond_new();
+	mp->lock = g_new0(GMutex, 1);
+	g_mutex_init(mp->lock);
+	mp->cond = g_new0(GCond, 1);
+	g_cond_init(mp->cond);
 	mp->pipe.fd.read = -1;
 	mp->pipe.fd.write = -1;
 #ifdef HAVE_NSS
@@ -376,8 +380,10 @@ EMsgPort *e_msgport_new(void)
 
 void e_msgport_destroy(EMsgPort *mp)
 {
-	g_mutex_free(mp->lock);
-	g_cond_free(mp->cond);
+	g_mutex_clear(mp->lock);
+	g_free(mp->lock);
+	g_cond_clear(mp->cond);
+	g_free(mp->cond);
 	if (mp->pipe.fd.read != -1) {
 		close(mp->pipe.fd.read);
 		close(mp->pipe.fd.write);
@@ -785,7 +791,7 @@ int e_thread_busy(EThread *e)
 			busy = e->waiting != 1 && e->id != E_THREAD_NONE;
 			break;
 		case E_THREAD_NEW:
-			busy = e->waiting != g_list_length(e->id_list);
+			busy = e->waiting != (int)g_list_length(e->id_list);
 			break;
 		}
 		pthread_mutex_unlock(&e->mutex);
@@ -961,7 +967,7 @@ void e_thread_put(EThread *e, EMsg *msg)
 		   but that doesn't matter, the other alternative that it be lost is worse */
 		e_msgport_put(e->server_port, msg);
 		if (e->waiting == 0
-		    && g_list_length(e->id_list) < e->queue_limit
+		    && (int)g_list_length(e->id_list) < e->queue_limit
 		    && pthread_create(&id, NULL, thread_dispatch, e) == 0) {
 			struct _thread_info *info = g_malloc0(sizeof(*info));
 			t(printf("created NEW thread %ld\n", id));

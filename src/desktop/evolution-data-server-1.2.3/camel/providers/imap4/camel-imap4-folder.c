@@ -110,7 +110,7 @@ camel_imap4_folder_class_init (CamelIMAP4FolderClass *klass)
 {
 	CamelFolderClass *folder_class = (CamelFolderClass *) klass;
 	CamelObjectClass *object_class = (CamelObjectClass *) klass;
-	int i;
+	gsize i;
 	
 	parent_class = (CamelOfflineFolderClass *) camel_type_get_global_classfuncs (CAMEL_OFFLINE_FOLDER_TYPE);
 	
@@ -431,7 +431,8 @@ imap4_sync_flag (CamelFolder *folder, GPtrArray *infos, char onoff, const char *
 {
 	CamelIMAP4Engine *engine = ((CamelIMAP4Store *) folder->parent_store)->engine;
 	CamelIMAP4Command *ic;
-	int i, id, retval = 0;
+	guint i;
+	int id, retval = 0;
 	char *set = NULL;
 	
 	for (i = 0; i < infos->len; ) {
@@ -483,7 +484,8 @@ imap4_sync_changes (CamelFolder *folder, GPtrArray *sync, CamelException *ex)
 	CamelMessageInfo *info;
 	flags_diff_t diff;
 	int retval = 0;
-	int i, j;
+	gsize i;
+	guint j;
 	
 	if (folder->permanent_flags == 0)
 		return 0;
@@ -578,7 +580,7 @@ imap4_sync (CamelFolder *folder, gboolean expunge, CamelException *ex)
 	if (sync->len > 0) {
 		retval = imap4_sync_changes (folder, sync, ex);
 		
-		for (i = 0; i < sync->len; i++)
+		for (i = 0; i < (int)sync->len; i++)
 			camel_message_info_free(sync->pdata[i]);
 		
 		g_ptr_array_free (sync, TRUE);
@@ -904,7 +906,8 @@ imap4_append_message (CamelFolder *folder, CamelMimeMessage *message,
 	char flags[100], *p;
 	char date[50];
 	struct tm tm;
-	int id, i;
+	int id;
+	gsize i;
 	
 	if (appended_uid)
 		*appended_uid = NULL;
@@ -1063,7 +1066,8 @@ imap4_transfer_messages_to (CamelFolder *src, GPtrArray *uids, CamelFolder *dest
 {
 	CamelIMAP4Engine *engine = ((CamelIMAP4Store *) src->parent_store)->engine;
 	CamelOfflineStore *offline = (CamelOfflineStore *) src->parent_store;
-	int i, j, n, id, dest_namelen;
+	guint i;
+	int j, n, id, dest_namelen;
 	CamelMessageInfo *info;
 	CamelIMAP4Command *ic;
 	GPtrArray *infos;

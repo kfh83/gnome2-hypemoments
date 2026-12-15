@@ -74,7 +74,7 @@ static ServerInterfaceCheck *interface_check_iface;
 /* Timeout ID for termination handler */
 static guint termination_handler_id;
 
-static GStaticMutex termination_lock = G_STATIC_MUTEX_INIT;
+static GMutex termination_lock;
 
 static pthread_mutex_t segv_mutex = PTHREAD_MUTEX_INITIALIZER;
 static pthread_t main_thread;
@@ -152,12 +152,12 @@ termination_handler (gpointer data)
 static void
 queue_termination (void)
 {
-	g_static_mutex_lock (&termination_lock);
+	g_mutex_lock (&termination_lock);
 	if (termination_handler_id)
 		g_source_remove (termination_handler_id);
 
 	termination_handler_id = g_timeout_add (EXIT_TIMEOUT, termination_handler, NULL);
-	g_static_mutex_unlock (&termination_lock);
+	g_mutex_unlock (&termination_lock);
 }
 
 

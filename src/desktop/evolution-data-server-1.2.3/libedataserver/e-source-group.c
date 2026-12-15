@@ -110,14 +110,14 @@ impl_finalize (GObject *object)
 /* Initialization.  */
 
 static void
-class_init (ESourceGroupClass *class)
+class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *object_class = G_OBJECT_CLASS (class);
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 
 	object_class->dispose  = impl_dispose;
 	object_class->finalize = impl_finalize;
 
-	parent_class = g_type_class_peek_parent (class);
+	parent_class = g_type_class_peek_parent (g_class);
 
 	signals[CHANGED] = 
 		g_signal_new ("changed",
@@ -149,8 +149,9 @@ class_init (ESourceGroupClass *class)
 }
 
 static void
-init (ESourceGroup *source_group)
+init (GTypeInstance *instance, gpointer g_class)
 {
+	ESourceGroup *source_group = E_SOURCE_GROUP (instance);
 	ESourceGroupPrivate *priv;
 
 	priv = g_new0 (ESourceGroupPrivate, 1);
@@ -160,23 +161,25 @@ init (ESourceGroup *source_group)
 GType
 e_source_group_get_type (void)
 {
-	static GType e_source_group_type = 0;
+	static gsize e_source_group_type_id = 0;
 
-	if (!e_source_group_type) {
-		static GTypeInfo info = {
+	if (g_once_init_enter (&e_source_group_type_id)) {
+		static const GTypeInfo info = {
                         sizeof (ESourceGroupClass),
                         (GBaseInitFunc) NULL,
                         (GBaseFinalizeFunc) NULL,
-                        (GClassInitFunc) class_init,
+                        class_init,
                         NULL, NULL,
                         sizeof (ESourceGroup),
                         0,
-                        (GInstanceInitFunc) init
+                        init,
+                        NULL
                 };
-		e_source_group_type = g_type_register_static (G_TYPE_OBJECT, "ESourceGroup", &info, 0);
+		GType e_source_group_type = g_type_register_static (G_TYPE_OBJECT, "ESourceGroup", &info, 0);
+		g_once_init_leave (&e_source_group_type_id, e_source_group_type);
 	}
 
-	return e_source_group_type;
+	return e_source_group_type_id;
 }
 
 /* Public methods.  */
@@ -205,7 +208,7 @@ e_source_group_new_from_xml (const char *xml)
 	xmlDocPtr doc;
 	ESourceGroup *group;
 
-	doc = xmlParseDoc ((char *) xml);
+	doc = xmlParseDoc (BAD_CAST (char *) xml);
 	if (doc == NULL)
 		return NULL;
 
@@ -228,22 +231,22 @@ e_source_group_new_from_xmldoc (xmlDocPtr doc)
 	g_return_val_if_fail (doc != NULL, NULL);
 
 	root = doc->children;
-	if (strcmp (root->name, "group") != 0)
+	if (strcmp ((const char*) root->name, "group") != 0)
 		return NULL;
 
-	uid = xmlGetProp (root, "uid");
-	name = xmlGetProp (root, "name");
-	base_uri = xmlGetProp (root, "base_uri");
-	readonly_str = xmlGetProp (root, "readonly");
+	uid = xmlGetProp (root, BAD_CAST "uid");
+	name = xmlGetProp (root, BAD_CAST "name");
+	base_uri = xmlGetProp (root, BAD_CAST "base_uri");
+	readonly_str = xmlGetProp (root, BAD_CAST "readonly");
 
 	if (uid == NULL || name == NULL || base_uri == NULL)
 		goto done;
 
 	new = g_object_new (e_source_group_get_type (), NULL);
-	new->priv->uid = g_strdup (uid);
+	new->priv->uid = g_strdup ((const char *) uid);
 
-	e_source_group_set_name (new, name);
-	e_source_group_set_base_uri (new, base_uri);
+	e_source_group_set_name (new, (const char*) name);
+	e_source_group_set_base_uri (new, (const char*) base_uri);
 	
 	for (p = root->children; p != NULL; p = p->next) {
 		ESource *new_source = e_source_new_from_xml_node (p);
@@ -255,7 +258,7 @@ e_source_group_new_from_xmldoc (xmlDocPtr doc)
 		e_source_group_add_source (new, new_source, -1);
 	}
 
-	e_source_group_set_readonly (new, readonly_str && !strcmp (readonly_str, "yes"));
+	e_source_group_set_readonly (new, readonly_str && !strcmp ((const char*) readonly_str, "yes"));
 
  done:
 	if (uid != NULL)
@@ -281,7 +284,7 @@ e_source_group_update_from_xml (ESourceGroup *group,
 	g_return_val_if_fail (E_IS_SOURCE_GROUP (group), FALSE);
 	g_return_val_if_fail (xml != NULL, FALSE);
 
-	xmldoc = xmlParseDoc ((char *) xml);
+	xmldoc = xmlParseDoc (BAD_CAST (char *) xml);
 
 	success = e_source_group_update_from_xmldoc (group, xmldoc, changed_return);
 
@@ -309,35 +312,35 @@ e_source_group_update_from_xmldoc (ESourceGroup *group,
 	*changed_return = FALSE;
 
 	root = doc->children;
-	if (strcmp (root->name, "group") != 0)
+	if (strcmp ((const char*) root->name, "group") != 0)
 		return FALSE;
 
-	name = xmlGetProp (root, "name");
+	name = xmlGetProp (root, BAD_CAST "name");
 	if (name == NULL)
 		return FALSE;
 
-	base_uri = xmlGetProp (root, "base_uri");
+	base_uri = xmlGetProp (root, BAD_CAST "base_uri");
 	if (base_uri == NULL) {
 		xmlFree (name);
 		return FALSE;
 	}
 
-	if (strcmp (group->priv->name, name) != 0) {
+	if (strcmp (group->priv->name, (const char*) name) != 0) {
 		g_free (group->priv->name);
-		group->priv->name = g_strdup (name);
+		group->priv->name = g_strdup ((const char *) name);
 		changed = TRUE;
 	}
 	xmlFree (name);
 
-	if (strcmp (group->priv->base_uri, base_uri) != 0) {
+	if (strcmp (group->priv->base_uri, (const char*) base_uri) != 0) {
 		g_free (group->priv->base_uri);
-		group->priv->base_uri = g_strdup (base_uri);
+		group->priv->base_uri = g_strdup ((const char *) base_uri);
 		changed = TRUE;
 	}
 	xmlFree (base_uri);
 
-	readonly_str = xmlGetProp (root, "readonly");
-	readonly = readonly_str && !strcmp (readonly_str, "yes");
+	readonly_str = xmlGetProp (root, BAD_CAST "readonly");
+	readonly = readonly_str && !strcmp ((const char*) readonly_str, "yes");
 	if (readonly != group->priv->readonly) {
 		group->priv->readonly = readonly;
 		changed = TRUE;
@@ -415,8 +418,7 @@ e_source_group_update_from_xmldoc (ESourceGroup *group,
 	g_hash_table_destroy (new_sources_hash);
 
 	/* Replace the original group list with the new one.  */
-	g_slist_foreach (group->priv->sources, (GFunc) g_object_unref, NULL);
-	g_slist_free (group->priv->sources);
+	g_slist_free_full (group->priv->sources, g_object_unref);
 
 	group->priv->sources = new_sources_list;
 
@@ -437,14 +439,14 @@ e_source_group_uid_from_xmldoc (xmlDocPtr doc)
 	xmlChar *name;
 	char *retval;
 
-	if (strcmp (root->name, "group") != 0)
+	if (strcmp ((const char*) root->name, "group") != 0)
 		return NULL;
 
-	name = xmlGetProp (root, "uid");
+	name = xmlGetProp (root, BAD_CAST "uid");
 	if (name == NULL)
 		return NULL;
 
-	retval = g_strdup (name);
+	retval = g_strdup ((const char *) name);
 	xmlFree (name);
 	return retval;
 }
@@ -667,13 +669,13 @@ e_source_group_to_xml (ESourceGroup *group)
 	int xml_buffer_size;
 	GSList *p;
 
-	doc = xmlNewDoc ("1.0");
+	doc = xmlNewDoc (BAD_CAST "1.0");
 
-	root = xmlNewDocNode (doc, NULL, "group", NULL);
-	xmlSetProp (root, "uid", e_source_group_peek_uid (group));
-	xmlSetProp (root, "name", e_source_group_peek_name (group));
-	xmlSetProp (root, "base_uri", e_source_group_peek_base_uri (group));
-	xmlSetProp (root, "readonly", group->priv->readonly ? "yes" : "no");
+	root = xmlNewDocNode (doc, NULL, BAD_CAST "group", NULL);
+	xmlSetProp (root, BAD_CAST "uid", BAD_CAST e_source_group_peek_uid (group));
+	xmlSetProp (root, BAD_CAST "name", BAD_CAST e_source_group_peek_name (group));
+	xmlSetProp (root, BAD_CAST "base_uri", BAD_CAST e_source_group_peek_base_uri (group));
+	xmlSetProp (root, BAD_CAST "readonly", BAD_CAST (group->priv->readonly ? "yes" : "no"));
 	
 	xmlDocSetRootElement (doc, root);
 

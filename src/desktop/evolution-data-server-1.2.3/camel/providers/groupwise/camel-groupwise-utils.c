@@ -287,18 +287,15 @@ EGwItem *
 camel_groupwise_util_item_from_message (CamelMimeMessage *message, CamelAddress *from, CamelAddress *recipients)
 {
 	EGwItem *item ;
-	EGwItemRecipient *recipient ;
 	EGwItemOrganizer *org = g_new0 (EGwItemOrganizer, 1) ;
 
 	const char *display_name = NULL, *email = NULL ;
 	char *send_options = NULL ;
 
-	int total_add ;
-
 	CamelMultipart *mp ;
 
 	GSList *recipient_list = NULL, *attach_list = NULL ;
-	int i ;
+	guint i ;
 
 	/*Egroupwise item*/
 	item = e_gw_item_new_empty () ;
@@ -337,7 +334,7 @@ camel_groupwise_util_item_from_message (CamelMimeMessage *message, CamelAddress 
 			CamelStreamMem *content = (CamelStreamMem *)camel_stream_mem_new () ;
 			CamelDataWrapper *dw = camel_data_wrapper_new () ;
 			EGwItemAttachment *attachment ; 
-			const char *disposition, *filename ;
+			const char *filename ;
 			char *buffer = NULL ;
 			char *mime_type = NULL ;
 			int len ;
@@ -354,7 +351,6 @@ camel_groupwise_util_item_from_message (CamelMimeMessage *message, CamelAddress 
 			len = content->buffer->len ;
 
 			filename = camel_mime_part_get_filename (part) ;
-			disposition = camel_mime_part_get_disposition (part) ;
 			mime_type = camel_data_wrapper_get_mime_type (dw) ;
 			type = camel_mime_part_get_content_type(part) ;
 

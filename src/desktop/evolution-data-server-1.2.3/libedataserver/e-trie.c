@@ -178,10 +178,10 @@ trie_insert (ETrie *trie, int depth, struct _trie_state *q, gunichar c)
 	q->final = 0;
 	q->id = -1;
 	
-	if (trie->fail_states->len < depth + 1) {
+	if (trie->fail_states->len < (guint) (depth + 1)) {
 		unsigned int size = trie->fail_states->len;
 		
-		size = MAX (size + 64, depth + 1);
+		size = MAX (size + 64, (unsigned int) (depth + 1));
 		g_ptr_array_set_size (trie->fail_states, size);
 	}
 	
@@ -190,30 +190,6 @@ trie_insert (ETrie *trie, int depth, struct _trie_state *q, gunichar c)
 	
 	return q;
 }
-
-
-#if 1
-static void 
-dump_trie (struct _trie_state *s, int depth)
-{
-	char *p = g_alloca ((depth * 2) + 1);
-	struct _trie_match *m;
-	
-	memset (p, ' ', depth * 2);
-	p[depth * 2] = '\0';
-	
-	fprintf (stderr, "%s[state] %p: final=%d; pattern-id=%d; fail=%p\n",
-		 p, s, s->final, s->id, s->fail);
-	m = s->match;
-	while (m) {
-		fprintf (stderr, " %s'%c' -> %p\n", p, m->c, m->state);
-		if (m->state)
-			dump_trie (m->state, depth + 1);
-		
-		m = m->next;
-	}
-}
-#endif
 
 
 /*
@@ -244,7 +220,8 @@ e_trie_add (ETrie *trie, const char *pattern, int pattern_id)
 	const unsigned char *inptr = (const unsigned char *) pattern;
 	struct _trie_state *q, *q1, *r;
 	struct _trie_match *m, *n;
-	int i, depth = 0;
+	guint i;
+	int depth = 0;
 	gunichar c;
 	
 	/* Step 1: add the pattern to the trie */

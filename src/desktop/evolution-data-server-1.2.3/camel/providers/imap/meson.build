@@ -1,0 +1,20 @@
+shared_module('camelimap',
+  'camel-imap-command.c',
+  'camel-imap-folder.c',
+  'camel-imap-message-cache.c',
+  'camel-imap-provider.c',
+  'camel-imap-search.c',
+  'camel-imap-store.c',
+  'camel-imap-store-summary.c',
+  'camel-imap-summary.c',
+  'camel-imap-utils.c',
+  'camel-imap-wrapper.c',
+  include_directories: [root_inc, camel_inc],
+  c_args: ['-DG_LOG_DOMAIN="camel-imap-provider"'],
+  dependencies: [libcamel_provider_dep],
+  install: true,
+  install_dir: camel_providerdir,
+  install_rpath: install_rpath,
+)
+
+install_data('libcamelimap.urls', install_dir: camel_providerdir)

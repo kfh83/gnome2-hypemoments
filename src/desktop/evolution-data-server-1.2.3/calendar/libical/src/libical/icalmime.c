@@ -107,7 +107,6 @@ void* icalmime_text_end_part(void* part)
 
 void icalmime_text_free_part(void *part)
 {
-    part = part;
 }
 
 
@@ -120,10 +119,6 @@ void* icalmime_attachment_new_part()
 void icalmime_attachment_add_line(void *part, struct sspm_header *header, 
 				  char* line, size_t size)
 {
-    part = part;
-    header = header;
-    line = line;
-    size = size;
 }
 
 void* icalmime_attachment_end_part(void* part)
@@ -156,7 +151,6 @@ struct sspm_action_map icalmime_local_action_map[] =
 
 struct sspm_part* icalmime_make_part(icalcomponent* comp)
 {
-    comp = comp;
     return 0;
 }
 
@@ -176,7 +170,7 @@ icalcomponent* icalmime_parse(char* (*get_string)(char *s, size_t size,
 	return 0;
     }
 
-    memset(parts,0,sizeof(parts));
+    memset(parts, 0, NUM_PARTS * sizeof(struct sspm_part));
 
     sspm_parse_mime(parts, 
 		    NUM_PARTS, /* Max parts */
@@ -366,7 +360,7 @@ int icalmime_test(char* (*get_string)(char *s, size_t size, void *d),
 	return 0;
     }
 
-    memset(parts,0,sizeof(parts));
+    memset(parts, 0, NUM_PARTS * sizeof(struct sspm_part));
 
     sspm_parse_mime(parts, 
 		    NUM_PARTS, /* Max parts */

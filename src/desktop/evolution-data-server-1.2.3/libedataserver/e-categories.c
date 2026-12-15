@@ -21,8 +21,9 @@
 #include "config.h"
 #endif
 
+#include <stdlib.h>
 #include <libxml/parser.h>
-#include <glib/ghash.h>
+#include <glib.h>
 #include <glib/gi18n-lib.h>
 #include <gconf/gconf-client.h>
 #include "e-categories.h"
@@ -183,11 +184,11 @@ initialize_categories_config (void)
 	initialized = TRUE;
 
 	/* create all the internal data we need */
-	categories_table = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, free_category_info);
+	categories_table = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, (GDestroyNotify) free_category_info);
 
 	conf_client = gconf_client_get_default ();
 
-	g_atexit (cleanup_at_exit);
+	atexit (cleanup_at_exit);
 
 	/* load the categories config from the config database */
 	str = gconf_client_get_string (conf_client, "/apps/evolution/general/category_master_list", NULL);
@@ -203,17 +204,17 @@ initialize_categories_config (void)
 			for (children = node->xmlChildrenNode; children != NULL; children = children->next) {
 				gboolean b = TRUE;
 
-				name = xmlGetProp (children, "a");
-				color = xmlGetProp (children, "color");
-				icon = xmlGetProp (children, "icon");
-				searchable = xmlGetProp (children, "searchable");
+				name = xmlGetProp (children, BAD_CAST "a");
+				color = xmlGetProp (children, BAD_CAST "color");
+				icon = xmlGetProp (children, BAD_CAST "icon");
+				searchable = xmlGetProp (children, BAD_CAST "searchable");
 
 				if (searchable) {
-					if (!strcmp (searchable, "0"))
+					if (!strcmp ((const char*) searchable, "0"))
 						b = FALSE;
 				}
 
-				e_categories_add (name, color, icon, b ? TRUE : FALSE);
+				e_categories_add ((const char*) name, (const char*) color, (const char*) icon, b ? TRUE : FALSE);
 			}
 
 			xmlFreeDoc (doc);

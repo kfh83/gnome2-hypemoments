@@ -29,7 +29,7 @@
 #include "camel-mime-filter-bestenc.h"
 
 static void camel_mime_filter_bestenc_class_init (CamelMimeFilterBestencClass *klass);
-static void camel_mime_filter_bestenc_init       (CamelMimeFilter *obj);
+static void camel_mime_filter_bestenc_init       (CamelMimeFilter *obj, CamelObjectClass *klass);
 
 static CamelMimeFilterClass *camel_mime_filter_bestenc_parent;
 
@@ -102,7 +102,7 @@ filter(CamelMimeFilter *mf, char *in, size_t len, size_t prespace, char **out, s
 		f->startofline = FALSE;
 
 		/* See rfc2045 section 2 for definitions of 7bit/8bit/binary */
-		p = in;
+		p = (unsigned char *)in;
 		pend = p + len;
 		while (p<pend) {
 			c = *p++;
@@ -130,7 +130,7 @@ filter(CamelMimeFilter *mf, char *in, size_t len, size_t prespace, char **out, s
 					/* Check for "^From " lines */
 					if ((f->flags & CAMEL_BESTENC_NO_FROM) && !f->hadfrom) {
 						if (pend-p >= 5) {
-							f->hadfrom = strncmp(p, "From ", 5) == 0;
+							f->hadfrom = strncmp((const char*) p, "From ", 5) == 0;
 						} else if (pend-p == 0) {
 							f->startofline = TRUE;
 						} else {
@@ -188,7 +188,7 @@ camel_mime_filter_bestenc_class_init (CamelMimeFilterBestencClass *klass)
 }
 
 static void
-camel_mime_filter_bestenc_init (CamelMimeFilter *f)
+camel_mime_filter_bestenc_init (CamelMimeFilter *f, CamelObjectClass *klass)
 {
 	reset(f);
 }

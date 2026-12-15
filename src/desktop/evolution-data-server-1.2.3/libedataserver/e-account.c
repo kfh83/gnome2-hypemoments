@@ -37,8 +37,10 @@ static GObjectClass *parent_class = NULL;
 static void finalize (GObject *);
 
 static void
-class_init (GObjectClass *object_class)
+class_init (gpointer klass, gpointer class_data)
 {
+	GObjectClass *object_class = G_OBJECT_CLASS (klass);
+
 	parent_class = g_type_class_ref (PARENT_TYPE);
 
 	/* virtual method override */
@@ -46,8 +48,10 @@ class_init (GObjectClass *object_class)
 }
 
 static void
-init (EAccount *account)
+init (GTypeInstance *instance, gpointer g_class)
 {
+	EAccount *account = E_ACCOUNT (instance);
+
 	account->id = g_new0 (EAccountIdentity, 1);
 	account->source = g_new0 (EAccountService, 1);
 	account->transport = g_new0 (EAccountService, 1);
@@ -106,24 +110,26 @@ finalize (GObject *object)
 GType
 e_account_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type_id)) {
 		static GTypeInfo const object_info = {
 			sizeof (EAccountClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) class_init,
+			class_init,
 			(GClassFinalizeFunc) NULL,
 			NULL,
 			sizeof (EAccount),
 			0,
-			(GInstanceInitFunc) init
+			init,
+			NULL
 		};
-		type = g_type_register_static (PARENT_TYPE, "EAccount", &object_info, 0);
+		GType type = g_type_register_static (PARENT_TYPE, "EAccount", &object_info, 0);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return type_id;
 }
 
 /**
@@ -171,7 +177,7 @@ xml_set_bool (xmlNodePtr node, const char *name, gboolean *val)
 	gboolean bool;
 	char *buf;
 
-	if ((buf = xmlGetProp (node, name))) {
+	if ((buf = (char*) xmlGetProp (node, BAD_CAST name))) {
 		bool = (!strcmp (buf, "true") || !strcmp (buf, "yes"));
 		xmlFree (buf);
 
@@ -190,7 +196,7 @@ xml_set_int (xmlNodePtr node, const char *name, int *val)
 	int number;
 	char *buf;
 
-	if ((buf = xmlGetProp (node, name))) {
+	if ((buf = (char*) xmlGetProp (node, BAD_CAST name))) {
 		number = strtol (buf, NULL, 10);
 		xmlFree (buf);
 
@@ -208,7 +214,7 @@ xml_set_prop (xmlNodePtr node, const char *name, char **val)
 {
 	char *buf, *new_val;
 
-	buf = xmlGetProp (node, name);
+	buf = (char*) xmlGetProp (node, BAD_CAST name);
 	new_val = g_strdup (buf);
 	xmlFree (buf);
 
@@ -230,7 +236,7 @@ xml_set_content (xmlNodePtr node, char **val)
 {
 	char *buf, *new_val;
 
-	buf = xmlNodeGetContent (node);
+	buf = (char*) xmlNodeGetContent (node);
         new_val = g_strdup (buf);
 	xmlFree (buf);
 
@@ -253,15 +259,15 @@ xml_set_identity (xmlNodePtr node, EAccountIdentity *id)
 	gboolean changed = FALSE;
 
 	for (node = node->children; node; node = node->next) {
-		if (!strcmp (node->name, "name"))
+		if (!strcmp ((const char*) node->name, "name"))
 			changed |= xml_set_content (node, &id->name);
-		else if (!strcmp (node->name, "addr-spec"))
+		else if (!strcmp ((const char*) node->name, "addr-spec"))
 			changed |= xml_set_content (node, &id->address);
-		else if (!strcmp (node->name, "reply-to"))
+		else if (!strcmp ((const char*) node->name, "reply-to"))
 			changed |= xml_set_content (node, &id->reply_to);
-		else if (!strcmp (node->name, "organization"))
+		else if (!strcmp ((const char*) node->name, "organization"))
 			changed |= xml_set_content (node, &id->organization);
-		else if (!strcmp (node->name, "signature")) {
+		else if (!strcmp ((const char*) node->name, "signature")) {
 			changed |= xml_set_bool (node, "auto", &id->auto_signature);
 			changed |= xml_set_int (node, "default", &id->def_signature);
 		}
@@ -286,7 +292,7 @@ xml_set_service (xmlNodePtr node, EAccountService *service)
 	}
 
 	for (node = node->children; node; node = node->next) {
-		if (!strcmp (node->name, "url")) {
+		if (!strcmp ((const char*) node->name, "url")) {
 			changed |= xml_set_content (node, &service->url);
 			break;
 		}
@@ -312,11 +318,11 @@ e_account_set_from_xml (EAccount *account, const char *xml)
 	xmlDocPtr doc;
 	gboolean changed = FALSE;
 
-	if (!(doc = xmlParseDoc ((char *)xml)))
+	if (!(doc = xmlParseDoc (BAD_CAST (char *)xml)))
 		return FALSE;
 
 	node = doc->children;
-	if (strcmp (node->name, "account") != 0) {
+	if (strcmp ((const char*) node->name, "account") != 0) {
 		xmlFreeDoc (doc);
 		return FALSE;
 	}
@@ -328,23 +334,23 @@ e_account_set_from_xml (EAccount *account, const char *xml)
 	changed |= xml_set_bool (node, "enabled", &account->enabled);
 
 	for (node = node->children; node; node = node->next) {
-		if (!strcmp (node->name, "identity")) {
+		if (!strcmp ((const char*) node->name, "identity")) {
 			changed |= xml_set_identity (node, account->id);
-		} else if (!strcmp (node->name, "source")) {
+		} else if (!strcmp ((const char*) node->name, "source")) {
 			changed |= xml_set_service (node, account->source);
-		} else if (!strcmp (node->name, "transport")) {
+		} else if (!strcmp ((const char*) node->name, "transport")) {
 			changed |= xml_set_service (node, account->transport);
-		} else if (!strcmp (node->name, "drafts-folder")) {
+		} else if (!strcmp ((const char*) node->name, "drafts-folder")) {
 			changed |= xml_set_content (node, &account->drafts_folder_uri);
-		} else if (!strcmp (node->name, "sent-folder")) {
+		} else if (!strcmp ((const char*) node->name, "sent-folder")) {
 			changed |= xml_set_content (node, &account->sent_folder_uri);
-		} else if (!strcmp (node->name, "auto-cc")) {
+		} else if (!strcmp ((const char*) node->name, "auto-cc")) {
 			changed |= xml_set_bool (node, "always", &account->always_cc);
 			changed |= xml_set_content (node, &account->cc_addrs);
-		} else if (!strcmp (node->name, "auto-bcc")) {
+		} else if (!strcmp ((const char*) node->name, "auto-bcc")) {
 			changed |= xml_set_bool (node, "always", &account->always_bcc);
 			changed |= xml_set_content (node, &account->bcc_addrs);
-		} else if (!strcmp (node->name, "pgp")) {
+		} else if (!strcmp ((const char*) node->name, "pgp")) {
 			changed |= xml_set_bool (node, "encrypt-to-self", &account->pgp_encrypt_to_self);
 			changed |= xml_set_bool (node, "always-trust", &account->pgp_always_trust);
 			changed |= xml_set_bool (node, "always-sign", &account->pgp_always_sign);
@@ -352,22 +358,22 @@ e_account_set_from_xml (EAccount *account, const char *xml)
 
 			if (node->children) {
 				for (cur = node->children; cur; cur = cur->next) {
-					if (!strcmp (cur->name, "key-id")) {
+					if (!strcmp ((const char*) cur->name, "key-id")) {
 						changed |= xml_set_content (cur, &account->pgp_key);
 						break;
 					}
 				}
 			}
-		} else if (!strcmp (node->name, "smime")) {
+		} else if (!strcmp ((const char*) node->name, "smime")) {
 			changed |= xml_set_bool (node, "sign-default", &account->smime_sign_default);
 			changed |= xml_set_bool (node, "encrypt-to-self", &account->smime_encrypt_to_self);
 			changed |= xml_set_bool (node, "encrypt-default", &account->smime_encrypt_default);
 
 			if (node->children) {
 				for (cur = node->children; cur; cur = cur->next) {
-					if (!strcmp (cur->name, "sign-key-id")) {
+					if (!strcmp ((const char*) cur->name, "sign-key-id")) {
 						changed |= xml_set_content (cur, &account->smime_sign_key);
-					} else if (!strcmp (cur->name, "encrypt-key-id")) {
+					} else if (!strcmp ((const char*) cur->name, "encrypt-key-id")) {
 						changed |= xml_set_content (cur, &account->smime_encrypt_key);
 						break;
 					}
@@ -467,73 +473,73 @@ e_account_to_xml (EAccount *account)
 	xmlDocPtr doc;
 	int n;
 
-	doc = xmlNewDoc ("1.0");
+	doc = xmlNewDoc (BAD_CAST "1.0");
 
-	root = xmlNewDocNode (doc, NULL, "account", NULL);
+	root = xmlNewDocNode (doc, NULL, BAD_CAST "account", NULL);
 	xmlDocSetRootElement (doc, root);
 
-	xmlSetProp (root, "name", account->name);
-	xmlSetProp (root, "uid", account->uid);
-	xmlSetProp (root, "enabled", account->enabled ? "true" : "false");
+	xmlSetProp (root, BAD_CAST "name", BAD_CAST account->name);
+	xmlSetProp (root, BAD_CAST "uid", BAD_CAST account->uid);
+	xmlSetProp (root, BAD_CAST "enabled", BAD_CAST (account->enabled ? "true" : "false"));
 
-	id = xmlNewChild (root, NULL, "identity", NULL);
+	id = xmlNewChild (root, NULL, BAD_CAST "identity", NULL);
 	if (account->id->name)
-		xmlNewTextChild (id, NULL, "name", account->id->name);
+		xmlNewTextChild (id, NULL, BAD_CAST "name", BAD_CAST account->id->name);
 	if (account->id->address)
-		xmlNewTextChild (id, NULL, "addr-spec", account->id->address);
+		xmlNewTextChild (id, NULL, BAD_CAST "addr-spec", BAD_CAST account->id->address);
 	if (account->id->reply_to)
-		xmlNewTextChild (id, NULL, "reply-to", account->id->reply_to);
+		xmlNewTextChild (id, NULL, BAD_CAST "reply-to", BAD_CAST account->id->reply_to);
 	if (account->id->organization)
-		xmlNewTextChild (id, NULL, "organization", account->id->organization);
+		xmlNewTextChild (id, NULL, BAD_CAST "organization", BAD_CAST account->id->organization);
 
-	node = xmlNewChild (id, NULL, "signature",NULL);
-	xmlSetProp (node, "auto", account->id->auto_signature ? "true" : "false");
+	node = xmlNewChild (id, NULL, BAD_CAST "signature",NULL);
+	xmlSetProp (node, BAD_CAST "auto", BAD_CAST (account->id->auto_signature ? "true" : "false"));
 	sprintf (buf, "%d", account->id->def_signature);
-	xmlSetProp (node, "default", buf);
+	xmlSetProp (node, BAD_CAST "default", BAD_CAST buf);
 
-	src = xmlNewChild (root, NULL, "source", NULL);
-	xmlSetProp (src, "save-passwd", account->source->save_passwd ? "true" : "false");
-	xmlSetProp (src, "keep-on-server", account->source->keep_on_server ? "true" : "false");
-	xmlSetProp (src, "auto-check", account->source->auto_check ? "true" : "false");
+	src = xmlNewChild (root, NULL, BAD_CAST "source", NULL);
+	xmlSetProp (src, BAD_CAST "save-passwd", BAD_CAST (account->source->save_passwd ? "true" : "false"));
+	xmlSetProp (src, BAD_CAST "keep-on-server", BAD_CAST (account->source->keep_on_server ? "true" : "false"));
+	xmlSetProp (src, BAD_CAST "auto-check", BAD_CAST (account->source->auto_check ? "true" : "false"));
 	sprintf (buf, "%d", account->source->auto_check_time);
-	xmlSetProp (src, "auto-check-timeout", buf);
+	xmlSetProp (src, BAD_CAST "auto-check-timeout", BAD_CAST buf);
 	if (account->source->url)
-		xmlNewTextChild (src, NULL, "url", account->source->url);
+		xmlNewTextChild (src, NULL, BAD_CAST "url", BAD_CAST account->source->url);
 
-	xport = xmlNewChild (root, NULL, "transport", NULL);
-	xmlSetProp (xport, "save-passwd", account->transport->save_passwd ? "true" : "false");
+	xport = xmlNewChild (root, NULL, BAD_CAST "transport", NULL);
+	xmlSetProp (xport, BAD_CAST "save-passwd", BAD_CAST (account->transport->save_passwd ? "true" : "false"));
 	if (account->transport->url)
-		xmlNewTextChild (xport, NULL, "url", account->transport->url);
+		xmlNewTextChild (xport, NULL, BAD_CAST "url", BAD_CAST account->transport->url);
 
-	xmlNewTextChild (root, NULL, "drafts-folder", account->drafts_folder_uri);
-	xmlNewTextChild (root, NULL, "sent-folder", account->sent_folder_uri);
+	xmlNewTextChild (root, NULL, BAD_CAST "drafts-folder", BAD_CAST account->drafts_folder_uri);
+	xmlNewTextChild (root, NULL, BAD_CAST "sent-folder", BAD_CAST account->sent_folder_uri);
 
-	node = xmlNewChild (root, NULL, "auto-cc", NULL);
-	xmlSetProp (node, "always", account->always_cc ? "true" : "false");
+	node = xmlNewChild (root, NULL, BAD_CAST "auto-cc", NULL);
+	xmlSetProp (node, BAD_CAST "always", BAD_CAST (account->always_cc ? "true" : "false"));
 	if (account->cc_addrs)
-		xmlNewTextChild (node, NULL, "recipients", account->cc_addrs);
+		xmlNewTextChild (node, NULL, BAD_CAST "recipients", BAD_CAST account->cc_addrs);
 
-	node = xmlNewChild (root, NULL, "auto-bcc", NULL);
-	xmlSetProp (node, "always", account->always_bcc ? "true" : "false");
+	node = xmlNewChild (root, NULL, BAD_CAST "auto-bcc", NULL);
+	xmlSetProp (node, BAD_CAST "always", BAD_CAST (account->always_bcc ? "true" : "false"));
 	if (account->bcc_addrs)
-		xmlNewTextChild (node, NULL, "recipients", account->bcc_addrs);
+		xmlNewTextChild (node, NULL, BAD_CAST "recipients", BAD_CAST account->bcc_addrs);
 
-	node = xmlNewChild (root, NULL, "pgp", NULL);
-	xmlSetProp (node, "encrypt-to-self", account->pgp_encrypt_to_self ? "true" : "false");
-	xmlSetProp (node, "always-trust", account->pgp_always_trust ? "true" : "false");
-	xmlSetProp (node, "always-sign", account->pgp_always_sign ? "true" : "false");
-	xmlSetProp (node, "no-imip-sign", account->pgp_no_imip_sign ? "true" : "false");
+	node = xmlNewChild (root, NULL, BAD_CAST "pgp", NULL);
+	xmlSetProp (node, BAD_CAST "encrypt-to-self", BAD_CAST (account->pgp_encrypt_to_self ? "true" : "false"));
+	xmlSetProp (node, BAD_CAST "always-trust", BAD_CAST (account->pgp_always_trust ? "true" : "false"));
+	xmlSetProp (node, BAD_CAST "always-sign", BAD_CAST (account->pgp_always_sign ? "true" : "false"));
+	xmlSetProp (node, BAD_CAST "no-imip-sign", BAD_CAST (account->pgp_no_imip_sign ? "true" : "false"));
 	if (account->pgp_key)
-		xmlNewTextChild (node, NULL, "key-id", account->pgp_key);
+		xmlNewTextChild (node, NULL, BAD_CAST "key-id", BAD_CAST account->pgp_key);
 
-	node = xmlNewChild (root, NULL, "smime", NULL);
-	xmlSetProp (node, "sign-default", account->smime_sign_default ? "true" : "false");
-	xmlSetProp (node, "encrypt-default", account->smime_encrypt_default ? "true" : "false");
-	xmlSetProp (node, "encrypt-to-self", account->smime_encrypt_to_self ? "true" : "false");
+	node = xmlNewChild (root, NULL, BAD_CAST "smime", NULL);
+	xmlSetProp (node, BAD_CAST "sign-default", BAD_CAST (account->smime_sign_default ? "true" : "false"));
+	xmlSetProp (node, BAD_CAST "encrypt-default", BAD_CAST (account->smime_encrypt_default ? "true" : "false"));
+	xmlSetProp (node, BAD_CAST "encrypt-to-self", BAD_CAST (account->smime_encrypt_to_self ? "true" : "false"));
 	if (account->smime_sign_key)
-		xmlNewTextChild (node, NULL, "sign-key-id", account->smime_sign_key);
+		xmlNewTextChild (node, NULL, BAD_CAST "sign-key-id", BAD_CAST account->smime_sign_key);
 	if (account->smime_encrypt_key)
-		xmlNewTextChild (node, NULL, "encrypt-key-id", account->smime_encrypt_key);
+		xmlNewTextChild (node, NULL, BAD_CAST "encrypt-key-id", BAD_CAST account->smime_encrypt_key);
 
 	xmlDocDumpMemory (doc, &xmlbuf, &n);
 	xmlFreeDoc (doc);
@@ -563,11 +569,11 @@ e_account_uid_from_xml (const char *xml)
 	xmlDocPtr doc;
 	char *uid = NULL;
 
-	if (!(doc = xmlParseDoc ((char *)xml)))
+	if (!(doc = xmlParseDoc (BAD_CAST (char *)xml)))
 		return NULL;
 
 	node = doc->children;
-	if (strcmp (node->name, "account") != 0) {
+	if (strcmp ((const char*) node->name, "account") != 0) {
 		xmlFreeDoc (doc);
 		return NULL;
 	}

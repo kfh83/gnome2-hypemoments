@@ -48,7 +48,7 @@
 #define CAMEL_CERTDB_VERSION  0x100
 
 static void camel_certdb_class_init (CamelCertDBClass *klass);
-static void camel_certdb_init       (CamelCertDB *certdb);
+static void camel_certdb_init       (CamelCertDB *certdb, CamelObjectClass *klass);
 static void camel_certdb_finalize   (CamelObject *obj);
 
 static int certdb_header_load (CamelCertDB *certdb, FILE *istream);
@@ -102,7 +102,7 @@ camel_certdb_class_init (CamelCertDBClass *klass)
 }
 
 static void
-camel_certdb_init (CamelCertDB *certdb)
+camel_certdb_init (CamelCertDB *certdb, CamelObjectClass *klass)
 {
 	certdb->priv = g_malloc (sizeof (struct _CamelCertDBPrivate));
 	
@@ -117,10 +117,10 @@ camel_certdb_init (CamelCertDB *certdb)
 	certdb->certs = g_ptr_array_new ();
 	certdb->cert_hash = g_hash_table_new (g_str_hash, g_str_equal);
 	
-	certdb->priv->db_lock = g_mutex_new ();
-	certdb->priv->io_lock = g_mutex_new ();
-	certdb->priv->alloc_lock = g_mutex_new ();
-	certdb->priv->ref_lock = g_mutex_new ();
+	g_mutex_init (&certdb->priv->db_lock);
+	g_mutex_init (&certdb->priv->io_lock);
+	g_mutex_init (&certdb->priv->alloc_lock);
+	g_mutex_init (&certdb->priv->ref_lock);
 }
 
 static void
@@ -143,10 +143,10 @@ camel_certdb_finalize (CamelObject *obj)
 	if (certdb->cert_chunks)
 		e_memchunk_destroy (certdb->cert_chunks);
 	
-	g_mutex_free (p->db_lock);
-	g_mutex_free (p->io_lock);
-	g_mutex_free (p->alloc_lock);
-	g_mutex_free (p->ref_lock);
+	g_mutex_clear (&p->db_lock);
+	g_mutex_clear (&p->io_lock);
+	g_mutex_clear (&p->alloc_lock);
+	g_mutex_clear (&p->ref_lock);
 	
 	g_free (p);
 }
@@ -256,7 +256,7 @@ camel_certdb_load (CamelCertDB *certdb)
 {
 	CamelCert *cert;
 	FILE *in;
-	int i;
+	guint i;
 	
 	g_return_val_if_fail (CAMEL_IS_CERTDB (certdb), -1);
 	g_return_val_if_fail (certdb->filename, -1);
@@ -331,7 +331,8 @@ camel_certdb_save (CamelCertDB *certdb)
 {
 	CamelCert *cert;
 	char *filename;
-	int fd, i;
+	int fd, err;
+	guint32 i;
 	FILE *out;
 	
 	g_return_val_if_fail (CAMEL_IS_CERTDB (certdb), -1);
@@ -346,10 +347,10 @@ camel_certdb_save (CamelCertDB *certdb)
 	
 	out = fdopen (fd, "w");
 	if (out == NULL) {
-		i = errno;
+		err = errno;
 		close (fd);
 		unlink (filename);
-		errno = i;
+		errno = err;
 		return -1;
 	}
 	
@@ -369,10 +370,10 @@ camel_certdb_save (CamelCertDB *certdb)
 	CAMEL_CERTDB_UNLOCK (certdb, io_lock);
 	
 	if (fflush (out) != 0 || fsync (fileno (out)) == -1) {
-		i = errno;
+		err = errno;
 		fclose (out);
 		unlink (filename);
-		errno = i;
+		errno = err;
 		return -1;
 	}
 	
@@ -558,7 +559,7 @@ void
 camel_certdb_clear (CamelCertDB *certdb)
 {
 	CamelCert *cert;
-	int i;
+	guint i;
 	
 	g_return_if_fail (CAMEL_IS_CERTDB (certdb));
 	

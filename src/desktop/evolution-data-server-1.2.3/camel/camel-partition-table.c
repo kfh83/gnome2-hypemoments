@@ -61,7 +61,7 @@ camel_partition_table_class_init(CamelPartitionTableClass *klass)
 }
 
 static void
-camel_partition_table_init(CamelPartitionTable *cpi)
+camel_partition_table_init(CamelPartitionTable *cpi, CamelObjectClass *klass)
 {
 	struct _CamelPartitionTablePrivate *p;
 
@@ -169,7 +169,7 @@ static CamelBlock *find_partition(CamelPartitionTable *cpi, camel_hash_t id, int
 						break;
 					index -= jump;
 				} else {
-					if (index >= ptb->used-1)
+					if ((guint32)index >= ptb->used-1)
 						break;
 					index += jump;
 				}
@@ -250,12 +250,9 @@ int
 camel_partition_table_sync(CamelPartitionTable *cpi)
 {
 	CamelBlock *bl, *bn;
-	struct _CamelPartitionTablePrivate *p;
 	int ret = 0;
 
 	CAMEL_PARTITION_TABLE_LOCK(cpi, lock);
-
-	p = cpi->priv;
 
 	if (cpi->blocks) {
 		bl = (CamelBlock *)cpi->partition.head;
@@ -281,7 +278,8 @@ camel_key_t camel_partition_table_lookup(CamelPartitionTable *cpi, const char *k
 	CamelBlock *block, *ptblock;
 	camel_hash_t hashid;
 	camel_key_t keyid = 0;
-	int index, i;
+	int index;
+	guint32 i;
 
 	hashid = hash_key(key);
 
@@ -324,8 +322,8 @@ void camel_partition_table_remove(CamelPartitionTable *cpi, const char *key)
 	CamelPartitionMapBlock *ptb;
 	CamelBlock *block, *ptblock;
 	camel_hash_t hashid;
-	camel_key_t keyid = 0;
-	int index, i;
+	int index;
+	guint32 i;
 
 	hashid = hash_key(key);
 
@@ -349,7 +347,6 @@ void camel_partition_table_remove(CamelPartitionTable *cpi, const char *key)
 		if (pkb->keys[i].hashid == hashid) {
 			/* !! need to: lookup and compare string value */
 			/* get_key() if key == key ... */
-			keyid = pkb->keys[i].keyid;
 
 			/* remove this key */
 			pkb->used--;
@@ -431,7 +428,7 @@ camel_partition_table_add(CamelPartitionTable *cpi, const char *key, camel_key_t
 				goto fail;
 			pkb = (CamelPartitionKeyBlock *)&pblock->data;
 		}
-		if (index < (ptb->used-1)) {
+		if ((guint32)index < (ptb->used-1)) {
 			nblock = camel_block_file_get_block(cpi->blocks, ptb->partition[index+1].blockid);
 			if (nblock == NULL) {
 				if (pblock)
@@ -609,7 +606,7 @@ camel_key_table_class_init(CamelKeyTableClass *klass)
 }
 
 static void
-camel_key_table_init(CamelKeyTable *ki)
+camel_key_table_init(CamelKeyTable *ki, CamelObjectClass *klass)
 {
 	struct _CamelKeyTablePrivate *p;
 
@@ -817,7 +814,7 @@ camel_key_table_set_flags(CamelKeyTable *ki, camel_key_t keyid, unsigned int fla
 {
 	CamelBlock *bl;
 	camel_block_t blockid;
-	int index;
+	guint index;
 	CamelKeyBlock *kb;
 	unsigned int old;
 
@@ -833,7 +830,7 @@ camel_key_table_set_flags(CamelKeyTable *ki, camel_key_t keyid, unsigned int fla
 	kb = (CamelKeyBlock *)&bl->data;
 
 	g_assert(kb->used < 127);
-	g_assert(index < kb->used);
+	g_assert((guint32)index < kb->used);
 
 	CAMEL_KEY_TABLE_LOCK(ki, lock);
 
@@ -875,7 +872,7 @@ camel_key_table_lookup(CamelKeyTable *ki, camel_key_t keyid, char **keyp, unsign
 
 #if 1
 	g_assert(kb->used < 127); /* this should be more accurate */
-	g_assert(index < kb->used);
+	g_assert((guint32)index < kb->used);
 #else
 	if (kb->used >=127 || index >= kb->used) {
 		g_warning("Block %x: Invalid index or content: index %d used %d\n", blockid, index, kb->used);
@@ -914,7 +911,7 @@ camel_key_table_next(CamelKeyTable *ki, camel_key_t next, char **keyp, unsigned 
 	CamelBlock *bl;
 	CamelKeyBlock *kb;
 	camel_block_t blockid;
-	int index;
+	guint index;
 
 	if (keyp)
 		*keyp = 0;

@@ -13,7 +13,7 @@
 #include "e-cal-backend-sync.h"
 
 struct _ECalBackendSyncPrivate {
-	GMutex *sync_mutex;
+	GMutex sync_mutex;
 
 	gboolean mutex_lock;
 };
@@ -21,10 +21,10 @@ struct _ECalBackendSyncPrivate {
 #define LOCK_WRAPPER(func, args) \
   g_assert (E_CAL_BACKEND_SYNC_GET_CLASS (backend)->func); \
   if (backend->priv->mutex_lock) \
-    g_mutex_lock (backend->priv->sync_mutex); \
+    g_mutex_lock (&backend->priv->sync_mutex); \
   status = (* E_CAL_BACKEND_SYNC_GET_CLASS (backend)->func) args; \
   if (backend->priv->mutex_lock) \
-    g_mutex_unlock (backend->priv->sync_mutex); \
+    g_mutex_unlock (&backend->priv->sync_mutex); \
   return status;
 
 static GObjectClass *parent_class;
@@ -488,8 +488,7 @@ _e_cal_backend_send_objects (ECalBackend *backend, EDataCal *cal, const char *ca
 	status = e_cal_backend_sync_send_objects (E_CAL_BACKEND_SYNC (backend), cal, calobj, &users, &modified_calobj);
 	e_data_cal_notify_objects_sent (cal, status, users, modified_calobj);
 
-	g_list_foreach (users, (GFunc) g_free, NULL);
-	g_list_free (users);
+	g_list_free_full (users, g_free);
 	g_free (modified_calobj);
 }
 
@@ -607,12 +606,12 @@ _e_cal_backend_get_free_busy (ECalBackend *backend, EDataCal *cal, GList *users,
 }
 
 static void
-e_cal_backend_sync_init (ECalBackendSync *backend)
+e_cal_backend_sync_init (ECalBackendSync *backend, gpointer g_class)
 {
 	ECalBackendSyncPrivate *priv;
 
-	priv             = g_new0 (ECalBackendSyncPrivate, 1);
-	priv->sync_mutex = g_mutex_new ();
+	priv = g_new0 (ECalBackendSyncPrivate, 1);
+	g_mutex_init (&priv->sync_mutex);
 
 	backend->priv = priv;
 }
@@ -625,7 +624,7 @@ e_cal_backend_sync_dispose (GObject *object)
 	backend = E_CAL_BACKEND_SYNC (object);
 
 	if (backend->priv) {
-		g_mutex_free (backend->priv->sync_mutex);
+		g_mutex_clear (&backend->priv->sync_mutex);
 		g_free (backend->priv);
 
 		backend->priv = NULL;
@@ -635,7 +634,7 @@ e_cal_backend_sync_dispose (GObject *object)
 }
 
 static void
-e_cal_backend_sync_class_init (ECalBackendSyncClass *klass)
+e_cal_backend_sync_class_init (ECalBackendSyncClass *klass, gpointer class_data)
 {
 	GObjectClass *object_class;
 	ECalBackendClass *backend_class = E_CAL_BACKEND_CLASS (klass);
@@ -687,7 +686,8 @@ e_cal_backend_sync_get_type (void)
 			NULL, /* class_data */
 			sizeof (ECalBackendSync),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) e_cal_backend_sync_init
+			(GInstanceInitFunc) e_cal_backend_sync_init,
+			NULL
 		};
 
 		type = g_type_register_static (E_TYPE_CAL_BACKEND, "ECalBackendSync", &info, 0);

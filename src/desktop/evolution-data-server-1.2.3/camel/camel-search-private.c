@@ -44,7 +44,7 @@
 #include "camel-search-private.h"
 #include "camel-i18n.h"
 
-#include <glib/gunicode.h>
+#include <glib.h>
 
 #define d(x)
 
@@ -249,7 +249,7 @@ camel_ustrstrcase (const char *haystack, const char *needle)
 	
 	puni = nuni = g_alloca (sizeof (gunichar) * strlen (needle));
 	
-	p = needle;
+	p = (const unsigned char *)needle;
 	while ((u = camel_utf8_getc(&p)))
 		*puni++ = g_unichar_tolower (u);
 	
@@ -280,7 +280,7 @@ camel_ustrstrcase (const char *haystack, const char *needle)
 			}
 			
 			if (nuni + npos == puni)
-				return p;
+				return (const char *)p;
 		}
 	}
 	
@@ -509,7 +509,7 @@ camel_search_message_body_contains (CamelDataWrapper *object, regex_t *pattern)
 		
 		camel_data_wrapper_write_to_stream (containee, CAMEL_STREAM (mem));
 		camel_stream_write (CAMEL_STREAM (mem), "", 1);
-		truth = regexec (pattern, mem->buffer->data, 0, NULL, 0) == 0;
+		truth = regexec (pattern, (const char*) mem->buffer->data, 0, NULL, 0) == 0;
 		camel_object_unref (mem);
 	}
 	
@@ -621,14 +621,14 @@ camel_search_words_simple(struct _camel_search_words *wordin)
 			word->word = g_strdup(wordin->words[i]->word);
 			g_ptr_array_add(list, word);
 		} else {
-			ptr = wordin->words[i]->word;
+			ptr = (const unsigned char *)wordin->words[i]->word;
 			start = last = ptr;
 			do {
 				c = camel_utf8_getc(&ptr);
 				if (c == 0 || !g_unichar_isalnum(c)) {
 					if (last > start) {
 						word = g_malloc0(sizeof(*word));
-						word->word = g_strndup(start, last-start);
+						word->word = g_strndup((const char*) start, last-start);
 						word->type = type;
 						g_ptr_array_add(list, word);
 						all |= type;

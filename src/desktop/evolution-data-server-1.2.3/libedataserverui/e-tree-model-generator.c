@@ -46,9 +46,12 @@ G_STMT_START {                                              \
 	(iter)->user_data2 = GINT_TO_POINTER (index);       \
 } G_STMT_END
 
-static void         e_tree_model_generator_init            (ETreeModelGenerator      *tree_model_generator);
-static void         e_tree_model_generator_class_init      (ETreeModelGeneratorClass *class);
-static void         e_tree_model_generator_tree_model_init (GtkTreeModelIface  *iface);
+static void         e_tree_model_generator_init            (GTypeInstance            *instance,
+							    gpointer                  g_class);
+static void         e_tree_model_generator_class_init      (gpointer                  g_class,
+							    gpointer                  class_data);
+static void         e_tree_model_generator_tree_model_init (gpointer                  g_iface,
+							    gpointer                  iface_data);
 static void         e_tree_model_generator_finalize        (GObject            *object);
 static guint        e_tree_model_generator_get_flags       (GtkTreeModel       *tree_model);
 static gint         e_tree_model_generator_get_n_columns   (GtkTreeModel       *tree_model);
@@ -160,46 +163,48 @@ e_tree_model_generator_set_property (GObject *object, guint prop_id,
 GType
 e_tree_model_generator_get_type (void)
 {
-	static GType tree_model_generator_type = 0;
+	static gsize tree_model_generator_type_id = 0;
 
-	if (!tree_model_generator_type) {
+	if (g_once_init_enter (&tree_model_generator_type_id)) {
 		static const GTypeInfo tree_model_generator_info =
 		{
 			sizeof (ETreeModelGeneratorClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) e_tree_model_generator_class_init,
+			e_tree_model_generator_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (ETreeModelGenerator),
 			0,
-			(GInstanceInitFunc) e_tree_model_generator_init,
+			e_tree_model_generator_init,
+			NULL
 		};
 
 		static const GInterfaceInfo tree_model_info =
 		{
-			(GInterfaceInitFunc) e_tree_model_generator_tree_model_init,
+			e_tree_model_generator_tree_model_init,
 			NULL,
 			NULL
 		};
 
-		tree_model_generator_type = g_type_register_static (G_TYPE_OBJECT, "ETreeModelGenerator",
-								    &tree_model_generator_info, 0);
+		GType tree_model_generator_type = g_type_register_static (G_TYPE_OBJECT, "ETreeModelGenerator",
+									  &tree_model_generator_info, 0);
 		g_type_add_interface_static (tree_model_generator_type,
 					     GTK_TYPE_TREE_MODEL,
 					     &tree_model_info);
+		g_once_init_leave (&tree_model_generator_type_id, tree_model_generator_type);
 	}
 
-	return tree_model_generator_type;
+	return tree_model_generator_type_id;
 }
 
 static void
-e_tree_model_generator_class_init (ETreeModelGeneratorClass *class)
+e_tree_model_generator_class_init (gpointer g_class, gpointer class_data)
 {
 	GObjectClass *object_class;
 
-	parent_class = g_type_class_peek_parent (class);
-	object_class = (GObjectClass *) class;
+	parent_class = g_type_class_peek_parent (g_class);
+	object_class = (GObjectClass *) g_class;
 
 	object_class->get_property = e_tree_model_generator_get_property;
 	object_class->set_property = e_tree_model_generator_set_property;
@@ -214,8 +219,9 @@ e_tree_model_generator_class_init (ETreeModelGeneratorClass *class)
 }
 
 static void
-e_tree_model_generator_tree_model_init (GtkTreeModelIface *iface)
+e_tree_model_generator_tree_model_init (gpointer g_iface, gpointer iface_data)
 {
+	GtkTreeModelIface *iface = g_iface;
 	iface->get_flags       = e_tree_model_generator_get_flags;
 	iface->get_n_columns   = e_tree_model_generator_get_n_columns;
 	iface->get_column_type = e_tree_model_generator_get_column_type;
@@ -231,8 +237,10 @@ e_tree_model_generator_tree_model_init (GtkTreeModelIface *iface)
 }
 
 static void
-e_tree_model_generator_init (ETreeModelGenerator *tree_model_generator)
+e_tree_model_generator_init (GTypeInstance *instance, gpointer g_class)
 {
+	ETreeModelGenerator *tree_model_generator = E_TREE_MODEL_GENERATOR (instance);
+
 	tree_model_generator->stamp      = g_random_int ();
 	tree_model_generator->root_nodes = g_array_new (FALSE, FALSE, sizeof (Node));
 }
@@ -308,7 +316,7 @@ generated_offset_to_child_offset (GArray *group, gint offset, gint *internal_off
 {
 	gboolean success      = FALSE;
 	gint     accum_offset = 0;
-	gint     i;
+	guint    i;
 
 	for (i = 0; i < group->len; i++) {
 		Node *node = &g_array_index (group, Node, i);
@@ -336,7 +344,7 @@ child_offset_to_generated_offset (GArray *group, gint offset)
 	gint accum_offset = 0;
 	gint i;
 
-	for (i = 0; i < group->len && i < offset; i++) {
+	for (i = 0; i < (gint) group->len && i < offset; i++) {
 		Node *node = &g_array_index (group, Node, i);
 
 		accum_offset += node->n_generated;
@@ -349,7 +357,7 @@ static gint
 count_generated_nodes (GArray *group)
 {
 	gint accum_offset = 0;
-	gint i;
+	guint i;
 
 	for (i = 0; i < group->len; i++) {
 		Node *node = &g_array_index (group, Node, i);
@@ -367,7 +375,7 @@ count_generated_nodes (GArray *group)
 static void
 release_node_map (GArray *group)
 {
-	gint i;
+	guint i;
 
 	for (i = 0; i < group->len; i++) {
 		Node *node = &g_array_index (group, Node, i);
@@ -432,14 +440,14 @@ get_first_visible_index_from (GArray *group, gint index)
 {
 	gint i;
 
-	for (i = index; i < group->len; i++) {
+	for (i = index; i < (gint) group->len; i++) {
 		Node *node = &g_array_index (group, Node, i);
 
 		if (node->n_generated)
 			break;
 	}
 
-	if (i >= group->len)
+	if (i >= (gint) group->len)
 		i = -1;
 
 	return i;
@@ -456,7 +464,6 @@ get_node_by_child_path (ETreeModelGenerator *tree_model_generator, GtkTreePath *
 
 	for (depth = 0; depth < gtk_tree_path_get_depth (path); depth++) {
 		gint  index;
-		gint  generated_index;
 
 		if (!group) {
 			g_warning ("ETreeModelGenerator got unknown child element!");
@@ -511,12 +518,12 @@ create_node_at_child_path (ETreeModelGenerator *tree_model_generator, GtkTreePat
 
 	index = gtk_tree_path_get_indices (path) [gtk_tree_path_get_depth (path) - 1];
 	ETMG_DEBUG (g_print ("Inserting index %d into group of length %d\n", index, group->len));
-	index = MIN (index, group->len);
+	index = MIN (index, (gint) group->len);
 
 	append_node (group);
 
 	if (group->len - 1 - index > 0) {
-		gint i;
+		guint i;
 
 		memmove ((Node *) group->data + index + 1,
 			 (Node *) group->data + index,
@@ -526,7 +533,7 @@ create_node_at_child_path (ETreeModelGenerator *tree_model_generator, GtkTreePat
 		for (i = index + 1; i < group->len; i++) {
 			Node   *node = &g_array_index (group, Node, i);
 			GArray *child_group;
-			gint    j;
+			guint   j;
 
 			child_group = node->child_nodes;
 			if (!child_group)
@@ -573,12 +580,11 @@ static void
 delete_node_at_child_path (ETreeModelGenerator *tree_model_generator, GtkTreePath *path)
 {
 	GtkTreePath *parent_path;
-	gint         parent_index;
 	GArray      *parent_group;
 	GArray      *group;
-	gint         index;
+	guint        index;
 	Node        *node;
-	gint         i;
+	guint        i;
 
 	parent_path = gtk_tree_path_copy (path);
 	gtk_tree_path_up (parent_path);
@@ -586,10 +592,8 @@ delete_node_at_child_path (ETreeModelGenerator *tree_model_generator, GtkTreePat
 
 	if (node) {
 		group = node->child_nodes;
-		parent_index = gtk_tree_path_get_indices (parent_path) [gtk_tree_path_get_depth (parent_path) - 1];
 	} else {
 		group = tree_model_generator->root_nodes;
-		parent_index = -1;
 	}
 
 	gtk_tree_path_free (parent_path);
@@ -610,7 +614,7 @@ delete_node_at_child_path (ETreeModelGenerator *tree_model_generator, GtkTreePat
 	for (i = index; i < group->len; i++) {
 		Node   *node = &g_array_index (group, Node, i);
 		GArray *child_group;
-		gint    j;
+		guint   j;
 
 		child_group = node->child_nodes;
 		if (!child_group)
@@ -671,7 +675,6 @@ child_row_inserted (ETreeModelGenerator *tree_model_generator, GtkTreePath *path
 	GtkTreePath *generated_path;
 	Node        *node;
 	gint         n_generated;
-	gint         i;
 
 	if (tree_model_generator->generate_func)
 		n_generated =
@@ -881,7 +884,7 @@ e_tree_model_generator_convert_iter_to_child_iter (ETreeModelGenerator *tree_mod
 {
 	GtkTreePath *path;
 	GArray      *group;
-	gint         generator_index;
+	ETMG_DEBUG (gint generator_index;)
 	gint         index;
 	gint         internal_offset;
 
@@ -891,7 +894,7 @@ e_tree_model_generator_convert_iter_to_child_iter (ETreeModelGenerator *tree_mod
 	path = gtk_tree_path_new ();
 	ITER_GET (generator_iter, &group, &index);
 
-	generator_index = index;
+	ETMG_DEBUG (generator_index = index;)
 	index = generated_offset_to_child_offset (group, index, &internal_offset);
 	gtk_tree_path_prepend_index (path, index);
 
@@ -899,7 +902,6 @@ e_tree_model_generator_convert_iter_to_child_iter (ETreeModelGenerator *tree_mod
 
 	while (group) {
 		Node *node = &g_array_index (group, Node, index);
-		gint  generated_index;
 
 		group = node->parent_group;
 		index = node->parent_index;
@@ -1111,7 +1113,7 @@ e_tree_model_generator_iter_has_child (GtkTreeModel *tree_model,
 
 	ITER_GET (iter, &group, &index);
 	index = generated_offset_to_child_offset (group, index, NULL);
-	if (!index < 0)
+	if (index < 0)
 		return FALSE;
 
 	node = &g_array_index (group, Node, index);

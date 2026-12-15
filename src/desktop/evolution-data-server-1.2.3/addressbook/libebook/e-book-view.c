@@ -207,8 +207,10 @@ e_book_view_stop (EBookView *book_view)
 }
 
 static void
-e_book_view_init (EBookView *book_view)
+e_book_view_init (GTypeInstance *instance, gpointer g_class)
 {
+	EBookView *book_view = E_BOOK_VIEW (instance);
+
 	book_view->priv                      = g_new0 (EBookViewPrivate, 1);
 	book_view->priv->book                = NULL;
 	book_view->priv->corba_book_view     = CORBA_OBJECT_NIL;
@@ -257,7 +259,7 @@ e_book_view_dispose (GObject *object)
 }
 
 static void
-e_book_view_class_init (EBookViewClass *klass)
+e_book_view_class_init (gpointer klass, gpointer class_data)
 {
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
@@ -329,12 +331,13 @@ e_book_view_get_type (void)
 			sizeof (EBookViewClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc)  e_book_view_class_init,
+			e_book_view_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EBookView),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) e_book_view_init
+			e_book_view_init,
+			NULL  /* value_table */
 		};
 
 		type = g_type_register_static (G_TYPE_OBJECT, "EBookView", &info, 0);

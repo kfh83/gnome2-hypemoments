@@ -51,7 +51,7 @@ static int spool_summary_check(CamelLocalSummary *cls, CamelFolderChangeInfo *ch
 static int spool_summary_sync_full(CamelMboxSummary *cls, gboolean expunge, CamelFolderChangeInfo *changeinfo, CamelException *ex);
 
 static void camel_spool_summary_class_init (CamelSpoolSummaryClass *klass);
-static void camel_spool_summary_init       (CamelSpoolSummary *obj);
+static void camel_spool_summary_init       (CamelSpoolSummary *obj, CamelObjectClass *klass);
 static void camel_spool_summary_finalise   (CamelObject *obj);
 
 static CamelFolderSummaryClass *camel_spool_summary_parent;
@@ -89,7 +89,7 @@ camel_spool_summary_class_init(CamelSpoolSummaryClass *klass)
 }
 
 static void
-camel_spool_summary_init(CamelSpoolSummary *obj)
+camel_spool_summary_init(CamelSpoolSummary *obj, CamelObjectClass *klass)
 {
 	struct _CamelFolderSummary *s = (CamelFolderSummary *)obj;
 	

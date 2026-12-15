@@ -41,27 +41,27 @@ static gint imap_url_equal (gconstpointer a, gconstpointer b);
 
 CamelProviderConfEntry imap_conf_entries[] = {
 	{ CAMEL_PROVIDER_CONF_SECTION_START, "mailcheck", NULL,
-	  N_("Checking for New Mail") },
+	  N_("Checking for New Mail"), NULL },
 	{ CAMEL_PROVIDER_CONF_CHECKBOX, "check_all", NULL,
 	  N_("C_heck for new messages in all folders"), "1" },
-	{ CAMEL_PROVIDER_CONF_SECTION_END },
+	{ CAMEL_PROVIDER_CONF_SECTION_END, NULL, NULL, NULL, NULL },
 	{ CAMEL_PROVIDER_CONF_SECTION_START, "cmdsection", NULL,
-	  N_("Connection to Server") },
+	  N_("Connection to Server"), NULL },
 	{ CAMEL_PROVIDER_CONF_CHECKBOX, "use_command", NULL,
 	  N_("_Use custom command to connect to server"), "0" },
 	{ CAMEL_PROVIDER_CONF_ENTRY, "command", "use_command",
 	  N_("Command:"), "ssh -C -l %u %h exec /usr/sbin/imapd" },
-	{ CAMEL_PROVIDER_CONF_SECTION_END },
+	{ CAMEL_PROVIDER_CONF_SECTION_END, NULL, NULL, NULL, NULL },
 	{ CAMEL_PROVIDER_CONF_SECTION_START, "folders", NULL,
-	  N_("Folders") },
+	  N_("Folders"), NULL },
 	{ CAMEL_PROVIDER_CONF_CHECKBOX, "use_lsub", NULL,
 	  N_("_Show only subscribed folders"), "1" },
 	{ CAMEL_PROVIDER_CONF_CHECKBOX, "override_namespace", NULL,
 	  N_("O_verride server-supplied folder namespace"), "0" },
 	{ CAMEL_PROVIDER_CONF_ENTRY, "namespace", "override_namespace",
-	  N_("Namespace") },
-	{ CAMEL_PROVIDER_CONF_SECTION_END },
-	{ CAMEL_PROVIDER_CONF_SECTION_START, "general", NULL, N_("Options") },
+	  N_("Namespace"), NULL },
+	{ CAMEL_PROVIDER_CONF_SECTION_END, NULL, NULL, NULL, NULL },
+	{ CAMEL_PROVIDER_CONF_SECTION_START, "general", NULL, N_("Options"), NULL },
 	{ CAMEL_PROVIDER_CONF_CHECKBOX, "filter", NULL,
 	  N_("_Apply filters to new messages in INBOX on this server"), "0" },
 	{ CAMEL_PROVIDER_CONF_CHECKBOX, "filter_junk", NULL,
@@ -70,26 +70,24 @@ CamelProviderConfEntry imap_conf_entries[] = {
 	  N_("Only check for Junk messa_ges in the INBOX folder"), "0" },
 	{ CAMEL_PROVIDER_CONF_CHECKBOX, "offline_sync", NULL,
 	  N_("Automatically synchroni_ze remote mail locally"), "0" },
-	{ CAMEL_PROVIDER_CONF_SECTION_END },
-	{ CAMEL_PROVIDER_CONF_END }
+	{ CAMEL_PROVIDER_CONF_SECTION_END, NULL, NULL, NULL, NULL },
+	{ CAMEL_PROVIDER_CONF_END, NULL, NULL, NULL, NULL }
 };
 
 static CamelProvider imap_provider = {
-	"imap",
-	N_("IMAP"),
+	.protocol = "imap",
+	.name = N_("IMAP"),
 
-	N_("For reading and storing mail on IMAP servers."),
+	.description = N_("For reading and storing mail on IMAP servers."),
 
-	"mail",
+	.domain = "mail",
 
-	CAMEL_PROVIDER_IS_REMOTE | CAMEL_PROVIDER_IS_SOURCE |
+	.flags = CAMEL_PROVIDER_IS_REMOTE | CAMEL_PROVIDER_IS_SOURCE |
 	CAMEL_PROVIDER_IS_STORAGE | CAMEL_PROVIDER_SUPPORTS_SSL,
 
-	CAMEL_URL_NEED_USER | CAMEL_URL_NEED_HOST | CAMEL_URL_ALLOW_AUTH,
+	.url_flags = CAMEL_URL_NEED_USER | CAMEL_URL_NEED_HOST | CAMEL_URL_ALLOW_AUTH,
 
-	imap_conf_entries,
-
-	/* ... */
+	.extra_conf = imap_conf_entries,
 };
 
 CamelServiceAuthType camel_imap_password_authtype = {

@@ -168,7 +168,7 @@ static void header_append_mempool(struct _header_scan_state *s, struct _header_s
 #endif
 
 static void camel_mime_parser_class_init (CamelMimeParserClass *klass);
-static void camel_mime_parser_init       (CamelMimeParser *obj);
+static void camel_mime_parser_init       (CamelMimeParser *obj, CamelObjectClass *klass);
 
 #if d(!)0
 static char *states[] = {
@@ -201,7 +201,7 @@ camel_mime_parser_class_init (CamelMimeParserClass *klass)
 }
 
 static void
-camel_mime_parser_init (CamelMimeParser *obj)
+camel_mime_parser_init (CamelMimeParser *obj, CamelObjectClass *klass)
 {
 	struct _header_scan_state *s;
 
@@ -370,9 +370,9 @@ byte_array_to_string(GByteArray *array)
 		return NULL;
 
 	if (array->len == 0 || array->data[array->len-1] != '\0')
-		g_byte_array_append(array, "", 1);
+		g_byte_array_append(array, (const guint8 *)"", 1);
 
-	return array->data;
+	return (const char *)array->data;
 }
 
 /**
@@ -1043,7 +1043,7 @@ folder_scan_skip_line(struct _header_scan_state *s, GByteArray *save)
 		}
 
 		if (save)
-			g_byte_array_append(save, s->inptr, inptr-s->inptr);
+			g_byte_array_append(save, (const guint8 *)s->inptr, inptr-s->inptr);
 
 		s->inptr = inptr;
 
@@ -1715,11 +1715,11 @@ tail_recurse:
 					if (h->prestage > 0) {
 						if (h->posttext == NULL)
 							h->posttext = g_byte_array_new();
-						g_byte_array_append(h->posttext, *databuffer, *datalength);
+						g_byte_array_append(h->posttext, (const guint8 *)*databuffer, *datalength);
 					} else {
 						if (h->pretext == NULL)
 							h->pretext = g_byte_array_new();
-						g_byte_array_append(h->pretext, *databuffer, *datalength);
+						g_byte_array_append(h->pretext, (const guint8 *)*databuffer, *datalength);
 					}
 				}
 			} while (hb==h && *datalength>0);

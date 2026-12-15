@@ -31,6 +31,7 @@
 #include <gtk/gtkscrolledwindow.h>
 #include <gtk/gtkstock.h>
 #include <glib/gi18n-lib.h>
+#include <libedataserver/e-sexp.h>
 #include <libedataserverui/e-source-option-menu.h>
 #include <libedataserverui/e-destination-store.h>
 #include <libedataserverui/e-contact-store.h>
@@ -220,8 +221,6 @@ e_name_selector_dialog_dispose (GObject *object)
 static void
 e_name_selector_dialog_finalize (GObject *object)
 {
-	ENameSelectorDialog *name_selector_dialog = E_NAME_SELECTOR_DIALOG (object);
-
 	/* TODO: Free stuff */
 
 	if (G_OBJECT_CLASS (e_name_selector_dialog_parent_class)->finalize)
@@ -353,7 +352,7 @@ remove_books (ENameSelectorDialog *name_selector_dialog)
 static gint
 find_section_by_transfer_button (ENameSelectorDialog *name_selector_dialog, GtkButton *transfer_button)
 {
-	gint i;
+	guint i;
 
 	for (i = 0; i < name_selector_dialog->sections->len; i++) {
 		Section *section = &g_array_index (name_selector_dialog->sections, Section, i);
@@ -368,7 +367,7 @@ find_section_by_transfer_button (ENameSelectorDialog *name_selector_dialog, GtkB
 static gint
 find_section_by_tree_view (ENameSelectorDialog *name_selector_dialog, GtkTreeView *tree_view)
 {
-	gint i;
+	guint i;
 
 	for (i = 0; i < name_selector_dialog->sections->len; i++) {
 		Section *section = &g_array_index (name_selector_dialog->sections, Section, i);
@@ -383,7 +382,7 @@ find_section_by_tree_view (ENameSelectorDialog *name_selector_dialog, GtkTreeVie
 static gint
 find_section_by_name (ENameSelectorDialog *name_selector_dialog, const gchar *name)
 {
-	gint i;
+	guint i;
 
 	for (i = 0; i < name_selector_dialog->sections->len; i++) {
 		Section *section = &g_array_index (name_selector_dialog->sections, Section, i);
@@ -418,7 +417,7 @@ add_section (ENameSelectorDialog *name_selector_dialog,
 
 	if (pango_parse_markup (pretty_name, -1, '_', NULL,
 				&text, NULL, NULL))  {
-		atk_object_set_name (gtk_widget_get_accessible (section.destination_view), text);
+		atk_object_set_name (gtk_widget_get_accessible (GTK_WIDGET (section.destination_view)), text);
 		g_free (text);
 	}
 
@@ -474,7 +473,7 @@ free_section (ENameSelectorDialog *name_selector_dialog, gint n)
 	Section *section;
 
 	g_assert (n >= 0);
-	g_assert (n < name_selector_dialog->sections->len);
+	g_assert ((guint) n < name_selector_dialog->sections->len);
 
 	section = &g_array_index (name_selector_dialog->sections, Section, n);
 
@@ -531,11 +530,6 @@ book_opened (EBook *book, EBookStatus status, gpointer data)
 static void
 source_selected (ENameSelectorDialog *name_selector_dialog, ESource *source)
 {
-	EContactStore *contact_store;
-	ESource       *last_source;
-	GList         *books;
-	GList         *l;
-
 	/* Remove any previous books being shown or loaded */
 	remove_books (name_selector_dialog);
 
@@ -579,7 +573,7 @@ contact_selection_changed (ENameSelectorDialog *name_selector_dialog)
 {
 	GtkTreeSelection *contact_selection;
 	gboolean          have_selection;
-	gint              i;
+	guint             i;
 
 	contact_selection = gtk_tree_view_get_selection (name_selector_dialog->contact_view);
 	have_selection = gtk_tree_selection_get_selected (contact_selection, NULL, NULL);
@@ -715,7 +709,6 @@ transfer_button_clicked (ENameSelectorDialog *name_selector_dialog, GtkButton *t
 	EContact          *contact;
 	gint               section_index;
 	Section           *section;
-	EDestination      *destination;
 	gint               email_n;
 
 	/* Get the contact to be transferred */
@@ -761,13 +754,10 @@ transfer_button_clicked (ENameSelectorDialog *name_selector_dialog, GtkButton *t
 static void
 setup_name_selector_model (ENameSelectorDialog *name_selector_dialog)
 {
-	EContactStore       *contact_store;
 	ETreeModelGenerator *contact_filter;
-	GtkTreeSelection    *contact_selection;
-	EBookQuery          *book_query;
 	GList               *new_sections;
 	GList               *l;
-	gint                 i;
+	guint                i;
 
 	/* Rid UI of previous destination sections */
 
@@ -805,7 +795,6 @@ setup_name_selector_model (ENameSelectorDialog *name_selector_dialog)
 
 	/* Get contact store and its filter wrapper */
 
-	contact_store  = e_name_selector_model_peek_contact_store  (name_selector_dialog->name_selector_model);
 	contact_filter = e_name_selector_model_peek_contact_filter (name_selector_dialog->name_selector_model);
 
 	/* Create sorting model on top of filter, assign it to view */

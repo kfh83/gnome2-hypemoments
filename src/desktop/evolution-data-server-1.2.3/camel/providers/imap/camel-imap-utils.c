@@ -122,7 +122,7 @@ imap_namespace_decode (const char **in, struct _namespace **namespace)
 			}
 			
 			/* decode IMAP's modified UTF-7 into UTF-8 */
-			node->prefix = imap_mailbox_decode (astring, len);
+			node->prefix = imap_mailbox_decode ((const unsigned char *)astring, len);
 			g_free (astring);
 			if (!node->prefix) {
 				g_free (node);
@@ -308,7 +308,6 @@ imap_parse_namespace_response (const char *response)
 gboolean
 imap_parse_list_response (CamelImapStore *store, const char *buf, int *flags, char *sep, char **folder)
 {
-	gboolean is_lsub = FALSE;
 	const char *word;
 	size_t len;
 	
@@ -318,10 +317,6 @@ imap_parse_list_response (CamelImapStore *store, const char *buf, int *flags, ch
 	word = imap_next_word (buf);
 	if (g_ascii_strncasecmp (word, "LIST", 4) && g_ascii_strncasecmp (word, "LSUB", 4))
 		return FALSE;
-	
-	/* check if we are looking at an LSUB response */
-	if (word[1] == 'S' || word[1] == 's')
-		is_lsub = TRUE;
 	
 	/* get the flags */
 	word = imap_next_word (word);
@@ -634,7 +629,7 @@ imap_parse_string_generic (const char **str_p, size_t *len, int type)
 			if (*str == '\\')
 				str++;
 			*p++ = *str++;
-			if (p - out == size) {
+			if ((size_t)(p - out) == size) {
 				out = g_realloc (out, size * 2);
 				p = out + size;
 				size *= 2;
@@ -915,7 +910,7 @@ imap_body_decode (const char **in, CamelMessageContentInfo *ci, CamelFolder *fol
 		
 		/* size */
 		size = strtoul ((const char *) inptr, &p, 10);
-		inptr = (const unsigned char *) p;
+		inptr = p;
 		
 		if (camel_content_type_is (ctype, "message", "rfc822")) {
 			/* body_type_msg */
@@ -938,14 +933,14 @@ imap_body_decode (const char **in, CamelMessageContentInfo *ci, CamelFolder *fol
 			
 			/* lines */
 			strtoul ((const char *) inptr, &p, 10);
-			inptr = (const unsigned char *) p;
+			inptr = p;
 		} else if (camel_content_type_is (ctype, "text", "*")) {
 			if (*inptr++ != ' ')
 				goto exception;
 			
 			/* lines */
 			strtoul ((const char *) inptr, &p, 10);
-			inptr = (const unsigned char *) p;
+			inptr = p;
 		} else {
 			/* body_type_basic */
 		}
@@ -993,7 +988,7 @@ imap_parse_body (const char **body_p, CamelFolder *folder,
 	const char *inptr = *body_p;
 	CamelMessageContentInfo *child;
 	GPtrArray *children;
-	int i;
+	guint i;
 	
 	if (!inptr || *inptr != '(') {
 		*body_p = NULL;
@@ -1073,7 +1068,7 @@ get_summary_uid_numeric (CamelFolderSummary *summary, int index)
 }
 
 /* the max number of chars that an unsigned 32-bit int can be is 10 chars plus 1 for a possible : */
-#define UID_SET_FULL(setlen, maxlen) (maxlen > 0 ? setlen + 11 >= maxlen : FALSE)
+#define UID_SET_FULL(setlen, maxlen) (maxlen > 0 ? (ssize_t)(setlen + 11) >= maxlen : FALSE)
 
 /**
  * imap_uid_array_to_set:
@@ -1104,14 +1099,14 @@ imap_uid_array_to_set (CamelFolderSummary *summary, GPtrArray *uids, int uid, ss
 	GString *gset;
 	char *set;
 	
-	g_return_val_if_fail (uids->len > uid, NULL);
+	g_return_val_if_fail (uid >= 0 && uids->len > (guint)uid, NULL);
 	
 	gset = g_string_new (uids->pdata[uid]);
 	last_uid = strtoul (uids->pdata[uid], NULL, 10);
 	next_summary_uid = 0;
 	scount = camel_folder_summary_count (summary);
 	
-	for (uid++, si = 0; uid < uids->len && !UID_SET_FULL (gset->len, maxlen); uid++) {
+	for (uid++, si = 0; uid < (int)uids->len && !UID_SET_FULL (gset->len, maxlen); uid++) {
 		/* Find the next UID in the summary after the one we
 		 * just wrote out.
 		 */
@@ -1228,7 +1223,7 @@ imap_uid_set_to_array (CamelFolderSummary *summary, const char *uids)
 void
 imap_uid_array_free (GPtrArray *arr)
 {
-	int i;
+	guint i;
 	
 	for (i = 0; i < arr->len; i++)
 		g_free (arr->pdata[i]);

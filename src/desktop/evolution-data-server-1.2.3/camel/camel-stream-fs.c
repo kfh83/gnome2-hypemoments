@@ -217,7 +217,7 @@ stream_read (CamelStream *stream, char *buffer, size_t n)
 	ssize_t nread;
 	
 	if (seekable->bound_end != CAMEL_STREAM_UNBOUND)
-		n = MIN (seekable->bound_end - seekable->position, n);
+		n = MIN ((size_t)(seekable->bound_end - seekable->position), n);
 	
 	if ((nread = camel_read (stream_fs->fd, buffer, n)) > 0)
 		seekable->position += nread;
@@ -235,7 +235,7 @@ stream_write (CamelStream *stream, const char *buffer, size_t n)
 	ssize_t nwritten;
 	
 	if (seekable->bound_end != CAMEL_STREAM_UNBOUND)
-		n = MIN (seekable->bound_end - seekable->position, n);
+		n = MIN ((size_t)(seekable->bound_end - seekable->position), n);
 	
 	if ((nwritten = camel_write (stream_fs->fd, buffer, n)) > 0)
 		seekable->position += nwritten;

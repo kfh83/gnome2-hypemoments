@@ -43,7 +43,7 @@
 #include "camel-block-file.h"
 #include "camel-partition-table.h"
 
-#include <glib/gunicode.h>
+#include <glib.h>
 
 
 #define w(x)
@@ -257,7 +257,8 @@ text_index_sync(CamelIndex *idx)
 	struct _CamelTextIndexPrivate *p = CTI_PRIVATE(idx);
 	struct _CamelTextIndexWord *ww;
 	struct _CamelTextIndexRoot *rb;
-	int ret = 0, wfrag, nfrag, work = FALSE;
+	int ret = 0, wfrag, nfrag;
+	d(int work = FALSE;)
 
 	d(printf("sync: blocks = %p\n", p->blocks));
 
@@ -275,7 +276,7 @@ text_index_sync(CamelIndex *idx)
 	/* this doesn't really need to be dropped, its only used in updates anyway */
 	p->word_cache_limit = 1024;
 
-	work = !e_dlist_empty(&p->word_cache);
+	d(work = !e_dlist_empty(&p->word_cache);)
 
 	while ( (ww = (struct _CamelTextIndexWord *)e_dlist_remhead(&p->word_cache)) ) {
 		if (ww->used > 0) {
@@ -357,9 +358,9 @@ text_index_compress_nosync(CamelIndex *idx)
 	struct _CamelTextIndexPrivate *newp, *oldp;
 	camel_key_t oldkeyid, newkeyid;
 	GHashTable *remap;
-	unsigned int deleted;
 	camel_block_t data, newdata;
-	int i, ret = -1;
+	size_t i;
+	int ret = -1;
 	char *name = NULL;
 	unsigned int flags;
 	char *newpath, *savepath, *oldpath;
@@ -411,7 +412,6 @@ text_index_compress_nosync(CamelIndex *idx)
 	io(printf("Copying undeleted names to new file\n"));
 	remap = g_hash_table_new(NULL, NULL);
 	oldkeyid = 0;
-	deleted = 0;
 	while ( (oldkeyid = camel_key_table_next(oldp->name_index, oldkeyid, &name, &flags, &data)) ) {
 		if ((flags&1) == 0) {
 			io(printf("copying name '%s'\n", name));
@@ -425,7 +425,6 @@ text_index_compress_nosync(CamelIndex *idx)
 			io(printf("deleted name '%s'\n", name));
 		g_free(name);
 		name = NULL;
-		deleted |= flags;
 	}
 
 	/* Copy word data across, remapping/deleting and create new index for it */
@@ -747,7 +746,7 @@ camel_text_index_class_init(CamelTextIndexClass *klass)
 }
 
 static void
-camel_text_index_init(CamelTextIndex *idx)
+camel_text_index_init(CamelTextIndex *idx, CamelObjectClass *klass)
 {
 	struct _CamelTextIndexPrivate *p;
 
@@ -1251,12 +1250,12 @@ camel_text_index_validate(CamelTextIndex *idx)
 	names = g_hash_table_new(NULL, NULL);
 	deleted = g_hash_table_new(NULL, NULL);
 
-	name_word = g_hash_table_new(g_str_hash, g_str_equal);
+	name_word = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
 
 	words = g_hash_table_new(NULL, NULL);
 	keys = g_hash_table_new(NULL, NULL);
 
-	word_word = g_hash_table_new(g_str_hash, g_str_equal);
+	word_word = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
 
 	/* Iterate over all names in the file first */
 
@@ -1312,7 +1311,7 @@ camel_text_index_validate(CamelTextIndex *idx)
 			g_hash_table_insert(word_word, word, word);
 		}
 
-		used = g_hash_table_new(g_str_hash, g_str_equal);
+		used = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
 
 		idc = camel_index_find((CamelIndex *)idx, word);
 		while ( (name = camel_index_cursor_next(idc)) ) {
@@ -1327,7 +1326,6 @@ camel_text_index_validate(CamelTextIndex *idx)
 		}
 		camel_object_unref((CamelObject *)idc);
 
-		g_hash_table_foreach(used, (GHFunc)g_free, NULL);
 		g_hash_table_destroy(used);
 
 		printf("word '%s'\n", word);
@@ -1338,7 +1336,7 @@ camel_text_index_validate(CamelTextIndex *idx)
 				printf("Warning, read failed for word '%s', at data '%d'\n", word, data);
 				data = 0;
 			} else {
-				printf("(%d)\n", count);
+				printf("(%zu)\n", count);
 				g_free(records);
 			}
 		}
@@ -1349,10 +1347,8 @@ camel_text_index_validate(CamelTextIndex *idx)
 	g_hash_table_destroy(words);
 	g_hash_table_destroy(keys);
 
-	g_hash_table_foreach(name_word, (GHFunc)g_free, NULL);
 	g_hash_table_destroy(name_word);
 
-	g_hash_table_foreach(word_word, (GHFunc)g_free, NULL);
 	g_hash_table_destroy(word_word);
 }
 
@@ -1447,7 +1443,7 @@ text_index_name_add_buffer(CamelIndexName *idn, const char *buffer, size_t len)
 	CamelTextIndexNamePrivate *p = CIN_PRIVATE(idn);
 	const unsigned char *ptr, *ptrend;
 	guint32 c;
-	unsigned char utf8[8];
+	char utf8[8];
 	size_t utf8len;
 
 	if (buffer == NULL) {
@@ -1458,8 +1454,8 @@ text_index_name_add_buffer(CamelIndexName *idn, const char *buffer, size_t len)
 		return 0;
 	}
 
-	ptr = buffer;
-	ptrend = buffer+len;
+	ptr = (const unsigned char *)buffer;
+	ptrend = (const unsigned char *)buffer + len;
 	while ((c = camel_utf8_next(&ptr, ptrend))) {
 		if (g_unichar_isalnum(c)) {
 			c = g_unichar_tolower(c);
@@ -1491,7 +1487,7 @@ camel_text_index_name_class_init(CamelTextIndexNameClass *klass)
 }
 
 static void
-camel_text_index_name_init(CamelTextIndexName *idn)
+camel_text_index_name_init(CamelTextIndexName *idn, CamelObjectClass *klass)
 {
 	CamelTextIndexNamePrivate *p;
 
@@ -1567,7 +1563,7 @@ text_index_cursor_next(CamelIndexCursor *idc)
 	c(printf("Going to next cursor for word with data '%08x' next %08x\n", p->first, p->next));
 
 	do {
-		while (p->record_index >= p->record_count) {
+		while ((size_t)p->record_index >= p->record_count) {
 			g_free(p->records);
 			p->records = NULL;
 			p->record_index = 0;
@@ -1616,7 +1612,7 @@ camel_text_index_cursor_class_init(CamelTextIndexCursorClass *klass)
 }
 
 static void
-camel_text_index_cursor_init(CamelTextIndexCursor *idc)
+camel_text_index_cursor_init(CamelTextIndexCursor *idc, CamelObjectClass *klass)
 {
 	CIC_PRIVATE(idc) = g_malloc0(sizeof(struct _CamelTextIndexCursorPrivate));
 }
@@ -1721,7 +1717,7 @@ camel_text_index_key_cursor_class_init(CamelTextIndexKeyCursorClass *klass)
 }
 
 static void
-camel_text_index_key_cursor_init(CamelTextIndexKeyCursor *idc)
+camel_text_index_key_cursor_init(CamelTextIndexKeyCursor *idc, CamelObjectClass *klass)
 {
 	struct _CamelTextIndexKeyCursorPrivate *p;
 

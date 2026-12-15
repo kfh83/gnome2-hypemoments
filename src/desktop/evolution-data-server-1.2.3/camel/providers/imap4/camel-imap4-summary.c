@@ -150,7 +150,7 @@ imap4_header_load (CamelFolderSummary *summary, FILE *fin)
 	if (CAMEL_FOLDER_SUMMARY_CLASS (parent_class)->summary_header_load (summary, fin) == -1)
 		return -1;
 	
-	if (camel_file_util_decode_fixed_int32 (fin, &imap4_summary->version) == -1)
+	if (camel_file_util_decode_fixed_int32 (fin, (gint32 *)&imap4_summary->version) == -1)
 		return -1;
 	
 	if (imap4_summary->version > CAMEL_IMAP4_SUMMARY_VERSION) {
@@ -172,7 +172,7 @@ imap4_header_load (CamelFolderSummary *summary, FILE *fin)
 			summary->flags ^= CAMEL_IMAP4_SUMMARY_HAVE_MLIST;
 	}
 	
-	if (camel_file_util_decode_fixed_int32 (fin, &imap4_summary->uidvalidity) == -1)
+	if (camel_file_util_decode_fixed_int32 (fin, (gint32 *)&imap4_summary->uidvalidity) == -1)
 		return -1;
 	
 	return 0;
@@ -247,14 +247,14 @@ envelope_decode_address (CamelIMAP4Engine *engine, GString *addrs, CamelExceptio
 			
 			switch (part) {
 			case 0:
-				name = camel_header_decode_string (literal, NULL);
+				name = camel_header_decode_string ((const char*) literal, NULL);
 				g_free (literal);
 				break;
 			case 2:
-				user = literal;
+				user = (char *)literal;
 				break;
 			case 3:
-				domain = literal;
+				domain = (const char *)literal;
 				break;
 			}
 			break;
@@ -369,7 +369,7 @@ envelope_decode_date (CamelIMAP4Engine *engine, time_t *date, CamelException *ex
 		if (camel_imap4_engine_literal (engine, &literal, &n, ex) == -1)
 			return -1;
 		
-		nstring = literal;
+		nstring = (const char *)literal;
 		break;
 	default:
 		camel_imap4_utils_set_unexpected_token_error (ex, engine, &token);
@@ -414,10 +414,10 @@ envelope_decode_nstring (CamelIMAP4Engine *engine, char **nstring, gboolean rfc2
 			return -1;
 		
 		if (rfc2047) {
-			*nstring = camel_header_decode_string (literal, NULL);
+			*nstring = camel_header_decode_string ((const char*) literal, NULL);
 			g_free (literal);
 		} else
-			*nstring = literal;
+			*nstring = (char *)literal;
 		
 		break;
 	default:
@@ -589,7 +589,7 @@ decode_time (const char **in, int *hour, int *min, int *sec)
 			*val = (*val * 10) + (*inptr - '0');
 	}
 	
-	*in = inptr;
+	*in = (const char *)inptr;
 	
 	return TRUE;
 }
@@ -705,7 +705,7 @@ static void
 imap4_fetch_all_free (struct imap4_fetch_all_t *fetch)
 {
 	struct imap4_envelope_t *envelope;
-	int i;
+	guint i;
 	
 	for (i = 0; i < fetch->added->len; i++) {
 		if (!(envelope = fetch->added->pdata[i]))
@@ -745,7 +745,7 @@ imap4_fetch_all_add (struct imap4_fetch_all_t *fetch)
 	CamelFolderChangeInfo *changes = NULL;
 	struct imap4_envelope_t *envelope;
 	CamelMessageInfo *info;
-	int i;
+	guint i;
 	
 	changes = fetch->changes;
 	
@@ -824,7 +824,7 @@ imap4_fetch_all_update (struct imap4_fetch_all_t *fetch)
 		camel_message_info_free(info);
 	}
 	
-	for (i = 0; i < fetch->added->len; i++) {
+	for (i = 0; i < (int)fetch->added->len; i++) {
 		if (!(envelope = fetch->added->pdata[i])) {
 			courier_imap_is_a_piece_of_shit (fetch->summary, i + fetch->first);
 			break;
@@ -1463,7 +1463,7 @@ camel_imap4_summary_flush_updates (CamelFolderSummary *summary, CamelException *
 	
 	if (imap4_summary->uidvalidity_changed) {
 		first = 1;
-	} else if (imap4_summary->update_flags || imap4_summary->exists < scount) {
+	} else if (imap4_summary->update_flags || imap4_summary->exists < (guint32)scount) {
 		/* this both updates flags and removes messages which
 		 * have since been expunged from the server by another
 		 * client */
@@ -1482,7 +1482,7 @@ camel_imap4_summary_flush_updates (CamelFolderSummary *summary, CamelException *
 			return -1;
 		}
 		
-		if (!(first = imap4_fetch_all_update (ic->user_data)) && imap4_summary->exists > scount)
+		if (!(first = imap4_fetch_all_update (ic->user_data)) && imap4_summary->exists > (guint32)scount)
 			first = scount + 1;
 		
 		camel_imap4_command_unref (ic);

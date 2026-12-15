@@ -30,7 +30,7 @@ struct _ECalBackendFileTodosPrivate {
 
 
 
-static void e_cal_backend_file_todos_class_init (ECalBackendFileTodosClass *class);
+static void e_cal_backend_file_todos_class_init (ECalBackendFileTodosClass *class, gpointer class_data);
 static void e_cal_backend_file_todos_init (ECalBackendFileTodos *cbfile, ECalBackendFileTodosClass *class);
 static void e_cal_backend_file_todos_dispose (GObject *object);
 static void e_cal_backend_file_todos_finalize (GObject *object);
@@ -62,7 +62,8 @@ e_cal_backend_file_todos_get_type (void)
                         NULL, NULL,
                         sizeof (ECalBackendFileTodos),
                         0,
-                        (GInstanceInitFunc) e_cal_backend_file_todos_init
+                        (GInstanceInitFunc) e_cal_backend_file_todos_init,
+                        NULL
                 };
 		e_cal_backend_file_todos_type = g_type_register_static (E_TYPE_CAL_BACKEND_FILE,
 								      "ECalBackendFileTodos", &info, 0);
@@ -73,20 +74,16 @@ e_cal_backend_file_todos_get_type (void)
 
 /* Class initialization function for the file backend */
 static void
-e_cal_backend_file_todos_class_init (ECalBackendFileTodosClass *klass)
+e_cal_backend_file_todos_class_init (ECalBackendFileTodosClass *klass, gpointer class_data)
 {
 	GObjectClass *object_class;
-	ECalBackendClass *backend_class;
 
 	object_class = G_OBJECT_CLASS (klass);
-	backend_class = E_CAL_BACKEND_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
 
 	object_class->dispose = e_cal_backend_file_todos_dispose;
 	object_class->finalize = e_cal_backend_file_todos_finalize;
-
-//	backend_class->get_uri = e_cal_backend_file_todos_get_uri;
 }
 
 /* Object initialization function for the file backend */
@@ -105,12 +102,6 @@ e_cal_backend_file_todos_init (ECalBackendFileTodos *cbfile, ECalBackendFileTodo
 static void
 e_cal_backend_file_todos_dispose (GObject *object)
 {
-	ECalBackendFileTodos *cbfile;
-	ECalBackendFileTodosPrivate *priv;
-
-	cbfile = E_CAL_BACKEND_FILE_TODOS (object);
-	priv = cbfile->priv;
-
 	if (G_OBJECT_CLASS (parent_class)->dispose)
 		(* G_OBJECT_CLASS (parent_class)->dispose) (object);
 }
@@ -119,14 +110,8 @@ e_cal_backend_file_todos_dispose (GObject *object)
 static void
 e_cal_backend_file_todos_finalize (GObject *object)
 {
-	ECalBackendFileTodos *cbfile;
-	ECalBackendFileTodosPrivate *priv;
-
 	g_return_if_fail (object != NULL);
 	g_return_if_fail (E_IS_CAL_BACKEND_FILE_TODOS (object));
-
-	cbfile = E_CAL_BACKEND_FILE_TODOS (object);
-	priv = cbfile->priv;
 
 	if (G_OBJECT_CLASS (parent_class)->finalize)
 		(* G_OBJECT_CLASS (parent_class)->finalize) (object);

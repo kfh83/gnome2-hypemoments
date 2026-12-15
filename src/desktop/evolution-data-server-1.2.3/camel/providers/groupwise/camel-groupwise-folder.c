@@ -270,7 +270,6 @@ groupwise_folder_get_message( CamelFolder *folder,
 				status = e_gw_connection_get_item (cnc, container_id, attach->id, "default distribution recipient message attachments subject notification created recipientStatus status", &temp_item);
 				if (status != E_GW_CONNECTION_STATUS_OK) {
 					g_warning ("Could not get attachment\n");
-					camel_object_unref (part);
 					continue;
 				}
 				//groupwise_folder_get_message (folder, attach->uid, ex);
@@ -745,8 +744,7 @@ groupwise_refresh_info(CamelFolder *folder, CamelException *ex)
 		if (!list)
 			camel_folder_summary_clear (folder->summary);
 		gw_update_summary (folder, list, ex);
-		g_list_foreach (list, (GFunc) g_object_unref, NULL);
-		g_list_free (list);
+		g_list_free_full (list, g_object_unref);
 		list = NULL;
 		goto end1;
 	}
@@ -819,13 +817,11 @@ groupwise_refresh_info(CamelFolder *folder, CamelException *ex)
 
 	gw_update_all_items (folder, slist, ex);
 
-	g_slist_foreach (slist, (GFunc) g_free, NULL);
-	g_slist_free (slist);
+	g_slist_free_full (slist, g_free);
 	slist = NULL;
 
 end3: 
-	g_list_foreach (list, (GFunc) g_object_unref, NULL);
-	g_list_free (list);
+	g_list_free_full (list, g_object_unref);
 	list = NULL;
 end2:
 	g_free (t_str);
@@ -845,13 +841,10 @@ gw_update_summary ( CamelFolder *folder, GList *item_list,CamelException *ex)
 	GSList *attach_list = NULL;
 	guint32 item_status, status_flags = 0;
 	CamelFolderChangeInfo *changes = NULL;
-	int scount;
 	gboolean exists = FALSE;
 	GString *str = g_string_new (NULL);
 	//char *priority = NULL;
 	
-	scount = camel_folder_summary_count (folder->summary);
-
 	msg = g_ptr_array_new ();
 	changes = camel_folder_change_info_new ();
 
@@ -977,7 +970,7 @@ gw_update_all_items ( CamelFolder *folder, GSList *item_list, CamelException *ex
 {
 	CamelGroupwiseFolder *gw_folder = CAMEL_GROUPWISE_FOLDER (folder);
 	GPtrArray *summary = camel_folder_get_summary (folder);
-	int index = 0;
+	guint index = 0;
 	GSList *item_ids = NULL, *l = NULL;
 	CamelFolderChangeInfo *changes = NULL;
 
@@ -1100,7 +1093,7 @@ groupwise_transfer_messages_to (CamelFolder *source, GPtrArray *uids,
 				CamelFolder *destination, GPtrArray **transferred_uids, 
 				gboolean delete_originals, CamelException *ex)
 {
-	int count, index = 0;
+	guint index = 0;
 	GList *item_ids = NULL;
 	const char *source_container_id = NULL, *dest_container_id = NULL;
 	CamelGroupwiseStore *gw_store= CAMEL_GROUPWISE_STORE(source->parent_store);
@@ -1109,7 +1102,6 @@ groupwise_transfer_messages_to (CamelFolder *source, GPtrArray *uids,
 	EGwConnectionStatus status;
 	EGwConnection *cnc = cnc_lookup (priv);
 
- 	count = camel_folder_summary_count (destination->summary);
  	qsort (uids->pdata, uids->len, sizeof (void *), uid_compar);
 
 	while (index < uids->len) {

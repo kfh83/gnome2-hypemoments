@@ -17,12 +17,12 @@
 #include "e-cal-backend-factory.h"
 
 static void
-e_cal_backend_factory_instance_init (ECalBackendFactory *factory)
+e_cal_backend_factory_instance_init (ECalBackendFactory *factory, gpointer g_class)
 {
 }
 
 static void
-e_cal_backend_factory_class_init (ECalBackendFactoryClass *klass)
+e_cal_backend_factory_class_init (ECalBackendFactoryClass *klass, gpointer class_data)
 {
 }
 
@@ -41,7 +41,8 @@ e_cal_backend_factory_get_type (void)
 			NULL, /* class_data */
 			sizeof (ECalBackend),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) e_cal_backend_factory_instance_init
+			(GInstanceInitFunc) e_cal_backend_factory_instance_init,
+			NULL
 		};
 
 		type = g_type_register_static (G_TYPE_OBJECT, "ECalBackendFactory", &info, 0);

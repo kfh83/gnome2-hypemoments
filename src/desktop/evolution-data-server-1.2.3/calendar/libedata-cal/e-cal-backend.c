@@ -43,10 +43,10 @@ struct _ECalBackendPrivate {
 	icalcomponent_kind kind;
 	
 	/* List of Cal objects */
-	GMutex *clients_mutex;
+	GMutex clients_mutex;
 	GList *clients;
 
-	GMutex *queries_mutex;
+	GMutex queries_mutex;
 	EList *queries;
 
 	/* ECalBackend to pass notifications on to */
@@ -70,8 +70,8 @@ enum {
 };
 static guint e_cal_backend_signals[LAST_SIGNAL];
 
-static void e_cal_backend_class_init (ECalBackendClass *class);
-static void e_cal_backend_init (ECalBackend *backend);
+static void e_cal_backend_class_init (ECalBackendClass *class, gpointer class_data);
+static void e_cal_backend_init (ECalBackend *backend, gpointer g_class);
 static void e_cal_backend_finalize (GObject *object);
 
 #define CLASS(backend) (E_CAL_BACKEND_CLASS (G_OBJECT_GET_CLASS (backend)))
@@ -104,6 +104,7 @@ e_cal_backend_get_type (void)
                         sizeof (ECalBackend),
                         0,
                         (GInstanceInitFunc) e_cal_backend_init,
+                        NULL
                 };
 		e_cal_backend_type = g_type_register_static (G_TYPE_OBJECT, "ECalBackend", &info, 0);
 	}
@@ -160,10 +161,8 @@ static void
 e_cal_backend_get_property (GObject *object, guint property_id, GValue *value, GParamSpec *pspec)
 {
  	ECalBackend *backend;
-	ECalBackendPrivate *priv;
 	
 	backend = E_CAL_BACKEND (object);
-	priv = backend->priv;
 
 	switch (property_id) {
 	case PROP_SOURCE:
@@ -183,7 +182,7 @@ e_cal_backend_get_property (GObject *object, guint property_id, GValue *value, G
 
 /* Class initialization function for the calendar backend */
 static void
-e_cal_backend_class_init (ECalBackendClass *class)
+e_cal_backend_class_init (ECalBackendClass *class, gpointer class_data)
 {
 	GObjectClass *object_class;
 
@@ -267,9 +266,21 @@ e_cal_backend_class_init (ECalBackendClass *class)
 	class->set_default_timezone = NULL;
 }
 
+static void *
+query_copy_func (const void *data, void *closure)
+{
+	return g_object_ref ((gpointer) data);
+}
+
+static void
+query_free_func (void *data, void *closure)
+{
+	g_object_unref (data);
+}
+
 /* Object initialization func for the calendar backend */
-void
-e_cal_backend_init (ECalBackend *backend)
+static void
+e_cal_backend_init (ECalBackend *backend, gpointer g_class)
 {
 	ECalBackendPrivate *priv;
 
@@ -277,11 +288,11 @@ e_cal_backend_init (ECalBackend *backend)
 	backend->priv = priv;
 
 	priv->clients = NULL;
-	priv->clients_mutex = g_mutex_new ();
+	g_mutex_init (&priv->clients_mutex);
 
 	/* FIXME bonobo_object_ref/unref? */
-	priv->queries = e_list_new((EListCopyFunc) g_object_ref, (EListFreeFunc) g_object_unref, NULL);
-	priv->queries_mutex = g_mutex_new ();
+	priv->queries = e_list_new (query_copy_func, query_free_func, NULL);
+	g_mutex_init (&priv->queries_mutex);
 }
 
 void
@@ -296,8 +307,8 @@ e_cal_backend_finalize (GObject *object)
 
 	g_object_unref (priv->queries);
 
-	g_mutex_free (priv->clients_mutex);
-	g_mutex_free (priv->queries_mutex);
+	g_mutex_clear (&priv->clients_mutex);
+	g_mutex_clear (&priv->queries_mutex);
 
 	g_free (priv);
 
@@ -394,9 +405,9 @@ e_cal_backend_add_client (ECalBackend *backend, EDataCal *cal)
 
 	ORBit_small_listen_for_broken (e_data_cal_get_listener (cal), G_CALLBACK (listener_died_cb), cal);
 
-	g_mutex_lock (priv->clients_mutex);
+	g_mutex_lock (&priv->clients_mutex);
 	priv->clients = g_list_append (priv->clients, cal);
-	g_mutex_unlock (priv->clients_mutex);
+	g_mutex_unlock (&priv->clients_mutex);
 }
 
 void
@@ -415,9 +426,9 @@ e_cal_backend_remove_client (ECalBackend *backend, EDataCal *cal)
 	priv = backend->priv;
 
 	/* Disconnect */
-	g_mutex_lock (priv->clients_mutex);
+	g_mutex_lock (&priv->clients_mutex);
 	priv->clients = g_list_remove (priv->clients, cal);
-	g_mutex_unlock (priv->clients_mutex);
+	g_mutex_unlock (&priv->clients_mutex);
 
 	/* When all clients go away, notify the parent factory about it so that
 	 * it may decide whether to kill the backend or not.
@@ -432,11 +443,11 @@ e_cal_backend_add_query (ECalBackend *backend, EDataCalView *query)
 	g_return_if_fail (backend != NULL);
 	g_return_if_fail (E_IS_CAL_BACKEND (backend));
 
-	g_mutex_lock (backend->priv->queries_mutex);
+	g_mutex_lock (&backend->priv->queries_mutex);
 
 	e_list_append (backend->priv->queries, query);
 	
-	g_mutex_unlock (backend->priv->queries_mutex);
+	g_mutex_unlock (&backend->priv->queries_mutex);
 }
 
 EList *

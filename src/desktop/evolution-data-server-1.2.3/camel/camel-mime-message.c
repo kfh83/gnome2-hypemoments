@@ -522,7 +522,7 @@ process_header (CamelMedium *medium, const char *name, const char *value)
 	CamelInternetAddress *addr;
 	const char *charset;
 	
-	header_type = (CamelHeaderType) g_hash_table_lookup (header_name_table, name);
+	header_type = (CamelHeaderType) GPOINTER_TO_INT (g_hash_table_lookup (header_name_table, name));
 	switch (header_type) {
 	case HEADER_FROM:
 		addr = camel_internet_address_new();

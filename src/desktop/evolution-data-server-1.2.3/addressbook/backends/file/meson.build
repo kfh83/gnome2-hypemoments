@@ -1,0 +1,10 @@
+shared_module('ebookbackendfile',
+  'e-book-backend-file.c',
+  'e-book-backend-file-factory.c',
+  include_directories: [root_inc, addressbook_inc],
+  c_args: ['-DG_LOG_DOMAIN="libebookbackend"'],
+  dependencies: [libedata_book_dep, libedataserver_dep, db_dep],
+  install: true,
+  install_dir: extensiondir,
+  install_rpath: install_rpath,
+)

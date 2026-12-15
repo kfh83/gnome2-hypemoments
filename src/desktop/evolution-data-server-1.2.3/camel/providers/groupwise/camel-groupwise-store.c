@@ -112,8 +112,6 @@ static CamelFolder *groupwise_get_folder (CamelStore *store, const char *folder_
 static void groupwise_forget_folder (CamelGroupwiseStore *gw_store, const char *folder_name, CamelException *ex) ;
 
 static void free_hash (gpointer key, gpointer value, gpointer data) ;
-	
-static void update_folder_counts (CamelGroupwiseStore *gw_store, CamelFolderInfo *fi, CamelException *ex) ;
 
 /*End of prototypes*/
 
@@ -476,7 +474,7 @@ groupwise_store_query_auth_types (CamelService *service, CamelException *ex)
 	return auth_types;
 }
 
-static GMutex *mutex = NULL ;
+static GMutex mutex;
 
 static CamelFolder * 
 groupwise_get_folder (CamelStore *store, const char *folder_name, guint32 flags, CamelException *ex)
@@ -487,7 +485,6 @@ groupwise_get_folder (CamelStore *store, const char *folder_name, guint32 flags,
 	CamelGroupwiseSummary *summary;
 	char *time_string = NULL;
 	char *storage_path, *folder_dir, *temp_str,*container_id ;
-	const char *temp_name;
 	EGwConnectionStatus status ;
 	GList *list = NULL ;
 	gboolean done = FALSE ;
@@ -524,7 +521,6 @@ groupwise_get_folder (CamelStore *store, const char *folder_name, guint32 flags,
 		}
 	}
 	
-	temp_name = folder_name ;
 	temp_str = strrchr(folder_name,'/') ;
 	if(temp_str == NULL) {
 		container_id = 	g_strdup (g_hash_table_lookup (priv->name_hash, g_strdup(folder_name))) ;
@@ -543,9 +539,6 @@ groupwise_get_folder (CamelStore *store, const char *folder_name, guint32 flags,
 		return NULL ;
 	}
 
-	if (!mutex)
-		mutex = g_mutex_new () ;
-
 	summary = (CamelGroupwiseSummary *) folder->summary;
 	if (summary->time_string && *(summary->time_string))
 		time_string = summary->time_string;	
@@ -560,7 +553,7 @@ groupwise_get_folder (CamelStore *store, const char *folder_name, guint32 flags,
 	summary_count = camel_folder_summary_count (folder->summary) ;
 	if(!summary_count) {
 		g_print ("\n\nNo summary as yet : using get cursor request\n\n") ;
-		g_mutex_lock (mutex) ;
+		g_mutex_lock (&mutex) ;
 
 		status = e_gw_connection_create_cursor (priv->cnc, container_id, 
 				"peek attachments distribution created subject status options priority",
@@ -568,7 +561,7 @@ groupwise_get_folder (CamelStore *store, const char *folder_name, guint32 flags,
 				&cursor) ;
 		if (status != E_GW_CONNECTION_STATUS_OK) {
 			CAMEL_SERVICE_UNLOCK (gw_store, connect_lock);
-			g_mutex_unlock (mutex) ;
+			g_mutex_unlock (&mutex) ;
 			return NULL ;
 		}
 
@@ -584,7 +577,7 @@ groupwise_get_folder (CamelStore *store, const char *folder_name, guint32 flags,
 				CAMEL_SERVICE_UNLOCK (gw_store, connect_lock);
 				camel_exception_set (ex, CAMEL_EXCEPTION_SERVICE_INVALID, _("Authentication failed"));
 				camel_operation_end (NULL);
-				g_mutex_unlock (mutex) ;
+				g_mutex_unlock (&mutex) ;
 				g_free (container_id) ;
 				g_free (folder_dir);
 				return NULL ;
@@ -613,7 +606,7 @@ groupwise_get_folder (CamelStore *store, const char *folder_name, guint32 flags,
 		e_gw_connection_destroy_cursor (priv->cnc, container_id, cursor) ;
 
 		camel_operation_end (NULL);
-		g_mutex_unlock (mutex) ;
+		g_mutex_unlock (&mutex) ;
 	}
 
 	camel_folder_summary_save (folder->summary);
@@ -1090,10 +1083,6 @@ groupwise_forget_folder (CamelGroupwiseStore *gw_store, const char *folder_name,
 	char *summary_file, *state_file;
 	char *folder_dir, *storage_path;
 	CamelFolderInfo *fi;
-	const char *name ;
-
-	
-	name = folder_name ;
 
 	storage_path = g_strdup_printf ("%s/folders", priv->storage_path) ;
 	folder_dir = g_strdup(e_path_to_physical (storage_path,folder_name)) ;
@@ -1196,90 +1185,4 @@ free_hash (gpointer key, gpointer value, gpointer data)
 		g_free (value) ;
 	if (key)
 		g_free (key) ;
-}
-
-
-/*This should be called with connect_lock
- *
- * This function is an implementation based on 'get_folder_counts' in the IMAP
- * provider.
- */
-static void
-update_folder_counts (CamelGroupwiseStore *gw_store, CamelFolderInfo *fi, CamelException *ex)
-{
-	GSList *q ;
-	CamelFolder *folder ;
-
-	/*non-recursive breadth first search*/
-	q = g_slist_append (NULL, fi) ;
-
-	while (q) {
-		fi = q->data ;
-		q = g_slist_remove_link (q, q) ;
-
-		while (fi) {
-
-			if ( (fi->flags & CAMEL_FOLDER_NOSELECT) == 0) {
-				
-				/*Update the counts for the selected folder*/
-				if (gw_store->current_folder &&
-				    strcmp (gw_store->current_folder->full_name, fi->full_name) == 0) {
-
-					CAMEL_FOLDER_CLASS (CAMEL_OBJECT_GET_CLASS(gw_store->current_folder))->refresh_info(gw_store->current_folder, ex);
-					fi->unread = camel_folder_get_unread_message_count (gw_store->current_folder);
-					fi->total = camel_folder_get_message_count(gw_store->current_folder);
-				} else {
-					/*Update the counts for all the other folders*/
-					/*TODO: We have to somehow get the folder counts*/
-					folder = camel_object_bag_peek(CAMEL_STORE(gw_store)->folders, fi->full_name);
-					if (folder) {
-						if (fi->unread != camel_folder_get_unread_message_count(folder)) {
-							CAMEL_FOLDER_CLASS (CAMEL_OBJECT_GET_CLASS(folder))->refresh_info(folder, ex);
-							fi->unread = camel_folder_get_unread_message_count(folder);
-							fi->total = camel_folder_get_message_count(folder);
-						}
-						camel_object_unref(folder);
-					}
-
-				}
-			} else {
-				fi->unread = -1;
-				fi->total = -1;
-				folder = camel_object_bag_peek(CAMEL_STORE(gw_store)->folders, fi->full_name);
-				if (folder) {
-					if ((fi->flags & CAMEL_STORE_FOLDER_INFO_FAST) == 0)
-						/* we use connect lock for everything, so this should be safe */
-						CAMEL_FOLDER_CLASS (CAMEL_OBJECT_GET_CLASS(folder))->refresh_info(folder, NULL);
-					fi->unread = camel_folder_get_unread_message_count(folder);
-					fi->total = camel_folder_get_message_count(folder);
-					camel_object_unref(folder);
-				} else {
-/*					char *storage_path, *folder_dir, *path;
-					CamelFolderSummary *s;*/
-
-					/* This is a lot of work for one path! */
-/*					storage_path = g_strdup_printf("%s/folders", ((CamelGroupwiseStore *)gw_store)->priv->storage_path);
-					folder_dir = imap_path_to_physical(storage_path, fi->full_name);
-					path = g_strdup_printf("%s/summary", folder_dir);
-					s = (CamelFolderSummary *)camel_object_new(camel_imap_summary_get_type());
-					camel_folder_summary_set_build_content(s, TRUE);
-					camel_folder_summary_set_filename(s, path);
-					if (camel_folder_summary_header_load(s) != -1) {
-						fi->unread = s->unread_count;
-						fi->total = s->saved_count;
-					}
-					g_free(storage_path);
-					g_free(folder_dir);
-					g_free(path);
-
-					camel_object_unref(s);*/
-					g_print ("||| GW: Have to implement store summary|||\n") ;
-				}
-
-			}
-			if (fi->child)
-				q = g_slist_append (q, fi->child) ;
-			fi = fi->next ;
-		}
-	}
 }

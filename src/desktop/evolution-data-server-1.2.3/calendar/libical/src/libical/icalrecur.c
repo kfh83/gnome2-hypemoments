@@ -347,12 +347,10 @@ void icalrecur_add_bydayrules(struct icalrecur_parser *parser, const char* vals)
     int weekno = 0;
     icalrecurrencetype_weekday wd;
     short *array = parser->rt.by_day;
-    char* end;
     char* vals_copy;
 
     vals_copy = icalmemory_strdup(vals);
 
-    end = (char*)vals_copy+strlen(vals_copy);
     n = vals_copy;
 
     while(n != 0){
@@ -736,20 +734,6 @@ static int icalrecur_one_byrule(icalrecur_iterator* impl,enum byrule one)
     return passes;
 } 
 
-static int count_byrules(icalrecur_iterator* impl)
-{
-    int count = 0;
-    enum byrule itr;
-
-    for(itr = BY_DAY; itr <= BY_SET_POS; itr++){
-	if(impl->by_ptrs[itr][0] != ICAL_RECURRENCE_ARRAY_MAX){
-	    count++;
-	}
-    }
-
-    return count;
-}
-
 
 static void setup_defaults(icalrecur_iterator* impl, 
 		    enum byrule byrule, icalrecurrencetype_frequency req,
@@ -952,7 +936,7 @@ icalrecur_iterator* icalrecur_iterator_new(struct icalrecurrencetype rule,
 	   * day. This should probably be abstracted to make such assumption
 	   * more explicit. */
 	  short dow = (short)(impl->by_ptrs[BY_DAY][0]-icaltime_day_of_week(impl->last));
-	  if (dow > impl->rule.week_start-1) dow -= 7;
+	  if (dow > (int)impl->rule.week_start-1) dow -= 7;
 	  impl->last.day += dow;
 	  impl->last = icaltime_normalize(impl->last);
       }
@@ -984,7 +968,7 @@ icalrecur_iterator* icalrecur_iterator_new(struct icalrecurrencetype rule,
     /* If this is a monthly interval with by day data, then we need to
        set the last value to the appropriate day of the month */
 
-    if(impl->rule.freq == ICAL_MONTHLY_RECURRENCE)
+    if(impl->rule.freq == ICAL_MONTHLY_RECURRENCE) {
 	if (has_by_data(impl,BY_DAY)) {
 
 	int dow = icalrecurrencetype_day_day_of_week(
@@ -1034,6 +1018,7 @@ icalrecur_iterator* icalrecur_iterator_new(struct icalrecurrencetype rule,
 	
     } else if (has_by_data(impl,BY_MONTH_DAY)) {
 	impl->last = icaltime_normalize(impl->last);
+    }
     }
 
 
@@ -1133,7 +1118,7 @@ static void increment_hour(icalrecur_iterator* impl, int inc)
     days = impl->last.hour / 24;
     impl->last.hour = impl->last.hour % 24;
 
-    if (impl->days != 0){
+    if (days != 0){
 	increment_monthday(impl,days);
     }
 }
@@ -1362,40 +1347,6 @@ static int next_day(icalrecur_iterator* impl)
 
 
   return 0;
-
-}
-
-
-static int next_yearday(icalrecur_iterator* impl)
-{
-
-  int has_by_yearday = (impl->by_ptrs[BY_YEAR_DAY][0]!=ICAL_RECURRENCE_ARRAY_MAX);
-
-  int end_of_data = 0;
-
-  assert(has_by_yearday );
-
-  if (next_hour(impl) == 0){
-      return 0;
-  }
-
-  impl->by_indices[BY_YEAR_DAY]++;
-  
-  if (impl->by_ptrs[BY_YEAR_DAY][impl->by_indices[BY_YEAR_DAY]]
-      ==ICAL_RECURRENCE_ARRAY_MAX){
-      impl->by_indices[BY_YEAR_DAY] = 0;
-      
-      end_of_data = 1;
-  }
-  
-  impl->last.day = 
-      impl->by_ptrs[BY_YEAR_DAY][impl->by_indices[BY_YEAR_DAY]];
-  
-  if(has_by_yearday && end_of_data){
-      increment_year(impl,1);
-  }
-
-  return end_of_data;
 
 }
 
@@ -1780,7 +1731,7 @@ static pvl_list expand_by_day(icalrecur_iterator* impl, int year)
 	    tmp_start_doy = ((dow + 7 - start_dow) % 7) + 1;
 
             for (doy = tmp_start_doy; doy <= end_year_day; doy += 7)
-                    pvl_push(days_list,(void*)(int)doy);
+                    pvl_push(days_list,(void*)(intptr_t)doy);
             
         } else if ( pos > 0) {
             int first;
@@ -1792,7 +1743,7 @@ static pvl_list expand_by_day(icalrecur_iterator* impl, int year)
             }
 
             /* Then just multiple the position times 7 to get the pos'th day in the year */
-            pvl_push(days_list,(void*)(first+  (pos-1) * 7));
+            pvl_push(days_list,(void*)(intptr_t)(first+  (pos-1) * 7));
             
         } else { /* pos < 0 */ 
             int last;
@@ -1805,7 +1756,7 @@ static pvl_list expand_by_day(icalrecur_iterator* impl, int year)
                 last = end_year_day - end_dow + dow - 7;
             }
 
-            pvl_push(days_list,(void*)(last - (pos-1) * 7));
+            pvl_push(days_list,(void*)(intptr_t)(last - (pos-1) * 7));
         }
     }
     return days_list;
@@ -1919,14 +1870,11 @@ static int expand_year_days(icalrecur_iterator* impl, int year)
     case 1<<BY_WEEK_NO: {
         /* FREQ=YEARLY; BYWEEKNO=20,50 */
 
-	int dow;
-
 	t.day = impl->dtstart.day;
 	t.month = impl->dtstart.month;
 	t.year = year;
 	t.is_date = 1;
 
-        dow = icaltime_day_of_week(t);
 	/* HACK Not finished */ 
 
         icalerror_set_errno(ICAL_UNIMPLEMENTED_ERROR);

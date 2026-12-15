@@ -89,7 +89,7 @@ load_from_gconf (ESourceList *list)
 		char *group_uid;
 		ESourceGroup *existing_group;
 
-		xmldoc = xmlParseDoc ((char *) xml);
+		xmldoc = xmlParseDoc (BAD_CAST (char *) xml);
 		if (xmldoc == NULL)
 			continue;
 
@@ -140,8 +140,7 @@ load_from_gconf (ESourceList *list)
 
 	new_groups_list = g_slist_reverse (new_groups_list);
 
-	g_slist_foreach (conf_list, (GFunc) g_free, NULL);
-	g_slist_free (conf_list);
+	g_slist_free_full (conf_list, g_free);
 
 	/* Emit "group_removed" and disconnect the "changed" signal for all the
 	   groups that we haven't found in the new list.  Also, check if the
@@ -167,8 +166,7 @@ load_from_gconf (ESourceList *list)
 
 	/* Replace the original group list with the new one.  */
 
-	g_slist_foreach (list->priv->groups, (GFunc) g_object_unref, NULL);
-	g_slist_free (list->priv->groups);
+	g_slist_free_full (list->priv->groups, g_object_unref);
 
 	list->priv->groups = new_groups_list;
 
@@ -292,14 +290,14 @@ impl_finalize (GObject *object)
 /* Initialization.  */
 
 static void
-class_init (ESourceListClass *class)
+class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *object_class = G_OBJECT_CLASS (class);
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 
 	object_class->dispose  = impl_dispose;
 	object_class->finalize = impl_finalize;
 
-	parent_class = g_type_class_peek_parent (class);
+	parent_class = g_type_class_peek_parent (g_class);
 
 	signals[CHANGED] = 
 		g_signal_new ("changed",
@@ -332,8 +330,9 @@ class_init (ESourceListClass *class)
 }
 
 static void
-init (ESourceList *source_list)
+init (GTypeInstance *instance, gpointer g_class)
 {
+	ESourceList *source_list = E_SOURCE_LIST (instance);
 	ESourceListPrivate *priv;
 
 	priv = g_new0 (ESourceListPrivate, 1);
@@ -344,23 +343,25 @@ init (ESourceList *source_list)
 GType
 e_source_list_get_type (void)
 {
-	static GType e_source_list_type = 0;
+	static gsize e_source_list_type_id = 0;
 
-	if (!e_source_list_type) {
-		static GTypeInfo info = {
+	if (g_once_init_enter (&e_source_list_type_id)) {
+		static const GTypeInfo info = {
                         sizeof (ESourceListClass),
                         (GBaseInitFunc) NULL,
                         (GBaseFinalizeFunc) NULL,
-                        (GClassInitFunc) class_init,
+                        class_init,
                         NULL, NULL,
                         sizeof (ESourceList),
                         0,
-                        (GInstanceInitFunc) init
+                        init,
+                        NULL
                 };
-		e_source_list_type = g_type_register_static (G_TYPE_OBJECT, "ESourceList", &info, 0);
+		GType e_source_list_type = g_type_register_static (G_TYPE_OBJECT, "ESourceList", &info, 0);
+		g_once_init_leave (&e_source_list_type_id, e_source_list_type);
 	}
 
-	return e_source_list_type;
+	return e_source_list_type_id;
 }
 
 /* Public methods.  */
@@ -604,8 +605,7 @@ e_source_list_sync (ESourceList *list,
 					conf_list,
 					error);
 
-	g_slist_foreach (conf_list, (GFunc) g_free, NULL);
-	g_slist_free (conf_list);
+	g_slist_free_full (conf_list, g_free);
 
 	return retval;
 }

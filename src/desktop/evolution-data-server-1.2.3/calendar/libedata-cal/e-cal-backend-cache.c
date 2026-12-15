@@ -44,7 +44,7 @@ static char *
 get_filename_from_uri (const char *uri)
 {
 	char *mangled_uri, *filename;
-	int i;
+	gsize i;
 
 	/* mangle the URI to not contain invalid characters */
 	mangled_uri = g_strdup (uri);
@@ -178,7 +178,7 @@ e_cal_backend_cache_constructor (GType type,
 }
 
 static void
-e_cal_backend_cache_class_init (ECalBackendCacheClass *klass)
+e_cal_backend_cache_class_init (ECalBackendCacheClass *klass, gpointer class_data)
 {
 	GObjectClass *object_class;
 
@@ -197,7 +197,7 @@ e_cal_backend_cache_class_init (ECalBackendCacheClass *klass)
 }
 
 static void
-e_cal_backend_cache_init (ECalBackendCache *cache)
+e_cal_backend_cache_init (ECalBackendCache *cache, gpointer g_class)
 {
 	ECalBackendCachePrivate *priv;
 
@@ -232,6 +232,7 @@ e_cal_backend_cache_get_type (void)
                         sizeof (ECalBackendCache),
                         0,
                         (GInstanceInitFunc) e_cal_backend_cache_init,
+                        NULL
                 };
 		type = g_type_register_static (E_TYPE_FILE_CACHE, "ECalBackendCache", &info, 0);
 	}
@@ -330,12 +331,9 @@ e_cal_backend_cache_put_component (ECalBackendCache *cache,
 	char *real_key, *uid, *comp_str;
 	const char *rid;
 	gboolean retval;
-	ECalBackendCachePrivate *priv;
 
 	g_return_val_if_fail (E_IS_CAL_BACKEND_CACHE (cache), FALSE);
 	g_return_val_if_fail (E_IS_CAL_COMPONENT (comp), FALSE);
-
-	priv = cache->priv;
 
 	e_cal_component_get_uid (comp, (const char **) &uid);
 	if (e_cal_component_is_instance (comp)) {
@@ -367,12 +365,9 @@ e_cal_backend_cache_remove_component (ECalBackendCache *cache,
 {
 	char *real_key;
 	gboolean retval;
-	ECalBackendCachePrivate *priv;
 
 	g_return_val_if_fail (E_IS_CAL_BACKEND_CACHE (cache), FALSE);
 	g_return_val_if_fail (uid != NULL, FALSE);
-
-	priv = cache->priv;
 
 	real_key = get_key (uid, rid);
 	if (!e_file_cache_get_object (E_FILE_CACHE (cache), real_key)) {
@@ -478,17 +473,17 @@ e_cal_backend_cache_put_timezone (ECalBackendCache *cache, const icaltimezone *z
 	priv = cache->priv;
 
 	/* add the timezone to the cache file */
-	icalcomp = icaltimezone_get_component (zone);
+	icalcomp = icaltimezone_get_component ((icaltimezone *) zone);
 	if (!icalcomp)
 		return FALSE;
 
-	if (e_file_cache_get_object (E_FILE_CACHE (cache), icaltimezone_get_tzid (zone))) {
+	if (e_file_cache_get_object (E_FILE_CACHE (cache), icaltimezone_get_tzid ((icaltimezone *) zone))) {
 		retval = e_file_cache_replace_object (E_FILE_CACHE (cache),
-						      icaltimezone_get_tzid (zone),
+						      icaltimezone_get_tzid ((icaltimezone *) zone),
 						      icalcomponent_as_ical_string (icalcomp));
 	} else {
 		retval = e_file_cache_add_object (E_FILE_CACHE (cache),
-						  icaltimezone_get_tzid (zone),
+						  icaltimezone_get_tzid ((icaltimezone *) zone),
 						  icalcomponent_as_ical_string (icalcomp));
 	}
 
@@ -496,7 +491,7 @@ e_cal_backend_cache_put_timezone (ECalBackendCache *cache, const icaltimezone *z
 		return FALSE;
 
 	/* check if the timezone already exists */
-	if (g_hash_table_lookup_extended (priv->timezones, icaltimezone_get_tzid (zone),
+	if (g_hash_table_lookup_extended (priv->timezones, icaltimezone_get_tzid ((icaltimezone *) zone),
 					  &orig_key, &orig_value)) {
 		/* remove the previous timezone */
 		g_hash_table_remove (priv->timezones, orig_key);
@@ -515,13 +510,10 @@ e_cal_backend_cache_put_timezone (ECalBackendCache *cache, const icaltimezone *z
 gboolean
 e_cal_backend_cache_put_default_timezone (ECalBackendCache *cache, icaltimezone *default_zone)
 {
-	ECalBackendCachePrivate *priv;
 	icalcomponent *icalcomp;
 	gboolean retval;
 
 	g_return_val_if_fail (E_IS_CAL_BACKEND_CACHE (cache), FALSE);
-
-	priv = cache->priv;
 
 	/* add the timezone to the cache file */
 	icalcomp = icaltimezone_get_component (default_zone);
@@ -549,11 +541,8 @@ e_cal_backend_cache_get_default_timezone (ECalBackendCache *cache)
 {
 	icaltimezone *zone;
 	const char *comp_str;
-	ECalBackendCachePrivate *priv;
 
 	g_return_val_if_fail (E_IS_CAL_BACKEND_CACHE (cache), NULL);
-
-	priv = cache->priv;
 
 	/*  look for the timezone in the cache */
 	comp_str = e_file_cache_get_object (E_FILE_CACHE (cache), "default_zone");

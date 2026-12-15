@@ -84,18 +84,18 @@ static void date_setter (EContact *contact, EVCardAttribute *attr, void *data);
 static void* cert_getter (EContact *contact, EVCardAttribute *attr);
 static void cert_setter (EContact *contact, EVCardAttribute *attr, void *data);
 
-#define STRING_FIELD(id,vc,n,pn,ro)  { E_CONTACT_FIELD_TYPE_STRING, (id), (vc), (n), (pn), (ro) }
-#define BOOLEAN_FIELD(id,vc,n,pn,ro)  { E_CONTACT_FIELD_TYPE_BOOLEAN, (id), (vc), (n), (pn), (ro) }
-#define LIST_FIELD(id,vc,n,pn,ro)      { E_CONTACT_FIELD_TYPE_LIST, (id), (vc), (n), (pn), (ro) }
-#define MULTI_LIST_FIELD(id,vc,n,pn,ro) { E_CONTACT_FIELD_TYPE_MULTI, (id), (vc), (n), (pn), (ro) }
-#define GETSET_FIELD(id,vc,n,pn,ro,get,set)    { E_CONTACT_FIELD_TYPE_STRING | E_CONTACT_FIELD_TYPE_GETSET, (id), (vc), (n), (pn), (ro), -1, NULL, NULL, (get), (set) }
+#define STRING_FIELD(id,vc,n,pn,ro)  { E_CONTACT_FIELD_TYPE_STRING, (id), (vc), (n), (pn), (ro), -1, NULL, NULL, NULL, NULL, NULL }
+#define BOOLEAN_FIELD(id,vc,n,pn,ro)  { E_CONTACT_FIELD_TYPE_BOOLEAN, (id), (vc), (n), (pn), (ro), -1, NULL, NULL, NULL, NULL, NULL }
+#define LIST_FIELD(id,vc,n,pn,ro)      { E_CONTACT_FIELD_TYPE_LIST, (id), (vc), (n), (pn), (ro), -1, NULL, NULL, NULL, NULL, NULL }
+#define MULTI_LIST_FIELD(id,vc,n,pn,ro) { E_CONTACT_FIELD_TYPE_MULTI, (id), (vc), (n), (pn), (ro), -1, NULL, NULL, NULL, NULL, NULL }
+#define GETSET_FIELD(id,vc,n,pn,ro,get,set)    { E_CONTACT_FIELD_TYPE_STRING | E_CONTACT_FIELD_TYPE_GETSET, (id), (vc), (n), (pn), (ro), -1, NULL, NULL, (get), (set), NULL }
 #define STRUCT_FIELD(id,vc,n,pn,ro,get,set,ty)    { E_CONTACT_FIELD_TYPE_STRUCT | E_CONTACT_FIELD_TYPE_GETSET, (id), (vc), (n), (pn), (ro), -1, NULL, NULL, (get), (set), (ty) }
-#define SYNTH_STR_FIELD(id,n,pn,ro)  { E_CONTACT_FIELD_TYPE_STRING | E_CONTACT_FIELD_TYPE_SYNTHETIC, (id), NULL, (n), (pn), (ro) }
-#define LIST_ELEM_STR_FIELD(id,vc,n,pn,ro,nm) { E_CONTACT_FIELD_TYPE_LIST_ELEM | E_CONTACT_FIELD_TYPE_SYNTHETIC | E_CONTACT_FIELD_TYPE_STRING, (id), (vc), (n), (pn), (ro), (nm) }
-#define MULTI_ELEM_STR_FIELD(id,vc,n,pn,ro,nm) { E_CONTACT_FIELD_TYPE_MULTI_ELEM | E_CONTACT_FIELD_TYPE_SYNTHETIC | E_CONTACT_FIELD_TYPE_STRING, (id), (vc), (n), (pn), (ro), (nm) }
-#define ATTR_TYPE_STR_FIELD(id,vc,n,pn,ro,at1,nth) { E_CONTACT_FIELD_TYPE_ATTR_TYPE | E_CONTACT_FIELD_TYPE_SYNTHETIC | E_CONTACT_FIELD_TYPE_STRING, (id), (vc), (n), (pn), (ro), (nth), (at1), NULL }
-#define ATTR_TYPE_GETSET_FIELD(id,vc,n,pn,ro,at1,nth,get,set) { E_CONTACT_FIELD_TYPE_ATTR_TYPE | E_CONTACT_FIELD_TYPE_GETSET, (id), (vc), (n), (pn), (ro), (nth), (at1), NULL, (get), (set) }
-#define ATTR2_TYPE_STR_FIELD(id,vc,n,pn,ro,at1,at2,nth) { E_CONTACT_FIELD_TYPE_ATTR_TYPE | E_CONTACT_FIELD_TYPE_SYNTHETIC | E_CONTACT_FIELD_TYPE_STRING, (id), (vc), (n), (pn), (ro), (nth), (at1), (at2) }
+#define SYNTH_STR_FIELD(id,n,pn,ro)  { E_CONTACT_FIELD_TYPE_STRING | E_CONTACT_FIELD_TYPE_SYNTHETIC, (id), NULL, (n), (pn), (ro), -1, NULL, NULL, NULL, NULL, NULL }
+#define LIST_ELEM_STR_FIELD(id,vc,n,pn,ro,nm) { E_CONTACT_FIELD_TYPE_LIST_ELEM | E_CONTACT_FIELD_TYPE_SYNTHETIC | E_CONTACT_FIELD_TYPE_STRING, (id), (vc), (n), (pn), (ro), (nm), NULL, NULL, NULL, NULL, NULL }
+#define MULTI_ELEM_STR_FIELD(id,vc,n,pn,ro,nm) { E_CONTACT_FIELD_TYPE_MULTI_ELEM | E_CONTACT_FIELD_TYPE_SYNTHETIC | E_CONTACT_FIELD_TYPE_STRING, (id), (vc), (n), (pn), (ro), (nm), NULL, NULL, NULL, NULL, NULL }
+#define ATTR_TYPE_STR_FIELD(id,vc,n,pn,ro,at1,nth) { E_CONTACT_FIELD_TYPE_ATTR_TYPE | E_CONTACT_FIELD_TYPE_SYNTHETIC | E_CONTACT_FIELD_TYPE_STRING, (id), (vc), (n), (pn), (ro), (nth), (at1), NULL, NULL, NULL, NULL }
+#define ATTR_TYPE_GETSET_FIELD(id,vc,n,pn,ro,at1,nth,get,set) { E_CONTACT_FIELD_TYPE_ATTR_TYPE | E_CONTACT_FIELD_TYPE_GETSET, (id), (vc), (n), (pn), (ro), (nth), (at1), NULL, (get), (set), NULL }
+#define ATTR2_TYPE_STR_FIELD(id,vc,n,pn,ro,at1,at2,nth) { E_CONTACT_FIELD_TYPE_ATTR_TYPE | E_CONTACT_FIELD_TYPE_SYNTHETIC | E_CONTACT_FIELD_TYPE_STRING, (id), (vc), (n), (pn), (ro), (nth), (at1), (at2), NULL, NULL, NULL }
 #define ATTR_TYPE_STRUCT_FIELD(id,vc,n,pn,ro,at,get,set,ty) { E_CONTACT_FIELD_TYPE_ATTR_TYPE | E_CONTACT_FIELD_TYPE_SYNTHETIC | E_CONTACT_FIELD_TYPE_GETSET | E_CONTACT_FIELD_TYPE_STRUCT, (id), (vc), (n), (pn), (ro), 0, (at), NULL, (get), (set), (ty) }
 
 static EContactFieldInfo field_info[] = {
@@ -267,10 +267,10 @@ e_contact_dispose (GObject *object)
 }
 
 static void
-e_contact_class_init (EContactClass *klass)
+e_contact_class_init (gpointer klass, gpointer class_data)
 {
 	GObjectClass *object_class;
-	int i;
+	gsize i;
 
 	object_class = G_OBJECT_CLASS(klass);
 
@@ -312,8 +312,10 @@ e_contact_class_init (EContactClass *klass)
 }
 
 static void
-e_contact_init (EContact *ec)
+e_contact_init (GTypeInstance *instance, gpointer g_class)
 {
+	EContact *ec = E_CONTACT (instance);
+
 	ec->priv = g_new0 (EContactPrivate, 1);
 }
 
@@ -327,12 +329,13 @@ e_contact_get_type (void)
 			sizeof (EContactClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) e_contact_class_init,
+			e_contact_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (EContact),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) e_contact_init,
+			e_contact_init,
+			NULL            /* value_table */
 		};
 
 		contact_type = g_type_register_static (E_TYPE_VCARD, "EContact", &contact_info, 0);
@@ -631,7 +634,7 @@ e_contact_set_property (GObject *object,
 			GParamSpec *pspec)
 {
 	EContact *contact = E_CONTACT (object);
-	int i;
+	gsize i;
 	EContactFieldInfo *info = NULL;
 
 	if (prop_id < 1 || prop_id >= E_CONTACT_FIELD_LAST) {
@@ -1056,7 +1059,7 @@ e_contact_get_property (GObject *object,
 			GParamSpec *pspec)
 {
 	EContact *contact = E_CONTACT (object);
-	int i;
+	gsize i;
 	EContactFieldInfo *info = NULL;
 
 	if (prop_id < 1 || prop_id >= E_CONTACT_FIELD_LAST) {
@@ -1113,10 +1116,8 @@ e_contact_get_property (GObject *object,
 
 				if (!strcasecmp (name, info->vcard_field_name)) {
 					GList *v;
-					int count;
 
 					v = e_vcard_attribute_get_values (attr);
-					count = info->list_elem;
 
 					v = g_list_nth (v, info->list_elem);
 
@@ -1166,7 +1167,7 @@ e_contact_get_property (GObject *object,
 		else { /* struct */
 			gpointer rv = info->struct_getter (contact, attr);
 
-			g_value_set_boxed (value, rv);
+			g_value_take_boxed (value, rv);
 		}
 
 	}
@@ -1177,7 +1178,7 @@ e_contact_get_property (GObject *object,
 		if (attr)
 			rv = info->struct_getter (contact, attr);
 
-		g_value_set_boxed (value, rv);
+		g_value_take_boxed (value, rv);
 	}
 	else if (info->t & E_CONTACT_FIELD_TYPE_GETSET) {
 		EVCardAttribute *attr = e_contact_get_first_attr (contact, info->vcard_field_name);
@@ -1187,7 +1188,7 @@ e_contact_get_property (GObject *object,
 			rv = info->struct_getter (contact, attr);
 
 		if (info->t & E_CONTACT_FIELD_TYPE_STRUCT)
-			g_value_set_boxed (value, rv);
+			g_value_take_boxed (value, rv);
 		else
 			g_value_set_string (value, (char*)rv);
 			
@@ -1346,7 +1347,7 @@ e_contact_duplicate (EContact *contact)
 const char *
 e_contact_field_name (EContactField field_id)
 {
-	int i;
+	gsize i;
 
 	g_return_val_if_fail (field_id >= 1 && field_id <= E_CONTACT_FIELD_LAST, "");
 
@@ -1362,7 +1363,7 @@ e_contact_field_name (EContactField field_id)
 const char *
 e_contact_pretty_name (EContactField field_id)
 {
-	int i;
+	gsize i;
 
 	g_return_val_if_fail (field_id >= 1 && field_id <= E_CONTACT_FIELD_LAST, "");
 
@@ -1383,7 +1384,7 @@ e_contact_pretty_name (EContactField field_id)
 const char*
 e_contact_vcard_attribute  (EContactField field_id)
 {
-	int i;
+	gsize i;
 
 	g_return_val_if_fail (field_id >= 1 && field_id <= E_CONTACT_FIELD_LAST, "");
 
@@ -1399,7 +1400,7 @@ e_contact_vcard_attribute  (EContactField field_id)
 EContactField
 e_contact_field_id (const char *field_name)
 {
-	int i;
+	gsize i;
 
 	for (i = 0; i < G_N_ELEMENTS (field_info); i ++) {
 		if (!strcmp (field_info[i].field_name, field_name))
@@ -1431,7 +1432,7 @@ free_const_data (gpointer data, GObject *where_object_was)
 	g_free (data);
 }
 
-const gpointer
+gpointer
 e_contact_get_const (EContact *contact, EContactField field_id)
 {
 	gboolean is_string = FALSE;
@@ -1480,7 +1481,7 @@ e_contact_get_attributes (EContact *contact, EContactField field_id)
 {
 	GList *l = NULL;
 	GList *attrs, *a;
-	int i;
+	gsize i;
 	EContactFieldInfo *info = NULL;
 
 	g_return_val_if_fail (contact && E_IS_CONTACT (contact), NULL);
@@ -1519,7 +1520,7 @@ e_contact_set_attributes (EContact *contact, EContactField field_id, GList *attr
 {
 	EContactFieldInfo *info = NULL;
 	GList *l;
-	int i;
+	gsize i;
 
 	g_return_if_fail (contact && E_IS_CONTACT (contact));
 	g_return_if_fail (field_id >= 1 && field_id <= E_CONTACT_FIELD_LAST);

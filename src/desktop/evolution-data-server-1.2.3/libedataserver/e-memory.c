@@ -130,7 +130,7 @@ MemChunk *e_memchunk_new(int atomcount, int atomsize)
 	MemChunk *m = g_malloc(sizeof(*m));
 
 	m->blocksize = atomcount;
-	m->atomsize = MAX(atomsize, sizeof(MemChunkFreeNode));
+	m->atomsize = MAX(atomsize, (int)sizeof(MemChunkFreeNode));
 	m->blocks = g_ptr_array_new();
 	m->free = NULL;
 
@@ -217,7 +217,7 @@ e_memchunk_free(MemChunk *m, void *mem)
 void
 e_memchunk_empty(MemChunk *m)
 {
-	int i;
+	guint i;
 	MemChunkFreeNode *f, *h = NULL;
 
 	for (i=0;i<m->blocks->len;i++) {
@@ -232,7 +232,7 @@ e_memchunk_empty(MemChunk *m)
 struct _cleaninfo {
 	struct _cleaninfo *next;
 	char *base;
-	int count;
+	unsigned int count;
 	int size;		/* just so tree_search has it, sigh */
 };
 
@@ -270,7 +270,7 @@ void
 e_memchunk_clean(MemChunk *m)
 {
 	GTree *tree;
-	int i;
+	guint i;
 	MemChunkFreeNode *f;
 	struct _cleaninfo *ci, *hi = NULL;
 
@@ -340,7 +340,7 @@ e_memchunk_clean(MemChunk *m)
 void
 e_memchunk_destroy(MemChunk *m)
 {
-	int i;
+	guint i;
 
 	if (m == NULL)
 		return;
@@ -374,7 +374,7 @@ typedef struct _EMemPool {
 /* a pool of mempool header blocks */
 static MemChunk *mempool_memchunk;
 #ifdef G_THREADS_ENABLED
-static GStaticMutex mempool_mutex = G_STATIC_MUTEX_INIT;
+static GMutex mempool_mutex;
 #endif
 
 /**
@@ -404,14 +404,14 @@ MemPool *e_mempool_new(int blocksize, int threshold, EMemPoolFlags flags)
 	MemPool *pool;
 
 #ifdef G_THREADS_ENABLED
-	g_static_mutex_lock(&mempool_mutex);
+	g_mutex_lock(&mempool_mutex);
 #endif
 	if (mempool_memchunk == NULL) {
 		mempool_memchunk = e_memchunk_new(8, sizeof(MemPool));
 	}
 	pool = e_memchunk_alloc(mempool_memchunk);
 #ifdef G_THREADS_ENABLED
-	g_static_mutex_unlock(&mempool_mutex);
+	g_mutex_unlock(&mempool_mutex);
 #endif
 	if (threshold >= blocksize)
 		threshold = blocksize * 2 / 3;
@@ -535,11 +535,11 @@ void e_mempool_destroy(MemPool *pool)
 	if (pool) {
 		e_mempool_flush(pool, 1);
 #ifdef G_THREADS_ENABLED
-		g_static_mutex_lock(&mempool_mutex);
+		g_mutex_lock(&mempool_mutex);
 #endif
 		e_memchunk_free(mempool_memchunk, pool);
 #ifdef G_THREADS_ENABLED
-		g_static_mutex_unlock(&mempool_mutex);
+		g_mutex_unlock(&mempool_mutex);
 #endif
 	}
 }
@@ -609,7 +609,7 @@ strv_unpack(struct _EStrv *strv)
 {
 	struct _e_strvunpacked *s;
 	register char *p;
-	int i;
+	guint i;
 
 	s(printf("unpacking\n"));
 
@@ -656,7 +656,7 @@ e_strv_set_ref(struct _EStrv *strv, int index, char *str)
 	else
 		s = (struct _e_strvunpacked *)strv;
 
-	g_assert(index>=0 && index < s->length);
+	g_assert(index>=0 && (unsigned int)index < s->length);
 
 	s->strings[index].string = str;
 
@@ -689,7 +689,7 @@ e_strv_set_ref_free(struct _EStrv *strv, int index, char *str)
 	else
 		s = (struct _e_strvunpacked *)strv;
 
-	g_assert(index>=0 && index < s->length);
+	g_assert(index>=0 && (unsigned int)index < s->length);
 
 	s->strings[index].string = str;
 	if (s->strings[index].free)
@@ -726,7 +726,7 @@ e_strv_set(struct _EStrv *strv, int index, const char *str)
 	else
 		s = (struct _e_strvunpacked *)strv;
 
-	g_assert(index>=0 && index < s->length);
+	g_assert(index>=0 && (unsigned int)index < s->length);
 
 	if (s->pool == NULL)
 		s->pool = e_mempool_new(1024, 512, E_MEMPOOL_ALIGN_BYTE);
@@ -752,7 +752,8 @@ struct _EStrv *
 e_strv_pack(struct _EStrv *strv)
 {
 	struct _e_strvunpacked *s;
-	int len, i;
+	int len;
+	unsigned int i;
 	register char *src, *dst;
 
 	if (strv->length == STRV_UNPACKED) {
@@ -809,7 +810,7 @@ e_strv_get(struct _EStrv *strv, int index)
 		return p;
 	} else {
 		s = (struct _e_strvunpacked *)strv;
-		g_assert(index>=0 && index < s->length);
+		g_assert(index>=0 && (unsigned int)index < s->length);
 		return s->strings[index].string?s->strings[index].string:"";
 	}
 }
@@ -825,7 +826,7 @@ void
 e_strv_destroy(struct _EStrv *strv)
 {
 	struct _e_strvunpacked *s;
-	int i;
+	guint i;
 
 	s(printf("freeing strv\n"));
 
@@ -879,7 +880,7 @@ static unsigned long poolv_mem, poolv_count;
 #endif
 
 #ifdef G_THREADS_ENABLED
-static GStaticMutex poolv_mutex = G_STATIC_MUTEX_INIT;
+static GMutex poolv_mutex;
 #endif
 
 struct _EPoolv {
@@ -914,7 +915,7 @@ e_poolv_new(unsigned int size)
 	poolv->length = size;
 
 #ifdef G_THREADS_ENABLED
-	g_static_mutex_lock(&poolv_mutex);
+	g_mutex_lock(&poolv_mutex);
 #endif
 	if (!poolv_pool)
 		poolv_pool = g_hash_table_new(g_str_hash, g_str_equal);
@@ -937,7 +938,7 @@ e_poolv_new(unsigned int size)
 #endif
 
 #ifdef G_THREADS_ENABLED
-	g_static_mutex_unlock(&poolv_mutex);
+	g_mutex_unlock(&poolv_mutex);
 #endif
 
 	p(printf("new poolv=%p\tsize=%d\n", poolv, sizeof(*poolv) + (size-1)*sizeof(char *)));
@@ -980,7 +981,7 @@ e_poolv_cpy(EPoolv *dest, const EPoolv *src)
 
 #ifdef POOLV_REFCNT
 #ifdef G_THREADS_ENABLED
-	g_static_mutex_lock(&poolv_mutex);
+	g_mutex_lock(&poolv_mutex);
 #endif
 	/* ref new copies */
 	for (i=0;i<src->length;i++) {
@@ -1006,7 +1007,7 @@ e_poolv_cpy(EPoolv *dest, const EPoolv *src)
 		}
 	}
 #ifdef G_THREADS_ENABLED
-	g_static_mutex_unlock(&poolv_mutex);
+	g_mutex_unlock(&poolv_mutex);
 #endif
 #endif
 
@@ -1081,7 +1082,7 @@ e_poolv_set (EPoolv *poolv, int index, char *str, int freeit)
 	}
 
 #ifdef G_THREADS_ENABLED
-	g_static_mutex_lock(&poolv_mutex);
+	g_mutex_lock(&poolv_mutex);
 #endif
 
 #ifdef POOLV_REFCNT
@@ -1120,7 +1121,7 @@ e_poolv_set (EPoolv *poolv, int index, char *str, int freeit)
 #endif /* !POOLV_REFCNT */
 
 #ifdef G_THREADS_ENABLED
-	g_static_mutex_unlock(&poolv_mutex);
+	g_mutex_unlock(&poolv_mutex);
 #endif
 
 	if (freeit)

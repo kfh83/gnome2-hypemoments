@@ -303,7 +303,7 @@ camel_base64_encode_simple (const char *data, size_t len)
 {
 	unsigned char *out;
 	int state = 0, outlen;
-	unsigned int save = 0;
+	int save = 0;
 	
 	out = g_malloc (len * 4 / 3 + 5);
 	outlen = camel_base64_encode_close ((unsigned char *)data, len, FALSE,
@@ -867,7 +867,7 @@ header_decode_lwsp(const char **in)
 	d2(printf("is ws: '%s'\n", *in));
 
 	while (camel_mime_is_lwsp(*inptr) || (*inptr =='(' && *inptr != '\0')) {
-		while (camel_mime_is_lwsp(*inptr) && inptr != '\0') {
+		while (camel_mime_is_lwsp(*inptr) && *inptr != '\0') {
 			d2(printf("(%c)", *inptr));
 			inptr++;
 		}
@@ -928,13 +928,13 @@ rfc2047_decode_word(const char *in, size_t len)
 		decword = g_alloca (tmplen); /* this will always be more-than-enough room */
 		switch(toupper(inptr[0])) {
 		case 'Q':
-			inlen = quoted_decode(inptr+2, tmplen, decword);
+			inlen = quoted_decode((const unsigned char *)inptr+2, tmplen, (unsigned char *)decword);
 			break;
 		case 'B': {
 			int state = 0;
 			unsigned int save = 0;
 			
-			inlen = camel_base64_decode_step((char *)inptr+2, tmplen, decword, &state, &save);
+			inlen = camel_base64_decode_step((unsigned char *)inptr+2, tmplen, (unsigned char *)decword, &state, &save);
 			/* if state != 0 then error? */
 			break;
 		}
@@ -1251,7 +1251,7 @@ rfc2047_encode_word(GString *outstring, const char *in, size_t len, const char *
 			else
 				*out++ = ' ';
 			out += sprintf (out, "=?%s?Q?", type);
-			out += quoted_encode (buffer, enclen, out, safemask);
+			out += quoted_encode ((const unsigned char *)buffer, enclen, (unsigned char *)out, safemask);
 			sprintf (out, "?=");
 			
 			d(printf("converted part = %s\n", ascii));
@@ -1277,7 +1277,7 @@ camel_header_encode_string (const unsigned char *in)
 	GString *out;
 	char *outstr;
 
-	g_return_val_if_fail (g_utf8_validate (in, -1, NULL), NULL);
+	g_return_val_if_fail (g_utf8_validate ((const gchar *)in, -1, NULL), NULL);
 	
 	if (in == NULL)
 		return NULL;
@@ -1289,7 +1289,7 @@ camel_header_encode_string (const unsigned char *in)
 		inptr++;
 	}
 	if (*inptr == '\0')
-		return g_strdup (in);
+		return g_strdup ((const char *)in);
 	
 	/* This gets each word out of the input, and checks to see what charset
 	   can be used to encode it. */
@@ -1301,10 +1301,10 @@ camel_header_encode_string (const unsigned char *in)
 	start = inptr;
 	while (inptr && *inptr) {
 		gunichar c;
-		const char *newinptr;
+		const unsigned char *newinptr;
 		
-		newinptr = g_utf8_next_char (inptr);
-		c = g_utf8_get_char (inptr);
+		newinptr = (const unsigned char *)g_utf8_next_char ((const char *)inptr);
+		c = g_utf8_get_char ((const char*) inptr);
 		if (newinptr == NULL || !g_unichar_validate (c)) {
 			w(g_warning ("Invalid UTF-8 sequence encountered (pos %d, char '%c'): %s",
 				     (inptr-in), inptr[0], in));
@@ -1316,29 +1316,29 @@ camel_header_encode_string (const unsigned char *in)
 			/* we've reached the end of a 'word' */
 			if (word && !(last_was_encoded && encoding)) {
 				/* output lwsp between non-encoded words */
-				g_string_append_len (out, start, word - start);
+				g_string_append_len (out, (const char *)start, word - start);
 				start = word;
 			}
 			
 			switch (encoding) {
 			case 0:
-				g_string_append_len (out, start, inptr - start);
+				g_string_append_len (out, (const char *)start, inptr - start);
 				last_was_encoded = FALSE;
 				break;
 			case 1:
 				if (last_was_encoded)
 					g_string_append_c (out, ' ');
 				
-				rfc2047_encode_word (out, start, inptr - start, "ISO-8859-1", CAMEL_MIME_IS_ESAFE);
+				rfc2047_encode_word (out, (const char*) start, inptr - start, "ISO-8859-1", CAMEL_MIME_IS_ESAFE);
 				last_was_encoded = TRUE;
 				break;
 			case 2:
 				if (last_was_encoded)
 					g_string_append_c (out, ' ');
 				
-				if (!(charset = camel_charset_best (start, inptr - start)))
+				if (!(charset = camel_charset_best ((const char*) start, inptr - start)))
 					charset = "UTF-8";
-				rfc2047_encode_word (out, start, inptr - start, charset, CAMEL_MIME_IS_ESAFE);
+				rfc2047_encode_word (out, (const char*) start, inptr - start, charset, CAMEL_MIME_IS_ESAFE);
 				last_was_encoded = TRUE;
 				break;
 			}
@@ -1365,27 +1365,27 @@ camel_header_encode_string (const unsigned char *in)
 	
 	if (inptr - start) {
 		if (word && !(last_was_encoded && encoding)) {
-			g_string_append_len (out, start, word - start);
+			g_string_append_len (out, (const char *)start, word - start);
 			start = word;
 		}
 		
 		switch (encoding) {
 		case 0:
-			g_string_append_len (out, start, inptr - start);
+			g_string_append_len (out, (const char *)start, inptr - start);
 			break;
 		case 1:
 			if (last_was_encoded)
 				g_string_append_c (out, ' ');
 			
-			rfc2047_encode_word (out, start, inptr - start, "ISO-8859-1", CAMEL_MIME_IS_ESAFE);
+			rfc2047_encode_word (out, (const char*) start, inptr - start, "ISO-8859-1", CAMEL_MIME_IS_ESAFE);
 			break;
 		case 2:
 			if (last_was_encoded)
 				g_string_append_c (out, ' ');
 			
-			if (!(charset = camel_charset_best (start, inptr - start)))
+			if (!(charset = camel_charset_best ((const char*) start, inptr - start)))
 				charset = "UTF-8";
-			rfc2047_encode_word (out, start, inptr - start, charset, CAMEL_MIME_IS_ESAFE);
+			rfc2047_encode_word (out, (const char*) start, inptr - start, charset, CAMEL_MIME_IS_ESAFE);
 			break;
 		}
 	}
@@ -1400,7 +1400,8 @@ camel_header_encode_string (const unsigned char *in)
 static void
 quote_word(GString *out, gboolean do_quotes, const char *start, size_t len)
 {
-	int i, c;
+	size_t i;
+	int c;
 
 	/* TODO: What about folding on long lines? */
 	if (do_quotes)
@@ -1461,10 +1462,10 @@ header_encode_phrase_get_words (const unsigned char *in)
 	encoding = 0;
 	while (inptr && *inptr) {
 		gunichar c;
-		const char *newinptr;
+		const unsigned char *newinptr;
 		
-		newinptr = g_utf8_next_char (inptr);
-		c = g_utf8_get_char (inptr);
+		newinptr = (const unsigned char *)g_utf8_next_char ((const char *)inptr);
+		c = g_utf8_get_char ((const char*) inptr);
 		
 		if (!g_unichar_validate (c)) {
 			w(g_warning ("Invalid UTF-8 sequence encountered (pos %d, char '%c'): %s",
@@ -1601,28 +1602,28 @@ camel_header_encode_phrase (const unsigned char *in)
 		if (last_word && !(last_word->type == WORD_2047 && word->type == WORD_2047)) {
 			/* one or both of the words are not encoded so we write the spaces out untouched */
 			len = word->start - last_word->end;
-			out = g_string_append_len (out, last_word->end, len);
+			out = g_string_append_len (out, (const char *)last_word->end, len);
 		}
 		
 		switch (word->type) {
 		case WORD_ATOM:
-			out = g_string_append_len (out, word->start, word->end - word->start);
+			out = g_string_append_len (out, (const char *)word->start, word->end - word->start);
 			break;
 		case WORD_QSTRING:
-			quote_word (out, TRUE, word->start, word->end - word->start);
+			quote_word (out, TRUE, (const char*) word->start, word->end - word->start);
 			break;
 		case WORD_2047:
 			if (last_word && last_word->type == WORD_2047) {
 				/* include the whitespace chars between these 2 words in the
                                    resulting rfc2047 encoded word. */
 				len = word->end - last_word->end;
-				start = last_word->end;
+				start = (const char *)last_word->end;
 				
 				/* encoded words need to be separated by linear whitespace */
 				g_string_append_c (out, ' ');
 			} else {
 				len = word->end - word->start;
-				start = word->start;
+				start = (const char *)word->start;
 			}
 			
 			if (word->encoding == 1) {
@@ -1789,11 +1790,12 @@ camel_header_decode_int(const char **in)
 static char *
 hex_decode (const char *in, size_t len)
 {
-	const unsigned char *inend = in + len;
+	const unsigned char *inend = (const unsigned char *)in + len;
 	unsigned char *inptr, *outptr;
 	char *outbuf;
 	
-	outptr = outbuf = g_malloc (len + 1);
+	outbuf = g_malloc (len + 1);
+	outptr = (unsigned char *)outbuf;
 	
 	inptr = (unsigned char *) in;
 	while (inptr < inend) {
@@ -2017,7 +2019,7 @@ camel_content_type_unref(CamelContentType *ct)
 static char *
 header_decode_domain(const char **in)
 {
-	const char *inptr = *in, *start;
+	const char *inptr = *in;
 	int go = TRUE;
 	char *ret;
 	GString *domain = g_string_new("");
@@ -2029,7 +2031,6 @@ header_decode_domain(const char **in)
 			domain = g_string_append_c(domain, '[');
 			inptr++;
 			header_decode_lwsp(&inptr);
-			start = inptr;
 			while (camel_mime_is_dtext(*inptr)) {
 				domain = g_string_append_c(domain, *inptr);
 				inptr++;
@@ -2736,7 +2737,7 @@ camel_transfer_encoding_to_string (CamelTransferEncoding encoding)
 CamelTransferEncoding
 camel_transfer_encoding_from_string (const char *string)
 {
-	int i;
+	gsize i;
 	
 	if (string != NULL) {
 		for (i = 0; i < sizeof (encodings) / sizeof (encodings[0]); i++)
@@ -2897,7 +2898,7 @@ header_decode_param_list (const char **in)
 	if (split) {
 		GString *value = g_string_new("");
 		struct _rfc2184_param *first;
-		int i;
+		guint i;
 
 		qsort(split->pdata, split->len, sizeof(split->pdata[0]), rfc2184_param_cmp);
 		first = split->pdata[0];
@@ -2956,15 +2957,15 @@ header_encode_param (const unsigned char *in, gboolean *encoded)
 
 	/* if we have really broken utf8 passed in, we just treat it as binary data */
 
-	charset = camel_charset_best(in, strlen(in));
+	charset = camel_charset_best((const char*) in, strlen((const char*) in));
 	if (charset == NULL)
-		return g_strdup(in);
+		return g_strdup((const char *)in);
 	
 	if (g_ascii_strcasecmp(charset, "UTF-8") != 0) {
-		if ((outbuf = header_convert(charset, "UTF-8", in, strlen(in))))
+		if ((outbuf = (unsigned char *)header_convert(charset, "UTF-8", (const char*) in, strlen((const char*) in))))
 			inptr = outbuf;
 		else
-			return g_strdup(in);
+			return g_strdup((const char *)in);
 	}
 	
 	/* FIXME: set the 'language' as well, assuming we can get that info...? */
@@ -2979,11 +2980,11 @@ header_encode_param (const unsigned char *in, gboolean *encoded)
 	}
 	g_free (outbuf);
 	
-	outbuf = out->str;
+	outbuf = (unsigned char *)out->str;
 	g_string_free (out, FALSE);
 	*encoded = TRUE;
 	
-	return outbuf;
+	return (char *)outbuf;
 }
 
 void
@@ -3003,7 +3004,7 @@ camel_header_param_list_format_append (GString *out, struct _camel_header_param 
 			continue;
 		}
 		
-		value = header_encode_param (p->value, &encoded);
+		value = header_encode_param ((const unsigned char *)p->value, &encoded);
 		if (!value) {
 			w(g_warning ("appending parameter %s=%s violates rfc2184", p->name, p->value));
 			value = g_strdup (p->value);
@@ -3335,7 +3336,7 @@ camel_header_decode_date(const char *in, int *saveoffset)
 	gboolean foundmonth;
 	int year, offset = 0;
 	struct tm tm;
-	int i;
+	gsize i;
 	time_t t;
 
 	if (in == NULL) {
@@ -3524,7 +3525,7 @@ check_header(struct _camel_header_raw *h)
 {
 	unsigned char *p;
 
-	p = h->value;
+	p = (unsigned char *)h->value;
 	while (p && *p) {
 		if (!isascii(*p)) {
 			w(g_warning("Appending header violates rfc: %s: %s", h->name, h->value));
@@ -3727,45 +3728,45 @@ static struct {
 } mail_list_magic[] = {
 	/* List-Post: <mailto:gnome-hackers@gnome.org> */
 	/* List-Post: <mailto:gnome-hackers> */
-	{ "List-Post", "[ \t]*<mailto:([^@>]+)@?([^ \n\t\r>]*)" },
+	{ .name = "List-Post", .pattern = "[ \t]*<mailto:([^@>]+)@?([^ \n\t\r>]*)" },
 	/* List-Id: GNOME stuff <gnome-hackers.gnome.org> */
 	/* List-Id: <gnome-hackers.gnome.org> */
 	/* List-Id: <gnome-hackers> */
 	/* This old one wasn't very useful: { "List-Id", " *([^<]+)" },*/
-	{ "List-Id", "[^<]*<([^\\.>]+)\\.?([^ \n\t\r>]*)" },
+	{ .name = "List-Id", .pattern = "[^<]*<([^\\.>]+)\\.?([^ \n\t\r>]*)" },
 	/* Mailing-List: list gnome-hackers@gnome.org; contact gnome-hackers-owner@gnome.org */
-	{ "Mailing-List", "[ \t]*list ([^@]+)@?([^ \n\t\r>;]*)" },
+	{ .name = "Mailing-List", .pattern = "[ \t]*list ([^@]+)@?([^ \n\t\r>;]*)" },
 	/* Originator: gnome-hackers@gnome.org */
-	{ "Originator", "[ \t]*([^@]+)@?([^ \n\t\r>]*)" },
+	{ .name = "Originator", .pattern = "[ \t]*([^@]+)@?([^ \n\t\r>]*)" },
 	/* X-Mailing-List: <gnome-hackers@gnome.org> arcive/latest/100 */
 	/* X-Mailing-List: gnome-hackers@gnome.org */
 	/* X-Mailing-List: gnome-hackers */
 	/* X-Mailing-List: <gnome-hackers> */
-	{ "X-Mailing-List", "[ \t]*<?([^@>]+)@?([^ \n\t\r>]*)" },
+	{ .name = "X-Mailing-List", .pattern = "[ \t]*<?([^@>]+)@?([^ \n\t\r>]*)" },
 	/* X-Loop: gnome-hackers@gnome.org */
-	{ "X-Loop", "[ \t]*([^@]+)@?([^ \n\t\r>]*)" },
+	{ .name = "X-Loop", .pattern = "[ \t]*([^@]+)@?([^ \n\t\r>]*)" },
 	/* X-List: gnome-hackers */
 	/* X-List: gnome-hackers@gnome.org */
-	{ "X-List", "[ \t]*([^@]+)@?([^ \n\t\r>]*)" },	
+	{ .name = "X-List", .pattern = "[ \t]*([^@]+)@?([^ \n\t\r>]*)" },
 	/* Sender: owner-gnome-hackers@gnome.org */
 	/* Sender: owner-gnome-hacekrs */
-	{ "Sender", "[ \t]*owner-([^@]+)@?([^ @\n\t\r>]*)" },
+	{ .name = "Sender", .pattern = "[ \t]*owner-([^@]+)@?([^ @\n\t\r>]*)" },
 	/* Sender: gnome-hackers-owner@gnome.org */
 	/* Sender: gnome-hackers-owner */
-	{ "Sender", "[ \t]*([^@]+)-owner@?([^ @\n\t\r>]*)" },
+	{ .name = "Sender", .pattern = "[ \t]*([^@]+)-owner@?([^ @\n\t\r>]*)" },
 	/* Delivered-To: mailing list gnome-hackers@gnome.org */
 	/* Delivered-To: mailing list gnome-hackers */
-	{ "Delivered-To", "[ \t]*mailing list ([^@]+)@?([^ \n\t\r>]*)" },
+	{ .name = "Delivered-To", .pattern = "[ \t]*mailing list ([^@]+)@?([^ \n\t\r>]*)" },
 	/* Sender: owner-gnome-hackers@gnome.org */
 	/* Sender: <owner-gnome-hackers@gnome.org> */
 	/* Sender: owner-gnome-hackers */
 	/* Sender: <owner-gnome-hackers> */
-	{ "Return-Path", "[ \t]*<?owner-([^@>]+)@?([^ \n\t\r>]*)" },
+	{ .name = "Return-Path", .pattern = "[ \t]*<?owner-([^@>]+)@?([^ \n\t\r>]*)" },
 	/* X-BeenThere: gnome-hackers@gnome.org */
 	/* X-BeenThere: gnome-hackers */
-	{ "X-BeenThere", "[ \t]*([^@]+)@?([^ \n\t\r>]*)" },
+	{ .name = "X-BeenThere", .pattern = "[ \t]*([^@]+)@?([^ \n\t\r>]*)" },
 	/* List-Unsubscribe:  <mailto:gnome-hackers-unsubscribe@gnome.org> */
-	{ "List-Unsubscribe", "<mailto:(.+)-unsubscribe@([^ \n\t\r>]*)" },
+	{ .name = "List-Unsubscribe", .pattern = "<mailto:(.+)-unsubscribe@([^ \n\t\r>]*)" },
 };
 
 static pthread_once_t mailing_list_init_once = PTHREAD_ONCE_INIT;
@@ -3773,7 +3774,8 @@ static pthread_once_t mailing_list_init_once = PTHREAD_ONCE_INIT;
 static void
 mailing_list_init(void)
 {
-	int i, errcode, failed=0;
+	gsize i;
+	int errcode, failed=0;
 
 	/* precompile regex's for speed at runtime */
 	for (i = 0; i < G_N_ELEMENTS (mail_list_magic); i++) {
@@ -3800,7 +3802,8 @@ camel_header_raw_check_mailing_list(struct _camel_header_raw **list)
 {
 	const char *v;
 	regmatch_t match[3];
-	int i, j;
+	gsize i;
+	int j;
 
 	pthread_once(&mailing_list_init_once, mailing_list_init);
 
@@ -3990,7 +3993,7 @@ header_address_list_encode_append (GString *out, int encode, struct _camel_heade
 		switch (a->type) {
 		case CAMEL_HEADER_ADDRESS_NAME:
 			if (encode)
-				text = camel_header_encode_phrase (a->name);
+				text = camel_header_encode_phrase ((const unsigned char *)a->name);
 			else
 				text = a->name;
 			if (text && *text)
@@ -4002,7 +4005,7 @@ header_address_list_encode_append (GString *out, int encode, struct _camel_heade
 			break;
 		case CAMEL_HEADER_ADDRESS_GROUP:
 			if (encode)
-				text = camel_header_encode_phrase (a->name);
+				text = camel_header_encode_phrase ((const unsigned char *)a->name);
 			else
 				text = a->name;
 			g_string_append_printf (out, "%s: ", text);
@@ -4063,7 +4066,8 @@ camel_header_address_fold (const char *in, size_t headerlen)
 	const char *inptr = in, *space, *p, *n;
 	GString *out;
 	char *ret;
-	int i, needunfold = FALSE;
+	size_t i;
+	int needunfold = FALSE;
 	
 	if (in == NULL)
 		return NULL;

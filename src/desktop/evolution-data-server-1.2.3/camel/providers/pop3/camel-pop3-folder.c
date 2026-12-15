@@ -100,7 +100,7 @@ pop3_finalize (CamelObject *object)
 	CamelPOP3Folder *pop3_folder = CAMEL_POP3_FOLDER (object);
 	CamelPOP3FolderInfo **fi = (CamelPOP3FolderInfo **)pop3_folder->uids->pdata;
 	CamelPOP3Store *pop3_store = (CamelPOP3Store *)((CamelFolder *)pop3_folder)->parent_store;
-	int i;
+	guint i;
 
 	if (pop3_folder->uids) {
 		for (i=0;i<pop3_folder->uids->len;i++,fi++) {
@@ -164,8 +164,8 @@ cmd_builduid(CamelPOP3Engine *pe, CamelPOP3Stream *stream, void *data)
 		while (h) {
 			if (strcasecmp(h->name, "status") != 0
 			    && strcasecmp(h->name, "x-status") != 0) {
-				md5_update(&md5, h->name, strlen(h->name));
-				md5_update(&md5, h->value, strlen(h->value));
+				md5_update(&md5, (const guchar *)h->name, strlen(h->name));
+				md5_update(&md5, (const guchar *)h->value, strlen(h->value));
 			}
 			h = h->next;
 		}
@@ -174,7 +174,7 @@ cmd_builduid(CamelPOP3Engine *pe, CamelPOP3Stream *stream, void *data)
 	}
 	camel_object_unref(mp);
 	md5_final(&md5, digest);
-	fi->uid = camel_base64_encode_simple(digest, 16);
+	fi->uid = camel_base64_encode_simple((const char*) digest, 16);
 
 	d(printf("building uid for id '%d' = '%s'\n", fi->id, fi->uid));
 }
@@ -192,7 +192,7 @@ cmd_list(CamelPOP3Engine *pe, CamelPOP3Stream *stream, void *data)
 	do {
 		ret = camel_pop3_stream_line(stream, &line, &len);
 		if (ret>=0) {
-			if (sscanf(line, "%u %u", &id, &size) == 2) {
+			if (sscanf((const char*) line, "%u %u", &id, &size) == 2) {
 				fi = g_malloc0(sizeof(*fi));
 				fi->size = size;
 				fi->id = id;
@@ -220,9 +220,9 @@ cmd_uidl(CamelPOP3Engine *pe, CamelPOP3Stream *stream, void *data)
 	do {
 		ret = camel_pop3_stream_line(stream, &line, &len);
 		if (ret>=0) {
-			if (strlen(line) > 1024)
+			if (strlen((const char*) line) > 1024)
 				line[1024] = 0;
-			if (sscanf(line, "%u %s", &id, uid) == 2) {
+			if (sscanf((const char*) line, "%u %s", &id, uid) == 2) {
 				fi = g_hash_table_lookup(folder->uids_id, GINT_TO_POINTER(id));
 				if (fi) {
 					camel_operation_progress(NULL, (fi->index+1) * 100 / folder->uids->len);
@@ -242,7 +242,8 @@ pop3_refresh_info (CamelFolder *folder, CamelException *ex)
 	CamelPOP3Store *pop3_store = CAMEL_POP3_STORE (folder->parent_store);
 	CamelPOP3Folder *pop3_folder = (CamelPOP3Folder *) folder;
 	CamelPOP3Command *pcl, *pcu = NULL;
-	int i;
+	int ret;
+	guint i;
 
 	camel_operation_start (NULL, _("Retrieving POP summary"));
 
@@ -255,10 +256,10 @@ pop3_refresh_info (CamelFolder *folder, CamelException *ex)
 	if (pop3_store->engine->capa & CAMEL_POP3_CAP_UIDL) {
 		pcu = camel_pop3_engine_command_new(pop3_store->engine, CAMEL_POP3_COMMAND_MULTI, cmd_uidl, folder, "UIDL\r\n");
 	}
-	while ((i = camel_pop3_engine_iterate(pop3_store->engine, NULL)) > 0)
+	while ((ret = camel_pop3_engine_iterate(pop3_store->engine, NULL)) > 0)
 		;
 
-	if (i == -1) {
+	if (ret == -1) {
 		if (errno == EINTR)
 			camel_exception_setv(ex, CAMEL_EXCEPTION_USER_CANCEL, _("User cancelled"));
 		else
@@ -297,7 +298,7 @@ pop3_sync (CamelFolder *folder, gboolean expunge, CamelException *ex)
 {
 	CamelPOP3Folder *pop3_folder;
 	CamelPOP3Store *pop3_store;
-	int i;
+	guint i;
 	CamelPOP3FolderInfo *fi;
 
 	if (!expunge)
@@ -349,7 +350,8 @@ cmd_tocache(CamelPOP3Engine *pe, CamelPOP3Stream *stream, void *data)
 {
 	CamelPOP3FolderInfo *fi = data;
 	char buffer[2048];
-	int w = 0, n;
+	guint32 w = 0;
+	int n;
 
 	/* What if it fails? */
 
@@ -396,7 +398,7 @@ pop3_get_message (CamelFolder *folder, const char *uid, CamelException *ex)
 	CamelPOP3Command *pcr;
 	CamelPOP3FolderInfo *fi;
 	char buffer[1];
-	int ok, i, last;
+	int i, last;
 	CamelStream *stream = NULL;
 
 	fi = g_hash_table_lookup(pop3_folder->uids_uid, uid);
@@ -421,8 +423,6 @@ pop3_get_message (CamelFolder *folder, const char *uid, CamelException *ex)
 		if (i == -1)
 			fi->err = errno;
 
-		/* getting error code? */
-		ok = fi->cmd->state == CAMEL_POP3_COMMAND_DATA;
 		camel_pop3_engine_command_free(pop3_store->engine, fi->cmd);
 		fi->cmd = NULL;
 
@@ -459,7 +459,7 @@ pop3_get_message (CamelFolder *folder, const char *uid, CamelException *ex)
 			/* This should keep track of the last one retrieved, also how many are still
 			   oustanding incase of random access on large folders */
 			i = fi->index+1;
-			last = MIN(i+10, pop3_folder->uids->len);
+			last = MIN(i+10, (int)pop3_folder->uids->len);
 			for (;i<last;i++) {
 				CamelPOP3FolderInfo *pfi = pop3_folder->uids->pdata[i];
 				
@@ -481,8 +481,6 @@ pop3_get_message (CamelFolder *folder, const char *uid, CamelException *ex)
 		if (i == -1)
 			fi->err = errno;
 
-		/* getting error code? */
-		ok = pcr->state == CAMEL_POP3_COMMAND_DATA;
 		camel_pop3_engine_command_free(pop3_store->engine, pcr);
 		camel_stream_reset(stream);
 
@@ -557,7 +555,7 @@ pop3_get_uids (CamelFolder *folder)
 	CamelPOP3Folder *pop3_folder = CAMEL_POP3_FOLDER (folder);
 	GPtrArray *uids = g_ptr_array_new();
 	CamelPOP3FolderInfo **fi = (CamelPOP3FolderInfo **)pop3_folder->uids->pdata;
-	int i;
+	guint i;
 
 	for (i=0;i<pop3_folder->uids->len;i++,fi++) {
 		if (fi[0]->uid)

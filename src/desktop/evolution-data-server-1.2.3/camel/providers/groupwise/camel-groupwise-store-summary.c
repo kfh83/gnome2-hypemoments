@@ -61,7 +61,7 @@ static const char *store_info_string(CamelStoreSummary *s, const CamelStoreInfo 
 CamelGroupwiseStoreNamespace *camel_groupwise_store_summary_namespace_find_full(CamelGroupwiseStoreSummary *s, const char *full) ;
 
 static void camel_groupwise_store_summary_class_init (CamelGroupwiseStoreSummaryClass *klass);
-static void camel_groupwise_store_summary_init       (CamelGroupwiseStoreSummary *obj);
+static void camel_groupwise_store_summary_init       (CamelGroupwiseStoreSummary *obj, CamelObjectClass *klass);
 static void camel_groupwise_store_summary_finalise   (CamelObject *obj);
 
 static CamelStoreSummaryClass *camel_groupwise_store_summary_parent;
@@ -86,7 +86,7 @@ camel_groupwise_store_summary_class_init (CamelGroupwiseStoreSummaryClass *klass
 }
 
 static void
-camel_groupwise_store_summary_init (CamelGroupwiseStoreSummary *s)
+camel_groupwise_store_summary_init (CamelGroupwiseStoreSummary *s, CamelObjectClass *klass)
 {
 
 	((CamelStoreSummary *)s)->store_info_size = sizeof(CamelGroupwiseStoreInfo);
@@ -255,9 +255,9 @@ camel_groupwise_store_summary_path_to_full(CamelGroupwiseStoreSummary *s, const 
 
 	/* path is already present, use the raw version we have */
 	if (si && strlen(subpath) == strlen(path)) {
-		f = g_strdup(camel_groupwise_store_info_full_name(s, si));
+		f = (unsigned char *)g_strdup(camel_groupwise_store_info_full_name(s, si));
 		camel_store_summary_info_free((CamelStoreSummary *)s, si);
-		return f;
+		return (char *)f;
 	}
 
 	ns = camel_groupwise_store_summary_namespace_find_path(s, path);
@@ -295,18 +295,18 @@ camel_groupwise_store_summary_path_to_full(CamelGroupwiseStoreSummary *s, const 
 	camel_utf8_putc(&f, c);
 
 	/* merge old path part if required */
-	f = camel_utf8_utf7(full);
+	f = (unsigned char *)camel_utf8_utf7((const char*) full);
 	if (si) {
-		full = g_strdup_printf("%s%s", camel_groupwise_store_info_full_name(s, si), f);
+		full = (unsigned char *)g_strdup_printf("%s%s", camel_groupwise_store_info_full_name(s, si), f);
 		g_free(f);
 		camel_store_summary_info_free((CamelStoreSummary *)s, si);
 		f = full;
 	} else if (ns) {
-		full = g_strdup_printf("%s%s", ns->full_name, f);
+		full = (unsigned char *)g_strdup_printf("%s%s", ns->full_name, f);
 		g_free(f);
 		f = full;
 	}
-	return f ;
+	return (char *)f ;
 }
 
 CamelGroupwiseStoreNamespace *
@@ -336,7 +336,7 @@ camel_groupwise_store_summary_add_from_full(CamelGroupwiseStoreSummary *s, const
 {
 	CamelGroupwiseStoreInfo *info;
 	char *pathu8, *prefix;
-	int len;
+	gsize len;
 	char *full_name;
 	CamelGroupwiseStoreNamespace *ns;
 

@@ -162,7 +162,7 @@ add_comma_sep_categories (gpointer key, gpointer value, gpointer user_data)
 {
 	GString **str = user_data;
 
-	if (strlen ((GString *) (*str)->str) > 0)
+	if ((*str)->len > 0)
 		*str = g_string_append (*str, ",");
 
 	*str = g_string_append (*str, (const char *) key);
@@ -419,7 +419,7 @@ e_categories_dialog_new (const char *initial_category_list)
 	if (initial_category_list)
 		e_categories_dialog_set_categories (dialog, initial_category_list);
 
-	g_signal_connect (G_OBJECT (dialog->priv->categories_entry), "changed", entry_changed_cb, dialog);
+	g_signal_connect (G_OBJECT (dialog->priv->categories_entry), "changed", G_CALLBACK (entry_changed_cb), dialog);
 
 	return GTK_WIDGET (dialog);
 }
@@ -464,7 +464,7 @@ e_categories_dialog_set_categories (ECategoriesDialog *dialog, const char *categ
 	priv = dialog->priv;
 
 	/* clean up the table of selected categories */
-	g_hash_table_foreach_remove (priv->selected_categories, (GHRFunc) gtk_true, NULL);
+	g_hash_table_remove_all (priv->selected_categories);
 
 	arr = g_strsplit (categories, ",", 0);
 	if (arr) {

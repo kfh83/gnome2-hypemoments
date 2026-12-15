@@ -33,19 +33,17 @@
 #include "camel-i18n.h"
 
 static CamelProvider sendmail_provider = {
-	"sendmail",
-	N_("Sendmail"),
+	.protocol = "sendmail",
+	.name = N_("Sendmail"),
 
-	N_("For delivering mail by passing it to the \"sendmail\" program "
+	.description = N_("For delivering mail by passing it to the \"sendmail\" program "
 	   "on the local system."),
 
-	"mail",
+	.domain = "mail",
 
-	0, /* flags */
+	.flags = 0, /* flags */
 
-	0, /* url_flags */
-
-	/* ... */
+	.url_flags = 0, /* url_flags */
 };
 
 void

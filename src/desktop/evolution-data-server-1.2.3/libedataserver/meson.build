@@ -1,0 +1,98 @@
+eds_marshal = gnome.genmarshal('e-data-server-marshal',
+  sources: 'e-data-server-marshal.list',
+  prefix: 'e_data_server_marshal',
+)
+
+libedataserver_headers = files(
+  'e-account-list.h',
+  'e-account.h',
+  'e-categories.h',
+  'e-component-listener.h',
+  'e-data-server-module.h',
+  'e-db3-utils.h',
+  'e-dbhash.h',
+  'e-file-cache.h',
+  'e-iconv.h',
+  'e-iterator.h',
+  'e-list.h',
+  'e-list-iterator.h',
+  'e-memory.h',
+  'e-msgport.h',
+  'e-sexp.h',
+  'e-source-group.h',
+  'e-source-list.h',
+  'e-source.h',
+  'e-time-utils.h',
+  'e-trie.h',
+  'e-uid.h',
+  'e-url.h',
+  'e-util.h',
+  'e-xml-hash-utils.h',
+  'md5-utils.h',
+)
+
+install_headers(libedataserver_headers,
+  install_dir: privincludedir / 'libedataserver',
+)
+
+libedataserver = shared_library('edataserver-1.2',
+  eds_marshal,
+  iconv_detect_h,
+  'e-account-list.c',
+  'e-account.c',
+  'e-categories.c',
+  'e-component-listener.c',
+  'e-data-server-module.c',
+  'e-dbhash.c',
+  'e-db3-utils.c',
+  'e-file-cache.c',
+  'e-iconv.c',
+  'e-iterator.c',
+  'e-list.c',
+  'e-list-iterator.c',
+  'e-memory.c',
+  'e-msgport.c',
+  'e-sexp.c',
+  'e-source-group.c',
+  'e-source-list.c',
+  'e-source.c',
+  'e-time-utils.c',
+  'e-uid.c',
+  'e-url.c',
+  'e-util.c',
+  'e-trie.c',
+  'e-xml-hash-utils.c',
+  'md5-utils.c',
+  version: '4.0.1',
+  soversion: '4',
+  include_directories: [root_inc, include_directories('.')],
+  c_args: [
+    '-DG_LOG_DOMAIN="e-data-server"',
+    '-DE_DATA_SERVER_EXTENSIONDIR="@0@"'.format(extensiondir),
+    '-DE_DATA_SERVER_IMAGESDIR="@0@"'.format(imagesdir),
+  ],
+  dependencies: eds_common_deps + [db_dep],
+  install: true,
+  install_rpath: install_rpath,
+)
+
+libedataserver_dep = declare_dependency(
+  link_with: libedataserver,
+  include_directories: [root_inc],
+  dependencies: eds_common_deps,
+)
+meson.override_dependency('libedataserver-1.2', libedataserver_dep)
+
+configure_file(
+  input: 'libedataserver.pc.in',
+  output: 'libedataserver-' + base_version + '.pc',
+  configuration: pc_subst,
+  install: true,
+  install_dir: libdir / 'pkgconfig',
+)
+
+executable('test-source-list',
+  'test-source-list.c',
+  include_directories: [root_inc, include_directories('.')],
+  dependencies: [libedataserver_dep],
+)

@@ -694,7 +694,6 @@ static int get_alarm_properties (icalcomponent *comp, VObject *object,
 void* alarm_comp(int icaltype, VObject *o, icalcomponent *comp,
 		 icalvcal_defaults *defaults)
 {
-    icalcomponent_kind kind = (icalcomponent_kind)icaltype;
     int is_valid_alarm;
 
     icalcomponent* c = icalcomponent_new(ICAL_VALARM_COMPONENT);
@@ -857,14 +856,11 @@ void* utc_datetime_prop(int icaltype, VObject *object, icalcomponent *comp,
     icalproperty_kind kind = (icalproperty_kind)icaltype;
     icalproperty *prop; 
     icalvalue *value;
-    icalvalue_kind value_kind;
     char *s;
     int free_string;
     struct icaltimetype itt;
 
     prop = icalproperty_new(kind);
-
-    value_kind = icalenum_property_kind_to_value_kind (icalproperty_isa(prop));
 
     s = get_string_value (object, &free_string);
 
@@ -1312,10 +1308,7 @@ static char* rrule_parse_yearly_days (char *s,
 void* rule_prop(int icaltype, VObject *object, icalcomponent *comp,
 		icalvcal_defaults *defaults)
 {
-    icalproperty_kind kind = (icalproperty_kind)icaltype;
     icalproperty *prop = NULL;
-    icalvalue *value;
-    icalvalue_kind value_kind;
     char *s, *p, *error_message = NULL;
     const char *property_name;
     int free_string;
@@ -1394,7 +1387,7 @@ void* dc_prop(int icaltype, VObject *object, icalcomponent *comp,
     icalproperty *prop; 
     icalvalue *value;
     icalvalue_kind value_kind;
-    char *s,*t=0;
+    char *s;
     int free_string;
 
 

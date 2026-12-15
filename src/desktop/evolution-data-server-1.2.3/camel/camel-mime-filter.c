@@ -53,7 +53,7 @@ camel_mime_filter_class_init (CamelMimeFilterClass *klass)
 }
 
 static void
-camel_mime_filter_init (CamelMimeFilter *obj)
+camel_mime_filter_init (CamelMimeFilter *obj, CamelObjectClass *klass)
 {
 	obj->outreal = NULL;
 	obj->outbuf = NULL;
@@ -156,7 +156,7 @@ static void filter_run(CamelMimeFilter *f,
 	  have the pre-space required.  We make a buffer that does ...
 	*/
 	if (prespace < f->backlen) {
-		int newlen = len+prespace+f->backlen;
+		gsize newlen = len+prespace+f->backlen;
 		p = _PRIVATE(f);
 		if (p->inlen < newlen) {
 			/* NOTE: g_realloc copies data, we dont need that (slower) */

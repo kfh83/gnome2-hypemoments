@@ -100,7 +100,7 @@ camel_url_scanner_scan (CamelUrlScanner *scanner, const char *in, size_t inlen, 
 			return TRUE;
 		
 		inptr = pos;
-		if (camel_utf8_getc_limit ((const unsigned char **) &inptr, inend) == 0xffff)
+		if (camel_utf8_getc_limit ((const unsigned char **) &inptr, (const unsigned char *) inend) == 0xffff)
 			break;
 		
 		inlen = inend - inptr;
@@ -163,7 +163,7 @@ static struct {
 static gboolean
 is_open_brace (char c)
 {
-	int i;
+	gsize i;
 	
 	for (i = 0; i < G_N_ELEMENTS (url_braces); i++) {
 		if (c == url_braces[i].open)
@@ -176,7 +176,7 @@ is_open_brace (char c)
 static char
 url_stop_at_brace (const char *in, size_t so)
 {
-	int i;
+	gsize i;
 	
 	if (so > 0) {
 		for (i = 0; i < G_N_ELEMENTS (url_braces); i++) {

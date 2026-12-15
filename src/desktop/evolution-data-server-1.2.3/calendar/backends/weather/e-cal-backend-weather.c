@@ -427,7 +427,7 @@ e_cal_backend_weather_open (ECalBackendSync *backend, EDataCal *cal, gboolean on
 {
 	ECalBackendWeather *cbw;
 	ECalBackendWeatherPrivate *priv;
-	char *uri;
+	const char *uri;
 
 	cbw = E_CAL_BACKEND_WEATHER (backend);
 	priv = cbw->priv;
@@ -525,8 +525,7 @@ e_cal_backend_weather_get_object_list (ECalBackendSync *backend, EDataCal *cal, 
 			*objects = g_list_append (*objects, e_cal_component_get_as_string (l->data));
 	}
 
-	g_list_foreach (components, (GFunc) g_object_unref, NULL);
-	g_list_free (components);
+	g_list_free_full (components, g_object_unref);
 	g_object_unref (sexp);
 
 	return GNOME_Evolution_Calendar_Success;
@@ -535,13 +534,8 @@ e_cal_backend_weather_get_object_list (ECalBackendSync *backend, EDataCal *cal, 
 static ECalBackendSyncStatus
 e_cal_backend_weather_get_timezone (ECalBackendSync *backend, EDataCal *cal, const char *tzid, char **object)
 {
-	ECalBackendWeather *cbw;
-	ECalBackendWeatherPrivate *priv;
 	icaltimezone *zone;
 	icalcomponent *icalcomp;
-
-	cbw = E_CAL_BACKEND_WEATHER (backend);
-	priv = cbw->priv;
 
 	g_return_val_if_fail (tzid != NULL, GNOME_Evolution_Calendar_ObjectNotFound);
 
@@ -682,10 +676,8 @@ static void e_cal_backend_weather_start_query (ECalBackend *backend, EDataCalVie
 	if (objects)
 		e_data_cal_view_notify_objects_added (query, (const GList *) objects);
 
-	g_list_foreach (components, (GFunc) g_object_unref, NULL);
-	g_list_free (components);
-	g_list_foreach (objects, (GFunc) g_free, NULL);
-	g_list_free (objects);
+	g_list_free_full (components, g_object_unref);
+	g_list_free_full (objects, g_free);
 	g_object_unref (sexp);
 
 	e_data_cal_view_notify_done (query, GNOME_Evolution_Calendar_Success);
@@ -830,7 +822,7 @@ e_cal_backend_weather_init (ECalBackendWeather *cbw, ECalBackendWeatherClass *cl
 
 /* Class initialization function for the weather backend */
 static void
-e_cal_backend_weather_class_init (ECalBackendWeatherClass *class)
+e_cal_backend_weather_class_init (ECalBackendWeatherClass *class, gpointer class_data)
 {
 	GObjectClass *object_class;
 	ECalBackendClass *backend_class;
@@ -894,7 +886,8 @@ e_cal_backend_weather_get_type (void)
 			NULL, NULL,
 			sizeof (ECalBackendWeather),
 			0,
-			(GInstanceInitFunc) e_cal_backend_weather_init
+			(GInstanceInitFunc) e_cal_backend_weather_init,
+			NULL
 		};
 		e_cal_backend_weather_type = g_type_register_static (E_TYPE_CAL_BACKEND_SYNC, "ECalBackendWeather", &info, 0);
 	}

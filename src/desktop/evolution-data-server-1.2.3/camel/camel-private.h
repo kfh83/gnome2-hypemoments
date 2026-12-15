@@ -59,11 +59,11 @@ struct _CamelStorePrivate {
 
 
 struct _CamelTransportPrivate {
-	GMutex *send_lock;   /* for locking send operations */
+	GMutex send_lock;   /* for locking send operations */
 };
 
-#define CAMEL_TRANSPORT_LOCK(f, l) (g_mutex_lock(((CamelTransport *)f)->priv->l))
-#define CAMEL_TRANSPORT_UNLOCK(f, l) (g_mutex_unlock(((CamelTransport *)f)->priv->l))
+#define CAMEL_TRANSPORT_LOCK(f, l) (g_mutex_lock(&((CamelTransport *)f)->priv->l))
+#define CAMEL_TRANSPORT_UNLOCK(f, l) (g_mutex_unlock(&((CamelTransport *)f)->priv->l))
 
 
 struct _CamelServicePrivate {
@@ -77,8 +77,8 @@ struct _CamelServicePrivate {
 
 
 struct _CamelSessionPrivate {
-	GMutex *lock;		/* for locking everything basically */
-	GMutex *thread_lock;	/* locking threads */
+	GMutex lock;		/* for locking everything basically */
+	GMutex thread_lock;	/* locking threads */
 
 	int thread_id;
 	GHashTable *thread_active;
@@ -87,8 +87,8 @@ struct _CamelSessionPrivate {
 	GHashTable *thread_msg_op;
 };
 
-#define CAMEL_SESSION_LOCK(f, l) (g_mutex_lock(((CamelSession *)f)->priv->l))
-#define CAMEL_SESSION_UNLOCK(f, l) (g_mutex_unlock(((CamelSession *)f)->priv->l))
+#define CAMEL_SESSION_LOCK(f, l) (g_mutex_lock(&((CamelSession *)f)->priv->l))
+#define CAMEL_SESSION_UNLOCK(f, l) (g_mutex_unlock(&((CamelSession *)f)->priv->l))
 
 
 /* most of this stuff really is private, but the lock can be used by subordinate classes */
@@ -106,39 +106,39 @@ struct _CamelFolderSummaryPrivate {
 
 	struct _CamelIndex *index;
 	
-	GMutex *summary_lock;	/* for the summary hashtable/array */
-	GMutex *io_lock;	/* load/save lock, for access to saved_count, etc */
-	GMutex *filter_lock;	/* for accessing any of the filtering/indexing stuff, since we share them */
-	GMutex *alloc_lock;	/* for setting up and using allocators */
-	GMutex *ref_lock;	/* for reffing/unreffing messageinfo's ALWAYS obtain before summary_lock */
+	GMutex summary_lock;	/* for the summary hashtable/array */
+	GMutex io_lock;	/* load/save lock, for access to saved_count, etc */
+	GMutex filter_lock;	/* for accessing any of the filtering/indexing stuff, since we share them */
+	GMutex alloc_lock;	/* for setting up and using allocators */
+	GMutex ref_lock;	/* for reffing/unreffing messageinfo's ALWAYS obtain before summary_lock */
 };
 
-#define CAMEL_SUMMARY_LOCK(f, l) (g_mutex_lock(((CamelFolderSummary *)f)->priv->l))
-#define CAMEL_SUMMARY_UNLOCK(f, l) (g_mutex_unlock(((CamelFolderSummary *)f)->priv->l))
+#define CAMEL_SUMMARY_LOCK(f, l) (g_mutex_lock(&((CamelFolderSummary *)f)->priv->l))
+#define CAMEL_SUMMARY_UNLOCK(f, l) (g_mutex_unlock(&((CamelFolderSummary *)f)->priv->l))
 
 
 struct _CamelStoreSummaryPrivate {
-	GMutex *summary_lock;	/* for the summary hashtable/array */
-	GMutex *io_lock;	/* load/save lock, for access to saved_count, etc */
-	GMutex *alloc_lock;	/* for setting up and using allocators */
-	GMutex *ref_lock;	/* for reffing/unreffing messageinfo's ALWAYS obtain before summary_lock */
+	GMutex summary_lock;	/* for the summary hashtable/array */
+	GMutex io_lock;	/* load/save lock, for access to saved_count, etc */
+	GMutex alloc_lock;	/* for setting up and using allocators */
+	GMutex ref_lock;	/* for reffing/unreffing messageinfo's ALWAYS obtain before summary_lock */
 };
 
-#define CAMEL_STORE_SUMMARY_LOCK(f, l) (g_mutex_lock(((CamelStoreSummary *)f)->priv->l))
-#define CAMEL_STORE_SUMMARY_UNLOCK(f, l) (g_mutex_unlock(((CamelStoreSummary *)f)->priv->l))
+#define CAMEL_STORE_SUMMARY_LOCK(f, l) (g_mutex_lock(&((CamelStoreSummary *)f)->priv->l))
+#define CAMEL_STORE_SUMMARY_UNLOCK(f, l) (g_mutex_unlock(&((CamelStoreSummary *)f)->priv->l))
 
 
 struct _CamelVeeFolderPrivate {
 	GList *folders;			/* lock using subfolder_lock before changing/accessing */
 	GList *folders_changed;		/* for list of folders that have changed between updates */
 	
-	GMutex *summary_lock;		/* for locking vfolder summary */
-	GMutex *subfolder_lock;		/* for locking the subfolder list */
-	GMutex *changed_lock;		/* for locking the folders-changed list */
+	GMutex summary_lock;		/* for locking vfolder summary */
+	GMutex subfolder_lock;		/* for locking the subfolder list */
+	GMutex changed_lock;		/* for locking the folders-changed list */
 };
 
-#define CAMEL_VEE_FOLDER_LOCK(f, l) (g_mutex_lock(((CamelVeeFolder *)f)->priv->l))
-#define CAMEL_VEE_FOLDER_UNLOCK(f, l) (g_mutex_unlock(((CamelVeeFolder *)f)->priv->l))
+#define CAMEL_VEE_FOLDER_LOCK(f, l) (g_mutex_lock(&((CamelVeeFolder *)f)->priv->l))
+#define CAMEL_VEE_FOLDER_UNLOCK(f, l) (g_mutex_unlock(&((CamelVeeFolder *)f)->priv->l))
 
 
 struct _CamelDataWrapperPrivate {
@@ -151,14 +151,14 @@ struct _CamelDataWrapperPrivate {
 
 /* most of this stuff really is private, but the lock can be used by subordinate classes */
 struct _CamelCertDBPrivate {
-	GMutex *db_lock;	/* for the db hashtable/array */
-	GMutex *io_lock;	/* load/save lock, for access to saved_count, etc */
-	GMutex *alloc_lock;	/* for setting up and using allocators */
-	GMutex *ref_lock;	/* for reffing/unreffing certs */
+	GMutex db_lock;	/* for the db hashtable/array */
+	GMutex io_lock;	/* load/save lock, for access to saved_count, etc */
+	GMutex alloc_lock;	/* for setting up and using allocators */
+	GMutex ref_lock;	/* for reffing/unreffing certs */
 };
 
-#define CAMEL_CERTDB_LOCK(db, l) (g_mutex_lock (((CamelCertDB *) db)->priv->l))
-#define CAMEL_CERTDB_UNLOCK(db, l) (g_mutex_unlock (((CamelCertDB *) db)->priv->l))
+#define CAMEL_CERTDB_LOCK(db, l) (g_mutex_lock (&((CamelCertDB *) db)->priv->l))
+#define CAMEL_CERTDB_UNLOCK(db, l) (g_mutex_unlock (&((CamelCertDB *) db)->priv->l))
 
 #ifdef __cplusplus
 }

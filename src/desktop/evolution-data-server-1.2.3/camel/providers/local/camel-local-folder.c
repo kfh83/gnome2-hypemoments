@@ -132,7 +132,7 @@ local_init(gpointer object, gpointer klass)
 	local_folder->search = NULL;
 
 	local_folder->priv = g_malloc0(sizeof(*local_folder->priv));
-	local_folder->priv->search_lock = g_mutex_new();
+	g_mutex_init(&local_folder->priv->search_lock);
 }
 
 static void
@@ -164,7 +164,7 @@ local_finalize(CamelObject * object)
 
 	camel_folder_change_info_free(local_folder->changes);
 	
-	g_mutex_free(local_folder->priv->search_lock);
+	g_mutex_clear(&local_folder->priv->search_lock);
 	
 	g_free(local_folder->priv);
 }
@@ -179,7 +179,7 @@ camel_local_folder_get_type(void)
 	static CamelType camel_local_folder_type = CAMEL_INVALID_TYPE;
 
 	if (camel_local_folder_type == CAMEL_INVALID_TYPE) {
-		int i;
+		gsize i;
 
 		parent_class = (CamelFolderClass *)camel_folder_get_type();
 		camel_local_folder_type = camel_type_register(camel_folder_get_type(), "CamelLocalFolder",

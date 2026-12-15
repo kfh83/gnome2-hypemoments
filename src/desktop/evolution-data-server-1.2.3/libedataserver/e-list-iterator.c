@@ -12,8 +12,8 @@
 #include "e-list.h"
 
 
-static void        e_list_iterator_init       (EListIterator *list);
-static void        e_list_iterator_class_init (EListIteratorClass *klass);
+static void        e_list_iterator_init       (GTypeInstance *instance, gpointer g_class);
+static void        e_list_iterator_class_init (gpointer g_class, gpointer class_data);
 		   
 static void        e_list_iterator_invalidate (EIterator *iterator);
 static gboolean    e_list_iterator_is_valid   (EIterator *iterator);
@@ -46,35 +46,37 @@ static EIteratorClass *parent_class;
 GType
 e_list_iterator_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (! type) {
-		GTypeInfo info = {
+	if (g_once_init_enter (&type_id)) {
+		static const GTypeInfo info = {
 			sizeof (EListIteratorClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc)  e_list_iterator_class_init,
+			e_list_iterator_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EListIterator),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) e_list_iterator_init
+			e_list_iterator_init,
+			NULL
 		};
 
-		type = g_type_register_static (PARENT_TYPE, "EListIterator", &info, 0);
+		GType type = g_type_register_static (PARENT_TYPE, "EListIterator", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return type_id;
 }
 
 static void
-e_list_iterator_class_init (EListIteratorClass *klass)
+e_list_iterator_class_init (gpointer g_class, gpointer class_data)
 {
 	GObjectClass *object_class;
 	EIteratorClass *iterator_class;
 
-	object_class = G_OBJECT_CLASS(klass);
-	iterator_class = E_ITERATOR_CLASS(klass);
+	object_class = G_OBJECT_CLASS(g_class);
+	iterator_class = E_ITERATOR_CLASS(g_class);
 
 	parent_class = g_type_class_ref (PARENT_TYPE);
 
@@ -98,7 +100,7 @@ e_list_iterator_class_init (EListIteratorClass *klass)
  * e_list_iterator_init:
  */
 static void
-e_list_iterator_init (EListIterator *list)
+e_list_iterator_init (GTypeInstance *instance, gpointer g_class)
 {
 }
 
@@ -194,10 +196,9 @@ e_list_iterator_insert   (EIterator  *_iterator,
 			iterator->iterator = iterator->iterator->prev;
 		} else {
 			if (iterator->iterator->next)
-				g_list_prepend(iterator->iterator->next, data);
+				iterator->iterator = g_list_prepend(iterator->iterator->next, data);
 			else
-				g_list_append(iterator->iterator, data);
-			iterator->iterator = iterator->iterator->next;
+				iterator->iterator = g_list_append(iterator->iterator, data)->next;
 		}
 		e_list_invalidate_iterators(iterator->list, E_ITERATOR(iterator));
 	} else {

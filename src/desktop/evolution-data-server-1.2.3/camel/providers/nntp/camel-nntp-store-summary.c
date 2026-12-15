@@ -61,7 +61,7 @@ static const char *store_info_string(CamelStoreSummary *, const CamelStoreInfo *
 static void store_info_set_string(CamelStoreSummary *, CamelStoreInfo *, int, const char *);
 
 static void camel_nntp_store_summary_class_init (CamelNNTPStoreSummaryClass *klass);
-static void camel_nntp_store_summary_init       (CamelNNTPStoreSummary *obj);
+static void camel_nntp_store_summary_init       (CamelNNTPStoreSummary *obj, CamelObjectClass *klass);
 static void camel_nntp_store_summary_finalise   (CamelObject *obj);
 
 static CamelStoreSummaryClass *camel_nntp_store_summary_parent;
@@ -84,7 +84,7 @@ camel_nntp_store_summary_class_init (CamelNNTPStoreSummaryClass *klass)
 }
 
 static void
-camel_nntp_store_summary_init (CamelNNTPStoreSummary *s)
+camel_nntp_store_summary_init (CamelNNTPStoreSummary *s, CamelObjectClass *klass)
 {
 	/*struct _CamelNNTPStoreSummaryPrivate *p;
 
@@ -230,9 +230,9 @@ camel_nntp_store_summary_path_to_full (CamelNNTPStoreSummary *s, const char *pat
 	
 	/* path is already present, use the raw version we have */
 	if (si && strlen (subpath) == strlen (path)) {
-		f = g_strdup (camel_nntp_store_info_full_name (s, si));
+		f = (unsigned char *)g_strdup (camel_nntp_store_info_full_name (s, si));
 		camel_store_summary_info_free ((CamelStoreSummary *) s, si);
-		return f;
+		return (char *)f;
 	}
 	
 	f = full = g_alloca (strlen (path)*2+1);
@@ -266,15 +266,15 @@ camel_nntp_store_summary_path_to_full (CamelNNTPStoreSummary *s, const char *pat
 	camel_utf8_putc (&f, c);
 	
 	/* merge old path part if required */
-	f = camel_utf8_utf7 (full);
+	f = (unsigned char *)camel_utf8_utf7 ((const char*) full);
 	if (si) {
-		full = g_strdup_printf ("%s%s", camel_nntp_store_info_full_name (s, si), f);
+		full = (unsigned char *)g_strdup_printf ("%s%s", camel_nntp_store_info_full_name (s, si), f);
 		g_free (f);
 		camel_store_summary_info_free ((CamelStoreSummary *) s, si);
 		f = full;
 	}
 	
-	return f;
+	return (char *)f;
 }
 
 CamelNNTPStoreInfo *

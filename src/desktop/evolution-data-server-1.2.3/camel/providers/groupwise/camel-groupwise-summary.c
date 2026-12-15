@@ -51,7 +51,7 @@ static int gw_content_info_save (CamelFolderSummary *s, FILE *out, CamelMessageC
 		
 
 static void camel_groupwise_summary_class_init (CamelGroupwiseSummaryClass *klass);
-static void camel_groupwise_summary_init       (CamelGroupwiseSummary *obj);
+static void camel_groupwise_summary_init       (CamelGroupwiseSummary *obj, CamelObjectClass *klass);
 
 
 /*End of Prototypes*/
@@ -112,7 +112,7 @@ camel_groupwise_summary_class_init (CamelGroupwiseSummaryClass *klass)
 
 
 static void
-camel_groupwise_summary_init (CamelGroupwiseSummary *obj)
+camel_groupwise_summary_init (CamelGroupwiseSummary *obj, CamelObjectClass *klass)
 {
 	CamelFolderSummary *s = (CamelFolderSummary *)obj;
 
@@ -157,8 +157,8 @@ gw_summary_header_load (CamelFolderSummary *s, FILE *in)
 	if (camel_groupwise_summary_parent->summary_header_load (s, in) == -1)
 		return -1 ;
 
-	if (camel_file_util_decode_fixed_int32(in, &ims->version) == -1
-			|| camel_file_util_decode_fixed_int32(in, &ims->validity) == -1)
+	if (camel_file_util_decode_fixed_int32(in, (gint32 *)&ims->version) == -1
+			|| camel_file_util_decode_fixed_int32(in, (gint32 *)&ims->validity) == -1)
 		return -1;
 	
 	if (camel_file_util_decode_string (in, &ims->time_string) == -1)

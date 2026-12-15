@@ -65,7 +65,7 @@ typedef struct { \
 } EBookBackend##t##FactoryClass; \
 \
 static void \
-_ ## p ##_factory_instance_init (EBookBackend## t ##Factory *factory) \
+_ ## p ##_factory_instance_init (GTypeInstance *instance, gpointer g_class) \
 { \
 } \
 \
@@ -82,7 +82,7 @@ _ ## p ##_new_backend (EBookBackendFactory *factory) \
 } \
 \
 static void \
-_ ## p ##_factory_class_init (EBookBackend## t ##FactoryClass *klass) \
+_ ## p ##_factory_class_init (gpointer klass, gpointer class_data) \
 { \
 	E_BOOK_BACKEND_FACTORY_CLASS (klass)->get_protocol = _ ## p ##_get_protocol; \
 	E_BOOK_BACKEND_FACTORY_CLASS (klass)->new_backend = _ ## p ##_new_backend; \
@@ -97,12 +97,13 @@ _ ## p ##_factory_get_type (GTypeModule *module) \
 		sizeof (EBookBackend##t##FactoryClass), \
 		NULL, /* base_class_init */ \
 		NULL, /* base_class_finalize */ \
-		(GClassInitFunc)  _ ## p ##_factory_class_init, \
+		_ ## p ##_factory_class_init, \
 		NULL, /* class_finalize */ \
 		NULL, /* class_data */ \
 		sizeof (EBookBackend##t##Factory), \
 		0,    /* n_preallocs */ \
-		(GInstanceInitFunc) _ ## p ##_factory_instance_init \
+		_ ## p ##_factory_instance_init, \
+		NULL  /* value_table */ \
 	}; \
 \
 	type = g_type_module_register_type (module, \

@@ -93,7 +93,7 @@ static struct poptOption options[] = {
 	{ "dump", '\0', POPT_ARG_NONE, &dump, 0,
 	  "List the current configured sources.", "" },
 	POPT_AUTOHELP
-	{ NULL }
+	POPT_TABLEEND
 };
 
 
@@ -104,9 +104,9 @@ static void source_added_callback (ESourceGroup *group, ESource *source);
 static void source_removed_callback (ESourceGroup *group, ESource *source);
 
 static void
-dump_property (const gchar *prop, const gchar *value)
+dump_property (gpointer prop, gpointer value, gpointer user_data)
 {
-	g_print ("\t\t\t%s: %s\n", prop, value);
+	g_print ("\t\t\t%s: %s\n", (const gchar *) prop, (const gchar *) value);
 }
 
 static void
@@ -126,7 +126,7 @@ dump_source (ESource *source)
 		g_print ("\t\tcolor: %06x\n", color);
 
 	g_print ("\t\tproperties:\n");
-	e_source_foreach_property (source, (GHFunc) dump_property, NULL);
+	e_source_foreach_property (source, dump_property, NULL);
 
 	g_free (uri);
 }
@@ -565,12 +565,10 @@ int
 main (int argc,
       char **argv)
 {
-	GnomeProgram *program;
-
-	program = gnome_program_init ("test-source-list", "0.0",
-				      LIBGNOME_MODULE, argc, argv,
-				      GNOME_PARAM_POPT_TABLE, options,
-				      NULL);
+	gnome_program_init ("test-source-list", "0.0",
+			    LIBGNOME_MODULE, argc, argv,
+			    GNOME_PARAM_POPT_TABLE, options,
+			    NULL);
 
 	g_idle_add (on_idle_do_stuff, NULL);
 

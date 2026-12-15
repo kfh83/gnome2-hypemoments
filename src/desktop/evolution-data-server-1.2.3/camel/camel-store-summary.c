@@ -66,7 +66,7 @@ static const char *store_info_string(CamelStoreSummary *, const CamelStoreInfo *
 static void store_info_set_string(CamelStoreSummary *, CamelStoreInfo *, int, const char *);
 
 static void camel_store_summary_class_init (CamelStoreSummaryClass *klass);
-static void camel_store_summary_init       (CamelStoreSummary *obj);
+static void camel_store_summary_init       (CamelStoreSummary *obj, CamelObjectClass *klass);
 static void camel_store_summary_finalise   (CamelObject *obj);
 
 static CamelObjectClass *camel_store_summary_parent;
@@ -89,7 +89,7 @@ camel_store_summary_class_init (CamelStoreSummaryClass *klass)
 }
 
 static void
-camel_store_summary_init (CamelStoreSummary *s)
+camel_store_summary_init (CamelStoreSummary *s, CamelObjectClass *klass)
 {
 	struct _CamelStoreSummaryPrivate *p;
 
@@ -107,10 +107,10 @@ camel_store_summary_init (CamelStoreSummary *s)
 	s->folders = g_ptr_array_new();
 	s->folders_path = g_hash_table_new(g_str_hash, g_str_equal);
 	
-	p->summary_lock = g_mutex_new();
-	p->io_lock = g_mutex_new();
-	p->alloc_lock = g_mutex_new();
-	p->ref_lock = g_mutex_new();
+	g_mutex_init(&p->summary_lock);
+	g_mutex_init(&p->io_lock);
+	g_mutex_init(&p->alloc_lock);
+	g_mutex_init(&p->ref_lock);
 }
 
 static void
@@ -130,10 +130,10 @@ camel_store_summary_finalise (CamelObject *obj)
 	if (s->store_info_chunks)
 		e_memchunk_destroy(s->store_info_chunks);
 	
-	g_mutex_free(p->summary_lock);
-	g_mutex_free(p->io_lock);
-	g_mutex_free(p->alloc_lock);
-	g_mutex_free(p->ref_lock);
+	g_mutex_clear(&p->summary_lock);
+	g_mutex_clear(&p->io_lock);
+	g_mutex_clear(&p->alloc_lock);
+	g_mutex_clear(&p->ref_lock);
 	
 	g_free(p);
 }
@@ -233,7 +233,7 @@ camel_store_summary_index(CamelStoreSummary *s, int i)
 	CAMEL_STORE_SUMMARY_LOCK(s, ref_lock);
 	CAMEL_STORE_SUMMARY_LOCK(s, summary_lock);
 
-	if (i<s->folders->len)
+	if (i >= 0 && (guint)i < s->folders->len)
 		info = g_ptr_array_index(s->folders, i);
 
 	CAMEL_STORE_SUMMARY_UNLOCK(s, summary_lock);
@@ -261,7 +261,7 @@ camel_store_summary_array(CamelStoreSummary *s)
 {
 	CamelStoreInfo *info;
 	GPtrArray *res = g_ptr_array_new();
-	int i;
+	guint i;
 	
 	CAMEL_STORE_SUMMARY_LOCK(s, ref_lock);
 	CAMEL_STORE_SUMMARY_LOCK(s, summary_lock);
@@ -288,7 +288,7 @@ camel_store_summary_array(CamelStoreSummary *s)
 void
 camel_store_summary_array_free(CamelStoreSummary *s, GPtrArray *array)
 {
-	int i;
+	guint i;
 
 	for (i=0;i<array->len;i++)
 		camel_store_summary_info_free(s, array->pdata[i]);
@@ -334,7 +334,7 @@ int
 camel_store_summary_load(CamelStoreSummary *s)
 {
 	FILE *in;
-	int i;
+	guint i;
 	CamelStoreInfo *mi;
 
 	g_assert(s->summary_path);
@@ -391,7 +391,7 @@ camel_store_summary_save(CamelStoreSummary *s)
 {
 	FILE *out;
 	int fd;
-	int i;
+	guint i;
 	guint32 count;
 	CamelStoreInfo *mi;
 
@@ -631,7 +631,7 @@ camel_store_summary_touch(CamelStoreSummary *s)
 void
 camel_store_summary_clear(CamelStoreSummary *s)
 {
-	int i;
+	guint i;
 
 	CAMEL_STORE_SUMMARY_LOCK(s, summary_lock);
 	if (camel_store_summary_count(s) == 0) {
@@ -704,7 +704,7 @@ void camel_store_summary_remove_path(CamelStoreSummary *s, const char *path)
 void camel_store_summary_remove_index(CamelStoreSummary *s, int index)
 {
 	CAMEL_STORE_SUMMARY_LOCK(s, summary_lock);
-	if (index < s->folders->len) {
+	if (index >= 0 && (guint)index < s->folders->len) {
 		CamelStoreInfo *info = s->folders->pdata[index];
 
 		g_hash_table_remove(s->folders_path, camel_store_info_path(s, info));

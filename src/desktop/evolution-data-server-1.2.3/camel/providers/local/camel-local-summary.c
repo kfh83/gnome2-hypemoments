@@ -57,7 +57,7 @@ static int local_summary_sync(CamelLocalSummary *cls, gboolean expunge, CamelFol
 static CamelMessageInfo *local_summary_add(CamelLocalSummary *cls, CamelMimeMessage *msg, const CamelMessageInfo *info, CamelFolderChangeInfo *, CamelException *ex);
 
 static void camel_local_summary_class_init (CamelLocalSummaryClass *klass);
-static void camel_local_summary_init       (CamelLocalSummary *obj);
+static void camel_local_summary_init       (CamelLocalSummary *obj, CamelObjectClass *klass);
 static void camel_local_summary_finalise   (CamelObject *obj);
 static CamelFolderSummaryClass *camel_local_summary_parent;
 
@@ -101,7 +101,7 @@ camel_local_summary_class_init(CamelLocalSummaryClass *klass)
 }
 
 static void
-camel_local_summary_init(CamelLocalSummary *obj)
+camel_local_summary_init(CamelLocalSummary *obj, CamelObjectClass *klass)
 {
 	struct _CamelFolderSummary *s = (CamelFolderSummary *)obj;
 
@@ -601,7 +601,7 @@ summary_header_load(CamelFolderSummary *s, FILE *in)
 		return 0;
 
 	/* otherwise load the version number */
-	return camel_file_util_decode_fixed_int32(in, &cls->version);
+	return camel_file_util_decode_fixed_int32(in, (gint32 *)&cls->version);
 }
 
 static int

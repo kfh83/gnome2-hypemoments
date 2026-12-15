@@ -1114,7 +1114,7 @@ generate_instances_for_chunk (ECalComponent	*comp,
 	GArray *occs, *ex_occs, *tmp_occs, *rdate_periods;
 	CalObjTime cotime, *occ;
 	GSList *elem;
-	gint i;
+	guint i;
 	time_t start_time, end_time;
 	struct icaltimetype start_tt, end_tt;
 	gboolean cb_status = TRUE, rule_finished, finished = TRUE;
@@ -1820,7 +1820,7 @@ cal_obj_initialize_recur_data (RecurData  *recur_data,
 			       CalObjTime *event_start)
 {
 	GList *elem;
-	gint month, yearday, monthday, weekday, week_num, hour, minute, second;
+	gint month, yearday, monthday, weekday, hour, minute, second;
 
 	/* Clear the entire RecurData. */
 	memset (recur_data, 0, sizeof (RecurData));
@@ -1872,7 +1872,6 @@ cal_obj_initialize_recur_data (RecurData  *recur_data,
 		weekday = GPOINTER_TO_INT (elem->data);
 		elem = elem->next;
 		/* The week number is not used when filtering. */
-		week_num = GPOINTER_TO_INT (elem->data);
 		elem = elem->next;
 
 		recur_data->weekdays[weekday] = 1;
@@ -3102,7 +3101,7 @@ cal_obj_byday_expand_weekly	(RecurData  *recur_data,
 	GArray *new_occs;
 	CalObjTime *occ;
 	GList *elem;
-	gint len, i, weekday, week_num;
+	gint len, i, weekday;
 	gint weekday_offset, new_weekday_offset;
 
 	/* If BYDAY has not been specified, or the array is empty, just
@@ -3124,7 +3123,6 @@ cal_obj_byday_expand_weekly	(RecurData  *recur_data,
 			/* FIXME: Currently we just ignore this, but maybe we
 			   should skip all elements where week_num != 0.
 			   The spec isn't clear about this. */
-			week_num = GPOINTER_TO_INT (elem->data);
 			elem = elem->next;
 
 			weekday_offset = cal_obj_time_weekday_offset (occ, recur_data->recur);

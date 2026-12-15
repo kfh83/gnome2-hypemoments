@@ -39,9 +39,12 @@ G_STMT_START {                                            \
 	(iter)->user_data = GINT_TO_POINTER (index);        \
 } G_STMT_END
 
-static void         e_contact_store_init            (EContactStore      *contact_store);
-static void         e_contact_store_class_init      (EContactStoreClass *class);
-static void         e_contact_store_tree_model_init (GtkTreeModelIface  *iface);
+static void         e_contact_store_init            (GTypeInstance      *instance,
+						     gpointer            g_class);
+static void         e_contact_store_class_init      (gpointer            g_class,
+						     gpointer            class_data);
+static void         e_contact_store_tree_model_init (gpointer            g_iface,
+						     gpointer            iface_data);
 static void         e_contact_store_finalize        (GObject            *object);
 static guint        e_contact_store_get_flags       (GtkTreeModel       *tree_model);
 static gint         e_contact_store_get_n_columns   (GtkTreeModel       *tree_model);
@@ -96,53 +99,56 @@ static GObjectClass *parent_class = NULL;
 GType
 e_contact_store_get_type (void)
 {
-	static GType contact_store_type = 0;
+	static gsize contact_store_type_id = 0;
 
-	if (!contact_store_type) {
+	if (g_once_init_enter (&contact_store_type_id)) {
 		static const GTypeInfo contact_store_info =
 		{
 			sizeof (EContactStoreClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) e_contact_store_class_init,
+			e_contact_store_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (EContactStore),
 			0,
-			(GInstanceInitFunc) e_contact_store_init,
+			e_contact_store_init,
+			NULL
 		};
 
 		static const GInterfaceInfo tree_model_info =
 		{
-			(GInterfaceInitFunc) e_contact_store_tree_model_init,
+			e_contact_store_tree_model_init,
 			NULL,
 			NULL
 		};
 
-		contact_store_type = g_type_register_static (G_TYPE_OBJECT, "EContactStore",
-							     &contact_store_info, 0);
+		GType contact_store_type = g_type_register_static (G_TYPE_OBJECT, "EContactStore",
+								   &contact_store_info, 0);
 		g_type_add_interface_static (contact_store_type,
 					     GTK_TYPE_TREE_MODEL,
 					     &tree_model_info);
+		g_once_init_leave (&contact_store_type_id, contact_store_type);
 	}
 
-	return contact_store_type;
+	return contact_store_type_id;
 }
 
 static void
-e_contact_store_class_init (EContactStoreClass *class)
+e_contact_store_class_init (gpointer g_class, gpointer class_data)
 {
 	GObjectClass *object_class;
 
-	parent_class = g_type_class_peek_parent (class);
-	object_class = (GObjectClass *) class;
+	parent_class = g_type_class_peek_parent (g_class);
+	object_class = (GObjectClass *) g_class;
 
 	object_class->finalize = e_contact_store_finalize;
 }
 
 static void
-e_contact_store_tree_model_init (GtkTreeModelIface *iface)
+e_contact_store_tree_model_init (gpointer g_iface, gpointer iface_data)
 {
+	GtkTreeModelIface *iface = g_iface;
 	iface->get_flags       = e_contact_store_get_flags;
 	iface->get_n_columns   = e_contact_store_get_n_columns;
 	iface->get_column_type = e_contact_store_get_column_type;
@@ -158,8 +164,10 @@ e_contact_store_tree_model_init (GtkTreeModelIface *iface)
 }
 
 static void
-e_contact_store_init (EContactStore *contact_store)
+e_contact_store_init (GTypeInstance *instance, gpointer g_class)
 {
+	EContactStore *contact_store = E_CONTACT_STORE (instance);
+
 	contact_store->stamp           = g_random_int ();
 	contact_store->query           = NULL;
 	contact_store->contact_sources = g_array_new (FALSE, FALSE, sizeof (ContactSource));
@@ -232,7 +240,7 @@ row_changed (EContactStore *contact_store, gint n)
 static gint
 find_contact_source_by_book (EContactStore *contact_store, EBook *book)
 {
-	gint i;
+	guint i;
 
 	for (i = 0; i < contact_store->contact_sources->len; i++) {
 		ContactSource *source;
@@ -248,7 +256,7 @@ find_contact_source_by_book (EContactStore *contact_store, EBook *book)
 static gint
 find_contact_source_by_view (EContactStore *contact_store, EBookView *book_view)
 {
-	gint i;
+	guint i;
 
 	for (i = 0; i < contact_store->contact_sources->len; i++) {
 		ContactSource *source;
@@ -265,13 +273,16 @@ find_contact_source_by_view (EContactStore *contact_store, EBookView *book_view)
 static gint
 find_contact_source_by_offset (EContactStore *contact_store, gint offset)
 {
-	gint i;
+	guint i;
+
+	if (offset < 0)
+		return -1;
 
 	for (i = 0; i < contact_store->contact_sources->len; i++) {
 		ContactSource *source;
 
 		source = &g_array_index (contact_store->contact_sources, ContactSource, i);
-		if (source->contacts->len > offset)
+		if (source->contacts->len > (guint) offset)
 			return i;
 
 		offset -= source->contacts->len;
@@ -287,7 +298,7 @@ find_contact_source_by_pointer (EContactStore *contact_store, ContactSource *sou
 
 	i = ((gchar *) source - (gchar *) contact_store->contact_sources->data) / sizeof (ContactSource);
 
-	if (i < 0 || i >= contact_store->contact_sources->len)
+	if (i < 0 || (guint) i >= contact_store->contact_sources->len)
 		return -1;
 
 	return i;
@@ -299,7 +310,7 @@ get_contact_source_offset (EContactStore *contact_store, gint contact_source_ind
 	gint offset = 0;
 	gint i;
 
-	g_assert (contact_source_index < contact_store->contact_sources->len);
+	g_assert (contact_source_index >= 0 && (guint) contact_source_index < contact_store->contact_sources->len);
 
 	for (i = 0; i < contact_source_index; i++) {
 		ContactSource *source;
@@ -315,7 +326,7 @@ static gint
 count_contacts (EContactStore *contact_store)
 {
 	gint count = 0;
-	gint i;
+	guint i;
 
 	for (i = 0; i < contact_store->contact_sources->len; i++) {
 		ContactSource *source;
@@ -333,7 +344,7 @@ find_contact_by_view_and_uid (EContactStore *contact_store, EBookView *find_view
 	gint           source_index;
 	ContactSource *source;
 	GPtrArray     *contacts;
-	gint           i;
+	guint          i;
 
 	source_index = find_contact_source_by_view (contact_store, find_view);
 	if (source_index < 0)
@@ -360,11 +371,11 @@ find_contact_by_view_and_uid (EContactStore *contact_store, EBookView *find_view
 static gint
 find_contact_by_uid (EContactStore *contact_store, const gchar *find_uid)
 {
-	gint i, j;
+	guint i;
 
 	for (i = 0; i < contact_store->contact_sources->len; i++) {
 		ContactSource *source = &g_array_index (contact_store->contact_sources, ContactSource, i);
-		gint           j;
+		guint          j;
 
 		for (j = 0; j < source->contacts->len; j++) {
 			EContact    *contact = g_ptr_array_index (source->contacts, j);
@@ -383,7 +394,6 @@ get_book_at_row (EContactStore *contact_store, gint row)
 {
 	ContactSource *source;
 	gint           source_index;
-	gint           offset;
 
 	source_index = find_contact_source_by_offset (contact_store, row);
 	if (source_index < 0)
@@ -408,7 +418,7 @@ get_contact_at_row (EContactStore *contact_store, gint row)
 	offset = get_contact_source_offset (contact_store, source_index);
 	row -= offset;
 
-	g_assert (row < source->contacts->len);
+	g_assert (row >= 0 && (guint) row < source->contacts->len);
 
 	return g_ptr_array_index (source->contacts, row);
 }
@@ -417,7 +427,6 @@ static gboolean
 find_contact_source_details_by_view (EContactStore *contact_store, EBookView *book_view,
 				     ContactSource **contact_source, gint *offset)
 {
-	ContactSource *source;
 	gint           source_index;
 
 	source_index = find_contact_source_by_view (contact_store, book_view);
@@ -566,7 +575,7 @@ view_sequence_complete (EContactStore *contact_store, EBookViewStatus status, EB
 	 * This is O(m * n), and can be sped up with a temporary hash table if needed. */
 
 	/* Deletions */
-	for (i = 0; i < source->contacts->len; i++) {
+	for (i = 0; i < (gint) source->contacts->len; i++) {
 		EContact    *old_contact = g_ptr_array_index (source->contacts, i);
 		const gchar *old_uid     = e_contact_get_const (old_contact, E_CONTACT_UID);
 		gint         result;
@@ -582,7 +591,7 @@ view_sequence_complete (EContactStore *contact_store, EBookViewStatus status, EB
 	}
 
 	/* Insertions */
-	for (i = 0; i < source->contacts_pending->len; i++) {
+	for (i = 0; i < (gint) source->contacts_pending->len; i++) {
 		EContact    *new_contact = g_ptr_array_index (source->contacts_pending, i);
 		const gchar *new_uid     = e_contact_get_const (new_contact, E_CONTACT_UID);
 		gint         result;
@@ -640,7 +649,7 @@ stop_view (EContactStore *contact_store, EBookView *view)
 static void
 clear_contact_ptrarray (GPtrArray *contacts)
 {
-	gint i;
+	guint i;
 
 	for (i = 0; i < contacts->len; i++) {
 		EContact *contact = g_ptr_array_index (contacts, i);
@@ -800,7 +809,7 @@ GList *
 e_contact_store_get_books (EContactStore *contact_store)
 {
 	GList *book_list = NULL;
-	gint   i;
+	guint  i;
 
 	g_return_val_if_fail (E_IS_CONTACT_STORE (contact_store), NULL);
 
@@ -819,7 +828,6 @@ e_contact_store_add_book (EContactStore *contact_store, EBook *book)
 {
 	ContactSource  source;
 	ContactSource *indexed_source;
-	EBookView     *view;
 
 	g_return_if_fail (E_IS_CONTACT_STORE (contact_store));
 	g_return_if_fail (E_IS_BOOK (book));
@@ -845,8 +853,6 @@ e_contact_store_remove_book (EContactStore *contact_store, EBook *book)
 {
 	ContactSource *source;
 	gint           source_index;
-	gint           offset;
-	gint           i;
 
 	g_return_if_fail (E_IS_CONTACT_STORE (contact_store));
 	g_return_if_fail (E_IS_BOOK (book));
@@ -868,7 +874,7 @@ e_contact_store_remove_book (EContactStore *contact_store, EBook *book)
 void
 e_contact_store_set_query (EContactStore *contact_store, EBookQuery *book_query)
 {
-	gint i;
+	guint i;
 
 	g_return_if_fail (E_IS_CONTACT_STORE (contact_store));
 
@@ -914,8 +920,6 @@ e_contact_store_get_flags (GtkTreeModel *tree_model)
 static gint
 e_contact_store_get_n_columns (GtkTreeModel *tree_model)
 {
-	EContactStore *contact_store = E_CONTACT_STORE (tree_model);
-
 	g_return_val_if_fail (E_IS_CONTACT_STORE (tree_model), 0);
 
 	return E_CONTACT_FIELD_LAST;
@@ -1038,8 +1042,6 @@ static gboolean
 e_contact_store_iter_has_child (GtkTreeModel *tree_model,
 				GtkTreeIter  *iter)
 {
-	EContactStore *contact_store = E_CONTACT_STORE (tree_model);
-
 	g_return_val_if_fail (E_IS_CONTACT_STORE (tree_model), FALSE);
 
 	if (iter == NULL)

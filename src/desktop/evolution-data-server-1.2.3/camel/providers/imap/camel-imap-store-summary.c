@@ -62,7 +62,7 @@ static const char *store_info_string(CamelStoreSummary *, const CamelStoreInfo *
 static void store_info_set_string(CamelStoreSummary *, CamelStoreInfo *, int, const char *);
 
 static void camel_imap_store_summary_class_init (CamelImapStoreSummaryClass *klass);
-static void camel_imap_store_summary_init       (CamelImapStoreSummary *obj);
+static void camel_imap_store_summary_init       (CamelImapStoreSummary *obj, CamelObjectClass *klass);
 static void camel_imap_store_summary_finalise   (CamelObject *obj);
 
 static CamelStoreSummaryClass *camel_imap_store_summary_parent;
@@ -85,7 +85,7 @@ camel_imap_store_summary_class_init (CamelImapStoreSummaryClass *klass)
 }
 
 static void
-camel_imap_store_summary_init (CamelImapStoreSummary *s)
+camel_imap_store_summary_init (CamelImapStoreSummary *s, CamelObjectClass *klass)
 {
 	/*struct _CamelImapStoreSummaryPrivate *p;
 
@@ -232,9 +232,9 @@ camel_imap_store_summary_path_to_full(CamelImapStoreSummary *s, const char *path
 
 	/* path is already present, use the raw version we have */
 	if (si && strlen(subpath) == strlen(path)) {
-		f = g_strdup(camel_imap_store_info_full_name(s, si));
+		f = (unsigned char *)g_strdup(camel_imap_store_info_full_name(s, si));
 		camel_store_summary_info_free((CamelStoreSummary *)s, si);
-		return f;
+		return (char *)f;
 	}
 
 	ns = camel_imap_store_summary_namespace_find_path(s, path);
@@ -272,19 +272,19 @@ camel_imap_store_summary_path_to_full(CamelImapStoreSummary *s, const char *path
 	camel_utf8_putc(&f, c);
 
 	/* merge old path part if required */
-	f = camel_utf8_utf7(full);
+	f = (unsigned char *)camel_utf8_utf7((const char*) full);
 	if (si) {
-		full = g_strdup_printf("%s%s", camel_imap_store_info_full_name(s, si), f);
+		full = (unsigned char *)g_strdup_printf("%s%s", camel_imap_store_info_full_name(s, si), f);
 		g_free(f);
 		camel_store_summary_info_free((CamelStoreSummary *)s, si);
 		f = full;
 	} else if (ns) {
-		full = g_strdup_printf("%s%s", ns->full_name, f);
+		full = (unsigned char *)g_strdup_printf("%s%s", ns->full_name, f);
 		g_free(f);
 		f = full;
 	}
 
-	return f;
+	return (char *)f;
 }
 
 CamelImapStoreInfo *
@@ -292,7 +292,7 @@ camel_imap_store_summary_add_from_full(CamelImapStoreSummary *s, const char *ful
 {
 	CamelImapStoreInfo *info;
 	char *pathu8, *prefix;
-	int len;
+	gsize len;
 	char *full_name;
 	CamelImapStoreNamespace *ns;
 

@@ -114,14 +114,14 @@ impl_dispose (GObject *object)
 /* Initialization.  */
 
 static void
-class_init (ESourceClass *class)
+class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *object_class = G_OBJECT_CLASS (class);
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 
 	object_class->dispose  = impl_dispose;
 	object_class->finalize = impl_finalize;
 
-	parent_class = g_type_class_peek_parent (class);
+	parent_class = g_type_class_peek_parent (g_class);
 
 	signals[CHANGED] = 
 		g_signal_new ("changed",
@@ -134,8 +134,9 @@ class_init (ESourceClass *class)
 }
 
 static void
-init (ESource *source)
+init (GTypeInstance *instance, gpointer g_class)
 {
+	ESource *source = E_SOURCE (instance);
 	ESourcePrivate *priv;
 
 	priv = g_new0 (ESourcePrivate, 1);
@@ -148,23 +149,25 @@ init (ESource *source)
 GType
 e_source_get_type (void)
 {
-	static GType e_source_type = 0;
+	static gsize e_source_type_id = 0;
 
-	if (!e_source_type) {
-		static GTypeInfo info = {
+	if (g_once_init_enter (&e_source_type_id)) {
+		static const GTypeInfo info = {
                         sizeof (ESourceClass),
                         (GBaseInitFunc) NULL,
                         (GBaseFinalizeFunc) NULL,
-                        (GClassInitFunc) class_init,
+                        class_init,
                         NULL, NULL,
                         sizeof (ESource),
                         0,
-                        (GInstanceInitFunc) init
+                        init,
+                        NULL
                 };
-		e_source_type = g_type_register_static (G_TYPE_OBJECT, "ESource", &info, 0);
+		GType e_source_type = g_type_register_static (G_TYPE_OBJECT, "ESource", &info, 0);
+		g_once_init_leave (&e_source_type_id, e_source_type);
 	}
 
-	return e_source_type;
+	return e_source_type_id;
 }
 
 /* Public methods.  */
@@ -209,13 +212,13 @@ e_source_new_from_xml_node (xmlNodePtr node)
 	ESource *source;
 	xmlChar *uid;
 
-	uid = xmlGetProp (node, "uid");
+	uid = xmlGetProp (node, BAD_CAST "uid");
 	if (uid == NULL)
 		return NULL;
 
 	source = g_object_new (e_source_get_type (), NULL);
 
-	source->priv->uid = g_strdup (uid);
+	source->priv->uid = g_strdup ((const char *) uid);
 	xmlFree (uid);
 
 	if (e_source_update_from_xml_node (source, node, NULL))
@@ -262,14 +265,14 @@ import_properties (ESource *source,
 	for (prop_node = prop_root->children; prop_node; prop_node = prop_node->next) {
 		xmlChar *name, *value;
 
-		if (!prop_node->name || strcmp (prop_node->name, "property"))
+		if (!prop_node->name || strcmp ((const char*) prop_node->name, "property"))
 			continue;
 
-		name = xmlGetProp (prop_node, "name");
-		value = xmlGetProp (prop_node, "value");
+		name = xmlGetProp (prop_node, BAD_CAST "name");
+		value = xmlGetProp (prop_node, BAD_CAST "value");
 
 		if (name && value)
-			g_hash_table_insert (priv->properties, g_strdup (name), g_strdup (value));
+			g_hash_table_insert (priv->properties, g_strdup ((const char *) name), g_strdup ((const char *) value));
 
 		if (name)
 			xmlFree (name);
@@ -328,10 +331,10 @@ e_source_update_from_xml_node (ESource *source,
 	gboolean retval;
 	gboolean changed = FALSE;
 
-	name = xmlGetProp (node, "name");
-	relative_uri = xmlGetProp (node, "relative_uri");
-	absolute_uri = xmlGetProp (node, "uri");
-	color_string = xmlGetProp (node, "color");
+	name = xmlGetProp (node, BAD_CAST "name");
+	relative_uri = xmlGetProp (node, BAD_CAST "relative_uri");
+	absolute_uri = xmlGetProp (node, BAD_CAST "uri");
+	color_string = xmlGetProp (node, BAD_CAST "color");
 
 	if (name == NULL || (relative_uri == NULL && absolute_uri == NULL)) {
 		retval = FALSE;
@@ -339,22 +342,22 @@ e_source_update_from_xml_node (ESource *source,
 	}
 
 	if (source->priv->name == NULL
-	    || strcmp (name, source->priv->name) != 0
+	    || strcmp ((const char*) name, source->priv->name) != 0
 	    || source->priv->relative_uri == NULL
 	    || relative_uri != NULL
-	    || strcmp (relative_uri, source->priv->relative_uri) != 0) {
+	    || strcmp ((const char*) relative_uri, source->priv->relative_uri) != 0) {
 		g_free (source->priv->name);
-		source->priv->name = g_strdup (name);
+		source->priv->name = g_strdup ((const char *) name);
 
 		g_free (source->priv->relative_uri);
-		source->priv->relative_uri = g_strdup (relative_uri);
+		source->priv->relative_uri = g_strdup ((const char *) relative_uri);
 
 		changed = TRUE;
 	}
 
 	if (absolute_uri != NULL) {
 		g_free (source->priv->absolute_uri);
-		source->priv->absolute_uri = g_strdup (absolute_uri);
+		source->priv->absolute_uri = g_strdup ((const char *) absolute_uri);
 		changed = TRUE;
 	}
 
@@ -366,7 +369,7 @@ e_source_update_from_xml_node (ESource *source,
 	} else {
 		guint32 color = 0;
 
-		sscanf (color_string, COLOR_FORMAT_STRING, &color);
+		sscanf ((const char*) color_string, COLOR_FORMAT_STRING, &color);
 		if (! source->priv->has_color || source->priv->color != color) {
 			source->priv->has_color = TRUE;
 			source->priv->color = color;
@@ -384,7 +387,7 @@ e_source_update_from_xml_node (ESource *source,
 		if (!node->name)
 			continue;
 
-		if (!strcmp (node->name, "properties")) {
+		if (!strcmp ((const char*) node->name, "properties")) {
 			GHashTable *temp = source->priv->properties;
 			source->priv->properties = g_hash_table_new_full (g_str_hash, g_str_equal,
 									  g_free, g_free);
@@ -430,13 +433,13 @@ e_source_update_from_xml_node (ESource *source,
 char *
 e_source_uid_from_xml_node (xmlNodePtr node)
 {
-	xmlChar *uid = xmlGetProp (node, "uid");
+	xmlChar *uid = xmlGetProp (node, BAD_CAST "uid");
 	char *retval;
 
 	if (uid == NULL)
 		return NULL;
 
-	retval = g_strdup (uid);
+	retval = g_strdup ((const char *) uid);
 	xmlFree (uid);
 	return retval;
 }
@@ -693,9 +696,9 @@ property_dump_cb (const gchar *key, const gchar *value, xmlNodePtr root)
 {
 	xmlNodePtr node;
 
-	node = xmlNewChild (root, NULL, "property", NULL);
-	xmlSetProp (node, "name", key);
-	xmlSetProp (node, "value", value);
+	node = xmlNewChild (root, NULL, BAD_CAST "property", NULL);
+	xmlSetProp (node, BAD_CAST "name", BAD_CAST key);
+	xmlSetProp (node, BAD_CAST "value", BAD_CAST value);
 }
 
 
@@ -712,30 +715,30 @@ dump_common_to_xml_node (ESource *source,
 	priv = source->priv;
 
 	if (parent_node)
-		node = xmlNewChild (parent_node, NULL, "source", NULL);
+		node = xmlNewChild (parent_node, NULL, BAD_CAST "source", NULL);
 	else
-		node = xmlNewNode (NULL, "source");
+		node = xmlNewNode (NULL, BAD_CAST "source");
 
-	xmlSetProp (node, "uid", e_source_peek_uid (source));
-	xmlSetProp (node, "name", e_source_peek_name (source));
+	xmlSetProp (node, BAD_CAST "uid", BAD_CAST e_source_peek_uid (source));
+	xmlSetProp (node, BAD_CAST "name", BAD_CAST e_source_peek_name (source));
 	abs_uri = e_source_peek_absolute_uri (source);
 	relative_uri = e_source_peek_relative_uri (source);
 	if (abs_uri)
-		xmlSetProp (node, "uri", abs_uri);
+		xmlSetProp (node, BAD_CAST "uri", BAD_CAST abs_uri);
 	if (relative_uri)
-		xmlSetProp (node, "relative_uri", relative_uri);
+		xmlSetProp (node, BAD_CAST "relative_uri", BAD_CAST relative_uri);
 	
 	has_color = e_source_get_color (source, &color);
 	if (has_color) {
 		char *color_string = g_strdup_printf (COLOR_FORMAT_STRING, color);
-		xmlSetProp (node, "color", color_string);
+		xmlSetProp (node, BAD_CAST "color", BAD_CAST color_string);
 		g_free (color_string);
 	}
 
 	if (g_hash_table_size (priv->properties) != 0) {
 		xmlNodePtr properties_node;
 
-		properties_node = xmlNewChild (node, NULL, "properties", NULL);
+		properties_node = xmlNewChild (node, NULL, BAD_CAST "properties", NULL);
 		g_hash_table_foreach (priv->properties, (GHFunc) property_dump_cb, properties_node);
 	}
 
@@ -765,13 +768,13 @@ e_source_to_standalone_xml (ESource *source)
 
 	g_return_val_if_fail (E_IS_SOURCE (source), NULL);
 
-	doc = xmlNewDoc ("1.0");
+	doc = xmlNewDoc (BAD_CAST "1.0");
 	node = dump_common_to_xml_node (source, NULL);
 
 	xmlDocSetRootElement (doc, node);
 
 	uri = e_source_get_uri (source);
-	xmlSetProp (node, "uri", uri);
+	xmlSetProp (node, BAD_CAST "uri", BAD_CAST uri);
 	g_free (uri);
 
 	xmlDocDumpMemory (doc, &xml_buffer, &xml_buffer_size);
@@ -793,12 +796,12 @@ e_source_new_from_standalone_xml (const char *xml)
 	xmlNodePtr root;
 	ESource *source;
 
-	doc = xmlParseDoc ((char *) xml);
+	doc = xmlParseDoc (BAD_CAST (char *) xml);
 	if (doc == NULL)
 		return NULL;
 
 	root = doc->children;
-	if (strcmp (root->name, "source") != 0)
+	if (strcmp ((const char*) root->name, "source") != 0)
 		return NULL;
 
 	source = e_source_new_from_xml_node (root);

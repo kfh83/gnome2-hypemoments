@@ -433,7 +433,7 @@ static void
 thread_summary(CamelFolderThread *thread, GPtrArray *summary)
 {
 	GHashTable *id_table, *no_id_table;
-	int i;
+	guint i;
 	CamelFolderThreadNode *c, *child, *head;
 #ifdef TIMEIT
 	struct timeval start, end;
@@ -598,7 +598,7 @@ camel_folder_thread_messages_new (CamelFolder *folder, GPtrArray *uids, gboolean
 	GHashTable *wanted = NULL;
 	GPtrArray *summary;
 	GPtrArray *fsummary;
-	int i;
+	guint i;
 
 	thread = g_malloc(sizeof(*thread));
 	thread->refcount = 1;
@@ -660,7 +660,7 @@ add_present_rec(CamelFolderThread *thread, GHashTable *have, GPtrArray *summary,
 void
 camel_folder_thread_messages_apply(CamelFolderThread *thread, GPtrArray *uids)
 {
-	int i;
+	guint i;
 	GPtrArray *all;
 	GHashTable *table;
 	CamelMessageInfo *info;
@@ -709,7 +709,7 @@ camel_folder_thread_messages_unref(CamelFolderThread *thread)
 	}
 
 	if (thread->folder) {
-		int i;
+		guint i;
 
 		for (i=0;i<thread->summary->len;i++)
 			camel_folder_free_message_info(thread->folder, thread->summary->pdata[i]);

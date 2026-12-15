@@ -35,6 +35,8 @@
 #include "icalgaugeimpl.h"
 
 extern struct icalgauge_impl *icalss_yy_gauge;
+int sslex (void);
+void sserror (char *s);
 
 #define YYPARSE_PARAM yy_globals
 #define YYLEX_PARAM yy_globals

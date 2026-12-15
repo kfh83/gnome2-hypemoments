@@ -56,7 +56,7 @@ camel_seekable_stream_class_init (CamelSeekableStreamClass *camel_seekable_strea
 }
 
 static void
-camel_seekable_stream_init (void *o)
+camel_seekable_stream_init (void *o, CamelObjectClass *klass)
 {
 	CamelSeekableStream *stream = (CamelSeekableStream *)o;
 

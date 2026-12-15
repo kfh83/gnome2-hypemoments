@@ -443,7 +443,7 @@ enum sspm_major_type sspm_find_major_content_type(char* type)
 
     char* ltype = sspm_lowercase(type);
 
-    for (i=0; major_content_type_map[i].type !=  SSPM_UNKNOWN_MINOR_TYPE; i++){
+    for (i=0; major_content_type_map[i].type !=  SSPM_UNKNOWN_MAJOR_TYPE; i++){
 	if(strncmp(ltype, major_content_type_map[i].str,
 		   strlen(major_content_type_map[i].str))==0){
 	    free(ltype);
@@ -483,7 +483,7 @@ char* sspm_major_type_string(enum sspm_major_type type)
 {
     int i;
 
-    for (i=0; major_content_type_map[i].type !=  SSPM_UNKNOWN_MINOR_TYPE; 
+    for (i=0; major_content_type_map[i].type !=  SSPM_UNKNOWN_MAJOR_TYPE; 
 	 i++){
 
 	if(type == major_content_type_map[i].type){
@@ -691,7 +691,7 @@ void* sspm_make_part(struct mime_impl *impl,
 	    }
 	    
 	    if(strncmp((line+2),parent_header->boundary,
-		       sizeof(parent_header->boundary)) == 0){
+		       strlen(parent_header->boundary)) == 0){
 		*end_part = action.end_part(part);
 
 		if(sspm_is_mime_boundary(line)){
@@ -797,7 +797,7 @@ void* sspm_make_multipart_subpart(struct mime_impl *impl,
 		/* Check if it is the right boundary */
 		if(!sspm_is_mime_terminating_boundary(line) &&
 		   strncmp((line+2),parent_header->boundary, 
-			   sizeof(parent_header->boundary)) 
+			   strlen(parent_header->boundary)) 
 		   == 0){
 		    /* The +2 in strncmp skips over the leading "--" */
 		    
@@ -960,7 +960,7 @@ void sspm_read_header(struct mime_impl *impl,struct sspm_header *header)
 	    }
 	    
 	    case HEADER_CONTINUATION: {
-		char* last_line, *end;
+		char* last_line;
 		char *buf_start;
 
 		if(current_line < 0){
@@ -971,8 +971,6 @@ void sspm_read_header(struct mime_impl *impl,struct sspm_header *header)
 		}
 
 		last_line = header_lines[current_line];
-		end = (char*) ( (size_t)strlen(last_line)+
-				      (size_t)last_line);
 		
 		impl->state = IN_HEADER;
 
@@ -1023,7 +1021,6 @@ int sspm_parse_mime(struct sspm_part *parts,
 {
     struct mime_impl impl;
     struct sspm_header header;
-    void *part;
     int i;
 
     /* Initialize all of the data */
@@ -1053,7 +1050,7 @@ int sspm_parse_mime(struct sspm_part *parts,
 	
 	sspm_store_part(&impl,header,impl.level,0,0);
 
-	part = sspm_make_multipart_part(&impl,child_header);
+	sspm_make_multipart_part(&impl,child_header);
 
     } else {
 	void *part;
@@ -1248,9 +1245,9 @@ void sspm_write_part(struct sspm_buffer *buf,struct sspm_part *part, int *part_n
 
 void sspm_append_hex(struct sspm_buffer* buf, char ch)
 {
-    char tmp[3];
+    char tmp[4];
 
-    sprintf(tmp,"=%02X",ch);
+    sprintf(tmp,"=%02X",(unsigned char)ch);
 
     sspm_append_string(buf,tmp);
 }
@@ -1491,7 +1488,7 @@ void sspm_write_header(struct sspm_buffer *buf,struct sspm_header *header)
     /* Append any content type parameters */    
     if(header->content_type_params != 0){
 	for(i=0; *(header->content_type_params[i])!= 0;i++){
-	    sprintf(temp,header->content_type_params[i]);
+	    sprintf(temp,"%s",header->content_type_params[i]);
 	    sspm_append_char(buf,';');
 	    sspm_append_string(buf,temp);
 	}

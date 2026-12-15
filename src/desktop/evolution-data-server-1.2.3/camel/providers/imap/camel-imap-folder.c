@@ -293,7 +293,7 @@ camel_imap_folder_selected (CamelFolder *folder, CamelImapResponse *response,
 	
 	count = camel_folder_summary_count (folder->summary);
 	
-	for (i = 0; i < response->untagged->len; i++) {
+	for (i = 0; i < (int)response->untagged->len; i++) {
 		resp = response->untagged->pdata[i] + 2;
 		if (!strncasecmp (resp, "FLAGS ", 6) && !perm_flags) {
 			resp += 6;
@@ -349,7 +349,7 @@ camel_imap_folder_selected (CamelFolder *folder, CamelImapResponse *response,
 	}
 	
 	/* If we've lost messages, we have to rescan everything */
-	if (exists < count)
+	if (exists < (unsigned long)count)
 		imap_folder->need_rescan = TRUE;
 	else if (count != 0 && !imap_folder->need_rescan) {
 		CamelImapStore *store = CAMEL_IMAP_STORE (folder->parent_store);
@@ -366,7 +366,7 @@ camel_imap_folder_selected (CamelFolder *folder, CamelImapResponse *response,
 		if (!response)
 			return;
 		uid = 0;
-		for (i = 0; i < response->untagged->len; i++) {
+		for (i = 0; i < (int)response->untagged->len; i++) {
 			resp = response->untagged->pdata[i];
 			val = strtoul (resp + 2, &resp, 10);
 			if (val == 0)
@@ -376,7 +376,7 @@ camel_imap_folder_selected (CamelFolder *folder, CamelImapResponse *response,
 				exists = val;
 				continue;
 			}
-			if (uid != 0 || val != count || strncasecmp (resp, " FETCH (", 8) != 0)
+			if (uid != 0 || val != (unsigned long)count || strncasecmp (resp, " FETCH (", 8) != 0)
 				continue;
 			
 			fetch_data = parse_fetch_response (imap_folder, resp + 7);
@@ -401,7 +401,7 @@ camel_imap_folder_selected (CamelFolder *folder, CamelImapResponse *response,
 	/* If we don't need to rescan completely, but new messages
 	 * have been added, find out about them.
 	 */
-	if (exists > count)
+	if (exists > (unsigned long)count)
 		camel_imap_folder_changed (folder, exists, NULL, ex);
 	
 	/* And we're done. */
@@ -818,7 +818,7 @@ imap_sync_online (CamelFolder *folder, CamelException *ex)
 			camel_imap_response_free (store, response);
 		
 		if (!camel_exception_is_set (&local_ex)) {
-			for (j = 0; j < matches->len; j++) {
+			for (j = 0; j < (int)matches->len; j++) {
 				info = matches->pdata[j];
 				info->info.flags &= ~CAMEL_MESSAGE_FOLDER_FLAGGED;
 				((CamelImapMessageInfo *) info)->server_flags =	info->info.flags & CAMEL_IMAP_SERVER_FLAGS;
@@ -826,7 +826,7 @@ imap_sync_online (CamelFolder *folder, CamelException *ex)
 			camel_folder_summary_touch (folder->summary);
 		}
 		
-		for (j = 0; j < matches->len; j++) {
+		for (j = 0; j < (int)matches->len; j++) {
 			info = matches->pdata[j];
 			camel_message_info_free(&info->info);
 		}
@@ -871,7 +871,7 @@ static void
 imap_expunge_uids_offline (CamelFolder *folder, GPtrArray *uids, CamelException *ex)
 {
 	CamelFolderChangeInfo *changes;
-	int i;
+	guint i;
 	
 	qsort (uids->pdata, uids->len, sizeof (void *), uid_compar);
 	
@@ -913,7 +913,7 @@ imap_expunge_uids_online (CamelFolder *folder, GPtrArray *uids, CamelException *
 	
 	qsort (uids->pdata, uids->len, sizeof (void *), uid_compar);
 	
-	while (uid < uids->len) {
+	while (uid < (int)uids->len) {
 		set = imap_uid_array_to_set (folder->summary, uids, uid, UID_SET_LIMIT, &uid);
 		response = camel_imap_command (store, folder, ex,
 					       "UID STORE %s +FLAGS.SILENT (\\Deleted)",
@@ -984,7 +984,7 @@ imap_expunge_uids_resyncing (CamelFolder *folder, GPtrArray *uids, CamelExceptio
 	if (result[8] == ' ') {
 		char *uid, *lasts = NULL;
 		unsigned long euid, kuid;
-		int ei, ki;
+		guint ei, ki;
 		
 		keep_uids = g_ptr_array_new ();
 		mark_uids = g_ptr_array_new ();
@@ -1026,7 +1026,7 @@ imap_expunge_uids_resyncing (CamelFolder *folder, GPtrArray *uids, CamelExceptio
 		char *uidset;
 		int uid = 0;
 		
-		while (uid < keep_uids->len) {
+		while (uid < (int)keep_uids->len) {
 			uidset = imap_uid_array_to_set (folder->summary, keep_uids, uid, UID_SET_LIMIT, &uid);
 			
 			response = camel_imap_command (store, folder, ex,
@@ -1050,7 +1050,7 @@ imap_expunge_uids_resyncing (CamelFolder *folder, GPtrArray *uids, CamelExceptio
 		char *uidset;
 		int uid = 0;
 		
-		while (uid < mark_uids->len) {
+		while (uid < (int)mark_uids->len) {
 			uidset = imap_uid_array_to_set (folder->summary, mark_uids, uid, UID_SET_LIMIT, &uid);
 			
 			response = camel_imap_command (store, folder, ex,
@@ -1082,7 +1082,7 @@ imap_expunge_uids_resyncing (CamelFolder *folder, GPtrArray *uids, CamelExceptio
 		char *uidset;
 		int uid = 0;
 		
-		while (uid < keep_uids->len) {
+		while (uid < (int)keep_uids->len) {
 			uidset = imap_uid_array_to_set (folder->summary, keep_uids, uid, UID_SET_LIMIT, &uid);
 			
 			/* Don't pass ex if it's already been set */
@@ -1209,7 +1209,7 @@ do_append (CamelFolder *folder, CamelMimeMessage *message,
 	}
 	
 	/* send the rest of our data - the mime message */
-	response2 = camel_imap_command_continuation (store, ba->data, ba->len, ex);
+	response2 = camel_imap_command_continuation (store, (const char*) ba->data, ba->len, ex);
 	g_byte_array_free (ba, TRUE);
 
 	/* free it only after message is sent. This may cause more FETCHes. */
@@ -1321,7 +1321,7 @@ imap_transfer_offline (CamelFolder *source, GPtrArray *uids,
 	CamelMimeMessage *message;
 	CamelMessageInfo *mi;
 	char *uid, *destuid;
-	int i;
+	guint i;
 
 	/* We grab the store's command lock first, and then grab the
 	 * source and destination cache_locks. This way we can't
@@ -1388,7 +1388,7 @@ handle_copyuid (CamelImapResponse *response, CamelFolder *source,
 	CamelImapMessageCache *dcache = CAMEL_IMAP_FOLDER (destination)->cache;
 	char *validity, *srcset, *destset;
 	GPtrArray *src, *dest;
-	int i;
+	guint i;
 
 	validity = camel_strstrcase (response->status, "[COPYUID ");
 	if (!validity)
@@ -1443,7 +1443,7 @@ do_copy (CamelFolder *source, GPtrArray *uids,
 	char *uidset;
 	int uid = 0, last=0, i;
 	
-	while (uid < uids->len && !camel_exception_is_set (ex)) {
+	while (uid < (int)uids->len && !camel_exception_is_set (ex)) {
 		uidset = imap_uid_array_to_set (source->summary, uids, uid, UID_SET_LIMIT, &uid);
 
 		if ((store->capabilities & IMAP_CAPABILITY_XGWMOVE) && delete_originals) {
@@ -1505,7 +1505,7 @@ imap_transfer_resyncing (CamelFolder *source, GPtrArray *uids,
 {
 	CamelDiscoDiary *diary = CAMEL_DISCO_STORE (source->parent_store)->diary;
 	GPtrArray *realuids;
-	int first, i;
+	guint first, i;
 	const char *uid;
 	CamelMimeMessage *message;
 	CamelMessageInfo *info;
@@ -2015,7 +2015,7 @@ imap_get_message (CamelFolder *folder, const char *uid, CamelException *ex)
 				CamelImapResponse *response;
 				GData *fetch_data = NULL;
 				char *body, *found_uid;
-				int i;
+				guint i;
 				
 				if (camel_disco_store_status (CAMEL_DISCO_STORE (store)) == CAMEL_DISCO_STORE_OFFLINE) {
 					camel_exception_set (ex, CAMEL_EXCEPTION_SERVICE_UNAVAILABLE,
@@ -2150,7 +2150,7 @@ decode_internaldate (const unsigned char *in)
 	
 	memset ((void *) &tm, 0, sizeof (struct tm));
 	
-	tm.tm_mday = strtoul (inptr, (char **) &buf, 10);
+	tm.tm_mday = strtoul ((const char*) inptr, (char **) &buf, 10);
 	if (buf == inptr || *buf != '-')
 		return (time_t) -1;
 	
@@ -2159,7 +2159,7 @@ decode_internaldate (const unsigned char *in)
 		return (time_t) -1;
 	
 	for (n = 0; n < 12; n++) {
-		if (!strncasecmp (inptr, tm_months[n], 3))
+		if (!strncasecmp ((const char*) inptr, tm_months[n], 3))
 			break;
 	}
 	
@@ -2170,7 +2170,7 @@ decode_internaldate (const unsigned char *in)
 	
 	inptr += 4;
 	
-	n = strtoul (inptr, (char **) &buf, 10);
+	n = strtoul ((const char*) inptr, (char **) &buf, 10);
 	if (buf == inptr || *buf != ' ')
 		return (time_t) -1;
 	
@@ -2184,7 +2184,7 @@ decode_internaldate (const unsigned char *in)
 	tm.tm_min = min;
 	tm.tm_sec = sec;
 	
-	n = strtol (inptr, NULL, 10);
+	n = strtol ((const char*) inptr, NULL, 10);
 	
 	date = e_mktime_utc (&tm);
 	
@@ -2213,7 +2213,7 @@ add_message_from_data (CamelFolder *folder, GPtrArray *messages,
 	if (!stream)
 		return;
 	
-	if (seq - first >= messages->len)
+	if ((guint)(seq - first) >= messages->len)
 		g_ptr_array_set_size (messages, seq - first + 1);
 	
 	msg = camel_mime_message_new ();
@@ -2226,7 +2226,7 @@ add_message_from_data (CamelFolder *folder, GPtrArray *messages,
 	camel_object_unref (CAMEL_OBJECT (msg));
 	
 	if ((idate = g_datalist_get_data (&data, "INTERNALDATE")))
-		mi->info.date_received = decode_internaldate (idate);
+		mi->info.date_received = decode_internaldate ((const unsigned char *)idate);
 	
 	if (mi->info.date_received == -1)
 		mi->info.date_received = mi->info.date_sent;
@@ -2251,7 +2251,8 @@ imap_update_summary (CamelFolder *folder, int exists,
 	CamelImapFolder *imap_folder = CAMEL_IMAP_FOLDER (folder);
 	GPtrArray *fetch_data = NULL, *messages = NULL, *needheaders;
 	guint32 flags, uidval;
-	int i, seq, first, size, got;
+	guint i;
+	int seq, first, size, got;
 	CamelImapResponseType type;
 	const char *header_spec;
 	CamelImapMessageInfo *mi, *info;
@@ -2357,7 +2358,7 @@ imap_update_summary (CamelFolder *folder, int exists,
 		
 		camel_operation_start (NULL, _("Fetching summary information for new messages"));
 		
-		while (uid < needheaders->len) {
+		while (uid < (int)needheaders->len) {
 			uidset = imap_uid_array_to_set (folder->summary, needheaders, uid, UID_SET_LIMIT, &uid);
 			if (!camel_imap_command_start (store, folder, ex,
 						       "UID FETCH %s BODY.PEEK[%s]",
@@ -2401,7 +2402,7 @@ imap_update_summary (CamelFolder *folder, int exists,
 		data = fetch_data->pdata[i];
 		
 		seq = GPOINTER_TO_INT (g_datalist_get_data (&data, "SEQUENCE"));
-		if (seq >= first + messages->len) {
+		if (seq >= first + (int)messages->len) {
 			g_datalist_clear (&data);
 			continue;
 		}
@@ -2537,7 +2538,8 @@ camel_imap_folder_changed (CamelFolder *folder, int exists,
 	
 	changes = camel_folder_change_info_new ();
 	if (expunged) {
-		int i, id;
+		guint i;
+		int id;
 		
 		for (i = 0; i < expunged->len; i++) {
 			id = g_array_index (expunged, int, i);
@@ -2596,7 +2598,7 @@ camel_imap_folder_fetch_data (CamelImapFolder *imap_folder, const char *uid,
 	CamelStream *stream;
 	GData *fetch_data;
 	char *found_uid;
-	int i;
+	guint i;
 	
 	/* EXPUNGE responses have to modify the cache, which means
 	 * they have to grab the cache_lock while holding the

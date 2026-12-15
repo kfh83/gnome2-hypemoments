@@ -169,7 +169,7 @@ impl_CalFactory_getCal (PortableServer_Servant servant,
 	EDataCal *cal = CORBA_OBJECT_NIL;
 	ECalBackend *backend;
 	CORBA_Environment ev2;
-	GNOME_Evolution_Calendar_CalListener listener_copy;
+	GNOME_Evolution_Calendar_CalListener listener_copy = CORBA_OBJECT_NIL;
 	ECalBackendFactory *backend_factory;
 	ESource *source;
 	char *str_uri;
@@ -249,7 +249,7 @@ impl_CalFactory_getCal (PortableServer_Servant servant,
 	}
 	
 	/* Create the corba calendar */
-	cal = e_data_cal_new (backend, listener);
+	cal = e_data_cal_new (backend, listener_copy);
 	printf ("cal = %p\n", cal);
 	if (!cal) {
 		g_warning (G_STRLOC ": could not create the corba calendar");
@@ -262,6 +262,11 @@ impl_CalFactory_getCal (PortableServer_Servant servant,
 	e_cal_backend_set_mode (backend, priv->mode);
 	
  cleanup:
+	if (listener_copy != CORBA_OBJECT_NIL) {
+		CORBA_exception_init (&ev2);
+		CORBA_Object_release (listener_copy, &ev2);
+		CORBA_exception_free (&ev2);
+	}
 	e_uri_free (uri);
 	g_free (uri_type_string);
 	g_object_unref (source);

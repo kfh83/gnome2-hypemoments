@@ -538,7 +538,7 @@ connect_to_server (CamelService *service, struct addrinfo *ai, int ssl_mode, Cam
 	CamelStream *tcp_stream;
 	CamelSockOptData sockopt;
 	gboolean force_imap4 = FALSE;
-	int clean_quit, ret;
+	int clean_quit = TRUE, ret;
 	char *buf;
 	
 	if (ssl_mode != MODE_CLEAR) {
@@ -1153,7 +1153,7 @@ static void
 imap_store_refresh_folders (CamelImapStore *store, CamelException *ex)
 {
 	GPtrArray *folders;
-	int i;
+	guint i;
 	
 	folders = camel_object_bag_list(CAMEL_STORE (store)->folders);
 	
@@ -1376,7 +1376,7 @@ imap_connect_online (CamelService *service, CamelException *ex)
 	CamelImapResponse *response;
 	/*struct _namespaces *namespaces;*/
 	char *result, *name, *path;
-	int i;
+	guint i;
 	size_t len;
 	CamelImapStoreNamespace *ns;
 
@@ -1900,8 +1900,8 @@ get_folder_online (CamelStore *store, const char *folder_name, guint32 flags, Ca
 		if (parent_real != NULL) {
 			gboolean need_convert = FALSE;
 			char *resp, *thisone;
-			guint32 flags;
-			int i;
+			int flags;
+			guint i;
 			
 			if (!(response = camel_imap_command (imap_store, NULL, ex, "LIST \"\" %S", parent_real))) {
 				CAMEL_SERVICE_UNLOCK (imap_store, connect_lock);
@@ -2136,7 +2136,7 @@ rename_folder_info (CamelImapStore *imap_store, const char *old_name, const char
 {
 	int i, count;
 	CamelStoreInfo *si;
-	int olen = strlen(old_name);
+	gsize olen = strlen(old_name);
 	const char *path;
 	char *npath, *nfull;
 
@@ -2292,7 +2292,7 @@ create_folder (CamelStore *store, const char *parent_name,
 	}
 	
 	/* FIXME: does not handle unexpected circumstances very well */
-	for (i = 0; i < response->untagged->len && !need_convert; i++) {
+	for (i = 0; i < (int)response->untagged->len && !need_convert; i++) {
 		resp = response->untagged->pdata[i];
 		
 		if (!imap_parse_list_response (imap_store, resp, &flags, NULL, &thisone))
@@ -2507,7 +2507,7 @@ get_subscribed_folders (CamelImapStore *imap_store, const char *top, CamelExcept
 	if (!haveinbox)
 		g_ptr_array_add (names, "INBOX");
 	
-	for (i = 0; i < names->len; i++) {
+	for (i = 0; i < (int)names->len; i++) {
 		response = camel_imap_command (imap_store, NULL, ex,
 					       "LIST \"\" %S",
 					       names->pdata[i]);
@@ -2583,7 +2583,7 @@ get_folders_online (CamelImapStore *imap_store, const char *pattern,
 		return;
 
 	present = g_hash_table_new(g_str_hash, g_str_equal);
-	for (i = 0; i < response->untagged->len; i++) {
+	for (i = 0; i < (int)response->untagged->len; i++) {
 		list = response->untagged->pdata[i];
 		fi = parse_list_response_as_folder_info (imap_store, list);
 		if (fi) {
@@ -2741,7 +2741,7 @@ get_folder_counts(CamelImapStore *imap_store, CamelFolderInfo *fi, CamelExceptio
 					/* if we have this folder open, and the unread count has changed, update */
 					folder = camel_object_bag_peek(CAMEL_STORE(imap_store)->folders, fi->full_name);
 					if (folder) {
-						if (fi->unread != camel_folder_get_unread_message_count(folder)) {
+						if (fi->unread != (guint32)camel_folder_get_unread_message_count(folder)) {
 							CAMEL_FOLDER_CLASS (CAMEL_OBJECT_GET_CLASS(folder))->refresh_info(folder, ex);
 							fi->unread = camel_folder_get_unread_message_count(folder);
 							fi->total = camel_folder_get_message_count(folder);
@@ -2790,7 +2790,7 @@ static GSList *
 get_folders_add_folders(GSList *p, int recurse, GHashTable *infos, GPtrArray *folders, GPtrArray *folders_out)
 {
 	CamelFolderInfo *oldfi, *fi;
-	int i;
+	guint i;
 
 	/* This is a nasty mess, because some servers will return
 	   broken results from LIST or LSUB if you use '%'.  e.g. you
@@ -2888,7 +2888,7 @@ get_folders(CamelStore *store, const char *top, guint32 flags, CamelException *e
 	get_folders_online (imap_store, name[0]?name:"%", folders, flags & CAMEL_STORE_FOLDER_INFO_SUBSCRIBED, ex);
 	if (camel_exception_is_set(ex))
 		goto fail;
-	for (i=0; i<folders->len && !haveinbox; i++) {
+	for (i=0; i<(int)folders->len && !haveinbox; i++) {
 		fi = folders->pdata[i];
 		haveinbox = (g_ascii_strcasecmp(fi->full_name, "INBOX")) == 0;
 	}
@@ -3230,7 +3230,7 @@ camel_imap_store_readline (CamelImapStore *store, char **dest, CamelException *e
 	
 	ba = g_byte_array_new ();
 	while ((nread = camel_stream_buffer_gets (stream, linebuf, sizeof (linebuf))) > 0) {
-		g_byte_array_append (ba, linebuf, nread);
+		g_byte_array_append (ba, (const guint8 *)linebuf, nread);
 		if (linebuf[nread - 1] == '\n')
 			break;
 	}
@@ -3262,7 +3262,7 @@ camel_imap_store_readline (CamelImapStore *store, char **dest, CamelException *e
 		nread--;
 	}
 	
-	*dest = ba->data;
+	*dest = (char *)ba->data;
 	g_byte_array_free (ba, FALSE);
 	
 	return nread;

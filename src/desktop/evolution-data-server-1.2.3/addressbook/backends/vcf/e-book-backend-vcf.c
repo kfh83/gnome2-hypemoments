@@ -54,7 +54,7 @@ typedef struct _EBookBackendVCFSearchContext EBookBackendVCFSearchContext;
 
 struct _EBookBackendVCFPrivate {
 	char       *filename;
-	GMutex     *mutex;
+	GMutex      mutex;
 	GHashTable *contacts;
 	GList      *contact_list;
 	gboolean    dirty;
@@ -134,7 +134,7 @@ save_file (EBookBackendVCF *vcf)
 
 	g_warning ("EBookBackendVCF flushing file to disk");
 
-	g_mutex_lock (vcf->priv->mutex);
+	g_mutex_lock (&vcf->priv->mutex);
 
 	new_path = g_strdup_printf ("%s.new", vcf->priv->filename);
 
@@ -174,7 +174,7 @@ save_file (EBookBackendVCF *vcf)
 
 	vcf->priv->dirty = FALSE;
 
-	g_mutex_unlock (vcf->priv->mutex);
+	g_mutex_unlock (&vcf->priv->mutex);
 
 	return TRUE;
 }
@@ -210,7 +210,7 @@ do_create(EBookBackendVCF  *bvcf,
 	/* at the very least we need the unique_id generation to be
 	   protected by the lock, even if the actual vcard parsing
 	   isn't. */
-	g_mutex_lock (bvcf->priv->mutex);
+	g_mutex_lock (&bvcf->priv->mutex);
 	id = e_book_backend_vcf_create_unique_id ();
 
 	contact = e_contact_new_from_vcard (vcard_req);
@@ -228,7 +228,7 @@ do_create(EBookBackendVCF  *bvcf,
 								       vcf_flush_file, bvcf);
 	}
 
-	g_mutex_unlock (bvcf->priv->mutex);
+	g_mutex_unlock (&bvcf->priv->mutex);
 
 	return contact;
 }
@@ -267,16 +267,16 @@ e_book_backend_vcf_remove_contacts (EBookBackendSync *backend,
 	gboolean success;
 	char *real_id;
 
-	g_mutex_lock (bvcf->priv->mutex);
+	g_mutex_lock (&bvcf->priv->mutex);
 	success = g_hash_table_lookup_extended (bvcf->priv->contacts, id, (gpointer)&real_id, (gpointer)&elem);
 	if (!success) {
-		g_mutex_unlock (bvcf->priv->mutex);
+		g_mutex_unlock (&bvcf->priv->mutex);
 		return GNOME_Evolution_Addressbook_ContactNotFound;
 	}
 
 	success = g_hash_table_remove (bvcf->priv->contacts, real_id);
 	if (!success) {
-		g_mutex_unlock (bvcf->priv->mutex);
+		g_mutex_unlock (&bvcf->priv->mutex);
 		return GNOME_Evolution_Addressbook_ContactNotFound;
 	}
 
@@ -288,7 +288,7 @@ e_book_backend_vcf_remove_contacts (EBookBackendSync *backend,
 	if (!bvcf->priv->flush_timeout_tag)
 		bvcf->priv->flush_timeout_tag = g_timeout_add (FILE_FLUSH_TIMEOUT,
 							       vcf_flush_file, bvcf);
-	g_mutex_unlock (bvcf->priv->mutex);
+	g_mutex_unlock (&bvcf->priv->mutex);
 
 	*ids = g_list_append (*ids, id);
 
@@ -312,11 +312,11 @@ e_book_backend_vcf_modify_contact (EBookBackendSync *backend,
 	*contact = e_contact_new_from_vcard (vcard);
 	id = e_contact_get_const (*contact, E_CONTACT_UID);
 
-	g_mutex_lock (bvcf->priv->mutex);
+	g_mutex_lock (&bvcf->priv->mutex);
 	success = g_hash_table_lookup_extended (bvcf->priv->contacts, id, (gpointer)&old_id, (gpointer)&elem);
 
 	if (!success) {
-		g_mutex_unlock (bvcf->priv->mutex);
+		g_mutex_unlock (&bvcf->priv->mutex);
 		return GNOME_Evolution_Addressbook_ContactNotFound;
 	}
 
@@ -326,7 +326,7 @@ e_book_backend_vcf_modify_contact (EBookBackendSync *backend,
 	if (!bvcf->priv->flush_timeout_tag)
 		bvcf->priv->flush_timeout_tag = g_timeout_add (FILE_FLUSH_TIMEOUT,
 							       vcf_flush_file, bvcf);
-	g_mutex_unlock (bvcf->priv->mutex);
+	g_mutex_unlock (&bvcf->priv->mutex);
 
 	return GNOME_Evolution_Addressbook_Success;
 }
@@ -395,18 +395,19 @@ e_book_backend_vcf_get_contact_list (EBookBackendSync *backend,
 typedef struct {
 	EBookBackendVCF *bvcf;
 	EDataBookView *view;
-	GMutex *mutex;
-	GCond *cond;
+	GMutex mutex;
+	GCond cond;
 	GThread *thread;
 	gboolean stopped;
 } VCFBackendSearchClosure;
 
 static void
-closure_destroy (VCFBackendSearchClosure *closure)
+closure_destroy (gpointer data)
 {
+	VCFBackendSearchClosure *closure = data;
 	d(printf ("destroying search closure\n"));
-	g_mutex_free (closure->mutex);
-	g_cond_free (closure->cond);
+	g_mutex_clear (&closure->mutex);
+	g_cond_clear (&closure->cond);
 	g_free (closure);
 }
 
@@ -417,13 +418,13 @@ init_closure (EDataBookView *book_view, EBookBackendVCF *bvcf)
 
 	closure->bvcf = bvcf;
 	closure->view = book_view;
-	closure->mutex = g_mutex_new ();
-	closure->cond = g_cond_new ();
+	g_mutex_init (&closure->mutex);
+	g_cond_init (&closure->cond);
 	closure->thread = NULL;
 	closure->stopped = FALSE;
 
 	g_object_set_data_full (G_OBJECT (book_view), "EBookBackendVCF.BookView::closure",
-				closure, (GDestroyNotify)closure_destroy);
+				closure, closure_destroy);
 
 	return closure;
 }
@@ -454,9 +455,9 @@ book_view_thread (gpointer data)
 		e_data_book_view_notify_status_message (book_view, _("Searching..."));
 
 	d(printf ("signalling parent thread\n"));
-	g_mutex_lock (closure->mutex);
-	g_cond_signal (closure->cond);
-	g_mutex_unlock (closure->mutex);
+	g_mutex_lock (&closure->mutex);
+	g_cond_signal (&closure->cond);
+	g_mutex_unlock (&closure->mutex);
 
 	for (l = closure->bvcf->priv->contact_list; l; l = l->next) {
 		char *vcard_string = l->data;
@@ -486,15 +487,15 @@ e_book_backend_vcf_start_book_view (EBookBackend  *backend,
 {
 	VCFBackendSearchClosure *closure = init_closure (book_view, E_BOOK_BACKEND_VCF (backend));
 
-	g_mutex_lock (closure->mutex);
+	g_mutex_lock (&closure->mutex);
 
 	d(printf ("starting book view thread\n"));
-	closure->thread = g_thread_create (book_view_thread, book_view, TRUE, NULL);
+	closure->thread = g_thread_new ("book-view", book_view_thread, book_view);
 
-	g_cond_wait (closure->cond, closure->mutex);
+	g_cond_wait (&closure->cond, &closure->mutex);
 
 	/* at this point we know the book view thread is actually running */
-	g_mutex_unlock (closure->mutex);
+	g_mutex_unlock (&closure->mutex);
 	d(printf ("returning from start_book_view\n"));
 
 }
@@ -507,11 +508,11 @@ e_book_backend_vcf_stop_book_view (EBookBackend  *backend,
 	gboolean need_join = FALSE;
 
 	d(printf ("stopping query\n"));
-	g_mutex_lock (closure->mutex);
+	g_mutex_lock (&closure->mutex);
 	if (!closure->stopped)
 		need_join = TRUE;
 	closure->stopped = TRUE;
-	g_mutex_unlock (closure->mutex);
+	g_mutex_unlock (&closure->mutex);
 
 	if (need_join)
 		g_thread_join (closure->thread);
@@ -543,7 +544,6 @@ e_book_backend_vcf_get_required_fields (EBookBackendSync *backend,
 					 GList **fields_out)
 {
 	GList *fields = NULL;
-	int i;
 
 	fields = g_list_append (fields , g_strdup(e_contact_field_name (E_CONTACT_FILE_AS)));
        	*fields_out = fields;
@@ -698,6 +698,12 @@ e_book_backend_vcf_new (void)
 }
 
 static void
+free_key_cb (gpointer key, gpointer value, gpointer user_data)
+{
+	g_free (key);
+}
+
+static void
 e_book_backend_vcf_dispose (GObject *object)
 {
 	EBookBackendVCF *bvcf;
@@ -706,7 +712,7 @@ e_book_backend_vcf_dispose (GObject *object)
 
 	if (bvcf->priv) {
 
-		g_mutex_lock (bvcf->priv->mutex);
+		g_mutex_lock (&bvcf->priv->mutex);
 
 		if (bvcf->priv->flush_timeout_tag) {
 			g_source_remove (bvcf->priv->flush_timeout_tag);
@@ -716,16 +722,15 @@ e_book_backend_vcf_dispose (GObject *object)
 		if (bvcf->priv->dirty)
 			save_file (bvcf);
 
-		g_hash_table_foreach (bvcf->priv->contacts, (GHFunc)g_free, NULL);
+		g_hash_table_foreach (bvcf->priv->contacts, free_key_cb, NULL);
 		g_hash_table_destroy (bvcf->priv->contacts);
-		g_list_foreach (bvcf->priv->contact_list, (GFunc)g_free, NULL);
-		g_list_free (bvcf->priv->contact_list);
+		g_list_free_full (bvcf->priv->contact_list, g_free);
 
 		g_free (bvcf->priv->filename);
 
-		g_mutex_unlock (bvcf->priv->mutex);
+		g_mutex_unlock (&bvcf->priv->mutex);
 
-		g_mutex_free (bvcf->priv->mutex);
+		g_mutex_clear (&bvcf->priv->mutex);
 
 		g_free (bvcf->priv);
 		bvcf->priv = NULL;
@@ -735,7 +740,7 @@ e_book_backend_vcf_dispose (GObject *object)
 }
 
 static void
-e_book_backend_vcf_class_init (EBookBackendVCFClass *klass)
+e_book_backend_vcf_class_init (gpointer klass, gpointer class_data)
 {
 	GObjectClass    *object_class = G_OBJECT_CLASS (klass);
 	EBookBackendSyncClass *sync_class;
@@ -766,12 +771,13 @@ e_book_backend_vcf_class_init (EBookBackendVCFClass *klass)
 }
 
 static void
-e_book_backend_vcf_init (EBookBackendVCF *backend)
+e_book_backend_vcf_init (GTypeInstance *instance, gpointer g_class)
 {
+	EBookBackendVCF *backend = E_BOOK_BACKEND_VCF (instance);
 	EBookBackendVCFPrivate *priv;
 
 	priv                 = g_new0 (EBookBackendVCFPrivate, 1);
-	priv->mutex = g_mutex_new();
+	g_mutex_init (&priv->mutex);
 
 	backend->priv = priv;
 }
@@ -789,12 +795,13 @@ e_book_backend_vcf_get_type (void)
 			sizeof (EBookBackendVCFClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc)  e_book_backend_vcf_class_init,
+			e_book_backend_vcf_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EBookBackendVCF),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) e_book_backend_vcf_init
+			e_book_backend_vcf_init,
+			NULL  /* value_table */
 		};
 
 		type = g_type_register_static (E_TYPE_BOOK_BACKEND_SYNC, "EBookBackendVCF", &info, 0);

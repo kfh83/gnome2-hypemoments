@@ -27,14 +27,14 @@
 #include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
-#include <glib/gfileutils.h>
-#include <glib/gmem.h>
-#include <glib/gmessages.h>
-#include <glib/gstrfuncs.h>
-#include <glib/gunicode.h>
-#include <glib/gutils.h>
-#include <glib/galloca.h>
-#include <glib/gconvert.h>
+#include <glib.h>
+#include <glib.h>
+#include <glib.h>
+#include <glib.h>
+#include <glib.h>
+#include <glib.h>
+#include <glib.h>
+#include <glib.h>
 #include "e-util.h"
 
 /**
@@ -127,7 +127,7 @@ gchar *
 e_util_unicode_get_utf8 (const gchar *text, gunichar *out)
 {
         *out = g_utf8_get_char (text);
-        return (*out == (gunichar)-1) ? NULL : g_utf8_next_char (text);
+        return (*out == (gunichar)-1) ? NULL : (gchar *) g_utf8_next_char (text);
 }
 
 /** 
@@ -147,7 +147,7 @@ e_util_utf8_strstrcase (const gchar *haystack, const gchar *needle)
         gunichar *nuni;
         gunichar unival;
         gint nlen;
-        const guchar *o, *p;
+        const gchar *o, *p;
                                                                                 
         if (haystack == NULL) return NULL;
         if (needle == NULL) return NULL;
@@ -165,7 +165,7 @@ e_util_utf8_strstrcase (const gchar *haystack, const gchar *needle)
 
 	o = haystack;
         for (p = e_util_unicode_get_utf8 (o, &unival); p && unival; p = e_util_unicode_get_utf8 (p, &unival)) {
-                gint sc;
+                guint sc;
                 sc = g_unichar_tolower (unival);
                 /* We have valid stripped char */
                 if (sc == nuni[0]) {
@@ -192,7 +192,7 @@ e_util_utf8_strstrcase (const gchar *haystack, const gchar *needle)
 
 typedef struct {
 	unsigned short ch;
-	unsigned char *expansion;
+	const char *expansion;
 } decomposition;
 
 static decomposition decomp_table[] = {
@@ -1478,13 +1478,14 @@ canonical_decomposition (gunichar ch, gunichar * buf)
 				/* Found it.  */
 				int i;
 				/* We store as a double-nul terminated string.  */
-				for (len = 0; (decomp_table[half].expansion[len] || decomp_table[half].expansion[len + 1]); len += 2) ;
+				const unsigned char *exp = (const unsigned char *) decomp_table[half].expansion;
+				for (len = 0; (exp[len] || exp[len + 1]); len += 2) ;
 				/* We've counted twice as many bytes as there are
 				   characters.  */
 				len /= 2;
                                                                                 
 				for (i = 0; i < len; i ++) {
-					buf[i] = (decomp_table[half].expansion[2 * i] << 8) | decomp_table[half].expansion[2 * i + 1];
+					buf[i] = (exp[2 * i] << 8) | exp[2 * i + 1];
 				}
 				break;
 			} else if (ch > decomp_table[half].ch) {
@@ -1521,7 +1522,7 @@ stripped_char (gunichar ch)
         case G_UNICODE_CONTROL:
         case G_UNICODE_FORMAT:
         case G_UNICODE_UNASSIGNED:
-        case G_UNICODE_COMBINING_MARK:
+        case G_UNICODE_SPACING_MARK:
                 /* Ignore those */
                 return 0;
                break;
@@ -1555,7 +1556,7 @@ e_util_utf8_strstrcasedecomp (const gchar *haystack, const gchar *needle)
         gunichar *nuni;
         gunichar unival;
         gint nlen;
-        const guchar *o, *p;
+        const gchar *o, *p;
                                                                                 
         if (haystack == NULL) return NULL;
         if (needle == NULL) return NULL;
@@ -1566,7 +1567,7 @@ e_util_utf8_strstrcasedecomp (const gchar *haystack, const gchar *needle)
                                                                                 
         nlen = 0;
         for (p = e_util_unicode_get_utf8 (needle, &unival); p && unival; p = e_util_unicode_get_utf8 (p, &unival)) {
-                gint sc;
+                guint sc;
                 sc = stripped_char (unival);
                 if (sc) {
                        nuni[nlen++] = sc;
@@ -1579,7 +1580,7 @@ e_util_utf8_strstrcasedecomp (const gchar *haystack, const gchar *needle)
                                                                                 
         o = haystack;
         for (p = e_util_unicode_get_utf8 (o, &unival); p && unival; p = e_util_unicode_get_utf8 (p, &unival)) {
-                gint sc;
+                guint sc;
                 sc = stripped_char (unival);
                 if (sc) {
                         /* We have valid stripped char */

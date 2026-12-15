@@ -23,9 +23,9 @@
 #define __E_UTIL_H__
 
 #include <sys/types.h>
-#include <glib/gmacros.h>
-#include <glib/gtypes.h>
-#include <glib/gunicode.h>
+#include <glib.h>
+#include <glib.h>
+#include <glib.h>
 
 G_BEGIN_DECLS
 

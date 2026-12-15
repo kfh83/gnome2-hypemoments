@@ -69,7 +69,7 @@ static struct {
 #define NUM_URL_PATTERNS (sizeof (patterns) / sizeof (patterns[0]))
 
 static void camel_mime_filter_tohtml_class_init (CamelMimeFilterToHTMLClass *klass);
-static void camel_mime_filter_tohtml_init       (CamelMimeFilterToHTML *filter);
+static void camel_mime_filter_tohtml_init       (CamelMimeFilterToHTML *filter, CamelObjectClass *klass);
 static void camel_mime_filter_tohtml_finalize   (CamelObject *obj);
 
 static CamelMimeFilterClass *camel_mime_filter_tohtml_parent;
@@ -103,7 +103,7 @@ camel_mime_filter_tohtml_finalize (CamelObject *obj)
 }
 
 static void
-camel_mime_filter_tohtml_init (CamelMimeFilterToHTML *filter)
+camel_mime_filter_tohtml_init (CamelMimeFilterToHTML *filter, CamelObjectClass *klass)
 {
 	filter->scanner = camel_url_scanner_new ();
 	
@@ -119,7 +119,7 @@ check_size (CamelMimeFilter *filter, char *outptr, char **outend, size_t len)
 {
 	size_t offset;
 	
-	if (*outend - outptr >= len)
+	if (*outend >= outptr && (size_t)(*outend - outptr) >= len)
 		return outptr;
 	
 	offset = outptr - filter->outbuf;
@@ -170,7 +170,7 @@ writeln (CamelMimeFilter *filter, const char *in, const char *inend, char *outpt
 
 		outptr = check_size (filter, outptr, outend, 16);
 
-		u = camel_utf8_getc_limit ((const unsigned char **) &inptr, inend);
+		u = camel_utf8_getc_limit ((const unsigned char **) &inptr, (const unsigned char *) inend);
 		switch (u) {
 		case 0xffff:
 			g_warning("Truncated utf8 buffer");
@@ -431,7 +431,7 @@ CamelMimeFilter *
 camel_mime_filter_tohtml_new (guint32 flags, guint32 colour)
 {
 	CamelMimeFilterToHTML *new;
-	int i;
+	gsize i;
 	
 	new = CAMEL_MIME_FILTER_TOHTML (camel_object_new (camel_mime_filter_tohtml_get_type ()));
 	

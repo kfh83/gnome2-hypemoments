@@ -48,7 +48,7 @@ static int content_info_save (CamelFolderSummary *s, FILE *out,
 			      CamelMessageContentInfo *info);
 
 static void camel_imap_summary_class_init (CamelImapSummaryClass *klass);
-static void camel_imap_summary_init       (CamelImapSummary *obj);
+static void camel_imap_summary_init       (CamelImapSummary *obj, CamelObjectClass *klass);
 
 static CamelFolderSummaryClass *camel_imap_summary_parent;
 
@@ -104,7 +104,7 @@ camel_imap_summary_class_init (CamelImapSummaryClass *klass)
 }
 
 static void
-camel_imap_summary_init (CamelImapSummary *obj)
+camel_imap_summary_init (CamelImapSummary *obj, CamelObjectClass *klass)
 {
 	CamelFolderSummary *s = (CamelFolderSummary *)obj;
 
@@ -154,7 +154,7 @@ summary_header_load (CamelFolderSummary *s, FILE *in)
 		return camel_file_util_decode_uint32(in, &ims->validity);
 
 	/* Version 1 */
-	if (camel_file_util_decode_fixed_int32(in, &ims->version) == -1)
+	if (camel_file_util_decode_fixed_int32(in, (gint32 *)&ims->version) == -1)
 		return -1;
 	
 	if (ims->version == 2) {
@@ -165,7 +165,7 @@ summary_header_load (CamelFolderSummary *s, FILE *in)
 			return -1;
 	}
 	
-	if (camel_file_util_decode_fixed_int32(in, &ims->validity) == -1)
+	if (camel_file_util_decode_fixed_int32(in, (gint32 *)&ims->validity) == -1)
 		return -1;
 	
 	if (ims->version > CAMEL_IMAP_SUMMARY_VERSION) {

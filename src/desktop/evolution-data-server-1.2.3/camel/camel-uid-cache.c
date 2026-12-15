@@ -36,7 +36,7 @@
 #include "camel-file-utils.h"
 
 struct _uid_state {
-	int level;
+	unsigned int level;
 	gboolean save;
 };
 
@@ -263,7 +263,7 @@ camel_uid_cache_get_new_uids (CamelUIDCache *cache, GPtrArray *uids)
 	GPtrArray *new_uids;
 	gpointer old_uid;
 	char *uid;
-	int i;
+	guint i;
 	
 	new_uids = g_ptr_array_new ();
 	cache->level++;
@@ -326,7 +326,7 @@ camel_uid_cache_save_uid (CamelUIDCache *cache, const char *uid)
 void
 camel_uid_cache_free_uids (GPtrArray *uids)
 {
-	int i;
+	guint i;
 	
 	for (i = 0; i < uids->len; i++)
 		g_free (uids->pdata[i]);

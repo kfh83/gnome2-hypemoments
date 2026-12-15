@@ -59,10 +59,10 @@ e_xml_to_hash (xmlDoc *doc, EXmlHashType type)
 			continue;
 
 		if (type == E_XML_HASH_TYPE_OBJECT_UID &&
-		    !strcmp (node->name, "object"))
-			key = xmlGetProp (node, "uid");
+		    !strcmp ((const char*) node->name, "object"))
+			key = (char*) xmlGetProp (node, BAD_CAST "uid");
 		else
-			key = xmlStrdup (node->name);
+			key = (char*) xmlStrdup (node->name);
 
 		if (!key) {
 			g_warning ("Key not found!!");
@@ -76,7 +76,7 @@ e_xml_to_hash (xmlDoc *doc, EXmlHashType type)
 			continue;
 		}
 
-		g_hash_table_insert (hash, g_strdup (key), g_strdup (value));
+		g_hash_table_insert (hash, g_strdup (key), g_strdup ((const char *) value));
 		xmlFree (key);
 		xmlFree (value);
 	}
@@ -99,10 +99,10 @@ foreach_save_func (gpointer key, gpointer value, gpointer user_data)
 	xmlChar *enc;
 
 	if (sd->type == E_XML_HASH_TYPE_OBJECT_UID) {
-		new_node = xmlNewNode (NULL, "object");
-		xmlNewProp (new_node, "uid", (const char *) key);
+		new_node = xmlNewNode (NULL, BAD_CAST "object");
+		xmlNewProp (new_node, BAD_CAST "uid", BAD_CAST (const char *) key);
 	} else
-		new_node = xmlNewNode (NULL, (const char *) key);
+		new_node = xmlNewNode (NULL, BAD_CAST (const char *) key);
 
 	enc = xmlEncodeEntitiesReentrant (sd->doc, value);
 	xmlNodeSetContent (new_node, enc);
@@ -129,11 +129,11 @@ e_xml_from_hash (GHashTable *hash, EXmlHashType type, const char *root_name)
 	xmlDoc *doc;
 	struct save_data sd;
 
-	doc = xmlNewDoc ("1.0");
-	doc->encoding = g_strdup ("UTF-8");
+	doc = xmlNewDoc (BAD_CAST "1.0");
+	doc->encoding = xmlStrdup (BAD_CAST "UTF-8");
 	sd.type = type;
 	sd.doc = doc;
-	sd.root = xmlNewDocNode (doc, NULL, root_name, NULL);
+	sd.root = xmlNewDocNode (doc, NULL, BAD_CAST root_name, NULL);
 	xmlDocSetRootElement (doc, sd.root);
 
 	g_hash_table_foreach (hash, foreach_save_func, &sd);

@@ -414,19 +414,20 @@ e_gw_item_finalize (GObject *object)
 }
 
 static void
-e_gw_item_class_init (EGwItemClass *klass)
+e_gw_item_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *object_class = G_OBJECT_CLASS (klass);
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 
-	parent_class = g_type_class_peek_parent (klass);
+	parent_class = g_type_class_peek_parent (g_class);
 
 	object_class->dispose = e_gw_item_dispose;
 	object_class->finalize = e_gw_item_finalize;
 }
 
 static void
-e_gw_item_init (EGwItem *item, EGwItemClass *klass)
+e_gw_item_init (GTypeInstance *instance, gpointer g_class)
 {
+	EGwItem *item = E_GW_ITEM (instance);
 	EGwItemPrivate *priv;
 
 	/* allocate internal structure */
@@ -469,23 +470,25 @@ e_gw_item_init (EGwItem *item, EGwItemClass *klass)
 GType
 e_gw_item_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
-		static GTypeInfo info = {
+	if (g_once_init_enter (&type_id)) {
+		static const GTypeInfo info = {
                         sizeof (EGwItemClass),
                         (GBaseInitFunc) NULL,
                         (GBaseFinalizeFunc) NULL,
-                        (GClassInitFunc) e_gw_item_class_init,
+                        e_gw_item_class_init,
                         NULL, NULL,
                         sizeof (EGwItem),
                         0,
-                        (GInstanceInitFunc) e_gw_item_init
+                        e_gw_item_init,
+                        NULL
                 };
-		type = g_type_register_static (G_TYPE_OBJECT, "EGwItem", &info, 0);
+		GType type = g_type_register_static (G_TYPE_OBJECT, "EGwItem", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return type_id;
 }
 
 EGwItem *
@@ -617,7 +620,7 @@ set_recipient_list_from_soap_parameter (EGwItem *item, SoupSoapParameter *param)
                 item->priv->recipient_list = g_slist_append (item->priv->recipient_list, recipient);
         }        
 }
-static EGwTrackInfo
+static EGwItemReturnNotify
 get_notification_value (SoupSoapParameter *param, const char *param_name)
 {
 	SoupSoapParameter *subparam;
@@ -671,11 +674,11 @@ set_sendoptions_from_soap_parameter (EGwItem *item, SoupSoapParameter *param)
 		value = soup_soap_parameter_get_string_value (subparam);
 	       if (value) {
 		       if (!g_ascii_strcasecmp (value, "Delivered")) 
-			       priv->track_info = E_GW_DELIVERED;
+			       priv->track_info = E_GW_ITEM_DELIVERED;
 		       else if (!g_ascii_strcasecmp (value, "DeliveredAndOpened")) 
-				priv->track_info = E_GW_DELIVERED_OPENED;
+				priv->track_info = E_GW_ITEM_DELIVERED_OPENED;
 		       else if (!g_ascii_strcasecmp (value, "All")) 
-				priv->track_info = E_GW_ALL;
+				priv->track_info = E_GW_ITEM_ALL;
 		       
 		       g_free (value), value = NULL;
 
@@ -1412,7 +1415,7 @@ append_office_info_to_soap_message (GHashTable *simple_fields, SoupSoapMessage *
 	if (value)
 		e_gw_message_write_string_parameter (msg, "department", NULL, value);
 	
-		value = g_hash_table_lookup (simple_fields, "title");
+	value = g_hash_table_lookup (simple_fields, "title");
 	if (value)
 		e_gw_message_write_string_parameter (msg, "title", NULL, value);
 
@@ -2808,7 +2811,7 @@ e_gw_item_append_to_soap_message (EGwItem *item, SoupSoapMessage *msg)
 			char *str_len ;
 
 			str = soup_base64_encode (priv->message, strlen (priv->message));
-			str_len = g_strdup_printf ("%d", strlen (str));
+			str_len = g_strdup_printf ("%" G_GSIZE_FORMAT, strlen (str));
 			soup_soap_message_start_element (msg, "part", NULL, NULL);
 			soup_soap_message_add_attribute (msg, "length", str_len, NULL, NULL);
 			soup_soap_message_add_attribute (msg, "contentType", priv->content_type, NULL, NULL);
@@ -3008,9 +3011,9 @@ append_event_changes_to_soap_message (EGwItem *item, SoupSoapMessage *msg, int c
 		soup_soap_message_start_element (msg, "categories", NULL, NULL);
 		if (list != NULL && list->data) 
 			soup_soap_message_add_attribute (msg, "types:primary",list->data, NULL, NULL);
-			for (; list != NULL; list = g_list_next (list)) 
-				if (list->data) {
-					e_gw_message_write_string_parameter (msg, "category", NULL, list->data);
+		for (; list != NULL; list = g_list_next (list)) 
+			if (list->data) {
+				e_gw_message_write_string_parameter (msg, "category", NULL, list->data);
 			}
 		soup_soap_message_end_element (msg);
 		g_list_free (list);

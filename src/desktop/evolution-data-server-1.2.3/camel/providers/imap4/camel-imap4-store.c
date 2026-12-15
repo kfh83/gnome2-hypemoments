@@ -745,7 +745,8 @@ imap4_get_folder (CamelStore *store, const char *folder_name, guint32 flags, Cam
 	GPtrArray *array;
 	char *utf7_name;
 	int create;
-	int id, i;
+	int id;
+	guint i;
 	
 	CAMEL_SERVICE_LOCK (store, connect_lock);
 	
@@ -1105,7 +1106,7 @@ list_remove_duplicates (GPtrArray *array)
 	int i;
 	
 	last = array->pdata[0];
-	for (i = 1; i < array->len; i++) {
+	for (i = 1; i < (int)array->len; i++) {
 		list = array->pdata[i];
 		if (!strcmp (list->name, last->name)) {
 			g_ptr_array_remove_index (array, i--);
@@ -1125,7 +1126,8 @@ imap4_status (CamelStore *store, CamelFolderInfo *fi)
 	CamelIMAP4Command *ic;
 	GPtrArray *array;
 	char *mailbox;
-	int id, i;
+	int id;
+	guint i;
 	
 	mailbox = imap4_folder_utf7_name (store, fi->full_name, '\0');
 	ic = camel_imap4_engine_queue (engine, NULL, "STATUS %S (MESSAGES UNSEEN)\r\n", mailbox);
@@ -1172,7 +1174,8 @@ imap4_subscription_info (CamelStore *store, CamelFolderInfo *fi)
 	CamelIMAP4Command *ic;
 	GPtrArray *array;
 	char *mailbox;
-	int id, i;
+	int id;
+	guint i;
 	
 	mailbox = imap4_folder_utf7_name (store, fi->full_name, '\0');
 	ic = camel_imap4_engine_queue (engine, NULL, "LSUB \"\" %S\r\n", mailbox);
@@ -1206,7 +1209,7 @@ imap4_build_folder_info (CamelStore *store, const char *top, guint32 flags, GPtr
 	CamelFolderInfo *fi;
 	char *name, *p;
 	CamelURL *url;
-	int i;
+	guint i;
 	
 	if (array->len == 0) {
 		g_ptr_array_free (array, TRUE);
@@ -1294,7 +1297,8 @@ imap4_get_folder_info (CamelStore *store, const char *top, guint32 flags, CamelE
 	const char *cmd;
 	char *pattern;
 	char wildcard;
-	int id, i;
+	int id;
+	guint i;
 	
 	if (top == NULL)
 		top = "";
@@ -1350,7 +1354,9 @@ imap4_get_folder_info (CamelStore *store, const char *top, guint32 flags, CamelE
 	}
 #endif
 	
+#ifdef USE_FOLDER_INFO_CACHE_LOGIC_FOR_SPEED
  check_online:
+#endif
 	
 	if (flags & CAMEL_STORE_FOLDER_INFO_SUBSCRIBED)
 		cmd = "LSUB";

@@ -338,8 +338,7 @@ _e_book_backend_get_required_fields (EBookBackend *backend,
 	e_data_book_respond_get_required_fields (book, opid, status, fields);
 
 	if (fields) {
-		g_list_foreach (fields, (GFunc)g_free, NULL);
-		g_list_free (fields);
+		g_list_free_full (fields, g_free);
 	}
 }
 
@@ -356,8 +355,7 @@ _e_book_backend_get_supported_fields (EBookBackend *backend,
 	e_data_book_respond_get_supported_fields (book, opid, status, fields);
 
 	if (fields) {
-		g_list_foreach (fields, (GFunc)g_free, NULL);
-		g_list_free (fields);
+		g_list_free_full (fields, g_free);
 	}
 }
 
@@ -374,14 +372,14 @@ _e_book_backend_get_supported_auth_methods (EBookBackend *backend,
 	e_data_book_respond_get_supported_auth_methods (book, opid, status, methods);
 
 	if (methods) {
-		g_list_foreach (methods, (GFunc)g_free, NULL);
-		g_list_free (methods);
+		g_list_free_full (methods, g_free);
 	}
 }
 
 static void
-e_book_backend_sync_init (EBookBackendSync *backend)
+e_book_backend_sync_init (GTypeInstance *instance, gpointer g_class)
 {
+	EBookBackendSync *backend = E_BOOK_BACKEND_SYNC (instance);
 	EBookBackendSyncPrivate *priv;
 
 	priv          = g_new0 (EBookBackendSyncPrivate, 1);
@@ -406,7 +404,7 @@ e_book_backend_sync_dispose (GObject *object)
 }
 
 static void
-e_book_backend_sync_class_init (EBookBackendSyncClass *klass)
+e_book_backend_sync_class_init (gpointer klass, gpointer class_data)
 {
 	GObjectClass *object_class;
 	EBookBackendClass *backend_class = E_BOOK_BACKEND_CLASS (klass);
@@ -443,12 +441,13 @@ e_book_backend_sync_get_type (void)
 			sizeof (EBookBackendSyncClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc)  e_book_backend_sync_class_init,
+			e_book_backend_sync_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EBookBackendSync),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) e_book_backend_sync_init
+			e_book_backend_sync_init,
+			NULL  /* value_table */
 		};
 
 		type = g_type_register_static (E_TYPE_BOOK_BACKEND, "EBookBackendSync", &info, 0);

@@ -17,12 +17,12 @@
 #include "e-book-backend-factory.h"
 
 static void
-e_book_backend_factory_instance_init (EBookBackendFactory *factory)
+e_book_backend_factory_instance_init (GTypeInstance *instance, gpointer g_class)
 {
 }
 
 static void
-e_book_backend_factory_class_init (EBookBackendFactoryClass *klass)
+e_book_backend_factory_class_init (gpointer klass, gpointer class_data)
 {
 }
 
@@ -36,12 +36,13 @@ e_book_backend_factory_get_type (void)
 			sizeof (EBookBackendFactoryClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc)  e_book_backend_factory_class_init,
+			e_book_backend_factory_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EBookBackendFactory),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) e_book_backend_factory_instance_init
+			e_book_backend_factory_instance_init,
+			NULL  /* value_table */
 		};
 
 		type = g_type_register_static (G_TYPE_OBJECT, "EBookBackendFactory", &info, 0);

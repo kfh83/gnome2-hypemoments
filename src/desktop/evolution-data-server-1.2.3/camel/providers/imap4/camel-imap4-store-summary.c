@@ -43,7 +43,7 @@
 #define CAMEL_IMAP4_STORE_SUMMARY_VERSION (0)
 
 static void camel_imap4_store_summary_class_init (CamelIMAP4StoreSummaryClass *klass);
-static void camel_imap4_store_summary_init (CamelIMAP4StoreSummary *obj);
+static void camel_imap4_store_summary_init (CamelIMAP4StoreSummary *obj, CamelObjectClass *klass);
 static void camel_imap4_store_summary_finalize (CamelObject *obj);
 
 static int summary_header_load (CamelStoreSummary *s, FILE *in);
@@ -93,7 +93,7 @@ camel_imap4_store_summary_class_init (CamelIMAP4StoreSummaryClass *klass)
 }
 
 static void
-camel_imap4_store_summary_init (CamelIMAP4StoreSummary *s)
+camel_imap4_store_summary_init (CamelIMAP4StoreSummary *s, CamelObjectClass *klass)
 {
 	((CamelStoreSummary *) s)->store_info_size = sizeof (CamelIMAP4StoreInfo);
 	s->version = CAMEL_IMAP4_STORE_SUMMARY_VERSION;
@@ -135,7 +135,7 @@ load_namespaces (FILE *in)
 			break;
 		}
 		
-		if (camel_file_util_decode_fixed_int32 (in, &n) == -1)
+		if (camel_file_util_decode_fixed_int32 (in, (gint32 *)&n) == -1)
 			goto exception;
 		
 		for (i = 0; i < n; i++) {
@@ -176,7 +176,7 @@ summary_header_load (CamelStoreSummary *s, FILE *in)
 	if (parent_class->summary_header_load (s, in) == -1)
 		return -1;
 	
-	if (camel_file_util_decode_fixed_int32 (in, &version) == -1)
+	if (camel_file_util_decode_fixed_int32 (in, (gint32 *)&version) == -1)
 		return -1;
 	
 	is->version = version;
@@ -186,7 +186,7 @@ summary_header_load (CamelStoreSummary *s, FILE *in)
 		return -1;
 	}
 	
-	if (camel_file_util_decode_fixed_int32 (in, &capa) == -1)
+	if (camel_file_util_decode_fixed_int32 (in, (gint32 *)&capa) == -1)
 		return -1;
 	
 	is->capa = capa;
@@ -313,12 +313,12 @@ camel_imap4_store_summary_note_info (CamelIMAP4StoreSummary *s, CamelFolderInfo 
 	CamelStoreInfo *si;
 	
 	if ((si = camel_store_summary_path (ss, fi->full_name))) {
-		if (fi->unread != -1) {
+		if (fi->unread != (guint32)-1) {
 			si->unread = fi->unread;
 			ss->flags |= CAMEL_STORE_SUMMARY_DIRTY;
 		}
 		
-		if (fi->total != -1) {
+		if (fi->total != (guint32)-1) {
 			si->total = fi->total;
 			ss->flags |= CAMEL_STORE_SUMMARY_DIRTY;
 		}
@@ -381,7 +381,7 @@ camel_imap4_store_summary_get_folder_info (CamelIMAP4StoreSummary *s, const char
 	GPtrArray *folders;
 	CamelStoreInfo *si;
 	size_t toplen, len;
-	int i;
+	guint i;
 	
 	toplen = strlen (top);
 	folders = g_ptr_array_new ();

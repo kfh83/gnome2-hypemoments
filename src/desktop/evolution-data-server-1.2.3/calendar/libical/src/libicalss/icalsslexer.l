@@ -40,7 +40,14 @@ const char* input_buffer_p;
 
 int icalss_input(char* buf, int max_size)
 {
-    int n = min(max_size,strlen(input_buffer_p));
+    size_t len;
+    int n;
+
+    if (max_size <= 0)
+	return 0;
+
+    len = strlen(input_buffer_p);
+    n = min((size_t) max_size, len);
 
     if (n > 0){
 	memcpy(buf, input_buffer_p, n);

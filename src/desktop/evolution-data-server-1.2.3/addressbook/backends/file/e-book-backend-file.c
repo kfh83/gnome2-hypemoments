@@ -71,7 +71,7 @@ struct _EBookBackendFilePrivate {
 	EBookBackendSummary *summary;
 };
 
-static GStaticMutex global_env_lock = G_STATIC_MUTEX_INIT;
+static GMutex global_env_lock;
 static struct {
 	int ref_count;
 	DB_ENV *env;
@@ -393,7 +393,7 @@ e_book_backend_file_get_contact_list (EBookBackendSync *backend,
 	
 		/* do a summary query */
 		GPtrArray *ids = e_book_backend_summary_search (bf->priv->summary, search);
-		int i;
+		guint i;
 
 		for (i = 0; i < ids->len; i ++) {
 			char *id = g_ptr_array_index (ids, i);
@@ -463,18 +463,19 @@ e_book_backend_file_get_contact_list (EBookBackendSync *backend,
 
 typedef struct {
 	EBookBackendFile *bf;
-	GMutex *mutex;
-	GCond *cond;
+	GMutex mutex;
+	GCond cond;
 	GThread *thread;
 	gboolean stopped;
 } FileBackendSearchClosure;
 
 static void
-closure_destroy (FileBackendSearchClosure *closure)
+closure_destroy (gpointer data)
 {
+	FileBackendSearchClosure *closure = data;
 	d(printf ("destroying search closure\n"));
-	g_mutex_free (closure->mutex);
-	g_cond_free (closure->cond);
+	g_mutex_clear (&closure->mutex);
+	g_cond_clear (&closure->cond);
 	g_free (closure);
 }
 
@@ -484,13 +485,13 @@ init_closure (EDataBookView *book_view, EBookBackendFile *bf)
 	FileBackendSearchClosure *closure = g_new (FileBackendSearchClosure, 1);
 
 	closure->bf = bf;
-	closure->mutex = g_mutex_new ();
-	closure->cond = g_cond_new ();
+	g_mutex_init (&closure->mutex);
+	g_cond_init (&closure->cond);
 	closure->thread = NULL;
 	closure->stopped = FALSE;
 
 	g_object_set_data_full (G_OBJECT (book_view), "EBookBackendFile.BookView::closure",
-				closure, (GDestroyNotify)closure_destroy);
+				closure, closure_destroy);
 
 	return closure;
 }
@@ -528,21 +529,21 @@ book_view_thread (gpointer data)
 		e_data_book_view_notify_status_message (book_view, _("Searching..."));
 
 	d(printf ("signalling parent thread\n"));
-	g_mutex_lock (closure->mutex);
-	g_cond_signal (closure->cond);
-	g_mutex_unlock (closure->mutex);
+	g_mutex_lock (&closure->mutex);
+	g_cond_signal (&closure->cond);
+	g_mutex_unlock (&closure->mutex);
 
 	if (e_book_backend_summary_is_summary_query (bf->priv->summary, query)) {
 		/* do a summary query */
 		GPtrArray *ids = e_book_backend_summary_search (bf->priv->summary, e_data_book_view_get_card_query (book_view));
-		int i;
+		guint i;
 
 		for (i = 0; i < ids->len; i ++) {
 			char *id = g_ptr_array_index (ids, i);
 			printf ("**** id %s\n", id);
-			g_mutex_lock (closure->mutex);
+			g_mutex_lock (&closure->mutex);
 			stopped = closure->stopped;
-			g_mutex_unlock (closure->mutex);
+			g_mutex_unlock (&closure->mutex);
 
 			if (stopped)
 				break;
@@ -581,9 +582,9 @@ book_view_thread (gpointer data)
 		db_error = dbc->c_get(dbc, &id_dbt, &vcard_dbt, DB_FIRST);
 		while (db_error == 0) {
 
-			g_mutex_lock (closure->mutex);
+			g_mutex_lock (&closure->mutex);
 			stopped = closure->stopped;
-			g_mutex_unlock (closure->mutex);
+			g_mutex_unlock (&closure->mutex);
 
 			if (stopped)
 				break;
@@ -623,15 +624,15 @@ e_book_backend_file_start_book_view (EBookBackend  *backend,
 {
 	FileBackendSearchClosure *closure = init_closure (book_view, E_BOOK_BACKEND_FILE (backend));
 
-	g_mutex_lock (closure->mutex);
+	g_mutex_lock (&closure->mutex);
 
 	d(printf ("starting book view thread\n"));
-	closure->thread = g_thread_create (book_view_thread, book_view, TRUE, NULL);
+	closure->thread = g_thread_new ("book-view", book_view_thread, book_view);
 
-	g_cond_wait (closure->cond, closure->mutex);
+	g_cond_wait (&closure->cond, &closure->mutex);
 
 	/* at this point we know the book view thread is actually running */
-	g_mutex_unlock (closure->mutex);
+	g_mutex_unlock (&closure->mutex);
 	d(printf ("returning from start_book_view\n"));
 }
 
@@ -643,11 +644,11 @@ e_book_backend_file_stop_book_view (EBookBackend  *backend,
 	gboolean need_join = FALSE;
 
 	d(printf ("stopping query\n"));
-	g_mutex_lock (closure->mutex);
+	g_mutex_lock (&closure->mutex);
 	if (!closure->stopped)
 		need_join = TRUE;
 	closure->stopped = TRUE;
-	g_mutex_unlock (closure->mutex);
+	g_mutex_unlock (&closure->mutex);
 
 	if (need_join)
 		g_thread_join (closure->thread);
@@ -830,7 +831,7 @@ e_book_backend_file_get_changes (EBookBackendSync *backend,
 
 	e_dbhash_destroy (ehash);
 
-	return GNOME_Evolution_Addressbook_Success;
+	return result;
 }
 
 static char *
@@ -1017,7 +1018,7 @@ e_book_backend_file_maybe_upgrade_db (EBookBackendFile *bf)
 #endif
 
 static void
-file_errcall (const char *buf1, char *buf2)
+file_errcall (const DB_ENV *dbenv, const char *buf1, const char *buf2)
 {
 	g_warning ("libdb error: %s", buf2);
 }
@@ -1050,7 +1051,7 @@ e_book_backend_file_load_source (EBookBackend           *backend,
 		return GNOME_Evolution_Addressbook_OtherError;
 	}
 
-	g_static_mutex_lock(&global_env_lock);
+	g_mutex_lock (&global_env_lock);
 	if (global_env.ref_count > 0) {
 		env = global_env.env;
 		global_env.ref_count++;
@@ -1058,7 +1059,7 @@ e_book_backend_file_load_source (EBookBackend           *backend,
 		db_error = db_env_create (&env, 0);
 		if (db_error != 0) {
 			g_warning ("db_env_create failed with %d", db_error);
-			g_static_mutex_unlock(&global_env_lock);
+			g_mutex_unlock (&global_env_lock);
 			return GNOME_Evolution_Addressbook_OtherError;
 		}
 
@@ -1066,7 +1067,7 @@ e_book_backend_file_load_source (EBookBackend           *backend,
 		if (db_error != 0) {
 			env->close(env, 0);
 			g_warning ("db_env_open failed with %d", db_error);
-			g_static_mutex_unlock(&global_env_lock);
+			g_mutex_unlock (&global_env_lock);
 			return GNOME_Evolution_Addressbook_OtherError;
 		}
 
@@ -1075,7 +1076,7 @@ e_book_backend_file_load_source (EBookBackend           *backend,
 		global_env.env = env;
 		global_env.ref_count = 1;
 	}
-	g_static_mutex_unlock(&global_env_lock);
+	g_mutex_unlock (&global_env_lock);
 
 	bf->priv->env = env;
 
@@ -1304,13 +1305,13 @@ e_book_backend_file_dispose (GObject *object)
 		if (bf->priv->file_db)
 			bf->priv->file_db->close (bf->priv->file_db, 0);
 
-		g_static_mutex_lock(&global_env_lock);
+		g_mutex_lock (&global_env_lock);
 		global_env.ref_count--;
 		if (global_env.ref_count == 0) {
 			global_env.env->close(global_env.env, 0);
 			global_env.env = NULL;
 		}
-		g_static_mutex_unlock(&global_env_lock);
+		g_mutex_unlock (&global_env_lock);
 
 		if (bf->priv->summary)
 			g_object_unref(bf->priv->summary);
@@ -1326,7 +1327,7 @@ e_book_backend_file_dispose (GObject *object)
 }
 
 static void
-e_book_backend_file_class_init (EBookBackendFileClass *klass)
+e_book_backend_file_class_init (gpointer klass, gpointer class_data)
 {
 	GObjectClass    *object_class = G_OBJECT_CLASS (klass);
 	EBookBackendSyncClass *sync_class;
@@ -1360,8 +1361,9 @@ e_book_backend_file_class_init (EBookBackendFileClass *klass)
 }
 
 static void
-e_book_backend_file_init (EBookBackendFile *backend)
+e_book_backend_file_init (GTypeInstance *instance, gpointer g_class)
 {
+	EBookBackendFile *backend = E_BOOK_BACKEND_FILE (instance);
 	EBookBackendFilePrivate *priv;
 
 	priv             = g_new0 (EBookBackendFilePrivate, 1);
@@ -1382,12 +1384,13 @@ e_book_backend_file_get_type (void)
 			sizeof (EBookBackendFileClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc)  e_book_backend_file_class_init,
+			e_book_backend_file_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EBookBackendFile),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) e_book_backend_file_init
+			e_book_backend_file_init,
+			NULL  /* value_table */
 		};
 
 		type = g_type_register_static (E_TYPE_BOOK_BACKEND_SYNC, "EBookBackendFile", &info, 0);

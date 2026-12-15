@@ -85,7 +85,7 @@ e_dbhash_add (EDbHash *edbh, const gchar *key, const gchar *data)
 
 	/* Data dbt */
 	md5_get_digest (data, strlen (data), local_hash);
-	md5_to_dbt (local_hash, &ddata);
+	md5_to_dbt ((const char*) local_hash, &ddata);
 
 	/* Add to database */
 	db->put (db, NULL, &dkey, &ddata, 0);

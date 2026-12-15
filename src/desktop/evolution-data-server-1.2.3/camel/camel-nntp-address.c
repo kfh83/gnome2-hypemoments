@@ -32,7 +32,7 @@ static int    nntp_cat		(CamelAddress *dest, const CamelAddress *source);
 static void   nntp_remove		(CamelAddress *, int index);
 
 static void camel_nntp_address_class_init (CamelNNTPAddressClass *klass);
-static void camel_nntp_address_init       (CamelNNTPAddress *obj);
+static void camel_nntp_address_init       (CamelNNTPAddress *obj, CamelObjectClass *klass);
 
 static CamelAddressClass *camel_nntp_address_parent;
 
@@ -57,7 +57,7 @@ camel_nntp_address_class_init(CamelNNTPAddressClass *klass)
 }
 
 static void
-camel_nntp_address_init(CamelNNTPAddress *obj)
+camel_nntp_address_init(CamelNNTPAddress *obj, CamelObjectClass *klass)
 {
 }
 
@@ -100,7 +100,7 @@ nntp_decode(CamelAddress *a, const char *raw)
 static char *
 nntp_encode(CamelAddress *a)
 {
-	int i;
+	guint i;
 	GString *out;
 	char *ret;
 	
@@ -125,7 +125,7 @@ nntp_encode(CamelAddress *a)
 static int
 nntp_cat (CamelAddress *dest, const CamelAddress *source)
 {
-	int i;
+	guint i;
 
 	g_assert(CAMEL_IS_NNTP_ADDRESS(source));
 
@@ -138,7 +138,7 @@ nntp_cat (CamelAddress *dest, const CamelAddress *source)
 static void
 nntp_remove	(CamelAddress *a, int index)
 {
-	if (index < 0 || index >= a->addresses->len)
+	if (index < 0 || (guint)index >= a->addresses->len)
 		return;
 	
 	g_free(g_ptr_array_index(a->addresses, index));
@@ -200,7 +200,7 @@ camel_nntp_address_get (const CamelNNTPAddress *a, int index, const char **namep
 {
 	g_assert(CAMEL_IS_NNTP_ADDRESS(a));
 
-	if (index < 0 || index >= ((CamelAddress *)a)->addresses->len)
+	if (index < 0 || (guint)index >= ((CamelAddress *)a)->addresses->len)
 		return FALSE;
 
 	if (namep)

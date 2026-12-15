@@ -2,11 +2,11 @@
 /* Evolution calendar - iCalendar file backend
  *
  * Copyright (C) 2000-2003 Ximian, Inc.
- * Copyright (C) 2003 Gergı …rdi
+ * Copyright (C) 2003 Gerg√µ √ârdi
  *
  * Authors: Federico Mena-Quintero <federico@ximian.com>
  *          Rodrigo Moya <rodrigo@ximian.com>
- *          Gergı …rdi <cactus@cactus.rulez.org>
+ *          Gerg√µ √ârdi <cactus@cactus.rulez.org>
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of version 2 of the GNU General Public
@@ -215,8 +215,7 @@ contact_record_cb_new (ECalBackendContacts *cbc, ECalBackendSExp *sexp)
 static void
 contact_record_cb_free (ContactRecordCB *cb_data)
 {
-        g_list_foreach (cb_data->result, (GFunc) g_free, 0);
-        g_list_free (cb_data->result);
+        g_list_free_full (cb_data->result, g_free);
         
         g_free (cb_data);
 }
@@ -749,13 +748,8 @@ e_cal_backend_contacts_is_loaded (ECalBackend *backend)
 static ECalBackendSyncStatus
 e_cal_backend_contacts_get_timezone (ECalBackendSync *backend, EDataCal *cal, const char *tzid, char **object)
 {
-	ECalBackendContacts *cbcontacts;
-	ECalBackendContactsPrivate *priv;
 	icaltimezone *zone;
 	icalcomponent *icalcomp;
-
-	cbcontacts = E_CAL_BACKEND_CONTACTS (backend);
-	priv = cbcontacts->priv;
 
 	g_return_val_if_fail (tzid != NULL, GNOME_Evolution_Calendar_ObjectNotFound);
 
@@ -951,7 +945,7 @@ e_cal_backend_contacts_init (ECalBackendContacts *cbc, ECalBackendContactsClass 
 
 /* Class initialization function for the contacts backend */
 static void
-e_cal_backend_contacts_class_init (ECalBackendContactsClass *class)
+e_cal_backend_contacts_class_init (ECalBackendContactsClass *class, gpointer class_data)
 {
 	GObjectClass *object_class;
 	ECalBackendClass *backend_class;
@@ -1016,7 +1010,8 @@ e_cal_backend_contacts_get_type (void)
                         NULL, NULL,
                         sizeof (ECalBackendContacts),
                         0,
-                        (GInstanceInitFunc) e_cal_backend_contacts_init
+                        (GInstanceInitFunc) e_cal_backend_contacts_init,
+                        NULL
                 };
 		e_cal_backend_contacts_type = g_type_register_static (E_TYPE_CAL_BACKEND_SYNC,
                                                                      "ECalBackendContacts", &info, 0);

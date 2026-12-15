@@ -54,7 +54,7 @@ unsigned char camel_imap4_specials[256] = {
 static void
 imap4_init_bits (unsigned short bit, unsigned short bitcopy, int remove, unsigned char *vals)
 {
-	int i, len = strlen (vals);
+	int i, len = strlen ((const char*) vals);
 	
 	if (!remove) {
 		for (i = 0; i < len; i++)
@@ -93,8 +93,8 @@ camel_imap4_specials_init (void)
 	
 	camel_imap4_specials[' '] |= IS_SPACE;
 	
-	imap4_init_bits (IS_LWSP, 0, 0, CHARS_LWSP);
-	imap4_init_bits (IS_ASPECIAL, 0, 0, CHARS_ATOM_SPECIALS);
-	imap4_init_bits (IS_QSPECIAL, 0, 0, CHARS_QUOTED_SPECIALS);
-	imap4_init_bits (IS_WILDCARD, 0, 0, CHARS_LIST_WILDCARDS);
+	imap4_init_bits (IS_LWSP, 0, 0, (unsigned char *)CHARS_LWSP);
+	imap4_init_bits (IS_ASPECIAL, 0, 0, (unsigned char *)CHARS_ATOM_SPECIALS);
+	imap4_init_bits (IS_QSPECIAL, 0, 0, (unsigned char *)CHARS_QUOTED_SPECIALS);
+	imap4_init_bits (IS_WILDCARD, 0, 0, (unsigned char *)CHARS_LIST_WILDCARDS);
 }

@@ -31,13 +31,13 @@ e_weather_source_parse (EWeatherSource *source, EWeatherSourceFinished done, gpo
 }
 
 static void
-e_weather_source_class_init (EWeatherSourceClass *class)
+e_weather_source_class_init (EWeatherSourceClass *class, gpointer class_data)
 {
 	/* nothing to do here */
 }
 
 static void
-e_weather_source_init (EWeatherSource *source)
+e_weather_source_init (EWeatherSource *source, gpointer g_class)
 {
 	/* nothing to do here */
 }
@@ -56,7 +56,8 @@ e_weather_source_get_type (void)
 			NULL, NULL,
 			sizeof (EWeatherSource),
 			0,
-			(GInstanceInitFunc) e_weather_source_init
+			(GInstanceInitFunc) e_weather_source_init,
+			NULL
 		};
 		e_weather_source_type = g_type_register_static (G_TYPE_OBJECT, "EWeatherSource", &info, 0);
 	}
@@ -66,7 +67,7 @@ e_weather_source_get_type (void)
 
 EWeatherSource*	e_weather_source_new (const char *uri)
 {
-	char *base = uri + 10; /* skip weather:// */
+	const char *base = uri + 10; /* skip weather:// */
 	if (strncmp (base, "ccf/", 4) == 0)
 		return e_weather_source_ccf_new (base);
 	return NULL;

@@ -61,7 +61,7 @@ camel_index_class_init(CamelIndexClass *klass)
 }
 
 static void
-camel_index_init(CamelIndex *idx)
+camel_index_init(CamelIndex *idx, CamelObjectClass *klass)
 {
 	struct _CamelIndexPrivate *p;
 
@@ -267,7 +267,7 @@ camel_index_name_class_init(CamelIndexNameClass *klass)
 }
 
 static void
-camel_index_name_init(CamelIndexName *idn)
+camel_index_name_init(CamelIndexName *idn, CamelObjectClass *klass)
 {
 }
 
@@ -342,7 +342,7 @@ camel_index_cursor_class_init(CamelIndexCursorClass *klass)
 }
 
 static void
-camel_index_cursor_init(CamelIndexCursor *idc)
+camel_index_cursor_init(CamelIndexCursor *idc, CamelObjectClass *klass)
 {
 }
 

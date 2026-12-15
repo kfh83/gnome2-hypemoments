@@ -53,7 +53,7 @@
 struct _lock_info {
 	struct _lock_info *next;
 	uid_t uid;
-	int id;
+	guint32 id;
 	int depth;
 	time_t stamp;		/* when last updated */
 	char path[1];
@@ -290,7 +290,7 @@ static void setup_process(void)
 int main(int argc, char **argv)
 {
 	struct _CamelLockHelperMsg msg;
-	int len;
+	guint len;
 	int res;
 	char *path;
 	fd_set rset;

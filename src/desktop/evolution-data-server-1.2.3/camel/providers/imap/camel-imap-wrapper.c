@@ -70,7 +70,7 @@ camel_imap_wrapper_finalize (CamelObject *object)
 		g_free (imap_wrapper->part_spec);
 
 #ifdef ENABLE_THREADS
-	g_mutex_free (imap_wrapper->priv->lock);
+	g_mutex_clear (&imap_wrapper->priv->lock);
 #endif
 	g_free (imap_wrapper->priv);
 }
@@ -82,7 +82,7 @@ camel_imap_wrapper_init (gpointer object, gpointer klass)
 
 	imap_wrapper->priv = g_new0 (struct _CamelImapWrapperPrivate, 1);
 #ifdef ENABLE_THREADS
-	imap_wrapper->priv->lock = g_mutex_new ();
+	g_mutex_init (&imap_wrapper->priv->lock);
 #endif
 }
 

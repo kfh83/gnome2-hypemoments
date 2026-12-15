@@ -111,7 +111,7 @@ impl_GNOME_Evolution_Addressbook_Book_removeContacts (PortableServer_Servant ser
 						      CORBA_Environment *ev)
 {
 	EDataBook *book = E_DATA_BOOK (bonobo_object (servant));
-	int i;
+	guint i;
 	GList *id_list = NULL;
 	
 	for (i = 0; i < ids->_length; i ++)
@@ -623,8 +623,7 @@ e_data_book_respond_get_contact_list (EDataBook                              *bo
 	for (i = 0, l = card_list; l; l = l->next, i ++)
 		stringlist._buffer[i] = CORBA_string_dup (l->data);
 
-	g_list_foreach (card_list, (GFunc)g_free, NULL);
-	g_list_free (card_list);
+	g_list_free_full (card_list, g_free);
 
 
 	GNOME_Evolution_Addressbook_BookListener_notifyContactListRequested (book->priv->listener,
@@ -670,8 +669,7 @@ e_data_book_respond_get_changes (EDataBook                              *book,
 		changelist._buffer[i].vcard = CORBA_string_dup (change->vcard);
 	}
 
-	g_list_foreach (changes, (GFunc)CORBA_free, NULL);
-	g_list_free (changes);
+	g_list_free_full (changes, CORBA_free);
 
 	GNOME_Evolution_Addressbook_BookListener_notifyChangesRequested (book->priv->listener,
 									 opid,

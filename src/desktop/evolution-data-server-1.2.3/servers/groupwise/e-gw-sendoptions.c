@@ -39,8 +39,8 @@ struct _EGwSendOptionsPrivate {
 static GObjectClass *parent_class = NULL;
 
 static gboolean e_gw_sendoptions_store_settings (SoupSoapParameter *param, EGwSendOptions *opts);
-static void e_gw_sendoptions_init (GObject *object);
-static void e_gw_sendoptions_class_init (GObjectClass *klass);
+static void e_gw_sendoptions_init (GTypeInstance *instance, gpointer g_class);
+static void e_gw_sendoptions_class_init (gpointer g_class, gpointer class_data);
 static void e_gw_sendoptions_dispose (GObject *object);
 static void e_gw_sendoptions_finalize (GObject *object);
 
@@ -119,23 +119,23 @@ e_gw_sendoptions_finalize (GObject *object)
 }
 
 static void
-e_gw_sendoptions_class_init (GObjectClass *klass)
+e_gw_sendoptions_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *object_class = G_OBJECT_CLASS (klass);
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 
-	parent_class = g_type_class_peek_parent (klass);
+	parent_class = g_type_class_peek_parent (g_class);
 
 	object_class->dispose = e_gw_sendoptions_dispose;
 	object_class->finalize = e_gw_sendoptions_finalize;
 }
 
 static void
-e_gw_sendoptions_init (GObject *object)
+e_gw_sendoptions_init (GTypeInstance *instance, gpointer g_class)
 {		
 	EGwSendOptions *opts;
 	EGwSendOptionsPrivate *priv;
 
-	opts = E_GW_SENDOPTIONS (object);
+	opts = E_GW_SENDOPTIONS (instance);
 
 	/* allocate internal structure */
 	priv = g_new0 (EGwSendOptionsPrivate, 1);
@@ -149,24 +149,25 @@ e_gw_sendoptions_init (GObject *object)
 GType
 e_gw_sendoptions_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
-		static GTypeInfo info = {
+	if (g_once_init_enter (&type_id)) {
+		static const GTypeInfo info = {
                         sizeof (EGwSendOptionsClass),
                         NULL,
                         NULL,
-                        (GClassInitFunc) e_gw_sendoptions_class_init,
+                        e_gw_sendoptions_class_init,
                         NULL, NULL,
                         sizeof (EGwSendOptions),
                         0,
-                        (GInstanceInitFunc) e_gw_sendoptions_init,
+                        e_gw_sendoptions_init,
 			NULL
                 };
-		type = g_type_register_static (G_TYPE_OBJECT, "EGwSendOptions", &info, 0);
+		GType type = g_type_register_static (G_TYPE_OBJECT, "EGwSendOptions", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return type_id;
 }
 
 static void

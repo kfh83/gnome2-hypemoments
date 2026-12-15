@@ -41,15 +41,15 @@
 #include "camel-mime-filter-canon.h"
 #include "camel-stream-filter.h"
 
-#define CIPHER_LOCK(ctx)   g_mutex_lock (((CamelCipherContext *) ctx)->priv->lock)
-#define CIPHER_UNLOCK(ctx) g_mutex_unlock (((CamelCipherContext *) ctx)->priv->lock);
+#define CIPHER_LOCK(ctx)   g_mutex_lock (&((CamelCipherContext *) ctx)->priv->lock)
+#define CIPHER_UNLOCK(ctx) g_mutex_unlock (&((CamelCipherContext *) ctx)->priv->lock);
 
 #define d(x)
 
 #define CCC_CLASS(o) CAMEL_CIPHER_CONTEXT_CLASS(CAMEL_OBJECT_GET_CLASS(o))
 
 struct _CamelCipherContextPrivate {
-	GMutex *lock;
+	GMutex lock;
 };
 
 static CamelObjectClass *parent_class = NULL;
@@ -549,10 +549,10 @@ camel_cipher_validity_free (CamelCipherValidity *validity)
 /* ********************************************************************** */
 
 static void
-camel_cipher_context_init (CamelCipherContext *context)
+camel_cipher_context_init (CamelCipherContext *context, CamelObjectClass *klass)
 {
 	context->priv = g_new0 (struct _CamelCipherContextPrivate, 1);
-	context->priv->lock = g_mutex_new ();
+	g_mutex_init (&context->priv->lock);
 }
 
 static void
@@ -562,7 +562,7 @@ camel_cipher_context_finalise (CamelObject *o)
 	
 	camel_object_unref (CAMEL_OBJECT (context->session));
 	
-	g_mutex_free (context->priv->lock);
+	g_mutex_clear (&context->priv->lock);
 	
 	g_free (context->priv);
 }

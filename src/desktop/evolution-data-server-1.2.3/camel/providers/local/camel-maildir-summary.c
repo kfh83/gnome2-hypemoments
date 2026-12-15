@@ -62,7 +62,7 @@ static int maildir_summary_decode_x_evolution(CamelLocalSummary *cls, const char
 static char *maildir_summary_encode_x_evolution(CamelLocalSummary *cls, const CamelLocalMessageInfo *mi);
 
 static void camel_maildir_summary_class_init	(CamelMaildirSummaryClass *class);
-static void camel_maildir_summary_init	(CamelMaildirSummary *gspaper);
+static void camel_maildir_summary_init	(CamelMaildirSummary *gspaper, CamelObjectClass *klass);
 static void camel_maildir_summary_finalise	(CamelObject *obj);
 
 #define _PRIVATE(x) (((CamelMaildirSummary *)(x))->priv)
@@ -117,7 +117,7 @@ camel_maildir_summary_class_init (CamelMaildirSummaryClass *class)
 }
 
 static void
-camel_maildir_summary_init (CamelMaildirSummary *o)
+camel_maildir_summary_init (CamelMaildirSummary *o, CamelObjectClass *klass)
 {
 	struct _CamelFolderSummary *s = (CamelFolderSummary *) o;
 	char hostname[256];
@@ -187,7 +187,7 @@ char *camel_maildir_summary_info_to_name(const CamelMaildirMessageInfo *info)
 {
 	const char *uid;
 	char *p, *buf;
-	int i;
+	gsize i;
 
 	uid = camel_message_info_uid (info);
 	buf = g_alloca (strlen (uid) + strlen (":2,") +  (sizeof (flagbits) / sizeof (flagbits[0])) + 1);
@@ -207,7 +207,7 @@ int camel_maildir_summary_name_to_info(CamelMaildirMessageInfo *info, const char
 	char *p, c;
 	guint32 set = 0;	/* what we set */
 	/*guint32 all = 0;*/	/* all flags */
-	int i;
+	gsize i;
 
 	p = strstr(name, ":2,");
 	if (p) {

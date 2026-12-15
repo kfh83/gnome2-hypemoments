@@ -34,7 +34,7 @@ struct ECalListenerPrivate {
 	gpointer fn_data;
 
 	/* Whether notification is desired */
-	gboolean notify : 1;
+	guint notify : 1;
 };
 
 /* Signal IDs */
@@ -322,7 +322,7 @@ impl_notifyObjectsSent (PortableServer_Servant servant,
 	ECalListener *listener;
 	ECalListenerPrivate *priv;
 	GList *users = NULL;
-	int i;
+	guint i;
 
 	listener = E_CAL_LISTENER (bonobo_object_from_servant (servant));
 	priv = listener->priv;
@@ -335,8 +335,7 @@ impl_notifyObjectsSent (PortableServer_Servant servant,
 
 	g_signal_emit (G_OBJECT (listener), signals[SEND_OBJECTS], 0, convert_status (status), users, calobj);
 
-	g_list_foreach (users, (GFunc) g_free, NULL);
-	g_list_free (users);
+	g_list_free_full (users, g_free);
 }
 
 static void 
@@ -379,7 +378,7 @@ static GList *
 build_object_list (const GNOME_Evolution_Calendar_stringlist *seq)
 {
 	GList *list;
-	int i;
+	guint i;
 
 	list = NULL;
 	for (i = 0; i < seq->_length; i++) {
@@ -478,7 +477,7 @@ build_change_list (const GNOME_Evolution_Calendar_CalObjChangeSeq *seq)
 {
 	GList *list = NULL;
 	icalcomponent *icalcomp;
-	int i;
+	guint i;
 
 	/* Create the list in reverse order */
 	for (i = 0; i < seq->_length; i++) {
@@ -537,7 +536,7 @@ static GList *
 build_free_busy_list (const GNOME_Evolution_Calendar_CalObjSeq *seq)
 {
 	GList *list = NULL;
-	int i;
+	guint i;
 
 	/* Create the list in reverse order */
 	for (i = 0; i < seq->_length; i++) {

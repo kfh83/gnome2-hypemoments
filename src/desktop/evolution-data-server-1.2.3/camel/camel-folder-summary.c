@@ -113,13 +113,13 @@ static CamelMessageContentInfo * summary_build_content_info(CamelFolderSummary *
 static CamelMessageContentInfo * summary_build_content_info_message(CamelFolderSummary *s, CamelMessageInfo *msginfo, CamelMimePart *object);
 
 static void camel_folder_summary_class_init (CamelFolderSummaryClass *klass);
-static void camel_folder_summary_init       (CamelFolderSummary *obj);
+static void camel_folder_summary_init       (CamelFolderSummary *obj, CamelObjectClass *klass);
 static void camel_folder_summary_finalize   (CamelObject *obj);
 
 static CamelObjectClass *camel_folder_summary_parent;
 
 static void
-camel_folder_summary_init (CamelFolderSummary *s)
+camel_folder_summary_init (CamelFolderSummary *s, CamelObjectClass *klass)
 {
 	struct _CamelFolderSummaryPrivate *p;
 
@@ -145,11 +145,11 @@ camel_folder_summary_init (CamelFolderSummary *s)
 	s->messages = g_ptr_array_new();
 	s->messages_uid = g_hash_table_new(g_str_hash, g_str_equal);
 	
-	p->summary_lock = g_mutex_new();
-	p->io_lock = g_mutex_new();
-	p->filter_lock = g_mutex_new();
-	p->alloc_lock = g_mutex_new();
-	p->ref_lock = g_mutex_new();
+	g_mutex_init(&p->summary_lock);
+	g_mutex_init(&p->io_lock);
+	g_mutex_init(&p->filter_lock);
+	g_mutex_init(&p->alloc_lock);
+	g_mutex_init(&p->ref_lock);
 }
 
 static void free_o_name(void *key, void *value, void *data)
@@ -198,11 +198,11 @@ camel_folder_summary_finalize (CamelObject *obj)
 	if (p->index)
 		camel_object_unref((CamelObject *)p->index);
 	
-	g_mutex_free(p->summary_lock);
-	g_mutex_free(p->io_lock);
-	g_mutex_free(p->filter_lock);
-	g_mutex_free(p->alloc_lock);
-	g_mutex_free(p->ref_lock);
+	g_mutex_clear(&p->summary_lock);
+	g_mutex_clear(&p->io_lock);
+	g_mutex_clear(&p->filter_lock);
+	g_mutex_clear(&p->alloc_lock);
+	g_mutex_clear(&p->ref_lock);
 	
 	g_free(p);
 }
@@ -331,7 +331,7 @@ camel_folder_summary_index(CamelFolderSummary *s, int i)
 	CAMEL_SUMMARY_LOCK(s, summary_lock);
 	CAMEL_SUMMARY_LOCK(s, ref_lock);
 
-	if (i<s->messages->len)
+	if (i >= 0 && (guint)i < s->messages->len)
 		info = g_ptr_array_index(s->messages, i);
 
 	if (info)
@@ -358,7 +358,7 @@ camel_folder_summary_array(CamelFolderSummary *s)
 {
 	CamelMessageInfo *info;
 	GPtrArray *res = g_ptr_array_new();
-	int i;
+	guint i;
 	
 	CAMEL_SUMMARY_LOCK(s, summary_lock);
 	CAMEL_SUMMARY_LOCK(s, ref_lock);
@@ -385,7 +385,7 @@ camel_folder_summary_array(CamelFolderSummary *s)
 void
 camel_folder_summary_array_free(CamelFolderSummary *s, GPtrArray *array)
 {
-	int i;
+	guint i;
 
 	/* FIXME: do the locking around the whole lot to make it faster */
 	for (i=0;i<array->len;i++)
@@ -489,7 +489,7 @@ camel_folder_summary_next_uid_string(CamelFolderSummary *s)
 static CamelMessageContentInfo *
 perform_content_info_load(CamelFolderSummary *s, FILE *in)
 {
-	int i;
+	guint i;
 	guint32 count;
 	CamelMessageContentInfo *ci, *part;
 
@@ -520,7 +520,7 @@ int
 camel_folder_summary_load(CamelFolderSummary *s)
 {
 	FILE *in;
-	int i;
+	guint i;
 	CamelMessageInfo *mi;
 
 	if (s->summary_path == NULL)
@@ -643,7 +643,7 @@ camel_folder_summary_save(CamelFolderSummary *s)
 	/* now write out each message ... */
 	/* we check ferorr when done for i/o errors */
 	count = s->messages->len;
-	for (i = 0; i < count; i++) {
+	for (i = 0; (guint32)i < count; i++) {
 		mi = s->messages->pdata[i];
 		if (((CamelFolderSummaryClass *)(CAMEL_OBJECT_GET_CLASS (s)))->message_info_save (s, out, mi) == -1)
 			goto exception;
@@ -1022,7 +1022,7 @@ camel_folder_summary_touch(CamelFolderSummary *s)
 void
 camel_folder_summary_clear(CamelFolderSummary *s)
 {
-	int i;
+	guint i;
 
 	CAMEL_SUMMARY_LOCK(s, summary_lock);
 	if (camel_folder_summary_count(s) == 0) {
@@ -1095,7 +1095,7 @@ void camel_folder_summary_remove_uid(CamelFolderSummary *s, const char *uid)
 void camel_folder_summary_remove_index(CamelFolderSummary *s, int index)
 {
 	CAMEL_SUMMARY_LOCK(s, summary_lock);
-	if (index < s->messages->len) {
+	if (index >= 0 && (guint)index < s->messages->len) {
 		CamelMessageInfo *info = s->messages->pdata[index];
 
 		g_hash_table_remove(s->messages_uid, camel_message_info_uid(info));
@@ -1123,11 +1123,11 @@ void camel_folder_summary_remove_range(CamelFolderSummary *s, int start, int end
 		return;
 
 	CAMEL_SUMMARY_LOCK(s, summary_lock);
-	if (start < s->messages->len) {
+	if (start >= 0 && (guint)start < s->messages->len) {
 		CamelMessageInfo **infos;
 		int i;
 
-		end = MIN(end+1, s->messages->len);
+		end = MIN(end+1, (int)s->messages->len);
 		infos = g_malloc((end-start)*sizeof(infos[0]));
 
 		for (i=start;i<end;i++) {
@@ -1338,7 +1338,7 @@ summary_header_load(CamelFolderSummary *s, FILE *in)
 
 	io(printf("Loading header\n"));
 
-	if (camel_file_util_decode_fixed_int32(in, &s->version) == -1)
+	if (camel_file_util_decode_fixed_int32(in, (gint32 *)&s->version) == -1)
 		return -1;
 
 	/* Legacy version check, before version 12 we have no upgrade knowledge */
@@ -1354,18 +1354,18 @@ summary_header_load(CamelFolderSummary *s, FILE *in)
 		io(printf("loading new-format summary\n"));
 
 	/* legacy version */
-	if (camel_file_util_decode_fixed_int32(in, &s->flags) == -1
-	    || camel_file_util_decode_fixed_int32(in, &s->nextuid) == -1
+	if (camel_file_util_decode_fixed_int32(in, (gint32 *)&s->flags) == -1
+	    || camel_file_util_decode_fixed_int32(in, (gint32 *)&s->nextuid) == -1
 	    || camel_file_util_decode_time_t(in, &s->time) == -1
-	    || camel_file_util_decode_fixed_int32(in, &s->saved_count) == -1) {
+	    || camel_file_util_decode_fixed_int32(in, (gint32 *)&s->saved_count) == -1) {
 		return -1;
 	}
 
 	/* version 13 */
 	if (s->version < 0x100 && s->version >= 13
-	    && (camel_file_util_decode_fixed_int32(in, &s->unread_count) == -1
-		|| camel_file_util_decode_fixed_int32(in, &s->deleted_count) == -1
-		|| camel_file_util_decode_fixed_int32(in, &s->junk_count) == -1)) {
+	    && (camel_file_util_decode_fixed_int32(in, (gint32 *)&s->unread_count) == -1
+		|| camel_file_util_decode_fixed_int32(in, (gint32 *)&s->deleted_count) == -1
+		|| camel_file_util_decode_fixed_int32(in, (gint32 *)&s->junk_count) == -1)) {
 		return -1;
 	}
 
@@ -1629,7 +1629,7 @@ message_info_load(CamelFolderSummary *s, FILE *in)
 {
 	CamelMessageInfoBase *mi;
 	guint count;
-	int i;
+	guint i;
 	char *subject, *from, *to, *cc, *mlist, *uid;;
 
 	mi = (CamelMessageInfoBase *)camel_message_info_new(s);
@@ -1662,8 +1662,8 @@ message_info_load(CamelFolderSummary *s, FILE *in)
 
 	mi->content = NULL;
 
-	camel_file_util_decode_fixed_int32(in, &mi->message_id.id.part.hi);
-	camel_file_util_decode_fixed_int32(in, &mi->message_id.id.part.lo);
+	camel_file_util_decode_fixed_int32(in, (gint32 *)&mi->message_id.id.part.hi);
+	camel_file_util_decode_fixed_int32(in, (gint32 *)&mi->message_id.id.part.lo);
 
 	if (camel_file_util_decode_uint32(in, &count) == -1 || count > 500)
 		goto error;
@@ -1672,8 +1672,8 @@ message_info_load(CamelFolderSummary *s, FILE *in)
 		mi->references = g_malloc(sizeof(*mi->references) + ((count-1) * sizeof(mi->references->references[0])));
 		mi->references->size = count;
 		for (i=0;i<count;i++) {
-			camel_file_util_decode_fixed_int32(in, &mi->references->references[i].id.part.hi);
-			camel_file_util_decode_fixed_int32(in, &mi->references->references[i].id.part.lo);
+			camel_file_util_decode_fixed_int32(in, (gint32 *)&mi->references->references[i].id.part.hi);
+			camel_file_util_decode_fixed_int32(in, (gint32 *)&mi->references->references[i].id.part.lo);
 		}
 	}
 
@@ -1789,11 +1789,9 @@ static CamelMessageContentInfo *
 content_info_new_from_header(CamelFolderSummary *s, struct _camel_header_raw *h)
 {
 	CamelMessageContentInfo *ci;
-	const char *charset;
 	
 	ci = camel_folder_summary_content_info_new (s);
 	
-	charset = e_iconv_locale_charset ();
 	ci->id = camel_header_msgid_decode (camel_header_raw_find (&h, "content-id", NULL));
 	ci->description = camel_header_decode_string (camel_header_raw_find (&h, "content-description", NULL), NULL);
 	ci->encoding = camel_content_transfer_encoding_decode (camel_header_raw_find (&h, "content-transfer-encoding", NULL));
@@ -1913,7 +1911,6 @@ summary_build_content_info(CamelFolderSummary *s, CamelMessageInfo *msginfo, Cam
 	char *buffer;
 	CamelMessageContentInfo *info = NULL;
 	CamelContentType *ct;
-	int body;
 	int enc_id = -1, chr_id = -1, html_id = -1, idx_id = -1;
 	struct _CamelFolderSummaryPrivate *p = _PRIVATE(s);
 	CamelMimeFilterCharset *mfc;
@@ -1923,7 +1920,6 @@ summary_build_content_info(CamelFolderSummary *s, CamelMessageInfo *msginfo, Cam
 
 	/* start of this part */
 	state = camel_mime_parser_step(mp, &buffer, &len);
-	body = camel_mime_parser_tell(mp);
 
 	if (s->build_content)
 		info = ((CamelFolderSummaryClass *)(CAMEL_OBJECT_GET_CLASS(s)))->content_info_new_from_parser(s, mp);

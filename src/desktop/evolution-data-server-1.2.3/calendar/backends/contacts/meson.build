@@ -1,0 +1,10 @@
+shared_module('ecalbackendcontacts',
+  'e-cal-backend-contacts-factory.c',
+  'e-cal-backend-contacts.c',
+  include_directories: [root_inc, calendar_inc, addressbook_inc, libical_src_inc, libical_inc],
+  c_args: ['-DG_LOG_DOMAIN="libecalbackendcontacts"'],
+  dependencies: [libedata_cal_dep, libebook_dep],
+  install: true,
+  install_dir: extensiondir,
+  install_rpath: install_rpath,
+)

@@ -463,7 +463,7 @@ cobject_state_read(CamelObject *obj, FILE *fp)
 			switch(argv->argv[argv->argc].tag & CAMEL_ARG_TYPE) {
 			case CAMEL_ARG_INT:
 			case CAMEL_ARG_BOO:
-				if (camel_file_util_decode_uint32(fp, &argv->argv[argv->argc].ca_int) == -1)
+				if (camel_file_util_decode_uint32(fp, (guint32 *)&argv->argv[argv->argc].ca_int) == -1)
 					goto cleanup;
 				break;
 			case CAMEL_ARG_STR:
@@ -479,7 +479,7 @@ cobject_state_read(CamelObject *obj, FILE *fp)
 
 		camel_object_setv(obj, NULL, argv);
 	cleanup:
-		for (i=0;i<argv->argc;i++) {
+		for (i=0;i<(guint32)argv->argc;i++) {
 			if ((argv->argv[i].tag & CAMEL_ARG_TYPE) == CAMEL_ARG_STR)
 				g_free(argv->argv[i].ca_str);
 		}
@@ -757,7 +757,8 @@ co_type_register(CamelType parent, const char * name,
 	klass = g_malloc0(klass_size);
 	klass->klass_size = klass_size;
 	klass->object_size = object_size;
-	klass->lock = g_mutex_new();
+	klass->lock = g_new(GMutex, 1);
+	g_mutex_init(klass->lock);
 	klass->instance_chunks = e_memchunk_new(8, object_size);
 	
 	klass->parent = parent;
@@ -1186,7 +1187,7 @@ camel_object_class_add_interface(CamelObjectClass *klass, CamelType itype)
 	CamelHookPair *pair;
 	CamelType iscan;
 	GPtrArray *interfaces;
-	int i;
+	guint i;
 
 	if (!camel_interface_is(itype, camel_interface_type)) {
 		g_warning("Cannot add an interface not derived from CamelInterface on class '%s'", klass->name);
@@ -1299,7 +1300,7 @@ camel_object_hook_event(void *vo, const char * name, CamelObjectEventHookFunc fu
 		pair = co_find_pair_ptr(obj->klass, interface_name);
 		if (pair) {
 			GPtrArray *interfaces = pair->data;
-			int i;
+			guint i;
 
 			for (i=0;i<interfaces->len;i++) {
 				hook = co_find_pair(interfaces->pdata[i], name);
@@ -1450,7 +1451,7 @@ camel_object_trigger_event(void *vo, const char * name, void *event_data)
 	pair = co_find_pair_ptr(obj->klass, interface_name);
 	if (pair) {
 		GPtrArray *interfaces = pair->data;
-		int i;
+		guint i;
 
 		for (i=0;i<interfaces->len;i++) {
 			hook = co_find_pair(interfaces->pdata[i], name);
@@ -1532,7 +1533,7 @@ camel_object_get_interface(void *vo, CamelType itype)
 	pair = co_find_pair_ptr(obj->klass, interface_name);
 	if (pair) {
 		GPtrArray *interfaces = pair->data;
-		int i;
+		guint i;
 
 		for (i=0;i<interfaces->len;i++) {
 			if (camel_interface_is((CamelType)interfaces->pdata[i], itype))
@@ -1982,7 +1983,7 @@ void
 camel_object_bag_destroy(CamelObjectBag *bag)
 {
 	GPtrArray *objects = g_ptr_array_new();
-	int i;
+	guint i;
 
 	g_assert(bag->reserved == NULL);
 

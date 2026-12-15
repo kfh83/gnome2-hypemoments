@@ -134,7 +134,7 @@ struct _EBookBackendLDAPPrivate {
 	
 	int mode;
 	/* our operations */
-	GStaticRecMutex op_hash_mutex;
+	GRecMutex op_hash_mutex;
 	GHashTable *id_to_op;
 	int active_ops;
 	int poll_timeout;
@@ -228,11 +228,11 @@ struct prop_info {
 } prop_info[] = {
 
 #define BINARY_PROP(fid,a,ctor,ber,cmp) {fid, a, PROP_TYPE_BINARY, NULL, ber, cmp, ctor}
-#define COMPLEX_PROP(fid,a,ctor,ber,cmp) {fid, a, PROP_TYPE_COMPLEX, ctor, ber, cmp}
-#define E_COMPLEX_PROP(fid,a,ctor,ber,cmp) {fid, a, PROP_TYPE_COMPLEX | PROP_EVOLVE, ctor, ber, cmp}
-#define STRING_PROP(fid,a) {fid, a, PROP_TYPE_STRING}
-#define WRITE_ONLY_STRING_PROP(fid,a) {fid, a, PROP_TYPE_STRING | PROP_WRITE_ONLY}
-#define E_STRING_PROP(fid,a) {fid, a, PROP_TYPE_STRING | PROP_EVOLVE}
+#define COMPLEX_PROP(fid,a,ctor,ber,cmp) {fid, a, PROP_TYPE_COMPLEX, ctor, ber, cmp, NULL}
+#define E_COMPLEX_PROP(fid,a,ctor,ber,cmp) {fid, a, PROP_TYPE_COMPLEX | PROP_EVOLVE, ctor, ber, cmp, NULL}
+#define STRING_PROP(fid,a) {fid, a, PROP_TYPE_STRING, NULL, NULL, NULL, NULL}
+#define WRITE_ONLY_STRING_PROP(fid,a) {fid, a, PROP_TYPE_STRING | PROP_WRITE_ONLY, NULL, NULL, NULL, NULL}
+#define E_STRING_PROP(fid,a) {fid, a, PROP_TYPE_STRING | PROP_EVOLVE, NULL, NULL, NULL, NULL}
 
 
 	/* name fields */
@@ -348,9 +348,9 @@ view_destroy(gpointer data, GObject *where_object_was)
 			/* and remove us as the view for any other
                            operations that might be using us to spew
                            status messages to the gui */
-			g_static_rec_mutex_lock (&bl->priv->op_hash_mutex);
+			g_rec_mutex_lock (&bl->priv->op_hash_mutex);
 			g_hash_table_foreach (bl->priv->id_to_op, (GHFunc)remove_view, view->book_view);
-			g_static_rec_mutex_unlock (&bl->priv->op_hash_mutex);
+			g_rec_mutex_unlock (&bl->priv->op_hash_mutex);
 
 			/* free up the view structure */
 			g_free (view->search);
@@ -572,7 +572,7 @@ get_ldap_library_info ()
 		/* yuck.  we have to free these? */
 		for (i = 0; info.ldapai_extensions[i]; i++) {
 			char *extension = info.ldapai_extensions[i];
-			g_message (extension);
+			g_message ("%s", extension);
 			ldap_memfree (extension);
 		}
 		ldap_memfree (info.ldapai_extensions);
@@ -594,7 +594,7 @@ query_ldap_root_dse (EBookBackendLDAP *bl)
 	struct timeval timeout;
 
 	if (!ldap)
-		return;
+		return LDAP_SERVER_DOWN;
 
 	attrs[i++] = "supportedControl";
 	attrs[i++] = "supportedExtension";
@@ -639,8 +639,7 @@ query_ldap_root_dse (EBookBackendLDAP *bl)
 	if (values) {
 		char *auth_method;
 		if (bl->priv->supported_auth_methods) {
-			g_list_foreach (bl->priv->supported_auth_methods, (GFunc)g_free, NULL);
-			g_list_free (bl->priv->supported_auth_methods);
+			g_list_free_full (bl->priv->supported_auth_methods, g_free);
 		}
 		bl->priv->supported_auth_methods = NULL;
 
@@ -858,7 +857,7 @@ ldap_op_add (LDAPOp *op, EBookBackend *backend,
 	op->handler = handler;
 	op->dtor = dtor;
 
-	g_static_rec_mutex_lock (&bl->priv->op_hash_mutex);
+	g_rec_mutex_lock (&bl->priv->op_hash_mutex);
 	if (g_hash_table_lookup (bl->priv->id_to_op, &op->id)) {
 		g_warning ("conflicting ldap msgid's");
 	}
@@ -873,7 +872,7 @@ ldap_op_add (LDAPOp *op, EBookBackend *backend,
 							(GSourceFunc) poll_ldap,
 							bl);
 
-	g_static_rec_mutex_unlock (&bl->priv->op_hash_mutex);
+	g_rec_mutex_unlock (&bl->priv->op_hash_mutex);
 }
 
 static void
@@ -882,7 +881,7 @@ ldap_op_finished (LDAPOp *op)
 	EBookBackend *backend = op->backend;
 	EBookBackendLDAP *bl = E_BOOK_BACKEND_LDAP (backend);
 
-	g_static_rec_mutex_lock (&bl->priv->op_hash_mutex);
+	g_rec_mutex_lock (&bl->priv->op_hash_mutex);
 	g_hash_table_remove (bl->priv->id_to_op, &op->id);
 
 	/* should handle errors here */
@@ -898,7 +897,7 @@ ldap_op_finished (LDAPOp *op)
 			g_source_remove (bl->priv->poll_timeout);
 		bl->priv->poll_timeout = -1;
 	}
-	g_static_rec_mutex_unlock (&bl->priv->op_hash_mutex);
+	g_rec_mutex_unlock (&bl->priv->op_hash_mutex);
 }
 
 static void
@@ -907,14 +906,14 @@ ldap_op_change_id (LDAPOp *op, int msg_id)
 	EBookBackend *backend = op->backend;
 	EBookBackendLDAP *bl = E_BOOK_BACKEND_LDAP (backend);
 
-	g_static_rec_mutex_lock (&bl->priv->op_hash_mutex);
+	g_rec_mutex_lock (&bl->priv->op_hash_mutex);
 	g_hash_table_remove (bl->priv->id_to_op, &op->id);
 
 	op->id = msg_id;
 
 	g_hash_table_insert (bl->priv->id_to_op,
 			     &op->id, op);
-	g_static_rec_mutex_unlock (&bl->priv->op_hash_mutex);
+	g_rec_mutex_unlock (&bl->priv->op_hash_mutex);
 }
 
 static int
@@ -946,7 +945,7 @@ create_dn_from_contact (EContact *contact, const char *root_dn)
 		if (strchr (cn, ',')) {
 			/* need to escape commas */
 			char *new_cn = g_malloc0 (strlen (cn) * 3 + 1);
-			int i, j;
+			gsize i, j;
 
 			for (i = 0, j = 0; i < strlen (cn); i ++) {
 				if (cn[i] == ',') {
@@ -1704,8 +1703,7 @@ modify_contact_dtor (LDAPOp *op)
 {
 	LDAPModifyOp *modify_op = (LDAPModifyOp*)op;
 
-	g_list_foreach (modify_op->existing_objectclasses, (GFunc)g_free, NULL);
-	g_list_free (modify_op->existing_objectclasses);
+	g_list_free_full (modify_op->existing_objectclasses, g_free);
 	if (modify_op->current_contact)
 		g_object_unref (modify_op->current_contact);
 	if (modify_op->contact)
@@ -2432,8 +2430,7 @@ category_populate (EContact *contact, char **values)
 
 	e_contact_set (contact, E_CONTACT_CATEGORY_LIST, categories);
 
-	g_list_foreach (categories, (GFunc)g_free, NULL);
-	g_list_free (categories);
+	g_list_free_full (categories, g_free);
 }
 
 static struct berval**
@@ -2466,8 +2463,7 @@ category_ber (EContact *contact)
 		}
 	}
 
-	g_list_foreach (categories, (GFunc)g_free, NULL);
-	g_list_free (categories);
+	g_list_free_full (categories, g_free);
 	return result;
 }
 
@@ -3052,7 +3048,7 @@ e_book_backend_ldap_build_query (EBookBackendLDAP *bl, const char *query)
 	ESExpResult *r;
 	gchar *retval;
 	EBookBackendLDAPSExpData data;
-	int i;
+	gsize i;
 	char **strings;
 
 	data.list = NULL;
@@ -3082,7 +3078,8 @@ e_book_backend_ldap_build_query (EBookBackendLDAP *bl, const char *query)
 		if (data.list->next) {
 			g_warning ("conversion to ldap query string failed");
 			retval = NULL;
-			g_list_foreach (data.list, (GFunc)g_free, NULL);
+			g_list_free_full (data.list, g_free);
+			data.list = NULL;
 		}
 		else {
 			strings = g_new0(char*, 5);
@@ -3246,7 +3243,7 @@ poll_ldap (EBookBackendLDAP *bl)
 			int msgid = ldap_msgid (res);
 			LDAPOp *op;
 
-			g_static_rec_mutex_lock (&bl->priv->op_hash_mutex);
+			g_rec_mutex_lock (&bl->priv->op_hash_mutex);
 			op = g_hash_table_lookup (bl->priv->id_to_op, &msgid);
 
 			d(printf ("looked up msgid %d, got op %p\n", msgid, op));
@@ -3258,7 +3255,7 @@ poll_ldap (EBookBackendLDAP *bl)
 
 			/* XXX should the call to op->handler be
 			   protected by the lock? */
-			g_static_rec_mutex_unlock (&bl->priv->op_hash_mutex);
+			g_rec_mutex_unlock (&bl->priv->op_hash_mutex);
 
 			ldap_msgfree(res);
 		}
@@ -3387,7 +3384,6 @@ e_book_backend_ldap_search (EBookBackendLDAP *bl,
 			LDAP *ldap = bl->priv->ldap;
 			int ldap_err;
 			int search_msgid;
-			int limit;
 			int view_limit;
 
 			view_limit = e_data_book_view_get_max_results (view);
@@ -3737,16 +3733,16 @@ e_book_backend_ldap_get_required_fields (EBookBackend *backend,
 	
 	/*FIMEME we should look at mandatory attributs in the schema
 	  and return all those fields here */
-	fields = g_list_append (fields, e_contact_field_name (E_CONTACT_FILE_AS));
-	fields = g_list_append (fields, e_contact_field_name (E_CONTACT_FULL_NAME));
-	fields = g_list_append (fields, e_contact_field_name (E_CONTACT_FAMILY_NAME));
+	fields = g_list_append (fields, g_strdup (e_contact_field_name (E_CONTACT_FILE_AS)));
+	fields = g_list_append (fields, g_strdup (e_contact_field_name (E_CONTACT_FULL_NAME)));
+	fields = g_list_append (fields, g_strdup (e_contact_field_name (E_CONTACT_FAMILY_NAME)));
 	
 	
 	e_data_book_respond_get_required_fields (book,
 						  opid,
 						  GNOME_Evolution_Addressbook_Success,
 						  fields);
-	g_list_free (fields);
+	g_list_free_full (fields, g_free);
 }
 
 
@@ -3794,9 +3790,9 @@ e_book_backend_ldap_cancel_operation (EBookBackend *backend, EDataBook *book)
 {
 	EBookBackendLDAP *bl = E_BOOK_BACKEND_LDAP (backend);
 
-	g_static_rec_mutex_lock (&bl->priv->op_hash_mutex);
+	g_rec_mutex_lock (&bl->priv->op_hash_mutex);
 	g_hash_table_foreach (bl->priv->id_to_op, ldap_cancel_op, bl);
-	g_static_rec_mutex_unlock (&bl->priv->op_hash_mutex);
+	g_rec_mutex_unlock (&bl->priv->op_hash_mutex);
 
 	return GNOME_Evolution_Addressbook_Success;
 }
@@ -3918,60 +3914,18 @@ e_book_backend_ldap_get_static_capabilities (EBookBackend *backend)
 	return g_strdup("net,anon-access");
 }
 
-static void
-stop_views (EBookBackend *backend)
-{
-	EList     *book_views;
-	EIterator *iter;
-
-	book_views = e_book_backend_get_book_views (backend);
-	iter = e_list_get_iterator (book_views);
-
-	while (e_iterator_is_valid (iter)) {
-		EDataBookView *data_book_view = (EDataBookView *) e_iterator_get (iter);
-		e_book_backend_ldap_stop_book_view (backend, data_book_view);
-		e_iterator_next (iter);
-	}
-
-	g_object_unref (iter);
-	g_object_unref (book_views);
-}
-
-static void
-start_views (EBookBackend *backend)
-{
-	EList     *book_views;
-	EIterator *iter;
-
-	book_views = e_book_backend_get_book_views (backend);
-	iter = e_list_get_iterator (book_views);
-
-	while (e_iterator_is_valid (iter)) {
-		EDataBookView *data_book_view = (EDataBookView *) e_iterator_get (iter);
-		e_book_backend_ldap_start_book_view (backend, data_book_view);
-		e_iterator_next (iter);
-	}
-
-	g_object_unref (iter);
-	g_object_unref (book_views);
-}
-
 static void 
 e_book_backend_ldap_set_mode (EBookBackend *backend, int mode)
 {
 	EBookBackendLDAP *bl = E_BOOK_BACKEND_LDAP (backend);
-	gint              status = GNOME_Evolution_Addressbook_Success;
 
 	if (bl->priv->mode == mode)
 		return;
 
 	bl->priv->mode = mode;
-#if 0
-	stop_views (backend);
-#endif
 
 	/* Cancel all running operations */
-	e_book_backend_ldap_cancel_operation (bl, NULL);
+	e_book_backend_ldap_cancel_operation (backend, NULL);
 
 	if (mode == GNOME_Evolution_Addressbook_MODE_LOCAL) {
 		/* Go offline */
@@ -4047,8 +4001,9 @@ e_book_backend_ldap_new (void)
 }
 
 static gboolean
-call_dtor (int msgid, LDAPOp *op, gpointer data)
+call_dtor (gpointer key, gpointer value, gpointer data)
 {
+	LDAPOp *op = value;
 	EBookBackendLDAP *bl;
 
 	bl = E_BOOK_BACKEND_LDAP (op->backend);
@@ -4069,11 +4024,11 @@ e_book_backend_ldap_dispose (GObject *object)
 	bl = E_BOOK_BACKEND_LDAP (object);
 
 	if (bl->priv) {
-		g_static_rec_mutex_lock (&bl->priv->op_hash_mutex);
-		g_hash_table_foreach_remove (bl->priv->id_to_op, (GHRFunc)call_dtor, NULL);
+		g_rec_mutex_lock (&bl->priv->op_hash_mutex);
+		g_hash_table_foreach_remove (bl->priv->id_to_op, call_dtor, NULL);
 		g_hash_table_destroy (bl->priv->id_to_op);
-		g_static_rec_mutex_unlock (&bl->priv->op_hash_mutex);
-		g_static_rec_mutex_free (&bl->priv->op_hash_mutex);
+		g_rec_mutex_unlock (&bl->priv->op_hash_mutex);
+		g_rec_mutex_clear (&bl->priv->op_hash_mutex);
 
 		if (bl->priv->ldap)
 			ldap_unbind_ext_s (bl->priv->ldap, NULL, NULL);
@@ -4084,13 +4039,11 @@ e_book_backend_ldap_dispose (GObject *object)
 		}
 
 		if (bl->priv->supported_fields) {
-			g_list_foreach (bl->priv->supported_fields, (GFunc)g_free, NULL);
-			g_list_free (bl->priv->supported_fields);
+			g_list_free_full (bl->priv->supported_fields, g_free);
 		}
 
 		if (bl->priv->supported_auth_methods) {
-			g_list_foreach (bl->priv->supported_auth_methods, (GFunc)g_free, NULL);
-			g_list_free (bl->priv->supported_auth_methods);
+			g_list_free_full (bl->priv->supported_auth_methods, g_free);
 		}
 
 		g_free (bl->priv->ldap_host);
@@ -4105,7 +4058,7 @@ e_book_backend_ldap_dispose (GObject *object)
 }
 
 static void
-e_book_backend_ldap_class_init (EBookBackendLDAPClass *klass)
+e_book_backend_ldap_class_init (gpointer klass, gpointer class_data)
 {
 	GObjectClass  *object_class = G_OBJECT_CLASS (klass);
 	EBookBackendClass *parent_class;
@@ -4141,8 +4094,9 @@ e_book_backend_ldap_class_init (EBookBackendLDAPClass *klass)
 }
 
 static void
-e_book_backend_ldap_init (EBookBackendLDAP *backend)
+e_book_backend_ldap_init (GTypeInstance *instance, gpointer g_class)
 {
+	EBookBackendLDAP *backend = E_BOOK_BACKEND_LDAP (instance);
 	EBookBackendLDAPPrivate *priv;
 
 	priv                   = g_new0 (EBookBackendLDAPPrivate, 1);
@@ -4154,7 +4108,7 @@ e_book_backend_ldap_init (EBookBackendLDAP *backend)
 	priv->poll_timeout     	     = -1;
 	priv->marked_for_offline     = FALSE;
 	priv->mode                   = GNOME_Evolution_Addressbook_MODE_REMOTE;
-	g_static_rec_mutex_init (&priv->op_hash_mutex);
+	g_rec_mutex_init (&priv->op_hash_mutex);
 
 	backend->priv = priv;
 }
@@ -4172,12 +4126,13 @@ e_book_backend_ldap_get_type (void)
 			sizeof (EBookBackendLDAPClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc)  e_book_backend_ldap_class_init,
+			e_book_backend_ldap_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EBookBackendLDAP),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) e_book_backend_ldap_init
+			e_book_backend_ldap_init,
+			NULL  /* value_table */
 		};
 
 		type = g_type_register_static (E_TYPE_BOOK_BACKEND, "EBookBackendLDAP", &info, 0);

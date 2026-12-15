@@ -182,7 +182,7 @@ imap4_body_contains (struct _ESExp *f, int argc, struct _ESExpResult **argv, Cam
 			r->value.ptrarray = g_ptr_array_new ();
 			g_ptr_array_set_size (r->value.ptrarray, summary_set->len);
 			r->value.ptrarray->len = summary_set->len;
-			for (i = 0; i < summary_set->len; i++) {
+			for (i = 0; i < (int)summary_set->len; i++) {
 				info = g_ptr_array_index (summary_set, i);
 				r->value.ptrarray->pdata[i] = (char *) camel_message_info_uid (info);
 			}
@@ -221,7 +221,7 @@ imap4_body_contains (struct _ESExp *f, int argc, struct _ESExpResult **argv, Cam
 			r->value.ptrarray = g_ptr_array_new ();
 			g_ptr_array_set_size (r->value.ptrarray, summary_set->len);
 			r->value.ptrarray->len = summary_set->len;
-			for (i = 0; i < summary_set->len; i++) {
+			for (i = 0; i < (int)summary_set->len; i++) {
 				info = g_ptr_array_index (summary_set, i);
 				r->value.ptrarray->pdata[i] = (char *) camel_message_info_uid (info);
 			}
@@ -239,7 +239,7 @@ imap4_body_contains (struct _ESExp *f, int argc, struct _ESExpResult **argv, Cam
 	} else {
 		g_ptr_array_set_size (infos, summary_set->len);
 		infos->len = summary_set->len;
-		for (i = 0; i < summary_set->len; i++)
+		for (i = 0; i < (int)summary_set->len; i++)
 			infos->pdata[i] = summary_set->pdata[i];
 	}
 	
@@ -251,7 +251,7 @@ imap4_body_contains (struct _ESExp *f, int argc, struct _ESExpResult **argv, Cam
 	
 	used = strlen (expr) + (5 * (strings->len - 2));
 	
-	for (i = 0; i < infos->len; i += n) {
+	for (i = 0; i < (int)infos->len; i += n) {
 		n = camel_imap4_get_uid_set (engine, search->folder->summary, infos, i, used, &set);
 		
 		ic = camel_imap4_engine_queue (engine, search->folder, expr, set, strings->pdata);
@@ -269,7 +269,7 @@ imap4_body_contains (struct _ESExp *f, int argc, struct _ESExpResult **argv, Cam
 		
 		
 		if (ic->result == CAMEL_IMAP4_RESULT_NO && utf8_search && (engine->capa & CAMEL_IMAP4_CAPABILITY_utf8_search)) {
-			int j;
+			guint j;
 			
 			/* might be because the server is lame and doesn't support UTF-8 */
 			for (j = 0; j < ic->resp_codes->len; j++) {
@@ -302,7 +302,7 @@ imap4_body_contains (struct _ESExp *f, int argc, struct _ESExpResult **argv, Cam
 		uid = camel_message_info_uid (search->current);
 		r = e_sexp_result_new (f, ESEXP_RES_BOOL);
 		r->value.bool = FALSE;
-		for (i = 0; i < matches->len; i++) {
+		for (i = 0; i < (int)matches->len; i++) {
 			if (!strcmp (matches->pdata[i], uid)) {
 				r->value.bool = TRUE;
 				break;

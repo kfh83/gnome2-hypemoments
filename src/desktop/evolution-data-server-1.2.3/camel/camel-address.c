@@ -22,7 +22,7 @@
 
 
 static void camel_address_class_init (CamelAddressClass *klass);
-static void camel_address_init       (CamelAddress *obj);
+static void camel_address_init       (CamelAddress *obj, CamelObjectClass *klass);
 static void camel_address_finalize   (CamelObject *obj);
 
 static CamelObjectClass *camel_address_parent;
@@ -34,7 +34,7 @@ camel_address_class_init (CamelAddressClass *klass)
 }
 
 static void
-camel_address_init (CamelAddress *obj)
+camel_address_init (CamelAddress *obj, CamelObjectClass *klass)
 {
 	obj->addresses = g_ptr_array_new();
 }

@@ -195,7 +195,7 @@ camel_sasl_digest_md5_finalize (CamelObject *object)
 	struct _DigestChallenge *c = sasl->priv->challenge;
 	struct _DigestResponse *r = sasl->priv->response;
 	GList *p;
-	int i;
+	guint i;
 	
 	if (c != NULL) {
 		for (i = 0; i < c->realms->len; i++)
@@ -545,7 +545,19 @@ digest_hex (guchar *digest, guchar hex[33])
 	
 	/* lowercase hexify that bad-boy... */
 	for (s = digest, p = hex; p < hex + 32; s++, p += 2)
-		sprintf (p, "%.2x", *s);
+		sprintf ((char *)p, "%.2x", *s);
+}
+
+static void
+md5_update_str (MD5Context *ctx, const char *str, size_t len)
+{
+	md5_update (ctx, (const guchar *) str, len);
+}
+
+static void
+byte_array_append_str (GByteArray *buffer, const char *str, guint len)
+{
+	g_byte_array_append (buffer, (const guint8 *) str, len);
 }
 
 static char *
@@ -567,22 +579,22 @@ compute_response (struct _DigestResponse *resp, const char *passwd, gboolean cli
 	
 	/* compute A1 */
 	md5_init (&ctx);
-	md5_update (&ctx, resp->username, strlen (resp->username));
-	md5_update (&ctx, ":", 1);
-	md5_update (&ctx, resp->realm, strlen (resp->realm));
-	md5_update (&ctx, ":", 1);
-	md5_update (&ctx, passwd, strlen (passwd));
+	md5_update_str (&ctx, resp->username, strlen (resp->username));
+	md5_update_str (&ctx, ":", 1);
+	md5_update_str (&ctx, resp->realm, strlen (resp->realm));
+	md5_update_str (&ctx, ":", 1);
+	md5_update_str (&ctx, passwd, strlen (passwd));
 	md5_final (&ctx, digest);
 	
 	md5_init (&ctx);
 	md5_update (&ctx, digest, 16);
-	md5_update (&ctx, ":", 1);
-	md5_update (&ctx, resp->nonce, strlen (resp->nonce));
-	md5_update (&ctx, ":", 1);
-	md5_update (&ctx, resp->cnonce, strlen (resp->cnonce));
+	md5_update_str (&ctx, ":", 1);
+	md5_update_str (&ctx, resp->nonce, strlen (resp->nonce));
+	md5_update_str (&ctx, ":", 1);
+	md5_update_str (&ctx, resp->cnonce, strlen (resp->cnonce));
 	if (resp->authzid) {
-		md5_update (&ctx, ":", 1);
-		md5_update (&ctx, resp->authzid, strlen (resp->authzid));
+		md5_update_str (&ctx, ":", 1);
+		md5_update_str (&ctx, resp->authzid, strlen (resp->authzid));
 	}
 	
 	/* hexify A1 */
@@ -593,18 +605,18 @@ compute_response (struct _DigestResponse *resp, const char *passwd, gboolean cli
 	md5_init (&ctx);
 	if (client) {
 		/* we are calculating the client response */
-		md5_update (&ctx, "AUTHENTICATE:", strlen ("AUTHENTICATE:"));
+		md5_update_str (&ctx, "AUTHENTICATE:", strlen ("AUTHENTICATE:"));
 	} else {
 		/* we are calculating the server rspauth */
-		md5_update (&ctx, ":", 1);
+		md5_update_str (&ctx, ":", 1);
 	}
 	
 	buf = digest_uri_to_string (resp->uri);
-	md5_update (&ctx, buf, strlen (buf));
+	md5_update_str (&ctx, buf, strlen (buf));
 	g_free (buf);
 	
 	if (resp->qop == QOP_AUTH_INT || resp->qop == QOP_AUTH_CONF)
-		md5_update (&ctx, ":00000000000000000000000000000000", 33);
+		md5_update_str (&ctx, ":00000000000000000000000000000000", 33);
 	
 	/* now hexify A2 */
 	md5_final (&ctx, digest);
@@ -613,15 +625,15 @@ compute_response (struct _DigestResponse *resp, const char *passwd, gboolean cli
 	/* compute KD */
 	md5_init (&ctx);
 	md5_update (&ctx, hex_a1, 32);
-	md5_update (&ctx, ":", 1);
-	md5_update (&ctx, resp->nonce, strlen (resp->nonce));
-	md5_update (&ctx, ":", 1);
-	md5_update (&ctx, resp->nc, 8);
-	md5_update (&ctx, ":", 1);
-	md5_update (&ctx, resp->cnonce, strlen (resp->cnonce));
-	md5_update (&ctx, ":", 1);
-	md5_update (&ctx, qop_to_string (resp->qop), strlen (qop_to_string (resp->qop)));
-	md5_update (&ctx, ":", 1);
+	md5_update_str (&ctx, ":", 1);
+	md5_update_str (&ctx, resp->nonce, strlen (resp->nonce));
+	md5_update_str (&ctx, ":", 1);
+	md5_update_str (&ctx, resp->nc, 8);
+	md5_update_str (&ctx, ":", 1);
+	md5_update_str (&ctx, resp->cnonce, strlen (resp->cnonce));
+	md5_update_str (&ctx, ":", 1);
+	md5_update_str (&ctx, qop_to_string (resp->qop), strlen (qop_to_string (resp->qop)));
+	md5_update_str (&ctx, ":", 1);
 	md5_update (&ctx, hex_a2, 32);
 	md5_final (&ctx, digest);
 	
@@ -634,7 +646,8 @@ generate_response (struct _DigestChallenge *challenge, const char *host,
 {
 	struct _DigestResponse *resp;
 	struct _DigestURI *uri;
-	char *bgen, digest[16];
+	char *bgen;
+	guchar digest[16];
 	
 	resp = g_new0 (struct _DigestResponse, 1);
 	resp->username = g_strdup (user);
@@ -653,7 +666,7 @@ generate_response (struct _DigestChallenge *challenge, const char *host,
 	md5_get_digest (bgen, strlen (bgen), digest);
 	g_free (bgen);
 	/* take our recommended 64 bits of entropy */
-	resp->cnonce = camel_base64_encode_simple (digest, 8);
+	resp->cnonce = camel_base64_encode_simple ((const char *)digest, 8);
 	
 	/* we don't support re-auth so the nonce count is always 1 */
 	strcpy (resp->nc, "00000001");
@@ -687,7 +700,7 @@ generate_response (struct _DigestChallenge *challenge, const char *host,
 	/* we don't really care about this... */
 	resp->authzid = NULL;
 	
-	compute_response (resp, passwd, TRUE, resp->resp);
+	compute_response (resp, passwd, TRUE, (guchar *)resp->resp);
 	
 	return resp;
 }
@@ -700,7 +713,7 @@ digest_response (struct _DigestResponse *resp)
 	char *buf;
 	
 	buffer = g_byte_array_new ();
-	g_byte_array_append (buffer, "username=\"", 10);
+	byte_array_append_str (buffer, "username=\"", 10);
 	if (resp->charset) {
 		/* Encode the username using the requested charset */
 		char *username, *outbuf;
@@ -733,61 +746,61 @@ digest_response (struct _DigestResponse *resp)
 		if (cd != (iconv_t) -1)
 			e_iconv_close (cd);
 		
-		g_byte_array_append (buffer, username, strlen (username));
+		byte_array_append_str (buffer, username, strlen (username));
 		g_free (username);
 	} else {
-		g_byte_array_append (buffer, resp->username, strlen (resp->username));
+		byte_array_append_str (buffer, resp->username, strlen (resp->username));
 	}
 	
-	g_byte_array_append (buffer, "\",realm=\"", 9);
-	g_byte_array_append (buffer, resp->realm, strlen (resp->realm));
+	byte_array_append_str (buffer, "\",realm=\"", 9);
+	byte_array_append_str (buffer, resp->realm, strlen (resp->realm));
 	
-	g_byte_array_append (buffer, "\",nonce=\"", 9);
-	g_byte_array_append (buffer, resp->nonce, strlen (resp->nonce));
+	byte_array_append_str (buffer, "\",nonce=\"", 9);
+	byte_array_append_str (buffer, resp->nonce, strlen (resp->nonce));
 	
-	g_byte_array_append (buffer, "\",cnonce=\"", 10);
-	g_byte_array_append (buffer, resp->cnonce, strlen (resp->cnonce));
+	byte_array_append_str (buffer, "\",cnonce=\"", 10);
+	byte_array_append_str (buffer, resp->cnonce, strlen (resp->cnonce));
 	
-	g_byte_array_append (buffer, "\",nc=", 5);
-	g_byte_array_append (buffer, resp->nc, 8);
+	byte_array_append_str (buffer, "\",nc=", 5);
+	byte_array_append_str (buffer, resp->nc, 8);
 	
-	g_byte_array_append (buffer, ",qop=", 5);
+	byte_array_append_str (buffer, ",qop=", 5);
 	str = qop_to_string (resp->qop);
-	g_byte_array_append (buffer, str, strlen (str));
+	byte_array_append_str (buffer, str, strlen (str));
 	
-	g_byte_array_append (buffer, ",digest-uri=\"", 13);
+	byte_array_append_str (buffer, ",digest-uri=\"", 13);
 	buf = digest_uri_to_string (resp->uri);
-	g_byte_array_append (buffer, buf, strlen (buf));
+	byte_array_append_str (buffer, buf, strlen (buf));
 	g_free (buf);
 	
-	g_byte_array_append (buffer, "\",response=", 11);
-	g_byte_array_append (buffer, resp->resp, 32);
+	byte_array_append_str (buffer, "\",response=", 11);
+	byte_array_append_str (buffer, resp->resp, 32);
 	
 	if (resp->maxbuf > 0) {
-		g_byte_array_append (buffer, ",maxbuf=", 8);
+		byte_array_append_str (buffer, ",maxbuf=", 8);
 		buf = g_strdup_printf ("%d", resp->maxbuf);
-		g_byte_array_append (buffer, buf, strlen (buf));
+		byte_array_append_str (buffer, buf, strlen (buf));
 		g_free (buf);
 	}
 	
 	if (resp->charset) {
-		g_byte_array_append (buffer, ",charset=", 9);
-		g_byte_array_append (buffer, resp->charset, strlen (resp->charset));
+		byte_array_append_str (buffer, ",charset=", 9);
+		byte_array_append_str (buffer, resp->charset, strlen (resp->charset));
 	}
 	
 	if (resp->cipher != CIPHER_INVALID) {
 		str = cipher_to_string (resp->cipher);
 		if (str) {
-			g_byte_array_append (buffer, ",cipher=\"", 9);
-			g_byte_array_append (buffer, str, strlen (str));
-			g_byte_array_append (buffer, "\"", 1);
+			byte_array_append_str (buffer, ",cipher=\"", 9);
+			byte_array_append_str (buffer, str, strlen (str));
+			byte_array_append_str (buffer, "\"", 1);
 		}
 	}
 	
 	if (resp->authzid) {
-		g_byte_array_append (buffer, ",authzid=\"", 10);
-		g_byte_array_append (buffer, resp->authzid, strlen (resp->authzid));
-		g_byte_array_append (buffer, "\"", 1);
+		byte_array_append_str (buffer, ",authzid=\"", 10);
+		byte_array_append_str (buffer, resp->authzid, strlen (resp->authzid));
+		byte_array_append_str (buffer, "\"", 1);
 	}
 	
 	return buffer;
@@ -820,7 +833,7 @@ digest_md5_challenge (CamelSasl *sasl, GByteArray *token, CamelException *ex)
 			return NULL;
 		}
 		
-		tokens = g_strndup (token->data, token->len);
+		tokens = g_strndup ((const char*) token->data, token->len);
 		priv->challenge = parse_server_challenge (tokens, &abort);
 		g_free (tokens);
 		if (!priv->challenge || abort) {
@@ -854,7 +867,7 @@ digest_md5_challenge (CamelSasl *sasl, GByteArray *token, CamelException *ex)
 		break;
 	case STATE_FINAL:
 		if (token->len)
-			tokens = g_strndup (token->data, token->len);
+			tokens = g_strndup ((const char*) token->data, token->len);
 		else
 			tokens = NULL;
 		

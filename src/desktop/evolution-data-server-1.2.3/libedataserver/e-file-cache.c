@@ -127,8 +127,9 @@ e_file_cache_finalize (GObject *object)
 }
 
 static void
-e_file_cache_class_init (EFileCacheClass *klass)
+e_file_cache_class_init (gpointer g_class, gpointer class_data)
 {
+	EFileCacheClass *klass = E_FILE_CACHE_CLASS (g_class);
 	GObjectClass *object_class;
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -145,8 +146,9 @@ e_file_cache_class_init (EFileCacheClass *klass)
 }
 
 static void
-e_file_cache_init (EFileCache *cache)
+e_file_cache_init (GTypeInstance *instance, gpointer g_class)
 {
+	EFileCache *cache = E_FILE_CACHE (instance);
 	EFileCachePrivate *priv;
 
 	priv = g_new0 (EFileCachePrivate, 1);
@@ -167,23 +169,25 @@ e_file_cache_init (EFileCache *cache)
 GType
 e_file_cache_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type_id)) {
 		static GTypeInfo info = {
                         sizeof (EFileCacheClass),
                         (GBaseInitFunc) NULL,
                         (GBaseFinalizeFunc) NULL,
-                        (GClassInitFunc) e_file_cache_class_init,
+                        e_file_cache_class_init,
                         NULL, NULL,
                         sizeof (EFileCache),
                         0,
-                        (GInstanceInitFunc) e_file_cache_init,
+                        e_file_cache_init,
+                        NULL
                 };
-		type = g_type_register_static (G_TYPE_OBJECT, "EFileCache", &info, 0);
+		GType type = g_type_register_static (G_TYPE_OBJECT, "EFileCache", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return type_id;
 }
 
 /**
@@ -420,12 +424,8 @@ e_file_cache_add_object (EFileCache *cache, const char *key, const char *value)
 gboolean
 e_file_cache_replace_object (EFileCache *cache, const char *key, const char *new_value)
 {
-	EFileCachePrivate *priv;
-
 	g_return_val_if_fail (E_IS_FILE_CACHE (cache), FALSE);
 	g_return_val_if_fail (key != NULL, FALSE);
-
-	priv = cache->priv;
 
 	if (!e_file_cache_get_object (cache, key))
 		return FALSE;

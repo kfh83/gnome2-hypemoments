@@ -248,7 +248,7 @@ e_book_query_any_field_contains (const char *value)
 void
 e_book_query_unref (EBookQuery *q)
 {
-	int i;
+	guint i;
 
 	if (q->ref_count--)
 		return;
@@ -537,7 +537,7 @@ e_book_query_from_string  (const char *query_string)
 	ESExpResult *r;
 	EBookQuery *retval;
 	GList *list = NULL;
-	int i;
+	gsize i;
 
 	sexp = e_sexp_new();
 
@@ -561,9 +561,11 @@ e_book_query_from_string  (const char *query_string)
 
 	if (list) {
 		if (list->next) {
+			GList *l;
 			g_warning ("conversion to EBookQuery");
 			retval = NULL;
-			g_list_foreach (list, (GFunc)e_book_query_unref, NULL);
+			for (l = list; l != NULL; l = l->next)
+				e_book_query_unref (l->data);
 		}
 		else {
 			retval = list->data;
@@ -592,7 +594,7 @@ e_book_query_to_string    (EBookQuery *q)
 {
 	GString *str = g_string_new ("(");
 	GString *encoded = g_string_new ("");
-	int i;
+	guint i;
 	char *s = NULL;
 
 	switch (q->type) {

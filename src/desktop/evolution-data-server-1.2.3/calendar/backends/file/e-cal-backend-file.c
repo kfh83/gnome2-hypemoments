@@ -61,7 +61,7 @@ struct _ECalBackendFilePrivate {
 	gboolean is_dirty;
 	guint dirty_idle_id;
 
-	GMutex *idle_save_mutex;
+	GMutex idle_save_mutex;
 
 	/* Toplevel VCALENDAR component */
 	icalcomponent *icalcomp;
@@ -125,10 +125,10 @@ save_file_when_idle (gpointer user_data)
 	g_assert (priv->uri != NULL);
 	g_assert (priv->icalcomp != NULL);
 
-	g_mutex_lock (priv->idle_save_mutex);
+	g_mutex_lock (&priv->idle_save_mutex);
 	if (!priv->is_dirty) {
 		priv->dirty_idle_id = 0;
-		g_mutex_unlock (priv->idle_save_mutex);
+		g_mutex_unlock (&priv->idle_save_mutex);
 		return FALSE;
 	}
 
@@ -183,18 +183,18 @@ save_file_when_idle (gpointer user_data)
 	priv->is_dirty = FALSE;
 	priv->dirty_idle_id = 0;
 
-	g_mutex_unlock (priv->idle_save_mutex);
+	g_mutex_unlock (&priv->idle_save_mutex);
 
 	return FALSE;
 
  error_malformed_uri:
-	g_mutex_unlock (priv->idle_save_mutex);
+	g_mutex_unlock (&priv->idle_save_mutex);
 	e_cal_backend_notify_error (E_CAL_BACKEND (cbfile),
 				  _("Can't save calendar data: Malformed URI."));
 	return TRUE;
 
  error:
-	g_mutex_unlock (priv->idle_save_mutex);
+	g_mutex_unlock (&priv->idle_save_mutex);
 	e_cal_backend_notify_error (E_CAL_BACKEND (cbfile), gnome_vfs_result_to_string (result));
 	return TRUE;
 }
@@ -206,13 +206,13 @@ save (ECalBackendFile *cbfile)
 
 	priv = cbfile->priv;
 
-	g_mutex_lock (priv->idle_save_mutex);
+	g_mutex_lock (&priv->idle_save_mutex);
 	priv->is_dirty = TRUE;
 
 	if (!priv->dirty_idle_id)
 		priv->dirty_idle_id = g_idle_add ((GSourceFunc) save_file_when_idle, cbfile);
 
-	g_mutex_unlock (priv->idle_save_mutex);
+	g_mutex_unlock (&priv->idle_save_mutex);
 }
 
 static void
@@ -280,10 +280,7 @@ e_cal_backend_file_finalize (GObject *object)
 		priv->dirty_idle_id = 0;
 	}
 
-	if (priv->idle_save_mutex) {
-		g_mutex_free (priv->idle_save_mutex);
-		priv->idle_save_mutex = NULL;
-	}
+	g_mutex_clear (&priv->idle_save_mutex);
 
 	if (priv->uri) {
 	        g_free (priv->uri);
@@ -891,16 +888,11 @@ e_cal_backend_file_open (ECalBackendSync *backend, EDataCal *cal, gboolean only_
 static ECalBackendSyncStatus
 e_cal_backend_file_remove (ECalBackendSync *backend, EDataCal *cal)
 {
-	ECalBackendFile *cbfile;
-	ECalBackendFilePrivate *priv;
 	char *str_uri, *dirname;
 	const char *fname;
 	GDir *dir;
 	GError *error = NULL;
 	gboolean success;
-	
-	cbfile = E_CAL_BACKEND_FILE (backend);
-	priv = cbfile->priv;
 
 	str_uri = get_uri_string (E_CAL_BACKEND (backend));
 	if (!str_uri)
@@ -965,12 +957,6 @@ e_cal_backend_file_is_loaded (ECalBackend *backend)
 static CalMode
 e_cal_backend_file_get_mode (ECalBackend *backend)
 {
-	ECalBackendFile *cbfile;
-	ECalBackendFilePrivate *priv;
-
-	cbfile = E_CAL_BACKEND_FILE (backend);
-	priv = cbfile->priv;
-
 	return CAL_MODE_LOCAL;	
 }
 
@@ -1294,8 +1280,7 @@ e_cal_backend_file_start_query (ECalBackend *backend, EDataCalView *query)
 		e_data_cal_view_notify_objects_added (query, (const GList *) match_data.obj_list);
 
 		/* free memory */
-		g_list_foreach (match_data.obj_list, (GFunc) g_free, NULL);
-		g_list_free (match_data.obj_list);
+		g_list_free_full (match_data.obj_list, g_free);
 	}
 	g_object_unref (match_data.obj_sexp);
 
@@ -1775,14 +1760,14 @@ remove_object_instance_cb (gpointer key, gpointer value, gpointer user_data)
 
 static ECalBackendSyncStatus
 e_cal_backend_file_modify_object (ECalBackendSync *backend, EDataCal *cal, const char *calobj, 
-				  CalObjModType mod, char **old_object)
+				  CalObjModType mod, char **old_object, char **new_object)
 {
 	RemoveRecurrenceData rrdata;
 	ECalBackendFile *cbfile;
 	ECalBackendFilePrivate *priv;
 	icalcomponent *icalcomp;
 	const char *comp_uid, *rid;
-	char *real_rid;
+	gpointer val;
 	ECalComponent *comp, *recurrence;
 	ECalBackendFileObject *obj_data;
 	struct icaltimetype current;
@@ -1850,7 +1835,8 @@ e_cal_backend_file_modify_object (ECalBackendSync *backend, EDataCal *cal, const
 			return GNOME_Evolution_Calendar_Success;
 		}
 
-		if (g_hash_table_lookup_extended (obj_data->recurrences, rid, &real_rid, &recurrence)) {
+		if (g_hash_table_lookup_extended (obj_data->recurrences, rid, NULL, &val)) {
+			recurrence = val;
 			if (old_object)
 				*old_object = e_cal_component_get_as_string (recurrence);
 
@@ -1910,7 +1896,8 @@ e_cal_backend_file_modify_object (ECalBackendSync *backend, EDataCal *cal, const
 
 		/* now deal with the detached recurrence */
 		if (g_hash_table_lookup_extended (obj_data->recurrences, rid,
-						  &real_rid, &recurrence)) {
+						  NULL, &val)) {
+			recurrence = val;
 			if (old_object)
 				*old_object = e_cal_component_get_as_string (recurrence);
 
@@ -1967,19 +1954,23 @@ e_cal_backend_file_modify_object (ECalBackendSync *backend, EDataCal *cal, const
 
 	save (cbfile);
 
+	if (new_object)
+		*new_object = e_cal_component_get_as_string (comp);
+
 	return GNOME_Evolution_Calendar_Success;
 }
 
 static void
 remove_instance (ECalBackendFile *cbfile, ECalBackendFileObject *obj_data, const char *rid)
 {
-	char *hash_rid;
+	gpointer val;
 	ECalComponent *comp;
 
 	if (!rid || !*rid)
 		return;
 
-	if (g_hash_table_lookup_extended (obj_data->recurrences, rid, &hash_rid, &comp)) {
+	if (g_hash_table_lookup_extended (obj_data->recurrences, rid, NULL, &val)) {
+		comp = val;
 		/* remove the component from our data */
 		icalcomponent_remove_component (cbfile->priv->icalcomp,
 						e_cal_component_get_icalcomponent (comp));
@@ -2038,10 +2029,12 @@ e_cal_backend_file_remove_object (ECalBackendSync *backend, EDataCal *cal,
 		if (comp) {
 			*old_object = e_cal_component_get_as_string (comp);
 		} else {
-			char *real_rid;
+			gpointer val;
 
-			if (g_hash_table_lookup_extended (obj_data->recurrences, rid, &real_rid, &comp))
+			if (g_hash_table_lookup_extended (obj_data->recurrences, rid, NULL, &val)) {
+				comp = val;
 				*old_object = e_cal_component_get_as_string (comp);
+			}
 		}
 
 		remove_component (cbfile, uid, obj_data);
@@ -2434,7 +2427,7 @@ e_cal_backend_file_send_objects (ECalBackendSync *backend, EDataCal *cal, const 
 
 /* Object initialization function for the file backend */
 static void
-e_cal_backend_file_init (ECalBackendFile *cbfile)
+e_cal_backend_file_init (ECalBackendFile *cbfile, gpointer g_class)
 {
 	ECalBackendFilePrivate *priv;
 
@@ -2446,7 +2439,7 @@ e_cal_backend_file_init (ECalBackendFile *cbfile)
 	priv->read_only = FALSE;
 	priv->is_dirty = FALSE;
 	priv->dirty_idle_id = 0;
-	priv->idle_save_mutex = g_mutex_new ();
+	g_mutex_init (&priv->idle_save_mutex);
 	priv->icalcomp = NULL;
 	priv->comp_uid_hash = NULL;
 	priv->comp = NULL;
@@ -2459,7 +2452,7 @@ e_cal_backend_file_init (ECalBackendFile *cbfile)
 
 /* Class initialization function for the file backend */
 static void
-e_cal_backend_file_class_init (ECalBackendFileClass *class)
+e_cal_backend_file_class_init (ECalBackendFileClass *class, gpointer class_data)
 {
 	GObjectClass *object_class;
 	ECalBackendClass *backend_class;
@@ -2529,7 +2522,8 @@ e_cal_backend_file_get_type (void)
                         NULL, NULL,
                         sizeof (ECalBackendFile),
                         0,
-                        (GInstanceInitFunc) e_cal_backend_file_init
+                        (GInstanceInitFunc) e_cal_backend_file_init,
+                        NULL
                 };
 		e_cal_backend_file_type = g_type_register_static (E_TYPE_CAL_BACKEND_SYNC,
 								"ECalBackendFile", &info, 0);

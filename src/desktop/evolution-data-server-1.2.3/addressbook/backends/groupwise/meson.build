@@ -1,0 +1,10 @@
+shared_module('ebookbackendgroupwise',
+  'e-book-backend-groupwise.c',
+  'e-book-backend-groupwise-factory.c',
+  include_directories: [root_inc, addressbook_inc, groupwise_inc],
+  c_args: ['-DG_LOG_DOMAIN="libebookbackend"'],
+  dependencies: [libedata_book_dep, libegroupwise_dep, libsoup_dep],
+  install: true,
+  install_dir: extensiondir,
+  install_rpath: install_rpath,
+)

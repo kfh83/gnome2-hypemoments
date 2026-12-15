@@ -1,0 +1,5 @@
+subdir('file')
+subdir('contacts')
+subdir('groupwise')
+subdir('http')
+subdir('weather')

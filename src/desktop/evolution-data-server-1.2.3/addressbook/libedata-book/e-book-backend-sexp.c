@@ -210,8 +210,7 @@ compare_category (EContact *contact, const char *str,
 		}
 	}
 
-	g_list_foreach (categories, (GFunc)g_free, NULL);
-	g_list_free (categories);
+	g_list_free_full (categories, g_free);
 
 	return ret_val;
 }
@@ -492,7 +491,7 @@ e_book_backend_sexp_new (const char *text)
 {
 	EBookBackendSExp *sexp = g_object_new (E_TYPE_BACKEND_SEXP, NULL);
 	int esexp_error;
-	int i;
+	gsize i;
 
 	sexp->priv->search_sexp = e_sexp_new();
 
@@ -536,7 +535,7 @@ e_book_backend_sexp_dispose (GObject *object)
 }
 
 static void
-e_book_backend_sexp_class_init (EBookBackendSExpClass *klass)
+e_book_backend_sexp_class_init (gpointer klass, gpointer class_data)
 {
 	GObjectClass  *object_class = G_OBJECT_CLASS (klass);
 
@@ -548,8 +547,9 @@ e_book_backend_sexp_class_init (EBookBackendSExpClass *klass)
 }
 
 static void
-e_book_backend_sexp_init (EBookBackendSExp *sexp)
+e_book_backend_sexp_init (GTypeInstance *instance, gpointer g_class)
 {
+	EBookBackendSExp *sexp = E_BOOK_BACKEND_SEXP (instance);
 	EBookBackendSExpPrivate *priv;
 
 	priv             = g_new0 (EBookBackendSExpPrivate, 1);
@@ -571,12 +571,13 @@ e_book_backend_sexp_get_type (void)
 			sizeof (EBookBackendSExpClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc)  e_book_backend_sexp_class_init,
+			e_book_backend_sexp_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EBookBackendSExp),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) e_book_backend_sexp_init
+			e_book_backend_sexp_init,
+			NULL  /* value_table */
 		};
 
 		type = g_type_register_static (G_TYPE_OBJECT, "EBookBackendSExp", &info, 0);

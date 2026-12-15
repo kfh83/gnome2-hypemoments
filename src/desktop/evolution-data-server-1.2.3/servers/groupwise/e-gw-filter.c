@@ -214,7 +214,7 @@ e_gw_filter_finalize (GObject *object)
 	filter = E_GW_FILTER (object);
 	priv = filter->priv;
 	filter_components = priv->component_list;
-	for (; filter_components != NULL; filter_components = filter_components = g_slist_next (filter_components)) {
+	for (; filter_components != NULL; filter_components = g_slist_next (filter_components)) {
 		component = filter_components->data;
 		g_free (component->field_name);
 		g_free (component->field_value);
@@ -238,8 +238,9 @@ e_gw_filter_dispose (GObject *object)
 }
 
 static void
-e_gw_filter_init (EGwFilter *filter, EGwFilterClass *klass)
+e_gw_filter_init (GTypeInstance *instance, gpointer g_class)
 {
+	EGwFilter *filter = E_GW_FILTER (instance);
 	EGwFilterPrivate *priv;
 
 	priv = g_new0(EGwFilterPrivate, 1);
@@ -250,11 +251,11 @@ e_gw_filter_init (EGwFilter *filter, EGwFilterClass *klass)
 
 
 static void
-e_gw_filter_class_init (EGwFilterClass *klass)
+e_gw_filter_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *object_class = G_OBJECT_CLASS (klass);
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
   
-	parent_class = g_type_class_peek_parent (klass);
+	parent_class = g_type_class_peek_parent (g_class);
 	object_class->dispose = e_gw_filter_dispose;
 	object_class->finalize = e_gw_filter_finalize;
 }
@@ -262,23 +263,25 @@ e_gw_filter_class_init (EGwFilterClass *klass)
 GType
 e_gw_filter_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
   
-	if (!type) {
-		static GTypeInfo info = {
+	if (g_once_init_enter (&type_id)) {
+		static const GTypeInfo info = {
 			sizeof (EGwFilterClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) e_gw_filter_class_init,
+			e_gw_filter_class_init,
 			NULL, NULL,
 			sizeof (EGwFilter),
 			0,
-			(GInstanceInitFunc) e_gw_filter_init
+			e_gw_filter_init,
+			NULL
 		};
-		type = g_type_register_static (G_TYPE_OBJECT, "EGwFilter", &info, 0);
+		GType type = g_type_register_static (G_TYPE_OBJECT, "EGwFilter", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return type_id;
 }
 
 EGwFilter *

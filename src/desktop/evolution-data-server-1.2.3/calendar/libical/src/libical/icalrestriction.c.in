@@ -272,9 +272,9 @@ char* icalrestriction_must_be_email(
     icalcomponent* comp, 
     icalproperty* prop)
 {
-    icalproperty_status stat = icalproperty_get_action(prop);
+    enum icalproperty_action action = icalproperty_get_action(prop);
 
-    if( !( stat == ICAL_ACTION_EMAIL)){
+    if( !( action == ICAL_ACTION_EMAIL)){
 
 	return "Failed iTIP restrictions for ACTION property. Value must be EMAIL.";
 

@@ -148,7 +148,7 @@ impl_BookListener_respond_get_contact_list (PortableServer_Servant servant,
 {
 	EBookListener *listener = E_BOOK_LISTENER (bonobo_object (servant));
 	EBookListenerResponse response;
-	int i;
+	guint i;
 
 	if (listener->priv->stopped)
 		return;
@@ -164,8 +164,7 @@ impl_BookListener_respond_get_contact_list (PortableServer_Servant servant,
 
 	g_signal_emit (listener, e_book_listener_signals [RESPONSE], 0, &response);
 
-	g_list_foreach (response.list, (GFunc)g_object_unref, NULL);
-	g_list_free (response.list);
+	g_list_free_full (response.list, g_object_unref);
 }
 
 static void
@@ -200,7 +199,7 @@ impl_BookListener_respond_get_changes (PortableServer_Servant servant,
 {
 	EBookListener        *listener = E_BOOK_LISTENER (bonobo_object (servant));
 	EBookListenerResponse response;
-	int i;
+	guint i;
 
 	response.op     = GetChangesResponse;
 	response.opid   = opid;
@@ -287,7 +286,7 @@ impl_BookListener_respond_get_required_fields (PortableServer_Servant servant,
 {
 	EBookListener *listener = E_BOOK_LISTENER (bonobo_object (servant));
 	EBookListenerResponse response;
-	int i;
+	guint i;
 
 	response.op     = GetRequiredFieldsResponse;
 	response.opid   = opid;
@@ -310,7 +309,7 @@ impl_BookListener_respond_get_supported_fields (PortableServer_Servant servant,
 {
 	EBookListener *listener = E_BOOK_LISTENER (bonobo_object (servant));
 	EBookListenerResponse response;
-	int i;
+	guint i;
 
 	response.op     = GetSupportedFieldsResponse;
 	response.opid   = opid;
@@ -332,7 +331,7 @@ impl_BookListener_respond_get_supported_auth_methods (PortableServer_Servant ser
 {
 	EBookListener *listener = E_BOOK_LISTENER (bonobo_object (servant));
 	EBookListenerResponse response;
-	int i;
+	guint i;
 
 	response.op     = GetSupportedAuthMethodsResponse;
 	response.opid   = opid;
@@ -374,7 +373,6 @@ impl_BookListener_report_link_status (PortableServer_Servant servant,
 
 static void
 impl_BookListener_report_auth_required (PortableServer_Servant servant,
-				   const CORBA_boolean is_online,
 				   CORBA_Environment *ev)
 {
 	EBookListener *listener = E_BOOK_LISTENER (bonobo_object (servant));

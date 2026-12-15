@@ -148,7 +148,7 @@ camel_vee_summary_class_init (CamelVeeSummaryClass *klass)
 }
 
 static void
-camel_vee_summary_init (CamelVeeSummary *obj)
+camel_vee_summary_init (CamelVeeSummary *obj, CamelObjectClass *klass)
 {
 	CamelFolderSummary *s = (CamelFolderSummary *)obj;
 

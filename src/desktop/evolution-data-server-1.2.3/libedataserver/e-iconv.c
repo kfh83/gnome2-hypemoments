@@ -45,9 +45,9 @@
 #define cd(x) 
 
 #ifdef G_THREADS_ENABLED
-static GStaticMutex lock = G_STATIC_MUTEX_INIT;
-#define LOCK() g_static_mutex_lock(&lock)
-#define UNLOCK() g_static_mutex_unlock(&lock)
+static GMutex lock;
+#define LOCK() g_mutex_lock(&lock)
+#define UNLOCK() g_mutex_unlock(&lock)
 #else
 #define LOCK()
 #define UNLOCK()
@@ -599,7 +599,7 @@ static struct {
 const char *
 e_iconv_charset_language (const char *charset)
 {
-	int i;
+	gsize i;
 	
 	if (!charset)
 		return NULL;

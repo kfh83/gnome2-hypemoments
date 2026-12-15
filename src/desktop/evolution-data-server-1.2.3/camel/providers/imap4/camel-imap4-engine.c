@@ -95,7 +95,7 @@ camel_imap4_engine_init (CamelIMAP4Engine *engine, CamelIMAP4EngineClass *klass)
 	engine->istream = NULL;
 	engine->ostream = NULL;
 	
-	engine->authtypes = g_hash_table_new (g_str_hash, g_str_equal);
+	engine->authtypes = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
 	
 	engine->capa = 0;
 	
@@ -132,7 +132,6 @@ camel_imap4_engine_finalize (CamelObject *object)
 	if (engine->ostream)
 		camel_object_unref (engine->ostream);
 	
-	g_hash_table_foreach (engine->authtypes, (GHFunc) g_free, NULL);
 	g_hash_table_destroy (engine->authtypes);
 	
 	camel_imap4_namespace_clear (&engine->namespaces.personal);
@@ -341,7 +340,7 @@ camel_imap4_engine_namespace (CamelIMAP4Engine *engine, CamelException *ex)
 			/* should never *ever* happen */
 		}
 		
-		for (i = 0; i < array->len; i++) {
+		for (i = 0; i < (int)array->len; i++) {
 			list = array->pdata[i];
 			g_free (list->name);
 			g_free (list);
@@ -372,7 +371,7 @@ camel_imap4_engine_select_folder (CamelIMAP4Engine *engine, CamelFolder *folder,
 	CamelIMAP4RespCode *resp;
 	CamelIMAP4Command *ic;
 	int id, retval = 0;
-	int i;
+	guint i;
 	
 	g_return_val_if_fail (CAMEL_IS_IMAP4_ENGINE (engine), -1);
 	g_return_val_if_fail (CAMEL_IS_IMAP4_FOLDER (folder), -1);
@@ -511,13 +510,6 @@ parse_xgwextensions (CamelIMAP4Engine *engine, CamelIMAP4Command *ic, guint32 in
 	return -1;
 }
 
-static gboolean
-auth_free (gpointer key, gpointer value, gpointer user_data)
-{
-	g_free (key);
-	return TRUE;
-}
-
 static int
 engine_parse_capability (CamelIMAP4Engine *engine, int sentinel, CamelException *ex)
 {
@@ -528,7 +520,7 @@ engine_parse_capability (CamelIMAP4Engine *engine, int sentinel, CamelException 
 	engine->capa = CAMEL_IMAP4_CAPABILITY_utf8_search;
 	engine->level = 0;
 	
-	g_hash_table_foreach_remove (engine->authtypes, (GHRFunc) auth_free, NULL);
+	g_hash_table_remove_all (engine->authtypes);
 	
 	if (camel_imap4_engine_next_token (engine, &token, ex) == -1)
 		return -1;
@@ -1032,13 +1024,13 @@ camel_imap4_engine_parse_resp_code (CamelIMAP4Engine *engine, CamelException *ex
 		if (camel_imap4_engine_line (engine, &linebuf, &len, ex) == -1)
 			goto exception;
 		
-		camel_session_alert_user (engine->session, CAMEL_SESSION_ALERT_INFO, linebuf, FALSE);
+		camel_session_alert_user (engine->session, CAMEL_SESSION_ALERT_INFO, (const char*) linebuf, FALSE);
 		g_free (linebuf);
 	} else if (resp != NULL && code == CAMEL_IMAP4_RESP_CODE_PARSE) {
 		if (camel_imap4_engine_line (engine, &linebuf, &len, ex) == -1)
 			goto exception;
 		
-		resp->v.parse = linebuf;
+		resp->v.parse = (char *)linebuf;
 	} else {
 		/* eat up the rest of the response */
 		if (camel_imap4_engine_line (engine, NULL, NULL, ex) == -1)
@@ -1303,7 +1295,7 @@ engine_state_change (CamelIMAP4Engine *engine, CamelIMAP4Command *ic)
 	const char *cmd;
 	int retval = 0;
 	
-	cmd = ic->parts->buffer;
+	cmd = (const char *)ic->parts->buffer;
 	if (!strncmp (cmd, "SELECT ", 7) || !strncmp (cmd, "EXAMINE ", 8)) {
 		if (ic->result == CAMEL_IMAP4_RESULT_OK) {
 			/* Update the selected folder */
@@ -1699,7 +1691,7 @@ camel_imap4_engine_literal (CamelIMAP4Engine *engine, unsigned char **literal, s
 	
 	if (literalbuf != NULL) {
 		g_byte_array_append (literalbuf, buf, buflen);
-		g_byte_array_append (literalbuf, "", 1);
+		g_byte_array_append (literalbuf, (const guint8 *)"", 1);
 		
 		*literal = literalbuf->data;
 		*len = literalbuf->len - 1;
@@ -1736,10 +1728,10 @@ camel_imap4_engine_nstring (CamelIMAP4Engine *engine, unsigned char **nstring, C
 		*nstring = NULL;
 		break;
 	case CAMEL_IMAP4_TOKEN_ATOM:
-		*nstring = g_strdup (token.v.atom);
+		*nstring = (unsigned char *)g_strdup (token.v.atom);
 		break;
 	case CAMEL_IMAP4_TOKEN_QSTRING:
-		*nstring = g_strdup (token.v.qstring);
+		*nstring = (unsigned char *)g_strdup (token.v.qstring);
 		break;
 	case CAMEL_IMAP4_TOKEN_LITERAL:
 		if (camel_imap4_engine_literal (engine, nstring, &n, ex) == -1)

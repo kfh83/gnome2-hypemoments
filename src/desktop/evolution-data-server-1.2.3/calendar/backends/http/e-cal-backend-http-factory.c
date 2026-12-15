@@ -26,7 +26,7 @@ typedef struct {
 } ECalBackendHttpFactoryClass;
 
 static void
-e_cal_backend_http_factory_instance_init (ECalBackendHttpFactory *factory)
+e_cal_backend_http_factory_instance_init (ECalBackendHttpFactory *factory, gpointer g_class)
 {
 }
 
@@ -67,7 +67,7 @@ _events_get_kind (ECalBackendFactory *factory)
 }
 
 static void
-todos_backend_factory_class_init (ECalBackendHttpFactoryClass *klass)
+todos_backend_factory_class_init (ECalBackendHttpFactoryClass *klass, gpointer class_data)
 {
 	E_CAL_BACKEND_FACTORY_CLASS (klass)->get_protocol = _get_protocol;
 	E_CAL_BACKEND_FACTORY_CLASS (klass)->get_kind     = _todos_get_kind;
@@ -75,7 +75,7 @@ todos_backend_factory_class_init (ECalBackendHttpFactoryClass *klass)
 }
 
 static void
-events_backend_factory_class_init (ECalBackendHttpFactoryClass *klass)
+events_backend_factory_class_init (ECalBackendHttpFactoryClass *klass, gpointer class_data)
 {
 	E_CAL_BACKEND_FACTORY_CLASS (klass)->get_protocol = _get_protocol;
 	E_CAL_BACKEND_FACTORY_CLASS (klass)->get_kind     = _events_get_kind;
@@ -96,7 +96,8 @@ events_backend_factory_get_type (GTypeModule *module)
 		NULL, /* class_data */
 		sizeof (ECalBackend),
 		0,    /* n_preallocs */
-		(GInstanceInitFunc) e_cal_backend_http_factory_instance_init
+		(GInstanceInitFunc) e_cal_backend_http_factory_instance_init,
+		NULL
 	};
 
 	type = g_type_module_register_type (module,
@@ -121,7 +122,8 @@ todos_backend_factory_get_type (GTypeModule *module)
 		NULL, /* class_data */
 		sizeof (ECalBackend),
 		0,    /* n_preallocs */
-		(GInstanceInitFunc) e_cal_backend_http_factory_instance_init
+		(GInstanceInitFunc) e_cal_backend_http_factory_instance_init,
+		NULL
 	};
 
 	type = g_type_module_register_type (module,

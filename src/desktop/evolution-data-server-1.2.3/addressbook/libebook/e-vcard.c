@@ -69,8 +69,10 @@ e_vcard_dispose (GObject *object)
 	EVCard *evc = E_VCARD (object);
 
 	if (evc->priv) {
+		GList *l;
 
-		g_list_foreach (evc->priv->attributes, (GFunc)e_vcard_attribute_free, NULL);
+		for (l = evc->priv->attributes; l != NULL; l = l->next)
+			e_vcard_attribute_free (l->data);
 		g_list_free (evc->priv->attributes);
 
 		g_free (evc->priv);
@@ -82,7 +84,7 @@ e_vcard_dispose (GObject *object)
 }
 
 static void
-e_vcard_class_init (EVCardClass *klass)
+e_vcard_class_init (gpointer klass, gpointer class_data)
 {
 	GObjectClass *object_class;
 
@@ -96,8 +98,10 @@ e_vcard_class_init (EVCardClass *klass)
 }
 
 static void
-e_vcard_init (EVCard *evc)
+e_vcard_init (GTypeInstance *instance, gpointer g_class)
 {
+	EVCard *evc = E_VCARD (instance);
+
 	evc->priv = g_new0 (EVCardPrivate, 1);
 }
 
@@ -111,12 +115,13 @@ e_vcard_get_type (void)
 			sizeof (EVCardClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) e_vcard_class_init,
+			e_vcard_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (EVCard),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) e_vcard_init,
+			e_vcard_init,
+			NULL            /* value_table */
 		};
 
 		vcard_type = g_type_register_static (G_TYPE_OBJECT, "EVCard", &vcard_info, 0);
@@ -1079,9 +1084,9 @@ e_vcard_attribute_add_values (EVCardAttribute *attr,
 }
 
 static void
-free_gstring (GString *str)
+free_gstring (gpointer data)
 {
-	g_string_free (str, TRUE);
+	g_string_free (data, TRUE);
 }
 
 void
@@ -1089,21 +1094,22 @@ e_vcard_attribute_remove_values (EVCardAttribute *attr)
 {
 	g_return_if_fail (attr != NULL);
 
-	g_list_foreach (attr->values, (GFunc)g_free, NULL);
-	g_list_free (attr->values);
+	g_list_free_full (attr->values, g_free);
 	attr->values = NULL;
 
-	g_list_foreach (attr->decoded_values, (GFunc)free_gstring, NULL);
-	g_list_free (attr->decoded_values);
+	g_list_free_full (attr->decoded_values, free_gstring);
 	attr->decoded_values = NULL;
 }
 
 void
 e_vcard_attribute_remove_params (EVCardAttribute *attr)
 {
+	GList *l;
+
 	g_return_if_fail (attr != NULL);
 
-	g_list_foreach (attr->params, (GFunc)e_vcard_attribute_param_free, NULL);
+	for (l = attr->params; l != NULL; l = l->next)
+		e_vcard_attribute_param_free (l->data);
 	g_list_free (attr->params);
 	attr->params = NULL;
 
@@ -1250,8 +1256,7 @@ e_vcard_attribute_param_remove_values (EVCardAttributeParam *param)
 {
 	g_return_if_fail (param != NULL);
 
-	g_list_foreach (param->values, (GFunc)g_free, NULL);
-	g_list_free (param->values);
+	g_list_free_full (param->values, g_free);
 	param->values = NULL;
 }
 
@@ -1621,7 +1626,7 @@ _evc_base64_encode_simple (const char *data, size_t len)
 {
 	unsigned char *out;
 	int state = 0, outlen;
-	unsigned int save = 0;
+	int save = 0;
 
 	g_return_val_if_fail (data != NULL, NULL);
 

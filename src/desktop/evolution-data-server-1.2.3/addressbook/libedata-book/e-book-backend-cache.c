@@ -43,7 +43,7 @@ static char *
 get_filename_from_uri (const char *uri)
 {
 	char *mangled_uri, *filename;
-	int i;
+	gsize i;
 
 	/* mangle the URI to not contain invalid characters */
 	mangled_uri = g_strdup (uri);
@@ -166,7 +166,7 @@ e_book_backend_cache_constructor (GType type,
 }
 
 static void
-e_book_backend_cache_class_init (EBookBackendCacheClass *klass)
+e_book_backend_cache_class_init (gpointer klass, gpointer class_data)
 {
 	GObjectClass *object_class;
 
@@ -185,8 +185,9 @@ e_book_backend_cache_class_init (EBookBackendCacheClass *klass)
 }
 
 static void
-e_book_backend_cache_init (EBookBackendCache *cache)
+e_book_backend_cache_init (GTypeInstance *instance, gpointer g_class)
 {
+	EBookBackendCache *cache = E_BOOK_BACKEND_CACHE (instance);
 	EBookBackendCachePrivate *priv;
 
 	priv = g_new0 (EBookBackendCachePrivate, 1);
@@ -206,11 +207,12 @@ e_book_backend_cache_get_type (void)
                         sizeof (EBookBackendCacheClass),
                         (GBaseInitFunc) NULL,
                         (GBaseFinalizeFunc) NULL,
-                        (GClassInitFunc) e_book_backend_cache_class_init,
+                        e_book_backend_cache_class_init,
                         NULL, NULL,
                         sizeof (EBookBackendCache),
                         0,
-                        (GInstanceInitFunc) e_book_backend_cache_init,
+                        e_book_backend_cache_init,
+                        NULL
                 };
 		type = g_type_register_static (E_TYPE_FILE_CACHE, "EBookBackendCache", &info, 0);
 	}
@@ -265,12 +267,9 @@ e_book_backend_cache_add_contact (EBookBackendCache *cache,
 	char *vcard_str;
 	const char *uid;
 	gboolean retval;
-	EBookBackendCachePrivate *priv;
 
 	g_return_val_if_fail (E_IS_BOOK_BACKEND_CACHE (cache), FALSE);
 
-
-	priv = cache->priv;
 
 	uid = e_contact_get_const (contact, E_CONTACT_UID);
 	vcard_str = e_vcard_to_string (E_VCARD(contact), EVC_FORMAT_VCARD_30);
@@ -292,12 +291,9 @@ e_book_backend_cache_remove_contact (EBookBackendCache *cache,
 				      
 {
 	gboolean retval;
-	EBookBackendCachePrivate *priv;
 
 	g_return_val_if_fail (E_IS_BOOK_BACKEND_CACHE (cache), FALSE);
 	g_return_val_if_fail (uid != NULL, FALSE);
-
-	priv = cache->priv;
 
 
 	if (!e_file_cache_get_object (E_FILE_CACHE (cache), uid)) {
@@ -314,12 +310,9 @@ e_book_backend_cache_check_contact (EBookBackendCache *cache, const char *uid)
 {
 
 	gboolean retval;
-	EBookBackendCachePrivate *priv;
 
 	g_return_val_if_fail (E_IS_BOOK_BACKEND_CACHE (cache), FALSE);
 	g_return_val_if_fail (uid != NULL, FALSE);
-
-	priv = cache->priv;
 
 	retval = FALSE;
 	if (e_file_cache_get_object (E_FILE_CACHE (cache), uid)) 
@@ -410,7 +403,7 @@ e_book_backend_cache_set_populated (EBookBackendCache *cache)
 gboolean
 e_book_backend_cache_is_populated (EBookBackendCache *cache)
 {
-  	g_return_val_if_fail (E_IS_BOOK_BACKEND_CACHE (cache), NULL);
+  	g_return_val_if_fail (E_IS_BOOK_BACKEND_CACHE (cache), FALSE);
 	if (e_file_cache_get_object (E_FILE_CACHE (cache), "populated"))
 		return TRUE;
 	return FALSE;	

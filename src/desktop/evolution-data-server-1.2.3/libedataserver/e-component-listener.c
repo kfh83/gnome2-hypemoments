@@ -23,8 +23,8 @@ struct _EComponentListenerPrivate {
 	Bonobo_Unknown component;
 };
 
-static void e_component_listener_class_init (EComponentListenerClass *klass);
-static void e_component_listener_init       (EComponentListener *cl, EComponentListenerClass *klass);
+static void e_component_listener_class_init (gpointer g_class, gpointer class_data);
+static void e_component_listener_init       (GTypeInstance *instance, gpointer g_class);
 static void e_component_listener_finalize   (GObject *object);
 
 static GObjectClass *parent_class = NULL;
@@ -63,8 +63,9 @@ connection_listen_cb (gpointer object, gpointer user_data)
 }
 
 static void
-e_component_listener_class_init (EComponentListenerClass *klass)
+e_component_listener_class_init (gpointer g_class, gpointer class_data)
 {
+	EComponentListenerClass *klass = E_COMPONENT_LISTENER_CLASS (g_class);
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -83,8 +84,10 @@ e_component_listener_class_init (EComponentListenerClass *klass)
 }
 
 static void
-e_component_listener_init (EComponentListener *cl, EComponentListenerClass *klass)
+e_component_listener_init (GTypeInstance *instance, gpointer g_class)
 {
+	EComponentListener *cl = E_COMPONENT_LISTENER (instance);
+
 	/* allocate internal structure */
 	cl->priv = g_new (EComponentListenerPrivate, 1);
 	cl->priv->component = CORBA_OBJECT_NIL;
@@ -113,23 +116,25 @@ e_component_listener_finalize (GObject *object)
 GType
 e_component_listener_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type_id)) {
 		static GTypeInfo info = {
                         sizeof (EComponentListenerClass),
                         (GBaseInitFunc) NULL,
                         (GBaseFinalizeFunc) NULL,
-                        (GClassInitFunc) e_component_listener_class_init,
+                        e_component_listener_class_init,
                         NULL, NULL,
                         sizeof (EComponentListener),
                         0,
-                        (GInstanceInitFunc) e_component_listener_init
+                        e_component_listener_init,
+                        NULL
                 };
-		type = g_type_register_static (G_TYPE_OBJECT, "EComponentListener", &info, 0);
+		GType type = g_type_register_static (G_TYPE_OBJECT, "EComponentListener", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return type_id;
 }
 
 /**

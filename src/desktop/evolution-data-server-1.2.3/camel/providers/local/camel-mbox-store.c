@@ -101,7 +101,8 @@ static char *extensions[] = {
 static gboolean
 ignore_file(const char *filename, gboolean sbd)
 {
-	int flen, len, i;
+	int flen, len;
+	gsize i;
 	
 	/* TODO: Should probably just be 1 regex */
 	flen = strlen(filename);
@@ -443,6 +444,9 @@ xrename(CamelStore *store, const char *old_name, const char *new_name, const cha
 	
 	g_free(oldpath);
 	g_free(newpath);
+	
+	if (ret == -1)
+		errno = err;
 	
 	return ret;
 }

@@ -59,7 +59,7 @@ camel_transport_init (gpointer object, gpointer klass)
 	CamelTransport *xport = object;
 	
 	xport->priv = g_malloc0 (sizeof (struct _CamelTransportPrivate));
-	xport->priv->send_lock = g_mutex_new ();
+	g_mutex_init (&xport->priv->send_lock);
 }
 
 static void
@@ -67,7 +67,7 @@ camel_transport_finalize (CamelObject *object)
 {
 	CamelTransport *xport = CAMEL_TRANSPORT (object);
 	
-	g_mutex_free (xport->priv->send_lock);
+	g_mutex_clear (&xport->priv->send_lock);
 	g_free (xport->priv);
 }
 

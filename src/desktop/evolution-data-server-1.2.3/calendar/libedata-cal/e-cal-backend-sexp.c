@@ -1032,7 +1032,7 @@ e_cal_backend_sexp_new (const char *text)
 {
 	ECalBackendSExp *sexp = g_object_new (E_TYPE_CAL_BACKEND_SEXP, NULL);
 	int esexp_error;
-	int i;
+	gsize i;
 
 	sexp->priv->search_sexp = e_sexp_new();
 	sexp->priv->text = g_strdup (text);
@@ -1091,7 +1091,7 @@ e_cal_backend_sexp_dispose (GObject *object)
 }
 
 static void
-e_cal_backend_sexp_class_init (ECalBackendSExpClass *klass)
+e_cal_backend_sexp_class_init (ECalBackendSExpClass *klass, gpointer class_data)
 {
 	GObjectClass  *object_class = G_OBJECT_CLASS (klass);
 
@@ -1103,7 +1103,7 @@ e_cal_backend_sexp_class_init (ECalBackendSExpClass *klass)
 }
 
 static void
-e_cal_backend_sexp_init (ECalBackendSExp *sexp)
+e_cal_backend_sexp_init (ECalBackendSExp *sexp, gpointer g_class)
 {
 	ECalBackendSExpPrivate *priv;
 
@@ -1131,7 +1131,8 @@ e_cal_backend_sexp_get_type (void)
 			NULL, /* class_data */
 			sizeof (ECalBackendSExp),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) e_cal_backend_sexp_init
+			(GInstanceInitFunc) e_cal_backend_sexp_init,
+			NULL
 		};
 
 		type = g_type_register_static (G_TYPE_OBJECT, "ECalBackendSExp", &info, 0);

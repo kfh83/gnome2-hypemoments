@@ -56,7 +56,7 @@ extern int camel_verbose_debug;
 struct _CamelDataCachePrivate {
 	CamelObjectBag *busy_bag;
 
-	int expire_inc;
+	guint32 expire_inc;
 	time_t expire_last[1<<CAMEL_DATA_CACHE_BITS];
 };
 

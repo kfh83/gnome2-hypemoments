@@ -37,7 +37,7 @@ struct _EGwContainerPrivate {
 	int sequence;
 	char *owner;	
 	GList *user_list;	
-	const char *modified;
+	char *modified;
 	EGwContainerType type ;
 	gboolean is_root ;
 	gboolean is_writable;
@@ -99,19 +99,20 @@ e_gw_container_finalize (GObject *object)
 }
 
 static void
-e_gw_container_class_init (EGwContainerClass *klass)
+e_gw_container_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *object_class = G_OBJECT_CLASS (klass);
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 
-	parent_class = g_type_class_peek_parent (klass);
+	parent_class = g_type_class_peek_parent (g_class);
 
 	object_class->dispose = e_gw_container_dispose;
 	object_class->finalize = e_gw_container_finalize;
 }
 
 static void
-e_gw_container_init (EGwContainer *container, EGwContainerClass *klass)
+e_gw_container_init (GTypeInstance *instance, gpointer g_class)
 {
+	EGwContainer *container = E_GW_CONTAINER (instance);
 	EGwContainerPrivate *priv;
 
 	/* allocate internal structure */
@@ -124,23 +125,25 @@ e_gw_container_init (EGwContainer *container, EGwContainerClass *klass)
 GType
 e_gw_container_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
-		static GTypeInfo info = {
+	if (g_once_init_enter (&type_id)) {
+		static const GTypeInfo info = {
                         sizeof (EGwContainerClass),
                         (GBaseInitFunc) NULL,
                         (GBaseFinalizeFunc) NULL,
-                        (GClassInitFunc) e_gw_container_class_init,
+                        e_gw_container_class_init,
                         NULL, NULL,
                         sizeof (EGwContainer),
                         0,
-                        (GInstanceInitFunc) e_gw_container_init
+                        e_gw_container_init,
+                        NULL
                 };
-		type = g_type_register_static (G_TYPE_OBJECT, "EGwContainer", &info, 0);
+		GType type = g_type_register_static (G_TYPE_OBJECT, "EGwContainer", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return type_id;
 }
 
 EGwContainer *

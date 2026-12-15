@@ -333,7 +333,7 @@ camel_imap4_get_uid_set (CamelIMAP4Engine *engine, CamelFolderSummary *summary, 
 	struct _uidset uidset;
 	size_t maxlen;
 	int rv = 0;
-	int i;
+	guint i;
 	
 	if (engine->maxlentype == CAMEL_IMAP4_ENGINE_MAXLEN_LINE)
 		maxlen = engine->maxlen - linelen;
@@ -347,7 +347,7 @@ camel_imap4_get_uid_set (CamelIMAP4Engine *engine, CamelFolderSummary *summary, 
 			break;
 	}
 	
-	if (i > cur)
+	if (i > (guint)cur)
 		*set = uidset_to_string (&uidset);
 	
 	uidset_range_free (uidset.ranges);
@@ -382,7 +382,7 @@ camel_imap4_utils_set_unexpected_token_error (CamelException *ex, CamelIMAP4Engi
 		g_string_append (errmsg, token->v.qstring);
 		break;
 	case CAMEL_IMAP4_TOKEN_LITERAL:
-		g_string_append_printf (errmsg, "{%u}", token->v.literal);
+		g_string_append_printf (errmsg, "{%zu}", token->v.literal);
 		break;
 	case CAMEL_IMAP4_TOKEN_NUMBER:
 		g_string_append_printf (errmsg, "%u", token->v.number);
@@ -429,7 +429,7 @@ camel_imap4_parse_flags_list (CamelIMAP4Engine *engine, guint32 *flags, CamelExc
 {
 	camel_imap4_token_t token;
 	guint32 new = 0;
-	int i;
+	gsize i;
 	
 	if (camel_imap4_engine_next_token (engine, &token, ex) == -1)
 		return -1;
@@ -507,7 +507,8 @@ camel_imap4_untagged_list (CamelIMAP4Engine *engine, CamelIMAP4Command *ic, guin
 	GString *literal;
 	char delim;
 	size_t n;
-	int i;
+	gsize i;
+	int ret;
 	
 	if (camel_imap4_engine_next_token (engine, token, ex) == -1)
 		return -1;
@@ -566,10 +567,10 @@ camel_imap4_untagged_list (CamelIMAP4Engine *engine, CamelIMAP4Command *ic, guin
 		break;
 	case CAMEL_IMAP4_TOKEN_LITERAL:
 		literal = g_string_new ("");
-		while ((i = camel_imap4_stream_literal (engine->istream, &buf, &n)) == 1)
-			g_string_append_len (literal, buf, n);
+		while ((ret = camel_imap4_stream_literal (engine->istream, &buf, &n)) == 1)
+			g_string_append_len (literal, (const char *)buf, n);
 		
-		if (i == -1) {
+		if (ret == -1) {
 			camel_exception_setv (ex, CAMEL_EXCEPTION_SYSTEM,
 					      _("IMAP server %s unexpectedly disconnected: %s"),
 					      engine->url->host, errno ? g_strerror (errno) : _("Unknown"));
@@ -577,7 +578,7 @@ camel_imap4_untagged_list (CamelIMAP4Engine *engine, CamelIMAP4Command *ic, guin
 			return -1;
 		}
 		
-		g_string_append_len (literal, buf, n);
+		g_string_append_len (literal, (const char *)buf, n);
 		list->name = literal->str;
 		g_string_free (literal, FALSE);
 		break;
@@ -636,7 +637,7 @@ camel_imap4_untagged_status (CamelIMAP4Engine *engine, CamelIMAP4Command *ic, gu
 	char *mailbox;
 	size_t len;
 	int type;
-	int i;
+	gsize i;
 	
 	if (camel_imap4_engine_next_token (engine, token, ex) == -1)
 		return -1;

@@ -40,78 +40,74 @@
 
 static CamelProviderConfEntry mh_conf_entries[] = {
 	CAMEL_PROVIDER_CONF_DEFAULT_PATH,
-	{ CAMEL_PROVIDER_CONF_SECTION_START, "general", NULL, N_("Options") },
+	{ CAMEL_PROVIDER_CONF_SECTION_START, "general", NULL, N_("Options"), NULL },
 	{ CAMEL_PROVIDER_CONF_CHECKBOX, "dotfolders", NULL,
 	  N_("Use the `.folders' folder summary file (exmh)"), "0" },
-	{ CAMEL_PROVIDER_CONF_SECTION_END },
-	{ CAMEL_PROVIDER_CONF_END }
+	{ CAMEL_PROVIDER_CONF_SECTION_END, NULL, NULL, NULL, NULL },
+	{ CAMEL_PROVIDER_CONF_END, NULL, NULL, NULL, NULL }
 };
 
 static CamelProvider mh_provider = {
-	"mh",
-	N_("MH-format mail directories"),
-	N_("For storing local mail in MH-like mail directories."),
-	"mail",
-	CAMEL_PROVIDER_IS_SOURCE | CAMEL_PROVIDER_IS_STORAGE | CAMEL_PROVIDER_IS_LOCAL,
-	CAMEL_URL_NEED_PATH | CAMEL_URL_PATH_IS_ABSOLUTE | CAMEL_URL_FRAGMENT_IS_PATH,
-	mh_conf_entries,
-	/* ... */
+	.protocol = "mh",
+	.name = N_("MH-format mail directories"),
+	.description = N_("For storing local mail in MH-like mail directories."),
+	.domain = "mail",
+	.flags = CAMEL_PROVIDER_IS_SOURCE | CAMEL_PROVIDER_IS_STORAGE | CAMEL_PROVIDER_IS_LOCAL,
+	.url_flags = CAMEL_URL_NEED_PATH | CAMEL_URL_PATH_IS_ABSOLUTE | CAMEL_URL_FRAGMENT_IS_PATH,
+	.extra_conf = mh_conf_entries,
 };
 
 static CamelProviderConfEntry mbox_conf_entries[] = {
 	CAMEL_PROVIDER_CONF_DEFAULT_PATH,
-	{ CAMEL_PROVIDER_CONF_END }
+	{ CAMEL_PROVIDER_CONF_END, NULL, NULL, NULL, NULL }
 };
 
 static CamelProvider mbox_provider = {
-	"mbox",
-	N_("Local delivery"),
-	N_("For retrieving (moving) local mail from standard mbox formated spools into folders managed by Evolution."),
-	"mail",
-	CAMEL_PROVIDER_IS_SOURCE | CAMEL_PROVIDER_IS_STORAGE | CAMEL_PROVIDER_IS_LOCAL,
-	CAMEL_URL_NEED_PATH | CAMEL_URL_PATH_IS_ABSOLUTE | CAMEL_URL_FRAGMENT_IS_PATH,
-	mbox_conf_entries,
-	/* ... */
+	.protocol = "mbox",
+	.name = N_("Local delivery"),
+	.description = N_("For retrieving (moving) local mail from standard mbox formated spools into folders managed by Evolution."),
+	.domain = "mail",
+	.flags = CAMEL_PROVIDER_IS_SOURCE | CAMEL_PROVIDER_IS_STORAGE | CAMEL_PROVIDER_IS_LOCAL,
+	.url_flags = CAMEL_URL_NEED_PATH | CAMEL_URL_PATH_IS_ABSOLUTE | CAMEL_URL_FRAGMENT_IS_PATH,
+	.extra_conf = mbox_conf_entries,
 };
 
 static CamelProviderConfEntry maildir_conf_entries[] = {
 	CAMEL_PROVIDER_CONF_DEFAULT_PATH,
-	{ CAMEL_PROVIDER_CONF_SECTION_START, "general", NULL, N_("Options") },
+	{ CAMEL_PROVIDER_CONF_SECTION_START, "general", NULL, N_("Options"), NULL },
 	{ CAMEL_PROVIDER_CONF_CHECKBOX, "filter", NULL,
 	  N_("Apply filters to new messages in INBOX"), "0" },
-	{ CAMEL_PROVIDER_CONF_SECTION_END },
-	{ CAMEL_PROVIDER_CONF_END }
+	{ CAMEL_PROVIDER_CONF_SECTION_END, NULL, NULL, NULL, NULL },
+	{ CAMEL_PROVIDER_CONF_END, NULL, NULL, NULL, NULL }
 };
 
 static CamelProvider maildir_provider = {
-	"maildir",
-	N_("Maildir-format mail directories"),
-	N_("For storing local mail in maildir directories."),
-	"mail",
-	CAMEL_PROVIDER_IS_SOURCE | CAMEL_PROVIDER_IS_STORAGE | CAMEL_PROVIDER_IS_LOCAL,
-	CAMEL_URL_NEED_PATH | CAMEL_URL_PATH_IS_ABSOLUTE | CAMEL_URL_FRAGMENT_IS_PATH,
-	maildir_conf_entries,
-	/* ... */
+	.protocol = "maildir",
+	.name = N_("Maildir-format mail directories"),
+	.description = N_("For storing local mail in maildir directories."),
+	.domain = "mail",
+	.flags = CAMEL_PROVIDER_IS_SOURCE | CAMEL_PROVIDER_IS_STORAGE | CAMEL_PROVIDER_IS_LOCAL,
+	.url_flags = CAMEL_URL_NEED_PATH | CAMEL_URL_PATH_IS_ABSOLUTE | CAMEL_URL_FRAGMENT_IS_PATH,
+	.extra_conf = maildir_conf_entries,
 };
 
 static CamelProviderConfEntry spool_conf_entries[] = {
 	CAMEL_PROVIDER_CONF_DEFAULT_PATH,
-	{ CAMEL_PROVIDER_CONF_SECTION_START, "general", NULL, N_("Options") },
+	{ CAMEL_PROVIDER_CONF_SECTION_START, "general", NULL, N_("Options"), NULL },
 	{ CAMEL_PROVIDER_CONF_CHECKBOX, "filter", NULL, N_("Apply filters to new messages in INBOX"), "0" },
 	{ CAMEL_PROVIDER_CONF_CHECKBOX, "xstatus", NULL, N_("Store status headers in Elm/Pine/Mutt format"), "0" },
-	{ CAMEL_PROVIDER_CONF_SECTION_END },
-	{ CAMEL_PROVIDER_CONF_END }
+	{ CAMEL_PROVIDER_CONF_SECTION_END, NULL, NULL, NULL, NULL },
+	{ CAMEL_PROVIDER_CONF_END, NULL, NULL, NULL, NULL }
 };
 
 static CamelProvider spool_provider = {
-	"spool",
-	N_("Standard Unix mbox spool or directory"),
-	N_("For reading and storing local mail in external standard mbox spool files.\nMay also be used to read a tree of Elm, Pine, or Mutt style folders."),
-	"mail",
-	CAMEL_PROVIDER_IS_SOURCE | CAMEL_PROVIDER_IS_STORAGE,
-	CAMEL_URL_NEED_PATH | CAMEL_URL_PATH_IS_ABSOLUTE | CAMEL_URL_FRAGMENT_IS_PATH,
-	spool_conf_entries,
-	/* ... */
+	.protocol = "spool",
+	.name = N_("Standard Unix mbox spool or directory"),
+	.description = N_("For reading and storing local mail in external standard mbox spool files.\nMay also be used to read a tree of Elm, Pine, or Mutt style folders."),
+	.domain = "mail",
+	.flags = CAMEL_PROVIDER_IS_SOURCE | CAMEL_PROVIDER_IS_STORAGE,
+	.url_flags = CAMEL_URL_NEED_PATH | CAMEL_URL_PATH_IS_ABSOLUTE | CAMEL_URL_FRAGMENT_IS_PATH,
+	.extra_conf = spool_conf_entries,
 };
 
 /* build a canonical 'path' */

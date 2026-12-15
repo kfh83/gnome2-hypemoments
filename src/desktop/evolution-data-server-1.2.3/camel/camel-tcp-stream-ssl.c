@@ -391,7 +391,8 @@ static ssize_t
 stream_write (CamelStream *stream, const char *buffer, size_t n)
 {
 	CamelTcpStreamSSL *tcp_stream_ssl = CAMEL_TCP_STREAM_SSL (stream);
-	ssize_t w, written = 0;
+	ssize_t w;
+	size_t written = 0;
 	PRFileDesc *cancel_fd;
 	
 	if (camel_operation_cancel_check (NULL)) {
@@ -616,7 +617,7 @@ cert_fingerprint(CERTCertificate *cert)
 	int i;
 	const char tohex[16] = "0123456789abcdef";
 
-	md5_get_digest (cert->derCert.data, cert->derCert.len, md5sum);
+	md5_get_digest ((const char*) cert->derCert.data, cert->derCert.len, md5sum);
 	for (i=0,f = fingerprint; i<16; i++) {
 		unsigned int c = md5sum[i];
 
@@ -627,7 +628,7 @@ cert_fingerprint(CERTCertificate *cert)
 
 	fingerprint[47] = 0;
 
-	return g_strdup(fingerprint);
+	return g_strdup((const char *)fingerprint);
 }
 
 /* lookup a cert uses fingerprint to index an on-disk file */
@@ -673,12 +674,12 @@ camel_certdb_nss_cert_get(CamelCertDB *certdb, CERTCertificate *cert)
 			
 			if (n > 0)
 				nread += n;
-		} while (nread < st.st_size && n != -1);
+		} while (nread < (size_t)st.st_size && n != -1);
 		
 		close (fd);
 		
-		if (nread != st.st_size) {
-			g_warning ("cert size read truncated %s: %d != %ld", path, nread, st.st_size);
+		if (nread != (size_t)st.st_size) {
+			g_warning ("cert size read truncated %s: %zu != %ld", path, nread, (long)st.st_size);
 			g_byte_array_free(ccert->rawcert, TRUE);
 			ccert->rawcert = NULL;
 			g_free(fingerprint);
@@ -753,7 +754,7 @@ camel_certdb_nss_cert_set(CamelCertDB *certdb, CamelCert *ccert, CERTCertificate
 	
 	stream = camel_stream_fs_new_with_name (path, O_WRONLY | O_CREAT | O_TRUNC, 0600);
 	if (stream != NULL) {
-		if (camel_stream_write (stream, ccert->rawcert->data, ccert->rawcert->len) == -1) {
+		if (camel_stream_write (stream, (const char*) ccert->rawcert->data, ccert->rawcert->len) == -1) {
 			g_warning ("Could not save cert: %s: %s", path, strerror (errno));
 			unlink (path);
 		}
@@ -1035,7 +1036,7 @@ sockaddr_to_praddr(struct sockaddr *s, int len, PRNetAddr *addr)
 	if (s->sa_family == AF_INET) {
 		struct sockaddr_in *sin = (struct sockaddr_in *)s;
 
-		if (len < sizeof(*sin))
+		if (len < (int)sizeof(*sin))
 			return -1;
 
 		addr->inet.family = PR_AF_INET;
@@ -1048,7 +1049,7 @@ sockaddr_to_praddr(struct sockaddr *s, int len, PRNetAddr *addr)
 	else if (s->sa_family == PR_AF_INET6) {
 		struct sockaddr_in6 *sin = (struct sockaddr_in6 *)s;
 
-		if (len < sizeof(*sin))
+		if (len < (int)sizeof(*sin))
 			return -1;
 
 		addr->ipv6.family = PR_AF_INET6;

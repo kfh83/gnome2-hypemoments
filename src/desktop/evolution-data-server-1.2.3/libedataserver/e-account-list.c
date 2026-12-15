@@ -48,8 +48,10 @@ static void dispose (GObject *);
 static void finalize (GObject *);
 
 static void
-class_init (GObjectClass *object_class)
+class_init (gpointer klass, gpointer class_data)
 {
+	GObjectClass *object_class = G_OBJECT_CLASS (klass);
+
 	parent_class = g_type_class_ref (PARENT_TYPE);
 
 	/* virtual method override */
@@ -87,9 +89,9 @@ class_init (GObjectClass *object_class)
 }
 
 static void
-init (GObject *object)
+init (GTypeInstance *instance, gpointer g_class)
 {
-	EAccountList *account_list = E_ACCOUNT_LIST (object);
+	EAccountList *account_list = E_ACCOUNT_LIST (instance);
 
 	account_list->priv = g_new0 (EAccountListPrivate, 1);
 }
@@ -124,24 +126,26 @@ finalize (GObject *object)
 GType
 e_account_list_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type_id)) {
 		static GTypeInfo const object_info = {
 			sizeof (EAccountListClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) class_init,
+			class_init,
 			(GClassFinalizeFunc) NULL,
 			NULL,
 			sizeof (EAccountList),
 			0,
-			(GInstanceInitFunc) init
+			init,
+			NULL
 		};
-		type = g_type_register_static (PARENT_TYPE, "EAccountList", &object_info, 0);
+		GType type = g_type_register_static (PARENT_TYPE, "EAccountList", &object_info, 0);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return type_id;
 }
 
 static void
@@ -444,7 +448,6 @@ e_account_list_set_default(EAccountList *accounts, EAccount *account)
 const EAccount *
 e_account_list_find(EAccountList *accounts, e_account_find_t type, const char *key)
 {
-	char *val;
 	EIterator *it;
 	const EAccount *account = NULL;
 
@@ -461,7 +464,6 @@ e_account_list_find(EAccountList *accounts, e_account_find_t type, const char *k
 
 		account = (const EAccount *)e_iterator_get (it);
 
-		val = NULL;
 		switch(type) {
 		case E_ACCOUNT_FIND_NAME:
 			found = strcmp(account->name, key) == 0;

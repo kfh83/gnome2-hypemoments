@@ -437,7 +437,7 @@ camel_imap_message_cache_remove (CamelImapMessageCache *cache, const char *uid)
 	GPtrArray *subparts;
 	char *key, *path;
 	CamelObject *stream;
-	int i;
+	guint i;
 
 	subparts = g_hash_table_lookup (cache->parts, uid);
 	if (!subparts)
@@ -478,7 +478,7 @@ void
 camel_imap_message_cache_clear (CamelImapMessageCache *cache)
 {
 	GPtrArray *uids;
-	int i;
+	guint i;
 
 	uids = g_ptr_array_new ();
 	g_hash_table_foreach (cache->parts, add_uids, uids);
@@ -509,7 +509,7 @@ camel_imap_message_cache_copy (CamelImapMessageCache *source,
 	GPtrArray *subparts;
 	CamelStream *stream;
 	char *part;
-	int i;
+	guint i;
 	
 	subparts = g_hash_table_lookup (source->parts, source_uid);
 	if (!subparts || !subparts->len)

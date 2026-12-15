@@ -21,6 +21,7 @@
  */
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <iconv.h>
 
 enum {
@@ -91,13 +92,13 @@ static int num_iso10646_tests = sizeof (iso10646_tests) / sizeof (CharInfo);
 
 int main (int argc, char **argv)
 {
-	unsigned int bits, iso8859, iso2022, iso10646;
+	unsigned int iso8859, iso2022, iso10646;
 	CharInfo *info;
 	iconv_t cd;
 	FILE *fp;
 	int i;
 	
-	fp = fopen ("iconv-detect.h", "w");
+	fp = fopen (argc > 1 ? argv[1] : "iconv-detect.h", "w");
 	if (fp == NULL)
 		exit (255);
 	

@@ -30,7 +30,7 @@
 #define CAMEL_DIGEST_SUMMARY_VERSION 0
 
 static void camel_digest_summary_class_init (CamelDigestSummaryClass *klass);
-static void camel_digest_summary_init       (CamelDigestSummary *obj);
+static void camel_digest_summary_init       (CamelDigestSummary *obj, CamelObjectClass *klass);
 static void camel_digest_summary_finalise   (CamelObject *obj);
 
 
@@ -64,7 +64,7 @@ camel_digest_summary_class_init (CamelDigestSummaryClass *klass)
 }
 
 static void
-camel_digest_summary_init (CamelDigestSummary *summary)
+camel_digest_summary_init (CamelDigestSummary *summary, CamelObjectClass *klass)
 {
 	CamelFolderSummary *s = (CamelFolderSummary *) summary;
 	

@@ -180,12 +180,11 @@ listener_died_cb (EComponentListener *cl, gpointer data)
 static void
 notify_matched_object_cb (gpointer key, gpointer value, gpointer user_data)
 {
-	char *uid, *object;
+	char *object;
 	EDataCalView *query;
 	EDataCalViewPrivate *priv;
 	GList *l;
 
-	uid = key;
 	object = value;
 	query = user_data;
 	priv = query->priv;

@@ -201,7 +201,7 @@ icaltime_from_timet_with_zone(const time_t tm, const int is_date,
     tt.zone = NULL;
 
     /* Use our timezone functions to convert to the required timezone. */
-    icaltimezone_convert_time (&tt, utc_zone, zone);
+    icaltimezone_convert_time (&tt, utc_zone, (icaltimezone *) zone);
 
     tt.is_date = is_date; 
 
@@ -385,7 +385,7 @@ time_t icaltime_as_timet_with_zone(const struct icaltimetype tt,
     local_tt.is_date = 0;
 
     /* Use our timezone functions to convert to UTC. */
-    icaltimezone_convert_time (&local_tt, zone, utc_zone);
+    icaltimezone_convert_time (&local_tt, (icaltimezone *) zone, utc_zone);
 
     /* Copy the icaltimetype to a struct tm. */
     memset (&stm, 0, sizeof (struct tm));
@@ -991,7 +991,7 @@ struct icaltimetype icaltime_convert_to_zone(const struct icaltimetype tt,
 
 	/* If it's a floating time we don't want to adjust the time */
 	if (tt.zone != NULL) {
-		icaltimezone_convert_time(&ret, tt.zone, zone);
+		icaltimezone_convert_time(&ret, (icaltimezone *) tt.zone, (icaltimezone *) zone);
 	}
 
 	ret.zone = zone;
@@ -1014,7 +1014,7 @@ char *
 icaltime_get_tzid(const struct icaltimetype t) {
 
 	if (t.zone != NULL) {
-		return icaltimezone_get_tzid(t.zone);
+		return icaltimezone_get_tzid((icaltimezone *) t.zone);
 	} else {
 		return NULL;
 	}

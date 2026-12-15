@@ -69,7 +69,7 @@ static int mbox_summary_sync_quick(CamelMboxSummary *cls, gboolean expunge, Came
 static int mbox_summary_sync_full(CamelMboxSummary *cls, gboolean expunge, CamelFolderChangeInfo *changeinfo, CamelException *ex);
 
 static void camel_mbox_summary_class_init (CamelMboxSummaryClass *klass);
-static void camel_mbox_summary_init       (CamelMboxSummary *obj);
+static void camel_mbox_summary_init       (CamelMboxSummary *obj, CamelObjectClass *klass);
 static void camel_mbox_summary_finalise   (CamelObject *obj);
 
 #ifdef STATUS_PINE
@@ -174,7 +174,7 @@ camel_mbox_summary_class_init(CamelMboxSummaryClass *klass)
 }
 
 static void
-camel_mbox_summary_init(CamelMboxSummary *obj)
+camel_mbox_summary_init(CamelMboxSummary *obj, CamelObjectClass *klass)
 {
 	struct _CamelFolderSummary *s = (CamelFolderSummary *)obj;
 	
@@ -246,7 +246,7 @@ summary_header_load(CamelFolderSummary *s, FILE *in)
 		return camel_file_util_decode_uint32(in, (guint32 *) &mbs->folder_size);
 
 	/* version 1 */
-	if (camel_file_util_decode_fixed_int32(in, &mbs->version) == -1
+	if (camel_file_util_decode_fixed_int32(in, (gint32 *)&mbs->version) == -1
 	    || camel_file_util_decode_size_t(in, &mbs->folder_size) == -1)
 		return -1;
 
@@ -548,8 +548,8 @@ mbox_summary_check(CamelLocalSummary *cls, CamelFolderChangeInfo *changes, Camel
 		ret = 0;
 	} else {
 		/* is the summary uptodate? */
-		if (st.st_size != mbs->folder_size || st.st_mtime != s->time) {
-			if (mbs->folder_size < st.st_size) {
+		if ((size_t)st.st_size != mbs->folder_size || st.st_mtime != s->time) {
+			if (mbs->folder_size < (size_t)st.st_size) {
 				/* this will automatically rescan from 0 if there is a problem */
 				d(printf("folder grew, attempting to rebuild from %d\n", mbs->folder_size));
 				ret = summary_update(cls, mbs->folder_size, changes, ex);
@@ -565,7 +565,7 @@ mbox_summary_check(CamelLocalSummary *cls, CamelFolderChangeInfo *changes, Camel
 	/* FIXME: move upstream? */
 
 	if (ret != -1) {
-		if (mbs->folder_size != st.st_size || s->time != st.st_mtime) {
+		if (mbs->folder_size != (size_t)st.st_size || s->time != st.st_mtime) {
 			mbs->folder_size = st.st_size;
 			s->time = st.st_mtime;
 			camel_folder_summary_touch(s);
@@ -759,7 +759,7 @@ mbox_summary_sync_quick(CamelMboxSummary *mbs, gboolean expunge, CamelFolderChan
 		xevtmp = camel_header_unfold(xevnew);
 		/* the raw header contains a leading ' ', so (dis)count that too */
 		if (strlen(xev)-1 != strlen(xevtmp)) {
-			printf ("strlen(xev)-1 = %d; strlen(xevtmp) = %d\n", strlen(xev)-1, strlen(xevtmp));
+			printf ("strlen(xev)-1 = %zu; strlen(xevtmp) = %zu\n", strlen(xev)-1, strlen(xevtmp));
 			printf ("xev='%s'; xevtmp='%s'\n", xev, xevtmp);
 			g_free(xevnew);
 			g_free(xevtmp);
@@ -870,7 +870,7 @@ mbox_summary_sync(CamelLocalSummary *cls, gboolean expunge, CamelFolderChangeInf
 		return -1;
 	}
 
-	if (mbs->folder_size != st.st_size || s->time != st.st_mtime) {
+	if (mbs->folder_size != (size_t)st.st_size || s->time != st.st_mtime) {
 		s->time = st.st_mtime;
 		mbs->folder_size = st.st_size;
 		camel_folder_summary_touch(s);
@@ -980,19 +980,20 @@ camel_mbox_summary_sync_mbox(CamelMboxSummary *cls, guint32 flags, CamelFolderCh
 				goto error;
 			}
 
+			int wlen;
 			xevnew = camel_local_summary_encode_x_evolution((CamelLocalSummary *)cls, &info->info);
 #ifdef STATUS_PINE
 			if (mbs->xstatus) {
 				encode_status(info->info.info.flags & STATUS_STATUS, statnew);
 				encode_status(info->info.info.flags & STATUS_XSTATUS, xstatnew);
-				len = camel_local_summary_write_headers(fdout, camel_mime_parser_headers_raw(mp), xevnew, statnew, xstatnew);
+				wlen = camel_local_summary_write_headers(fdout, camel_mime_parser_headers_raw(mp), xevnew, statnew, xstatnew);
 			} else {
 #endif
-				len = camel_local_summary_write_headers(fdout, camel_mime_parser_headers_raw(mp), xevnew, NULL, NULL);
+				wlen = camel_local_summary_write_headers(fdout, camel_mime_parser_headers_raw(mp), xevnew, NULL, NULL);
 #ifdef STATUS_PINE
 			}
 #endif
-			if (len == -1) {
+			if (wlen == -1) {
 				d(printf("Error writing to tmp mailbox\n"));
 				camel_exception_setv (ex, CAMEL_EXCEPTION_SYSTEM,
 						      _("Error writing to temp mailbox: %s"),
@@ -1010,7 +1011,7 @@ camel_mbox_summary_sync_mbox(CamelMboxSummary *cls, guint32 flags, CamelFolderCh
 			d(printf("looking for message content to copy across from %d\n", (int)camel_mime_parser_tell(mp)));
 			while (camel_mime_parser_step(mp, &buffer, &len) == CAMEL_MIME_PARSER_STATE_PRE_FROM) {
 				/*d(printf("copying mbox contents to tmp: '%.*s'\n", len, buffer));*/
-				if (write(fdout, buffer, len) != len) {
+				if (write(fdout, buffer, len) != (ssize_t)len) {
 					camel_exception_setv (ex, CAMEL_EXCEPTION_SYSTEM,
 							      _("Writing to tmp mailbox failed: %s: %s"),
 							      ((CamelLocalSummary *)cls)->folder_path,
@@ -1102,7 +1103,7 @@ static void
 encode_status(guint32 flags, char status[8])
 {
 	char *p;
-	int i;
+	gsize i;
 
 	p = status;
 	for (i=0;i<sizeof(status_flags)/sizeof(status_flags[0]);i++)
@@ -1118,7 +1119,7 @@ decode_status(const char *status)
 	const char *p;
 	char c;
 	guint32 flags = 0;
-	int i;
+	gsize i;
 
 	p = status;
 	while ((c = *p++)) {

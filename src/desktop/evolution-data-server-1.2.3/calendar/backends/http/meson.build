@@ -1,0 +1,11 @@
+shared_module('ecalbackendhttp',
+  'e-cal-backend-http-factory.c',
+  'e-cal-backend-http.c',
+  include_directories: [root_inc, calendar_inc, cal_backend_file_inc, libical_src_inc, libical_inc],
+  c_args: ['-DG_LOG_DOMAIN="libecalbackendhttp"'],
+  link_with: libecalbackendfile,
+  dependencies: [libedata_cal_dep, libsoup_dep],
+  install: true,
+  install_dir: extensiondir,
+  install_rpath: extensiondir + ':' + install_rpath,
+)

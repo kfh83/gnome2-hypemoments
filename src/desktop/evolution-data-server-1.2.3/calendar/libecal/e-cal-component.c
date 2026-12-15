@@ -187,7 +187,7 @@ struct _ECalComponentAlarm {
 
 
 
-static void e_cal_component_class_init (ECalComponentClass *klass);
+static void e_cal_component_class_init (ECalComponentClass *klass, gpointer class_data);
 static void e_cal_component_init (ECalComponent *comp, ECalComponentClass *klass);
 static void e_cal_component_finalize (GObject *object);
 
@@ -217,7 +217,8 @@ e_cal_component_get_type (void)
                         NULL, NULL,
                         sizeof (ECalComponent),
                         0,
-                        (GInstanceInitFunc) e_cal_component_init
+                        (GInstanceInitFunc) e_cal_component_init,
+                        NULL
                 };
 		e_cal_component_type = g_type_register_static (G_TYPE_OBJECT, "ECalComponent", &info, 0);
 	}
@@ -227,7 +228,7 @@ e_cal_component_get_type (void)
 
 /* Class initialization function for the calendar component object */
 static void
-e_cal_component_class_init (ECalComponentClass *klass)
+e_cal_component_class_init (ECalComponentClass *klass, gpointer class_data)
 {
 	GObjectClass *object_class;
 
@@ -554,10 +555,6 @@ scan_attendee (GSList **attendee_list, icalproperty *prop)
 static void
 scan_datetime (ECalComponent *comp, struct datetime *datetime, icalproperty *prop)
 {
-	ECalComponentPrivate *priv;
-
-	priv = comp->priv;
-
 	datetime->prop = prop;
 	datetime->tzid_param = icalproperty_get_first_parameter (prop, ICAL_TZID_PARAMETER);
 }
@@ -889,12 +886,9 @@ add_alarm (ECalComponent *comp, icalcomponent *alarm, const char *auid)
 static void
 scan_alarm (ECalComponent *comp, icalcomponent *alarm)
 {
-	ECalComponentPrivate *priv;
 	icalproperty *prop;
 	const char *auid;
 	char *new_auid;
-
-	priv = comp->priv;
 
 	for (prop = icalcomponent_get_first_property (alarm, ICAL_X_PROPERTY);
 	     prop;
@@ -1135,12 +1129,8 @@ e_cal_component_get_icalcomponent (ECalComponent *comp)
 void
 e_cal_component_rescan (ECalComponent *comp)
 {
-	ECalComponentPrivate *priv;
-
 	g_return_if_fail (comp != NULL);
 	g_return_if_fail (E_IS_CAL_COMPONENT (comp));
-
-	priv = comp->priv;
 
 	/* Clear everything out */
 	free_icalcomponent (comp, FALSE);
@@ -1281,7 +1271,7 @@ ensure_alarm_properties_cb (gpointer key, gpointer value, gpointer data)
 				while (xprop) {
 					str = icalproperty_get_x_name (xprop);
 					if (!strcmp (str, "X-EVOLUTION-NEEDS-DESCRIPTION")) {
-						icalproperty_set_description (prop, priv->summary.prop);
+						icalproperty_set_description (prop, icalproperty_get_summary (priv->summary.prop));
 
 						icalcomponent_remove_property (alarm, xprop);
 						icalproperty_free (xprop);
@@ -1449,7 +1439,7 @@ get_attachment_list (GSList *attachment_list, GSList **al)
 
 	for (l = attachment_list; l; l = l->next) {
 		struct attachment *attachment;
-		gchar *data;
+		const gchar *data;
 
 		attachment = l->data;
 		g_assert (attachment->attach != NULL);
@@ -1463,7 +1453,7 @@ get_attachment_list (GSList *attachment_list, GSList **al)
 		}
 		else
 			data = NULL;
-		*al = g_slist_prepend (*al, data);
+		*al = g_slist_prepend (*al, (gpointer) data);
 	}
 
 	*al = g_slist_reverse (*al);
@@ -4041,8 +4031,8 @@ e_cal_component_get_summary (ECalComponent *comp, ECalComponentText *summary)
 }
 
 typedef struct {
-	char *old_summary;
-	char *new_summary;
+	const char *old_summary;
+	const char *new_summary;
 } SetAlarmDescriptionData;
 
 static void
@@ -4052,7 +4042,7 @@ set_alarm_description_cb (gpointer key, gpointer value, gpointer user_data)
 	icalproperty *icalprop, *desc_prop;
 	SetAlarmDescriptionData *sadd;
 	gboolean changed = FALSE;
-	char *old_summary = NULL;
+	const char *old_summary = NULL;
 
 	alarm = value;
 	sadd = user_data;
@@ -4101,6 +4091,7 @@ e_cal_component_set_summary (ECalComponent *comp, ECalComponentText *summary)
 {
 	ECalComponentPrivate *priv;
 	SetAlarmDescriptionData sadd;
+	char *old_summary_copy = NULL;
 
 	g_return_if_fail (comp != NULL);
 	g_return_if_fail (E_IS_CAL_COMPONENT (comp));
@@ -4123,7 +4114,8 @@ e_cal_component_set_summary (ECalComponent *comp, ECalComponentText *summary)
 	g_return_if_fail (summary->value != NULL);
 
 	if (priv->summary.prop) {
-		sadd.old_summary = icalproperty_get_summary (priv->summary.prop);
+		old_summary_copy = g_strdup (icalproperty_get_summary (priv->summary.prop));
+		sadd.old_summary = old_summary_copy;
 		icalproperty_set_summary (priv->summary.prop, (char *) summary->value);
 	} else {
 		sadd.old_summary = NULL;
@@ -4151,6 +4143,7 @@ e_cal_component_set_summary (ECalComponent *comp, ECalComponentText *summary)
 	/* look for alarms that need a description */
 	sadd.new_summary = summary->value;
 	g_hash_table_foreach (priv->alarm_uid_hash, set_alarm_description_cb, &sadd);
+	g_free (old_summary_copy);
 }
 
 /**

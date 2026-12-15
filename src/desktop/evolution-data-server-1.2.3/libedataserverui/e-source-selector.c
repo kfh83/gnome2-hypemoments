@@ -861,8 +861,17 @@ e_source_selector_get_primary_source_group (ESourceSelector *selector)
 void
 e_source_selector_free_selection (GSList *list)
 {
-	g_slist_foreach (list, (GFunc) g_object_unref, NULL);
-	g_slist_free (list);
+	g_slist_free_full (list, g_object_unref);
+}
+
+static gboolean
+row_changed_foreach_cb (GtkTreeModel *model,
+			GtkTreePath *path,
+			GtkTreeIter *iter,
+			gpointer data)
+{
+	gtk_tree_model_row_changed (model, path, iter);
+	return FALSE;
 }
 
 
@@ -886,7 +895,7 @@ e_source_selector_show_selection (ESourceSelector *selector,
 	selector->priv->checkboxes_shown = show;
 
 	gtk_tree_model_foreach (GTK_TREE_MODEL (selector->priv->tree_store),
-				(GtkTreeModelForeachFunc) gtk_tree_model_row_changed,
+				row_changed_foreach_cb,
 				NULL);
 }
 

@@ -412,8 +412,8 @@ nntp_folder_init (CamelNNTPFolder *nntp_folder, CamelNNTPFolderClass *klass)
 	
 	nntp_folder->changes = camel_folder_change_info_new ();
 	p = nntp_folder->priv = g_malloc0 (sizeof (*nntp_folder->priv));
-	p->search_lock = g_mutex_new ();
-	p->cache_lock = g_mutex_new ();
+	g_mutex_init (&p->search_lock);
+	g_mutex_init (&p->cache_lock);
 }
 
 static void           
@@ -424,8 +424,8 @@ nntp_folder_finalise (CamelNNTPFolder *nntp_folder)
 	camel_folder_summary_save (((CamelFolder*) nntp_folder)->summary);
 	
 	p = nntp_folder->priv;
-	g_mutex_free (p->search_lock);
-	g_mutex_free (p->cache_lock);
+	g_mutex_clear (&p->search_lock);
+	g_mutex_clear (&p->cache_lock);
 	g_free (p);
 }
 

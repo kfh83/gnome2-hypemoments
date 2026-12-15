@@ -80,7 +80,7 @@ camel_groupwise_transport_class_init (CamelGroupwiseTransportClass *camel_groupw
 }
 
 static void
-camel_groupwise_transport_init (CamelTransport *transport)
+camel_groupwise_transport_init (CamelTransport *transport, CamelObjectClass *klass)
 {
 	return ;
 }

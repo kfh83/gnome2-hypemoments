@@ -30,6 +30,7 @@
 #include "icalgauge.h"
 #include "icalgaugeimpl.h"
 #include <stdlib.h>
+#include <stdint.h>
 
 #include "icalssyacc.h"
 
@@ -185,7 +186,7 @@ int icalgauge_compare_recurse(icalcomponent* comp, icalcomponent* gauge)
 	icalproperty* targetprop; 
 	icalparameter* compareparam;
 	icalparameter_xliccomparetype compare;
-	int rel; /* The relationship between the gauge and target values.*/
+	icalparameter_xliccomparetype rel; /* The relationship between the gauge and target values.*/
 	
 	/* Extract the comparison type from the gauge. If there is no
 	   comparison type, assume that it is "EQUAL" */
@@ -311,7 +312,7 @@ int icalgauge_compare(icalgauge* gauge,icalcomponent* comp)
     /* Check that this component is one of the FROM types */
     local_pass = 0;
     for(e = pvl_head(gauge->from);e!=0;e=pvl_next(e)){
-	icalcomponent_kind k = (icalcomponent_kind)pvl_data(e);
+	icalcomponent_kind k = (icalcomponent_kind)(intptr_t)pvl_data(e);
 
 	if(k == icalcomponent_isa(inner)){
 	    local_pass=1;
@@ -488,7 +489,7 @@ void icalgauge_dump(icalgauge* gauge)
 
     printf("--- From ---\n");
     for(p = pvl_head(gauge->from);p!=0;p=pvl_next(p)){
-	icalcomponent_kind k = (icalcomponent_kind)pvl_data(p);
+	icalcomponent_kind k = (icalcomponent_kind)(intptr_t)pvl_data(p);
 
 	printf("%s\n",icalenum_component_kind_to_string(k));
     }

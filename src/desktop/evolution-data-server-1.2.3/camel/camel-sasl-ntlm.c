@@ -89,8 +89,8 @@ camel_sasl_ntlm_get_type (void)
 static void ntlm_calc_response   (const guchar key[21],
 				  const guchar plaintext[8],
 				  guchar results[24]);
-static void ntlm_lanmanager_hash (const char *password, char hash[21]);
-static void ntlm_nt_hash         (const char *password, char hash[21]);
+static void ntlm_lanmanager_hash (const char *password, guchar hash[21]);
+static void ntlm_nt_hash         (const char *password, guchar hash[21]);
 static void ntlm_set_string      (GByteArray *ba, int offset,
 				  const char *data, int len);
 
@@ -103,7 +103,7 @@ ntlm_challenge (CamelSasl *sasl, GByteArray *token, CamelException *ex)
 	ret = g_byte_array_new ();
 
 	if (!token || !token->len) {
-		g_byte_array_append (ret, NTLM_REQUEST,
+		g_byte_array_append (ret, (const guint8 *)NTLM_REQUEST,
 				     sizeof (NTLM_REQUEST) - 1);
 		return ret;
 	}
@@ -123,17 +123,17 @@ ntlm_challenge (CamelSasl *sasl, GByteArray *token, CamelException *ex)
 		NTLM_RESPONSE_FLAGS, sizeof (NTLM_RESPONSE_FLAGS) - 1);
 
 	ntlm_set_string (ret, NTLM_RESPONSE_DOMAIN_OFFSET,
-			 token->data + NTLM_CHALLENGE_DOMAIN_OFFSET,
-			 atoi (token->data + NTLM_CHALLENGE_DOMAIN_LEN_OFFSET));
+			 (const char*) token->data + NTLM_CHALLENGE_DOMAIN_OFFSET,
+			 atoi ((const char*) token->data + NTLM_CHALLENGE_DOMAIN_LEN_OFFSET));
 	ntlm_set_string (ret, NTLM_RESPONSE_USER_OFFSET,
 			 sasl->service->url->user,
 			 strlen (sasl->service->url->user));
 	ntlm_set_string (ret, NTLM_RESPONSE_HOST_OFFSET,
 			 "UNKNOWN", sizeof ("UNKNOWN") - 1);
 	ntlm_set_string (ret, NTLM_RESPONSE_LM_RESP_OFFSET,
-			 lm_resp, sizeof (lm_resp));
+			 (const char*) lm_resp, sizeof (lm_resp));
 	ntlm_set_string (ret, NTLM_RESPONSE_NT_RESP_OFFSET,
-			 nt_resp, sizeof (nt_resp));
+			 (const char*) nt_resp, sizeof (nt_resp));
 
 	sasl->authenticated = TRUE;
 	return ret;
@@ -160,7 +160,7 @@ static void setup_schedule        (const guchar *key_56, DES_KS ks);
 			  "\x00\x00\x00\x00\x00"
 
 static void
-ntlm_lanmanager_hash (const char *password, char hash[21])
+ntlm_lanmanager_hash (const char *password, guchar hash[21])
 {
 	guchar lm_password [15];
 	DES_KS ks;
@@ -182,7 +182,7 @@ ntlm_lanmanager_hash (const char *password, char hash[21])
 }
 
 static void
-ntlm_nt_hash (const char *password, char hash[21])
+ntlm_nt_hash (const char *password, guchar hash[21])
 {
 	unsigned char *buf, *p;
 
@@ -206,7 +206,7 @@ ntlm_set_string (GByteArray *ba, int offset, const char *data, int len)
 	ba->data[offset + 1] = ba->data[offset + 3] = (len >> 8) & 0xFF;
 	ba->data[offset + 4] =  ba->len       & 0xFF;
 	ba->data[offset + 5] = (ba->len >> 8) & 0xFF;
-	g_byte_array_append (ba, data, len);
+	g_byte_array_append (ba, (const guint8 *)data, len);
 }
 
 
@@ -526,9 +526,7 @@ static guint32 Spbox[8][64] = {
 }
 /* Encrypt or decrypt a block of data in ECB mode */
 static void
-des(ks,block)
-guint32 ks[16][2];	/* Key schedule */
-unsigned char block[8];		/* Data block */
+des(guint32 ks[16][2], unsigned char block[8])
 {
 	guint32 left,right,work;
 	
@@ -663,10 +661,7 @@ static int bytebit[] = {
  * depending on the value of "decrypt"
  */
 static void
-deskey(k,key,decrypt)
-DES_KS k;			/* Key schedule array */
-unsigned char *key;		/* 64 bits (will use only 56) */
-int decrypt;			/* 0 = encrypt, 1 = decrypt */
+deskey(DES_KS k, unsigned char *key, int decrypt)
 {
 	unsigned char pc1m[56];		/* place to modify pc1 into */
 	unsigned char pcr[56];		/* place to rotate pc1 into */

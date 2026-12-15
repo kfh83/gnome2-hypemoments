@@ -302,9 +302,8 @@ const char* icallangbind_quote_as_ical(const char* str)
 
     /* assume every char could be quoted */
     char* buf = icalmemory_new_buffer(buf_size);
-    int result;
 
-    result = icalvalue_encode_ical_string(str, buf, buf_size);
+    icalvalue_encode_ical_string(str, buf, buf_size);
 
     icalmemory_add_tmp_buffer(buf);
 

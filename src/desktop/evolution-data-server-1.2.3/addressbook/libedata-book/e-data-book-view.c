@@ -26,9 +26,8 @@ struct _EDataBookViewPrivate {
 #define DEFAULT_INITIAL_THRESHOLD 20
 #define DEFAULT_THRESHOLD_MAX 3000
 
-	GMutex *mutex;
-
-	GMutex *pending_mutex;
+	GMutex mutex;
+	GMutex pending_mutex;
 
 	CORBA_sequence_GNOME_Evolution_Addressbook_VCard adds;
 	int next_threshold;
@@ -147,7 +146,7 @@ CORBA_sequence_ ## type ## _realloc (CORBA_sequence_ ## type *seq,	\
 				     CORBA_unsigned_long      new_max)	\
 {									\
 	type *new_buf;							\
-	int i;								\
+	CORBA_unsigned_long i;						\
 	new_buf = CORBA_sequence_ ## type ## _allocbuf (new_max);	\
 	for (i = 0; i < seq->_maximum; i ++)				\
 		new_buf[i] = CORBA_string_dup (seq->_buffer[i]);	\
@@ -235,7 +234,7 @@ e_data_book_view_notify_update (EDataBookView *book_view,
 	const char *id;
 	char *vcard;
 
-	g_mutex_lock (book_view->priv->pending_mutex);
+	g_mutex_lock (&book_view->priv->pending_mutex);
 
 	id = e_contact_get_const (contact, E_CONTACT_UID);
 
@@ -260,7 +259,7 @@ e_data_book_view_notify_update (EDataBookView *book_view,
 		/* else nothing; we're removing a card that wasn't there */
 	}
 
-	g_mutex_unlock (book_view->priv->pending_mutex);
+	g_mutex_unlock (&book_view->priv->pending_mutex);
 }
 
 /**
@@ -270,9 +269,9 @@ void
 e_data_book_view_notify_remove (EDataBookView *book_view,
 			     const char  *id)
 {
-	g_mutex_lock (book_view->priv->pending_mutex);
+	g_mutex_lock (&book_view->priv->pending_mutex);
 	notify_remove (book_view, id);
-	g_mutex_unlock (book_view->priv->pending_mutex);
+	g_mutex_unlock (&book_view->priv->pending_mutex);
 }
 
 
@@ -282,13 +281,13 @@ e_data_book_view_notify_complete (EDataBookView *book_view,
 {
 	CORBA_Environment ev;
 
-	g_mutex_lock (book_view->priv->pending_mutex);
+	g_mutex_lock (&book_view->priv->pending_mutex);
 
 	send_pending_adds (book_view, TRUE);
 	send_pending_changes (book_view);
 	send_pending_removes (book_view);
 
-	g_mutex_unlock (book_view->priv->pending_mutex);
+	g_mutex_unlock (&book_view->priv->pending_mutex);
 
 	CORBA_exception_init (&ev);
 
@@ -431,7 +430,7 @@ e_data_book_view_get_mutex (EDataBookView *book_view)
 {
 	g_return_val_if_fail (E_IS_DATA_BOOK_VIEW (book_view), NULL);
 
-	return book_view->priv->mutex;
+	return &book_view->priv->mutex;
 }
 
 GNOME_Evolution_Addressbook_BookViewListener
@@ -491,9 +490,9 @@ e_data_book_view_dispose (GObject *object)
 		g_free (book_view->priv->card_query);
 		g_object_unref (book_view->priv->card_sexp);
 
-		g_mutex_free (book_view->priv->pending_mutex);
+		g_mutex_clear (&book_view->priv->pending_mutex);
 
-		g_mutex_free (book_view->priv->mutex);
+		g_mutex_clear (&book_view->priv->mutex);
 
 		g_hash_table_destroy (book_view->priv->ids);
 
@@ -528,8 +527,8 @@ e_data_book_view_init (EDataBookView *book_view)
 {
 	book_view->priv = g_new0 (EDataBookViewPrivate, 1);
 
-	book_view->priv->pending_mutex = g_mutex_new();
-	book_view->priv->mutex = g_mutex_new();
+	g_mutex_init (&book_view->priv->pending_mutex);
+	g_mutex_init (&book_view->priv->mutex);
 
 	book_view->priv->threshold_min = DEFAULT_INITIAL_THRESHOLD;
 	book_view->priv->threshold_max = DEFAULT_THRESHOLD_MAX;

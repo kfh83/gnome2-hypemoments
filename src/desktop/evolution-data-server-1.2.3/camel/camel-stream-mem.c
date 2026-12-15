@@ -66,7 +66,7 @@ camel_stream_mem_class_init (CamelStreamMemClass *camel_stream_mem_class)
 }
 
 static void
-camel_stream_mem_init (CamelObject *object)
+camel_stream_mem_init (CamelObject *object, CamelObjectClass *klass)
 {
 	CamelStreamMem *stream_mem = CAMEL_STREAM_MEM (object);
 
@@ -197,9 +197,12 @@ stream_read (CamelStream *stream, char *buffer, size_t n)
 	ssize_t nread;
 
 	if (seekable->bound_end != CAMEL_STREAM_UNBOUND)
-		n = MIN(seekable->bound_end - seekable->position, n);
+		n = MIN((size_t)(seekable->bound_end - seekable->position), n);
 
-	nread = MIN (n, camel_stream_mem->buffer->len - seekable->position);
+	if (seekable->position >= (off_t)camel_stream_mem->buffer->len)
+		return 0;
+
+	nread = MIN (n, camel_stream_mem->buffer->len - (size_t)seekable->position);
 	if (nread > 0) {
 		memcpy (buffer, camel_stream_mem->buffer->data + seekable->position, nread);
 		seekable->position += nread;
@@ -217,7 +220,7 @@ stream_write (CamelStream *stream, const char *buffer, size_t n)
 	ssize_t nwrite = n;
 	
 	if (seekable->bound_end != CAMEL_STREAM_UNBOUND)
-		nwrite = MIN(seekable->bound_end - seekable->position, n);
+		nwrite = MIN((size_t)(seekable->bound_end - seekable->position), n);
 
 	/* FIXME: we shouldn't use g_byte_arrays or g_malloc perhaps? */
 	if (seekable->position == stream_mem->buffer->len) {

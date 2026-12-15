@@ -39,9 +39,12 @@ G_STMT_START {                                        \
 	(iter)->user_data = GINT_TO_POINTER (index);  \
 } G_STMT_END
 
-static void         e_destination_store_init            (EDestinationStore      *destination_store);
-static void         e_destination_store_class_init      (EDestinationStoreClass *class);
-static void         e_destination_store_tree_model_init (GtkTreeModelIface  *iface);
+static void         e_destination_store_init            (GTypeInstance          *instance,
+							 gpointer                g_class);
+static void         e_destination_store_class_init      (gpointer                g_class,
+							 gpointer                class_data);
+static void         e_destination_store_tree_model_init (gpointer                g_iface,
+							 gpointer                iface_data);
 static void         e_destination_store_finalize        (GObject            *object);
 static guint        e_destination_store_get_flags       (GtkTreeModel       *tree_model);
 static gint         e_destination_store_get_n_columns   (GtkTreeModel       *tree_model);
@@ -85,28 +88,31 @@ static GType         column_types [E_DESTINATION_STORE_NUM_COLUMNS];
 GType
 e_destination_store_get_type (void)
 {
-	static GType destination_store_type = 0;
+	static gsize destination_store_type_id = 0;
 
-	if (!destination_store_type) {
+	if (g_once_init_enter (&destination_store_type_id)) {
 		static const GTypeInfo destination_store_info =
 		{
 			sizeof (EDestinationStoreClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) e_destination_store_class_init,
+			e_destination_store_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (EDestinationStore),
 			0,
-			(GInstanceInitFunc) e_destination_store_init,
+			e_destination_store_init,
+			NULL
 		};
 
 		static const GInterfaceInfo tree_model_info =
 		{
-			(GInterfaceInitFunc) e_destination_store_tree_model_init,
+			e_destination_store_tree_model_init,
 			NULL,
 			NULL
 		};
+
+		GType destination_store_type;
 
 		column_types [E_DESTINATION_STORE_COLUMN_NAME]    = G_TYPE_STRING;
 		column_types [E_DESTINATION_STORE_COLUMN_EMAIL]   = G_TYPE_STRING;
@@ -117,25 +123,27 @@ e_destination_store_get_type (void)
 		g_type_add_interface_static (destination_store_type,
 					     GTK_TYPE_TREE_MODEL,
 					     &tree_model_info);
+		g_once_init_leave (&destination_store_type_id, destination_store_type);
 	}
 
-	return destination_store_type;
+	return destination_store_type_id;
 }
 
 static void
-e_destination_store_class_init (EDestinationStoreClass *class)
+e_destination_store_class_init (gpointer g_class, gpointer class_data)
 {
 	GObjectClass *object_class;
 
-	parent_class = g_type_class_peek_parent (class);
-	object_class = (GObjectClass *) class;
+	parent_class = g_type_class_peek_parent (g_class);
+	object_class = (GObjectClass *) g_class;
 
 	object_class->finalize = e_destination_store_finalize;
 }
 
 static void
-e_destination_store_tree_model_init (GtkTreeModelIface *iface)
+e_destination_store_tree_model_init (gpointer g_iface, gpointer iface_data)
 {
+	GtkTreeModelIface *iface = g_iface;
 	iface->get_flags       = e_destination_store_get_flags;
 	iface->get_n_columns   = e_destination_store_get_n_columns;
 	iface->get_column_type = e_destination_store_get_column_type;
@@ -151,8 +159,10 @@ e_destination_store_tree_model_init (GtkTreeModelIface *iface)
 }
 
 static void
-e_destination_store_init (EDestinationStore *destination_store)
+e_destination_store_init (GTypeInstance *instance, gpointer g_class)
 {
+	EDestinationStore *destination_store = E_DESTINATION_STORE (instance);
+
 	destination_store->stamp        = g_random_int ();
 	destination_store->destinations = g_ptr_array_new ();
 }
@@ -228,7 +238,7 @@ row_changed (EDestinationStore *destination_store, gint n)
 static gint
 find_destination_by_pointer (EDestinationStore *destination_store, EDestination *destination)
 {
-	gint i;
+	guint i;
 
 	for (i = 0; i < destination_store->destinations->len; i++) {
 		EDestination *destination_here = g_ptr_array_index (destination_store->destinations, i);
@@ -293,7 +303,7 @@ GList *
 e_destination_store_list_destinations (EDestinationStore *destination_store)
 {
 	GList *destination_list = NULL;
-	gint   i;
+	guint  i;
 
 	g_return_val_if_fail (E_IS_DESTINATION_STORE (destination_store), NULL);
 
@@ -319,7 +329,7 @@ e_destination_store_insert_destination (EDestinationStore *destination_store,
 
 	g_object_ref (destination);
 
-	index = MIN (index, destination_store->destinations->len);
+	index = MIN (index, (gint) destination_store->destinations->len);
 
 	g_ptr_array_set_size (destination_store->destinations,
 			      destination_store->destinations->len + 1);
@@ -387,8 +397,6 @@ e_destination_store_get_flags (GtkTreeModel *tree_model)
 static gint
 e_destination_store_get_n_columns (GtkTreeModel *tree_model)
 {
-	EDestinationStore *destination_store = E_DESTINATION_STORE (tree_model);
-
 	g_return_val_if_fail (E_IS_DESTINATION_STORE (tree_model), 0);
 
 	return E_CONTACT_FIELD_LAST;
@@ -398,8 +406,6 @@ static GType
 e_destination_store_get_column_type (GtkTreeModel *tree_model,
 				     gint          index)
 {
-	EDestinationStore *destination_store = E_DESTINATION_STORE (tree_model);
-
 	g_return_val_if_fail (E_IS_DESTINATION_STORE (tree_model), G_TYPE_INVALID);
 	g_return_val_if_fail (index >= 0 && index < E_DESTINATION_STORE_NUM_COLUMNS, G_TYPE_INVALID);
 
@@ -410,7 +416,7 @@ static gboolean
 e_destination_store_get_iter (GtkTreeModel *tree_model, GtkTreeIter *iter, GtkTreePath *path)
 {
 	EDestinationStore *destination_store = E_DESTINATION_STORE (tree_model);
-	gint               index;
+	guint              index;
 
 	g_return_val_if_fail (E_IS_DESTINATION_STORE (tree_model), FALSE);
 	g_return_val_if_fail (gtk_tree_path_get_depth (path) > 0, FALSE);
@@ -453,7 +459,7 @@ e_destination_store_iter_next (GtkTreeModel  *tree_model,
 
 	index = ITER_GET (iter);
 
-	if (index + 1 < destination_store->destinations->len) {
+	if (index >= 0 && (guint) (index + 1) < destination_store->destinations->len) {
 		ITER_SET (destination_store, iter, index + 1);
 		return TRUE;
 	}
@@ -486,8 +492,6 @@ static gboolean
 e_destination_store_iter_has_child (GtkTreeModel *tree_model,
 				    GtkTreeIter  *iter)
 {
-	EDestinationStore *destination_store = E_DESTINATION_STORE (tree_model);
-
 	g_return_val_if_fail (E_IS_DESTINATION_STORE (tree_model), FALSE);
 
 	if (iter == NULL)
@@ -524,7 +528,7 @@ e_destination_store_iter_nth_child (GtkTreeModel *tree_model,
 	if (parent)
 		return FALSE;
 
-	if (n < destination_store->destinations->len) {
+	if (n >= 0 && (guint) n < destination_store->destinations->len) {
 		ITER_SET (destination_store, iter, n);
 		return TRUE;
 	}
@@ -549,7 +553,7 @@ e_destination_store_get_value (GtkTreeModel *tree_model,
 	EDestinationStore *destination_store = E_DESTINATION_STORE (tree_model);
 	EDestination      *destination;
 	const gchar       *string;
-	gint               row;
+	guint              row;
 
 	g_return_if_fail (E_IS_DESTINATION_STORE (tree_model));
 	g_return_if_fail (column < E_DESTINATION_STORE_NUM_COLUMNS);

@@ -12,15 +12,19 @@
 
 #ifdef __linux__
 /* We need this to get a prototype for strptime. */
+#ifndef _GNU_SOURCE
 #define _GNU_SOURCE
+#define E_TIME_UTILS_DEFINED_GNU_SOURCE
+#endif
 #endif /* __linux__ */
 
 #include <time.h>
 #include <sys/time.h>
 
-#ifdef __linux__
+#ifdef E_TIME_UTILS_DEFINED_GNU_SOURCE
 #undef _GNU_SOURCE
-#endif /* __linux__ */
+#undef E_TIME_UTILS_DEFINED_GNU_SOURCE
+#endif
 
 #include <string.h>
 #include <ctype.h>

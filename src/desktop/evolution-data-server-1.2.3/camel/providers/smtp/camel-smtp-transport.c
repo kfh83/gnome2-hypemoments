@@ -115,7 +115,7 @@ camel_smtp_transport_class_init (CamelSmtpTransportClass *camel_smtp_transport_c
 }
 
 static void
-camel_smtp_transport_init (gpointer object)
+camel_smtp_transport_init (gpointer object, CamelObjectClass *klass)
 {
 	CamelSmtpTransport *smtp = CAMEL_SMTP_TRANSPORT (object);
 	
@@ -627,7 +627,7 @@ esmtp_get_authtypes (const unsigned char *buffer)
 		while (*end && !isspace ((int) *end))
 			end++;
 		
-		type = g_strndup (start, end - start);
+		type = g_strndup ((const char*) start, end - start);
 		g_hash_table_insert (table, type, type);
 		
 		/* advance to the next token */
@@ -799,7 +799,8 @@ smtp_decode_status_code (const char *in, size_t len)
 	const unsigned char *inend;
 	char *outbuf;
 	
-	outptr = outbuf = g_malloc (len + 1);
+	outbuf = g_malloc (len + 1);
+	outptr = (unsigned char *)outbuf;
 	
 	inptr = (unsigned char *) in;
 	inend = inptr + len;
@@ -984,7 +985,7 @@ smtp_helo (CamelSmtpTransport *transport, CamelException *ex)
 						g_hash_table_destroy (transport->authtypes);
 					}
 					
-					transport->authtypes = esmtp_get_authtypes (token);
+					transport->authtypes = esmtp_get_authtypes ((const unsigned char *)token);
 				}
 			}
 		}

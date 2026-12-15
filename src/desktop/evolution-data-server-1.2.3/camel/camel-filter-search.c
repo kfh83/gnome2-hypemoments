@@ -656,7 +656,7 @@ camel_filter_search_match (CamelSession *session,
 	ESExp *sexp;
 	ESExpResult *result;
 	gboolean retval;
-	int i;
+	gsize i;
 
 	fms.session = session;
 	fms.get_message = get_message;

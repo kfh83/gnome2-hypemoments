@@ -123,9 +123,9 @@ e_name_western_word_is_suffix (char *word)
 	int i;
 
 	for (i = 0; e_name_western_sfx_table [i] != NULL; i ++) {
-		int length = strlen (e_name_western_sfx_table [i]);
-		if (!g_strcasecmp (word, e_name_western_sfx_table [i]) || 
-		    ( !g_strncasecmp (word, e_name_western_sfx_table [i], length) &&
+		gsize length = strlen (e_name_western_sfx_table [i]);
+		if (!g_ascii_strcasecmp (word, e_name_western_sfx_table [i]) ||
+		    ( !g_ascii_strncasecmp (word, e_name_western_sfx_table [i], length) &&
 		      strlen(word) == length + 1 &&
 		      word[length] == '.' ))
 			return TRUE;
@@ -150,7 +150,7 @@ e_name_western_get_one_prefix_at_str (char *str)
 		pfx_words = e_name_western_str_count_words (e_name_western_pfx_table [i]);
 		words = e_name_western_get_words_at_idx (str, 0, pfx_words);
 
-		if (! g_strcasecmp (words, e_name_western_pfx_table [i]))
+		if (! g_ascii_strcasecmp (words, e_name_western_pfx_table [i]))
 			return words;
 
 		g_free (words);
@@ -231,7 +231,7 @@ e_name_western_is_complex_last_beginning (char *word)
 
 	for (i = 0; e_name_western_complex_last_table [i] != NULL; i ++) {
 
-		if (! g_strcasecmp (
+		if (! g_ascii_strcasecmp (
 			word, e_name_western_complex_last_table [i]))
 			return TRUE;
 	}
@@ -804,7 +804,7 @@ e_name_western_fixup (ENameWestern *name, ENameWesternIdxs *idxs)
 	 * last name.
 	 */
 	if (idxs->suffix_idx != -1 && idxs->last_idx != -1 &&
-	    idxs->suffix_idx < (idxs->last_idx + strlen (name->last))) {
+	    (gsize) idxs->suffix_idx < ((gsize) idxs->last_idx + strlen (name->last))) {
 		char *sfx;
 
 		sfx = name->last + (idxs->suffix_idx - idxs->last_idx);

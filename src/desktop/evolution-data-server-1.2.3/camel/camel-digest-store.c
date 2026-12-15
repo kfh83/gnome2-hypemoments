@@ -44,7 +44,7 @@ static CamelFolder *digest_get_junk  (CamelStore *store, CamelException *ex);
 static CamelFolderInfo *digest_get_folder_info (CamelStore *store, const char *top, guint32 flags, CamelException *ex);
 
 static void camel_digest_store_class_init (CamelDigestStoreClass *klass);
-static void camel_digest_store_init       (CamelDigestStore *obj);
+static void camel_digest_store_init       (CamelDigestStore *obj, CamelObjectClass *klass);
 static void camel_digest_store_finalise   (CamelObject *obj);
 
 static int digest_setv (CamelObject *object, CamelException *ex, CamelArgV *args);
@@ -95,7 +95,7 @@ camel_digest_store_class_init (CamelDigestStoreClass *klass)
 }
 
 static void
-camel_digest_store_init (CamelDigestStore *obj)
+camel_digest_store_init (CamelDigestStore *obj, CamelObjectClass *klass)
 {
 	CamelStore *store = (CamelStore *) obj;
 	

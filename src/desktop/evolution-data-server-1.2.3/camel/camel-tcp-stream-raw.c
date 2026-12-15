@@ -422,7 +422,8 @@ get_sockopt_optname (const CamelSockOptData *data)
 static int
 stream_getsockopt (CamelTcpStream *stream, CamelSockOptData *data)
 {
-	int optname, optlen;
+	int optname;
+	socklen_t optlen = sizeof (data->value);
 	
 	if ((optname = get_sockopt_optname (data)) == -1)
 		return -1;

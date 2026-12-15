@@ -71,7 +71,7 @@ static void vee_rename(CamelFolder *folder, const char *new);
 #endif
 
 static void camel_vee_folder_class_init (CamelVeeFolderClass *klass);
-static void camel_vee_folder_init       (CamelVeeFolder *obj);
+static void camel_vee_folder_init       (CamelVeeFolder *obj, CamelObjectClass *klass);
 static void camel_vee_folder_finalise   (CamelObject *obj);
 
 static int vee_rebuild_folder(CamelVeeFolder *vf, CamelFolder *source, CamelException *ex);
@@ -375,17 +375,17 @@ camel_vee_folder_hash_folder(CamelFolder *folder, char buffer[8])
 {
 	MD5Context ctx;
 	unsigned char digest[16];
-	unsigned int state = 0, save = 0;
+	int state = 0, save = 0;
 	char *tmp;
 	int i;
 
 	md5_init(&ctx);
 	tmp = camel_service_get_url((CamelService *)folder->parent_store);
-	md5_update(&ctx, tmp, strlen(tmp));
+	md5_update(&ctx, (const guchar *)tmp, strlen(tmp));
 	g_free(tmp);
-	md5_update(&ctx, folder->full_name, strlen(folder->full_name));
+	md5_update(&ctx, (const guchar *)folder->full_name, strlen(folder->full_name));
 	md5_final(&ctx, digest);
-	camel_base64_encode_close(digest, 6, FALSE, buffer, &state, &save);
+	camel_base64_encode_close(digest, 6, FALSE, (unsigned char *)buffer, &state, &save);
 
 	for (i=0;i<8;i++) {
 		if (buffer[i] == '+')
@@ -543,7 +543,7 @@ vee_search_by_expression(CamelFolder *folder, const char *expression, CamelExcep
 	node = p->folders;
 	while (node) {
 		CamelFolder *f = node->data;
-		int i;
+		guint i;
 		char hash[8];
 		
 		/* make sure we only search each folder once - for unmatched folder to work right */
@@ -592,7 +592,7 @@ vee_search_by_uids(CamelFolder *folder, const char *expression, GPtrArray *uids,
 	node = p->folders;
 	while (node) {
 		CamelFolder *f = node->data;
-		int i;
+		guint i;
 		char hash[8];
 		
 		/* make sure we only search each folder once - for unmatched folder to work right */
@@ -925,12 +925,12 @@ vee_rebuild_folder(CamelVeeFolder *vf, CamelFolder *source, CamelException *ex)
 	/* we build 2 hash tables, one for all uid's not matched, the other for all matched uid's,
 	   we just ref the real memory */
 	matchhash = g_hash_table_new(g_str_hash, g_str_equal);
-	for (i=0;i<match->len;i++)
+	for (i=0;i<(int)match->len;i++)
 		g_hash_table_insert(matchhash, match->pdata[i], GINT_TO_POINTER (1));
 
 	allhash = g_hash_table_new(g_str_hash, g_str_equal);
 	all = camel_folder_get_uids(f);
-	for (i=0;i<all->len;i++)
+	for (i=0;i<(int)all->len;i++)
 		if (g_hash_table_lookup(matchhash, all->pdata[i]) == NULL)
 			g_hash_table_insert(allhash, all->pdata[i], GINT_TO_POINTER (1));
 
@@ -1204,7 +1204,8 @@ folder_changed_change(CamelSession *session, CamelSessionThreadMsg *msg)
 	char *vuid = NULL, hash[8];
 	const char *uid;
 	CamelVeeMessageInfo *vinfo;
-	int i, vuidlen = 0;
+	guint i;
+	size_t vuidlen = 0;
 	CamelFolderChangeInfo *vf_changes = NULL, *unmatched_changes = NULL;
 	GPtrArray *matches_added = NULL, /* newly added, that match */
 		*matches_changed = NULL, /* newly changed, that now match */
@@ -1678,7 +1679,7 @@ camel_vee_folder_class_init (CamelVeeFolderClass *klass)
 }
 
 static void
-camel_vee_folder_init (CamelVeeFolder *obj)
+camel_vee_folder_init (CamelVeeFolder *obj, CamelObjectClass *klass)
 {
 	struct _CamelVeeFolderPrivate *p;
 	CamelFolder *folder = (CamelFolder *)obj;
@@ -1698,9 +1699,9 @@ camel_vee_folder_init (CamelVeeFolder *obj)
 	obj->changes = camel_folder_change_info_new();
 	obj->search = camel_folder_search_new();
 	
-	p->summary_lock = g_mutex_new();
-	p->subfolder_lock = g_mutex_new();
-	p->changed_lock = g_mutex_new();
+	g_mutex_init(&p->summary_lock);
+	g_mutex_init(&p->subfolder_lock);
+	g_mutex_init(&p->changed_lock);
 }
 
 static void
@@ -1733,9 +1734,9 @@ camel_vee_folder_finalise (CamelObject *obj)
 	camel_folder_change_info_free(vf->changes);
 	camel_object_unref((CamelObject *)vf->search);
 	
-	g_mutex_free(p->summary_lock);
-	g_mutex_free(p->subfolder_lock);
-	g_mutex_free(p->changed_lock);
+	g_mutex_clear(&p->summary_lock);
+	g_mutex_clear(&p->subfolder_lock);
+	g_mutex_clear(&p->changed_lock);
 	
 	g_free(p);
 }

@@ -48,12 +48,12 @@ CamelProviderConfEntry groupwise_conf_entries[] = {
 	/* override the labels/defaults of the standard settings */
 
 	{ CAMEL_PROVIDER_CONF_SECTION_START, "mailcheck", NULL,
-	  N_("Checking for new mail") },
+	  N_("Checking for new mail"), NULL },
 	{ CAMEL_PROVIDER_CONF_CHECKBOX, "check_all", NULL,
 	  N_("Check for new messages in all folders"), "1" },
-	{ CAMEL_PROVIDER_CONF_SECTION_END },
+	{ CAMEL_PROVIDER_CONF_SECTION_END, NULL, NULL, NULL, NULL },
 
-	{ CAMEL_PROVIDER_CONF_SECTION_START, "general", NULL, N_("Options") },
+	{ CAMEL_PROVIDER_CONF_SECTION_START, "general", NULL, N_("Options"), NULL },
 	{ CAMEL_PROVIDER_CONF_CHECKBOX, "filter", NULL,
 	  N_("Apply filters to new messages in Inbox on this server"), "0" },
 	{ CAMEL_PROVIDER_CONF_CHECKBOX, "filter_junk", NULL,
@@ -62,11 +62,11 @@ CamelProviderConfEntry groupwise_conf_entries[] = {
 	  N_("Only check for Junk messages in the INBOX folder"), "0" },
 	{ CAMEL_PROVIDER_CONF_CHECKBOX, "sync_offline", NULL,
 	  N_("Automatically synchronize account locally"), "0" },
-	{ CAMEL_PROVIDER_CONF_SECTION_END },
+	{ CAMEL_PROVIDER_CONF_SECTION_END, NULL, NULL, NULL, NULL },
 
 	/* extra Groupwise  configuration settings */
-	{CAMEL_PROVIDER_CONF_SECTION_START, "soapport", NULL,
-	  N_("SOAP Settings") },
+	{ CAMEL_PROVIDER_CONF_SECTION_START, "soapport", NULL,
+	  N_("SOAP Settings"), NULL },
 
 	{ CAMEL_PROVIDER_CONF_ENTRY, "soap_port", NULL,
 	  N_("Post Office Agent SOAP Port:"), "7191" },
@@ -74,28 +74,26 @@ CamelProviderConfEntry groupwise_conf_entries[] = {
 	{ CAMEL_PROVIDER_CONF_HIDDEN, "auth-domain", NULL,
 	  NULL, "Groupwise" },
 	 	
-	{ CAMEL_PROVIDER_CONF_SECTION_END }, 
+	{ CAMEL_PROVIDER_CONF_SECTION_END, NULL, NULL, NULL, NULL }, 
 
-	{ CAMEL_PROVIDER_CONF_END }
+	{ CAMEL_PROVIDER_CONF_END, NULL, NULL, NULL, NULL }
 };
 
 
 static CamelProvider groupwise_provider = {
-	"groupwise",
-	N_("Novell GroupWise"),
+	.protocol = "groupwise",
+	.name = N_("Novell GroupWise"),
 
-	N_("For accessing Novell Groupwise servers"),
+	.description = N_("For accessing Novell Groupwise servers"),
 
-	"mail",
+	.domain = "mail",
 
-	CAMEL_PROVIDER_IS_REMOTE | CAMEL_PROVIDER_IS_SOURCE |
+	.flags = CAMEL_PROVIDER_IS_REMOTE | CAMEL_PROVIDER_IS_SOURCE |
 	CAMEL_PROVIDER_IS_STORAGE | CAMEL_PROVIDER_SUPPORTS_SSL,
 
-	CAMEL_URL_NEED_USER | CAMEL_URL_NEED_HOST | CAMEL_URL_ALLOW_AUTH,
+	.url_flags = CAMEL_URL_NEED_USER | CAMEL_URL_NEED_HOST | CAMEL_URL_ALLOW_AUTH,
 
-	groupwise_conf_entries,
-
-	/* ... */
+	.extra_conf = groupwise_conf_entries,
 };
 
 CamelServiceAuthType camel_groupwise_password_authtype = {

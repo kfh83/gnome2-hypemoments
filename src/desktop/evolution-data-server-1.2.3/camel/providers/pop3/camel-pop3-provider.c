@@ -36,7 +36,7 @@
 
 CamelProviderConfEntry pop3_conf_entries[] = {
 	{ CAMEL_PROVIDER_CONF_SECTION_START, "storage", NULL,
-	  N_("Message storage") },
+	  N_("Message storage"), NULL },
 	{ CAMEL_PROVIDER_CONF_CHECKBOX, "keep_on_server", NULL,
 	  N_("Leave messages on server"), "0" },
 #ifdef NOT_FOR_1_0
@@ -45,27 +45,25 @@ CamelProviderConfEntry pop3_conf_entries[] = {
 #endif
 	{ CAMEL_PROVIDER_CONF_CHECKBOX, "disable_extensions", NULL,
 	  N_("Disable support for all POP3 extensions"), "0" },
-	{ CAMEL_PROVIDER_CONF_SECTION_END },
-	{ CAMEL_PROVIDER_CONF_END }
+	{ CAMEL_PROVIDER_CONF_SECTION_END, NULL, NULL, NULL, NULL },
+	{ CAMEL_PROVIDER_CONF_END, NULL, NULL, NULL, NULL }
 };
 
 static CamelProvider pop3_provider = {
-	"pop",
+	.protocol = "pop",
 	
-	N_("POP"),
+	.name = N_("POP"),
 	
-	N_("For connecting to and downloading mail from POP servers."),
+	.description = N_("For connecting to and downloading mail from POP servers."),
 	
-	"mail",
+	.domain = "mail",
 	
-	CAMEL_PROVIDER_IS_REMOTE | CAMEL_PROVIDER_IS_SOURCE |
+	.flags = CAMEL_PROVIDER_IS_REMOTE | CAMEL_PROVIDER_IS_SOURCE |
 	CAMEL_PROVIDER_SUPPORTS_SSL,
 	
-	CAMEL_URL_NEED_USER | CAMEL_URL_NEED_HOST | CAMEL_URL_ALLOW_AUTH,
+	.url_flags = CAMEL_URL_NEED_USER | CAMEL_URL_NEED_HOST | CAMEL_URL_ALLOW_AUTH,
 	
-	pop3_conf_entries,
-	
-	/* ... */
+	.extra_conf = pop3_conf_entries,
 };
 
 CamelServiceAuthType camel_pop3_password_authtype = {

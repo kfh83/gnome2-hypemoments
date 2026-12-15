@@ -148,7 +148,7 @@ generate_contact_rows (EContactStore *contact_store, GtkTreeIter *iter,
 	const gchar *contact_uid;
 	gboolean     result = TRUE;
 	gint         n_rows;
-	gint         i;
+	guint        i;
 
 	contact = e_contact_store_get_contact (contact_store, iter);
 	g_assert (contact != NULL);
@@ -253,7 +253,7 @@ destinations_changed (ENameSelectorModel *name_selector_model)
 	GHashTable  *destination_uid_hash_new;
 	GHashTable  *destination_uid_hash_old;
 	HashCompare  hash_compare;
-	gint         i;
+	guint        i;
 
 	destination_uid_hash_new = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
 
@@ -302,7 +302,7 @@ free_section (ENameSelectorModel *name_selector_model, gint n)
 	Section *section;
 
 	g_assert (n >= 0);
-	g_assert (n < name_selector_model->sections->len);
+	g_assert ((guint) n < name_selector_model->sections->len);
 
 	section = &g_array_index (name_selector_model->sections, Section, n);
 
@@ -317,7 +317,7 @@ free_section (ENameSelectorModel *name_selector_model, gint n)
 static gint
 find_section_by_name (ENameSelectorModel *name_selector_model, const gchar *name)
 {
-	gint i;
+	guint i;
 
 	g_assert (name != NULL);
 
@@ -413,7 +413,6 @@ e_name_selector_model_add_section (ENameSelectorModel *name_selector_model,
 void
 e_name_selector_model_remove_section (ENameSelectorModel *name_selector_model, const gchar *name)
 {
-	Section *section;
 	gint     n;
 
 	g_return_if_fail (E_IS_NAME_SELECTOR_MODEL (name_selector_model));

@@ -459,7 +459,7 @@ folders_scan(CamelStore *store, CamelURL *url, const char *root, const char *top
 	if (in == NULL)
 		return;
 
-	visited = g_hash_table_new(g_str_hash, g_str_equal);
+	visited = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
 	folders = g_ptr_array_new();
 
 	while ( (len = camel_stream_buffer_gets((CamelStreamBuffer *)in, line, sizeof(line))) > 0) {
@@ -468,7 +468,7 @@ folders_scan(CamelStore *store, CamelURL *url, const char *root, const char *top
 			continue;
 		/* check for invalidly long lines, we abort evreything and fallback */
 		if (line[len-1] != '\n') {
-			int i;
+			guint i;
 
 			for (i=0;i<folders->len;i++)
 				camel_folder_info_free(folders->pdata[i]);
@@ -511,7 +511,6 @@ folders_scan(CamelStore *store, CamelURL *url, const char *root, const char *top
 		*fip = camel_folder_info_build(folders, NULL, '/', TRUE);
 	g_ptr_array_free(folders, TRUE);
 
-	g_hash_table_foreach(visited, (GHFunc)g_free, NULL);
 	g_hash_table_destroy(visited);
 
 	camel_object_unref(in);

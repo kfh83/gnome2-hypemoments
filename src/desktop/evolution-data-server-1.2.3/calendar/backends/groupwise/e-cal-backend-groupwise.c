@@ -46,7 +46,7 @@
 /* Private part of the CalBackendGroupwise structure */
 struct _ECalBackendGroupwisePrivate {
 	/* A mutex to control access to the private structure */
-	GMutex *mutex;
+	GMutex mutex;
 	EGwConnection *cnc;
 	ECalBackendCache *cache;
 	gboolean read_only;
@@ -108,7 +108,7 @@ e_cal_backend_groupwise_get_default_zone (ECalBackendGroupwise *cbgw) {
 	return cbgw->priv->default_zone;
 }
 
-static GMutex *mutex = NULL;
+static GMutex mutex;
 
 /* Initialy populate the cache from the server */
 static EGwConnectionStatus
@@ -126,11 +126,7 @@ populate_cache (ECalBackendGroupwise *cbgw)
 	priv = cbgw->priv;
 	kind = e_cal_backend_get_kind (E_CAL_BACKEND (cbgw));
 	
-	if (!mutex) {
-		mutex = g_mutex_new ();
-	}
-
-	g_mutex_lock (mutex);
+	g_mutex_lock (&mutex);
 
 	
 	status = e_gw_connection_create_cursor (priv->cnc,
@@ -138,7 +134,7 @@ populate_cache (ECalBackendGroupwise *cbgw)
 			"recipients message recipientStatus attachments default", NULL, &cursor);
 	if (status != E_GW_CONNECTION_STATUS_OK) {
 		e_cal_backend_groupwise_notify_error_code (cbgw, status);
-		g_mutex_unlock (mutex);
+		g_mutex_unlock (&mutex);
                 return status;
         }
 	
@@ -147,7 +143,7 @@ populate_cache (ECalBackendGroupwise *cbgw)
 		status = e_gw_connection_read_cursor (priv->cnc, priv->container_id, cursor, FALSE, CURSOR_ITEM_LIMIT, position, &list);
 		if (status != E_GW_CONNECTION_STATUS_OK) {
 			e_cal_backend_groupwise_notify_error_code (cbgw, status);
-			g_mutex_unlock (mutex);
+			g_mutex_unlock (&mutex);
 			return status;
 		}
 		for (l = list; l != NULL; l = g_list_next(l)) {
@@ -178,7 +174,7 @@ populate_cache (ECalBackendGroupwise *cbgw)
         }
 	e_gw_connection_destroy_cursor (priv->cnc, priv->container_id, cursor);
 
-	g_mutex_unlock (mutex);
+	g_mutex_unlock (&mutex);
 
 	return E_GW_CONNECTION_STATUS_OK;
 }
@@ -197,8 +193,7 @@ get_deltas (gpointer handle)
 	char *time_string = NULL;
 	char t_str [100]; 
 	const char *serv_time;
-	struct stat buf;
-	static GStaticMutex connecting = G_STATIC_MUTEX_INIT;
+	static GMutex connecting;
         
 	if (!handle)
 		return FALSE;
@@ -212,7 +207,7 @@ get_deltas (gpointer handle)
 	if (priv->mode == CAL_MODE_LOCAL)
 		return FALSE;
 
-	g_static_mutex_lock (&connecting);
+	g_mutex_lock (&connecting);
 
 	serv_time = e_cal_backend_cache_get_server_utc_time (cache);
 	if (serv_time) {
@@ -239,12 +234,12 @@ get_deltas (gpointer handle)
 	if (status != E_GW_CONNECTION_STATUS_OK) {
 				
 		if (status == E_GW_CONNECTION_STATUS_NO_RESPONSE) {
-			g_static_mutex_unlock (&connecting);
+			g_mutex_unlock (&connecting);
 			return TRUE;
 		}
 
 		e_cal_backend_groupwise_notify_error_code (cbgw, status);
-		g_static_mutex_unlock (&connecting);
+		g_mutex_unlock (&connecting);
 		return TRUE;
 	}
 	/* store the timestamp in the cache */	
@@ -293,12 +288,12 @@ get_deltas (gpointer handle)
 	g_free (time_string);
 	if (status != E_GW_CONNECTION_STATUS_OK) {
 		if (status == E_GW_CONNECTION_STATUS_NO_RESPONSE) { 
-			g_static_mutex_unlock (&connecting);
+			g_mutex_unlock (&connecting);
 			return TRUE;
 		}
 
 		e_cal_backend_groupwise_notify_error_code (cbgw, status);
-		g_static_mutex_unlock (&connecting);
+		g_mutex_unlock (&connecting);
 		return TRUE;
 	}
 
@@ -342,12 +337,12 @@ get_deltas (gpointer handle)
 
 	if (status != E_GW_CONNECTION_STATUS_OK) {
 		if (status == E_GW_CONNECTION_STATUS_NO_RESPONSE) {
-			g_static_mutex_unlock (&connecting);
+			g_mutex_unlock (&connecting);
 			return TRUE;
 		}
 
 		e_cal_backend_groupwise_notify_error_code (cbgw, status);
-		g_static_mutex_unlock (&connecting);
+		g_mutex_unlock (&connecting);
 		return TRUE;
 	}
 
@@ -395,9 +390,16 @@ get_deltas (gpointer handle)
 		item_list = NULL;
 	}
 	
-	g_static_mutex_unlock (&connecting);
+	g_mutex_unlock (&connecting);
 		
         return TRUE;        
+}
+
+static gpointer
+get_deltas_thread (gpointer data)
+{
+	get_deltas (data);
+	return NULL;
 }
 
 static gboolean
@@ -409,10 +411,12 @@ get_deltas_timeout (gpointer cbgw)
 	if (!cbgw)
 		return FALSE;
 
-	thread = g_thread_create ((GThreadFunc) get_deltas, cbgw, FALSE, &error);
+	thread = g_thread_try_new ("gw-get-deltas", get_deltas_thread, cbgw, &error);
 	if (!thread) {
 		g_warning (G_STRLOC ": %s", error->message);
 		g_error_free (error);
+	} else {
+		g_thread_unref (thread);
 	}
 
 	return TRUE;
@@ -453,9 +457,10 @@ form_uri (ESource *source)
 
 }
 				
-static ECalBackendSyncStatus
-cache_init (ECalBackendGroupwise *cbgw)
+static gpointer
+cache_init (gpointer data)
 {
+	ECalBackendGroupwise *cbgw = data;
 	ECalBackendGroupwisePrivate *priv = cbgw->priv;
 	EGwConnectionStatus cnc_status;
 	icalcomponent_kind kind;
@@ -495,7 +500,7 @@ cache_init (ECalBackendGroupwise *cbgw)
 		if (cnc_status != E_GW_CONNECTION_STATUS_OK) {
 			g_warning (G_STRLOC ": Could not populate the cache");
 			/*FIXME  why dont we do a notify here */
-			return GNOME_Evolution_Calendar_PermissionDenied;
+			return GINT_TO_POINTER (GNOME_Evolution_Calendar_PermissionDenied);
 		} else {
 			char *utc_str;
 			
@@ -507,7 +512,7 @@ cache_init (ECalBackendGroupwise *cbgw)
 			if (kind == ICAL_VEVENT_COMPONENT)
 				priv->timeout_id = g_timeout_add (time_interval, (GSourceFunc) get_deltas_timeout, (gpointer) cbgw);
 			priv->mode = CAL_MODE_REMOTE;
-			return GNOME_Evolution_Calendar_Success;
+			return GINT_TO_POINTER (GNOME_Evolution_Calendar_Success);
 		}
 
 	} else {
@@ -534,11 +539,11 @@ cache_init (ECalBackendGroupwise *cbgw)
 			if (kind == ICAL_VEVENT_COMPONENT)
 				priv->timeout_id = g_timeout_add (time_interval, (GSourceFunc) get_deltas_timeout, (gpointer) cbgw);
 			priv->mode = CAL_MODE_REMOTE;
-			return GNOME_Evolution_Calendar_Success;
+			return GINT_TO_POINTER (GNOME_Evolution_Calendar_Success);
 		} else {
 			g_warning (G_STRLOC ": Could not populate the cache");
 			/*FIXME  why dont we do a notify here */
-			return GNOME_Evolution_Calendar_PermissionDenied;	
+			return GINT_TO_POINTER (GNOME_Evolution_Calendar_PermissionDenied);	
 		}
 	}
 	
@@ -589,13 +594,14 @@ connect_to_server (ECalBackendGroupwise *cbgw)
 				GThread *thread1;
 				priv->mode_changed = FALSE;
 
-				thread1 = g_thread_create ((GThreadFunc) get_deltas, cbgw, FALSE, &error);
+				thread1 = g_thread_try_new ("gw-get-deltas", get_deltas_thread, cbgw, &error);
 				if (!thread1) {
 					g_warning (G_STRLOC ": %s", error->message);
 					g_error_free (error);
 
 					return GNOME_Evolution_Calendar_OtherError;
 				}
+				g_thread_unref (thread1);
 				priv->timeout_id = g_timeout_add (CACHE_REFRESH_INTERVAL, (GSourceFunc) get_deltas_timeout, (gpointer)cbgw);
 
 			}
@@ -624,13 +630,13 @@ connect_to_server (ECalBackendGroupwise *cbgw)
 
 			priv->cache = e_cal_backend_cache_new (e_cal_backend_get_uri (E_CAL_BACKEND (cbgw)));
 			if (!priv->cache) {
-				g_mutex_unlock (priv->mutex);
+				g_mutex_unlock (&priv->mutex);
 				e_cal_backend_notify_error (E_CAL_BACKEND (cbgw), _("Could not create cache file"));
 				return GNOME_Evolution_Calendar_OtherError;
 			}
 
 			/* spawn a new thread for opening the calendar */
-			thread = g_thread_create ((GThreadFunc) cache_init, cbgw, FALSE, &error);
+			thread = g_thread_try_new ("gw-cache-init", cache_init, cbgw, &error);
 			if (!thread) {
 				g_warning (G_STRLOC ": %s", error->message);
 				g_error_free (error);
@@ -638,6 +644,7 @@ connect_to_server (ECalBackendGroupwise *cbgw)
 				e_cal_backend_notify_error (E_CAL_BACKEND (cbgw), _("Could not create thread for populating cache"));
 				return GNOME_Evolution_Calendar_OtherError;
 			}
+			g_thread_unref (thread);
 
 
 		} else {
@@ -656,12 +663,6 @@ connect_to_server (ECalBackendGroupwise *cbgw)
 static void
 e_cal_backend_groupwise_dispose (GObject *object)
 {
-	ECalBackendGroupwise *cbgw;
-	ECalBackendGroupwisePrivate *priv;
-
-	cbgw = E_CAL_BACKEND_GROUPWISE (object);
-	priv = cbgw->priv;
-
 	if (G_OBJECT_CLASS (parent_class)->dispose)
 		(* G_OBJECT_CLASS (parent_class)->dispose) (object);
 }
@@ -680,10 +681,7 @@ e_cal_backend_groupwise_finalize (GObject *object)
 	priv = cbgw->priv;
 
 	/* Clean up */
-	if (priv->mutex) {
-		g_mutex_free (priv->mutex);
-		priv->mutex = NULL;
-	}
+	g_mutex_clear (&priv->mutex);
 
 	if (priv->cnc) {
 		g_object_unref (priv->cnc);
@@ -836,12 +834,12 @@ e_cal_backend_groupwise_open (ECalBackendSync *backend, EDataCal *cal, gboolean 
 	ECalBackendGroupwisePrivate *priv;
 	ECalBackendSyncStatus status;
 	char *mangled_uri;
-	int i;
+	gsize i;
 	
 	cbgw = E_CAL_BACKEND_GROUPWISE (backend);
 	priv = cbgw->priv;
 
-	g_mutex_lock (priv->mutex);
+	g_mutex_lock (&priv->mutex);
 
 	cbgw->priv->read_only = FALSE;
 
@@ -854,21 +852,21 @@ e_cal_backend_groupwise_open (ECalBackendSync *backend, EDataCal *cal, gboolean 
 		display_contents = e_source_get_property (source, "offline_sync");
 		
 		if (!display_contents || !g_str_equal (display_contents, "1")) {
-			g_mutex_unlock (priv->mutex);	
+			g_mutex_unlock (&priv->mutex);	
 			return GNOME_Evolution_Calendar_RepositoryOffline;
 		}
 
 		if (!priv->cache) {
 			priv->cache = e_cal_backend_cache_new (e_cal_backend_get_uri (E_CAL_BACKEND (cbgw)));
 			if (!priv->cache) {
-				g_mutex_unlock (priv->mutex);
+				g_mutex_unlock (&priv->mutex);
 				e_cal_backend_notify_error (E_CAL_BACKEND (cbgw), _("Could not create cache file"));
 				
 				return GNOME_Evolution_Calendar_OtherError;
 			}
 		}
 		
-		g_mutex_unlock (priv->mutex);	
+		g_mutex_unlock (&priv->mutex);	
 		return GNOME_Evolution_Calendar_Success;
 	}
 
@@ -894,7 +892,7 @@ e_cal_backend_groupwise_open (ECalBackendSync *backend, EDataCal *cal, gboolean 
 	/* FIXME: no need to set it online here when we implement the online/offline stuff correctly */
 	status = connect_to_server (cbgw);
 
-	g_mutex_unlock (priv->mutex);
+	g_mutex_unlock (&priv->mutex);
 	return status;
 }
 
@@ -907,13 +905,13 @@ e_cal_backend_groupwise_remove (ECalBackendSync *backend, EDataCal *cal)
 	cbgw = E_CAL_BACKEND_GROUPWISE (backend);
 	priv = cbgw->priv;
 
-	g_mutex_lock (priv->mutex);
+	g_mutex_lock (&priv->mutex);
 
 	/* remove the cache */
 	if (priv->cache)
 		e_file_cache_remove (E_FILE_CACHE (priv->cache));
 
-	g_mutex_unlock (priv->mutex);
+	g_mutex_unlock (&priv->mutex);
 
 	return GNOME_Evolution_Calendar_Success;
 }
@@ -960,7 +958,7 @@ e_cal_backend_groupwise_set_mode (ECalBackend *backend, CalMode mode)
 		return;
 	}
 
-	g_mutex_lock (priv->mutex);
+	g_mutex_lock (&priv->mutex);
 	
 	priv->mode_changed = TRUE;
 	switch (mode) {
@@ -986,7 +984,7 @@ e_cal_backend_groupwise_set_mode (ECalBackend *backend, CalMode mode)
 					   cal_mode_to_corba (mode));
 	}
 
-	g_mutex_unlock (priv->mutex);
+	g_mutex_unlock (&priv->mutex);
 }
 
 static ECalBackendSyncStatus
@@ -1027,12 +1025,12 @@ e_cal_backend_groupwise_get_object (ECalBackendSync *backend, EDataCal *cal, con
 
 	priv = cbgw->priv;
 
-	g_mutex_lock (priv->mutex);
+	g_mutex_lock (&priv->mutex);
 
 	/* search the object in the cache */
 	comp = e_cal_backend_cache_get_component (priv->cache, uid, rid);
 	if (comp) {
-		g_mutex_unlock (priv->mutex);
+		g_mutex_unlock (&priv->mutex);
 		if (e_cal_backend_get_kind (E_CAL_BACKEND (backend)) ==
 		    icalcomponent_isa (e_cal_component_get_icalcomponent (comp)))
 			*object = e_cal_component_get_as_string (comp);
@@ -1044,7 +1042,7 @@ e_cal_backend_groupwise_get_object (ECalBackendSync *backend, EDataCal *cal, con
 		return *object ? GNOME_Evolution_Calendar_Success : GNOME_Evolution_Calendar_ObjectNotFound;
 	}
 
-	g_mutex_unlock (priv->mutex);
+	g_mutex_unlock (&priv->mutex);
 
 	/* callers will never have a uuid that is in server but not in cache */
 	return GNOME_Evolution_Calendar_ObjectNotFound;
@@ -1054,13 +1052,8 @@ e_cal_backend_groupwise_get_object (ECalBackendSync *backend, EDataCal *cal, con
 static ECalBackendSyncStatus
 e_cal_backend_groupwise_get_timezone (ECalBackendSync *backend, EDataCal *cal, const char *tzid, char **object)
 {
-	ECalBackendGroupwise *cbgw;
-        ECalBackendGroupwisePrivate *priv;
         icaltimezone *zone;
         icalcomponent *icalcomp;
-
-        cbgw = E_CAL_BACKEND_GROUPWISE (backend);
-        priv = cbgw->priv;
 
         g_return_val_if_fail (tzid != NULL, GNOME_Evolution_Calendar_ObjectNotFound);
 
@@ -1145,7 +1138,7 @@ e_cal_backend_groupwise_get_object_list (ECalBackendSync *backend, EDataCal *cal
 	cbgw = E_CAL_BACKEND_GROUPWISE (backend);
 	priv = cbgw->priv;
 
-	g_mutex_lock (priv->mutex);
+	g_mutex_lock (&priv->mutex);
 
 	g_message (G_STRLOC ": Getting object list (%s)", sexp);
 
@@ -1154,7 +1147,7 @@ e_cal_backend_groupwise_get_object_list (ECalBackendSync *backend, EDataCal *cal
 
 	cbsexp = e_cal_backend_sexp_new (sexp);
 	if (!cbsexp) {
-		g_mutex_unlock (priv->mutex);
+		g_mutex_unlock (&priv->mutex);
 		return GNOME_Evolution_Calendar_InvalidQuery;
 	}
 
@@ -1173,10 +1166,9 @@ e_cal_backend_groupwise_get_object_list (ECalBackendSync *backend, EDataCal *cal
         }
 
 	g_object_unref (cbsexp);
-	g_list_foreach (components, (GFunc) g_object_unref, NULL);
-	g_list_free (components);
+	g_list_free_full (components, g_object_unref);
 
-	g_mutex_unlock (priv->mutex);
+	g_mutex_unlock (&priv->mutex);
 
 	return GNOME_Evolution_Calendar_Success;
 }
@@ -1186,12 +1178,7 @@ static void
 e_cal_backend_groupwise_start_query (ECalBackend *backend, EDataCalView *query)
 {
         ECalBackendSyncStatus status;
-	ECalBackendGroupwise *cbgw;
-	ECalBackendGroupwisePrivate *priv;
         GList *objects = NULL;
-
-	cbgw = E_CAL_BACKEND_GROUPWISE (backend);
-	priv = cbgw->priv;
 
 	g_message (G_STRLOC ": Starting query (%s)", e_data_cal_view_get_text (query));
 
@@ -1207,8 +1194,7 @@ e_cal_backend_groupwise_start_query (ECalBackend *backend, EDataCalView *query)
 		e_data_cal_view_notify_objects_added (query, (const GList *) objects);
 
 		/* free memory */
-		g_list_foreach (objects, (GFunc) g_free, NULL);
-		g_list_free (objects);
+		g_list_free_full (objects, g_free);
 	}
 
 	e_data_cal_view_notify_done (query, GNOME_Evolution_Calendar_Success);
@@ -1249,7 +1235,7 @@ typedef struct {
 } ECalBackendGroupwiseComputeChangesData;
 
 static void
-e_cal_backend_groupwise_compute_changes_foreach_key (const char *key, gpointer data)
+e_cal_backend_groupwise_compute_changes_foreach_key (const char *key, const char *value, gpointer data)
 {
 	ECalBackendGroupwiseComputeChangesData *be_data = data;
                 
@@ -1274,14 +1260,11 @@ e_cal_backend_groupwise_compute_changes (ECalBackendGroupwise *cbgw, const char 
 					 GList **adds, GList **modifies, GList **deletes)
 {
         ECalBackendSyncStatus status;
-	ECalBackendCache *cache;
 	char    *filename;
 	EXmlHash *ehash;
 	ECalBackendGroupwiseComputeChangesData be_data;
 	GList *i, *list = NULL;
 	gchar *unescaped_uri;
-
-	cache = cbgw->priv->cache;
 
 	/* FIXME Will this always work? */
 	unescaped_uri = gnome_vfs_unescape_string (cbgw->priv->uri, "");
@@ -1326,7 +1309,7 @@ e_cal_backend_groupwise_compute_changes (ECalBackendGroupwise *cbgw, const char 
 	be_data.kind = e_cal_backend_get_kind (E_CAL_BACKEND (cbgw));
 	be_data.deletes = NULL;
 	be_data.ehash = ehash;
-   	e_xmlhash_foreach_key (ehash, (EXmlHashFunc)e_cal_backend_groupwise_compute_changes_foreach_key, &be_data);
+   	e_xmlhash_foreach_key (ehash, e_cal_backend_groupwise_compute_changes_foreach_key, &be_data);
 
 	*deletes = be_data.deletes;
 
@@ -1383,7 +1366,7 @@ sanitize_component (ECalBackendSync *backend, ECalComponent *comp, char *server_
 {
 	ECalBackendGroupwise *cbgw;
 	icalproperty *icalprop;
-	int i;
+	gsize i;
 	GString *str = g_string_new ("");;	
 	
 	cbgw = E_CAL_BACKEND_GROUPWISE (backend);
@@ -1639,6 +1622,7 @@ e_cal_backend_groupwise_remove_object (ECalBackendSync *backend, EDataCal *cal,
 	/* if online, remove the item from the server */
 	if (priv->mode == CAL_MODE_REMOTE) {
 		ECalBackendSyncStatus status;
+		EGwConnectionStatus gw_status;
 		const char *id_to_remove = NULL;
 		icalproperty *icalprop;
 		icalcomponent *icalcomp;
@@ -1676,13 +1660,13 @@ e_cal_backend_groupwise_remove_object (ECalBackendSync *backend, EDataCal *cal,
 		}
 
 		/* remove the object */
-		status = e_gw_connection_remove_item (priv->cnc, priv->container_id, id_to_remove);
+		gw_status = e_gw_connection_remove_item (priv->cnc, priv->container_id, id_to_remove);
 
-		if (status == E_GW_CONNECTION_STATUS_INVALID_CONNECTION)
-			status = e_gw_connection_remove_item (priv->cnc, priv->container_id, id_to_remove);
+		if (gw_status == E_GW_CONNECTION_STATUS_INVALID_CONNECTION)
+			gw_status = e_gw_connection_remove_item (priv->cnc, priv->container_id, id_to_remove);
 
 		icalcomponent_free (icalcomp);
-		if (status == E_GW_CONNECTION_STATUS_OK) {
+		if (gw_status == E_GW_CONNECTION_STATUS_OK) {
 			/* remove the component from the cache */
 			if (!e_cal_backend_cache_remove_component (priv->cache, uid, rid)) {
 				g_free (calobj);
@@ -2022,7 +2006,7 @@ e_cal_backend_groupwise_init (ECalBackendGroupwise *cbgw, ECalBackendGroupwiseCl
 	priv->cnc = NULL;
 
 	/* create the mutex for thread safety */
-	priv->mutex = g_mutex_new ();
+	g_mutex_init (&priv->mutex);
 
 	cbgw->priv = priv;
 
@@ -2031,7 +2015,7 @@ e_cal_backend_groupwise_init (ECalBackendGroupwise *cbgw, ECalBackendGroupwiseCl
 
 /* Class initialization function for the gw backend */
 static void
-e_cal_backend_groupwise_class_init (ECalBackendGroupwiseClass *class)
+e_cal_backend_groupwise_class_init (ECalBackendGroupwiseClass *class, gpointer class_data)
 {
 	GObjectClass *object_class;
 	ECalBackendClass *backend_class;
@@ -2100,7 +2084,8 @@ e_cal_backend_groupwise_get_type (void)
                         NULL, NULL,
                         sizeof (ECalBackendGroupwise),
                         0,
-                        (GInstanceInitFunc) e_cal_backend_groupwise_init
+                        (GInstanceInitFunc) e_cal_backend_groupwise_init,
+                        NULL
                 };
 		e_cal_backend_groupwise_type = g_type_register_static (E_TYPE_CAL_BACKEND_SYNC,
 								  "ECalBackendGroupwise", &info, 0);

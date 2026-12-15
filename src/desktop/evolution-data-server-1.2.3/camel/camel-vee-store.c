@@ -44,7 +44,7 @@ static CamelFolder *vee_get_junk  (CamelStore *store, CamelException *ex);
 static CamelFolderInfo *vee_get_folder_info(CamelStore *store, const char *top, guint32 flags, CamelException *ex);
 
 static void camel_vee_store_class_init (CamelVeeStoreClass *klass);
-static void camel_vee_store_init       (CamelVeeStore *obj);
+static void camel_vee_store_init       (CamelVeeStore *obj, CamelObjectClass *klass);
 static void camel_vee_store_finalise   (CamelObject *obj);
 
 static CamelStoreClass *camel_vee_store_parent;
@@ -87,7 +87,7 @@ camel_vee_store_class_init (CamelVeeStoreClass *klass)
 }
 
 static void
-camel_vee_store_init (CamelVeeStore *obj)
+camel_vee_store_init (CamelVeeStore *obj, CamelObjectClass *klass)
 {
 	CamelStore *store = (CamelStore *)obj;
 
@@ -235,7 +235,7 @@ vee_get_folder_info(CamelStore *store, const char *top, guint32 flags, CamelExce
 	GPtrArray *folders;
 	GHashTable *infos_hash;
 	CamelURL *url;
-	int i;
+	guint i;
 
 	d(printf("Get folder info '%s'\n", top?top:"<null>"));
 

@@ -268,7 +268,7 @@ impl_Cal_getFreeBusy (PortableServer_Servant servant,
 
 	/* convert the CORBA user list to a GList */
 	if (user_list) {
-		int i;
+		guint i;
 
 		for (i = 0; i < user_list->_length; i++)
 			users = g_list_append (users, user_list->_buffer[i]);

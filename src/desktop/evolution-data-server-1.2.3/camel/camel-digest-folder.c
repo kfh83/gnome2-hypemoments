@@ -39,11 +39,11 @@
 struct _CamelDigestFolderPrivate {
 	CamelMimeMessage *message;
 	CamelFolderSearch *search;
-	GMutex *search_lock;
+	GMutex search_lock;
 };
 
-#define CAMEL_DIGEST_FOLDER_LOCK(f, l) (g_mutex_lock(((CamelDigestFolder *)f)->priv->l))
-#define CAMEL_DIGEST_FOLDER_UNLOCK(f, l) (g_mutex_unlock(((CamelDigestFolder *)f)->priv->l))
+#define CAMEL_DIGEST_FOLDER_LOCK(f, l) (g_mutex_lock(&((CamelDigestFolder *)f)->priv->l))
+#define CAMEL_DIGEST_FOLDER_UNLOCK(f, l) (g_mutex_unlock(&((CamelDigestFolder *)f)->priv->l))
 
 static CamelFolderClass *parent_class = NULL;
 
@@ -106,7 +106,7 @@ camel_digest_folder_init (gpointer object, gpointer klass)
 	digest_folder->priv = g_new (struct _CamelDigestFolderPrivate, 1);
 	digest_folder->priv->message = NULL;
 	digest_folder->priv->search = NULL;
-	digest_folder->priv->search_lock = g_mutex_new ();
+	g_mutex_init (&digest_folder->priv->search_lock);
 }
 
 static void
@@ -125,7 +125,7 @@ digest_finalize (CamelObject *object)
 	if (digest_folder->priv->search)
 		camel_object_unref (digest_folder->priv->search);
 	
-	g_mutex_free (digest_folder->priv->search_lock);
+	g_mutex_clear (&digest_folder->priv->search_lock);
 	
 	g_free (digest_folder->priv);
 }

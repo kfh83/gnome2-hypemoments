@@ -640,11 +640,10 @@ icalvalue_is_valid (const icalvalue* value)
 
 static char* icalvalue_binary_as_ical_string(const icalvalue* value) {
 
-    const char* data;
     char* str;
     icalerror_check_arg_rz( (value!=0),"value");
 
-    data = icalvalue_get_binary(value);
+    (void) icalvalue_get_binary(value);
 
     str = (char*)icalmemory_tmp_buffer(60);
     sprintf(str,"icalvalue_binary_as_ical_string is not implemented yet");

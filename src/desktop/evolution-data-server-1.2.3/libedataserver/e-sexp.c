@@ -103,7 +103,9 @@
 static struct _ESExpTerm * parse_list(ESExp *f, int gotbrace);
 static struct _ESExpTerm * parse_value(ESExp *f);
 
+#ifdef TESTER
 static void parse_dump_term(struct _ESExpTerm *t, int depth);
+#endif
 
 #ifdef E_SEXP_IS_G_OBJECT
 static GObjectClass *parent_class;
@@ -144,6 +146,8 @@ static GScannerConfig scanner_config =
 	TRUE			/* char_2_token */,
 	FALSE			/* symbol_2_token */,
 	FALSE			/* scope_0_fallback */,
+	FALSE			/* store_int64 */,
+	0			/* padding_dummy */,
 };
 
 /* jumps back to the caller of f->failenv, only to be called from inside a callback */
@@ -223,17 +227,21 @@ struct _glib_sux_donkeys {
 
 /* ok, store any values that are in all sets */
 static void
-g_lib_sux_htand(char *key, int value, struct _glib_sux_donkeys *fuckup)
+g_lib_sux_htand(gpointer key, gpointer value, gpointer data)
 {
-	if (value == fuckup->count) {
+	struct _glib_sux_donkeys *fuckup = data;
+
+	if (GPOINTER_TO_INT(value) == fuckup->count) {
 		g_ptr_array_add(fuckup->uids, key);
 	}
 }
 
 /* or, store all unique values */
 static void
-g_lib_sux_htor(char *key, int value, struct _glib_sux_donkeys *fuckup)
+g_lib_sux_htor(gpointer key, gpointer value, gpointer data)
 {
+	struct _glib_sux_donkeys *fuckup = data;
+
 	g_ptr_array_add(fuckup->uids, key);
 }
 
@@ -255,7 +263,7 @@ term_eval_and(struct _ESExp *f, int argc, struct _ESExpTerm **argv, void *data)
 		r1 = e_sexp_term_eval(f, argv[i]);
 		if (type == -1)
 			type = r1->type;
-		if (type != r1->type) {
+		if (type != (int)r1->type) {
 			e_sexp_result_free(f, r);
 			e_sexp_result_free(f, r1);
 			g_hash_table_destroy(ht);
@@ -282,7 +290,7 @@ term_eval_and(struct _ESExp *f, int argc, struct _ESExpTerm **argv, void *data)
 	if (type == ESEXP_RES_ARRAY_PTR) {
 		lambdafoo.count = argc;
 		lambdafoo.uids = g_ptr_array_new();
-		g_hash_table_foreach(ht, (GHFunc)g_lib_sux_htand, &lambdafoo);
+		g_hash_table_foreach(ht, g_lib_sux_htand, &lambdafoo);
 		r->type = ESEXP_RES_ARRAY_PTR;
 		r->value.ptrarray = lambdafoo.uids;
 	} else if (type == ESEXP_RES_BOOL) {
@@ -313,7 +321,7 @@ term_eval_or(struct _ESExp *f, int argc, struct _ESExpTerm **argv, void *data)
 		r1 = e_sexp_term_eval(f, argv[i]);
 		if (type == -1)
 			type = r1->type;
-		if (r1->type != type) {
+		if ((int)r1->type != type) {
 			e_sexp_result_free(f, r);
 			e_sexp_result_free(f, r1);
 			g_hash_table_destroy(ht);
@@ -336,7 +344,7 @@ term_eval_or(struct _ESExp *f, int argc, struct _ESExpTerm **argv, void *data)
 	if (type == ESEXP_RES_ARRAY_PTR) {
 		lambdafoo.count = argc;
 		lambdafoo.uids = g_ptr_array_new();
-		g_hash_table_foreach(ht, (GHFunc)g_lib_sux_htor, &lambdafoo);
+		g_hash_table_foreach(ht, g_lib_sux_htor, &lambdafoo);
 		r->type = ESEXP_RES_ARRAY_PTR;
 		r->value.ptrarray = lambdafoo.uids;
 	} else if (type == ESEXP_RES_BOOL) {
@@ -759,6 +767,7 @@ eval_dump_result(ESExpResult *r, int depth)
 }
 #endif
 
+#ifdef TESTER
 static void
 parse_dump_term(struct _ESExpTerm *t, int depth)
 {
@@ -805,6 +814,7 @@ parse_dump_term(struct _ESExpTerm *t, int depth)
 
 	printf("\n");
 }
+#endif
 
 /*
   PARSER
@@ -1098,7 +1108,7 @@ e_sexp_finalise(void *o)
 static void
 e_sexp_init (ESExp *s)
 {
-	int i;
+	gsize i;
 
 	s->scanner = g_scanner_new(&scanner_config);
 	s->term_chunks = e_memchunk_new(16, sizeof(struct _ESExpTerm));

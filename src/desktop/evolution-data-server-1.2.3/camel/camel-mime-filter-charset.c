@@ -35,7 +35,7 @@
 #define d(x)
 
 static void camel_mime_filter_charset_class_init (CamelMimeFilterCharsetClass *klass);
-static void camel_mime_filter_charset_init       (CamelMimeFilterCharset *obj);
+static void camel_mime_filter_charset_init       (CamelMimeFilterCharset *obj, CamelObjectClass *klass);
 static void camel_mime_filter_charset_finalize   (CamelObject *o);
 
 static CamelMimeFilterClass *camel_mime_filter_charset_parent;
@@ -131,7 +131,7 @@ complete(CamelMimeFilter *mf, char *in, size_t len, size_t prespace, char **out,
 					inleft--;
 				} else if (errno == EINVAL) {
 					/*
-					 * EINVAL  An  incomplete  multibyte sequence has been encoun­
+					 * EINVAL  An  incomplete  multibyte sequence has been encounÂ­
 					 *         tered in the input.
 					 *
 					 * We assume that this can only happen if we've run out of
@@ -235,7 +235,7 @@ camel_mime_filter_charset_class_init (CamelMimeFilterCharsetClass *klass)
 }
 
 static void
-camel_mime_filter_charset_init (CamelMimeFilterCharset *obj)
+camel_mime_filter_charset_init (CamelMimeFilterCharset *obj, CamelObjectClass *klass)
 {
 	obj->ic = (iconv_t)-1;
 }

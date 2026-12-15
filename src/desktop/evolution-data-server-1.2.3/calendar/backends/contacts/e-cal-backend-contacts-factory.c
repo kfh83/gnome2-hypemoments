@@ -26,7 +26,7 @@ typedef struct {
 } ECalBackendContactsFactoryClass;
 
 static void
-e_cal_backend_contacts_factory_instance_init (ECalBackendContactsFactory *factory)
+e_cal_backend_contacts_factory_instance_init (ECalBackendContactsFactory *factory, gpointer g_class)
 {
 }
 
@@ -52,7 +52,7 @@ _events_get_kind (ECalBackendFactory *factory)
 }
 
 static void
-events_backend_factory_class_init (ECalBackendContactsFactoryClass *klass)
+events_backend_factory_class_init (ECalBackendContactsFactoryClass *klass, gpointer class_data)
 {
 	E_CAL_BACKEND_FACTORY_CLASS (klass)->get_protocol = _get_protocol;
 	E_CAL_BACKEND_FACTORY_CLASS (klass)->get_kind     = _events_get_kind;
@@ -73,7 +73,8 @@ events_backend_factory_get_type (GTypeModule *module)
 		NULL, /* class_data */
 		sizeof (ECalBackend),
 		0,    /* n_preallocs */
-		(GInstanceInitFunc) e_cal_backend_contacts_factory_instance_init
+		(GInstanceInitFunc) e_cal_backend_contacts_factory_instance_init,
+		NULL
 	};
 
 	type = g_type_module_register_type (module,

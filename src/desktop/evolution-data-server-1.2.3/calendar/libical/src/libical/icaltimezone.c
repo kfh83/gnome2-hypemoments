@@ -813,7 +813,7 @@ icaltimezone_get_utc_offset		(icaltimezone	*zone,
     /* Sanity check. */
     icalerror_assert (change_num >= 0,
 		      "Negative timezone change index");
-    icalerror_assert (change_num < zone->changes->num_elements,
+    icalerror_assert ((unsigned int) change_num < zone->changes->num_elements,
 		      "Timezone change index out of bounds");
 
     /* Now move backwards or forwards to find the timezone change that applies
@@ -864,7 +864,7 @@ icaltimezone_get_utc_offset		(icaltimezone	*zone,
 	if (change_num < 0)
 	    return 0;
 
-	if (change_num >= zone->changes->num_elements)
+	if ((unsigned int) change_num >= zone->changes->num_elements)
 	    break;
 
 	zone_change = icalarray_element_at (zone->changes, change_num);
@@ -964,7 +964,7 @@ icaltimezone_get_utc_offset_of_utc_time	(icaltimezone	*zone,
     /* Sanity check. */
     icalerror_assert (change_num >= 0,
 		      "Negative timezone change index");
-    icalerror_assert (change_num < zone->changes->num_elements,
+    icalerror_assert ((unsigned int) change_num < zone->changes->num_elements,
 		      "Timezone change index out of bounds");
 
     /* Now move backwards or forwards to find the timezone change that applies
@@ -999,7 +999,7 @@ icaltimezone_get_utc_offset_of_utc_time	(icaltimezone	*zone,
 	if (change_num < 0)
 	    return 0;
 
-	if (change_num >= zone->changes->num_elements)
+	if ((unsigned int) change_num >= zone->changes->num_elements)
 	    break;
 
 	zone_change = icalarray_element_at (zone->changes, change_num);
@@ -1279,7 +1279,7 @@ void
 icaltimezone_array_free			(icalarray	*timezones)
 {
     icaltimezone *zone;
-    int i;
+    unsigned int i;
 
 	if ( timezones )
 	{
@@ -1620,7 +1620,7 @@ icaltimezone_dump_changes		(icaltimezone	*zone,
     static char *months[] = { "Jan", "Feb", "Mar", "Apr", "May", "Jun",
 			      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
     icaltimezonechange *zone_change;
-    int change_num;
+    unsigned int change_num;
     char buffer[8];
 
     /* Make sure the changes array is expanded up to the given time. */

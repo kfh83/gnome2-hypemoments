@@ -1071,7 +1071,7 @@ e_gw_connection_send_appointment (ECalBackendGroupwise *cbgw, const char *contai
 				tmp = (ECalComponentAttendee *) (l->data);
 				email_id = tmp->value;
 				
-				if (!g_strncasecmp (email_id, "mailto:", 7))
+				if (!g_ascii_strncasecmp (email_id, "mailto:", 7))
 					email_id += 7;
 
 				if (!g_ascii_strcasecmp (email_id, e_gw_connection_get_user_email (cnc))) {
@@ -1367,7 +1367,7 @@ e_gw_connection_get_freebusy_info (EGwConnection *cnc, GList *users, time_t star
 	     subparam != NULL;
 	     subparam = soup_soap_parameter_get_next_child_by_name (subparam, "user")) {
 		SoupSoapParameter *param_blocks, *subparam_block, *tmp;
-		const char *uuid = NULL, *email = NULL, *name = NULL;
+		const char *email = NULL, *name = NULL;
 		ECalComponent *comp;
 		ECalComponentAttendee attendee;
 		GSList *attendee_list = NULL;
@@ -1376,9 +1376,6 @@ e_gw_connection_get_freebusy_info (EGwConnection *cnc, GList *users, time_t star
 		tmp = soup_soap_parameter_get_first_child_by_name (subparam, "email");
 		if (tmp)
 			email = soup_soap_parameter_get_string_value (tmp);
-		tmp = soup_soap_parameter_get_first_child_by_name (subparam, "uuid");
-		if (tmp)
-			uuid = soup_soap_parameter_get_string_value (tmp);
 		tmp = soup_soap_parameter_get_first_child_by_name (subparam, "displayName");
 		if (tmp)
 			name = soup_soap_parameter_get_string_value (tmp);
@@ -1656,10 +1653,9 @@ e_cal_backend_groupwise_store_settings (EGwSendOptions *opts, ECalBackendGroupwi
 
 		/* Delay delivery */
 		if (gopts->delay_enabled) {
-			const char *value;
 			tt = icaltime_today ();
 			icaltime_adjust (&tt, gopts->delay_until, 0, 0, 0);
-			value = icaltime_as_ical_string (tt);
+			value = g_strdup (icaltime_as_ical_string (tt));
 		} else
 			value = g_strdup ("none");
 		e_source_set_property (source, "delay-delivery", value);

@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <glib.h>
-#include <glib/gstrfuncs.h>
+#include <glib.h>
 #include <glib/gi18n-lib.h>
 #include "e-cal-util.h"
 
@@ -339,11 +339,11 @@ add_alarm_occurrences_cb (ECalComponent *comp, time_t start, time_t end, gpointe
 		e_cal_component_alarm_get_repeat (alarm, &repeat);
 		e_cal_component_alarm_free (alarm);
 
-		for (i = 0; aod->omit[i] != -1; i++) {
+		for (i = 0; aod->omit[i] != (ECalComponentAlarmAction) -1; i++) {
 			if (aod->omit[i] == action)
 				break;
 		}
-		if (aod->omit[i] != -1)
+		if (aod->omit[i] != (ECalComponentAlarmAction) -1)
 			continue;
 		
 		if (trigger.type != E_CAL_COMPONENT_ALARM_TRIGGER_RELATIVE_START
@@ -426,11 +426,11 @@ generate_absolute_triggers (ECalComponent *comp, struct alarm_occurrence_data *a
 		e_cal_component_alarm_get_repeat (alarm, &repeat);
 		e_cal_component_alarm_free (alarm);
 
-		for (i = 0; aod->omit[i] != -1; i++) {
+		for (i = 0; aod->omit[i] != (ECalComponentAlarmAction) -1; i++) {
 			if (aod->omit[i] == action)
 				break;
 		}
-		if (aod->omit[i] != -1)
+		if (aod->omit[i] != (ECalComponentAlarmAction) -1)
 			continue;
 
 		if (trigger.type != E_CAL_COMPONENT_ALARM_TRIGGER_ABSOLUTE)
@@ -652,13 +652,13 @@ e_cal_util_priority_from_string (const char *string)
 	int priority;
 
 	/* An empty string is the same as 'None'. */
-	if (!string || !string[0] || !g_strcasecmp (string, _("Undefined")))
+	if (!string || !string[0] || !g_ascii_strcasecmp (string, _("Undefined")))
 		priority = 0;
-	else if (!g_strcasecmp (string, _("High")))
+	else if (!g_ascii_strcasecmp (string, _("High")))
 		priority = 3;
-	else if (!g_strcasecmp (string, _("Normal")))
+	else if (!g_ascii_strcasecmp (string, _("Normal")))
 		priority = 5;
-	else if (!g_strcasecmp (string, _("Low")))
+	else if (!g_ascii_strcasecmp (string, _("Low")))
 		priority = 7;
 	else
 		priority = -1;

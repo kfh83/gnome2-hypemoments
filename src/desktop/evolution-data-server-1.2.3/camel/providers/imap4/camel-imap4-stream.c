@@ -163,7 +163,7 @@ imap4_fill (CamelIMAP4Stream *imap4)
 	imap4->inend = inbuf;
 	inend = imap4->realbuf + IMAP4_READ_PRELEN + IMAP4_READ_BUFLEN - 1;
 	
-	if ((nread = camel_stream_read (imap4->stream, inbuf, inend - inbuf)) == -1)
+	if ((nread = camel_stream_read (imap4->stream, (char *)inbuf, inend - inbuf)) == -1)
 		return -1;
 	else if (nread == 0)
 		imap4->disconnected = TRUE;
@@ -177,7 +177,8 @@ static ssize_t
 stream_read (CamelStream *stream, char *buffer, size_t n)
 {
 	CamelIMAP4Stream *imap4 = (CamelIMAP4Stream *) stream;
-	ssize_t len, nread = 0;
+	ssize_t len;
+	size_t nread = 0;
 	
 	if (imap4->mode == CAMEL_IMAP4_STREAM_MODE_LITERAL) {
 		/* don't let our caller read past the end of the literal */
@@ -185,7 +186,7 @@ stream_read (CamelStream *stream, char *buffer, size_t n)
 	}
 	
 	if (imap4->inptr < imap4->inend) {
-		len = MIN (n, imap4->inend - imap4->inptr);
+		len = MIN (n, (size_t)(imap4->inend - imap4->inptr));
 		memcpy (buffer, imap4->inptr, len);
 		imap4->inptr += len;
 		nread = len;
@@ -414,7 +415,7 @@ camel_imap4_stream_next_token (CamelIMAP4Stream *stream, camel_imap4_token_t *to
 				token_save (stream, "", 1);
 				
 				token->token = CAMEL_IMAP4_TOKEN_QSTRING;
-				token->v.qstring = stream->tokenbuf;
+				token->v.qstring = (char *)stream->tokenbuf;
 				
 				d(fprintf (stderr, "token: \"%s\"\n", token->v.qstring));
 				
@@ -433,7 +434,7 @@ camel_imap4_stream_next_token (CamelIMAP4Stream *stream, camel_imap4_token_t *to
 				break;
 			} else if (*inptr == '{') {
 				/* literal identifier token */
-				if ((p = strchr (inptr, '}')) && strchr (p, '\n')) {
+				if ((p = (unsigned char *)strchr ((const char*) inptr, '}')) && strchr ((const char*) p, '\n')) {
 					inptr++;
 					
 					while (isdigit ((int) *inptr) && literal < UINT_MAX / 10)
@@ -460,7 +461,7 @@ camel_imap4_stream_next_token (CamelIMAP4Stream *stream, camel_imap4_token_t *to
 						g_warning ("illegal token following literal identifier: %s", inptr);
 						
 						/* skip ahead to the eoln */
-						inptr = strchr (inptr, '\n');
+						inptr = (unsigned char *)strchr ((const char*) inptr, '\n');
 					}
 					
 					/* skip over '\n' */
@@ -469,7 +470,7 @@ camel_imap4_stream_next_token (CamelIMAP4Stream *stream, camel_imap4_token_t *to
 					token->token = CAMEL_IMAP4_TOKEN_LITERAL;
 					token->v.literal = literal;
 					
-					d(fprintf (stderr, "token: {%u}\n", literal));
+					d(fprintf (stderr, "token: {%zu}\n", literal));
 					
 					stream->mode = CAMEL_IMAP4_STREAM_MODE_LITERAL;
 					stream->literal = literal;
@@ -517,13 +518,13 @@ camel_imap4_stream_next_token (CamelIMAP4Stream *stream, camel_imap4_token_t *to
 				/* nul-terminate the atom token */
 				token_save (stream, "", 1);
 				
-				if (!strcmp (stream->tokenbuf, "NIL")) {
+				if (!strcmp ((const char*) stream->tokenbuf, "NIL")) {
 					/* special atom token */
 					token->token = CAMEL_IMAP4_TOKEN_NIL;
 					d(fprintf (stderr, "token: NIL\n"));
 				} else {
 					token->token = CAMEL_IMAP4_TOKEN_ATOM;
-					token->v.atom = stream->tokenbuf;
+					token->v.atom = (char *)stream->tokenbuf;
 					d(fprintf (stderr, "token: %s\n", token->v.atom));
 				}
 				
@@ -551,7 +552,7 @@ camel_imap4_stream_next_token (CamelIMAP4Stream *stream, camel_imap4_token_t *to
 					token_save (stream, "", 1);
 					
 					token->token = CAMEL_IMAP4_TOKEN_FLAG;
-					token->v.atom = stream->tokenbuf;
+					token->v.atom = (char *)stream->tokenbuf;
 					d(fprintf (stderr, "token: %s\n", token->v.atom));
 				} else {
 					token->token = '\\';
@@ -712,7 +713,7 @@ camel_imap4_stream_literal (CamelIMAP4Stream *stream, unsigned char **literal, s
 	
 	*literal = inptr = stream->inptr;
 	inend = stream->inend;
-	if ((inend - inptr) > stream->literal)
+	if ((size_t)(inend - inptr) > stream->literal)
 		inend = inptr + stream->literal;
 	else
 		inend = stream->inend;

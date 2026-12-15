@@ -89,7 +89,6 @@ static void
 setup_offline_listener (OfflineListener *offline_listener)
 {
 	OfflineListenerPrivate *priv = offline_listener->priv;
-	GConfValue *value;
 	
 	priv->default_client = gconf_client_get_default ();
 	gconf_client_add_dir (priv->default_client, "/apps/evolution/shell", GCONF_CLIENT_PRELOAD_RECURSIVE,NULL);
@@ -139,8 +138,9 @@ offline_listener_finalize (GObject *object)
 }
 
 static void
-offline_listener_init (OfflineListener *listener)
+offline_listener_init (GTypeInstance *instance, gpointer g_class)
 {
+	OfflineListener *listener = OFFLINE_LISTENER (instance);
 	OfflineListenerPrivate *priv;
 	
 	priv =g_new0 (OfflineListenerPrivate, 1);
@@ -151,13 +151,13 @@ offline_listener_init (OfflineListener *listener)
 
 
 static void
-offline_listener_class_init (OfflineListener *klass)
+offline_listener_class_init (gpointer g_class, gpointer class_data)
 {
 	GObjectClass *object_class;
 
-	parent_class = g_type_class_peek_parent (klass);
+	parent_class = g_type_class_peek_parent (g_class);
 
-	object_class = G_OBJECT_CLASS (klass);
+	object_class = G_OBJECT_CLASS (g_class);
 	object_class->dispose = offline_listener_dispose;
 	object_class->finalize = offline_listener_finalize;
 	
@@ -169,21 +169,23 @@ offline_listener_class_init (OfflineListener *klass)
 GType
 offline_listener_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
-		static GTypeInfo info = {
+	if (g_once_init_enter (&type_id)) {
+		static const GTypeInfo info = {
                         sizeof (OfflineListenerClass),
                         (GBaseInitFunc) NULL,
                         (GBaseFinalizeFunc) NULL,
-                        (GClassInitFunc) offline_listener_class_init,
+                        offline_listener_class_init,
                         NULL, NULL,
                         sizeof (OfflineListener),
                         0,
-                        (GInstanceInitFunc) offline_listener_init,
+                        offline_listener_init,
+                        NULL
                 };
-		type = g_type_register_static (G_TYPE_OBJECT, "OfflineListener", &info, 0);
+		GType type = g_type_register_static (G_TYPE_OBJECT, "OfflineListener", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return type_id;
 }

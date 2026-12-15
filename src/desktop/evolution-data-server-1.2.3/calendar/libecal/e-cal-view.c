@@ -234,7 +234,7 @@ e_cal_view_finalize (GObject *object)
 
 /* Class initialization function for the calendar view */
 static void
-e_cal_view_class_init (ECalViewClass *klass)
+e_cal_view_class_init (ECalViewClass *klass, gpointer class_data)
 {
 	GObjectClass *object_class;
 	GParamSpec *param;
@@ -322,7 +322,8 @@ e_cal_view_get_type (void)
                         NULL, NULL,
                         sizeof (ECalView),
                         0,
-                        (GInstanceInitFunc) e_cal_view_init
+                        (GInstanceInitFunc) e_cal_view_init,
+                        NULL
                 };
 		e_cal_view_type = g_type_register_static (G_TYPE_OBJECT, "ECalView", &info, 0);
 	}

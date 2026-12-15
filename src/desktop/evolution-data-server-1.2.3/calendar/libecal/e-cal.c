@@ -43,8 +43,8 @@
 
 
 typedef struct {
-	GMutex *mutex;
-	GCond *cond;
+	GMutex mutex;
+	GCond cond;
 	ECalendarStatus status;
 
 	char *uid;
@@ -70,7 +70,7 @@ struct _ECalPrivate {
 	
 	ECalendarOp *current_op;
 
-	GMutex *mutex;
+	GMutex mutex;
 	
 	/* Email address associated with this calendar, or NULL */
 	char *cal_address;
@@ -231,8 +231,8 @@ e_calendar_new_op (ECal *ecal)
 {
 	ECalendarOp *op = g_new0 (ECalendarOp, 1);
 
-	op->mutex = g_mutex_new ();
-	op->cond = g_cond_new ();
+	g_mutex_init (&op->mutex);
+	g_cond_init (&op->cond);
 
 	ecal->priv->current_op = op;
 
@@ -254,8 +254,8 @@ static void
 e_calendar_free_op (ECalendarOp *op)
 {
 	/* XXX more stuff here */
-	g_cond_free (op->cond);
-	g_mutex_free (op->mutex);
+	g_cond_clear (&op->cond);
+	g_mutex_clear (&op->mutex);
 	g_free (op);
 }
 
@@ -373,14 +373,14 @@ cal_read_only_cb (ECalListener *listener, ECalendarStatus status, gboolean read_
 		return;
 	}
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
 	op->status = status;
 	op->bool = read_only;
 
-	g_cond_signal (op->cond);
+	g_cond_signal (&op->cond);
 
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 }
 
 static void
@@ -396,14 +396,14 @@ cal_cal_address_cb (ECalListener *listener, ECalendarStatus status, const char *
 		return;
 	}
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
 	op->status = status;
 	op->string = g_strdup (address);
 
-	g_cond_signal (op->cond);
+	g_cond_signal (&op->cond);
 
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 }
 
 static void
@@ -419,14 +419,14 @@ cal_alarm_address_cb (ECalListener *listener, ECalendarStatus status, const char
 		return;
 	}
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
 	op->status = status;
 	op->string = g_strdup (address);
 
-	g_cond_signal (op->cond);
+	g_cond_signal (&op->cond);
 
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 }
 
 static void
@@ -442,14 +442,14 @@ cal_ldap_attribute_cb (ECalListener *listener, ECalendarStatus status, const cha
 		return;
 	}
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
 	op->status = status;
 	op->string = g_strdup (attribute);
 
-	g_cond_signal (op->cond);
+	g_cond_signal (&op->cond);
 
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 }
 
 static void
@@ -465,14 +465,14 @@ cal_static_capabilities_cb (ECalListener *listener, ECalendarStatus status, cons
 		return;
 	}
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
 	op->status = status;
 	op->string = g_strdup (capabilities);
 
-	g_cond_signal (op->cond);
+	g_cond_signal (&op->cond);
 
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 }
 
 static void
@@ -488,13 +488,13 @@ cal_opened_cb (ECalListener *listener, ECalendarStatus status, gpointer data)
 		return;
 	}
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
 	op->status = status;
 
-	g_cond_signal (op->cond);
+	g_cond_signal (&op->cond);
 
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 }
 
 static void
@@ -510,13 +510,13 @@ cal_removed_cb (ECalListener *listener, ECalendarStatus status, gpointer data)
 		return;
 	}
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
 	op->status = status;
 
-	g_cond_signal (op->cond);
+	g_cond_signal (&op->cond);
 
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 }
 
 static void
@@ -532,14 +532,14 @@ cal_object_created_cb (ECalListener *listener, ECalendarStatus status, const cha
 		return;
 	}
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
 	op->status = status;
 	op->uid = g_strdup (uid);
 	
-	g_cond_signal (op->cond);
+	g_cond_signal (&op->cond);
 
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 }
 
 static void
@@ -555,13 +555,13 @@ cal_object_modified_cb (ECalListener *listener, ECalendarStatus status, gpointer
 		return;
 	}
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
 	op->status = status;
 
-	g_cond_signal (op->cond);
+	g_cond_signal (&op->cond);
 
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 }
 
 static void
@@ -577,13 +577,13 @@ cal_object_removed_cb (ECalListener *listener, ECalendarStatus status, gpointer 
 		return;
 	}
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
 	op->status = status;
 
-	g_cond_signal (op->cond);
+	g_cond_signal (&op->cond);
 
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 }
 
 static void
@@ -599,13 +599,13 @@ cal_alarm_discarded_cb (ECalListener *listener, ECalendarStatus status, gpointer
 		return;
 	}
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
 	op->status = status;
 
-	g_cond_signal (op->cond);
+	g_cond_signal (&op->cond);
 
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 }
 
 static void
@@ -621,13 +621,13 @@ cal_objects_received_cb (ECalListener *listener, ECalendarStatus status, gpointe
 		return;
 	}
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
 	op->status = status;
 
-	g_cond_signal (op->cond);
+	g_cond_signal (&op->cond);
 
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 }
 
 static void
@@ -644,7 +644,7 @@ cal_objects_sent_cb (ECalListener *listener, ECalendarStatus status, GList *user
 		return;
 	}
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
 	op->status = status;
 	op->list = g_list_copy (users);
@@ -653,9 +653,9 @@ cal_objects_sent_cb (ECalListener *listener, ECalendarStatus status, GList *user
 	for (l = op->list; l; l = l->next)
 		l->data = g_strdup (l->data);
 
-	g_cond_signal (op->cond);
+	g_cond_signal (&op->cond);
 
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 }
 
 static void
@@ -671,14 +671,14 @@ cal_default_object_requested_cb (ECalListener *listener, ECalendarStatus status,
 		return;
 	}
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
 	op->status = status;
 	op->string = g_strdup (object);
 	
-	g_cond_signal (op->cond);
+	g_cond_signal (&op->cond);
 
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 }
 
 static void
@@ -694,14 +694,14 @@ cal_object_requested_cb (ECalListener *listener, ECalendarStatus status, const c
 		return;
 	}
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
 	op->status = status;
 	op->string = g_strdup (object);
 	
-	g_cond_signal (op->cond);
+	g_cond_signal (&op->cond);
 
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 }
 
 static void
@@ -718,7 +718,7 @@ cal_object_list_cb (ECalListener *listener, ECalendarStatus status, GList *objec
 		return;
 	}
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
 	op->status = status;
 	op->list = g_list_copy (objects);
@@ -726,9 +726,9 @@ cal_object_list_cb (ECalListener *listener, ECalendarStatus status, GList *objec
 	for (l = op->list; l; l = l->next)
 		l->data = icalcomponent_new_clone (l->data);
 	
-	g_cond_signal (op->cond);
+	g_cond_signal (&op->cond);
 
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 }
 
 static void
@@ -744,14 +744,14 @@ cal_get_timezone_cb (ECalListener *listener, ECalendarStatus status, const char 
 		return;
 	}
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
 	op->status = status;
 	op->string = g_strdup (object);
 
-	g_cond_signal (op->cond);
+	g_cond_signal (&op->cond);
 
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 
 }
 
@@ -768,14 +768,14 @@ cal_add_timezone_cb (ECalListener *listener, ECalendarStatus status, const char 
 		return;
 	}
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
 	op->status = status;
 	op->uid = g_strdup (tzid);
 
-	g_cond_signal (op->cond);
+	g_cond_signal (&op->cond);
 
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 
 }
 
@@ -792,13 +792,13 @@ cal_set_default_timezone_cb (ECalListener *listener, ECalendarStatus status, gpo
 		return;
 	}
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
 	op->status = status;
 
-	g_cond_signal (op->cond);
+	g_cond_signal (&op->cond);
 
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 }
 
 static void
@@ -815,7 +815,7 @@ cal_get_changes_cb (ECalListener *listener, ECalendarStatus status, GList *chang
 		return;
 	}
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
 	op->status = status;
 	op->list = g_list_copy (changes);
@@ -830,9 +830,9 @@ cal_get_changes_cb (ECalListener *listener, ECalendarStatus status, GList *chang
 		l->data = new_ccc;
 	}
 	
-	g_cond_signal (op->cond);
+	g_cond_signal (&op->cond);
 
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 }
 
 static void
@@ -849,7 +849,7 @@ cal_get_free_busy_cb (ECalListener *listener, ECalendarStatus status, GList *fre
 		return;
 	}
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
 	op->status = status;
 	op->list = g_list_copy (freebusy);
@@ -857,9 +857,9 @@ cal_get_free_busy_cb (ECalListener *listener, ECalendarStatus status, GList *fre
 	for (l = op->list; l; l = l->next)
 		l->data = e_cal_component_clone (l->data);
 
-	g_cond_signal (op->cond);
+	g_cond_signal (&op->cond);
 
-	g_mutex_unlock (op->mutex);
+	g_mutex_unlock (&op->mutex);
 }
 
 static void
@@ -875,15 +875,17 @@ cal_query_cb (ECalListener *listener, ECalendarStatus status, GNOME_Evolution_Ca
 		return;
 	}
 
-	g_mutex_lock (op->mutex);
+	g_mutex_lock (&op->mutex);
 
 	op->status = status;
 	op->query = e_cal_view_new (query, op->listener, ecal);
 	
-	g_cond_signal (op->cond);
+	g_cond_signal (&op->cond);
 
-	g_mutex_unlock (op->mutex);	
+	g_mutex_unlock (&op->mutex);	
 }
+
+static gboolean open_calendar (ECal *ecal, gboolean only_if_exists, GError **error, ECalendarStatus *status, gboolean needs_auth);
 
 static gboolean  
 reopen_with_auth (gpointer data)
@@ -988,7 +990,7 @@ get_factories (const char *str_uri, GList **factories)
 	Bonobo_ServerInfoList *servers;
 	EUri *uri;
 	char *query;
-	int i;
+	guint i;
 
 
 	/* Determine the protocol and query for factory supporting that */
@@ -1046,7 +1048,7 @@ e_cal_init (ECal *ecal, ECalClass *klass)
 	priv->load_state = E_CAL_LOAD_NOT_LOADED;
 	priv->uri = NULL;
 	priv->local_attachment_store = NULL;
-	priv->mutex = g_mutex_new ();
+	g_mutex_init (&priv->mutex);
 	priv->listener = e_cal_listener_new (cal_set_mode_cb, ecal);
 
 	priv->cal_address = NULL;
@@ -1132,10 +1134,7 @@ e_cal_finalize (GObject *object)
 		priv->local_attachment_store = NULL;
 	}
 
-	if (priv->mutex) {
-		g_mutex_free (priv->mutex);
-		priv->mutex = NULL;
-	}
+	g_mutex_clear (&priv->mutex);
 	
 	if (priv->cal_address) {
 		g_free (priv->cal_address);
@@ -1167,7 +1166,7 @@ e_cal_finalize (GObject *object)
 
 /* Class initialization function for the calendar ecal */
 static void
-e_cal_class_init (ECalClass *klass)
+e_cal_class_init (ECalClass *klass, gpointer class_data)
 {
 	GObjectClass *object_class;
 
@@ -1239,7 +1238,8 @@ e_cal_get_type (void)
                         NULL, NULL,
                         sizeof (ECal),
                         0,
-                        (GInstanceInitFunc) e_cal_init
+                        (GInstanceInitFunc) e_cal_init,
+                        NULL
                 };
 		e_cal_type = g_type_register_static (G_TYPE_OBJECT, "ECal", &info, 0);
 	}
@@ -1305,17 +1305,17 @@ fetch_corba_cal (ECal *ecal, ESource *source, ECalSourceType type)
 static void
 e_cal_activate ()
 {
-	static GStaticMutex e_cal_lock = G_STATIC_MUTEX_INIT;
+	static GMutex e_cal_lock;
 	static gboolean activated = FALSE;
 	
-	g_static_mutex_lock (&e_cal_lock);
+	g_mutex_lock (&e_cal_lock);
 	if (!activated) {
 		activated = TRUE;
 		
 		if (!bonobo_is_initialized ())
 			bonobo_init (NULL, NULL);
 	}
-	g_static_mutex_unlock (&e_cal_lock);
+	g_mutex_unlock (&e_cal_lock);
 }
 
 
@@ -1329,7 +1329,7 @@ set_local_attachment_store (ECal *ecal)
 {
 	ECalPrivate *priv;
 	char *mangled_uri;
-	int i;
+	gsize i;
 
 	priv = ecal->priv;
 	mangled_uri = g_strdup (priv->uri);
@@ -1505,23 +1505,23 @@ open_calendar (ECal *ecal, gboolean only_if_exists, GError **error, ECalendarSta
 	priv = ecal->priv;
 	
 
-	g_mutex_lock (ecal->priv->mutex);
+	g_mutex_lock (&ecal->priv->mutex);
 
 	if (!needs_auth && priv->load_state == E_CAL_LOAD_LOADED) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		return TRUE;
 	}
 	
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		*status = E_CALENDAR_STATUS_BUSY;
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 	/* start the open operation */
 	our_op = e_calendar_new_op (ecal);
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (priv->mutex);
+	g_mutex_unlock (&priv->mutex);
 
 	/* see if the backend needs authentication */
 	if ( (priv->mode !=  CAL_MODE_LOCAL) && e_source_get_property (priv->source, "auth")) {
@@ -1531,7 +1531,7 @@ open_calendar (ECal *ecal, gboolean only_if_exists, GError **error, ECalendarSta
 
 		if (priv->auth_func == NULL) {
 			e_calendar_remove_op (ecal, our_op);
-			g_mutex_unlock (our_op->mutex);
+			g_mutex_unlock (&our_op->mutex);
 			e_calendar_free_op (our_op);
 			priv->load_state = E_CAL_LOAD_NOT_LOADED;
 			*status = E_CALENDAR_STATUS_AUTHENTICATION_REQUIRED;
@@ -1541,7 +1541,7 @@ open_calendar (ECal *ecal, gboolean only_if_exists, GError **error, ECalendarSta
 		username = e_source_get_property (priv->source, "username");
 		if (!username) {
 			e_calendar_remove_op (ecal, our_op);
-			g_mutex_unlock (our_op->mutex);
+			g_mutex_unlock (&our_op->mutex);
 			e_calendar_free_op (our_op);
 			priv->load_state = E_CAL_LOAD_NOT_LOADED;
 			*status = E_CALENDAR_STATUS_AUTHENTICATION_REQUIRED;
@@ -1554,7 +1554,7 @@ open_calendar (ECal *ecal, gboolean only_if_exists, GError **error, ECalendarSta
 		key = e_source_get_uri (priv->source);
 		if (!key) {
 			e_calendar_remove_op (ecal, our_op);
-			g_mutex_unlock (our_op->mutex);
+			g_mutex_unlock (&our_op->mutex);
 			e_calendar_free_op (our_op);
 			priv->load_state = E_CAL_LOAD_NOT_LOADED;
 			*status = E_CALENDAR_STATUS_URI_NOT_LOADED;
@@ -1565,7 +1565,7 @@ open_calendar (ECal *ecal, gboolean only_if_exists, GError **error, ECalendarSta
 
 		if (!password) {
 			e_calendar_remove_op (ecal, our_op);
-			g_mutex_unlock (our_op->mutex);
+			g_mutex_unlock (&our_op->mutex);
 			e_calendar_free_op (our_op);
 			priv->load_state = E_CAL_LOAD_NOT_LOADED;
 			*status = E_CALENDAR_STATUS_AUTHENTICATION_REQUIRED; 
@@ -1590,9 +1590,9 @@ open_calendar (ECal *ecal, gboolean only_if_exists, GError **error, ECalendarSta
 
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		
 		CORBA_exception_free (&ev);
 
@@ -1607,12 +1607,12 @@ open_calendar (ECal *ecal, gboolean only_if_exists, GError **error, ECalendarSta
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	*status = our_op->status;
 	
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	if (*status == E_CALENDAR_STATUS_OK) 
@@ -1716,6 +1716,8 @@ e_cal_open_async (ECal *ecal, gboolean only_if_exists)
 	case E_CAL_LOAD_LOADED :
 		g_signal_emit (G_OBJECT (ecal), e_cal_signals[CAL_OPENED], 0, E_CALENDAR_STATUS_OK);
 		return;
+	case E_CAL_LOAD_NOT_LOADED :
+		break;
 	}
 
 	ccad = g_new0 (ECalAsyncData, 1);
@@ -1723,13 +1725,15 @@ e_cal_open_async (ECal *ecal, gboolean only_if_exists)
 	ccad->exists = only_if_exists;
 
 	/* spawn a new thread for opening the calendar */
-	thread = g_thread_create ((GThreadFunc) open_async, ccad, FALSE, &error);
+	thread = g_thread_try_new ("ecal-open-async", open_async, ccad, &error);
 	if (!thread) {
 		g_warning (G_STRLOC ": %s", error->message);
 		g_error_free (error);
 
 		/* notify listeners of the error */
 		g_signal_emit (G_OBJECT (ecal), e_cal_signals[CAL_OPENED], 0, E_CALENDAR_STATUS_OTHER_ERROR);
+	} else {
+		g_thread_unref (thread);
 	}
 }
 
@@ -1746,18 +1750,18 @@ e_cal_remove (ECal *ecal, GError **error)
 
 	priv = ecal->priv;
 	
-	g_mutex_lock (ecal->priv->mutex);
+	g_mutex_lock (&ecal->priv->mutex);
 
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 
 	our_op = e_calendar_new_op (ecal);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (ecal->priv->mutex);
+	g_mutex_unlock (&ecal->priv->mutex);
 
 
 	CORBA_exception_init (&ev);
@@ -1765,7 +1769,7 @@ e_cal_remove (ECal *ecal, GError **error)
 	GNOME_Evolution_Calendar_Cal_remove (priv->cal, &ev);
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		CORBA_exception_free (&ev);
@@ -1779,12 +1783,12 @@ e_cal_remove (ECal *ecal, GError **error)
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	status = our_op->status;
 	
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	E_CALENDAR_CHECK_STATUS (status, error);
@@ -1972,23 +1976,23 @@ e_cal_is_read_only (ECal *ecal, gboolean *read_only, GError **error)
 
 	priv = ecal->priv;
 	
-	g_mutex_lock (ecal->priv->mutex);
+	g_mutex_lock (&ecal->priv->mutex);
 
 	if (ecal->priv->load_state != E_CAL_LOAD_LOADED) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_URI_NOT_LOADED, error);
 	}
 
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 
 	our_op = e_calendar_new_op (ecal);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (ecal->priv->mutex);
+	g_mutex_unlock (&ecal->priv->mutex);
 
 
 	CORBA_exception_init (&ev);
@@ -1996,7 +2000,7 @@ e_cal_is_read_only (ECal *ecal, gboolean *read_only, GError **error)
 	GNOME_Evolution_Calendar_Cal_isReadOnly (priv->cal, &ev);
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		CORBA_exception_free (&ev);
@@ -2010,13 +2014,13 @@ e_cal_is_read_only (ECal *ecal, gboolean *read_only, GError **error)
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	status = our_op->status;
 	*read_only = our_op->bool;
 	
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	E_CALENDAR_CHECK_STATUS (status, error);
@@ -2046,23 +2050,23 @@ e_cal_get_cal_address (ECal *ecal, char **cal_address, GError **error)
 
 	priv = ecal->priv;
 	
-	g_mutex_lock (ecal->priv->mutex);
+	g_mutex_lock (&ecal->priv->mutex);
 
 	if (ecal->priv->load_state != E_CAL_LOAD_LOADED) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_URI_NOT_LOADED, error);
 	}
 
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 
 	our_op = e_calendar_new_op (ecal);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (ecal->priv->mutex);
+	g_mutex_unlock (&ecal->priv->mutex);
 
 
 	CORBA_exception_init (&ev);
@@ -2070,7 +2074,7 @@ e_cal_get_cal_address (ECal *ecal, char **cal_address, GError **error)
 	GNOME_Evolution_Calendar_Cal_getCalAddress (priv->cal, &ev);
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		CORBA_exception_free (&ev);
@@ -2084,13 +2088,13 @@ e_cal_get_cal_address (ECal *ecal, char **cal_address, GError **error)
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	status = our_op->status;
 	*cal_address = our_op->string;
 	
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	E_CALENDAR_CHECK_STATUS (status, error);
@@ -2108,23 +2112,23 @@ e_cal_get_alarm_email_address (ECal *ecal, char **alarm_address, GError **error)
 
 	priv = ecal->priv;
 
-	g_mutex_lock (ecal->priv->mutex);
+	g_mutex_lock (&ecal->priv->mutex);
 
 	if (ecal->priv->load_state != E_CAL_LOAD_LOADED) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_URI_NOT_LOADED, error);
 	}
 
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 
 	our_op = e_calendar_new_op (ecal);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (ecal->priv->mutex);
+	g_mutex_unlock (&ecal->priv->mutex);
 
 
 	CORBA_exception_init (&ev);
@@ -2132,7 +2136,7 @@ e_cal_get_alarm_email_address (ECal *ecal, char **alarm_address, GError **error)
 	GNOME_Evolution_Calendar_Cal_getAlarmEmailAddress (priv->cal, &ev);
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		CORBA_exception_free (&ev);
@@ -2146,13 +2150,13 @@ e_cal_get_alarm_email_address (ECal *ecal, char **alarm_address, GError **error)
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	status = our_op->status;
 	*alarm_address = our_op->string;
 	
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	E_CALENDAR_CHECK_STATUS (status, error);
@@ -2170,23 +2174,23 @@ e_cal_get_ldap_attribute (ECal *ecal, char **ldap_attribute, GError **error)
 
 	priv = ecal->priv;
 
-	g_mutex_lock (ecal->priv->mutex);
+	g_mutex_lock (&ecal->priv->mutex);
 
 	if (ecal->priv->load_state != E_CAL_LOAD_LOADED) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_URI_NOT_LOADED, error);
 	}
 
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 
 	our_op = e_calendar_new_op (ecal);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (ecal->priv->mutex);
+	g_mutex_unlock (&ecal->priv->mutex);
 
 
 	CORBA_exception_init (&ev);
@@ -2194,7 +2198,7 @@ e_cal_get_ldap_attribute (ECal *ecal, char **ldap_attribute, GError **error)
 	GNOME_Evolution_Calendar_Cal_getLdapAttribute (priv->cal, &ev);
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		CORBA_exception_free (&ev);
@@ -2208,13 +2212,13 @@ e_cal_get_ldap_attribute (ECal *ecal, char **ldap_attribute, GError **error)
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	status = our_op->status;
 	*ldap_attribute = our_op->string;
 	
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	E_CALENDAR_CHECK_STATUS (status, error);
@@ -2233,23 +2237,23 @@ load_static_capabilities (ECal *ecal, GError **error)
 	if (priv->capabilities)
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_OK, error);
 
-	g_mutex_lock (ecal->priv->mutex);
+	g_mutex_lock (&ecal->priv->mutex);
 
 	if (ecal->priv->load_state != E_CAL_LOAD_LOADED) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_URI_NOT_LOADED, error);
 	}
 
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 
 	our_op = e_calendar_new_op (ecal);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (ecal->priv->mutex);
+	g_mutex_unlock (&ecal->priv->mutex);
 
 
 	CORBA_exception_init (&ev);
@@ -2257,7 +2261,7 @@ load_static_capabilities (ECal *ecal, GError **error)
 	GNOME_Evolution_Calendar_Cal_getStaticCapabilities (priv->cal, &ev);
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		CORBA_exception_free (&ev);
@@ -2271,13 +2275,13 @@ load_static_capabilities (ECal *ecal, GError **error)
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	status = our_op->status;
 	priv->capabilities = our_op->string;
 	
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	E_CALENDAR_CHECK_STATUS (status, error);
@@ -2391,30 +2395,30 @@ e_cal_get_default_object (ECal *ecal, icalcomponent **icalcomp, GError **error)
 
 	priv = ecal->priv;
 
-	g_mutex_lock (ecal->priv->mutex);
+	g_mutex_lock (&ecal->priv->mutex);
 
 	if (ecal->priv->load_state != E_CAL_LOAD_LOADED) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_URI_NOT_LOADED, error);
 	}
 
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 
 	our_op = e_calendar_new_op (ecal);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (ecal->priv->mutex);
+	g_mutex_unlock (&ecal->priv->mutex);
 
 	CORBA_exception_init (&ev);
 
 	GNOME_Evolution_Calendar_Cal_getDefaultObject (priv->cal, &ev);
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		CORBA_exception_free (&ev);
@@ -2428,7 +2432,7 @@ e_cal_get_default_object (ECal *ecal, icalcomponent **icalcomp, GError **error)
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	status = our_op->status;
         if (status != E_CALENDAR_STATUS_OK) {
@@ -2441,7 +2445,7 @@ e_cal_get_default_object (ECal *ecal, icalcomponent **icalcomp, GError **error)
 	g_free (our_op->string);
 
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	E_CALENDAR_CHECK_STATUS (status, error);
@@ -2472,30 +2476,30 @@ e_cal_get_object (ECal *ecal, const char *uid, const char *rid, icalcomponent **
 
 	priv = ecal->priv;
 
-	g_mutex_lock (ecal->priv->mutex);
+	g_mutex_lock (&ecal->priv->mutex);
 
 	if (ecal->priv->load_state != E_CAL_LOAD_LOADED) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_URI_NOT_LOADED, error);
 	}
 
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 
 	our_op = e_calendar_new_op (ecal);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (ecal->priv->mutex);
+	g_mutex_unlock (&ecal->priv->mutex);
 
 	CORBA_exception_init (&ev);
 
 	GNOME_Evolution_Calendar_Cal_getObject (priv->cal, uid, rid ? rid : "", &ev);
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		CORBA_exception_free (&ev);
@@ -2509,7 +2513,7 @@ e_cal_get_object (ECal *ecal, const char *uid, const char *rid, icalcomponent **
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	status = our_op->status;
         if (status != E_CALENDAR_STATUS_OK){ 
@@ -2540,6 +2544,8 @@ e_cal_get_object (ECal *ecal, const char *uid, const char *rid, icalcomponent **
 				case E_CAL_SOURCE_TYPE_JOURNAL :
 					subcomp = icalcomponent_get_first_component (tmp_icalcomp, ICAL_VJOURNAL_COMPONENT);
 					break;
+				default :
+					break;
 				}
 
 				/* we are only interested in the first component */
@@ -2553,7 +2559,7 @@ e_cal_get_object (ECal *ecal, const char *uid, const char *rid, icalcomponent **
 	g_free (our_op->string);
 
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	E_CALENDAR_CHECK_STATUS (status, error);
@@ -2585,30 +2591,30 @@ e_cal_get_objects_for_uid (ECal *ecal, const char *uid, GList **objects, GError 
 	priv = ecal->priv;
 	*objects = NULL;
 
-	g_mutex_lock (ecal->priv->mutex);
+	g_mutex_lock (&ecal->priv->mutex);
 
 	if (ecal->priv->load_state != E_CAL_LOAD_LOADED) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_URI_NOT_LOADED, error);
 	}
 
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 
 	our_op = e_calendar_new_op (ecal);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (ecal->priv->mutex);
+	g_mutex_unlock (&ecal->priv->mutex);
 
 	CORBA_exception_init (&ev);
 
 	GNOME_Evolution_Calendar_Cal_getObject (priv->cal, uid, "", &ev);
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		CORBA_exception_free (&ev);
@@ -2622,7 +2628,7 @@ e_cal_get_objects_for_uid (ECal *ecal, const char *uid, GList **objects, GError 
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	status = our_op->status;
         if (status != E_CALENDAR_STATUS_OK){ 
@@ -2658,6 +2664,9 @@ e_cal_get_objects_for_uid (ECal *ecal, const char *uid, GList **objects, GError 
 				case E_CAL_SOURCE_TYPE_JOURNAL :
 					kind_to_find = ICAL_VJOURNAL_COMPONENT;
 					break;
+				default :
+					kind_to_find = ICAL_NO_COMPONENT;
+					break;
 				}
 
 				*objects = NULL;
@@ -2676,7 +2685,7 @@ e_cal_get_objects_for_uid (ECal *ecal, const char *uid, GList **objects, GError 
 	g_free (our_op->string);
 
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	E_CALENDAR_CHECK_STATUS (status, error);
@@ -2710,23 +2719,23 @@ e_cal_get_changes (ECal *ecal, const char *change_id, GList **changes, GError **
 	e_return_error_if_fail (ecal && E_IS_CAL (ecal), E_CALENDAR_STATUS_INVALID_ARG);	
 	e_return_error_if_fail (change_id, E_CALENDAR_STATUS_INVALID_ARG);
 
-	g_mutex_lock (ecal->priv->mutex);
+	g_mutex_lock (&ecal->priv->mutex);
 
 	if (ecal->priv->load_state != E_CAL_LOAD_LOADED) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_URI_NOT_LOADED, error);
 	}
 
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 
 	our_op = e_calendar_new_op (ecal);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (ecal->priv->mutex);
+	g_mutex_unlock (&ecal->priv->mutex);
 
 	CORBA_exception_init (&ev);
 
@@ -2734,7 +2743,7 @@ e_cal_get_changes (ECal *ecal, const char *change_id, GList **changes, GError **
 
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		CORBA_exception_free (&ev);
@@ -2748,13 +2757,13 @@ e_cal_get_changes (ECal *ecal, const char *change_id, GList **changes, GError **
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	status = our_op->status;
 	*changes = our_op->list;
 
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	E_CALENDAR_CHECK_STATUS (status, error);
@@ -2801,23 +2810,23 @@ e_cal_get_object_list (ECal *ecal, const char *query, GList **objects, GError **
 	e_return_error_if_fail (ecal && E_IS_CAL (ecal), E_CALENDAR_STATUS_INVALID_ARG);	
 	e_return_error_if_fail (query, E_CALENDAR_STATUS_INVALID_ARG);
 
-	g_mutex_lock (ecal->priv->mutex);
+	g_mutex_lock (&ecal->priv->mutex);
 
 	if (ecal->priv->load_state != E_CAL_LOAD_LOADED) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_URI_NOT_LOADED, error);
 	}
 
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 
 	our_op = e_calendar_new_op (ecal);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (ecal->priv->mutex);
+	g_mutex_unlock (&ecal->priv->mutex);
 
 	CORBA_exception_init (&ev);
 
@@ -2825,7 +2834,7 @@ e_cal_get_object_list (ECal *ecal, const char *query, GList **objects, GError **
 
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		CORBA_exception_free (&ev);
@@ -2839,13 +2848,13 @@ e_cal_get_object_list (ECal *ecal, const char *query, GList **objects, GError **
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	status = our_op->status;
 	*objects = our_op->list;
 
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	E_CALENDAR_CHECK_STATUS (status, error);
@@ -2915,23 +2924,23 @@ e_cal_get_free_busy (ECal *ecal, GList *users, time_t start, time_t end,
 
 	e_return_error_if_fail (ecal && E_IS_CAL (ecal), E_CALENDAR_STATUS_INVALID_ARG);
 
-	g_mutex_lock (ecal->priv->mutex);
+	g_mutex_lock (&ecal->priv->mutex);
 
 	if (ecal->priv->load_state != E_CAL_LOAD_LOADED) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_URI_NOT_LOADED, error);
 	}
 
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 
 	our_op = e_calendar_new_op (ecal);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (ecal->priv->mutex);
+	g_mutex_unlock (&ecal->priv->mutex);
 
 	/* create the CORBA user list to be passed to the backend */
 	len = g_list_length (users);
@@ -2950,7 +2959,7 @@ e_cal_get_free_busy (ECal *ecal, GList *users, time_t start, time_t end,
 	
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		CORBA_exception_free (&ev);
@@ -2964,13 +2973,13 @@ e_cal_get_free_busy (ECal *ecal, GList *users, time_t start, time_t end,
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	status = our_op->status;
 	*freebusy = our_op->list;
 
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	E_CALENDAR_CHECK_STATUS (status, error);
@@ -2988,7 +2997,7 @@ add_instance (ECalComponent *comp, time_t start, time_t end, gpointer data)
 {
 	GList **list;
 	struct comp_instance *ci;
-	struct icaltimetype itt, itt_start;
+	struct icaltimetype itt;
 	icalcomponent *icalcomp;
 
 	list = data;
@@ -2996,7 +3005,6 @@ add_instance (ECalComponent *comp, time_t start, time_t end, gpointer data)
 	ci = g_new (struct comp_instance, 1);
 
 	icalcomp = icalcomponent_new_clone (e_cal_component_get_icalcomponent (comp));
-	itt_start = icalcomponent_get_dtstart (icalcomp);
 
 	/* set the RECUR-ID for the instance */
 	if (e_cal_util_component_has_recurrences (icalcomp)) {
@@ -3282,7 +3290,6 @@ e_cal_generate_instances_for_object (ECal *ecal, icalcomponent *icalcomp,
 				     time_t start, time_t end,
 				     ECalRecurInstanceFn cb, gpointer cb_data)
 {
-	ECalPrivate *priv;
 	ECalComponent *comp;
 	const char *uid, *rid;
 	gboolean result;
@@ -3292,8 +3299,6 @@ e_cal_generate_instances_for_object (ECal *ecal, icalcomponent *icalcomp,
 	g_return_if_fail (start >= 0);
 	g_return_if_fail (end >= 0);
 	g_return_if_fail (cb != NULL);
-
-	priv = ecal->priv;
 
 	comp = e_cal_component_new ();
 	e_cal_component_set_icalcomponent (comp, icalcomponent_new_clone (icalcomp));
@@ -3416,8 +3421,7 @@ e_cal_get_alarms_in_range (ECal *ecal, time_t start, time_t end)
 
 	alarms = build_component_alarms_list (ecal, object_list, start, end);
 
-	g_list_foreach (object_list, (GFunc) icalcomponent_free, NULL);
-	g_list_free (object_list);
+	g_list_free_full (object_list, (GDestroyNotify) icalcomponent_free);
 	g_free (sexp);
 
 	return alarms;
@@ -3532,23 +3536,23 @@ e_cal_discard_alarm (ECal *ecal, ECalComponent *comp, const char *auid, GError *
 
 	priv = ecal->priv;
 
-	g_mutex_lock (ecal->priv->mutex);
+	g_mutex_lock (&ecal->priv->mutex);
 
 	if (ecal->priv->load_state != E_CAL_LOAD_LOADED) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_URI_NOT_LOADED, error);
 	}
 
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 
 	our_op = e_calendar_new_op (ecal);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (ecal->priv->mutex);
+	g_mutex_unlock (&ecal->priv->mutex);
 
 	e_cal_component_get_uid (comp, &uid);
 
@@ -3557,7 +3561,7 @@ e_cal_discard_alarm (ECal *ecal, ECalComponent *comp, const char *auid, GError *
 	GNOME_Evolution_Calendar_Cal_discardAlarm (priv->cal, uid, auid, &ev);
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		CORBA_exception_free (&ev);
@@ -3571,12 +3575,12 @@ e_cal_discard_alarm (ECal *ecal, ECalComponent *comp, const char *auid, GError *
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	status = our_op->status;
 	
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	E_CALENDAR_CHECK_STATUS (status, error);
@@ -3678,12 +3682,9 @@ e_cal_get_component_as_string_internal (ECal *ecal,
 {
 	GHashTable *timezone_hash;
 	GString *vcal_string;
-	int initial_vcal_string_len;
+	gsize initial_vcal_string_len;
 	ForeachTZIDCallbackData cbdata;
 	char *obj_string;
-	ECalPrivate *priv;
-
-	priv = ecal->priv;
 
 	timezone_hash = g_hash_table_new (g_str_hash, g_str_equal);
 
@@ -3765,30 +3766,30 @@ e_cal_create_object (ECal *ecal, icalcomponent *icalcomp, char **uid, GError **e
 
 	priv = ecal->priv;
 
-	g_mutex_lock (ecal->priv->mutex);
+	g_mutex_lock (&ecal->priv->mutex);
 
 	if (ecal->priv->load_state != E_CAL_LOAD_LOADED) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_URI_NOT_LOADED, error);
 	}
 
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 
 	our_op = e_calendar_new_op (ecal);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (ecal->priv->mutex);
+	g_mutex_unlock (&ecal->priv->mutex);
 
 	CORBA_exception_init (&ev);
 
 	GNOME_Evolution_Calendar_Cal_createObject (priv->cal, icalcomponent_as_ical_string (icalcomp), &ev);
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		CORBA_exception_free (&ev);
@@ -3802,14 +3803,14 @@ e_cal_create_object (ECal *ecal, icalcomponent *icalcomp, char **uid, GError **e
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	status = our_op->status;
 	if (uid)
 		*uid = our_op->uid;
 	
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	E_CALENDAR_CHECK_STATUS (status, error);
@@ -3828,30 +3829,30 @@ e_cal_modify_object (ECal *ecal, icalcomponent *icalcomp, CalObjModType mod, GEr
 
 	priv = ecal->priv;
 
-	g_mutex_lock (ecal->priv->mutex);
+	g_mutex_lock (&ecal->priv->mutex);
 
 	if (ecal->priv->load_state != E_CAL_LOAD_LOADED) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_URI_NOT_LOADED, error);
 	}
 
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 
 	our_op = e_calendar_new_op (ecal);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (ecal->priv->mutex);
+	g_mutex_unlock (&ecal->priv->mutex);
 
 	CORBA_exception_init (&ev);
 
 	GNOME_Evolution_Calendar_Cal_modifyObject (priv->cal, icalcomponent_as_ical_string (icalcomp), mod, &ev);
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		CORBA_exception_free (&ev);
@@ -3865,12 +3866,12 @@ e_cal_modify_object (ECal *ecal, icalcomponent *icalcomp, CalObjModType mod, GEr
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	status = our_op->status;
 	
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	E_CALENDAR_CHECK_STATUS (status, error);
@@ -3890,23 +3891,23 @@ e_cal_remove_object_with_mod (ECal *ecal, const char *uid,
 
 	priv = ecal->priv;
 
-	g_mutex_lock (ecal->priv->mutex);
+	g_mutex_lock (&ecal->priv->mutex);
 
 	if (ecal->priv->load_state != E_CAL_LOAD_LOADED) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_URI_NOT_LOADED, error);
 	}
 
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 
 	our_op = e_calendar_new_op (ecal);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (ecal->priv->mutex);
+	g_mutex_unlock (&ecal->priv->mutex);
 
 
 	CORBA_exception_init (&ev);
@@ -3914,7 +3915,7 @@ e_cal_remove_object_with_mod (ECal *ecal, const char *uid,
 	GNOME_Evolution_Calendar_Cal_removeObject (priv->cal, uid, rid ? rid : "", mod, &ev);
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		CORBA_exception_free (&ev);
@@ -3928,12 +3929,12 @@ e_cal_remove_object_with_mod (ECal *ecal, const char *uid,
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	status = our_op->status;
 	
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	E_CALENDAR_CHECK_STATUS (status, error);
@@ -3985,30 +3986,30 @@ e_cal_receive_objects (ECal *ecal, icalcomponent *icalcomp, GError **error)
 
 	priv = ecal->priv;
 
-	g_mutex_lock (ecal->priv->mutex);
+	g_mutex_lock (&ecal->priv->mutex);
 
 	if (ecal->priv->load_state != E_CAL_LOAD_LOADED) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_URI_NOT_LOADED, error);
 	}
 
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 
 	our_op = e_calendar_new_op (ecal);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (ecal->priv->mutex);
+	g_mutex_unlock (&ecal->priv->mutex);
 
 	CORBA_exception_init (&ev);
 
 	GNOME_Evolution_Calendar_Cal_receiveObjects (priv->cal, icalcomponent_as_ical_string (icalcomp), &ev);
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		CORBA_exception_free (&ev);
@@ -4022,12 +4023,12 @@ e_cal_receive_objects (ECal *ecal, icalcomponent *icalcomp, GError **error)
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	status = our_op->status;
 	
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	E_CALENDAR_CHECK_STATUS (status, error);
@@ -4045,30 +4046,30 @@ e_cal_send_objects (ECal *ecal, icalcomponent *icalcomp, GList **users, icalcomp
 
 	priv = ecal->priv;
 
-	g_mutex_lock (ecal->priv->mutex);
+	g_mutex_lock (&ecal->priv->mutex);
 
 	if (ecal->priv->load_state != E_CAL_LOAD_LOADED) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_URI_NOT_LOADED, error);
 	}
 
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 
 	our_op = e_calendar_new_op (ecal);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (ecal->priv->mutex);
+	g_mutex_unlock (&ecal->priv->mutex);
 
 	CORBA_exception_init (&ev);
 
 	GNOME_Evolution_Calendar_Cal_sendObjects (priv->cal, icalcomponent_as_ical_string (icalcomp), &ev);
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		CORBA_exception_free (&ev);
@@ -4082,28 +4083,26 @@ e_cal_send_objects (ECal *ecal, icalcomponent *icalcomp, GList **users, icalcomp
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	status = our_op->status;
 	*users = our_op->list;
 	if (status != E_CALENDAR_STATUS_OK) {
 		*modified_icalcomp = NULL;
-		g_list_foreach (*users, (GFunc) g_free, NULL);
-		g_list_free (*users);
+		g_list_free_full (*users, g_free);
 		*users = NULL;
 	} else {
 		*modified_icalcomp = icalparser_parse_string (our_op->string);
 		if (!(*modified_icalcomp)) {
 			status = E_CALENDAR_STATUS_INVALID_OBJECT;
-			g_list_foreach (*users, (GFunc) g_free, NULL);
-			g_list_free (*users);
+			g_list_free_full (*users, g_free);
 			*users = NULL;
 		}		
 	}
 	g_free (our_op->string);
 	
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	E_CALENDAR_CHECK_STATUS (status, error);
@@ -4123,23 +4122,23 @@ e_cal_get_timezone (ECal *ecal, const char *tzid, icaltimezone **zone, GError **
 
 	priv = ecal->priv;
 
-	g_mutex_lock (priv->mutex);
+	g_mutex_lock (&priv->mutex);
 
 	if (ecal->priv->load_state != E_CAL_LOAD_LOADED) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_URI_NOT_LOADED, error);
 	}
 
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 
 	our_op = e_calendar_new_op (ecal);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (priv->mutex);
+	g_mutex_unlock (&priv->mutex);
 
 	/* Check for well known zones and in the cache */
 	*zone = NULL;
@@ -4147,7 +4146,7 @@ e_cal_get_timezone (ECal *ecal, const char *tzid, icaltimezone **zone, GError **
 	/* If tzid is NULL or "" we return NULL, since it is a 'local time'. */
 	if (!tzid || !tzid[0]) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		*zone = NULL;
@@ -4165,7 +4164,7 @@ e_cal_get_timezone (ECal *ecal, const char *tzid, icaltimezone **zone, GError **
 	
 	if (*zone) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_OK, error);	
@@ -4177,7 +4176,7 @@ e_cal_get_timezone (ECal *ecal, const char *tzid, icaltimezone **zone, GError **
 	GNOME_Evolution_Calendar_Cal_getTimezone (priv->cal, tzid, &ev);
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		CORBA_exception_free (&ev);
@@ -4191,7 +4190,7 @@ e_cal_get_timezone (ECal *ecal, const char *tzid, icaltimezone **zone, GError **
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	status = our_op->status;
         if (status != E_CALENDAR_STATUS_OK){ 
@@ -4205,7 +4204,7 @@ e_cal_get_timezone (ECal *ecal, const char *tzid, icaltimezone **zone, GError **
 	
 	if (!icalcomp) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		E_CALENDAR_CHECK_STATUS (status, error);
@@ -4216,7 +4215,7 @@ e_cal_get_timezone (ECal *ecal, const char *tzid, icaltimezone **zone, GError **
 		icaltimezone_free (*zone, 1);
 
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_OBJECT_NOT_FOUND, error);
@@ -4226,7 +4225,7 @@ e_cal_get_timezone (ECal *ecal, const char *tzid, icaltimezone **zone, GError **
 	g_hash_table_insert (priv->timezones, icaltimezone_get_tzid (*zone), *zone);
 
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	E_CALENDAR_CHECK_STATUS (status, error);
@@ -4257,29 +4256,29 @@ e_cal_add_timezone (ECal *ecal, icaltimezone *izone, GError **error)
 	
 	priv = ecal->priv;
 
-	g_mutex_lock (priv->mutex);
+	g_mutex_lock (&priv->mutex);
 
 	if (ecal->priv->load_state != E_CAL_LOAD_LOADED) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_URI_NOT_LOADED, error);
 	}
 
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 
 	our_op = e_calendar_new_op (ecal);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (priv->mutex);
+	g_mutex_unlock (&priv->mutex);
 
 	/* Make sure we have a valid component - UTC doesn't, nor do
 	 * we really have to add it */
 	if (izone == icaltimezone_get_utc_timezone ()) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 		
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_OK, error);
@@ -4288,7 +4287,7 @@ e_cal_add_timezone (ECal *ecal, icaltimezone *izone, GError **error)
 	icalcomp = icaltimezone_get_component (izone);
 	if (!icalcomp) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_INVALID_ARG, error);
@@ -4303,7 +4302,7 @@ e_cal_add_timezone (ECal *ecal, icaltimezone *izone, GError **error)
 	GNOME_Evolution_Calendar_Cal_addTimezone (priv->cal, tzobj, &ev);
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		CORBA_exception_free (&ev);
@@ -4317,12 +4316,12 @@ e_cal_add_timezone (ECal *ecal, icaltimezone *izone, GError **error)
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	status = our_op->status;
 	
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	E_CALENDAR_CHECK_STATUS (status, error);
@@ -4350,23 +4349,23 @@ e_cal_get_query (ECal *ecal, const char *sexp, ECalView **query, GError **error)
 	e_return_error_if_fail (ecal && E_IS_CAL (ecal), E_CALENDAR_STATUS_INVALID_ARG);
 	e_return_error_if_fail (query, E_CALENDAR_STATUS_INVALID_ARG);
 
-	g_mutex_lock (ecal->priv->mutex);
+	g_mutex_lock (&ecal->priv->mutex);
 
 	if (ecal->priv->load_state != E_CAL_LOAD_LOADED) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_URI_NOT_LOADED, error);
 	}
 
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 
 	our_op = e_calendar_new_op (ecal);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (ecal->priv->mutex);
+	g_mutex_unlock (&ecal->priv->mutex);
 
 	CORBA_exception_init (&ev);
 
@@ -4375,7 +4374,7 @@ e_cal_get_query (ECal *ecal, const char *sexp, ECalView **query, GError **error)
 
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		CORBA_exception_free (&ev);
@@ -4389,7 +4388,7 @@ e_cal_get_query (ECal *ecal, const char *sexp, ECalView **query, GError **error)
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	status = our_op->status;
 	*query = our_op->query;
@@ -4397,7 +4396,7 @@ e_cal_get_query (ECal *ecal, const char *sexp, ECalView **query, GError **error)
 	bonobo_object_unref (BONOBO_OBJECT (our_op->listener));
 	
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	E_CALENDAR_CHECK_STATUS (status, error);
@@ -4461,23 +4460,23 @@ e_cal_set_default_timezone (ECal *ecal, icaltimezone *zone, GError **error)
 	if (!e_cal_ensure_timezone_on_server (ecal, zone, error))
 		return FALSE;
 
-	g_mutex_lock (priv->mutex);
+	g_mutex_lock (&priv->mutex);
 
 	if (ecal->priv->load_state != E_CAL_LOAD_LOADED) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_URI_NOT_LOADED, error);
 	}
 
 	if (ecal->priv->current_op != NULL) {
-		g_mutex_unlock (ecal->priv->mutex);
+		g_mutex_unlock (&ecal->priv->mutex);
 		E_CALENDAR_CHECK_STATUS (E_CALENDAR_STATUS_BUSY, error);
 	}
 
 	our_op = e_calendar_new_op (ecal);
 
-	g_mutex_lock (our_op->mutex);
+	g_mutex_lock (&our_op->mutex);
 
-	g_mutex_unlock (priv->mutex);
+	g_mutex_unlock (&priv->mutex);
 
 	/* FIXME Adding it to the server to change the tzid */
 	tzid = icaltimezone_get_tzid (zone);
@@ -4488,7 +4487,7 @@ e_cal_set_default_timezone (ECal *ecal, icaltimezone *zone, GError **error)
 	GNOME_Evolution_Calendar_Cal_setDefaultTimezone (priv->cal, tzid, &ev);
 	if (BONOBO_EX (&ev)) {
 		e_calendar_remove_op (ecal, our_op);
-		g_mutex_unlock (our_op->mutex);
+		g_mutex_unlock (&our_op->mutex);
 		e_calendar_free_op (our_op);
 
 		CORBA_exception_free (&ev);
@@ -4502,19 +4501,19 @@ e_cal_set_default_timezone (ECal *ecal, icaltimezone *zone, GError **error)
 
 	/* wait for something to happen (both cancellation and a
 	   successful response will notity us via our cv */
-	g_cond_wait (our_op->cond, our_op->mutex);
+	g_cond_wait (&our_op->cond, &our_op->mutex);
 
 	status = our_op->status;
 
 	/* set the default timezone internally if successful */
 	if (our_op->status == E_CALENDAR_STATUS_OK) {
-		g_mutex_lock (priv->mutex);
+		g_mutex_lock (&priv->mutex);
 		priv->default_zone = zone;
-		g_mutex_unlock (priv->mutex);
+		g_mutex_unlock (&priv->mutex);
 	}
 
 	e_calendar_remove_op (ecal, our_op);
-	g_mutex_unlock (our_op->mutex);
+	g_mutex_unlock (&our_op->mutex);
 	e_calendar_free_op (our_op);
 
 	E_CALENDAR_CHECK_STATUS (status, error);
@@ -4566,6 +4565,8 @@ e_cal_get_error_message (ECalendarStatus status)
 		return _("Authentication required");
 	case E_CALENDAR_STATUS_CORBA_EXCEPTION :
 		return _("A CORBA exception has occurred");
+	case E_CALENDAR_STATUS_INVALID_SERVER_VERSION :
+		return _("Invalid server version");
 	case E_CALENDAR_STATUS_OTHER_ERROR :
 		return _("Unknown error");
 	case E_CALENDAR_STATUS_OK :

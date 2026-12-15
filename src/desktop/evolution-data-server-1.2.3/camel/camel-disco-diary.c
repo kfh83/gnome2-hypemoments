@@ -49,7 +49,7 @@ camel_disco_diary_class_init (CamelDiscoDiaryClass *camel_disco_diary_class)
 }
 
 static void
-camel_disco_diary_init (CamelDiscoDiary *diary)
+camel_disco_diary_init (CamelDiscoDiary *diary, CamelObjectClass *klass)
 {
 	diary->folders = g_hash_table_new (g_str_hash, g_str_equal);
 	diary->uidmap = g_hash_table_new (g_str_hash, g_str_equal);
@@ -106,7 +106,8 @@ camel_disco_diary_get_type (void)
 static int
 diary_encode_uids (CamelDiscoDiary *diary, GPtrArray *uids)
 {
-	int i, status;
+	guint i;
+	int status;
 
 	status = camel_file_util_encode_uint32 (diary->file, uids->len);
 	for (i = 0; status != -1 && i < uids->len; i++)
@@ -359,7 +360,7 @@ camel_disco_diary_replay (CamelDiscoDiary *diary, CamelException *ex)
 			CamelFolder *source, *destination;
 			GPtrArray *uids, *ret_uids;
 			guint32 delete_originals;
-			int i;
+			guint i;
 
 			source = diary_decode_folder (diary);
 			destination = diary_decode_folder (diary);

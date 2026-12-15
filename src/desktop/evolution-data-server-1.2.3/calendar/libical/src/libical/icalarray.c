@@ -40,7 +40,7 @@
 
 
 static void icalarray_expand		(icalarray	*array,
-					 int		 space_needed);
+					 unsigned int	 space_needed);
 
 /** @brief Constructor
  */
@@ -96,7 +96,7 @@ icalarray_element_at		(icalarray	*array,
 				 int		 position)
 {
     assert (position >= 0);
-    assert (position < array->num_elements);
+    assert ((unsigned int) position < array->num_elements);
 
     return (char *)(array->data) + (position * array->element_size);
 }
@@ -110,7 +110,7 @@ icalarray_remove_element_at	(icalarray	*array,
     int elements_to_move;
 
     assert (position >= 0);
-    assert (position < array->num_elements);
+    assert ((unsigned int) position < array->num_elements);
 
     dest = (char *)array->data + (position * array->element_size);
     elements_to_move = array->num_elements - position - 1;
@@ -134,25 +134,23 @@ icalarray_sort			(icalarray	*array,
 
 static void
 icalarray_expand		(icalarray	*array,
-				 int		 space_needed)
+				 unsigned int	 space_needed)
 {
-    int new_space_allocated;
+    unsigned int new_space_allocated;
     void *new_data;
 
     new_space_allocated = array->space_allocated + array->increment_size;
 
-    if (space_needed > array->increment_size) 
+    if (space_needed > array->increment_size)
 	new_space_allocated += space_needed;
 
-	/*
-    new_data = realloc (array->data,
-			new_space_allocated * array->element_size);
-	*/
-	new_data = malloc(new_space_allocated * array->element_size);
-	memcpy(new_data,array->data,array->element_size*array->space_allocated);
-	free(array->data);
+    new_data = malloc(new_space_allocated * array->element_size);
 
     if (new_data) {
+	if (array->data) {
+	    memcpy(new_data, array->data, array->element_size * array->space_allocated);
+	    free(array->data);
+	}
 	array->data = new_data;
 	array->space_allocated = new_space_allocated;
     } else {
