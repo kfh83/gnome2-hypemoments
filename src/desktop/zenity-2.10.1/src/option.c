@@ -127,6 +127,12 @@ GOptionEntry general_options[] = {
     N_("HEIGHT")
   },
   {
+    NULL,
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    NULL,
+    NULL,
     NULL
   }
 };
@@ -187,6 +193,12 @@ GOptionEntry calendar_options[] = {
     NULL
   },
   {
+    NULL,
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    NULL,
+    NULL,
     NULL
   } 
 };
@@ -229,7 +241,13 @@ GOptionEntry entry_options[] = {
     NULL
   },
   { 
-    NULL 
+    NULL,
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    NULL,
+    NULL,
+    NULL
   } 
 };
 
@@ -254,7 +272,13 @@ GOptionEntry error_options[] = {
     NULL
   },
   { 
-    NULL 
+    NULL,
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    NULL,
+    NULL,
+    NULL
   } 
 };
 
@@ -278,7 +302,13 @@ GOptionEntry info_options[] = {
     NULL
   },
   { 
-    NULL 
+    NULL,
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    NULL,
+    NULL,
+    NULL
   }
 };
 
@@ -338,7 +368,13 @@ GOptionEntry file_selection_options[] = {
     N_("SEPARATOR")
   },
   { 
-    NULL 
+    NULL,
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    NULL,
+    NULL,
+    NULL
   } 
 };
 
@@ -416,7 +452,13 @@ GOptionEntry list_options[] = {
     NULL
   },
   { 
-    NULL 
+    NULL,
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    NULL,
+    NULL,
+    NULL
   } 
 };
 
@@ -449,7 +491,13 @@ GOptionEntry notification_options[] = {
     NULL
   },
   { 
-    NULL 
+    NULL,
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    NULL,
+    NULL,
+    NULL
   }
 };
 
@@ -501,7 +549,13 @@ GOptionEntry progress_options[] = {
     NULL
   },
   { 
-    NULL 
+    NULL,
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    NULL,
+    NULL,
+    NULL
   }
 };
 
@@ -525,7 +579,13 @@ GOptionEntry question_options[] = {
     NULL
   },
   { 
-    NULL 
+    NULL,
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    NULL,
+    NULL,
+    NULL
   }
 };
 
@@ -558,7 +618,13 @@ GOptionEntry text_options[] = {
     NULL
   },
   { 
-    NULL 
+    NULL,
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    NULL,
+    NULL,
+    NULL
   }
 };
 
@@ -582,7 +648,13 @@ GOptionEntry warning_options[] = {
     NULL
   },
   { 
-    NULL 
+    NULL,
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    NULL,
+    NULL,
+    NULL
   }
 };
 
@@ -606,7 +678,13 @@ GOptionEntry miscellaneous_options[] = {
     NULL
   },
   { 
-    NULL 
+    NULL,
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    NULL,
+    NULL,
+    NULL
   }
 };
 
@@ -882,8 +960,6 @@ zenity_calendar_post_callback (GOptionContext *context,
 		               gpointer	       data,
 		               GError        **error)
 {
-  int i;
-
   zenity_option_set_dialog_mode (zenity_calendar_active, MODE_CALENDAR);
 
   if (results->mode == MODE_CALENDAR) {

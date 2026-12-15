@@ -120,7 +120,7 @@ zenity_util_fill_file_buffer (GtkTextBuffer *buffer, const gchar *filename)
     gtk_text_buffer_insert (buffer, &iter, buf, leftover - buf);
 
     remaining = (buf + remaining + count) - leftover;
-    g_memmove (buf, leftover, remaining);
+    memmove (buf, leftover, remaining);
 
     if (remaining > 6 || count < to_read)
       break;
@@ -318,7 +318,7 @@ transient_get_xterm_toplevel (void)
   while (xterm != None && !transient_is_toplevel (xterm))
   {
     Window root, parent, *children;
-    int nchildren;
+    unsigned int nchildren;
     XQueryTree (dpy, xterm,
                 &root, &parent,
                 &children, &nchildren);

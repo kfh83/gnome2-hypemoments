@@ -142,10 +142,12 @@ zenity_tree_handle_stdin (GIOChannel  *channel,
       }
 
       if (toggles && column_count == 0) {
-        if (strcmp (g_strdown (zenity_util_strip_newline (string->str)), "true") == 0)
+        gchar *lower = g_ascii_strdown (zenity_util_strip_newline (string->str), -1);
+        if (strcmp (lower, "true") == 0)
           gtk_list_store_set (GTK_LIST_STORE (model), &iter, column_count, TRUE, -1);
 	else
           gtk_list_store_set (GTK_LIST_STORE (model), &iter, column_count, FALSE, -1);
+        g_free (lower);
       }
       else {
         gtk_list_store_set (GTK_LIST_STORE (model), &iter, column_count, zenity_util_strip_newline (string->str), -1);	
@@ -187,9 +189,9 @@ zenity_tree_fill_entries_from_stdin (GtkTreeView  *tree_view,
 {
   GIOChannel *channel;
 
-  g_object_set_data (G_OBJECT (tree_view), "n_columns", (gint *) n_columns);
-  g_object_set_data (G_OBJECT (tree_view), "toggles", (gint *) toggles);
-  g_object_set_data (G_OBJECT (tree_view), "editable", (gint *) editable); 
+  g_object_set_data (G_OBJECT (tree_view), "n_columns", GINT_TO_POINTER (n_columns));
+  g_object_set_data (G_OBJECT (tree_view), "toggles", GINT_TO_POINTER (toggles));
+  g_object_set_data (G_OBJECT (tree_view), "editable", GINT_TO_POINTER (editable));
 
   channel = g_io_channel_unix_new (0);
   g_io_channel_set_encoding (channel, NULL, NULL);
@@ -210,7 +212,7 @@ zenity_tree_fill_entries (GtkTreeView  *tree_view,
 
   model = gtk_tree_view_get_model (tree_view);
 
-  g_object_set_data (G_OBJECT (tree_view), "n_columns", (gint *) n_columns);
+  g_object_set_data (G_OBJECT (tree_view), "n_columns", GINT_TO_POINTER (n_columns));
 
   while (args[i] != NULL) {
     gint j;
@@ -220,10 +222,12 @@ zenity_tree_fill_entries (GtkTreeView  *tree_view,
     for (j = 0; j < n_columns; j++) {
 	
       if (toggles && j == 0) {
-        if (strcmp (g_strdown ((gchar *) args[i+j]), "true") == 0)
+        gchar *lower = g_ascii_strdown (args[i+j], -1);
+        if (strcmp (lower, "true") == 0)
           gtk_list_store_set (GTK_LIST_STORE (model), &iter, j, TRUE, -1);
 	else 
           gtk_list_store_set (GTK_LIST_STORE (model), &iter, j, FALSE, -1);
+        g_free (lower);
       }
       else
         gtk_list_store_set (GTK_LIST_STORE (model), &iter, j, args[i+j], -1);	
@@ -294,10 +298,12 @@ zenity_tree (ZenityData *data, ZenityTreeData *tree_data)
   n_columns = g_slist_length (tree_data->columns);
 
   if (tree_data->print_column) {
-    if (strcmp (g_strdown (tree_data->print_column), "all") == 0)
+    gchar *lower = g_ascii_strdown (tree_data->print_column, -1);
+    if (strcmp (lower, "all") == 0)
       print_all_columns = TRUE;
     else
       print_column_n = atoi (tree_data->print_column);
+    g_free (lower);
   }
 
   if (n_columns == 0) {
@@ -368,7 +374,7 @@ zenity_tree (ZenityData *data, ZenityTreeData *tree_data)
 				
         if (tree_data->radiobox) {
           g_object_set (G_OBJECT (cell_renderer), "radio", TRUE, NULL);
-          g_object_set_data (G_OBJECT (model), "radio", (gint *) 1);
+          g_object_set_data (G_OBJECT (model), "radio", GINT_TO_POINTER (1));
         }
 
 	g_signal_connect (cell_renderer, "toggled",
@@ -386,7 +392,7 @@ zenity_tree (ZenityData *data, ZenityTreeData *tree_data)
           g_signal_connect (G_OBJECT (cell_renderer), "edited",
                             G_CALLBACK (zenity_cell_edited_callback),
           gtk_tree_view_get_model (GTK_TREE_VIEW (tree_view)));
-          g_object_set_data (G_OBJECT (cell_renderer), "column", (gint *) column_index);
+          g_object_set_data (G_OBJECT (cell_renderer), "column", GINT_TO_POINTER (column_index));
 
           column = gtk_tree_view_column_new_with_attributes (tmp->data, 
                                                              cell_renderer, 
@@ -415,7 +421,7 @@ zenity_tree (ZenityData *data, ZenityTreeData *tree_data)
         g_signal_connect (G_OBJECT (cell_renderer), "edited",
                           G_CALLBACK (zenity_cell_edited_callback),
         gtk_tree_view_get_model (GTK_TREE_VIEW (tree_view)));
-        g_object_set_data (G_OBJECT (cell_renderer), "column", (gint *) column_index);
+        g_object_set_data (G_OBJECT (cell_renderer), "column", GINT_TO_POINTER (column_index));
 
         column = gtk_tree_view_column_new_with_attributes (tmp->data, 
                                                            cell_renderer, 
@@ -460,8 +466,9 @@ zenity_tree (ZenityData *data, ZenityTreeData *tree_data)
 }
 
 static void 
-zenity_tree_dialog_get_selected (GtkTreeModel *model, GtkTreePath *path_buf, GtkTreeIter *iter, GtkTreeView *tree_view)
+zenity_tree_dialog_get_selected (GtkTreeModel *model, GtkTreePath *path_buf, GtkTreeIter *iter, gpointer data)
 {
+  GtkTreeView *tree_view = GTK_TREE_VIEW (data);
   GValue value = {0, };
   gint n_columns, i;
 
@@ -486,8 +493,9 @@ zenity_tree_dialog_get_selected (GtkTreeModel *model, GtkTreePath *path_buf, Gtk
 }
 
 static gboolean
-zenity_tree_dialog_toggle_get_selected (GtkTreeModel *model, GtkTreePath *path, GtkTreeIter *iter, GtkTreeView *tree_view)
+zenity_tree_dialog_toggle_get_selected (GtkTreeModel *model, GtkTreePath *path, GtkTreeIter *iter, gpointer data)
 {
+  GtkTreeView *tree_view = GTK_TREE_VIEW (data);
   GValue toggle_value = {0, };
   gint n_columns, i;
 
@@ -534,7 +542,7 @@ zenity_tree_dialog_output (void)
   }
 
   g_free (separator);
-  g_slist_foreach (selected, (GFunc) g_free, NULL);
+  g_slist_free_full (selected, g_free);
   selected = NULL;
 }
 
@@ -552,12 +560,12 @@ zenity_tree_dialog_response (GtkWidget *widget, int response, gpointer data)
       model = gtk_tree_view_get_model (GTK_TREE_VIEW (tree_view));
 
       if (gtk_tree_model_get_column_type (model, 0) == G_TYPE_BOOLEAN)
-        gtk_tree_model_foreach (model, (GtkTreeModelForeachFunc) zenity_tree_dialog_toggle_get_selected,
+        gtk_tree_model_foreach (model, zenity_tree_dialog_toggle_get_selected,
                                 GTK_TREE_VIEW (tree_view));
       else {
         selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (tree_view));
         gtk_tree_selection_selected_foreach (selection, 
-                                             (GtkTreeSelectionForeachFunc) zenity_tree_dialog_get_selected, 
+                                             zenity_tree_dialog_get_selected, 
                                              GTK_TREE_VIEW (tree_view));
       }
       zenity_tree_dialog_output ();

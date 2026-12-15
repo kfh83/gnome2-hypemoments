@@ -159,9 +159,14 @@ zenity_notification_handle_stdin (GIOChannel  *channel,
 	continue;
       }
       /* split off the command and value */
-      command = g_strndup (string->str, colon - string->str);
-      command = g_strstrip (command);
-      g_strdown (command);
+      {
+	gchar *raw_command;
+
+	raw_command = g_strndup (string->str, colon - string->str);
+	g_strstrip (raw_command);
+	command = g_ascii_strdown (raw_command, -1);
+	g_free (raw_command);
+      }
 
       value = colon + 1;
       while (*value && g_ascii_isspace (*value)) value++;
@@ -174,7 +179,7 @@ zenity_notification_handle_stdin (GIOChannel  *channel,
 	if (pixbuf != NULL) {
 	  set_scaled_pixbuf (GTK_IMAGE (icon_image), pixbuf,
 			     GTK_ICON_SIZE_BUTTON);
-	  gdk_pixbuf_unref (pixbuf);
+	  g_object_unref (pixbuf);
 	} else {
 	  g_warning ("Could not load notification icon : %s", value);
 	}
@@ -241,7 +246,7 @@ zenity_notification (ZenityData *data, ZenityNotificationData *notification_data
   if (pixbuf) {
     set_scaled_pixbuf (GTK_IMAGE (icon_image), pixbuf,
 		       GTK_ICON_SIZE_BUTTON);
-    gdk_pixbuf_unref (pixbuf);
+    g_object_unref (pixbuf);
   } else {
     if (data->window_icon != NULL)  {
       g_warning ("Could not load notification icon : %s", data->window_icon);

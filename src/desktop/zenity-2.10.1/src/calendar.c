@@ -87,7 +87,7 @@ static void
 zenity_calendar_dialog_response (GtkWidget *widget, int response, gpointer data)
 {
   ZenityData *zen_data;
-  gint day, month, year;
+  guint day, month, year;
   gchar time_string[128];
   GDate *date = NULL;
 
@@ -95,8 +95,8 @@ zenity_calendar_dialog_response (GtkWidget *widget, int response, gpointer data)
 
   switch (response) {
     case GTK_RESPONSE_OK:
-      gtk_calendar_get_date (GTK_CALENDAR (calendar), &day, &month, &year);
-      date = g_date_new_dmy (year, month + 1, day);
+      gtk_calendar_get_date (GTK_CALENDAR (calendar), &year, &month, &day);
+      date = g_date_new_dmy (day, month + 1, year);
       g_date_strftime (time_string, 127, zen_cal_data->date_format, date);
       g_print ("%s\n", time_string);
     

@@ -249,7 +249,7 @@ zenity_create_clothes (GtkWidget *canvas_board)
   GdkPixbuf *pixbuf;
   GnomeCanvasItem *canvas_item;
   gchar *pixbuf_path;
-  gint i;
+  gsize i;
 
   for (i = 0; i < G_N_ELEMENTS (monk_clothes); i++) {
     pixbuf_path = g_strconcat (ZENITY_CLOTHES_PATH, monk_clothes[i].filename, NULL); 
@@ -271,7 +271,6 @@ static GtkWidget *
 zenity_create_monk (void)
 {
   GtkWidget *canvas_board;
-  GnomeCanvasItem *canvas_item;
   GdkPixbuf *pixbuf;
   GdkColor color = { 0, 0xffff, 0xffff, 0xffff };
 
@@ -289,13 +288,13 @@ zenity_create_monk (void)
 
   pixbuf = gdk_pixbuf_new_from_file (ZENITY_CLOTHES_PATH "monk.png", NULL);
 
-  canvas_item = gnome_canvas_item_new (GNOME_CANVAS_GROUP (GNOME_CANVAS (canvas_board)->root),
-                                       GNOME_TYPE_CANVAS_PIXBUF,
-                                       "x", (ZENITY_CANVAS_X / 2.0)/2.0 + 10.0,
-                                       "y", (ZENITY_CANVAS_Y / 2.0)/2.0 - 50.0,
-                                       "pixbuf", pixbuf,
-                                       "anchor", GTK_ANCHOR_NW,
-                                       NULL);
+  gnome_canvas_item_new (GNOME_CANVAS_GROUP (GNOME_CANVAS (canvas_board)->root),
+                         GNOME_TYPE_CANVAS_PIXBUF,
+                         "x", (ZENITY_CANVAS_X / 2.0)/2.0 + 10.0,
+                         "y", (ZENITY_CANVAS_Y / 2.0)/2.0 - 50.0,
+                         "pixbuf", pixbuf,
+                         "anchor", GTK_ANCHOR_NW,
+                         NULL);
 
   zenity_create_clothes (canvas_board);
 
@@ -518,7 +517,7 @@ zenity_about_display_credits_dialog (void)
   gtk_container_set_border_width (GTK_CONTAINER (notebook), 8);
   gtk_box_pack_start (GTK_BOX (GTK_DIALOG (credits_dialog)->vbox), notebook, TRUE, TRUE, 0);
        
-  if (author_credits != NULL) {
+  if (author_credits[0] != NULL) {
     label = zenity_about_create_label ();
     sw = gtk_scrolled_window_new (NULL, NULL);
     gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (sw), 
@@ -551,7 +550,6 @@ static void
 zenity_about_dialog_response (GtkWidget *widget, int response, gpointer data)
 {
   ZenityData *zen_data = data;
-  GError *error = NULL;
 
   switch (response) {
     case GTK_RESPONSE_OK:

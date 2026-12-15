@@ -64,6 +64,7 @@ foreach component : [
 	'gconf-editor',
 	'gcalctool',
 	'gucharmap',
+	'zenity',
 ]
 	subproject(component)
 endforeach
