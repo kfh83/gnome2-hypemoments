@@ -14,8 +14,10 @@ meson.override_find_program('merge-xml', files('tools/merge_xml.py'))
 # Loads installed schemas into the system-wide GConf defaults.
 meson.override_find_program('install-schemas', files('tools/install_schemas.py'))
 
-# Each entry under subprojects/ links to a component in src/. A component comes after the ones it uses.
+# Each entry under subprojects/ links to a component in src/, or to a library of this project in lib/. A component
+# comes after the ones it uses.
 foreach component : [
+	'gnome-compat',
 	'ORBit2',
 	'GConf',
 	'libbonobo',
