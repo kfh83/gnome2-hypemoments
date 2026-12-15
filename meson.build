@@ -80,6 +80,7 @@ foreach component : [
 	'evolution-webcal',
 	'gnome-volume-manager',
 	'system-tools-backends',
+	'gnome-speech',
 ]
 	subproject(component)
 endforeach

@@ -104,7 +104,7 @@ find_parameter (Speaker *s,
 
 	for (tmp = s->parameters; tmp; tmp = tmp->next) {
 		ParameterPrivate *p = (ParameterPrivate *) tmp->data;
-		if (!g_strcasecmp (name, p->name))
+		if (!g_ascii_strcasecmp (name, p->name))
 			break;
 	}
 	if (tmp)
@@ -146,7 +146,7 @@ impl_getSupportedParameters (PortableServer_Servant servant,
 	Speaker *s = speaker_from_servant (servant);
 	GSList *tmp;
 	GNOME_Speech_ParameterList *pl;
-	gint i, length;
+	guint i, length;
   
 	pl = GNOME_Speech_ParameterList__alloc ();
 	pl->_length = pl->_maximum = 0;
@@ -192,9 +192,11 @@ impl_getParameterValueDescription (PortableServer_Servant servant,
 	g_return_val_if_fail (priv->value_descriptions, NULL);
 	for (tmp = priv->value_descriptions; tmp; tmp = tmp->next)
 	{
-		d = (ValueDescription *) tmp->data;
-		if (d->value == value)
+		ValueDescription *entry = (ValueDescription *) tmp->data;
+		if (entry->value == value) {
+			d = entry;
 			break;
+		}
 	}
 	return CORBA_string_dup (d && d->description ? d->description : "");
 }
@@ -282,7 +284,7 @@ GSList*
 clb_list_duplicate (GSList *dup_list)
 {
 	GSList *list = NULL;
-	GSList *tmp = list;  
+	GSList *tmp;
 
 	for (tmp = dup_list; tmp; tmp = tmp->next)
 		list = g_slist_append (list, CORBA_Object_duplicate (tmp->data, NULL));
@@ -397,6 +399,8 @@ speaker_refresh_parameters (Speaker *s)
 		ParameterPrivate *p = (ParameterPrivate *) tmp->data;
 		gboolean result;
 
+		if (!p->set_func)
+			continue;
 		result = p->set_func (s, p->current);
 		if (!result)
 			return FALSE;

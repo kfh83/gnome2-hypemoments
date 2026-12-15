@@ -38,7 +38,7 @@
 static GObjectClass *parent_class;
 
 static FestivalSpeaker *
-festival_speaker_from_servant (PortableServer_Servant *servant)
+festival_speaker_from_servant (PortableServer_Servant servant)
 {
 	return FESTIVAL_SPEAKER(bonobo_object_from_servant (servant));
 }
@@ -111,10 +111,12 @@ festival_set_rate (Speaker *speaker,
 	Speaker *s = SPEAKER (festival_speaker);
 	FestivalSynthesisDriver *d = FESTIVAL_SYNTHESIS_DRIVER (s->driver);
 	gdouble stretch;
+	gchar stretch_str[G_ASCII_DTOSTR_BUF_SIZE];
 	gchar *command;
 
-	stretch = 200/new_value;
-	command = g_strdup_printf ("(Parameter.set 'Duration_Stretch %lf)\n", stretch);
+	stretch = 200.0 / new_value;
+	g_ascii_dtostr (stretch_str, sizeof (stretch_str), stretch);
+	command = g_strdup_printf ("(Parameter.set 'Duration_Stretch %s)\n", stretch_str);
 	festival_synthesis_driver_say_raw (d, command);
 	g_free (command);
 	return TRUE;
@@ -197,7 +199,8 @@ festival_speaker_new (GObject *driver,
 
 	/* Set voice */
 
-	speaker->voice = g_strdup_printf ("(voice_%s)\n", info->name);
+	if (info && info->name && *info->name)
+		speaker->voice = g_strdup_printf ("(voice_%s)\n", info->name);
 		
 	return speaker;
 }

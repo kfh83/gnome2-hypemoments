@@ -100,7 +100,7 @@ static void 	festival_free_list 				(FestivalSynthesisDriver *d);
 
 
 static FestivalTextMarker *
-festival_text_marker_new ()
+festival_text_marker_new (void)
 {
 	return g_new0 (FestivalTextMarker, 1);
 } 
@@ -116,14 +116,14 @@ festival_text_marker_terminate (FestivalTextMarker *text_marker)
 }
 
 
-FestivalTextOut *
+static FestivalTextOut *
 festival_text_out_new (void)
 {
 	return  g_new0 (FestivalTextOut, 1);
 }
 
 
-void
+static void
 festival_text_out_terminate (FestivalTextOut *text_out)
 {
         g_assert (text_out);
@@ -147,13 +147,18 @@ festival_get_version (void)
 	festival = popen ("festival --version", "r");
 	if (!festival)
 		return NULL;
-	fgets (buf, 80, festival);
+	if (!fgets (buf, sizeof (buf), festival)) {
+		pclose (festival);
+		return NULL;
+	}
 	pclose (festival);
 	start = strstr (buf, "System: ");
 	if (!start)
 		return NULL;
-	end = strstr (start+8, ":");
-	version = g_strndup (start+8, end-start-8);
+	end = strstr (start + 8, ":");
+	if (!end)
+		return NULL;
+	version = g_strndup (start + 8, (gsize) (end - (start + 8)));
 	return version;
 }
 
@@ -167,20 +172,17 @@ festival_synthesis_driver_process_list_idle (gpointer data)
 
         if (driver->list && !driver->is_shutting_up  && !driver->is_speaking)
 	{
-    	    FestivalTextOut *text_out;
+	    FestivalTextOut *text_out;
 	    GSList *tmp;
 
-	    text_out = driver->list->data;
 	    tmp = driver->list;
+	    text_out = tmp->data;
 	    driver->list = driver->list->next;
 #ifdef FESTIVAL_DEBUG_QUEUE
-	    {
-		FestivalTextOut *text_out = tmp->data;
-		fprintf (stderr, "\n PROCESS QUEUE ELEMENT: %d---\"%s\"",text_out->text_id, text_out->text);
-	    }
+	    fprintf (stderr, "\n PROCESS QUEUE ELEMENT: %d---\"%s\"", text_out->text_id, text_out->text);
 #endif
-	    festival_process_text_out (tmp->data);
-	    festival_text_out_terminate(tmp->data);
+	    festival_process_text_out (text_out);
+	    festival_text_out_terminate (text_out);
 	    g_slist_free_1 (tmp);
 	}
     
@@ -248,7 +250,7 @@ festival_generate_callback (FestivalTextMarker *text_marker)
 } 
 
 static void
-generate_callbacks ()
+generate_callbacks (void)
 {
     static gint busy = FALSE;
 
@@ -362,6 +364,7 @@ festival_response_sock (GIOChannel   *source,
 		    new_info->gender = GNOME_Speech_gender_male;
 		voices_list = g_slist_append (voices_list, new_info);
 	    }
+	    g_strfreev (voice);
 	    voices_waiting_for_description--;
 	    if (voices_waiting_for_description == 0) 
 		festival_server_got_voices = TRUE;
@@ -372,7 +375,7 @@ festival_response_sock (GIOChannel   *source,
 	return TRUE;
 }
 
-gboolean
+static gboolean
 festival_response_pipe (GIOChannel   *source,
 			GIOCondition  condition,
 			gpointer      data)
@@ -408,7 +411,7 @@ festival_response_pipe (GIOChannel   *source,
 }
 
 
-int
+static int
 festival_socket (const char *host, 
 		 int port)
 {
@@ -417,7 +420,8 @@ festival_socket (const char *host,
 	gint fd;
 
 	serverhost = gethostbyname (host);
-	if (!serverhost)
+	if (!serverhost || serverhost->h_length <= 0 ||
+	    (size_t) serverhost->h_length > sizeof (serv_addr.sin_addr))
 	{
     	    fprintf (stderr,"\n gethostbyname failed");
     	    return -1;
@@ -431,7 +435,7 @@ festival_socket (const char *host,
 	}
 
 	memset (&serv_addr, 0, sizeof (serv_addr));
-	memmove (&serv_addr.sin_addr, serverhost->h_addr, serverhost->h_length);
+	memmove (&serv_addr.sin_addr, serverhost->h_addr, (size_t) serverhost->h_length);
         serv_addr.sin_family = AF_INET;
         serv_addr.sin_port = htons (port);
 	
@@ -572,14 +576,14 @@ festival_driver_is_alive (FestivalSynthesisDriver *d)
 
 
 static gboolean 
-festival_is_any_driver_alive ()
+festival_is_any_driver_alive (void)
 {
 	return driver_list != NULL;    
 }
 
 
 static FestivalSynthesisDriver *
-festival_synthesis_driver_from_servant (PortableServer_Servant *servant)
+festival_synthesis_driver_from_servant (PortableServer_Servant servant)
 {
 	return FESTIVAL_SYNTHESIS_DRIVER(bonobo_object_from_servant(servant));
 }
@@ -618,14 +622,15 @@ festival__get_synthesizerVersion (PortableServer_Servant servant,
 				  CORBA_Environment * ev)
 {
 	FestivalSynthesisDriver *d = festival_synthesis_driver_from_servant (servant);
-	return CORBA_string_dup (d->version);
+	return CORBA_string_dup (d->version ? d->version : "");
 }
 
 static void
 voice_list_free (GSList *l)
 {
 	GSList *tmp = l;
-	g_assert (l);
+	if (!l)
+		return;
 	
 	while (tmp)
 	{
@@ -651,9 +656,9 @@ get_voice_list_with_spec (GSList *l,
 		if ((strlen(info->name) ? !strcmp (i->name, info->name) : 1) && 
 		    (strlen(info->language) ? !strcmp (i->language, info->language) : 1)) {
 			new_info = GNOME_Speech_VoiceInfo__alloc ();
-            		new_info->language = CORBA_string_dup(info->language);
-            		new_info->name = CORBA_string_dup (info->name);
-            		new_info->gender = info->gender;
+            		new_info->language = CORBA_string_dup (i->language);
+            		new_info->name = CORBA_string_dup (i->name);
+            		new_info->gender = i->gender;
 			new = g_slist_prepend (new, new_info);
 		}
 		tmp = tmp->next;
@@ -737,7 +742,7 @@ festival_createSpeaker (PortableServer_Servant servant,
 		info = NULL;
 
 	s = festival_speaker_new (G_OBJECT(d), info);
-	/* FIXME: shound't we free l here? */
+	voice_list_free (l);
 	return CORBA_Object_duplicate(bonobo_object_corba_objref (BONOBO_OBJECT(s)), ev);
 }
 
@@ -808,7 +813,8 @@ festival_synthesis_driver_finalize (GObject *obj)
 #ifdef FESTIVAL_DEBUG_CONTROL
 	fprintf (stderr, "\nSEND EXIT");
 #endif
-	festival_synthesis_driver_say_raw (d, "(exit)\n");
+	if (d->channel_sock)
+		festival_synthesis_driver_say_raw (d, "(exit)\n");
 
 	festival_stop (d);
 	if (parent_class->finalize)
@@ -848,19 +854,20 @@ void
 festival_synthesis_driver_say_raw (FestivalSynthesisDriver *d,
 			    	   gchar 		   *text)
 {
-        int l, written;
+	gssize l;
+	gsize written;
 
 	g_assert (text && IS_FESTIVAL_SYNTHESIS_DRIVER (d) && d->channel_sock);
 #ifdef FESTIVAL_DEBUG_SEND
         fprintf (stderr, "\nRAW SEND :\"%s\"", text);
 #endif
-	l = strlen (text);
+	l = (gssize) strlen (text);
         g_io_channel_write_chars (d->channel_sock, text, l, &written, NULL);
         g_io_channel_flush (d->channel_sock, NULL);
 }
 
 
-void
+static void
 festival_synthesis_driver_read_raw_line_sock (FestivalSynthesisDriver 	*d,
 			    		      gchar 			**ack)
 {
@@ -870,7 +877,7 @@ festival_synthesis_driver_read_raw_line_sock (FestivalSynthesisDriver 	*d,
 }
 
 
-void
+static void
 festival_synthesis_driver_read_raw_line_pipe (FestivalSynthesisDriver 	*d,
 			    		      gchar 			**ack)
 {
@@ -926,7 +933,8 @@ festival_synthesis_driver_say_ (FestivalSynthesisDriver *d,
         if (d->last_speaker != s || speaker_needs_parameter_refresh (SPEAKER(s)))
 	{
 	    /* if (!d->last_speaker || strcmp (d->last_speaker->voice, s->voice))*/
-	    festival_synthesis_driver_say_raw (d, s->voice);
+	    if (s->voice)
+		festival_synthesis_driver_say_raw (d, s->voice);
 	    speaker_refresh_parameters (SPEAKER(s));
 	    d->last_speaker = s;
 	}
