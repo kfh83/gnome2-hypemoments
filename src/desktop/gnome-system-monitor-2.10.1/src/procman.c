@@ -39,7 +39,10 @@ tree_changed_cb (GConfClient *client, guint id, GConfEntry *entry, gpointer data
 {
 	ProcData *procdata = data;
 	GConfValue *value = gconf_entry_get_value (entry);
-	
+
+	if (!value || value->type != GCONF_VALUE_BOOL)
+		return;
+
 	procdata->config.show_tree = gconf_value_get_bool (value);
 	proctable_clear_tree (procdata);
 	proctable_update_all (procdata);
@@ -51,7 +54,10 @@ threads_changed_cb (GConfClient *client, guint id, GConfEntry *entry, gpointer d
 {
 	ProcData *procdata = data;
 	GConfValue *value = gconf_entry_get_value (entry);
-	
+
+	if (!value || value->type != GCONF_VALUE_BOOL)
+		return;
+
 	procdata->config.show_threads = gconf_value_get_bool (value);
 	proctable_clear_tree (procdata);
 	proctable_update_all (procdata);
@@ -63,7 +69,10 @@ view_as_changed_cb (GConfClient *client, guint id, GConfEntry *entry, gpointer d
 {
 	ProcData *procdata = data;
 	GConfValue *value = gconf_entry_get_value (entry);
-	
+
+	if (!value || value->type != GCONF_VALUE_INT)
+		return;
+
 	procdata->config.whose_process = gconf_value_get_int (value);
 	procdata->config.whose_process = CLAMP (procdata->config.whose_process, 0, 2);
 	proctable_clear_tree (procdata);
@@ -77,8 +86,11 @@ warning_changed_cb (GConfClient *client, guint id, GConfEntry *entry, gpointer d
 	ProcData *procdata = data;
 	const gchar *key = gconf_entry_get_key (entry);
 	GConfValue *value = gconf_entry_get_value (entry);
-	
-	if (!g_strcasecmp (key, "/apps/procman/kill_dialog")) {
+
+	if (!value || value->type != GCONF_VALUE_BOOL)
+		return;
+
+	if (!g_ascii_strcasecmp (key, "/apps/procman/kill_dialog")) {
 		procdata->config.show_kill_warning = gconf_value_get_bool (value);
 	}
 	else {
@@ -93,7 +105,10 @@ timeouts_changed_cb (GConfClient *client, guint id, GConfEntry *entry, gpointer 
 	const gchar *key = gconf_entry_get_key (entry);
 	GConfValue *value = gconf_entry_get_value (entry);
 
-	if (!g_strcasecmp (key, "/apps/procman/update_interval")) {
+	if (!value || value->type != GCONF_VALUE_INT)
+		return;
+
+	if (!g_ascii_strcasecmp (key, "/apps/procman/update_interval")) {
 		procdata->config.update_interval = gconf_value_get_int (value);
 		procdata->config.update_interval = 
 			MAX (procdata->config.update_interval, 1000);
@@ -101,7 +116,7 @@ timeouts_changed_cb (GConfClient *client, guint id, GConfEntry *entry, gpointer 
 		procdata->timeout = gtk_timeout_add (procdata->config.update_interval, 
 						     cb_timeout, procdata);
 	}
-	else if (!g_strcasecmp (key, "/apps/procman/graph_update_interval")){
+	else if (!g_ascii_strcasecmp (key, "/apps/procman/graph_update_interval")){
 		procdata->config.graph_update_interval = gconf_value_get_int (value);
 		procdata->config.graph_update_interval = 
 			MAX (procdata->config.graph_update_interval, 
@@ -137,19 +152,26 @@ color_changed_cb (GConfClient *client, guint id, GConfEntry *entry, gpointer dat
 	ProcData * const procdata = data;
 	const gchar *key = gconf_entry_get_key (entry);
 	GConfValue *value = gconf_entry_get_value (entry);
-	const gchar *color = gconf_value_get_string (value);
+	const gchar *color;
 
-	if (!g_strcasecmp (key, "/apps/procman/bg_color")) {
+	if (!value || value->type != GCONF_VALUE_STRING)
+		return;
+
+	color = gconf_value_get_string (value);
+	if (!color)
+		return;
+
+	if (!g_ascii_strcasecmp (key, "/apps/procman/bg_color")) {
 		gdk_color_parse (color, &procdata->config.bg_color);
 		procdata->cpu_graph->colors[0] = procdata->config.bg_color;
 		procdata->mem_graph->colors[0] = procdata->config.bg_color;
 	}
-	else if (!g_strcasecmp (key, "/apps/procman/frame_color")) {
+	else if (!g_ascii_strcasecmp (key, "/apps/procman/frame_color")) {
 		gdk_color_parse (color, &procdata->config.frame_color);
 		procdata->cpu_graph->colors[1] = procdata->config.frame_color;
 		procdata->mem_graph->colors[1] = procdata->config.frame_color;
 	}
-	else if (!g_strcasecmp (key, "/apps/procman/cpu_color")) {
+	else if (!g_ascii_strcasecmp (key, "/apps/procman/cpu_color")) {
 		gdk_color_parse (color, &procdata->config.cpu_color[0]);
 		procdata->cpu_graph->colors[2] = procdata->config.cpu_color[0];
 	}
@@ -159,18 +181,18 @@ color_changed_cb (GConfClient *client, guint id, GConfEntry *entry, gpointer dat
 		for (i=1;i<GLIBTOP_NCPU;i++) {
 			gchar *cpu_key;
 			cpu_key = g_strdup_printf ("/apps/procman/cpu_color%d",i);
-			if (!g_strcasecmp (key, cpu_key)) {
+			if (!g_ascii_strcasecmp (key, cpu_key)) {
 				gdk_color_parse (color, &procdata->config.cpu_color[i]);
 				procdata->cpu_graph->colors[i+2] = procdata->config.cpu_color[i];
 			}
 			g_free (cpu_key);
 		}
 	}
-	else if (!g_strcasecmp (key, "/apps/procman/mem_color")) {
+	else if (!g_ascii_strcasecmp (key, "/apps/procman/mem_color")) {
 		gdk_color_parse (color, &procdata->config.mem_color);
 		procdata->mem_graph->colors[2] = procdata->config.mem_color;
 	}
-	else if (!g_strcasecmp (key, "/apps/procman/swap_color")) {
+	else if (!g_ascii_strcasecmp (key, "/apps/procman/swap_color")) {
 		gdk_color_parse (color, &procdata->config.swap_color);
 		procdata->mem_graph->colors[3] = procdata->config.swap_color;
 	}
@@ -488,7 +510,6 @@ procman_save_config (ProcData *data)
 int
 main (int argc, char *argv[])
 {
-	GnomeProgram *procman;
 	GConfClient *client;
 	ProcData *procdata;
 	
@@ -496,9 +517,9 @@ main (int argc, char *argv[])
 	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 	textdomain (GETTEXT_PACKAGE);
 
-	procman = gnome_program_init ("gnome-system-monitor", VERSION, 
-				      LIBGNOMEUI_MODULE, argc, argv,
-				      GNOME_PARAM_APP_DATADIR,DATADIR, NULL);
+	gnome_program_init ("gnome-system-monitor", VERSION,
+			    LIBGNOMEUI_MODULE, argc, argv,
+			    GNOME_PARAM_APP_DATADIR, DATADIR, NULL);
 	gtk_window_set_default_icon_name ("gnome-monitor");
 		    
 	gconf_init (argc, argv, NULL);

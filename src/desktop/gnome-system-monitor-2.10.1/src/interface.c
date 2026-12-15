@@ -54,18 +54,18 @@ static GnomeUIInfo edit1_menu_uiinfo[] =
 	{
 	 GNOME_APP_UI_ITEM, N_("End _Process"), N_("Force process to finish normally"),
 	 cb_end_process, NULL, NULL, 0, NULL,
-	 'e', GDK_CONTROL_MASK
+	 'e', GDK_CONTROL_MASK, NULL
 	},
 	{
 	 GNOME_APP_UI_ITEM, N_("_Kill Process"), N_("Force process to finish immediately"),
 	 cb_kill_process, NULL, NULL, 0, NULL,
-	 'k', GDK_CONTROL_MASK
+	 'k', GDK_CONTROL_MASK, NULL
 	},
 	GNOMEUIINFO_SEPARATOR,
  	{
  	  GNOME_APP_UI_ITEM, N_("_Change Priority..."), N_("Change the order of priority of process"),
 	 cb_renice, NULL, NULL, 0, NULL,
-	 'r', GDK_CONTROL_MASK
+	 'r', GDK_CONTROL_MASK, NULL
 	},
 	GNOMEUIINFO_SEPARATOR,
 	GNOMEUIINFO_MENU_PREFERENCES_ITEM (cb_preferences_activate, NULL),
@@ -77,34 +77,34 @@ static GnomeUIInfo view1_menu_uiinfo[] =
 	{
 	 GNOME_APP_UI_TOGGLEITEM, N_("_Dependencies"), N_("Show parent/child relationship between processes"),
 	 cb_toggle_tree, NULL, NULL, 0, NULL,
-	 'd', GDK_CONTROL_MASK
+	 'd', GDK_CONTROL_MASK, NULL
 	}, 
 	{
 	 GNOME_APP_UI_TOGGLEITEM, N_("_Threads"), N_("Show each thread as a separate process"),
 	 cb_toggle_threads, NULL, NULL, 0, NULL,
-	 't', GDK_CONTROL_MASK
+	 't', GDK_CONTROL_MASK, NULL
 	},
 	GNOMEUIINFO_SEPARATOR,
 	{
 	 GNOME_APP_UI_ITEM, N_("_Hide Process"), N_("Hide process from list"),
 	 cb_hide_process, NULL, NULL, 0, NULL,
-	 'h', GDK_CONTROL_MASK
+	 'h', GDK_CONTROL_MASK, NULL
 	}, 
 	{
 	 GNOME_APP_UI_ITEM, N_("_Hidden Processes"), N_("Open the list of currently hidden processes"),
 	 cb_show_hidden_processes, NULL, NULL, 0, NULL,
-	 'p', GDK_CONTROL_MASK
+	 'p', GDK_CONTROL_MASK, NULL
 	},
 	GNOMEUIINFO_SEPARATOR,
 	{
 	 GNOME_APP_UI_ITEM, N_("_Memory Maps"), N_("Open the memory maps associated with a process"),
 	 cb_show_memory_maps, NULL, NULL, 0, NULL,
-	 'm', GDK_CONTROL_MASK
+	 'm', GDK_CONTROL_MASK, NULL
 	},
 	{
 	 GNOME_APP_UI_ITEM, N_("Open _Files"), N_("View the files opened by a process"),
-	 cb_show_open_files, NULL, NULL, 0, 0,
-	 'f', GDK_CONTROL_MASK
+	 cb_show_open_files, NULL, NULL, 0, NULL,
+	 'f', GDK_CONTROL_MASK, NULL
 	},
 	GNOMEUIINFO_END
 };
@@ -130,35 +130,35 @@ static GnomeUIInfo popup_menu_uiinfo[] =
 	{
  	  GNOME_APP_UI_ITEM, N_("_End Process"), N_("Force a process to finish normally"),
 	 cb_end_process, NULL, NULL, 0, NULL,
-	 0, 0
+	 0, 0, NULL
 	},
 	{
  	  GNOME_APP_UI_ITEM, N_("_Kill Process"), N_("Force a process to finish immediately"),
 	 cb_kill_process, NULL, NULL, 0, NULL,
-	 0, 0
+	 0, 0, NULL
 	},
 	GNOMEUIINFO_SEPARATOR,
 	{
  	  GNOME_APP_UI_ITEM, N_("_Change Priority..."), N_("Change the order of priority of process"),
 	 cb_renice, NULL, NULL, 0, NULL,
-	 0, 0
+	 0, 0, NULL
 	},
 	GNOMEUIINFO_SEPARATOR,
 	{
  	  GNOME_APP_UI_ITEM, N_("_Hide Process"), N_("Hide process from list"),
 	 cb_hide_process, NULL, NULL, 0, NULL,
-	 0, 0
+	 0, 0, NULL
 	},
 	GNOMEUIINFO_SEPARATOR,
 	{
  	  GNOME_APP_UI_ITEM, N_("_Memory Maps"), N_("Open the memory maps associated with the process"),
 	 cb_show_memory_maps, NULL, NULL, 0, NULL,
-	 0, 0
+	 0, 0, NULL
 	},
 	{
  	  GNOME_APP_UI_ITEM, N_("Open _Files"), N_("View the files opened by the process"),
-	 popup_menu_show_open_files, NULL, NULL, 0, 0,
-	 0, 0
+	 popup_menu_show_open_files, NULL, NULL, 0, NULL,
+	 0, 0, NULL
 	},
 	GNOMEUIINFO_END
 };

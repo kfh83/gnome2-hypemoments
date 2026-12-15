@@ -260,7 +260,7 @@ load_graph_update (LoadGraph *g)
 static void
 load_graph_unalloc (LoadGraph *g)
 {
-	int i;
+	guint i;
 
 	if (!g->allocated)
 		return;
@@ -288,7 +288,7 @@ load_graph_unalloc (LoadGraph *g)
 static void
 load_graph_alloc (LoadGraph *g)
 {
-	int i, j;
+	guint i, j;
 
 	if (g->allocated)
 		return;
@@ -343,7 +343,6 @@ load_graph_configure (GtkWidget *widget, GdkEventConfigure *event,
 	load_graph_draw (c);
 
 	return TRUE;
-	event = NULL;
 }
 
 static gint
@@ -370,18 +369,19 @@ load_graph_destroy (GtkWidget *widget, gpointer data_ptr)
 
 	object_list = g_list_remove (object_list, g);
 
-	if (g->timer_index != -1)
+	if (g->timer_index != -1) {
 		gtk_timeout_remove (g->timer_index);
+		g->timer_index = -1;
+	}
 
-	return;
-	widget = NULL;
+	load_graph_unalloc (g);
 }
 
 LoadGraph *
 load_graph_new (gint type, ProcData *procdata)
 {
 	LoadGraph *g;
-	gint i = 0;
+	guint i = 0;
 
 	g = g_new0 (LoadGraph, 1);
 

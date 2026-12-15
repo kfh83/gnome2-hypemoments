@@ -56,26 +56,23 @@ procdialog_create_hide_dialog (ProcData *data)
 {
        ProcData *procdata = data;
        GtkWidget *hide_alert_dialog;
-       gchar *message;
 
        /*translators: primary alert message*/
-       message = g_strdup_printf (_("Hide the selected process?"));
        hide_alert_dialog = gtk_message_dialog_new (GTK_WINDOW (procdata->app),
 						   GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT,
 						   GTK_MESSAGE_WARNING,
 						   GTK_BUTTONS_NONE,
-						   message);
-       g_free (message);
+						   "%s",
+						   _("Hide the selected process?"));
 
        /* FIXME: View menu -> Edit menu */
        /*translators: secondary alert messagex*/
-       message = g_strdup_printf (_("Hidden processes are no longer visible "
-				    "in the process list. You can re-enable "
-				    "them by selecting the \"Hidden Processes\" "
-				    "entry in the View menu."));
        gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (hide_alert_dialog),
-						 message);
-       g_free (message);
+						 "%s",
+						 _("Hidden processes are no longer visible "
+						   "in the process list. You can re-enable "
+						   "them by selecting the \"Hidden Processes\" "
+						   "entry in the View menu."));
 
        gtk_dialog_add_buttons (GTK_DIALOG (hide_alert_dialog),
                                GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
@@ -133,13 +130,15 @@ procdialog_create_kill_dialog (ProcData *data, int signal)
 						    GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT,
 						    GTK_MESSAGE_WARNING,
 						    GTK_BUTTONS_NONE,
-						    _(primary));
+						    "%s",
+						    primary);
 	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (kill_alert_dialog),
-						  _(secondary));
+						  "%s",
+						  secondary);
 
 	gtk_dialog_add_buttons (GTK_DIALOG (kill_alert_dialog),
 				GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
-				_(button_text), GTK_RESPONSE_OK,
+				button_text, GTK_RESPONSE_OK,
 				NULL);
 
 	gtk_dialog_set_default_response (GTK_DIALOG (kill_alert_dialog),

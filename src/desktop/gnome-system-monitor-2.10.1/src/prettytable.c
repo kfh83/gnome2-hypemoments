@@ -38,15 +38,11 @@ new_application (WnckScreen *screen, WnckApplication *app, gpointer data)
 		return;
 
 /* Hack - wnck_application_get_icon always returns the default icon */
-#if 0
-	tmp = wnck_application_get_mini_icon (app);
-#else
 	list = wnck_application_get_windows (app);
 	if (!list)
 		return;
 	window = list->data;
 	tmp = wnck_window_get_icon (window);
-#endif
 	if (!tmp)
 		return;
 
@@ -191,13 +187,13 @@ load_icon_for_commands(gpointer key, gpointer value, gpointer userdata)
 
 		for(i = 0; i < commands->len; ++i)
 		{
-			gdk_pixbuf_ref(scaled);
+			g_object_ref(scaled);
 			g_hash_table_insert(pretty_table->default_hash,
 					    g_strdup(g_ptr_array_index(commands, i)),
 					    scaled);
 		}
 
-		gdk_pixbuf_unref(scaled);
+		g_object_unref(scaled);
 	}
 }
 

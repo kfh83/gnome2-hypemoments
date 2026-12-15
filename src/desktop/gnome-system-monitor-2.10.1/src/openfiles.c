@@ -102,7 +102,7 @@ add_new_files (gpointer key, gpointer value, gpointer data)
 			    COL_FD, openfiles->fd,
 			    COL_TYPE, get_type_name(openfiles->type),
 			    COL_OBJECT, object,
-			    COL_OPENFILE_STRUCT, g_memdup(openfiles, sizeof(*openfiles)),
+			    COL_OPENFILE_STRUCT, g_memdup2(openfiles, sizeof(*openfiles)),
 			    -1);
 
 	g_free(object);
@@ -143,7 +143,7 @@ compare_open_files(gconstpointer a, gconstpointer b)
 	const glibtop_open_files_entry *o2 = b;
 
 	/* Falta manejar los diferentes tipos! */
-	return (o1->fd == o2->fd) && (o1->type == o1->type); /* XXX! */
+	return (o1->fd == o2->fd) && (o1->type == o2->type); /* XXX! */
 }
 
 
@@ -155,7 +155,7 @@ update_openfiles_dialog (GtkWidget *tree)
 	glibtop_open_files_entry *openfiles;
 	glibtop_proc_open_files procmap;
 	GHashTable *new_maps;
-	gint i;
+	guint64 i;
 
 	info = g_object_get_data (G_OBJECT (tree), "selected_info");
 	g_return_if_fail (info);
@@ -250,17 +250,6 @@ create_openfiles_tree (ProcData *procdata)
 		gtk_tree_view_column_set_resizable (column, TRUE);
 		gtk_tree_view_append_column (GTK_TREE_VIEW (tree), column);
 	}
-
-#if 0
-	gtk_tree_sortable_set_sort_func (GTK_TREE_SORTABLE (model),
-					 COL_VMSZ,
-					 sort_ints,
-					 GINT_TO_POINTER (COL_FD),
-					 NULL);
-/*gtk_tree_sortable_set_sort_column_id (GTK_TREE_SORTABLE (model),
-  0,
-  GTK_SORT_ASCENDING);*/
-#endif
 
 	procman_get_tree_state (procdata->client, tree, "/apps/procman/openfilestree");
 

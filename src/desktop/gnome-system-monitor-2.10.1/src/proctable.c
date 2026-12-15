@@ -733,37 +733,10 @@ get_info (ProcData *procdata, gint pid)
 	info->parent = find_parent (procdata, procuid.ppid);
 	if (info->parent) {
 		info->parent->children = g_list_prepend (info->parent->children, info);
-		if(g_strcasecmp (info->name, info->parent->name) == 0
+		if(g_ascii_strcasecmp (info->name, info->parent->name) == 0
 		   && info->parent->mem == info->mem)
 			info->is_thread = TRUE;
 	}
-
-#if 0
-	if (parentinfo) {
-	/* Ha Ha - don't expand different threads - check to see if parent has
-	** same name and same mem usage - I don't know if this is too smart though.
-	*/
-
-		if (!g_strcasecmp (info->name, parentinfo->name) &&
-		    ( parentinfo->mem == info->mem))
-		{
-			info->is_thread = TRUE;
-		}
-		else
-			info->is_thread = FALSE;
-
-		if (parentinfo->is_visible) {
-			info->parent_node = parentinfo->node;
-			info->has_parent = TRUE;
-		}
-		else
-			info->has_parent = FALSE;
-	}
-	else {
-		info->has_parent = FALSE;
-		info->is_thread = FALSE;
-	}
-#endif
 
 	info->is_visible = FALSE;
 
@@ -779,7 +752,7 @@ static void cb_exclude(ProcInfo* info, GPtrArray *addition)
 
 
 static void
-refresh_list (ProcData *procdata, const unsigned *pid_list, const guint n)
+refresh_list (ProcData *procdata, const pid_t *pid_list, const guint n)
 {
 	GHashTable *pid_hash;
 	GList *list;
@@ -851,7 +824,7 @@ refresh_list (ProcData *procdata, const unsigned *pid_list, const guint n)
 void
 proctable_update_list (ProcData * const procdata)
 {
-	unsigned *pid_list;
+	pid_t *pid_list;
 	glibtop_proclist proclist;
 	glibtop_cpu cpu;
 	gint which, arg;
@@ -939,14 +912,14 @@ proctable_search_table (ProcData *procdata, gchar *string)
 	gint index;
 	static gchar *last = NULL;
 
-	if (!g_strcasecmp (string, ""))
+	if (!g_ascii_strcasecmp (string, ""))
 		return;
 
 	model = gtk_tree_view_get_model (GTK_TREE_VIEW (procdata->tree));
 
 	if (!last)
 		last = g_strdup (string);
-	else if (g_strcasecmp (string, last)) {
+	else if (g_ascii_strcasecmp (string, last)) {
 		increment = 0;
 		g_free (last);
 		last = g_strdup (string);

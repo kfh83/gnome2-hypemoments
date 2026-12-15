@@ -1,5 +1,5 @@
 #ifndef _PROCMAN_UTIL_H_
-#define _PROCAMN_UTIL_H_
+#define _PROCMAN_UTIL_H_
 
 #include <glib.h>
 #include <stddef.h>

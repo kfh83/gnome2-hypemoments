@@ -66,6 +66,7 @@ foreach component : [
 	'gucharmap',
 	'zenity',
 	'bug-buddy',
+	'gnome-system-monitor',
 ]
 	subproject(component)
 endforeach

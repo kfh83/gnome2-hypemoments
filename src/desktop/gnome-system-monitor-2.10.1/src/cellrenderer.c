@@ -22,8 +22,6 @@
 #include <stdlib.h>
 #include "cellrenderer.h"
 
-static void procman_cell_renderer_progress_init       (ProcmanCellRendererProgress      *celltext);
-static void procman_cell_renderer_progress_class_init (ProcmanCellRendererProgressClass *class);
 static void procman_cell_renderer_progress_finalize   (GObject                  *object);
 
 static void procman_cell_renderer_progress_get_property(GObject                  *object,
@@ -47,7 +45,7 @@ static void procman_cell_renderer_progress_render      (GtkCellRenderer         
 					       GdkRectangle             *background_area,
 					       GdkRectangle             *cell_area,
 					       GdkRectangle             *expose_area,
-					       guint                     flags);
+					       GtkCellRendererState      flags);
 
 enum {
   PROP_0,
@@ -58,34 +56,7 @@ struct _ProcmanCellRendererProgressPriv {
 	double   value;
 };
 
-static gpointer parent_class = NULL;
-
-GtkType
-procman_cell_renderer_progress_get_type (void)
-{
-	static GtkType cell_progress_type = 0;
-
-	if (!cell_progress_type)
-	{
-		static const GTypeInfo cell_progress_info =
-		{
-			sizeof (ProcmanCellRendererProgressClass),
-			NULL,		/* base_init */
-			NULL,		/* base_finalize */
-			(GClassInitFunc) procman_cell_renderer_progress_class_init,
-			NULL,		/* class_finalize */
-			NULL,		/* class_data */
-			sizeof (ProcmanCellRendererProgress),
-			0,              /* n_preallocs */
-			(GInstanceInitFunc) procman_cell_renderer_progress_init,
-		};
-		cell_progress_type = g_type_register_static (GTK_TYPE_CELL_RENDERER,
-                                               "ProcmanCellRendererProgress",
-                                               &cell_progress_info, 0);
-	}
-
-	return cell_progress_type;
-}
+G_DEFINE_TYPE (ProcmanCellRendererProgress, procman_cell_renderer_progress, GTK_TYPE_CELL_RENDERER)
 
 static void
 procman_cell_renderer_progress_init (ProcmanCellRendererProgress *cellprogress)
@@ -100,8 +71,6 @@ procman_cell_renderer_progress_class_init (ProcmanCellRendererProgressClass *cla
 	GObjectClass *object_class = G_OBJECT_CLASS (class);
 	GtkCellRendererClass *cell_class = GTK_CELL_RENDERER_CLASS (class);
 
-	parent_class = g_type_class_peek_parent (class);
-  
 	object_class->finalize = procman_cell_renderer_progress_finalize;
   
 	object_class->get_property = procman_cell_renderer_progress_get_property;
@@ -189,7 +158,7 @@ procman_cell_renderer_progress_render (GtkCellRenderer    *cell,
 			       GdkRectangle       *background_area,
 			       GdkRectangle       *cell_area,
 			       GdkRectangle       *expose_area,
-			       guint               flags)
+			       GtkCellRendererState flags)
 {
 	ProcmanCellRendererProgress *cellprogress = (ProcmanCellRendererProgress *) cell;
 	GtkStateType state;
@@ -258,5 +227,5 @@ procman_cell_renderer_progress_finalize (GObject *object)
 	ProcmanCellRendererProgress *cellprogress = PROCMAN_CELL_RENDERER_PROGRESS (object);
 	g_free(cellprogress->priv);
   
-	(* G_OBJECT_CLASS (parent_class)->finalize) (object);
+	(* G_OBJECT_CLASS (procman_cell_renderer_progress_parent_class)->finalize) (object);
 }

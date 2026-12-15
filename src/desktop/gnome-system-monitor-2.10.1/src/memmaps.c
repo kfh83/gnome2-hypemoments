@@ -56,7 +56,7 @@ struct _MemmapsInfo
  */
 static gchar* vmoff_tostring(guint64 v)
 {
-	return g_strdup_printf((sizeof (void*) == 8) ? "%016llx" : "%08llx",
+	return g_strdup_printf((sizeof (void*) == 8) ? "%016" G_GINT64_MODIFIER "x" : "%08" G_GINT64_MODIFIER "x",
 			       (sizeof (void*) == 8) ?  v : v & 0xffffffff);
 }
 
@@ -94,7 +94,7 @@ add_new_maps (gpointer key, gpointer value, gpointer data)
 	info.flags    = g_strdup (flags);
 	info.vmoffset = vmoff_tostring (memmaps->offset);
 	info.device   = g_strdup_printf ("%02hx:%02hx", dev_major, dev_minor);
-	info.inode    = g_strdup_printf ("%llu", memmaps->inode);
+	info.inode    = g_strdup_printf ("%" G_GUINT64_FORMAT, memmaps->inode);
 
 	gtk_list_store_insert (GTK_LIST_STORE (model), &row, 0);
 	gtk_list_store_set (GTK_LIST_STORE (model), &row,
@@ -156,7 +156,7 @@ update_memmaps_dialog (GtkWidget *tree)
 	glibtop_map_entry *memmaps;
 	glibtop_proc_map procmap;
 	GHashTable *new_maps;
-	gint i;
+	guint64 i;
 
 	info = g_object_get_data (G_OBJECT (tree), "selected_info");
 	g_return_if_fail (info);
