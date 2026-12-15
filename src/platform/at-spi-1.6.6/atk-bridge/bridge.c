@@ -229,7 +229,7 @@ spi_atk_bridge_do_registration (void)
 
   spi_atk_bridge_register_application (spi_atk_bridge_get_registry ());
   
-  g_atexit (spi_atk_bridge_exit_func);
+  atexit (spi_atk_bridge_exit_func);
 
   DBG (1, g_message ("Application registered & listening\n"));
 
@@ -297,7 +297,7 @@ spi_display_name (void)
 		canonical_display_name = g_strdup (display_env);
 		display_p = strrchr (canonical_display_name, ':');
 		screen_p = strrchr (canonical_display_name, '.');
-		if (screen_p && display_p && ((guint) screen_p > (guint) display_p))
+		if (screen_p && display_p && (screen_p > display_p))
 		{
 		    *screen_p = '\0';
 		}
@@ -374,6 +374,8 @@ spi_atk_bridget_get_dec (void)
   return device_event_controller;
 }
 
+int gtk_module_init (gint *argc, gchar **argv[]);
+
 int
 gtk_module_init (gint *argc, gchar **argv[])
 {
@@ -411,7 +413,9 @@ spi_atk_register_event_listeners (void)
 
   listener_ids = g_array_sized_new (FALSE, TRUE, sizeof (guint), 16);
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
   atk_bridge_focus_tracker_id = atk_add_focus_tracker (spi_atk_bridge_focus_tracker);
+G_GNUC_END_IGNORE_DEPRECATIONS
 
   id = atk_add_global_event_listener (spi_atk_bridge_property_event_listener,
 				      "Gtk:AtkObject:property-change");
@@ -558,9 +562,11 @@ gnome_accessibility_module_shutdown (void)
     }
 
   listener_ids = NULL;
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
   atk_remove_focus_tracker (atk_bridge_focus_tracker_id);
+G_GNUC_END_IGNORE_DEPRECATIONS
   
-  for (i = 0; ids && i < ids->len; i++)
+  for (i = 0; ids && i < (int) ids->len; i++)
   {
           atk_remove_global_event_listener (g_array_index (ids, guint, i));
   }
@@ -889,12 +895,6 @@ spi_init_keystroke_from_atk_key_event (Accessibility_DeviceEvent  *keystroke,
       keystroke->type = 0;
       break;
     }
-#if 0  
-  g_print ("key_event type %d; val=%d code=%d modifiers=%x name=%s is_text=%d, time=%lx\n",
-	   (int) keystroke->type, (int) keystroke->id, (int) keystroke->hw_code,
-	   (int) keystroke->modifiers,
-	   keystroke->event_string, (int) keystroke->is_text, (unsigned long) keystroke->timestamp);
-#endif
 }
 
 static gint
@@ -932,7 +932,6 @@ spi_atk_bridge_signal_listener (GSignalInvocationHint *signal_hint,
   CORBA_Object c_obj;
   char *sp = NULL;
   AtkObject *ao;
-  AtkText *text;
   gint detail1 = 0, detail2 = 0;
   SpiAccessible *s_ao = NULL;
 #ifdef SPI_BRIDGE_DEBUG
@@ -1022,8 +1021,6 @@ spi_atk_bridge_signal_listener (GSignalInvocationHint *signal_hint,
         }
       else if (signal_query.signal_id == atk_signal_text_selection_changed)
         {
-          text = ATK_TEXT (gobject);
- 
           /* Return NULL as the selected string */
 	  spi_init_any_nil (&any);
         }

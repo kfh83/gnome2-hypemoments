@@ -67,8 +67,10 @@ focus_me (GtkWidget *widget)
 	 * our interest */
 	if (!GTK_WIDGET_HAS_FOCUS (widget))
 		gtk_widget_grab_focus (widget);
-/*	else: FIXME - gtk_widget_grab_focus should send a notify */
-		atk_focus_tracker_notify (aobject);
+	/* FIXME - gtk_widget_grab_focus should send a notify */
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+	atk_focus_tracker_notify (aobject);
+G_GNUC_END_IGNORE_DEPRECATIONS
 	
 	g_object_unref (G_OBJECT (aobject));
 
@@ -764,7 +766,7 @@ main (int argc, char **argv)
 	modules = NULL;
 
 	for (i = 1; i < argc; i++) {
-		if (!g_strcasecmp (argv [i], "--poke"))
+		if (!g_ascii_strcasecmp (argv [i], "--poke"))
 			do_poke = TRUE;
 	}
 

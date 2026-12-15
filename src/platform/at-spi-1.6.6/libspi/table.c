@@ -124,6 +124,7 @@ impl_getAccessibleAt (PortableServer_Servant servant,
 }
 
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 static CORBA_long
 impl_getIndexAt (PortableServer_Servant servant,
 		 const CORBA_long       row,
@@ -162,6 +163,7 @@ impl_getColumnAtIndex (PortableServer_Servant servant,
 
   return atk_table_get_column_at_index (table, index);
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 
 static CORBA_string

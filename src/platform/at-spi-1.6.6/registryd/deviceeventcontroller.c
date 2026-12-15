@@ -221,7 +221,6 @@ spi_dec_replace_map_keysym (DEControllerPrivateData *priv, KeyCode keycode, KeyS
   if (desc && desc->map)
     {
       gint offset = desc->map->key_sym_map[keycode].offset;
-      long old_sym = desc->map->syms[offset]; 
       desc->map->syms[offset] = keysym; 
     }
   else
@@ -473,7 +472,7 @@ spi_dec_mouse_check (SpiDEController *controller,
   Accessibility_Event e;
   CORBA_Environment ev;
   int win_x_return,win_y_return;
-  unsigned int mask_return;
+  unsigned int mask_return = mouse_mask_state;
   Window root_return, child_return;
   Display *display = spi_get_display ();
 
@@ -617,7 +616,9 @@ spi_dec_ungrab_mouse (gpointer data)
 static void
 spi_dec_init_mouse_listener (SpiRegistry *registry)
 {
+#ifdef GRAB_BUTTON
   Display *display = spi_get_display ();
+#endif
   g_timeout_add (100, spi_dec_poll_mouse_idle, registry);
 
 #ifdef GRAB_BUTTON
@@ -838,7 +839,7 @@ handle_keygrab (SpiDEController         *controller,
     {
       int i;
 
-      for (i = 0; i < key_listener->keys->_length; ++i)
+      for (i = 0; i < (int) key_listener->keys->_length; ++i)
         {
 	  Accessibility_KeyDefinition keydef = key_listener->keys->_buffer[i];	
 	  long int key_val = keydef.keysym;
@@ -920,7 +921,9 @@ spi_controller_notify_mouselisteners (SpiDEController                 *controlle
   GSList  *notify = NULL, *l2;
   GList  **listeners = &controller->mouse_listeners;
   gboolean is_consumed;
+#ifdef SPI_KEYEVENT_DEBUG
   gboolean found = FALSE;
+#endif
 
   if (!listeners)
     {
@@ -940,7 +943,9 @@ spi_controller_notify_mouselisteners (SpiDEController                 *controlle
 	       /* we clone (don't dup) the listener, to avoid refcount inc. */
 	       notify = g_slist_prepend (notify,
 					 spi_listener_clone (listener, ev));
+#ifdef SPI_KEYEVENT_DEBUG
                found = TRUE;
+#endif
 	     }
          }
     }
@@ -1208,7 +1213,7 @@ global_filter_fn (GdkXEvent *gdk_xevent, GdkEvent *event, gpointer data)
   return GDK_FILTER_CONTINUE;
 }
 
-int
+static int
 _spi_controller_device_error_handler (Display *display, XErrorEvent *error)
 {
   if (error->error_code == BadAccess) 
@@ -1253,7 +1258,7 @@ spi_controller_register_with_devices (SpiDEController *controller)
       {
 	  if (priv->xkb_desc->map->key_sym_map[i].kt_index[0] == XkbOneLevelIndex)
 	  { 
-	      if (XKeycodeToKeysym (spi_get_display (), i, 0) != 0)
+	      if (XkbKeycodeToKeysym (spi_get_display (), i, 0, 0) != 0)
 	      {
 		  /* don't use this one if there's a grab client! */
 		  gdk_error_trap_push ();
@@ -1275,7 +1280,7 @@ spi_controller_register_with_devices (SpiDEController *controller)
       if (reserved) 
       {
 	  priv->reserved_keycode = reserved;
-	  priv->reserved_keysym = XKeycodeToKeysym (spi_get_display (), reserved, 0);
+	  priv->reserved_keysym = XkbKeycodeToKeysym (spi_get_display (), reserved, 0, 0);
       }
       else
       { 
@@ -1378,7 +1383,7 @@ spi_eventtype_seq_contains_event (Accessibility_EventTypeSeq      *type_seq,
       g_print ("type_seq[%d] = %d; event type = %d\n", i,
 	       (int) type_seq->_buffer[i], (int) event->type);
 #endif      
-      if (type_seq->_buffer[i] == (CORBA_long) event->type)
+      if (type_seq->_buffer[i] == event->type)
         {
           return TRUE;
 	}
@@ -2007,7 +2012,9 @@ dec_synth_keycode_press (SpiDEController *controller,
 {
 	unsigned int time = CurrentTime;
 	unsigned int bounce_delay;
+#if defined(SPI_XKB_DEBUG) || defined(THIS_IS_BROKEN)
 	unsigned int elapsed_msec;
+#endif
 	struct timeval tv;
 	DEControllerPrivateData *priv =
 		(DEControllerPrivateData *) g_object_get_qdata (G_OBJECT (controller),
@@ -2018,9 +2025,11 @@ dec_synth_keycode_press (SpiDEController *controller,
                 if (bounce_delay)
 		{
 			gettimeofday (&tv, NULL);
+#if defined(SPI_XKB_DEBUG) || defined(THIS_IS_BROKEN)
 			elapsed_msec =
 				(tv.tv_sec - priv->last_release_time.tv_sec) * 1000
 				+ (tv.tv_usec - priv->last_release_time.tv_usec) / 1000;
+#endif
 #ifdef SPI_XKB_DEBUG			
 			fprintf (stderr, "%d ms elapsed (%ld usec)\n", elapsed_msec,
 				 (long) (tv.tv_usec - priv->last_release_time.tv_usec));
@@ -2051,7 +2060,9 @@ dec_synth_keycode_release (SpiDEController *controller,
 {
 	unsigned int time = CurrentTime;
 	unsigned int slow_delay;
+#if defined(SPI_XKB_DEBUG) || defined(THIS_IS_BROKEN)
 	unsigned int elapsed_msec;
+#endif
 	struct timeval tv;
 	DEControllerPrivateData *priv =
 		(DEControllerPrivateData *) g_object_get_qdata (G_OBJECT (controller),
@@ -2062,9 +2073,11 @@ dec_synth_keycode_release (SpiDEController *controller,
 		if (slow_delay)
 		{
 			gettimeofday (&tv, NULL);
+#if defined(SPI_XKB_DEBUG) || defined(THIS_IS_BROKEN)
 			elapsed_msec =
 				(tv.tv_sec - priv->last_press_time.tv_sec) * 1000
 				+ (tv.tv_usec - priv->last_press_time.tv_usec) / 1000;
+#endif
 #ifdef SPI_XKB_DEBUG			
 			fprintf (stderr, "%d ms elapsed (%ld usec)\n", elapsed_msec,
 				 (long) (tv.tv_usec - priv->last_press_time.tv_usec));
@@ -2219,7 +2232,6 @@ impl_generate_keyboard_event (PortableServer_Servant           servant,
 {
   SpiDEController *controller =
 	SPI_DEVICE_EVENT_CONTROLLER (bonobo_object (servant));
-  long key_synth_code;
   gint err;
   KeySym keysym;
 
@@ -2235,7 +2247,7 @@ impl_generate_keyboard_event (PortableServer_Servant           servant,
    */
   
   gdk_error_trap_push ();
-  key_synth_code = keycode;
+  (void) keycode;
 
   switch (synth_type)
     {
@@ -2517,7 +2529,6 @@ is_key_released (KeyCode code)
 {
   char keys[32];
   int down;
-  int i;
 
   XQueryKeymap (spi_get_display (), keys);
   down = BIT (keys, code);

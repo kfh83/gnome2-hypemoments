@@ -79,11 +79,10 @@ impl_accessibility_streamable_get_content (PortableServer_Servant servant,
 {
   Bonobo_Stream stream;
   AtkStreamableContent *streamable = get_streamable_from_servant (servant);
-  GIOChannel *gio;
 
   g_return_val_if_fail (streamable != NULL, NULL);
 
-  gio = atk_streamable_content_get_stream (streamable, content_type);
+  (void) atk_streamable_content_get_stream (streamable, content_type);
 
   stream = CORBA_OBJECT_NIL; /* FIXME! */
 

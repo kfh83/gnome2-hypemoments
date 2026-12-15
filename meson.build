@@ -54,6 +54,7 @@ foreach component : [
 	'gtkhtml',
 	'libsoup',
 	'gtksourceview',
+	'at-spi',
 ]
 	subproject(component)
 endforeach

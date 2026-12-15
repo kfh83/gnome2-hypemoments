@@ -72,6 +72,9 @@ struct _LoginHelperClass {
 
 GType        login_helper_get_type (void) G_GNUC_CONST;
 LoginHelper *login_helper_new      (void);
+gboolean     login_helper_set_safe (LoginHelper *helper, gboolean safe);
+LoginHelperDeviceReqFlags login_helper_get_device_reqs (LoginHelper *helper);
+Window      *login_helper_get_raise_windows (LoginHelper *helper);
 
 G_END_DECLS
 

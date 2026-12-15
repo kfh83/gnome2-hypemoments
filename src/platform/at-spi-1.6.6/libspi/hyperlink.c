@@ -105,7 +105,7 @@ spi_hyperlink_new (AtkHyperlink *object)
        * See discussion in bugzilla bug #120659.
        */
       bonobo_object_add_interface (bonobo_object (new_hyperlink),
-				   BONOBO_OBJECT (spi_action_interface_new (object)));
+				   BONOBO_OBJECT (spi_action_interface_new ((AtkObject *) object)));
     }
   return new_hyperlink;
 }

@@ -126,7 +126,8 @@ impl_getText (PortableServer_Servant servant,
 }
 
 
-CORBA_string
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+static CORBA_string
 impl_getTextAfterOffset (PortableServer_Servant servant,
 			 const CORBA_long offset,
 			 const
@@ -241,6 +242,7 @@ impl_getTextBeforeOffset (PortableServer_Servant servant,
 
   return rv;
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 
 static CORBA_long
@@ -313,7 +315,6 @@ impl_getDefaultAttributes (PortableServer_Servant servant,
 			   CORBA_Environment *ev)
 {
   AtkAttributeSet *set;
-  gint intstart_offset, intend_offset;
   CORBA_char *rv;
   AtkText *text = get_text_from_servant (servant);
 
@@ -558,7 +559,7 @@ _spi_bounds_contain (SpiTextRect *clip, SpiTextRect *cbounds,
     return FALSE;
 }
 
-Accessibility_Text_RangeList *
+static Accessibility_Text_RangeList *
 impl_getBoundedRanges(PortableServer_Servant servant,
 		      const CORBA_long x,
 		      const CORBA_long y,
@@ -588,12 +589,14 @@ impl_getBoundedRanges(PortableServer_Servant servant,
 						     (AtkCoordType) coordType);
   bounds_max_offset =  atk_text_get_offset_at_point (text, x + width, y + height, 
 						     (AtkCoordType) coordType);
-  atk_text_get_text_at_offset (text, bounds_min_offset, 
-			       ATK_TEXT_BOUNDARY_LINE_START,
-			       &minLineStart, &minLineEnd);
-  atk_text_get_text_at_offset (text, bounds_max_offset, 
-			       ATK_TEXT_BOUNDARY_LINE_START,
-			       &maxLineStart, &maxLineEnd);
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+  g_free (atk_text_get_text_at_offset (text, bounds_min_offset, 
+				       ATK_TEXT_BOUNDARY_LINE_START,
+				       &minLineStart, &minLineEnd));
+  g_free (atk_text_get_text_at_offset (text, bounds_max_offset, 
+				       ATK_TEXT_BOUNDARY_LINE_START,
+				       &maxLineStart, &maxLineEnd));
+G_GNUC_END_IGNORE_DEPRECATIONS
   startOffset = MIN (minLineStart, maxLineStart);
   endOffset  = MAX (minLineEnd, maxLineEnd);
 

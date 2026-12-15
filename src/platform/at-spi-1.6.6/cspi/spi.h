@@ -735,6 +735,9 @@ AccessibleStreamableContent_unref (AccessibleStreamableContent *obj);
 char **
 AccessibleStreamableContent_getContentTypes (AccessibleStreamableContent *obj);
 void
+AccessibleStreamableContent_freeContentTypesList (AccessibleStreamableContent *obj,
+						  char **content_types);
+void
 AccessibleStreamableContent_freeContentTypeList (AccessibleStreamableContent *obj,
 						 char **list);
 SPIBoolean

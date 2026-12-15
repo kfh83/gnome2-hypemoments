@@ -81,7 +81,7 @@ spi_registry_set_debug (const char *debug_flag_string)
     _dbg = (int) g_ascii_strtod (debug_flag_string, NULL);
 }
 
-SpiListenerStruct *
+static SpiListenerStruct *
 spi_listener_struct_new (Accessibility_EventListener listener, CORBA_Environment *ev)
 {
   SpiListenerStruct *retval = g_malloc (sizeof (SpiListenerStruct));
@@ -90,7 +90,7 @@ spi_listener_struct_new (Accessibility_EventListener listener, CORBA_Environment
 }
 
 
-void
+static void
 spi_listener_struct_free (SpiListenerStruct *ls, CORBA_Environment *ev)
 {
   bonobo_object_release_unref (ls->listener, ev);
@@ -475,7 +475,7 @@ impl_accessibility_registry_deregister_global_event_listener_all (
   cl.remove_all = TRUE;
   cl.listener = listener;
 
-  for (i = 0; i < sizeof (lists) / sizeof (lists[0]); i++)
+  for (i = 0; i < (int) (sizeof (lists) / sizeof (lists[0])); i++)
     {
       spi_re_entrant_list_foreach (lists [i], remove_listener_cb, &cl);
     }
@@ -898,9 +898,11 @@ impl_registry_notify_event (PortableServer_Servant     servant,
 {
   SpiRegistry  *registry;
   NotifyContext ctx;
+#ifdef SPI_QUEUE_DEBUG
   static int level = 0;
 
   level++;
+#endif
   registry = SPI_REGISTRY (bonobo_object_from_servant (servant));
 
   parse_event_type (&ctx.etype, e->type);
@@ -920,7 +922,9 @@ impl_registry_notify_event (PortableServer_Servant     servant,
 #endif    
     registry_emit_event (registry, &ctx);
   }
+#ifdef SPI_QUEUE_DEBUG
   level--;
+#endif
 }
 
 static void

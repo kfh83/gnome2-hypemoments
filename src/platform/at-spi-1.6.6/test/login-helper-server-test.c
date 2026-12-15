@@ -1,6 +1,6 @@
 #include <libbonobo.h>
 #include <login-helper/login-helper.h>
-#include <gtk/gtkwindow.h>
+#include <gtk/gtk.h>
 #include <gdk/gdkx.h>
 #include <X11/Xatom.h>
 
@@ -17,15 +17,13 @@ static Window* test_get_raise_windows (LoginHelper *helper);
 
 static void    test_post_window (void);
 
-static void    test_set_wm_dock (void);
-
 static GtkWidget *mainwin = NULL;
 
 int
 main (int argc, char **argv)
 {
 	int          ret;
-	char        *obj_id, *display_name;
+	char        *obj_id;
 	BonoboObject *helper;
 	
 	if (!bonobo_init (&argc, argv))
@@ -124,8 +122,8 @@ test_get_raise_windows (LoginHelper *helper)
 }
 
 
-void
-test_set_wm_dock ()
+static void G_GNUC_UNUSED
+test_set_wm_dock (void)
 {
   Atom atom_type[1], atom_window_type;
 

@@ -49,7 +49,7 @@ static void
 test_key_synthesis (void)
 {
 	int i;
-	for (i = 0; i < G_N_ELEMENTS (text); ++i) {
+	for (i = 0; i < (int) G_N_ELEMENTS (text); ++i) {
 		SPI_generateKeyboardEvent (text[i].val, text[i].string, text[i].type);
 	}
 }

@@ -25,6 +25,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <gtk/gtk.h>
+#include <X11/XKBlib.h>
 #include <gdk/gdkx.h>
 #include <cspi/spi.h>
 
@@ -59,7 +60,7 @@ typedef struct {
 	gint scan_column;
 } ScanState;
 
-GdkColor *
+static GdkColor *
 button_default_bg_color (GtkButton *button)
 {
   static GdkColor bg_color;
@@ -72,7 +73,7 @@ button_default_bg_color (GtkButton *button)
   return &bg_color;
 }
 
-GdkColor *
+static GdkColor *
 button_default_selected_color (GtkButton *button)
 {
   static GdkColor selected_color;
@@ -85,7 +86,7 @@ button_default_selected_color (GtkButton *button)
   return &selected_color;
 }
 
-void
+static void
 select_key (gint lineno, gint keyno)
 {
   /*
@@ -99,7 +100,7 @@ select_key (gint lineno, gint keyno)
 			button_default_selected_color (buttons [lineno][keyno]));
 }
 
-void
+static void
 deselect_key (gint lineno, gint keyno)
 {
   gtk_widget_modify_bg (GTK_WIDGET (buttons [lineno][keyno]),
@@ -107,7 +108,7 @@ deselect_key (gint lineno, gint keyno)
 			button_default_bg_color (buttons [lineno][keyno]));
 }
 
-void
+static void
 deselect_line (gint lineno)
 {
   int i;
@@ -117,7 +118,7 @@ deselect_line (gint lineno)
 	  deselect_key (lineno, i);
 }
 
-void
+static void
 select_line (gint lineno)
 {
   int i;
@@ -239,7 +240,7 @@ label_buttons(SPIBoolean shifted)
     {
       for (j=0; j<MAX_COLUMNS; ++j, ++keycode)
         {
-	  keysym = (KeySym) XKeycodeToKeysym (GDK_DISPLAY(), keycode, shifted ? 1 : 0);
+	  keysym = (KeySym) XkbKeycodeToKeysym (GDK_DISPLAY(), keycode, 0, shifted ? 1 : 0);
           /* Note: these routines are not i18n-savvy,  we need to use XIM, other methods here */
 	  if (keysym && g_ascii_isprint((int)keysym))
 	    {
@@ -274,7 +275,7 @@ static void
 toggle_shift_latch (GtkButton *button) 
 { 
   shift_latched = !shift_latched;
-  if (buttons) label_buttons (caps_lock || shift_latched);
+  label_buttons (caps_lock || shift_latched);
 }
 
 static void

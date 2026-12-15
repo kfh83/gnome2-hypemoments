@@ -21,8 +21,8 @@
  * Boston, MA 02111-1307, USA.
  */
 
-#include <glib/gmessages.h>
-#include <glib/gslist.h>
+#include <glib.h>
+#include <glib.h>
 #include <Accessibility.h>
 
 #include "spi-private.h"
@@ -57,7 +57,10 @@ spi_re_entrant_list_delete_link (GList * const *element_ptr)
   next = element->next;
   first_item = (element->prev == NULL);
 
-  g_list_remove_link (NULL, element);
+  {
+    GList *unused = g_list_remove_link (NULL, element);
+    (void) unused;
+  }
 
   for (l = working_list; l; l = l->next)
     {

@@ -149,7 +149,7 @@ atk_state_set_from_servant (PortableServer_Servant servant)
 AtkStateSet *
 spi_state_set_cache_from_sequence (const Accessibility_StateSeq *seq)
 {
-  int i;
+  guint i;
   AtkStateSet *set;
   AtkStateType *states;
 
@@ -364,7 +364,7 @@ impl_getStates (PortableServer_Servant servant,
   tmp = states;
   while (tmp)
     {
-      rv->_buffer[i++] = (Accessibility_StateType) tmp->data;
+      rv->_buffer[i++] = (Accessibility_StateType) GPOINTER_TO_INT (tmp->data);
       tmp = tmp->next;
     }
   g_slist_free (states);

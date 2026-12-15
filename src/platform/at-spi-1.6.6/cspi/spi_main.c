@@ -381,7 +381,7 @@ SPI_init (void)
 
   registry = cspi_init ();
 
-  g_atexit (cspi_cleanup);
+  atexit (cspi_cleanup);
 
   /* fprintf (stderr, "registry=%x\n", (int) registry); */
 
@@ -453,6 +453,7 @@ SPI_nextEvent (SPIBoolean waitForEvent)
   return NULL;
 }
 
+#ifdef DEBUG_OBJECTS
 static void
 report_leaked_ref (gpointer key, gpointer val, gpointer user_data)
 {
@@ -476,6 +477,7 @@ report_leaked_ref (gpointer key, gpointer val, gpointer user_data)
 
   SPI_freeString (name);
 }
+#endif
 
 
 /**

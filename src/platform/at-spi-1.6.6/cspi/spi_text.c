@@ -93,7 +93,7 @@ get_accessible_text_ranges_from_range_seq (Accessibility_Text_RangeList *range_s
       ranges = g_new0 (AccessibleTextRange *, range_seq->_length + 1);
     }
   array = g_new0 (AccessibleTextRange, range_seq->_length);
-  for (i = 0; i < range_seq->_length; i++) 
+  for (i = 0; i < (int) range_seq->_length; i++) 
     {
       AccessibleTextRange *range;
       range = &array[i];

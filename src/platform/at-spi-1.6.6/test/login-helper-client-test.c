@@ -44,7 +44,7 @@ gint main (int argc, char **argv)
     helper_list = g_new0 (Accessibility_LoginHelper, server_list->_length);
 
     /* for each instance... */
-    for (i = 0; i < server_list->_length; i++)
+    for (i = 0; i < (int) server_list->_length; i++)
     {
 	Accessibility_LoginHelper helper;
 	Bonobo_Unknown server;
@@ -119,7 +119,7 @@ gint main (int argc, char **argv)
 		    if (list->_length == 0) 
 			g_message ("\tNone.");
 
-		    for (j = 0; j < list->_length; j++) 
+		    for (j = 0; j < (int) list->_length; j++) 
 		    {
 			switch (list->_buffer[j])
 			{
@@ -162,7 +162,7 @@ gint main (int argc, char **argv)
 			CORBA_exception_free (&ev);
 		    }
 		    g_message ("%d windows need raising", windows->_length);
-		    for (j = 0; j < windows->_length; j++)	
+		    for (j = 0; j < (int) windows->_length; j++)	
 		    {
 			Window wid;
 			wid = windows->_buffer[j].winID;
@@ -197,7 +197,7 @@ gint main (int argc, char **argv)
      */
     
     /* now tell the apps they can resume their normal activities */
-    for (i = 0; i < server_list->_length; i++)
+    for (i = 0; i < (int) server_list->_length; i++)
     {
 	Accessibility_LoginHelper helper = helper_list[i];
 	/* really no need to check the return value this time */

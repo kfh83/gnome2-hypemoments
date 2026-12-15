@@ -72,7 +72,7 @@ boolean_handled_accumulator (GSignalInvocationHint *ihint,
   return continue_emission;
 }
 
-void
+static void
 marshal_BOOLEAN__POINTER (GClosure     *closure,
 			  GValue       *return_value,
 			  guint         n_param_values,

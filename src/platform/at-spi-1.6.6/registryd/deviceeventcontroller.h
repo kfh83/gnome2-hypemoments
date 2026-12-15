@@ -59,6 +59,8 @@ typedef struct {
 
 GType            spi_device_event_controller_get_type (void);
 SpiDEController *spi_device_event_controller_new      (SpiRegistry *registry);
+KeySym           ucs2keysym                           (long ucs);
+long             keysym2ucs                           (KeySym keysym);
 
 G_END_DECLS
 

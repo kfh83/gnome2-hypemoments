@@ -52,7 +52,7 @@ stream_cache_item_free (gpointer a)
 
 static GHashTable *streams = NULL;
 
-GHashTable *
+static GHashTable *
 get_streams (void) 
 {
   if (streams == NULL)
@@ -67,7 +67,6 @@ accessible_bonobo_stream_client_seek (const Bonobo_Stream stream,
 				      Bonobo_Stream_SeekType seek_type,
 				      CORBA_Environment  *opt_ev)
 {
-	Bonobo_StorageInfo *info;
 	CORBA_Environment  *ev, temp_ev;
 	CORBA_long ret_offset;
        
@@ -143,7 +142,7 @@ AccessibleStreamableContent_getContentTypes (AccessibleStreamableContent *obj)
 {
   Accessibility_StringSeq *mimeseq;
   char **content_types;
-  int i;
+  CORBA_unsigned_long i;
 
   mimeseq = Accessibility_StreamableContent_getContentTypes (CSPI_OBJREF (obj),
 							     cspi_ev ());
@@ -258,7 +257,6 @@ AccessibleStreamableContent_seek (AccessibleStreamableContent *obj,
       stream = cached->stream;
       if (stream != CORBA_OBJECT_NIL)
 	{
-          guint8 *mem;
 	  switch (seek_type) {
 	  case SPI_STREAM_SEEK_SET:
 	    bonobo_seek_type = Bonobo_Stream_SeekSet; 
@@ -273,7 +271,7 @@ AccessibleStreamableContent_seek (AccessibleStreamableContent *obj,
 	  }
 	  /* bonobo-client doesn't wrap seek yet, so we have to. */
 	  ret_offset = accessible_bonobo_stream_client_seek (stream, offset, 
-							     seek_type, cspi_ev ());
+							     bonobo_seek_type, cspi_ev ());
 	  cspi_return_val_if_ev ("seek", FALSE);
 	}
     }

@@ -57,6 +57,7 @@ void         cspi_event_listener_remove_cb     (AccessibleEventListener      *li
 gpointer     cspi_keystroke_listener_new       (void);
 void         cspi_keystroke_listener_unref     (AccessibleKeystrokeListener  *listener);
 CORBA_Object cspi_keystroke_listener_get_corba (AccessibleKeystrokeListener  *listener);
+CORBA_Object cspi_device_listener_get_corba    (AccessibleDeviceListener     *listener);
 void         cspi_keystroke_listener_add_cb    (AccessibleKeystrokeListener  *listener,
 						AccessibleKeystrokeListenerCB callback,
 						void                         *user_data);

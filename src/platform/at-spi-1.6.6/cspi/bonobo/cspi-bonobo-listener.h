@@ -21,7 +21,7 @@
  */
 
 #ifndef __SPI_LISTENER_IMPL_H__
-#define __SPI_LISTENER_IMP_H__
+#define __SPI_LISTENER_IMPL_H__
 
 #include <libspi/eventlistener.h>
 #include <libspi/devicelistener.h>

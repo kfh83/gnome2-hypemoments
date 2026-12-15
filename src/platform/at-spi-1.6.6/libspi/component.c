@@ -122,8 +122,8 @@ impl_accessibility_component_get_position (PortableServer_Servant servant,
 
   g_return_if_fail (component != NULL);
 
-  atk_component_get_position (component, &ix, &iy,
-                              (AtkCoordType) coord_type);
+  atk_component_get_extents (component, &ix, &iy, NULL, NULL,
+                             (AtkCoordType) coord_type);
   *x = ix;
   *y = iy;
 }
@@ -142,7 +142,8 @@ impl_accessibility_component_get_size (PortableServer_Servant servant,
 
   g_return_if_fail (component != NULL);
 
-  atk_component_get_size (component, &iw, &ih);
+  atk_component_get_extents (component, NULL, NULL, &iw, &ih,
+                             ATK_XY_SCREEN);
   *width = iw;
   *height = ih;
 }

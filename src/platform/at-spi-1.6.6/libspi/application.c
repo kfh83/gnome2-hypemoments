@@ -205,16 +205,9 @@ impl_accessibility_application_register_toolkit_event_listener (PortableServer_S
                                                                 const CORBA_char *event_name,
                                                                 CORBA_Environment *ev)
 {
-  guint spi_listener_id;
-  spi_listener_id =
-     atk_add_global_event_listener (spi_application_toolkit_event_listener, event_name);
+  (void) atk_add_global_event_listener (spi_application_toolkit_event_listener, event_name);
   the_app->toolkit_listeners = g_list_append (the_app->toolkit_listeners,
 					      CORBA_Object_duplicate (listener, ev));
-#ifdef SPI_DEBUG
-  fprintf (stderr, "registered %d for toolkit events named: %s\n",
-           spi_listener_id,
-           event_name);
-#endif
 }
 
 static void

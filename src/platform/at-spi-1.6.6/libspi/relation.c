@@ -119,7 +119,7 @@ impl_getTarget (PortableServer_Servant servant,
 
   if (!relation->target ||
       index < 0 ||
-      index >= relation->target->len)
+      (guint) index >= relation->target->len)
     return CORBA_OBJECT_NIL;
 
   atk_object = g_ptr_array_index (relation->target, index);

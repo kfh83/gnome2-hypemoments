@@ -38,9 +38,9 @@ spi_remote_object_get_accessible (SpiRemoteObject *remote)
 GType
 spi_remote_object_get_type (void)
 {
-  static GType type = 0;
+  static gsize type = 0;
 
-  if (!type)
+  if (g_once_init_enter (&type))
     {
       static const GTypeInfo typeInfo =
       {
@@ -51,9 +51,11 @@ spi_remote_object_get_type (void)
         (GClassFinalizeFunc) NULL,
         NULL, 0, 0,
         (GInstanceInitFunc) NULL,
+        NULL
       };
 
-      type = g_type_register_static (G_TYPE_INTERFACE, "SpiRemoteObject", &typeInfo, 0) ;
+      GType gtype = g_type_register_static (G_TYPE_INTERFACE, "SpiRemoteObject", &typeInfo, 0);
+      g_once_init_leave (&type, gtype);
     }
 
   return type;

@@ -262,7 +262,7 @@ SPI_getDesktopList (Accessible ***desktop_list)
 
   list = g_new0 (Accessible *, desktops->_length + 1);
 
-  for (i = 0; i < desktops->_length; i++)
+  for (i = 0; i < (int) desktops->_length; i++)
     {
       list [i] = cspi_object_add (
 	      CORBA_Object_duplicate (desktops->_buffer [i], cspi_ev ()));
@@ -361,7 +361,7 @@ SPI_registerAccessibleKeystrokeListener (AccessibleKeystrokeListener  *listener,
     {
       key_set._length = keys->len;
       key_set._buffer = Accessibility_KeySet_allocbuf (keys->len);
-      for (i = 0; i < key_set._length; ++i)
+      for (i = 0; i < (gint) key_set._length; ++i)
         {
           key_set._buffer[i].keycode = keys->keycodes[i];
 	  key_set._buffer[i].keysym = keys->keysyms[i];

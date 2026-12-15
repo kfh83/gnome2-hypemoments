@@ -28,7 +28,7 @@
 #include <libspi/accessible.h>
 #include <libspi/listener.h>
 
-void
+static void
 check_ev (CORBA_Environment *ev, char *desc)
 {
         if (ev->_major != CORBA_NO_EXCEPTION) {

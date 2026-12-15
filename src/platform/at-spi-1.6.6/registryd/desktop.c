@@ -79,9 +79,9 @@ static void spi_atk_desktop_get_extents	 (AtkComponent    *component,
 static GType 
 spi_atk_desktop_get_type (void)
 {
-  static GType type = 0;
+  static gsize type = 0;
 
-  if (!type)
+  if (g_once_init_enter (&type))
     {
       static const GTypeInfo typeInfo =
       {
@@ -93,19 +93,21 @@ spi_atk_desktop_get_type (void)
   	NULL,
   	sizeof (SpiAtkDesktop),
   	0,
-  	(GInstanceInitFunc) spi_atk_desktop_init,
+  	(GInstanceInitFunc) (void (*)(void)) spi_atk_desktop_init,
+  	NULL
       } ;
       static const GInterfaceInfo atk_component_info =
 	{
-        (GInterfaceInitFunc) atk_component_interface_init,
+        (GInterfaceInitFunc) (void (*)(void)) atk_component_interface_init,
 	(GInterfaceFinalizeFunc) NULL,
 	NULL
       };
 
-      type = g_type_register_static (ATK_TYPE_OBJECT,
-                                     "SpiAtkDesktop", &typeInfo, 0);
-      g_type_add_interface_static (type, ATK_TYPE_COMPONENT,
+      GType gtype = g_type_register_static (ATK_TYPE_OBJECT,
+                                            "SpiAtkDesktop", &typeInfo, 0);
+      g_type_add_interface_static (gtype, ATK_TYPE_COMPONENT,
                                    &atk_component_info);
+      g_once_init_leave (&type, gtype);
     }
   return type;
 }
@@ -248,7 +250,7 @@ spi_desktop_class_init (SpiDesktopClass *klass)
 		  1, G_TYPE_UINT);
   epv->_get_childCount = impl_desktop_get_child_count;
   epv->getChildAtIndex = impl_desktop_get_child_at_index;
-  g_atexit (spi_desktop_exiting);
+  atexit (spi_desktop_exiting);
 }
 
 BONOBO_TYPE_FUNC_FULL (SpiDesktop,

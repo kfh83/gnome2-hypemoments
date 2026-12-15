@@ -131,7 +131,7 @@ get_double_from_gvalue (GValue *gvalue)
             retval = g_value_get_uchar (gvalue);
 	    break;
 	  case G_TYPE_CHAR:
-            retval = g_value_get_char (gvalue);
+            retval = g_value_get_schar (gvalue);
 	    break;
 	  case G_TYPE_BOOLEAN:
             retval = g_value_get_boolean (gvalue);
@@ -174,7 +174,7 @@ gvalue_set_from_double (GValue *gvalue, double value)
             g_value_set_uchar (gvalue, value);
 	    break;
 	  case G_TYPE_CHAR:
-            g_value_set_char (gvalue, value);
+            g_value_set_schar (gvalue, value);
 	    break;
 	  case G_TYPE_BOOLEAN:
             g_value_set_boolean (gvalue, ((fabs (value) > 0.5) ? 1 : 0));
@@ -187,6 +187,7 @@ gvalue_set_from_double (GValue *gvalue, double value)
     }
 }
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 static double
 impl__get_minimumValue (PortableServer_Servant servant,
 			CORBA_Environment     *ev)
@@ -247,5 +248,6 @@ impl__set_currentValue (PortableServer_Servant servant,
 
   atk_value_set_current_value (avalue, &gvalue);
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 
