@@ -26,6 +26,7 @@
 #include <config.h>
 #include "eog-vertical-splitter.h"
 #include <libgnome/gnome-macros.h>
+#include <math.h>
 #include <stdlib.h>
 
 struct _EogVerticalSplitterPrivate {
@@ -231,7 +232,7 @@ eog_vertical_splitter_button_release (GtkWidget *widget, GdkEventButton *event)
 		(GTK_WIDGET_CLASS, button_release_event, (widget, event), TRUE);
 
 	if (result) {
-		delta = abs (event->x - splitter->private->press_x);
+		delta = (int) fabs (event->x - splitter->private->press_x);
 		delta_time = event->time - splitter->private->press_time;
 		if (delta < SPLITTER_CLICK_SLOP && delta_time < SPLITTER_CLICK_TIMEOUT)  {
 			eog_vertical_splitter_toggle_position (splitter);

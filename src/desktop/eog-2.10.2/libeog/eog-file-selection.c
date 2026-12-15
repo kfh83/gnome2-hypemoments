@@ -3,7 +3,7 @@
 #include "eog-file-selection.h"
 #include <libgnome/gnome-macros.h>
 #include <libgnome/gnome-i18n.h>
-#include <glib/gslist.h>
+#include <glib.h>
 #include <gtk/gtklabel.h>
 #include <gtk/gtkmenuitem.h>
 #include <gtk/gtkmenu.h>
@@ -240,19 +240,6 @@ set_preview_pixbuf (EogFileSelection *filesel, GdkPixbuf *pixbuf, GnomeVFSFileIn
 			dim_str = g_strdup_printf (_("%s x %s pixel"), width, height);
 		}
 
-#if 0
-		/* Not sure, if this is really useful, therefore its commented out for now. */
-
-		/* try to read creator of the thumbnail */
-		creator = gdk_pixbuf_get_option (pixbuf, "tEXt::Software");
-
-		/* stupid workaround to display nicer string if the
-		 * thumbnail is created through the gnome libraries.
-		 */
-		if (g_ascii_strcasecmp (creator, "Gnome::ThumbnailFactory") == 0) {
-			creator = "GNOME Libs";
-		}
-#endif
 	}
 	
 	set_preview_label (priv->size_label, size_str);
@@ -311,7 +298,7 @@ update_preview_cb (GtkFileChooser *file_chooser, gpointer data)
 			set_preview_pixbuf (EOG_FILE_SELECTION (file_chooser), pixbuf, info);
 			
 			if (pixbuf != NULL) {
-				gdk_pixbuf_unref (pixbuf);
+				g_object_unref (pixbuf);
 			}
 		}
 	}

@@ -1,8 +1,8 @@
 #include <config.h>
 #include <string.h>
 #include <unistd.h>
-#include <glib/gthread.h>
-#include <glib/gqueue.h>
+#include <glib.h>
+#include <glib.h>
 #include <gtk/gtkmain.h>
 #include <libgnome/gnome-macros.h>
 #include <libgnome/gnome-i18n.h>
@@ -32,7 +32,7 @@ static gboolean     thread_running             = FALSE;
 static GQueue      *jobs_waiting               = NULL;
 static GQueue      *jobs_done                  = NULL;
 static gint         dispatch_callbacks_id      = -1;
-static GStaticMutex jobs_mutex                 = G_STATIC_MUTEX_INIT;
+static GMutex       jobs_mutex;
 
 
 enum {
@@ -82,7 +82,7 @@ dispatch_image_finished (gpointer data)
 
 	image = NULL;
 
-	g_static_mutex_lock (&jobs_mutex);
+	g_mutex_lock (&jobs_mutex);
 	if (!g_queue_is_empty (jobs_done)) {
 		image = EOG_IMAGE (g_queue_pop_head (jobs_done));
 	}
@@ -91,7 +91,7 @@ dispatch_image_finished (gpointer data)
 		jobs_done = NULL;
 		dispatch_callbacks_id = -1;
 	}
-	g_static_mutex_unlock (&jobs_mutex);	
+	g_mutex_unlock (&jobs_mutex);	
 
 	if (image == NULL) {
 #if DEBUG_ASYNC
@@ -136,12 +136,12 @@ create_thumbnails (gpointer data)
 	        create_thumb = FALSE;
 
 		/* get next image to process */
-		g_static_mutex_lock (&jobs_mutex);
+		g_mutex_lock (&jobs_mutex);
 
 		image = EOG_IMAGE (g_queue_pop_head (jobs_waiting));
 		g_assert (image != NULL);
 
-		g_static_mutex_unlock (&jobs_mutex);
+		g_mutex_unlock (&jobs_mutex);
 
 		/* thumbnail loading/creation  */
 		priv = image->priv;
@@ -223,7 +223,7 @@ create_thumbnails (gpointer data)
 		
 
 		/* check for thread shutdown */
-		g_static_mutex_lock (&jobs_mutex);
+		g_mutex_lock (&jobs_mutex);
 
 		if (jobs_done == NULL) {
 			jobs_done = g_queue_new ();
@@ -241,7 +241,7 @@ create_thumbnails (gpointer data)
 			finished = TRUE;
 		}
 			
-		g_static_mutex_unlock (&jobs_mutex);
+		g_mutex_unlock (&jobs_mutex);
 	}
 
 #if DEBUG_ASYNC
@@ -255,11 +255,7 @@ create_thumbnails (gpointer data)
 static void
 add_image_to_queue (EogImage *image)
 {
-	if (!g_thread_supported ()) {
-		g_thread_init (NULL);
-	}
-
-	g_static_mutex_lock (&jobs_mutex);
+	g_mutex_lock (&jobs_mutex);
 
 	if (jobs_waiting == NULL) {
 		jobs_waiting = g_queue_new ();
@@ -269,11 +265,11 @@ add_image_to_queue (EogImage *image)
 	g_queue_push_tail (jobs_waiting, image);
 
 	if (!thread_running) {
-		thread = g_thread_create (create_thumbnails, NULL, TRUE, NULL);
+		thread = g_thread_new ("eog-thumbnails", create_thumbnails, NULL);
 		thread_running = TRUE;
 	}
 
-	g_static_mutex_unlock (&jobs_mutex);
+	g_mutex_unlock (&jobs_mutex);
 }
 
 
@@ -319,7 +315,8 @@ eog_image_dispose (GObject *object)
 	}
 	
 	if (priv->status_mutex) {
-		g_mutex_free (priv->status_mutex);
+		g_mutex_clear (priv->status_mutex);
+		g_free (priv->status_mutex);
 		priv->status_mutex = NULL;
 	}
 
@@ -468,7 +465,8 @@ eog_image_instance_init (EogImage *img)
 	priv->thumbnail = NULL;
 	priv->width = priv->height = -1;
 	priv->modified = FALSE;
-	priv->status_mutex = g_mutex_new ();
+	priv->status_mutex = g_new0 (GMutex, 1);
+	g_mutex_init (priv->status_mutex);
 	priv->load_finished = NULL;
 #if HAVE_EXIF
 	priv->exif = NULL;
@@ -730,6 +728,10 @@ real_image_load (gpointer data)
 		g_mutex_lock (priv->status_mutex);
 		priv->status = EOG_IMAGE_STATUS_FAILED;
 		priv->error_message = (char*) gnome_vfs_result_to_string (result);
+		priv->load_thread = NULL;
+		if (priv->load_finished != NULL) {
+			g_cond_broadcast (priv->load_finished);
+		}
 		g_mutex_unlock (priv->status_mutex);
 
 		g_idle_add (load_emit_signal_done, img);
@@ -744,9 +746,14 @@ real_image_load (gpointer data)
 					      info,
 					      GNOME_VFS_FILE_INFO_DEFAULT);
 	if ((result != GNOME_VFS_OK) || (info->valid_fields & GNOME_VFS_FILE_INFO_FIELDS_SIZE) == 0) {
+		gnome_vfs_close (handle);
 		g_mutex_lock (priv->status_mutex);
 		priv->error_message = (char*) gnome_vfs_result_to_string (result);
 		priv->status = EOG_IMAGE_STATUS_FAILED;
+		priv->load_thread = NULL;
+		if (priv->load_finished != NULL) {
+			g_cond_broadcast (priv->load_finished);
+		}
 		g_mutex_unlock (priv->status_mutex);
 
 		gnome_vfs_file_info_unref (info);
@@ -926,46 +933,9 @@ eog_image_load (EogImage *img, EogImageLoadMode mode)
 		priv->cancel_loading = FALSE;
 		priv->mode = EOG_IMAGE_LOAD_COMPLETE;
 		
-#if 0
-		priv->mode = mode;
-
-		if (priv->mode == EOG_IMAGE_LOAD_DEFAULT) {
-			/* determine if the image should be loaded progressively or not */
-			if (gnome_vfs_uri_is_local (priv->uri)) {
-				GnomeVFSFileInfo *info;
-				GnomeVFSResult result;
-				info = gnome_vfs_file_info_new ();
-				
-				result = gnome_vfs_get_file_info_uri (priv->uri,
-								      info,
-								      GNOME_VFS_FILE_INFO_DEFAULT);
-
-				if (result != GNOME_VFS_OK) {
-					g_signal_emit (G_OBJECT (img), eog_image_signals [SIGNAL_LOADING_FAILED], 
-						       0, gnome_vfs_result_to_string (result));
-					g_print ("VFS Error: %s\n", gnome_vfs_result_to_string (result));
-					return;
-				}
-
-				priv->mode = EOG_IMAGE_LOAD_PROGRESSIVE;
-				if (((info->valid_fields & GNOME_VFS_FILE_INFO_FIELDS_SIZE) != 0) && 
-				    (info->size < 1000000))
-				{
-					priv->mode = EOG_IMAGE_LOAD_COMPLETE;
-				}
-
-				gnome_vfs_file_info_unref (info);
-			}
-			else {
-				priv->mode = EOG_IMAGE_LOAD_PROGRESSIVE;
-				
-			}
-		}
-#endif
-
 		/* start the thread machinery */
 		priv->status      = EOG_IMAGE_STATUS_LOADING;
-		priv->load_thread = g_thread_create (real_image_load, img, TRUE, NULL);
+		priv->load_thread = g_thread_new ("eog-image-load", real_image_load, img);
 	}
 }
 
@@ -991,12 +961,14 @@ eog_image_load_sync (EogImage *img, EogImageLoadMode mode)
 
 		g_mutex_lock (priv->status_mutex);
 
-		priv->load_finished = g_cond_new ();
+		priv->load_finished = g_new0 (GCond, 1);
+		g_cond_init (priv->load_finished);
 		
 		eog_image_load (img, mode);
 		g_cond_wait (priv->load_finished, priv->status_mutex);
 		
-		g_cond_free (priv->load_finished);
+		g_cond_clear (priv->load_finished);
+		g_free (priv->load_finished);
 		priv->load_finished = NULL;
 
 		success = (priv->status == EOG_IMAGE_STATUS_LOADED);
@@ -1277,12 +1249,12 @@ tmp_file_move_to_uri (const char* tmpfile, const GnomeVFSURI *uri, gboolean over
 	if (result == GNOME_VFS_ERROR_FILE_EXISTS) {
 		g_set_error (error, EOG_IMAGE_ERROR,
 			     EOG_IMAGE_ERROR_FILE_EXISTS,
-			     gnome_vfs_result_to_string (result));
+			     "%s", gnome_vfs_result_to_string (result));
 	}
 	else if (result != GNOME_VFS_OK) {
 		g_set_error (error, EOG_IMAGE_ERROR,
 			     EOG_IMAGE_ERROR_VFS, 
-			     gnome_vfs_result_to_string (result));
+			     "%s", gnome_vfs_result_to_string (result));
 	}
 	else if (info != NULL) {
 		/* reset file permissions/owner to the original ones */
@@ -1484,12 +1456,12 @@ eog_image_copy_file (EogImageSaveInfo *source, EogImageSaveInfo *target, GError 
 	if (result == GNOME_VFS_ERROR_FILE_EXISTS) {
 		g_set_error (error, EOG_IMAGE_ERROR,
 			     EOG_IMAGE_ERROR_FILE_EXISTS,
-			     gnome_vfs_result_to_string (result));
+			     "%s", gnome_vfs_result_to_string (result));
 	}
 	else if (result != GNOME_VFS_OK) {
 		g_set_error (error, EOG_IMAGE_ERROR,
 			     EOG_IMAGE_ERROR_VFS, 
-			     gnome_vfs_result_to_string (result));
+			     "%s", gnome_vfs_result_to_string (result));
 	}
 	else if (info != NULL) {
 		/* reset file permissions/owner to the original ones */
@@ -1711,7 +1683,7 @@ eog_image_free_mem_private (EogImage *image)
 	}
 	else {
 		if (priv->image != NULL) {
-			gdk_pixbuf_unref (priv->image);
+			g_object_unref (priv->image);
 			priv->image = NULL;
 		}
 		

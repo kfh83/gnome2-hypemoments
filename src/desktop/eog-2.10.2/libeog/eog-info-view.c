@@ -22,9 +22,6 @@ struct _EogInfoViewPrivate
 
 	GtkWidget *file_view;
 	GtkWidget *exif_view;
-#if 0
-	GtkWidget *iptc_view;
-#endif
 	
 };
 
@@ -103,10 +100,6 @@ eog_info_view_instance_init (EogInfoView *view)
 	priv->exif_view = NULL;
 #endif
 
-#if 0
-	priv->iptc_view = g_object_new (EOG_TYPE_INFO_VIEW_IPTC, NULL);
-	gtk_notebook_append_page (GTK_NOTEBOOK (view), priv->iptc_view, gtk_label_new (_("IPTC")));
-#endif
 }
 
 /* loading_size_prepared_cb

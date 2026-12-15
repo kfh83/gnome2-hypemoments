@@ -40,7 +40,6 @@
 #include "eog-file-selection.h"
 #include "eog-preferences.h"
 #include "libeog-marshal.h"
-#include "egg-recent.h"
 #include "eog-config-keys.h"
 #include "eog-scroll-view.h"
 #include "eog-wrap-list.h"
@@ -102,8 +101,9 @@ struct _EogWindowPrivate {
 	int desired_height;
 
 	/* recent files stuff */
-	EggRecentModel      *recent_model;
-	EggRecentViewGtk    *recent_view;
+	GtkRecentManager    *recent_manager;
+	GtkActionGroup      *recent_actions;
+	guint                recent_merge_id;
 
 	/* gconf notification ids */
 	guint interp_type_notify_id;
@@ -125,8 +125,9 @@ enum {
 
 static int eog_window_signals [SIGNAL_LAST];
 
-static void eog_window_class_init (EogWindowClass *class);
-static void eog_window_init (EogWindow *window);
+static void eog_window_class_init (gpointer g_class, gpointer class_data);
+static void eog_window_init (GTypeInstance *instance, gpointer g_class);
+static void open_uri_list_cleanup (EogWindow *window, GSList *txt_uri_list);
 
 static gint eog_window_delete (GtkWidget *widget, GdkEventAny *event);
 static gint eog_window_key_press (GtkWidget *widget, GdkEventKey *event);
@@ -207,7 +208,6 @@ static void
 verb_FileOpen_cb (GtkAction *action, gpointer user_data)
 {
 	EogWindow *window;
-	EogWindowPrivate *priv;
 	GtkWidget *dlg;
 	gint response;
 	GSList *list = NULL;
@@ -215,7 +215,6 @@ verb_FileOpen_cb (GtkAction *action, gpointer user_data)
 	g_return_if_fail (EOG_IS_WINDOW (user_data));
 
 	window = EOG_WINDOW (user_data);
-	priv = window->priv;
 
 	dlg = eog_file_selection_new (GTK_FILE_CHOOSER_ACTION_OPEN);
 
@@ -236,7 +235,6 @@ static void
 verb_FolderOpen_cb (GtkAction *action, gpointer user_data)
 {
 	EogWindow *window;
-	EogWindowPrivate *priv;
 	GtkWidget *dlg;
 	gint response;
 	GSList *list = NULL;
@@ -244,7 +242,6 @@ verb_FolderOpen_cb (GtkAction *action, gpointer user_data)
 	g_return_if_fail (EOG_IS_WINDOW (user_data));
 
 	window = EOG_WINDOW (user_data);
-	priv = window->priv;
 
 	dlg = eog_file_selection_new (GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER);
 
@@ -471,8 +468,7 @@ verb_FullScreen_cb (GtkAction *action, gpointer data)
 
 		list = eog_image_list_new_from_glist (l);
 
-		g_list_foreach (l, (GFunc) g_object_unref, NULL);
-		g_list_free (l);
+		g_list_free_full (l, g_object_unref);
 	}
 
 	if (list != NULL) {
@@ -700,11 +696,12 @@ save_finished (SaveData *data)
 {
 	eog_save_dialog_close (data->dlg, !data->cancel_save);
 
-	g_mutex_free (data->lock);
-	g_cond_free (data->wait);
+	g_mutex_clear (data->lock);
+	g_free (data->lock);
+	g_cond_clear (data->wait);
+	g_free (data->wait);
 
-	g_list_foreach (data->images, (GFunc) g_object_unref, NULL);
-	g_list_free (data->images);
+	g_list_free_full (data->images, g_object_unref);
 
 	if (data->source)
 		g_object_unref (data->source);
@@ -844,8 +841,10 @@ verb_Save_cb (GtkAction *action, gpointer user_data)
 	data->error       = NULL;
 	data->cancel_save = FALSE;
 
-	data->wait = g_cond_new ();
-	data->lock = g_mutex_new ();
+	data->wait = g_new0 (GCond, 1);
+	g_cond_init (data->wait);
+	data->lock = g_new0 (GMutex, 1);
+	g_mutex_init (data->lock);
 
 	data->window = EOG_WINDOW (user_data);
 	data->dlg = GTK_WINDOW (eog_save_dialog_new (GTK_WINDOW (user_data), data->n_images));
@@ -858,7 +857,7 @@ verb_Save_cb (GtkAction *action, gpointer user_data)
 	gtk_widget_show_all (GTK_WIDGET (data->dlg));
 	gtk_widget_show_now (GTK_WIDGET (data->dlg));
 
-	data->thread = g_thread_create (save_image_list, data, TRUE, NULL);
+	data->thread = g_thread_new ("eog-save", save_image_list, data);
 }
 
 /* this runs in its own thread */
@@ -1116,8 +1115,10 @@ save_as_single_image (EogWindow *window, EogImage *image)
 	data->error       = NULL;
 	data->cancel_save = FALSE;
 
-	data->wait = g_cond_new ();
-	data->lock = g_mutex_new ();
+	data->wait = g_new0 (GCond, 1);
+	g_cond_init (data->wait);
+	data->lock = g_new0 (GMutex, 1);
+	g_mutex_init (data->lock);
 
 	data->window = window;
 	data->dlg = GTK_WINDOW (eog_save_dialog_new (GTK_WINDOW (window), data->n_images));
@@ -1130,7 +1131,7 @@ save_as_single_image (EogWindow *window, EogImage *image)
 	gtk_widget_show_all (GTK_WIDGET (data->dlg));
 	gtk_widget_show_now (GTK_WIDGET (data->dlg));
 
-	data->thread = g_thread_create (save_as_image_list, data, TRUE, NULL);
+	data->thread = g_thread_new ("eog-save-as", save_as_image_list, data);
 
 	g_free (uri);
 }
@@ -1218,8 +1219,10 @@ save_as_multiple_images (EogWindow *window, GList *images)
 	data->error       = NULL;
 	data->cancel_save = FALSE;
 
-	data->wait = g_cond_new ();
-	data->lock = g_mutex_new ();
+	data->wait = g_new0 (GCond, 1);
+	g_cond_init (data->wait);
+	data->lock = g_new0 (GMutex, 1);
+	g_mutex_init (data->lock);
 
 	data->window = window;
 	data->dlg = GTK_WINDOW (eog_save_dialog_new (GTK_WINDOW (window), data->n_images));
@@ -1232,7 +1235,7 @@ save_as_multiple_images (EogWindow *window, GList *images)
 	gtk_widget_show_all (GTK_WIDGET (data->dlg));
 	gtk_widget_show_now (GTK_WIDGET (data->dlg));
 
-	data->thread = g_thread_create (save_as_image_list, data, TRUE, NULL);
+	data->thread = g_thread_new ("eog-save-as", save_as_image_list, data);
 }
 
 static void
@@ -1277,12 +1280,9 @@ typedef struct {
 static void
 transformation_progress_cb (EogImage *image, float progress, ProgressData *data)
 {
-	float total;
 	EogWindowPrivate *priv;
 
 	priv = data->window->priv;
-
-	total = ((float) data->counter + progress) / data->max_progress;
 
 	gnome_appbar_set_progress_percentage (GNOME_APPBAR (priv->statusbar), progress);
 }
@@ -1319,8 +1319,7 @@ verb_Undo_cb (GtkAction *action, gpointer user_data)
 		data.counter++;
 	}
 
-	g_list_foreach (images, (GFunc) g_object_unref, NULL);
-	g_list_free (images);
+	g_list_free_full (images, g_object_unref);
 
 	if (priv->displayed_image != NULL) {
 		g_signal_handler_unblock (G_OBJECT (priv->displayed_image), priv->sig_id_progress);
@@ -1359,8 +1358,7 @@ apply_transformation (EogWindow *window, EogTransform *trans)
 		data.counter++;
 	}
 
-	g_list_foreach (images, (GFunc) g_object_unref, NULL);
-	g_list_free (images);
+	g_list_free_full (images, g_object_unref);
 	g_object_unref (trans);	
 
 	if (priv->displayed_image != NULL) {
@@ -1472,7 +1470,7 @@ delete_image_real (EogImage *image, GError **error)
 	if (result != GNOME_VFS_OK) {
 		g_set_error (error, EOG_WINDOW_ERROR,
 			     EOG_WINDOW_ERROR_UNKNOWN,
-			     gnome_vfs_result_to_string (result));
+			     "%s", gnome_vfs_result_to_string (result));
 	}
 
 	return (result == GNOME_VFS_OK);
@@ -1545,8 +1543,7 @@ verb_Delete_cb (GtkAction *action, gpointer data)
 	}
 
 	/* free list */
-	g_list_foreach (images, (GFunc) g_object_unref, NULL);
-	g_list_free (images);
+	g_list_free_full (images, g_object_unref);
 
 	/* select image at previously saved position */
 	pos = MIN (pos, eog_image_list_length (list));
@@ -1600,7 +1597,7 @@ transparency_changed_cb (GConfClient *client,
 		value = gconf_value_get_string (entry->value);
 	}
 
-	if (g_strcasecmp (value, "COLOR") == 0) {
+	if (g_ascii_strcasecmp (value, "COLOR") == 0) {
 		GdkColor color;
 		char *color_str;
 
@@ -1611,7 +1608,7 @@ transparency_changed_cb (GConfClient *client,
 							  TRANSP_COLOR, &color);
 		}
 	}
-	else if (g_strcasecmp (value, "CHECK_PATTERN") == 0) {
+	else if (g_ascii_strcasecmp (value, "CHECK_PATTERN") == 0) {
 		eog_scroll_view_set_transparency (EOG_SCROLL_VIEW (priv->scroll_view),
 						  TRANSP_CHECKED, 0);
 	}
@@ -1639,7 +1636,7 @@ trans_color_changed_cb (GConfClient *client,
 
 	value = gconf_client_get_string (priv->client, EOG_CONF_VIEW_TRANSPARENCY, NULL);
 
-	if (g_strcasecmp (value, "COLOR") != 0) return;
+	if (g_ascii_strcasecmp (value, "COLOR") != 0) return;
 
 	if (entry->value != NULL && entry->value->type == GCONF_VALUE_STRING) {
 		color_str = gconf_value_get_string (entry->value);
@@ -1653,38 +1650,151 @@ trans_color_changed_cb (GConfClient *client,
 
 /* ========================================================================= */
 
-#if 0
 static void
-activate_uri_cb (BonoboControlFrame *control_frame, const char *uri, gboolean relative, gpointer data)
-{
-
-	EogWindow *window;
-	GList *list = NULL;
-	
-	g_return_if_fail (uri != NULL);
-
-	window = EOG_WINDOW (eog_window_new ());
-	
-	list = g_list_prepend (list, g_strdup (uri));
-
-	g_signal_emit (G_OBJECT (window), eog_window_signals[SIGNAL_OPEN_URI_LIST], 0, list);
-}
-#endif
-
-static void
-open_recent_cb (GtkWidget *widget, const EggRecentItem *item, gpointer data)
+open_recent_cb (GtkAction *action, gpointer data)
 {
 	EogWindow *window;
-	char *uri;
-	GList *list = NULL;
+	const char *uri;
+	GSList *list = NULL;
 
 	window = EOG_WINDOW (data);
+	uri = g_object_get_data (G_OBJECT (action), "eog-recent-uri");
+	if (uri == NULL)
+		return;
 
-	uri = egg_recent_item_get_uri (item);
-	
-	list = g_list_prepend (list, uri);
-	
+	list = g_slist_prepend (list, g_strdup (uri));
+
 	g_signal_emit (G_OBJECT (window), eog_window_signals[SIGNAL_OPEN_URI_LIST], 0, list);
+	open_uri_list_cleanup (window, list);
+}
+
+static gint
+recent_info_compare_mru (gconstpointer a, gconstpointer b)
+{
+	GtkRecentInfo *ia = (GtkRecentInfo *) a;
+	GtkRecentInfo *ib = (GtkRecentInfo *) b;
+	time_t ta = gtk_recent_info_get_modified (ia);
+	time_t tb = gtk_recent_info_get_modified (ib);
+
+	if (ta > tb)
+		return -1;
+	if (ta < tb)
+		return 1;
+	return 0;
+}
+
+static char *
+escape_underscores (const char *str)
+{
+	GString *out = g_string_new (NULL);
+	const char *p;
+
+	for (p = str; *p != '\0'; p++) {
+		if (*p == '_')
+			g_string_append (out, "__");
+		else
+			g_string_append_c (out, *p);
+	}
+
+	return g_string_free (out, FALSE);
+}
+
+static void
+eog_window_update_recent_menu (EogWindow *window)
+{
+	EogWindowPrivate *priv = window->priv;
+	GList *items, *filtered = NULL, *l;
+	guint count = 0;
+
+	if (priv->ui_mgr == NULL || priv->recent_actions == NULL || priv->recent_manager == NULL)
+		return;
+
+	if (priv->recent_merge_id != 0) {
+		gtk_ui_manager_remove_ui (priv->ui_mgr, priv->recent_merge_id);
+		priv->recent_merge_id = 0;
+	}
+
+	items = gtk_action_group_list_actions (priv->recent_actions);
+	for (l = items; l != NULL; l = l->next) {
+		gtk_action_group_remove_action (priv->recent_actions, GTK_ACTION (l->data));
+	}
+	g_list_free (items);
+
+	items = gtk_recent_manager_get_items (priv->recent_manager);
+	for (l = items; l != NULL; l = l->next) {
+		GtkRecentInfo *info = l->data;
+
+		if (!gtk_recent_info_get_private_hint (info) &&
+		    gtk_recent_info_has_group (info, RECENT_FILES_GROUP)) {
+			filtered = g_list_prepend (filtered, info);
+		}
+	}
+
+	filtered = g_list_sort (filtered, recent_info_compare_mru);
+
+	if (filtered != NULL) {
+		priv->recent_merge_id = gtk_ui_manager_new_merge_id (priv->ui_mgr);
+	}
+
+	for (l = filtered; l != NULL && count < 5; l = l->next) {
+		GtkRecentInfo *info = l->data;
+		const char *uri = gtk_recent_info_get_uri (info);
+		const char *display_name = gtk_recent_info_get_display_name (info);
+		char *escaped;
+		char *label;
+		char *action_name;
+		GtkAction *action;
+
+		count++;
+		escaped = escape_underscores (display_name ? display_name : uri);
+		label = g_strdup_printf ("_%u. %s", count, escaped);
+		action_name = g_strdup_printf ("EogRecentFile%u", count);
+
+		action = gtk_action_new (action_name, label, NULL, NULL);
+		g_object_set_data_full (G_OBJECT (action), "eog-recent-uri",
+					g_strdup (uri), g_free);
+		g_signal_connect (action, "activate",
+				  G_CALLBACK (open_recent_cb), window);
+		gtk_action_group_add_action (priv->recent_actions, action);
+		g_object_unref (action);
+
+		gtk_ui_manager_add_ui (priv->ui_mgr,
+				       priv->recent_merge_id,
+				       "/MainMenu/FileMenu/EggRecentDocuments",
+				       action_name,
+				       action_name,
+				       GTK_UI_MANAGER_MENUITEM,
+				       FALSE);
+
+		g_free (action_name);
+		g_free (label);
+		g_free (escaped);
+	}
+
+	g_list_free (filtered);
+	g_list_free_full (items, (GDestroyNotify) gtk_recent_info_unref);
+}
+
+static void
+eog_window_add_recent_uri (EogWindow *window, const char *uri)
+{
+	GtkRecentData data;
+	const char *groups[] = { RECENT_FILES_GROUP, NULL };
+	char *mime_type;
+
+	if (window->priv->recent_manager == NULL || uri == NULL)
+		return;
+
+	mime_type = gnome_vfs_get_mime_type (uri);
+	memset (&data, 0, sizeof (data));
+	data.mime_type = mime_type ? mime_type : "application/octet-stream";
+	data.app_name = "Eye of GNOME";
+	data.app_exec = "eog %u";
+	data.groups = (char **) groups;
+	data.is_private = FALSE;
+
+	gtk_recent_manager_add_full (window->priv->recent_manager, uri, &data);
+	g_free (mime_type);
 }
 
 static void
@@ -1706,28 +1816,30 @@ open_uri_list_cleanup (EogWindow *window, GSList *txt_uri_list)
 GType
 eog_window_get_type (void) 
 {
-	static GType eog_window_type = 0;
+	static gsize eog_window_type_once = 0;
 	
-	if (!eog_window_type) {
+	if (g_once_init_enter (&eog_window_type_once)) {
 		static const GTypeInfo eog_window_info =
 		{
 			sizeof (EogWindowClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) eog_window_class_init,
+			eog_window_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (EogWindow),
 			0,		/* n_preallocs */
-			(GInstanceInitFunc) eog_window_init,
+			eog_window_init,
+			NULL,		/* value_table */
 		};
 		
-		eog_window_type = g_type_register_static (GTK_TYPE_WINDOW, 
-							  "EogWindow", 
-							  &eog_window_info, 0);
+		GType eog_window_type = g_type_register_static (GTK_TYPE_WINDOW, 
+								"EogWindow", 
+								&eog_window_info, 0);
+		g_once_init_leave (&eog_window_type_once, eog_window_type);
 	}
 
-	return eog_window_type;
+	return eog_window_type_once;
 }
 
 /* Destroy handler for windows */
@@ -1755,15 +1867,12 @@ eog_window_destroy (GtkObject *object)
 		priv->image_list = NULL;
 	}
 
-	if (priv->recent_view != NULL) {
-		g_object_unref (priv->recent_view);
-		priv->recent_view = NULL;
+	if (priv->recent_actions != NULL) {
+		g_object_unref (priv->recent_actions);
+		priv->recent_actions = NULL;
 	}
 
-	if (priv->recent_model != NULL) {
-		g_object_unref (priv->recent_model);
-		priv->recent_model = NULL;
-	}
+	priv->recent_manager = NULL;
 
 	/* Clean up GConf-related stuff */
 	if (priv->client) {
@@ -1800,8 +1909,9 @@ eog_window_finalize (GObject *object)
 
 /* Class initialization function for windows */
 static void
-eog_window_class_init (EogWindowClass *class)
+eog_window_class_init (gpointer g_class, gpointer class_data)
 {
+	EogWindowClass *class = EOG_WINDOW_CLASS (g_class);
 	GObjectClass   *gobject_class;
 	GtkObjectClass *object_class;
 	GtkWidgetClass *widget_class;
@@ -1847,8 +1957,9 @@ eog_window_class_init (EogWindowClass *class)
 
 /* Object initialization function for windows */
 static void
-eog_window_init (EogWindow *window)
+eog_window_init (GTypeInstance *instance, gpointer g_class)
 {
+	EogWindow *window = EOG_WINDOW (instance);
 	EogWindowPrivate *priv;
 	char *role;
 
@@ -1965,7 +2076,7 @@ eog_window_drag_data_received (GtkWidget *widget,
 
 		window = EOG_WINDOW (widget);
 		
-		uri_list = gnome_vfs_uri_list_parse (selection_data->data);
+		uri_list = gnome_vfs_uri_list_parse ((const gchar *) selection_data->data);
 		
 		for (it = uri_list; it != NULL; it = it->next) {
 			char *filename = gnome_vfs_uri_to_string (it->data, GNOME_VFS_URI_HIDE_NONE);
@@ -1994,14 +2105,6 @@ set_drag_dest (EogWindow *window)
 			   sizeof (drag_types) / sizeof (drag_types[0]),
 			   GDK_ACTION_COPY | GDK_ACTION_ASK);
 }
-
-#if 0
-static void
-widget_realized_cb (GtkWidget *widget, gpointer data)
-{
-	adapt_window_size (EOG_WINDOW (data), 250, 250);
-}
-#endif
 
 static void
 update_ui_visibility (EogWindow *window)
@@ -2257,7 +2360,7 @@ add_eog_icon_factory (void)
 				gtk_icon_factory_add (factory, item.stock_id, set);
 				
 				gtk_icon_set_unref (set);
-				gdk_pixbuf_unref (pixbuf);
+				g_object_unref (pixbuf);
 			}
 			
 			g_free (filepath);
@@ -2271,10 +2374,10 @@ add_eog_icon_factory (void)
 /* UI<->function mapping */
 /* Normal items */
 static GtkActionEntry action_entries_window[] = {
-  { "FileMenu", NULL, N_("_File") },
-  { "EditMenu", NULL, N_("_Edit") },
-  { "ViewMenu", NULL, N_("_View") },
-  { "HelpMenu", NULL, N_("_Help") },
+  { "FileMenu", NULL, N_("_File"), NULL, NULL, NULL },
+  { "EditMenu", NULL, N_("_Edit"), NULL, NULL, NULL },
+  { "ViewMenu", NULL, N_("_View"), NULL, NULL, NULL },
+  { "HelpMenu", NULL, N_("_Help"), NULL, NULL, NULL },
   { "FileNewWindow",   GTK_STOCK_NEW,   N_("_New"),      "<control>N",  N_("Open a new window"),            G_CALLBACK (verb_FileNewWindow_cb) },
   { "FileOpen",        GTK_STOCK_OPEN,  N_("_Open..."),  "<control>O",  N_("Open a file"),                  G_CALLBACK (verb_FileOpen_cb) },
   { "FileFolderOpen",     GTK_STOCK_OPEN,  N_("Open _Folder..."), "<control><shift>O", N_("Open a folder"), G_CALLBACK (verb_FolderOpen_cb) },
@@ -2331,7 +2434,6 @@ eog_window_construct_ui (EogWindow *window, GError **error)
 	gboolean visible;
 	GtkWidget *menubar;
 	GtkWidget *toolbar;
-	GtkWidget *recent_widget;
 	GtkAction *action;
 	GtkWidget *sw;
 	GtkWidget *frame;
@@ -2391,18 +2493,13 @@ eog_window_construct_ui (EogWindow *window, GError **error)
 	gtk_window_add_accel_group (GTK_WINDOW (window), gtk_ui_manager_get_accel_group (priv->ui_mgr));
 
 	/* recent files support */
-	priv->recent_model = egg_recent_model_new (EGG_RECENT_MODEL_SORT_MRU);
-	egg_recent_model_set_filter_groups (priv->recent_model, RECENT_FILES_GROUP, NULL);
-	egg_recent_model_set_limit (priv->recent_model, 5);
-	
-	recent_widget = gtk_ui_manager_get_widget (priv->ui_mgr, "/MainMenu/FileMenu/EggRecentDocuments");
-	priv->recent_view = egg_recent_view_gtk_new (gtk_widget_get_parent (recent_widget),
-						     recent_widget);
-	egg_recent_view_gtk_set_trailing_sep (priv->recent_view, TRUE);
-
-	egg_recent_view_set_model (EGG_RECENT_VIEW (priv->recent_view), priv->recent_model);
-	g_signal_connect (G_OBJECT (priv->recent_view), "activate",
-			  G_CALLBACK (open_recent_cb), window);
+	priv->recent_manager = gtk_recent_manager_get_default ();
+	priv->recent_actions = gtk_action_group_new ("MenuActionsRecent");
+	gtk_ui_manager_insert_action_group (priv->ui_mgr, priv->recent_actions, 0);
+	g_signal_connect_object (priv->recent_manager, "changed",
+				 G_CALLBACK (eog_window_update_recent_menu),
+				 window, G_CONNECT_SWAPPED);
+	eog_window_update_recent_menu (window);
 
 	/* add statusbar */
 	priv->statusbar = gnome_appbar_new (TRUE, TRUE, GNOME_PREFERENCES_NEVER);
@@ -2571,20 +2668,10 @@ eog_window_close (EogWindow *window)
 static void
 adapt_window_size (EogWindow *window, int width, int height)
 {
-#if 0
-	int xthick, ythick;
-	int req_height, req_width;
-	int sb_height;
-	gboolean sb_visible;
-#endif
-
-	EogWindowPrivate *priv;
 	int new_height;
 	int new_width;
 	int sw, sh;
 
-	priv = window->priv;
-	
 	new_width = GTK_WIDGET (window)->allocation.width - 
 		GTK_WIDGET (window->priv->scroll_view)->allocation.width +
 		width;
@@ -2611,40 +2698,6 @@ adapt_window_size (EogWindow *window, int width, int height)
 
 	gtk_window_resize (GTK_WINDOW (window), new_width, new_height);
 
-#if 0
-	/* check if the statusbar is visible */
-	g_object_get (G_OBJECT (priv->statusbar), "visible", &sb_visible, NULL);
-
-	if ((priv->desired_width > 0) && (priv->desired_height > 0) &&
-	    (!sb_visible || GTK_WIDGET_REALIZED (priv->statusbar)) &&
-	    GTK_WIDGET_REALIZED (priv->box) &&
-	    GTK_WIDGET_REALIZED (GTK_WIDGET (window)))
-	{
-		/* this is the size of the frame around the vbox */
-		xthick = priv->box->style->xthickness;
-		ythick = priv->box->style->ythickness;
-		req_width = req_height = -1;
-		
-		if (sb_visible) {
-			sb_height = priv->statusbar->allocation.height;
-		}
-		else {
-			sb_height = 0;
-		}
-
-		req_height = 
-			priv->desired_height + 
-			(GTK_WIDGET(window)->allocation.height - priv->box->allocation.height) +
-		        sb_height + 2 * ythick;
-		
-		req_width = 
-			priv->desired_width + 
-			(GTK_WIDGET(window)->allocation.width - priv->box->allocation.width) +
-			2 * xthick;
-
-		gtk_window_resize (GTK_WINDOW (window), req_width, req_height);
-	}
-#endif
 }
 
 static void
@@ -2673,7 +2726,6 @@ eog_window_open (EogWindow *window, const char *iid, const char *text_uri, GErro
 	EogWindowPrivate *priv;
 	GnomeVFSFileInfo *info;
 	GnomeVFSResult result;
-	EggRecentItem *recent_item;
 
 	priv = window->priv;
 
@@ -2716,10 +2768,7 @@ eog_window_open (EogWindow *window, const char *iid, const char *text_uri, GErro
 	eog_wrap_list_set_model (EOG_WRAP_LIST (priv->wraplist), EOG_IMAGE_LIST (priv->image_list));
 
 	/* update recent files */
-	recent_item = egg_recent_item_new_from_uri (text_uri);
-	egg_recent_item_add_group (recent_item, RECENT_FILES_GROUP);
-	egg_recent_model_add_full (priv->recent_model, recent_item);
-	egg_recent_item_unref (recent_item);		
+	eog_window_add_recent_uri (window, text_uri);
 
 	/* update ui */
 	update_ui_visibility (window);
@@ -2764,10 +2813,7 @@ eog_window_open_list (EogWindow *window, const char *iid, GList *text_uri_list, 
 
 	/* update recent files list */
 	for (it = text_uri_list; it != NULL; it = it->next) {
-		EggRecentItem *recent_item = egg_recent_item_new_from_uri ((char*) it->data);
-		egg_recent_item_add_group (recent_item, RECENT_FILES_GROUP);
-		egg_recent_model_add_full (priv->recent_model, recent_item);
-		egg_recent_item_unref (recent_item);		
+		eog_window_add_recent_uri (window, (const char *) it->data);
 	}
 
 	update_ui_visibility (window);
@@ -2802,16 +2848,7 @@ eog_get_window_list (void)
 const char *
 eog_window_get_uri (EogWindow *eog_window)
 {
-#if 0
-	EogWindowPrivate *priv;
-
-	g_return_val_if_fail (EOG_IS_WINDOW (eog_window), NULL);
-
-	priv = eog_window->priv;
-	return priv->uri;
-#else
 	return NULL;
-#endif
 }
 
 /**

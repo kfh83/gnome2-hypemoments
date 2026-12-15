@@ -26,9 +26,9 @@
 #include "accessible-image-view.h"
 #include "eog-scroll-view.h"
 
-static void accessible_image_view_class_init       (AccessibleImageViewClass *klass);
+static void accessible_image_view_class_init       (gpointer klass, gpointer class_data);
 
-static void accessible_image_view_object_init	   (AccessibleImageView *image);
+static void accessible_image_view_object_init	   (GTypeInstance *instance, gpointer klass);
 
 static gint accessible_image_view_get_n_children   (AtkObject       *obj);
 
@@ -37,8 +37,8 @@ static void accessible_image_view_finalize         (GObject        *object);
 
 
 /* AtkImage Interfaces */
-static void  atk_image_interface_init   (AtkImageIface  *iface);
-static G_CONST_RETURN gchar* accessible_image_view_get_image_description
+static void  atk_image_interface_init   (gpointer iface, gpointer iface_data);
+static const gchar* accessible_image_view_get_image_description
                                                         (AtkImage       *obj);
 
 static gboolean accessible_image_view_set_image_description (AtkImage       *obj,
@@ -53,27 +53,27 @@ static gpointer parent_class = NULL;
 GType
 accessible_image_view_get_type (void)
 {
-        static GType type = 0;
+        static gsize type_once = 0;
 
-        if (!type)
+        if (g_once_init_enter (&type_once))
         {
                 static GTypeInfo tinfo =
                 {
                         0,
                         (GBaseInitFunc) NULL, /* base init */
                         (GBaseFinalizeFunc) NULL, /* base finalize */
-                        (GClassInitFunc) accessible_image_view_class_init, /* class init */
+                        accessible_image_view_class_init, /* class init */
                         (GClassFinalizeFunc) NULL, /* class finalize */
                         NULL, /* class data */
                         0, /* instance size */
                         0, /* nb preallocs */
-                        (GInstanceInitFunc) accessible_image_view_object_init, /* instance init */
+                        accessible_image_view_object_init, /* instance init */
                         NULL /* value table */
                 };
 
 	        static const GInterfaceInfo atk_image_info =
     		{
-        		(GInterfaceInitFunc) atk_image_interface_init,
+        		atk_image_interface_init,
         		(GInterfaceFinalizeFunc) NULL,
         		NULL
     		};
@@ -86,6 +86,7 @@ accessible_image_view_get_type (void)
                 GType derived_type;
                 GTypeQuery query;
                 GType derived_atk_type;
+                GType type;
 
                 derived_type = g_type_parent (EOG_TYPE_SCROLL_VIEW);
                 factory = atk_registry_get_factory (atk_get_default_registry(),
@@ -101,13 +102,14 @@ accessible_image_view_get_type (void)
 	        g_type_add_interface_static (type, ATK_TYPE_IMAGE,
                                  &atk_image_info);
 
+                g_once_init_leave (&type_once, type);
         }
 
-        return type;
+        return type_once;
 }
 
 static void
-accessible_image_view_class_init (AccessibleImageViewClass *klass)
+accessible_image_view_class_init (gpointer klass, gpointer class_data)
 {
         GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
@@ -120,8 +122,9 @@ accessible_image_view_class_init (AccessibleImageViewClass *klass)
 }
 
 static void
-accessible_image_view_object_init (AccessibleImageView *image)
+accessible_image_view_object_init (GTypeInstance *instance, gpointer klass)
 {
+  AccessibleImageView *image = ACCESSIBLE_IMAGE_VIEW (instance);
   image->image_description = NULL;
 }
 
@@ -163,8 +166,9 @@ accessible_image_view_finalize (GObject *object)
 }
 
 static void
-atk_image_interface_init (AtkImageIface *iface)
+atk_image_interface_init (gpointer g_iface, gpointer iface_data)
 {
+  AtkImageIface *iface = g_iface;
 	g_return_if_fail (iface != NULL);
 	
 	iface->get_image_description = accessible_image_view_get_image_description;
@@ -172,7 +176,7 @@ atk_image_interface_init (AtkImageIface *iface)
 	iface->get_image_size = accessible_image_view_get_image_size;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 accessible_image_view_get_image_description (AtkImage *obj) {
 	
 	AccessibleImageView *image;

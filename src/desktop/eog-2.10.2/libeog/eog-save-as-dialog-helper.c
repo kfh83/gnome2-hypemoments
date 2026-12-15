@@ -327,7 +327,7 @@ eog_save_as_dialog_new (GtkWindow *main, GList *images, GnomeVFSURI *base_uri)
 	data->n_images = g_list_length (images);
 	data->nth_image = (int) ((float) data->n_images * rand() / (float) (RAND_MAX+1.0));
 	g_assert (data->nth_image >= 0 && data->nth_image < data->n_images);
-	data->image = g_object_ref (G_OBJECT (g_list_nth_data (images, data->nth_image)));
+	data->image = EOG_IMAGE (g_object_ref (g_list_nth_data (images, data->nth_image)));
 	g_object_set_data_full (G_OBJECT (dlg), "data", data, destroy_data_cb);
 
 	glade_xml_signal_connect_data (xml, "on_browse_button_clicked",

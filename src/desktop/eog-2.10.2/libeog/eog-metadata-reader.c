@@ -106,7 +106,7 @@ void
 eog_metadata_reader_consume (EogMetadataReader *emr, guchar *buf, guint len)
 {
 	EogMetadataReaderPrivate *priv;
-	int i;
+	guint i;
 
 	g_return_if_fail (EOG_IS_METADATA_READER (emr));
 
@@ -177,7 +177,7 @@ eog_metadata_reader_consume (EogMetadataReader *emr, guchar *buf, guint len)
 #ifdef DEBUG
 			g_print ("skip bytes: %i\n", priv->size);
 #endif
-			if (i + priv->size < len) { 
+			if (i + (guint) priv->size < len) { 
 				i = i + priv->size - 1; /* the for-loop consumes the other byte */
 				priv->size = 0;
 			}
@@ -200,7 +200,7 @@ eog_metadata_reader_consume (EogMetadataReader *emr, guchar *buf, guint len)
 				priv->bytes_read = 0;
 			}
 
-			if (i + priv->size < len) {
+			if (i + (guint) priv->size < len) {
                                 /* read data in one block */
 				memcpy (priv->exif_chunk + priv->bytes_read, &buf[i], priv->size); 
 				priv->state = EMR_READ;
@@ -226,7 +226,7 @@ eog_metadata_reader_consume (EogMetadataReader *emr, guchar *buf, guint len)
 				priv->bytes_read = 0;
 			}
 
-			if (i + priv->size < len) {
+			if (i + (guint) priv->size < len) {
                                 /* read data in one block */
 				memcpy (priv->iptc_chunk + priv->bytes_read, &buf[i], priv->size); 
 				priv->state = EMR_READ;

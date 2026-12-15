@@ -58,6 +58,7 @@ foreach component : [
 	'libgail-gnome',
 	'gdm',
 	'evolution-data-server',
+	'eog',
 ]
 	subproject(component)
 endforeach

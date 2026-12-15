@@ -20,9 +20,10 @@
  */
 #include <config.h>
 #include <math.h>
+#include <math.h>
 #include <string.h>
-#include <glib/gmain.h>
-#include <glib/gmacros.h>
+#include <glib.h>
+#include <glib.h>
 #include <libgnome/gnome-macros.h>
 #include <gdk/gdkkeysyms.h>
 #include <gtk/gtkdnd.h>
@@ -325,13 +326,10 @@ get_item_view_position (EogWrapList *wlist, GnomeCanvasItem *item)
 static void
 ensure_item_is_visible (EogWrapList *wlist, GnomeCanvasItem *item)
 {
-	EogWrapListPrivate *priv;
 	double x1, y1, x2, y2;
 	int width, height;
 	int ofsx, ofsy;
 	int scroll_x, scroll_y;
-
-	priv = wlist->priv;
 
 	width = GTK_WIDGET (wlist)->allocation.width;
 	height = GTK_WIDGET (wlist)->allocation.height;
@@ -341,7 +339,7 @@ ensure_item_is_visible (EogWrapList *wlist, GnomeCanvasItem *item)
 	scroll_x = scroll_y = 0;
        
 	if (y1 < ofsy || y2 > (ofsy + height)) {
-		if (abs (y1 - ofsy) < abs (y1 - (ofsy + height))) {
+		if (fabs (y1 - ofsy) < fabs (y1 - (ofsy + height))) {
 			/* the item is more at the upper edge */
 			scroll_y = y1 - ofsy;
 		}
@@ -352,7 +350,7 @@ ensure_item_is_visible (EogWrapList *wlist, GnomeCanvasItem *item)
 	}
 
 	if (x1 < ofsx || x2 > (ofsx + width)) {
-		if (abs (x1 - ofsx) < abs (x1 - (ofsx + width))) {
+		if (fabs (x1 - ofsx) < fabs (x1 - (ofsx + width))) {
 			/* the item is more at the left edge */
 			scroll_x = x1 - ofsx;
 		}
@@ -606,7 +604,7 @@ eog_wrap_list_select_up (EogWrapList *wlist)
 	EogWrapListPrivate *priv;
 	GList *node;
 	GnomeCanvasItem *item;
-	int i;
+	guint i;
 
 	g_return_if_fail (EOG_IS_WRAP_LIST (wlist));
 
@@ -638,7 +636,7 @@ eog_wrap_list_select_down (EogWrapList *wlist)
 	EogWrapListPrivate *priv;
 	GList *node;
 	GnomeCanvasItem *item;
-	int i;
+	guint i;
 
 	g_return_if_fail (EOG_IS_WRAP_LIST (wlist));
 
@@ -1071,8 +1069,7 @@ do_layout_check (EogWrapList *wlist)
 {
 	unsigned int n_rows_new = 0;
 	unsigned int n_cols_new = 0;
-	gint cw;
-	gint ch;
+	guint cw;
 	
 	EogWrapListPrivate *priv;
 
@@ -1087,7 +1084,6 @@ do_layout_check (EogWrapList *wlist)
 
 	/* get canvas width */
 	cw = GTK_WIDGET (wlist)->allocation.width;
-	ch = GTK_WIDGET (wlist)->allocation.height;
 
 	/* calculate new number of  columns/rows */
 	n_cols_new = cw / (EOG_COLLECTION_ITEM_MAX_WIDTH + priv->col_spacing);

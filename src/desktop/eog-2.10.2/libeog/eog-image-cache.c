@@ -1,4 +1,4 @@
-#include <glib/glist.h>
+#include <glib.h>
 
 #include "eog-image-cache.h"
 #include "eog-image-private.h"
@@ -11,7 +11,7 @@
  * turn yield to more memory usage than MAX_MEM_USAGE.
  */
 
-static GStaticMutex     cache_mutex   = G_STATIC_MUTEX_INIT;
+static GMutex           cache_mutex;
 
 /* The list of all cached images */
 static GList           *loaded_images = NULL;
@@ -53,7 +53,7 @@ eog_image_cache_dump (void)
 void
 eog_image_cache_add (EogImage *image)
 {
-	g_static_mutex_lock (&cache_mutex);
+	g_mutex_lock (&cache_mutex);
 
 #if CACHE_DEBUG
 	g_print ("EogImageCache.add: %s\n", eog_image_get_caption (image));
@@ -83,7 +83,7 @@ eog_image_cache_add (EogImage *image)
 	eog_image_cache_dump ();
 #endif
 
-	g_static_mutex_unlock (&cache_mutex);
+	g_mutex_unlock (&cache_mutex);
 }
 
 /* Removes the image from the cache, but doesn't free any memory. This
@@ -95,7 +95,7 @@ eog_image_cache_remove (EogImage *image)
 {
 	GList *node;
 
-	g_static_mutex_lock (&cache_mutex);
+	g_mutex_lock (&cache_mutex);
 
 #if CACHE_DEBUG
 	g_print ("Cache remove: %s\n", eog_image_get_caption (image));
@@ -114,7 +114,7 @@ eog_image_cache_remove (EogImage *image)
 	eog_image_cache_dump ();
 #endif
 
-	g_static_mutex_unlock (&cache_mutex);
+	g_mutex_unlock (&cache_mutex);
 }
 
 
@@ -126,7 +126,7 @@ eog_image_cache_reload (EogImage *image)
 {
 	GList *node;
 
-	g_static_mutex_lock (&cache_mutex);
+	g_mutex_lock (&cache_mutex);
 	
 #if CACHE_DEBUG
 	g_print ("EogImageCache.reload: %s\n", eog_image_get_caption (image));
@@ -143,6 +143,6 @@ eog_image_cache_reload (EogImage *image)
 	eog_image_cache_dump ();
 #endif
 
-	g_static_mutex_unlock (&cache_mutex);
+	g_mutex_unlock (&cache_mutex);
 
 }

@@ -40,11 +40,9 @@ GNOME_CLASS_BOILERPLATE (EogCollectionItem, eog_collection_item,
 static void
 eog_collection_item_class_init (EogCollectionItemClass *klass)
 {
-        GObjectClass *gobject_class;
 	GtkObjectClass *object_class;
 	GnomeCanvasItemClass *item_class;
 
-        gobject_class = (GObjectClass *) klass;
 	object_class = (GtkObjectClass *) klass;
 	item_class = (GnomeCanvasItemClass *) klass;
 
@@ -170,7 +168,7 @@ set_pixbuf (EogCollectionItem *item, GdkPixbuf *pixbuf, gboolean view_frame)
 	}
 	else {
 		scaled = pixbuf;
-		gdk_pixbuf_ref (scaled);
+		g_object_ref (scaled);
 	}
 
 	g_assert (image_width <= EOG_COLLECTION_ITEM_THUMB_WIDTH);
@@ -198,7 +196,7 @@ set_pixbuf (EogCollectionItem *item, GdkPixbuf *pixbuf, gboolean view_frame)
 		gnome_canvas_item_hide (priv->frame);
 	}
 
-	gdk_pixbuf_unref (scaled);
+	g_object_unref (scaled);
 
 	/* emit size changed signal if pixbuf size changed */
 	if (image_width != old_width || image_height != old_height) {
@@ -226,7 +224,7 @@ get_busy_pixbuf (void)
 		g_free (file);
 	}
 
-	gdk_pixbuf_ref (busy);
+	g_object_ref (busy);
 
 	return busy;
 }
@@ -245,7 +243,7 @@ get_failed_pixbuf (void)
 		g_free (path);
 	}
 
-	gdk_pixbuf_ref (failed);
+	g_object_ref (failed);
 
 	return failed;
 }
@@ -275,7 +273,7 @@ thumbnail_finished_cb (EogImage *image, gpointer data)
 
 	set_pixbuf (EOG_COLLECTION_ITEM (data), pixbuf, TRUE);
 
-	gdk_pixbuf_unref (pixbuf);
+	g_object_unref (pixbuf);
 }
 
 static void
@@ -287,7 +285,7 @@ thumbnail_failed_cb (EogImage *image, gpointer data)
 
 	set_pixbuf (EOG_COLLECTION_ITEM (data), pixbuf, FALSE);
 
-	gdk_pixbuf_unref (pixbuf);
+	g_object_unref (pixbuf);
 }	
 
 static void
@@ -303,7 +301,7 @@ image_changed_cb (EogImage *image, gpointer data)
 	/* update thumnbail */
 	pixbuf = eog_image_get_pixbuf_thumbnail (priv->image);
 	set_pixbuf (EOG_COLLECTION_ITEM (data), pixbuf, TRUE);
-	gdk_pixbuf_unref (pixbuf);
+	g_object_unref (pixbuf);
 
 	/* update caption */
 	caption = get_item_image_caption (GNOME_CANVAS_ITEM (data), image);
@@ -513,7 +511,7 @@ eog_collection_item_construct (EogCollectionItem *item, EogImage *image)
 
 	pixbuf = get_busy_pixbuf ();
 	set_pixbuf (item, pixbuf, FALSE);
-	gdk_pixbuf_unref (pixbuf);
+	g_object_unref (pixbuf);
 
 	gnome_canvas_item_request_update (GNOME_CANVAS_ITEM (item));
 }

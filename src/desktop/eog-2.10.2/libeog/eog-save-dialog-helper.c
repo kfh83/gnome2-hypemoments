@@ -172,6 +172,13 @@ eog_save_dialog_update    (GtkWindow *dlg, int n, EogImage *image,
 	update_thumbnail     (data->thumbnail, image);
 }
 
+static gboolean
+destroy_dialog_cb (gpointer data)
+{
+	gtk_widget_destroy (GTK_WIDGET (data));
+	return FALSE;
+}
+
 void
 eog_save_dialog_close (GtkWindow *dlg, gboolean successful)
 {
@@ -184,7 +191,7 @@ eog_save_dialog_close (GtkWindow *dlg, gboolean successful)
 		update_progress_bar (data->progress, data->n_images, data->n_images);
 		update_counter_label (data->counter, data->n_images, data->n_images);
 
-		g_timeout_add (1000, (GSourceFunc) gtk_widget_destroy, dlg);
+		g_timeout_add (1000, destroy_dialog_cb, dlg);
 	}
 	else {
 		gtk_widget_destroy (GTK_WIDGET (dlg));

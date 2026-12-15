@@ -2,7 +2,7 @@
 #define _EOG_IMAGE_LIST_H_
 
 #include <glib-object.h>
-#include <glib/glist.h>
+#include <glib.h>
 #include <libgnomevfs/gnome-vfs-uri.h>
 #include "eog-image.h"
 
@@ -67,12 +67,6 @@ gboolean            eog_image_list_iter_valid                     (EogImageList 
 gboolean            eog_image_list_iter_prev                      (EogImageList *list, EogIter *iter, gboolean loop);
 gboolean            eog_image_list_iter_next                      (EogImageList *list, EogIter *iter, gboolean loop);
 gboolean            eog_image_list_iter_equal                     (EogImageList *list, EogIter *a, EogIter *b);
-
-#if 0 
-/* FIXME: allow discrimination function, which decides if an image
- * gets into the list or not */
-EogImageList*       eog_image_list_get_by_criteria                (EogImageList *list, );
-#endif
 
 G_END_DECLS
 

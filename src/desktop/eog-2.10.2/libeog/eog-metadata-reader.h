@@ -44,11 +44,6 @@ void                 eog_metadata_reader_get_exif_chunk (EogMetadataReader *emr,
 ExifData*            eog_metadata_reader_get_exif_data (EogMetadataReader *emr);
 #endif
 
-#if 0
-gpointer             eog_metadata_reader_get_iptc_chunk (EogMetadataReader *emr);
-IptcData*            eog_metadata_reader_get_iptc_data (EogMetadataReader *emr);
-#endif
-
 G_END_DECLS
 
 #endif /* _EOG_METADATA_READER_H_ */

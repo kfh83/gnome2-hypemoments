@@ -121,7 +121,7 @@ uta_add_rect (ArtUta *uta, int x1, int y1, int x2, int y2)
 	ArtUtaBbox *utiles;
 	ArtUtaBbox bb;
 	int rect_x1, rect_y1, rect_x2, rect_y2;
-	int xf1, yf1, xf2, yf2;
+	ArtUtaBbox xf1, yf1, xf2, yf2;
 	int x, y;
 	int ofs;
 
@@ -389,7 +389,7 @@ uta_remove_rect (ArtUta *uta, int x1, int y1, int x2, int y2)
 	ArtUtaBbox *utiles;
 	int rect_x1, rect_y1, rect_x2, rect_y2;
 	int clip_x1, clip_y1, clip_x2, clip_y2;
-	int xf1, yf1, xf2, yf2;
+	ArtUtaBbox xf1, yf1, xf2, yf2;
 	int ofs;
 	int x, y;
 
@@ -548,7 +548,7 @@ uta_find_first_glom_rect (ArtUta *uta, ArtIRect *rect, int max_width, int max_he
 		   ART_UTA_BBOX_X1(bb) == ART_UTILE_SIZE &&
 		   (((bb & 0xffffff) ^ utiles[ix + 1]) & 0xffff00ff) == 0 &&
 		   (((uta->x0 + x + 1) << ART_UTILE_SHIFT) +
-		    ART_UTA_BBOX_X1(utiles[ix + 1]) -
+		    (int) ART_UTA_BBOX_X1(utiles[ix + 1]) -
 		    x0) <= max_width)
 	      {
 		bb = utiles[ix + 1];
@@ -601,71 +601,6 @@ uta_find_first_glom_rect (ArtUta *uta, ArtIRect *rect, int max_width, int max_he
   art_free (rects);
 }
 
-#if 0
-
-void
-uta_find_first_glom_rect (ArtUta *uta, ArtIRect *rect, int max_width, int max_height)
-{
-	ArtUtaBbox *utiles;
-	ArtUtaBbox bb;
-	int width, height;
-	int ofs;
-	int x, y;
-	int x1, y1, x2, y2;
-
-	g_return_if_fail (uta != NULL);
-	g_return_if_fail (rect != NULL);
-	g_return_if_fail (max_width > 0 && max_height > 0);
-
-	utiles = uta->utiles;
-	width = uta->width;
-	height = uta->height;
-
-	ofs = 0;
-
-	/* We find the first nonempty tile, and then grow the rectangle to the
-	 * right and then down.
-	 */
-
-	x1 = y1 = x2 = y2 = 0;
-
-	for (y = 0; y < height; y++) {
-		for (x = 0; x < width; x++) {
-			bb = utiles[ofs];
-
-			if (!bb) {
-				ofs++;
-				continue;
-			}
-
-			x1 = ((uta->x0 + x) << ART_UTILE_SHIFT) + ART_UTA_BBOX_X0 (bb);
-			y1 = ((uta->y0 + y) << ART_UTILE_SHIFT) + ART_UTA_BBOX_Y0 (bb);
-			y2 = ((uta->y0 + y) << ART_UTILE_SHIFT) + ART_UTA_BBOX_Y1 (bb);
-
-			/* Grow to the right */
-
-			while (x != width - 1
-			       && ART_UTA_BBOX_X1 (bb) == ART_UTILE_SIZE
-			       && (((bb & 0xffffff) ^ utiles[ofs + 1]) & 0xffff00ff) == 0
-			       && (((uta->x0 + x + 1) << ART_UTILE_SHIFT)
-				   + ART_UTA_BBOX_X1 (utiles[ofs + 1])
-				   - x1) <= max_width) {
-				ofs++;
-				bb = utiles[ofs];
-				x++;
-			}
-
-			x2 = ((uta->x0 + x) << ART_UTILE_SHIFT) + ART_UTA_BBOX_X1 (bb);
-			goto grow_down;
-		}
-	}
-
- grow_down:
-
-}
-
-#endif
-
 /* Copies a single microtile to another location in the UTA, offsetted by the
  * specified distance.  A microtile can thus end up being added in a single part
  * to another microtile, in two parts to two horizontally or vertically adjacent
@@ -682,7 +617,7 @@ copy_tile (ArtUta *uta, int x, int y, int xofs, int yofs)
 	int t_x1, t_y1, t_x2, t_y2;
 	int d_x1, d_y1, d_x2, d_y2;
 	int d_tx1, d_ty1;
-	int d_xf1, d_yf1, d_xf2, d_yf2;
+	ArtUtaBbox d_xf1, d_yf1, d_xf2, d_yf2;
 	int dofs;
 
 	utiles = uta->utiles;
@@ -712,8 +647,8 @@ copy_tile (ArtUta *uta, int x, int y, int xofs, int yofs)
 	d_xf2 = ((d_x2 - 1) & (ART_UTILE_SIZE - 1)) + 1;
 	d_yf2 = ((d_y2 - 1) & (ART_UTILE_SIZE - 1)) + 1;
 
-	if (d_x2 - d_x1 <= ART_UTILE_SIZE - d_xf1) {
-		if (d_y2 - d_y1 <= ART_UTILE_SIZE - d_yf1) {
+	if (d_x2 - d_x1 <= (int) (ART_UTILE_SIZE - d_xf1)) {
+		if (d_y2 - d_y1 <= (int) (ART_UTILE_SIZE - d_yf1)) {
 			if (d_tx1 >= uta->x0 && d_tx1 < uta->x0 + uta->width
 			    && d_ty1 >= uta->y0 && d_ty1 < uta->y0 + uta->height) {
 				dbb = utiles[dofs];
@@ -761,7 +696,7 @@ copy_tile (ArtUta *uta, int x, int y, int xofs, int yofs)
 			}
 		}
 	} else {
-		if (d_y2 - d_y1 <= ART_UTILE_SIZE - d_yf1) {
+		if (d_y2 - d_y1 <= (int) (ART_UTILE_SIZE - d_yf1)) {
 			/* Left tile */
 			if (d_tx1 >= uta->x0 && d_tx1 < uta->x0 + uta->width
 			    && d_ty1 >= uta->y0 && d_ty1 < uta->y0 + uta->height) {
@@ -881,7 +816,6 @@ copy_tile (ArtUta *uta, int x, int y, int xofs, int yofs)
 void
 uta_copy_area (ArtUta *uta, int src_x, int src_y, int dest_x, int dest_y, int width, int height)
 {
-	ArtUtaBbox *utiles;
 	int rect_x1, rect_y1, rect_x2, rect_y2;
 	gboolean top_to_bottom, left_to_right;
 	int xofs, yofs;
@@ -915,8 +849,6 @@ uta_copy_area (ArtUta *uta, int src_x, int src_y, int dest_x, int dest_y, int wi
 	 * 3. Copy back the temporary buffer to the original array while
 	 *    offsetting it in the same way as copy_tile() does.
 	 */
-
-	utiles = uta->utiles;
 
 	rect_x1 = src_x >> ART_UTILE_SHIFT;
 	rect_y1 = src_y >> ART_UTILE_SHIFT;

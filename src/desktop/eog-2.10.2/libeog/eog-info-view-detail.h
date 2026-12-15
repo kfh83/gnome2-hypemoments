@@ -29,16 +29,6 @@ struct _EogInfoViewDetailClass {
 
 GType               eog_info_view_detail_get_type                       (void) G_GNUC_CONST;
 
-#if 0
-/* These are protected functions, which are only useful for subclasses. */
-
-char*               _eog_info_view_detail_set_row_data                  (EogInfoViewDetail *view, 
-									 char *path, 
-									 char *parent, 
-									 const char *attribute, 
-									 const char *value);
-#endif
-
 void                _eog_info_view_detail_clear_values                  (EogInfoViewDetail *view);
 
 G_END_DECLS

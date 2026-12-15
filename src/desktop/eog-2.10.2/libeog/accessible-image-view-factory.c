@@ -21,7 +21,7 @@
 #include "accessible-image-view-factory.h"
 #include "accessible-image-view.h"
 
-static void accessible_image_view_factory_class_init              (AccessibleImageViewFactoryClass  *klass);
+static void accessible_image_view_factory_class_init              (gpointer klass, gpointer class_data);
 
 static AtkObject* accessible_image_view_factory_create_accessible (GObject *obj);
 
@@ -29,11 +29,11 @@ static GType accessible_image_view_factory_get_accessible_type    (void);
 
 
 GType
-accessible_image_view_factory_get_type ()
+accessible_image_view_factory_get_type (void)
 {
-        static GType type = 0;
+        static gsize type_once = 0;
 
-        if (!type)
+        if (g_once_init_enter (&type_once))
         {
 
                 static const GTypeInfo tinfo =
@@ -41,7 +41,7 @@ accessible_image_view_factory_get_type ()
                         sizeof (AccessibleImageViewFactoryClass),
                         (GBaseInitFunc) NULL, /* base init */
                         (GBaseFinalizeFunc) NULL, /* base finalize */
-                        (GClassInitFunc) accessible_image_view_factory_class_init, /* class init */
+                        accessible_image_view_factory_class_init, /* class init */
                         (GClassFinalizeFunc) NULL, /* class finalize */
                         NULL, /* class data */
                         sizeof (AccessibleImageViewFactory), /* instance size
@@ -51,17 +51,17 @@ accessible_image_view_factory_get_type ()
                         NULL /* value table */
                 };
 
-                type = g_type_register_static (ATK_TYPE_OBJECT_FACTORY,
+                GType type = g_type_register_static (ATK_TYPE_OBJECT_FACTORY,
                                 "AccessibleImageViewFactory",
                                 &tinfo, 0);
+                g_once_init_leave (&type_once, type);
         }
 
-        return type;
+        return type_once;
 }
 
 static void
-accessible_image_view_factory_class_init (AccessibleImageViewFactoryClass
-      *klass)
+accessible_image_view_factory_class_init (gpointer klass, gpointer class_data)
 {
         AtkObjectFactoryClass *class = ATK_OBJECT_FACTORY_CLASS (klass);
 

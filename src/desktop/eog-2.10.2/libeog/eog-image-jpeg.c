@@ -308,7 +308,6 @@ _save_any_as_jpeg (EogImage *image, const char *file, EogImageSaveInfo *source,
 	guchar *ptr;
 	guchar *pixels = NULL;
 	JSAMPROW *jbuf;
-	int y = 0;
 	volatile int quality = 75; /* default; must be between 0 and 100 */
 	int i, j;
 	int w, h = 0;
@@ -417,7 +416,6 @@ _save_any_as_jpeg (EogImage *image, const char *file, EogImageSaveInfo *source,
 		jbuf = (JSAMPROW *)(&buf);
 		jpeg_write_scanlines (&cinfo, jbuf, 1);
 		i++;
-		y++;
 		
 	}
 	
@@ -539,7 +537,6 @@ eog_image_jpeg_save (EogImage *image, GnomeVFSURI *uri, GError **error)
 	guchar *ptr;
 	guchar *pixels = NULL;
 	JSAMPROW *jbuf;
-	int y = 0;
 	volatile int quality = 75; /* default; must be between 0 and 100 */
 	int i, j;
 	int w, h = 0;
@@ -630,7 +627,6 @@ eog_image_jpeg_save (EogImage *image, GnomeVFSURI *uri, GError **error)
 		jbuf = (JSAMPROW *)(&buf);
 		jpeg_write_scanlines (&cinfo, jbuf, 1);
 		i++;
-		y++;
 		
 	}
 	
@@ -646,7 +642,7 @@ eog_image_jpeg_save (EogImage *image, GnomeVFSURI *uri, GError **error)
 	if (vfs_result != GNOME_VFS_OK) {
 		g_set_error (error, EOG_IMAGE_ERROR,
 			     EOG_IMAGE_ERROR_VFS, 
-			     gnome_vfs_result_to_string (vfs_result));
+			     "%s", gnome_vfs_result_to_string (vfs_result));
 	}
 	g_free (tmp_path);
 
@@ -701,6 +697,7 @@ eog_image_jpeg_save_lossless (EogImage *image, GnomeVFSURI *uri, GError **error)
 	tmp_file = get_tmp_filepath ();
 
 	result = FALSE; /* jpegtran ((char*) img_path, (char*) tmp_file, trans_code, error); */
+	(void) trans_code;
 
 	if (result == 0) {
 		/* image successfully written */
@@ -708,7 +705,7 @@ eog_image_jpeg_save_lossless (EogImage *image, GnomeVFSURI *uri, GError **error)
 		if (vfs_result != GNOME_VFS_OK) {
 			g_set_error (error, EOG_IMAGE_ERROR,
 				     EOG_IMAGE_ERROR_VFS, 
-				     gnome_vfs_result_to_string (vfs_result));
+				     "%s", gnome_vfs_result_to_string (vfs_result));
 		}
 	}
 

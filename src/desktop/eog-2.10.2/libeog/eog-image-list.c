@@ -401,12 +401,10 @@ directory_visit_cb (const gchar *rel_uri,
 	DirLoadingContext *ctx;
 	GnomeVFSURI *uri;
 	EogImageList *list;
-	EogImageListPrivate *priv;
 	gboolean load_uri = FALSE;
 	
 	ctx = (DirLoadingContext*) data;
 	list = ctx->list;
-	priv = list->priv;
 
 	if ((info->valid_fields & GNOME_VFS_FILE_INFO_FIELDS_MIME_TYPE) > 0) {
 		if (is_supported_mime_type (info->mime_type)) {
@@ -567,13 +565,10 @@ prepare_loading_context (EogImageList *list, const gchar *text_uri)
 void
 eog_image_list_add_directory (EogImageList *list, char *text_uri)
 {
-	EogImageListPrivate *priv;
 	DirLoadingContext *ctx;
 
 	g_return_if_fail (EOG_IS_IMAGE_LIST (list));
 	g_return_if_fail (text_uri != NULL);
-	
-	priv = list->priv;
 
 	ctx = prepare_loading_context (list, text_uri);
 	

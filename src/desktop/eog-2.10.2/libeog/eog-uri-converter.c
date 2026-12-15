@@ -85,8 +85,7 @@ eog_uri_converter_dispose (GObject *object)
 	}
 
 	if (priv->token_list) {
-		g_list_foreach (priv->token_list, (GFunc) free_token, NULL);
-		g_list_free (priv->token_list);
+		g_list_free_full (priv->token_list, (GDestroyNotify) free_token);
 		priv->token_list = NULL;
 	}
 
@@ -225,7 +224,7 @@ eog_uri_converter_set_property (GObject      *object,
 		break;
 
 	case PROP_SPACE_CHARACTER:
-		priv->space_character = g_value_get_char (value);
+		priv->space_character = g_value_get_schar (value);
 		break;
 
 	case PROP_COUNTER_START: 
@@ -237,19 +236,19 @@ eog_uri_converter_set_property (GObject      *object,
 		new_n_digits = ceil (log10 (priv->counter_start + pow (10, priv->counter_n_digits) - 1));
 		
 		if (new_n_digits != priv->counter_n_digits) {
-			priv->counter_n_digits = ceil (MIN (log10 (G_MAXULONG), new_n_digits));
+			priv->counter_n_digits = ceil (MIN (log10 ((double) G_MAXULONG), new_n_digits));
 			update_counter_format_str (conv);
 		}
 		break;
 	}
 
 	case PROP_COUNTER_N_DIGITS:
-		priv->counter_n_digits = ceil (MIN (log10 (G_MAXULONG), g_value_get_uint (value)));
+		priv->counter_n_digits = ceil (MIN (log10 ((double) G_MAXULONG), g_value_get_uint (value)));
 		update_counter_format_str (conv);
 		break;
 
 	case PROP_N_IMAGES:
-		priv->counter_n_digits = ceil (MIN (log10 (G_MAXULONG), 
+		priv->counter_n_digits = ceil (MIN (log10 ((double) G_MAXULONG), 
 						    log10 (priv->counter_start + g_value_get_uint (value))));
 		update_counter_format_str (conv);
 		break;
@@ -280,7 +279,7 @@ eog_uri_converter_get_property (GObject    *object,
 		break;
 
 	case PROP_SPACE_CHARACTER:
-		g_value_set_char (value, priv->space_character);
+		g_value_set_schar (value, priv->space_character);
 		break;
 
 	case PROP_COUNTER_START:
@@ -289,6 +288,7 @@ eog_uri_converter_get_property (GObject    *object,
 
 	case PROP_COUNTER_N_DIGITS:
 		g_value_set_uint (value, priv->counter_n_digits);
+		break;
 
         default:
                 g_assert_not_reached ();
@@ -356,7 +356,7 @@ eog_uri_converter_parse_string (EogURIConverter *conv, const char *string)
 	EogURIConverterPrivate *priv;
 	GList *list = NULL;
 	gulong len;
-	int i;
+	gsize i;
 	int state = PARSER_NONE;
 	int start = -1;
 	int substr_len = 0;
@@ -722,7 +722,7 @@ replace_remove_chars (GString *str, gboolean convert_spaces, gunichar space_char
 	GString *result;
 	guint len;
 	char *s;
-	int i;
+	guint i;
 	gunichar c;
 
 	g_return_val_if_fail (str != NULL, NULL);
@@ -799,36 +799,6 @@ eog_uri_converter_do (EogURIConverter *conv, EogImage *image,
 			str = append_counter (str, token->data.counter++, conv);
 			break;
 		}
-#if 0
-		case EOG_UC_COMMENT:
-			str = g_string_append_printf ();
-			str = "comment";
-			break;
-		case EOG_UC_DATE:
-			str = "date";
-			break;
-		case EOG_UC_TIME:
-			str = "time";
-			break;
-		case EOG_UC_DAY:
-			str = "day";
-			break;
-		case EOG_UC_MONTH:
-			str = "month";
-			break;
-		case EOG_UC_YEAR:
-			str = "year";
-			break;
-		case EOG_UC_HOUR:
-			str = "hour";
-			break;
-		case EOG_UC_MINUTE:
-			str = "minute";
-			break;
-		case EOG_UC_SECOND:
-			str = "second";
-			break;
-#endif
 		default:
 		/* skip all others */
 		
@@ -859,7 +829,7 @@ eog_uri_converter_preview (const char *format_str, EogImage *img, GdkPixbufForma
 	GString *repl_str;
 	guint n_digits;
 	guint len;
-	int i;
+	guint i;
 	const char *s;
 	gunichar c;
 	char *filename;
@@ -870,7 +840,7 @@ eog_uri_converter_preview (const char *format_str, EogImage *img, GdkPixbufForma
 
 	if (n_images == 0) return NULL;
 
-	n_digits = ceil (MIN (log10 (G_MAXULONG), MAX (log10 (counter), log10 (n_images))));
+	n_digits = ceil (MIN (log10 ((double) G_MAXULONG), MAX (log10 (counter), log10 (n_images))));
 
 	str = g_string_new ("");
 	
@@ -896,35 +866,6 @@ eog_uri_converter_preview (const char *format_str, EogImage *img, GdkPixbufForma
 
 				g_free (counter_format);
 			}
-#if 0                   /* ignore the rest for now */
-			else if (c == 'c') {
-				type = EOG_UC_COMMENT;
-			}
-			else if (c == 'd') {
-				type = EOG_UC_DATE;
-			}
-			else if (c == 't') {
-				type = EOG_UC_TIME;
-			}
-			else if (c == 'a') {
-				type = EOG_UC_DAY;
-			}
-			else if (c == 'm') {
-				type = EOG_UC_MONTH;
-			}
-			else if (c == 'y') {
-				type = EOG_UC_YEAR;
-			}
-			else if (c == 'h') {
-				type = EOG_UC_HOUR;
-			}
-			else if (c == 'i') {
-				type = EOG_UC_MINUTE;
-			}
-			else if (c == 's') {
-				type = EOG_UC_SECOND;
-			}
-#endif
 			token_next = FALSE;
 		}
 		else if (c == '%') {

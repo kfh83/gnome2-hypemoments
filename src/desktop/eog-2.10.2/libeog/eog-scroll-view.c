@@ -968,9 +968,6 @@ set_zoom (EogScrollView *view, double zoom,
 	/* set new values */
 	priv->xofs = xofs; /* (img_width * x_rel * zoom) - anchorx; */
 	priv->yofs = yofs; /* (img_height * y_rel * zoom) - anchory; */
-#if 0
-	g_print ("xofs: %i  yofs: %i\n", priv->xofs, priv->yofs);
-#endif
 	priv->zoom = zoom;
 
 	/* we make use of the new values here */
@@ -1037,7 +1034,6 @@ display_key_press_event (GtkWidget *widget, GdkEventKey *event, gpointer data)
 {
 	EogScrollView *view;
 	EogScrollViewPrivate *priv;
-	gboolean handled;
 	gboolean do_zoom;
 	double zoom;
 	gboolean do_scroll;
@@ -1045,8 +1041,6 @@ display_key_press_event (GtkWidget *widget, GdkEventKey *event, gpointer data)
 
 	view = EOG_SCROLL_VIEW (data);
 	priv = view->priv;
-
-	handled = FALSE;
 
 	do_zoom = FALSE;
 	do_scroll = FALSE;
@@ -1238,12 +1232,10 @@ eog_scroll_view_scroll_event (GtkWidget *widget, GdkEventScroll *event, gpointer
 	case GDK_SCROLL_DOWN:
 		zoom_factor = 1.0 / IMAGE_VIEW_ZOOM_MULTIPLIER;
 		xofs = 0;
-		yofs = yofs;
 		break;
 
 	case GDK_SCROLL_RIGHT:
 		zoom_factor = IMAGE_VIEW_ZOOM_MULTIPLIER;
-		xofs = xofs;
 		yofs = 0;
 		break;
 
