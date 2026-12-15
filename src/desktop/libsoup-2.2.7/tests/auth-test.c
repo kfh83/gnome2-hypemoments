@@ -282,8 +282,6 @@ main (int argc, char **argv)
 	char *expected;
 	int i;
 
-	g_type_init ();
-	g_thread_init (NULL);
 
 	session = soup_session_async_new ();
 	g_signal_connect (session, "authenticate",
@@ -317,7 +315,7 @@ main (int argc, char **argv)
 			errors++;
 		}
 		if (*expected) {
-			printf ("  expected %d more round(s)\n",
+			printf ("  expected %zu more round(s)\n",
 				strlen (expected));
 			errors++;
 		}

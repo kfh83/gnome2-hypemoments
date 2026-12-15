@@ -31,9 +31,9 @@ typedef struct {
 	guchar nt_hash[21], lm_hash[21];
 	SoupConnectionNTLMState state;
 } SoupConnectionNTLMPrivate;
-#define SOUP_CONNECTION_NTLM_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), SOUP_TYPE_CONNECTION_NTLM, SoupConnectionNTLMPrivate))
 
-G_DEFINE_TYPE (SoupConnectionNTLM, soup_connection_ntlm, SOUP_TYPE_CONNECTION)
+G_DEFINE_TYPE_WITH_PRIVATE (SoupConnectionNTLM, soup_connection_ntlm, SOUP_TYPE_CONNECTION)
+#define SOUP_CONNECTION_NTLM_GET_PRIVATE(o) ((SoupConnectionNTLMPrivate *) soup_connection_ntlm_get_instance_private ((SoupConnectionNTLM *) (o)))
 
 static char     *soup_ntlm_request         (void);
 static gboolean  soup_ntlm_parse_challenge (const char  *challenge,
@@ -67,7 +67,6 @@ soup_connection_ntlm_class_init (SoupConnectionNTLMClass *connection_ntlm_class)
 	SoupConnectionClass *connection_class = SOUP_CONNECTION_CLASS (connection_ntlm_class);
 	GObjectClass *object_class = G_OBJECT_CLASS (connection_ntlm_class);
 
-	g_type_class_add_private (connection_ntlm_class, sizeof (SoupConnectionNTLMPrivate));
 
 	connection_class->send_request = send_request;
 	object_class->finalize = finalize;
@@ -331,7 +330,8 @@ soup_ntlm_parse_challenge (const char *challenge,
 	int clen, decodelen;
 	NTLMString domain;
 	char *chall;
-	int state, save;
+	int state;
+	guint save;
 
 	if (strncmp (challenge, "NTLM ", 5) != 0)
 		return FALSE;
@@ -339,10 +339,11 @@ soup_ntlm_parse_challenge (const char *challenge,
 	decodelen = strlen (challenge) - 5;
 	chall = g_malloc (decodelen);
 
-	state = save = 0;
+	state = 0;
+	save = 0;
 	clen = soup_base64_decode_step ((guchar *) challenge + 5, 
 					decodelen,
-					chall, 
+					(guchar *) chall, 
 					&state, 
 					&save);
 
@@ -366,7 +367,7 @@ soup_ntlm_parse_challenge (const char *challenge,
 	}
 
 	if (nonce) {
-		*nonce = g_memdup (chall + NTLM_CHALLENGE_NONCE_OFFSET,
+		*nonce = g_memdup2 (chall + NTLM_CHALLENGE_NONCE_OFFSET,
 				   NTLM_CHALLENGE_NONCE_LENGTH);
 	}
 
@@ -388,9 +389,9 @@ soup_ntlm_response (const char *nonce,
 	int state, save;
 
 	nt_hash (password, hash);
-	calc_response (hash, nonce, nt_resp);
+	calc_response (hash, (const guchar *) nonce, nt_resp);
 	lanmanager_hash (password, hash);
-	calc_response (hash, nonce, lm_resp);
+	calc_response (hash, (const guchar *) nonce, lm_resp);
 
 	memset (&resp, 0, sizeof (resp));
 	memcpy (resp.header, NTLM_RESPONSE_HEADER, sizeof (resp.header));
@@ -410,7 +411,7 @@ soup_ntlm_response (const char *nonce,
 	ntlm_set_string (&resp.nt_resp, &offset, sizeof (nt_resp));
 
 	out = g_malloc (((offset + 3) * 4) / 3 + 6);
-	strncpy (out, "NTLM ", 5);
+	memcpy (out, "NTLM ", 5);
 	p = out + 5;
 
 	state = save = 0;
@@ -454,7 +455,7 @@ soup_ntlm_response (const char *nonce,
 				       &save);
 	*p = '\0';
 
-	return out;
+	return (char *) out;
 }
 
 /* DES utils */
@@ -776,9 +777,7 @@ static guint32 Spbox[8][64] = {
 }
 /* Encrypt or decrypt a block of data in ECB mode */
 static void
-des(ks,block)
-guint32 ks[16][2];	/* Key schedule */
-unsigned char block[8];		/* Data block */
+des (guint32 ks[16][2], unsigned char block[8])
 {
 	guint32 left,right,work;
 	
@@ -913,10 +912,7 @@ static int bytebit[] = {
  * depending on the value of "decrypt"
  */
 static void
-deskey(k,key,decrypt)
-DES_KS k;			/* Key schedule array */
-unsigned char *key;		/* 64 bits (will use only 56) */
-int decrypt;			/* 0 = encrypt, 1 = decrypt */
+deskey (DES_KS k, unsigned char *key, int decrypt)
 {
 	unsigned char pc1m[56];		/* place to modify pc1 into */
 	unsigned char pcr[56];		/* place to rotate pc1 into */

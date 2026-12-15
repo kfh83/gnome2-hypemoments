@@ -29,6 +29,7 @@ python3-libxml2
 # Base libraries
 libbz2-dev
 libffi-dev
+libgnutls28-dev
 libkrb5-dev
 libpcre2-dev
 libpopt-dev

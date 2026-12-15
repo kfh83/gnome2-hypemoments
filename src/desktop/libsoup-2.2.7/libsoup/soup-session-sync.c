@@ -13,10 +13,9 @@
 #include "soup-connection.h"
 
 typedef struct {
-	GMutex *lock;
-	GCond *cond;
+	GMutex lock;
+	GCond cond;
 } SoupSessionSyncPrivate;
-#define SOUP_SESSION_SYNC_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), SOUP_TYPE_SESSION_SYNC, SoupSessionSyncPrivate))
 
 void         queue_message  (SoupSession *session, SoupMessage *msg,
 			     SoupMessageCallbackFn callback,
@@ -24,15 +23,16 @@ void         queue_message  (SoupSession *session, SoupMessage *msg,
 static guint send_message   (SoupSession *session, SoupMessage *msg);
 static void  cancel_message (SoupSession *session, SoupMessage *msg);
 
-G_DEFINE_TYPE (SoupSessionSync, soup_session_sync, SOUP_TYPE_SESSION)
+G_DEFINE_TYPE_WITH_PRIVATE (SoupSessionSync, soup_session_sync, SOUP_TYPE_SESSION)
+#define SOUP_SESSION_SYNC_GET_PRIVATE(o) ((SoupSessionSyncPrivate *) soup_session_sync_get_instance_private ((SoupSessionSync *) (o)))
 
 static void
 soup_session_sync_init (SoupSessionSync *ss)
 {
 	SoupSessionSyncPrivate *priv = SOUP_SESSION_SYNC_GET_PRIVATE (ss);
 
-	priv->lock = g_mutex_new ();
-	priv->cond = g_cond_new ();
+	g_mutex_init (&priv->lock);
+	g_cond_init (&priv->cond);
 }
 
 static void
@@ -40,8 +40,8 @@ finalize (GObject *object)
 {
 	SoupSessionSyncPrivate *priv = SOUP_SESSION_SYNC_GET_PRIVATE (object);
 
-	g_mutex_free (priv->lock);
-	g_cond_free (priv->cond);
+	g_mutex_clear (&priv->lock);
+	g_cond_clear (&priv->cond);
 
 	G_OBJECT_CLASS (soup_session_sync_parent_class)->finalize (object);
 }
@@ -52,7 +52,6 @@ soup_session_sync_class_init (SoupSessionSyncClass *session_sync_class)
 	GObjectClass *object_class = G_OBJECT_CLASS (session_sync_class);
 	SoupSessionClass *session_class = SOUP_SESSION_CLASS (session_sync_class);
 
-	g_type_class_add_private (session_sync_class, sizeof (SoupSessionSyncPrivate));
 
 	/* virtual method override */
 	session_class->queue_message = queue_message;
@@ -115,7 +114,7 @@ wait_for_connection (SoupSession *session, SoupMessage *msg)
 	gboolean try_pruning = FALSE, is_new = FALSE;
 	guint status;
 
-	g_mutex_lock (priv->lock);
+	g_mutex_lock (&priv->lock);
 
  try_again:
 	conn = soup_session_get_connection (session, msg,
@@ -141,7 +140,7 @@ wait_for_connection (SoupSession *session, SoupMessage *msg)
 			}
 		}
 
-		g_mutex_unlock (priv->lock);
+		g_mutex_unlock (&priv->lock);
 		return conn;
 	}
 
@@ -149,11 +148,11 @@ wait_for_connection (SoupSession *session, SoupMessage *msg)
 		goto try_again;
 
 	/* Wait... */
-	g_cond_wait (priv->cond, priv->lock);
+	g_cond_wait (&priv->cond, &priv->lock);
 
 	/* See if something bad happened */
 	if (msg->status == SOUP_MESSAGE_STATUS_FINISHED) {
-		g_mutex_unlock (priv->lock);
+		g_mutex_unlock (&priv->lock);
 		return NULL;
 	}
 
@@ -175,7 +174,7 @@ send_message (SoupSession *session, SoupMessage *msg)
 			return msg->status_code;
 
 		soup_connection_send_request (conn, msg);
-		g_cond_broadcast (priv->cond);
+		g_cond_broadcast (&priv->cond);
 	} while (msg->status != SOUP_MESSAGE_STATUS_FINISHED);
 
 	return msg->status_code;
@@ -187,6 +186,6 @@ cancel_message (SoupSession *session, SoupMessage *msg)
 	SoupSessionSyncPrivate *priv = SOUP_SESSION_SYNC_GET_PRIVATE (session);
 
 	SOUP_SESSION_CLASS (soup_session_sync_parent_class)->cancel_message (session, msg);
-	g_cond_broadcast (priv->cond);
+	g_cond_broadcast (&priv->cond);
 }
 

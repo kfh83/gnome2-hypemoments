@@ -10,7 +10,6 @@
 #include "soup-soap-response.h"
 #include "soup-types.h"
 
-G_DEFINE_TYPE (SoupSoapResponse, soup_soap_response, G_TYPE_OBJECT)
 
 typedef struct {
 	/* the XML document */
@@ -21,7 +20,8 @@ typedef struct {
 	xmlNodePtr soap_fault;
 	GList *parameters;
 } SoupSoapResponsePrivate;
-#define SOUP_SOAP_RESPONSE_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), SOUP_TYPE_SOAP_RESPONSE, SoupSoapResponsePrivate))
+G_DEFINE_TYPE_WITH_PRIVATE (SoupSoapResponse, soup_soap_response, G_TYPE_OBJECT)
+#define SOUP_SOAP_RESPONSE_GET_PRIVATE(o) ((SoupSoapResponsePrivate *) soup_soap_response_get_instance_private ((SoupSoapResponse *) (o)))
 
 static void
 finalize (GObject *object)
@@ -41,7 +41,6 @@ soup_soap_response_class_init (SoupSoapResponseClass *soup_soap_response_class)
 {
 	GObjectClass *object_class = G_OBJECT_CLASS (soup_soap_response_class);
 
-	g_type_class_add_private (soup_soap_response_class, sizeof (SoupSoapResponsePrivate));
 
 	object_class->finalize = finalize;
 }
@@ -51,7 +50,7 @@ soup_soap_response_init (SoupSoapResponse *response)
 {
 	SoupSoapResponsePrivate *priv = SOUP_SOAP_RESPONSE_GET_PRIVATE (response);
 
-	priv->xmldoc = xmlNewDoc ("1.0");
+	priv->xmldoc = xmlNewDoc (BAD_CAST "1.0");
 }
 
 
@@ -105,7 +104,7 @@ parse_parameters (SoupSoapResponsePrivate *priv, xmlNodePtr xml_method)
 	xmlNodePtr tmp;
 
 	for (tmp = xml_method->xmlChildrenNode; tmp != NULL; tmp = tmp->next) {
-		if (!strcmp (tmp->name, "Fault")) {
+		if (!strcmp ((const char*) tmp->name, "Fault")) {
 			priv->soap_fault = tmp;
 			continue;
 		} else {
@@ -154,7 +153,7 @@ soup_soap_response_from_string (SoupSoapResponse *response, const char *xmlstr)
 		return FALSE;
 	}
 
-	if (strcmp (xml_root->name, "Envelope") != 0) {
+	if (strcmp ((const char*) xml_root->name, "Envelope") != 0) {
 		xmlFreeDoc (priv->xmldoc);
 		priv->xmldoc = old_doc;
 		return FALSE;
@@ -162,9 +161,9 @@ soup_soap_response_from_string (SoupSoapResponse *response, const char *xmlstr)
 
 	if (xml_root->xmlChildrenNode != NULL) {
 		xml_body = xml_root->xmlChildrenNode;
-		if (strcmp (xml_body->name, "Header") == 0)
+		if (strcmp ((const char*) xml_body->name, "Header") == 0)
 			xml_body = xml_root->xmlChildrenNode->next;
-		if (strcmp (xml_body->name, "Body") != 0) {
+		if (strcmp ((const char*) xml_body->name, "Body") != 0) {
 			xmlFreeDoc (priv->xmldoc);
 			priv->xmldoc = old_doc;
 			return FALSE;
@@ -223,7 +222,7 @@ soup_soap_response_set_method_name (SoupSoapResponse *response, const char *meth
 	g_return_if_fail (priv->xml_method != NULL);
 	g_return_if_fail (method_name != NULL);
 
-	xmlNodeSetName (priv->xml_method, method_name);
+	xmlNodeSetName (priv->xml_method, BAD_CAST method_name);
 }
 
 /**
@@ -257,7 +256,7 @@ soup_soap_parameter_get_int_value (SoupSoapParameter *param)
 	char *s;
 	g_return_val_if_fail (param != NULL, -1);
 
-	s = xmlNodeGetContent (param);
+	s = (char*) xmlNodeGetContent (param);
 	if (s) {
 		i = atoi (s);
 		xmlFree (s);
@@ -283,7 +282,7 @@ soup_soap_parameter_get_string_value (SoupSoapParameter *param)
 	char *xml_s, *s;
 	g_return_val_if_fail (param != NULL, NULL);
 
-	xml_s = xmlNodeGetContent (param);
+	xml_s = (char*) xmlNodeGetContent (param);
 	s = g_strdup (xml_s);
 	xmlFree (xml_s);
 
@@ -330,7 +329,7 @@ soup_soap_parameter_get_first_child_by_name (SoupSoapParameter *param, const cha
 	for (tmp = soup_soap_parameter_get_first_child (param);
 	     tmp != NULL;
 	     tmp = soup_soap_parameter_get_next_child (tmp)) {
-		if (!strcmp (name, tmp->name))
+		if (!strcmp (name, (const char*) tmp->name))
 			return tmp;
 	}
 
@@ -382,7 +381,7 @@ soup_soap_parameter_get_next_child_by_name (SoupSoapParameter *param,
 	for (tmp = soup_soap_parameter_get_next_child (param);
 	     tmp != NULL;
 	     tmp = soup_soap_parameter_get_next_child (tmp)) {
-		if (!strcmp (name, tmp->name))
+		if (!strcmp (name, (const char*) tmp->name))
 			return tmp;
 	}
 
@@ -406,7 +405,7 @@ soup_soap_parameter_get_property (SoupSoapParameter *param, const char *prop_nam
 	g_return_val_if_fail (param != NULL, NULL);
 	g_return_val_if_fail (prop_name != NULL, NULL);
 
-	xml_s = xmlGetProp (param, prop_name);
+	xml_s = (char*) xmlGetProp (param, BAD_CAST prop_name);
 	s = g_strdup (xml_s);
 	xmlFree (xml_s);
 
@@ -477,7 +476,7 @@ soup_soap_response_get_first_parameter_by_name (SoupSoapResponse *response,
 	for (l = priv->parameters; l != NULL; l = l->next) {
 		SoupSoapParameter *param = (SoupSoapParameter *) l->data;
 
-		if (!strcmp (name, param->name))
+		if (!strcmp (name, (const char*) param->name))
 			return param;
 	}
 

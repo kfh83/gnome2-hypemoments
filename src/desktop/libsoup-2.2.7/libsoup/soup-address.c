@@ -40,7 +40,6 @@ typedef struct {
 	SoupDNSLookup *lookup;
 	guint timeout_id;
 } SoupAddressPrivate;
-#define SOUP_ADDRESS_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), SOUP_TYPE_ADDRESS, SoupAddressPrivate))
 
 /* sockaddr generic macros */
 #define SOUP_SIN(priv) ((struct sockaddr_in *)priv->sockaddr)
@@ -106,7 +105,8 @@ enum {
 
 static guint signals[LAST_SIGNAL] = { 0 };
 
-G_DEFINE_TYPE (SoupAddress, soup_address, G_TYPE_OBJECT)
+G_DEFINE_TYPE_WITH_PRIVATE (SoupAddress, soup_address, G_TYPE_OBJECT)
+#define SOUP_ADDRESS_GET_PRIVATE(o) ((SoupAddressPrivate *) soup_address_get_instance_private ((SoupAddress *) (o)))
 
 static void
 soup_address_init (SoupAddress *addr)
@@ -141,7 +141,6 @@ soup_address_class_init (SoupAddressClass *address_class)
 
 	soup_dns_init ();
 
-	g_type_class_add_private (address_class, sizeof (SoupAddressPrivate));
 
 	/* virtual method override */
 	object_class->finalize = finalize;
@@ -229,7 +228,7 @@ soup_address_new_from_sockaddr (struct sockaddr *sa, int len)
 
 	addr = g_object_new (SOUP_TYPE_ADDRESS, NULL);
 	priv = SOUP_ADDRESS_GET_PRIVATE (addr);
-	priv->sockaddr = g_memdup (sa, len);
+	priv->sockaddr = g_memdup2 (sa, len);
 	priv->port = ntohs (SOUP_ADDRESS_GET_PORT (priv));
 	priv->lookup = soup_dns_lookup_address (priv->sockaddr);
 

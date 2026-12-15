@@ -26,7 +26,6 @@
 #include "soup-socket.h"
 #include "soup-ssl.h"
 
-G_DEFINE_TYPE (SoupServer, soup_server, G_TYPE_OBJECT)
 
 typedef struct {
 	SoupAddress       *interface;
@@ -43,7 +42,8 @@ typedef struct {
 	GHashTable        *handlers; /* KEY: path, VALUE: SoupServerHandler */
 	SoupServerHandler *default_handler;
 } SoupServerPrivate;
-#define SOUP_SERVER_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), SOUP_TYPE_SERVER, SoupServerPrivate))
+G_DEFINE_TYPE_WITH_PRIVATE (SoupServer, soup_server, G_TYPE_OBJECT)
+#define SOUP_SERVER_GET_PRIVATE(o) ((SoupServerPrivate *) soup_server_get_instance_private ((SoupServer *) (o)))
 
 enum {
 	PROP_0,
@@ -133,7 +133,6 @@ soup_server_class_init (SoupServerClass *server_class)
 {
 	GObjectClass *object_class = G_OBJECT_CLASS (server_class);
 
-	g_type_class_add_private (server_class, sizeof (SoupServerPrivate));
 
 	/* virtual method override */
 	object_class->finalize = finalize;
@@ -337,6 +336,8 @@ set_response_error (SoupMessage *req, guint code, char *phrase, char *body)
 	req->response.owner = SOUP_BUFFER_STATIC;
 	req->response.body = body;
 	req->response.length = body ? strlen (req->response.body) : 0;
+	soup_server_message_set_encoding (SOUP_SERVER_MESSAGE (req),
+					  SOUP_TRANSFER_CONTENT_LENGTH);
 }
 
 
@@ -385,6 +386,12 @@ call_handler (SoupMessage *req, SoupSocket *sock)
 						req,
 						SOUP_STATUS_UNAUTHORIZED);
 
+				soup_server_message_set_encoding (
+					SOUP_SERVER_MESSAGE (req),
+					SOUP_TRANSFER_CONTENT_LENGTH);
+
+				if (auth)
+					soup_server_auth_free (auth);
 				return;
 			}
 		} else if (req->status_code) {
@@ -392,6 +399,11 @@ call_handler (SoupMessage *req, SoupSocket *sock)
 				auth_ctx,
 				req,
 				"WWW-Authenticate");
+			soup_server_message_set_encoding (
+				SOUP_SERVER_MESSAGE (req),
+				SOUP_TRANSFER_CONTENT_LENGTH);
+			if (auth)
+				soup_server_auth_free (auth);
 			return;
 		}
 	}
@@ -502,7 +514,8 @@ soup_server_quit (SoupServer *server)
 	g_return_if_fail (SOUP_IS_SERVER (server));
 	priv = SOUP_SERVER_GET_PRIVATE (server);
 
-	g_main_loop_quit (priv->loop);
+	if (priv->loop)
+		g_main_loop_quit (priv->loop);
 	g_object_unref (server);
 }
 

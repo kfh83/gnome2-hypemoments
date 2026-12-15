@@ -41,7 +41,7 @@ typedef enum {
 
 typedef struct {
 	char          *user;
-	guchar         hex_a1[33];
+	char           hex_a1[33];
 
 	/* These are provided by the server */
 	char          *realm;
@@ -55,9 +55,9 @@ typedef struct {
 	int            nc;
 	QOPType        qop;
 } SoupAuthDigestPrivate;
-#define SOUP_AUTH_DIGEST_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), SOUP_TYPE_AUTH_DIGEST, SoupAuthDigestPrivate))
 
-G_DEFINE_TYPE (SoupAuthDigest, soup_auth_digest, SOUP_TYPE_AUTH)
+G_DEFINE_TYPE_WITH_PRIVATE (SoupAuthDigest, soup_auth_digest, SOUP_TYPE_AUTH)
+#define SOUP_AUTH_DIGEST_GET_PRIVATE(o) ((SoupAuthDigestPrivate *) soup_auth_digest_get_instance_private ((SoupAuthDigest *) (o)))
 
 static void
 soup_auth_digest_init (SoupAuthDigest *digest)
@@ -89,7 +89,6 @@ soup_auth_digest_class_init (SoupAuthDigestClass *auth_digest_class)
 	SoupAuthClass *auth_class = SOUP_AUTH_CLASS (auth_digest_class);
 	GObjectClass *object_class = G_OBJECT_CLASS (auth_digest_class);
 
-	g_type_class_add_private (auth_digest_class, sizeof (SoupAuthDigestPrivate));
 
 	auth_class->scheme_name = "Digest";
 
@@ -110,12 +109,14 @@ typedef struct {
 
 static DataType qop_types[] = {
 	{ "auth",     QOP_AUTH     },
-	{ "auth-int", QOP_AUTH_INT }
+	{ "auth-int", QOP_AUTH_INT },
+	{ NULL,       0            }
 };
 
 static DataType algorithm_types[] = {
 	{ "MD5",      ALGORITHM_MD5      },
-	{ "MD5-sess", ALGORITHM_MD5_SESS }
+	{ "MD5-sess", ALGORITHM_MD5_SESS },
+	{ NULL,       0                  }
 };
 
 static guint
@@ -127,7 +128,7 @@ decode_data_type (DataType *dtype, const char *name)
 		return 0;
 
         for (i = 0; dtype[i].name; i++) {
-                if (!g_strcasecmp (dtype[i].name, name))
+                if (!g_ascii_strcasecmp (dtype[i].name, name))
 			return dtype[i].type;
         }
 
@@ -302,7 +303,7 @@ is_authenticated (SoupAuth *auth)
 static char *
 compute_response (SoupAuthDigestPrivate *priv, SoupMessage *msg)
 {
-	guchar hex_a2[33], o[33];
+	char hex_a2[33], o[33];
 	SoupMD5Context md5;
 	char *url;
 	const SoupUri *uri;

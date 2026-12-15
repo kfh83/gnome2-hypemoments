@@ -15,13 +15,12 @@
 #ifdef HAVE_SSL
 
 #include <errno.h>
-#include <pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 #include <glib.h>
 
-#include <gcrypt.h>
 #include <gnutls/gnutls.h>
 #include <gnutls/x509.h>
 
@@ -30,10 +29,8 @@
 
 gboolean soup_ssl_supported = TRUE;
 
-#define DH_BITS 1024
-
 typedef struct {
-	gnutls_certificate_credentials cred;
+	gnutls_certificate_credentials_t cred;
 	gboolean have_ca_file;
 } SoupGNUTLSCred;
 
@@ -41,7 +38,7 @@ typedef struct {
 	GIOChannel channel;
 	int fd;
 	GIOChannel *real_sock;
-	gnutls_session session;
+	gnutls_session_t session;
 	SoupGNUTLSCred *cred;
 	char *hostname;
 	gboolean established;
@@ -49,39 +46,37 @@ typedef struct {
 } SoupGNUTLSChannel;
 
 static gboolean
-verify_certificate (gnutls_session session, const char *hostname, GError **err)
+verify_certificate (gnutls_session_t session, const char *hostname, GError **err)
 {
-	int status;
+	unsigned int status = 0;
+	int ret;
 
-	status = gnutls_certificate_verify_peers (session);
+	ret = gnutls_certificate_verify_peers2 (session, &status);
 
-	if (status == GNUTLS_E_NO_CERTIFICATE_FOUND) {
+	if (ret == GNUTLS_E_NO_CERTIFICATE_FOUND) {
 		g_set_error (err, SOUP_SSL_ERROR,
 			     SOUP_SSL_ERROR_CERTIFICATE,
 			     "No SSL certificate was sent.");
 		return FALSE;
 	}
 
-	if (status & GNUTLS_CERT_INVALID ||
-#ifdef GNUTLS_CERT_NOT_TRUSTED
-	    status & GNUTLS_CERT_NOT_TRUSTED ||
-#endif
-	    status & GNUTLS_CERT_REVOKED)
-	{
+	if (ret < 0 ||
+	    (status & GNUTLS_CERT_INVALID) ||
+	    (status & GNUTLS_CERT_REVOKED)) {
 		g_set_error (err, SOUP_SSL_ERROR,
 			     SOUP_SSL_ERROR_CERTIFICATE,
 			     "The SSL certificate is not trusted.");
 		return FALSE;
 	}
 
-	if (gnutls_certificate_expiration_time_peers (session) < time (0)) {
+	if (gnutls_certificate_expiration_time_peers (session) < time (NULL)) {
 		g_set_error (err, SOUP_SSL_ERROR,
 			     SOUP_SSL_ERROR_CERTIFICATE,
 			     "The SSL certificate has expired.");
 		return FALSE;
 	}
 
-	if (gnutls_certificate_activation_time_peers (session) > time (0)) {
+	if (gnutls_certificate_activation_time_peers (session) > time (NULL)) {
 		g_set_error (err, SOUP_SSL_ERROR,
 			     SOUP_SSL_ERROR_CERTIFICATE,
 			     "The SSL certificate is not yet activated.");
@@ -89,9 +84,9 @@ verify_certificate (gnutls_session session, const char *hostname, GError **err)
 	}
 
 	if (gnutls_certificate_type_get (session) == GNUTLS_CRT_X509) {
-		const gnutls_datum* cert_list;
-		int cert_list_size;
-		gnutls_x509_crt cert;
+		const gnutls_datum_t *cert_list;
+		unsigned int cert_list_size = 0;
+		gnutls_x509_crt_t cert;
 
 		if (gnutls_x509_crt_init (&cert) < 0) {
 			g_set_error (err, SOUP_SSL_ERROR,
@@ -99,11 +94,12 @@ verify_certificate (gnutls_session session, const char *hostname, GError **err)
 				     "Error initializing SSL certificate.");
 			return FALSE;
 		}
-      
+
 		cert_list = gnutls_certificate_get_peers (
 			session, &cert_list_size);
 
-		if (cert_list == NULL) {
+		if (cert_list == NULL || cert_list_size == 0) {
+			gnutls_x509_crt_deinit (cert);
 			g_set_error (err, SOUP_SSL_ERROR,
 				     SOUP_SSL_ERROR_CERTIFICATE,
 				     "No SSL certificate was found.");
@@ -112,18 +108,22 @@ verify_certificate (gnutls_session session, const char *hostname, GError **err)
 
 		if (gnutls_x509_crt_import (cert, &cert_list[0],
 					    GNUTLS_X509_FMT_DER) < 0) {
+			gnutls_x509_crt_deinit (cert);
 			g_set_error (err, SOUP_SSL_ERROR,
 				     SOUP_SSL_ERROR_CERTIFICATE,
 				     "The SSL certificate could not be parsed.");
 			return FALSE;
 		}
 
-		if (!gnutls_x509_crt_check_hostname (cert, hostname)) {
+		if (hostname && !gnutls_x509_crt_check_hostname (cert, hostname)) {
+			gnutls_x509_crt_deinit (cert);
 			g_set_error (err, SOUP_SSL_ERROR,
 				     SOUP_SSL_ERROR_CERTIFICATE,
 				     "The SSL certificate does not match the hostname.");
 			return FALSE;
 		}
+
+		gnutls_x509_crt_deinit (cert);
 	}
 
 	return TRUE;
@@ -168,16 +168,16 @@ soup_gnutls_read (GIOChannel   *channel,
 		  GError      **err)
 {
 	SoupGNUTLSChannel *chan = (SoupGNUTLSChannel *) channel;
-	gint result;
+	ssize_t result;
 
 	*bytes_read = 0;
 
 	if (!chan->established) {
-		result = do_handshake (chan, err);
+		GIOStatus status = do_handshake (chan, err);
 
-		if (result == G_IO_STATUS_AGAIN ||
-		    result == G_IO_STATUS_ERROR)
-			return result;
+		if (status == G_IO_STATUS_AGAIN ||
+		    status == G_IO_STATUS_ERROR)
+			return status;
 
 		chan->established = TRUE;
 	}
@@ -188,6 +188,9 @@ soup_gnutls_read (GIOChannel   *channel,
 		chan->established = FALSE;
 		return G_IO_STATUS_AGAIN;
 	}
+
+	if (result == GNUTLS_E_PREMATURE_TERMINATION)
+		return G_IO_STATUS_EOF;
 
 	if (result < 0) {
 		if ((result == GNUTLS_E_INTERRUPTED) ||
@@ -212,16 +215,16 @@ soup_gnutls_write (GIOChannel   *channel,
 		   GError      **err)
 {
 	SoupGNUTLSChannel *chan = (SoupGNUTLSChannel *) channel;
-	gint result;
+	ssize_t result;
 
 	*bytes_written = 0;
 
 	if (!chan->established) {
-		result = do_handshake (chan, err);
+		GIOStatus status = do_handshake (chan, err);
 
-		if (result == G_IO_STATUS_AGAIN ||
-		    result == G_IO_STATUS_ERROR)
-			return result;
+		if (status == G_IO_STATUS_AGAIN ||
+		    status == G_IO_STATUS_ERROR)
+			return status;
 
 		chan->established = TRUE;
 	}
@@ -256,7 +259,7 @@ soup_gnutls_seek (GIOChannel  *channel,
 {
 	SoupGNUTLSChannel *chan = (SoupGNUTLSChannel *) channel;
 
-	return chan->real_sock->funcs->io_seek (channel, offset, type, err);
+	return chan->real_sock->funcs->io_seek (chan->real_sock, offset, type, err);
 }
 
 static GIOStatus
@@ -273,7 +276,7 @@ soup_gnutls_close (GIOChannel  *channel,
 		} while (ret == GNUTLS_E_INTERRUPTED);
 	}
 
-	return chan->real_sock->funcs->io_close (channel, err);
+	return chan->real_sock->funcs->io_close (chan->real_sock, err);
 }
 
 static GSource *
@@ -282,7 +285,7 @@ soup_gnutls_create_watch (GIOChannel   *channel,
 {
 	SoupGNUTLSChannel *chan = (SoupGNUTLSChannel *) channel;
 
-	return chan->real_sock->funcs->io_create_watch (channel,
+	return chan->real_sock->funcs->io_create_watch (chan->real_sock,
 							condition);
 }
 
@@ -290,8 +293,10 @@ static void
 soup_gnutls_free (GIOChannel *channel)
 {
 	SoupGNUTLSChannel *chan = (SoupGNUTLSChannel *) channel;
+
 	g_io_channel_unref (chan->real_sock);
 	gnutls_deinit (chan->session);
+	g_free (chan->hostname);
 	g_free (chan);
 }
 
@@ -302,7 +307,7 @@ soup_gnutls_set_flags (GIOChannel  *channel,
 {
 	SoupGNUTLSChannel *chan = (SoupGNUTLSChannel *) channel;
 
-	return chan->real_sock->funcs->io_set_flags (channel, flags, err);
+	return chan->real_sock->funcs->io_set_flags (chan->real_sock, flags, err);
 }
 
 static GIOFlags
@@ -310,10 +315,10 @@ soup_gnutls_get_flags (GIOChannel *channel)
 {
 	SoupGNUTLSChannel *chan = (SoupGNUTLSChannel *) channel;
 
-	return chan->real_sock->funcs->io_get_flags (channel);
+	return chan->real_sock->funcs->io_get_flags (chan->real_sock);
 }
 
-GIOFuncs soup_gnutls_channel_funcs = {
+static GIOFuncs soup_gnutls_channel_funcs = {
 	soup_gnutls_read,
 	soup_gnutls_write,
 	soup_gnutls_seek,
@@ -323,28 +328,6 @@ GIOFuncs soup_gnutls_channel_funcs = {
 	soup_gnutls_set_flags,
 	soup_gnutls_get_flags
 };
-
-static gnutls_dh_params dh_params = NULL;
-
-static gboolean
-init_dh_params (void)
-{
-	if (gnutls_dh_params_init (&dh_params) != 0)
-		goto THROW_CREATE_ERROR;
-
-	if (gnutls_dh_params_generate2 (dh_params, DH_BITS) != 0)
-		goto THROW_CREATE_ERROR;
-
-	return TRUE;
-
-THROW_CREATE_ERROR:
-	if (dh_params) {
-		gnutls_dh_params_deinit (dh_params);
-		dh_params = NULL;
-	}
-
-	return FALSE;
-}
 
 /**
  * soup_ssl_wrap_iochannel:
@@ -365,7 +348,7 @@ soup_ssl_wrap_iochannel (GIOChannel *sock, SoupSSLType type,
 {
 	SoupGNUTLSChannel *chan = NULL;
 	GIOChannel *gchan = NULL;
-	gnutls_session session = NULL;
+	gnutls_session_t session = NULL;
 	SoupGNUTLSCred *cred = credentials;
 	int sockfd;
 	int ret;
@@ -374,7 +357,7 @@ soup_ssl_wrap_iochannel (GIOChannel *sock, SoupSSLType type,
 	g_return_val_if_fail (credentials != NULL, NULL);
 
 	sockfd = g_io_channel_unix_get_fd (sock);
-	if (!sockfd) {
+	if (sockfd < 0) {
 		g_warning ("Failed to get channel fd.");
 		goto THROW_CREATE_ERROR;
 	}
@@ -383,20 +366,22 @@ soup_ssl_wrap_iochannel (GIOChannel *sock, SoupSSLType type,
 
 	ret = gnutls_init (&session,
 			   (type == SOUP_SSL_TYPE_CLIENT) ? GNUTLS_CLIENT : GNUTLS_SERVER);
-	if (ret)
+	if (ret != GNUTLS_E_SUCCESS)
 		goto THROW_CREATE_ERROR;
 
-	if (gnutls_set_default_priority (session) != 0)
+	if (gnutls_set_default_priority (session) != GNUTLS_E_SUCCESS)
 		goto THROW_CREATE_ERROR;
 
 	if (gnutls_credentials_set (session, GNUTLS_CRD_CERTIFICATE,
-				    cred->cred) != 0)
+				    cred->cred) != GNUTLS_E_SUCCESS)
 		goto THROW_CREATE_ERROR;
 
-	if (type == SOUP_SSL_TYPE_SERVER)
-		gnutls_dh_set_prime_bits (session, DH_BITS);
+	if (type == SOUP_SSL_TYPE_CLIENT && remote_host && *remote_host) {
+		gnutls_server_name_set (session, GNUTLS_NAME_DNS,
+					remote_host, strlen (remote_host));
+	}
 
-	gnutls_transport_set_ptr (session, GINT_TO_POINTER (sockfd));
+	gnutls_transport_set_int (session, sockfd);
 
 	chan->fd = sockfd;
 	chan->real_sock = sock;
@@ -405,6 +390,7 @@ soup_ssl_wrap_iochannel (GIOChannel *sock, SoupSSLType type,
 	chan->hostname = g_strdup (remote_host);
 	chan->type = type;
 	g_io_channel_ref (sock);
+	g_io_channel_set_close_on_unref (sock, FALSE);
 
 	gchan = (GIOChannel *) chan;
 	gchan->funcs = &soup_gnutls_channel_funcs;
@@ -418,23 +404,19 @@ soup_ssl_wrap_iochannel (GIOChannel *sock, SoupSSLType type,
  THROW_CREATE_ERROR:
 	if (session)
 		gnutls_deinit (session);
+	g_free (chan);
 	return NULL;
 }
-
-static gboolean soup_gnutls_inited = FALSE;
-
-#ifdef GCRY_THREAD_OPTION_PTHREAD_IMPL
-GCRY_THREAD_OPTION_PTHREAD_IMPL;
-#endif
 
 static void
 soup_gnutls_init (void)
 {
-#ifdef GCRY_THREAD_OPTION_PTHREAD_IMPL
-	gcry_control (GCRYCTL_SET_THREAD_CBS, &gcry_threads_pthread);
-#endif
-	gnutls_global_init ();
-	soup_gnutls_inited = TRUE;
+	static gsize inited = 0;
+
+	if (g_once_init_enter (&inited)) {
+		gnutls_global_init ();
+		g_once_init_leave (&inited, 1);
+	}
 }
 
 /**
@@ -458,8 +440,7 @@ soup_ssl_get_client_credentials (const char *ca_file)
 	SoupGNUTLSCred *cred;
 	int status;
 
-	if (!soup_gnutls_inited)
-		soup_gnutls_init ();
+	soup_gnutls_init ();
 
 	cred = g_new0 (SoupGNUTLSCred, 1);
 	gnutls_certificate_allocate_credentials (&cred->cred);
@@ -471,11 +452,6 @@ soup_ssl_get_client_credentials (const char *ca_file)
 		if (status < 0) {
 			g_warning ("Failed to set SSL trust file (%s).",
 				   ca_file);
-			/* Since we set have_ca_file though, this just
-			 * means that no certs will validate, so we're
-			 * ok securitywise if we just return these
-			 * creds to the caller.
-			 */
 		}
 	}
 
@@ -516,12 +492,7 @@ soup_ssl_get_server_credentials (const char *cert_file, const char *key_file)
 {
 	SoupGNUTLSCred *cred;
 
-	if (!soup_gnutls_inited)
-		soup_gnutls_init ();
-	if (!dh_params) {
-		if (!init_dh_params ())
-			return NULL;
-	}
+	soup_gnutls_init ();
 
 	cred = g_new0 (SoupGNUTLSCred, 1);
 	gnutls_certificate_allocate_credentials (&cred->cred);
@@ -535,7 +506,7 @@ soup_ssl_get_server_credentials (const char *cert_file, const char *key_file)
 		return NULL;
 	}
 
-	gnutls_certificate_set_dh_params (cred->cred, dh_params);
+	gnutls_certificate_set_known_dh_params (cred->cred, GNUTLS_SEC_PARAM_MEDIUM);
 	return cred;
 }
 

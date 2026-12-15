@@ -23,7 +23,6 @@
 
 #include <sys/types.h>
 
-G_DEFINE_TYPE (SoupSocket, soup_socket, G_TYPE_OBJECT)
 
 enum {
 	CONNECT_RESULT,
@@ -65,9 +64,10 @@ typedef struct {
 	guint           read_tag, write_tag, error_tag;
 	GByteArray     *read_buf;
 
-	GMutex *iolock, *addrlock;
+	GMutex iolock, addrlock;
 } SoupSocketPrivate;
-#define SOUP_SOCKET_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), SOUP_TYPE_SOCKET, SoupSocketPrivate))
+G_DEFINE_TYPE_WITH_PRIVATE (SoupSocket, soup_socket, G_TYPE_OBJECT)
+#define SOUP_SOCKET_GET_PRIVATE(o) ((SoupSocketPrivate *) soup_socket_get_instance_private ((SoupSocket *) (o)))
 
 #ifdef HAVE_IPV6
 #define soup_sockaddr_max sockaddr_in6
@@ -101,8 +101,8 @@ soup_socket_init (SoupSocket *sock)
 	priv->non_blocking = priv->nodelay = TRUE;
 	priv->reuseaddr = TRUE;
 	priv->cloexec = FALSE;
-	priv->addrlock = g_mutex_new ();
-	priv->iolock = g_mutex_new ();
+	g_mutex_init (&priv->addrlock);
+	g_mutex_init (&priv->iolock);
 }
 
 static void
@@ -145,8 +145,8 @@ finalize (GObject *object)
 	if (priv->read_buf)
 		g_byte_array_free (priv->read_buf, TRUE);
 
-	g_mutex_free (priv->addrlock);
-	g_mutex_free (priv->iolock);
+	g_mutex_clear (&priv->addrlock);
+	g_mutex_clear (&priv->iolock);
 
 	G_OBJECT_CLASS (soup_socket_parent_class)->finalize (object);
 }
@@ -156,7 +156,6 @@ soup_socket_class_init (SoupSocketClass *socket_class)
 {
 	GObjectClass *object_class = G_OBJECT_CLASS (socket_class);
 
-	g_type_class_add_private (socket_class, sizeof (SoupSocketPrivate));
 
 	/* virtual method override */
 	object_class->finalize = finalize;
@@ -436,7 +435,7 @@ soup_socket_new (const char *optname1, ...)
 static GIOChannel *
 get_iochannel (SoupSocketPrivate *priv)
 {
-	g_mutex_lock (priv->iolock);
+	g_mutex_lock (&priv->iolock);
 	if (!priv->iochannel) {
 #ifndef G_OS_WIN32
 		priv->iochannel =
@@ -449,7 +448,7 @@ get_iochannel (SoupSocketPrivate *priv)
 		g_io_channel_set_encoding (priv->iochannel, NULL, NULL);
 		g_io_channel_set_buffered (priv->iochannel, FALSE);
 	}
-	g_mutex_unlock (priv->iolock);
+	g_mutex_unlock (&priv->iolock);
 	return priv->iochannel;
 }
 
@@ -472,7 +471,7 @@ connect_watch (GIOChannel* iochannel, GIOCondition condition, gpointer data)
 	SoupSocket *sock = data;
 	SoupSocketPrivate *priv = SOUP_SOCKET_GET_PRIVATE (sock);
 	int error = 0;
-	int len = sizeof (error);
+	socklen_t len = sizeof (error);
 
 	/* Remove the watch now in case we don't return immediately */
 	g_source_remove (priv->watch);
@@ -600,7 +599,8 @@ listen_watch (GIOChannel* iochannel, GIOCondition condition, gpointer data)
 	SoupSocket *sock = data, *new;
 	SoupSocketPrivate *priv = SOUP_SOCKET_GET_PRIVATE (sock), *new_priv;
 	struct soup_sockaddr_max sa;
-	int sa_len, sockfd;
+	socklen_t sa_len;
+	int sockfd;
 
 	if (condition & (G_IO_HUP | G_IO_ERR)) {
 		g_source_remove (priv->watch);
@@ -739,6 +739,7 @@ soup_socket_start_proxy_ssl (SoupSocket *sock, const char *ssl_host)
 	if (!ssl_chan)
 		return FALSE;
 
+	g_io_channel_unref (priv->iochannel);
 	priv->iochannel = ssl_chan;
 	return TRUE;
 }
@@ -882,12 +883,12 @@ soup_socket_disconnect (SoupSocket *sock)
 	g_return_if_fail (SOUP_IS_SOCKET (sock));
 	priv = SOUP_SOCKET_GET_PRIVATE (sock);
 
-	if (g_mutex_trylock (priv->iolock)) {
+	if (g_mutex_trylock (&priv->iolock)) {
 		if (priv->iochannel)
 			disconnect_internal (priv);
 		else
 			already_disconnected = TRUE;
-		g_mutex_unlock (priv->iolock);
+		g_mutex_unlock (&priv->iolock);
 	} else {
 		int sockfd;
 
@@ -954,16 +955,16 @@ soup_socket_get_local_address (SoupSocket *sock)
 	g_return_val_if_fail (SOUP_IS_SOCKET (sock), NULL);
 	priv = SOUP_SOCKET_GET_PRIVATE (sock);
 
-	g_mutex_lock (priv->addrlock);
+	g_mutex_lock (&priv->addrlock);
 	if (!priv->local_addr) {
 		struct soup_sockaddr_max bound_sa;
-		int sa_len;
+		socklen_t sa_len;
 
 		sa_len = sizeof (bound_sa);
 		getsockname (priv->sockfd, (struct sockaddr *)&bound_sa, &sa_len);
 		priv->local_addr = soup_address_new_from_sockaddr ((struct sockaddr *)&bound_sa, sa_len);
 	}
-	g_mutex_unlock (priv->addrlock);
+	g_mutex_unlock (&priv->addrlock);
 
 	return priv->local_addr;
 }
@@ -984,16 +985,16 @@ soup_socket_get_remote_address (SoupSocket *sock)
 	g_return_val_if_fail (SOUP_IS_SOCKET (sock), NULL);
 	priv = SOUP_SOCKET_GET_PRIVATE (sock);
 
-	g_mutex_lock (priv->addrlock);
+	g_mutex_lock (&priv->addrlock);
 	if (!priv->remote_addr) {
 		struct soup_sockaddr_max bound_sa;
-		int sa_len;
+		socklen_t sa_len;
 
 		sa_len = sizeof (bound_sa);
 		getpeername (priv->sockfd, (struct sockaddr *)&bound_sa, &sa_len);
 		priv->remote_addr = soup_address_new_from_sockaddr ((struct sockaddr *)&bound_sa, sa_len);
 	}
-	g_mutex_unlock (priv->addrlock);
+	g_mutex_unlock (&priv->addrlock);
 
 	return priv->remote_addr;
 }
@@ -1118,12 +1119,12 @@ soup_socket_read (SoupSocket *sock, gpointer buffer, gsize len, gsize *nread)
 	g_return_val_if_fail (SOUP_IS_SOCKET (sock), SOUP_SOCKET_ERROR);
 	priv = SOUP_SOCKET_GET_PRIVATE (sock);
 
-	g_mutex_lock (priv->iolock);
+	g_mutex_lock (&priv->iolock);
 	if (priv->read_buf)
 		status = read_from_buf (sock, buffer, len, nread);
 	else
 		status = read_from_network (sock, buffer, len, nread);
-	g_mutex_unlock (priv->iolock);
+	g_mutex_unlock (&priv->iolock);
 
 	return status;
 }
@@ -1161,7 +1162,7 @@ soup_socket_read_until (SoupSocket *sock, gpointer buffer, gsize len,
 	priv = SOUP_SOCKET_GET_PRIVATE (sock);
 	g_return_val_if_fail (len >= boundary_len, SOUP_SOCKET_ERROR);
 
-	g_mutex_lock (priv->iolock);
+	g_mutex_lock (&priv->iolock);
 
 	*got_boundary = FALSE;
 
@@ -1178,7 +1179,7 @@ soup_socket_read_until (SoupSocket *sock, gpointer buffer, gsize len,
 		read_buf->len = prev_len + *nread;
 
 		if (status != SOUP_SOCKET_OK) {
-			g_mutex_unlock (priv->iolock);
+			g_mutex_unlock (&priv->iolock);
 			return status;
 		}
 	}
@@ -1200,7 +1201,7 @@ soup_socket_read_until (SoupSocket *sock, gpointer buffer, gsize len,
 	match_len = p - read_buf->data;
 	status = read_from_buf (sock, buffer, MIN (len, match_len), nread);
 
-	g_mutex_unlock (priv->iolock);
+	g_mutex_unlock (&priv->iolock);
 	return status;
 }
 
@@ -1256,14 +1257,14 @@ soup_socket_write (SoupSocket *sock, gconstpointer buffer,
 	g_return_val_if_fail (SOUP_IS_SOCKET (sock), SOUP_SOCKET_ERROR);
 	priv = SOUP_SOCKET_GET_PRIVATE (sock);
 
-	g_mutex_lock (priv->iolock);
+	g_mutex_lock (&priv->iolock);
 
 	if (!priv->iochannel) {
-		g_mutex_unlock (priv->iolock);
+		g_mutex_unlock (&priv->iolock);
 		return SOUP_SOCKET_EOF;
 	}
 	if (priv->write_tag) {
-		g_mutex_unlock (priv->iolock);
+		g_mutex_unlock (&priv->iolock);
 		return SOUP_SOCKET_WOULD_BLOCK;
 	}
 
@@ -1289,12 +1290,12 @@ soup_socket_write (SoupSocket *sock, gconstpointer buffer,
 	}
 
 	if (status != G_IO_STATUS_NORMAL && status != G_IO_STATUS_AGAIN) {
-		g_mutex_unlock (priv->iolock);
+		g_mutex_unlock (&priv->iolock);
 		return SOUP_SOCKET_ERROR;
 	}
 
 	if (*nwrote) {
-		g_mutex_unlock (priv->iolock);
+		g_mutex_unlock (&priv->iolock);
 		return SOUP_SOCKET_OK;
 	}
 
@@ -1302,6 +1303,6 @@ soup_socket_write (SoupSocket *sock, gconstpointer buffer,
 		g_io_add_watch (priv->iochannel,
 				cond | G_IO_HUP | G_IO_ERR, 
 				socket_write_watch, sock);
-	g_mutex_unlock (priv->iolock);
+	g_mutex_unlock (&priv->iolock);
 	return SOUP_SOCKET_WOULD_BLOCK;
 }

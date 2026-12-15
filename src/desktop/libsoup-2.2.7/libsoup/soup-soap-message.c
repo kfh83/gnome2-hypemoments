@@ -8,7 +8,6 @@
 #include "soup-soap-message.h"
 #include "soup-uri.h"
 
-G_DEFINE_TYPE (SoupSoapMessage, soup_soap_message, SOUP_TYPE_MESSAGE)
 
 typedef struct {
 	/* Serialization fields */
@@ -21,7 +20,8 @@ typedef struct {
 	gboolean body_started;
 	gchar *action;
 } SoupSoapMessagePrivate;
-#define SOUP_SOAP_MESSAGE_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), SOUP_TYPE_SOAP_MESSAGE, SoupSoapMessagePrivate))
+G_DEFINE_TYPE_WITH_PRIVATE (SoupSoapMessage, soup_soap_message, SOUP_TYPE_MESSAGE)
+#define SOUP_SOAP_MESSAGE_GET_PRIVATE(o) ((SoupSoapMessagePrivate *) soup_soap_message_get_instance_private ((SoupSoapMessage *) (o)))
 
 static void
 finalize (GObject *object)
@@ -45,7 +45,6 @@ soup_soap_message_class_init (SoupSoapMessageClass *soup_soap_message_class)
 {
 	GObjectClass *object_class = G_OBJECT_CLASS (soup_soap_message_class);
 
-	g_type_class_add_private (soup_soap_message_class, sizeof (SoupSoapMessagePrivate));
 
 	object_class->finalize = finalize;
 }
@@ -56,9 +55,9 @@ soup_soap_message_init (SoupSoapMessage *msg)
 	SoupSoapMessagePrivate *priv = SOUP_SOAP_MESSAGE_GET_PRIVATE (msg);
 
 	/* initialize XML structures */
-	priv->doc = xmlNewDoc ("1.0");
+	priv->doc = xmlNewDoc (BAD_CAST "1.0");
 	priv->doc->standalone = FALSE;
-	priv->doc->encoding = g_strdup ("UTF-8");
+	priv->doc->encoding = xmlStrdup (BAD_CAST "UTF-8");
 }
 
 
@@ -69,11 +68,11 @@ fetch_ns (SoupSoapMessage *msg, const char *prefix, const char *ns_uri)
         xmlNsPtr ns = NULL;
                                                                                 
         if (prefix && ns_uri)
-                ns = xmlNewNs (priv->last_node, ns_uri, prefix);
+                ns = xmlNewNs (priv->last_node, BAD_CAST ns_uri, BAD_CAST prefix);
         else if (prefix && !ns_uri) {
-                ns = xmlSearchNs (priv->doc, priv->last_node, prefix);
+                ns = xmlSearchNs (priv->doc, priv->last_node, BAD_CAST prefix);
                 if (!ns)
-			ns = xmlNewNs (priv->last_node, "", prefix);
+			ns = xmlNewNs (priv->last_node, BAD_CAST "", BAD_CAST prefix);
         }
                                                                                 
         return ns;
@@ -142,8 +141,8 @@ soup_soap_message_new_from_uri (const char *method, const SoupUri *uri,
 	priv->doc->standalone = standalone;
 
 	if (xml_encoding) {
-		g_free ((char *) priv->doc->encoding);
-		priv->doc->encoding = g_strdup (xml_encoding);
+		xmlFree ((xmlChar *) priv->doc->encoding);
+		priv->doc->encoding = xmlStrdup (BAD_CAST xml_encoding);
 	}
 
 	if (env_prefix || env_uri) {
@@ -169,12 +168,12 @@ soup_soap_message_start_envelope (SoupSoapMessage *msg)
 	priv = SOUP_SOAP_MESSAGE_GET_PRIVATE (msg);
 
 	priv->last_node = priv->doc->xmlRootNode =
-		xmlNewDocNode (priv->doc, NULL, "Envelope", NULL);
+		xmlNewDocNode (priv->doc, NULL, BAD_CAST "Envelope", NULL);
 
 	priv->soap_ns = xmlNewNs (priv->doc->xmlRootNode,
-				  priv->env_uri ? priv->env_uri :
-				  "http://schemas.xmlsoap.org/soap/envelope/",
-				  priv->env_prefix ? priv->env_prefix : "SOAP-ENV");
+				  BAD_CAST (priv->env_uri ? priv->env_uri :
+				  "http://schemas.xmlsoap.org/soap/envelope/"),
+				  BAD_CAST (priv->env_prefix ? priv->env_prefix : "SOAP-ENV"));
 	if (priv->env_uri) {
 		g_free (priv->env_uri);
 		priv->env_uri = NULL;
@@ -187,17 +186,17 @@ soup_soap_message_start_envelope (SoupSoapMessage *msg)
 	xmlSetNs (priv->doc->xmlRootNode, priv->soap_ns);
 
 	xmlNewNs (priv->doc->xmlRootNode,
-		  "http://schemas.xmlsoap.org/soap/encoding/",
-                  "SOAP-ENC");
+		  BAD_CAST "http://schemas.xmlsoap.org/soap/encoding/",
+                  BAD_CAST "SOAP-ENC");
 	xmlNewNs (priv->doc->xmlRootNode,
-                  "http://www.w3.org/1999/XMLSchema",
-                  "xsd");
+                  BAD_CAST "http://www.w3.org/1999/XMLSchema",
+                  BAD_CAST "xsd");
 	xmlNewNs (priv->doc->xmlRootNode,
-		  "http://schemas.xmlsoap.org/soap/envelope/",
-		  "SOAP-ENV");
+		  BAD_CAST "http://schemas.xmlsoap.org/soap/envelope/",
+		  BAD_CAST "SOAP-ENV");
 	priv->xsi_ns = xmlNewNs (priv->doc->xmlRootNode,
-				 "http://www.w3.org/1999/XMLSchema-instance",
-				 "xsi");
+				 BAD_CAST "http://www.w3.org/1999/XMLSchema-instance",
+				 BAD_CAST "xsi");
 }
 
 /**
@@ -231,7 +230,7 @@ soup_soap_message_start_body (SoupSoapMessage *msg)
 
 	priv->last_node = xmlNewChild (priv->last_node,
 				       priv->soap_ns,
-				       "Body", NULL);
+				       BAD_CAST "Body", NULL);
 
 	priv->body_started = TRUE;
 }
@@ -280,7 +279,7 @@ soup_soap_message_start_element (SoupSoapMessage *msg,
 	g_return_if_fail (SOUP_IS_SOAP_MESSAGE (msg));
 	priv = SOUP_SOAP_MESSAGE_GET_PRIVATE (msg);
 
-	priv->last_node = xmlNewChild (priv->last_node, NULL, name, NULL);
+	priv->last_node = xmlNewChild (priv->last_node, NULL, BAD_CAST name, NULL);
 
 	xmlSetNs (priv->last_node, fetch_ns (msg, prefix, ns_uri));
 
@@ -333,12 +332,12 @@ soup_soap_message_start_fault (SoupSoapMessage *msg,
 
 	priv->last_node = xmlNewChild (priv->last_node,
 				       priv->soap_ns,
-				       "Fault", NULL);
-	xmlNewChild (priv->last_node, priv->soap_ns, "faultcode", faultcode);
-	xmlNewChild (priv->last_node, priv->soap_ns, "faultstring", faultstring);
+				       BAD_CAST "Fault", NULL);
+	xmlNewChild (priv->last_node, priv->soap_ns, BAD_CAST "faultcode", BAD_CAST faultcode);
+	xmlNewChild (priv->last_node, priv->soap_ns, BAD_CAST "faultstring", BAD_CAST faultstring);
 
 	priv->last_node = xmlNewChild (priv->last_node, priv->soap_ns,
-				       "faultfactor", faultfactor);
+				       BAD_CAST "faultfactor", BAD_CAST faultfactor);
 	if (!faultfactor)
 		soup_soap_message_set_null (msg);
 
@@ -375,7 +374,7 @@ soup_soap_message_start_fault_detail (SoupSoapMessage *msg)
                                                                                 
         priv->last_node = xmlNewChild (priv->last_node,
 				       priv->soap_ns,
-				       "detail",
+				       BAD_CAST "detail",
 				       NULL);
 }
 
@@ -412,7 +411,7 @@ soup_soap_message_start_header (SoupSoapMessage *msg)
 	priv = SOUP_SOAP_MESSAGE_GET_PRIVATE (msg);
 
 	priv->last_node = xmlNewChild (priv->last_node, priv->soap_ns,
-				       "Header", NULL);
+				       BAD_CAST "Header", NULL);
 }
 
 /**
@@ -454,9 +453,9 @@ soup_soap_message_start_header_element (SoupSoapMessage *msg,
 
 	soup_soap_message_start_element (msg, name, prefix, ns_uri);
 	if (actor_uri)
-		xmlNewNsProp (priv->last_node, priv->soap_ns, "actorUri", actor_uri);
+		xmlNewNsProp (priv->last_node, priv->soap_ns, BAD_CAST "actorUri", BAD_CAST actor_uri);
 	if (must_understand)
-		xmlNewNsProp (priv->last_node, priv->soap_ns, "mustUnderstand", "1");
+		xmlNewNsProp (priv->last_node, priv->soap_ns, BAD_CAST "mustUnderstand", BAD_CAST "1");
 }
 
 /**
@@ -548,7 +547,7 @@ soup_soap_message_write_string (SoupSoapMessage *msg, const char *string)
 	g_return_if_fail (SOUP_IS_SOAP_MESSAGE (msg));
 	priv = SOUP_SOAP_MESSAGE_GET_PRIVATE (msg);
 
-	xmlNodeAddContent (priv->last_node, string);
+	xmlNodeAddContent (priv->last_node, BAD_CAST string);
 }
 
 /**
@@ -568,7 +567,7 @@ soup_soap_message_write_buffer (SoupSoapMessage *msg, const char *buffer, int le
 	g_return_if_fail (SOUP_IS_SOAP_MESSAGE (msg));
 	priv = SOUP_SOAP_MESSAGE_GET_PRIVATE (msg);
 
-	xmlNodeAddContentLen (priv->last_node, buffer, len);
+	xmlNodeAddContentLen (priv->last_node, BAD_CAST buffer, len);
 }
 
 /**
@@ -587,7 +586,7 @@ soup_soap_message_set_element_type (SoupSoapMessage *msg, const char *xsi_type)
 	g_return_if_fail (SOUP_IS_SOAP_MESSAGE (msg));
 	priv = SOUP_SOAP_MESSAGE_GET_PRIVATE (msg);
 
-	xmlNewNsProp (priv->last_node, priv->xsi_ns, "type", xsi_type);
+	xmlNewNsProp (priv->last_node, priv->xsi_ns, BAD_CAST "type", BAD_CAST xsi_type);
 }
 
 /**
@@ -604,7 +603,7 @@ soup_soap_message_set_null (SoupSoapMessage *msg)
 	g_return_if_fail (SOUP_IS_SOAP_MESSAGE (msg));
 	priv = SOUP_SOAP_MESSAGE_GET_PRIVATE (msg);
 
-	xmlNewNsProp (priv->last_node, priv->xsi_ns, "null", "1");
+	xmlNewNsProp (priv->last_node, priv->xsi_ns, BAD_CAST "null", BAD_CAST "1");
 }
 
 /**
@@ -631,7 +630,7 @@ soup_soap_message_add_attribute (SoupSoapMessage *msg,
 
 	xmlNewNsProp (priv->last_node,
 		      fetch_ns (msg, prefix, ns_uri),
-		      name, value);
+		      BAD_CAST name, BAD_CAST value);
 }
 
 /**
@@ -650,7 +649,7 @@ soup_soap_message_add_namespace (SoupSoapMessage *msg, const char *prefix, const
 	g_return_if_fail (SOUP_IS_SOAP_MESSAGE (msg));
 	priv = SOUP_SOAP_MESSAGE_GET_PRIVATE (msg);
 
-	xmlNewNs (priv->last_node, ns_uri ? ns_uri : "", prefix);
+	xmlNewNs (priv->last_node, BAD_CAST (ns_uri ? ns_uri : ""), BAD_CAST prefix);
 }
 
 /**
@@ -665,10 +664,7 @@ soup_soap_message_add_namespace (SoupSoapMessage *msg, const char *prefix, const
 void
 soup_soap_message_set_default_namespace (SoupSoapMessage *msg, const char *ns_uri)
 {
-	SoupSoapMessagePrivate *priv;
-
 	g_return_if_fail (SOUP_IS_SOAP_MESSAGE (msg));
-	priv = SOUP_SOAP_MESSAGE_GET_PRIVATE (msg);
 
 	soup_soap_message_add_namespace (msg, NULL, ns_uri);
 }
@@ -689,7 +685,7 @@ soup_soap_message_set_encoding_style (SoupSoapMessage *msg, const char *enc_styl
 	g_return_if_fail (SOUP_IS_SOAP_MESSAGE (msg));
 	priv = SOUP_SOAP_MESSAGE_GET_PRIVATE (msg);
 
-	xmlNewNsProp (priv->last_node, priv->soap_ns, "encodingStyle", enc_style);
+	xmlNewNsProp (priv->last_node, priv->soap_ns, BAD_CAST "encodingStyle", BAD_CAST enc_style);
 }
 
 /**
@@ -707,7 +703,7 @@ soup_soap_message_reset (SoupSoapMessage *msg)
 	priv = SOUP_SOAP_MESSAGE_GET_PRIVATE (msg);
 
 	xmlFreeDoc (priv->doc);
-	priv->doc = xmlNewDoc ("1.0");
+	priv->doc = xmlNewDoc (BAD_CAST "1.0");
 	priv->last_node = NULL;
 
 	g_free (priv->action);
@@ -743,7 +739,7 @@ soup_soap_message_persist (SoupSoapMessage *msg)
 
 	/* serialize to SoupMessage class */
 	soup_message_set_request (SOUP_MESSAGE (msg), "text/xml",
-				  SOUP_BUFFER_SYSTEM_OWNED, body, len);
+				  SOUP_BUFFER_SYSTEM_OWNED, (char *) body, len);
 }
 
 /**
@@ -767,10 +763,10 @@ soup_soap_message_get_namespace_prefix (SoupSoapMessage *msg, const char *ns_uri
 	priv = SOUP_SOAP_MESSAGE_GET_PRIVATE (msg);
 	g_return_val_if_fail (ns_uri != NULL, NULL);
 
-	ns = xmlSearchNsByHref (priv->doc, priv->last_node, ns_uri);
+	ns = xmlSearchNsByHref (priv->doc, priv->last_node, BAD_CAST ns_uri);
 	if (ns) {
 		if (ns->prefix)
-			return ns->prefix;
+			return (const char *) ns->prefix;
 		else
 			return "";
 	}
@@ -810,12 +806,10 @@ soup_soap_message_get_xml_doc (SoupSoapMessage *msg)
 SoupSoapResponse *
 soup_soap_message_parse_response (SoupSoapMessage *msg)
 {
-	SoupSoapMessagePrivate *priv;
 	char *xmlstr;
 	SoupSoapResponse *soap_response;
 
 	g_return_val_if_fail (SOUP_IS_SOAP_MESSAGE (msg), NULL);
-	priv = SOUP_SOAP_MESSAGE_GET_PRIVATE (msg);
 
 	xmlstr = g_malloc0 (SOUP_MESSAGE (msg)->response.length + 1);
 	strncpy (xmlstr, SOUP_MESSAGE (msg)->response.body, SOUP_MESSAGE (msg)->response.length);

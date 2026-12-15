@@ -202,7 +202,7 @@ read_metadata (SoupMessage *msg, const char *boundary)
 						 &nread, &done);
 		switch (status) {
 		case SOUP_SOCKET_OK:
-			g_byte_array_append (io->read_meta_buf, read_buf, nread);
+			g_byte_array_append (io->read_meta_buf, (const guint8 *) read_buf, nread);
 			break;
 
 		case SOUP_SOCKET_ERROR:
@@ -251,7 +251,7 @@ read_body_chunk (SoupMessage *msg)
 			memset (io->read_body, 0, sizeof (SoupDataBuffer));
 
 			if (io->read_buf)
-				g_byte_array_append (io->read_buf, read_buf, nread);
+				g_byte_array_append (io->read_buf, (const guint8 *) read_buf, nread);
 			io->read_length -= nread;
 			break;
 
@@ -533,7 +533,7 @@ io_read (SoupSocket *sock, SoupMessage *msg)
 
 		io->read_meta_buf->len -= SOUP_MESSAGE_IO_EOL_LEN;
 		io->read_meta_buf->data[io->read_meta_buf->len] = '\0';
-		status = io->parse_headers_cb (msg, io->read_meta_buf->data,
+		status = io->parse_headers_cb (msg, (char *) io->read_meta_buf->data,
 					       io->read_meta_buf->len,
 					       &io->read_encoding,
 					       &io->read_length,
@@ -600,7 +600,7 @@ io_read (SoupSocket *sock, SoupMessage *msg)
 	got_body:
 		if (io->read_buf) {
 			io->read_body->owner = SOUP_BUFFER_SYSTEM_OWNED;
-			io->read_body->body = io->read_buf->data;
+			io->read_body->body = (char *) io->read_buf->data;
 			io->read_body->length = io->read_buf->len;
 
 			g_byte_array_free (io->read_buf, FALSE);
@@ -619,7 +619,7 @@ io_read (SoupSocket *sock, SoupMessage *msg)
 		if (!read_metadata (msg, SOUP_MESSAGE_IO_EOL))
 			return;
 
-		io->read_length = strtoul (io->read_meta_buf->data, NULL, 16);
+		io->read_length = strtoul ((const char*) io->read_meta_buf->data, NULL, 16);
 		g_byte_array_set_size (io->read_meta_buf, 0);
 
 		if (io->read_length > 0)

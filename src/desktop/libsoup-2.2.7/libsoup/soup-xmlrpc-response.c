@@ -25,14 +25,14 @@
 #include "soup-xmlrpc-response.h"
 
 
-G_DEFINE_TYPE (SoupXmlrpcResponse, soup_xmlrpc_response, G_TYPE_OBJECT)
 
 typedef struct {
 	xmlDocPtr doc;
 	gboolean fault;
 	xmlNodePtr value;
 } SoupXmlrpcResponsePrivate;
-#define SOUP_XMLRPC_RESPONSE_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), SOUP_TYPE_XMLRPC_RESPONSE, SoupXmlrpcResponsePrivate))
+G_DEFINE_TYPE_WITH_PRIVATE (SoupXmlrpcResponse, soup_xmlrpc_response, G_TYPE_OBJECT)
+#define SOUP_XMLRPC_RESPONSE_GET_PRIVATE(o) ((SoupXmlrpcResponsePrivate *) soup_xmlrpc_response_get_instance_private ((SoupXmlrpcResponse *) (o)))
 
 static void
 finalize (GObject *object)
@@ -50,7 +50,6 @@ soup_xmlrpc_response_class_init (SoupXmlrpcResponseClass *soup_xmlrpc_response_c
 {
 	GObjectClass *object_class = G_OBJECT_CLASS (soup_xmlrpc_response_class);
 
-	g_type_class_add_private (soup_xmlrpc_response_class, sizeof (SoupXmlrpcResponsePrivate));
 
 	object_class->finalize = finalize;
 }
@@ -60,7 +59,7 @@ soup_xmlrpc_response_init (SoupXmlrpcResponse *response)
 {
 	SoupXmlrpcResponsePrivate *priv = SOUP_XMLRPC_RESPONSE_GET_PRIVATE (response);
 
-	priv->doc = xmlNewDoc ("1.0");
+	priv->doc = xmlNewDoc (BAD_CAST "1.0");
 	priv->fault = FALSE;
 }
 
@@ -118,7 +117,6 @@ soup_xmlrpc_response_from_string (SoupXmlrpcResponse *response, const char *xmls
 	SoupXmlrpcResponsePrivate *priv;
 	xmlDocPtr newdoc;
 	xmlNodePtr body;
-	gboolean fault = TRUE;
 
 	g_return_val_if_fail (SOUP_IS_XMLRPC_RESPONSE (response), FALSE);
 	priv = SOUP_XMLRPC_RESPONSE_GET_PRIVATE (response);
@@ -130,23 +128,22 @@ soup_xmlrpc_response_from_string (SoupXmlrpcResponse *response, const char *xmls
 		goto very_bad;
 
 	body = xmlDocGetRootElement (newdoc);
-	if (!body || strcmp (body->name, "methodResponse"))
+	if (!body || strcmp ((const char*) body->name, "methodResponse"))
 		goto bad;
 
 	body = exactly_one_child (body);
 	if (!body)
 		goto bad;
 
-	if (strcmp (body->name, "params") == 0) {
-		fault = FALSE;
+	if (strcmp ((const char*) body->name, "params") == 0) {
 		body = exactly_one_child (body);
-		if (!body || strcmp (body->name, "param"))
+		if (!body || strcmp ((const char*) body->name, "param"))
 			goto bad;
-	} else if (strcmp (body->name, "fault") != 0)
+	} else if (strcmp ((const char*) body->name, "fault") != 0)
 		goto bad;
 
 	body = exactly_one_child (body);
-	if (!body || strcmp (body->name, "value"))
+	if (!body || strcmp ((const char*) body->name, "value"))
 		goto bad;
 
 	/* body should be pointing by now to the struct of a fault, or the value of a
@@ -197,28 +194,28 @@ soup_xmlrpc_value_get_type (SoupXmlrpcValue *value)
 
 	xml = (xmlNode *) value;
 
-	if (strcmp (xml->name, "value"))
+	if (strcmp ((const char*) xml->name, "value"))
 		return SOUP_XMLRPC_VALUE_TYPE_BAD;
 
 	xml = exactly_one_child (xml);
 	if (!xml)
 		return SOUP_XMLRPC_VALUE_TYPE_BAD;
 
-	if (strcmp (xml->name, "i4") == 0 || strcmp (xml->name, "int") == 0)
+	if (strcmp ((const char*) xml->name, "i4") == 0 || strcmp ((const char*) xml->name, "int") == 0)
 		return SOUP_XMLRPC_VALUE_TYPE_INT;
-	else if (strcmp (xml->name, "boolean") == 0)
+	else if (strcmp ((const char*) xml->name, "boolean") == 0)
 		return SOUP_XMLRPC_VALUE_TYPE_BOOLEAN;
-	else if (strcmp (xml->name, "string") == 0)
+	else if (strcmp ((const char*) xml->name, "string") == 0)
 		return SOUP_XMLRPC_VALUE_TYPE_STRING;
-	else if (strcmp (xml->name, "double") == 0)
+	else if (strcmp ((const char*) xml->name, "double") == 0)
 		return SOUP_XMLRPC_VALUE_TYPE_DOUBLE;
-	else if (strcmp (xml->name, "dateTime.iso8601") == 0)
+	else if (strcmp ((const char*) xml->name, "dateTime.iso8601") == 0)
 		return SOUP_XMLRPC_VALUE_TYPE_DATETIME;
-	else if (strcmp (xml->name, "base64") == 0)
+	else if (strcmp ((const char*) xml->name, "base64") == 0)
 		return SOUP_XMLRPC_VALUE_TYPE_BASE64;
-	else if (strcmp (xml->name, "struct") == 0)
+	else if (strcmp ((const char*) xml->name, "struct") == 0)
 		return SOUP_XMLRPC_VALUE_TYPE_STRUCT;
-	else if (strcmp (xml->name, "array") == 0)
+	else if (strcmp ((const char*) xml->name, "array") == 0)
 		return SOUP_XMLRPC_VALUE_TYPE_ARRAY;
 	else
 		return SOUP_XMLRPC_VALUE_TYPE_BAD;
@@ -233,21 +230,21 @@ soup_xmlrpc_value_get_int (SoupXmlrpcValue *value, long *i)
 
 	xml = (xmlNode *) value;
 
-	if (strcmp (xml->name, "value"))
+	if (strcmp ((const char*) xml->name, "value"))
 		return FALSE;
 	xml = exactly_one_child (xml);
-	if (!xml || (strcmp (xml->name, "int") && strcmp (xml->name, "i4")))
+	if (!xml || (strcmp ((const char*) xml->name, "int") && strcmp ((const char*) xml->name, "i4")))
 		return FALSE;
 
 	/* FIXME this should be exactly one text node */
 	content = xmlNodeGetContent (xml);
-	*i = strtol (BAD_CAST (content), &tail, 10);
-	xmlFree (content);
-
-	if (tail != '\0')
+	*i = strtol ((const char *) content, &tail, 10);
+	if (!content || tail == (char *) content || *tail != '\0') {
+		xmlFree (content);
 		return FALSE;
-	else
-		return TRUE;
+	}
+	xmlFree (content);
+	return TRUE;
 }
 
 gboolean
@@ -259,21 +256,21 @@ soup_xmlrpc_value_get_double (SoupXmlrpcValue *value, double *b)
 
 	xml = (xmlNode *) value;
 
-	if (strcmp (xml->name, "value"))
+	if (strcmp ((const char*) xml->name, "value"))
 		return FALSE;
 	xml = exactly_one_child (xml);
-	if (!xml || (strcmp (xml->name, "double")))
+	if (!xml || (strcmp ((const char*) xml->name, "double")))
 		return FALSE;
 
 	/* FIXME this should be exactly one text node */
 	content = xmlNodeGetContent (xml);
-	*b = g_ascii_strtod (BAD_CAST (content), &tail);
-	xmlFree (content);
-
-	if (tail != '\0')
+	*b = g_ascii_strtod ((const char *) content, &tail);
+	if (!content || tail == (char *) content || *tail != '\0') {
+		xmlFree (content);
 		return FALSE;
-	else
-		return TRUE;
+	}
+	xmlFree (content);
+	return TRUE;
 }
 
 gboolean
@@ -286,22 +283,24 @@ soup_xmlrpc_value_get_boolean (SoupXmlrpcValue *value, gboolean *b)
 
 	xml = (xmlNode *) value;
 
-	if (strcmp (xml->name, "value"))
+	if (strcmp ((const char*) xml->name, "value"))
 		return FALSE;
 	xml = exactly_one_child (xml);
-	if (!xml || strcmp (xml->name, "boolean"))
+	if (!xml || strcmp ((const char*) xml->name, "boolean"))
 		return FALSE;
 
 	content = xmlNodeGetContent (xml);
-	i = strtol (BAD_CAST (content), &tail, 10);
-	xmlFree (content);
-
-	if (tail != '\0')
+	i = strtol ((const char *) content, &tail, 10);
+	if (!content || tail == (char *) content || *tail != '\0') {
+		xmlFree (content);
 		return FALSE;
+	}
+	xmlFree (content);
 
 	if (i != 0 && i != 1)
 		return FALSE;
-	return i == 1;
+	*b = (i == 1);
+	return TRUE;
 }
 
 gboolean
@@ -312,14 +311,14 @@ soup_xmlrpc_value_get_string (SoupXmlrpcValue *value, char **str)
 
 	xml = (xmlNode *) value;
 
-	if (strcmp (xml->name, "value"))
+	if (strcmp ((const char*) xml->name, "value"))
 		return FALSE;
 	xml = exactly_one_child (xml);
-	if (!xml || strcmp (xml->name, "string"))
+	if (!xml || strcmp ((const char*) xml->name, "string"))
 		return FALSE;
 
 	content = xmlNodeGetContent (xml);
-	*str = content ? g_strdup (content) : g_strdup ("");
+	*str = content ? g_strdup ((const char *) content) : g_strdup ("");
 	xmlFree (content);
 
 	return TRUE;
@@ -334,15 +333,15 @@ soup_xmlrpc_value_get_datetime (SoupXmlrpcValue *value, time_t *timeval)
 
 	xml = (xmlNode *) value;
 
-	if (strcmp (xml->name, "value"))
+	if (strcmp ((const char*) xml->name, "value"))
 		return FALSE;
 	xml = exactly_one_child (xml);
-	if (!xml || (strcmp (xml->name, "dateTime.iso8601")))
+	if (!xml || (strcmp ((const char*) xml->name, "dateTime.iso8601")))
 		return FALSE;
 
 	/* FIXME this should be exactly one text node */
 	content = xmlNodeGetContent (xml);
-	ptr = BAD_CAST (content);
+	ptr = (char*) BAD_CAST (content);
 	if (strlen (ptr) != 17) {
 		xmlFree (content);
 		return FALSE;
@@ -359,27 +358,30 @@ soup_xmlrpc_value_get_base64 (SoupXmlrpcValue *value, char **buf)
 	xmlNode *xml;
 	xmlChar *content;
 	char *ret;
-	int inlen, state = 0, save = 0;
+	int inlen, state = 0;
+	guint save = 0;
 
 
 	xml = (xmlNode *) value;
-	if (strcmp (xml->name, "value"))
+	if (strcmp ((const char*) xml->name, "value"))
 		return FALSE;
 	xml = exactly_one_child (xml);
-	if (!xml || strcmp (xml->name, "base64"))
+	if (!xml || strcmp ((const char*) xml->name, "base64"))
 		return FALSE;
 
 	content = xmlNodeGetContent (xml);
 
 	/* FIXME If we can decode it, is it a valid base64? */
-	inlen = strlen (content);
+	inlen = strlen ((const char*) content);
 	ret = g_malloc0 (inlen);
-	soup_base64_decode_step (content, inlen, ret, &state, &save);
+	soup_base64_decode_step (content, inlen, (guchar *) ret, &state, &save);
 	g_free (ret);
-	if (state != 0)
+	if (state != 0) {
+		xmlFree (content);
 		return FALSE;
+	}
 
-	*buf = content ? g_strdup (content) : g_strdup ("");
+	*buf = content ? g_strdup ((const char *) content) : g_strdup ("");
 	xmlFree (content);
 
 	return TRUE;
@@ -394,11 +396,11 @@ soup_xmlrpc_value_get_struct (SoupXmlrpcValue *value, GHashTable **table)
 
 	xml = (xmlNode *) value;
 
-	if (strcmp (xml->name, "value"))
+	if (strcmp ((const char*) xml->name, "value"))
 		return FALSE;
 	xml = exactly_one_child (xml);
 
-	if (!xml || strcmp (xml->name, "struct"))
+	if (!xml || strcmp ((const char*) xml->name, "struct"))
 		return FALSE;
 
 	t = g_hash_table_new_full (g_str_hash, g_str_equal, xmlFree, NULL);
@@ -407,19 +409,19 @@ soup_xmlrpc_value_get_struct (SoupXmlrpcValue *value, GHashTable **table)
 		xmlChar *name;
 		xmlNode *val, *cur;
 
-		if (strcmp (xml->name, "member") || !xml->children)
+		if (strcmp ((const char*) xml->name, "member") || !xml->children)
 			goto bad;
 
 		name = NULL;
 		val = NULL;
 
 		for (cur = xml->children; cur; cur = cur->next) {
-			if (strcmp(cur->name, "name") == 0) {
+			if (strcmp((const char*) cur->name, "name") == 0) {
 				if (name)
 					goto local_bad;
 				name = xmlNodeGetContent (cur);
 			}
-			else if (strcmp (cur->name, "value") == 0)
+			else if (strcmp ((const char*) cur->name, "value") == 0)
 				val = cur;
 			else goto local_bad;
 
@@ -451,7 +453,7 @@ soup_xmlrpc_value_array_get_iterator (SoupXmlrpcValue *value, SoupXmlrpcValueArr
 
 	xml = (xmlNode *) value;
 
-	if (!xml->children || strcmp(xml->children->name, "data") == 0 || xml->children->next)
+	if (!xml->children || strcmp((const char*) xml->children->name, "data") == 0 || xml->children->next)
 		return FALSE;
 
 	*iter = (SoupXmlrpcValueArrayIterator *) xml->children;
@@ -488,7 +490,7 @@ soup_xmlrpc_value_array_iterator_get_value (SoupXmlrpcValueArrayIterator *iter,
 
 	xml = (xmlNode *) iter;
 
-	if (!xml || strcmp(xml->name, "data"))
+	if (!xml || strcmp((const char*) xml->name, "data"))
 		return FALSE;
 	xml = exactly_one_child (xml);
 	if (!xml)

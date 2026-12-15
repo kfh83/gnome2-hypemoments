@@ -35,7 +35,7 @@ parse_month (const char *month)
 {
 	int i;
 
-	for (i = 0; i < G_N_ELEMENTS (months); i++) {
+	for (i = 0; i < (int) G_N_ELEMENTS (months); i++) {
 		if (!strncmp (month, months[i], 3))
 			return i;
 	}

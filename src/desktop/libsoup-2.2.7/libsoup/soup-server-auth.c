@@ -27,7 +27,7 @@ typedef struct {
 static AuthScheme known_auth_schemes [] = {
 	{ "Basic",  SOUP_AUTH_TYPE_BASIC,  0 },
 	{ "Digest", SOUP_AUTH_TYPE_DIGEST, 3 },
-	{ NULL }
+	{ NULL, 0, 0 }
 };
 
 static SoupAuthType
@@ -48,7 +48,7 @@ soup_auth_get_strongest_header (guint          auth_types,
 			gchar *tryheader = vals->data;
 
 			if ((iter->type & auth_types) &&
-			    !g_strncasecmp (tryheader, 
+			    !g_ascii_strncasecmp (tryheader, 
 					    iter->scheme, 
 					    strlen (iter->scheme))) {
 				if (!scheme || 
@@ -76,7 +76,7 @@ check_digest_passwd (SoupServerAuthDigest *digest,
 {
 	SoupMD5Context ctx;
 	guchar d[16];
-	guchar hex_a1 [33], hex_a2[33], o[33];
+	char hex_a1 [33], hex_a2[33], o[33];
 	gchar *tmp;
 
 	/* compute A1 */
@@ -146,7 +146,7 @@ check_digest_passwd (SoupServerAuthDigest *digest,
 	soup_md5_update (&ctx, hex_a2, 32);
 	soup_md5_final_hex (&ctx, o);
 
-	return strcmp (o, digest->digest_response) == 0;
+	return strcmp ((const char*) o, digest->digest_response) == 0;
 }
 
 gboolean 
@@ -431,21 +431,21 @@ soup_server_auth_context_challenge (SoupServerAuthContext *auth_ctx,
 		str = g_string_new ("Digest ");
 
 		if (auth_ctx->digest_info.realm)
-			g_string_sprintfa (str, 
+			g_string_append_printf (str, 
 					   "realm=\"%s\", ", 
 					   auth_ctx->digest_info.realm);
 
-		g_string_sprintfa (str, 
+		g_string_append_printf (str, 
 				   "nonce=\"%lu%lu\", ", 
 				   (unsigned long) msg,
 				   (unsigned long) time (0));
 
 		if (auth_ctx->digest_info.force_integrity) 
-			g_string_sprintfa (str, "qop=\"auth-int\", ");
+			g_string_append_printf (str, "qop=\"auth-int\", ");
 		else
-			g_string_sprintfa (str, "qop=\"auth,auth-int\", ");
+			g_string_append_printf (str, "qop=\"auth,auth-int\", ");
 
-		g_string_sprintfa (str, "algorithm=\"MD5,MD5-sess\"");
+		g_string_append_printf (str, "algorithm=\"MD5,MD5-sess\"");
 
 		soup_message_add_header (msg->response_headers,
 					 header_name,

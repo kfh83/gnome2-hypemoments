@@ -58,7 +58,7 @@ soup_headers_parse (char       *str,
 				key [1] = ' ';
 			}
 
-			g_memmove (key, &key [lws], len - offset - lws);
+			memmove (key, &key [lws], len - offset - lws);
 		}
 	}
 
@@ -119,7 +119,7 @@ soup_headers_parse_request (char             *str,
 		return FALSE;
 
 	if (sscanf (str, 
-		    "%16s %1024s HTTP/%1u.%1u", 
+		    "%15s %1023s HTTP/%1u.%1u", 
 		    method,
 		    path,
 		    &http_major,
@@ -197,7 +197,7 @@ soup_headers_parse_response (char             *str,
 			     guint            *status_code,
 			     char            **status_phrase)
 {
-	if (!str || !*str || len < sizeof ("HTTP/0.0 000 A\r\n\r\n"))
+	if (!str || !*str || len < (int) sizeof ("HTTP/0.0 000 A\r\n\r\n"))
 		return FALSE;
 
 	if (!soup_headers_parse (str, len, dest)) 

@@ -6,7 +6,7 @@
 #ifndef SOUP_TYPES_H
 #define SOUP_TYPES_H 1
 
-#include <glib/gtypes.h>
+#include <glib.h>
 #include <glib-object.h>
 
 #include <libsoup/soup-status.h>
@@ -28,23 +28,25 @@ typedef struct SoupUri               SoupUri;
 #define SOUP_MAKE_INTERFACE(type_name,TypeName,base_init) \
 GType type_name##_get_type(void)\
 {\
-	static GType type = 0;				\
-	if (!type){					\
+	static gsize type = 0;				\
+	if (g_once_init_enter (&type)) {		\
 		static GTypeInfo const object_info = {	\
 			sizeof (TypeName##Class),	\
 							\
 			(GBaseInitFunc) base_init,	\
-			(GBaseFinalizeFunc) NULL,	\
+			NULL,				\
 							\
-			(GClassInitFunc) NULL,		\
-			(GClassFinalizeFunc) NULL,	\
+			NULL,				\
+			NULL,				\
 			NULL,	/* class_data */	\
 							\
 			0,				\
 			0,	/* n_preallocs */	\
-			(GInstanceInitFunc) NULL,	\
+			NULL,				\
+			NULL,	/* value_table */	\
 		};					\
-		type = g_type_register_static (G_TYPE_INTERFACE, #TypeName, &object_info, 0); \
+		GType gtype = g_type_register_static (G_TYPE_INTERFACE, #TypeName, &object_info, 0); \
+		g_once_init_leave (&type, gtype);	\
 	}						\
 	return type;					\
 }

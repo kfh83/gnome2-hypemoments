@@ -134,7 +134,6 @@ main (int argc, char **argv)
 	int port = SOUP_ADDRESS_ANY_PORT;
 	SoupServer *server;
 
-	g_type_init ();
 	signal (SIGINT, quit);
 
 	while ((opt = getopt (argc, argv, "p:s:")) != -1) {

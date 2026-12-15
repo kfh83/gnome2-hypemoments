@@ -63,7 +63,7 @@ find_hrefs (const SoupUri *base, const char *body, int length)
 			continue;
 		if (base->protocol != uri->protocol ||
 		    base->port != uri->port ||
-		    g_strcasecmp (base->host, uri->host) != 0) {
+		    g_ascii_strcasecmp (base->host, uri->host) != 0) {
 			soup_uri_free (uri);
 			continue;
 		}
@@ -103,7 +103,8 @@ static void
 got_url (SoupMessage *msg, gpointer uri)
 {
 	char *name;
-	int fd, i;
+	int fd;
+	guint i;
 	GPtrArray *hrefs;
 	const char *header;
 
@@ -141,7 +142,7 @@ got_url (SoupMessage *msg, gpointer uri)
 	close (fd);
 
 	header = soup_message_get_header (msg->response_headers, "Content-Type");
-	if (header && g_strncasecmp (header, "text/html", 9) != 0)
+	if (header && g_ascii_strncasecmp (header, "text/html", 9) != 0)
 		goto DONE;
 
 	hrefs = find_hrefs (uri, msg->response.body, msg->response.length);
@@ -154,7 +155,7 @@ got_url (SoupMessage *msg, gpointer uri)
  DONE:
 	soup_uri_free (uri);
 	if (!--pending)
-		g_main_quit (loop);
+		g_main_loop_quit (loop);
 }
 
 static void
@@ -213,8 +214,6 @@ main (int argc, char **argv)
 	SoupUri *proxy = NULL;
 	int opt;
 
-	g_type_init ();
-	g_thread_init (NULL);
 
 	while ((opt = getopt (argc, argv, "c:p:r")) != -1) {
 		switch (opt) {
@@ -273,7 +272,7 @@ main (int argc, char **argv)
 	get_url (base);
 
 	loop = g_main_loop_new (NULL, TRUE);
-	g_main_run (loop);
+	g_main_loop_run (loop);
 	g_main_loop_unref (loop);
 
 	soup_uri_free (base_uri);

@@ -14,7 +14,13 @@
 #include "soup-misc.h"
 #include "soup-uri.h"
 
-G_DEFINE_TYPE (SoupMessage, soup_message, G_TYPE_OBJECT)
+G_DEFINE_TYPE_WITH_PRIVATE (SoupMessage, soup_message, G_TYPE_OBJECT)
+
+SoupMessagePrivate *
+_soup_message_get_private (SoupMessage *msg)
+{
+	return soup_message_get_instance_private (msg);
+}
 
 enum {
 	WROTE_INFORMATIONAL,
@@ -80,8 +86,7 @@ finalize (GObject *object)
 	soup_message_clear_headers (msg->response_headers);
 	g_hash_table_destroy (msg->response_headers);
 
-	g_slist_foreach (priv->content_handlers, (GFunc) g_free, NULL);
-	g_slist_free (priv->content_handlers);
+	g_slist_free_full (priv->content_handlers, g_free);
 
 	g_free ((char *) msg->reason_phrase);
 
@@ -92,8 +97,6 @@ static void
 soup_message_class_init (SoupMessageClass *message_class)
 {
 	GObjectClass *object_class = G_OBJECT_CLASS (message_class);
-
-	g_type_class_add_private (message_class, sizeof (SoupMessagePrivate));
 
 	/* virtual method definition */
 	message_class->wrote_body   = wrote_body;
@@ -562,8 +565,7 @@ static gboolean
 free_header_list (gpointer name, gpointer vals, gpointer user_data)
 {
 	g_free (name);
-	g_slist_foreach (vals, (GFunc) g_free, NULL);
-	g_slist_free (vals);
+	g_slist_free_full (vals, g_free);
 
 	return TRUE;
 }
@@ -623,13 +625,13 @@ soup_message_add_header (GHashTable *hash, const char *name, const char *value)
 	GSList *old_value;
 
 	g_return_if_fail (hash != NULL);
-	g_return_if_fail (name != NULL || name [0] != '\0');
+	g_return_if_fail (name != NULL && name [0] != '\0');
 	g_return_if_fail (value != NULL);
 
 	old_value = g_hash_table_lookup (hash, name);
 
 	if (old_value)
-		g_slist_append (old_value, g_strdup (value));
+		old_value = g_slist_append (old_value, g_strdup (value));
 	else {
 		g_hash_table_insert (hash, g_strdup (name),
 				     g_slist_append (NULL, g_strdup (value)));
@@ -844,17 +846,17 @@ soup_message_is_keepalive (SoupMessage *msg)
 
 		if (!c_conn || !s_conn)
 			return FALSE;
-		if (g_strcasecmp (c_conn, "Keep-Alive") != 0 ||
-		    g_strcasecmp (s_conn, "Keep-Alive") != 0)
+		if (g_ascii_strcasecmp (c_conn, "Keep-Alive") != 0 ||
+		    g_ascii_strcasecmp (s_conn, "Keep-Alive") != 0)
 			return FALSE;
 
 		return TRUE;
 	} else {
 		/* Persistent unless either side requested otherwise */
 
-		if (c_conn && g_strcasecmp (c_conn, "close") == 0)
+		if (c_conn && g_ascii_strcasecmp (c_conn, "close") == 0)
 			return FALSE;
-		if (s_conn && g_strcasecmp (s_conn, "close") == 0)
+		if (s_conn && g_ascii_strcasecmp (s_conn, "close") == 0)
 			return FALSE;
 
 		return TRUE;
@@ -974,7 +976,7 @@ soup_message_add_chunk (SoupMessage   *msg,
 	chunk = g_new0 (SoupDataBuffer, 1);
 	if (owner == SOUP_BUFFER_USER_OWNED) {
 		chunk->owner = SOUP_BUFFER_SYSTEM_OWNED;
-		chunk->body = g_memdup (body, length);
+		chunk->body = g_memdup2 (body, length);
 	} else {
 		chunk->owner = owner;
 		chunk->body = (char *)body;
@@ -982,8 +984,7 @@ soup_message_add_chunk (SoupMessage   *msg,
 	chunk->length = length;
 
 	if (priv->chunks) {
-		g_slist_append (priv->last_chunk, chunk);
-		priv->last_chunk = priv->last_chunk->next;
+		priv->last_chunk = g_slist_append (priv->last_chunk, chunk)->next;
 	} else {
 		priv->chunks = priv->last_chunk =
 			g_slist_append (NULL, chunk);

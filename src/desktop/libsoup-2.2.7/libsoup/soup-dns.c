@@ -121,7 +121,7 @@ typedef struct {
 	struct sockaddr *sockaddr;
 
 	gboolean resolved;
-	GThread *resolver_thread;
+	gboolean resolving;
 	GSList *lookups;
 } SoupDNSCacheEntry;
 
@@ -136,11 +136,11 @@ struct SoupDNSLookup {
 	gboolean running;
 };
 
-static GMutex *soup_dns_lock;
-static GCond *soup_dns_cond;
+static GMutex soup_dns_lock;
+static GCond soup_dns_cond;
 
 #if !defined (HAVE_GETADDRINFO) || !defined (HAVE_GETNAMEINFO)
-static GMutex *soup_gethost_lock;
+static GMutex soup_gethost_lock;
 #endif
 
 /**
@@ -153,13 +153,11 @@ static GMutex *soup_gethost_lock;
 void
 soup_dns_init (void)
 {
-	if (soup_dns_cache == NULL) {
+	static gsize init_once = 0;
+
+	if (g_once_init_enter (&init_once)) {
 		soup_dns_cache = g_hash_table_new (soup_str_case_hash, soup_str_case_equal);
-		soup_dns_lock = g_mutex_new ();
-		soup_dns_cond = g_cond_new ();
-#if !defined (HAVE_GETADDRINFO) || !defined (HAVE_GETNAMEINFO)
-		soup_gethost_lock = g_mutex_new ();
-#endif
+		g_once_init_leave (&init_once, 1);
 	}
 }
 
@@ -183,7 +181,7 @@ soup_dns_cache_entry_set_from_phys (SoupDNSCacheEntry *entry)
 #ifdef HAVE_IPV6
 	memset (&sin6, 0, sizeof (struct sockaddr_in6));
 	if (inet_pton (AF_INET6, entry->entry_name, &sin6.sin6_addr) != 0) {
-		entry->sockaddr = g_memdup (&sin6, sizeof (struct sockaddr_in6));
+		entry->sockaddr = g_memdup2 (&sin6, sizeof (struct sockaddr_in6));
 		entry->sockaddr->sa_family = AF_INET6;
 		return;
 	}
@@ -200,7 +198,7 @@ soup_dns_cache_entry_set_from_phys (SoupDNSCacheEntry *entry)
 		(sin.sin_addr.s_addr != INADDR_NONE)
 #endif
 		) {
-		entry->sockaddr = g_memdup (&sin, sizeof (struct sockaddr_in));
+		entry->sockaddr = g_memdup2 (&sin, sizeof (struct sockaddr_in));
 		entry->sockaddr->sa_family = AF_INET;
 		return;
 	}
@@ -317,7 +315,7 @@ resolve_address (SoupDNSCacheEntry *entry)
 
 	retval = getaddrinfo (entry->hostname, NULL, &hints, &res);
 	if (retval == 0) {
-		entry->sockaddr = g_memdup (res->ai_addr, res->ai_addrlen);
+		entry->sockaddr = g_memdup2 (res->ai_addr, res->ai_addrlen);
 		freeaddrinfo (res);
 	}
 
@@ -325,7 +323,7 @@ resolve_address (SoupDNSCacheEntry *entry)
 
 	struct hostent *h;
 
-	g_mutex_lock (soup_gethost_lock);
+	g_mutex_lock (&soup_gethost_lock);
 
 	h = gethostbyname (entry->hostname);
 	if (h && h->h_addrtype == AF_INET) {
@@ -333,10 +331,10 @@ resolve_address (SoupDNSCacheEntry *entry)
 		memset (&sin, 0, sizeof (struct sockaddr_in));
 		sin.sin_family = AF_INET;
 		memcpy (&sin.sin_addr, h->h_addr_list[0], sizeof (struct in_addr));
-		entry->sockaddr = g_memdup (&sin, sizeof (struct sockaddr_in));
+		entry->sockaddr = g_memdup2 (&sin, sizeof (struct sockaddr_in));
 	}
 
-	g_mutex_unlock (soup_gethost_lock);
+	g_mutex_unlock (&soup_gethost_lock);
 
 #endif
 }
@@ -371,7 +369,7 @@ resolve_name (SoupDNSCacheEntry *entry)
 	struct sockaddr_in *sin = (struct sockaddr_in *)entry->sockaddr;
 	struct hostent *h;
 
-	g_mutex_lock (soup_gethost_lock);
+	g_mutex_lock (&soup_gethost_lock);
 
 	if (sin->sin_family == AF_INET) {
 		h = gethostbyaddr (&sin->sin_addr, sizeof (sin->sin_addr), AF_INET);
@@ -379,7 +377,7 @@ resolve_name (SoupDNSCacheEntry *entry)
 			entry->hostname = g_strdup (h->h_name);
 	}
 
-	g_mutex_unlock (soup_gethost_lock);
+	g_mutex_unlock (&soup_gethost_lock);
 
 #endif /* HAVE_GETNAMEINFO */
 }
@@ -413,7 +411,7 @@ soup_dns_lookup_name (const char *name)
 	SoupDNSCacheEntry *entry;
 	SoupDNSLookup *lookup;
 
-	g_mutex_lock (soup_dns_lock);
+	g_mutex_lock (&soup_dns_lock);
 
 	entry = soup_dns_cache_entry_lookup (name);
 	if (!entry) {
@@ -425,7 +423,7 @@ soup_dns_lookup_name (const char *name)
 
 	lookup = g_new0 (SoupDNSLookup, 1);
 	lookup->entry = entry;
-	g_mutex_unlock (soup_dns_lock);
+	g_mutex_unlock (&soup_dns_lock);
 
 	return lookup;
 }
@@ -450,7 +448,7 @@ soup_dns_lookup_address (struct sockaddr *sockaddr)
 	name = soup_dns_ntop (sockaddr);
 	g_return_val_if_fail (name != NULL, NULL);
 
-	g_mutex_lock (soup_dns_lock);
+	g_mutex_lock (&soup_dns_lock);
 
 	entry = soup_dns_cache_entry_lookup (name);
 	if (!entry)
@@ -459,7 +457,7 @@ soup_dns_lookup_address (struct sockaddr *sockaddr)
 
 	lookup = g_new0 (SoupDNSLookup, 1);
 	lookup->entry = entry;
-	g_mutex_unlock (soup_dns_lock);
+	g_mutex_unlock (&soup_dns_lock);
 
 	return lookup;
 }
@@ -472,10 +470,10 @@ do_async_callbacks (gpointer user_data)
 	SoupDNSLookup *lookup;
 	gboolean success = (entry->hostname != NULL && entry->sockaddr != NULL);
 
-	g_mutex_lock (soup_dns_lock);
+	g_mutex_lock (&soup_dns_lock);
 	lookups = entry->lookups;
 	entry->lookups = NULL;
-	g_mutex_unlock (soup_dns_lock);
+	g_mutex_unlock (&soup_dns_lock);
 
 	while (lookups) {
 		lookup = lookups->data;
@@ -500,14 +498,18 @@ resolver_thread (gpointer user_data)
 	if (entry->sockaddr == NULL)
 		resolve_address (entry);
 
+	g_mutex_lock (&soup_dns_lock);
 	entry->resolved = TRUE;
-	entry->resolver_thread = NULL;
-	g_cond_broadcast (soup_dns_cond);
+	entry->resolving = FALSE;
+	g_cond_broadcast (&soup_dns_cond);
 
-	if (entry->lookups)
+	if (entry->lookups) {
 		g_idle_add (do_async_callbacks, entry);
-	else
+		g_mutex_unlock (&soup_dns_lock);
+	} else {
 		soup_dns_cache_entry_unref (entry);
+		g_mutex_unlock (&soup_dns_lock);
+	}
 
 	return NULL;
 }
@@ -526,22 +528,30 @@ soup_dns_lookup_resolve (SoupDNSLookup *lookup)
 {
 	SoupDNSCacheEntry *entry = lookup->entry;
 
-	g_mutex_lock (soup_dns_lock);
+	g_mutex_lock (&soup_dns_lock);
 
 	lookup->running = TRUE;
 
-	if (!entry->resolved && !entry->resolver_thread) {
+	if (!entry->resolved && !entry->resolving) {
+		GThread *thread;
+
 		soup_dns_cache_entry_ref (entry);
-		entry->resolver_thread =
-			g_thread_create (resolver_thread, entry, FALSE, NULL);
+		entry->resolving = TRUE;
+		thread = g_thread_try_new ("soup-dns", resolver_thread, entry, NULL);
+		if (thread) {
+			g_thread_unref (thread);
+		} else {
+			entry->resolving = FALSE;
+			soup_dns_cache_entry_unref (entry);
+		}
 	}
 
 	while (!entry->resolved && lookup->running)
-		g_cond_wait (soup_dns_cond, soup_dns_lock);
+		g_cond_wait (&soup_dns_cond, &soup_dns_lock);
 
 	lookup->running = FALSE;
 
-	g_mutex_unlock (soup_dns_lock);
+	g_mutex_unlock (&soup_dns_lock);
 	return entry->hostname != NULL && entry->sockaddr != NULL;
 }
 
@@ -561,7 +571,7 @@ soup_dns_lookup_resolve_async (SoupDNSLookup *lookup,
 {
 	SoupDNSCacheEntry *entry = lookup->entry;
 
-	g_mutex_lock (soup_dns_lock);
+	g_mutex_lock (&soup_dns_lock);
 
 	lookup->callback = callback;
 	lookup->user_data = user_data;
@@ -569,17 +579,25 @@ soup_dns_lookup_resolve_async (SoupDNSLookup *lookup,
 	entry->lookups = g_slist_prepend (entry->lookups, lookup);
 
 	if (!entry->resolved) {
-		if (!entry->resolver_thread) {
+		if (!entry->resolving) {
+			GThread *thread;
+
 			soup_dns_cache_entry_ref (entry);
-			entry->resolver_thread =
-				g_thread_create (resolver_thread, entry, FALSE, NULL);
+			entry->resolving = TRUE;
+			thread = g_thread_try_new ("soup-dns", resolver_thread, entry, NULL);
+			if (thread) {
+				g_thread_unref (thread);
+			} else {
+				entry->resolving = FALSE;
+				soup_dns_cache_entry_unref (entry);
+			}
 		}
 	} else {
 		soup_dns_cache_entry_ref (entry);
 		g_idle_add (do_async_callbacks, entry);
 	}
 
-	g_mutex_unlock (soup_dns_lock);
+	g_mutex_unlock (&soup_dns_lock);
 }
 
 /**
@@ -600,8 +618,10 @@ soup_dns_lookup_cancel (SoupDNSLookup *lookup)
 	 * blocking synchronous lookups, and clearing lookup->running
 	 * will also make sure that its async callback is never invoked.
 	 */
+	g_mutex_lock (&soup_dns_lock);
 	lookup->running = FALSE;
-	g_cond_broadcast (soup_dns_cond);
+	g_cond_broadcast (&soup_dns_cond);
+	g_mutex_unlock (&soup_dns_lock);
 }
 
 /**
@@ -631,7 +651,7 @@ soup_dns_lookup_get_hostname (SoupDNSLookup *lookup)
 struct sockaddr *
 soup_dns_lookup_get_address (SoupDNSLookup *lookup)
 {
-	return g_memdup (lookup->entry->sockaddr,
+	return g_memdup2 (lookup->entry->sockaddr,
 			 SOUP_DNS_SOCKADDR_LEN (lookup->entry->sockaddr));
 }
 

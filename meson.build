@@ -52,6 +52,7 @@ foreach component : [
 	'libgnomeprintui',
 	'gal',
 	'gtkhtml',
+	'libsoup',
 ]
 	subproject(component)
 endforeach

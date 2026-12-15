@@ -214,7 +214,7 @@ send_message (SoupSession *session, SoupMessage *req)
 
 	while (req->status != SOUP_MESSAGE_STATUS_FINISHED &&
 	       !SOUP_STATUS_IS_TRANSPORT_ERROR (req->status_code))
-		g_main_iteration (TRUE);
+		g_main_context_iteration (NULL, TRUE);
 
 	return req->status_code;
 }

@@ -27,9 +27,9 @@ static char *get_authorization (SoupAuth *auth, SoupMessage *msg);
 typedef struct {
 	char *realm, *token;
 } SoupAuthBasicPrivate;
-#define SOUP_AUTH_BASIC_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), SOUP_TYPE_AUTH_BASIC, SoupAuthBasicPrivate))
 
-G_DEFINE_TYPE (SoupAuthBasic, soup_auth_basic, SOUP_TYPE_AUTH)
+G_DEFINE_TYPE_WITH_PRIVATE (SoupAuthBasic, soup_auth_basic, SOUP_TYPE_AUTH)
+#define SOUP_AUTH_BASIC_GET_PRIVATE(o) ((SoupAuthBasicPrivate *) soup_auth_basic_get_instance_private ((SoupAuthBasic *) (o)))
 
 static void
 soup_auth_basic_init (SoupAuthBasic *basic)
@@ -53,7 +53,6 @@ soup_auth_basic_class_init (SoupAuthBasicClass *auth_basic_class)
 	SoupAuthClass *auth_class = SOUP_AUTH_CLASS (auth_basic_class);
 	GObjectClass *object_class = G_OBJECT_CLASS (auth_basic_class);
 
-	g_type_class_add_private (auth_basic_class, sizeof (SoupAuthBasicPrivate));
 
 	auth_class->scheme_name = "Basic";
 

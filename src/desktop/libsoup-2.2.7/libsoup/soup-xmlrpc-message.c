@@ -19,13 +19,13 @@
 #include "soup-misc.h"
 #include "soup-xmlrpc-message.h"
 
-G_DEFINE_TYPE (SoupXmlrpcMessage, soup_xmlrpc_message, SOUP_TYPE_MESSAGE)
 
 typedef struct {
 	xmlDocPtr doc;
 	xmlNodePtr last_node;
 } SoupXmlrpcMessagePrivate;
-#define SOUP_XMLRPC_MESSAGE_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), SOUP_TYPE_XMLRPC_MESSAGE, SoupXmlrpcMessagePrivate))
+G_DEFINE_TYPE_WITH_PRIVATE (SoupXmlrpcMessage, soup_xmlrpc_message, SOUP_TYPE_MESSAGE)
+#define SOUP_XMLRPC_MESSAGE_GET_PRIVATE(o) ((SoupXmlrpcMessagePrivate *) soup_xmlrpc_message_get_instance_private ((SoupXmlrpcMessage *) (o)))
 
 static void soup_xmlrpc_message_end_element (SoupXmlrpcMessage *msg);
 
@@ -45,7 +45,6 @@ soup_xmlrpc_message_class_init (SoupXmlrpcMessageClass *soup_xmlrpc_message_clas
 {
 	GObjectClass *object_class = G_OBJECT_CLASS (soup_xmlrpc_message_class);
 
-	g_type_class_add_private (soup_xmlrpc_message_class, sizeof (SoupXmlrpcMessagePrivate));
 
 	object_class->finalize = finalize;
 }
@@ -57,9 +56,9 @@ soup_xmlrpc_message_init (SoupXmlrpcMessage *msg)
 
 	xmlKeepBlanksDefault (0);
 
-	priv->doc = xmlNewDoc ("1.0");
+	priv->doc = xmlNewDoc (BAD_CAST "1.0");
 	priv->doc->standalone = FALSE;
-	priv->doc->encoding = g_strdup ("UTF-8");
+	priv->doc->encoding = xmlStrdup (BAD_CAST "UTF-8");
 }
 
 
@@ -100,14 +99,14 @@ soup_xmlrpc_message_start_call (SoupXmlrpcMessage *msg, const char *method_name)
 
 	g_return_if_fail (SOUP_IS_XMLRPC_MESSAGE (msg));
 
-	root = xmlNewDocNode (priv->doc, NULL, "methodCall", NULL);
+	root = xmlNewDocNode (priv->doc, NULL, BAD_CAST "methodCall", NULL);
 	xmlDocSetRootElement (priv->doc, root);
 
-	xmlNewChild (root, NULL, "methodName", method_name);
+	xmlNewChild (root, NULL, BAD_CAST "methodName", BAD_CAST method_name);
 
 	priv->last_node = root;
 
-	priv->last_node = xmlNewChild (priv->last_node, NULL, "params", NULL);
+	priv->last_node = xmlNewChild (priv->last_node, NULL, BAD_CAST "params", NULL);
 }
 
 void
@@ -128,7 +127,7 @@ soup_xmlrpc_message_start_param (SoupXmlrpcMessage *msg)
 	g_return_if_fail (SOUP_IS_XMLRPC_MESSAGE (msg));
 	priv = SOUP_XMLRPC_MESSAGE_GET_PRIVATE (msg);
 
-	priv->last_node = xmlNewChild (priv->last_node, NULL, "param", NULL);
+	priv->last_node = xmlNewChild (priv->last_node, NULL, BAD_CAST "param", NULL);
 }
 
 void
@@ -150,8 +149,8 @@ soup_xmlrpc_message_write_int (SoupXmlrpcMessage *msg, long i)
 
 	str = g_strdup_printf ("%ld", i);
 
-	priv->last_node = xmlNewChild (priv->last_node, NULL, "value", NULL);
-	xmlNewTextChild (priv->last_node, NULL, "i4", str);
+	priv->last_node = xmlNewChild (priv->last_node, NULL, BAD_CAST "value", NULL);
+	xmlNewTextChild (priv->last_node, NULL, BAD_CAST "i4", BAD_CAST str);
 	soup_xmlrpc_message_end_element (msg);
 
 	g_free (str);
@@ -165,8 +164,8 @@ soup_xmlrpc_message_write_boolean (SoupXmlrpcMessage *msg, gboolean b)
 	g_return_if_fail (SOUP_IS_XMLRPC_MESSAGE (msg));
 	priv = SOUP_XMLRPC_MESSAGE_GET_PRIVATE (msg);
 
-	priv->last_node = xmlNewChild (priv->last_node, NULL, "value", NULL);
-	xmlNewChild (priv->last_node, NULL, "boolean", b ? "1" : "0");
+	priv->last_node = xmlNewChild (priv->last_node, NULL, BAD_CAST "value", NULL);
+	xmlNewChild (priv->last_node, NULL, BAD_CAST "boolean", BAD_CAST (b ? "1" : "0"));
 	soup_xmlrpc_message_end_element (msg);
 }
 
@@ -178,8 +177,8 @@ soup_xmlrpc_message_write_string (SoupXmlrpcMessage *msg, const char *str)
 	g_return_if_fail (SOUP_IS_XMLRPC_MESSAGE (msg));
 	priv = SOUP_XMLRPC_MESSAGE_GET_PRIVATE (msg);
 
-	priv->last_node = xmlNewChild (priv->last_node, NULL, "value", NULL);
-	xmlNewTextChild (priv->last_node, NULL, "string", str);
+	priv->last_node = xmlNewChild (priv->last_node, NULL, BAD_CAST "value", NULL);
+	xmlNewTextChild (priv->last_node, NULL, BAD_CAST "string", BAD_CAST str);
 	soup_xmlrpc_message_end_element (msg);
 }
 
@@ -194,8 +193,8 @@ soup_xmlrpc_message_write_double (SoupXmlrpcMessage *msg, double d)
 
 	str = g_strdup_printf ("%f", d);
 
-	priv->last_node = xmlNewChild (priv->last_node, NULL, "value", NULL);
-	xmlNewTextChild (priv->last_node, NULL, "double", str);
+	priv->last_node = xmlNewChild (priv->last_node, NULL, BAD_CAST "value", NULL);
+	xmlNewTextChild (priv->last_node, NULL, BAD_CAST "double", BAD_CAST str);
 	soup_xmlrpc_message_end_element (msg);
 
 	g_free (str);
@@ -214,8 +213,8 @@ soup_xmlrpc_message_write_time (SoupXmlrpcMessage *msg, const time_t timeval)
 	soup_gmtime (&timeval, &time);
 	strftime (str, 128, "%Y%m%dT%H%M%s", &time);
 
-	priv->last_node = xmlNewChild (priv->last_node, NULL, "value", NULL);
-	xmlNewTextChild (priv->last_node, NULL, "dateTime.iso8601", str);
+	priv->last_node = xmlNewChild (priv->last_node, NULL, BAD_CAST "value", NULL);
+	xmlNewTextChild (priv->last_node, NULL, BAD_CAST "dateTime.iso8601", BAD_CAST str);
 	soup_xmlrpc_message_end_element (msg);
 }
 
@@ -230,8 +229,8 @@ soup_xmlrpc_message_write_base64 (SoupXmlrpcMessage *msg, const char *buf, int l
 
 	str = soup_base64_encode (buf, len);
 
-	priv->last_node = xmlNewChild (priv->last_node, NULL, "value", NULL);
-	xmlNewTextChild (priv->last_node, NULL, "base64", str);
+	priv->last_node = xmlNewChild (priv->last_node, NULL, BAD_CAST "value", NULL);
+	xmlNewTextChild (priv->last_node, NULL, BAD_CAST "base64", BAD_CAST str);
 	soup_xmlrpc_message_end_element (msg);
 
 	g_free (str);
@@ -245,8 +244,8 @@ soup_xmlrpc_message_start_struct (SoupXmlrpcMessage *msg)
 	g_return_if_fail (SOUP_IS_XMLRPC_MESSAGE (msg));
 	priv = SOUP_XMLRPC_MESSAGE_GET_PRIVATE (msg);
 
-	priv->last_node = xmlNewChild (priv->last_node, NULL, "value", NULL);
-	priv->last_node = xmlNewChild (priv->last_node, NULL, "struct", NULL);
+	priv->last_node = xmlNewChild (priv->last_node, NULL, BAD_CAST "value", NULL);
+	priv->last_node = xmlNewChild (priv->last_node, NULL, BAD_CAST "struct", NULL);
 }
 
 void
@@ -266,8 +265,8 @@ soup_xmlrpc_message_start_member (SoupXmlrpcMessage *msg, const char *name)
 	g_return_if_fail (SOUP_IS_XMLRPC_MESSAGE (msg));
 	priv = SOUP_XMLRPC_MESSAGE_GET_PRIVATE (msg);
 
-	priv->last_node = xmlNewChild (priv->last_node, NULL, "member", NULL);
-	xmlNewChild (priv->last_node, NULL, "name", name);
+	priv->last_node = xmlNewChild (priv->last_node, NULL, BAD_CAST "member", NULL);
+	xmlNewChild (priv->last_node, NULL, BAD_CAST "name", BAD_CAST name);
 }
 
 void
@@ -286,9 +285,9 @@ soup_xmlrpc_message_start_array (SoupXmlrpcMessage *msg)
 	g_return_if_fail (SOUP_IS_XMLRPC_MESSAGE (msg));
 	priv = SOUP_XMLRPC_MESSAGE_GET_PRIVATE (msg);
 
-	priv->last_node = xmlNewChild (priv->last_node, NULL, "value", NULL);
-	priv->last_node = xmlNewChild (priv->last_node, NULL, "array", NULL);
-	priv->last_node = xmlNewChild (priv->last_node, NULL, "data", NULL);
+	priv->last_node = xmlNewChild (priv->last_node, NULL, BAD_CAST "value", NULL);
+	priv->last_node = xmlNewChild (priv->last_node, NULL, BAD_CAST "array", NULL);
+	priv->last_node = xmlNewChild (priv->last_node, NULL, BAD_CAST "data", NULL);
 }
 
 void
@@ -317,7 +316,7 @@ soup_xmlrpc_message_to_string (SoupXmlrpcMessage *msg)
 {
 	SoupXmlrpcMessagePrivate *priv;
 	xmlChar *body;
-	unsigned int len;
+	int len;
 
 	g_return_val_if_fail (SOUP_IS_XMLRPC_MESSAGE (msg), NULL);
 	priv = SOUP_XMLRPC_MESSAGE_GET_PRIVATE (msg);
@@ -332,14 +331,14 @@ soup_xmlrpc_message_persist (SoupXmlrpcMessage *msg)
 {
 	SoupXmlrpcMessagePrivate *priv;
 	xmlChar *body;
-	unsigned int len;
+	int len;
 
 	g_return_if_fail (SOUP_IS_XMLRPC_MESSAGE (msg));
 	priv = SOUP_XMLRPC_MESSAGE_GET_PRIVATE (msg);
 
 	xmlDocDumpMemory (priv->doc, &body, &len);
 
-	soup_message_set_request (SOUP_MESSAGE (msg), "text/xml", SOUP_BUFFER_SYSTEM_OWNED, body, len);
+	soup_message_set_request (SOUP_MESSAGE (msg), "text/xml", SOUP_BUFFER_SYSTEM_OWNED, (char *) body, len);
 }
 
 SoupXmlrpcResponse *

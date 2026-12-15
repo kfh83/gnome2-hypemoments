@@ -41,8 +41,6 @@ main (int argc, char **argv)
 	if (argc < 2)
 		usage ();
 
-	g_type_init ();
-	g_thread_init (NULL);
 
 	for (i = 1; i < argc; i++) {
 		addr = soup_address_new (argv[i], 0);
@@ -56,7 +54,7 @@ main (int argc, char **argv)
 	}
 
 	loop = g_main_loop_new (NULL, TRUE);
-	g_main_run (loop);
+	g_main_loop_run (loop);
 	g_main_loop_unref (loop);
 
 	return 0;

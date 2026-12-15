@@ -18,7 +18,7 @@ soup_uri_get_protocol (const char *proto, int len)
 {
 	char proto_buf[128];
 
-	g_return_val_if_fail (len < sizeof (proto_buf), 0);
+	g_return_val_if_fail (len < (int) sizeof (proto_buf), 0);
 
 	memcpy (proto_buf, proto, len);
 	proto_buf[len] = '\0';
@@ -167,7 +167,7 @@ soup_uri_new_with_base (const SoupUri *base, const char *uri_string)
 			last = strrchr (base->path, '/');
 			if (last) {
 				newpath = g_strdup_printf ("%.*s/%s",
-							   last - base->path,
+							   (int) (last - base->path),
 							   base->path,
 							   uri->path);
 			} else
@@ -289,7 +289,7 @@ soup_uri_to_string (const SoupUri *uri, gboolean just_path)
 	str = g_string_sized_new (20);
 
 	if (uri->protocol && !just_path)
-		g_string_sprintfa (str, "%s:", soup_protocol_name (uri->protocol));
+		g_string_append_printf (str, "%s:", soup_protocol_name (uri->protocol));
 	if (uri->host && !just_path) {
 		g_string_append (str, "//");
 		if (uri->user) {

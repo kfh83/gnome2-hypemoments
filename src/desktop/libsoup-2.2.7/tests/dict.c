@@ -81,7 +81,7 @@ got_response (SoupMessage *msg, gpointer user_data)
 		printf ("No definition\n");
 
 	g_object_unref (response);
-	g_main_quit (loop);
+	g_main_loop_quit (loop);
 }
 
 static void
@@ -98,8 +98,6 @@ main (int argc, char **argv)
 	SoupSoapMessage *msg;
 	int opt;
 
-	g_type_init ();
-	g_thread_init (NULL);
 
 	while ((opt = getopt (argc, argv, "p:")) != -1) {
 		switch (opt) {
@@ -157,7 +155,7 @@ main (int argc, char **argv)
 				    got_response, NULL);
 
 	loop = g_main_loop_new (NULL, TRUE);
-	g_main_run (loop);
+	g_main_loop_run (loop);
 	g_main_loop_unref (loop);
 
 	return 0;

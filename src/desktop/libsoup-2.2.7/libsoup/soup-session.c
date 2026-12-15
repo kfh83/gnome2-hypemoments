@@ -53,9 +53,8 @@ typedef struct {
 	 * new SoupSessionHost, or adding/removing a connection.
 	 * Must not emit signals or destroy objects while holding it.
 	 */
-	GMutex *host_lock;
+	GMutex host_lock;
 } SoupSessionPrivate;
-#define SOUP_SESSION_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), SOUP_TYPE_SESSION, SoupSessionPrivate))
 
 static guint    host_uri_hash  (gconstpointer key);
 static gboolean host_uri_equal (gconstpointer v1, gconstpointer v2);
@@ -75,8 +74,10 @@ static void cancel_message  (SoupSession *session, SoupMessage *msg);
 static void filter_iface_init (SoupMessageFilterClass *filter_class);
 
 G_DEFINE_TYPE_EXTENDED (SoupSession, soup_session, G_TYPE_OBJECT, 0,
+			G_ADD_PRIVATE (SoupSession)
 			G_IMPLEMENT_INTERFACE (SOUP_TYPE_MESSAGE_FILTER,
 					       filter_iface_init))
+#define SOUP_SESSION_GET_PRIVATE(o) ((SoupSessionPrivate *) soup_session_get_instance_private ((SoupSession *) (o)))
 
 enum {
 	AUTHENTICATE,
@@ -110,7 +111,7 @@ soup_session_init (SoupSession *session)
 
 	session->queue = soup_message_queue_new ();
 
-	priv->host_lock = g_mutex_new ();
+	g_mutex_init (&priv->host_lock);
 	priv->hosts = g_hash_table_new (host_uri_hash, host_uri_equal);
 	priv->conns = g_hash_table_new (NULL, NULL);
 
@@ -128,9 +129,9 @@ foreach_free_host (gpointer key, gpointer host, gpointer data)
 static void
 cleanup_hosts (SoupSessionPrivate *priv)
 {
-	g_mutex_lock (priv->host_lock);
+	g_mutex_lock (&priv->host_lock);
 	g_hash_table_foreach_remove (priv->hosts, foreach_free_host, NULL);
-	g_mutex_unlock (priv->host_lock);
+	g_mutex_unlock (&priv->host_lock);
 }
 
 static void
@@ -161,7 +162,11 @@ finalize (GObject *object)
 
 	soup_message_queue_destroy (session->queue);
 
-	g_mutex_free (priv->host_lock);
+	g_free (priv->ssl_ca_file);
+	if (priv->ssl_creds)
+		soup_ssl_free_client_credentials (priv->ssl_creds);
+
+	g_mutex_clear (&priv->host_lock);
 	g_hash_table_destroy (priv->hosts);
 	g_hash_table_destroy (priv->conns);
 
@@ -173,7 +178,6 @@ soup_session_class_init (SoupSessionClass *session_class)
 {
 	GObjectClass *object_class = G_OBJECT_CLASS (session_class);
 
-	g_type_class_add_private (session_class, sizeof (SoupSessionPrivate));
 
 	/* virtual method definition */
 	session_class->queue_message = queue_message;
@@ -951,7 +955,7 @@ soup_session_try_prune_connection (SoupSession *session)
 	SoupSessionPrivate *priv = SOUP_SESSION_GET_PRIVATE (session);
 	SoupConnection *oldest = NULL;
 
-	g_mutex_lock (priv->host_lock);
+	g_mutex_lock (&priv->host_lock);
 	g_hash_table_foreach (priv->conns, find_oldest_connection,
 			      &oldest);
 	if (oldest) {
@@ -959,12 +963,12 @@ soup_session_try_prune_connection (SoupSession *session)
 		 * case someone else tries to prune it too.
 		 */
 		g_object_ref (oldest);
-		g_mutex_unlock (priv->host_lock);
+		g_mutex_unlock (&priv->host_lock);
 		soup_connection_disconnect (oldest);
 		g_object_unref (oldest);
 		return TRUE;
 	} else {
-		g_mutex_unlock (priv->host_lock);
+		g_mutex_unlock (&priv->host_lock);
 		return FALSE;
 	}
 }
@@ -976,7 +980,7 @@ connection_disconnected (SoupConnection *conn, gpointer user_data)
 	SoupSessionPrivate *priv = SOUP_SESSION_GET_PRIVATE (session);
 	SoupSessionHost *host;
 
-	g_mutex_lock (priv->host_lock);
+	g_mutex_lock (&priv->host_lock);
 
 	host = g_hash_table_lookup (priv->conns, conn);
 	if (host) {
@@ -988,7 +992,7 @@ connection_disconnected (SoupConnection *conn, gpointer user_data)
 	g_signal_handlers_disconnect_by_func (conn, connection_disconnected, session);
 	priv->num_conns--;
 
-	g_mutex_unlock (priv->host_lock);
+	g_mutex_unlock (&priv->host_lock);
 	g_object_unref (conn);
 }
 
@@ -1001,23 +1005,23 @@ connect_result (SoupConnection *conn, guint status, gpointer user_data)
 	SoupMessageQueueIter iter;
 	SoupMessage *msg;
 
-	g_mutex_lock (priv->host_lock);
+	g_mutex_lock (&priv->host_lock);
 
 	host = g_hash_table_lookup (priv->conns, conn);
 	if (!host) {
-		g_mutex_unlock (priv->host_lock);
+		g_mutex_unlock (&priv->host_lock);
 		return;
 	}
 
 	if (status == SOUP_STATUS_OK) {
 		soup_connection_reserve (conn);
 		host->connections = g_slist_prepend (host->connections, conn);
-		g_mutex_unlock (priv->host_lock);
+		g_mutex_unlock (&priv->host_lock);
 		return;
 	}
 
 	/* The connection failed. */
-	g_mutex_unlock (priv->host_lock);
+	g_mutex_unlock (&priv->host_lock);
 	connection_disconnected (conn, session);
 
 	if (host->connections) {
@@ -1098,13 +1102,13 @@ soup_session_get_connection (SoupSession *session, SoupMessage *msg,
 	SoupSessionHost *host;
 	GSList *conns;
 
-	g_mutex_lock (priv->host_lock);
+	g_mutex_lock (&priv->host_lock);
 
 	host = get_host_for_message (session, msg);
 	for (conns = host->connections; conns; conns = conns->next) {
 		if (!soup_connection_is_in_use (conns->data)) {
 			soup_connection_reserve (conns->data);
-			g_mutex_unlock (priv->host_lock);
+			g_mutex_unlock (&priv->host_lock);
 			*is_new = FALSE;
 			return conns->data;
 		}
@@ -1114,18 +1118,18 @@ soup_session_get_connection (SoupSession *session, SoupMessage *msg,
 		/* We already started a connection for this
 		 * message, so don't start another one.
 		 */
-		g_mutex_unlock (priv->host_lock);
+		g_mutex_unlock (&priv->host_lock);
 		return NULL;
 	}
 
 	if (host->num_conns >= priv->max_conns_per_host) {
-		g_mutex_unlock (priv->host_lock);
+		g_mutex_unlock (&priv->host_lock);
 		return NULL;
 	}
 
 	if (priv->num_conns >= priv->max_conns) {
 		*try_pruning = TRUE;
-		g_mutex_unlock (priv->host_lock);
+		g_mutex_unlock (&priv->host_lock);
 		return NULL;
 	}
 
@@ -1170,7 +1174,7 @@ soup_session_get_connection (SoupSession *session, SoupMessage *msg,
 	 */
 	msg->status = SOUP_MESSAGE_STATUS_CONNECTING;
 
-	g_mutex_unlock (priv->host_lock);
+	g_mutex_unlock (&priv->host_lock);
 	*is_new = TRUE;
 	return conn;
 }

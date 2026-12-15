@@ -25,9 +25,9 @@ typedef struct {
 	gboolean  started;
 	gboolean  finished;
 } SoupServerMessagePrivate;
-#define SOUP_SERVER_MESSAGE_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), SOUP_TYPE_SERVER_MESSAGE, SoupServerMessagePrivate))
 
-G_DEFINE_TYPE (SoupServerMessage, soup_server_message, SOUP_TYPE_MESSAGE)
+G_DEFINE_TYPE_WITH_PRIVATE (SoupServerMessage, soup_server_message, SOUP_TYPE_MESSAGE)
+#define SOUP_SERVER_MESSAGE_GET_PRIVATE(o) ((SoupServerMessagePrivate *) soup_server_message_get_instance_private ((SoupServerMessage *) (o)))
 
 static void
 soup_server_message_init (SoupServerMessage *smsg)
@@ -50,8 +50,10 @@ dispose (GObject *object)
 {
 	SoupServerMessagePrivate *priv = SOUP_SERVER_MESSAGE_GET_PRIVATE (object);
 
-	if (priv->server)
+	if (priv->server) {
 		g_object_unref (priv->server);
+		priv->server = NULL;
+	}
 
 	G_OBJECT_CLASS (soup_server_message_parent_class)->dispose (object);
 }
@@ -61,7 +63,6 @@ soup_server_message_class_init (SoupServerMessageClass *soup_server_message_clas
 {
 	GObjectClass *object_class = G_OBJECT_CLASS (soup_server_message_class);
 
-	g_type_class_add_private (soup_server_message_class, sizeof (SoupServerMessagePrivate));
 
 	/* virtual method override */
 	object_class->finalize = finalize;

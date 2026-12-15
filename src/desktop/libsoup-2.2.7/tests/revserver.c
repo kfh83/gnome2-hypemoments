@@ -11,7 +11,7 @@
 #include <libsoup/soup-address.h>
 #include <libsoup/soup-socket.h>
 
-#include <glib/gthread.h>
+#include <glib.h>
 
 static void rev_read (SoupSocket *sock, GString *buf);
 static void rev_write (SoupSocket *sock, GString *buf);
@@ -126,11 +126,13 @@ new_connection (SoupSocket *listener, SoupSocket *client, gpointer user_data)
 		      SOUP_SOCKET_FLAG_NONBLOCKING, FALSE,
 		      NULL);
 
-	thread = g_thread_create (start_thread, client, FALSE, &error);
+	thread = g_thread_try_new ("revserver", start_thread, client, &error);
 	if (thread == NULL) {
 		g_warning ("Could not start thread: %s", error->message);
 		g_error_free (error);
 		g_object_unref (client);
+	} else {
+		g_thread_unref (thread);
 	}
 }
 
@@ -144,8 +146,6 @@ main (int argc, char **argv)
 	GMainLoop *loop;
 	int opt;
 
-	g_type_init ();
-	g_thread_init (NULL);
 
 	while ((opt = getopt (argc, argv, "6p:")) != -1) {
 		switch (opt) {

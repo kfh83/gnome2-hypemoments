@@ -21,7 +21,8 @@ typedef struct {
 
 	SoupUri           *uri;
 } SoupMessagePrivate;
-#define SOUP_MESSAGE_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), SOUP_TYPE_MESSAGE, SoupMessagePrivate))
+SoupMessagePrivate *_soup_message_get_private (SoupMessage *msg);
+#define SOUP_MESSAGE_GET_PRIVATE(o) (_soup_message_get_private ((SoupMessage *) (o)))
 
 void             soup_message_run_handlers     (SoupMessage      *msg,
 						SoupHandlerPhase  phase);

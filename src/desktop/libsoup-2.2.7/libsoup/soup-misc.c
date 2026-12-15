@@ -218,10 +218,10 @@ soup_base64_encode (const char *text, int len)
 {
         unsigned char *out;
         int state = 0, outlen;
-        unsigned int save = 0;
+        int save = 0;
         
         out = g_malloc (len * 4 / 3 + 5);
-        outlen = soup_base64_encode_close (text, 
+        outlen = soup_base64_encode_close ((const guchar *) text, 
 					   len, 
 					   FALSE,
 					   out, 
@@ -319,12 +319,13 @@ soup_base64_decode (const char   *text,
 		    int          *out_len)
 {
 	char *ret;
-	int inlen, state = 0, save = 0;
+	int inlen, state = 0;
+	guint save = 0;
 
 	inlen = strlen (text);
 	ret = g_malloc0 (inlen);
 
-	*out_len = soup_base64_decode_step (text, inlen, ret, &state, &save);
+	*out_len = soup_base64_decode_step ((const guchar *) text, inlen, (guchar *) ret, &state, &save);
 
 	return ret; 
 }

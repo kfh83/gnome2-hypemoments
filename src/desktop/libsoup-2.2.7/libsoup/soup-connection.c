@@ -46,9 +46,9 @@ typedef struct {
 	time_t       last_used;
 	gboolean     connected, in_use;
 } SoupConnectionPrivate;
-#define SOUP_CONNECTION_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), SOUP_TYPE_CONNECTION, SoupConnectionPrivate))
 
-G_DEFINE_TYPE (SoupConnection, soup_connection, G_TYPE_OBJECT)
+G_DEFINE_TYPE_WITH_PRIVATE (SoupConnection, soup_connection, G_TYPE_OBJECT)
+#define SOUP_CONNECTION_GET_PRIVATE(o) ((SoupConnectionPrivate *) soup_connection_get_instance_private ((SoupConnection *) (o)))
 
 enum {
 	CONNECT_RESULT,
@@ -116,7 +116,6 @@ soup_connection_class_init (SoupConnectionClass *connection_class)
 {
 	GObjectClass *object_class = G_OBJECT_CLASS (connection_class);
 
-	g_type_class_add_private (connection_class, sizeof (SoupConnectionPrivate));
 
 	/* virtual method definition */
 	connection_class->send_request = send_request;

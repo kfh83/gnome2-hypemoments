@@ -36,7 +36,7 @@ typedef struct {
 static AuthScheme known_auth_schemes [] = {
 	{ "Basic",  soup_auth_basic_get_type,  0 },
 	{ "Digest", soup_auth_digest_get_type, 3 },
-	{ NULL }
+	{ NULL, NULL, 0 }
 };
 
 /* FIXME: it should be possible to register new auth schemes! */
@@ -63,7 +63,7 @@ soup_auth_new_from_header_list (const GSList *vals)
 		char *tryheader = vals->data;
 
 		for (iter = known_auth_schemes; iter->scheme; iter++) {
-			if (!g_strncasecmp (tryheader, iter->scheme, 
+			if (!g_ascii_strncasecmp (tryheader, iter->scheme, 
 					    strlen (iter->scheme))) {
 				if (!scheme || 
 				    scheme->strength < iter->strength) {
