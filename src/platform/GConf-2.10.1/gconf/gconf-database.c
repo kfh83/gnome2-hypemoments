@@ -1254,6 +1254,7 @@ gconf_database_notify_listeners (GConfDatabase       *db,
 
       tmp = g_slist_next(tmp);
     }
+  g_slist_free (closure.dead);
 
   if (notify_others)
     {
