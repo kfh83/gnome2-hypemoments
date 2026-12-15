@@ -10,12 +10,11 @@
 
 #include "config.h"
 
+#include <stdlib.h>
 #include <gnome.h>
-#include <gdk/gdkx.h>
 #include <gtk/gtkwindow.h>
 #include <glade/glade.h>
 #include <gconf/gconf-client.h>
-#include <libhal.h>
 
 #include "gvm.h"
 
@@ -28,36 +27,35 @@
 #    define N_(String) (String)
 #  endif
 #else
-#  define _(String)
+#  define _(String) (String)
 #  define N_(String) (String)
 #endif
 
-GtkWidget *dialog;
-GtkWidget *automount_drives_cb;
-GtkWidget *automount_media_cb;
-GtkWidget *autobrowse_cb;
-GtkWidget *autorun_cb;
-GtkWidget *autoplay_cda_cb;
-GtkWidget *command_cda_hbox;
-GtkWidget *command_cda_entry;
-GtkWidget *command_cda_fileentry;
-GtkWidget *autoburn_cdr_cb;
-GtkWidget *command_cdr_fileentry;
-GtkWidget *command_cdr_entry;
-GtkWidget *command_cdr_hbox;
-GtkWidget *autoplay_dvd_cb;
-GtkWidget *command_dvd_hbox;
-GtkWidget *command_dvd_fileentry;
-GtkWidget *command_dvd_entry;
-GtkWidget *autophoto_cb;
-GtkWidget *autophoto_command;
-GtkWidget *command_photo_fileentry;
-GtkWidget *command_photo_entry;
-GtkWidget *command_photo_hbox;
+static GtkWidget *dialog;
+static GtkWidget *automount_drives_cb;
+static GtkWidget *automount_media_cb;
+static GtkWidget *autobrowse_cb;
+static GtkWidget *autorun_cb;
+static GtkWidget *autoplay_cda_cb;
+static GtkWidget *command_cda_hbox;
+static GtkWidget *command_cda_entry;
+static GtkWidget *command_cda_fileentry;
+static GtkWidget *autoburn_cdr_cb;
+static GtkWidget *command_cdr_fileentry;
+static GtkWidget *command_cdr_entry;
+static GtkWidget *command_cdr_hbox;
+static GtkWidget *autoplay_dvd_cb;
+static GtkWidget *command_dvd_hbox;
+static GtkWidget *command_dvd_fileentry;
+static GtkWidget *command_dvd_entry;
+static GtkWidget *autophoto_cb;
+static GtkWidget *command_photo_fileentry;
+static GtkWidget *command_photo_entry;
+static GtkWidget *command_photo_hbox;
 
-gboolean lock_config = FALSE;
+static gboolean lock_config = FALSE;
 
-struct gvm_configuration config;
+static struct gvm_configuration config;
 
 /*
  * set_sensitivity - set the widget sensitivity based on the configuration
@@ -89,48 +87,58 @@ write_config (void)
 			       config.autorun, NULL);
 	gconf_client_set_bool (config.client, GCONF_ROOT "autoburn_cdr",
 			       config.autoburn_cdr, NULL);
-	gconf_client_set_string (config.client,
-				 GCONF_ROOT "autoburn_cdr_command",
-				 config.autoburn_cdr_command, NULL);	
+	if (config.autoburn_cdr_command != NULL)
+		gconf_client_set_string (config.client,
+					 GCONF_ROOT "autoburn_cdr_command",
+					 config.autoburn_cdr_command, NULL);
 	gconf_client_set_bool (config.client, GCONF_ROOT "autoplay_cda",
 			       config.autoplay_cda, NULL);
-	gconf_client_set_string (config.client,
-				 GCONF_ROOT "autoplay_cda_command",
-				 config.autoplay_cda_command, NULL);
+	if (config.autoplay_cda_command != NULL)
+		gconf_client_set_string (config.client,
+					 GCONF_ROOT "autoplay_cda_command",
+					 config.autoplay_cda_command, NULL);
 	gconf_client_set_bool (config.client, GCONF_ROOT "autoplay_dvd",
-			config.autoplay_dvd, NULL);
-	gconf_client_set_string (config.client,
-				 GCONF_ROOT "autoplay_dvd_command",
-				 config.autoplay_dvd_command, NULL);
+			       config.autoplay_dvd, NULL);
+	if (config.autoplay_dvd_command != NULL)
+		gconf_client_set_string (config.client,
+					 GCONF_ROOT "autoplay_dvd_command",
+					 config.autoplay_dvd_command, NULL);
 	gconf_client_set_bool (config.client, GCONF_ROOT "autophoto",
 			       config.autophoto, NULL);
-	gconf_client_set_string (config.client, GCONF_ROOT "autophoto_command",
-				 config.autophoto_command, NULL);
+	if (config.autophoto_command != NULL)
+		gconf_client_set_string (config.client,
+					 GCONF_ROOT "autophoto_command",
+					 config.autophoto_command, NULL);
 }
 
 /*
  * signal_response - respond to GTK signal by sync'ing widgets => config struct
  */
 static void
-signal_response (void)
+signal_response (GtkWidget *widget, gpointer user_data)
 {
-	config.automount_drives = GTK_TOGGLE_BUTTON
-			(automount_drives_cb)->active;
-	config.automount_media = GTK_TOGGLE_BUTTON
-			(automount_media_cb)->active;
-	config.autobrowse = GTK_TOGGLE_BUTTON
-			(autobrowse_cb)->active;
-	config.autorun = GTK_TOGGLE_BUTTON (autorun_cb)->active;
-	config.autoburn_cdr = GTK_TOGGLE_BUTTON (autoburn_cdr_cb)->active;
-	config.autoplay_cda = GTK_TOGGLE_BUTTON (autoplay_cda_cb)->active;
-	config.autoplay_dvd = GTK_TOGGLE_BUTTON (autoplay_dvd_cb)->active;
-	config.autophoto = GTK_TOGGLE_BUTTON (autophoto_cb)->active;
+	config.automount_drives = gtk_toggle_button_get_active
+			(GTK_TOGGLE_BUTTON (automount_drives_cb));
+	config.automount_media = gtk_toggle_button_get_active
+			(GTK_TOGGLE_BUTTON (automount_media_cb));
+	config.autobrowse = gtk_toggle_button_get_active
+			(GTK_TOGGLE_BUTTON (autobrowse_cb));
+	config.autorun = gtk_toggle_button_get_active
+			(GTK_TOGGLE_BUTTON (autorun_cb));
+	config.autoburn_cdr = gtk_toggle_button_get_active
+			(GTK_TOGGLE_BUTTON (autoburn_cdr_cb));
+	config.autoplay_cda = gtk_toggle_button_get_active
+			(GTK_TOGGLE_BUTTON (autoplay_cda_cb));
+	config.autoplay_dvd = gtk_toggle_button_get_active
+			(GTK_TOGGLE_BUTTON (autoplay_dvd_cb));
+	config.autophoto = gtk_toggle_button_get_active
+			(GTK_TOGGLE_BUTTON (autophoto_cb));
 	g_free (config.autoplay_cda_command);
 	config.autoplay_cda_command = gtk_editable_get_chars
-	    (GTK_EDITABLE (command_cda_entry), 0, -1);
+		(GTK_EDITABLE (command_cda_entry), 0, -1);
 	g_free (config.autoplay_dvd_command);
 	config.autoplay_dvd_command = gtk_editable_get_chars
-	    (GTK_EDITABLE (command_dvd_entry), 0, -1);
+		(GTK_EDITABLE (command_dvd_entry), 0, -1);
 	g_free (config.autoburn_cdr_command);
 	config.autoburn_cdr_command = gtk_editable_get_chars
 		(GTK_EDITABLE (command_cdr_entry), 0, -1);
@@ -153,9 +161,10 @@ signal_response (void)
 static gboolean
 check_clipboard (void)
 {
-	Atom clipboard_atom = gdk_x11_get_xatom_by_name (CLIPBOARD_NAME);
+	GdkAtom selection = gdk_atom_intern (CLIPBOARD_NAME, FALSE);
+	GtkClipboard *clipboard = gtk_clipboard_get (selection);
 
-	return XGetSelectionOwner (GDK_DISPLAY (), clipboard_atom) != None;
+	return gtk_clipboard_wait_is_target_available (clipboard, selection);
 }
 
 /*
@@ -169,10 +178,11 @@ check_daemon (void)
 	char *argv[2];
 	GError *error = NULL;
 
-	if (!(config.automount_drives || config.automount_media 
-			|| config.autobrowse || config.autorun 
-			|| config.autoplay_cda || config.autoplay_dvd 
-			|| config.autophoto) || check_clipboard ()) 
+	if (!(config.automount_drives || config.automount_media
+			|| config.autobrowse || config.autorun
+			|| config.autoburn_cdr || config.autoplay_cda
+			|| config.autoplay_dvd || config.autophoto)
+			|| check_clipboard ())
 		return;
 
 	argv[0] = BINDIR "/gnome-volume-manager";
@@ -188,6 +198,7 @@ check_daemon (void)
 			error->message);
 
 		gtk_dialog_run (GTK_DIALOG (message));
+		gtk_widget_destroy (message);
 
 		g_error_free (error);
 
@@ -221,7 +232,7 @@ update_widgets (void)
 				      config.autoburn_cdr);
 	if (config.autoburn_cdr_command != NULL)
 		gtk_entry_set_text (GTK_ENTRY (command_cdr_entry),
-				    config.autoburn_cdr_command);	
+				    config.autoburn_cdr_command);
 	gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (autoplay_dvd_cb),
 				      config.autoplay_dvd);
 	if (config.autoplay_dvd_command != NULL)
@@ -256,22 +267,26 @@ read_config (void)
 			GCONF_ROOT "autorun", NULL);
 	config.autoplay_cda = gconf_client_get_bool (config.client,
 			GCONF_ROOT "autoplay_cda", NULL);
+	g_free (config.autoplay_cda_command);
 	config.autoplay_cda_command =
 			gconf_client_get_string (config.client,
 			GCONF_ROOT "autoplay_cda_command", NULL);
 	config.autoburn_cdr =
 			gconf_client_get_bool (config.client,
 			GCONF_ROOT "autoburn_cdr", NULL);
+	g_free (config.autoburn_cdr_command);
 	config.autoburn_cdr_command =
 			gconf_client_get_string (config.client,
 			GCONF_ROOT "autoburn_cdr_command", NULL);
 	config.autoplay_dvd = gconf_client_get_bool (config.client,
 			GCONF_ROOT "autoplay_dvd", NULL);
+	g_free (config.autoplay_dvd_command);
 	config.autoplay_dvd_command =
 			gconf_client_get_string (config.client,
 			GCONF_ROOT "autoplay_dvd_command", NULL);
 	config.autophoto = gconf_client_get_bool (config.client,
 			GCONF_ROOT "autophoto", NULL);
+	g_free (config.autophoto_command);
 	config.autophoto_command =
 			gconf_client_get_string (config.client,
 			GCONF_ROOT "autophoto_command", NULL);
@@ -284,11 +299,14 @@ read_config (void)
  * us to reread our configuration.
  */
 static void
-config_change_cb (GConfClient *client __attribute__((__unused__)),
-		  guint id __attribute__((__unused__)),
-		  GConfEntry *entry __attribute__((__unused__)),
-		  gpointer data __attribute__((__unused__)))
+config_change_cb (GConfClient *client,
+		  guint id,
+		  GConfEntry *entry,
+		  gpointer data)
 {
+	if (entry == NULL || entry->value == NULL)
+		return;
+
 	read_config ();
 }
 
@@ -296,7 +314,7 @@ config_change_cb (GConfClient *client __attribute__((__unused__)),
  * close_cb - gtk call-back on the "Close" button
  */
 static void
-close_cb (void)
+close_cb (GtkDialog *dlg, gint response_id, gpointer user_data)
 {
 	gtk_widget_destroy (dialog);
 	gtk_main_quit ();
@@ -318,39 +336,6 @@ set_icon (GtkImage *image, GnomeIconTheme *theme, const char *name)
 	}
 }
 
-/** Check if HAL is running
- *
- * @return			TRUE if HAL is running and working.
- *				FALSE otherwise.
- */
-static gboolean
-check_if_hal_is_running (void)
-{
-	LibHalContext *ctx;
-	char **devices;
-	int nr;
-
-	ctx = hal_initialize (NULL, FALSE);
-	if (!ctx)
-		return FALSE;
-
-	/*
-	 * Do something to ping the HAL daemon - the above functions will
-	 * succeed even if hald is not running, so long as DBUS is.  But we
-	 * want to exit silently if hald is not running, to behave on
-	 * pre-2.6 systems.
-	 */
-	devices = hal_get_all_devices (ctx, &nr);
-	if (!devices) {
-		hal_shutdown (ctx);
-		return FALSE;
-	}
-	hal_free_string_array (devices);
-
-	hal_shutdown (ctx);
-	return TRUE;
-}
-
 #define GLADE_XML_FILE	"gnome-volume-properties.glade"
 
 /*
@@ -363,25 +348,6 @@ init_capplet (void)
 	GtkWidget *icon;
 	GladeXML *xml;
 	gchar *glade_file;
-	char *file;
-
-	/* bail out now if hald is not even running */
-	if (!check_if_hal_is_running ()) {
-		GtkWidget *dialog;
-
-		dialog = gtk_message_dialog_new (NULL,
-						 0, GTK_MESSAGE_ERROR,
-						 GTK_BUTTONS_OK,
-						 _("Volume management not supported"));
-		gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-							  _("The \"hald\" service is required but not currently "
-							    "running. Enable the service and rerun this applet, "
-							    "or contact your system administrator."));
-
-		gtk_dialog_run (GTK_DIALOG (dialog));
-		gtk_widget_destroy (dialog);
-		exit (EXIT_FAILURE);
-	}
 
 	config.client = gconf_client_get_default ();
 	gconf_client_add_dir (config.client, GCONF_ROOT_SANS_SLASH,
@@ -389,7 +355,7 @@ init_capplet (void)
 	gconf_client_notify_add (config.client, GCONF_ROOT_SANS_SLASH,
 				 config_change_cb, NULL, NULL, NULL);
 
-	glade_file = g_concat_dir_and_file (GLADEDIR, GLADE_XML_FILE);
+	glade_file = g_build_filename (GLADEDIR, GLADE_XML_FILE, NULL);
 	xml = glade_xml_new (glade_file, NULL, PACKAGE);
 	g_free (glade_file);
 
@@ -397,9 +363,12 @@ init_capplet (void)
 		dialog = gtk_message_dialog_new (NULL,
 						 0, GTK_MESSAGE_ERROR,
 						 GTK_BUTTONS_OK,
+						 "%s",
 						 _("Could not load the main "
 						   "interface"));
-		gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
+		gtk_message_dialog_format_secondary_text (
+				 GTK_MESSAGE_DIALOG (dialog),
+				 "%s",
 				 _("Please make sure that the "
 				   "volume manager is properly "
 				   "installed"));
@@ -476,40 +445,42 @@ init_capplet (void)
 	gtk_combo_set_case_sensitive (GTK_COMBO (command_photo_fileentry),
 			FALSE);
 
+	g_object_unref (xml);
+
 	read_config ();
 
-	gtk_signal_connect (GTK_OBJECT (automount_drives_cb), "toggled",
-			    GTK_SIGNAL_FUNC (signal_response), NULL);
-	gtk_signal_connect (GTK_OBJECT (automount_media_cb), "toggled",
-			    GTK_SIGNAL_FUNC (signal_response), NULL);
-	gtk_signal_connect (GTK_OBJECT (autobrowse_cb), "toggled",
-			    GTK_SIGNAL_FUNC (signal_response), NULL);
-	gtk_signal_connect (GTK_OBJECT (autorun_cb), "toggled",
-			    GTK_SIGNAL_FUNC (signal_response), NULL);
+	g_signal_connect (automount_drives_cb, "toggled",
+			  G_CALLBACK (signal_response), NULL);
+	g_signal_connect (automount_media_cb, "toggled",
+			  G_CALLBACK (signal_response), NULL);
+	g_signal_connect (autobrowse_cb, "toggled",
+			  G_CALLBACK (signal_response), NULL);
+	g_signal_connect (autorun_cb, "toggled",
+			  G_CALLBACK (signal_response), NULL);
 
-	gtk_signal_connect (GTK_OBJECT (autoplay_cda_cb), "toggled",
-			    GTK_SIGNAL_FUNC (signal_response), NULL);
-	gtk_signal_connect (GTK_OBJECT (command_cda_entry), "changed",
-			    GTK_SIGNAL_FUNC (signal_response), NULL);
+	g_signal_connect (autoplay_cda_cb, "toggled",
+			  G_CALLBACK (signal_response), NULL);
+	g_signal_connect (command_cda_entry, "changed",
+			  G_CALLBACK (signal_response), NULL);
 
-	gtk_signal_connect (GTK_OBJECT (autoburn_cdr_cb), "toggled",
-			    GTK_SIGNAL_FUNC (signal_response), NULL);
-	gtk_signal_connect (GTK_OBJECT (command_cdr_entry), "changed",
-			    GTK_SIGNAL_FUNC (signal_response), NULL);
+	g_signal_connect (autoburn_cdr_cb, "toggled",
+			  G_CALLBACK (signal_response), NULL);
+	g_signal_connect (command_cdr_entry, "changed",
+			  G_CALLBACK (signal_response), NULL);
 
-	gtk_signal_connect (GTK_OBJECT (autoplay_dvd_cb), "toggled",
-			    GTK_SIGNAL_FUNC (signal_response), NULL);
-	gtk_signal_connect (GTK_OBJECT (command_dvd_entry), "changed",
-			    GTK_SIGNAL_FUNC (signal_response), NULL);
+	g_signal_connect (autoplay_dvd_cb, "toggled",
+			  G_CALLBACK (signal_response), NULL);
+	g_signal_connect (command_dvd_entry, "changed",
+			  G_CALLBACK (signal_response), NULL);
 
-	gtk_signal_connect (GTK_OBJECT (autophoto_cb), "toggled",
-			    GTK_SIGNAL_FUNC (signal_response), NULL);
-	gtk_signal_connect (GTK_OBJECT (command_photo_entry), "changed",
-			    GTK_SIGNAL_FUNC (signal_response), NULL);	
+	g_signal_connect (autophoto_cb, "toggled",
+			  G_CALLBACK (signal_response), NULL);
+	g_signal_connect (command_photo_entry, "changed",
+			  G_CALLBACK (signal_response), NULL);
 
 	gtk_widget_show_all (dialog);
-	gtk_signal_connect (GTK_OBJECT (dialog), "response",
-			    GTK_SIGNAL_FUNC (close_cb), NULL);
+	g_signal_connect (dialog, "response",
+			  G_CALLBACK (close_cb), NULL);
 
 	check_daemon ();
 }
@@ -517,19 +488,25 @@ init_capplet (void)
 int
 main (int argc, char *argv[])
 {
-
 	gnome_program_init (PACKAGE, VERSION, LIBGNOMEUI_MODULE, argc, argv,
 			    GNOME_PARAM_NONE);
 
 	glade_gnome_init ();
 
-	bindtextdomain(PACKAGE, GNOMELOCALEDIR);
-	bind_textdomain_codeset(PACKAGE, "UTF-8");
-	textdomain(PACKAGE);
+	bindtextdomain (PACKAGE, GNOMELOCALEDIR);
+	bind_textdomain_codeset (PACKAGE, "UTF-8");
+	textdomain (PACKAGE);
 
 	init_capplet ();
 
 	gtk_main ();
+
+	g_free (config.autoplay_cda_command);
+	g_free (config.autoburn_cdr_command);
+	g_free (config.autoplay_dvd_command);
+	g_free (config.autophoto_command);
+	if (config.client != NULL)
+		g_object_unref (config.client);
 
 	return 0;
 }

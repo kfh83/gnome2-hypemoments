@@ -13,6 +13,7 @@
 #include <gnome.h>
 #include <gconf/gconf-client.h>
 #include <gdk/gdkx.h>
+#include <X11/Xlib.h>
 
 #include "gvm.h"
 

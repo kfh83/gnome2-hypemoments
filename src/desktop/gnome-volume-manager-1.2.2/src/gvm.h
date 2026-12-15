@@ -1,6 +1,9 @@
 #ifndef _GVM_H
 #define _GVM_H
 
+#include <glib.h>
+#include <gconf/gconf-client.h>
+
 /* structure to represent the configuration of the volume manager */
 struct gvm_configuration {
 	GConfClient *client;
@@ -12,7 +15,7 @@ struct gvm_configuration {
 	gchar *autorun_path;
 
 	gboolean autoburn_cdr;
-	gchar *autoburn_cdr_command;	
+	gchar *autoburn_cdr_command;
 
 	gboolean autoplay_cda;
 	gchar *autoplay_cda_command;

@@ -4,9 +4,9 @@
  * Robert Love <rml@novell.com>
  *
  * gnome-volume-manager is a simple policy engine that implements a state
- * machine in response to events from HAL.  Responding to these events,
- * gnome-volume-manager implements automount, autorun, autoplay, automatic
- * photo management, and so on.
+ * machine in response to volume and mount events from GIO GVolumeMonitor.
+ * Responding to these events, gnome-volume-manager implements automount,
+ * autorun, autoplay, automatic photo management, and so on.
  *
  * Licensed under the GNU GPL v2.  See COPYING.
  *
@@ -15,13 +15,17 @@
 
 #include "config.h"
 
+#include <errno.h>
+#include <signal.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+
 #include <gnome.h>
+#include <gio/gio.h>
 #include <gconf/gconf-client.h>
 #include <gdk/gdkx.h>
-#include <dbus/dbus.h>
-#include <dbus/dbus-glib.h>
-#include <libhal.h>
-#include <signal.h>
 
 #include "gvm.h"
 
@@ -34,29 +38,42 @@
 #   define N_(String) (String)
 # endif
 #else
-# define _(String)
+# define _(String) (String)
 # define N_(String) (String)
 #endif
 
 #define GVM_DEBUG
 #ifdef GVM_DEBUG
-# define dbg(fmt,arg...) fprintf(stderr, "%s/%d: " fmt,__FILE__,__LINE__,##arg)
+# define dbg(fmt, ...) fprintf (stderr, "%s/%d: " fmt, __FILE__, __LINE__, ##__VA_ARGS__)
 #else
-# define dbg(fmt,arg...) do { } while(0)
+# define dbg(fmt, ...) do { } while (0)
 #endif
 
-#define warn(fmt,arg...) g_warning("%s/%d: " fmt,__FILE__,__LINE__,##arg)
+#define warn(fmt, ...) g_warning ("%s/%d: " fmt, __FILE__, __LINE__, ##__VA_ARGS__)
 
-#define NAUTILUS_COMMAND	 BIN_NAUTILUS" -n --no-desktop %m"
+#define NAUTILUS_COMMAND	BINDIR "/nautilus -n --no-desktop %m"
 
 static struct gvm_configuration config;
-static LibHalContext *hal_ctx;
+static GVolumeMonitor *volume_monitor = NULL;
 
-/** List of UDI's for volumes mounted by g-v-m that we need to apply policy to*/
-static GSList *mounted_volumes_policy_queue = NULL;
+/* List of GVolume* mounted during mount_all () at startup (skip interactive policy) */
+static GList *startup_mount_volumes = NULL;
 
-/** List of UDI's of all volumes mounted during the lifetime of the program */
-static GSList *all_mounted_volumes = NULL;
+/* List of GMount* seen mounted during the lifetime of the program */
+static GList *all_mounted_volumes = NULL;
+
+static int unmount_pending = 0;
+
+static void
+gvm_free_config_strings (void)
+{
+	g_clear_pointer (&config.autoplay_cda_command, g_free);
+	g_clear_pointer (&config.autorun_path, g_free);
+	g_clear_pointer (&config.autoplay_dvd_command, g_free);
+	g_clear_pointer (&config.autoburn_cdr_command, g_free);
+	g_clear_pointer (&config.autophoto_command, g_free);
+	g_clear_pointer (&config.eject_command, g_free);
+}
 
 /*
  * gvm_load_config - synchronize gconf => config structure
@@ -64,6 +81,8 @@ static GSList *all_mounted_volumes = NULL;
 static void
 gvm_load_config (void)
 {
+	gvm_free_config_strings ();
+
 	config.automount_drives = gconf_client_get_bool (config.client,
 			GCONF_ROOT "automount_drives", NULL);
 	config.automount_media = gconf_client_get_bool (config.client,
@@ -72,9 +91,9 @@ gvm_load_config (void)
 			GCONF_ROOT "autoplay_cda", NULL);
 	config.autobrowse = gconf_client_get_bool (config.client,
 			GCONF_ROOT "autobrowse", NULL);
-	config.autorun = gconf_client_get_bool(config.client,
+	config.autorun = gconf_client_get_bool (config.client,
 			GCONF_ROOT "autorun", NULL);
-	config.autophoto = gconf_client_get_bool(config.client,
+	config.autophoto = gconf_client_get_bool (config.client,
 			GCONF_ROOT "autophoto", NULL);
 	config.autoplay_dvd = gconf_client_get_bool (config.client,
 			GCONF_ROOT "autoplay_dvd", NULL);
@@ -97,30 +116,27 @@ gvm_load_config (void)
 	 * If all of the options that control our policy are disabled, then we
 	 * have no point in living.  Save the user some memory and exit.
 	 */
-	if (!(config.automount_drives || config.autobrowse || config.autorun 
-			|| config.autoplay_cda 	|| config.autoplay_dvd 
-			|| config.autophoto)) {
+	if (!(config.automount_drives || config.automount_media
+			|| config.autobrowse || config.autorun
+			|| config.autoburn_cdr || config.autoplay_cda
+			|| config.autoplay_dvd || config.autophoto)) {
 		dbg ("daemon exit: no point living\n");
 		exit (EXIT_SUCCESS);
 	}
 }
 
 /*
- * gvm_config_changed - gconf_client_notify_add () call back to reload config
+ * gvm_config_changed - gconf_client_notify_add () callback to reload config
  */
 static void
-gvm_config_changed (GConfClient *client __attribute__((__unused__)),
-		    guint id __attribute__((__unused__)),
-		    GConfEntry *entry __attribute__((__unused__)),
-		    gpointer data __attribute__((__unused__)))
+gvm_config_changed (GConfClient *client,
+		    guint id,
+		    GConfEntry *entry,
+		    gpointer data)
 {
-	g_free (config.autoplay_cda_command);
-	g_free (config.autorun_path);
-	g_free (config.autoplay_dvd_command);
-	g_free (config.autoburn_cdr_command);
-	g_free (config.autophoto_command);
-	g_free (config.eject_command);
-    
+	if (entry == NULL || entry->value == NULL)
+		return;
+
 	gvm_load_config ();
 }
 
@@ -143,18 +159,23 @@ gvm_init_config (void)
 
 /*
  * gvm_run_command - run the given command, replacing %d with the device node,
- * %h with the HAL UDI and %m with the given path. Bails out if the command
- * requires a given %d,%h or %m and this is NULL.
+ * %h with the device identifier and %m with the given path. Bails out if the
+ * command requires a given %d, %h or %m and this is NULL.
  */
 static void
-gvm_run_command (const char *device, const char *command, 
+gvm_run_command (const char *device, const char *command,
 		 const char *path, const char *udi)
 {
 	char *argv[4];
 	gchar *new_command;
 	GError *error = NULL;
-	GString *exec = g_string_new (NULL);
+	GString *exec;
 	char *p, *q;
+
+	if (command == NULL || command[0] == '\0')
+		return;
+
+	exec = g_string_new (NULL);
 
 	/* perform s/%d/device/, s/%m/path/ and s/%h/udi/ */
 	new_command = g_strdup (command);
@@ -170,11 +191,21 @@ gvm_run_command (const char *device, const char *command,
 			q = p + 2;
 			p = p + 2;
 		} else if (*(p + 1) == 'm') {
+			gboolean already_quoted;
+
 			if (path == NULL)
 				goto error;
+			already_quoted = (p > new_command &&
+					  (*(p - 1) == '"' || *(p - 1) == '\''));
 			*p = '\0';
 			g_string_append (exec, q);
-			g_string_append (exec, path);
+			if (already_quoted) {
+				g_string_append (exec, path);
+			} else {
+				char *quoted = g_shell_quote (path);
+				g_string_append (exec, quoted);
+				g_free (quoted);
+			}
 			q = p + 2;
 			p = p + 2;
 		} else if (*(p + 1) == 'h') {
@@ -187,6 +218,8 @@ gvm_run_command (const char *device, const char *command,
 			g_string_append (exec, "\"");
 			q = p + 2;
 			p = p + 2;
+		} else {
+			p++;
 		}
 	}
 	g_string_append (exec, q);
@@ -196,20 +229,26 @@ gvm_run_command (const char *device, const char *command,
 	argv[2] = exec->str;
 	argv[3] = NULL;
 
-	g_spawn_async (g_get_home_dir (), argv, NULL, 0, NULL, NULL,
-		       NULL, &error);
-	if (error)
-		warn ("failed to exec %s: %s\n", exec->str, error->message);
+	if (!g_spawn_async (g_get_home_dir (), argv, NULL, 0, NULL, NULL,
+			    NULL, &error)) {
+		warn ("failed to exec %s: %s\n", exec->str,
+		      error ? error->message : "unknown error");
+		g_clear_error (&error);
+	}
 
 	g_string_free (exec, TRUE);
 	g_free (new_command);
 	return;
 
 error:
-	warn ("command '%s' required unavailable parameter; " 
-	      "%%d='%s' %%m='%s' %%h='%s'\n", command, device, path, udi);
+	warn ("command '%s' required unavailable parameter; "
+	      "%%d='%s' %%m='%s' %%h='%s'\n",
+	      command,
+	      device ? device : "(null)",
+	      path ? path : "(null)",
+	      udi ? udi : "(null)");
 	g_string_free (exec, TRUE);
-	g_free (new_command);	
+	g_free (new_command);
 }
 
 /*
@@ -226,11 +265,13 @@ gvm_ask_autorun (const char *path)
 	askme = gtk_message_dialog_new (NULL,
 					0, GTK_MESSAGE_WARNING,
 					GTK_BUTTONS_NONE,
+					"%s",
 					_("Run command from inserted media?"));
 	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (askme),
-						  "%s", _("The file \"%s\" on "
-						  "the inserted media is an "
-						  "auto-run file."));
+						  _("The file \"%s\" on "
+						    "the inserted media is an "
+						    "auto-run file."),
+						  path);
 	gtk_dialog_add_buttons (GTK_DIALOG (askme),
 				GTK_STOCK_CANCEL, GTK_RESPONSE_REJECT,
 				_("_Run Command"), GTK_RESPONSE_ACCEPT,
@@ -254,274 +295,107 @@ gvm_ask_autorun (const char *path)
 }
 
 /*
- * gvm_check_dvd - is this a Video DVD?  If so, do something about it.
- *
- * Returns TRUE if this was a Video DVD and FALSE otherwise.
+ * gvm_has_dvd_dir - check whether mount_point contains a VIDEO_TS directory
  */
 static gboolean
-gvm_check_dvd (const char *device, const char *mount_point, const char *udi)
+gvm_has_dvd_dir (const char *mount_point)
 {
 	char *path;
 	gboolean retval;
+
+	if (mount_point == NULL)
+		return FALSE;
 
 	path = g_build_path (G_DIR_SEPARATOR_S, mount_point, "video_ts", NULL);
 	retval = g_file_test (path, G_FILE_TEST_IS_DIR);
 	g_free (path);
 
-	/* try the other name, if needed */
-	if (retval == FALSE) {
+	if (!retval) {
 		path = g_build_path (G_DIR_SEPARATOR_S, mount_point,
 				     "VIDEO_TS", NULL);
 		retval = g_file_test (path, G_FILE_TEST_IS_DIR);
 		g_free (path);
 	}
 
-	if (retval && config.autoplay_dvd)
-		gvm_run_command (device, config.autoplay_dvd_command,
-				 mount_point, udi);
-
 	return retval;
 }
 
 /*
- * gvm_check_photos - check if this device is a digital camera or a storage
- * unit from a digital camera (e.g., a compact flash card).  If it is, then
- * ask the user if he wants to import the photos.
- *
- * Returns TRUE if there were photos on this device, FALSE otherwise
- *
- * FIXME: Should probably not prompt the user and just do it automatically.
- *        This now makes sense, as gphoto added an import mode.
+ * gvm_find_dcim_dir - return the DCIM/dcim directory path if present, else NULL
  */
-static gboolean
-gvm_check_photos (const char *udi, const char *device, const char *mount_point)
+static char *
+gvm_find_dcim_dir (const char *mount_point)
 {
 	char *dcim_path;
-	enum { IMPORT } action = -1;
-	GtkWidget *askme;
-	int retval = FALSE;
+
+	if (mount_point == NULL)
+		return NULL;
+
+	dcim_path = g_build_path (G_DIR_SEPARATOR_S, mount_point, "DCIM", NULL);
+	if (g_file_test (dcim_path, G_FILE_TEST_IS_DIR))
+		return dcim_path;
+	g_free (dcim_path);
 
 	dcim_path = g_build_path (G_DIR_SEPARATOR_S, mount_point, "dcim", NULL);
-
-	if (!g_file_test (dcim_path, G_FILE_TEST_IS_DIR))
-		goto out;
-
-	retval = TRUE;
-	dbg ("Photos detected: %s\n", dcim_path);
-
-	/* add the "content.photos" capability to this device */
-	if (!hal_device_add_capability (hal_ctx, udi, "content.photos"))
-		warn ("failed to set content.photos on %s\n", device);
-
-	if (config.autophoto) {
-		askme = gtk_message_dialog_new (NULL, 0, GTK_MESSAGE_WARNING,
-						GTK_BUTTONS_NONE,
-						_("Import photos from device?"));
-		gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (askme),
-				"%s",
-				_("There are photos on the inserted media. "
-				  "Would you like to import these photos into "
-				  "your photo album?"));
-
-		gtk_dialog_add_buttons (GTK_DIALOG (askme),
-					GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
-					_("_Import Photos"), IMPORT,
-					NULL);
-		action = gtk_dialog_run (GTK_DIALOG (askme));
-		gtk_widget_destroy (askme);
-
-		if (action == IMPORT)
-			gvm_run_command (device, config.autophoto_command,
-					 dcim_path, udi);
-	}
-
-out:
+	if (g_file_test (dcim_path, G_FILE_TEST_IS_DIR))
+		return dcim_path;
 	g_free (dcim_path);
-	return retval;
+
+	return NULL;
 }
 
-
 /*
- * gvm_check_camera - check if this device is a digital camera. If it is, then
- * ask the user if he wants to import the photos.
- *
- * Returns TRUE if this was a camera, FALSE otherwise
+ * gvm_prompt_photos - ask the user if they want to import photos and run
+ * autophoto_command if accepted.
  */
-static gboolean
-gvm_check_camera (const char *udi)
+static void
+gvm_prompt_photos (const char *device, const char *path,
+		   const char *udi, gboolean is_camera)
 {
-	enum { IMPORT } action = -1;
+	enum { IMPORT = 1 };
 	GtkWidget *askme;
-	int retval = FALSE;
+	gint action;
 
-	/* see if it's a camera */
-	if (!hal_device_query_capability(hal_ctx, udi, "camera"))
-		goto out;
+	if (!config.autophoto)
+		return;
 
-	retval = TRUE;
-	dbg ("Camera detected: %s\n", udi);
-
-	if (config.autophoto) {
+	if (is_camera) {
 		askme = gtk_message_dialog_new (NULL, 0, GTK_MESSAGE_WARNING,
 						GTK_BUTTONS_NONE,
+						"%s",
 						_("Import photos from camera?"));
-		gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (askme),
+		gtk_message_dialog_format_secondary_text (
+				GTK_MESSAGE_DIALOG (askme),
 				"%s",
 				_("There are photos on the plugged-in camera. "
 				  "Would you like to import these photos "
 				  "into your photo album?"));
-		gtk_dialog_add_buttons (GTK_DIALOG (askme),
-					GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
-					_("_Import Photos"), IMPORT,
-					NULL);
-		action = gtk_dialog_run (GTK_DIALOG (askme));
-		gtk_widget_destroy (askme);
-
-		if (action == IMPORT)
-			gvm_run_command (NULL, config.autophoto_command,
-					 NULL, udi);
+	} else {
+		askme = gtk_message_dialog_new (NULL, 0, GTK_MESSAGE_WARNING,
+						GTK_BUTTONS_NONE,
+						"%s",
+						_("Import photos from device?"));
+		gtk_message_dialog_format_secondary_text (
+				GTK_MESSAGE_DIALOG (askme),
+				"%s",
+				_("There are photos on the inserted media. "
+				  "Would you like to import these photos into "
+				  "your photo album?"));
 	}
 
-out:
-	return retval;
+	gtk_dialog_add_buttons (GTK_DIALOG (askme),
+				GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
+				_("_Import Photos"), IMPORT,
+				NULL);
+	action = gtk_dialog_run (GTK_DIALOG (askme));
+	gtk_widget_destroy (askme);
+
+	if (action == IMPORT)
+		gvm_run_command (device, config.autophoto_command, path, udi);
 }
 
 /*
- * gvm_device_autorun - automatically execute stuff on the given UDI
- *
- * we currently autorun: autorun files, video DVD's, and digital photos
- */
-static void
-gvm_device_autorun (const char *udi)
-{
-	char *device = NULL, *mount_point = NULL;
-	gboolean autorun_succeeded = FALSE;
-
-	device = hal_device_get_property_string (hal_ctx, udi, "block.device");
-	if (!device) {
-		warn ("cannot get block.device\n");
-		goto out;
-	}
-
-	mount_point = hal_device_get_property_string (hal_ctx, udi, 
-						      "volume.mount_point");
-	if (!mount_point) {
-		warn ("cannot get volume.mount_point\n");
-		goto out;
-	}
-
-	if (gvm_check_dvd (device, mount_point, udi))
-		goto out;
-
-	if (gvm_check_photos (udi, device, mount_point))
-		goto out;
-
-	if (config.autorun == TRUE && config.autorun_path) {
-		char **autorun_fns;
-		int i;
-
-		autorun_fns = g_strsplit (config.autorun_path, ":", -1);
-
-		for (i = 0; autorun_fns[i]; i++) {
-			char *path, *argv[2];
-
-			path = g_strdup_printf ("%s/%s", mount_point,
-						autorun_fns[i]);
-			argv[0] = path;
-			argv[1] = NULL;
-
-			if (access (path, X_OK))
-				continue;
-
-			if (gvm_ask_autorun (path)) {
-				GError *error = NULL;
-
-				g_spawn_async (g_get_home_dir (), argv, NULL,
-					       0, NULL, NULL, NULL, &error);
-				if (error)
-					warn ("failed to exec %s: %s\n", path,
-					      error->message);
-				else
-					autorun_succeeded = TRUE;
-				
-				g_free (path);
-				break;
-			}
-
-			g_free (path);
-		}
-
-		g_strfreev (autorun_fns);
-	}
-	
-	if ((config.autobrowse == TRUE) && (autorun_succeeded == FALSE)) {
-		gvm_run_command (device, NAUTILUS_COMMAND, mount_point, udi);
-	}
-
-out:
-	hal_free_string (device);
-	hal_free_string (mount_point);
-}
-
-/*
- * gvm_device_mount - use BIN_MOUNT to mount the given device node.
- *
- * Note that this requires that the given device node is in /etc/fstab.  This
- * is intentional.
- *
- * @return TRUE iff the mount was succesful
- */
-static gboolean
-gvm_device_mount (char *device)
-{
-	char *argv[3];
-	GError *error = NULL;
-	gint exit_status;
-
-	argv[0] = BIN_MOUNT;
-	argv[1] = device;
-	argv[2] = NULL;
-
-	if (!g_spawn_sync (g_get_home_dir (), argv, NULL, 0, NULL,
-			   NULL, NULL, NULL, &exit_status, &error)) {
-		warn ("failed to exec " BIN_MOUNT ": %s\n", error->message);
-		return FALSE;
-	}
-
-	return (exit_status == 0);
-}
-
-/*
- * gvm_device_unmount - use BIN_UMOUNT to unmount the given device node.
- *
- * Note that this requires that the given device node is in /etc/fstab.  This
- * is intentional.
- *
- * @return TRUE iff the mount was succesful
- */
-static gboolean
-gvm_device_unmount (char *device)
-{
-	char *argv[3];
-	GError *error = NULL;
-	gint exit_status;
-
-	argv[0] = BIN_UMOUNT;
-	argv[1] = device;
-	argv[2] = NULL;
-
-	if (!g_spawn_sync (g_get_home_dir (), argv, NULL, 0, NULL,
-			   NULL, NULL, NULL, &exit_status, &error)) {
-		warn ("failed to exec " BIN_MOUNT ": %s\n", error->message);
-		return FALSE;
-	}
-
-	return (exit_status == 0);
-}
-
-/*
- * gvm_run_cdplay - if so configured, execute the user-specified CD player on
- * the given device node
+ * gvm_run_cdplayer - if so configured, execute the user-specified CD player
  */
 static void
 gvm_run_cdplayer (const char *device, const char *mount_point, const char *udi)
@@ -532,32 +406,40 @@ gvm_run_cdplayer (const char *device, const char *mount_point, const char *udi)
 }
 
 /*
- * gvm_ask_mixed - if a mixed mode CD (CD Plus) is inserted, we can either
- * mount the data tracks or play the audio tracks.  How we handle that depends
- * on the user's configuration.  If the configuration allows either option,
- * we ask.
+ * gvm_run_cdburner - execute the user-specified CD burner command, if configured
  */
 static void
-gvm_ask_mixed (const char *udi)
+gvm_run_cdburner (const char *device, const char *mount_point, const char *udi)
 {
-	enum { MOUNT, PLAY } action = -1;
-	char *device = NULL, *mount_point = NULL;
+	if (config.autoburn_cdr)
+		gvm_run_command (device, config.autoburn_cdr_command,
+				 mount_point, udi);
+}
 
-	device = hal_device_get_property_string (hal_ctx, udi, "block.device");
-	if (!device) {
-		warn ("cannot get block.device\n");
-		goto out;
-	}
+/*
+ * gvm_ask_mixed_mount - for a mixed-mode CD that has both audio tracks and
+ * a mounted data filesystem, ask whether to browse files or play tracks.
+ *
+ * Returns TRUE if the user chose to browse files, FALSE otherwise.
+ */
+static gboolean
+gvm_ask_mixed_mount (const char *device, const char *mount_point, const char *udi)
+{
+	enum { BROWSE = 1, PLAY = 2 };
+	gint action = GTK_RESPONSE_CANCEL;
 
-	if (config.automount_media && config.autoplay_cda) {
+	if ((config.autobrowse || config.autorun) && config.autoplay_cda) {
 		GtkWidget *askme;
 
-		askme = gtk_message_dialog_new (NULL, 0,
-						GTK_MESSAGE_WARNING,
-						GTK_BUTTONS_NONE,
-						_("Browse files or play tracks from disc?"));
+		askme = gtk_message_dialog_new (
+				NULL, 0,
+				GTK_MESSAGE_WARNING,
+				GTK_BUTTONS_NONE,
+				"%s",
+				_("Browse files or play tracks from disc?"));
 
-		gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (askme),
+		gtk_message_dialog_format_secondary_text (
+				GTK_MESSAGE_DIALOG (askme),
 				"%s",
 				_("There are both audio tracks and "
 				  "data files on the inserted disc. "
@@ -565,507 +447,596 @@ gvm_ask_mixed (const char *udi)
 				  "tracks to listen to music or browse the "
 				  "files to manage the stored data."));
 		gtk_dialog_add_buttons (GTK_DIALOG (askme),
-					_("_Browse Files"), MOUNT,
+					_("_Browse Files"), BROWSE,
 					GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
 					_("_Play Tracks"), PLAY,
 					NULL);
 		action = gtk_dialog_run (GTK_DIALOG (askme));
 		gtk_widget_destroy (askme);
-	} else if (config.automount_media)
-		action = MOUNT;
-	else if (config.autoplay_cda)
+	} else if (config.autoplay_cda) {
 		action = PLAY;
-
-	switch (action) {
-	case MOUNT:
-		gvm_device_mount (device);
-		mounted_volumes_policy_queue = g_slist_append (mounted_volumes_policy_queue, g_strdup (udi));
-		break;
-	case PLAY:
-		gvm_run_cdplayer (device, device, udi);
-		break;
-	default:
-		break;
+	} else if (config.autobrowse || config.autorun) {
+		action = BROWSE;
 	}
 
-out:
-	hal_free_string (device);
-	hal_free_string (mount_point);
+	if (action == PLAY) {
+		gvm_run_cdplayer (device, mount_point, udi);
+		return FALSE;
+	}
+
+	return (action == BROWSE);
 }
 
 /*
- * gvm_run_cdburner - execute the user-specified CD burner command on the
- * given device node, if so configured
+ * gvm_run_autorun_and_browse - run autorun scripts or launch Nautilus on a
+ * mounted local filesystem.
  */
 static void
-gvm_run_cdburner (const char *device, const char *mount, const char *udi)
+gvm_run_autorun_and_browse (const char *device, const char *mount_point,
+			    const char *udi)
 {
-	if (config.autoburn_cdr)
-		gvm_run_command (device, config.autoburn_cdr_command, mount, udi);
+	gboolean autorun_succeeded = FALSE;
+
+	if (mount_point == NULL)
+		return;
+
+	if (config.autorun && config.autorun_path != NULL) {
+		char **autorun_fns;
+		int i;
+
+		autorun_fns = g_strsplit (config.autorun_path, ":", -1);
+
+		for (i = 0; autorun_fns[i] != NULL; i++) {
+			char *path, *argv[2];
+
+			if (autorun_fns[i][0] == '\0')
+				continue;
+
+			path = g_build_filename (mount_point,
+						 autorun_fns[i], NULL);
+			argv[0] = path;
+			argv[1] = NULL;
+
+			if (access (path, X_OK) != 0) {
+				g_free (path);
+				continue;
+			}
+
+			if (gvm_ask_autorun (path)) {
+				GError *error = NULL;
+
+				if (!g_spawn_async (g_get_home_dir (), argv,
+						    NULL, 0, NULL, NULL,
+						    NULL, &error)) {
+					warn ("failed to exec %s: %s\n", path,
+					      error ? error->message : "unknown error");
+					g_clear_error (&error);
+				} else {
+					autorun_succeeded = TRUE;
+				}
+
+				g_free (path);
+				break;
+			}
+
+			g_free (path);
+		}
+
+		g_strfreev (autorun_fns);
+	}
+
+	if (config.autobrowse && !autorun_succeeded)
+		gvm_run_command (device, NAUTILUS_COMMAND, mount_point, udi);
 }
 
 /*
- * gvm_device_is_writer - is this device capable of writing CDs?
+ * gvm_volume_get_device - best-effort lookup of Unix device path for a volume
+ */
+static char *
+gvm_volume_get_device (GVolume *volume)
+{
+	char *device;
+	GDrive *drive;
+
+	if (volume == NULL)
+		return NULL;
+
+	device = g_volume_get_identifier (volume,
+					  G_VOLUME_IDENTIFIER_KIND_UNIX_DEVICE);
+	if (device != NULL)
+		return device;
+
+	drive = g_volume_get_drive (volume);
+	if (drive != NULL) {
+		device = g_drive_get_identifier (drive,
+						 G_DRIVE_IDENTIFIER_KIND_UNIX_DEVICE);
+		g_object_unref (drive);
+	}
+
+	return device;
+}
+
+/*
+ * gvm_should_automount_volume - determine if a GVolume should be automounted
+ * under the current configuration.
  */
 static gboolean
-gvm_device_is_writer (const char *udi)
+gvm_should_automount_volume (GVolume *volume)
 {
-	if ((hal_device_get_property_bool (hal_ctx, udi, "storage.cdrom.cdr")) ||
-	    (hal_device_get_property_bool (hal_ctx, udi, "storage.cdrom.cdrw")) ||
-	    (hal_device_get_property_bool (hal_ctx, udi, "storage.cdrom.dvdr")) ||
-	    (hal_device_get_property_bool (hal_ctx, udi, "storage.cdrom.dvdram")) ||
-	    (hal_device_get_property_bool (hal_ctx, udi, "storage.cdrom.dvdplusr")) ||
-	    (hal_device_get_property_bool (hal_ctx, udi, "storage.cdrom.dvdplusrw")))
-		return TRUE;
+	GDrive *drive;
+	gboolean should_mount = FALSE;
+
+	if (!g_volume_can_mount (volume) || !g_volume_should_automount (volume))
+		return FALSE;
+
+	drive = g_volume_get_drive (volume);
+	if (drive != NULL) {
+		if (g_drive_is_media_removable (drive))
+			should_mount = config.automount_media;
+		else if (g_drive_is_removable (drive))
+			should_mount = config.automount_drives;
+		else
+			should_mount = config.automount_drives || config.automount_media;
+		g_object_unref (drive);
+	} else {
+		should_mount = config.automount_drives || config.automount_media;
+	}
+
+	return should_mount;
+}
+
+/*
+ * gvm_volume_mount_cb - async callback for g_volume_mount ()
+ */
+static void
+gvm_volume_mount_cb (GObject *source_object,
+		     GAsyncResult *res,
+		     gpointer user_data)
+{
+	GVolume *volume = G_VOLUME (source_object);
+	GError *error = NULL;
+
+	if (!g_volume_mount_finish (volume, res, &error)) {
+		GList *link;
+
+		if (error != NULL &&
+		    !g_error_matches (error, G_IO_ERROR, G_IO_ERROR_ALREADY_MOUNTED)) {
+			char *name = g_volume_get_name (volume);
+			warn ("failed to mount volume '%s': %s\n",
+			      name ? name : "(unknown)", error->message);
+			g_free (name);
+		}
+		g_clear_error (&error);
+
+		link = g_list_find (startup_mount_volumes, volume);
+		if (link != NULL) {
+			g_object_unref (link->data);
+			startup_mount_volumes = g_list_delete_link (
+					startup_mount_volumes, link);
+		}
+	}
+}
+
+/*
+ * gvm_on_volume_added - GIO GVolumeMonitor::volume-added handler
+ */
+static void
+gvm_on_volume_added (GVolumeMonitor *monitor,
+		     GVolume *volume,
+		     gpointer user_data)
+{
+	GMount *mount;
+	GFile *activation_root;
+	char *name;
+
+	name = g_volume_get_name (volume);
+	dbg ("Volume added: %s\n", name ? name : "(unknown)");
+	g_free (name);
+
+	mount = g_volume_get_mount (volume);
+	if (mount != NULL) {
+		g_object_unref (mount);
+		return;
+	}
+
+	activation_root = g_volume_get_activation_root (volume);
+	if (activation_root != NULL && !g_volume_can_mount (volume)) {
+		char *uri = g_file_get_uri (activation_root);
+		char *device = gvm_volume_get_device (volume);
+		char *udi = g_volume_get_identifier (volume,
+						     G_VOLUME_IDENTIFIER_KIND_UUID);
+		const char *id = udi ? udi : (device ? device : uri);
+
+		if (g_file_has_uri_scheme (activation_root, "burn")) {
+			gvm_run_cdburner (device, uri, id);
+		} else if (g_file_has_uri_scheme (activation_root, "cdda")) {
+			gvm_run_cdplayer (device, uri, id);
+		}
+
+		g_free (udi);
+		g_free (device);
+		g_free (uri);
+		g_object_unref (activation_root);
+		return;
+	}
+	if (activation_root != NULL)
+		g_object_unref (activation_root);
+
+	if (gvm_should_automount_volume (volume)) {
+		dbg ("Automounting volume\n");
+		g_volume_mount (volume, G_MOUNT_MOUNT_NONE, NULL, NULL,
+				gvm_volume_mount_cb, NULL);
+	}
+}
+
+/*
+ * gvm_on_mount_added - GIO GVolumeMonitor::mount-added handler
+ *
+ * Inspects mount root path and content types and enforces configured policy.
+ */
+static void
+gvm_on_mount_added (GVolumeMonitor *monitor,
+		    GMount *mount,
+		    gpointer user_data)
+{
+	GVolume *volume = NULL;
+	GDrive *drive = NULL;
+	GFile *root = NULL;
+	char *mount_point = NULL;
+	char *root_uri = NULL;
+	char *device = NULL;
+	char *udi = NULL;
+	char *dcim_path = NULL;
+	char **content_types = NULL;
+	gboolean is_blank = FALSE;
+	gboolean has_audio = FALSE;
+	gboolean is_dvd = FALSE;
+	gboolean has_photos = FALSE;
+	gboolean is_camera = FALSE;
+
+	if (g_mount_is_shadowed (mount))
+		return;
+
+	if (g_list_find (all_mounted_volumes, mount) == NULL)
+		all_mounted_volumes = g_list_prepend (all_mounted_volumes,
+						      g_object_ref (mount));
+
+	volume = g_mount_get_volume (mount);
+	if (volume != NULL) {
+		GList *link = g_list_find (startup_mount_volumes, volume);
+		if (link != NULL) {
+			g_object_unref (link->data);
+			startup_mount_volumes = g_list_delete_link (
+					startup_mount_volumes, link);
+			g_object_unref (volume);
+			return;
+		}
+	}
+
+	root = g_mount_get_root (mount);
+	if (root == NULL)
+		goto out;
+
+	mount_point = g_file_get_path (root);
+	root_uri = g_file_get_uri (root);
+
+	dbg ("Mounted: %s\n", mount_point ? mount_point :
+	     (root_uri ? root_uri : "(unknown)"));
+
+	if (volume != NULL) {
+		device = gvm_volume_get_device (volume);
+		udi = g_volume_get_identifier (volume,
+					       G_VOLUME_IDENTIFIER_KIND_UUID);
+	}
+	if (device == NULL) {
+		drive = g_mount_get_drive (mount);
+		if (drive != NULL) {
+			device = g_drive_get_identifier (
+					drive,
+					G_DRIVE_IDENTIFIER_KIND_UNIX_DEVICE);
+			g_object_unref (drive);
+		}
+	}
+	if (udi == NULL)
+		udi = g_strdup (device ? device : root_uri);
+
+	content_types = g_mount_guess_content_type_sync (mount, FALSE,
+							 NULL, NULL);
+	if (content_types != NULL) {
+		int i;
+		for (i = 0; content_types[i] != NULL; i++) {
+			const char *ct = content_types[i];
+
+			if (g_str_has_prefix (ct, "x-content/blank-"))
+				is_blank = TRUE;
+			else if (strcmp (ct, "x-content/audio-cdda") == 0)
+				has_audio = TRUE;
+			else if (strcmp (ct, "x-content/video-dvd") == 0)
+				is_dvd = TRUE;
+			else if (strcmp (ct, "x-content/image-dcf") == 0 ||
+				 strcmp (ct, "x-content/image-picturecd") == 0)
+				has_photos = TRUE;
+		}
+		g_strfreev (content_types);
+	}
+
+	if (g_file_has_uri_scheme (root, "burn"))
+		is_blank = TRUE;
+	if (g_file_has_uri_scheme (root, "cdda"))
+		has_audio = TRUE;
+	if (g_file_has_uri_scheme (root, "gphoto2"))
+		is_camera = TRUE;
+
+	if (!is_dvd && gvm_has_dvd_dir (mount_point))
+		is_dvd = TRUE;
+
+	dcim_path = gvm_find_dcim_dir (mount_point);
+	if (dcim_path != NULL)
+		has_photos = TRUE;
+
+	if (is_blank) {
+		gvm_run_cdburner (device,
+				  mount_point ? mount_point : root_uri,
+				  udi);
+		goto out;
+	}
+
+	if (has_audio) {
+		if (mount_point != NULL) {
+			if (!gvm_ask_mixed_mount (device, mount_point, udi))
+				goto out;
+		} else {
+			gvm_run_cdplayer (device,
+					  root_uri ? root_uri : device,
+					  udi);
+			goto out;
+		}
+	}
+
+	if (is_dvd) {
+		if (config.autoplay_dvd)
+			gvm_run_command (device, config.autoplay_dvd_command,
+					 mount_point ? mount_point : root_uri,
+					 udi);
+		goto out;
+	}
+
+	if (is_camera || has_photos) {
+		const char *photo_path = dcim_path ? dcim_path :
+				(mount_point ? mount_point : root_uri);
+
+		dbg ("Photos/camera detected: %s\n",
+		     photo_path ? photo_path : "(unknown)");
+		gvm_prompt_photos (device, photo_path, udi,
+				   is_camera && dcim_path == NULL);
+		goto out;
+	}
+
+	gvm_run_autorun_and_browse (device, mount_point, udi);
+
+out:
+	g_free (dcim_path);
+	g_free (udi);
+	g_free (device);
+	g_free (root_uri);
+	g_free (mount_point);
+	if (root != NULL)
+		g_object_unref (root);
+	if (volume != NULL)
+		g_object_unref (volume);
+}
+
+/*
+ * gvm_on_mount_removed - GIO GVolumeMonitor::mount-removed handler
+ */
+static void
+gvm_on_mount_removed (GVolumeMonitor *monitor,
+		      GMount *mount,
+		      gpointer user_data)
+{
+	GList *link;
+	char *name = g_mount_get_name (mount);
+
+	dbg ("Unmounted: %s\n", name ? name : "(unknown)");
+	g_free (name);
+
+	link = g_list_find (all_mounted_volumes, mount);
+	if (link != NULL) {
+		g_object_unref (link->data);
+		all_mounted_volumes = g_list_delete_link (all_mounted_volumes,
+							  link);
+	}
+}
+
+/*
+ * gvm_on_drive_connected - GIO GVolumeMonitor::drive-connected handler
+ */
+static void
+gvm_on_drive_connected (GVolumeMonitor *monitor,
+			GDrive *drive,
+			gpointer user_data)
+{
+	char *name = g_drive_get_name (drive);
+	char *device = g_drive_get_identifier (
+			drive, G_DRIVE_IDENTIFIER_KIND_UNIX_DEVICE);
+
+	dbg ("Drive connected: %s (%s)\n",
+	     name ? name : "(unknown)",
+	     device ? device : "no device");
+
+	g_free (device);
+	g_free (name);
+}
+
+/*
+ * gvm_on_drive_eject_button - GIO GVolumeMonitor::drive-eject-button handler
+ */
+static void
+gvm_on_drive_eject_button (GVolumeMonitor *monitor,
+			   GDrive *drive,
+			   gpointer user_data)
+{
+	char *device = g_drive_get_identifier (
+			drive, G_DRIVE_IDENTIFIER_KIND_UNIX_DEVICE);
+
+	if (config.eject_command != NULL && config.eject_command[0] != '\0') {
+		if (strstr (config.eject_command, "%d") != NULL) {
+			gvm_run_command (device, config.eject_command,
+					 NULL, device);
+		} else if (device != NULL) {
+			char *quoted = g_shell_quote (device);
+			char *cmd = g_strdup_printf ("%s %s",
+						     config.eject_command,
+						     quoted);
+			gvm_run_command (device, cmd, NULL, device);
+			g_free (cmd);
+			g_free (quoted);
+		} else {
+			gvm_run_command (NULL, config.eject_command,
+					 NULL, NULL);
+		}
+	} else if (g_drive_can_eject (drive)) {
+		g_drive_eject_with_operation (drive, G_MOUNT_UNMOUNT_NONE,
+					      NULL, NULL, NULL, NULL);
+	}
+
+	g_free (device);
+}
+
+/*
+ * mount_all - attempt to mount all automountable volumes on startup
+ */
+static void
+mount_all (GVolumeMonitor *monitor)
+{
+	GList *volumes, *l;
+
+	if (!config.automount_media && !config.automount_drives)
+		return;
+
+	volumes = g_volume_monitor_get_volumes (monitor);
+	for (l = volumes; l != NULL; l = l->next) {
+		GVolume *volume = G_VOLUME (l->data);
+		GMount *mount;
+
+		mount = g_volume_get_mount (volume);
+		if (mount != NULL) {
+			g_object_unref (mount);
+			continue;
+		}
+
+		if (!gvm_should_automount_volume (volume))
+			continue;
+
+		startup_mount_volumes = g_list_prepend (startup_mount_volumes,
+							g_object_ref (volume));
+		g_volume_mount (volume, G_MOUNT_MOUNT_NONE, NULL, NULL,
+				gvm_volume_mount_cb, NULL);
+	}
+	g_list_free_full (volumes, g_object_unref);
+}
+
+static void
+gvm_unmount_cb (GObject *source_object,
+		GAsyncResult *res,
+		gpointer user_data)
+{
+	GMount *mount = G_MOUNT (source_object);
+	GError *error = NULL;
+
+	if (!g_mount_unmount_with_operation_finish (mount, res, &error)) {
+		warn ("failed to unmount volume: %s\n",
+		      error ? error->message : "unknown error");
+		g_clear_error (&error);
+	}
+
+	if (unmount_pending > 0)
+		unmount_pending--;
+}
+
+static gboolean
+gvm_unmount_timeout_cb (gpointer user_data)
+{
+	GCancellable *cancellable = G_CANCELLABLE (user_data);
+
+	g_cancellable_cancel (cancellable);
+	unmount_pending = 0;
 
 	return FALSE;
 }
 
 /*
- * gvm_cdrom_policy - There has been a media change event on the CD-ROM
- * associated with the given UDI.  Enforce policy.
+ * unmount_all - unmount all volumes seen mounted during this g-v-m instance
  */
 static void
-gvm_cdrom_policy (const char *udi)
+unmount_all (void)
 {
-	char *device = NULL;
-	char *drive_udi = NULL;
-	dbus_bool_t has_audio;
-	dbus_bool_t has_data;
-	dbus_bool_t is_blank;
-
-	has_audio = hal_device_get_property_bool (hal_ctx, udi,
-						  "volume.disc.has_audio");
-	has_data = hal_device_get_property_bool (hal_ctx, udi,
-						  "volume.disc.has_data");
-	is_blank = hal_device_get_property_bool (hal_ctx, udi,
-						  "volume.disc.is_blank");
-	drive_udi = hal_device_get_property_string(hal_ctx, udi,
-			"info.parent");
-
-	device = hal_device_get_property_string (hal_ctx, udi, "block.device");
-	if (!device) {
-		warn ("cannot get block.device\n");
-		goto out;
-	}
-
-	if (has_audio && (!has_data)) {
-		gvm_run_cdplayer (device, device, udi);
-	} else if (has_audio && has_data) {
-		gvm_ask_mixed (udi);
-	} else if (has_data) {
-		if (config.automount_media) {
-			gvm_device_mount (device);
-			mounted_volumes_policy_queue = g_slist_append (mounted_volumes_policy_queue, g_strdup (udi));
-		}
-	} else if (is_blank) {
-		if (gvm_device_is_writer (drive_udi))
-			gvm_run_cdburner (device, device, udi);
-	}
-
-	/** @todo enforce policy for all the new disc types now supported */
-
-out:
-	hal_free_string (device);
-	hal_free_string (drive_udi);
-}
-
-/*
- * gvm_media_changed - generic media change handler.
- *
- * This is called on a UDI and the media's parent device in response to a media
- * change event.  We have to decipher the storage media type to run the
- * appropriate media-present check.  Then, if there is indeed media in the
- * drive, we enforce the appropriate policy.
- *
- * At the moment, we only handle CD-ROM and DVD drives.
- */
-static void
-gvm_media_changed (const char *udi, const char *storage_device, char *device)
-{
-	char *media_type;
-
-	/* Refuse to enforce policy on removable media if drive is locked */
-	if (hal_device_property_exists (
-		    hal_ctx, storage_device, "info.locked") &&
-	    hal_device_get_property_bool (
-		    hal_ctx, storage_device, "info.locked")) {
-		dbg ("Drive with udi %s is locked through hal; "
-		     "skipping policy\n", storage_device);
-		return;
-	}
-
-	/*
-	 * Get HAL's interpretation of our media type.  Note that we must check
-	 * the storage device and not this UDI
-	 */
-	media_type = hal_device_get_property_string (hal_ctx, storage_device, 
-						     "storage.drive_type");
-	if (!media_type) {
-		warn ("cannot get storage.drive_type\n");
-		return;
-	}
-
-	if (!g_strcasecmp (media_type, "cdrom")) {
-		gvm_cdrom_policy (udi);
-	} else {
-		dbg ("Added: %s\n", device);
-		
-		if (config.automount_drives) {
-			gvm_device_mount (device);
-			mounted_volumes_policy_queue = g_slist_append (mounted_volumes_policy_queue, g_strdup (udi));
-		}
-	}
-
-	hal_free_string (media_type);
-}
-
-/** Invoked when a device is added to the Global Device List. 
- *
- *  @param  ctx                 LibHal context
- *  @param  udi                 Universal Device Id
- */
-static void
-hal_device_added (LibHalContext *ctx __attribute__((__unused__)), 
-		  const char *udi)
-{
-	char *device = NULL, *storage_device = NULL;
-
-	dbg ("New Device: %s\n", udi);
-
-	gvm_check_camera (udi);
-
-	if (!hal_device_query_capability(hal_ctx, udi, "block"))
-		goto out;
-	
-	/* is this a mountable volume ? */
-	if (!hal_device_get_property_bool (hal_ctx, udi, 
-					   "block.is_volume"))
-		goto out;
-	
-	/* if it is a volume, it must have a device node */
-	device = hal_device_get_property_string (hal_ctx, udi, 
-						 "block.device");
-	if (!device) {
-		dbg ("cannot get block.device\n");
-		goto out;
-	}
-	
-	/* get the backing storage device */
-	storage_device = hal_device_get_property_string (
-		hal_ctx, udi,
-		"block.storage_device");
-	if (!storage_device) {
-		dbg ("cannot get block.storage_device\n");
-		goto out;
-	}
-	
-	/*
-	 * Does this device support removable media?  Note that we
-	 * check storage_device and not our own UDI
-	 */
-	if (hal_device_get_property_bool (hal_ctx, storage_device,
-					  "storage.removable")) {
-		/* we handle media change events separately */
-		dbg ("Changed: %s\n", device);
-		gvm_media_changed (udi, storage_device, device);
-		goto out;
-	}
-	
-	/* folks, we have a new device! */
-	dbg ("Added: %s\n", device);
-	
-	if (config.automount_drives) {
-		gvm_device_mount (device);
-		mounted_volumes_policy_queue = g_slist_append (mounted_volumes_policy_queue, g_strdup (udi));
-	}
-	
-out:
-	hal_free_string (device);
-	hal_free_string (storage_device);
-}
-
-/** Invoked when a device is removed from the Global Device List. 
- *
- *  @param  ctx                 LibHal context
- *  @param  udi                 Universal Device Id
- */
-static void
-hal_device_removed (LibHalContext *ctx __attribute__((__unused__)), 
-		    const char *udi)
-{
-	dbg ("Device removed: %s\n", udi);
-}
-
-/** Invoked when device in the Global Device List acquires a new capability.
- *
- *  @param  ctx                 LibHal context
- *  @param  udi                 Universal Device Id
- *  @param  capability          Name of capability
- */
-static void
-hal_device_new_capability (LibHalContext *ctx __attribute__((__unused__)),
-			   const char *udi __attribute__((__unused__)), 
-			   const char *capability __attribute__((__unused__)))
-{
-}
-
-/** Invoked when device in the Global Device List loses a capability.
- *
- *  @param  ctx                 LibHal context
- *  @param  udi                 Universal Device Id
- *  @param  capability          Name of capability
- */
-static void
-hal_device_lost_capability (LibHalContext *ctx __attribute__((__unused__)),
-			    const char *udi __attribute__((__unused__)), 
-			    const char *capability __attribute__((__unused__)))
-{
-}
-
-static gint
-compare_func (const void *a, const void *b)
-{
-	return g_ascii_strcasecmp (a, b);
-}
-
-/** Invoked when a property of a device in the Global Device List is
- *  changed, and we have we have subscribed to changes for that device.
- *
- *  @param  ctx                 LibHal context
- *  @param  udi                 Univerisal Device Id
- *  @param  key                 Key of property
- */
-static void
-hal_property_modified (LibHalContext *ctx __attribute__((__unused__)),
-		       const char *udi, 
-		       const char *key,
-		       dbus_bool_t is_removed __attribute__((__unused__)), 
-		       dbus_bool_t is_added __attribute__((__unused__)))
-{
-	dbus_bool_t val;
-	GSList *i;
-	GSList *next;
-
-	if (g_strcasecmp (key, "volume.is_mounted") != 0)
-		return;
-
-	val = hal_device_get_property_bool (hal_ctx, udi, key);
-	if (val == TRUE) {
-		GSList *policy_udi;
-
-		dbg ("Mounted: %s\n", udi);
-
-		/* add to list of all volumes mounted during lifetime */
-		all_mounted_volumes = g_slist_append (all_mounted_volumes,
-						      g_strdup (udi));
-
-		policy_udi = g_slist_find_custom (mounted_volumes_policy_queue, 
-						  udi, 
-						  compare_func);
-		if (policy_udi != NULL) {
-			g_free (policy_udi->data);
-			mounted_volumes_policy_queue = g_slist_delete_link (mounted_volumes_policy_queue, 
-									    policy_udi);
-			gvm_device_autorun (udi);
-		}
-
-	} else {
-		dbg ("Unmounted: %s\n", udi);
-
-		/* remove from list of all volumes mounted during lifetime */
-
-		for (i=all_mounted_volumes; i != NULL; i = next) {
-			next = g_slist_next (i);
-			if (strcmp (udi, (const char *)i->data) == 0) {
-				g_free (i->data);
-				all_mounted_volumes = 
-					g_slist_delete_link (
-						all_mounted_volumes, i);
-				break;
-			}
-		}
-
-	}
-}
-
-/** Invoked when a device in the GDL emits a condition that cannot be
- *  expressed in a property (like when the processor is overheating)
- *
- *  @param  ctx                 LibHal context
- *  @param  udi                 Univerisal Device Id
- *  @param  condition_name      Name of condition
- *  @param  message             D-BUS message with parameters
- */
-static void
-hal_device_condition (LibHalContext *ctx __attribute__((__unused__)),
-		      const char *udi __attribute__((__unused__)), 
-		      const char *condition_name __attribute__((__unused__)),
-		      DBusMessage * message __attribute__((__unused__)))
-{
-}
-
-/** Invoked by libhal for integration with our mainloop. 
- *
- *  @param  ctx                 LibHal context
- *  @param  dbus_connection     D-BUS connection to integrate
- */
-static void
-hal_mainloop_integration (LibHalContext *ctx __attribute__((__unused__)),
-			  DBusConnection * dbus_connection)
-{
-	dbus_connection_setup_with_g_main (dbus_connection, NULL);
-}
-
-/** Internal HAL initialization function
- *
- * @functions			The LibHalFunctions to register as callbacks.
- * @return			The LibHalContext of the HAL connection or
- *				NULL on error.
- */
-static LibHalContext *
-gvm_do_hal_init (LibHalFunctions *functions)
-{
-	LibHalContext *ctx;
-	char **devices;
-	int nr;
-
-	ctx = hal_initialize (functions, FALSE);
-	if (!ctx) {
-		warn ("failed to initialize HAL!\n");
-		return NULL;
-	}
-
-	if (hal_device_property_watch_all (ctx)) {
-		warn ("failed to watch all HAL properties!\n");
-		hal_shutdown (ctx);
-		return NULL;
-	}
-
-	/*
-	 * Do something to ping the HAL daemon - the above functions will
-	 * succeed even if hald is not running, so long as DBUS is.  But we
-	 * want to exit silently if hald is not running, to behave on
-	 * pre-2.6 systems.
-	 */
-	devices = hal_get_all_devices (ctx, &nr);
-	if (!devices) {
-		warn ("seems that HAL is not running\n");
-		hal_shutdown (ctx);
-		return NULL;
-	}
-	hal_free_string_array (devices);
-
-	return ctx;
-}
-
-/** Attempt to mount all volumes; should be called on startup.
- *
- *  @param  ctx                 LibHal context
- */
-static void mount_all (LibHalContext *ctx)
-{
-	int i;
-	int num_volumes;
-	char **volumes;
-
-	if (!config.automount_media)
-		return;
-
-	volumes = hal_find_device_by_capability (ctx, "volume", &num_volumes);
-	for (i = 0; i < num_volumes; i++) {
-		char *device_file, *udi;
-
-		udi = volumes [i];
-
-		/* don't attempt to mount already mounted volumes */
-		if (!hal_device_property_exists (ctx, udi, 
-						"volume.is_mounted") ||
-		    hal_device_get_property_bool (ctx, udi, 
-						  "volume.is_mounted"))
-			continue;
-
-		/* only mount if the block device has a sensible filesystem */
-		if (!hal_device_property_exists (ctx, udi, "volume.fsusage"))
-			continue;
-		else {
-			char *fsusage;
-			fsusage = hal_device_get_property_string (ctx, udi,
-					"volume.fsusage");
-			if (strcmp (fsusage, "filesystem") != 0) {
-				hal_free_string (fsusage);
-				continue;
-			}
-			hal_free_string (fsusage);
-		}
-
-		device_file = hal_device_get_property_string (ctx, udi,
-							      "block.device");
-
-		if (device_file != NULL ) {
-			dbg ("mount_all: mounting %s\n", device_file);
-			gvm_device_mount (device_file);
-			hal_free_string (device_file);
-		} else
-			warn ("no device_file for udi=%s\n", udi);
-	}
-
-	hal_free_string_array (volumes);
-}
-
-/** Unmount all volumes that were mounted during the lifetime of this
- *  g-v-m instance
- *
- *  @param  ctx                 LibHal context
- */
-static void
-unmount_all (LibHalContext *ctx)
-{
-	GSList *i;
-	char *device_file;
-	char *udi;
+	GList *l;
+	GList *mounts_to_unmount;
+	GCancellable *cancellable;
+	guint timeout_id = 0;
 
 	dbg ("unmounting all volumes that we saw mounted in our life\n");
 
-	for (i = all_mounted_volumes; i != NULL; i = g_slist_next (i)) {
+	mounts_to_unmount = all_mounted_volumes;
+	all_mounted_volumes = NULL;
 
-		udi = i->data;
+	if (mounts_to_unmount == NULL)
+		return;
 
-		device_file = hal_device_get_property_string (ctx, udi,
-							      "block.device");
-		if (device_file != NULL ) {
+	cancellable = g_cancellable_new ();
+	unmount_pending = 0;
 
-			dbg ("unmount_all: unmounting %s\n", device_file);
+	for (l = mounts_to_unmount; l != NULL; l = l->next) {
+		GMount *mount = G_MOUNT (l->data);
 
-			gvm_device_unmount (device_file);
-			hal_free_string (device_file);
-		} else {
-			warn ("no device_file for udi=%s\n", udi);
+		if (g_mount_can_unmount (mount)) {
+			char *name = g_mount_get_name (mount);
+			dbg ("unmount_all: unmounting %s\n",
+			     name ? name : "(unknown)");
+			g_free (name);
+
+			unmount_pending++;
+			g_mount_unmount_with_operation (
+					mount, G_MOUNT_UNMOUNT_NONE,
+					NULL, cancellable,
+					gvm_unmount_cb, NULL);
 		}
 	}
-}
 
+	if (unmount_pending > 0) {
+		timeout_id = g_timeout_add_seconds (5, gvm_unmount_timeout_cb,
+						    cancellable);
+		while (unmount_pending > 0)
+			g_main_context_iteration (NULL, TRUE);
+		if (!g_cancellable_is_cancelled (cancellable))
+			g_source_remove (timeout_id);
+	}
+
+	g_object_unref (cancellable);
+	g_list_free_full (mounts_to_unmount, g_object_unref);
+}
 
 static int sigterm_unix_signal_pipe_fds[2];
 static GIOChannel *sigterm_iochn;
 
-static void 
+static void
 handle_sigterm (int value)
 {
-	static char marker[1] = {'S'};
+	static const char marker[1] = {'S'};
+	ssize_t written;
 
-	/* write a 'S' character to the other end to tell about
-	 * the signal. Note that 'the other end' is a GIOChannel thingy
-	 * that is only called from the mainloop - thus this is how we
-	 * defer this since UNIX signal handlers are evil
-	 *
-	 * Oh, and write(2) is indeed reentrant */
-	write (sigterm_unix_signal_pipe_fds[1], marker, 1);
+	/*
+	 * Write an 'S' character to the pipe so the GIOChannel watch in the
+	 * mainloop handles shutdown safely outside signal context.
+	 */
+	written = write (sigterm_unix_signal_pipe_fds[1], marker, 1);
+	(void) written;
 }
 
 static gboolean
-sigterm_iochn_data (GIOChannel *source, 
-		    GIOCondition condition, 
+sigterm_iochn_data (GIOChannel *source,
+		    GIOCondition condition,
 		    gpointer user_data)
 {
 	GError *err = NULL;
@@ -1073,27 +1044,26 @@ sigterm_iochn_data (GIOChannel *source,
 	gsize bytes_read;
 
 	/* Empty the pipe */
-	if (G_IO_STATUS_NORMAL != 
+	if (G_IO_STATUS_NORMAL !=
 	    g_io_channel_read_chars (source, data, 1, &bytes_read, &err)) {
 		warn ("Error emptying callout notify pipe: %s",
-		      err->message);
-		g_error_free (err);
-		goto out;
+		      err ? err->message : "unknown error");
+		g_clear_error (&err);
+		return TRUE;
 	}
 
 	dbg ("Received SIGTERM, initiating shutdown\n");
-	unmount_all (hal_ctx);
-	gtk_main_quit();
+	unmount_all ();
+	gtk_main_quit ();
 
-out:
 	return TRUE;
 }
 
 static void
-gvm_die (GnomeClient *client, gpointer user_data) 
+gvm_die (GnomeClient *client, gpointer user_data)
 {
 	dbg ("Received 'die', initiating shutdown\n");
-	unmount_all (hal_ctx);
+	unmount_all ();
 	gtk_main_quit ();
 }
 
@@ -1101,40 +1071,46 @@ int
 main (int argc, char *argv[])
 {
 	GnomeClient *client;
-	LibHalFunctions hal_functions = { hal_mainloop_integration,
-					  hal_device_added,
-					  hal_device_removed,
-					  hal_device_new_capability,
-					  hal_device_lost_capability,
-					  hal_property_modified,
-					  hal_device_condition };
+	guint sigterm_watch_id;
 
 	gnome_program_init (PACKAGE, VERSION, LIBGNOMEUI_MODULE,
 			    argc, argv, GNOME_PARAM_NONE);
 
-	bindtextdomain(PACKAGE, GNOMELOCALEDIR);
-	bind_textdomain_codeset(PACKAGE, "UTF-8");
-	textdomain(PACKAGE);
+	bindtextdomain (PACKAGE, GNOMELOCALEDIR);
+	bind_textdomain_codeset (PACKAGE, "UTF-8");
+	textdomain (PACKAGE);
 
 	client = gnome_master_client ();
-	if (gvm_get_clipboard ())
+	if (gvm_get_clipboard ()) {
 		gnome_client_set_restart_style (client, GNOME_RESTART_ANYWAY);
-	else {
+	} else {
 		gnome_client_set_restart_style (client, GNOME_RESTART_NEVER);
 		warn ("already running?\n");
 		return 1;
 	}
 
-	gtk_signal_connect (GTK_OBJECT (client), "die",
-			    GTK_SIGNAL_FUNC (gvm_die), NULL);
-
-	hal_ctx = gvm_do_hal_init (&hal_functions);
-	if (!hal_ctx)
-		return 1;
+	g_signal_connect (client, "die", G_CALLBACK (gvm_die), NULL);
 
 	gvm_init_config ();
 
-	/* SIGTERM handling via pipes  */
+	volume_monitor = g_volume_monitor_get ();
+	if (volume_monitor == NULL) {
+		warn ("failed to initialize GVolumeMonitor\n");
+		return 1;
+	}
+
+	g_signal_connect (volume_monitor, "volume-added",
+			  G_CALLBACK (gvm_on_volume_added), NULL);
+	g_signal_connect (volume_monitor, "mount-added",
+			  G_CALLBACK (gvm_on_mount_added), NULL);
+	g_signal_connect (volume_monitor, "mount-removed",
+			  G_CALLBACK (gvm_on_mount_removed), NULL);
+	g_signal_connect (volume_monitor, "drive-connected",
+			  G_CALLBACK (gvm_on_drive_connected), NULL);
+	g_signal_connect (volume_monitor, "drive-eject-button",
+			  G_CALLBACK (gvm_on_drive_eject_button), NULL);
+
+	/* SIGTERM handling via pipes */
 	if (pipe (sigterm_unix_signal_pipe_fds) != 0) {
 		warn ("Could not setup pipe, errno=%d", errno);
 		return 1;
@@ -1144,12 +1120,27 @@ main (int argc, char *argv[])
 		warn ("Could not create GIOChannel");
 		return 1;
 	}
-	g_io_add_watch (sigterm_iochn, G_IO_IN, sigterm_iochn_data, NULL);
+	sigterm_watch_id = g_io_add_watch (sigterm_iochn, G_IO_IN,
+					   sigterm_iochn_data, NULL);
 	signal (SIGTERM, handle_sigterm);
 
-	mount_all (hal_ctx);
+	mount_all (volume_monitor);
 
 	gtk_main ();
+
+	g_source_remove (sigterm_watch_id);
+	g_io_channel_unref (sigterm_iochn);
+	close (sigterm_unix_signal_pipe_fds[0]);
+	close (sigterm_unix_signal_pipe_fds[1]);
+
+	g_list_free_full (startup_mount_volumes, g_object_unref);
+	startup_mount_volumes = NULL;
+	g_list_free_full (all_mounted_volumes, g_object_unref);
+	all_mounted_volumes = NULL;
+
+	g_clear_object (&volume_monitor);
+	gvm_free_config_strings ();
+	g_clear_object (&config.client);
 
 	return 0;
 }

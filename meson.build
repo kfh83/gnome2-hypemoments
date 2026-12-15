@@ -78,6 +78,7 @@ foreach component : [
 	'totem',
 	'gnome-games',
 	'evolution-webcal',
+	'gnome-volume-manager',
 ]
 	subproject(component)
 endforeach
