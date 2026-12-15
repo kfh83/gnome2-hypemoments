@@ -883,31 +883,9 @@ MetaColorSpec*
 meta_color_spec_new (MetaColorSpecType type)
 {
   MetaColorSpec *spec;
-  MetaColorSpec dummy;
-  int size;
 
-  size = G_STRUCT_OFFSET (MetaColorSpec, data);
-
-  switch (type)
-    {
-    case META_COLOR_SPEC_BASIC:
-      size += sizeof (dummy.data.basic);
-      break;
-
-    case META_COLOR_SPEC_GTK:
-      size += sizeof (dummy.data.gtk);
-      break;
-
-    case META_COLOR_SPEC_BLEND:
-      size += sizeof (dummy.data.blend);
-      break;
-
-    case META_COLOR_SPEC_SHADE:
-      size += sizeof (dummy.data.shade);
-      break;
-    }
-
-  spec = g_malloc0 (size);
+  /* The whole struct, because its fields are read through a MetaColorSpec pointer. */
+  spec = g_new0 (MetaColorSpec, 1);
 
   spec->type = type;
 
@@ -1928,8 +1906,8 @@ do_operations (PosExpr *exprs,
            */
           if ((i+2) < *n_exprs)
             {
-              g_memmove (&exprs[i], &exprs[i+2],
-                         sizeof (PosExpr) * (*n_exprs - i - 2));
+              memmove (&exprs[i], &exprs[i+2],
+                       sizeof (PosExpr) * (*n_exprs - i - 2));
             }
 
           *n_exprs -= 2;
@@ -2531,7 +2509,7 @@ meta_draw_op_free (MetaDrawOp *op)
 
     case META_DRAW_RECTANGLE:
       if (op->data.rectangle.color_spec)
-        g_free (op->data.rectangle.color_spec);
+        meta_color_spec_free (op->data.rectangle.color_spec);
       g_free (op->data.rectangle.x);
       g_free (op->data.rectangle.y);
       g_free (op->data.rectangle.width);
@@ -2540,7 +2518,7 @@ meta_draw_op_free (MetaDrawOp *op)
 
     case META_DRAW_ARC:
       if (op->data.arc.color_spec)
-        g_free (op->data.arc.color_spec);
+        meta_color_spec_free (op->data.arc.color_spec);
       g_free (op->data.arc.x);
       g_free (op->data.arc.y);
       g_free (op->data.arc.width);
@@ -4875,7 +4853,7 @@ meta_theme_draw_menu_icon (MetaTheme          *theme,
   MetaDrawInfo info;
   MetaDrawOpList *op_list;
   
-  g_return_if_fail (type < META_BUTTON_TYPE_LAST);  
+  g_return_if_fail (type < META_MENU_ICON_TYPE_LAST);
 
   op_list = get_menu_icon (theme, type,
                            GTK_WIDGET_STATE (widget));
@@ -5717,6 +5695,8 @@ meta_gtk_arrow_to_string (GtkArrowType arrow)
       return "left";
     case GTK_ARROW_RIGHT:
       return "right";
+    case GTK_ARROW_NONE: /* not part of the theme format */
+      break;
     }
 
   return "<unknown>";

@@ -689,9 +689,8 @@ meta_screen_free (MetaScreen *screen)
   meta_screen_ungrab_keys (screen);
 
 #ifdef HAVE_STARTUP_NOTIFICATION
-  g_slist_foreach (screen->startup_sequences,
-                   (GFunc) sn_startup_sequence_unref, NULL);
-  g_slist_free (screen->startup_sequences);
+  g_slist_free_full (screen->startup_sequences,
+                     (GDestroyNotify) sn_startup_sequence_unref);
   screen->startup_sequences = NULL;
 
   if (screen->startup_sequence_timeout != 0)
@@ -750,8 +749,8 @@ meta_screen_manage_all_windows (MetaScreen *screen)
 {
   Window ignored1, ignored2;
   Window *children;
-  int n_children;
-  int i;
+  unsigned int n_children;
+  unsigned int i;
 
   /* Must grab server to avoid obvious race condition */
   meta_display_grab (screen->display);
@@ -1739,7 +1738,7 @@ set_workspace_names (MetaScreen *screen)
                    screen->display->atom_net_desktop_names,
 		   screen->display->atom_utf8_string,
                    8, PropModeReplace,
-		   flattened->str, flattened->len);
+		   (const unsigned char *) flattened->str, flattened->len);
   meta_error_trap_pop (screen->display, FALSE);
   
   g_string_free (flattened, TRUE);
@@ -2107,7 +2106,7 @@ meta_screen_calc_workspace_layout (MetaScreen          *screen,
 
   if (i != grid_area)
     meta_bug ("did not fill in the whole workspace grid in %s (%d filled)\n",
-              G_GNUC_FUNCTION, i);
+              G_STRFUNC, i);
   
   current_row = 0;
   current_col = 0;
@@ -2378,7 +2377,7 @@ remove_sequence (MetaScreen        *screen,
 typedef struct
 {
   GSList *list;
-  GTimeVal now;
+  gint64 now; /* wall-clock microseconds, the clock startup notification records */
 } CollectTimedOutData;
 
 /* This should be fairly long, as it should never be required unless
@@ -2400,8 +2399,7 @@ collect_timed_out_foreach (void *element,
   sn_startup_sequence_get_last_active_time (sequence, &tv_sec, &tv_usec);
 
   elapsed =
-    ((((double)ctod->now.tv_sec - tv_sec) * G_USEC_PER_SEC +
-      (ctod->now.tv_usec - tv_usec))) / 1000.0;
+    (ctod->now - ((gint64) tv_sec * G_USEC_PER_SEC + tv_usec)) / 1000.0;
 
   meta_topic (META_DEBUG_STARTUP,
               "Sequence used %g seconds vs. %g max: %s\n",
@@ -2420,7 +2418,7 @@ startup_sequence_timeout (void *data)
   GSList *tmp;
   
   ctod.list = NULL;
-  g_get_current_time (&ctod.now);
+  ctod.now = g_get_real_time ();
   g_slist_foreach (screen->startup_sequences,
                    collect_timed_out_foreach,
                    &ctod);

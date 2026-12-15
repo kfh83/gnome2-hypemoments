@@ -216,7 +216,7 @@ async_get_property_handler (Display *dpy,
   dd = (AgPerDisplayData*) data;
   
 #if 0
-  printf ("%s: seeing request seq %ld buflen %d\n", __FUNCTION__,
+  printf ("%s: seeing request seq %ld buflen %d\n", G_STRFUNC,
           dpy->last_request_read, len);
 #endif
   
@@ -241,7 +241,7 @@ async_get_property_handler (Display *dpy,
       
 #ifdef DEBUG_SPEW
       printf ("%s: error code = %d (ignoring error, eating %d bytes, generic.length = %ld)\n",
-              __FUNCTION__, task->error, (SIZEOF (xError) - bytes_read),
+              G_STRFUNC, task->error, (SIZEOF (xError) - bytes_read),
               rep->generic.length);
 #endif
 
@@ -267,7 +267,7 @@ async_get_property_handler (Display *dpy,
 
 #ifdef DEBUG_SPEW
   printf ("%s: already read %d bytes reading %d more for total of %d; generic.length = %ld\n",
-          __FUNCTION__, bytes_read, (SIZEOF (xGetPropertyReply) - bytes_read) >> 2,
+          G_STRFUNC, bytes_read, (SIZEOF (xGetPropertyReply) - bytes_read) >> 2,
           SIZEOF (xGetPropertyReply), rep->generic.length);
 #endif
 
@@ -283,7 +283,7 @@ async_get_property_handler (Display *dpy,
 
 #ifdef DEBUG_SPEW
   printf ("%s: have reply propertyType = %ld format = %d n_items = %ld\n",
-          __FUNCTION__, reply->propertyType, reply->format, reply->nItems);
+          G_STRFUNC, reply->propertyType, reply->format, reply->nItems);
 #endif
 
   assert (task->data == NULL);
@@ -320,10 +320,10 @@ async_get_property_handler (Display *dpy,
             {
 #ifdef DEBUG_SPEW
               printf ("%s: already read %d bytes using %ld, more eating %ld more\n",
-                      __FUNCTION__, bytes_read, nbytes, netbytes);
+                      G_STRFUNC, bytes_read, nbytes, netbytes);
 #endif
               /* _XReadPad (dpy, (char *) task->data, netbytes); */
-              _XGetAsyncData (dpy, task->data, buf, len,
+              _XGetAsyncData (dpy, (char *) task->data, buf, len,
                               bytes_read, nbytes,
                               netbytes);
             }
@@ -338,10 +338,10 @@ async_get_property_handler (Display *dpy,
             {
 #ifdef DEBUG_SPEW
               printf ("%s: already read %d bytes using %ld more, eating %ld more\n",
-                      __FUNCTION__, bytes_read, nbytes, netbytes);
+                      G_STRFUNC, bytes_read, nbytes, netbytes);
 #endif
               /* _XRead16Pad (dpy, (short *) task->data, netbytes); */
-              _XGetAsyncData (dpy, task->data, buf, len,
+              _XGetAsyncData (dpy, (char *) task->data, buf, len,
                               bytes_read, nbytes, netbytes);
             }
           break;
@@ -355,7 +355,7 @@ async_get_property_handler (Display *dpy,
             {
 #ifdef DEBUG_SPEW
               printf ("%s: already read %d bytes using %ld more, eating %ld more\n",
-                      __FUNCTION__, bytes_read, nbytes, netbytes);
+                      G_STRFUNC, bytes_read, nbytes, netbytes);
 #endif
 
               /* We have to copy the XGetWindowProperty() crackrock
@@ -370,7 +370,7 @@ async_get_property_handler (Display *dpy,
                   /* Store the 32-bit values in the end of the array */
                   netdata = task->data + nbytes / 2;
 
-                  _XGetAsyncData (dpy, netdata, buf, len,
+                  _XGetAsyncData (dpy, (char *) netdata, buf, len,
                                   bytes_read, netbytes,
                                   netbytes);
 
@@ -388,7 +388,7 @@ async_get_property_handler (Display *dpy,
               else
                 {
                   /* Here the wire format matches our actual format */
-                  _XGetAsyncData (dpy, task->data, buf, len,
+                  _XGetAsyncData (dpy, (char *) task->data, buf, len,
                                   bytes_read, netbytes,
                                   netbytes);
                 }
@@ -433,7 +433,7 @@ async_get_property_handler (Display *dpy,
 
 #ifdef DEBUG_SPEW
           printf ("%s: already read %d bytes eating %ld\n",
-                  __FUNCTION__, bytes_read, netbytes);
+                  G_STRFUNC, bytes_read, netbytes);
 #endif
           /* _XEatData (dpy, (unsigned long) netbytes); */
           _XGetAsyncData (dpy, NULL, buf, len,
@@ -447,7 +447,7 @@ async_get_property_handler (Display *dpy,
     }
 
 #ifdef DEBUG_SPEW
-  printf ("%s: have data\n", __FUNCTION__);
+  printf ("%s: have data\n", G_STRFUNC);
 #endif
 
   task->actual_type = reply->propertyType;

@@ -247,7 +247,7 @@ io_from_ping_dialog (GIOChannel   *channel,
   if (condition & G_IO_IN)
     {
       char *str;
-      int len;
+      gsize len;
       GError *err;
 
       /* Go ahead and block for all data from child */
@@ -266,7 +266,7 @@ io_from_ping_dialog (GIOChannel   *channel,
         }
 
       meta_topic (META_DEBUG_PING,
-                  "Read %d bytes strlen %d \"%s\" from child\n",
+                  "Read %" G_GSIZE_FORMAT " bytes strlen %" G_GSIZE_FORMAT " \"%s\" from child\n",
                   len, str ? strlen (str) : 0, str ? str : "NULL");
       
       if (len > 0)
@@ -498,7 +498,7 @@ meta_window_present_delete_dialog (MetaWindow *window)
 
           if (w->xtransient_for == window->xwindow &&
               w->res_class &&
-              g_strcasecmp (w->res_class, "metacity-dialog") == 0)
+              g_ascii_strcasecmp (w->res_class, "metacity-dialog") == 0)
             {
               meta_window_activate (w,
                                     meta_display_get_current_time (w->display));

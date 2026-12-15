@@ -31,9 +31,7 @@
 
 #include "eggaccelerators.h"
 
-#include "inlinepixbufs.h"
 
-#include <pango/pangox.h>
 
 #include <string.h>
 
@@ -584,10 +582,6 @@ meta_ui_pop_delay_exposes  (MetaUI *ui)
   meta_frames_pop_delay_exposes (ui->frames);
 }
 
-#ifdef HAVE_GDK_PIXBUF_NEW_FROM_STREAM
-#define gdk_pixbuf_new_from_inline gdk_pixbuf_new_from_stream
-#endif
-
 GdkPixbuf*
 meta_ui_get_default_window_icon (MetaUI *ui)
 {
@@ -597,9 +591,8 @@ meta_ui_get_default_window_icon (MetaUI *ui)
     {
       GdkPixbuf *base;
 
-      base = gdk_pixbuf_new_from_inline (-1, default_icon_data,
-                                         FALSE,
-                                         NULL);
+      base = gdk_pixbuf_new_from_resource ("/org/gnome/metacity/default_icon.png",
+                                           NULL);
 
       g_assert (base);
 
@@ -625,9 +618,8 @@ meta_ui_get_default_mini_icon (MetaUI *ui)
     {
       GdkPixbuf *base;
 
-      base = gdk_pixbuf_new_from_inline (-1, default_icon_data,
-                                         FALSE,
-                                         NULL);
+      base = gdk_pixbuf_new_from_resource ("/org/gnome/metacity/default_icon.png",
+                                           NULL);
 
       g_assert (base);
 
@@ -855,7 +847,7 @@ meta_ui_window_is_widget (MetaUI *ui,
 typedef struct
 {
   char *stock_id;
-  const guint8 *icon_data;
+  const char *resource_path;
 } MetaStockIcon;
 
 static void
@@ -866,9 +858,9 @@ meta_stock_icons_init (void)
 
   MetaStockIcon items[] =
   {
-    { METACITY_STOCK_DELETE,   stock_delete_data   },
-    { METACITY_STOCK_MINIMIZE, stock_minimize_data },
-    { METACITY_STOCK_MAXIMIZE, stock_maximize_data }
+    { METACITY_STOCK_DELETE,   "/org/gnome/metacity/stock_delete.png"   },
+    { METACITY_STOCK_MINIMIZE, "/org/gnome/metacity/stock_minimize.png" },
+    { METACITY_STOCK_MAXIMIZE, "/org/gnome/metacity/stock_maximize.png" }
   };
 
   factory = gtk_icon_factory_new ();
@@ -879,9 +871,8 @@ meta_stock_icons_init (void)
       GtkIconSet *icon_set;
       GdkPixbuf *pixbuf;
 
-      pixbuf = gdk_pixbuf_new_from_inline (-1, items[i].icon_data,
-					   FALSE,
-					   NULL);
+      pixbuf = gdk_pixbuf_new_from_resource (items[i].resource_path, NULL);
+      g_assert (pixbuf);
 
       icon_set = gtk_icon_set_new_from_pixbuf (pixbuf);
       gtk_icon_factory_add (factory, items[i].stock_id, icon_set);

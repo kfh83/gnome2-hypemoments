@@ -678,23 +678,23 @@ desktop_cb (gpointer             callback_data,
 
 static GtkItemFactoryEntry menu_items[] =
 {
-  { "/_Windows",              NULL,         NULL,                     0, "<Branch>" },
-  { "/Windows/tearoff",       NULL,         NULL,                     0, "<Tearoff>" },
-  { "/Windows/_Dialog",       "<control>d",  dialog_cb,               0, NULL },
-  { "/Windows/_Modal dialog", NULL,          modal_dialog_cb,         0, NULL },
-  { "/Windows/_Parentless dialog", NULL,     no_parent_dialog_cb,     0, NULL },
-  { "/Windows/_Utility",      "<control>u",  utility_cb,              0, NULL },
-  { "/Windows/_Splashscreen", "<control>s",  splashscreen_cb,         0, NULL },
-  { "/Windows/_Top dock",     NULL,          dock_cb,                 DOCK_TOP, NULL },
-  { "/Windows/_Bottom dock",  NULL,          dock_cb,                 DOCK_BOTTOM, NULL },
-  { "/Windows/_Left dock",    NULL,          dock_cb,                 DOCK_LEFT, NULL },
-  { "/Windows/_Right dock",   NULL,          dock_cb,                 DOCK_RIGHT, NULL },
-  { "/Windows/_All docks",    NULL,          dock_cb,                 DOCK_ALL, NULL },
-  { "/Windows/Des_ktop",      NULL,          desktop_cb,              0, NULL },
-  { "/Windows/Me_nu",         NULL,          menu_cb,                 0, NULL },
-  { "/Windows/Tool_bar",      NULL,          toolbar_cb,              0, NULL },
-  { "/Windows/Override Redirect",      NULL,          override_redirect_cb,              0, NULL },
-  { "/Windows/Border Only",      NULL,          border_only_cb,              0, NULL }
+  { "/_Windows",              NULL,         NULL,                     0, "<Branch>", NULL },
+  { "/Windows/tearoff",       NULL,         NULL,                     0, "<Tearoff>", NULL },
+  { "/Windows/_Dialog",       "<control>d",  dialog_cb,               0, NULL, NULL },
+  { "/Windows/_Modal dialog", NULL,          modal_dialog_cb,         0, NULL, NULL },
+  { "/Windows/_Parentless dialog", NULL,     no_parent_dialog_cb,     0, NULL, NULL },
+  { "/Windows/_Utility",      "<control>u",  utility_cb,              0, NULL, NULL },
+  { "/Windows/_Splashscreen", "<control>s",  splashscreen_cb,         0, NULL, NULL },
+  { "/Windows/_Top dock",     NULL,          dock_cb,                 DOCK_TOP, NULL, NULL },
+  { "/Windows/_Bottom dock",  NULL,          dock_cb,                 DOCK_BOTTOM, NULL, NULL },
+  { "/Windows/_Left dock",    NULL,          dock_cb,                 DOCK_LEFT, NULL, NULL },
+  { "/Windows/_Right dock",   NULL,          dock_cb,                 DOCK_RIGHT, NULL, NULL },
+  { "/Windows/_All docks",    NULL,          dock_cb,                 DOCK_ALL, NULL, NULL },
+  { "/Windows/Des_ktop",      NULL,          desktop_cb,              0, NULL, NULL },
+  { "/Windows/Me_nu",         NULL,          menu_cb,                 0, NULL, NULL },
+  { "/Windows/Tool_bar",      NULL,          toolbar_cb,              0, NULL, NULL },
+  { "/Windows/Override Redirect",      NULL,          override_redirect_cb,              0, NULL, NULL },
+  { "/Windows/Border Only",      NULL,          border_only_cb,              0, NULL, NULL }
 };
 
 static void
@@ -895,7 +895,7 @@ do_appwindow (void)
       
   contents = gtk_text_view_new ();
   gtk_text_view_set_wrap_mode (GTK_TEXT_VIEW (contents),
-                               PANGO_WRAP_WORD);
+                               GTK_WRAP_WORD);
       
   gtk_container_add (GTK_CONTAINER (sw),
                      contents);

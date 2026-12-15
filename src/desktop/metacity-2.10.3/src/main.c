@@ -86,22 +86,24 @@ version (void)
 static char *
 find_accessibility_module (const char *libname)
 {
-  char *path;
+  /* The modules installed with the desktop come first, then the ones that came with GTK. */
+  const char *folders[] = { METACITY_LIBDIR "/gtk-2.0/modules", GTK_MODULES_DIR };
   char *fname;
   char *retval;
+  size_t i;
 
   retval = NULL;
-  
   fname = g_strconcat (libname, "." G_MODULE_SUFFIX, NULL);
-  path = g_strconcat (METACITY_LIBDIR"/gtk-2.0/modules", G_DIR_SEPARATOR_S, fname, NULL);
 
-  if (g_file_test (path, G_FILE_TEST_EXISTS))
-    retval = path;
-
-  if (path)
-    retval = path;
-  else
-    g_free (path);
+  for (i = 0; i < G_N_ELEMENTS (folders) && retval == NULL; i++)
+    {
+      retval = g_build_filename (folders[i], fname, NULL);
+      if (!g_file_test (retval, G_FILE_TEST_EXISTS))
+        {
+          g_free (retval);
+          retval = NULL;
+        }
+    }
 
   g_free (fname);
 
@@ -208,7 +210,7 @@ main (int argc, char **argv)
     char buf[256];
     GDate d;
     g_date_clear (&d, 1);
-    g_date_set_time (&d, time (NULL));
+    g_date_set_time_t (&d, time (NULL));
     g_date_strftime (buf, sizeof (buf), "%x", &d);
     meta_verbose ("Metacity version %s running on %s\n", VERSION, buf);
   }
@@ -341,8 +343,6 @@ main (int argc, char **argv)
       /* DO NOT FREE display_name, putenv() sucks */
     }  
   
-  g_type_init ();
-
 #ifdef HAVE_SHAPE
   meta_verbose ("Compiled with shape extension\n");
 #else
@@ -483,7 +483,7 @@ main (int argc, char **argv)
       accessibility_invoke (TRUE);
   }
 
-  g_main_run (meta_main_loop);
+  g_main_loop_run (meta_main_loop);
 
   {
     GSList *displays;
@@ -539,8 +539,8 @@ meta_quit (MetaExitCode code)
 {
   meta_exit_code = code;
 
-  if (g_main_is_running (meta_main_loop))
-    g_main_quit (meta_main_loop);
+  if (g_main_loop_is_running (meta_main_loop))
+    g_main_loop_quit (meta_main_loop);
 }
 
 void

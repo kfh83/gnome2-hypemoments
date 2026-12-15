@@ -946,7 +946,7 @@ raise_window_relative_to_managed_windows (MetaScreen *screen,
 
   Window ignored1, ignored2;
   Window *children;
-  int n_children;
+  unsigned int n_children;
   int i;
 
   /* Normally XQueryTree() means "must grab server" but here
@@ -972,7 +972,7 @@ raise_window_relative_to_managed_windows (MetaScreen *screen,
    * find the topmost managed child, then configure
    * our window to be above it.
    */
-  i = n_children - 1;
+  i = (int) n_children - 1;
   while (i >= 0)
     {
       if (children[i] == xwindow)
@@ -1116,7 +1116,8 @@ meta_stack_sync_to_server (MetaStack *stack)
       const int new_len = root_children_stacked->len;
       const Window *oldp = old_stack;
       const Window *newp = new_stack;
-      const Window *old_end = old_stack + old_len;
+      /* An empty array may have no buffer, and pointer math on NULL is undefined. */
+      const Window *old_end = old_len > 0 ? old_stack + old_len : old_stack;
       const Window *new_end = new_stack + new_len;
       Window last_window = None;
       
@@ -1203,14 +1204,14 @@ meta_stack_sync_to_server (MetaStack *stack)
                    stack->screen->display->atom_net_client_list,
                    XA_WINDOW,
                    32, PropModeReplace,
-                   stack->windows->data,
+                   (const unsigned char *) stack->windows->data,
                    stack->windows->len);
   XChangeProperty (stack->screen->display->xdisplay,
                    stack->screen->xroot,
                    stack->screen->display->atom_net_client_list_stacking,
                    XA_WINDOW,
                    32, PropModeReplace,
-                   stacked->data,
+                   (const unsigned char *) stacked->data,
                    stacked->len);
 
   g_array_free (stacked, TRUE);

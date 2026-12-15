@@ -366,8 +366,7 @@ meta_window_new_with_attrs (MetaDisplay       *display,
 #ifdef HAVE_XSYNC
   window->sync_request_counter = None;
   window->sync_request_serial = 0;
-  window->sync_request_time.tv_sec = 0;
-  window->sync_request_time.tv_usec = 0;
+  window->sync_request_time = 0;
 #endif
   
   window->screen = NULL;
@@ -1703,7 +1702,6 @@ window_state_on_map (MetaWindow *window,
 void
 meta_window_show (MetaWindow *window)
 {
-  gboolean did_placement;
   gboolean did_show;
   gboolean takes_focus_on_map;
   gboolean place_on_top_on_map;
@@ -1713,7 +1711,6 @@ meta_window_show (MetaWindow *window)
               window->desc, window->shaded, window->iconic, window->placed);
 
   did_show = FALSE;
-  did_placement = FALSE;
   window_state_on_map (window, &takes_focus_on_map, &place_on_top_on_map);
 
   meta_topic (META_DEBUG_WINDOW_STATE,
@@ -1770,7 +1767,6 @@ meta_window_show (MetaWindow *window)
        * still get placed when they are ultimately shown.
        */
       window->placed = TRUE;
-      did_placement = TRUE;
 
       /* Don't want to accidentally reuse the fact that we had been denied
        * focus in any future constraints unless we're denied focus again.
@@ -2490,7 +2486,7 @@ send_sync_request (MetaWindow *window)
   XSendEvent (window->display->xdisplay,
 	      window->xwindow, False, 0, (XEvent*) &ev);
 
-  g_get_current_time (&window->sync_request_time);
+  window->sync_request_time = g_get_monotonic_time ();
 }
 #endif
 
@@ -2828,8 +2824,7 @@ meta_window_move_resize_internal (MetaWindow  *window,
 #ifdef HAVE_XSYNC
       if (window->sync_request_counter != None &&
 	  window->display->grab_sync_request_alarm != None &&
-	  window->sync_request_time.tv_usec == 0 &&
-	  window->sync_request_time.tv_sec == 0)
+	  window->sync_request_time == 0)
 	{
 	  send_sync_request (window);
 	}
@@ -6117,7 +6112,7 @@ menu_callback (MetaWindowMenu *menu,
                                      meta_display_get_current_time (window->display));
           break;
           
-        case 0:
+        case META_MENU_OP_NONE:
           /* nothing */
           break;
           
@@ -6272,39 +6267,22 @@ meta_window_show_menu (MetaWindow *window,
   meta_ui_window_menu_popup (menu, root_x, root_y, button, timestamp);
 }
 
-static double
-timeval_to_ms (const GTimeVal *timeval)
-{
-  return (timeval->tv_sec * G_USEC_PER_SEC + timeval->tv_usec) / 1000.0;
-}
-
-static double
-time_diff (const GTimeVal *first,
-	   const GTimeVal *second)
-{
-  double first_ms = timeval_to_ms (first);
-  double second_ms = timeval_to_ms (second);
-
-  return first_ms - second_ms;
-}
-
 static gboolean
 check_moveresize_frequency (MetaWindow *window, 
 			    gdouble    *remaining)
 {
-  GTimeVal current_time;
+  gint64 current_time;
   
-  g_get_current_time (&current_time);
+  current_time = g_get_monotonic_time ();
 
 #ifdef HAVE_XSYNC
   if (!window->disable_sync &&
       window->display->grab_sync_request_alarm != None)
     {
-      if (window->sync_request_time.tv_sec != 0 ||
-	  window->sync_request_time.tv_usec != 0)
+      if (window->sync_request_time != 0)
 	{
 	  double elapsed =
-	    time_diff (&current_time, &window->sync_request_time);
+	    (current_time - window->sync_request_time) / 1000.0;
 
 	  if (elapsed < 1000.0)
 	    {
@@ -6340,7 +6318,7 @@ check_moveresize_frequency (MetaWindow *window,
       const double ms_between_resizes = 1000.0 / max_resizes_per_second;
       double elapsed;
 
-      elapsed = time_diff (&current_time, &window->display->grab_last_moveresize_time);
+      elapsed = (current_time - window->display->grab_last_moveresize_time) / 1000.0;
 
       if (elapsed >= 0.0 && elapsed < ms_between_resizes)
 	{
@@ -6647,7 +6625,7 @@ update_resize (MetaWindow *window,
   if (window->rect.width != old.width &&
       window->rect.height != old.height)
     {
-      g_get_current_time (&window->display->grab_last_moveresize_time);
+      window->display->grab_last_moveresize_time = g_get_monotonic_time ();
     }
 }
 
@@ -6745,8 +6723,7 @@ meta_window_handle_mouse_grab_op_event (MetaWindow *window,
        * busy with a pagefault or a long computation).
        */
       window->disable_sync = FALSE;
-      window->sync_request_time.tv_sec = 0;
-      window->sync_request_time.tv_usec = 0;
+      window->sync_request_time = 0;
       
       /* This means we are ready for another configure. */
       switch (window->display->grab_op)

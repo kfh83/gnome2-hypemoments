@@ -1137,7 +1137,7 @@ parse_toplevel_element (GMarkupParseContext  *context,
         }
       
       info->menu_icon_type = meta_menu_icon_type_from_string (function);
-      if (info->menu_icon_type == META_BUTTON_TYPE_LAST)
+      if (info->menu_icon_type == META_MENU_ICON_TYPE_LAST)
         {
           set_error (error, context, G_MARKUP_ERROR, G_MARKUP_ERROR_PARSE,
                      _("Unknown function \"%s\" for menu icon"),

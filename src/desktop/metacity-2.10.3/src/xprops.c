@@ -391,7 +391,7 @@ utf8_string_from_results (GetPropertyResults *results,
     return FALSE;
 
   if (results->n_items > 0 &&
-      !g_utf8_validate (results->prop, results->n_items, NULL))
+      !g_utf8_validate ((const char *) results->prop, results->n_items, NULL))
     {
       char *name;
 
@@ -468,7 +468,7 @@ utf8_list_from_results (GetPropertyResults *results,
   
   retval = g_new0 (char*, n_strings + 1);
 
-  p = results->prop;
+  p = (const char *) results->prop;
   i = 0;
   while (i < n_strings)
     {
@@ -770,12 +770,12 @@ class_hint_from_results (GetPropertyResults *results,
       return FALSE;
     }
   
-  strcpy (class_hint->res_name, results->prop);
+  strcpy (class_hint->res_name, (const char *) results->prop);
 
   if (len_name == (int) results->n_items)
     len_name--;
   
-  len_class = strlen (results->prop + len_name + 1);
+  len_class = strlen ((const char *) results->prop + len_name + 1);
   
   if (! (class_hint->res_class = ag_Xmalloc(len_class+1)))
     {
@@ -786,7 +786,7 @@ class_hint_from_results (GetPropertyResults *results,
       return FALSE;
     }
   
-  strcpy (class_hint->res_class, results->prop + len_name + 1);
+  strcpy (class_hint->res_class, (const char *) results->prop + len_name + 1);
 
   XFree (results->prop);
   results->prop = NULL;
@@ -950,7 +950,7 @@ meta_prop_get_values (MetaDisplay   *display,
                * property notify on an atom we don't care about.
                */
               if (values[i].atom != None)
-                meta_bug ("META_PROP_VALUE_INVALID requested in %s\n", G_GNUC_FUNCTION);
+                meta_bug ("META_PROP_VALUE_INVALID requested in %s\n", G_STRFUNC);
               break;
             case META_PROP_VALUE_UTF8_LIST:
             case META_PROP_VALUE_UTF8:
@@ -1000,7 +1000,7 @@ meta_prop_get_values (MetaDisplay   *display,
   
   /* Get replies for all our tasks */
   meta_topic (META_DEBUG_SYNC, "Syncing to get %d GetProperty replies in %s\n",
-              n_values, G_GNUC_FUNCTION);
+              n_values, G_STRFUNC);
   XSync (display->xdisplay, False);
   
   /* Collect results, should arrive in order requested */

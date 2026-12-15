@@ -1525,9 +1525,6 @@ text_handler           (GMarkupParseContext *context,
                         gpointer             user_data,
                         GError             **error)
 {
-  ParseData *pd;
-
-  pd = user_data;
   
   /* Right now we don't have any elements where we care about their
    * content

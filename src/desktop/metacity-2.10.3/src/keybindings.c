@@ -36,9 +36,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#ifdef HAVE_XKB
-#include <X11/XKBlib.h>
-#endif
+#include <X11/XKBlib.h> /* XkbKeycodeToKeysym is used in every configuration */
 
 static gboolean all_bindings_disabled = FALSE;
 
@@ -375,9 +373,9 @@ static const MetaKeyHandler window_handlers[] = {
   { META_KEYBINDING_TOGGLE_SHADE, handle_toggle_shade, NULL },
   { META_KEYBINDING_CLOSE, handle_close_window, NULL },
   { META_KEYBINDING_MINIMIZE, handle_minimize_window, NULL },
-  { META_KEYBINDING_BEGIN_MOVE, handle_begin_move, },
-  { META_KEYBINDING_BEGIN_RESIZE, handle_begin_resize, },
-  { META_KEYBINDING_TOGGLE_STICKY, handle_toggle_sticky, },
+  { META_KEYBINDING_BEGIN_MOVE, handle_begin_move, NULL },
+  { META_KEYBINDING_BEGIN_RESIZE, handle_begin_resize, NULL },
+  { META_KEYBINDING_TOGGLE_STICKY, handle_toggle_sticky, NULL },
   { META_KEYBINDING_MOVE_WORKSPACE_1, handle_move_to_workspace,
     GINT_TO_POINTER (0) },
   { META_KEYBINDING_MOVE_WORKSPACE_2, handle_move_to_workspace,
@@ -881,9 +879,13 @@ meta_display_init_keys (MetaDisplay *display)
   display->window_bindings = NULL;
   display->n_window_bindings = 0;
 
-  XDisplayKeycodes (display->xdisplay,
-                    &display->min_keycode,
-                    &display->max_keycode);
+  {
+    int min_keycode, max_keycode; /* the types XDisplayKeycodes writes */
+
+    XDisplayKeycodes (display->xdisplay, &min_keycode, &max_keycode);
+    display->min_keycode = (unsigned int) min_keycode;
+    display->max_keycode = (unsigned int) max_keycode;
+  }
 
   meta_topic (META_DEBUG_KEYBINDINGS,
               "Display has keycode range %d to %d\n",
@@ -1581,7 +1583,7 @@ meta_display_process_key_event (MetaDisplay *display,
   
   /* window may be NULL */
   
-  keysym = XKeycodeToKeysym (display->xdisplay, event->xkey.keycode, 0);
+  keysym = XkbKeycodeToKeysym (display->xdisplay, event->xkey.keycode, 0, 0);
 
   str = XKeysymToString (keysym);
   

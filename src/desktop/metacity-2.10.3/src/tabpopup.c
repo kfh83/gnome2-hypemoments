@@ -628,30 +628,11 @@ static gboolean meta_select_image_expose_event (GtkWidget            *widget,
 
 static GtkImageClass *parent_class;
 
-GType
-meta_select_image_get_type (void)
+G_DEFINE_TYPE (MetaSelectImage, meta_select_image, GTK_TYPE_IMAGE)
+
+static void
+meta_select_image_init (MetaSelectImage *self)
 {
-  static GtkType image_type = 0;
-
-  if (!image_type)
-    {
-      static const GTypeInfo image_info =
-      {
-	sizeof (MetaSelectImageClass),
-	NULL,           /* base_init */
-	NULL,           /* base_finalize */
-	(GClassInitFunc) meta_select_image_class_init,
-	NULL,           /* class_finalize */
-	NULL,           /* class_data */
-	sizeof (MetaSelectImage),
-	16,             /* n_preallocs */
-	(GInstanceInitFunc) NULL,
-      };
-
-      image_type = g_type_register_static (GTK_TYPE_IMAGE, "MetaSelectImage", &image_info, 0);
-    }
-
-  return image_type;
 }
 
 static void
@@ -780,33 +761,11 @@ static void meta_select_workspace_class_init (MetaSelectWorkspaceClass *klass);
 static gboolean meta_select_workspace_expose_event (GtkWidget      *widget,
                                                     GdkEventExpose *event);
 
-GType
-meta_select_workspace_get_type (void)
+G_DEFINE_TYPE (MetaSelectWorkspace, meta_select_workspace, GTK_TYPE_DRAWING_AREA)
+
+static void
+meta_select_workspace_init (MetaSelectWorkspace *self)
 {
-  static GtkType workspace_type = 0;
-
-  if (!workspace_type)
-    {
-      static const GTypeInfo workspace_info =
-      {
-        sizeof (MetaSelectWorkspaceClass),
-        NULL,           /* base_init */
-        NULL,           /* base_finalize */
-        (GClassInitFunc) meta_select_workspace_class_init,
-        NULL,           /* class_finalize */
-        NULL,           /* class_data */
-        sizeof (MetaSelectWorkspace),
-        16,             /* n_preallocs */
-        (GInstanceInitFunc) NULL,
-      };
-
-      workspace_type = g_type_register_static (GTK_TYPE_DRAWING_AREA, 
-                                               "MetaSelectWorkspace", 
-                                               &workspace_info, 
-                                               0);
-    }
-
-  return workspace_type;
 }
 
 static void

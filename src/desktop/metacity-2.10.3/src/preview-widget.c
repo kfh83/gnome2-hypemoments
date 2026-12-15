@@ -33,39 +33,14 @@ static void     meta_preview_finalize      (GObject          *object);
 
 static GtkWidgetClass *parent_class;
 
-GtkType
-meta_preview_get_type (void)
-{
-  static GtkType preview_type = 0;
-
-  if (!preview_type)
-    {
-      static const GtkTypeInfo preview_info =
-      {
-	"MetaPreview",
-	sizeof (MetaPreview),
-	sizeof (MetaPreviewClass),
-	(GtkClassInitFunc) meta_preview_class_init,
-	(GtkObjectInitFunc) meta_preview_init,
-	/* reserved_1 */ NULL,
-        /* reserved_2 */ NULL,
-        (GtkClassInitFunc) NULL,
-      };
-
-      preview_type = gtk_type_unique (GTK_TYPE_BIN, &preview_info);
-    }
-
-  return preview_type;
-}
+G_DEFINE_TYPE (MetaPreview, meta_preview, GTK_TYPE_BIN)
 
 static void
 meta_preview_class_init (MetaPreviewClass *class)
 {
   GObjectClass *gobject_class = G_OBJECT_CLASS (class);
-  GtkObjectClass *object_class;
   GtkWidgetClass *widget_class;
 
-  object_class = (GtkObjectClass*) class;
   widget_class = (GtkWidgetClass*) class;
   parent_class = gtk_type_class (GTK_TYPE_BIN);
 
@@ -128,9 +103,6 @@ meta_preview_new (void)
 static void
 meta_preview_finalize (GObject *object)
 {
-  MetaPreview *preview;
-
-  preview = META_PREVIEW (object);
   
   G_OBJECT_CLASS (parent_class)->finalize (object);
 }
@@ -404,8 +376,6 @@ meta_preview_set_button_layout (MetaPreview            *preview,
   gtk_widget_queue_draw (GTK_WIDGET (preview));
 }
 
-#include "inlinepixbufs.h"
-
 GdkPixbuf*
 meta_preview_get_icon (void)
 {
@@ -415,9 +385,8 @@ meta_preview_get_icon (void)
     {
       GdkPixbuf *base;
 
-      base = gdk_pixbuf_new_from_inline (-1, default_icon_data,
-                                         FALSE,
-                                         NULL);
+      base = gdk_pixbuf_new_from_resource ("/org/gnome/metacity/default_icon.png",
+                                           NULL);
 
       g_assert (base);
 
@@ -441,9 +410,8 @@ meta_preview_get_mini_icon (void)
     {
       GdkPixbuf *base;
 
-      base = gdk_pixbuf_new_from_inline (-1, default_icon_data,
-                                         FALSE,
-                                         NULL);
+      base = gdk_pixbuf_new_from_resource ("/org/gnome/metacity/default_icon.png",
+                                           NULL);
 
       g_assert (base);
 

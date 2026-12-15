@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+	<gresource prefix="/org/gnome/metacity">
+		<file>default_icon.png</file>
+		<file>stock_delete.png</file>
+		<file>stock_maximize.png</file>
+		<file>stock_minimize.png</file>
+	</gresource>
+</gresources>

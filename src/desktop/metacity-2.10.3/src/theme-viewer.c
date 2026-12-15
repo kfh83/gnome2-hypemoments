@@ -61,25 +61,31 @@ static GtkWidget *previews[META_FRAME_TYPE_LAST*FONT_SIZE_LAST + BUTTON_LAYOUT_C
 static double milliseconds_to_draw_frame = 0.0;
 
 static void run_position_expression_tests (void);
-static void run_position_expression_timings (void);
 static void run_theme_benchmark (void);
 
 
 static GtkItemFactoryEntry menu_items[] =
 {
-  { N_("/_Windows"),              NULL,         NULL,                     0, "<Branch>" },
-  { N_("/Windows/tearoff"),       NULL,         NULL,                     0, "<Tearoff>" },
-  { N_("/Windows/_Dialog"),       "<control>d",  NULL,               0, NULL },
-  { N_("/Windows/_Modal dialog"), NULL,          NULL,         0, NULL },
-  { N_("/Windows/_Utility"),      "<control>u",  NULL,              0, NULL },
-  { N_("/Windows/_Splashscreen"), "<control>s",  NULL,         0, NULL },
-  { N_("/Windows/_Top dock"),     NULL,          NULL,                 0, NULL },
-  { N_("/Windows/_Bottom dock"),  NULL,          NULL,                 0, NULL },
-  { N_("/Windows/_Left dock"),    NULL,          NULL,                 0, NULL },
-  { N_("/Windows/_Right dock"),   NULL,          NULL,                 0, NULL },
-  { N_("/Windows/_All docks"),    NULL,          NULL,                 0, NULL },
-  { N_("/Windows/Des_ktop"),      NULL,          NULL,              0, NULL }
+  { N_("/_Windows"),              NULL,         NULL,                     0, "<Branch>", NULL },
+  { N_("/Windows/tearoff"),       NULL,         NULL,                     0, "<Tearoff>", NULL },
+  { N_("/Windows/_Dialog"),       "<control>d",  NULL,               0, NULL, NULL },
+  { N_("/Windows/_Modal dialog"), NULL,          NULL,         0, NULL, NULL },
+  { N_("/Windows/_Utility"),      "<control>u",  NULL,              0, NULL, NULL },
+  { N_("/Windows/_Splashscreen"), "<control>s",  NULL,         0, NULL, NULL },
+  { N_("/Windows/_Top dock"),     NULL,          NULL,                 0, NULL, NULL },
+  { N_("/Windows/_Bottom dock"),  NULL,          NULL,                 0, NULL, NULL },
+  { N_("/Windows/_Left dock"),    NULL,          NULL,                 0, NULL, NULL },
+  { N_("/Windows/_Right dock"),   NULL,          NULL,                 0, NULL, NULL },
+  { N_("/Windows/_All docks"),    NULL,          NULL,                 0, NULL, NULL },
+  { N_("/Windows/Des_ktop"),      NULL,          NULL,              0, NULL, NULL }
 };
+
+static gchar*
+translate_menu_path (const gchar *path,
+                     gpointer     data)
+{
+  return gettext (path);
+}
 
 static GtkWidget *
 normal_contents (void)
@@ -90,7 +96,6 @@ normal_contents (void)
   GtkWidget *statusbar;
   GtkWidget *contents;
   GtkWidget *sw;
-  GtkTextBuffer *buffer;
   GtkItemFactory *item_factory;
       
   table = gtk_table_new (1, 4, FALSE);
@@ -101,7 +106,7 @@ normal_contents (void)
   item_factory = gtk_item_factory_new (GTK_TYPE_MENU_BAR, "<main>", NULL);
 
   gtk_item_factory_set_translate_func(item_factory,
-				      (GtkTranslateFunc)gettext, NULL, NULL);
+				      translate_menu_path, NULL, NULL);
 
   /* Set up item factory to go away */
   g_object_ref (item_factory);
@@ -179,7 +184,7 @@ normal_contents (void)
       
   contents = gtk_text_view_new ();
   gtk_text_view_set_wrap_mode (GTK_TEXT_VIEW (contents),
-                               PANGO_WRAP_WORD);
+                               GTK_WRAP_WORD);
       
   gtk_container_add (GTK_CONTAINER (sw),
                      contents);
@@ -195,7 +200,6 @@ normal_contents (void)
                     0,                      0);
 
   /* Show text widget info in the statusbar */
-  buffer = gtk_text_view_get_buffer (GTK_TEXT_VIEW (contents));
 
   gtk_widget_show_all (table);
 
@@ -780,9 +784,6 @@ main (int argc, char **argv)
   bind_textdomain_codeset(GETTEXT_PACKAGE, "UTF-8");
 
   run_position_expression_tests ();
-#if 0
-  run_position_expression_timings ();
-#endif
 
   gtk_init (&argc, &argv);
 
@@ -1255,61 +1256,3 @@ run_position_expression_tests (void)
     }
 }
 
-static void
-run_position_expression_timings (void)
-{
-  int i;
-  int iters;
-  clock_t start;
-  clock_t end;
-  MetaPositionExprEnv env;
-
-#define ITERATIONS 100000
-
-  start = clock ();
-
-  iters = 0;
-  i = 0;
-  while (iters < ITERATIONS)
-    {
-      const PositionExpressionTest *test;
-      int x, y;
-
-      test = &position_expression_tests[i];
-
-      env.x = test->rect.x;
-      env.y = test->rect.y;
-      env.width = test->rect.width;
-      env.height = test->rect.height;
-      env.object_width = -1;
-      env.object_height = -1;
-      env.left_width = 0;
-      env.right_width = 0;
-      env.top_height = 0;
-      env.bottom_height = 0;
-      env.title_width = 5;
-      env.title_height = 5;
-      env.icon_width = 32;
-      env.icon_height = 32;
-      env.mini_icon_width = 16;
-      env.mini_icon_height = 16;
-      env.theme = NULL;
-
-      meta_parse_position_expression (test->expr,
-                                      &env,
-                                      &x, &y, NULL);
-
-      ++iters;
-      ++i;
-      if (i == G_N_ELEMENTS (position_expression_tests))
-        i = 0;
-    }
-
-  end = clock ();
-
-  g_print (_("%d coordinate expressions parsed in %g seconds (%g seconds average)\n"),
-           ITERATIONS,
-           ((double)end - (double)start) / CLOCKS_PER_SEC,
-           ((double)end - (double)start) / CLOCKS_PER_SEC / (double) ITERATIONS);
-
-}

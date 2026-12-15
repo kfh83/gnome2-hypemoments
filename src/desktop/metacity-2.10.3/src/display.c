@@ -56,9 +56,7 @@
 #ifdef HAVE_RENDER
 #include <X11/extensions/Xrender.h>
 #endif
-#ifdef HAVE_XKB
-#include <X11/XKBlib.h>
-#endif
+#include <X11/XKBlib.h> /* XkbKeycodeToKeysym is used in every configuration */
 #include <string.h>
 
 #define USE_GDK_DISPLAY
@@ -1239,13 +1237,12 @@ window_raise_with_delay_callback (void *data)
       int x, y, root_x, root_y;
       Window root, child;
       unsigned int mask;
-      gboolean same_screen;
 
       meta_error_trap_push (window->display);
-      same_screen = XQueryPointer (window->display->xdisplay,
-				   window->xwindow,
-				   &root, &child,
-				   &root_x, &root_y, &x, &y, &mask);
+      XQueryPointer (window->display->xdisplay,
+                     window->xwindow,
+                     &root, &child,
+                     &root_x, &root_y, &x, &y, &mask);
       meta_error_trap_pop (window->display, TRUE);
 
       if ((window->frame && POINT_IN_RECT (root_x, root_y, window->frame->rect)) ||
@@ -2570,7 +2567,7 @@ key_event_description (Display *xdisplay,
   KeySym keysym;
   const char *str;
   
-  keysym = XKeycodeToKeysym (xdisplay, event->xkey.keycode, 0);  
+  keysym = XkbKeycodeToKeysym (xdisplay, event->xkey.keycode, 0, 0);  
 
   str = XKeysymToString (keysym);
   
@@ -3235,8 +3232,7 @@ meta_display_begin_grab_op (MetaDisplay *display,
   display->grab_anchor_root_y = root_y;
   display->grab_latest_motion_x = root_x;
   display->grab_latest_motion_y = root_y;
-  display->grab_last_moveresize_time.tv_sec = 0;
-  display->grab_last_moveresize_time.tv_usec = 0;
+  display->grab_last_moveresize_time = 0;
   display->grab_motion_notify_time = 0;
   display->grab_old_window_stacking = NULL;
 #ifdef HAVE_XSYNC
@@ -3289,8 +3285,7 @@ meta_display_begin_grab_op (MetaDisplay *display,
 			   display->grab_window->sync_request_counter, init);
 	  
 	  display->grab_window->sync_request_serial = 0;
-	  display->grab_window->sync_request_time.tv_sec = 0;
-	  display->grab_window->sync_request_time.tv_usec = 0;
+	  display->grab_window->sync_request_time = 0;
 	  
           values.trigger.counter = display->grab_window->sync_request_counter;
           values.trigger.value_type = XSyncAbsolute;
@@ -4355,7 +4350,7 @@ convert_property (MetaDisplay *display,
    * can send SelectionNotify
    */
   /* FIXME the error trap pop synced anyway, right? */
-  meta_topic (META_DEBUG_SYNC, "Syncing on %s\n", G_GNUC_FUNCTION);
+  meta_topic (META_DEBUG_SYNC, "Syncing on %s\n", G_STRFUNC);
   XSync (display->xdisplay, False);
 
   return TRUE;
@@ -4720,9 +4715,6 @@ timestamp_too_old (MetaDisplay *display,
    * a future time (though we would want to rename to 
    * timestamp_too_old_or_in_future).
    */
-
-  MetaWindow *focus_window;
-  focus_window = display->focus_window;
 
   if (*timestamp == CurrentTime)
     {

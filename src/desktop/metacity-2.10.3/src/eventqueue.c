@@ -34,7 +34,7 @@ static GSourceFuncs eq_funcs = {
   eq_prepare,
   eq_check,
   eq_dispatch,
-  eq_destroy
+  eq_destroy, NULL, NULL
 };
 
 struct _MetaEventQueue
@@ -45,6 +45,8 @@ struct _MetaEventQueue
   GPollFD poll_fd;
   int connection_fd;
   GQueue *events;
+  MetaEventQueueFunc func;
+  gpointer data;
 };
 
 MetaEventQueue*
@@ -68,7 +70,9 @@ meta_event_queue_new (Display *display, MetaEventQueueFunc func, gpointer data)
   g_source_add_poll (source, &eq->poll_fd);
   g_source_set_can_recurse (source, TRUE);
 
-  g_source_set_callback (source, (GSourceFunc) func, data, NULL);
+  /* The queue keeps its own handler, whose signature isn't a GSourceFunc. */
+  eq->func = func;
+  eq->data = data;
   
   g_source_attach (source, NULL);
   
@@ -146,12 +150,9 @@ eq_dispatch (GSource *source, GSourceFunc callback, gpointer user_data)
   if (eq->events->length > 0)
     {
       XEvent *event;
-      MetaEventQueueFunc func;
 
       event = g_queue_pop_head (eq->events);
-      func = (MetaEventQueueFunc) callback;
-      
-      (* func) (event, user_data);
+      (* eq->func) (event, eq->data);
 
       g_free (event);
     }

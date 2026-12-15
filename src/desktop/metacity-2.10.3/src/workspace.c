@@ -77,7 +77,6 @@ void
 meta_workspace_free (MetaWorkspace *workspace)
 {
   GList *tmp;
-  MetaScreen *screen;
 
   g_return_if_fail (workspace != workspace->screen->active_workspace);
 
@@ -101,7 +100,6 @@ meta_workspace_free (MetaWorkspace *workspace)
 
   g_assert (workspace->windows == NULL);
 
-  screen = workspace->screen;
   
   workspace->screen->workspaces =
     g_list_remove (workspace->screen->workspaces, workspace);

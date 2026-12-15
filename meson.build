@@ -42,6 +42,7 @@ foreach component : [
 	'gnome-applets',
 	'eel',
 	'nautilus',
+	'metacity',
 ]
 	subproject(component)
 endforeach
