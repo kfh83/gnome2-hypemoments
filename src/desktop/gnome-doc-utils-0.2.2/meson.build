@@ -35,6 +35,18 @@ configure_file(
 	configuration: {'prefix': prefix, 'datadir': datadir, 'VERSION': meson.project_version()},
 	install_dir: pkgconfigdir,
 )
+meson.override_dependency('gnome-doc-utils', declare_dependency(
+	variables: {
+		'xmldir': datadir / 'xml',
+		'xsltdir': xsltdir,
+		'gettext': xsltdir / 'gettext/gettext.xsl',
+		'db2html': xsltdir / 'docbook/html/db2html.xsl',
+		'db2omf': xsltdir / 'docbook/omf/db2omf.xsl',
+		'rngdoc': xsltdir / 'rngdoc/rngdoc.xsl',
+		'xsldoc': xsltdir / 'xsldoc/xsldoc.xsl',
+		'build_xsltdir': meson.current_build_dir() / 'xslt',
+	},
+))
 install_data('gnome-doc-utils.m4', install_dir: datadir / 'aclocal')
 install_data('gnome-doc-utils.make', install_dir: datadir / 'gnome-doc-utils')
 configure_file(
