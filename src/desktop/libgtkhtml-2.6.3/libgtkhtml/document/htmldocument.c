@@ -175,10 +175,18 @@ html_document_node_inserted_traverser (HtmlDocument *document, DomNode *node)
 		else if ((node->xmlnode->type == XML_TEXT_NODE || node->xmlnode->type == XML_COMMENT_NODE) && 
 				node->xmlnode->parent && strcasecmp ((const char *) node->xmlnode->parent->name, "style") == 0) {
 
+			CssStylesheet *old_ss;
 			CssStylesheet *ss;
 			HtmlStyleChange style_change;
+
+			old_ss = g_object_get_data (G_OBJECT (node), "gtkhtml-stylesheet");
+			if (old_ss) {
+				document->stylesheets = g_slist_remove (document->stylesheets, old_ss);
+				css_stylesheet_destroy (old_ss);
+			}
 			
 			ss = css_parser_parse_stylesheet ((const gchar *) node->xmlnode->content, strlen ((const char *) node->xmlnode->content));
+			g_object_set_data (G_OBJECT (node), "gtkhtml-stylesheet", ss);
 			document->stylesheets = g_slist_append (document->stylesheets, ss);
 
 			/* Restyle the document */
@@ -636,28 +644,33 @@ html_document_open_stream (HtmlDocument *document, const gchar *mime_type)
 	g_return_val_if_fail (HTML_IS_DOCUMENT (document), FALSE);
 	g_return_val_if_fail (mime_type != NULL, FALSE);
 
-	html_document_clear (document);
-	if (strcasecmp (mime_type, "text/html") == 0) {
-		if (document->parser)
-			g_object_unref (document->parser);
-		
-		document->parser = html_parser_new (document, HTML_PARSER_TYPE_HTML);
-		document->current_stream = document->parser->stream;
-		g_signal_connect (document->parser, "new_node",
-				  (GCallback) html_document_new_node,
-				  document);
-		g_signal_connect (document->parser, "parsed_document_node",
-				  (GCallback) html_document_parsed_document_node,
-				  document);
-		g_signal_connect (document->parser, "done_parsing",
-				  (GCallback) html_document_done_parsing,
-				  document);
+	HtmlParserType parser_type;
 
-		document->state = HTML_DOCUMENT_STATE_PARSING;
-		return TRUE;
-	}
+	html_document_clear (document);
+	if (strcasecmp (mime_type, "text/html") == 0)
+		parser_type = HTML_PARSER_TYPE_HTML;
+	else if (strcasecmp (mime_type, "application/xhtml+xml") == 0)
+		parser_type = HTML_PARSER_TYPE_XML;
+	else
+		return FALSE;
+
+	if (document->parser)
+		g_object_unref (document->parser);
 	
-	return FALSE;
+	document->parser = html_parser_new (document, parser_type);
+	document->current_stream = document->parser->stream;
+	g_signal_connect (document->parser, "new_node",
+			  (GCallback) html_document_new_node,
+			  document);
+	g_signal_connect (document->parser, "parsed_document_node",
+			  (GCallback) html_document_parsed_document_node,
+			  document);
+	g_signal_connect (document->parser, "done_parsing",
+			  (GCallback) html_document_done_parsing,
+			  document);
+
+	document->state = HTML_DOCUMENT_STATE_PARSING;
+	return TRUE;
 }
 
 void
@@ -922,15 +935,14 @@ find_anchor_helper (DomNode *node, const gchar *anchor)
 {
 	DomNode *child;
 
-	if (DOM_IS_HTML_ANCHOR_ELEMENT (node)) {
-	    gchar *name;
+	if (DOM_IS_ELEMENT (node)) {
+	    gchar *name = NULL;
 
 	    if (dom_Element_hasAttribute (DOM_ELEMENT (node), "id"))
 		name = dom_Element_getAttribute (DOM_ELEMENT (node), "id");
-	    else if (dom_Element_hasAttribute (DOM_ELEMENT (node), "name"))
+	    else if (DOM_IS_HTML_ANCHOR_ELEMENT (node) &&
+		     dom_Element_hasAttribute (DOM_ELEMENT (node), "name"))
 		name = dom_Element_getAttribute (DOM_ELEMENT (node), "name");
-	    else
-		name = NULL;
 
 	    if (name) {
 		if (strcasecmp (name, anchor) == 0) {

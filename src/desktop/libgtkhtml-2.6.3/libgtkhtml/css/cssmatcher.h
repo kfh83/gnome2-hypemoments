@@ -25,9 +25,9 @@
 
 #include <libxml/tree.h>
 
-#include <css/cssparser.h>
-#include <document/htmldocument.h>
-#include <layout/htmlstyle.h>
+#include <libgtkhtml/css/cssparser.h>
+#include <libgtkhtml/document/htmldocument.h>
+#include <libgtkhtml/layout/htmlstyle.h>
 
 G_BEGIN_DECLS
 

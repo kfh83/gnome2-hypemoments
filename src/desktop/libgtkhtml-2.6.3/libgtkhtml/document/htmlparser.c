@@ -62,9 +62,9 @@ html_characters (void *ctx, const xmlChar *ch, int len)
 
 	xmlSAX2Characters (parser->xmlctxt, ch, len);
 	
-	node = dom_Node_mkref (xmlGetLastChild (parser->xmlctxt->node));
-	
-	html_parser_emit_new_node (parser, node);
+	node = parser->xmlctxt->node ? dom_Node_mkref (xmlGetLastChild (parser->xmlctxt->node)) : NULL;
+	if (node)
+		html_parser_emit_new_node (parser, node);
 }
 
 static void

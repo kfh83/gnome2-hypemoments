@@ -2,8 +2,8 @@ test_helpers = static_library('test-helpers', 'helpers/test-document.c', depende
 test_helpers_dep = declare_dependency(link_with: test_helpers, dependencies: gtkhtml_dep)
 
 # The library reads GTK's settings, which need a display.
-foreach name : ['attribute-selector', 'character-data', 'css-parser', 'css-properties', 'image-box', 'image-stream', 'link-selected',
-		'node-iterator', 'restyle', 'select-element', 'selection', 'style-compare']
+foreach name : ['attribute-selector', 'caret', 'character-data', 'css-parser', 'css-properties', 'image-box', 'image-stream', 'link-selected',
+		'node-iterator', 'restyle', 'select-element', 'selection', 'style-compare', 'xhtml']
 	test(name, with_display,
 		args: executable('test-' + name, 'test-' + name + '.c', dependencies: [test_helpers_dep, dependency('atk')]),
 		suite: 'libgtkhtml',

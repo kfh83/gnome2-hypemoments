@@ -96,7 +96,41 @@ static GQuark quark_blink_timeout = 0;
 static GQuark quark_button = 0;
 static GQuark quark_virtual_cursor_x = 0;
 static GQuark quark_virtual_cursor_y = 0;
-static gboolean cursor_showing = FALSE;
+static GQuark quark_caret_enabled = 0;
+
+enum {
+	PROP_0,
+	PROP_CARET_ENABLED
+};
+
+static void html_view_check_cursor_blink (HtmlView *view);
+
+static gboolean
+html_view_get_caret_enabled (HtmlView *view)
+{
+	if (quark_caret_enabled == 0)
+		return FALSE;
+	return GPOINTER_TO_INT (g_object_get_qdata (G_OBJECT (view),
+						    quark_caret_enabled)) != 0;
+}
+
+static void
+html_view_set_caret_enabled (HtmlView *view, gboolean enabled)
+{
+	enabled = enabled ? TRUE : FALSE;
+	if (html_view_get_caret_enabled (view) == enabled)
+		return;
+
+	if (quark_caret_enabled == 0)
+		quark_caret_enabled = g_quark_from_static_string ("html-view-caret-enabled");
+
+	g_object_set_qdata (G_OBJECT (view),
+			    quark_caret_enabled,
+			    GINT_TO_POINTER (enabled ? 1 : 0));
+	html_view_check_cursor_blink (view);
+	gtk_widget_queue_draw (GTK_WIDGET (view));
+	g_object_notify (G_OBJECT (view), "caret-enabled");
+}
 
 HtmlBoxText* _html_view_get_cursor_box_text (HtmlView *view, gint *offset);
 
@@ -691,11 +725,12 @@ html_view_setup_layout (HtmlView *view)
 static void
 html_view_toggle_cursor (HtmlView *view)
 {
-	cursor_showing = !cursor_showing;
-	if (cursor_showing) {
+	gboolean enabled = !html_view_get_caret_enabled (view);
+
+	html_view_set_caret_enabled (view, enabled);
+	if (enabled) {
 		html_view_notify_cursor_position (view);
 	}
-	gtk_widget_queue_draw (GTK_WIDGET (view));
 }
 
 /*
@@ -832,7 +867,7 @@ html_view_draw_cursor (HtmlView *view)
 	GtkTextDirection text_direction;
 	HtmlBox *box;
 
-	if (!cursor_showing)
+	if (!html_view_get_caret_enabled (view))
 		return;
 
 	box = html_view_get_cursor_location (view, &rect);
@@ -868,7 +903,7 @@ cursor_blinks (HtmlView *view)
 	gboolean blink;
 
 	if (GTK_WIDGET_HAS_FOCUS (view) &&
-	    cursor_showing &&
+	    html_view_get_caret_enabled (view) &&
 	    html_view_get_selection_bound (view) == html_view_get_cursor_position (view)) {
 		g_object_get (settings, "gtk-cursor-blink", &blink, NULL);
 		return blink;
@@ -1642,8 +1677,25 @@ html_view_scroll_to_node (HtmlView *view, DomNode *node, HtmlViewScrollToType ty
 		return;
 	}
 
-	if (HTML_IS_BOX_INLINE (box) && box->children) {
-		box = box->children;
+	if (HTML_IS_BOX_INLINE (box)) {
+		if (box->children) {
+			box = box->children;
+		} else {
+			HtmlBox *sibling = box->next;
+			while (sibling && HTML_IS_BOX_INLINE (sibling) && !sibling->children)
+				sibling = sibling->next;
+			if (sibling) {
+				box = (HTML_IS_BOX_INLINE (sibling) && sibling->children)
+					? sibling->children : sibling;
+			} else if (box->prev) {
+				HtmlBox *prev = box->prev;
+				while (prev && HTML_IS_BOX_INLINE (prev) && !prev->children)
+					prev = prev->prev;
+				if (prev)
+					box = (HTML_IS_BOX_INLINE (prev) && prev->children)
+						? prev->children : prev;
+			}
+		}
 	}
 
 	y = html_box_get_absolute_y (box);
@@ -2653,7 +2705,7 @@ html_view_real_move_cursor (HtmlView *html_view, GtkMovementStep step, gint coun
 	vertical = GTK_LAYOUT (html_view)->vadjustment;
 	horizontal = GTK_LAYOUT (html_view)->hadjustment;
 	
-	if (!cursor_showing) {
+	if (!html_view_get_caret_enabled (html_view)) {
 		switch (step) {
 		case GTK_MOVEMENT_VISUAL_POSITIONS:
 			set_adjustment_clamped (horizontal, horizontal->value + horizontal->step_increment * count);
@@ -2936,6 +2988,42 @@ html_view_zoom_reset (HtmlView *view)
 }
 
 static void
+html_view_set_property (GObject      *object,
+			guint         prop_id,
+			const GValue *value,
+			GParamSpec   *pspec)
+{
+	HtmlView *view = HTML_VIEW (object);
+
+	switch (prop_id) {
+	case PROP_CARET_ENABLED:
+		html_view_set_caret_enabled (view, g_value_get_boolean (value));
+		break;
+	default:
+		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+		break;
+	}
+}
+
+static void
+html_view_get_property (GObject    *object,
+			guint       prop_id,
+			GValue     *value,
+			GParamSpec *pspec)
+{
+	HtmlView *view = HTML_VIEW (object);
+
+	switch (prop_id) {
+	case PROP_CARET_ENABLED:
+		g_value_set_boolean (value, html_view_get_caret_enabled (view));
+		break;
+	default:
+		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+		break;
+	}
+}
+
+static void
 html_view_class_init (gpointer g_klass, gpointer data)
 {
 	HtmlViewClass *klass = g_klass;
@@ -2950,6 +3038,17 @@ html_view_class_init (gpointer g_klass, gpointer data)
 	parent_class = gtk_type_class (GTK_TYPE_LAYOUT);
 
 	object_class->finalize = html_view_finalize;
+	object_class->set_property = html_view_set_property;
+	object_class->get_property = html_view_get_property;
+
+	g_object_class_install_property (
+		object_class,
+		PROP_CARET_ENABLED,
+		g_param_spec_boolean ("caret-enabled",
+				      "Caret enabled",
+				      "Whether keyboard caret navigation is active",
+				      FALSE,
+				      G_PARAM_READWRITE));
 
 	gtkobject_class->destroy = html_view_destroy;
 
@@ -3303,7 +3402,8 @@ html_view_focus_element (HtmlView *view)
 		}
 		else {
 			gtk_widget_grab_focus (GTK_WIDGET (view));
-			if (cursor_showing && 
+			if (html_view_get_caret_enabled (view) &&
+			    box != NULL &&
 			    HTML_IS_BOX_TEXT (box->children)) {
 				HtmlBoxText *text;
 
@@ -3319,7 +3419,7 @@ html_view_focus_element (HtmlView *view)
 		/* No element focused to scroll to top */
 		GtkAdjustment *adj = GTK_LAYOUT (view)->vadjustment;
 
-		if (!cursor_showing) {
+		if (!html_view_get_caret_enabled (view)) {
 			set_adjustment_clamped (adj, 0);
 		}
 		gtk_widget_grab_focus (GTK_WIDGET (view));
