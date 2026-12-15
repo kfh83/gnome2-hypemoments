@@ -48,7 +48,7 @@ nautilus_property_page_provider_get_type (void)
 			NULL,
 			0,
 			0,
-			NULL
+			NULL, NULL
 		};
 		
 		type = g_type_register_static (G_TYPE_INTERFACE, 

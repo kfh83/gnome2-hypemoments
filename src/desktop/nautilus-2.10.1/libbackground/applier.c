@@ -115,10 +115,8 @@ struct _BGApplierPrivate
 
 static GObjectClass *parent_class;
 
-static void bg_applier_init          (BGApplier           *prefs,
-				      BGApplierClass      *class);
+static void bg_applier_init          (BGApplier           *prefs);
 static void bg_applier_class_init    (BGApplierClass      *class);
-static void bg_applier_base_init     (BGApplierClass      *class);
 
 static void bg_applier_set_prop      (GObject           *object, 
 				      guint              prop_id,
@@ -192,36 +190,10 @@ static gboolean cleanup_cb           (BGApplier *bg_applier);
 static void preview_realized_cb      (GtkWidget *preview,
 				      BGApplier *bg_applier);
 
-GType
-bg_applier_get_type (void)
-{
-	static GType bg_applier_type = 0;
-
-	if (!bg_applier_type) {
-		static GTypeInfo bg_applier_info = {
-			sizeof (BGApplierClass),
-			(GBaseInitFunc) bg_applier_base_init,
-			NULL, /* GBaseFinalizeFunc */
-			(GClassInitFunc) bg_applier_class_init,
-			NULL, /* GClassFinalizeFunc */
-			NULL, /* user-supplied data */
-			sizeof (BGApplier),
-			0, /* n_preallocs */
-			(GInstanceInitFunc) bg_applier_init,
-			NULL
-		};
-
-		bg_applier_type = 
-			g_type_register_static (G_TYPE_OBJECT, 
-						"BGApplier",
-						&bg_applier_info, 0);
-	}
-
-	return bg_applier_type;
-}
+G_DEFINE_TYPE (BGApplier, bg_applier, G_TYPE_OBJECT)
 
 static void
-bg_applier_init (BGApplier *bg_applier, BGApplierClass *class)
+bg_applier_init (BGApplier *bg_applier)
 {
 	bg_applier->p                     = g_new0 (BGApplierPrivate, 1);
 	bg_applier->p->last_prefs         = NULL;
@@ -239,7 +211,7 @@ bg_applier_init (BGApplier *bg_applier, BGApplierClass *class)
 }
 
 static void
-bg_applier_class_init (BGApplierClass *class) 
+bg_applier_class_init (BGApplierClass *class)
 {
 	GObjectClass *object_class;
 
@@ -286,10 +258,6 @@ bg_applier_class_init (BGApplierClass *class)
 		G_OBJECT_CLASS (g_type_class_ref (G_TYPE_OBJECT));
 }
 
-static void
-bg_applier_base_init (BGApplierClass *class) 
-{
-}
 
 static void
 bg_applier_set_prop (GObject *object, guint prop_id, const GValue *value, GParamSpec *pspec) 
@@ -1729,6 +1697,8 @@ is_nautilus_running (void)
 				     &actual_type, &actual_format, &nitems,
 				     &bytes_after, &data);
 
+	if (retval != Success) return FALSE;
+
 	if (data != NULL) {
 		nautilus_xid = *(Window *) data;
 		XFree (data);
@@ -1750,15 +1720,15 @@ is_nautilus_running (void)
 
 	error = gdk_error_trap_pop ();
 
-	if (error == BadWindow) return FALSE;
+	if (error == BadWindow || retval != Success) return FALSE;
 
 	if (actual_type == XA_STRING &&
 	    nitems == 24 &&
 	    bytes_after == 0 &&
 	    actual_format == 8 &&
 	    data != NULL &&
-	    !strcmp (data, "desktop_window") &&
-	    !strcmp (data + strlen (data) + 1, "Nautilus"))
+	    !strcmp ((const char*) data, "desktop_window") &&
+	    !strcmp ((const char*) data + strlen ((const char*) data) + 1, "Nautilus"))
 		running = TRUE;
 	else
 		running = FALSE;

@@ -156,7 +156,7 @@ nautilus_column_finalize (GObject *object)
 }
 
 static void
-nautilus_column_instance_init (NautilusColumn *column)
+nautilus_column_init (NautilusColumn *column)
 {
 	column->details = g_new0 (NautilusColumnDetails, 1);
 	column->details->xalign = 0.0;
@@ -209,29 +209,4 @@ nautilus_column_class_init (NautilusColumnClass *class)
 							     G_PARAM_READWRITE));
 }
 
-GType 
-nautilus_column_get_type (void)
-{
-	static GType type = 0;
-	
-	if (!type) {
-		static const GTypeInfo info = {
-			sizeof (NautilusColumnClass),
-			NULL,
-			NULL,
-			(GClassInitFunc)nautilus_column_class_init,
-			NULL,
-			NULL,
-			sizeof (NautilusColumn),
-			0,
-			(GInstanceInitFunc)nautilus_column_instance_init
-		};
-		
-		type = g_type_register_static 
-			(G_TYPE_OBJECT, 
-			 "NautilusColumn",
-			 &info, 0);
-	}
-
-	return type;
-}
+G_DEFINE_TYPE (NautilusColumn, nautilus_column, G_TYPE_OBJECT)

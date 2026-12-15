@@ -175,7 +175,7 @@ nautilus_undo_transaction_add_atom (NautilusUndoTransaction *transaction,
 
 	/* Add the atom to the atom list in the transaction. */
 	transaction->atom_list = g_list_append
-		(transaction->atom_list, g_memdup (atom, sizeof (*atom)));
+		(transaction->atom_list, g_memdup2 (atom, sizeof (*atom)));
 
 	/* Add the transaction to the list on the atoms target object. */
 	list = g_object_get_data (atom->target, NAUTILUS_UNDO_TRANSACTION_LIST_DATA);

@@ -18,19 +18,48 @@
  * Boston, MA 02111-1307, USA. 
  */
 
+#include <config.h>
 #include "nautilus-recent.h"
 
+#include <gtk/gtk.h>
+#include <libgnomevfs/gnome-vfs-uri.h>
 
-EggRecentModel *
-nautilus_recent_get_model (void)
+#define DEFAULT_APP_EXEC "gnome-open %u"
+
+void
+nautilus_recent_add_file (NautilusFile *file,
+			  GnomeVFSMimeApplication *application)
 {
-	static EggRecentModel *model = NULL;
+	GtkRecentData recent_data;
+	GnomeVFSURI *vfs_uri;
+	char *uri;
 
-	if (model == NULL) {
-		model = egg_recent_model_new (EGG_RECENT_MODEL_SORT_NONE);
-		egg_recent_model_set_limit (model, 0);
+	uri = nautilus_file_get_uri (file);
+
+	/* Only real gnome-vfs URIs go in the list, not ones such as trash: and x-nautilus-desktop: */
+	vfs_uri = gnome_vfs_uri_new (uri);
+	if (vfs_uri == NULL) {
+		g_free (uri);
+		return;
 	}
+	gnome_vfs_uri_unref (vfs_uri);
 
-	return model;
+	recent_data.display_name = NULL;
+	recent_data.description = NULL;
+	recent_data.mime_type = nautilus_file_get_mime_type (file);
+	recent_data.app_name = g_strdup (g_get_application_name ());
+	if (application != NULL) {
+		recent_data.app_exec = g_strdup (gnome_vfs_mime_application_get_exec (application));
+	} else {
+		recent_data.app_exec = g_strdup (DEFAULT_APP_EXEC);
+	}
+	recent_data.groups = NULL;
+	recent_data.is_private = FALSE;
+
+	gtk_recent_manager_add_full (gtk_recent_manager_get_default (), uri, &recent_data);
+
+	g_free (recent_data.mime_type);
+	g_free (recent_data.app_name);
+	g_free (recent_data.app_exec);
+	g_free (uri);
 }
-

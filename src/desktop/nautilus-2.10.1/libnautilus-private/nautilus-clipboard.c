@@ -364,10 +364,7 @@ static void
 target_destroy_callback (GtkObject *object,
 			 gpointer callback_data)
 {
-	TargetCallbackData *target_data;
-
 	g_assert (callback_data != NULL);
-	target_data = callback_data;
 
 	if (clipboard_items_are_merged_in (GTK_WIDGET(object))) {
 		merge_out_clipboard_menu_items (G_OBJECT (object), callback_data);
@@ -375,8 +372,10 @@ target_destroy_callback (GtkObject *object,
 }
 
 static void
-target_data_free (TargetCallbackData *target_data)
+target_data_free (gpointer data, GObject *where_the_object_was)
 {
+	TargetCallbackData *target_data = data;
+
 	g_object_unref (target_data->action_group);
 	g_free (target_data);
 }
@@ -448,7 +447,7 @@ nautilus_clipboard_set_up_editable (GtkEditable *target,
 	g_signal_connect (target, "destroy",
 			  G_CALLBACK (target_destroy_callback), target_data);
 
-	g_object_weak_ref (G_OBJECT (target), (GWeakNotify) target_data_free, target_data);
+	g_object_weak_ref (G_OBJECT (target), target_data_free, target_data);
 	
 	/* Call the focus changed callback once to merge if the window is
 	 * already in focus.

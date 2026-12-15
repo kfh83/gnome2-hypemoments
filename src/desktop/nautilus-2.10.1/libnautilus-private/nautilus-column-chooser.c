@@ -76,7 +76,10 @@ static void nautilus_column_chooser_init       (NautilusColumnChooser *chooser);
 static void nautilus_column_chooser_destroy    (GtkObject      *object);
 static void nautilus_column_chooser_finalize   (GObject        *object);
 
-EEL_CLASS_BOILERPLATE (NautilusColumnChooser, nautilus_column_chooser, GTK_TYPE_HBOX);
+/* G_DEFINE_TYPE_WITH_PRIVATE names the private struct after the type. */
+typedef NautilusColumnChooserDetails NautilusColumnChooserPrivate;
+
+G_DEFINE_TYPE_WITH_PRIVATE (NautilusColumnChooser, nautilus_column_chooser, GTK_TYPE_HBOX)
 
 static void
 nautilus_column_chooser_class_init (NautilusColumnChooserClass *chooser_class)
@@ -104,7 +107,6 @@ nautilus_column_chooser_class_init (NautilusColumnChooserClass *chooser_class)
 		 g_cclosure_marshal_VOID__VOID,
 		 G_TYPE_NONE, 0);
 
-	g_type_class_add_private (chooser_class, sizeof (NautilusColumnChooserDetails));
 }
 
 static void 
@@ -482,7 +484,7 @@ populate_tree (NautilusColumnChooser *chooser)
 static void
 nautilus_column_chooser_init (NautilusColumnChooser *chooser)
 {	
-	chooser->details = G_TYPE_INSTANCE_GET_PRIVATE ((chooser), NAUTILUS_TYPE_COLUMN_CHOOSER, NautilusColumnChooserDetails);
+	chooser->details = nautilus_column_chooser_get_instance_private (chooser);
 
 	g_object_set (G_OBJECT (chooser), 
 		      "homogeneous", FALSE,
@@ -501,9 +503,7 @@ nautilus_column_chooser_init (NautilusColumnChooser *chooser)
 static void
 nautilus_column_chooser_destroy (GtkObject      *object)
 {
-	NautilusColumnChooser *chooser;
 	
-	chooser = NAUTILUS_COLUMN_CHOOSER (object);
 }
 
 static void

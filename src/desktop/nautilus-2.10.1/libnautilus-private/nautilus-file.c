@@ -60,7 +60,7 @@
 #include <libgnomevfs/gnome-vfs-volume.h>
 #include <libgnomevfs/gnome-vfs-volume-monitor.h>
 #include <libgnomevfs/gnome-vfs-drive.h>
-#include <glib/gfileutils.h>
+#include <glib.h>
 #include <libnautilus-extension/nautilus-file-info.h>
 #include <libxml/parser.h>
 #include <pwd.h>
@@ -120,9 +120,7 @@ static GObjectClass *parent_class = NULL;
 
 static GHashTable *symbolic_links;
 
-static void     nautilus_file_instance_init                  (NautilusFile          *file);
-static void     nautilus_file_class_init                     (NautilusFileClass     *class);
-static void     nautilus_file_info_iface_init                (NautilusFileInfoIface *iface);
+static void     nautilus_file_info_iface_init (gpointer g_iface, gpointer data);
 static char *   nautilus_file_get_owner_as_string            (NautilusFile          *file,
 							      gboolean               include_real_name);
 static char *   nautilus_file_get_type_as_string             (NautilusFile          *file);
@@ -132,45 +130,17 @@ static gboolean update_info_and_name                         (NautilusFile      
 static char *   nautilus_file_get_display_name_nocopy        (NautilusFile          *file);
 static char *   nautilus_file_get_display_name_collation_key (NautilusFile          *file);
 
-GType
-nautilus_file_get_type (void)
-{
-	static GType type = 0;
-	
-	if (!type) {
-		static const GTypeInfo info = {
-			sizeof (NautilusFileClass),
-			NULL, 
-			NULL,
-			(GClassInitFunc) nautilus_file_class_init,
-			NULL,
-			NULL,
-			sizeof (NautilusFile),
-			0,
-			(GInstanceInitFunc) nautilus_file_instance_init,
-		};
-		
-		static const GInterfaceInfo file_info_iface_info = {
-			(GInterfaceInitFunc) nautilus_file_info_iface_init,
-			NULL,
-			NULL
-		};
-		
-		type = g_type_register_static (G_TYPE_OBJECT,
-					       "NautilusFile",
-					       &info, 0);
-		g_type_add_interface_static (type, 
-					     NAUTILUS_TYPE_FILE_INFO,
-					     &file_info_iface_info);
-	}
-	
-	return type;
-}
+/* G_DEFINE_TYPE_WITH_PRIVATE names the private struct after the type. */
+typedef NautilusFileDetails NautilusFilePrivate;
+
+G_DEFINE_TYPE_WITH_CODE (NautilusFile, nautilus_file, G_TYPE_OBJECT,
+			 G_ADD_PRIVATE (NautilusFile)
+			 G_IMPLEMENT_INTERFACE (NAUTILUS_TYPE_FILE_INFO, nautilus_file_info_iface_init))
 
 static void
-nautilus_file_instance_init (NautilusFile *file)
+nautilus_file_init (NautilusFile *file)
 {
-	file->details = G_TYPE_INSTANCE_GET_PRIVATE ((file), NAUTILUS_TYPE_FILE, NautilusFileDetails);
+	file->details = nautilus_file_get_instance_private (file);
 
 	nautilus_file_invalidate_extension_info_internal (file);
 }
@@ -3067,7 +3037,7 @@ nautilus_file_fit_date_as_string (NautilusFile *file,
 	file_date = eel_g_date_new_tm (file_time);
 	
 	today = g_date_new ();
-	g_date_set_time (today, time (NULL));
+	g_date_set_time_t (today, time (NULL));
 
 	/* Overflow results in a large number; fine for our purposes. */
 	file_date_age = (g_date_get_julian (today) -
@@ -5778,7 +5748,11 @@ nautilus_file_dump (NautilusFile *file)
 GList *
 nautilus_file_list_ref (GList *list)
 {
-	g_list_foreach (list, (GFunc) nautilus_file_ref, NULL);
+	/* The call may remove the node from the list. */
+	for (GList *node = list, *next; node != NULL; node = next) {
+		next = node->next;
+		nautilus_file_ref (node->data);
+	}
 	return list;
 }
 
@@ -5791,7 +5765,11 @@ nautilus_file_list_ref (GList *list)
 void
 nautilus_file_list_unref (GList *list)
 {
-	g_list_foreach (list, (GFunc) nautilus_file_unref, NULL);
+	/* The call may remove the node from the list. */
+	for (GList *node = list, *next; node != NULL; node = next) {
+		next = node->next;
+		nautilus_file_unref (node->data);
+	}
 }
 
 /**
@@ -6030,7 +6008,6 @@ nautilus_file_class_init (NautilusFileClass *class)
 			      g_cclosure_marshal_VOID__VOID,
 		              G_TYPE_NONE, 0);
 	
-	g_type_class_add_private (class, sizeof (NautilusFileDetails));
 
 
 	eel_preferences_add_auto_enum (NAUTILUS_PREFERENCES_DATE_FORMAT,
@@ -6100,8 +6077,10 @@ nautilus_file_info_providers_done (NautilusFile *file)
 }
 
 static void     
-nautilus_file_info_iface_init (NautilusFileInfoIface *iface)
+nautilus_file_info_iface_init (gpointer g_iface, gpointer data)
 {
+	NautilusFileInfoIface *iface = g_iface;
+
 	iface->is_gone = nautilus_file_is_gone;
 	iface->get_name = nautilus_file_get_name;
 	iface->get_uri = nautilus_file_get_uri;

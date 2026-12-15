@@ -42,7 +42,6 @@
 #include <libgnome/gnome-util.h>
 #include <libgnomevfs/gnome-vfs.h>
 #include <libgnomevfs/gnome-vfs-mime-utils.h>
-#include <librsvg/rsvg.h>
 
 /* static globals to hold the last accessed theme files */
 static char	 *last_theme_name = NULL;
@@ -161,7 +160,7 @@ nautilus_theme_get_theme_data_from_theme (const char *resource_name, const char 
 		/* fetch the resource node */			
 		resource_node = eel_xml_get_child_by_name (xmlDocGetRootElement (theme_document), resource_name);
 		if (resource_node != NULL) {
-			temp_str = xmlGetProp (resource_node, property_name);
+			temp_str = (char*) xmlGetProp (resource_node, BAD_CAST property_name);
 			if (temp_str != NULL) {
 				theme_data = g_strdup (temp_str);
 				xmlFree (temp_str);

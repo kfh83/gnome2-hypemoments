@@ -680,15 +680,11 @@ report_dummy_row_contents_changed (FMTreeModel *model, TreeNode *parent)
 static void
 stop_monitoring_directory (FMTreeModel *model, TreeNode *node)
 {
-	NautilusDirectory *directory;
-
 	if (node->done_loading_id == 0) {
 		g_assert (node->files_added_id == 0);
 		g_assert (node->files_changed_id == 0);
 		return;
 	}
-
-	directory = node->directory;
 
 	g_signal_handler_disconnect (node->directory, node->done_loading_id);
 	g_signal_handler_disconnect (node->directory, node->files_added_id);
@@ -1327,14 +1323,12 @@ fm_tree_model_iter_has_child (GtkTreeModel *model, GtkTreeIter *iter)
 static int
 fm_tree_model_iter_n_children (GtkTreeModel *model, GtkTreeIter *iter)
 {
-	FMTreeModel *tree_model;
 	TreeNode *parent, *node;
 	int n;
 	
 	g_return_val_if_fail (FM_IS_TREE_MODEL (model), FALSE);
 	g_return_val_if_fail (iter == NULL || iter_is_valid (FM_TREE_MODEL (model), iter), FALSE);
 	
-	tree_model = FM_TREE_MODEL (model);
 
 	if (iter == NULL) {
 		return 1;
@@ -1779,8 +1773,10 @@ fm_tree_model_file_get_iter (FMTreeModel *model,
 }
 
 static void
-fm_tree_model_init (FMTreeModel *model)
+fm_tree_model_init (GTypeInstance *g_model, gpointer g_class)
 {
+	FMTreeModel *model = (FMTreeModel *) g_model;
+
 	model->details = g_new0 (FMTreeModelDetails, 1);
 
 	do {
@@ -1815,8 +1811,10 @@ fm_tree_model_finalize (GObject *object)
 }
 
 static void
-fm_tree_model_class_init (FMTreeModelClass *class)
+fm_tree_model_class_init (gpointer g_class, gpointer data)
 {
+	FMTreeModelClass *class = g_class;
+
 	parent_class = g_type_class_peek_parent (class);
 
 	G_OBJECT_CLASS (class)->finalize = fm_tree_model_finalize;
@@ -1833,8 +1831,10 @@ fm_tree_model_class_init (FMTreeModelClass *class)
 }
 
 static void
-fm_tree_model_tree_model_init (GtkTreeModelIface *iface)
+fm_tree_model_tree_model_init (gpointer g_iface, gpointer data)
 {
+	GtkTreeModelIface *iface = g_iface;
+
 	iface->get_flags = fm_tree_model_get_flags;
 	iface->get_n_columns = fm_tree_model_get_n_columns;
 	iface->get_column_type = fm_tree_model_get_column_type;
@@ -1861,16 +1861,16 @@ fm_tree_model_get_type (void)
 			sizeof (FMTreeModelClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) fm_tree_model_class_init,
+			fm_tree_model_class_init,
 			NULL,
 			NULL,
 			sizeof (FMTreeModel),
 			0,
-			(GInstanceInitFunc) fm_tree_model_init,
+			fm_tree_model_init, NULL
 		};
 
 		static const GInterfaceInfo tree_model_info = {
-			(GInterfaceInitFunc) fm_tree_model_tree_model_init,
+			fm_tree_model_tree_model_init,
 			NULL,
 			NULL
 		};

@@ -287,9 +287,12 @@ get_target_file_for_original_file (NautilusFile *file)
 	} else if (nautilus_file_has_drive (file)) {
 		drive = nautilus_file_get_drive (file);
 		if (drive != NULL) {
+			/* An unmounted drive without an fstab entry has no location. */
 			uri_to_display = gnome_vfs_drive_get_activation_uri (drive);
-			target_file = nautilus_file_get (uri_to_display);
-			g_free (uri_to_display);
+			if (uri_to_display != NULL) {
+				target_file = nautilus_file_get (uri_to_display);
+				g_free (uri_to_display);
+			}
 		}
 	} else if (NAUTILUS_IS_DESKTOP_ICON_FILE (file)) {
 		link = nautilus_desktop_icon_file_get_link (NAUTILUS_DESKTOP_ICON_FILE (file));
@@ -475,7 +478,7 @@ fm_properties_window_drag_data_received (GtkWidget *widget, GdkDragContext *cont
 		return;
 	}
 	
-	uris = g_strsplit (selection_data->data, "\r\n", 0);
+	uris = g_strsplit ((const char*) selection_data->data, "\r\n", 0);
 	exactly_one = uris[0] != NULL && (uris[1] == NULL || uris[1][0] == '\0');
 
 
@@ -660,13 +663,11 @@ static void
 rename_callback (NautilusFile *file, GnomeVFSResult result, gpointer callback_data)
 {
 	FMPropertiesWindow *window;
-	char *new_name;
 
 	window = FM_PROPERTIES_WINDOW (callback_data);
 
 	/* Complain to user if rename failed. */
 	if (result != GNOME_VFS_OK) {
-		new_name = window->details->pending_name;
 		fm_report_error_renaming_file (file, 
 					       window->details->pending_name, 
 					       result,
@@ -3355,7 +3356,7 @@ create_properties_window (StartupData *startup_data)
 		attributes |= NAUTILUS_FILE_ATTRIBUTE_DISPLAY_NAME
 			| NAUTILUS_FILE_ATTRIBUTE_SLOW_MIME_TYPE;
 
-		nautilus_file_monitor_add (NAUTILUS_FILE (l->data),
+		nautilus_file_monitor_add (file,
 					   &window->details->original_files, 
 					   attributes);	
 	}

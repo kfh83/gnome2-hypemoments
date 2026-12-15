@@ -177,7 +177,7 @@ nautilus_menu_item_finalize (GObject *object)
 }
 
 static void
-nautilus_menu_item_instance_init (NautilusMenuItem *item)
+nautilus_menu_item_init (NautilusMenuItem *item)
 {
 	item->details = g_new0 (NautilusMenuItemDetails, 1);
 	item->details->sensitive = TRUE;
@@ -245,30 +245,5 @@ nautilus_menu_item_class_init (NautilusMenuItemClass *class)
 							       G_PARAM_READWRITE));
 }
 
-GType 
-nautilus_menu_item_get_type (void)
-{
-	static GType type = 0;
-	
-	if (!type) {
-		static const GTypeInfo info = {
-			sizeof (NautilusMenuItemClass),
-			NULL,
-			NULL,
-			(GClassInitFunc)nautilus_menu_item_class_init,
-			NULL,
-			NULL,
-			sizeof (NautilusMenuItem),
-			0,
-			(GInstanceInitFunc)nautilus_menu_item_instance_init
-		};
-		
-		type = g_type_register_static 
-			(G_TYPE_OBJECT, 
-			 "NautilusMenuItem",
-			 &info, 0);
-	}
-
-	return type;
-}
+G_DEFINE_TYPE (NautilusMenuItem, nautilus_menu_item, G_TYPE_OBJECT)
 

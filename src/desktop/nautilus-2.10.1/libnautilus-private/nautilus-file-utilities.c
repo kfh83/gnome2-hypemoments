@@ -25,6 +25,7 @@
 #include <config.h>
 #include "nautilus-file-utilities.h"
 
+#include "nautilus-file.h"
 #include "nautilus-global-preferences.h"
 #include "nautilus-lib-self-check-functions.h"
 #include "nautilus-metadata.h"
@@ -43,7 +44,6 @@
 #define NAUTILUS_USER_DIRECTORY_NAME ".nautilus"
 #define DEFAULT_NAUTILUS_DIRECTORY_MODE (0755)
 
-#define DESKTOP_DIRECTORY_NAME "Desktop"
 #define LEGACY_DESKTOP_DIRECTORY_NAME ".gnome-desktop"
 #define DEFAULT_DESKTOP_DIRECTORY_MODE (0755)
 
@@ -98,10 +98,10 @@ get_desktop_path (void)
 {
 	if (eel_preferences_get_boolean (NAUTILUS_PREFERENCES_DESKTOP_IS_HOME_DIR)) {
 		return g_strdup (g_get_home_dir());
-	} else {
-		return g_build_filename (g_get_home_dir (), DESKTOP_DIRECTORY_NAME, NULL);
 	}
-	
+
+	/* GLib reads the folder from xdg-user-dirs and falls back to ~/Desktop. */
+	return g_strdup (g_get_user_special_dir (G_USER_DIRECTORY_DESKTOP));
 }
 
 /**
@@ -502,6 +502,40 @@ nautilus_get_uri_shortname_for_display (GnomeVFSURI *uri)
 	}
 
 	return name;
+}
+
+char *
+nautilus_compute_title_for_uri (const char *text_uri)
+{
+	NautilusFile *file;
+	GnomeVFSURI *uri;
+	char *title, *displayname;
+	const char *hostname;
+
+	hostname = NULL;
+
+	if (text_uri) {
+		file = nautilus_file_get (text_uri);
+		uri = gnome_vfs_uri_new (text_uri);
+		if (uri && !gnome_vfs_uri_is_local (uri)) {
+			hostname = gnome_vfs_uri_get_host_name (uri);
+		}
+		displayname = nautilus_file_get_display_name (file);
+		if (hostname) {
+			title = g_strdup_printf (_("%s on %s"), displayname, hostname);
+			g_free (displayname);
+		} else {
+			title = displayname;
+		}
+		if (uri) {
+			gnome_vfs_uri_unref (uri);
+		}
+		nautilus_file_unref (file);
+	} else {
+		title = g_strdup ("");
+	}
+	
+	return title;
 }
 
 #if !defined (NAUTILUS_OMIT_SELF_CHECK)

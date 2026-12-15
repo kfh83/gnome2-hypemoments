@@ -35,7 +35,6 @@
 #include <gtk/gtktreesortable.h>
 #include <libnautilus-private/nautilus-icon-factory.h>
 #include <libnautilus-private/nautilus-dnd.h>
-#include <gsequence/gsequence.h>
 
 static int fm_list_model_compare_func (gconstpointer a,
 				       gconstpointer b,
@@ -45,7 +44,7 @@ static GObjectClass *parent_class;
 
 struct FMListModelDetails {
 	GSequence *files;
-	GHashTable *reverse_map;	/* map from files to GSequencePtr's */
+	GHashTable *reverse_map;	/* map from files to GSequenceIter pointers */
 
 	int stamp;
 
@@ -112,7 +111,7 @@ fm_list_model_get_column_type (GtkTreeModel *tree_model, int index)
 	case FM_LIST_MODEL_FILE_NAME_IS_EDITABLE_COLUMN:
 		return G_TYPE_BOOLEAN;
 	default:
-		if (index < FM_LIST_MODEL_NUM_COLUMNS + FM_LIST_MODEL (tree_model)->details->columns->len) {
+		if ((guint) index < FM_LIST_MODEL_NUM_COLUMNS + FM_LIST_MODEL (tree_model)->details->columns->len) {
 			return G_TYPE_STRING;
 		} else {
 			return G_TYPE_INVALID;
@@ -124,7 +123,7 @@ static gboolean
 fm_list_model_get_iter (GtkTreeModel *tree_model, GtkTreeIter *iter, GtkTreePath *path)
 {
 	FMListModel *model;
-	GSequencePtr ptr;
+	GSequenceIter *ptr;
 	int i;
 	
 	model = (FMListModel *)tree_model;
@@ -135,12 +134,12 @@ fm_list_model_get_iter (GtkTreeModel *tree_model, GtkTreeIter *iter, GtkTreePath
 		return FALSE;
 	}
 
-	ptr = g_sequence_get_ptr_at_pos (model->details->files, i);
+	ptr = g_sequence_get_iter_at_pos (model->details->files, i);
 
 	iter->stamp = model->details->stamp;
 	iter->user_data = ptr;
 
-	g_assert (!g_sequence_ptr_is_end (iter->user_data));
+	g_assert (!g_sequence_iter_is_end (iter->user_data));
 	
 	return TRUE;
 }
@@ -155,13 +154,13 @@ fm_list_model_get_path (GtkTreeModel *tree_model, GtkTreeIter *iter)
 	
 	g_return_val_if_fail (iter->stamp == model->details->stamp, NULL);
 
-	if (g_sequence_ptr_is_end (iter->user_data)) {
+	if (g_sequence_iter_is_end (iter->user_data)) {
 		/* FIXME is this right? */
 		return NULL;
 	}
 	
 	path = gtk_tree_path_new ();
-	gtk_tree_path_append_index (path, g_sequence_ptr_get_position (iter->user_data));
+	gtk_tree_path_append_index (path, g_sequence_iter_get_position (iter->user_data));
 
 	return path;
 }
@@ -183,9 +182,9 @@ fm_list_model_get_value (GtkTreeModel *tree_model, GtkTreeIter *iter, int column
 	model = (FMListModel *)tree_model;
 
 	g_return_if_fail (model->details->stamp == iter->stamp);
-	g_return_if_fail (!g_sequence_ptr_is_end (iter->user_data));
+	g_return_if_fail (!g_sequence_iter_is_end (iter->user_data));
 
-	file = g_sequence_ptr_get_data (iter->user_data);
+	file = g_sequence_get (iter->user_data);
 	
 	switch (column) {
 	case FM_LIST_MODEL_FILE_COLUMN:
@@ -274,7 +273,7 @@ fm_list_model_get_value (GtkTreeModel *tree_model, GtkTreeIter *iter, int column
                 g_value_set_boolean (value, nautilus_file_can_rename (file));
                 break;
  	default:
-		if (column >= FM_LIST_MODEL_NUM_COLUMNS || column < FM_LIST_MODEL_NUM_COLUMNS + model->details->columns->len) {
+		if (column >= FM_LIST_MODEL_NUM_COLUMNS && (guint) column < FM_LIST_MODEL_NUM_COLUMNS + model->details->columns->len) {
 			NautilusColumn *nautilus_column;
 			char *attribute;
 			nautilus_column = model->details->columns->pdata[column - FM_LIST_MODEL_NUM_COLUMNS];
@@ -285,7 +284,7 @@ fm_list_model_get_value (GtkTreeModel *tree_model, GtkTreeIter *iter, int column
 				      NULL);
 			str = nautilus_file_get_string_attribute_with_default (file, 
 									       attribute);
-			g_value_set_string_take_ownership (value, str);
+			g_value_take_string (value, str);
 			g_free (attribute);
 		} else {
 			g_assert_not_reached ();
@@ -302,9 +301,9 @@ fm_list_model_iter_next (GtkTreeModel *tree_model, GtkTreeIter *iter)
 
 	g_return_val_if_fail (model->details->stamp == iter->stamp, FALSE);
 
-	iter->user_data = g_sequence_ptr_next (iter->user_data);
+	iter->user_data = g_sequence_iter_next (iter->user_data);
 
-	return !g_sequence_ptr_is_end (iter->user_data);
+	return !g_sequence_iter_is_end (iter->user_data);
 }
 
 static gboolean
@@ -323,7 +322,7 @@ fm_list_model_iter_children (GtkTreeModel *tree_model, GtkTreeIter *iter, GtkTre
 	}
 
 	iter->stamp = model->details->stamp;
-	iter->user_data = g_sequence_get_begin_ptr (model->details->files);
+	iter->user_data = g_sequence_get_begin_iter (model->details->files);
 
 	return TRUE;
 }
@@ -354,7 +353,7 @@ static gboolean
 fm_list_model_iter_nth_child (GtkTreeModel *tree_model, GtkTreeIter *iter, GtkTreeIter *parent, int n)
 {
 	FMListModel *model;
-	GSequencePtr child;
+	GSequenceIter *child;
 
 	model = (FMListModel *)tree_model;
 	
@@ -362,9 +361,9 @@ fm_list_model_iter_nth_child (GtkTreeModel *tree_model, GtkTreeIter *iter, GtkTr
 		return FALSE;
 	}
 
-	child = g_sequence_get_ptr_at_pos (model->details->files, n);
+	child = g_sequence_get_iter_at_pos (model->details->files, n);
 
-	if (g_sequence_ptr_is_end (child)) {
+	if (g_sequence_iter_is_end (child)) {
 		return FALSE;
 	}
 
@@ -383,7 +382,7 @@ fm_list_model_iter_parent (GtkTreeModel *tree_model, GtkTreeIter *iter, GtkTreeI
 gboolean
 fm_list_model_get_tree_iter_from_file (FMListModel *model, NautilusFile *file, GtkTreeIter *iter)
 {
-	GSequencePtr ptr;
+	GSequenceIter *ptr;
 
 	ptr = g_hash_table_lookup (model->details->reverse_map, file);
 
@@ -391,8 +390,8 @@ fm_list_model_get_tree_iter_from_file (FMListModel *model, NautilusFile *file, G
 		return FALSE;
 	}
 
-	g_assert (!g_sequence_ptr_is_end (ptr));
-	g_assert (g_sequence_ptr_get_data (ptr) == file);
+	g_assert (!g_sequence_iter_is_end (ptr));
+	g_assert (g_sequence_get (ptr) == file);
 	
 	if (iter != NULL) {
 		iter->stamp = model->details->stamp;
@@ -429,7 +428,7 @@ static void
 fm_list_model_sort (FMListModel *model)
 {
 	GSequence *files;
-	GSequencePtr *old_order;
+	GSequenceIter **old_order;
 	GtkTreePath *path;
 	int *new_order;
 	int length;
@@ -442,10 +441,10 @@ fm_list_model_sort (FMListModel *model)
 		return;
 	}
 	
-	/* generate old order of GSequencePtr's */
-	old_order = g_new (GSequencePtr, length);
+	/* generate old order of GSequenceIter pointers */
+	old_order = g_new (GSequenceIter *, length);
 	for (i = 0; i < length; ++i) {
-		GSequencePtr ptr = g_sequence_get_ptr_at_pos (files, i);
+		GSequenceIter *ptr = g_sequence_get_iter_at_pos (files, i);
 
 		old_order[i] = ptr;
 	}
@@ -457,7 +456,7 @@ fm_list_model_sort (FMListModel *model)
 	new_order = g_new (int, length);
 	/* Note: new_order[newpos] = oldpos */
 	for (i = 0; i < length; ++i) {
-		new_order[g_sequence_ptr_get_position (old_order[i])] = i;
+		new_order[g_sequence_iter_get_position (old_order[i])] = i;
 	}
 
 	/* Let the world know about our new order */
@@ -637,7 +636,7 @@ fm_list_model_add_file (FMListModel *model, NautilusFile *file)
 {
 	GtkTreeIter iter;
 	GtkTreePath *path;
-	GSequencePtr new_ptr;
+	GSequenceIter *new_ptr;
 	
 	/* We may only add each file once. */
 	if (fm_list_model_get_tree_iter_from_file (model, file, NULL)) {
@@ -664,14 +663,14 @@ fm_list_model_file_changed (FMListModel *model, NautilusFile *file)
 {
 	GtkTreeIter iter;
 	GtkTreePath *path;
-	GSequencePtr ptr;
+	GSequenceIter *ptr;
 
 	ptr = g_hash_table_lookup (model->details->reverse_map, file);
 	if (!ptr) {
 		return;
 	}
 
-	g_sequence_ptr_sort_changed (ptr, fm_list_model_compare_func, model);
+	g_sequence_sort_changed (ptr, fm_list_model_compare_func, model);
 
 	if (!fm_list_model_get_tree_iter_from_file (model, file, &iter)) {
 		return;
@@ -698,13 +697,13 @@ fm_list_model_get_length (FMListModel *model)
 static void
 fm_list_model_remove (FMListModel *model, GtkTreeIter *iter)
 {
-	GSequencePtr ptr;
+	GSequenceIter *ptr;
 	GtkTreePath *path;
 
 	path = gtk_tree_model_get_path (GTK_TREE_MODEL (model), iter);
 	ptr = iter->user_data;
 
-	g_hash_table_remove (model->details->reverse_map, g_sequence_ptr_get_data (ptr));
+	g_hash_table_remove (model->details->reverse_map, g_sequence_get (ptr));
 	g_sequence_remove (ptr);
 
 	model->details->stamp++;
@@ -732,7 +731,7 @@ fm_list_model_clear (FMListModel *model)
 
 	while (g_sequence_get_length (model->details->files) > 0) {
 		iter.stamp = model->details->stamp;
-		iter.user_data = g_sequence_get_begin_ptr (model->details->files);
+		iter.user_data = g_sequence_get_begin_iter (model->details->files);
 		fm_list_model_remove (model, &iter);
 	}
 }
@@ -811,7 +810,7 @@ fm_list_model_get_attribute_from_sort_column_id (FMListModel *model,
 	
 	index = sort_column_id - FM_LIST_MODEL_NUM_COLUMNS;
 
-	if (index < 0 || index >= model->details->columns->len) {
+	if (index < 0 || (guint) index >= model->details->columns->len) {
 		g_warning ("unknown sort column id: %d", sort_column_id);
 		return NULL;
 	}
@@ -951,7 +950,7 @@ int
 fm_list_model_get_column_number (FMListModel *model,
 				 const char *column_name)
 {
-	int i;
+	guint i;
 
 	for (i = 0; i < model->details->columns->len; i++) {
 		NautilusColumn *column;
@@ -975,7 +974,7 @@ static void
 fm_list_model_dispose (GObject *object)
 {
 	FMListModel *model;
-	int i;
+	guint i;
 
 	model = FM_LIST_MODEL (object);
 
@@ -1014,8 +1013,10 @@ fm_list_model_finalize (GObject *object)
 }
 
 static void
-fm_list_model_init (FMListModel *model)
+fm_list_model_init (GTypeInstance *g_model, gpointer g_class)
 {
+	FMListModel *model = (FMListModel *) g_model;
+
 	model->details = g_new0 (FMListModelDetails, 1);
 	model->details->files = g_sequence_new ((GDestroyNotify)nautilus_file_unref);
 	model->details->reverse_map = g_hash_table_new (g_direct_hash, g_direct_equal);
@@ -1025,8 +1026,10 @@ fm_list_model_init (FMListModel *model)
 }
 
 static void
-fm_list_model_class_init (FMListModelClass *klass)
+fm_list_model_class_init (gpointer g_klass, gpointer data)
 {
+	FMListModelClass *klass = g_klass;
+
 	GObjectClass *object_class;
 
 	object_class = (GObjectClass *)klass;
@@ -1037,8 +1040,10 @@ fm_list_model_class_init (FMListModelClass *klass)
 }
 
 static void
-fm_list_model_tree_model_init (GtkTreeModelIface *iface)
+fm_list_model_tree_model_init (gpointer g_iface, gpointer data)
 {
+	GtkTreeModelIface *iface = g_iface;
+
 	iface->get_flags = fm_list_model_get_flags;
 	iface->get_n_columns = fm_list_model_get_n_columns;
 	iface->get_column_type = fm_list_model_get_column_type;
@@ -1054,16 +1059,20 @@ fm_list_model_tree_model_init (GtkTreeModelIface *iface)
 }
 
 static void
-fm_list_model_sortable_init (GtkTreeSortableIface *iface)
+fm_list_model_sortable_init (gpointer g_iface, gpointer data)
 {
+	GtkTreeSortableIface *iface = g_iface;
+
 	iface->get_sort_column_id = fm_list_model_get_sort_column_id;
 	iface->set_sort_column_id = fm_list_model_set_sort_column_id;
 	iface->has_default_sort_func = fm_list_model_has_default_sort_func;
 }
 
 static void
-fm_list_model_multi_drag_source_init (EggTreeMultiDragSourceIface *iface)
+fm_list_model_multi_drag_source_init (gpointer g_iface, gpointer data)
 {
+	EggTreeMultiDragSourceIface *iface = g_iface;
+
 	iface->row_draggable = fm_list_model_multi_row_draggable;
 	iface->drag_data_get = fm_list_model_multi_drag_data_get;
 	iface->drag_data_delete = fm_list_model_multi_drag_data_delete;
@@ -1079,28 +1088,28 @@ fm_list_model_get_type (void)
 			sizeof (FMListModelClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) fm_list_model_class_init,
+			fm_list_model_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (FMListModel),
 			0,
-			(GInstanceInitFunc) fm_list_model_init,
+			fm_list_model_init, NULL
 		};
 
 		static const GInterfaceInfo tree_model_info = {
-			(GInterfaceInitFunc) fm_list_model_tree_model_init,
+			fm_list_model_tree_model_init,
 			NULL,
 			NULL
 		};
 
 		static const GInterfaceInfo sortable_info = {
-			(GInterfaceInitFunc) fm_list_model_sortable_init,
+			fm_list_model_sortable_init,
 			NULL,
 			NULL
 		};
 
 		static const GInterfaceInfo multi_drag_source_info = {
-			(GInterfaceInitFunc) fm_list_model_multi_drag_source_init,
+			fm_list_model_multi_drag_source_init,
 			NULL,
 			NULL
 		};

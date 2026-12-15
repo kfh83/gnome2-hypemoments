@@ -587,10 +587,10 @@ connect_proxy_cb (GtkUIManager *manager,
 }
 
 static GtkActionEntry main_entries[] = {
-  { "File", NULL, N_("_File") },               /* name, stock id, label */
-  { "Edit", NULL, N_("_Edit") },               /* name, stock id, label */
-  { "View", NULL, N_("_View") },               /* name, stock id, label */
-  { "Help", NULL, N_("_Help") },               /* name, stock id, label */
+  { "File", NULL, N_("_File"), NULL, NULL, NULL },               /* name, stock id, label */
+  { "Edit", NULL, N_("_Edit"), NULL, NULL, NULL },               /* name, stock id, label */
+  { "View", NULL, N_("_View"), NULL, NULL, NULL },               /* name, stock id, label */
+  { "Help", NULL, N_("_Help"), NULL, NULL, NULL },               /* name, stock id, label */
   { "Close", GTK_STOCK_CLOSE,                  /* name, stock id */
     N_("_Close"), "<control>W",                /* label, accelerator */
     N_("Close this folder"),                   /* tooltip */ 

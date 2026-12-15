@@ -45,7 +45,6 @@
 #include <eel/eel-string.h>
 #include <eel/eel-vfs-extensions.h>
 #include <eel/eel-xml-extensions.h>
-#include <librsvg/rsvg.h>
 #include <libxml/parser.h>
 #include <gtk/gtkalignment.h>
 #include <gtk/gtkcolorseldialog.h>
@@ -149,8 +148,8 @@ struct NautilusPropertyBrowserDetails {
 	gboolean has_local;
 };
 
-static void     nautilus_property_browser_class_init      (GtkObjectClass                *object_klass);
-static void     nautilus_property_browser_init            (GtkObject                     *object);
+static void     nautilus_property_browser_class_init      (NautilusPropertyBrowserClass *browser_class);
+static void     nautilus_property_browser_init            (NautilusPropertyBrowser                     *object);
 static void     nautilus_property_browser_destroy               (GtkObject                     *object);
 static void     nautilus_property_browser_update_contents       (NautilusPropertyBrowser       *property_browser);
 static void     nautilus_property_browser_set_category          (NautilusPropertyBrowser       *property_browser,
@@ -225,12 +224,10 @@ EEL_CLASS_BOILERPLATE (NautilusPropertyBrowser,
 
 /* initializing the class object by installing the operations we override */
 static void
-nautilus_property_browser_class_init (GtkObjectClass *object_klass)
+nautilus_property_browser_class_init (NautilusPropertyBrowserClass *browser_class)
 {
-	NautilusPropertyBrowserClass *klass;
+	GtkObjectClass *object_klass = GTK_OBJECT_CLASS (browser_class);
 	GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (object_klass);
-
-	klass = NAUTILUS_PROPERTY_BROWSER_CLASS (object_klass);
 
 	object_klass->destroy = nautilus_property_browser_destroy;
 	widget_class->drag_data_get  = nautilus_property_browser_drag_data_get;
@@ -240,7 +237,7 @@ nautilus_property_browser_class_init (GtkObjectClass *object_klass)
 /* initialize the instance's fields, create the necessary subviews, etc. */
 
 static void
-nautilus_property_browser_init (GtkObject *object)
+nautilus_property_browser_init (NautilusPropertyBrowser *object)
 {
  	NautilusPropertyBrowser *property_browser;
  	GtkWidget *widget, *temp_box, *temp_hbox, *temp_frame, *vbox;
@@ -588,7 +585,7 @@ nautilus_property_browser_drag_data_get (GtkWidget *widget,
 		if (strcmp (property_browser->details->drag_type,
 			    "property/keyword") == 0) {
 			char* keyword_str = strip_extension(property_browser->details->dragged_file);
-		        gtk_selection_data_set(selection_data, selection_data->target, 8, keyword_str, strlen(keyword_str));
+		        gtk_selection_data_set(selection_data, selection_data->target, 8, (const guchar *) keyword_str, strlen(keyword_str));
 			g_free(keyword_str);
 			return;	
 		}
@@ -607,7 +604,7 @@ nautilus_property_browser_drag_data_get (GtkWidget *widget,
 				colorArray[3] = 0xffff;
 
 				gtk_selection_data_set(selection_data,
-				selection_data->target, 16, (const char *) &colorArray[0], 8);
+				selection_data->target, 16, (const guchar *) &colorArray[0], 8);
 				return;	
 			} else {
 				is_reset = TRUE;
@@ -634,7 +631,7 @@ nautilus_property_browser_drag_data_get (GtkWidget *widget,
 		}
 
 		image_file_uri = gnome_vfs_get_uri_from_local_path (image_file_name);
-		gtk_selection_data_set (selection_data, selection_data->target, 8, image_file_uri, strlen (image_file_uri));
+		gtk_selection_data_set (selection_data, selection_data->target, 8, (const guchar *) image_file_uri, strlen (image_file_uri));
 		g_free (image_file_name);
 		g_free (image_file_uri);
 		
@@ -668,7 +665,8 @@ ensure_uri_is_image (const char *uri)
 		(uri, file_info,
 		 GNOME_VFS_FILE_INFO_GET_MIME_TYPE
 		 | GNOME_VFS_FILE_INFO_FOLLOW_LINKS);
-        is_image = eel_istr_has_prefix (file_info->mime_type, "image/")
+	is_image = result == GNOME_VFS_OK
+		&& eel_istr_has_prefix (file_info->mime_type, "image/")
 		&& eel_strcasecmp (file_info->mime_type, "image/svg") != 0
 		&& eel_strcasecmp (file_info->mime_type, "image/svg+xml") != 0;
 	gnome_vfs_file_info_unref (file_info);
@@ -721,12 +719,6 @@ make_drag_image (NautilusPropertyBrowser *property_browser, const char* file_nam
 	
 	orig_pixbuf = gdk_pixbuf_new_from_file (image_file_name, NULL);
 	
-	if (orig_pixbuf == NULL) {
-		orig_pixbuf = rsvg_pixbuf_from_file_at_max_size (image_file_name,
-								 MAX_ICON_WIDTH, MAX_ICON_HEIGHT,
-								 NULL);
-	}
-	
 	g_free (image_file_name);
 
 	if (orig_pixbuf == NULL) {
@@ -753,7 +745,7 @@ make_color_drag_image (NautilusPropertyBrowser *property_browser, const char *co
 {
 	GdkPixbuf *color_square;
 	int row, col, stride;
-	char *pixels, *row_pixels;
+	guchar *pixels, *row_pixels;
 	GdkColor color;
 
 	color_square = gdk_pixbuf_new (GDK_COLORSPACE_RGB, TRUE, 8, COLOR_SQUARE_SIZE, COLOR_SQUARE_SIZE);
@@ -862,16 +854,16 @@ remove_color (NautilusPropertyBrowser *property_browser, const char* color_value
 				continue;
 			}
 
-			color_content = xmlNodeGetContent(color_node);
+			color_content = (char*) xmlNodeGetContent(color_node);
 			match = color_content != NULL
 				&& strcmp (color_content, color_value) == 0;
 			xmlFree (color_content);
 
-			deleted_value = xmlGetProp (color_node, "deleted");
+			deleted_value = (char*) xmlGetProp (color_node, BAD_CAST "deleted");
 			xmlFree (deleted_value);
 			
 			if (match && deleted_value == NULL) {
-				xmlSetProp(color_node, "deleted", "1");
+				xmlSetProp(color_node, BAD_CAST "deleted", BAD_CAST "1");
 				write_browser_xml (property_browser, document);
 				break;
 			}
@@ -1191,10 +1183,10 @@ add_color_to_file (NautilusPropertyBrowser *property_browser, const char *color_
 	cur_node = get_color_category (document);
 	if (cur_node != NULL) {
 		/* add a new color node */
-		new_color_node = xmlNewChild (cur_node, NULL, "color", NULL);
-		xmlNodeSetContent (new_color_node, color_spec);
-		xmlSetProp (new_color_node, "local", "1");
-		xmlSetProp (new_color_node, "name", color_name);
+		new_color_node = xmlNewChild (cur_node, NULL, BAD_CAST "color", NULL);
+		xmlNodeSetContent (new_color_node, BAD_CAST color_spec);
+		xmlSetProp (new_color_node, BAD_CAST "local", BAD_CAST "1");
+		xmlSetProp (new_color_node, BAD_CAST "name", BAD_CAST color_name);
 		
 		write_browser_xml (property_browser, document);
 	}
@@ -1483,7 +1475,6 @@ element_clicked_callback (GtkWidget *image_table,
 	int x_delta, y_delta;
 	const char *element_name;
 	int scroll_offset_x, scroll_offset_y;
-	GdkDragAction action;
 
 	g_return_if_fail (EEL_IS_IMAGE_TABLE (image_table));
 	g_return_if_fail (EEL_IS_LABELED_IMAGE (child));
@@ -1513,7 +1504,6 @@ element_clicked_callback (GtkWidget *image_table,
 	
 	target_list = gtk_target_list_new (drag_types, G_N_ELEMENTS (drag_types));
 	nautilus_property_browser_set_dragged_file(property_browser, element_name);
-	action = event->button == 3 ? GDK_ACTION_ASK : GDK_ACTION_MOVE | GDK_ACTION_COPY;
 	
 	context = gtk_drag_begin (GTK_WIDGET (property_browser),
 				  target_list,
@@ -1801,16 +1791,16 @@ make_properties_from_xml_node (NautilusPropertyBrowser *property_browser,
 			continue;
 		}
 
-		deleted = xmlGetProp (child_node, "deleted");
-		local = xmlGetProp (child_node, "local");
+		deleted = (char*) xmlGetProp (child_node, BAD_CAST "deleted");
+		local = (char*) xmlGetProp (child_node, BAD_CAST "local");
 		
 		if (deleted == NULL && (!local_only || local != NULL)) {
 			if (local != NULL) {
 				property_browser->details->has_local = TRUE;
 			}
 			
-			color = xmlNodeGetContent (child_node);
-			name = eel_xml_get_property_translated (child_node, "name");
+			color = (char*) xmlNodeGetContent (child_node);
+			name = (char*) eel_xml_get_property_translated (child_node, "name");
 			
 			/* make the image from the color spec */
 			pixbuf = make_color_drag_image (property_browser, color, FALSE);			
@@ -1925,7 +1915,7 @@ make_category_link (NautilusPropertyBrowser *property_browser,
 	g_signal_connect_data
 		(button, "clicked",
 		 G_CALLBACK (category_clicked_callback),
-		 g_strdup (name), (GClosureNotify) g_free, 0);
+		 g_strdup (name), eel_closure_free_data, 0);
 }
 
 /* update_contents populates the property browser with information specified by the path and other state variables */
@@ -1990,15 +1980,15 @@ nautilus_property_browser_update_contents (NautilusPropertyBrowser *property_bro
 			continue;
 		}
 
-		if (strcmp (cur_node->name, "category") == 0) {
-			name = xmlGetProp (cur_node, "name");
+		if (strcmp ((const char*) cur_node->name, "category") == 0) {
+			name = (char*) xmlGetProp (cur_node, BAD_CAST "name");
 			
 			if (property_browser->details->category != NULL
 			    && strcmp (property_browser->details->category, name) == 0) {
-				path = xmlGetProp (cur_node, "path");
-				mode = xmlGetProp (cur_node, "mode");
-				description = eel_xml_get_property_translated (cur_node, "description");
-				type = xmlGetProp (cur_node, "type");
+				path = (char*) xmlGetProp (cur_node, BAD_CAST "path");
+				mode = (char*) xmlGetProp (cur_node, BAD_CAST "mode");
+				description = (char*) eel_xml_get_property_translated (cur_node, "description");
+				type = (char*) xmlGetProp (cur_node, BAD_CAST "type");
 				
 				make_category (property_browser,
 					       path,
@@ -2014,8 +2004,8 @@ nautilus_property_browser_update_contents (NautilusPropertyBrowser *property_bro
 			}
 			
 			if (!got_categories) {
-				display_name = eel_xml_get_property_translated (cur_node, "display_name");
-				image = xmlGetProp (cur_node, "image");
+				display_name = (char*) eel_xml_get_property_translated (cur_node, "display_name");
+				image = (char*) xmlGetProp (cur_node, BAD_CAST "image");
 
 				make_category_link (property_browser,
 						    name,

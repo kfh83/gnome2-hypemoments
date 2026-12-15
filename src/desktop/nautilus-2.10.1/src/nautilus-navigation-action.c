@@ -42,7 +42,6 @@ static void nautilus_navigation_action_class_init (NautilusNavigationActionClass
 
 static GObjectClass *parent_class = NULL;
 
-#define NAUTILUS_NAVIGATION_ACTION_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), NAUTILUS_TYPE_NAVIGATION_ACTION, NautilusNavigationActionPrivate))
 
 struct NautilusNavigationActionPrivate
 {
@@ -57,31 +56,7 @@ enum
 	PROP_WINDOW
 };
 
-GType
-nautilus_navigation_action_get_type (void)
-{
-	static GType type = 0;
-
-	if (type == 0) {
-		static const GTypeInfo type_info = {
-			sizeof (NautilusNavigationActionClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) nautilus_navigation_action_class_init,
-			(GClassFinalizeFunc) NULL,
-			NULL,
-			sizeof (NautilusNavigationAction),
-			0, /* n_preallocs */
-			(GInstanceInitFunc) nautilus_navigation_action_init,
-		};
-		
-		type = g_type_register_static (GTK_TYPE_ACTION,
-					       "NautilusNavigationAction",
-					       &type_info, 0);
-	}
-
-	return type;
-}
+G_DEFINE_TYPE_WITH_PRIVATE (NautilusNavigationAction, nautilus_navigation_action, GTK_TYPE_ACTION)
 
 static void
 activate_back_or_forward_menu_item (GtkMenuItem *menu_item, 
@@ -290,13 +265,12 @@ nautilus_navigation_action_class_init (NautilusNavigationActionClass *class)
                                                               G_TYPE_OBJECT,
                                                               G_PARAM_READWRITE));
 
-	g_type_class_add_private (object_class, sizeof(NautilusNavigationActionPrivate));
 }
 
 static void
 nautilus_navigation_action_init (NautilusNavigationAction *action)
 {
-        action->priv = NAUTILUS_NAVIGATION_ACTION_GET_PRIVATE (action);
+        action->priv = nautilus_navigation_action_get_instance_private (action);
 }
 
 

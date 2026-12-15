@@ -1324,7 +1324,7 @@ nautilus_directory_call_when_ready_internal (NautilusDirectory *directory,
 	/* Add the new callback to the list. */
 	directory->details->call_when_ready_list = g_list_prepend
 		(directory->details->call_when_ready_list,
-		 g_memdup (&callback, sizeof (callback)));
+		 g_memdup2 (&callback, sizeof (callback)));
 
 	/* When we change the ready list we need to sync up metadata monitors.
 	 * We could just call update_metadata_monitors here, but we can be smarter

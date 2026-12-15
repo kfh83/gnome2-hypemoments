@@ -53,9 +53,8 @@ enum {
 
 static guint signals[LAST_SIGNAL];
 
-static void nautilus_clipboard_monitor_init       (gpointer              object,
-						   gpointer              klass);
-static void nautilus_clipboard_monitor_class_init (gpointer              klass);
+static void nautilus_clipboard_monitor_init       (NautilusClipboardMonitor *object);
+static void nautilus_clipboard_monitor_class_init (NautilusClipboardMonitorClass *klass);
 
 EEL_CLASS_BOILERPLATE (NautilusClipboardMonitor,
 		       nautilus_clipboard_monitor,
@@ -98,25 +97,18 @@ nautilus_clipboard_monitor_emit_changed (void)
 }
 
 static void
-nautilus_clipboard_monitor_init (gpointer object, gpointer klass)
+nautilus_clipboard_monitor_init (NautilusClipboardMonitor *object)
 {
-	NautilusClipboardMonitor *monitor;
-
-	monitor = NAUTILUS_CLIPBOARD_MONITOR (object);
 }	
 
 static void
 clipboard_monitor_finalize (GObject *object)
 {
-	NautilusClipboardMonitor *monitor;
-
-	monitor = NAUTILUS_CLIPBOARD_MONITOR (object);
-
 	EEL_CALL_PARENT (G_OBJECT_CLASS, finalize, (object));
 }
 
 static void
-nautilus_clipboard_monitor_class_init (gpointer klass)
+nautilus_clipboard_monitor_class_init (NautilusClipboardMonitorClass *klass)
 {
 	GObjectClass *object_class;
 

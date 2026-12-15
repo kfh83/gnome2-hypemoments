@@ -26,11 +26,12 @@
 
 #include <string.h>
 #include <eel/eel-gtk-macros.h>
+#include <eel/eel-gtk-extensions.h>
 #include <eel/eel-stock-dialogs.h>
 #include <eel/eel-vfs-extensions.h>
 #include <libgnomevfs/gnome-vfs-utils.h>
 #include <libgnomevfs/gnome-vfs-volume.h>
-#include <glib/gi18n.h>
+#include <glib.h>
 #include <gtk/gtkhbox.h>
 #include <gtk/gtkvbox.h>
 #include <gtk/gtktable.h>
@@ -108,9 +109,6 @@ nautilus_connect_server_dialog_finalize (GObject *object)
 static void
 nautilus_connect_server_dialog_destroy (GtkObject *object)
 {
-	NautilusConnectServerDialog *dialog;
-
-	dialog = NAUTILUS_CONNECT_SERVER_DIALOG (object);
 	
 	EEL_CALL_PARENT (GTK_OBJECT_CLASS, destroy, (object));
 }
@@ -377,8 +375,7 @@ setup_for_type (NautilusConnectServerDialog *dialog)
 				      dialog->details->name_entry);
 	}
 	/* Destroy all labels */
-	gtk_container_foreach (GTK_CONTAINER (dialog->details->table),
-			       (GtkCallback) gtk_widget_destroy, NULL);
+	eel_gtk_container_destroy_children (GTK_CONTAINER (dialog->details->table));
 
 	
 	i = 1;

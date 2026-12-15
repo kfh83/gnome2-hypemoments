@@ -51,18 +51,17 @@ enum {
 };
 static guint signals[LAST_SIGNAL];
 
-static void nautilus_entry_init       (NautilusEntry      *entry);
-static void nautilus_entry_class_init (NautilusEntryClass *class);
+static void nautilus_entry_init (GTypeInstance *g_entry, gpointer g_class);
+static void nautilus_entry_class_init (gpointer g_class, gpointer data);
 
 static GObjectClass *parent_class = NULL;
 static GtkEditableClass *parent_editable_interface = NULL;
 
 static void
-nautilus_entry_init (NautilusEntry *entry)
+nautilus_entry_init (GTypeInstance *g_entry, gpointer g_class)
 {
-	GtkWidget *widget;
+	NautilusEntry *entry = (NautilusEntry *) g_entry;
 
-	widget = GTK_WIDGET (entry);
 	entry->details = g_new0 (NautilusEntryDetails, 1);
 	
 	entry->details->user_edit = TRUE;
@@ -163,10 +162,8 @@ nautilus_entry_motion_notify (GtkWidget *widget, GdkEventMotion *event)
 	int result;
 	gboolean old_had, new_had;
 	int old_start, old_end, new_start, new_end;
-	NautilusEntry *entry;
 	GtkEditable *editable;
 
-	entry = NAUTILUS_ENTRY (widget);
 	editable = GTK_EDITABLE (widget);
 
 	old_had = gtk_editable_get_selection_bounds (editable, &old_start, &old_end);
@@ -364,8 +361,10 @@ nautilus_entry_selection_clear (GtkWidget *widget,
 }
 
 static void
-nautilus_entry_editable_init (GtkEditableClass *iface)
+nautilus_entry_editable_init (gpointer g_iface, gpointer data)
 {
+	GtkEditableClass *iface = g_iface;
+
 	parent_editable_interface = g_type_interface_peek_parent (iface);
 
 	iface->insert_text = nautilus_entry_insert_text;
@@ -379,8 +378,10 @@ nautilus_entry_editable_init (GtkEditableClass *iface)
 }
 
 static void
-nautilus_entry_class_init (NautilusEntryClass *class)
+nautilus_entry_class_init (gpointer g_class, gpointer data)
 {
+	NautilusEntryClass *class = g_class;
+
 	GtkWidgetClass *widget_class;
 	GtkObjectClass *object_class;
 	GObjectClass *gobject_class;
@@ -438,7 +439,7 @@ nautilus_entry_get_type (void)
 	if (entry_type == 0) {						
 		static const GInterfaceInfo editable_info =
 		{
-			(GInterfaceInitFunc) nautilus_entry_editable_init,
+			nautilus_entry_editable_init,
 			NULL,
 			NULL
 		};
@@ -447,12 +448,12 @@ nautilus_entry_get_type (void)
 		    sizeof (NautilusEntryClass),
 		    NULL,		/* base_init */
 		    NULL,		/* base_finalize */		
-		    (GClassInitFunc) nautilus_entry_class_init,
+		    nautilus_entry_class_init,
 		    NULL,		/* class_finalize */		
 		    NULL,               /* class_data */		
 		    sizeof (NautilusEntry),					
 		    0,                  /* n_preallocs */		
-		    (GInstanceInitFunc) nautilus_entry_init
+		    nautilus_entry_init, NULL
 		};							
 		entry_type = g_type_register_static (
 			GTK_TYPE_ENTRY, "NautilusEntry",

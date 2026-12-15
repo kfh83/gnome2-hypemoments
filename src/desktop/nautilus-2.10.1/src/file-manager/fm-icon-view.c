@@ -57,7 +57,6 @@
 #include <libgnomevfs/gnome-vfs-uri.h>
 #include <libgnomevfs/gnome-vfs-utils.h>
 #include <libgnomevfs/gnome-vfs-xfer.h>
-#include <libnautilus-private/nautilus-audio-player.h>
 #include <libnautilus-private/nautilus-directory-background.h>
 #include <libnautilus-private/nautilus-directory.h>
 #include <libnautilus-private/nautilus-dnd.h>
@@ -79,7 +78,6 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-#define USE_OLD_AUDIO_PREVIEW 1
 #define READ_CHUNK_SIZE 16384
 
 #define POPUP_PATH_ICON_APPEARANCE		"/selection/Icon Appearance Items"
@@ -113,7 +111,6 @@ struct FMIconViewDetails
 	GtkActionGroup *icon_action_group;
 	guint icon_merge_id;
 	
-	NautilusAudioPlayerData *audio_player_data;
 	int audio_preview_timeout;
 	NautilusFile *audio_preview_file;
 
@@ -166,7 +163,6 @@ static const SortCriterion sort_criteria[] = {
 
 static gboolean default_sort_in_reverse_order = FALSE;
 static int preview_sound_auto_value;
-static gboolean gnome_esd_enabled_auto_value;
 
 static void                 fm_icon_view_set_directory_sort_by        (FMIconView           *icon_view,
 								       NautilusFile         *file,
@@ -1117,9 +1113,6 @@ fm_icon_view_begin_loading (FMDirectoryView *view)
 static void
 fm_icon_view_end_loading (FMDirectoryView *view)
 {
-	FMIconView *icon_view;
-
-	icon_view = FM_ICON_VIEW (view);
 }
 
 static NautilusZoomLevel
@@ -1165,12 +1158,10 @@ fm_icon_view_set_zoom_level (FMIconView *view,
 static void
 fm_icon_view_bump_zoom_level (FMDirectoryView *view, int zoom_increment)
 {
-	FMIconView *icon_view;
 	NautilusZoomLevel new_level;
 
 	g_return_if_fail (FM_IS_ICON_VIEW (view));
 
-	icon_view = FM_ICON_VIEW (view);
 	new_level = fm_icon_view_get_zoom_level (view) + zoom_increment;
 
 	if (new_level >= NAUTILUS_ZOOM_LEVEL_SMALLEST &&
@@ -1388,7 +1379,7 @@ fm_icon_view_start_renaming_file (FMDirectoryView *view, NautilusFile *file)
 }
 
 static GtkActionEntry icon_view_entries[] = {
-  { "Arrange Items", NULL, N_("Arran_ge Items") }, /* name, stock id, label */
+  { "Arrange Items", NULL, N_("Arran_ge Items"), NULL, NULL, NULL }, /* name, stock id, label */
   { "Stretch", NULL,                               /* name, stock id */
     N_("Str_etch Icon"), NULL,                     /* label, accelerator */
     N_("Make the selected icon stretchable"),      /* tooltip */ 
@@ -1682,185 +1673,45 @@ band_select_ended_callback (NautilusIconContainer *container,
 	fm_directory_view_stop_batching_selection_changes (FM_DIRECTORY_VIEW (icon_view));
 }
 
-/* handle the preview signal by inspecting the mime type.  For now, we only preview local sound files. */
-
-/* here's the timer task that actually plays the file using mpg123, ogg123 or play. */
-/* FIXME bugzilla.gnome.org 41258: we should get the application from our mime-type stuff */
+/* Plays the file that the pointer has rested on for the preview delay. */
 static gboolean
 play_file (gpointer callback_data)
 {
-#if USE_OLD_AUDIO_PREVIEW	
-	NautilusFile *file;
 	FMIconView *icon_view;
-	FILE *sound_process;
-	char *file_uri;
-	char *suffix;
-	char *mime_type;
-	const char *command_str;
-	gboolean is_mp3;
-	gboolean is_ogg;
-	pid_t mp3_pid;
-	
-	GnomeVFSResult result;
-	GnomeVFSHandle *handle;
-	char *buffer;
-	const char *audio_device = NULL;
-	GnomeVFSFileSize bytes_read;
+	char *uri;
 
-	audio_device = g_getenv ("AUDIODEV");
 	icon_view = FM_ICON_VIEW (callback_data);
-	
-	file = icon_view->details->audio_preview_file;
-	file_uri = nautilus_file_get_uri (file);
-	mime_type = nautilus_file_get_mime_type (file);
-	is_mp3 = eel_strcasecmp (mime_type, "audio/mpeg") == 0;
-	is_ogg = eel_strcasecmp (mime_type, "application/ogg") == 0 ||
-                eel_strcasecmp (mime_type, "application/x-ogg") == 0;
-	
-	mp3_pid = fork ();
-	if (mp3_pid == (pid_t) 0) {
-		/* Set the group (session) id to this process for future killing. */
-		setsid();
-		if (is_mp3) {
-			command_str = "mpg123 -y -q -";
-		} else if (is_ogg) {
-			command_str = "ogg123 -q -";
-		} else {
-			suffix = strrchr(file_uri, '.');
-			if (suffix == NULL) {
-				suffix = "wav";
-			} else {
-				suffix += 1; /* skip the period */
-			}
-			if (audio_device) {
-				command_str = g_strdup_printf("play -d %s -t %s -", audio_device, suffix);
-			} else {
-				command_str = g_strdup_printf("play -t %s -", suffix);
-			}
-		}
 
-		/* read the file with gnome-vfs, feeding it to the sound player's standard input */
-		/* First, open the file. */
-		result = gnome_vfs_open (&handle, file_uri, GNOME_VFS_OPEN_READ);
-		if (result != GNOME_VFS_OK) {
-			_exit (0);
-		}
-			
-		/* since the uri could be local or remote, we launch the sound player with popen and feed it
-		 * the data by fetching it with gnome_vfs
-		 */
-		sound_process = popen(command_str, "w");
-		if (sound_process == 0) {
-			/* Close the file. */
-			result = gnome_vfs_close (handle);			
-			_exit (0);
-		}
-			
-		/* allocate a buffer. */
-		buffer = g_malloc(READ_CHUNK_SIZE);
-			
-		/* read and write a chunk at a time, until we're done */
-		do {
-			result = gnome_vfs_read (handle,
-					buffer,
-					READ_CHUNK_SIZE,
-					&bytes_read);
-			if (result != GNOME_VFS_OK && result != GNOME_VFS_ERROR_EOF) {
-				g_free (buffer);
-				gnome_vfs_close (handle);
-				break;
-			}
-
-			/* pass the data the buffer to the sound process by writing to it */
-			fwrite(buffer, 1, bytes_read, sound_process);
-
-		} while (result == GNOME_VFS_OK);
-
-		/* Close the file. */
-		result = gnome_vfs_close (handle);			
-		g_free(buffer);
-		pclose(sound_process);
-		_exit (0);
-	} else if (mp3_pid > (pid_t) 0) {
-		nautilus_sound_register_sound (mp3_pid);
-	}
-		
-	g_free (file_uri);
-	g_free (mime_type);
-
-	icon_view->details->audio_preview_timeout = 0;
-#else
-	char *file_path, *file_uri, *mime_type;
-	gboolean is_mp3;
-	FMIconView *icon_view;
-	
-	icon_view = FM_ICON_VIEW (callback_data);
-		
-	file_uri = nautilus_file_get_uri (icon_view->details->audio_preview_file);
-	file_path = gnome_vfs_get_local_path_from_uri (file_uri);
-	mime_type = nautilus_file_get_mime_type (icon_view->details->audio_preview_file);
-
-	is_mp3 = eel_strcasecmp (mime_type, "audio/mpeg") == 0;
-
-	if (file_path != NULL && !is_mp3) {
-		icon_view->details->audio_player_data = nautilus_audio_player_play (file_path);
-	}
-	
-	g_free (file_uri);
-	g_free (file_path);	
-	g_free (mime_type);
+	uri = nautilus_file_get_uri (icon_view->details->audio_preview_file);
+	nautilus_sound_play (uri);
+	g_free (uri);
 
 	icon_view->details->audio_preview_timeout = 0;
 	icon_view->details->audio_preview_file = NULL;
-#endif
 	return FALSE;
 }
 
-/* FIXME bugzilla.gnome.org 42530: Hardcoding this here sucks. We should be using components
- * for open ended things like this.
- */
-
-/* this routine is invoked from the preview signal handler to preview a sound file.  We
-   want to wait a suitable delay until we actually do it, so set up a timer task to actually
-   start playing.  If we move out before the task files, we remove it. */
-
+/* Stops the sound preview and, when start_flag is set, plays the file after a delay. Moving away from the file
+ * before the delay ends cancels it. */
 static void
 preview_audio (FMIconView *icon_view, NautilusFile *file, gboolean start_flag)
-{		
-	/* Stop current audio playback */
-#if USE_OLD_AUDIO_PREVIEW
-	nautilus_sound_kill_sound ();
-#else
-	if (icon_view->details->audio_player_data != NULL) {
-		nautilus_audio_player_stop (icon_view->details->audio_player_data);
-		g_free (icon_view->details->audio_player_data);
-		icon_view->details->audio_player_data = NULL;
-	}
-#endif
+{
+	nautilus_sound_stop ();
 	if (icon_view->details->audio_preview_timeout != 0) {
 		g_source_remove (icon_view->details->audio_preview_timeout);
 		icon_view->details->audio_preview_timeout = 0;
+		icon_view->details->audio_preview_file = NULL;
 	}
-			
+
 	if (start_flag) {
 		icon_view->details->audio_preview_file = file;
-#if USE_OLD_AUDIO_PREVIEW			
 		icon_view->details->audio_preview_timeout = g_timeout_add (1000, play_file, icon_view);
-#else
-		/* FIXME: Need to kill the existing timeout if there is one? */
-		icon_view->details->audio_preview_timeout = g_timeout_add (1000, play_file, icon_view);
-#endif
 	}
 }
 
 static gboolean
 should_preview_sound (NautilusFile *file)
 {
-	/* Check gnome config sound preference */
-	if (!gnome_esd_enabled_auto_value) {
-		return FALSE;
-	}
-
 	/* Check user performance preference */	
 	if (preview_sound_auto_value == NAUTILUS_SPEED_TRADEOFF_NEVER) {
 		return FALSE;
@@ -1880,7 +1731,7 @@ icon_container_preview_callback (NautilusIconContainer *container,
 				 FMIconView *icon_view)
 {
 	int result;
-	char *mime_type, *file_name, *message;
+	char *mime_type, *uri, *file_name, *message;
 		
 	result = 0;
 	
@@ -1888,16 +1739,18 @@ icon_container_preview_callback (NautilusIconContainer *container,
 	/* at first, we just handle sounds */
 	if (should_preview_sound (file)) {
 		mime_type = nautilus_file_get_mime_type (file);
+		uri = nautilus_file_get_uri (file);
 
 		if ((eel_istr_has_prefix (mime_type, "audio/")
 		     || eel_istr_has_prefix (mime_type, "application/ogg")
 		     || eel_istr_has_prefix (mime_type, "application/x-ogg"))
 		    && eel_strcasecmp (mime_type, "audio/x-pn-realaudio") != 0
 		    && eel_strcasecmp (mime_type, "audio/x-mpegurl") != 0
-		    && nautilus_sound_can_play_sound ()) {
+		    && nautilus_sound_can_play (uri)) {
 			result = 1;
 			preview_audio (icon_view, file, start_flag);
 		}	
+		g_free (uri);
 		g_free (mime_type);
 	}
 	
@@ -2610,9 +2463,6 @@ fm_icon_view_init (FMIconView *icon_view)
 		eel_preferences_add_auto_enum (NAUTILUS_PREFERENCES_PREVIEW_SOUND,
 					       &preview_sound_auto_value);
 
-		eel_preferences_monitor_directory ("/desktop/gnome/sound");
-		eel_preferences_add_auto_boolean ("/desktop/gnome/sound/enable_esd",
-						  &gnome_esd_enabled_auto_value);
 		
 		setup_sound_preview = TRUE;
 	}

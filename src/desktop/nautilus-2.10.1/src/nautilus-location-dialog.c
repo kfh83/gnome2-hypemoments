@@ -63,9 +63,6 @@ nautilus_location_dialog_finalize (GObject *object)
 static void
 nautilus_location_dialog_destroy (GtkObject *object)
 {
-	NautilusLocationDialog *dialog;
-
-	dialog = NAUTILUS_LOCATION_DIALOG (object);
 	
 	EEL_CALL_PARENT (GTK_OBJECT_CLASS, destroy, (object));
 }

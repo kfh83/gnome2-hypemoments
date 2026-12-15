@@ -521,9 +521,7 @@ static char *
 get_root_uri_callback (NautilusTreeViewDragDest *dest,
 		       gpointer user_data)
 {
-	FMTreeView *view;
 	
-	view = FM_TREE_VIEW (user_data);
 
 	/* Don't allow drops on background */
 	return NULL;
@@ -844,7 +842,7 @@ get_clipboard_callback (GtkClipboard	 *clipboard,
 	gtk_selection_data_set (selection_data,
 				copied_files_atom,
 				8,
-				str,
+				(const guchar *) str,
 				strlen (str));
 }
 
@@ -965,7 +963,7 @@ paste_clipboard_data (FMTreeView *view,
 		 * think it is OK.
 		 */
 		selection_data->data[selection_data->length] = '\0';
-		lines = g_strsplit (selection_data->data, "\n", 0);
+		lines = g_strsplit ((const char*) selection_data->data, "\n", 0);
 		item_uris = convert_lines_to_str_list (lines, &cut);
 		g_strfreev (lines);
 	}

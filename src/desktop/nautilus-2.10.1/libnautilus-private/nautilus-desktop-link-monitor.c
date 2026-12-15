@@ -58,9 +58,8 @@ struct NautilusDesktopLinkMonitorDetails {
 };
 
 
-static void nautilus_desktop_link_monitor_init       (gpointer              object,
-						      gpointer              klass);
-static void nautilus_desktop_link_monitor_class_init (gpointer              klass);
+static void nautilus_desktop_link_monitor_init       (NautilusDesktopLinkMonitor *object);
+static void nautilus_desktop_link_monitor_class_init (NautilusDesktopLinkMonitorClass *klass);
 
 EEL_CLASS_BOILERPLATE (NautilusDesktopLinkMonitor,
 		       nautilus_desktop_link_monitor,
@@ -279,14 +278,13 @@ desktop_volumes_visible_changed (gpointer callback_data)
 		}
 		g_list_free (volumes);
 	} else {
-		g_list_foreach (monitor->details->volume_links, (GFunc)g_object_unref, NULL);
-		g_list_free (monitor->details->volume_links);
+		g_list_free_full (monitor->details->volume_links, g_object_unref);
 		monitor->details->volume_links = NULL;
 	}
 }
 
 static void
-nautilus_desktop_link_monitor_init (gpointer object, gpointer klass)
+nautilus_desktop_link_monitor_init (NautilusDesktopLinkMonitor *object)
 {
 	NautilusDesktopLinkMonitor *monitor;
 	GList *l, *volumes;
@@ -366,8 +364,7 @@ desktop_link_monitor_finalize (GObject *object)
 		monitor->details->trash_link = NULL;
 	}
 
-	g_list_foreach (monitor->details->volume_links, (GFunc)g_object_unref, NULL);
-	g_list_free (monitor->details->volume_links);
+	g_list_free_full (monitor->details->volume_links, g_object_unref);
 	monitor->details->volume_links = NULL;
 		
 	nautilus_directory_unref (monitor->details->desktop_dir);
@@ -399,7 +396,7 @@ desktop_link_monitor_finalize (GObject *object)
 }
 
 static void
-nautilus_desktop_link_monitor_class_init (gpointer klass)
+nautilus_desktop_link_monitor_class_init (NautilusDesktopLinkMonitorClass *klass)
 {
 	GObjectClass *object_class;
 

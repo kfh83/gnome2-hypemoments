@@ -65,8 +65,7 @@ static guint signals[LAST_SIGNAL];
 static GHashTable *directories;
 
 static void               nautilus_directory_finalize         (GObject                *object);
-static void               nautilus_directory_init             (gpointer                object,
-							       gpointer                klass);
+static void               nautilus_directory_init             (NautilusDirectory *object);
 static void               nautilus_directory_class_init (NautilusDirectoryClass *klass);
 static NautilusDirectory *nautilus_directory_new              (const char             *uri);
 static char *             real_get_name_for_self_as_new_file  (NautilusDirectory      *directory);
@@ -74,9 +73,10 @@ static GList *            real_get_file_list                  (NautilusDirectory
 static void               set_directory_uri                   (NautilusDirectory      *directory,
 							       const char             *new_uri);
 
-EEL_CLASS_BOILERPLATE (NautilusDirectory,
-		       nautilus_directory,
-		       G_TYPE_OBJECT)
+/* G_DEFINE_TYPE_WITH_PRIVATE names the private struct after the type. */
+typedef NautilusDirectoryDetails NautilusDirectoryPrivate;
+
+G_DEFINE_TYPE_WITH_PRIVATE (NautilusDirectory, nautilus_directory, G_TYPE_OBJECT)
 
 static void
 nautilus_directory_class_init (NautilusDirectoryClass *klass)
@@ -123,17 +123,16 @@ nautilus_directory_class_init (NautilusDirectoryClass *klass)
 	klass->get_name_for_self_as_new_file = real_get_name_for_self_as_new_file;
 	klass->get_file_list = real_get_file_list;
 
-	g_type_class_add_private (klass, sizeof (NautilusDirectoryDetails));
 }
 
 static void
-nautilus_directory_init (gpointer object, gpointer klass)
+nautilus_directory_init (NautilusDirectory *object)
 {
 	NautilusDirectory *directory;
 
 	directory = NAUTILUS_DIRECTORY(object);
 
-	directory->details = G_TYPE_INSTANCE_GET_PRIVATE ((directory), NAUTILUS_TYPE_DIRECTORY, NautilusDirectoryDetails);
+	directory->details = nautilus_directory_get_instance_private (directory);
 	directory->details->file_hash = g_hash_table_new (g_str_hash, g_str_equal);
 	directory->details->high_priority_queue = nautilus_file_queue_new ();
 	directory->details->low_priority_queue = nautilus_file_queue_new ();
@@ -219,7 +218,7 @@ nautilus_directory_finalize (GObject *object)
 	g_assert (directory->details->dequeue_pending_idle_id == 0);
 	gnome_vfs_file_info_list_unref (directory->details->pending_file_info);
 
-	EEL_CALL_PARENT (G_OBJECT_CLASS, finalize, (object));
+	G_OBJECT_CLASS (nautilus_directory_parent_class)->finalize (object);
 }
 
 static void
@@ -1670,7 +1669,7 @@ nautilus_directory_match_pattern (NautilusDirectory *directory, const char *patt
 	        file = NAUTILUS_FILE (l->data);
 		name = nautilus_file_get_display_name (file);
 
-		if (g_pattern_match_string (spec, name)) {
+		if (g_pattern_spec_match_string (spec, name)) {
 			ret = g_list_prepend(ret, nautilus_file_ref (file));	
 		}
 
@@ -1692,7 +1691,11 @@ nautilus_directory_match_pattern (NautilusDirectory *directory, const char *patt
 GList *
 nautilus_directory_list_ref (GList *list)
 {
-	g_list_foreach (list, (GFunc) nautilus_directory_ref, NULL);
+	/* The call may remove the node from the list. */
+	for (GList *node = list, *next; node != NULL; node = next) {
+		next = node->next;
+		nautilus_directory_ref (node->data);
+	}
 	return list;
 }
 
@@ -1705,7 +1708,11 @@ nautilus_directory_list_ref (GList *list)
 void
 nautilus_directory_list_unref (GList *list)
 {
-	g_list_foreach (list, (GFunc) nautilus_directory_unref, NULL);
+	/* The call may remove the node from the list. */
+	for (GList *node = list, *next; node != NULL; node = next) {
+		next = node->next;
+		nautilus_directory_unref (node->data);
+	}
 }
 
 /**

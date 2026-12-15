@@ -28,34 +28,37 @@
 #include <config.h>
 #include "nautilus-bookmark-list.h"
 
-#include "nautilus-bookmark-parsing.h"
 #include <eel/eel-glib-extensions.h>
 #include <eel/eel-gtk-macros.h>
 #include <eel/eel-string.h>
+#include <eel/eel-vfs-extensions.h>
 #include <eel/eel-xml-extensions.h>
+#include <errno.h>
+#include <glib/gstdio.h>
+#include <gnome-compat/bookmarks-file.h>
 #include <gtk/gtksignal.h>
 #include <libnautilus-private/nautilus-file-utilities.h>
-#include <libnautilus-private/nautilus-icon-factory.h>
 #include <libxml/parser.h>
 #include <libxml/tree.h>
 #include <stdlib.h>
+#include <string.h>
 
 enum {
 	CONTENTS_CHANGED,
 	LAST_SIGNAL
 };
 
+/* Longer default names are shortened in the middle. */
+#define MAXIMUM_NAME_LENGTH 80
+
 static guint signals[LAST_SIGNAL];
 static char *window_geometry;
 
 /* forward declarations */
-static void        append_bookmark_node                 (gpointer              list_element,
-							 gpointer              user_data);
 static void        destroy                              (GtkObject            *object);
-static const char *nautilus_bookmark_list_get_file_path (NautilusBookmarkList *bookmarks);
 static void        nautilus_bookmark_list_load_file     (NautilusBookmarkList *bookmarks);
 static void        nautilus_bookmark_list_save_file     (NautilusBookmarkList *bookmarks);
-static void        set_window_geometry_internal         (const char           *string);
+static void        bookmarks_file_changed               (gpointer              data);
 static void        stop_monitoring_bookmark             (NautilusBookmarkList *bookmarks,
 							 NautilusBookmark     *bookmark);
 
@@ -85,6 +88,7 @@ static void
 nautilus_bookmark_list_init (NautilusBookmarkList *bookmarks)
 {
 	nautilus_bookmark_list_load_file (bookmarks);
+	bookmarks->monitor = gnome_compat_bookmarks_monitor_new (bookmarks_file_changed, bookmarks);
 }
 
 EEL_CLASS_BOILERPLATE (NautilusBookmarkList, nautilus_bookmark_list, GTK_TYPE_OBJECT)
@@ -110,45 +114,13 @@ clear (NautilusBookmarkList *bookmarks)
 static void
 destroy (GtkObject *object)
 {
-	clear (NAUTILUS_BOOKMARK_LIST (object));
-}
+	NautilusBookmarkList *bookmarks = NAUTILUS_BOOKMARK_LIST (object);
 
-/**
- * append_bookmark_node:
- * 
- * Foreach function; add a single bookmark xml node to a root node.
- * @data: a NautilusBookmark * that is the data of a GList node
- * @user_data: the xmlNodePtr to add a node to.
- **/
-static void
-append_bookmark_node (gpointer data, gpointer user_data)
-{
-	xmlNodePtr root_node, bookmark_node;
-	NautilusBookmark *bookmark;
-	char *icon;
-	char *bookmark_uri, *bookmark_name;
-
-	g_assert (NAUTILUS_IS_BOOKMARK (data));
-
-	bookmark = NAUTILUS_BOOKMARK (data);
-	root_node = (xmlNodePtr) user_data;	
-
-	bookmark_name = nautilus_bookmark_get_name (bookmark);
-	bookmark_uri = nautilus_bookmark_get_uri (bookmark);
-
-	bookmark_node = xmlNewChild (root_node, NULL, "bookmark", NULL);
-	xmlSetProp (bookmark_node, "name", bookmark_name);
-	xmlSetProp (bookmark_node, "uri", bookmark_uri);
-
-	g_free (bookmark_name);
-	g_free (bookmark_uri);
-
-	icon = nautilus_bookmark_get_icon (bookmark);
-	if (icon != NULL) {
-		/* Don't bother storing modifier or embedded text for bookmarks. */
-		xmlSetProp (bookmark_node, "icon_name", icon);
-		g_free (icon);
-	}
+	gnome_compat_bookmarks_monitor_free (bookmarks->monitor);
+	bookmarks->monitor = NULL;
+	clear (bookmarks);
+	g_free (bookmarks->file_path);
+	bookmarks->file_path = NULL;
 }
 
 static void
@@ -158,7 +130,7 @@ bookmark_in_list_changed_callback (NautilusBookmark *bookmark,
 	g_assert (NAUTILUS_IS_BOOKMARK (bookmark));
 	g_assert (NAUTILUS_IS_BOOKMARK_LIST (bookmarks));
 
-	/* Save changes so we'll have the good icon next time. */
+	/* A new name or location is saved. */
 	nautilus_bookmark_list_contents_changed (bookmarks);
 }				   
 				   
@@ -310,23 +282,6 @@ nautilus_bookmark_list_delete_items_with_uri (NautilusBookmarkList *bookmarks,
 	}
 }
 
-static const char *
-nautilus_bookmark_list_get_file_path (NautilusBookmarkList *bookmarks)
-{
-	/* currently hardwired */
-
-	static char *file_path = NULL;
-	char *user_directory;
-
-	if (file_path == NULL) {
-		user_directory = nautilus_get_user_directory ();
-		file_path = g_build_filename (user_directory, "bookmarks.xml", NULL);
-		g_free (user_directory);
-	}
-
-	return file_path;
-}
-
 /**
  * nautilus_bookmark_list_get_window_geometry:
  * 
@@ -400,6 +355,149 @@ nautilus_bookmark_list_length (NautilusBookmarkList *bookmarks)
 	return g_list_length (bookmarks->list);
 }
 
+/* The name Nautilus gives a bookmark that has no label of its own. */
+static char *
+get_default_name (const char *uri)
+{
+	char *title, *name;
+
+	title = nautilus_compute_title_for_uri (uri);
+	name = eel_str_middle_truncate (title, MAXIMUM_NAME_LENGTH);
+	g_free (title);
+	return name;
+}
+
+/* The label the file holds for a bookmark: none when its name is the default one. */
+static char *
+get_label (const char *uri, const char *name)
+{
+	char *default_name;
+	gboolean is_default;
+
+	default_name = get_default_name (uri);
+	is_default = eel_strcmp (name, default_name) == 0;
+	g_free (default_name);
+	return is_default ? NULL : g_strdup (name);
+}
+
+static GList *
+get_file_entries (NautilusBookmarkList *bookmarks)
+{
+	GList *entries, *node;
+	char *uri, *name, *label;
+
+	entries = NULL;
+	for (node = bookmarks->list; node != NULL; node = node->next) {
+		uri = nautilus_bookmark_get_uri (NAUTILUS_BOOKMARK (node->data));
+		name = nautilus_bookmark_get_name (NAUTILUS_BOOKMARK (node->data));
+		label = get_label (uri, name);
+		entries = g_list_prepend (entries, gnome_compat_bookmark_new (uri, label));
+		g_free (uri);
+		g_free (name);
+		g_free (label);
+	}
+	return g_list_reverse (entries);
+}
+
+static gboolean
+entries_equal (GList *a, GList *b)
+{
+	const GnomeCompatBookmark *entry_a, *entry_b;
+
+	for (; a != NULL && b != NULL; a = a->next, b = b->next) {
+		entry_a = a->data;
+		entry_b = b->data;
+		if (strcmp (entry_a->uri, entry_b->uri) != 0 || eel_strcmp (entry_a->label, entry_b->label) != 0) {
+			return FALSE;
+		}
+	}
+	return a == NULL && b == NULL;
+}
+
+/* Whether the file Nautilus would read now holds the bookmarks in memory. */
+static gboolean
+file_holds_list (NautilusBookmarkList *bookmarks)
+{
+	char *path;
+	GList *file_entries, *list_entries;
+	gboolean holds;
+
+	path = gnome_compat_bookmarks_get_path ();
+	file_entries = gnome_compat_bookmarks_read (path);
+	list_entries = get_file_entries (bookmarks);
+	holds = eel_strcmp (path, bookmarks->file_path) == 0 && entries_equal (file_entries, list_entries);
+	g_list_free_full (file_entries, (GDestroyNotify) gnome_compat_bookmark_free);
+	g_list_free_full (list_entries, (GDestroyNotify) gnome_compat_bookmark_free);
+	g_free (path);
+	return holds;
+}
+
+/* Moves the bookmarks of the file Nautilus kept before it shared GTK's into the shared file, once. Bookmarks for a
+ * location the shared file already holds are left out, and the old file is renamed so it isn't read again. */
+static void
+import_nautilus_bookmarks (void)
+{
+	char *user_directory, *old_path, *imported_path, *path;
+	xmlDocPtr doc;
+	xmlNodePtr node;
+	xmlChar *uri, *name;
+	GList *entries, *entry;
+	char *label;
+	gboolean known;
+	GError *error;
+
+	user_directory = nautilus_get_user_directory ();
+	old_path = g_build_filename (user_directory, "bookmarks.xml", NULL);
+	g_free (user_directory);
+	if (!g_file_test (old_path, G_FILE_TEST_EXISTS)) {
+		g_free (old_path);
+		return;
+	}
+
+	path = gnome_compat_bookmarks_get_path ();
+	entries = gnome_compat_bookmarks_read (path);
+	doc = xmlParseFile (old_path);
+	for (node = eel_xml_get_root_children (doc); node != NULL; node = node->next) {
+		if (node->type != XML_ELEMENT_NODE || strcmp ((const char *) node->name, "bookmark") != 0) {
+			continue;
+		}
+		uri = xmlGetProp (node, BAD_CAST "uri");
+		if (uri == NULL) {
+			continue;
+		}
+		known = FALSE;
+		for (entry = entries; entry != NULL && !known; entry = entry->next) {
+			known = eel_uris_match (((GnomeCompatBookmark *) entry->data)->uri, (const char *) uri);
+		}
+		if (!known) {
+			name = eel_xml_get_property_translated (node, "name");
+			label = get_label ((const char *) uri, (const char *) name);
+			entries = g_list_append (entries, gnome_compat_bookmark_new ((const char *) uri, label));
+			g_free (label);
+			xmlFree (name);
+		}
+		xmlFree (uri);
+	}
+	if (doc != NULL) {
+		xmlFreeDoc (doc);
+	}
+
+	error = NULL;
+	if (gnome_compat_bookmarks_write (path, entries, &error)) {
+		imported_path = g_strconcat (old_path, ".imported", NULL);
+		if (g_rename (old_path, imported_path) != 0) {
+			g_warning ("[!] Can't rename %s to %s: %s", old_path, imported_path, g_strerror (errno));
+		}
+		g_free (imported_path);
+	} else {
+		g_warning ("[!] Can't bring the bookmarks of %s over to %s: %s", old_path, path, error->message);
+		g_error_free (error);
+	}
+	g_list_free_full (entries, (GDestroyNotify) gnome_compat_bookmark_free);
+	g_free (path);
+	g_free (old_path);
+}
+
 /**
  * nautilus_bookmark_list_load_file:
  * 
@@ -409,41 +507,42 @@ nautilus_bookmark_list_length (NautilusBookmarkList *bookmarks)
 static void
 nautilus_bookmark_list_load_file (NautilusBookmarkList *bookmarks)
 {
-	xmlDocPtr doc;
-	xmlNodePtr node;
+	GList *entries, *node;
+	const GnomeCompatBookmark *entry;
+	char *default_name;
 
 	/* Wipe out old list. */
 	clear (bookmarks);
 
-	if (!g_file_test (nautilus_bookmark_list_get_file_path (bookmarks),
-			  G_FILE_TEST_EXISTS)) {
+	import_nautilus_bookmarks ();
+
+	g_free (bookmarks->file_path);
+	bookmarks->file_path = gnome_compat_bookmarks_get_path ();
+	entries = gnome_compat_bookmarks_read (bookmarks->file_path);
+	for (node = entries; node != NULL; node = node->next) {
+		entry = node->data;
+		if (entry->label != NULL) {
+			insert_bookmark_internal (bookmarks, nautilus_bookmark_new (entry->uri, entry->label), -1);
+		} else {
+			default_name = get_default_name (entry->uri);
+			insert_bookmark_internal (bookmarks, nautilus_bookmark_new (entry->uri, default_name), -1);
+			g_free (default_name);
+		}
+	}
+	g_list_free_full (entries, (GDestroyNotify) gnome_compat_bookmark_free);
+}
+
+/* Another program, or another Nautilus, changed a bookmark file. */
+static void
+bookmarks_file_changed (gpointer data)
+{
+	NautilusBookmarkList *bookmarks = NAUTILUS_BOOKMARK_LIST (data);
+
+	if (file_holds_list (bookmarks)) {
 		return;
 	}
-
-	/* Read new list from file */
-	doc = xmlParseFile (nautilus_bookmark_list_get_file_path (bookmarks));
-	for (node = eel_xml_get_root_children (doc);
-	     node != NULL;
-	     node = node->next) {
-
-		if (node->type != XML_ELEMENT_NODE) {
-			continue;
-		}
-
-		if (strcmp (node->name, "bookmark") == 0) {
-			insert_bookmark_internal (bookmarks, 
-						  nautilus_bookmark_new_from_node (node), 
-						  -1);
-		} else if (strcmp (node->name, "window") == 0) {
-			xmlChar *geometry_string;
-			
-			geometry_string = xmlGetProp (node, "geometry");
-			set_window_geometry_internal (geometry_string);
-			xmlFree (geometry_string);
-		}
-	}
-	
-	xmlFreeDoc(doc);
+	nautilus_bookmark_list_load_file (bookmarks);
+	g_signal_emit (bookmarks, signals[CONTENTS_CHANGED], 0);
 }
 
 /**
@@ -474,32 +573,28 @@ nautilus_bookmark_list_new (void)
 static void
 nautilus_bookmark_list_save_file (NautilusBookmarkList *bookmarks)
 {
-	xmlDocPtr doc;
-	xmlNodePtr root, node;
+	GList *entries;
+	GError *error;
 
-	doc = xmlNewDoc ("1.0");
-	root = xmlNewDocNode (doc, NULL, "bookmarks", NULL);
-	xmlDocSetRootElement (doc, root);
-
-	/* save window position */
-	if (window_geometry != NULL) {
-		node = xmlNewChild (root, NULL, "window", NULL);
-		xmlSetProp (node, "geometry", window_geometry);
+	/* A loaded icon changes nothing the file holds. */
+	if (file_holds_list (bookmarks)) {
+		return;
 	}
 
-	/* save bookmarks */
-	g_list_foreach (bookmarks->list, append_bookmark_node, root);
-
-	xmlSaveFile (nautilus_bookmark_list_get_file_path (bookmarks), doc);
-	xmlFreeDoc (doc);
+	entries = get_file_entries (bookmarks);
+	error = NULL;
+	if (!gnome_compat_bookmarks_write (bookmarks->file_path, entries, &error)) {
+		g_warning ("[!] Can't save the bookmarks: %s", error->message);
+		g_error_free (error);
+	}
+	g_list_free_full (entries, (GDestroyNotify) gnome_compat_bookmark_free);
 }
 
 /**
  * nautilus_bookmark_list_set_window_geometry:
  * 
- * Set a bookmarks window's geometry (position & size), in string form. This is
- * stored to disk by this class, and can be retrieved later in
- * the same session or in a future session.
+ * Set a bookmarks window's geometry (position & size), in string form. It is
+ * kept for the rest of the session.
  * @bookmarks: the list of bookmarks associated with the window.
  * @geometry: the new window geometry string.
  **/
@@ -510,14 +605,6 @@ nautilus_bookmark_list_set_window_geometry (NautilusBookmarkList *bookmarks,
 	g_return_if_fail (NAUTILUS_IS_BOOKMARK_LIST (bookmarks));
 	g_return_if_fail (geometry != NULL);
 
-	set_window_geometry_internal (geometry);
-
-	nautilus_bookmark_list_save_file(bookmarks);
-}
-
-static void
-set_window_geometry_internal (const char *string)
-{
 	g_free (window_geometry);
-	window_geometry = g_strdup (string);
+	window_geometry = g_strdup (geometry);
 }

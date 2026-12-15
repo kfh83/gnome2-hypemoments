@@ -30,20 +30,16 @@
 #include <eel/eel-gtk-macros.h>
 #include "nautilus-file-private.h"
 
-static void nautilus_vfs_directory_init       (gpointer   object,
-					       gpointer   klass);
-static void nautilus_vfs_directory_class_init (gpointer   klass);
+static void nautilus_vfs_directory_init       (NautilusVFSDirectory *object);
+static void nautilus_vfs_directory_class_init (NautilusVFSDirectoryClass *klass);
 
 EEL_CLASS_BOILERPLATE (NautilusVFSDirectory,
 		       nautilus_vfs_directory,
 		       NAUTILUS_TYPE_DIRECTORY)
 
 static void
-nautilus_vfs_directory_init (gpointer object, gpointer klass)
+nautilus_vfs_directory_init (NautilusVFSDirectory *object)
 {
-	NautilusVFSDirectory *directory;
-
-	directory = NAUTILUS_VFS_DIRECTORY (object);
 }
 
 static gboolean
@@ -151,12 +147,10 @@ vfs_is_not_empty (NautilusDirectory *directory)
 }
 
 static void
-nautilus_vfs_directory_class_init (gpointer klass)
+nautilus_vfs_directory_class_init (NautilusVFSDirectoryClass *klass)
 {
-	GObjectClass *object_class;
 	NautilusDirectoryClass *directory_class;
 
-	object_class = G_OBJECT_CLASS (klass);
 	directory_class = NAUTILUS_DIRECTORY_CLASS (klass);
 	
 	directory_class->contains_file = vfs_contains_file;

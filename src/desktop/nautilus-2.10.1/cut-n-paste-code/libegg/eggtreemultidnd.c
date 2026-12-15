@@ -69,7 +69,7 @@ egg_tree_multi_drag_source_get_type (void)
 	NULL,		/* class_data */
 	0,
 	0,              /* n_preallocs */
-	NULL
+	NULL, NULL
       };
 
       our_type = g_type_register_static (G_TYPE_INTERFACE, "EggTreeMultiDragSource", &our_info, 0);
@@ -212,8 +212,7 @@ selection_foreach (GtkTreeModel *model,
 static void
 path_list_free (GList *path_list)
 {
-  g_list_foreach (path_list, (GFunc) gtk_tree_row_reference_free, NULL);
-  g_list_free (path_list);
+  g_list_free_full (path_list, (GDestroyNotify) gtk_tree_row_reference_free);
 }
 
 static void

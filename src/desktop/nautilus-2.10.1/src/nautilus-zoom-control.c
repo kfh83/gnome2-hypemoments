@@ -660,7 +660,7 @@ nautilus_zoom_control_accessible_get_n_actions (AtkAction *accessible)
 	return NUM_ACTIONS;
 }
 
-static G_CONST_RETURN char *
+static const char *
 nautilus_zoom_control_accessible_action_get_description (AtkAction *accessible, 
 							 int i)
 {
@@ -669,7 +669,7 @@ nautilus_zoom_control_accessible_action_get_description (AtkAction *accessible,
 	return _(nautilus_zoom_control_accessible_action_descriptions[i]);
 }
 
-static G_CONST_RETURN char *
+static const char *
 nautilus_zoom_control_accessible_action_get_name (AtkAction *accessible, 
 						  int i)
 {
@@ -679,8 +679,10 @@ nautilus_zoom_control_accessible_action_get_name (AtkAction *accessible,
 }
 
 static void
-nautilus_zoom_control_accessible_action_interface_init (AtkActionIface *iface)
+nautilus_zoom_control_accessible_action_interface_init (gpointer g_iface, gpointer data)
 {
+	AtkActionIface *iface = g_iface;
+
         iface->do_action = nautilus_zoom_control_accessible_do_action;
         iface->get_n_actions = nautilus_zoom_control_accessible_get_n_actions;
 	iface->get_description = nautilus_zoom_control_accessible_action_get_description;
@@ -788,21 +790,23 @@ nautilus_zoom_control_accessible_set_current_value (AtkValue *accessible,
 }
 
 static void
-nautilus_zoom_control_accessible_value_interface_init (AtkValueIface *iface)
+nautilus_zoom_control_accessible_value_interface_init (gpointer g_iface, gpointer data)
 {
+	AtkValueIface *iface = g_iface;
+
 	iface->get_current_value = nautilus_zoom_control_accessible_get_current_value;
 	iface->get_maximum_value = nautilus_zoom_control_accessible_get_maximum_value;
 	iface->get_minimum_value = nautilus_zoom_control_accessible_get_minimum_value;
 	iface->set_current_value = nautilus_zoom_control_accessible_set_current_value;
 }
 
-static G_CONST_RETURN char *
+static const char *
 nautilus_zoom_control_accessible_get_name (AtkObject *accessible)
 {
 	return _("Zoom");
 }
 
-static G_CONST_RETURN char *
+static const char *
 nautilus_zoom_control_accessible_get_description (AtkObject *accessible)
 {
 	return _("Set the zoom level of the current view");
@@ -835,13 +839,13 @@ nautilus_zoom_control_accessible_get_type (void)
 	
 	if (!type) {
 		static GInterfaceInfo atk_action_info = {
-			(GInterfaceInitFunc)nautilus_zoom_control_accessible_action_interface_init,
+			nautilus_zoom_control_accessible_action_interface_init,
 			(GInterfaceFinalizeFunc)NULL,
 			NULL
 		};
 		
 		static GInterfaceInfo atk_value_info = {
-			(GInterfaceInitFunc)nautilus_zoom_control_accessible_value_interface_init,
+			nautilus_zoom_control_accessible_value_interface_init,
 			(GInterfaceFinalizeFunc)NULL,
 			NULL
 		};

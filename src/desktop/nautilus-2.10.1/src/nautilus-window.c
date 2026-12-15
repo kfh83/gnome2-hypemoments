@@ -443,8 +443,7 @@ nautilus_window_set_initial_window_geometry (NautilusWindow *window)
 				     MIN (min_height, 
 					  max_height_for_screen));
 
-	EEL_CALL_METHOD (NAUTILUS_WINDOW_CLASS, window,
-			 get_default_size, (window, &default_width, &default_height));
+	NAUTILUS_WINDOW_GET_CLASS (window)->get_default_size (window, &default_width, &default_height);
 
 	gtk_window_set_default_size (GTK_WINDOW (window), 
 				     MIN (default_width, 
@@ -493,9 +492,7 @@ nautilus_window_get_property (GObject *object,
 static void
 free_stored_viewers (NautilusWindow *window)
 {
-	eel_g_list_free_deep_custom (window->details->short_list_viewers, 
-				     (GFunc) g_free, 
-				     NULL);
+	eel_g_list_free_deep (window->details->short_list_viewers);
 	window->details->short_list_viewers = NULL;
 	g_free (window->details->extra_viewer);
 	window->details->extra_viewer = NULL;
@@ -635,7 +632,7 @@ nautilus_window_size_request (GtkWidget		*widget,
  */
 
 static void
-free_activate_view_data (gpointer data)
+free_activate_view_data (gpointer data, GClosure *closure)
 {
 	ActivateViewData *activate_data;
 
@@ -699,7 +696,7 @@ add_view_as_menu_item (NautilusWindow *window,
 	data->id = g_strdup (identifier);
 	g_signal_connect_data (action, "activate",
 			       G_CALLBACK (action_view_as_callback),
-			       data, (GClosureNotify) free_activate_view_data, 0);
+			       data, free_activate_view_data, 0);
 	
 	gtk_action_group_add_action (window->details->view_as_action_group,
 				     GTK_ACTION (action));
@@ -961,40 +958,6 @@ nautilus_window_display_error (NautilusWindow *window, const char *error_msg)
 }
 
 static char *
-compute_default_title (const char *text_uri)
-{
-	NautilusFile *file;
-	GnomeVFSURI *uri;
-	char *title, *displayname;
-	const char *hostname;
-
-	hostname = NULL;
-
-	if (text_uri) {
-		file = nautilus_file_get (text_uri);
-		uri = gnome_vfs_uri_new (text_uri);
-		if (uri && !gnome_vfs_uri_is_local (uri)) {
-			hostname = gnome_vfs_uri_get_host_name (uri);
-		}
-		displayname = nautilus_file_get_display_name (file);
-		if (hostname) {
-			title = g_strdup_printf (_("%s on %s"), displayname, hostname);
-			g_free (displayname);
-		} else {
-			title = displayname;
-		}
-		if (uri) {
-			gnome_vfs_uri_unref (uri);
-		}
-		nautilus_file_unref (file);
-	} else {
-		title = g_strdup ("");
-	}
-	
-	return title;
-}
-
-static char *
 real_get_title (NautilusWindow *window)
 {
 	char *title;
@@ -1008,7 +971,7 @@ real_get_title (NautilusWindow *window)
         }
         
 	if (title == NULL) {
-                title = compute_default_title (window->details->location);
+                title = nautilus_compute_title_for_uri (window->details->location);
         }
 
 	return title;

@@ -157,14 +157,18 @@ nautilus_property_page_finalize (GObject *object)
 }
 
 static void
-nautilus_property_page_instance_init (NautilusPropertyPage *page)
+nautilus_property_page_instance_init (GTypeInstance *g_page, gpointer g_class)
 {
+	NautilusPropertyPage *page = (NautilusPropertyPage *) g_page;
+
 	page->details = g_new0 (NautilusPropertyPageDetails, 1);
 }
 
 static void
-nautilus_property_page_class_init (NautilusPropertyPageClass *class)
+nautilus_property_page_class_init (gpointer g_class, gpointer data)
 {
+	NautilusPropertyPageClass *class = g_class;
+
 	G_OBJECT_CLASS (class)->finalize = nautilus_property_page_finalize;
 	G_OBJECT_CLASS (class)->dispose = nautilus_property_page_dispose;
 	G_OBJECT_CLASS (class)->get_property = nautilus_property_page_get_property;
@@ -203,12 +207,12 @@ nautilus_property_page_get_type (void)
 			sizeof (NautilusPropertyPageClass),
 			NULL,
 			NULL,
-			(GClassInitFunc)nautilus_property_page_class_init,
+			nautilus_property_page_class_init,
 			NULL,
 			NULL,
 			sizeof (NautilusPropertyPage),
 			0,
-			(GInstanceInitFunc)nautilus_property_page_instance_init
+			nautilus_property_page_instance_init, NULL
 		};
 		
 		type = g_type_register_static 

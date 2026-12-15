@@ -47,8 +47,8 @@
 #include <eel/eel-vfs-extensions.h>
 #include <libgnomevfs/gnome-vfs-utils.h>
 
-static void fm_ditem_page_instance_init            (FMDitemPage               *provider);
-static void fm_ditem_page_class_init               (FMDitemPageClass          *class);
+static void fm_ditem_page_instance_init (GTypeInstance *g_provider, gpointer g_class);
+static void fm_ditem_page_class_init (gpointer g_class, gpointer data);
 
 static GObjectClass *parent_class;
 
@@ -102,7 +102,7 @@ fm_ditem_page_url_drag_data_received (GtkWidget *widget, GdkDragContext *context
 	gboolean exactly_one;
 	char *path;
 	
-	uris = g_strsplit (selection_data->data, "\r\n", 0);
+	uris = g_strsplit ((const char*) selection_data->data, "\r\n", 0);
         exactly_one = uris[0] != NULL && (uris[1] == NULL || uris[1][0] == '\0');
 
 	if (!exactly_one) {
@@ -167,7 +167,7 @@ fm_ditem_page_exec_drag_data_received (GtkWidget *widget, GdkDragContext *contex
 	gboolean exactly_one;
 	NautilusFile *file;
 	
-	uris = g_strsplit (selection_data->data, "\r\n", 0);
+	uris = g_strsplit ((const char*) selection_data->data, "\r\n", 0);
         exactly_one = uris[0] != NULL && (uris[1] == NULL || uris[1][0] == '\0');
 
 	if (!exactly_one) {
@@ -205,7 +205,7 @@ save_entry (GtkEntry *entry, GnomeDesktopItem *item)
 	error = NULL;
 
 	if (!gnome_desktop_item_save (item, NULL, TRUE, &error)) {
-		g_warning (error->message);
+		g_warning ("%s", error->message);
 		g_error_free (error);
 	}
 }
@@ -448,19 +448,23 @@ fm_ditem_page_get_pages (NautilusPropertyPageProvider *provider,
 }
 
 static void 
-fm_ditem_page_property_page_provider_iface_init (NautilusPropertyPageProviderIface *iface)
+fm_ditem_page_property_page_provider_iface_init (gpointer g_iface, gpointer data)
 {
+	NautilusPropertyPageProviderIface *iface = g_iface;
+
 	iface->get_pages = fm_ditem_page_get_pages;
 }
 
 static void 
-fm_ditem_page_instance_init (FMDitemPage *provider)
+fm_ditem_page_instance_init (GTypeInstance *g_provider, gpointer g_class)
 {
 }
 
 static void
-fm_ditem_page_class_init (FMDitemPageClass *class)
+fm_ditem_page_class_init (gpointer g_class, gpointer data)
 {
+	FMDitemPageClass *class = g_class;
+
 	parent_class = g_type_class_peek_parent (class);
 }
 
@@ -474,16 +478,16 @@ fm_ditem_page_get_type (void)
 			sizeof (FMDitemPageClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) fm_ditem_page_class_init,
+			fm_ditem_page_class_init,
 			NULL, 
 			NULL,
 			sizeof (FMDitemPage),
 			0,
-			(GInstanceInitFunc) fm_ditem_page_instance_init,
+			fm_ditem_page_instance_init, NULL
 		};
 
 		static const GInterfaceInfo property_page_provider_iface_info = {
-			(GInterfaceInitFunc) fm_ditem_page_property_page_provider_iface_init,
+			fm_ditem_page_property_page_provider_iface_init,
 			NULL,
 			NULL
 		};

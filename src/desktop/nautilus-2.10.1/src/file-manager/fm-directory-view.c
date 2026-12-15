@@ -437,8 +437,16 @@ script_launch_parameters_new (NautilusFile *file,
 }
 
 static void
-script_launch_parameters_free (ScriptLaunchParameters *parameters)
+application_launch_parameters_free_notify (gpointer closure_data, GClosure *closure)
 {
+	application_launch_parameters_free (closure_data);
+}
+
+static void
+script_launch_parameters_free (gpointer closure_data, GClosure *closure)
+{
+	ScriptLaunchParameters *parameters = closure_data;
+
 	g_object_unref (parameters->directory_view);
 	nautilus_file_unref (parameters->file);
 	g_free (parameters);
@@ -460,8 +468,10 @@ create_template_parameters_new (NautilusFile *file,
 }
 
 static void
-create_templates_parameters_free (CreateTemplateParameters *parameters)
+create_templates_parameters_free (gpointer closure_data, GClosure *closure)
 {
+	CreateTemplateParameters *parameters = closure_data;
+
 	g_object_unref (parameters->directory_view);
 	nautilus_file_unref (parameters->file);
 	g_free (parameters);
@@ -617,9 +627,6 @@ fm_directory_view_launch_application (GnomeVFSMimeApplication *application,
 				      NautilusFile *file,
 				      FMDirectoryView *directory_view)
 {
-	char *uri;
-	GnomeVFSURI *vfs_uri;
-
 	g_assert (application != NULL);
 	g_assert (NAUTILUS_IS_FILE (file));
 	g_assert (FM_IS_DIRECTORY_VIEW (directory_view));
@@ -628,17 +635,7 @@ fm_directory_view_launch_application (GnomeVFSMimeApplication *application,
 			(application, file, 
 			 fm_directory_view_get_containing_window (directory_view));
 
-	uri = nautilus_file_get_uri (file);
-
-	/* Only add real gnome-vfs uris to recent. Not things like
-	   trash:// and x-nautilus-desktop:// */
-	vfs_uri = gnome_vfs_uri_new (uri);
-	if (vfs_uri != NULL) {
-		egg_recent_model_add (nautilus_recent_get_model (), uri);
-		gnome_vfs_uri_unref (vfs_uri);
-	}
-
-	g_free (uri);
+	nautilus_recent_add_file (file, application);
 }				      
 
 #if NEW_MIME_COMPLETE
@@ -980,9 +977,7 @@ select_pattern (FMDirectoryView *view)
 	GtkWidget *box;
 	GtkWidget *label;
 	GtkWidget *entry;
-	GList *ret;
 
-	ret = NULL;
 	dialog = gtk_dialog_new_with_buttons (_("Select Pattern"),
 			fm_directory_view_get_containing_window (view),
 			GTK_DIALOG_DESTROY_WITH_PARENT,
@@ -1951,7 +1946,6 @@ static void
 real_file_limit_reached (FMDirectoryView *view)
 {
 	NautilusFile *file;
-	GtkDialog *dialog;
 	char *directory_name;
 	char *message;
 
@@ -1969,7 +1963,7 @@ real_file_limit_reached (FMDirectoryView *view)
 			           directory_name);
 	g_free (directory_name);
 
-	dialog = eel_show_warning_dialog (message,
+	eel_show_warning_dialog (message,
 					  _("Some files will not be displayed."),
 					  _("Too Many Files"),
 					  fm_directory_view_get_containing_window (view));
@@ -2037,6 +2031,12 @@ debuting_uri_data_free (DebutingUriData *data)
 	g_hash_table_destroy (data->debuting_uris);
 	nautilus_file_list_free (data->added_files);
 	g_free (data);
+}
+
+static void
+debuting_uri_data_free_notify (gpointer closure_data, GClosure *closure)
+{
+	debuting_uri_data_free (closure_data);
 }
  
 /* This signal handler watch for the arrival of the icons created
@@ -2211,7 +2211,7 @@ copy_move_done_callback (GHashTable *debuting_uris, gpointer data)
 					       "add_file",
 					       G_CALLBACK (debuting_uri_add_file_callback),
 					       debuting_uri_data,
-					       (GClosureNotify) debuting_uri_data_free,
+					       debuting_uri_data_free_notify,
 					       G_CONNECT_AFTER);
 		}
 	}
@@ -3425,7 +3425,7 @@ new_folder_done (const char *new_folder_uri, gpointer user_data)
 				       "add_file",
 				       G_CALLBACK (reveal_newly_added_folder),
 				       g_strdup (new_folder_uri),
-				       (GClosureNotify)g_free,
+				       eel_closure_free_data,
 				       G_CONNECT_AFTER);
 	}
 
@@ -3678,7 +3678,7 @@ add_application_to_open_with_menu (FMDirectoryView *view,
 	g_signal_connect_data (action, "activate",
 			       G_CALLBACK (open_with_launch_application_callback),
 			       launch_parameters, 
-			       (GClosureNotify)application_launch_parameters_free, 0);
+			       application_launch_parameters_free_notify, 0);
 
 	gtk_action_group_add_action (view->details->open_with_action_group,
 				     action);
@@ -3994,8 +3994,10 @@ typedef struct
 
 
 static void
-extension_action_callback_data_free (ExtensionActionCallbackData *data)
+extension_action_callback_data_free (gpointer closure_data, GClosure *closure)
 {
+	ExtensionActionCallbackData *data = closure_data;
+
 	g_object_unref (data->item);
 	nautilus_file_list_free (data->selection);
 	
@@ -4110,7 +4112,7 @@ add_extension_action_for_files (FMDirectoryView *view,
 	g_signal_connect_data (action, "activate",
 			       G_CALLBACK (extension_action_callback),
 			       data,
-			       (GClosureNotify)extension_action_callback_data_free, 0);
+			       extension_action_callback_data_free, 0);
 		
 	gtk_action_group_add_action (view->details->extensions_menu_action_group,
 				     GTK_ACTION (action));
@@ -4598,7 +4600,7 @@ add_script_to_scripts_menus (FMDirectoryView *directory_view,
 	g_signal_connect_data (action, "activate",
 			       G_CALLBACK (run_script_callback),
 			       launch_parameters, 
-			       (GClosureNotify)script_launch_parameters_free, 0);
+			       script_launch_parameters_free, 0);
 	
 	gtk_action_group_add_action (directory_view->details->scripts_action_group,
 				     action);
@@ -4854,7 +4856,7 @@ add_template_to_templates_menus (FMDirectoryView *directory_view,
 	g_signal_connect_data (action, "activate",
 			       G_CALLBACK (create_template_callback),
 			       parameters, 
-			       (GClosureNotify)create_templates_parameters_free, 0);
+			       create_templates_parameters_free, 0);
 	
 	gtk_action_group_add_action (directory_view->details->templates_action_group,
 				     action);
@@ -5136,7 +5138,7 @@ get_clipboard_callback (GtkClipboard     *clipboard,
 	gtk_selection_data_set (selection_data,
 				selection_data->target,
 				8,
-				str,
+				(const guchar *) str,
 				strlen (str));
 	
 	g_free (str);
@@ -5292,7 +5294,7 @@ paste_clipboard_data (FMDirectoryView *view,
 		 * think it is OK.
 		 */
 		selection_data->data[selection_data->length] = '\0';
-		lines = g_strsplit (selection_data->data, "\n", 0);
+		lines = g_strsplit ((const char*) selection_data->data, "\n", 0);
 		item_uris = convert_lines_to_str_list (lines, &cut);
 		g_strfreev (lines);
 	}
@@ -5722,11 +5724,11 @@ fm_directory_view_init_show_hidden_files (FMDirectoryView *view)
 }
 
 static GtkActionEntry directory_view_entries[] = {
-  { "New Documents", NULL, N_("Create _Document") },               /* name, stock id, label */
+  { "New Documents", NULL, N_("Create _Document"), NULL, NULL, NULL },               /* name, stock id, label */
   { "Open With", NULL, N_("Open Wit_h"),               /* name, stock id, label */
-    NULL, N_("Choose a program with which to open the selected item") },
+    NULL, N_("Choose a program with which to open the selected item"), NULL },
   { "Scripts", NULL, N_("_Scripts"),               /* name, stock id, label */
-    NULL, N_("Run or manage scripts from ~/.gnome2/nautilus-scripts") },
+    NULL, N_("Run or manage scripts from ~/.gnome2/nautilus-scripts"), NULL },
   { "Properties", GTK_STOCK_PROPERTIES,                  /* name, stock id */
     N_("_Properties"), "<alt>Return",                /* label, accelerator */
     N_("View or modify the properties of each selected item"),                   /* tooltip */ 
@@ -5739,7 +5741,7 @@ static GtkActionEntry directory_view_entries[] = {
     N_("Create _Folder"), "<control><shift>N",                /* label, accelerator */
     N_("Create a new empty folder inside this folder"),                   /* tooltip */ 
     G_CALLBACK (action_new_folder_callback) },
-  { "No Templates", NULL, N_("No templates Installed") },               /* name, stock id, label */
+  { "No Templates", NULL, N_("No templates Installed"), NULL, NULL, NULL },               /* name, stock id, label */
   { "New Empty File", NULL,                  /* name, stock id */
     N_("_Empty File"), NULL,                /* label, accelerator */
     N_("Create a new empty file inside this folder"),                   /* tooltip */ 
@@ -6756,9 +6758,7 @@ activate_callback (NautilusFile *file, gpointer callback_data)
 		/* We should not add trash and directory uris.*/
 		if ((!nautilus_file_is_in_trash (file)) && 
 		    (!nautilus_file_is_directory (file))) {
-			file_uri = nautilus_file_get_uri (file);
-			egg_recent_model_add (nautilus_recent_get_model (), file_uri);
-			g_free (file_uri);
+			nautilus_recent_add_file (file, NULL);
 		}
 		break;
 	case ACTIVATION_ACTION_DO_NOTHING :
@@ -7220,7 +7220,7 @@ fm_directory_view_merge_menus (FMDirectoryView *view)
 }
 
 static void
-disconnect_handler (GObject *object, int *id)
+disconnect_handler (GObject *object, guint *id)
 {
 	if (*id != 0) {
 		g_signal_handler_disconnect (object, *id);
@@ -7229,13 +7229,13 @@ disconnect_handler (GObject *object, int *id)
 }
 
 static void
-disconnect_directory_handler (FMDirectoryView *view, int *id)
+disconnect_directory_handler (FMDirectoryView *view, guint *id)
 {
 	disconnect_handler (G_OBJECT (view->details->model), id);
 }
 
 static void
-disconnect_directory_as_file_handler (FMDirectoryView *view, int *id)
+disconnect_directory_as_file_handler (FMDirectoryView *view, guint *id)
 {
 	disconnect_handler (G_OBJECT (view->details->directory_as_file), id);
 }
@@ -8086,11 +8086,9 @@ fm_directory_view_set_property (GObject         *object,
 static void
 fm_directory_view_class_init (FMDirectoryViewClass *klass)
 {
-	GtkWidgetClass *widget_class;
 	GtkScrolledWindowClass *scrolled_window_class;
 	GtkBindingSet *binding_set;
 
-	widget_class = GTK_WIDGET_CLASS (klass);
 	scrolled_window_class = GTK_SCROLLED_WINDOW_CLASS (klass);
 
 	G_OBJECT_CLASS (klass)->finalize = fm_directory_view_finalize;

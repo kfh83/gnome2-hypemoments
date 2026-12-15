@@ -57,9 +57,8 @@ struct NautilusDesktopLinkDetails {
 	GnomeVFSVolume *volume;
 };
 
-static void nautilus_desktop_link_init       (gpointer              object,
-					      gpointer              klass);
-static void nautilus_desktop_link_class_init (gpointer              klass);
+static void nautilus_desktop_link_init       (NautilusDesktopLink *object);
+static void nautilus_desktop_link_class_init (NautilusDesktopLinkClass *klass);
 static void trash_state_changed_callback     (NautilusTrashMonitor *trash_monitor,
 					      gboolean              state,
 					      gpointer              callback_data);
@@ -335,7 +334,7 @@ nautilus_desktop_link_rename (NautilusDesktopLink     *link,
 
 
 static void
-nautilus_desktop_link_init (gpointer object, gpointer klass)
+nautilus_desktop_link_init (NautilusDesktopLink *object)
 {
 	NautilusDesktopLink *link;
 
@@ -394,7 +393,7 @@ desktop_link_finalize (GObject *object)
 }
 
 static void
-nautilus_desktop_link_class_init (gpointer klass)
+nautilus_desktop_link_class_init (NautilusDesktopLinkClass *klass)
 {
 	GObjectClass *object_class;
 

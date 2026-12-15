@@ -90,7 +90,7 @@ static PreferenceImportType OLD_PREFERENCES_TO_IMPORT[] = {
 	{ NAUTILUS_PREFERENCES_SHOW_BACKUP_FILES, 
 	  "/apps/nautilus/preferences/show_backup_files", 
 	},
-	{ NULL }
+	{ 0 }
 };
 
 
@@ -100,7 +100,7 @@ static EelEnumerationEntry speed_tradeoff_enum_entries[] = {
 	{ "always",	    N_("_Always"),		NAUTILUS_SPEED_TRADEOFF_ALWAYS },
 	{ "local_only",	    N_("_Local File Only"),	NAUTILUS_SPEED_TRADEOFF_LOCAL_ONLY },
 	{ "never",	    N_("_Never"),		NAUTILUS_SPEED_TRADEOFF_NEVER },
-	{ NULL }
+	{ 0 }
 };
 
 static EelEnumerationEntry default_zoom_level_enum_entries[] = {
@@ -118,7 +118,7 @@ static EelEnumerationEntry default_zoom_level_enum_entries[] = {
 	{ "larger",	    N_("200%"),		NAUTILUS_ZOOM_LEVEL_LARGER },
 	/* xgettext:no-c-format */
 	{ "largest",	    N_("400%"),		NAUTILUS_ZOOM_LEVEL_LARGEST },
-	{ NULL }
+	{ 0 }
 };
 
 static EelEnumerationEntry file_size_enum_entries[] = {
@@ -129,7 +129,7 @@ static EelEnumerationEntry file_size_enum_entries[] = {
 	{ "5242880",	    N_("5 MB"),		5242880 },
 	{ "10485760",	    N_("10 MB"),	10485760 },
 	{ "104857600",	    N_("100 MB"),	104857600 },
-	{ NULL }
+	{ 0 }
 };
 
 static EelEnumerationEntry click_policy_enum_entries[] = {
@@ -141,7 +141,7 @@ static EelEnumerationEntry click_policy_enum_entries[] = {
 	  N_("Activate items with a _double click"),
 	  NAUTILUS_CLICK_POLICY_DOUBLE
 	},
-	{ NULL }
+	{ 0 }
 };
 
 static EelEnumerationEntry executable_text_activation_enum_entries[] = {
@@ -157,7 +157,7 @@ static EelEnumerationEntry executable_text_activation_enum_entries[] = {
 	  N_("_Ask each time"),
 	  NAUTILUS_EXECUTABLE_TEXT_ASK
 	},
-	{ NULL }
+	{ 0 }
 };
 
 static EelEnumerationEntry search_bar_type_enum_entries[] = {
@@ -169,24 +169,24 @@ static EelEnumerationEntry search_bar_type_enum_entries[] = {
 	  N_("Search for files by file name and file properties"),
 	  NAUTILUS_COMPLEX_SEARCH_BAR
 	},
-	{ NULL }
+	{ 0 }
 };
 
 static EelEnumerationEntry default_folder_viewer_enum_entries[] = {
 	{ "icon_view",	    N_("Icon View"),	NAUTILUS_DEFAULT_FOLDER_VIEWER_ICON_VIEW },
 	{ "list_view",	    N_("List View"),	NAUTILUS_DEFAULT_FOLDER_VIEWER_LIST_VIEW },
-	{ NULL }
+	{ 0 }
 };
 
 static EelEnumerationEntry default_icon_view_sort_order_enum_entries[] = {
 	{ "manually",	       N_("Manually"),		    PREFERENCES_SORT_ORDER_MANUALLY },
-	{ "--------",             "--------" },
+	{ "--------",             "--------", 0 },
 	{ "name",	       N_("By Name"),		    NAUTILUS_FILE_SORT_BY_DISPLAY_NAME },
 	{ "size",	       N_("By Size"),		    NAUTILUS_FILE_SORT_BY_SIZE },
 	{ "type",	       N_("By Type"),		    NAUTILUS_FILE_SORT_BY_TYPE },
 	{ "modification_date", N_("By Modification Date"),  NAUTILUS_FILE_SORT_BY_MTIME }, 
 	{ "emblems",	       N_("By Emblems"),	    NAUTILUS_FILE_SORT_BY_EMBLEMS },
-	{ NULL }
+	{ 0 }
 };
 
 static EelEnumerationEntry standard_font_size_entries[] = {
@@ -199,7 +199,7 @@ static EelEnumerationEntry standard_font_size_entries[] = {
 	{ "20",		   N_("20"),	20 },
 	{ "22",		   N_("22"),	22 },
 	{ "24",		   N_("24"),	24 },
-	{ NULL }
+	{ 0 }
 };
 
 /* These are not translated, because the text is not used in the ui */
@@ -207,7 +207,7 @@ static EelEnumerationEntry date_format_entries[] = {
 	{ "locale",	   "Locale Default",	NAUTILUS_DATE_FORMAT_LOCALE },
 	{ "iso",	   "ISO Format",	NAUTILUS_DATE_FORMAT_ISO },
 	{ "informal",	   "Informal",		NAUTILUS_DATE_FORMAT_INFORMAL },
-	{ NULL }
+	{ 0 }
 };
 
 /* These enumerations are used in the preferences dialog to 
@@ -225,7 +225,7 @@ static EelEnumerationInfo enumerations[] = {
 	{ "speed_tradeoff",		   speed_tradeoff_enum_entries },
 	{ "standard_font_size",		   standard_font_size_entries },
 	{ "date_format",		   date_format_entries },
-	{ NULL }
+	{ 0 }
 };
 
 /*
@@ -288,19 +288,19 @@ typedef struct
 static const PreferenceDefault preference_defaults[] = {
 	{ NAUTILUS_PREFERENCES_SHOW_HIDDEN_FILES,
 	  PREFERENCE_BOOLEAN,
-	  GINT_TO_POINTER (FALSE)
+	  GINT_TO_POINTER (FALSE), NULL, NULL, NULL
 	},
 	{ NAUTILUS_PREFERENCES_SHOW_BACKUP_FILES,
 	  PREFERENCE_BOOLEAN,
-	  GINT_TO_POINTER (FALSE)
+	  GINT_TO_POINTER (FALSE), NULL, NULL, NULL
 	},
 	{ NAUTILUS_PREFERENCES_CONFIRM_TRASH,
 	  PREFERENCE_BOOLEAN,
-	  GINT_TO_POINTER (TRUE)
+	  GINT_TO_POINTER (TRUE), NULL, NULL, NULL
 	},
 	{ NAUTILUS_PREFERENCES_ENABLE_DELETE,
 	  PREFERENCE_BOOLEAN,
-	  GINT_TO_POINTER (FALSE)
+	  GINT_TO_POINTER (FALSE), NULL, NULL, NULL
 	},
 	{ NAUTILUS_PREFERENCES_SHOW_TEXT_IN_ICONS,
 	  PREFERENCE_STRING,
@@ -333,7 +333,7 @@ static const PreferenceDefault preference_defaults[] = {
 	},
 	{ NAUTILUS_PREFERENCES_THEME,
 	  PREFERENCE_STRING,
-	  "default"
+	  "default", NULL, NULL, NULL
 	},
 	{ NAUTILUS_PREFERENCES_SHOW_IMAGE_FILE_THUMBNAILS,
 	  PREFERENCE_STRING,
@@ -355,19 +355,19 @@ static const PreferenceDefault preference_defaults[] = {
 	},
 	{ NAUTILUS_PREFERENCES_SHOW_SPECIAL_FLAGS,
 	  PREFERENCE_BOOLEAN,
-	  GINT_TO_POINTER (TRUE)
+	  GINT_TO_POINTER (TRUE), NULL, NULL, NULL
 	},
 	{ NAUTILUS_PREFERENCES_SORT_DIRECTORIES_FIRST,
 	  PREFERENCE_BOOLEAN,
-	  GINT_TO_POINTER (FALSE)
+	  GINT_TO_POINTER (FALSE), NULL, NULL, NULL
 	},
 	{ NAUTILUS_PREFERENCES_SHOW_DESKTOP,
 	  PREFERENCE_BOOLEAN,
-	  GINT_TO_POINTER (TRUE)
+	  GINT_TO_POINTER (TRUE), NULL, NULL, NULL
 	},
 	{ NAUTILUS_PREFERENCES_DESKTOP_IS_HOME_DIR,
 	  PREFERENCE_BOOLEAN,
-	  GINT_TO_POINTER (FALSE)
+	  GINT_TO_POINTER (FALSE), NULL, NULL, NULL
 	},
 	{ NAUTILUS_PREFERENCES_SEARCH_BAR_TYPE,
 	  PREFERENCE_STRING,
@@ -384,31 +384,31 @@ static const PreferenceDefault preference_defaults[] = {
 	/* FIXME bugzilla.gnome.org 41245: Saved in pixels instead of in %? */
 	{ NAUTILUS_PREFERENCES_SIDEBAR_WIDTH,
 	  PREFERENCE_INTEGER,
-	  GINT_TO_POINTER (148)
+	  GINT_TO_POINTER (148), NULL, NULL, NULL
 	},
 	{ NAUTILUS_PREFERENCES_ALWAYS_USE_BROWSER,
 	  PREFERENCE_BOOLEAN,
-	  GINT_TO_POINTER (FALSE)
+	  GINT_TO_POINTER (FALSE), NULL, NULL, NULL
 	},
 	{ NAUTILUS_PREFERENCES_START_WITH_LOCATION_BAR,
 	  PREFERENCE_BOOLEAN,
-	  GINT_TO_POINTER (TRUE)
+	  GINT_TO_POINTER (TRUE), NULL, NULL, NULL
 	},
 	{ NAUTILUS_PREFERENCES_START_WITH_STATUS_BAR,
 	  PREFERENCE_BOOLEAN,
-	  GINT_TO_POINTER (TRUE)
+	  GINT_TO_POINTER (TRUE), NULL, NULL, NULL
 	},
 	{ NAUTILUS_PREFERENCES_START_WITH_SIDEBAR,
 	  PREFERENCE_BOOLEAN,
-	  GINT_TO_POINTER (TRUE)
+	  GINT_TO_POINTER (TRUE), NULL, NULL, NULL
 	},
 	{ NAUTILUS_PREFERENCES_NAVIGATION_WINDOW_SAVED_GEOMETRY,
 	  PREFERENCE_STRING,
-	  ""
+	  "", NULL, NULL, NULL
 	},
 	{ NAUTILUS_PREFERENCES_TREE_SHOW_ONLY_DIRECTORIES,
 	  PREFERENCE_BOOLEAN,
-	  GINT_TO_POINTER (TRUE)
+	  GINT_TO_POINTER (TRUE), NULL, NULL, NULL
 	},
 	{ NAUTILUS_PREFERENCES_DATE_FORMAT,
 	  PREFERENCE_STRING,
@@ -424,7 +424,7 @@ static const PreferenceDefault preference_defaults[] = {
 	},
 	{ NAUTILUS_PREFERENCES_DESKTOP_FONT,
 	  PREFERENCE_STRING,
-	  NULL, default_font_callback, g_free
+	  NULL, default_font_callback, g_free, NULL
 	},
 
 	/* Icon View Default Preferences */
@@ -442,15 +442,15 @@ static const PreferenceDefault preference_defaults[] = {
 	},
 	{ NAUTILUS_PREFERENCES_ICON_VIEW_DEFAULT_SORT_IN_REVERSE_ORDER,
 	  PREFERENCE_BOOLEAN,
-	  GINT_TO_POINTER (FALSE)
+	  GINT_TO_POINTER (FALSE), NULL, NULL, NULL
 	},
 	{ NAUTILUS_PREFERENCES_ICON_VIEW_DEFAULT_USE_TIGHTER_LAYOUT,
 	  PREFERENCE_BOOLEAN,
-	  GINT_TO_POINTER (FALSE)
+	  GINT_TO_POINTER (FALSE), NULL, NULL, NULL
 	},
 	{ NAUTILUS_PREFERENCES_ICON_VIEW_DEFAULT_USE_MANUAL_LAYOUT,
 	  PREFERENCE_BOOLEAN,
-	  GINT_TO_POINTER (FALSE)
+	  GINT_TO_POINTER (FALSE), NULL, NULL, NULL
 	},
 	{ NAUTILUS_PREFERENCES_ICON_VIEW_DEFAULT_ZOOM_LEVEL,
 	  PREFERENCE_STRING,
@@ -468,7 +468,7 @@ static const PreferenceDefault preference_defaults[] = {
 	},
 	{ NAUTILUS_PREFERENCES_LIST_VIEW_DEFAULT_SORT_IN_REVERSE_ORDER,
 	  PREFERENCE_BOOLEAN,
-	  GINT_TO_POINTER (FALSE)
+	  GINT_TO_POINTER (FALSE), NULL, NULL, NULL
 	},
 	{ NAUTILUS_PREFERENCES_LIST_VIEW_DEFAULT_ZOOM_LEVEL,
 	  PREFERENCE_STRING,
@@ -480,38 +480,38 @@ static const PreferenceDefault preference_defaults[] = {
 	/* Desktop Preferences */
 	{ NAUTILUS_PREFERENCES_DESKTOP_HOME_VISIBLE,
 	  PREFERENCE_BOOLEAN,
-	  GINT_TO_POINTER (FALSE)
+	  GINT_TO_POINTER (FALSE), NULL, NULL, NULL
 	},
 	
 	{ NAUTILUS_PREFERENCES_DESKTOP_HOME_NAME,
 	  PREFERENCE_STRING,
 	  NULL,
-	  default_home_link_name, g_free,
+	  default_home_link_name, g_free, NULL
 	},
 	
 	{ NAUTILUS_PREFERENCES_DESKTOP_COMPUTER_VISIBLE,
 	  PREFERENCE_BOOLEAN,
-	  GINT_TO_POINTER (TRUE)
+	  GINT_TO_POINTER (TRUE), NULL, NULL, NULL
 	},
 	
 	{ NAUTILUS_PREFERENCES_DESKTOP_COMPUTER_NAME,
 	  PREFERENCE_STRING,
 	  NULL,
-	  default_computer_link_name, g_free,
+	  default_computer_link_name, g_free, NULL
 	},
 	
 	{ NAUTILUS_PREFERENCES_DESKTOP_TRASH_VISIBLE,
 	  PREFERENCE_BOOLEAN,
-	  GINT_TO_POINTER (TRUE)
+	  GINT_TO_POINTER (TRUE), NULL, NULL, NULL
 	},
 	
 	{ NAUTILUS_PREFERENCES_DESKTOP_TRASH_NAME,
 	  PREFERENCE_STRING,
 	  NULL,
-	  default_trash_link_name, g_free,
+	  default_trash_link_name, g_free, NULL
 	},
 	
-	{ NULL }
+	{ 0 }
 };
 
 static gpointer

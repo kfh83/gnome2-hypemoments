@@ -1,6 +1,6 @@
 /* -*- Mode: C; indent-tabs-mode: t; c-basic-offset: 8; tab-width: 8 -*-
 
-   nautilus-sound.h: manage the sound playing process and other sound utilities
+   nautilus-sound.h: play sound previews
  
    Copyright (C) 2000 Eazel, Inc.
 
@@ -25,12 +25,11 @@
 #ifndef NAUTILUS_SOUND_H
 #define NAUTILUS_SOUND_H
 
-#include <glib/gtypes.h>
-#include <sys/wait.h>
+#include <glib.h>
 
-void     nautilus_sound_init           (void);
-gboolean nautilus_sound_can_play_sound (void);
-void     nautilus_sound_kill_sound     (void);
-void     nautilus_sound_register_sound (pid_t sound_process);
+/* Sound previews play one file at a time. Starting one stops the last. */
+gboolean nautilus_sound_can_play (const char *uri);
+void     nautilus_sound_play     (const char *uri);
+void     nautilus_sound_stop     (void);
 
 #endif /* NAUTILUS_SOUND_H */

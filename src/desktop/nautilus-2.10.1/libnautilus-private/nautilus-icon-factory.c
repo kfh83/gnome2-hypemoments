@@ -60,7 +60,7 @@
 #include <libgnomevfs/gnome-vfs-ops.h>
 #include <libgnomevfs/gnome-vfs-types.h>
 #include <libgnomevfs/gnome-vfs-utils.h>
-#include <librsvg/rsvg.h>
+#include <gnome-compat/svg-pixbuf.h>
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
@@ -438,7 +438,7 @@ cache_icon_new (GdkPixbuf *pixbuf,
 			rect.width *= scale_x;
 			rect.y *= scale_y;
 			rect.height *= scale_y;
-			icon->embedded_text_rect = g_memdup (&rect, sizeof (rect));
+			icon->embedded_text_rect = g_memdup2 (&rect, sizeof (rect));
 			
 		}
 
@@ -1048,9 +1048,9 @@ load_pixbuf_svg (const char *path,
 	if (base_size != 0) {
 		zoom = (double)size_in_pixels / base_size;
 
-		pixbuf = rsvg_pixbuf_from_file_at_zoom_with_max (path, zoom, zoom, NAUTILUS_ICON_MAXIMUM_SIZE, NAUTILUS_ICON_MAXIMUM_SIZE, NULL);
+		pixbuf = gnome_compat_svg_load_at_zoom_with_max (path, zoom, zoom, NAUTILUS_ICON_MAXIMUM_SIZE, NAUTILUS_ICON_MAXIMUM_SIZE, NULL);
 	} else {
-		pixbuf = rsvg_pixbuf_from_file_at_max_size (path,
+		pixbuf = gnome_compat_svg_load_at_max_size (path,
 							    size_in_pixels,
 							    size_in_pixels,
 							    NULL);
@@ -1151,7 +1151,7 @@ load_icon_file (const char    *filename,
                                 if (size > NAUTILUS_ICON_SIZE_THUMBNAIL && !gdk_pixbuf_get_has_alpha(pixbuf)) {
                                         add_frame=TRUE;
                                 }
-                                if (size >  nominal_size * NAUTILUS_ICON_SIZE_THUMBNAIL / NAUTILUS_ICON_SIZE_STANDARD) {
+                                if ((guint) size > nominal_size * NAUTILUS_ICON_SIZE_THUMBNAIL / NAUTILUS_ICON_SIZE_STANDARD) {
                                         base_size = size * NAUTILUS_ICON_SIZE_STANDARD / NAUTILUS_ICON_SIZE_THUMBNAIL;
                                 }
                                 else if (size > NAUTILUS_ICON_SIZE_STANDARD) {

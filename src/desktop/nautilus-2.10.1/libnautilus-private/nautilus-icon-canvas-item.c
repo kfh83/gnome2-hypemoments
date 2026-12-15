@@ -167,8 +167,8 @@ typedef struct {
 static int click_policy_auto_value;
 
 /* GtkObject */
-static void     nautilus_icon_canvas_item_class_init (NautilusIconCanvasItemClass   *class);
-static void     nautilus_icon_canvas_item_init       (NautilusIconCanvasItem        *item);
+static void     nautilus_icon_canvas_item_class_init (gpointer g_class, gpointer data);
+static void     nautilus_icon_canvas_item_init (GTypeInstance *g_icon_item, gpointer g_class);
 
 /* private */
 static void     draw_or_measure_label_text           (NautilusIconCanvasItem        *item,
@@ -239,8 +239,10 @@ static const char *nautilus_icon_canvas_item_accessible_action_descriptions[] = 
 
 /* Object initialization function for the icon item. */
 static void
-nautilus_icon_canvas_item_init (NautilusIconCanvasItem *icon_item)
+nautilus_icon_canvas_item_init (GTypeInstance *g_icon_item, gpointer g_class)
 {
+	NautilusIconCanvasItem *icon_item = (NautilusIconCanvasItem *) g_icon_item;
+
 	static gboolean setup_auto_enums = FALSE;
 	NautilusIconCanvasItemDetails *details;
 
@@ -397,7 +399,7 @@ nautilus_icon_canvas_item_set_property (GObject        *object,
 
 		if (details->is_highlighted_as_keyboard_focus) {
 			AtkObject *atk_object = eel_accessibility_for_object (object);
-			atk_focus_tracker_notify (atk_object);
+			atk_object_notify_state_change (atk_object, ATK_STATE_FOCUSED, TRUE);
 		}
 		break;
 		
@@ -900,13 +902,12 @@ draw_or_measure_label_text (NautilusIconCanvasItem *item,
 {
 	NautilusIconCanvasItemDetails *details;
 	NautilusIconContainer *container;
-	guint editable_height, editable_width;
-	guint additional_height, additional_width;
+	int editable_height, editable_width;
+	int additional_height, additional_width;
 	EelCanvasItem *canvas_item;
 	PangoLayout *editable_layout;
 	PangoLayout *additional_layout;
 	GdkColor *label_color;
-	int icon_width;
 	gboolean have_editable, have_additional, needs_highlight, needs_frame;
 	int max_text_width;
 	int x;
@@ -914,7 +915,6 @@ draw_or_measure_label_text (NautilusIconCanvasItem *item,
 	ArtIRect text_rect;
 	int text_back_padding_x, text_back_padding_y;
 	
-	icon_width = 0;
 	gc = NULL;
 
 	details = item->details;
@@ -954,7 +954,6 @@ draw_or_measure_label_text (NautilusIconCanvasItem *item,
 
 	canvas_item = EEL_CANVAS_ITEM (item);
 	if (drawable != NULL) {
-		icon_width = details->pixbuf == NULL ? 0 : gdk_pixbuf_get_width (details->pixbuf);
 	}
 	
 	editable_width = 0;
@@ -2198,7 +2197,6 @@ nautilus_icon_canvas_item_accessible_do_action (AtkAction *accessible, int i)
 {
 	NautilusIconCanvasItem *item;
 	NautilusIconCanvasItemAccessibleActionContext *ctx;
-	NautilusIcon *icon;
 	NautilusIconContainer *container;
 
 	g_return_val_if_fail (i < LAST_ACTION, FALSE);
@@ -2207,7 +2205,6 @@ nautilus_icon_canvas_item_accessible_do_action (AtkAction *accessible, int i)
 	if (!item) {
 		return FALSE;
 	}
-	icon = item->user_data;
 	container = NAUTILUS_ICON_CONTAINER (EEL_CANVAS_ITEM (item)->canvas);
 	switch (i) {
 	case ACTION_OPEN:
@@ -2290,8 +2287,10 @@ nautilus_icon_canvas_item_accessible_action_set_description (AtkAction *accessib
 }
 
 static void
-nautilus_icon_canvas_item_accessible_action_interface_init (AtkActionIface *iface)
+nautilus_icon_canvas_item_accessible_action_interface_init (gpointer g_iface, gpointer data)
 {
+	AtkActionIface *iface = g_iface;
+
 	iface->do_action = nautilus_icon_canvas_item_accessible_do_action;
 	iface->get_n_actions = nautilus_icon_canvas_item_accessible_get_n_actions;
 	iface->get_description = nautilus_icon_canvas_item_accessible_action_get_description;
@@ -2300,7 +2299,7 @@ nautilus_icon_canvas_item_accessible_action_interface_init (AtkActionIface *ifac
 	iface->set_description = nautilus_icon_canvas_item_accessible_action_set_description;
 }
 
-static G_CONST_RETURN gchar *
+static const gchar *
 nautilus_icon_canvas_item_accessible_get_name (AtkObject *accessible)
 {
 	NautilusIconCanvasItem *item;
@@ -2316,7 +2315,7 @@ nautilus_icon_canvas_item_accessible_get_name (AtkObject *accessible)
 	return item->details->editable_text;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 nautilus_icon_canvas_item_accessible_get_description (AtkObject *accessible)
 {
 	NautilusIconCanvasItem *item;
@@ -2477,7 +2476,7 @@ nautilus_icon_canvas_item_accessible_class_init (AtkObjectClass *klass)
 }
 
 
-static G_CONST_RETURN gchar * 
+static const gchar * 
 nautilus_icon_canvas_item_accessible_get_image_description
 	(AtkImage *image)
 {
@@ -2566,7 +2565,7 @@ nautilus_icon_canvas_item_accessible_get_image_position
 			}
 		}
 	}
-	atk_component_get_position (ATK_COMPONENT (image), x, y, coord_type);
+	atk_component_get_extents (ATK_COMPONENT (image), x, y, NULL, NULL, coord_type);
 	*x += x_offset;
 	*y += y_offset;
 }
@@ -2587,8 +2586,10 @@ nautilus_icon_canvas_item_accessible_set_image_description
 }
 
 static void
-nautilus_icon_canvas_item_accessible_image_interface_init (AtkImageIface *iface)
+nautilus_icon_canvas_item_accessible_image_interface_init (gpointer g_iface, gpointer data)
 {
+	AtkImageIface *iface = g_iface;
+
 	iface->get_image_description = nautilus_icon_canvas_item_accessible_get_image_description;
 	iface->set_image_description = nautilus_icon_canvas_item_accessible_set_image_description;
 	iface->get_image_size        = nautilus_icon_canvas_item_accessible_get_image_size;
@@ -2702,7 +2703,7 @@ nautilus_icon_canvas_item_accessible_get_character_extents (AtkText	   *text,
 	gboolean have_editable;
 	gint text_offset;
 
-	atk_component_get_position (ATK_COMPONENT (text), &pos_x, &pos_y, coords);
+	atk_component_get_extents (ATK_COMPONENT (text), &pos_x, &pos_y, NULL, NULL, coords);
 	item = eel_accessibility_get_gobject (ATK_OBJECT (text));
 
 	if (item->details->pixbuf) {
@@ -2755,8 +2756,10 @@ nautilus_icon_canvas_item_accessible_get_character_extents (AtkText	   *text,
 }
 
 static void
-nautilus_icon_canvas_item_accessible_text_interface_init (AtkTextIface *iface)
+nautilus_icon_canvas_item_accessible_text_interface_init (gpointer g_iface, gpointer data)
 {
+	AtkTextIface *iface = g_iface;
+
  	iface->get_text                = eel_accessibility_text_get_text;
 	iface->get_character_at_offset = eel_accessibility_text_get_character_at_offset;
         iface->get_text_before_offset  = eel_accessibility_text_get_text_before_offset;
@@ -2774,21 +2777,18 @@ nautilus_icon_canvas_item_accessible_get_type (void)
 
 	if (!type) {
 		static const GInterfaceInfo atk_image_info = {
-			(GInterfaceInitFunc)
 			nautilus_icon_canvas_item_accessible_image_interface_init,
 			(GInterfaceFinalizeFunc) NULL,
 			NULL
 		};
 
 		static const GInterfaceInfo atk_text_info = {
-			(GInterfaceInitFunc)
 			nautilus_icon_canvas_item_accessible_text_interface_init,
 			(GInterfaceFinalizeFunc) NULL,
 			NULL
 		};
 
 		static const GInterfaceInfo atk_action_info = {
-			(GInterfaceInitFunc)
 			nautilus_icon_canvas_item_accessible_action_interface_init,
 			(GInterfaceFinalizeFunc) NULL,
 			NULL
@@ -2864,15 +2864,19 @@ nautilus_icon_canvas_item_get_text (GObject *text)
 }
 
 static void
-nautilus_icon_canvas_item_text_interface_init (EelAccessibleTextIface *iface)
+nautilus_icon_canvas_item_text_interface_init (gpointer g_iface, gpointer data)
 {
+	EelAccessibleTextIface *iface = g_iface;
+
 	iface->get_text = nautilus_icon_canvas_item_get_text;
 }
 
 /* Class initialization function for the icon canvas item. */
 static void
-nautilus_icon_canvas_item_class_init (NautilusIconCanvasItemClass *class)
+nautilus_icon_canvas_item_class_init (gpointer g_class, gpointer data)
 {
+	NautilusIconCanvasItemClass *class = g_class;
+
 	GObjectClass *object_class;
 	EelCanvasItemClass *item_class;
 
@@ -2947,15 +2951,14 @@ nautilus_icon_canvas_item_get_type (void)
 			sizeof (NautilusIconCanvasItemClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) nautilus_icon_canvas_item_class_init,
+			nautilus_icon_canvas_item_class_init,
 			NULL,		/* class_finalize */
 			NULL,               /* class_data */
 			sizeof (NautilusIconCanvasItem),
 			0,                  /* n_preallocs */
-			(GInstanceInitFunc) nautilus_icon_canvas_item_init,
+			nautilus_icon_canvas_item_init, NULL
 		};
 		static const GInterfaceInfo eel_text_info = {
-			(GInterfaceInitFunc)
 			nautilus_icon_canvas_item_text_interface_init,
 			(GInterfaceFinalizeFunc) NULL,
 			NULL

@@ -41,6 +41,7 @@ foreach component : [
 	'gnome-terminal',
 	'gnome-applets',
 	'eel',
+	'nautilus',
 ]
 	subproject(component)
 endforeach

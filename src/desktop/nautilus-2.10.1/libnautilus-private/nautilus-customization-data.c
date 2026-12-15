@@ -40,7 +40,6 @@
 #include <gdk-pixbuf/gdk-pixbuf.h>
 #include <glib.h>
 #include <gtk/gtk.h>
-#include <librsvg/rsvg.h>
 #include <libgnome/gnome-i18n.h>
 #include <libgnome/gnome-util.h>
 #include <libgnomevfs/gnome-vfs-directory.h>
@@ -204,13 +203,6 @@ nautilus_customization_data_get_next_element_for_display (NautilusCustomizationD
 	image_file_name = get_file_path_for_mode (data,
 						  current_file_info->name);
 	orig_pixbuf = gdk_pixbuf_new_from_file (image_file_name, NULL);
-
-	if (orig_pixbuf == NULL) {
-		orig_pixbuf = rsvg_pixbuf_from_file_at_max_size (image_file_name,
-								 data->maximum_icon_width, 
-								 data->maximum_icon_height,
-								 NULL);
-	}
 	g_free (image_file_name);
 
 	if (orig_pixbuf == NULL) {
@@ -448,8 +440,8 @@ load_name_map_hash_table (NautilusCustomizationData *data)
 			
 			/* loop through the entries, adding a mapping to the hash table */
 			while (current_node != NULL) {
-				display_name = eel_xml_get_property_translated (current_node, "display_name");
-				filename = xmlGetProp (current_node, "filename");
+				display_name = (char*) eel_xml_get_property_translated (current_node, "display_name");
+				filename = (char*) xmlGetProp (current_node, BAD_CAST "filename");
 				if (display_name && filename) {
 					g_hash_table_replace (data->name_map_hash, g_strdup (filename), g_strdup (display_name));
 				}

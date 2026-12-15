@@ -135,7 +135,7 @@ drag_data_received_callback (GtkWidget *widget,
 	g_assert (data != NULL);
 	g_assert (callback_data == NULL);
 
-	names = nautilus_icon_dnd_uri_list_extract_uris (data->data);
+	names = nautilus_icon_dnd_uri_list_extract_uris ((const char*) data->data);
 
 	if (names == NULL) {
 		g_warning ("No D&D URI's");

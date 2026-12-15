@@ -68,9 +68,8 @@ typedef struct {
 } DesktopMonitor;
 
 
-static void nautilus_desktop_directory_file_init       (gpointer   object,
-						  gpointer   klass);
-static void nautilus_desktop_directory_file_class_init (gpointer   klass);
+static void nautilus_desktop_directory_file_init       (NautilusDesktopDirectoryFile *object);
+static void nautilus_desktop_directory_file_class_init (NautilusDesktopDirectoryFileClass *klass);
 
 EEL_CLASS_BOILERPLATE (NautilusDesktopDirectoryFile,
 		       nautilus_desktop_directory_file,
@@ -454,7 +453,7 @@ monitor_destroy (gpointer data)
 }
 
 static void
-nautilus_desktop_directory_file_init (gpointer object, gpointer klass)
+nautilus_desktop_directory_file_init (NautilusDesktopDirectoryFile *object)
 {
 	NautilusDesktopDirectoryFile *desktop_file;
 	NautilusDesktopDirectory *desktop_directory;
@@ -526,7 +525,7 @@ desktop_finalize (GObject *object)
 }
 
 static void
-nautilus_desktop_directory_file_class_init (gpointer klass)
+nautilus_desktop_directory_file_class_init (NautilusDesktopDirectoryFileClass *klass)
 {
 	GObjectClass *object_class;
 	NautilusFileClass *file_class;

@@ -26,6 +26,7 @@
 #include "nautilus-horizontal-splitter.h"
 
 #include <eel/eel-gtk-macros.h>
+#include <math.h>
 #include <stdlib.h>
 
 struct NautilusHorizontalSplitterDetails {
@@ -214,7 +215,7 @@ nautilus_horizontal_splitter_button_release (GtkWidget *widget, GdkEventButton *
 		(GTK_WIDGET_CLASS, button_release_event, (widget, event));
 
 	if (result) {
-		delta = abs (event->x - splitter->details->press_x);
+		delta = fabs (event->x - splitter->details->press_x);
 		delta_time = event->time - splitter->details->press_time;
 		if (delta < SPLITTER_CLICK_SLOP && delta_time < SPLITTER_CLICK_TIMEOUT)  {
 			nautilus_horizontal_splitter_toggle_position (splitter);

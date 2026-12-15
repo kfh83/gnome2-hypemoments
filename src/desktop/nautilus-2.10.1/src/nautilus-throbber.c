@@ -542,8 +542,10 @@ nautilus_throbber_accessible_image_get_size (AtkImage *image,
 }
 
 static void
-nautilus_throbber_accessible_image_interface_init (AtkImageIface *iface)
+nautilus_throbber_accessible_image_interface_init (gpointer g_iface, gpointer data)
 {
+	AtkImageIface *iface = g_iface;
+
 	iface->get_image_size = nautilus_throbber_accessible_image_get_size;
 }
 
@@ -556,7 +558,7 @@ nautilus_throbber_accessible_get_type (void)
 	   Name etc. ... */
         if (!type) {
 		static const GInterfaceInfo atk_image_info = {
-			(GInterfaceInitFunc) nautilus_throbber_accessible_image_interface_init,
+			nautilus_throbber_accessible_image_interface_init,
 			(GInterfaceFinalizeFunc) NULL,
 			NULL
 		};

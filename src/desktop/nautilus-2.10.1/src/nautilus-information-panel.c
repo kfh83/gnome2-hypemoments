@@ -254,10 +254,7 @@ make_button_box (NautilusInformationPanel *information_panel)
 static void
 nautilus_information_panel_init (NautilusInformationPanel *information_panel)
 {
-	GtkWidget *widget;
 	static gboolean setup_autos = FALSE;
-
-	widget = GTK_WIDGET (information_panel);
 
 	information_panel->details = g_new0 (NautilusInformationPanelDetails, 1);
 
@@ -309,10 +306,6 @@ nautilus_information_panel_init (NautilusInformationPanel *information_panel)
 static void
 nautilus_information_panel_destroy (GtkObject *object)
 {
-	NautilusInformationPanel *information_panel;
-
-	information_panel = NAUTILUS_INFORMATION_PANEL (object);
-
 	EEL_CALL_PARENT (GTK_OBJECT_CLASS, destroy, (object));
 }
 
@@ -512,7 +505,7 @@ receive_dropped_uri_list (NautilusInformationPanel *information_panel,
 	gboolean exactly_one;
 	GtkWindow *window;
 	
-	uris = g_strsplit (selection_data->data, "\r\n", 0);
+	uris = g_strsplit ((const char*) selection_data->data, "\r\n", 0);
 	exactly_one = uris[0] != NULL && (uris[1] == NULL || uris[1][0] == '\0');
 	window = GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (information_panel)));
 	
@@ -631,7 +624,7 @@ receive_dropped_keyword (NautilusInformationPanel *information_panel,
 			 int x, int y,
 			 GtkSelectionData *selection_data)
 {
-	nautilus_drag_file_receive_dropped_keyword (information_panel->details->file, selection_data->data);
+	nautilus_drag_file_receive_dropped_keyword (information_panel->details->file, (const char*) selection_data->data);
 	
 	/* regenerate the display */
 	nautilus_information_panel_update_appearance (information_panel);  	
@@ -867,9 +860,7 @@ command_button_callback (GtkWidget *button, char *id_str)
 static void
 metadata_button_callback (GtkWidget *button, const char *command_str)
 {
-	NautilusInformationPanel *information_panel;
 		
-	information_panel = NAUTILUS_INFORMATION_PANEL (g_object_get_data (G_OBJECT (button), "user_data"));
 }
 
 /* utility routine that allocates the command buttons from the command list */

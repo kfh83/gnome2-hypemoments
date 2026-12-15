@@ -27,6 +27,7 @@
 #include "nautilus-icon-factory.h"
 
 #include <eel/eel-debug.h>
+#include <eel/eel-glib-extensions.h>
 
 void
 nautilus_ui_unmerge_ui (GtkUIManager *ui_manager,
@@ -153,7 +154,7 @@ nautilus_action_from_menu_item (NautilusMenuItem *item)
 	g_signal_connect_data (action, "activate",
 			       G_CALLBACK (extension_action_callback),
 			       g_object_ref (item), 
-			       (GClosureNotify)g_object_unref, 0);
+			       eel_closure_unref_data, 0);
 	
 	g_free (name);
 	g_free (label);
@@ -204,7 +205,7 @@ nautilus_toolbar_action_from_menu_item (NautilusMenuItem *item)
 	g_signal_connect_data (action, "activate",
 			       G_CALLBACK (extension_action_callback),
 			       g_object_ref (item), 
-			       (GClosureNotify)g_object_unref, 0);
+			       eel_closure_unref_data, 0);
 
 	g_free (name);
 	g_free (label);

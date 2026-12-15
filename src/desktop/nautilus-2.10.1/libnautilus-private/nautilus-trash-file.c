@@ -67,9 +67,8 @@ typedef struct {
 	NautilusFileAttributes non_delegated_attributes;
 } TrashMonitor;
 
-static void nautilus_trash_file_init       (gpointer   object,
-						  gpointer   klass);
-static void nautilus_trash_file_class_init (gpointer   klass);
+static void nautilus_trash_file_init       (NautilusTrashFile *object);
+static void nautilus_trash_file_class_init (NautilusTrashFileClass *klass);
 
 EEL_CLASS_BOILERPLATE (NautilusTrashFile,
 		       nautilus_trash_file,
@@ -558,7 +557,8 @@ trash_file_get_item_count (NautilusFile *file,
 {
 	NautilusTrashFile *trash;
 	GList *node;
-	guint one_count, one_unreadable;
+	guint one_count;
+	gboolean one_unreadable;
 	gboolean got_count;
 	
 	trash = NAUTILUS_TRASH_FILE (file);
@@ -700,7 +700,7 @@ remove_all_real_files (NautilusTrashFile *trash)
 }
 
 static void
-nautilus_trash_file_init (gpointer object, gpointer klass)
+nautilus_trash_file_init (NautilusTrashFile *object)
 {
 	NautilusTrashFile *trash_file;
 	NautilusTrashDirectory *trash_directory;
@@ -759,7 +759,7 @@ trash_finalize (GObject *object)
 }
 
 static void
-nautilus_trash_file_class_init (gpointer klass)
+nautilus_trash_file_class_init (NautilusTrashFileClass *klass)
 {
 	GObjectClass *object_class;
 	NautilusFileClass *file_class;

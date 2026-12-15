@@ -694,11 +694,11 @@ get_metadata_from_node (xmlNode *node,
 	g_return_val_if_fail (key != NULL, NULL);
 	g_return_val_if_fail (key[0] != '\0', NULL);
 
-	property = xmlGetProp (node, key);
+	property = xmlGetProp (node, BAD_CAST key);
 	if (property == NULL) {
 		result = g_strdup (default_metadata);
 	} else {
-		result = g_strdup (property);
+		result = g_strdup ((const char*) property);
 	}
 	xmlFree (property);
 
@@ -720,11 +720,11 @@ create_metafile_root (NautilusMetafile *metafile)
 	xmlNode *root;
 
 	if (metafile->details->xml == NULL) {
-		set_metafile_contents (metafile, xmlNewDoc (METAFILE_XML_VERSION));
+		set_metafile_contents (metafile, xmlNewDoc (BAD_CAST METAFILE_XML_VERSION));
 	}
 	root = xmlDocGetRootElement (metafile->details->xml);
 	if (root == NULL) {
-		root = xmlNewDocNode (metafile->details->xml, NULL, "directory", NULL);
+		root = xmlNewDocNode (metafile->details->xml, NULL, BAD_CAST "directory", NULL);
 		xmlDocSetRootElement (metafile->details->xml, root);
 	}
 
@@ -749,8 +749,8 @@ get_file_node (NautilusMetafile *metafile,
 	
 	if (create) {
 		root = create_metafile_root (metafile);
-		node = xmlNewChild (root, NULL, "file", NULL);
-		xmlSetProp (node, "name", file_name);
+		node = xmlNewChild (root, NULL, BAD_CAST "file", NULL);
+		xmlSetProp (node, BAD_CAST "name", BAD_CAST file_name);
 		g_hash_table_insert (hash, xmlMemStrdup (file_name), node);
 		return node;
 	}
@@ -819,7 +819,7 @@ set_metadata_string_in_metafile (NautilusMetafile *metafile,
 
 	/* Add or remove a property node. */
 	if (node != NULL) {
-		property_node = xmlSetProp (node, key, value);
+		property_node = xmlSetProp (node, BAD_CAST key, BAD_CAST value);
 		if (value == NULL) {
 			xmlRemoveProp (property_node);
 		}
@@ -858,10 +858,10 @@ set_metadata_list_in_metafile (NautilusMetafile *metafile,
 		     child = next) {
 
 			next = child->next;
-			if (strcmp (child->name, list_key) == 0) {
-				property = xmlGetProp (child, list_subkey);
+			if (strcmp ((const char*) child->name, list_key) == 0) {
+				property = xmlGetProp (child, BAD_CAST list_subkey);
 				if (property != NULL && p != NULL
-				    && strcmp (property, (char *) p->data) == 0) {
+				    && strcmp ((const char*) property, (char *) p->data) == 0) {
 					p = p->next;
 				} else {
 					xmlUnlinkNode (child);
@@ -874,8 +874,8 @@ set_metadata_list_in_metafile (NautilusMetafile *metafile,
 		
 		/* Add any additional nodes needed. */
 		for (; p != NULL; p = p->next) {
-			child = xmlNewChild (node, NULL, list_key, NULL);
-			xmlSetProp (child, list_subkey, p->data);
+			child = xmlNewChild (node, NULL, BAD_CAST list_key, NULL);
+			xmlSetProp (child, BAD_CAST list_subkey, p->data);
 			changed = TRUE;
 		}
 	}
@@ -1288,7 +1288,7 @@ rename_file_metadata (NautilusMetafile *metafile,
 			xmlFree (key);
 			g_hash_table_insert (hash,
 					     xmlMemStrdup (new_file_name), value);
-			xmlSetProp (file_node, "name", new_file_name);
+			xmlSetProp (file_node, BAD_CAST "name", BAD_CAST new_file_name);
 			directory_request_write_metafile (metafile);
 		}
 	} else {
@@ -1417,7 +1417,7 @@ copy_file_metadata (NautilusMetafile *source_metafile,
 			node = xmlCopyNode (source_node, TRUE);
 			root = create_metafile_root (destination_metafile);
 			xmlAddChild (root, node);
-			xmlSetProp (node, "name", destination_file_name);
+			xmlSetProp (node, BAD_CAST "name", BAD_CAST destination_file_name);
 			g_hash_table_insert (destination_metafile->details->node_hash,
 					     xmlMemStrdup (destination_file_name), node);
 		} else {
@@ -1516,8 +1516,8 @@ set_metafile_contents (NautilusMetafile *metafile,
 	hash = metafile->details->node_hash;
 	for (node = eel_xml_get_root_children (metafile_contents);
 	     node != NULL; node = node->next) {
-		if (strcmp (node->name, "file") == 0) {
-			name = xmlGetProp (node, "name");
+		if (strcmp ((const char*) node->name, "file") == 0) {
+			name = xmlGetProp (node, BAD_CAST "name");
 			if (g_hash_table_lookup (hash, name) != NULL) {
 				xmlFree (name);
 				/* FIXME: Should we delete duplicate nodes as we discover them? */
@@ -1745,7 +1745,7 @@ metafile_write_local (NautilusMetafile *metafile,
 		failed = TRUE;
 	}
 	if (!failed && write_all (fd,
-				  metafile->details->write_state->buffer,
+				  (const char*) metafile->details->write_state->buffer,
 				  metafile->details->write_state->size) == -1) {
 		failed = TRUE;
 	}

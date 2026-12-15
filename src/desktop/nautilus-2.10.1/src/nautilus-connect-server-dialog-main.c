@@ -26,7 +26,7 @@
 
 #include <config.h>
 
-#include <glib/gi18n.h>
+#include <glib.h>
 
 #include <gtk/gtkmain.h>
 #include <gtk/gtkwidget.h>

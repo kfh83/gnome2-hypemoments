@@ -270,7 +270,6 @@ icon_set_position (NautilusIcon *icon,
 	NautilusIconContainer *container;
 	double pixels_per_unit;	
 	int left, top, right, bottom;
-	int width, height;
 	int x1, y1, x2, y2;
 	int container_x, container_y, container_width, container_height;
 
@@ -310,9 +309,7 @@ icon_set_position (NautilusIcon *icon,
 		bottom = top + container_height / pixels_per_unit;
 
 		icon_get_bounding_box (icon, &x1, &y1, &x2, &y2);
-		width = x2 - x1;
-		height = y2 - y1;
-				
+
 		if (x > right - DESKTOP_ICON_SAFETY_PAD) {
 			x = right - DESKTOP_ICON_SAFETY_PAD;
 		}
@@ -585,7 +582,6 @@ static void
 reveal_icon (NautilusIconContainer *container,
 	     NautilusIcon *icon)
 {
-	NautilusIconContainerDetails *details;
 	GtkAllocation *allocation;
 	GtkAdjustment *hadj, *vadj;
 	ArtIRect bounds;
@@ -597,7 +593,6 @@ reveal_icon (NautilusIconContainer *container,
 	
 	set_pending_icon_to_reveal (container, NULL);
 
-	details = container->details;
 	allocation = &GTK_WIDGET (container)->allocation;
 
 	hadj = gtk_layout_get_hadjustment (GTK_LAYOUT (container));
@@ -962,7 +957,7 @@ lay_down_icons_horizontal (NautilusIconContainer *container,
 {
 	GList *p, *line_start;
 	NautilusIcon *icon;
-	double canvas_width, y, canvas_height;
+	double canvas_width, y;
 	GArray *positions;
 	IconPositions *position;
 	ArtDRect bounds;
@@ -990,9 +985,6 @@ lay_down_icons_horizontal (NautilusIconContainer *container,
 			- container->details->left_margin
 			- container->details->right_margin)
 		/ EEL_CANVAS (container)->pixels_per_unit;
-	canvas_height = (GTK_WIDGET (container)->allocation.height
-			 - container->details->top_margin
-			 - container->details->bottom_margin) / EEL_CANVAS (container)->pixels_per_unit;
 
 	if (container->details->label_position == NAUTILUS_ICON_LABEL_POSITION_BESIDE) {
 		grid_width = 0.0;
@@ -1034,7 +1026,6 @@ lay_down_icons_horizontal (NautilusIconContainer *container,
 
 		if (gridded_layout) {
 			icon_width = ceil ((bounds.x1 - bounds.x0)/grid_width) * grid_width;
-
 
 		} else {
 			icon_width = (bounds.x1 - bounds.x0) + ICON_PAD_RIGHT + 8; /* 8 pixels extra for fancy selection box */
@@ -1423,15 +1414,11 @@ lay_down_icons_tblr (NautilusIconContainer *container, GList *icons)
 	GList *p, *placed_icons, *unplaced_icons;
 	int total, new_length, placed;
 	NautilusIcon *icon;
-	int width, height, max_width, column_width, icon_width, icon_height;
+	int height, max_width, column_width, icon_width, icon_height;
 	int x, y, x1, x2, y1, y2;
 	ArtDRect icon_rect;
 
 	/* Get container dimensions */
-	width  = GTK_WIDGET (container)->allocation.width /
-		EEL_CANVAS (container)->pixels_per_unit
-		- container->details->left_margin
-		- container->details->right_margin;
 	height = GTK_WIDGET (container)->allocation.height /
 		EEL_CANVAS (container)->pixels_per_unit
 		- container->details->top_margin
@@ -1791,7 +1778,7 @@ select_range (NautilusIconContainer *container,
 	
 	if (selection_changed && icon2 != NULL) {
 		AtkObject *atk_object = eel_accessibility_for_object (icon2->item);
-		atk_focus_tracker_notify (atk_object);
+		atk_object_notify_state_change (atk_object, ATK_STATE_FOCUSED, TRUE);
 	}
 	return selection_changed;
 }
@@ -1816,7 +1803,7 @@ select_one_unselect_others (NautilusIconContainer *container,
 	
 	if (selection_changed && icon_to_select != NULL) {
 		AtkObject *atk_object = eel_accessibility_for_object (icon_to_select->item);
-		atk_focus_tracker_notify (atk_object);
+		atk_object_notify_state_change (atk_object, ATK_STATE_FOCUSED, TRUE);
 	}
 	return selection_changed;
 }
@@ -3661,7 +3648,7 @@ dave_read_cb (GnomeVFSResult result,
 	g_return_if_fail (result == GNOME_VFS_OK);
 
 	loader = gdk_pixbuf_loader_new ();
-	gdk_pixbuf_loader_write (loader, file_contents, file_size, NULL);
+	gdk_pixbuf_loader_write (loader, (const guchar *) file_contents, file_size, NULL);
 	pixbuf = gdk_pixbuf_loader_get_pixbuf (loader);
 
 
@@ -4524,11 +4511,9 @@ item_event_callback (EelCanvasItem *item,
 		     gpointer data)
 {
 	NautilusIconContainer *container;
-	NautilusIconContainerDetails *details;
 	NautilusIcon *icon;
 
 	container = NAUTILUS_ICON_CONTAINER (data);
-	details = container->details;
 
 	icon = NAUTILUS_ICON_CANVAS_ITEM (item)->user_data;
 	g_return_val_if_fail (icon != NULL, FALSE);
@@ -5675,7 +5660,7 @@ nautilus_icon_container_show_stretch_handles (NautilusIconContainer *container)
 {
 	NautilusIconContainerDetails *details;
 	NautilusIcon *icon;
-	int initial_size;
+	guint initial_size;
 	
 	icon = get_first_selected_icon (container);
 	if (icon == NULL) {
@@ -6765,8 +6750,10 @@ nautilus_icon_container_accessible_action_set_description (AtkAction *accessible
 }
 
 static void
-nautilus_icon_container_accessible_action_interface_init (AtkActionIface *iface)
+nautilus_icon_container_accessible_action_interface_init (gpointer g_iface, gpointer data)
 {
+	AtkActionIface *iface = g_iface;
+
 	iface->do_action = nautilus_icon_container_accessible_do_action;
 	iface->get_n_actions = nautilus_icon_container_accessible_get_n_actions;
 	iface->get_description = nautilus_icon_container_accessible_action_get_description;
@@ -7035,8 +7022,10 @@ nautilus_icon_container_accessible_select_all_selection (AtkSelection *accessibl
 }
 
 static void 
-nautilus_icon_container_accessible_selection_interface_init (AtkSelectionIface *iface)
+nautilus_icon_container_accessible_selection_interface_init (gpointer g_iface, gpointer data)
 {
+	AtkSelectionIface *iface = g_iface;
+
 	iface->add_selection = nautilus_icon_container_accessible_add_selection;
 	iface->clear_selection = nautilus_icon_container_accessible_clear_selection;
 	iface->ref_selection = nautilus_icon_container_accessible_ref_selection;
@@ -7094,7 +7083,7 @@ nautilus_icon_container_accessible_ref_child (AtkObject *accessible, int i)
                 
                 return atk_object;
         } else {
-		if (i == g_list_length (container->details->icons)) {
+		if (i >= 0 && (guint) i == g_list_length (container->details->icons)) {
 			if (container->details->rename_widget) {
 				atk_object = gtk_widget_get_accessible (container->details->rename_widget);
 				g_object_ref (atk_object);
@@ -7187,13 +7176,13 @@ nautilus_icon_container_accessible_get_type (void)
 
         if (!type) {
                 static GInterfaceInfo atk_action_info = {
-                        (GInterfaceInitFunc) nautilus_icon_container_accessible_action_interface_init,
+                        nautilus_icon_container_accessible_action_interface_init,
                         (GInterfaceFinalizeFunc) NULL,
                         NULL
                 };              
 		
                 static GInterfaceInfo atk_selection_info = {
-                        (GInterfaceInitFunc) nautilus_icon_container_accessible_selection_interface_init,
+                        nautilus_icon_container_accessible_selection_interface_init,
                         (GInterfaceFinalizeFunc) NULL,
                         NULL
                 };              

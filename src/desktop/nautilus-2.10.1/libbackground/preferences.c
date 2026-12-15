@@ -34,8 +34,7 @@
 
 static GObjectClass *parent_class;
 
-static void      bg_preferences_init       (BGPreferences      *prefs,
-					    BGPreferencesClass *class);
+static void      bg_preferences_init       (BGPreferences      *prefs);
 static void      bg_preferences_class_init (BGPreferencesClass *class);
 
 static void      bg_preferences_finalize   (GObject            *object);
@@ -88,34 +87,10 @@ bg_preferences_orientation_get_type (void)
 	return type;
 }
 
-GType
-bg_preferences_get_type (void)
-{
-	static GType bg_preferences_type = 0;
-
-	if (!bg_preferences_type) {
-		GTypeInfo bg_preferences_info = {
-			sizeof (BGPreferencesClass),
-			NULL,
-			NULL,
-			(GClassInitFunc) bg_preferences_class_init,
-			NULL,
-			NULL,
-			sizeof (BGPreferences),
-			0,
-			(GInstanceInitFunc) bg_preferences_init,
-		};
-
-		bg_preferences_type = 
-			g_type_register_static (G_TYPE_OBJECT, "BGPreferences", &bg_preferences_info, 0);
-	}
-
-	return bg_preferences_type;
-}
+G_DEFINE_TYPE (BGPreferences, bg_preferences, G_TYPE_OBJECT)
 
 static void
-bg_preferences_init (BGPreferences      *prefs,
-		     BGPreferencesClass *class)
+bg_preferences_init (BGPreferences      *prefs)
 {
 	prefs->frozen             = FALSE;
 
@@ -136,7 +111,7 @@ bg_preferences_init (BGPreferences      *prefs,
 }
 
 static void
-bg_preferences_class_init (BGPreferencesClass *class) 
+bg_preferences_class_init (BGPreferencesClass *class)
 {
 	GObjectClass *object_class;
 
@@ -342,7 +317,7 @@ bg_preferences_merge_entry (BGPreferences    *prefs,
 		else
 			prefs->enabled = FALSE;
 	} else {
-		g_warning ("%s: Unknown property: %s", G_GNUC_FUNCTION, entry->key);
+		g_warning ("%s: Unknown property: %s", __func__, entry->key);
 	}
 }
 

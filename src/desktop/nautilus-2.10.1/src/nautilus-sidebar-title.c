@@ -515,9 +515,7 @@ update_emblems (NautilusSidebarTitle *sidebar_title)
 	}
 	
 	/* First, deallocate any existing ones */
-	gtk_container_foreach (GTK_CONTAINER (sidebar_title->details->emblem_box),
-			       (GtkCallback) gtk_widget_destroy,
-			       NULL);
+	eel_gtk_container_destroy_children (GTK_CONTAINER (sidebar_title->details->emblem_box));
 
 	/* fetch the emblem icons from metadata */
 	icons = nautilus_icon_factory_get_emblem_icons_for_file (sidebar_title->details->file, NULL);

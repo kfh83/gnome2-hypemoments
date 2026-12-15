@@ -30,9 +30,8 @@
 #include "nautilus-file-private.h"
 #include <eel/eel-gtk-macros.h>
 
-static void nautilus_vfs_file_init       (gpointer   object,
-						gpointer   klass);
-static void nautilus_vfs_file_class_init (gpointer   klass);
+static void nautilus_vfs_file_init       (NautilusVFSFile *object);
+static void nautilus_vfs_file_class_init (NautilusVFSFileClass *klass);
 
 EEL_CLASS_BOILERPLATE (NautilusVFSFile,
 		       nautilus_vfs_file,
@@ -229,16 +228,12 @@ vfs_file_get_where_string (NautilusFile *file)
 }
 
 static void
-nautilus_vfs_file_init (gpointer object, gpointer klass)
+nautilus_vfs_file_init (NautilusVFSFile *object)
 {
-	NautilusVFSFile *file;
-
-	file = NAUTILUS_VFS_FILE (object);
-
 }
 
 static void
-nautilus_vfs_file_class_init (gpointer klass)
+nautilus_vfs_file_class_init (NautilusVFSFileClass *klass)
 {
 	NautilusFileClass *file_class;
 

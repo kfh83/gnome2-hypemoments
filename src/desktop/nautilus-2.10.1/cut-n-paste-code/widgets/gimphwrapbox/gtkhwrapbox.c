@@ -46,42 +46,15 @@ static gpointer parent_class = NULL;
 
 
 /* --- functions --- */
-GtkType
-gtk_hwrap_box_get_type (void)
-{
-  static GtkType hwrap_box_type = 0;
-  
-  if (!hwrap_box_type)
-    {
-      static const GtkTypeInfo hwrap_box_info =
-      {
-	"GtkHWrapBox",
-	sizeof (GtkHWrapBox),
-	sizeof (GtkHWrapBoxClass),
-	(GtkClassInitFunc) gtk_hwrap_box_class_init,
-	(GtkObjectInitFunc) gtk_hwrap_box_init,
-        /* reserved_1 */ NULL,
-	/* reserved_2 */ NULL,
-	(GtkClassInitFunc) NULL,
-      };
-      
-      hwrap_box_type = gtk_type_unique (GTK_TYPE_WRAP_BOX, &hwrap_box_info);
-    }
-  
-  return hwrap_box_type;
-}
+G_DEFINE_TYPE (GtkHWrapBox, gtk_hwrap_box, GTK_TYPE_WRAP_BOX)
 
 static void
 gtk_hwrap_box_class_init (GtkHWrapBoxClass *class)
 {
-  GtkObjectClass *object_class;
   GtkWidgetClass *widget_class;
-  GtkContainerClass *container_class;
   GtkWrapBoxClass *wrap_box_class;
   
-  object_class = GTK_OBJECT_CLASS (class);
   widget_class = GTK_WIDGET_CLASS (class);
-  container_class = GTK_CONTAINER_CLASS (class);
   wrap_box_class = GTK_WRAP_BOX_CLASS (class);
   
   parent_class = gtk_type_class (GTK_TYPE_WRAP_BOX);

@@ -43,9 +43,8 @@ struct NautilusDesktopIconFileDetails {
 	NautilusDesktopLink *link;
 };
 
-static void nautilus_desktop_icon_file_init       (gpointer   object,
-						   gpointer   klass);
-static void nautilus_desktop_icon_file_class_init (gpointer   klass);
+static void nautilus_desktop_icon_file_init       (NautilusDesktopIconFile *object);
+static void nautilus_desktop_icon_file_class_init (NautilusDesktopIconFileClass *klass);
 
 EEL_CLASS_BOILERPLATE (NautilusDesktopIconFile,
 		       nautilus_desktop_icon_file,
@@ -164,7 +163,7 @@ desktop_icon_file_get_where_string (NautilusFile *file)
 }
 
 static void
-nautilus_desktop_icon_file_init (gpointer object, gpointer klass)
+nautilus_desktop_icon_file_init (NautilusDesktopIconFile *object)
 {
 	NautilusDesktopIconFile *desktop_file;
 
@@ -334,7 +333,7 @@ desktop_icon_file_finalize (GObject *object)
 }
 
 static void
-nautilus_desktop_icon_file_class_init (gpointer klass)
+nautilus_desktop_icon_file_class_init (NautilusDesktopIconFileClass *klass)
 {
 	GObjectClass *object_class;
 	NautilusFileClass *file_class;

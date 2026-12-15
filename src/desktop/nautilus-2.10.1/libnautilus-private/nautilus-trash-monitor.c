@@ -55,8 +55,7 @@ static guint signals[LAST_SIGNAL];
 static NautilusTrashMonitor *nautilus_trash_monitor;
 
 static void nautilus_trash_monitor_class_init (NautilusTrashMonitorClass *klass);
-static void nautilus_trash_monitor_init       (gpointer                   object,
-						     gpointer                   klass);
+static void nautilus_trash_monitor_init       (NautilusTrashMonitor *object);
 static void destroy                                 (GtkObject                 *object);
 
 EEL_CLASS_BOILERPLATE (NautilusTrashMonitor, nautilus_trash_monitor, GTK_TYPE_OBJECT)
@@ -122,7 +121,7 @@ nautilus_trash_files_changed_callback (NautilusDirectory *directory, GList *file
 }
 
 static void
-nautilus_trash_monitor_init (gpointer object, gpointer klass)
+nautilus_trash_monitor_init (NautilusTrashMonitor *object)
 {
 	NautilusDirectory *trash_directory;
 	NautilusTrashMonitor *trash_monitor;

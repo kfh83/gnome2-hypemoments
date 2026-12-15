@@ -542,8 +542,8 @@ action_go_to_location_callback (GtkAction *action,
 }			   
 
 static GtkActionEntry navigation_entries[] = {
-  { "Go", NULL, N_("_Go") },               /* name, stock id, label */
-  { "Bookmarks", NULL, N_("_Bookmarks") },               /* name, stock id, label */
+  { "Go", NULL, N_("_Go"), NULL, NULL, NULL },               /* name, stock id, label */
+  { "Bookmarks", NULL, N_("_Bookmarks"), NULL, NULL, NULL },               /* name, stock id, label */
   { "New Window", NULL, N_("Open New _Window"),               /* name, stock id, label */
     "<control>N", N_("Open another Nautilus window for the displayed location"),
     G_CALLBACK (action_new_window_callback) },

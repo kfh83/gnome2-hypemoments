@@ -56,7 +56,6 @@
 #include <gtk/gtkimagemenuitem.h>
 #include <gtk/gtkmenu.h>
 #include <gtk/gtkmenushell.h>
-#include <librsvg/rsvg.h>
 #include <libgnome/gnome-i18n.h>
 #include <libgnomeui/gnome-uidefs.h>
 #include <libgnomeui/gnome-popup-menu.h>
@@ -151,7 +150,7 @@ nautilus_emblem_sidebar_drag_data_get_cb (GtkWidget *widget,
 	g_return_if_fail (keyword != NULL);
 
 	gtk_selection_data_set (data, data->target, 8,
-				keyword,
+				(const guchar *) keyword,
 				strlen (keyword));
 }
 
@@ -744,7 +743,7 @@ nautilus_emblem_sidebar_drag_received_cb (GtkWidget *widget,
 			return;
 		}
 
-		uris = nautilus_icon_dnd_uri_list_extract_uris (data->data);
+		uris = nautilus_icon_dnd_uri_list_extract_uris ((const char*) data->data);
 		l = uris;
 		while (l != NULL) {
 			uri = eel_make_uri_canonical (l->data);
@@ -796,7 +795,7 @@ nautilus_emblem_sidebar_drag_received_cb (GtkWidget *widget,
 			return;
 		}
 
-		uri = g_strndup (data->data, data->length);
+		uri = g_strndup ((const char*) data->data, data->length);
 
 		if (!eel_is_valid_uri (uri)) {
 			eel_show_error_dialog (_("The emblem cannot be added."), _("The dragged text was not a valid file location."), _("Couldn't Add Emblem"), NULL);
@@ -845,7 +844,7 @@ nautilus_emblem_sidebar_drag_received_cb (GtkWidget *widget,
 		/* apparently, this is a URI/title pair?  or just a pair
 		 * of identical URIs?  Regardless, this seems to work...
 		 */
-		uris = nautilus_icon_dnd_uri_list_extract_uris (data->data);
+		uris = nautilus_icon_dnd_uri_list_extract_uris ((const char*) data->data);
 
 		if (uris == NULL) {
 			break;
@@ -1025,9 +1024,7 @@ nautilus_emblem_sidebar_class_init (NautilusEmblemSidebarClass *object_klass)
 {
 	GObjectClass *gobject_class;
 	
-	NautilusEmblemSidebarClass *klass;
 
-	klass = NAUTILUS_EMBLEM_SIDEBAR_CLASS (object_klass);
 	gobject_class = G_OBJECT_CLASS (object_klass);
 
 	gobject_class->finalize = nautilus_emblem_sidebar_finalize;

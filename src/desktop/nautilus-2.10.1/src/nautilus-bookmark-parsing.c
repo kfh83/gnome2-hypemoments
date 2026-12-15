@@ -42,10 +42,10 @@ nautilus_bookmark_new_from_node (xmlNodePtr node)
 
 	/* Maybe should only accept bookmarks with both a name and uri? */
 	name = eel_xml_get_property_translated (node, "name");
-	uri = xmlGetProp (node, "uri");
-	icon_name = xmlGetProp (node, "icon_name");
+	uri = xmlGetProp (node, BAD_CAST "uri");
+	icon_name = xmlGetProp (node, BAD_CAST "icon_name");
 
-	new_bookmark = nautilus_bookmark_new_with_icon (uri, name, icon_name);
+	new_bookmark = nautilus_bookmark_new_with_icon ((const char*) uri, (const char*) name, (const char*) icon_name);
 
 	xmlFree (name);
 	xmlFree (uri);

@@ -79,32 +79,7 @@ struct _NautilusCellRendererPixbufEmblemInfo
 	gchar *stock_detail;
 };
 
-GType
-nautilus_cell_renderer_pixbuf_emblem_get_type (void)
-{
-	static GType cell_pixbuf_type = 0;
-
-	if (!cell_pixbuf_type) {
-		static const GTypeInfo cell_pixbuf_info =
-		{
-			sizeof (NautilusCellRendererPixbufEmblemClass),
-			NULL,                                                     /* base_init */
-			NULL,                                                     /* base_finalize */
-			(GClassInitFunc) nautilus_cell_renderer_pixbuf_emblem_class_init,
-			NULL,                                                     /* class_finalize */
-			NULL,                                                     /* class_data */
-			sizeof (NautilusCellRendererPixbufEmblem),
-			0,                                                        /* n_preallocs */
-			(GInstanceInitFunc) nautilus_cell_renderer_pixbuf_emblem_init,
-		};
-
-		cell_pixbuf_type = g_type_register_static (GTK_TYPE_CELL_RENDERER,
-							   "NautilusCellRendererPixbufEmblem",
-							   &cell_pixbuf_info, 0);
-	}
-
-	return cell_pixbuf_type;
-}
+G_DEFINE_TYPE (NautilusCellRendererPixbufEmblem, nautilus_cell_renderer_pixbuf_emblem, GTK_TYPE_CELL_RENDERER)
 
 static void
 nautilus_cell_renderer_pixbuf_emblem_init (NautilusCellRendererPixbufEmblem *cellpixbuf)

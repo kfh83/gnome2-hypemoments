@@ -266,10 +266,7 @@ free_startup_timeout (void *data)
 
 	std = data;
 
-	g_slist_foreach (std->contexts,
-			 (GFunc) sn_launcher_context_unref,
-			 NULL);
-	g_slist_free (std->contexts);
+	g_slist_free_full (std->contexts, (GDestroyNotify) sn_launcher_context_unref);
 
 	if (std->timeout_id != 0) {
 		g_source_remove (std->timeout_id);
@@ -284,14 +281,14 @@ startup_timeout (void *data)
 {
 	StartupTimeoutData *std;
 	GSList *tmp;
-	GTimeVal now;
+	gint64 now;
 	int min_timeout;
 
 	std = data;
 
 	min_timeout = STARTUP_TIMEOUT_LENGTH;
 	
-	g_get_current_time (&now);
+	now = g_get_real_time ();
 	
 	tmp = std->contexts;
 	while (tmp != NULL) {
@@ -306,9 +303,7 @@ startup_timeout (void *data)
 		sn_launcher_context_get_last_active_time (sn_context,
 							  &tv_sec, &tv_usec);
 
-		elapsed =
-			((((double)now.tv_sec - tv_sec) * G_USEC_PER_SEC +
-			  (now.tv_usec - tv_usec))) / 1000.0;
+		elapsed = (now - ((gint64) tv_sec * G_USEC_PER_SEC + tv_usec)) / 1000.0;
 
 		if (elapsed >= STARTUP_TIMEOUT_LENGTH) {
 			std->contexts = g_slist_remove (std->contexts,
@@ -400,7 +395,7 @@ slowly_and_stupidly_obtain_timestamp (Display *xdisplay)
 		XChangeProperty (xdisplay, 
 				 xwindow, atom_name,
 				 atom_type,
-				 8, PropModeReplace, name, strlen (name));
+				 8, PropModeReplace, (const guchar *) name, strlen (name));
 	}
 	
 	XWindowEvent (xdisplay,

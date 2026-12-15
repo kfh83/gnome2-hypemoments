@@ -47,6 +47,8 @@ typedef struct NautilusBookmarkListClass NautilusBookmarkListClass;
 struct NautilusBookmarkList {
 	GtkObject object;
 	GList *list;
+	char *file_path; /* the file the list was read from, which saves go to */
+	struct GnomeCompatBookmarksMonitor *monitor;
 };
 
 struct NautilusBookmarkListClass {

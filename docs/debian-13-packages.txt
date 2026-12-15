@@ -79,10 +79,12 @@ libaudiofile-dev
 libavahi-glib-dev
 libcanberra-dev
 libdbus-glib-1-dev
+libexif-dev
 libgail-dev
 libgdk-pixbuf-xlib-2.0-dev
 libglib2.0-dev
 libgnomecanvas2-dev
+libgstreamer1.0-dev
 libgtk2.0-dev
 libgtop2-dev
 libidl-dev
@@ -97,6 +99,10 @@ libxslt1-dev
 
 # Event sounds through PulseAudio or PipeWire
 libcanberra-pulse
+
+# [!] Sound previews in Nautilus
+gstreamer1.0-plugins-base
+gstreamer1.0-plugins-good
 
 # Services that gnome-vfs uses when they run
 avahi-daemon
@@ -127,6 +133,7 @@ gnome-keyring
 
 # Tests
 dbus-daemon
+gstreamer1.0-plugins-bad
 iproute2
 libclang-rt-19-dev
 libspa-0.2-modules

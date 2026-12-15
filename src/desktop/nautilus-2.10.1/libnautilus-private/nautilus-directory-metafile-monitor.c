@@ -101,6 +101,12 @@ corba_metafile_changed (PortableServer_Servant       servant,
 }
 
 static void
+state_changed_callback (gpointer data, gpointer callback_data)
+{
+	nautilus_directory_async_state_changed (data);
+}
+
+static void
 corba_metafile_ready (PortableServer_Servant       servant,
 		      CORBA_Environment           *ev)
 {
@@ -109,7 +115,7 @@ corba_metafile_ready (PortableServer_Servant       servant,
 	monitor = NAUTILUS_METAFILE_MONITOR (bonobo_object_from_servant (servant));
 	emit_change_signals_for_all_files (monitor->details->directory);
 	nautilus_idle_queue_add (monitor->details->directory->details->idle_queue,
-				 (GFunc) nautilus_directory_async_state_changed,
+				 state_changed_callback,
 				 monitor->details->directory,
 				 NULL,
 				 NULL);

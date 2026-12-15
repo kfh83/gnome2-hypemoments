@@ -146,7 +146,7 @@ register_icons (void)
 		{48, GTK_ICON_SIZE_DIALOG},
 		{48, 0},
 	};
-	int i, j;
+	gsize i, j;
 
 	icon_theme = nautilus_icon_factory_get_icon_theme ();
 
@@ -229,7 +229,7 @@ slowly_and_stupidly_obtain_timestamp (Display *xdisplay)
 		XChangeProperty (xdisplay, 
 				 xwindow, atom_name,
 				 atom_type,
-				 8, PropModeReplace, name, strlen (name));
+				 8, PropModeReplace, (const guchar *) name, strlen (name));
 	}
 	
 	XWindowEvent (xdisplay,

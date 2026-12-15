@@ -397,9 +397,7 @@ nautilus_navigation_window_tear_down_sidebar (NautilusNavigationWindow *window)
 static void
 nautilus_navigation_window_unrealize (GtkWidget *widget)
 {
-	NautilusNavigationWindow *window;
 	
-	window = NAUTILUS_NAVIGATION_WINDOW (widget);
 
 	GTK_WIDGET_CLASS (parent_class)->unrealize (widget);
 }
@@ -412,7 +410,7 @@ nautilus_navigation_window_destroy (GtkObject *object)
 	window = NAUTILUS_NAVIGATION_WINDOW (object);
 
 	window->sidebar = NULL;
-	g_list_foreach (window->sidebar_panels, (GFunc)g_object_unref, NULL);
+	g_list_free_full (window->sidebar_panels, g_object_unref);
 	window->sidebar_panels = NULL;
 
 	window->view_as_option_menu = NULL;

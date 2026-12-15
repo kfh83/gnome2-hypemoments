@@ -59,8 +59,8 @@ struct _NautilusSidePaneDetails {
 	GList *panels;
 };
 
-static void nautilus_side_pane_class_init (GtkObjectClass *object_klass);
-static void nautilus_side_pane_init       (GtkObject      *object);
+static void nautilus_side_pane_class_init (NautilusSidePaneClass *side_pane_class);
+static void nautilus_side_pane_init       (NautilusSidePane      *object);
 static void nautilus_side_pane_destroy    (GtkObject      *object);
 static void nautilus_side_pane_finalize   (GObject        *object);
 
@@ -160,15 +160,14 @@ nautilus_side_pane_size_allocate (GtkWidget *widget,
 
 /* initializing the class object by installing the operations we override */
 static void
-nautilus_side_pane_class_init (GtkObjectClass *object_klass)
+nautilus_side_pane_class_init (NautilusSidePaneClass *side_pane_class)
 {
+	GtkObjectClass *object_klass = GTK_OBJECT_CLASS (side_pane_class);
 	GtkWidgetClass *widget_class;
 	GObjectClass *gobject_class;
 	
-	NautilusSidePaneClass *klass;
 	
 	widget_class = GTK_WIDGET_CLASS (object_klass);
-	klass = NAUTILUS_SIDE_PANE_CLASS (object_klass);
 	gobject_class = G_OBJECT_CLASS (object_klass);
 	
 	gobject_class->finalize = nautilus_side_pane_finalize;
@@ -311,7 +310,7 @@ menu_detach_callback (GtkWidget *widget,
 }
 
 static void
-nautilus_side_pane_init (GtkObject *object)
+nautilus_side_pane_init (NautilusSidePane *object)
 {
 	NautilusSidePane *side_pane;
 	GtkWidget *frame;

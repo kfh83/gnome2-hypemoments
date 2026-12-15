@@ -216,7 +216,7 @@ net_workarea_changed (FMDesktopIconView *icon_view,
 	if (gdk_error_trap_pop ()
 	    || workareas == NULL
 	    || type_returned != gdk_x11_xatom_to_atom (XA_CARDINAL)
-	    || ((*nworkareas) * 4 * sizeof(long)) != length_returned
+	    || ((*nworkareas) * 4 * sizeof(long)) != (gsize) length_returned
 	    || format_returned != 32) {
 		g_warning("Can not determine workarea, guessing at layout");
 		nautilus_icon_container_set_margins (icon_container,
@@ -396,7 +396,7 @@ realized_callback (GtkWidget *widget, FMDesktopIconView *desktop_icon_view)
 	net_workarea_changed (desktop_icon_view, root_window);
 
 	/* Setup the property filter */
-	gdk_window_set_events (root_window, GDK_PROPERTY_NOTIFY);
+	gdk_window_set_events (root_window, gdk_window_get_events (root_window) | GDK_PROPERTY_CHANGE_MASK);
 	gdk_window_add_filter (root_window,
 			       desktop_icon_view_property_filter,
 			       desktop_icon_view);

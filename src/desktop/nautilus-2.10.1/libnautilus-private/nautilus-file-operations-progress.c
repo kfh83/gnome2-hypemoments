@@ -42,7 +42,6 @@
 #include <gtk/gtkvbox.h>
 #include <libgnome/gnome-i18n.h>
 #include <libgnomevfs/gnome-vfs-utils.h>
-#include "nautilus-file-operations-progress-icons.h"
 
 /* The default width of the progress dialog. It will be wider
  * only if the font is really huge and the fixed labels don't
@@ -361,8 +360,8 @@ nautilus_file_operations_progress_class_init (NautilusFileOperationsProgressClas
 	dialog_class->close = close_callback;
 
 	/* Load the jar pixbufs */
-	empty_jar_pixbuf = gdk_pixbuf_new_from_inline (-1, progress_jar_empty_icon, FALSE, NULL);
-	full_jar_pixbuf = gdk_pixbuf_new_from_inline (-1, progress_jar_full_icon, FALSE, NULL);
+	empty_jar_pixbuf = gdk_pixbuf_new_from_resource ("/org/gnome/nautilus/progress-jar-empty.png", NULL);
+	full_jar_pixbuf = gdk_pixbuf_new_from_resource ("/org/gnome/nautilus/progress-jar-full.png", NULL);
 	
 }
 

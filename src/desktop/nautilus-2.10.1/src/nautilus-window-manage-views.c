@@ -1319,7 +1319,6 @@ display_view_selection_failure (NautilusWindow *window, NautilusFile *file,
 	char *scheme_string;
 	char *dialog_title;
 	const char *host_name;
-	GtkDialog *dialog;
 	GnomeVFSURI *vfs_uri;
 
 	result_code = nautilus_file_get_file_info_result (file);
@@ -1433,7 +1432,7 @@ display_view_selection_failure (NautilusWindow *window, NautilusFile *file,
 		dialog_title = g_strdup (_("Can't Display Location"));
 	}
 
-	dialog = eel_show_error_dialog (error_message, detail_message, dialog_title, NULL);
+	eel_show_error_dialog (error_message, detail_message, dialog_title, NULL);
 	
 	g_free (dialog_title);
 	g_free (uri_for_display);
