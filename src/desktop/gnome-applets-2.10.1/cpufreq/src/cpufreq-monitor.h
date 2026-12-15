@@ -50,18 +50,12 @@ struct _CPUFreqMonitorClass {
 	   void   (* run)                       (CPUFreqMonitor *monitor);
 	   GList *(* get_available_frequencies) (CPUFreqMonitor *monitor);
 
-	   /*< protected >*/
-	   gchar *(* get_human_readable_freq)   (gint freq);
-	   gchar *(* get_human_readable_unit)   (gint freq);
-	   gchar *(* get_human_readable_perc)   (gint fmax, gint fmin);
-	   void   (* free_data)                 (CPUFreqMonitor *monitor);
-
 	   /*< signals >*/
 	   guint  signals[LAST];
 	   void   (* changed)                   (CPUFreqMonitor *monitor);
 };
 
-GType  cpufreq_monitor_get_type ();
+GType  cpufreq_monitor_get_type (void);
 
 void   cpufreq_monitor_run                       (CPUFreqMonitor *monitor);
 GList *cpufreq_monitor_get_available_frequencies (CPUFreqMonitor *monitor);
@@ -73,5 +67,9 @@ gchar *cpufreq_monitor_get_percentage            (CPUFreqMonitor *monitor);
 gchar *cpufreq_monitor_get_unit                  (CPUFreqMonitor *monitor);
 void   cpufreq_monitor_set_cpu                   (CPUFreqMonitor *monitor,
 										guint cpu);
+
+/* Frequencies are in kHz. */
+gchar *cpufreq_human_readable_freq               (guint32 freq);
+const gchar *cpufreq_human_readable_unit         (guint32 freq);
 
 #endif /* __CPUFREQ_MONITOR_H__ */

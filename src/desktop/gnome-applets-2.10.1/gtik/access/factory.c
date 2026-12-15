@@ -19,7 +19,9 @@
 
 #include "factory.h"
 
-static void
+static gboolean is_gail_loaded (GType derived_type);
+
+void
 setup_factory (void)
 {
 	AtkRegistry* default_registry;

@@ -2298,7 +2298,7 @@ msgstr "ENGM"
 
 #: gweather/gweather.schemas.in.h:2
 msgid "DEFAULT_COORDINATES"
-msgstr "DEFAULT_COORDINATES"
+msgstr "60-12N 011-05E"
 
 #. TRANSLATOR: Change this to the default location name (1st parameter) in the
 #. gweather/Locations file

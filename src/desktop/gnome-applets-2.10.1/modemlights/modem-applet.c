@@ -23,23 +23,14 @@
 #endif
 
 #include <panel-applet.h>
-#include <fcntl.h>
-#include <pty.h>
-#include <sys/poll.h>
-#include <sys/types.h>
-#include <sys/wait.h>
-#include <libxml/tree.h>
 #include <glade/glade.h>
 
+#include "dial-up.h"
 #include "modem-applet.h"
 
-#define MODEM_APPLET_GET_PRIVATE(obj)  (G_TYPE_INSTANCE_GET_PRIVATE ((obj), TYPE_MODEM_APPLET, ModemAppletPrivate))
-#define NETWORK_TOOL "network-admin"
-#define END_OF_REQUEST "<!-- GST: end of request -->\n"
-#define BUF_SIZE 1024
+#define MODEM_APPLET_GET_PRIVATE(obj) modem_applet_get_instance_private (MODEM_APPLET (obj))
+#define NETWORK_TOOL "nm-connection-editor"
 
-typedef void (*DirectiveCallback) (ModemApplet*, xmlDoc*);
-typedef struct _BackendDirective   BackendDirective;
 typedef struct _ModemAppletPrivate ModemAppletPrivate;
 
 struct _ModemAppletPrivate
@@ -51,56 +42,27 @@ struct _ModemAppletPrivate
   GtkWidget    *image;
   GtkTooltips  *tooltips;
 
-  /* auth dialog */
-  GtkWidget    *auth_dialog;
-  GtkWidget    *auth_dialog_label;
-  GtkWidget    *auth_dialog_entry;
-
   /* report window */
   GtkWidget    *report_window;
   GtkWidget    *report_window_image;
   GtkWidget    *report_window_progress;
 
-  guint directives_id;
   guint progress_id;
   guint tooltip_id;
-  guint info_id;
-  guint timeout_id;
 
-  /* for communicating with the backend */
-  gint config_id;
-  gint pid;
-  int  read_fd;
-  int  write_fd;
-  FILE *read_stream;
-  FILE *write_stream;
-  GSList *directives;
-  gboolean directive_running;
-
-  /* interface data */
-  gboolean configured;  /* is configured? */
-  gboolean enabled;     /* is enabled? */
-  gboolean is_isdn;     /* is an isdn device? */
-  gchar *dev;           /* device name */
-  gchar *lock_file;     /* lock file */
-
-  gboolean  has_root;
+  DialUp *dial_up;
+  /* The applet asked for a connection that isn't up yet. Only such a connection shows the report window. */
+  gboolean requested;
 };
 
-struct _BackendDirective
-{
-  DirectiveCallback callback;
-  GSList *directive;
-  gboolean show_report;
-};
-
-static void modem_applet_class_init (ModemAppletClass *class);
-static void modem_applet_init       (ModemApplet      *applet);
-static void modem_applet_finalize   (GObject          *object);
+static void modem_applet_dispose    (GObject          *object);
 
 static gboolean update_tooltip      (ModemApplet *applet);
-static gboolean dispatch_directives (ModemApplet *applet);
-static gboolean update_info         (ModemApplet *applet);
+static void     on_dial_up_changed  (DialUp      *dial_up,
+				     ModemApplet *applet);
+static void     on_dial_up_failed   (DialUp      *dial_up,
+				     const gchar *reason,
+				     ModemApplet *applet);
 
 static void modem_applet_change_size (PanelApplet *applet, guint size);
 
@@ -125,14 +87,6 @@ static void on_modem_applet_help_clicked  (BonoboUIComponent *uic,
 					   ModemApplet       *applet,
 					   const char        *verb);
 
-static void launch_backend                (ModemApplet      *applet,
-					   gboolean          root_auth);
-static void shutdown_backend              (ModemApplet *applet,
-					   gboolean     backend_alive,
-					   gboolean     already_waiting);
-
-static gpointer parent_class;
-
 static const BonoboUIVerb menu_verbs[] = {
   BONOBO_UI_UNSAFE_VERB ("Activate",   on_modem_applet_activate),
   BONOBO_UI_UNSAFE_VERB ("Deactivate", on_modem_applet_deactivate),
@@ -142,32 +96,7 @@ static const BonoboUIVerb menu_verbs[] = {
   BONOBO_UI_VERB_END
 };
 
-static GType
-modem_applet_get_type (void)
-{
-  static GType type = 0;
-
-  if (!type)
-    {
-      static const GTypeInfo info =
-        {
-	  sizeof (ModemAppletClass),
-	  NULL,		/* base_init */
-	  NULL,		/* base_finalize */
-	  (GClassInitFunc) modem_applet_class_init,
-	  NULL,		/* class_finalize */
-	  NULL,		/* class_data */
-	  sizeof (ModemApplet),
-	  0,		/* n_preallocs */
-	  (GInstanceInitFunc) modem_applet_init,
-	};
-
-      type = g_type_register_static (PANEL_TYPE_APPLET, "ModemApplet",
-				     &info, 0);
-    }
-
-  return type;
-}
+G_DEFINE_TYPE_WITH_PRIVATE (ModemApplet, modem_applet, PANEL_TYPE_APPLET)
 
 static void
 modem_applet_class_init (ModemAppletClass *class)
@@ -177,13 +106,10 @@ modem_applet_class_init (ModemAppletClass *class)
 
   object_class = G_OBJECT_CLASS (class);
   applet_class = PANEL_APPLET_CLASS (class);
-  parent_class = g_type_class_peek_parent (class);
 
-  object_class->finalize    = modem_applet_finalize;
+  object_class->dispose     = modem_applet_dispose;
   applet_class->change_size = modem_applet_change_size;
   applet_class->change_background = modem_applet_change_background;
-
-  g_type_class_add_private (object_class, sizeof (ModemAppletPrivate));
 }
 
 static void
@@ -200,56 +126,53 @@ modem_applet_init (ModemApplet *applet)
   priv->image = gtk_image_new ();
   priv->tooltips = gtk_tooltips_new ();
 
-  priv->auth_dialog       = glade_xml_get_widget (priv->xml, "auth_dialog");
-  priv->auth_dialog_label = glade_xml_get_widget (priv->xml, "auth_dialog_label");
-  priv->auth_dialog_entry = glade_xml_get_widget (priv->xml, "auth_dialog_entry");
-
   priv->report_window          = glade_xml_get_widget (priv->xml, "report_window");
   priv->report_window_image    = glade_xml_get_widget (priv->xml, "report_window_image");
   priv->report_window_progress = glade_xml_get_widget (priv->xml, "report_window_progress");
 
   g_signal_connect (G_OBJECT (priv->report_window), "delete-event",
-		    G_CALLBACK (gtk_widget_hide), NULL);
+		    G_CALLBACK (gtk_widget_hide_on_delete), NULL);
 
   pixbuf = gtk_icon_theme_load_icon (priv->icon_theme, "gnome-modem", 48, 0, NULL);
   gtk_image_set_from_pixbuf (GTK_IMAGE (priv->report_window_image), pixbuf);
-  gdk_pixbuf_unref (pixbuf);
+  if (pixbuf)
+    g_object_unref (pixbuf);
 
-  priv->configured = FALSE;
-  priv->enabled = FALSE;
-  priv->dev = NULL;
-  priv->lock_file = NULL;
-
-  priv->has_root = FALSE;
-
-  priv->directives = NULL;
-  priv->directives_id = g_timeout_add (250, (GSourceFunc) dispatch_directives, applet);
-  priv->directive_running = FALSE;
   priv->tooltip_id = g_timeout_add (1000, (GSourceFunc) update_tooltip, applet);
 
-  launch_backend (applet, FALSE);
+  priv->dial_up = dial_up_new ();
+  g_signal_connect (priv->dial_up, "changed",
+		    G_CALLBACK (on_dial_up_changed), applet);
+  g_signal_connect (priv->dial_up, "failed",
+		    G_CALLBACK (on_dial_up_failed), applet);
+
   gtk_container_add (GTK_CONTAINER (applet), priv->image);
 }
 
 static void
-modem_applet_finalize (GObject *object)
+modem_applet_dispose (GObject *object)
 {
   ModemAppletPrivate *priv = MODEM_APPLET_GET_PRIVATE (object);
 
-  if (priv)
+  g_clear_handle_id (&priv->progress_id, g_source_remove);
+  g_clear_handle_id (&priv->tooltip_id, g_source_remove);
+
+  if (priv->dial_up)
     {
-      shutdown_backend (MODEM_APPLET (object), TRUE, TRUE);
-
-      gtk_widget_destroy (priv->auth_dialog);
-      gtk_widget_destroy (priv->report_window);
-      g_object_unref (priv->icon);
-
-      g_free (priv->dev);
-      g_free (priv->lock_file);
+      g_signal_handlers_disconnect_by_data (priv->dial_up, object);
+      g_clear_object (&priv->dial_up);
     }
 
-  if (G_OBJECT_CLASS (parent_class)->finalize)
-    (* G_OBJECT_CLASS (parent_class)->finalize) (object);
+  if (priv->report_window)
+    {
+      gtk_widget_destroy (priv->report_window);
+      priv->report_window = NULL;
+    }
+
+  g_clear_object (&priv->icon);
+  g_clear_object (&priv->xml);
+
+  G_OBJECT_CLASS (modem_applet_parent_class)->dispose (object);
 }
 
 static void
@@ -304,6 +227,23 @@ modem_applet_change_background (PanelApplet *app,
     }
 }
 
+static void
+show_error (ModemApplet *applet, const gchar *message, const gchar *reason)
+{
+  GtkWidget *dialog;
+
+  dialog = gtk_message_dialog_new (NULL,
+				   GTK_DIALOG_DESTROY_WITH_PARENT,
+				   GTK_MESSAGE_ERROR,
+				   GTK_BUTTONS_CLOSE,
+				   "%s", message);
+  gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog), "%s", reason);
+  gtk_window_set_screen (GTK_WINDOW (dialog),
+			 gtk_widget_get_screen (GTK_WIDGET (applet)));
+  gtk_dialog_run (GTK_DIALOG (dialog));
+  gtk_widget_destroy (dialog);
+}
+
 static gboolean
 pulse_progressbar (GtkWidget *progressbar)
 {
@@ -311,397 +251,67 @@ pulse_progressbar (GtkWidget *progressbar)
   return TRUE;
 }
 
-/* XML manipulation functions */
-static xmlNodePtr
-get_root_node (xmlDoc *doc)
-{
-  return xmlDocGetRootElement (doc);
-}
-
-static xmlNodePtr
-find_first_element (xmlNodePtr node, const gchar *name)
-{
-  xmlNodePtr n;
-	
-  g_return_val_if_fail (node != NULL, NULL);
-  g_return_val_if_fail (name != NULL, NULL);
-
-  for (n = node->children; n; n = n->next)
-    if (n->name && (strcmp (name, n->name) == 0))
-      break;
-
-  return n;
-}
-
-static xmlNodePtr
-find_next_element (xmlNodePtr node, const gchar *name)
-{
-  xmlNodePtr n;
-	
-  g_return_val_if_fail (node != NULL, NULL);
-  g_return_val_if_fail (name != NULL, NULL);
-
-  for (n = node->next; n; n = n->next)
-    if (n->name && (strcmp (name, n->name) == 0))
-      break;
-
-  return n;
-}
-
-static gchar *
-element_get_attribute (xmlNodePtr node, const gchar *attribute)
-{
-  xmlAttrPtr a;
-
-  g_return_val_if_fail (node != NULL, NULL);
-  a = node->properties;
-
-  while (a)
-    {
-      if (a->name && (strcmp (a->name, attribute) == 0))
-        return xmlNodeGetContent (a->children);
-
-      a = a->next;
-    }
-
-  return NULL;
-}
-
-static gchar *
-element_get_child_content (xmlNodePtr node, const gchar *tag)
-{
-  xmlNodePtr child, n;
-
-  child = find_first_element (node, tag);
-  if (!child)
-    return NULL;
-
-  for (n = child->children; n; n = n->next)
-    if (n->type == XML_TEXT_NODE)
-      return xmlNodeGetContent (n);
-
-  return NULL;
-}
-
-static xmlNodePtr
-find_dialup_interface_node (xmlNodePtr root)
-{
-  xmlNodePtr  node;
-  gchar      *type;
-
-  node = find_first_element (root, "interface");
-
-  while (node)
-    {
-      type = element_get_attribute (node, "type");
-
-      if (type && (strcmp (type, "modem") == 0 || strcmp (type, "isdn") == 0))
-        {
-	  g_free (type);
-	  return node;
-	}
-
-      g_free (type);
-      node = find_next_element (node, "interface");
-    }
-
-  return NULL;
-}
-
-/* backend communication functions */
-static gchar *
-compose_directive_string (GSList *directive)
-{
-  GString *dir;
-  gchar   *arg, *s, *str;
-  GSList  *elem;
-
-  elem = directive;
-  dir = g_string_new ("");
-
-  while (elem)
-    {
-      arg = elem->data;
-
-      for (s = arg; *s; s++)
-        {
-	  /* escape needed chars */
-	  if ((*s == '\\') ||
-	      ((*s == ':') && (* (s + 1) == ':')))
-	    g_string_append_c (dir, '\\');
-
-	  g_string_append_c (dir, *s);
-	}
-
-      g_string_append (dir, "::");
-      elem = elem->next;
-    }
-
-  g_string_append_c (dir, '\n');
-
-  str = dir->str;
-  g_string_free (dir, FALSE);
-
-  return str;
-}
-
-static void
-poll_backend (ModemAppletPrivate *priv)
-{
-  struct pollfd fd;
-
-  fd.fd = priv->read_fd;
-  fd.events = POLLIN || POLLPRI;
-
-  while (poll (&fd, 1, 100) <= 0)
-    {
-      while (gtk_events_pending ())
-	gtk_main_iteration ();
-    }
-}
-
-static xmlDoc*
-read_xml (ModemApplet *applet, gboolean show_report)
-{
-  ModemAppletPrivate *priv = MODEM_APPLET_GET_PRIVATE (applet);
-  gchar    buffer[BUF_SIZE], *s;
-  GString *str;
-  xmlDoc  *doc = NULL;
-  gboolean backend_alive;
-
-  str = g_string_new ("");
-  backend_alive = (waitpid (priv->pid, NULL, WNOHANG) == 0);
-
-  /* if show_report, create pulse timeout and show window */
-  if (show_report)
-    {
-      priv->progress_id = gtk_timeout_add (200, (GSourceFunc) pulse_progressbar, priv->report_window_progress);
-      gtk_window_set_screen (GTK_WINDOW (priv->report_window), gtk_widget_get_screen (GTK_WIDGET (applet)));
-      gtk_widget_show (priv->report_window);
-    }
-
-  while (backend_alive && !g_strrstr (str->str, END_OF_REQUEST))
-    {
-      poll_backend (priv);
-      fgets (buffer, BUF_SIZE, priv->read_stream);
-      g_string_append (str, buffer);
-
-      while (gtk_events_pending ())
-        gtk_main_iteration ();
-
-      backend_alive = (waitpid (priv->pid, NULL, WNOHANG) == 0);
-    }
-
-  /* if show_report, hide window and so */
-  if (show_report)
-    {
-      g_source_remove (priv->progress_id);
-      priv->progress_id = 0;
-      gtk_widget_hide (priv->report_window);
-    }
-
-  s = str->str;
-
-  while (*s && (*s != '<'))
-    s++;
-
-  if (strcmp (s, END_OF_REQUEST) != 0)
-    doc = xmlParseDoc (s);
-
-  g_string_free (str, TRUE);
-
-  return doc;
-}
-
-static void
-queue_directive (ModemApplet       *applet,
-		 DirectiveCallback  callback,
-		 gboolean           show_report,
-		 const gchar       *dir,
-		 ...)
-{
-  ModemAppletPrivate *priv = MODEM_APPLET_GET_PRIVATE (applet);
-  BackendDirective   *directive;
-  GSList  *list = NULL;
-  va_list  ap;
-  gchar   *arg;
-
-  list = g_slist_prepend (list, g_strdup (dir));
-  va_start (ap, dir);
-
-  while ((arg = va_arg (ap, gchar *)) != NULL)
-    list = g_slist_prepend (list, g_strdup (arg));
-
-  va_end (ap);
-  list = g_slist_reverse (list);
-
-  directive = g_new0 (BackendDirective, 1);
-  directive->callback    = callback;
-  directive->directive   = list;
-  directive->show_report = show_report;
-
-  priv->directives = g_slist_append (priv->directives, directive);
-}
-
-static gboolean
-dispatch_directives (ModemApplet *applet)
-{
-  ModemAppletPrivate *priv = MODEM_APPLET_GET_PRIVATE (applet);
-  BackendDirective   *directive;
-  xmlDoc             *doc;
-  gchar              *dir;
-  GSList             *elem;
-
-  if (priv->directive_running)
-    return TRUE;
-
-  priv->directive_running = TRUE;
-  elem = priv->directives;
-
-  while (elem)
-    {
-      directive = elem->data;
-
-      dir = compose_directive_string (directive->directive);
-      fputs (dir, priv->write_stream);
-      g_free (dir);
-
-      doc = read_xml (applet, directive->show_report);
-
-      if (directive->callback)
-	directive->callback (applet, doc);
-
-      if (doc)
-	xmlFreeDoc (doc);
-
-      g_slist_foreach (directive->directive, (GFunc) g_free, NULL);
-      g_slist_free (directive->directive);
-
-      elem = elem->next;
-    }
-
-  g_slist_foreach (priv->directives, (GFunc) g_free, NULL);
-  g_slist_free (priv->directives);
-  priv->directives = NULL;
-  priv->directive_running = FALSE;
-
-  return TRUE;
-}
-
-static void
-shutdown_backend (ModemApplet *applet, gboolean backend_alive, gboolean already_waiting)
-{
-  ModemAppletPrivate *priv = MODEM_APPLET_GET_PRIVATE (applet);
-
-  if (priv->info_id)
-    {
-      g_source_remove (priv->info_id);
-      priv->info_id = 0;
-    }
-
-  if (priv->timeout_id)
-    {
-      g_source_remove (priv->timeout_id);
-      priv->timeout_id = 0;
-    }
-
-  if (backend_alive)
-    kill (priv->pid, 9);
-
-  if (!already_waiting)
-    {
-      /* don't leave zombies */
-      while (waitpid (priv->pid, NULL, WNOHANG) <= 0)
-        {
-	  usleep (2000);
-
-	  while (gtk_events_pending ())
-	    gtk_main_iteration ();
-	}
-    }
-
-  /* close remaining streams and fds */
-  fclose (priv->read_stream);
-  fclose (priv->write_stream);
-  close  (priv->read_fd);
-  close  (priv->write_fd);
-}
-
-/* functions for extracting the interface information from the XML */
 static void
 update_popup_buttons (ModemApplet *applet)
 {
   BonoboUIComponent  *component;
   ModemAppletPrivate *priv = MODEM_APPLET_GET_PRIVATE (applet);
+  DialUpState         state = dial_up_get_state (priv->dial_up);
 
   component = panel_applet_get_popup_component (PANEL_APPLET (applet));
 
   bonobo_ui_component_set_prop (component,
 			        "/commands/Activate",
-				"sensitive", (priv->configured && !priv->enabled) ? "1" : "0",
+				"sensitive", (state == DIAL_UP_DISCONNECTED) ? "1" : "0",
 				NULL);
   bonobo_ui_component_set_prop (component,
 			        "/commands/Deactivate",
-				"sensitive", (priv->configured && priv->enabled) ? "1" : "0",
+				"sensitive", (state == DIAL_UP_CONNECTING || state == DIAL_UP_CONNECTED) ? "1" : "0",
 				NULL);
 }
 
 static void
-get_interface_data (ModemApplet *applet, xmlNodePtr iface)
+update_report_window (ModemApplet *applet)
 {
   ModemAppletPrivate *priv = MODEM_APPLET_GET_PRIVATE (applet);
-  xmlNodePtr configuration;
-  gchar *text, *device;
+  DialUpState state = dial_up_get_state (priv->dial_up);
+  gboolean connecting;
 
-  g_return_if_fail (iface != NULL);
+  /* The request is over once the connection is up, or once it stops being set up. */
+  if (state == DIAL_UP_CONNECTED || (state != DIAL_UP_CONNECTING && priv->progress_id))
+    priv->requested = FALSE;
+  connecting = state == DIAL_UP_CONNECTING && priv->requested;
 
-  text = element_get_child_content (iface, "enabled");
-  priv->enabled = (*text == '1');
-  g_free (text);
-
-  g_free (priv->dev);
-  priv->dev = element_get_child_content (iface, "dev");
-
-  g_free (priv->lock_file);
-  configuration = find_first_element (iface, "configuration");
-
-  if (configuration)
+  if (connecting && !priv->progress_id)
     {
-      priv->configured = TRUE;
-      text = element_get_child_content (configuration, "serial_port");
-
-      if (text)
-        {
-	  /* Modem device */
-	  device = strrchr (text, '/');
-	  priv->lock_file = g_strdup_printf ("/var/lock/LCK..%s", device + 1);
-	  g_free (text);
-
-	  priv->is_isdn = FALSE;
-        }
-      else
-        {
-	  /* isdn device */
-	  priv->lock_file = g_strdup ("/var/lock/LCK..capi_0");
-	  priv->is_isdn = TRUE;
-	}
+      priv->progress_id = g_timeout_add (200, (GSourceFunc) pulse_progressbar, priv->report_window_progress);
+      gtk_window_set_screen (GTK_WINDOW (priv->report_window), gtk_widget_get_screen (GTK_WIDGET (applet)));
+      gtk_widget_show (priv->report_window);
     }
-  else
+  else if (!connecting && priv->progress_id)
     {
-      priv->lock_file = NULL;
-      priv->configured = FALSE;
+      g_source_remove (priv->progress_id);
+      priv->progress_id = 0;
+      gtk_widget_hide (priv->report_window);
     }
 }
 
-static gint
-get_connection_time (const gchar *lock_file)
+static void
+on_dial_up_changed (DialUp *dial_up, ModemApplet *applet)
 {
-  struct stat st;
+  update_popup_buttons (applet);
+  update_report_window (applet);
+  update_tooltip (applet);
+}
 
-  if (stat (lock_file, &st) == 0)
-    return (gint) (time (NULL) - st.st_mtime);
+static void
+on_dial_up_failed (DialUp *dial_up, const gchar *reason, ModemApplet *applet)
+{
+  ModemAppletPrivate *priv = MODEM_APPLET_GET_PRIVATE (applet);
 
-  return 0;
+  priv->requested = FALSE;
+  update_report_window (applet);
+  show_error (applet, _("[!] Could not change the connection"), reason);
 }
 
 static gboolean
@@ -709,16 +319,16 @@ update_tooltip (ModemApplet *applet)
 {
   ModemAppletPrivate *priv = MODEM_APPLET_GET_PRIVATE (applet);
   gchar *text;
-  gint   t, t1, t2;
+  gint64 t, t1, t2;
 
-  if (priv->enabled)
+  if (dial_up_get_state (priv->dial_up) == DIAL_UP_CONNECTED)
     {
-      if (!priv->lock_file)
+      t = dial_up_get_seconds (priv->dial_up);
+
+      if (t < 0)
         text = g_strdup (_("Connection active, but could not get connection time"));
       else
         {
-          t = get_connection_time (priv->lock_file);
-
           if (t < (60 * 60 * 24))
             {
               t1 = t / 3600; /* hours */
@@ -730,7 +340,7 @@ update_tooltip (ModemApplet *applet)
               t2 = (t - (t1 * 3600 * 24)) / 3600; /* hours */
             }
 
-          text = g_strdup_printf (_("Time connected: %.1d:%.2d"), t1, t2);
+          text = g_strdup_printf (_("Time connected: %.1d:%.2d"), (gint) t1, (gint) t2);
         }
     }
   else
@@ -742,164 +352,10 @@ update_tooltip (ModemApplet *applet)
   return TRUE;
 }
 
-static void
-rerun_backend_callback (ModemApplet *applet, xmlDoc *doc)
-{
-  ModemAppletPrivate *priv = MODEM_APPLET_GET_PRIVATE (applet);
-  gchar    *text, *password;
-  gint      response;
-  gboolean  enable;
-
-  shutdown_backend (applet, FALSE, FALSE);
-  launch_backend   (applet, TRUE);
-
-  enable = !priv->enabled;
-
-  text = (enable) ?
-    _("To connect to your Internet service provider, you need administrator privileges") :
-    _("To disconnect from your Internet service provider, you need administrator privileges");
-
-  gtk_label_set_text (GTK_LABEL (priv->auth_dialog_label), text);
-  gtk_window_set_screen (GTK_WINDOW (priv->auth_dialog),
-			 gtk_widget_get_screen (GTK_WIDGET (applet)));
-
-  gtk_widget_grab_focus (priv->auth_dialog_entry);
-  response = gtk_dialog_run (GTK_DIALOG (priv->auth_dialog));
-  gtk_widget_hide (priv->auth_dialog);
-  password = (gchar *) gtk_entry_get_text (GTK_ENTRY (priv->auth_dialog_entry));
-
-  if (response == GTK_RESPONSE_OK)
-    {
-
-      password = (gchar *) gtk_entry_get_text (GTK_ENTRY (priv->auth_dialog_entry));
-      fputs (password, priv->write_stream);
-      fputs ("\n", priv->write_stream);
-
-      while (fflush (priv->write_stream) != 0);
-
-      queue_directive (applet, NULL, enable,
-		       "enable_iface", priv->dev, (enable) ? "1" : "0", NULL);
-    }
-  else
-    {
-      shutdown_backend (applet, TRUE, FALSE);
-      launch_backend   (applet, FALSE);
-    }
-
-  /* stab the root password */
-  memset (password, ' ', sizeof (password));
-  gtk_entry_set_text (GTK_ENTRY (priv->auth_dialog_entry), "");
-}
-
-static void
-update_info_callback (ModemApplet *applet, xmlDoc *doc)
-{
-  xmlNodePtr iface;
-
-  if (!doc)
-    return;
-
-  iface = find_dialup_interface_node (get_root_node (doc));
-  get_interface_data (applet, iface);
-  update_popup_buttons (applet);
-}
-
 static gboolean
-update_info (ModemApplet *applet)
+launch_config_tool (GdkScreen *screen, DialUp *dial_up)
 {
-  queue_directive (applet, update_info_callback,
-		   FALSE, "get", NULL);
-  return TRUE;
-}
-
-static gboolean
-check_backend (ModemApplet *applet)
-{
-  ModemAppletPrivate *priv = MODEM_APPLET_GET_PRIVATE (applet);
-  gint       status, pid = -1;
-  GtkWidget *dialog;
-
-  pid = waitpid (priv->pid, &status, WNOHANG);
-
-  if (pid != 0)
-    {
-      if (errno == ECHILD || ((WIFEXITED (status)) && (WEXITSTATUS (status)) && (WEXITSTATUS(status) < 255)))
-        {
-	  dialog = gtk_message_dialog_new (NULL,
-					   GTK_DIALOG_MODAL,
-					   GTK_MESSAGE_WARNING,
-					   GTK_BUTTONS_CLOSE,
-					   _("The entered password is invalid"));
-	  gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-						    _("Check that you have typed it correctly and that "
-						      "you haven't activated the \"caps lock\" key"));
-	  gtk_dialog_run (GTK_DIALOG (dialog));
-	  gtk_widget_destroy (dialog);
-	}
-
-      priv->timeout_id = 0;
-      shutdown_backend (applet, FALSE, TRUE);
-      launch_backend (applet, FALSE);
-
-      return FALSE;
-    }
-
-  return TRUE;
-}
-
-static void
-launch_backend (ModemApplet *applet, gboolean root_auth)
-{
-  ModemAppletPrivate *priv = MODEM_APPLET_GET_PRIVATE (applet);
-  gchar  *non_auth_args[] = { STB_SCRIPTS_DIR "/network-conf", NULL };
-  gchar  *auth_args[]     = { SU_PATH, "-c", STB_SCRIPTS_DIR "/network-conf", NULL };
-  gchar **args;
-  int     p[2];
-
-  pipe (p);
-  priv->pid = forkpty (&priv->write_fd, NULL, NULL, NULL);
-  args = (root_auth) ? auth_args : non_auth_args;
-
-  if (priv->pid < 0)
-    g_warning ("Could not spawn GST backend");
-  else
-    {
-      if (priv->pid == 0)
-        {
-	  /* child process */
-	  unsetenv("LC_ALL");
-	  unsetenv("LC_MESSAGES");
-	  unsetenv("LANG");
-	  unsetenv("LANGUAGE");
-
-	  dup2 (p[1], 1);
-	  dup2 (p[1], 2);
-	  close (p[0]);
-
-	  execv (args[0], args);
-	  exit (255);
-	}
-      else
-        {
-	  close (p[1]);
-
-	  priv->read_fd = p[0];
-	  priv->timeout_id = g_timeout_add (1000, (GSourceFunc) check_backend, applet);
-	  priv->info_id = g_timeout_add (2500, (GSourceFunc) update_info, applet);
-	  priv->read_stream = fdopen (priv->read_fd, "r");
-	  priv->write_stream = fdopen (priv->write_fd, "w");
-	  priv->has_root = root_auth;
-
-	  setvbuf (priv->read_stream, NULL, _IONBF, 0);
-	  fcntl (priv->read_fd, F_SETFL, 0);
-	}
-    }
-}
-
-static gboolean
-launch_config_tool (GdkScreen *screen, gboolean is_isdn)
-{
-  gchar    *argv[4], *application;
+  gchar    *argv[4], *uuid, *application;
   gboolean  ret;
 
   application = g_find_program_in_path (NETWORK_TOOL);
@@ -907,63 +363,18 @@ launch_config_tool (GdkScreen *screen, gboolean is_isdn)
   if (!application)
     return FALSE;
 
+  uuid = dial_up_get_uuid (dial_up);
   argv[0] = application;
-  argv[1] = "--configure-type";
-  argv[2] = (is_isdn) ? "isdn" : "modem";
+  argv[1] = uuid ? g_strconcat ("--edit=", uuid, NULL) : g_strdup ("--create");
+  argv[2] = uuid ? NULL : "--type=gsm";
   argv[3] = NULL;
 
   ret = gdk_spawn_on_screen (screen, NULL, argv, NULL, 0,
 			     NULL, NULL, NULL, NULL);
+  g_free (argv[1]);
+  g_free (uuid);
   g_free (application);
   return ret;
-}
-
-static void
-toggle_interface_non_root (ModemApplet *applet, gboolean enable)
-{
-  queue_directive (applet, rerun_backend_callback,
-		   FALSE, "end", NULL);
-}
-
-static void
-toggle_interface_root (ModemApplet *applet, gboolean enable)
-{
-  ModemAppletPrivate *priv = MODEM_APPLET_GET_PRIVATE (applet);
-  GtkWidget *dialog;
-  gchar     *text;
-
-  text = (enable) ?
-    _("Do you want to connect?") :
-    _("Do you want to disconnect?");
-
-  dialog = gtk_message_dialog_new (NULL,
-				   GTK_DIALOG_MODAL,
-				   GTK_MESSAGE_QUESTION,
-				   GTK_BUTTONS_NONE,
-				   text);
-  gtk_dialog_add_buttons (GTK_DIALOG (dialog),
-			  GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
-			  (enable) ? _("C_onnect") : _("_Disconnect"),
-			  GTK_RESPONSE_OK, NULL);
-  gtk_window_set_screen (GTK_WINDOW (dialog),
-			 gtk_widget_get_screen (GTK_WIDGET (applet)));
-
-  if (gtk_dialog_run (GTK_DIALOG (dialog)) == GTK_RESPONSE_OK)
-    queue_directive (applet, NULL, enable,
-		     "enable_iface", priv->dev, (enable) ? "1" : "0", NULL);
-
-  gtk_widget_destroy (dialog);
-}
-
-static void
-toggle_interface (ModemApplet *applet, gboolean enable)
-{
-  ModemAppletPrivate *priv = MODEM_APPLET_GET_PRIVATE (applet);
-
-  if (priv->has_root)
-    toggle_interface_root (applet, enable);
-  else
-    toggle_interface_non_root (applet, enable);
 }
 
 static void
@@ -971,7 +382,10 @@ on_modem_applet_activate (BonoboUIComponent *uic,
 			  ModemApplet       *applet,
 			  const gchar       *verb)
 {
-  toggle_interface (applet, TRUE);
+  ModemAppletPrivate *priv = MODEM_APPLET_GET_PRIVATE (applet);
+
+  priv->requested = dial_up_get_state (priv->dial_up) == DIAL_UP_DISCONNECTED;
+  dial_up_connect (priv->dial_up);
 }
 
 static void
@@ -979,7 +393,11 @@ on_modem_applet_deactivate (BonoboUIComponent *uic,
 			    ModemApplet       *applet,
 			    const gchar       *verb)
 {
-  toggle_interface (applet, FALSE);
+  ModemAppletPrivate *priv = MODEM_APPLET_GET_PRIVATE (applet);
+
+  priv->requested = FALSE;
+  dial_up_disconnect (priv->dial_up);
+  update_report_window (applet);
 }
 
 static void
@@ -989,23 +407,13 @@ on_modem_applet_properties_clicked (BonoboUIComponent *uic,
 {
   ModemAppletPrivate *priv = MODEM_APPLET_GET_PRIVATE (applet);
   GdkScreen *screen;
-  GtkWidget *dialog;
 
   screen = gtk_widget_get_screen (GTK_WIDGET (applet));
 
-  if (!launch_config_tool (screen, priv->is_isdn))
-    {
-      dialog = gtk_message_dialog_new (NULL,
-				       GTK_DIALOG_DESTROY_WITH_PARENT,
-				       GTK_MESSAGE_ERROR,
-				       GTK_BUTTONS_CLOSE,
-				       _("Could not launch network configuration tool"));
-      gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-						_("Check that it's installed in the correct path "
-						  "and that it has the correct permissions"));
-      gtk_dialog_run (GTK_DIALOG (dialog));
-      gtk_widget_destroy (dialog);
-    }
+  if (!launch_config_tool (screen, priv->dial_up))
+    show_error (applet, _("Could not launch network configuration tool"),
+		_("Check that it's installed in the correct path "
+		  "and that it has the correct permissions"));
 }
 
 static void
@@ -1030,7 +438,7 @@ on_modem_applet_about_clicked (BonoboUIComponent *uic,
 			 "authors",            authors,
 			 /* "documenters",        documenters, */
 			 "translator-credits", _("translator_credits"),
-			 "logo_icon_name",     "gnome-modem",
+			 "logo-icon-name",     "gnome-modem",
 			 NULL);
 }
 

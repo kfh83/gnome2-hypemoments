@@ -20,7 +20,7 @@
 #include <atk/atk.h>
 #include <gtk/gtk.h>
 
-void set_relation (GtkWidget *widget, GtkLabel *label);
+#include "relate.h"
 
 /**
  * set_relation
@@ -56,4 +56,5 @@ set_relation (GtkWidget *widget, GtkLabel *label)
 	relation = atk_relation_new (targets, 1, ATK_RELATION_LABELLED_BY);
 	atk_relation_set_add (relation_set, relation);
 	g_object_unref (G_OBJECT (relation));
+	g_object_unref (G_OBJECT (relation_set));
 }

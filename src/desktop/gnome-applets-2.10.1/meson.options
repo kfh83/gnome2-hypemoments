@@ -1,0 +1,1 @@
+option('flags', type: 'boolean', value: false, description: '[!] Show flags in the keyboard indicator')

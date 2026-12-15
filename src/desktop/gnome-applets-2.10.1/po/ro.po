@@ -2304,7 +2304,7 @@ msgstr "LRBS"
 
 #: gweather/gweather.schemas.in.h:2
 msgid "DEFAULT_COORDINATES"
-msgstr ""
+msgstr "44-30N 026-08E"
 
 #. TRANSLATOR: Change this to the default location name (1st parameter) in the
 #. gweather/Locations file

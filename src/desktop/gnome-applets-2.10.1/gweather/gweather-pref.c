@@ -10,12 +10,12 @@
  *
  */
 
+#define _GNU_SOURCE
+
 /* Radar map on by default. */
 #define RADARMAP
 
-#ifdef HAVE_CONFIG_H
-#  include <config.h>
-#endif
+#include <config.h>
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -195,11 +195,6 @@ static void gweather_pref_set_accessibility (GWeatherApplet *gw_applet)
 
 }
 
-static gint cmp_loc (const WeatherLocation *l1, const WeatherLocation *l2)
-{
-    return (l1 && l2 && weather_location_equal(l1, l2)) ? 0 : 1;
-}
-
 /* Update pref dialog from gweather_pref */
 static gboolean update_dialog (GWeatherApplet *gw_applet)
 {
@@ -239,10 +234,6 @@ static gboolean update_dialog (GWeatherApplet *gw_applet)
 				  gw_applet->gweather_pref.distance_unit -1);
     }
 
-#if 0
-    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(gw_applet->pref_basic_detailed_btn), 
-    				 gw_applet->gweather_pref.detailed);
-#endif
 #ifdef RADARMAP
     gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(gw_applet->pref_basic_radar_btn),
     				 gw_applet->gweather_pref.radar_enabled);
@@ -260,53 +251,6 @@ static gboolean update_dialog (GWeatherApplet *gw_applet)
     
     
     return TRUE;
-}
-
-static inline void update_string (gchar *val, gchar **str)
-{
-    g_return_if_fail(str != NULL);
-
-    g_free(*str);
-    *str = NULL;
-    if (val && (strlen(val) > 0))
-        *str = g_strdup(val);
-}
-
-static gboolean check_proxy_uri (const gchar *uri)
-{
-    char *pcolon, *pslash;
-
-    g_return_val_if_fail(uri != NULL, FALSE);
-
-    /* Check if uri starts with "http://" */
-    if ((strlen(uri) < 7) || (strncmp(uri, "http://", 7) != 0))
-        return FALSE;
-
-    /* Check for slashes */
-    pslash = strchr(uri+7, '/');
-    if (pslash && (strcmp(pslash, "/") != 0))
-        return FALSE;
-
-    /* Check for port number after second colon */
-    if ((pcolon = strchr(uri+7, ':')) != NULL) {
-        if (!isdigit(pcolon[1]))
-            return FALSE;
-        for (++pcolon ;  *pcolon;  pcolon++)
-            if (!isdigit(*pcolon))
-                break;
-        return (!strcmp(pcolon, "") || !strcmp(pcolon, "/"));
-    }
-
-    return TRUE;
-}
-
-static void change_cb (GtkButton *button, gpointer user_data)
-{
-    GWeatherApplet *gw_applet = user_data;
-    
-    soft_set_sensitive(gw_applet->pref_basic_update_spin,
-		       gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(gw_applet->pref_basic_update_btn)));
-    return;
 }
 
 static void row_selected_cb (GtkTreeSelection *selection, gpointer data)
@@ -387,22 +331,12 @@ auto_update_toggled (GtkToggleButton *button, gpointer data)
                                  timeout_cb, gw_applet);
 }
 
-static void
-detailed_toggled (GtkToggleButton *button, gpointer data)
-{
-    GWeatherApplet *gw_applet = data;
-    gboolean toggled;
-    
-    toggled = gtk_toggle_button_get_active(button);
-    gw_applet->gweather_pref.detailed = toggled;
-    panel_applet_gconf_set_bool(gw_applet->applet, "enable_detailed_forecast", 
-    				toggled, NULL);    
-}
-
 static void parse_temp_string (const gchar *gconf_str, GWeatherPrefs *prefs)
 {
     gint value = 0;
+#if HAVE_NL_MEASUREMENT
     char *imperial = NULL;
+#endif
 	
     prefs->use_temperature_default = TRUE;
 	
@@ -424,7 +358,7 @@ static void parse_temp_string (const gchar *gconf_str, GWeatherPrefs *prefs)
         }
     }
     if (!prefs->temperature_unit || prefs->temperature_unit == TEMP_UNIT_DEFAULT ) {
-#ifdef _NL_MEASUREMENT_MEASUREMENT
+#if HAVE_NL_MEASUREMENT
         imperial = nl_langinfo(_NL_MEASUREMENT_MEASUREMENT);
         if ( imperial && imperial[0] == 2 )  {
             /* imperial */
@@ -438,7 +372,9 @@ static void parse_temp_string (const gchar *gconf_str, GWeatherPrefs *prefs)
 static void parse_speed_string (const gchar *gconf_str, GWeatherPrefs *prefs)
 {
     gint value = 0;
+#if HAVE_NL_MEASUREMENT
     char *imperial = NULL;
+#endif
 	
     prefs->use_speed_default = TRUE;
 	
@@ -460,7 +396,7 @@ static void parse_speed_string (const gchar *gconf_str, GWeatherPrefs *prefs)
         }
     }
     if ( (!prefs->speed_unit) || prefs->speed_unit == SPEED_UNIT_DEFAULT ) {
-#ifdef _NL_MEASUREMENT_MEASUREMENT
+#if HAVE_NL_MEASUREMENT
         imperial = nl_langinfo(_NL_MEASUREMENT_MEASUREMENT);
         if ( imperial && imperial[0] == 2 )  {
             /* imperial */
@@ -475,7 +411,9 @@ static void parse_speed_string (const gchar *gconf_str, GWeatherPrefs *prefs)
 static void parse_pressure_string (const gchar *gconf_str, GWeatherPrefs *prefs)
 {
     gint value = 0;
+#if HAVE_NL_MEASUREMENT
     char *imperial = NULL;
+#endif
 	
     prefs->use_pressure_default = TRUE;
 	
@@ -499,7 +437,7 @@ static void parse_pressure_string (const gchar *gconf_str, GWeatherPrefs *prefs)
         }
     }
     if ( (!prefs->pressure_unit) || prefs->pressure_unit == PRESSURE_UNIT_DEFAULT ) {
-#ifdef _NL_MEASUREMENT_MEASUREMENT
+#if HAVE_NL_MEASUREMENT
         imperial = nl_langinfo(_NL_MEASUREMENT_MEASUREMENT);
         if ( imperial && imperial[0] == 2 )  {
             /* imperial */
@@ -513,7 +451,9 @@ static void parse_pressure_string (const gchar *gconf_str, GWeatherPrefs *prefs)
 static void parse_distance_string (const gchar *gconf_str, GWeatherPrefs *prefs)
 {
     gint value = 0;
+#if HAVE_NL_MEASUREMENT
     char *imperial = NULL;
+#endif
 	
     prefs->use_distance_default = TRUE;
     if ( gconf_str && gconf_string_to_enum (distance_unit_enum_map, gconf_str, &value) ) {
@@ -535,7 +475,7 @@ static void parse_distance_string (const gchar *gconf_str, GWeatherPrefs *prefs)
     }
 
 	if ((!prefs->distance_unit) || prefs->distance_unit == DISTANCE_UNIT_DEFAULT ) {
-#ifdef _NL_MEASUREMENT_MEASUREMENT
+#if HAVE_NL_MEASUREMENT
         imperial = nl_langinfo(_NL_MEASUREMENT_MEASUREMENT);
         if ( imperial && imperial[0] == 2 )  {
             /* imperial */
@@ -723,7 +663,6 @@ update_interval_changed (GtkSpinButton *button, gpointer data)
 static gboolean
 free_data (GtkTreeModel *model, GtkTreePath *path, GtkTreeIter *iter, gpointer data)
 {
-   GWeatherApplet *gw_applet = data;
    WeatherLocation *location;
    
    gtk_tree_model_get (model, iter, GWEATHER_PREF_COL_POINTER, &location, -1);
@@ -952,8 +891,9 @@ static void gweather_pref_create (GWeatherApplet *gw_applet)
     gtk_combo_box_append_text (GTK_COMBO_BOX (dist_combo), _("miles"));
 	gtk_widget_show (dist_combo);
 
-    if ( ! key_writable (gw_applet->applet, GCONF_DISTANCE_UNIT))
+    if ( ! key_writable (gw_applet->applet, GCONF_DISTANCE_UNIT)) {
         hard_set_sensitive (gw_applet->pref_basic_dist_combo, FALSE);
+    }
 	
 	unit_table = gtk_table_new(5, 2, FALSE);
 	gtk_table_set_row_spacings(GTK_TABLE(unit_table), 6);
@@ -1163,8 +1103,6 @@ void gweather_pref_load (GWeatherApplet *gw_applet)
     gw_applet->gweather_pref.update_interval = MAX (gw_applet->gweather_pref.update_interval, 60);
     gw_applet->gweather_pref.update_enabled =
     	panel_applet_gconf_get_bool(gw_applet->applet, "auto_update", NULL);
-    gw_applet->gweather_pref.detailed =
-    	panel_applet_gconf_get_bool(gw_applet->applet, "enable_detailed_forecast", NULL);
     gw_applet->gweather_pref.radar_enabled =
     	panel_applet_gconf_get_bool(gw_applet->applet, "enable_radar_map", NULL);
     gw_applet->gweather_pref.location = weather_location_config_read(gw_applet->applet);

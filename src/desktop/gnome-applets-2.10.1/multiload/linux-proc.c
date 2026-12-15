@@ -24,9 +24,6 @@ static const unsigned needed_cpu_flags =
 (1 << GLIBTOP_CPU_SYS) +
 (1 << GLIBTOP_CPU_NICE);
 
-static const unsigned needed_page_flags =
-(1 << GLIBTOP_SWAP_PAGEIN) +
-(1 << GLIBTOP_SWAP_PAGEOUT);
 
 static const unsigned needed_mem_flags =
 (1 << GLIBTOP_MEM_USED) +
@@ -266,7 +263,6 @@ GetLoadAvg (int Maximum, int data [2], LoadGraph *g)
 }
 
 
-
 void
 GetNet (int Maximum, int data [5], LoadGraph *g)
 {
@@ -284,7 +280,7 @@ GetNet (int Maximum, int data [5], LoadGraph *g)
 
     gulong present[COUNT_TYPES] = {0};
 
-    int i;
+    guint32 i;
     gchar **devices;
     glibtop_netlist netlist;
 
@@ -304,7 +300,8 @@ GetNet (int Maximum, int data [5], LoadGraph *g)
 
 	glibtop_get_netload(&netload, devices[i]);
 
-	g_return_if_fail((netload.flags & needed_netload_flags) == needed_netload_flags);
+	if ((netload.flags & needed_netload_flags) != needed_netload_flags)
+	    continue;
 
 	if (!(netload.if_flags & (1L << GLIBTOP_IF_FLAGS_UP)))
 	    continue;
@@ -319,7 +316,8 @@ GetNet (int Maximum, int data [5], LoadGraph *g)
 	    else
 		index = PPP_COUNT;
 	}
-	else if (g_str_has_prefix(devices[i], "eth"))
+	/* Ethernet devices are named ethN, or enX in the predictable names of udev. */
+	else if (g_str_has_prefix(devices[i], "eth") || g_str_has_prefix(devices[i], "en"))
 	    index = ETH_COUNT;
 	else
 	    index = OTHER_COUNT;
@@ -369,6 +367,5 @@ GetNet (int Maximum, int data [5], LoadGraph *g)
 
     memcpy(past, present, sizeof past);
 }
-
 
 

@@ -425,7 +425,7 @@ add_response (GtkWidget *window,
 					     GTK_DIALOG_DESTROY_WITH_PARENT,
 					     GTK_MESSAGE_ERROR,
 					     GTK_BUTTONS_OK,
-					     error_message);
+					     "%s", error_message);
 
 	    g_signal_connect (dialog, "response", G_CALLBACK (gtk_widget_destroy), NULL);
 	    gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
@@ -906,7 +906,7 @@ mc_load_macros (MCData *mc)
 	    macros_list = g_slist_prepend (macros_list, macro);
         }
     } else {    
-	int i;
+	gsize i;
 
 	for (i = 0; i < G_N_ELEMENTS (mc_default_macros); i++)
 	    macros_list = g_slist_prepend (macros_list,

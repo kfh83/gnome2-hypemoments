@@ -21,13 +21,16 @@
 #ifndef __CMD_COMPLETION_H__
 #define __CMD_COMPLETION_H__
 
-#include <glib/gmacros.h>
+#include <glib.h>
 
 G_BEGIN_DECLS
 
 #include "mini-commander_applet.h"
 
-void mc_cmd_completion (MCData *mc, char *cmd);
+/* Returns the command with the program name completed as far as the programs in PATH allow, or NULL when no program
+ * starts with it.
+ */
+gchar *mc_cmd_completion (MCData *mc, const char *cmd);
 
 G_END_DECLS
 

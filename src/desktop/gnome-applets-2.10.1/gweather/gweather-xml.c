@@ -34,8 +34,8 @@
  *   <location>
  *    <name>Name of the location</name>
  *    <code>IWIN code</code>
- *    <zone>Forecast code (North America, Australia, UK only)</zone>
- *    <radar>Weather.com radar map code (North America only)</radar>
+ *    <zone>Forecast zone of the US National Weather Service</zone>
+ *    <radar>Station of the US weather radar network</radar>
  *    <coordinates>Latitude and longitude as DD-MM[-SS][H] pair</coordinates>
  *   </location>
  *   <state>
@@ -93,7 +93,7 @@ gweather_xml_location_sort_func( GtkTreeModel *model, GtkTreeIter *a,
     return res;
 }
  
-static xmlChar*
+static char *
 gweather_xml_get_value( xmlTextReaderPtr xml )
 {
   xmlChar* value;
@@ -123,7 +123,7 @@ gweather_xml_get_value( xmlTextReaderPtr xml )
     return NULL;
   }
     
-  return value;
+  return (char *) value;
 }
 
 static char *
@@ -147,7 +147,7 @@ gweather_xml_parse_name( xmlTextReaderPtr xml )
     if( lang == NULL )
       this_language = "C";
     else
-      this_language = lang;
+      this_language = (const char *) lang;
 
     /* the next "node" is text node containing the actual name */
     if( xmlTextReaderRead( xml ) != 1 )
@@ -163,7 +163,7 @@ gweather_xml_parse_name( xmlTextReaderPtr xml )
            translation, then free it */
         xmlFree( name );
 
-        name = xmlTextReaderValue( xml );
+        name = (char *) xmlTextReaderValue( xml );
         best_match = i;
 
         break;
@@ -180,7 +180,7 @@ gweather_xml_parse_name( xmlTextReaderPtr xml )
 
     /* if the next tag is another <name> then keep going */
     tagname = xmlTextReaderName( xml );
-    keep_going = !strcmp( tagname, "name" );
+    keep_going = xmlStrEqual( tagname, BAD_CAST "name" );
     xmlFree( tagname );
 
   } while( keep_going );
@@ -206,15 +206,15 @@ gweather_xml_parse_node (GtkTreeView *view, GtkTreeIter *parent,
   if( (tagname = xmlTextReaderName( xml )) == NULL )
     return -1;
 
-  if( !strcmp( tagname, "city" ) )
+  if( xmlStrEqual( tagname, BAD_CAST "city" ) )
     city = &name;
   else
     city = &nocity;
 
-  is_location = !strcmp( tagname, "location" );
+  is_location = xmlStrEqual( tagname, BAD_CAST "location" );
 
   /* if we're processing the top-level, then don't create a new iter */
-  if( !strcmp( tagname, "gweather" ) )
+  if( xmlStrEqual( tagname, BAD_CAST "gweather" ) )
     self = NULL;
   else
   {
@@ -224,6 +224,7 @@ gweather_xml_parse_node (GtkTreeView *view, GtkTreeIter *parent,
   }
 
   xmlFree( tagname );
+  tagname = NULL;
 
   coordinates = NULL;
   radar = NULL;
@@ -251,40 +252,40 @@ gweather_xml_parse_node (GtkTreeView *view, GtkTreeIter *parent,
     
     tagname = xmlTextReaderName( xml );
 
-    if( !strcmp( tagname, "region" ) || !strcmp( tagname, "country" ) ||
-        !strcmp( tagname, "state" ) || !strcmp( tagname, "city" ) ||
-        !strcmp( tagname, "location" ) )
+    if( xmlStrEqual( tagname, BAD_CAST "region" ) || xmlStrEqual( tagname, BAD_CAST "country" ) ||
+        xmlStrEqual( tagname, BAD_CAST "state" ) || xmlStrEqual( tagname, BAD_CAST "city" ) ||
+        xmlStrEqual( tagname, BAD_CAST "location" ) )
     {
       /* recursively handle sub-sections */
       if( gweather_xml_parse_node( view, self, xml, current,
                                    radar, zone, *city ) )
         goto error_out;
     }
-    else if ( !strcmp( tagname, "name" ) )
+    else if ( xmlStrEqual( tagname, BAD_CAST "name" ) )
     {
       xmlFree( name );
       if( (name = gweather_xml_parse_name( xml )) == NULL )
         goto error_out;
     }
-    else if ( !strcmp( tagname, "code" ) )
+    else if ( xmlStrEqual( tagname, BAD_CAST "code" ) )
     {
       xmlFree( code );
       if( (code = gweather_xml_get_value( xml )) == NULL )
         goto error_out;
     }
-    else if ( !strcmp( tagname, "zone" ) )
+    else if ( xmlStrEqual( tagname, BAD_CAST "zone" ) )
     {
       xmlFree( zone );
       if( (zone = gweather_xml_get_value( xml )) == NULL )
         goto error_out;
     }
-    else if ( !strcmp( tagname, "radar" ) )
+    else if ( xmlStrEqual( tagname, BAD_CAST "radar" ) )
     {
       xmlFree( radar );
       if( (radar = gweather_xml_get_value( xml )) == NULL )
         goto error_out;
     }
-    else if ( !strcmp( tagname, "coordinates" ) )
+    else if ( xmlStrEqual( tagname, BAD_CAST "coordinates" ) )
     {
       xmlFree( coordinates );
       if( (coordinates = gweather_xml_get_value( xml )) == NULL )
@@ -298,6 +299,7 @@ gweather_xml_parse_node (GtkTreeView *view, GtkTreeIter *parent,
     }
 
     xmlFree( tagname );
+    tagname = NULL;
   }
 
   if( self )
@@ -343,6 +345,7 @@ gweather_xml_parse_node (GtkTreeView *view, GtkTreeIter *parent,
   ret = 0;
 
 error_out:
+  xmlFree( tagname );
   xmlFree( name );
   xmlFree( code );
   xmlFree( zone );
@@ -383,14 +386,14 @@ gweather_xml_load_locations( GtkTreeView *tree, WeatherLocation *current )
 
   /* check the name and format */
   tagname = xmlTextReaderName( xml );
-  keep_going = tagname && !strcmp( tagname, "gweather" );
+  keep_going = tagname && xmlStrEqual( tagname, BAD_CAST "gweather" );
   xmlFree( tagname );
 
   if( !keep_going )
     goto error_out;
 
-  format = xmlTextReaderGetAttribute( xml, "format" );
-  keep_going = format && !strcmp( format, "1.0" );
+  format = xmlTextReaderGetAttribute( xml, BAD_CAST "format" );
+  keep_going = format && xmlStrEqual( format, BAD_CAST "1.0" );
   xmlFree( format );
 
   if( !keep_going )

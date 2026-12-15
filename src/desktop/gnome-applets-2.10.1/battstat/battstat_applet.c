@@ -45,6 +45,8 @@
 #include <gtk/gtktable.h>
 
 #include <glade/glade.h>
+#include <libgnome/gnome-triggers.h>
+#include <libgnomeui/gnome-help.h>
 
 #include <panel-applet.h>
 #include <panel-applet-gconf.h>
@@ -263,7 +265,7 @@ allocate_battery_colours( void )
 {
   int i;
 
-  for( i = 0; orange[i].pixel != -1; i++ )
+  for( i = 0; orange[i].pixel != (guint32) -1; i++ )
   {
      gdk_colormap_alloc_color (gdk_colormap_get_system(), 
 			       &darkorange[i], FALSE, TRUE);
@@ -340,7 +342,7 @@ battstat_error_dialog( GtkWidget *applet, const char *msg )
   GtkWidget *dialog;
 
   dialog = gtk_message_dialog_new( NULL, 0, GTK_MESSAGE_ERROR,
-                                   GTK_BUTTONS_OK, msg);
+                                   GTK_BUTTONS_OK, "%s", msg);
 
   gtk_window_set_screen( GTK_WINDOW (dialog),
                          gtk_widget_get_screen (GTK_WIDGET (applet)) );
@@ -613,7 +615,7 @@ update_battery_image( ProgressData *battstat, int batt_life )
   if (battstat->draintop) {
     progress_value = PROGLEN * batt_life / 100.0;
 	    
-    for (i = 0; color[i].pixel != -1; i++)
+    for (i = 0; color[i].pixel != (guint32) -1; i++)
     {
       gdk_gc_set_foreground (battstat->pixgc, &color[i]);
 
@@ -629,7 +631,7 @@ update_battery_image( ProgressData *battstat, int batt_life )
   {
     progress_value = PROGLEN * batt_life / 100.0;
 
-    for (i = 0; color[i].pixel != -1; i++)
+    for (i = 0; color[i].pixel != (guint32) -1; i++)
     {
       gdk_gc_set_foreground (battstat->pixgc, &color[i]);
 
@@ -642,7 +644,7 @@ update_battery_image( ProgressData *battstat, int batt_life )
                        pixel_offset_bottom[i] - progress_value);
     }
 
-    for (i = 0; darkcolor[i].pixel != -1; i++)
+    for (i = 0; darkcolor[i].pixel != (guint32) -1; i++)
     {
       x = pixel_offset_bottom[i] - progress_value - pixel_top_length[i];
       if (x < pixel_offset_top[i])

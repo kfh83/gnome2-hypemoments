@@ -2291,11 +2291,11 @@ msgstr "Gagal mendapatkan data METAR.\n"
 #: gweather/gweather.schemas.in.h:1 gweather/weather.c:158
 #: gweather/weather.c:159
 msgid "DEFAULT_CODE"
-msgstr "CODE_DEFAULT"
+msgstr ""
 
 #: gweather/gweather.schemas.in.h:2
 msgid "DEFAULT_COORDINATES"
-msgstr "KOORDINAT_DEFAULT"
+msgstr ""
 
 #. TRANSLATOR: Change this to the default location name (1st parameter) in the
 #. gweather/Locations file
@@ -2304,7 +2304,7 @@ msgstr "KOORDINAT_DEFAULT"
 #: gweather/gweather.schemas.in.h:3 gweather/weather.c:147
 #: gweather/weather.c:148
 msgid "DEFAULT_LOCATION"
-msgstr "LOKASI_DEFAULT"
+msgstr ""
 
 #. Translators: Change this to the default location radar (4th parameter) in the
 #. gweather/Locations file
@@ -2313,7 +2313,7 @@ msgstr "LOKASI_DEFAULT"
 #: gweather/gweather.schemas.in.h:4 gweather/weather.c:180
 #: gweather/weather.c:181
 msgid "DEFAULT_RADAR"
-msgstr "RADAR_DEFAULT"
+msgstr ""
 
 #. TRANSLATOR: Change this to the default location zone (3rd parameter) in the
 #. gweather/Locations file
@@ -2322,7 +2322,7 @@ msgstr "RADAR_DEFAULT"
 #: gweather/gweather.schemas.in.h:5 gweather/weather.c:169
 #: gweather/weather.c:170
 msgid "DEFAULT_ZONE"
-msgstr "DAERAH_DEFAULT"
+msgstr ""
 
 #: gweather/gweather.schemas.in.h:6
 msgid ""

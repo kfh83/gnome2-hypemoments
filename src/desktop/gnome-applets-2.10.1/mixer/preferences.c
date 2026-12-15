@@ -40,14 +40,12 @@
 #include <gtk/gtktreeselection.h>
 #include <gtk/gtkvbox.h>
 
-#include <gst/mixer/mixer.h>
-
 #include "preferences.h"
 #include "keys.h"
 
 enum {
   COL_LABEL,
-  COL_TRACK,
+  COL_NAME,
   NUM_COLS
 };
 
@@ -60,49 +58,20 @@ static void	gnome_volume_applet_preferences_response (GtkDialog *dialog,
 static void	cb_dev_selected				(GtkComboBox *box,
 							 gpointer    data);
 
-static gboolean cb_track_select				(GtkTreeSelection *selection,
-							 GtkTreeModel     *model,
-							 GtkTreePath      *path,
-							 gboolean          path_selected,
+static void	cb_track_selected			(GtkTreeSelection *selection,
 							 gpointer          data);
 
-static GtkDialogClass *parent_class = NULL;
+static void	cb_mixer				(GvaMixer *mixer,
+							 gpointer  data);
 
-GType
-gnome_volume_applet_preferences_get_type (void)
-{
-  static GType gnome_volume_applet_preferences_type = 0;
 
-  if (!gnome_volume_applet_preferences_type) {
-    static const GTypeInfo gnome_volume_applet_preferences_info = {
-      sizeof (GnomeVolumeAppletPreferencesClass),
-      NULL,
-      NULL,
-      (GClassInitFunc) gnome_volume_applet_preferences_class_init,
-      NULL,
-      NULL,
-      sizeof (GnomeVolumeAppletPreferences),
-      0,
-      (GInstanceInitFunc) gnome_volume_applet_preferences_init,
-      NULL
-    };
-
-    gnome_volume_applet_preferences_type =
-	g_type_register_static (GTK_TYPE_DIALOG, 
-				"GnomeVolumeAppletPreferences",
-				&gnome_volume_applet_preferences_info, 0);
-  }
-
-  return gnome_volume_applet_preferences_type;
-}
+G_DEFINE_TYPE (GnomeVolumeAppletPreferences, gnome_volume_applet_preferences, GTK_TYPE_DIALOG)
 
 static void
 gnome_volume_applet_preferences_class_init (GnomeVolumeAppletPreferencesClass *klass)
 {
   GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
   GtkDialogClass *gtkdialog_class = (GtkDialogClass *) klass;
-
-  parent_class = g_type_class_ref (GTK_TYPE_DIALOG);
 
   gobject_class->dispose = gnome_volume_applet_preferences_dispose;
   gtkdialog_class->response = gnome_volume_applet_preferences_response;
@@ -119,6 +88,9 @@ gnome_volume_applet_preferences_init (GnomeVolumeAppletPreferences *prefs)
 
   prefs->applet = NULL;
   prefs->mixer = NULL;
+  prefs->kind = MIXER_PLAYBACK;
+  prefs->track = NULL;
+  prefs->lock = FALSE;
 
   /* make window look cute */
   gtk_window_set_title (GTK_WINDOW (prefs), _("Volume Control Preferences"));
@@ -134,7 +106,7 @@ gnome_volume_applet_preferences_init (GnomeVolumeAppletPreferences *prefs)
   box = gtk_vbox_new (FALSE, 6);
   gtk_container_set_border_width (GTK_CONTAINER (box), 5);
 
-  label = gtk_label_new (_("Select the device and track to control."));
+  label = gtk_label_new (_("[!] Select the device to control."));
   gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
   gtk_box_pack_start (GTK_BOX (box), label, FALSE, FALSE, 0);
   gtk_widget_show (label);
@@ -143,12 +115,16 @@ gnome_volume_applet_preferences_init (GnomeVolumeAppletPreferences *prefs)
   prefs->optionmenu = gtk_combo_box_new_text ();
   gtk_box_pack_start (GTK_BOX (box), prefs->optionmenu, FALSE, FALSE, 0);
   gtk_widget_show (prefs->optionmenu);
+  /* in the order of MixerKind */
+  gtk_combo_box_append_text (GTK_COMBO_BOX (prefs->optionmenu), _("[!] Playback"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (prefs->optionmenu), _("[!] Recording"));
   g_signal_connect (prefs->optionmenu, "changed",
 		    G_CALLBACK (cb_dev_selected), prefs);
 
   store = gtk_list_store_new (NUM_COLS,
-			      G_TYPE_STRING, G_TYPE_POINTER);
+			      G_TYPE_STRING, G_TYPE_STRING);
   prefs->treeview = gtk_tree_view_new_with_model (GTK_TREE_MODEL (store));
+  g_object_unref (store);
   gtk_tree_view_set_headers_visible (GTK_TREE_VIEW (prefs->treeview), FALSE);
 
   /* viewport for lots of tracks */
@@ -168,7 +144,7 @@ gnome_volume_applet_preferences_init (GnomeVolumeAppletPreferences *prefs)
   /* treeview internals */
   sel = gtk_tree_view_get_selection (GTK_TREE_VIEW (prefs->treeview));
   gtk_tree_selection_set_mode (sel, GTK_SELECTION_SINGLE);
-  gtk_tree_selection_set_select_function (sel, cb_track_select, prefs, NULL);
+  g_signal_connect (sel, "changed", G_CALLBACK (cb_track_selected), prefs);
 
   render = gtk_cell_renderer_text_new ();
   col = gtk_tree_view_column_new_with_attributes ("Track name", render,
@@ -186,24 +162,20 @@ gnome_volume_applet_preferences_init (GnomeVolumeAppletPreferences *prefs)
 
 GtkWidget *
 gnome_volume_applet_preferences_new (PanelApplet *applet,
-				     GList       *elements,
-				     GstMixer    *mixer,
-				     GstMixerTrack *track)
+				     GvaMixer    *mixer,
+				     MixerKind    kind,
+				     const gchar *track)
 {
   GnomeVolumeAppletPreferences *prefs;
 
   /* element */
   prefs = g_object_new (GNOME_VOLUME_APPLET_TYPE_PREFERENCES, NULL);
-  prefs->applet = g_object_ref (G_OBJECT (applet));
+  prefs->applet = g_object_ref (applet);
 
-  /* show devices */
-  for ( ; elements != NULL; elements = elements->next) {
-    gchar *name = g_object_get_data (G_OBJECT (elements->data),
-				     "gnome-volume-applet-name");
-    gtk_combo_box_append_text (GTK_COMBO_BOX (prefs->optionmenu), name);
-  }
+  prefs->mixer = g_object_ref (mixer);
+  g_signal_connect (mixer, "changed", G_CALLBACK (cb_mixer), prefs);
 
-  gnome_volume_applet_preferences_change (prefs, mixer, track);
+  gnome_volume_applet_preferences_change (prefs, kind, track);
 
   return GTK_WIDGET (prefs);
 }
@@ -219,11 +191,13 @@ gnome_volume_applet_preferences_dispose (GObject *object)
   }
 
   if (prefs->mixer) {
-    gst_object_unref (GST_OBJECT (prefs->mixer));
-    prefs->mixer = NULL;
+    g_signal_handlers_disconnect_by_data (prefs->mixer, prefs);
+    g_clear_object (&prefs->mixer);
   }
 
-  G_OBJECT_CLASS (parent_class)->dispose (object);
+  g_clear_pointer (&prefs->track, g_free);
+
+  G_OBJECT_CLASS (gnome_volume_applet_preferences_parent_class)->dispose (object);
 }
 
 static void
@@ -239,87 +213,102 @@ gnome_volume_applet_preferences_response (GtkDialog *dialog,
       break;
   }
 
-  if (((GtkDialogClass *) parent_class)->response)
-    ((GtkDialogClass *) parent_class)->response (dialog, response_id);
+  if (((GtkDialogClass *) gnome_volume_applet_preferences_parent_class)->response)
+    ((GtkDialogClass *) gnome_volume_applet_preferences_parent_class)->response (dialog, response_id);
 }
 
 /*
- * Change the element. Basically recreates this object internally.
+ * Show the devices of the current kind.
  */
+
+static gboolean
+shows_devices (GtkTreeModel *model,
+	       const GList  *devices)
+{
+  GtkTreeIter iter;
+  gboolean more;
+
+  /* the first row is the default device */
+  if (!gtk_tree_model_get_iter_first (model, &iter))
+    return FALSE;
+
+  for (more = gtk_tree_model_iter_next (model, &iter); more && devices;
+       more = gtk_tree_model_iter_next (model, &iter), devices = devices->next) {
+    const MixerDevice *device = devices->data;
+    g_autofree gchar *label = NULL, *name = NULL;
+
+    gtk_tree_model_get (model, &iter, COL_LABEL, &label, COL_NAME, &name, -1);
+    if (g_strcmp0 (label, device->label) || g_strcmp0 (name, device->name))
+      return FALSE;
+  }
+
+  return !more && !devices;
+}
+
+static void
+show_devices (GnomeVolumeAppletPreferences *prefs)
+{
+  GtkTreeView *view = GTK_TREE_VIEW (prefs->treeview);
+  GtkTreeModel *model = gtk_tree_view_get_model (view);
+  GtkListStore *store = GTK_LIST_STORE (model);
+  GtkTreeSelection *sel = gtk_tree_view_get_selection (view);
+  const GList *item = gva_mixer_get_devices (prefs->mixer, prefs->kind);
+  GtkTreeIter iter;
+  gboolean more;
+
+  prefs->lock = TRUE;
+
+  if (!shows_devices (model, item)) {
+    gtk_list_store_clear (store);
+    gtk_list_store_insert_with_values (store, NULL, -1,
+				       COL_LABEL, _("[!] Default"),
+				       COL_NAME, "",
+				       -1);
+    for (; item != NULL; item = item->next) {
+      const MixerDevice *device = item->data;
+
+      gtk_list_store_insert_with_values (store, NULL, -1,
+					 COL_LABEL, device->label,
+					 COL_NAME, device->name,
+					 -1);
+    }
+  }
+
+  /* without the device of the settings, the applet uses the default one */
+  gtk_tree_model_get_iter_first (model, &iter);
+  gtk_tree_selection_select_iter (sel, &iter);
+  for (more = TRUE; more; more = gtk_tree_model_iter_next (model, &iter)) {
+    g_autofree gchar *name = NULL;
+
+    gtk_tree_model_get (model, &iter, COL_NAME, &name, -1);
+    if (!g_strcmp0 (name, prefs->track)) {
+      gtk_tree_selection_select_iter (sel, &iter);
+      break;
+    }
+  }
+
+  prefs->lock = FALSE;
+}
 
 void
 gnome_volume_applet_preferences_change (GnomeVolumeAppletPreferences *prefs,
-					GstMixer *mixer,
-					GstMixerTrack *active_track)
+					MixerKind    kind,
+					const gchar *track)
 {
-  GtkTreeIter iter;
-  GtkTreeSelection *sel;
-  GtkListStore *store;
-  GtkTreeModel *model;
-  const GList *item;
-  const gchar *label;
-  gboolean change = (mixer != prefs->mixer), res;
+  prefs->kind = kind;
+  g_free (prefs->track);
+  prefs->track = g_strdup (track);
 
-  if (change) {
-    /* remove old */
-    model = gtk_tree_view_get_model (GTK_TREE_VIEW (prefs->treeview));
-    store = GTK_LIST_STORE (model);
-    while (gtk_tree_model_get_iter_first (GTK_TREE_MODEL (store), &iter)) {
-      gtk_list_store_remove (store, &iter);
-    }
+  prefs->lock = TRUE;
+  gtk_combo_box_set_active (GTK_COMBO_BOX (prefs->optionmenu), kind);
+  show_devices (prefs);
+}
 
-    /* take/put reference */
-    gst_object_replace ((GstObject **) &prefs->mixer, GST_OBJECT (mixer));
-
-    /* select active element */
-    model = gtk_combo_box_get_model (GTK_COMBO_BOX (prefs->optionmenu));
-    for (res = gtk_tree_model_get_iter_first (model, &iter);
-         res == TRUE; res = gtk_tree_model_iter_next (model, &iter)) {
-      gtk_tree_model_get (model, &iter, 0, &label, -1);
-      if (!strcmp (label, g_object_get_data (G_OBJECT (mixer),
-					     "gnome-volume-applet-name"))) {
-        gtk_combo_box_set_active_iter (GTK_COMBO_BOX (prefs->optionmenu),
-				       &iter);
-      }
-    }
-
-    /* now over to the tracks */
-    model = gtk_tree_view_get_model (GTK_TREE_VIEW (prefs->treeview));
-    store = GTK_LIST_STORE (model);
-    sel = gtk_tree_view_get_selection (GTK_TREE_VIEW (prefs->treeview));
-
-    /* add all tracks */
-    for (item = gst_mixer_list_tracks (mixer);
-         item != NULL; item = item->next) {
-      GstMixerTrack *track = item->data;
-
-      if (track->num_channels <= 0)
-        continue;
-
-      gtk_list_store_append (store, &iter);
-      gtk_list_store_set (store, &iter,
-			  COL_LABEL, track->label,
-			  COL_TRACK, track,
-			  -1);
-
-      /* select active track */
-      if (active_track == track) {
-        gtk_tree_selection_select_iter (sel, &iter);
-      }
-    }
-  } else {
-    model = gtk_tree_view_get_model (GTK_TREE_VIEW (prefs->treeview));
-    sel = gtk_tree_view_get_selection (GTK_TREE_VIEW (prefs->treeview));
-
-    /* select active track */
-    for (res = gtk_tree_model_get_iter_first (model, &iter);
-         res == TRUE; res = gtk_tree_model_iter_next (model, &iter)) {
-      gtk_tree_model_get (model, &iter, COL_LABEL, &label, -1);
-      if (!strcmp (label, active_track->label)) {
-        gtk_tree_selection_select_iter (sel, &iter);
-      }
-    }
-  }
+static void
+cb_mixer (GvaMixer *mixer,
+	  gpointer  data)
+{
+  show_devices (data);
 }
 
 /*
@@ -331,48 +320,33 @@ cb_dev_selected (GtkComboBox *box,
 		 gpointer    data)
 {
   GnomeVolumeAppletPreferences *prefs = data;
-  GtkTreeIter iter;
-  const gchar *label;
 
-  if (gtk_combo_box_get_active_iter (box, &iter)) {
-    GConfValue *value;
+  if (prefs->lock)
+    return;
 
-    gtk_tree_model_get (gtk_combo_box_get_model (box),
-			&iter, COL_LABEL, &label, -1);
-
-    /* write to gconf */
-    value = gconf_value_new (GCONF_VALUE_STRING);
-    gconf_value_set_string (value, label);
-    panel_applet_gconf_set_value (PANEL_APPLET (prefs->applet),
-		      GNOME_VOLUME_APPLET_KEY_ACTIVE_ELEMENT,
-		      value, NULL);
-    gconf_value_free (value);
-  }
+  /* The devices of the other kind have other names. */
+  panel_applet_gconf_set_string (prefs->applet,
+				 GNOME_VOLUME_APPLET_KEY_ACTIVE_TRACK, "", NULL);
+  panel_applet_gconf_set_string (prefs->applet,
+				 GNOME_VOLUME_APPLET_KEY_ACTIVE_ELEMENT,
+				 gtk_combo_box_get_active (box) == MIXER_RECORDING ?
+				 GNOME_VOLUME_APPLET_ELEMENT_RECORDING :
+				 GNOME_VOLUME_APPLET_ELEMENT_PLAYBACK, NULL);
 }
 
-static gboolean
-cb_track_select (GtkTreeSelection *selection,
-		 GtkTreeModel     *model,
-		 GtkTreePath      *path,
-		 gboolean          path_selected,
-		 gpointer          data)
+static void
+cb_track_selected (GtkTreeSelection *selection,
+		   gpointer          data)
 {
   GnomeVolumeAppletPreferences *prefs = data;
+  g_autofree gchar *name = NULL;
+  GtkTreeModel *model;
   GtkTreeIter iter;
-  const gchar *label;
-  GConfValue *value;
 
-  /* get value */
-  gtk_tree_model_get_iter (model, &iter, path);
-  gtk_tree_model_get (model, &iter, COL_LABEL, &label, -1);
+  if (prefs->lock || !gtk_tree_selection_get_selected (selection, &model, &iter))
+    return;
 
-  /* write to gconf */
-  value = gconf_value_new (GCONF_VALUE_STRING);
-  gconf_value_set_string (value, label);
-  panel_applet_gconf_set_value (PANEL_APPLET (prefs->applet),
-		    GNOME_VOLUME_APPLET_KEY_ACTIVE_TRACK,
-		    value, NULL);
-  gconf_value_free (value);
-
-  return TRUE;
+  gtk_tree_model_get (model, &iter, COL_NAME, &name, -1);
+  panel_applet_gconf_set_string (prefs->applet,
+				 GNOME_VOLUME_APPLET_KEY_ACTIVE_TRACK, name, NULL);
 }

@@ -27,8 +27,6 @@
 #include <gtk/gtkbutton.h>
 #include <gtk/gtkrange.h>
 #include <gtk/gtkwindow.h>
-#include <gst/gst.h>
-#include <gst/mixer/mixer.h>
 
 G_BEGIN_DECLS
 
@@ -65,10 +63,8 @@ typedef struct _GnomeVolumeAppletDockClass {
 } GnomeVolumeAppletDockClass;
 
 GType		gnome_volume_applet_dock_get_type	(void);
-GtkWidget *	gnome_volume_applet_dock_new		(GtkOrientation orientation);
-void		gnome_volume_applet_dock_change		(GnomeVolumeAppletDock *dock,
+GtkWidget *	gnome_volume_applet_dock_new		(GtkOrientation orientation,
 							 GtkAdjustment *adj);
-
 G_END_DECLS
 
 #endif /* __GVA_DOCK_H__ */

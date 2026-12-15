@@ -25,8 +25,7 @@
 #include <glade/glade.h>
 #include <libbonobo.h>
 
-#include <libxklavier/xklavier.h>
-#include <libxklavier/xklavier_config.h>
+#include "libgswitchit/gswitchit_engine.h"
 
 static void
 CappletAddAvailablePluginFunc (const char *fullPath,
@@ -108,12 +107,12 @@ CappletAvailablePluginsSelectionChanged (GtkTreeSelection *
 		const GSwitchItPlugin *plugin =
 		    GSwitchItPluginManagerGetPlugin (&gswic->pluginManager,
 						     fullPath);
-		if (plugin != NULL && plugin->description != NULL)
-			gtk_label_set_text (GTK_LABEL (lblDescription),
-			                    g_strconcat ("<small><i>", 
-					    plugin->description, 
-					    "</i></small>", NULL));
-			gtk_label_set_use_markup (GTK_LABEL (lblDescription), TRUE);
+		if (plugin != NULL && plugin->description != NULL) {
+			gchar *markup = g_markup_printf_escaped ("<small><i>%s</i></small>",
+								 plugin->description);
+			gtk_label_set_markup (GTK_LABEL (lblDescription), markup);
+			g_free (markup);
+		}
 	}
 	gtk_widget_set_sensitive (GTK_WIDGET
 				  (g_object_get_data

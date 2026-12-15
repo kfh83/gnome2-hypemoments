@@ -2328,7 +2328,7 @@ msgstr "EFHF"
 
 #: ../gweather/gweather.schemas.in.h:2
 msgid "DEFAULT_COORDINATES"
-msgstr "EFHF"
+msgstr "60-15N 025-03E"
 
 #. TRANSLATOR: Change this to the default location name (1st parameter) in the
 #. gweather/Locations file

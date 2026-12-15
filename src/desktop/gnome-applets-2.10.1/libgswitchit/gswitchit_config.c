@@ -24,7 +24,7 @@
 #include <gnome.h>
 #include <libgnome/gnome-util.h>
 
-#include <libxklavier/xklavier_config.h>
+#include "gswitchit_engine.h"
 
 #include "gswitchit_config.h"
 #include "gswitchit_config_private.h"
@@ -111,7 +111,8 @@ _GSwitchItConfigStringListReset (GSList ** plist)
 	}
 }
 
-static Bool
+/* The descriptions it hands out stay valid until the next call. */
+static gboolean
 _GSwitchItKbdConfigGetDescriptions (const char *layoutName,
 				 const char *variantName,
 				 char **layoutShortDescr,
@@ -119,33 +120,36 @@ _GSwitchItKbdConfigGetDescriptions (const char *layoutName,
 				 char **variantShortDescr,
 				 char **variantDescr)
 {
-	static XklConfigItem litem;
-	static XklConfigItem vitem;
+	static XklConfigItem *litem = NULL;
+	static XklConfigItem *vitem = NULL;
+	XklConfigRegistry *registry = GSwitchItGetRegistry ();
 
-	layoutName = g_strdup (layoutName);
+	*layoutShortDescr = *layoutDescr = NULL;
+	*variantShortDescr = *variantDescr = NULL;
+	if (registry == NULL)
+		return FALSE;
+	if (litem == NULL) {
+		litem = xkl_config_item_new ();
+		vitem = xkl_config_item_new ();
+	}
 
-	g_snprintf (litem.name, sizeof litem.name, "%s", layoutName);
-	if (XklConfigFindLayout (&litem)) {
-		*layoutShortDescr = litem.shortDescription;
-		*layoutDescr = litem.description;
-	} else
-		*layoutShortDescr = *layoutDescr = NULL;
+	/* A lookup leaves out the descriptions the registry doesn't have, so the last ones are cleared first. */
+	g_snprintf (litem->name, sizeof litem->name, "%s", layoutName);
+	litem->short_description[0] = litem->description[0] = '\0';
+	if (xkl_config_registry_find_layout (registry, litem)) {
+		*layoutShortDescr = litem->short_description;
+		*layoutDescr = litem->description;
+	}
 
 	if (variantName != NULL) {
-		variantName = g_strdup (variantName);
-		g_snprintf (vitem.name, sizeof vitem.name, "%s",
-			    variantName);
-		if (XklConfigFindVariant (layoutName, &vitem)) {
-			*variantShortDescr = vitem.shortDescription;
-			*variantDescr = vitem.description;
-		} else
-			*variantShortDescr = *variantDescr = NULL;
+		g_snprintf (vitem->name, sizeof vitem->name, "%s", variantName);
+		vitem->short_description[0] = vitem->description[0] = '\0';
+		if (xkl_config_registry_find_variant (registry, layoutName, vitem)) {
+			*variantShortDescr = vitem->short_description;
+			*variantDescr = vitem->description;
+		}
+	}
 
-		g_free ((char *) variantName);
-	} else
-		*variantDescr = NULL;
-
-	g_free ((char *) layoutName);
 	return *layoutDescr != NULL;
 }
 
@@ -156,7 +160,7 @@ _GSwitchItConfigAddListener (GConfClient * confClient,
 			     gpointer userData, int *pid)
 {
 	GError *err = NULL;
-	XklDebug (150, "Listening to [%s]\n", key);
+	xkl_debug (150, "Listening to [%s]\n", key);
 	*pid = gconf_client_notify_add (confClient,
 					key, func, userData, NULL, &err);
 	if (0 == *pid) {
@@ -181,7 +185,7 @@ _GSwitchItConfigRemoveListener (GConfClient * confClient, int *pid)
 const char *
 GSwitchItKbdConfigMergeItems (const char *parent, const char *child)
 {
-	static char buffer[XKL_MAX_CI_NAME_LENGTH * 2 - 1];
+	static char buffer[XKL_MAX_CI_NAME_LENGTH * 2];
 	*buffer = '\0';
 	if (parent != NULL) {
 		if (strlen (parent) >= XKL_MAX_CI_NAME_LENGTH)
@@ -202,7 +206,7 @@ GSwitchItKbdConfigSplitItems (const char *merged, char **parent, char **child)
 {
 	static char pbuffer[XKL_MAX_CI_NAME_LENGTH];
 	static char cbuffer[XKL_MAX_CI_NAME_LENGTH];
-	int plen, clen;
+	gsize plen, clen;
 	const char *pos;
 	*parent = *child = NULL;
 
@@ -271,50 +275,47 @@ static void
 _GSwitchItKbdConfigCopyFromXklConfig (GSwitchItKbdConfig * kbdConfig,
 				      XklConfigRec * pdata)
 {
-	int i;
-	char **p, **p1;
+	gchar **p, **p1;
 	GSwitchItKbdConfigModelSet (kbdConfig, pdata->model);
-	XklDebug (150, "Loaded Kbd model: [%s]\n", pdata->model);
+	xkl_debug (150, "Loaded Kbd model: [%s]\n", pdata->model ? pdata->model : "");
 
 	GSwitchItKbdConfigLayoutsReset (kbdConfig);
-	p = pdata->layouts;
 	p1 = pdata->variants;
-	for (i = pdata->numLayouts; --i >= 0;) {
-		if (*p1 == NULL || **p1 == '\0') {
-			XklDebug (150, "Loaded Kbd layout: [%s]\n", *p);
+	for (p = pdata->layouts; p != NULL && *p != NULL; p++) {
+		const gchar *variant = (p1 != NULL) ? *p1 : NULL;
+
+		if (variant == NULL || *variant == '\0') {
+			xkl_debug (150, "Loaded Kbd layout: [%s]\n", *p);
 			_GSwitchItKbdConfigLayoutsAdd (kbdConfig, *p);
 		} else {
 			char fullLayout[XKL_MAX_CI_NAME_LENGTH * 2];
 			g_snprintf (fullLayout, sizeof (fullLayout),
-				    "%s\t%s", *p, *p1);
-			XklDebug (150,
+				    "%s\t%s", *p, variant);
+			xkl_debug (150,
 				  "Loaded Kbd layout with variant: [%s]\n",
 				  fullLayout);
 			_GSwitchItKbdConfigLayoutsAdd (kbdConfig,
 						       fullLayout);
 		}
-		p++;
-		p1++;
+		if (variant != NULL)
+			p1++;
 	}
 
 	GSwitchItKbdConfigOptionsReset (kbdConfig);
-	p = pdata->options;
-	for (i = pdata->numOptions; --i >= 0;) {
+	for (p = pdata->options; p != NULL && *p != NULL; p++) {
 		char group[XKL_MAX_CI_NAME_LENGTH];
 		char *option = *p;
-		char *delim =
-		    (option != NULL) ? strchr (option, ':') : NULL;
-		int len;
+		char *delim = strchr (option, ':');
+		gsize len;
 		if ((delim != NULL) &&
-		    ((len = (delim - option)) < XKL_MAX_CI_NAME_LENGTH)) {
-			strncpy (group, option, len);
+		    ((len = (gsize) (delim - option)) < XKL_MAX_CI_NAME_LENGTH)) {
+			memcpy (group, option, len);
 			group[len] = 0;
-			XklDebug (150, "Loaded Kbd option: [%s][%s]\n",
+			xkl_debug (150, "Loaded Kbd option: [%s][%s]\n",
 				  group, option);
 			GSwitchItKbdConfigOptionsAdd (kbdConfig, group,
 						      option);
 		}
-		p++;
 	}
 }
 
@@ -322,66 +323,43 @@ static void
 _GSwitchItKbdConfigCopyToXklConfig (GSwitchItKbdConfig * kbdConfig,
 				    XklConfigRec * pdata)
 {
-	int i;
-	pdata->model =
-	    (kbdConfig->model == NULL) ? NULL : strdup (kbdConfig->model);
+	guint numLayouts = g_slist_length (kbdConfig->layouts);
+	guint numOptions = 0, i;
+	GSList *l;
 
-	pdata->numLayouts = pdata->numVariants =
-	    (kbdConfig->layouts ==
-	     NULL) ? 0 : g_slist_length (kbdConfig->layouts);
-	pdata->numOptions =
-	    (kbdConfig->options ==
-	     NULL) ? 0 : g_slist_length (kbdConfig->options);
+	g_free (pdata->model);
+	pdata->model = g_strdup (kbdConfig->model);
 
-	XklDebug (150, "Taking %d layouts\n", pdata->numLayouts);
-	if (pdata->numLayouts != 0) {
-		GSList *theLayout = kbdConfig->layouts;
-		char **p1 = pdata->layouts =
-		    calloc ((sizeof (char *)) * pdata->numLayouts, 1);
-		char **p2 = pdata->variants =
-		    calloc ((sizeof (char *)) * pdata->numVariants, 1);
-		for (i = pdata->numLayouts; --i >= 0;) {
-			char *layout, *variant;
-			if (GSwitchItKbdConfigSplitItems
-			    (theLayout->data, &layout, &variant)
-			    && variant != NULL) {
-				*p1 =
-				    (layout ==
-				     NULL) ? NULL : strdup (layout);
-				*p2 =
-				    (variant ==
-				     NULL) ? NULL : strdup (variant);
-			} else {
-				*p1 =
-				    (theLayout->data ==
-				     NULL) ? NULL : strdup (theLayout->
-							    data);
-				*p2 = NULL;
-			}
-			XklDebug (150, "Adding [%s]/%p and [%s]/%p\n",
-				  *p1 ? *p1 : "(nil)", *p1,
-				  *p2 ? *p2 : "(nil)", *p2);
-			p1++;
-			p2++;
-			theLayout = theLayout->next;
+	/* The lists end with NULL, so a layout without a variant gets an empty one. */
+	g_strfreev (pdata->layouts);
+	g_strfreev (pdata->variants);
+	pdata->layouts = g_new0 (gchar *, numLayouts + 1);
+	pdata->variants = g_new0 (gchar *, numLayouts + 1);
+	xkl_debug (150, "Taking %u layouts\n", numLayouts);
+	for (l = kbdConfig->layouts, i = 0; l != NULL; l = l->next, i++) {
+		char *layout, *variant;
+		if (GSwitchItKbdConfigSplitItems (l->data, &layout, &variant)
+		    && variant != NULL) {
+			pdata->layouts[i] = g_strdup (layout);
+			pdata->variants[i] = g_strdup (variant);
+		} else {
+			pdata->layouts[i] = g_strdup (l->data);
+			pdata->variants[i] = g_strdup ("");
 		}
+		xkl_debug (150, "Adding [%s] and [%s]\n",
+			  pdata->layouts[i], pdata->variants[i]);
 	}
 
-	if (pdata->numOptions != 0) {
-		GSList *theOption = kbdConfig->options;
-		char **p = pdata->options =
-		    calloc ((sizeof (char *)) * pdata->numOptions, 1);
-		for (i = pdata->numOptions; --i >= 0;) {
-			char *group, *option;
-			if (GSwitchItKbdConfigSplitItems
-			    (theOption->data, &group, &option)
-			    && option != NULL)
-				*(p++) = strdup (option);
-			else
-				XklDebug (150, "Could not split [%s]\n",
-					  theOption->data);
-			theOption = theOption->next;
-		}
+	g_strfreev (pdata->options);
+	pdata->options = g_new0 (gchar *, g_slist_length (kbdConfig->options) + 1);
+	for (l = kbdConfig->options; l != NULL; l = l->next) {
+		char *group, *option;
+		if (GSwitchItKbdConfigSplitItems (l->data, &group, &option)
+		    && option != NULL)
+			pdata->options[numOptions++] = g_strdup (option);
+		else
+			xkl_debug (150, "Could not split [%s]\n",
+				  (const char *) l->data);
 	}
 }
 
@@ -426,7 +404,7 @@ _GSwitchItKbdConfigLoadParams (GSwitchItKbdConfig * kbdConfig,
 		GSwitchItKbdConfigModelSet (kbdConfig, pc);
 		g_free (pc);
 	}
-	XklDebug (150, "Loaded Kbd model: [%s]\n", kbdConfig->model);
+	xkl_debug (150, "Loaded Kbd model: [%s]\n", kbdConfig->model);
 
 	GSwitchItKbdConfigLayoutsReset (kbdConfig);
 
@@ -443,7 +421,7 @@ _GSwitchItKbdConfigLoadParams (GSwitchItKbdConfig * kbdConfig,
 	}
 
 	while (pl != NULL) {
-		XklDebug (150, "Loaded Kbd layout: [%s]\n", pl->data);
+		xkl_debug (150, "Loaded Kbd layout: [%s]\n", pl->data);
 		_GSwitchItKbdConfigLayoutsAdd (kbdConfig, pl->data);
 		pl = pl->next;
 	}
@@ -464,7 +442,7 @@ _GSwitchItKbdConfigLoadParams (GSwitchItKbdConfig * kbdConfig,
 	}
 
 	while (pl != NULL) {
-		XklDebug (150, "Loaded Kbd option: [%s]\n", pl->data);
+		xkl_debug (150, "Loaded Kbd option: [%s]\n", pl->data);
 		_GSwitchItKbdConfigOptionsAdd (kbdConfig,
 					       (const char *) pl->data);
 		pl = pl->next;
@@ -480,11 +458,11 @@ _GSwitchItKbdConfigSaveParams (GSwitchItKbdConfig * kbdConfig,
 	GSList *pl;
 
 	gconf_change_set_set_string (cs, paramNames[0], kbdConfig->model);
-	XklDebug (150, "Saved Kbd model: [%s]\n", kbdConfig->model);
+	xkl_debug (150, "Saved Kbd model: [%s]\n", kbdConfig->model);
 
 	pl = kbdConfig->layouts;
 	while (pl != NULL) {
-		XklDebug (150, "Saved Kbd layout: [%s]\n", pl->data);
+		xkl_debug (150, "Saved Kbd layout: [%s]\n", pl->data);
 		pl = pl->next;
 	}
 	gconf_change_set_set_list (cs,
@@ -492,7 +470,7 @@ _GSwitchItKbdConfigSaveParams (GSwitchItKbdConfig * kbdConfig,
 				   GCONF_VALUE_STRING, kbdConfig->layouts);
 	pl = kbdConfig->options;
 	while (pl != NULL) {
-		XklDebug (150, "Saved Kbd option: [%s]\n", pl->data);
+		xkl_debug (150, "Saved Kbd option: [%s]\n", pl->data);
 		pl = pl->next;
 	}
 	gconf_change_set_set_list (cs,
@@ -546,7 +524,7 @@ GSwitchItConfigLoadFromGConf (GSwitchItConfig * config)
 		g_error_free (gerror);
 		gerror = NULL;
 	}
-	XklDebug (150, "groupPerApp: %d\n", config->groupPerApp);
+	xkl_debug (150, "groupPerApp: %d\n", config->groupPerApp);
 
 	config->handleIndicators =
 	    gconf_client_get_bool (config->confClient,
@@ -559,7 +537,7 @@ GSwitchItConfigLoadFromGConf (GSwitchItConfig * config)
 		g_error_free (gerror);
 		gerror = NULL;
 	}
-	XklDebug (150, "handleIndicators: %d\n", config->handleIndicators);
+	xkl_debug (150, "handleIndicators: %d\n", config->handleIndicators);
 
 	config->layoutNamesAsGroupNames =
 	    gconf_client_get_bool (config->confClient,
@@ -572,7 +550,7 @@ GSwitchItConfigLoadFromGConf (GSwitchItConfig * config)
 		g_error_free (gerror);
 		gerror = NULL;
 	}
-	XklDebug (150, "layoutNamesAsGroupNames: %d\n", config->layoutNamesAsGroupNames);
+	xkl_debug (150, "layoutNamesAsGroupNames: %d\n", config->layoutNamesAsGroupNames);
 
 	config->defaultGroup =
 	    gconf_client_get_int (config->confClient,
@@ -587,9 +565,10 @@ GSwitchItConfigLoadFromGConf (GSwitchItConfig * config)
 	}
 
 	if (config->defaultGroup < -1
-	    || config->defaultGroup >= XklGetMaxNumGroups ())
+	    || (config->defaultGroup >= 0
+		&& (guint) config->defaultGroup >= xkl_engine_get_max_num_groups (GSwitchItGetEngine ())))
 		config->defaultGroup = -1;
-	XklDebug (150, "defaultGroup: %d\n", config->defaultGroup);
+	xkl_debug (150, "defaultGroup: %d\n", config->defaultGroup);
 }
 
 void
@@ -627,34 +606,34 @@ GSwitchItConfigSaveToGConf (GSwitchItConfig * config)
 gboolean
 GSwitchItConfigActivate (GSwitchItConfig * config)
 {
-	gboolean rv = TRUE;
+	XklEngine *engine = GSwitchItGetEngine ();
 
-	XklSetGroupPerApp (config->groupPerApp);
-	XklSetIndicatorsHandling (config->handleIndicators);
-	XklSetDefaultGroup (config->defaultGroup);
+	xkl_engine_set_group_per_toplevel_window (engine, config->groupPerApp);
+	xkl_engine_set_indicators_handling (engine, config->handleIndicators);
+	xkl_engine_set_default_group (engine, config->defaultGroup);
 
-	return rv;
+	return TRUE;
 }
 
 void
 GSwitchItConfigLockNextGroup (void)
 {
-	int group = XklGetNextGroup ();
-	XklLockGroup (group);
+	XklEngine *engine = GSwitchItGetEngine ();
+	xkl_engine_lock_group (engine, xkl_engine_get_next_group (engine));
 }
 
 void
-GSwitchIttConfigLockPrevGroup (void)
+GSwitchItConfigLockPrevGroup (void)
 {
-	int group = XklGetPrevGroup ();
-	XklLockGroup (group);
+	XklEngine *engine = GSwitchItGetEngine ();
+	xkl_engine_lock_group (engine, xkl_engine_get_prev_group (engine));
 }
 
 void
 GSwitchItConfigRestoreGroup (void)
 {
-	int group = XklGetRestoreGroup ();
-	XklLockGroup (group);
+	XklEngine *engine = GSwitchItGetEngine ();
+	xkl_engine_lock_group (engine, xkl_engine_get_current_window_group (engine));
 }
 
 void
@@ -723,7 +702,7 @@ GSwitchItKbdConfigLoadFromGConf (GSwitchItKbdConfig * kbdConfig)
 		g_error_free (gerror);
 		gerror = NULL;
 	}
-	XklDebug (150, "Loaded Kbd override cmd: [%s]\n",
+	xkl_debug (150, "Loaded Kbd override cmd: [%s]\n",
 		  kbdConfig->overrideSettings ? "true" : "false");
 
 	_GSwitchItKbdConfigLoadParams (kbdConfig,
@@ -740,29 +719,27 @@ GSwitchItKbdConfigLoadFromGConfBackup (GSwitchItKbdConfig * kbdConfig)
 void
 GSwitchItKbdConfigLoadFromXCurrent (GSwitchItKbdConfig * kbdConfig)
 {
-	XklConfigRec data;
-	XklConfigRecInit (&data);
-	if (XklConfigGetFromServer (&data))
-		_GSwitchItKbdConfigCopyFromXklConfig (kbdConfig, &data);
+	XklConfigRec *data = xkl_config_rec_new ();
+	if (xkl_config_rec_get_from_server (data, GSwitchItGetEngine ()))
+		_GSwitchItKbdConfigCopyFromXklConfig (kbdConfig, data);
 	else
-		XklDebug (150,
+		xkl_debug (150,
 			  "Could not load keyboard config from server: [%s]\n",
-			  XklGetLastError ());
-	XklConfigRecDestroy (&data);
+			  xkl_get_last_error ());
+	g_object_unref (data);
 }
 
 void
 GSwitchItKbdConfigLoadFromXInitial (GSwitchItKbdConfig * kbdConfig)
 {
-	XklConfigRec data;
-	XklConfigRecInit (&data);
-	if (XklConfigGetFromBackup (&data))
-		_GSwitchItKbdConfigCopyFromXklConfig (kbdConfig, &data);
+	XklConfigRec *data = xkl_config_rec_new ();
+	if (xkl_config_rec_get_from_backup (data, GSwitchItGetEngine ()))
+		_GSwitchItKbdConfigCopyFromXklConfig (kbdConfig, data);
 	else
-		XklDebug (150,
+		xkl_debug (150,
 			  "Could not load keyboard config from backup: [%s]\n",
-			  XklGetLastError ());
-	XklConfigRecDestroy (&data);
+			  xkl_get_last_error ());
+	g_object_unref (data);
 }
 
 gboolean
@@ -790,7 +767,7 @@ GSwitchItKbdConfigSaveToGConf (GSwitchItKbdConfig * kbdConfig)
 	gconf_change_set_set_bool (cs,
 				   GSWITCHIT_KBD_CONFIG_KEY_OVERRIDE_SETTINGS,
 				   kbdConfig->overrideSettings);
-	XklDebug (150, "Saved Kbd override cmd: [%s]\n",
+	xkl_debug (150, "Saved Kbd override cmd: [%s]\n",
 		  kbdConfig->overrideSettings ? "true" : "false");
 
 	_GSwitchItKbdConfigSaveParams (kbdConfig, cs,
@@ -899,13 +876,12 @@ GSwitchItKbdConfigActivate (GSwitchItKbdConfig * kbdConfig)
 {
 	gboolean rv;
 
-	XklConfigRec data;
-	XklConfigRecInit (&data);
+	XklConfigRec *data = xkl_config_rec_new ();
 
-	_GSwitchItKbdConfigCopyToXklConfig (kbdConfig, &data);
+	_GSwitchItKbdConfigCopyToXklConfig (kbdConfig, data);
 
-	rv = XklConfigActivate (&data);
-	XklConfigRecDestroy (&data);
+	rv = xkl_config_rec_activate (data, GSwitchItGetEngine ());
+	g_object_unref (data);
 
 	return rv;
 }
@@ -940,7 +916,7 @@ GSwitchItAppletConfigFreeImages (GSwitchItAppletConfig * appletConfig)
 		pi = GDK_PIXBUF (imgNode->data);
 		/* It can be NULL - some images may be missing */
 		if (pi != NULL) {
-			gdk_pixbuf_unref (pi);
+			g_object_unref (pi);
 		}
 		appletConfig->images = g_slist_remove_link (appletConfig->images, imgNode);
 		g_slist_free_1 (imgNode);
@@ -959,8 +935,8 @@ GSwitchItAppletConfigGetImagesFile (GSwitchItAppletConfig *
 	if (!appletConfig->showFlags)
 		return NULL;
 
-	if ((kbdConfig->layouts != NULL) &&
-	    (g_slist_length (kbdConfig->layouts) > group)) {
+	if (group >= 0 &&
+	    g_slist_length (kbdConfig->layouts) > (guint) group) {
 		char *fullLayoutName =
 		    (char *) g_slist_nth_data (kbdConfig->layouts, group);
 
@@ -998,7 +974,7 @@ GSwitchItAppletConfigLoadImages (GSwitchItAppletConfig * appletConfig,
 	if (!appletConfig->showFlags)
 		return;
 
-	for (i = XklGetMaxNumGroups (); --i >= 0;) {
+	for (i = (gint) xkl_engine_get_max_num_groups (GSwitchItGetEngine ()); --i >= 0;) {
 		GdkPixbuf *image = NULL;
 		char *imageFile =
 		    GSwitchItAppletConfigGetImagesFile (appletConfig,
@@ -1024,7 +1000,7 @@ GSwitchItAppletConfigLoadImages (GSwitchItAppletConfig * appletConfig,
 				gtk_widget_show (dialog);
 				g_error_free (err);
 			}
-			XklDebug (150,
+			xkl_debug (150,
 				  "Image %d[%s] loaded -> %p[%dx%d]\n",
 				  i, imageFile, image,
 				  gdk_pixbuf_get_width (image),
@@ -1184,7 +1160,7 @@ GSwitchItAppletConfigSaveToGConf (GSwitchItAppletConfig * appletConfig)
 void
 GSwitchItAppletConfigActivate (GSwitchItAppletConfig * appletConfig)
 {
-	XklSetSecondaryGroupsMask (appletConfig->secondaryGroupsMask);
+	xkl_engine_set_secondary_groups_mask (GSwitchItGetEngine (), (guint) appletConfig->secondaryGroupsMask);
 }
 
 void
@@ -1204,7 +1180,7 @@ GSwitchItAppletConfigStopListen (GSwitchItAppletConfig * appletConfig)
 					&appletConfig->configListenerId);
 }
 
-Bool
+gboolean
 GSwitchItKbdConfigGetDescriptions (const char *name,
 				char **layoutShortDescr,
 				char **layoutDescr,
@@ -1238,52 +1214,52 @@ GSwitchItKbdConfigFormatFullLayout (const char *layoutDescr,
 GSList *
 GSwitchItConfigLoadGroupDescriptionsUtf8 (GSwitchItConfig * config)
 {
-	int i;
-	const char **pNativeNames = XklGetGroupNames ();
+	XklEngine *engine = GSwitchItGetEngine ();
+	guint numGroups = xkl_engine_get_num_groups (engine);
+	const gchar **pNativeNames = xkl_engine_get_groups_names (engine);
 	GSList *rv = NULL;
-	if ((XklGetBackendFeatures() & XKLF_MULTIPLE_LAYOUTS_SUPPORTED) && 
+	guint i;
+
+	if ((xkl_engine_get_features (engine) & XKLF_MULTIPLE_LAYOUTS_SUPPORTED) &&
 	    config->layoutNamesAsGroupNames) {
-		XklConfigRec xklConfig;
-		XklConfigRecInit (&xklConfig);
-		if (XklConfigGetFromServer (&xklConfig)) {
-			char **pl = xklConfig.layouts;
-			char **pv = xklConfig.variants;
-			for (i = xklConfig.numLayouts; --i >= 0;) {
+		XklConfigRec *xklConfig = xkl_config_rec_new ();
+		if (xkl_config_rec_get_from_server (xklConfig, engine)) {
+			gchar **pl = xklConfig->layouts;
+			gchar **pv = xklConfig->variants;
+			for (; pl != NULL && *pl != NULL; pl++) {
 				char *lSDescr;
 				char *lDescr;
 				char *vSDescr;
 				char *vDescr;
+				const char *variant = (pv != NULL && *pv != NULL) ? *pv++ : NULL;
+
+				if (variant != NULL && *variant == '\0')
+					variant = NULL;
 				if (_GSwitchItKbdConfigGetDescriptions
-				    (*pl++, *pv++, &lSDescr, &lDescr,
-				     &vSDescr, &vDescr)) {
-					char *nameUtf =
-					    g_locale_to_utf8
-					    (GSwitchItKbdConfigFormatFullLayout
-					     (lDescr, vDescr), -1, NULL,
-					     NULL, NULL);
-					rv = g_slist_append (rv, nameUtf);
-				} else {
+				    (*pl, variant, &lSDescr, &lDescr,
+				     &vSDescr, &vDescr))
+					rv = g_slist_append (rv, g_strdup (GSwitchItKbdConfigFormatFullLayout (lDescr, vDescr)));
+				else
 					rv = g_slist_append (rv, g_strdup(""));
-				}
 			}
 		}
-		XklConfigRecDestroy (&xklConfig);
+		g_object_unref (xklConfig);
 		/* Worst case - multiple layous - but SOME of them are multigrouped :((( 
 		   We cannot do much - just add empty descriptions. 
 		   The UI is going to be messy. 
 		   Canadian layouts are famous for this sh.t. */
-		if (g_slist_length (rv) != XklGetNumGroups())
+		if (g_slist_length (rv) != numGroups)
 		{
-			XklDebug (0, "The mismatch between "
-				  "the number of groups: %d and number of layouts: %d\n",
-				  XklGetNumGroups(), g_slist_length (rv));
-			for (i = XklGetNumGroups() - g_slist_length (rv); --i>=0;)
+			xkl_debug (0, "The mismatch between "
+				  "the number of groups: %u and number of layouts: %u\n",
+				  numGroups, g_slist_length (rv));
+			for (i = g_slist_length (rv); i < numGroups; i++)
 				rv = g_slist_append (rv, g_strdup(""));
 		}
 	}
 	if (rv == NULL)
-		for (i = XklGetNumGroups (); --i >= 0;)
-			rv = g_slist_append (rv, g_strdup (*pNativeNames++));
+		for (i = 0; i < numGroups; i++)
+			rv = g_slist_append (rv, g_strdup (pNativeNames[i]));
 
 	return rv;
 }

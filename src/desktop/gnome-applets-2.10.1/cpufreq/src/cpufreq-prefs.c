@@ -254,7 +254,7 @@ cpufreq_prefs_response_cb (GtkDialog *dialog, gint response, gpointer gdata)
 	   }
 }
 
-void
+static void
 cpufreq_prefs_cpu_combo_setup (GtkWidget *cpu_number, CPUFreqApplet *applet)
 {
 	   GtkListStore    *model;
@@ -295,7 +295,7 @@ cpufreq_prefs_cpu_combo_setup (GtkWidget *cpu_number, CPUFreqApplet *applet)
 						    cpufreq_key_is_writable (applet, "cpu"));
 }
 
-void
+static void
 cpufreq_prefs_show_mode_combo_setup (GtkWidget *show_mode, CPUFreqApplet *applet)
 {
 	   GtkListStore    *model;

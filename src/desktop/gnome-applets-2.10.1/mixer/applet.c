@@ -26,19 +26,10 @@
 
 #include <string.h>
 
-#include <glib-object.h>
 #include <gdk/gdkkeysyms.h>
-
-#include <gtk/gtkbutton.h>
-#include <gtk/gtkicontheme.h>
-#include <gtk/gtkmessagedialog.h>
-#include <gtk/gtkrange.h>
-#include <gtk/gtktooltips.h>
-#include <gtk/gtkwidget.h>
-
+#include <gtk/gtk.h>
 #include <gconf/gconf-client.h>
-
-#include <libgnome/gnome-help.h>
+#include <libgnomeui/gnome-help.h>
 
 #include "applet.h"
 #include "keys.h"
@@ -72,7 +63,8 @@ static void	gnome_volume_applet_size	(PanelApplet *applet,
 
 static void	gnome_volume_applet_refresh	(GnomeVolumeApplet *applet,
 						 gboolean           force_refresh);
-static gboolean	cb_check			(gpointer   data);
+static void	cb_mixer			(GvaMixer *mixer,
+						 gpointer  data);
 
 static void	cb_volume			(GtkAdjustment *adj,
 						 gpointer   data);
@@ -94,105 +86,35 @@ static void	cb_ui_event			(BonoboUIComponent *comp,
 static void	cb_theme_change                (GtkIconTheme *icon_theme,
 						gpointer      data);
 
-static PanelAppletClass *parent_class = NULL;
-static struct {
-  gchar *filename;
-  GdkPixbuf *pixbuf;
-} pix[] = {
-  { "stock_volume-mute", NULL },
-  { "stock_volume-0",    NULL },
-  { "stock_volume-min",  NULL },
-  { "stock_volume-med",  NULL },
-  { "stock_volume-max",  NULL },
-  { NULL, NULL }
+static const gchar *const icon_names[GNOME_VOLUME_APPLET_NUM_ICONS] = {
+  "stock_volume-mute",
+  "stock_volume-0",
+  "stock_volume-min",
+  "stock_volume-med",
+  "stock_volume-max"
 };
 
-GType
-gnome_volume_applet_get_type (void)
-{
-  static GType gnome_volume_applet_type = 0;
-
-  if (!gnome_volume_applet_type) {
-    static const GTypeInfo gnome_volume_applet_info = {
-      sizeof (GnomeVolumeAppletClass),
-      NULL,
-      NULL,
-      (GClassInitFunc) gnome_volume_applet_class_init,
-      NULL,
-      NULL,
-      sizeof (GnomeVolumeApplet),
-      0,
-      (GInstanceInitFunc) gnome_volume_applet_init,
-      NULL
-    };
-
-    gnome_volume_applet_type =
-	g_type_register_static (PANEL_TYPE_APPLET, 
-				"GnomeVolumeApplet",
-				&gnome_volume_applet_info, 0);
-  }
-
-  return gnome_volume_applet_type;
-}
-
-/*
- * Hi, I'm slow.
- */
-
-static inline void
-flip_byte (guchar *one, guchar *two)
-{
-  gint temp;
-
-  temp = *one;
-  *one = *two;
-  *two = temp;
-}
-
-static inline void
-flip_pixel (guchar *line, gint pixel, gint width, gint bpp)
-{
-  gint n;
-
-  for (n = 0; n < bpp; n++) {
-    flip_byte (&line[pixel * bpp + n], &line[(width - 1 - pixel) * bpp + n]);
-  }
-}
-
-static void
-flip (GdkPixbuf *pix)
-{
-  gint w = gdk_pixbuf_get_width (pix),
-       h = gdk_pixbuf_get_height (pix),
-       x, y, stride = gdk_pixbuf_get_rowstride (pix),
-       bpp = gdk_pixbuf_get_n_channels (pix);
-  guchar *data = gdk_pixbuf_get_pixels (pix);
-
-  for (y = 0; y < h; y++) {
-    for (x = 0; x < (w / 2); x++) {
-      flip_pixel (data, x, w, bpp);
-    }
-    data += stride;
-  }
-}
+G_DEFINE_TYPE (GnomeVolumeApplet, gnome_volume_applet, PANEL_TYPE_APPLET)
 
 static void
 init_pixbufs (GnomeVolumeApplet *applet)
 {
   gint n;
-  
-  for (n = 0; pix[n].filename != NULL; n++) {
-    if (pix[n].pixbuf)
-      g_object_unref (pix[n].pixbuf);
-    
-    pix[n].pixbuf = gtk_icon_theme_load_icon (
+
+  for (n = 0; n < GNOME_VOLUME_APPLET_NUM_ICONS; n++) {
+    g_clear_object (&applet->pixbufs[n]);
+    applet->pixbufs[n] = gtk_icon_theme_load_icon (
       	    applet->icon_theme,
-      	    pix[n].filename,
+      	    icon_names[n],
       	    panel_applet_get_size (&applet->parent),
       	    0,
       	    NULL);
-    if (gtk_widget_get_default_direction () == GTK_TEXT_DIR_RTL) {
-      flip (pix[n].pixbuf);
+    if (applet->pixbufs[n] &&
+	gtk_widget_get_default_direction () == GTK_TEXT_DIR_RTL) {
+      GdkPixbuf *flipped = gdk_pixbuf_flip (applet->pixbufs[n], TRUE);
+
+      g_object_unref (applet->pixbufs[n]);
+      applet->pixbufs[n] = flipped;
     }
   }
 }
@@ -203,8 +125,6 @@ gnome_volume_applet_class_init (GnomeVolumeAppletClass *klass)
   GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *gtkwidget_class = GTK_WIDGET_CLASS (klass);
   PanelAppletClass *panelapplet_class = PANEL_APPLET_CLASS (klass);
-
-  parent_class = g_type_class_ref (PANEL_TYPE_APPLET);
 
   gobject_class->dispose = gnome_volume_applet_dispose;
   gtkwidget_class->key_press_event = gnome_volume_applet_key;
@@ -225,12 +145,13 @@ gnome_volume_applet_init (GnomeVolumeApplet *applet)
   GtkWidget *image;
   GtkTooltips *tooltips;
 
-  applet->timeout = 0;
-  applet->elements = NULL;
   applet->client = gconf_client_get_default ();
   applet->mixer = NULL;
   applet->track = NULL;
   applet->lock = FALSE;
+  applet->adjustment = GTK_ADJUSTMENT (g_object_ref_sink (gtk_adjustment_new (0, 0, 100, 2, 10, 0)));
+  g_signal_connect (applet->adjustment, "value-changed",
+		    G_CALLBACK (cb_volume), applet);
   applet->state = -1;
   applet->prefs = NULL;
   applet->icon_theme = gtk_icon_theme_get_default ();
@@ -266,102 +187,34 @@ gnome_volume_applet_init (GnomeVolumeApplet *applet)
 			  PANEL_APPLET_EXPAND_MINOR);
 }
 
-static GstMixerTrack *
-select_track (GstElement *element,
-	      const char *active_track_name)
+static const MixerDevice *
+current_device (GnomeVolumeApplet *applet)
 {
-  const GList *tracks, *l;
-  GstMixerTrack *active_track;
-
-  gst_element_set_state (element, GST_STATE_READY);
-  tracks = gst_mixer_list_tracks (GST_MIXER (element));
-
-  active_track = NULL;
-  for (l = tracks; l; l = l->next) {
-    GstMixerTrack *track = l->data;
-
-    if (!track->num_channels)
-      continue;
-
-    if (!active_track)
-      active_track = track;
-
-    if (GST_MIXER_TRACK_HAS_FLAG (track, GST_MIXER_TRACK_MASTER))
-      active_track = track;
-
-    if (active_track_name && !strcmp (track->label, active_track_name)) {
-      active_track = track;
-      break;
-    }
-  }
-
-  if (!active_track)
-    gst_element_set_state (element, GST_STATE_NULL);
-
-  return active_track;
+  return applet->mixer ?
+      gva_mixer_get_device (applet->mixer, applet->kind, applet->track) : NULL;
 }
 
-static gboolean
-select_element_and_track (GnomeVolumeApplet *applet,
-			  GList             *elements,
-			  const char        *active_element_name,
-			  const char        *active_track_name)
+static void
+read_settings (GnomeVolumeApplet *applet)
 {
-  GList *l;
-  GstElement *active_element;
-  GstMixerTrack *active_track;
+  gchar *element;
 
-  applet->elements = elements;
+  element = panel_applet_gconf_get_string (PANEL_APPLET (applet),
+					   GNOME_VOLUME_APPLET_KEY_ACTIVE_ELEMENT,
+					   NULL);
+  applet->kind = g_strcmp0 (element, GNOME_VOLUME_APPLET_ELEMENT_RECORDING) ?
+      MIXER_PLAYBACK : MIXER_RECORDING;
+  g_free (element);
 
-  active_element = NULL;
-  if (active_element_name) {
-    for (l = elements; l; l = l->next) {
-      GstElement *element = l->data;
-      const char *element_name;
-
-      element_name = g_object_get_data (G_OBJECT (element),
-				      "gnome-volume-applet-name");
-
-      if (!strcmp (element_name, active_element_name)) {
-	active_element = element;
-	break;
-      }
-    }
-  }
-
-  active_track = NULL;
-  if (active_element)
-    active_track = select_track (active_element, active_track_name);
-
-  if (!active_track) {
-    active_element = NULL;
-    for (l = elements; l; l = l->next) {
-      GstElement *element = l->data;
-
-      if ((active_track = select_track (element, active_track_name))) {
-	active_element = element;
-	break;
-      }
-    }
-  }
-
-  if (!active_element)
-    return FALSE;
-
-  applet->mixer = g_object_ref (active_element);
-  applet->track = g_object_ref (active_track);
-  g_assert (applet->track->num_channels != 0);
-
-  return TRUE;
+  g_free (applet->track);
+  applet->track = panel_applet_gconf_get_string (PANEL_APPLET (applet),
+						 GNOME_VOLUME_APPLET_KEY_ACTIVE_TRACK,
+						 NULL);
 }
 
-gboolean
-gnome_volume_applet_setup (GnomeVolumeApplet *applet,
-			   GList *elements)
+void
+gnome_volume_applet_setup (GnomeVolumeApplet *applet)
 {
-  GConfValue *value;
-  GtkObject *adj;
-  gint page;
   BonoboUIComponent *component;
   static const BonoboUIVerb verbs[] = {
     BONOBO_UI_UNSAFE_VERB ("RunMixer", cb_verb),
@@ -372,51 +225,13 @@ gnome_volume_applet_setup (GnomeVolumeApplet *applet,
     BONOBO_UI_VERB_END
   };
   gchar *key;
-  gchar *active_element_name;
-  gchar *active_track_name;
 
-  active_element_name = panel_applet_gconf_get_string (PANEL_APPLET (applet),
-						       GNOME_VOLUME_APPLET_KEY_ACTIVE_ELEMENT,
-						       NULL);
+  read_settings (applet);
+  applet->mixer = gva_mixer_new ();
+  g_signal_connect (applet->mixer, "changed", G_CALLBACK (cb_mixer), applet);
 
-  active_track_name = panel_applet_gconf_get_string (PANEL_APPLET (applet),
-						     GNOME_VOLUME_APPLET_KEY_ACTIVE_TRACK,
-						     NULL);
-
-  if (!select_element_and_track (applet, elements, active_element_name, active_track_name)) {
-    GtkWidget *dialog;
-
-    g_free (active_element_name);
-    g_free (active_track_name);
-
-    dialog = gtk_message_dialog_new (NULL, 0, GTK_MESSAGE_ERROR,
-				     GTK_BUTTONS_CLOSE,
-				     _("No volume control elements and/or devices found."));
-    gtk_widget_show (dialog);
-    gtk_dialog_run (GTK_DIALOG (dialog));
-    gtk_widget_destroy (dialog);
-
-    return FALSE;
-  }
-
-  g_free (active_element_name);
-  g_free (active_track_name);
-
-  /* tell the dock */
-  page = (applet->track->max_volume - applet->track->min_volume) / 10;
-  adj = gtk_adjustment_new (0, applet->track->min_volume,
-			    applet->track->max_volume,
-			    (page / 5 > 0) ? page / 5 : 1,
-			    page, 0);
   gnome_volume_applet_orientation (PANEL_APPLET (applet),
 				   panel_applet_get_orient (PANEL_APPLET (applet)));
-  gnome_volume_applet_dock_change (applet->dock,
-				   GTK_ADJUSTMENT (adj));
-  g_signal_connect (adj, "value-changed",
-		    G_CALLBACK (cb_volume), applet);
-
-  gnome_volume_applet_refresh (applet, FALSE);
-  applet->timeout = g_timeout_add (100, cb_check, applet);
 
   /* menu - done here because bonobo is intialized now */
   panel_applet_setup_menu_from_file (PANEL_APPLET (applet), 
@@ -426,65 +241,61 @@ gnome_volume_applet_setup (GnomeVolumeApplet *applet,
   component = panel_applet_get_popup_component (PANEL_APPLET (applet));
   g_signal_connect (component, "ui-event", G_CALLBACK (cb_ui_event), applet);
 
-  /* gconf */
-  key = panel_applet_gconf_get_full_key (PANEL_APPLET (applet),
-				GNOME_VOLUME_APPLET_KEY_ACTIVE_ELEMENT);
-#if 0
-  gconf_client_add_dir (applet->client, key,
-			GCONF_CLIENT_PRELOAD_RECURSIVE, NULL);
-#endif
-  gconf_client_notify_add (applet->client, key,
-			   cb_gconf, applet, NULL, NULL);
-  g_free (key);
-  key = panel_applet_gconf_get_full_key (PANEL_APPLET (applet),
-                                GNOME_VOLUME_APPLET_KEY_ACTIVE_TRACK);
-  gconf_client_notify_add (applet->client, key,
-                           cb_gconf, applet, NULL, NULL);
+  gnome_volume_applet_refresh (applet, FALSE);
+
+  /* gconf. The panel already follows the folder of the applet's settings. */
+  key = panel_applet_get_preferences_key (PANEL_APPLET (applet));
+  if (key)
+    applet->notify_id = gconf_client_notify_add (applet->client, key,
+						 cb_gconf, applet, NULL, NULL);
   g_free (key);
 
   gtk_widget_show (GTK_WIDGET (applet));
-
-  return TRUE;
 }
 
 static void
 gnome_volume_applet_dispose (GObject *object)
 {
   GnomeVolumeApplet *applet = GNOME_VOLUME_APPLET (object);
+  gint n;
 
   gnome_volume_applet_popdown_dock (applet);
 
-  if (applet->elements) {
-    GList *item;
-
-    for (item = applet->elements; item != NULL; item = item->next) {
-      GstElement *element = GST_ELEMENT (item->data);
-
-      gst_element_set_state (element, GST_STATE_NULL);
-      g_free (g_object_get_data (G_OBJECT (element),
-				 "gnome-volume-applet-name"));
-      gst_object_unref (GST_OBJECT (element));
-    }
-    g_list_free (applet->elements);
-    applet->elements = NULL;
+  if (applet->notify_id) {
+    gconf_client_notify_remove (applet->client, applet->notify_id);
+    applet->notify_id = 0;
   }
-
-  if (applet->track) {
-    g_object_unref (G_OBJECT (applet->track));
-    applet->track = NULL;
-  }
+  g_clear_object (&applet->client);
 
   if (applet->mixer) {
-    gst_object_unref (GST_OBJECT (applet->mixer));
-    applet->mixer = NULL;
+    g_signal_handlers_disconnect_by_data (applet->mixer, applet);
+    g_clear_object (&applet->mixer);
   }
 
-  if (applet->timeout) {
-    g_source_remove (applet->timeout);
-    applet->timeout = 0;
+  if (applet->prefs)
+    gtk_widget_destroy (applet->prefs);
+
+  if (applet->dock) {
+    gtk_widget_destroy (GTK_WIDGET (applet->dock));
+    applet->dock = NULL;
   }
 
-  G_OBJECT_CLASS (parent_class)->dispose (object);
+  if (applet->adjustment) {
+    g_signal_handlers_disconnect_by_data (applet->adjustment, applet);
+    g_clear_object (&applet->adjustment);
+  }
+
+  if (applet->icon_theme) {
+    g_signal_handlers_disconnect_by_data (applet->icon_theme, applet);
+    applet->icon_theme = NULL;
+  }
+
+  for (n = 0; n < GNOME_VOLUME_APPLET_NUM_ICONS; n++)
+    g_clear_object (&applet->pixbufs[n]);
+
+  g_clear_pointer (&applet->track, g_free);
+
+  G_OBJECT_CLASS (gnome_volume_applet_parent_class)->dispose (object);
 }
 
 /*
@@ -608,25 +419,10 @@ gnome_volume_applet_pop_dock (GnomeVolumeApplet *applet)
 static void
 gnome_volume_applet_toggle_mute (GnomeVolumeApplet *applet)
 {
-  BonoboUIComponent *component;
-  gboolean mute = applet->state & 1;
-  GtkAdjustment *adj = gtk_range_get_adjustment (applet->dock->scale);
+  const MixerDevice *device = current_device (applet);
 
-  gst_mixer_set_mute (applet->mixer, applet->track, !mute);
-  if (mute) {
-    /* sync back actual volume */
-    cb_volume (adj, applet);
-  }
-
-  /* update component */
-  component = panel_applet_get_popup_component (PANEL_APPLET (applet));
-  bonobo_ui_component_set_prop (component,
-			        "/commands/Mute",
-			        "state", mute ? "1" : "0", NULL);
-
-  /* update graphic - this should happen automagically after the next
-   * idle call, but apparently doesn't for some people... */
-  gnome_volume_applet_refresh (applet, FALSE);
+  if (device)
+    gva_mixer_set_mute (applet->mixer, device, !device->mute);
 }
 
 /*
@@ -670,20 +466,10 @@ gnome_volume_applet_scroll (GtkWidget      *widget,
     switch (event->direction) {
       case GDK_SCROLL_UP:
       case GDK_SCROLL_DOWN: {
-        GtkAdjustment *adj = gtk_range_get_adjustment (applet->dock->scale);
-        gint volume = adj->value;
+        GtkAdjustment *adj = applet->adjustment;
 
-        if (event->direction == GDK_SCROLL_UP) {
-          volume += adj->step_increment;
-          if (volume > adj->upper)
-            volume = adj->upper;
-        } else {
-          volume -= adj->step_increment;
-          if (volume < adj->lower)
-            volume = adj->lower;
-        }
-
-        gtk_range_set_value (applet->dock->scale, volume);
+        gtk_adjustment_set_value (adj, adj->value +
+	    (event->direction == GDK_SCROLL_UP ? 1 : -1) * adj->step_increment);
         return TRUE;
       }
       default:
@@ -691,7 +477,7 @@ gnome_volume_applet_scroll (GtkWidget      *widget,
     }
   }
 
-  return GTK_WIDGET_CLASS (parent_class)->scroll_event (widget, event);
+  return GTK_WIDGET_CLASS (gnome_volume_applet_parent_class)->scroll_event (widget, event);
 }
 
 static gboolean
@@ -731,8 +517,8 @@ gnome_volume_applet_button (GtkWidget      *widget,
     }
   }
 
-  if (GTK_WIDGET_CLASS (parent_class)->button_press_event)
-    return GTK_WIDGET_CLASS (parent_class)->button_press_event (widget, event);
+  if (GTK_WIDGET_CLASS (gnome_volume_applet_parent_class)->button_press_event)
+    return GTK_WIDGET_CLASS (gnome_volume_applet_parent_class)->button_press_event (widget, event);
 
   return FALSE;
 }
@@ -771,32 +557,22 @@ gnome_volume_applet_key (GtkWidget   *widget,
     case GDK_Page_Down:
     case GDK_Up:
     case GDK_Down: {
-      GtkAdjustment *adj = gtk_range_get_adjustment (applet->dock->scale);
-      gint volume = adj->value, increment;
+      GtkAdjustment *adj = applet->adjustment;
+      gdouble increment =
+	  (event->keyval == GDK_Up || event->keyval == GDK_Down) ?
+	  adj->step_increment : adj->page_increment;
 
-      if (event->keyval == GDK_Up || event->keyval == GDK_Down)
-        increment = adj->step_increment;
-      else
-        increment = adj->page_increment;
+      if (event->keyval == GDK_Page_Down || event->keyval == GDK_Down)
+        increment = -increment;
 
-      if (event->keyval == GDK_Page_Up || event->keyval == GDK_Up) {
-        volume += increment;
-        if (volume > adj->upper)
-          volume = adj->upper;
-      } else {
-        volume -= increment;
-        if (volume < adj->lower)
-          volume = adj->lower;
-      }
-
-      gtk_range_set_value (applet->dock->scale, volume);
+      gtk_adjustment_set_value (adj, adj->value + increment);
       return TRUE;
     }
     default:
       break;
   }
 
-  return GTK_WIDGET_CLASS (parent_class)->key_press_event (widget, event);
+  return GTK_WIDGET_CLASS (gnome_volume_applet_parent_class)->key_press_event (widget, event);
 }
 
 /*
@@ -808,12 +584,10 @@ gnome_volume_applet_orientation	(PanelApplet *_applet,
 				 PanelAppletOrient orientation)
 {
   GnomeVolumeApplet *applet = GNOME_VOLUME_APPLET (_applet);
-  GtkAdjustment *adj = NULL;
   GtkWidget *dock;
 
   if (applet->dock) {
-    adj = gtk_range_get_adjustment (applet->dock->scale);
-    g_object_ref (G_OBJECT (adj));
+    gnome_volume_applet_popdown_dock (applet);
     /* FIXME:
      * - we need to unset the parent in some way, because else Gtk+
      *    thinks that the child of the applet (image) is us (dock),
@@ -822,14 +596,14 @@ gnome_volume_applet_orientation	(PanelApplet *_applet,
     gtk_widget_destroy (GTK_WIDGET (applet->dock));
   }
   dock = gnome_volume_applet_dock_new (IS_PANEL_HORIZONTAL (orientation) ?
-      GTK_ORIENTATION_VERTICAL : GTK_ORIENTATION_HORIZONTAL);
+      GTK_ORIENTATION_VERTICAL : GTK_ORIENTATION_HORIZONTAL,
+      applet->adjustment);
   /* parent, for signal forwarding */
   gtk_widget_set_parent (dock, GTK_WIDGET (applet));
   applet->dock = GNOME_VOLUME_APPLET_DOCK (dock);
-  gnome_volume_applet_dock_change (applet->dock, adj);
 
-  if (PANEL_APPLET_CLASS (parent_class)->change_orient)
-    PANEL_APPLET_CLASS (parent_class)->change_orient (_applet, orientation);
+  if (PANEL_APPLET_CLASS (gnome_volume_applet_parent_class)->change_orient)
+    PANEL_APPLET_CLASS (gnome_volume_applet_parent_class)->change_orient (_applet, orientation);
 }
 
 static void
@@ -839,8 +613,8 @@ gnome_volume_applet_size (PanelApplet *applet,
   init_pixbufs (GNOME_VOLUME_APPLET (applet));
   gnome_volume_applet_refresh (GNOME_VOLUME_APPLET (applet), TRUE);
 
-  if (PANEL_APPLET_CLASS (parent_class)->change_size)
-    PANEL_APPLET_CLASS (parent_class)->change_size (applet, size);
+  if (PANEL_APPLET_CLASS (gnome_volume_applet_parent_class)->change_size)
+    PANEL_APPLET_CLASS (gnome_volume_applet_parent_class)->change_size (applet, size);
 }
 
 static void
@@ -886,23 +660,17 @@ cb_volume (GtkAdjustment *adj,
 	   gpointer data)
 {
   GnomeVolumeApplet *applet = data;
-  gint *volumes, n;
+  const MixerDevice *device = current_device (applet);
 
-  if (applet->lock)
+  if (applet->lock || !device)
     return;
-  applet->lock = TRUE;
 
-  volumes = g_new (gint, applet->track->num_channels);
-  for (n = 0; n < applet->track->num_channels; n++)
-    volumes[n] = gtk_adjustment_get_value (adj);
-  gst_mixer_set_volume (applet->mixer, applet->track, volumes);
-  g_free (volumes);
-
-  applet->lock = FALSE;
+  gva_mixer_set_volume (applet->mixer, device,
+			(guint32) (gtk_adjustment_get_value (adj) + 0.5));
 }
 
 /*
- * Automatic timer. Check for changes.
+ * Show the state of the device.
  */
 
 #define STATE(vol,m) ((vol << 1) | (m ? 1 : 0))
@@ -912,47 +680,23 @@ gnome_volume_applet_refresh (GnomeVolumeApplet *applet,
 			     gboolean           force_refresh)
 {
   BonoboUIComponent *component;
-  GdkPixbuf *pixbuf;
-  gint n, *volumes, volume = 0, orig_vol;
+  const MixerDevice *device = current_device (applet);
+  gint n, volume;
   gboolean mute;
 
-  /* build-up phase */
-  if (!applet->track)
-    return;
-
-  volumes = g_new (gint, applet->track->num_channels);
-  gst_mixer_get_volume (applet->mixer, applet->track, volumes);
-  for (n = 0; n < applet->track->num_channels; n++)
-    volume += volumes[n];
-  g_free (volumes);
-  mute = GST_MIXER_TRACK_HAS_FLAG (applet->track,
-				   GST_MIXER_TRACK_MUTE);
-  if (volume == 0)
-    mute = TRUE;
-  orig_vol = volume;
-  volume /= applet->track->num_channels;
-
-  n = 4 * volume / (applet->track->max_volume -
-      applet->track->min_volume) + 1;
-  if (n <= 0)
-    n = 1;
-  if (n >= 5)
-    n = 4;
+  volume = device ? (gint) gva_mixer_get_volume (device) : 0;
+  mute = !device || device->mute || volume == 0;
+  n = CLAMP (4 * volume / 100 + 1, 1, 4);
 
   if ((STATE (n, mute) != applet->state) || force_refresh) {
-    if (mute)
-      pixbuf = pix[0].pixbuf;
-    else
-      pixbuf = pix[n].pixbuf;
-
-    gtk_image_set_from_pixbuf (applet->image, pixbuf);
+    gtk_image_set_from_pixbuf (applet->image, applet->pixbufs[mute ? 0 : n]);
 
     applet->state = STATE (n, mute);
   }
 
   applet->lock = TRUE;
-  if (orig_vol > 0)
-    gtk_range_set_value (applet->dock->scale, volume);
+  if (volume > 0)
+    gtk_adjustment_set_value (applet->adjustment, volume);
   applet->lock = FALSE;
 
   /* update mute status (bonobo) */
@@ -962,12 +706,11 @@ gnome_volume_applet_refresh (GnomeVolumeApplet *applet,
 				"state", mute ? "1" : "0", NULL);
 }
 
-static gboolean
-cb_check (gpointer data)
+static void
+cb_mixer (GvaMixer *mixer,
+	  gpointer  data)
 {
   gnome_volume_applet_refresh (GNOME_VOLUME_APPLET (data), FALSE);
-
-  return TRUE;
 }
 
 /*
@@ -981,96 +724,15 @@ cb_gconf (GConfClient *client,
 	  gpointer     data)
 {
   GnomeVolumeApplet *applet = data;
-  GConfValue *value;
-  const gchar *str, *key;
-  const GList *item;
-  GstMixerTrack *active_track = NULL;
-  gboolean newdevice = FALSE;
-  gchar *keyroot;
 
-  keyroot = panel_applet_gconf_get_full_key (PANEL_APPLET (applet), "");
-  key = gconf_entry_get_key (entry);
-  if (strncmp (key, keyroot, strlen (keyroot))) {
-    g_free (keyroot);
-    return;
-  }
-  key += strlen (keyroot);
-  g_free (keyroot);
+  read_settings (applet);
+  gnome_volume_applet_refresh (applet, FALSE);
 
-  if ((value = gconf_entry_get_value (entry)) != NULL &&
-      (value->type == GCONF_VALUE_STRING) &&
-      (str = gconf_value_get_string (value)) != NULL) {
-    if (!strcmp (key, GNOME_VOLUME_APPLET_KEY_ACTIVE_ELEMENT)) {
-      for (item = applet->elements; item != NULL; item = item->next) {
-        gchar *cur_el_str = g_object_get_data (item->data,
-					       "gnome-volume-applet-name");
-
-        if (!strcmp (cur_el_str, str)) {
-          GstElement *old_element = GST_ELEMENT (applet->mixer);
-
-          /* change element */
-          if (gst_element_set_state (item->data,
-				GST_STATE_READY) != GST_STATE_SUCCESS)
-            continue;
-          gst_object_replace ((GstObject **) &applet->mixer, item->data);
-          gst_element_set_state (old_element, GST_STATE_NULL);
-
-          newdevice = TRUE;
-          if (gst_mixer_list_tracks (applet->mixer)) {
-            active_track = gst_mixer_list_tracks (applet->mixer)->data;
-          }
-          str = applet->track->label;
-          break;
-        }
-      }
-    }
-
-    if (!strcmp (key, GNOME_VOLUME_APPLET_KEY_ACTIVE_TRACK) || newdevice) {
-      for (item = gst_mixer_list_tracks (applet->mixer);
-           item != NULL; item = item->next) {
-        GstMixerTrack *track = item->data;
-
-        if (track->num_channels <= 0)
-          continue;
-
-        if (!strcmp (str, track->label)) {
-          active_track = track;
-          break;
-        } else if (newdevice && !active_track &&
-		   GST_MIXER_TRACK_HAS_FLAG (track,
-					     GST_MIXER_TRACK_MASTER)) {
-          active_track = item->data;
-        }
-      }
-
-      if (active_track) {
-        GtkObject *adj;
-        gint page;
-
-        g_object_unref (G_OBJECT (applet->track));
-        applet->track = active_track;
-        g_object_ref (G_OBJECT (active_track));
-
-        /* dock */
-        page = (applet->track->max_volume - applet->track->min_volume) / 10;
-        adj = gtk_adjustment_new (0, applet->track->min_volume,
-				  applet->track->max_volume,
-				  (page / 5 > 0) ? page / 5 : 1,
-				  page, 0);
-        gnome_volume_applet_dock_change (applet->dock,
-					 GTK_ADJUSTMENT (adj));
-        g_signal_connect (adj, "value-changed",
-			  G_CALLBACK (cb_volume), applet);
-
-        /* if preferences window is open, update */
-        if (applet->prefs) {
-          gnome_volume_applet_preferences_change (
-	      GNOME_VOLUME_APPLET_PREFERENCES (applet->prefs),
-	      applet->mixer, applet->track);
-        }
-      }
-    }
-  }
+  /* if preferences window is open, update */
+  if (applet->prefs)
+    gnome_volume_applet_preferences_change (
+	GNOME_VOLUME_APPLET_PREFERENCES (applet->prefs),
+	applet->kind, applet->track);
 }
 
 /*
@@ -1121,8 +783,7 @@ cb_verb (BonoboUIComponent *uic,
 		"name",		_("Volume Applet"),
 		"version",	VERSION,
 		"copyright",	"\xC2\xA9 2004 Ronald Bultje",
-		"comments",	_("A GNOME/GStreamer-based volume control "
-				  "applet"),
+		"comments",	_("[!] A GNOME volume control applet"),
 		"authors",	authors,
 		"translator-credits",	_("translator-credits"),
 		"logo-icon-name",	"volume-knob",
@@ -1133,8 +794,8 @@ cb_verb (BonoboUIComponent *uic,
       return;
 
     applet->prefs = gnome_volume_applet_preferences_new (PANEL_APPLET (applet),
-							 applet->elements,
 							 applet->mixer,
+							 applet->kind,
 							 applet->track);
     g_signal_connect (applet->prefs, "destroy",
 		      G_CALLBACK (cb_prefs_destroy), applet);

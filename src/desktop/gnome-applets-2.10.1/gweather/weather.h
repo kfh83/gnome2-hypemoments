@@ -16,7 +16,7 @@
 #include <time.h>
 #include <panel-applet.h>
 #include <panel-applet-gconf.h>
-#include <libgnomevfs/gnome-vfs.h>
+#include "download.h"
 #include "gweather.h"
 
 /*
@@ -25,14 +25,13 @@
 
 G_BEGIN_DECLS
 
-#define WEATHER_LOCATION_CODE_LEN 4
-
 struct _WeatherLocation {
     gchar *name;
     gchar *code;
     gchar *zone;
     gchar *radar;
-    gboolean zone_valid;
+    gboolean has_forecast;
+    gboolean has_radar;
     gchar *coordinates;
     gdouble  latitude;
     gdouble  longitude;
@@ -50,7 +49,6 @@ WeatherLocation *weather_location_clone (const WeatherLocation *location);
 extern void weather_location_free (WeatherLocation *location);
 extern gboolean weather_location_equal (const WeatherLocation *location1, const WeatherLocation *location2);
 
-extern void weather_location_config_write (gchar *prefix, WeatherLocation *location);
 extern WeatherLocation *weather_location_config_read (PanelApplet *applet);
 
 
@@ -145,27 +143,12 @@ typedef struct _WeatherConditions WeatherConditions;
 
 extern const gchar *weather_conditions_string (WeatherConditions cond);
 
-enum _WeatherForecastType {
-    FORECAST_STATE,
-    FORECAST_ZONE
-};
-
-typedef enum _WeatherForecastType WeatherForecastType;
-
 typedef gdouble WeatherTemperature;
 typedef gdouble WeatherHumidity;
 typedef gint WeatherWindSpeed;
 typedef gdouble WeatherPressure;
 typedef gdouble WeatherVisibility;
 
-
-extern void weather_forecast_set (WeatherForecastType forecast);
-extern WeatherForecastType weather_forecast_get (void);
-
-extern void weather_radar_set (gboolean enable);
-extern gboolean weather_radar_get (void);
-
-extern void weather_proxy_set (const gchar *url, const gchar *user, const gchar *passwd);
 
 typedef time_t WeatherUpdate;
 
@@ -185,38 +168,21 @@ struct _WeatherInfo {
     WeatherUpdate sunrise;
     WeatherUpdate sunset;
     gchar *forecast;
-    gchar *metar_buffer;
-    gchar *iwin_buffer;
-    gchar *met_buffer;
-    gchar *bom_buffer;
-    gchar *radar_buffer;
     gchar *radar_url;
-    GdkPixbufLoader *radar_loader;
     GdkPixbufAnimation *radar;
-    GnomeVFSAsyncHandle *metar_handle;
-    GnomeVFSAsyncHandle *iwin_handle;
-    GnomeVFSAsyncHandle *wx_handle;
-    GnomeVFSAsyncHandle *met_handle;
-    GnomeVFSAsyncHandle *bom_handle;
+    Download *metar_download;
+    Download *forecast_download;
+    Download *radar_download;
     gboolean requests_pending;
     GWeatherApplet *applet;
 };
 
 
 
-typedef void (*WeatherInfoFunc) (WeatherInfo *info);
-
-extern gboolean _weather_info_fill (GWeatherApplet *applet, WeatherInfo *info, WeatherLocation *location, WeatherInfoFunc cb);
-#define weather_info_new(applet, location,cb) _weather_info_fill((applet), NULL, (location), (cb))
-#define weather_info_update(applet, info,cb) _weather_info_fill((applet), (info), NULL, (cb));
-extern WeatherInfo *weather_info_clone (const WeatherInfo *info);
+extern gboolean _weather_info_fill (GWeatherApplet *applet, WeatherInfo *info, WeatherLocation *location);
+#define weather_info_new(applet, location) _weather_info_fill((applet), NULL, (location))
+#define weather_info_update(applet, info) _weather_info_fill((applet), (info), NULL)
 extern void weather_info_free (WeatherInfo *info);
-
-extern void weather_info_config_write (WeatherInfo *info);
-extern WeatherInfo *weather_info_config_read (PanelApplet *applet);
-
-extern void weather_info_to_metric (WeatherInfo *info);
-extern void weather_info_to_imperial (WeatherInfo *info);
 
 extern const gchar *weather_info_get_location (WeatherInfo *info);
 extern const gchar *weather_info_get_update (WeatherInfo *info);
@@ -234,6 +200,7 @@ extern const gchar *weather_info_get_sunset(WeatherInfo *info);
 extern const gchar *weather_info_get_forecast (WeatherInfo *info);
 extern GdkPixbufAnimation *weather_info_get_radar (WeatherInfo *info);
 
+extern const gchar *weather_temperature_string (gdouble fahrenheit, TempUnit unit, gboolean round);
 extern const gchar *weather_info_get_temp_summary (WeatherInfo *info);
 extern gchar *weather_info_get_weather_summary (WeatherInfo *info);
 
@@ -246,10 +213,7 @@ extern void _weather_info_get_pixbuf (WeatherInfo *info, gboolean mini, GdkPixbu
 
 /* Values common to the parsing source files */
 
-#define DATA_SIZE 5000
-
 #define CONST_DIGITS "0123456789"
-#define CONST_ALPHABET "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 /* Units conversions and names */
 
@@ -274,14 +238,15 @@ extern void _weather_info_get_pixbuf (WeatherInfo *info, gboolean mini, GdkPixbu
 #define RADIANS_TO_DEGREES(rad)   ((rad) * 180. / M_PI)
 #define RADIANS_TO_HOURS(rad)     ((rad) * 12. / M_PI)
 
-extern void metar_start_open (WeatherInfo *info);
-extern void iwin_start_open (WeatherInfo *info);
-extern void metoffice_start_open (WeatherInfo *info);
-extern void bom_start_open (WeatherInfo *info);
-extern void wx_start_open (WeatherInfo *info);
+/* Each of these starts one download for the location of info. The download sets its pointer in info back to NULL
+ * and calls requests_done_check when it is over.
+ */
+extern void metar_start (WeatherInfo *info);
+extern void zone_forecast_start (WeatherInfo *info);
+extern void metno_forecast_start (WeatherInfo *info);
+extern void radar_start (WeatherInfo *info);
 
-extern gboolean requests_init (WeatherInfoFunc cb, WeatherInfo *info);
-extern void request_done (GnomeVFSAsyncHandle *handle, WeatherInfo *info);
+extern gboolean weather_zone_is_valid (const gchar *zone);
 extern void requests_done_check (WeatherInfo *info);
 
 G_END_DECLS

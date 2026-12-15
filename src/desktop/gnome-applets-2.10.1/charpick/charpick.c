@@ -19,65 +19,65 @@
 /* This is the default list used when starting charpick the first time */
 /* aacute, agrave, eacute, iacute, oacute, frac12, copy*/
 /* static const gchar *def_list = "áàéíñóœ©"; */
-static gunichar def_code[] = {225, 224, 233, 237, 241, 243, 189, 169, 1579, 8364, -1};
+static gunichar def_code[] = {225, 224, 233, 237, 241, 243, 189, 169, 1579, 8364, 0};
 
 /* aacute, agrave, acirc, atilde, auml. aring, aelig, ordf */
 /* static const gchar *a_list = "áàâãäåæª"; */
-static gunichar a_code[] = {225, 224, 226, 227, 228, 229, 230, 170, -1};
+static gunichar a_code[] = {225, 224, 226, 227, 228, 229, 230, 170, 0};
 /* static const gchar *cap_a_list = "ÁÀÂÃÄÅÆª"; */
-static gunichar cap_a_code[] = {192, 193, 194, 195, 196, 197, 198, 170, -1}; 
+static gunichar cap_a_code[] = {192, 193, 194, 195, 196, 197, 198, 170, 0}; 
 /* ccedil, cent, copy */
 /* static const gchar *c_list = "çÇ¢©"; */
-static gunichar c_code[] = {231, 199, 162, 169, -1};
+static gunichar c_code[] = {231, 199, 162, 169, 0};
 /* eacute, egrave, ecirc, euml, aelig */
 /* static const gchar *e_list = "éèêëæ"; */
-static gunichar e_code[] = {232, 233, 234, 235, 230, -1};
+static gunichar e_code[] = {232, 233, 234, 235, 230, 0};
 /* static const gchar *cap_e_list = "ÉÈÊËÆ"; */
-static gunichar cap_e_code[] = {200, 201, 202, 203, 198, -1};
+static gunichar cap_e_code[] = {200, 201, 202, 203, 198, 0};
 /* iacute, igrave, icirc, iuml */
 /* static const gchar *i_list = "íìîï"; */
-static gunichar i_code[] = {236, 237, 238, 239, -1};
+static gunichar i_code[] = {236, 237, 238, 239, 0};
 /* static const gchar *cap_i_list = "ÍÌÎÏ"; */
-static gunichar cap_i_code[] = {204, 205, 206, 207, -1};
+static gunichar cap_i_code[] = {204, 205, 206, 207, 0};
 /* ntilde (this is the most important line in this program.) */
 /* static const gchar *n_list = "ñ, Ñ"; */
-static gunichar n_code[] = {241, 209, -1};
+static gunichar n_code[] = {241, 209, 0};
 /* oacute, ograve, ocirc, otilde, ouml, oslash, ordm */
 /* static const gchar *o_list = "óòôõöøº"; */
-static gunichar o_code[] = {242, 243, 244, 245, 246, 248, 176, -1};
+static gunichar o_code[] = {242, 243, 244, 245, 246, 248, 176, 0};
 /* static const gchar *cap_o_list = "ÓÒÔÕÖØº"; */
-static gunichar cap_o_code[] = {210, 211, 212, 213, 214, 216, 176, -1};
+static gunichar cap_o_code[] = {210, 211, 212, 213, 214, 216, 176, 0};
 /* szlig, sect, dollar */
 /* static const gchar *s_list = "ß§$"; */
-static gunichar s_code[] = {223, 167, 36, -1};
+static gunichar s_code[] = {223, 167, 36, 0};
 /* eth, thorn */
 /* static const gchar *t_list = "ðÐþÞ"; */
-static gunichar t_code[] = {240, 208, 254, 222, -1};
+static gunichar t_code[] = {240, 208, 254, 222, 0};
 /* uacute, ugrave, ucirc, uuml */
 /* static const gchar *u_list = "úùûü"; */
-static gunichar u_code[] = {249, 250, 251, 252, -1};
+static gunichar u_code[] = {249, 250, 251, 252, 0};
 /* static const gchar *cap_u_list = "ÚÙÛÜ"; */
-static gunichar cap_u_code[] = {217, 218, 219, 220, -1};
+static gunichar cap_u_code[] = {217, 218, 219, 220, 0};
 /* yacute, yuml, yen Yes, there is no capital yuml in iso 8859-1.*/
 /* static const gchar *y_list = "ýÝÿ¥"; */
-static gunichar y_code[] = {253, 221, 255, 165, -1};
+static gunichar y_code[] = {253, 221, 255, 165, 0};
 
 /* extra characters unrelated to the latin alphabet. All characters in 
    ISO-8859-1 should now be accounted for.*/
 /* not shy macr plusmn */
 /* static const gchar *dash_list = "¬­¯±"; */
-static gunichar dash_code[] = {172, 173, 175, 177, -1};
+static gunichar dash_code[] = {172, 173, 175, 177, 0};
 /* laquo raquo uml */
 /* static const gchar *quote_list = "«»š·×"; */
-static gunichar quote_code[] = {171, 187, 168, 183, 215, -1};
+static gunichar quote_code[] = {171, 187, 168, 183, 215, 0};
 /* curren, pound, yen, cent, dollar */
 /* static const gchar *currency_list = "€£¥¢$"; */
-static gunichar currency_code[] = {164, 163, 165, 162, 36, 8364, -1}; 
+static gunichar currency_code[] = {164, 163, 165, 162, 36, 8364, 0}; 
 /* sup1 frac12 */
 /* static const gchar *one_list = "¹œŒ"; */
-static gunichar one_code[] = {185, 178, 179, 188, 189, 190, -1};
+static gunichar one_code[] = {185, 178, 179, 188, 189, 190, 0};
 /* µ ¶ ® ¿ ¡ |  */
-static gunichar misc_code[] = {181, 182, 174, 191, 161, 124, -1};
+static gunichar misc_code[] = {181, 182, 174, 191, 161, 124, 0};
 
 static const gunichar *chartable[] = {
 	def_code,
@@ -148,8 +148,6 @@ selection_clear_cb (GtkWidget *widget, GdkEventSelection *event,
 {
   charpick_data *curr_data = data;
   
-  gint last_index = curr_data->last_index;
-  
   if (curr_data->last_toggle_button)
     gtk_toggle_button_set_state (curr_data->last_toggle_button, FALSE);
 
@@ -157,31 +155,23 @@ selection_clear_cb (GtkWidget *widget, GdkEventSelection *event,
   return TRUE;
 }
 
+/* Turns a list of characters that ends with 0 into text. */
 static gchar *
-get_utf_string (gunichar *codes)
+get_utf_string (const gunichar *codes)
 {
-	gchar *string = NULL, tmp[7];
-	gint i = 0;
-	while (codes[i] != -1) {
-		gint num;
-		num = g_unichar_to_utf8 (codes[i], tmp);
-		tmp[num] = 0;
-		if (string) 
-			string = g_strconcat (string, tmp, NULL);
-		else
-			string = g_strdup (tmp);
-		i++;
-	}
-	return string;
+	GString *string = g_string_new (NULL);
+	gsize i;
+
+	for (i = 0; codes[i] != 0; i++)
+		g_string_append_unichar (string, codes[i]);
+	return g_string_free (string, FALSE);
 }
 
 static gint
 toggle_button_toggled_cb(GtkToggleButton *button, gpointer data)
 {
   charpick_data *curr_data = data;
-  GtkClipboard *clipboard;
   gint button_index;
-  gint last_index = curr_data->last_index;
   gboolean toggled;
    
   button_index = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (button), "index")); 
@@ -226,76 +216,6 @@ button_press_hack (GtkWidget      *widget,
     }
 
     return FALSE;
-}
-
-static gint
-key_press_event(GtkWidget *widget, GdkEventKey *event, gpointer data)
-{
-  charpick_data *p_curr_data = data;
-  gint *code = NULL;
-  gchar inputchar = event->keyval;
-
-  switch (inputchar)
-    {
-    case 'a' : code = a_code;
-               break;
-    case 'A' : code = cap_a_code;
-               break;
-    case 'c' : 
-    case 'C' : code = c_code;
-               break;
-    case 'e' : code = e_code;
-               break;
-    case 'E' : code = cap_e_code;
-               break;
-    case 'i' : code = i_code;
-               break;
-    case 'I' : code =  cap_i_code;
-               break;
-    case 'n' : 
-    case 'N' : code = n_code;
-               break;
-    case 'o' : code = o_code;
-               break;
-    case 'O' : code = cap_o_code;
-               break;
-    case 's' : code = s_code;
-               break;
-    case 't' : 
-    case 'T' : code = t_code;
-               break;
-    case 'u' : code = u_code;
-               break;
-    case 'U' : code = cap_u_code;
-               break;
-    case 'y' : 
-    case 'Y' : code = y_code;
-               break;
-    case '-' : code = dash_code;
-               break;
-    case '\"' : code = quote_code;
-               break;
-    case '$' : code = currency_code;
-               break;
-    case '1' : 
-    case '2' :
-    case '3' : code = one_code;
-               break;
-    case 'd' : code = NULL;
-               break;
-    default :
-    		return FALSE;
-    }
-#if 0
-  if (code)
-    p_curr_data->charlist = get_utf_string (code);
-  else
-    p_curr_data->charlist = "hello";
-  p_curr_data->last_index = NO_LAST_INDEX;
-  p_curr_data->last_toggle_button = NULL;
-  build_table(p_curr_data);
-#endif
-  return FALSE;
 }
 
 static void
@@ -347,7 +267,7 @@ static void
 get_menu_pos (GtkMenu *menu, gint *x, gint *y, gboolean *push_in, gpointer data)
 {
 	charpick_data *curr_data = data;
-	GtkRequisition  reqmenu, reqapplet;
+	GtkRequisition  reqmenu;
 	gint tempx, tempy, width, height;
 	gint screen_width, screen_height;
 	
@@ -423,11 +343,9 @@ build_table(charpick_data *p_curr_data)
   GtkWidget *box, *button_box, **row_box;
   GtkWidget *button, *arrow;
   GtkTooltips *tooltips;
-  gint size;
-  gint i = 0, j, len = g_utf8_strlen (p_curr_data->charlist, -1);
+  gint i = 0, len = g_utf8_strlen (p_curr_data->charlist, -1);
   GtkWidget *toggle_button[len];
   gchar *charlist;
-  gint width, height;
   gint max_width=1, max_height=1;
   gint size_ratio;
 
@@ -473,7 +391,6 @@ build_table(charpick_data *p_curr_data)
   charlist = g_strdup (p_curr_data->charlist);
   for (i = 0; i < len; i++) {
     gchar label[7];
-    gint num;
     GtkRequisition req;
     gchar atk_desc[50];
     gchar *name;
@@ -586,9 +503,6 @@ about (BonoboUIComponent *uic,
        charpick_data     *curr_data,
        const char        *verb)
 {
-  GdkPixbuf   	   *pixbuf;
-  GError      	   *error     = NULL;
-  gchar            *file;
    
   const char *authors[] = {
 	  "Alexandre Muñiz <munizao@xprt.net>",
@@ -602,7 +516,6 @@ about (BonoboUIComponent *uic,
 	  NULL
   };
 
-  const gchar *translator_credits = _("translator_credits");
 
   gtk_show_about_dialog (NULL,
 	"name",		_("Character Palette"),
@@ -643,7 +556,6 @@ static void
 applet_destroy (GtkWidget *widget, gpointer data)
 {
   charpick_data *curr_data = data;
-  GtkWidget *applet = curr_data->applet;
 
   g_return_if_fail (curr_data);
    
@@ -708,7 +620,7 @@ get_chartable (charpick_data *curr_data)
 		for (i=0; i<n; i++) {
 			gchar *string;
 		
-			string = get_utf_string ((gunichar *)chartable[i]);
+			string = get_utf_string (chartable[i]);
 			curr_data->chartable = g_list_append (curr_data->chartable, string);
 		
 		}
@@ -796,9 +708,6 @@ charpicker_applet_fill (PanelApplet *applet)
                               || (orientation == PANEL_APPLET_ORIENT_RIGHT);
   build_table (curr_data);
     
-  g_signal_connect (G_OBJECT (curr_data->applet), "key_press_event",
-		             G_CALLBACK (key_press_event), curr_data);
-
   utf8_atom = gdk_atom_intern ("UTF8_STRING", FALSE);
   gtk_selection_add_target (curr_data->applet, 
 			    GDK_SELECTION_PRIMARY,

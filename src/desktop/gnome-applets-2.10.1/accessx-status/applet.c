@@ -121,9 +121,6 @@ about_cb (BonoboUIComponent          *uic,
 	  AccessxStatusApplet        *sapplet,
 	  const gchar                *verbname)
 {
-	GError		 *error = NULL;
-	gchar		 *file;
-        
         static const gchar *authors [] = {
 		"Calum Benson <calum.benson@sun.com>",
 		"Bill Haneman <bill.haneman@sun.com>",
@@ -146,11 +143,6 @@ about_cb (BonoboUIComponent          *uic,
 		return;
 	}
 
-	if (error) {
-		g_warning (G_STRLOC ": cannot open %s: %s", file, error->message);
-		g_error_free (error);
-	}
-	
 	sapplet->about_dialog = gtk_about_dialog_new();
 	g_object_set (sapplet->about_dialog,
 		      "name", _("AccessX Status"),
@@ -215,8 +207,6 @@ dialog_cb (BonoboUIComponent *component,
 	   const char        *verb)
 {
 	GError *error = NULL;
-	int ret;
-
 
 	if (sapplet->error_type != ACCESSX_STATUS_ERROR_NONE) {
 		popup_error_dialog (sapplet);
@@ -309,7 +299,7 @@ accessx_status_applet_xkb_select (AccessxStatusApplet *sapplet)
 static void
 accessx_status_applet_init_modifiers (AccessxStatusApplet *sapplet) 
 {
-	int i;
+	gsize i;
 	unsigned int alt_mask, meta_mask, hyper_mask, super_mask, alt_gr_mask;
 	alt_mask = XkbKeysymToModifiers (sapplet->xkb_display, XK_Alt_L);
 	meta_mask = XkbKeysymToModifiers (sapplet->xkb_display, XK_Meta_L);
@@ -396,7 +386,6 @@ accessx_status_applet_get_glyph_pixbuf (AccessxStatusApplet *sapplet,
 	PangoContext *pango_context;
 	GdkColormap *cmap;
 	GdkGC       *gc;
-	GdkColor     white;
 	GdkVisual   *visual = gdk_visual_get_best ();
 	gint w = gdk_pixbuf_get_width (base);
 	gint h = gdk_pixbuf_get_height (base);
@@ -439,7 +428,7 @@ static GdkPixbuf *
 accessx_status_applet_slowkeys_image (AccessxStatusApplet *sapplet, 
 				      XkbAccessXNotifyEvent *event)
 {
-	GdkPixbuf *icon_base, *ret_pixbuf;
+	GdkPixbuf *ret_pixbuf;
 	gboolean is_idle = TRUE;
 	gchar *stock_id = SLOWKEYS_IDLE_ICON;
 	GtkStyle *style = gtk_widget_get_style (GTK_WIDGET (sapplet->applet));
@@ -481,16 +470,16 @@ accessx_status_applet_slowkeys_image (AccessxStatusApplet *sapplet,
 	if (!is_idle) {
 		GdkPixbuf *glyph_pixbuf, *tmp_pixbuf;
 		GdkColor  fg;
-		gchar * glyphstring = N_("a");
+		gchar * glyphstring = _("a");
 		tmp_pixbuf = ret_pixbuf;
 		ret_pixbuf = gdk_pixbuf_copy (tmp_pixbuf);
 		g_object_unref (tmp_pixbuf);
 
 		if (event && GTK_WIDGET (sapplet->applet)->window) {
-			KeySym keysym = XKeycodeToKeysym (
+			KeySym keysym = XkbKeycodeToKeysym (
 				GDK_WINDOW_XDISPLAY (GTK_WIDGET (sapplet->applet)->window),
 				event->keycode, 
-				0); 
+				0, 0); 
 			glyphstring = XKeysymToString (keysym);
 			if ((!g_utf8_validate (glyphstring, -1, NULL)) || 
 			    (g_utf8_strlen (glyphstring, -1) > 1))
@@ -517,9 +506,9 @@ accessx_status_applet_bouncekeys_image (AccessxStatusApplet *sapplet, XkbAccessX
 {
 	GtkStyle  *style;
 	GdkColor   fg, bg;
-	GdkPixbuf *icon_base, *tmp_pixbuf;
+	GdkPixbuf *icon_base = NULL, *tmp_pixbuf;
 	/* Note to translators: the first letter of the alphabet, not the indefinite article */
-	gchar     *glyphstring = N_("a");
+	gchar     *glyphstring = _("a");
 	gchar *stock_id = ACCESSX_BASE_ICON;
 
 	g_assert (sapplet->applet);
@@ -564,7 +553,7 @@ accessx_status_applet_bouncekeys_image (AccessxStatusApplet *sapplet, XkbAccessX
 				      gdk_pixbuf_get_height (glyph_pixbuf) - 1, 
 				      1., 1., 1.0, 1.0, GDK_INTERP_NEAREST, 255);
 
-		gdk_pixbuf_unref (glyph_pixbuf);
+		g_object_unref (glyph_pixbuf);
 	}
 	return icon_base;
 }
@@ -582,7 +571,7 @@ accessx_status_applet_mousekeys_image (AccessxStatusApplet *sapplet, XkbStateNot
 	g_object_unref (tmp_pixbuf);
 	/* composite in the buttons */
 	if (mouse_pixbuf && event && event->ptr_buttons) {
-		gint i;
+		gsize i;
 		for (i = 0; i < G_N_ELEMENTS (button_icons); ++i) {
 			if (event->ptr_buttons & button_icons[i].mask) {
 				button_pixbuf = gtk_widget_render_icon (GTK_WIDGET (sapplet->applet),
@@ -628,7 +617,7 @@ accessx_status_applet_update (AccessxStatusApplet *sapplet,
 			      AccessxStatusNotifyType notify_type,
 			      XkbEvent *event)
 {
-	gint i;
+	gsize i;
 	if (notify_type & ACCESSX_STATUS_MODIFIERS) {
 		unsigned int locked_mods = 0, latched_mods = 0;
 		if (event != NULL) {
@@ -675,7 +664,7 @@ accessx_status_applet_update (AccessxStatusApplet *sapplet,
 		GdkPixbuf *pixbuf = accessx_status_applet_mousekeys_image (
 			sapplet, &event->state);
 		gtk_image_set_from_pixbuf (GTK_IMAGE (sapplet->mousefoo),  pixbuf);
-		gdk_pixbuf_unref (pixbuf);
+		g_object_unref (pixbuf);
 	}
 
 	if (notify_type & ACCESSX_STATUS_ENABLED) {
@@ -881,7 +870,7 @@ accessx_status_applet_altgraph_icon_set (AccessxStatusApplet *sapplet, GtkWidget
 				      gdk_pixbuf_get_width (glyph_pixbuf),
 				      gdk_pixbuf_get_height (glyph_pixbuf),
 				      0., 0., 1.0, 1.0, GDK_INTERP_NEAREST, alpha);
-		gdk_pixbuf_unref (glyph_pixbuf);
+		g_object_unref (glyph_pixbuf);
 		gtk_icon_source_set_pixbuf (source, pixbuf);
 		gtk_icon_source_set_state (source, states[i]);
 		gtk_icon_source_set_state_wildcarded (source, wildcarded);
@@ -898,7 +887,7 @@ static void
 accessx_applet_add_stock_icons (AccessxStatusApplet *sapplet, GtkWidget *widget)
 {
 	GtkIconFactory *factory = gtk_icon_factory_new ();
-        gint            i = 0;
+        gsize           i = 0;
         GtkIconSet     *icon_set;
                                                                                 
 	gtk_icon_factory_add_default (factory);
@@ -1064,7 +1053,7 @@ create_applet (PanelApplet *applet)
 	GtkWidget           *box, *stickyfoo;
 	AtkObject           *atko;
 	GdkPixbuf	    *pixbuf;
-        gint                 large_toolbar_pixels;
+        guint                large_toolbar_pixels;
 
 	sapplet->xkb = NULL;
 	sapplet->xkb_display = NULL;

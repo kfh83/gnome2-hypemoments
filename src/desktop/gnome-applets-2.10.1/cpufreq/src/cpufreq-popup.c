@@ -26,43 +26,12 @@
 #include "cpufreq-popup.h"
 #include "cpufreq-monitor.h"
 
-static gboolean   cpufreq_popup_selector_is_available (void);
 static void       cpufreq_popup_position_menu         (GtkMenu *menu, int *x, int *y,
 											gboolean *push_in, gpointer  gdata);
 static void       cpufreq_popup_set_frequency         (GtkWidget *widget, gpointer gdata);
 static void       cpufreq_popup_menu_item_set_image   (CPUFreqApplet *applet, GtkWidget *menu_item,
 											gint freq, gint max_freq);
 static GtkWidget *cpufreq_popup_new                   (CPUFreqApplet *applet, GList *available_freqs);
-
-static gboolean
-cpufreq_popup_selector_is_available (void)
-{
-	   struct stat *info;
-	   gchar       *path = NULL;
-
-	   path = g_find_program_in_path ("cpufreq-selector");
-	   if (!path)
-			 return FALSE;
-
-	   if (geteuid () == 0)
-			 return TRUE;
-
-	   info = (struct stat *) g_malloc (sizeof (struct stat));
-
-	   if ((lstat (path, info)) != -1) {
-			 if ((info->st_mode & S_ISUID) && (info->st_uid == 0)) {
-				    g_free (info);
-				    g_free (path);
-				    
-				    return TRUE;
-			 }
-	   }
-
-	   g_free (info);
-	   g_free (path);
-
-	   return FALSE;
-}
 
 static void
 cpufreq_popup_position_menu (GtkMenu *menu, int *x, int *y,
@@ -111,9 +80,6 @@ cpufreq_popup_show (CPUFreqApplet *applet, guint32 time)
 {
 	   GList *available_freqs = NULL;
 
-	   if (!cpufreq_popup_selector_is_available ())
-			 return FALSE;
-	   
 	   if (applet->popup) {
 			 gtk_widget_destroy (applet->popup);
 			 applet->popup = NULL;
@@ -134,25 +100,35 @@ cpufreq_popup_show (CPUFreqApplet *applet, guint32 time)
 }
 
 static void
+cpufreq_popup_frequency_set (GObject *source, GAsyncResult *result, gpointer gdata)
+{
+	   g_autoptr (GError)   error = NULL;
+	   g_autoptr (GVariant) reply = g_dbus_connection_call_finish (G_DBUS_CONNECTION (source), result, &error);
+
+	   if (!reply) {
+			 g_dbus_error_strip_remote_error (error);
+			 cpufreq_applet_display_error (_("[!] Could not change the processor's speed"), error->message);
+	   }
+}
+
+static void
 cpufreq_popup_set_frequency (GtkWidget *widget, gpointer gdata)
 {
-	   gint   freq;
-	   gchar *path = NULL;
-	   gchar *command;
+	   CPUFreqApplet              *applet = CPUFREQ_APPLET (g_object_get_data (G_OBJECT (widget), "applet"));
+	   g_autoptr (GError)          error = NULL;
+	   g_autoptr (GDBusConnection) bus = g_bus_get_sync (G_BUS_TYPE_SYSTEM, NULL, &error);
 
-	   freq = GPOINTER_TO_INT (gdata);
-
-	   path = g_find_program_in_path ("cpufreq-selector");
-
-	   if (!path)
+	   if (!bus) {
+			 cpufreq_applet_display_error (_("[!] Could not change the processor's speed"), error->message);
 			 return;
-	   
-	   command = g_strdup_printf ("%s -f %d", path, freq);
+	   }
 
-	   g_spawn_command_line_async (command, NULL); /* TODO: error */
-
-	   g_free (command);
-	   g_free (path);
+	   /* There is no time limit, because the service may ask for a password. */
+	   g_dbus_connection_call (bus, "org.gnome.CPUFreqSelector", "/org/gnome/CPUFreqSelector",
+						  "org.gnome.CPUFreqSelector", "SetFrequency",
+						  g_variant_new ("(uu)", cpufreq_monitor_get_cpu (applet->monitor), GPOINTER_TO_UINT (gdata)),
+						  NULL, G_DBUS_CALL_FLAGS_ALLOW_INTERACTIVE_AUTHORIZATION, G_MAXINT, NULL,
+						  cpufreq_popup_frequency_set, NULL);
 }
 
 static void
@@ -167,7 +143,7 @@ cpufreq_popup_menu_item_set_image (CPUFreqApplet *applet, GtkWidget *menu_item,
 			 GNOME_PIXMAPSDIR"/cpufreq-applet/cpufreq-100.png",
 			 NULL };
 
-	   perc = (freq * 100) / max_freq;
+	   perc = (gint) ((gint64) freq * 100 / max_freq);
 
 	   if (perc < 30)
 			 image = 0;
@@ -192,9 +168,7 @@ cpufreq_popup_new (CPUFreqApplet *applet, GList *available_freqs)
 {
 	   GtkWidget *popup, *menu_item;
 	   gchar     *label;
-	   gchar     *text_freq, *text_unit, *text_perc;
 	   gint       freq, max_freq;
-	   gint       divisor;
 
 	   if (available_freqs == NULL)
 			 return NULL;
@@ -209,29 +183,14 @@ cpufreq_popup_new (CPUFreqApplet *applet, GList *available_freqs)
 			 if (applet->show_mode != MODE_GRAPHIC &&
 				applet->show_text_mode == MODE_TEXT_PERCENTAGE) {
 				    if (freq > 0) {
-						  text_perc = g_strdup_printf ("%d%%", (freq * 100) / max_freq);
-						  label = g_strdup_printf ("%s", text_perc);
-						  g_free (text_perc);
+						  label = g_strdup_printf ("%d%%", (gint) ((gint64) freq * 100 / max_freq));
 				    } else {
 						  label = g_strdup (_("Unknown"));
 				    }
 			 } else {
-				    if (freq > 999999) {
-						  divisor = (1000 * 1000);
-						  text_unit = g_strdup ("GHz");
-				    } else {
-						  divisor = 1000;
-						  text_unit = g_strdup ("MHz");
-				    }
-				    
-				    if (((freq % divisor) == 0) || divisor == 1000)
-						  text_freq = g_strdup_printf ("%d", freq / divisor);
-				    else
-						  text_freq = g_strdup_printf ("%3.2f", ((gfloat)freq / divisor));
+				    g_autofree gchar *text_freq = cpufreq_human_readable_freq (freq);
 
-				    label = g_strdup_printf ("%s %s", text_freq, text_unit);
-				    g_free (text_freq);
-				    g_free (text_unit);
+				    label = g_strdup_printf ("%s %s", text_freq, cpufreq_human_readable_unit (freq));
 			 }
 			 
 			 menu_item = gtk_image_menu_item_new_with_label (label);
@@ -241,9 +200,10 @@ cpufreq_popup_new (CPUFreqApplet *applet, GList *available_freqs)
 			 gtk_menu_shell_append (GTK_MENU_SHELL (popup), menu_item);
 			 gtk_widget_show (menu_item);
 
+			 g_object_set_data (G_OBJECT (menu_item), "applet", applet);
 			 g_signal_connect (G_OBJECT (menu_item), "activate",
 						    G_CALLBACK (cpufreq_popup_set_frequency),
-						    GINT_TO_POINTER (freq));
+						    GUINT_TO_POINTER (freq));
 
 			 g_free (label);
 			 

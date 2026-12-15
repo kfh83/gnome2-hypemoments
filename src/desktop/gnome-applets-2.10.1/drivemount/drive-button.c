@@ -57,6 +57,7 @@ drive_button_class_init (DriveButtonClass *class)
     GTK_OBJECT_CLASS(class)->destroy = drive_button_destroy;
     GTK_WIDGET_CLASS(class)->button_press_event = drive_button_button_press;
     GTK_WIDGET_CLASS(class)->key_press_event = drive_button_key_press;
+    GTK_WIDGET_CLASS(class)->unrealize = drive_button_unrealize;
 
     gtk_rc_parse_string ("\n"
 			 "   style \"drive-button-style\"\n"
@@ -337,13 +338,15 @@ drive_button_update (gpointer user_data)
     /* get the icon for the first mounted volume, or the drive itself */
     if (self->drive) {
 	if (gnome_vfs_drive_is_mounted (self->drive)) {
-	    GList *volumes;
-	    GnomeVFSVolume *volume;
+	    GList *volumes, *l;
 
 	    volumes = gnome_vfs_drive_get_mounted_volumes (self->drive);
-	    volume = GNOME_VFS_VOLUME (volumes->data);
-	    icon_name = gnome_vfs_volume_get_icon (volume);
-	    g_list_foreach (volumes, (GFunc)gnome_vfs_volume_unref, NULL);
+	    if (volumes)
+		icon_name = gnome_vfs_volume_get_icon (GNOME_VFS_VOLUME (volumes->data));
+	    else
+		icon_name = gnome_vfs_drive_get_icon (self->drive);
+	    for (l = volumes; l; l = l->next)
+		gnome_vfs_volume_unref (l->data);
 	    g_list_free (volumes);
 	} else {
 	    icon_name = gnome_vfs_drive_get_icon (self->drive);
@@ -419,12 +422,6 @@ drive_button_reset_popup (DriveButton *self)
     self->popup_menu = NULL;
 }
 
-static void
-popup_menu_detach (GtkWidget *attach_widget, GtkMenu *menu)
-{
-    DRIVE_BUTTON (attach_widget)->popup_menu = NULL;
-}
-
 static char *
 escape_underscores (const char *str)
 {
@@ -478,23 +475,39 @@ open_drive (DriveButton *self, GtkWidget *item)
 
     screen = gtk_widget_get_screen (GTK_WIDGET (self));
 
-    if (self->drive)
+    if (self->drive) {
 	argv[1] = gnome_vfs_drive_get_activation_uri (self->drive);
-    else if (self->volume)
+	/* A drive without an address of its own opens its first mounted volume. */
+	if (!argv[1]) {
+	    GList *volumes = gnome_vfs_drive_get_mounted_volumes (self->drive), *l;
+
+	    if (volumes)
+		argv[1] = gnome_vfs_volume_get_activation_uri (GNOME_VFS_VOLUME (volumes->data));
+	    for (l = volumes; l; l = l->next)
+		gnome_vfs_volume_unref (l->data);
+	    g_list_free (volumes);
+	}
+    } else if (self->volume)
 	argv[1] = gnome_vfs_volume_get_activation_uri (self->volume);
     else
 	g_return_if_reached();
 
+    if (!argv[1])
+	return;
+
     if (!gdk_spawn_on_screen (screen, NULL, argv, NULL,
 			      G_SPAWN_SEARCH_PATH,
 			      NULL, NULL, NULL, &error)) {
-	dialog = gtk_message_dialog_new_with_markup (GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (self))),
-						     GTK_DIALOG_DESTROY_WITH_PARENT,
-						     GTK_MESSAGE_ERROR,
-						     GTK_BUTTONS_OK,
-						     _("<span weight=\"bold\" size=\"larger\">Cannot execute '%s'</span>\n%s"),
-						     argv[0],
-						     error->message);
+	char *markup = g_markup_printf_escaped (_("<span weight=\"bold\" size=\"larger\">Cannot execute '%s'</span>\n%s"),
+						argv[0], error->message);
+
+	dialog = gtk_message_dialog_new (GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (self))),
+					 GTK_DIALOG_DESTROY_WITH_PARENT,
+					 GTK_MESSAGE_ERROR,
+					 GTK_BUTTONS_OK,
+					 NULL);
+	gtk_message_dialog_set_markup (GTK_MESSAGE_DIALOG (dialog), markup);
+	g_free (markup);
 	g_signal_connect (dialog, "response",
 			  G_CALLBACK (gtk_object_destroy), NULL);
 	gtk_widget_show (dialog);

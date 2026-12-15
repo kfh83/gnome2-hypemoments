@@ -22,14 +22,15 @@
 #ifndef __MACRO_H__
 #define __MACRO_H__
 
-#include <glib/gmacros.h>
+#include <glib.h>
 
 G_BEGIN_DECLS
 
 #include "mini-commander_applet.h"
 
-void      mc_macro_expand_command    (MCData *mc,
-				      char   *command);
+/* Returns the command after the first macro that matches it, or a copy of the command. */
+gchar    *mc_macro_expand_command    (MCData     *mc,
+				      const char *command);
 int       mc_macro_prefix_len        (MCData *mc,
 				      char   *command);
 int       mc_macro_prefix_len_wspace (MCData *mc,

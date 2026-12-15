@@ -41,21 +41,15 @@ mc_exec_command (MCData     *mc,
 		 const char *cmd)
 {
 	GError *error = NULL;
-	char command [1000];
+	gchar *command;
 	char **argv = NULL;
 	gchar *str;
 
-	strncpy (command, cmd, sizeof (command));
-	command [sizeof (command) - 1] = '\0';
-
-	mc_macro_expand_command (mc, command);
+	command = mc_macro_expand_command (mc, cmd);
 
 	if (!g_shell_parse_argv (command, NULL, &argv, &error)) {
-		if (error != NULL) {
-			g_error_free (error);
-			error = NULL;
-		}
-
+		g_clear_error (&error);
+		g_free (command);
 		return;
 	}
 
@@ -75,6 +69,7 @@ mc_exec_command (MCData     *mc,
 		append_history_entry (mc, cmd, FALSE);	
 		}
 	g_strfreev (argv);
+	g_free (command);
 
 	if (error != NULL)
 		g_error_free (error);

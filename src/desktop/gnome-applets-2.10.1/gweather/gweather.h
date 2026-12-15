@@ -65,7 +65,6 @@ struct _GWeatherPrefs {
     WeatherLocation *location;
     gint update_interval;  /* in seconds */
     gboolean update_enabled;
-    gboolean detailed;
     gboolean radar_enabled;
     gboolean use_custom_radar_url;
     gchar *radar;
@@ -95,6 +94,7 @@ struct _GWeatherApplet
 	PanelAppletOrient orient;
 	gint size;
 	gint timeout_tag;
+	gint32 fault_count;          /* updates that failed in a row */
 
 	GtkWidget *about_dialog;
 	
@@ -103,7 +103,6 @@ struct _GWeatherApplet
 
 	GtkWidget *pref;
 
-	GtkWidget *pref_basic_detailed_btn;
 	GtkWidget *pref_basic_temp_combo;
     GtkWidget *pref_basic_speed_combo;
     GtkWidget *pref_basic_dist_combo;

@@ -2278,11 +2278,11 @@ msgstr "Не успеав да ги добијам податоците од М�
 #: gweather/gweather.schemas.in.h:1 gweather/weather.c:168
 #: gweather/weather.c:173
 msgid "DEFAULT_CODE"
-msgstr "DEFAULT_CODE"
+msgstr ""
 
 #: gweather/gweather.schemas.in.h:2
 msgid "DEFAULT_COORDINATES"
-msgstr "СТАНДАРДНИ_КООРДИНАТИ"
+msgstr ""
 
 #. TRANSLATOR: Change this to the default location name (1st parameter) in the
 #. gweather/Locations file
@@ -2291,7 +2291,7 @@ msgstr "СТАНДАРДНИ_КООРДИНАТИ"
 #: gweather/gweather.schemas.in.h:3 gweather/weather.c:147
 #: gweather/weather.c:152 gweather/weather.c:153
 msgid "DEFAULT_LOCATION"
-msgstr "DEFAULT_LOCATION"
+msgstr ""
 
 #. Translators: Change this to the default location radar (4th parameter) in the
 #. gweather/Locations file
@@ -2300,7 +2300,7 @@ msgstr "DEFAULT_LOCATION"
 #: gweather/gweather.schemas.in.h:4 gweather/weather.c:200
 #: gweather/weather.c:205
 msgid "DEFAULT_RADAR"
-msgstr "DEFAULT_RADAR"
+msgstr ""
 
 #. TRANSLATOR: Change this to the default location zone (3rd parameter) in the
 #. gweather/Locations file
@@ -2309,7 +2309,7 @@ msgstr "DEFAULT_RADAR"
 #: gweather/gweather.schemas.in.h:5 gweather/weather.c:184
 #: gweather/weather.c:189
 msgid "DEFAULT_ZONE"
-msgstr "DEFAULT_ZONE"
+msgstr ""
 
 #: gweather/gweather.schemas.in.h:6
 msgid ""

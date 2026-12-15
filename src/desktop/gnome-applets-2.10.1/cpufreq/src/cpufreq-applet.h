@@ -53,7 +53,7 @@ typedef enum {
 struct _CPUFreqApplet {
 	   PanelApplet base;
 	   
-	   guint mcpu; /* Max cpu number (0 in a single cpu system) */
+	   gint mcpu; /* Max cpu number (0 in a single cpu system) */
 
 	   CPUFreqShowMode     show_mode;
 	   CPUFreqShowTextMode show_text_mode;
@@ -79,7 +79,7 @@ struct _CPUFreqAppletClass {
 	   PanelAppletClass parent_class;
 };
 
-GType cpufreq_applet_get_type ();
+GType cpufreq_applet_get_type (void);
 
 void cpufreq_applet_display_error (const gchar *message, 
                                    const gchar *secondary);

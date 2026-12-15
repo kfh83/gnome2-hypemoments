@@ -1,224 +1,152 @@
-/*
- * GNOME CPUFreq Applet
- * Copyright (C) 2004 Carlos Garcia Campos <carlosgc@gnome.org>
- *
- *  This library is free software; you can redistribute it and/or
- *  modify it under the terms of the GNU General Public
- *  License as published by the Free Software Foundation; either
- *  version 2 of the License, or (at your option) any later version.
- *
- *  This library is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- *  General Public License for more details.
- *
- *  You should have received a copy of the GNU General Public
- *  License along with this library; if not, write to the Free
- *  Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
- *
- * Authors : Carlos García Campos <carlosgc@gnome.org>
- */
-
-#include <glib.h>
 #include "cpufreq.h"
 
-#define PARENT_TYPE G_TYPE_OBJECT
+#include <fcntl.h>
+#include <unistd.h>
 
-#define CPUFREQ_GET_PRIVATE(obj) (G_TYPE_INSTANCE_GET_PRIVATE((obj), TYPE_CPUFREQ, CPUFreqPrivate))
+#include <gio/gunixoutputstream.h>
 
-static void cpufreq_init         (CPUFreq *cfq);
-static void cpufreq_class_init   (CPUFreqClass *klass);
-static void cpufreq_finalize     (GObject *object);
+#ifndef CPU_DIR
+#define CPU_DIR "/sys/devices/system/cpu"
+#endif
 
-static void cpufreq_set_property (GObject *object, guint prop_id,
-						    const GValue *value, GParamSpec *spec);
-static void cpufreq_get_property (GObject *object, guint prop_id,
-						    GValue *value, GParamSpec *spec);
-
-static GObjectClass *parent_class = NULL;
-
-enum {
-	   PROP_0,
-	   PROP_N_CPU,
-	   PROP_SC_MAX,
-	   PROP_SC_MIN,
-	   PROP_GOVERNOR
-};
-
-typedef struct _CPUFreqPrivate CPUFreqPrivate;
-
-struct _CPUFreqPrivate
+static char *
+setting_path (guint32 cpu, const char *setting)
 {
-	   guint  n_cpu;
-	   gint   sc_max;
-	   gint   sc_min;
-	   gchar *governor;
-};
-
-GType cpufreq_get_type (void)
-{
-	   static GType type = 0;
-
-	   if (!type) {
-			 static const GTypeInfo info = {
-				    sizeof (CPUFreqClass),
-				    (GBaseInitFunc) NULL,
-				    (GBaseFinalizeFunc) NULL,
-				    (GClassInitFunc) cpufreq_class_init,
-				    NULL,
-				    NULL,
-				    sizeof (CPUFreq),
-				    0,
-				    (GInstanceInitFunc) cpufreq_init
-			 };
-
-			 type = g_type_register_static (PARENT_TYPE, "CPUFreq",
-									  &info, G_TYPE_FLAG_ABSTRACT);
-	   }
-
-	   return type;
+	return g_strdup_printf ("%s/cpu%" G_GUINT32_FORMAT "/cpufreq/%s", CPU_DIR, cpu, setting);
 }
 
-static void
-cpufreq_init (CPUFreq *cfq)
+static char *
+read_setting (guint32 cpu, const char *setting, GError **error)
 {
-	   CPUFreqPrivate *private;
-	   
-	   g_return_if_fail (IS_CPUFREQ (cfq));
+	g_autofree char *path = setting_path (cpu, setting);
+	char *text = NULL;
 
-	   private = CPUFREQ_GET_PRIVATE (cfq);
-	   private->n_cpu = 0;
-	   private->sc_max = 0;
-	   private->sc_min = 0;
-	   private->governor = NULL;
+	if (!g_file_get_contents (path, &text, NULL, error))
+		return NULL;
+
+	return g_strstrip (text);
 }
 
-static void
-cpufreq_class_init (CPUFreqClass *klass)
+static gboolean
+read_frequency (guint32 cpu, const char *setting, guint32 *frequency, GError **error)
 {
-	   GObjectClass *object_class = G_OBJECT_CLASS (klass);
+	g_autofree char *text = read_setting (cpu, setting, error);
+	guint64 value;
 
-	   parent_class = g_type_class_peek_parent (klass);
+	if (!text || !g_ascii_string_to_unsigned (text, 10, 0, G_MAXUINT32, &value, error))
+		return FALSE;
 
-	   g_type_class_add_private (klass, sizeof (CPUFreqPrivate));
-
-	   object_class->set_property = cpufreq_set_property;
-	   object_class->get_property = cpufreq_get_property;
-
-	   g_object_class_install_property (object_class, PROP_N_CPU,
-								 g_param_spec_uint ("n_cpu", NULL, NULL,
-												0, G_MAXUINT, 0,
-												G_PARAM_READWRITE));
-	   g_object_class_install_property (object_class, PROP_SC_MAX,
-								 g_param_spec_int ("sc_max", NULL, NULL,
-											    0, G_MAXINT, 0,
-											    G_PARAM_READWRITE));
-	   g_object_class_install_property (object_class, PROP_SC_MIN,
-								 g_param_spec_int ("sc_min", NULL, NULL,
-											    0, G_MAXINT, 0,
-											    G_PARAM_READWRITE));
-	   g_object_class_install_property (object_class, PROP_GOVERNOR,
-								 g_param_spec_string ("governor", NULL, NULL,
-												  NULL, G_PARAM_READWRITE));
-	   
-	   object_class->finalize = cpufreq_finalize;
+	*frequency = (guint32) value;
+	return TRUE;
 }
 
-static void
-cpufreq_finalize (GObject *object)
+static gboolean
+write_setting (guint32 cpu, const char *setting, const char *value, GError **error)
 {
-	   CPUFreqPrivate *private;
-	   
-	   g_return_if_fail (IS_CPUFREQ (object));
+	g_autofree char *path = setting_path (cpu, setting);
+	g_autoptr (GOutputStream) stream = NULL;
+	const gint32 file = open (path, O_WRONLY | O_TRUNC | O_CLOEXEC);
 
-	   private = CPUFREQ_GET_PRIVATE (object);
+	if (file < 0) {
+		const gint32 reason = errno;
 
-	   if (private->governor) {
-			 g_free (private->governor);
-			 private->governor = NULL;
-	   }
-					   
-	   if (G_OBJECT_CLASS (parent_class)->finalize)
-			 (* G_OBJECT_CLASS (parent_class)->finalize) (object);
+		g_set_error (error, G_IO_ERROR, g_io_error_from_errno (reason),
+		             "[!] Could not open %s: %s", path, g_strerror (reason));
+		return FALSE;
+	}
+
+	stream = g_unix_output_stream_new (file, TRUE);
+	if (g_output_stream_write (stream, value, strlen (value), NULL, error) >= 0)
+		return TRUE;
+
+	g_prefix_error (error, "[!] Could not write to %s: ", path);
+	return FALSE;
 }
 
-static void
-cpufreq_set_property (GObject *object, guint prop_id, const GValue *value,
-				  GParamSpec *spec)
+static gboolean
+write_frequency (guint32 cpu, const char *setting, guint32 frequency, GError **error)
 {
-	   CPUFreqPrivate *private;
+	char value[16];
 
-	   g_return_if_fail (IS_CPUFREQ (object));
-
-	   private = CPUFREQ_GET_PRIVATE (object);
-
-	   switch (prop_id) {
-	   case PROP_N_CPU:
-			 private->n_cpu = g_value_get_uint (value);
-			 break;
-	   case PROP_SC_MAX:
-			 private->sc_max = g_value_get_int (value);
-			 break;
-	   case PROP_SC_MIN:
-			 private->sc_min = g_value_get_int (value);
-			 break;
-	   case PROP_GOVERNOR:
-			 if (private->governor) g_free (private->governor);
-			 private->governor = g_value_dup_string (value);
-			 break;
-	   default:
-			 break;
-	   }
+	g_snprintf (value, sizeof value, "%" G_GUINT32_FORMAT, frequency);
+	return write_setting (cpu, setting, value, error);
 }
 
-static void
-cpufreq_get_property (GObject  *object, guint prop_id, GValue *value,
-				  GParamSpec *spec)
+gboolean
+cpufreq_set_governor (guint32 cpu, const char *governor, GError **error)
 {
-	   CPUFreqPrivate *private;
+	g_autofree char *text = read_setting (cpu, "scaling_available_governors", error);
+	g_auto (GStrv) governors = NULL;
 
-	   g_return_if_fail (IS_CPUFREQ (object));
+	if (!text)
+		return FALSE;
 
-	   private = CPUFREQ_GET_PRIVATE (object);
+	governors = g_strsplit (text, " ", -1);
+	if (!g_strv_contains ((const char *const *) governors, governor)) {
+		g_set_error (error, G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
+		             "[!] The processor has no governor named \"%s\". It offers: %s", governor, text);
+		return FALSE;
+	}
 
-	   switch (prop_id) {
-	   case PROP_N_CPU:
-			 g_value_set_uint (value, private->n_cpu);
-			 break;
-	   case PROP_SC_MAX:
-			 g_value_set_int (value, private->sc_max);
-			 break;
-	   case PROP_SC_MIN:
-			 g_value_set_int (value, private->sc_min);
-			 break;
-	   case PROP_GOVERNOR:
-			 g_value_set_string (value, private->governor);
-			 break;
-	   default:
-			 G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, spec);
-	   }
+	return write_setting (cpu, "scaling_governor", governor, error);
 }
 
-void
-cpufreq_set_governor (CPUFreq *cfq, const gchar *governor)
+/* The frequency nearest to the wanted one among those that the driver lists. Drivers without a list take any. */
+static guint32
+nearest_frequency (guint32 cpu, guint32 wanted)
 {
-	   g_return_if_fail (IS_CPUFREQ (cfq));
+	g_autofree char *text = read_setting (cpu, "scaling_available_frequencies", NULL);
+	g_auto (GStrv) frequencies = NULL;
+	guint32 nearest = wanted, distance = G_MAXUINT32;
 
-	   if (CPUFREQ_GET_CLASS (cfq)->set_governor) {
-			 return CPUFREQ_GET_CLASS (cfq)->set_governor (cfq, governor);
-	   } else {
-			 return;
-	   }
+	if (!text)
+		return wanted;
+
+	frequencies = g_strsplit (text, " ", -1);
+	for (gsize i = 0; frequencies[i]; i++) {
+		guint64 frequency;
+		guint32 off;
+
+		if (!g_ascii_string_to_unsigned (frequencies[i], 10, 1, G_MAXUINT32, &frequency, NULL))
+			continue;
+
+		off = frequency > wanted ? (guint32) frequency - wanted : wanted - (guint32) frequency;
+		if (off < distance) {
+			distance = off;
+			nearest = (guint32) frequency;
+		}
+	}
+
+	return nearest;
 }
 
-void
-cpufreq_set_frequency (CPUFreq *cfq, const gint frequency)
+gboolean
+cpufreq_set_frequency (guint32 cpu, guint32 frequency, GError **error)
 {
-	   g_return_if_fail (IS_CPUFREQ (cfq));
+	g_autofree char *governor = read_setting (cpu, "scaling_governor", error);
+	guint32 slowest, fastest;
 
-	   if (CPUFREQ_GET_CLASS (cfq)->set_frequency) {
-			 return CPUFREQ_GET_CLASS (cfq)->set_frequency (cfq, frequency);
-	   } else {
-			 return;
-	   }
+	if (!governor
+	    || !read_frequency (cpu, "cpuinfo_min_freq", &slowest, error)
+	    || !read_frequency (cpu, "cpuinfo_max_freq", &fastest, error))
+		return FALSE;
+
+	frequency = nearest_frequency (cpu, CLAMP (frequency, slowest, fastest));
+
+	if (g_str_equal (governor, "userspace"))
+		return write_frequency (cpu, "scaling_setspeed", frequency, error);
+
+	/* The other governors move between two limits. The kernel refuses a lower limit above the upper one, so the
+	 * limits are opened first.
+	 */
+	if (!write_frequency (cpu, "scaling_max_freq", fastest, error)
+	    || !write_frequency (cpu, "scaling_min_freq", slowest, error))
+		return FALSE;
+
+	if (frequency - slowest < fastest - frequency)
+		return write_frequency (cpu, "scaling_min_freq", frequency, error)
+		       && cpufreq_set_governor (cpu, "powersave", error);
+
+	return write_frequency (cpu, "scaling_max_freq", frequency, error)
+	       && cpufreq_set_governor (cpu, "performance", error);
 }

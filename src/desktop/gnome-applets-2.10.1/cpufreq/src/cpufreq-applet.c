@@ -64,32 +64,8 @@ static void     cpufreq_applet_change_background (PanelApplet *pa, PanelAppletBa
 static gboolean cpufreq_applet_factory           (CPUFreqApplet *applet, const gchar *iid,
 										gpointer gdata);
 
-static PanelAppletClass *parent_class = NULL;
 
-GType
-cpufreq_applet_get_type (void)
-{
-	   static GType type = 0;
-
-	   if (!type) {
-			 static const GTypeInfo info = {
-				    sizeof (CPUFreqAppletClass),
-				    (GBaseInitFunc) NULL,
-				    (GBaseFinalizeFunc) NULL,
-				    (GClassInitFunc) cpufreq_applet_class_init,
-				    NULL,
-				    NULL,
-				    sizeof (CPUFreqApplet),
-				    0,
-				    (GInstanceInitFunc) cpufreq_applet_init
-			 };
-
-			 type = g_type_register_static (PARENT_TYPE, "CPUFreqApplet",
-									  &info, 0);
-	   }
-
-	   return type;
-}
+G_DEFINE_TYPE (CPUFreqApplet, cpufreq_applet, PARENT_TYPE)
 
 static void
 cpufreq_applet_init (CPUFreqApplet *applet)
@@ -128,8 +104,6 @@ cpufreq_applet_class_init (CPUFreqAppletClass *klass)
 	   GtkObjectClass   *gtkobject_class = GTK_OBJECT_CLASS (klass);
 	   GtkWidgetClass   *widget_class = GTK_WIDGET_CLASS (klass);
 
-	   parent_class = g_type_class_peek_parent (klass);
-
 	   gtkobject_class->destroy = cpufreq_applet_destroy;
 	   
 	   widget_class->size_allocate = cpufreq_applet_size_allocate;
@@ -147,15 +121,16 @@ cpufreq_applet_display_error (const gchar *message,
 	   GtkWidget *dialog;
 	   gchar     *bold_str;
 	   
-	   bold_str = g_strconcat ("<span weight=\"bold\" size=\"larger\">", message, "</span>", NULL);		
+	   bold_str = g_markup_printf_escaped ("<span weight=\"bold\" size=\"larger\">%s</span>", message);
 
-	   dialog = gtk_message_dialog_new_with_markup (NULL,
+	   dialog = gtk_message_dialog_new (NULL,
 								 GTK_DIALOG_DESTROY_WITH_PARENT,
 								 GTK_MESSAGE_ERROR,
 								 GTK_BUTTONS_OK,
-								 bold_str);
+								 NULL);
+	   gtk_message_dialog_set_markup (GTK_MESSAGE_DIALOG (dialog), bold_str);
 	   gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-	                                             secondary);
+	                                             "%s", secondary);
 	   gtk_dialog_run (GTK_DIALOG (dialog));
 	   gtk_widget_destroy (dialog);
 	   g_free (bold_str);
@@ -238,28 +213,12 @@ cpufreq_applet_get_max_cpu (void)
 	   do {
 			 if (file) g_free (file);
 			 mcpu ++;
-			 file = g_strdup_printf ("/sys/devices/system/cpu/cpu%d", mcpu);
+			 file = g_strdup_printf (CPU_DIR "/cpu%d", mcpu);
 	   } while (g_file_test (file, G_FILE_TEST_EXISTS));
 	   g_free (file);
 	   mcpu --;
 
-	   if (mcpu >= 0)
-			 return mcpu;
-
-	   mcpu = -1;
-	   file = NULL;
-	   do {
-			 if (file) g_free (file);
-			 mcpu ++;
-			 file = g_strdup_printf ("/proc/sys/cpu/%d", mcpu);
-	   } while (g_file_test (file, G_FILE_TEST_EXISTS));
-	   g_free (file);
-	   mcpu --;
-
-	   if (mcpu >= 0)
-			 return mcpu;
-	   else
-			 return 0;
+	   return MAX (mcpu, 0);
 }
 
 static void
@@ -324,11 +283,11 @@ cpufreq_applet_update (CPUFreqMonitor *monitor, gpointer gdata)
 
 	   /* Setup widgets */
 	   if (applet->show_text_mode == MODE_TEXT_PERCENTAGE)
-			 gtk_label_set_text (GTK_LABEL (applet->label), perc);
+			 gtk_label_set_text (GTK_LABEL (applet->label), perc ? perc : " --- ");
 	   else
-			 gtk_label_set_text (GTK_LABEL (applet->label), freq);
+			 gtk_label_set_text (GTK_LABEL (applet->label), freq ? freq : " --- ");
 	   
-	   gtk_label_set_text (GTK_LABEL (applet->unit_label), unit);
+	   gtk_label_set_text (GTK_LABEL (applet->unit_label), unit ? unit : "  ?  ");
 	   cpufreq_applet_pixmap_set_image (applet, perc);
 
 	   /* Show or hide */
@@ -357,8 +316,15 @@ cpufreq_applet_update (CPUFreqMonitor *monitor, gpointer gdata)
 			 gtk_widget_hide (applet->unit_label);
 	   }
 	   
-	   governor[0] = g_ascii_toupper (governor[0]);
-	   text_mode = g_strdup_printf ("%s\n%s %s (%s)", governor, freq, unit, perc);
+	   if (governor)
+			 governor[0] = g_ascii_toupper (governor[0]);
+	   else
+			 governor = g_strdup (_("Unknown"));
+
+	   if (freq && perc)
+			 text_mode = g_strdup_printf ("%s\n%s %s (%s)", governor, freq, unit, perc);
+	   else
+			 text_mode = g_strdup (governor);
 
 	   g_free (freq);
 	   g_free (unit);
@@ -394,7 +360,7 @@ cpufreq_applet_destroy (GtkObject *widget)
 			 applet->tips = NULL;
 	   }
 	   
-	   for (i = 0; i <= 3; i++) {
+	   for (i = 0; i <= 4; i++) {
 			 if (applet->pixbufs[i]) {
 				    g_object_unref (G_OBJECT (applet->pixbufs[i]));
 				    applet->pixbufs[i] = NULL;
@@ -411,7 +377,7 @@ cpufreq_applet_destroy (GtkObject *widget)
 			 applet->popup = NULL;
 	   }
 
-	   (* GTK_OBJECT_CLASS (parent_class)->destroy) (widget);
+	   (* GTK_OBJECT_CLASS (cpufreq_applet_parent_class)->destroy) (widget);
 }	
 
 static gboolean
@@ -424,8 +390,8 @@ cpufreq_applet_button_press (GtkWidget *widget, GdkEventButton *event)
 	   if (event->button == 1)
 			 return cpufreq_popup_show (applet, event->time);
 
-	   if (GTK_WIDGET_CLASS (parent_class)->button_press_event)
-			 return (* GTK_WIDGET_CLASS (parent_class)->button_press_event) (widget, event);
+	   if (GTK_WIDGET_CLASS (cpufreq_applet_parent_class)->button_press_event)
+			 return (* GTK_WIDGET_CLASS (cpufreq_applet_parent_class)->button_press_event) (widget, event);
 	   else
 			 return FALSE;
 }
@@ -449,8 +415,8 @@ cpufreq_applet_key_press (GtkWidget *widget, GdkEventKey *event)
 			 break;
 	   }
 
-	   if (GTK_WIDGET_CLASS (parent_class)->key_press_event)
-			 return (* GTK_WIDGET_CLASS (parent_class)->key_press_event) (widget, event);
+	   if (GTK_WIDGET_CLASS (cpufreq_applet_parent_class)->key_press_event)
+			 return (* GTK_WIDGET_CLASS (cpufreq_applet_parent_class)->key_press_event) (widget, event);
 	   else
 			 return FALSE;
 }
@@ -495,10 +461,11 @@ cpufreq_applet_refresh (CPUFreqApplet *applet)
 			 gtk_widget_destroy (applet->label);
 	   
 	   applet->label = gtk_label_new (" --- ");
-	   if (freq) {
+	   if (applet->show_text_mode == MODE_TEXT_PERCENTAGE && perc)
+			 gtk_label_set_text (GTK_LABEL (applet->label), perc);
+	   else if (applet->show_text_mode != MODE_TEXT_PERCENTAGE && freq)
 			 gtk_label_set_text (GTK_LABEL (applet->label), freq);
-			 g_free (freq);
-	   }
+	   g_free (freq);
 	   
 	   gtk_widget_size_request (applet->label, &req);
 	   if (applet->show_mode != MODE_GRAPHIC)
@@ -612,7 +579,7 @@ cpufreq_applet_size_allocate (GtkWidget *widget, GtkAllocation *allocation)
 			 cpufreq_applet_refresh (applet);
 	   }
 	   
-	   (* GTK_WIDGET_CLASS (parent_class)->size_allocate) (widget, allocation);
+	   (* GTK_WIDGET_CLASS (cpufreq_applet_parent_class)->size_allocate) (widget, allocation);
 }
 
 static void
@@ -637,8 +604,8 @@ cpufreq_applet_change_orient (PanelApplet *pa, PanelAppletOrient orient)
 			 cpufreq_applet_refresh (applet);
 	   }
 
-	   if (PANEL_APPLET_CLASS (parent_class)->change_orient)
-			 (* PANEL_APPLET_CLASS (parent_class)->change_orient) (pa, orient);
+	   if (PANEL_APPLET_CLASS (cpufreq_applet_parent_class)->change_orient)
+			 (* PANEL_APPLET_CLASS (cpufreq_applet_parent_class)->change_orient) (pa, orient);
 }
 
 static void
@@ -686,7 +653,7 @@ cpufreq_applet_setup (CPUFreqApplet *applet)
 	   BonoboUIComponent        *popup_component;
 	   AtkObject                *atk_obj;
 	   GError                   *error;
-	   guint                     cpu;
+	   gint                      cpu;
 	   static const BonoboUIVerb cpufreq_applet_menu_verbs[] = {
 			 BONOBO_UI_UNSAFE_VERB ("CPUFreqAppletPreferences",
 							    cpufreq_applet_preferences_cb),
@@ -711,7 +678,7 @@ cpufreq_applet_setup (CPUFreqApplet *applet)
 								  "cpu", &error);
 
 	   /* In case anything went wrong with gconf, get back to the default */
-	   if (error || cpu < 0) {
+	   if (error || cpu < 0 || cpu > applet->mcpu) {
 			 cpu = 0;
 			 if (error)
 				    g_error_free (error);
@@ -741,10 +708,6 @@ cpufreq_applet_setup (CPUFreqApplet *applet)
 	   }
 
 	   applet->monitor = cpufreq_monitor_factory_create_monitor (cpu);
-	   cpufreq_monitor_run (applet->monitor);
-	   g_signal_connect (G_OBJECT (applet->monitor), "changed",
-					 G_CALLBACK (cpufreq_applet_update),
-					 (gpointer) applet);
 	   
 	   /* Setup the menus */
 	   panel_applet_setup_menu_from_file (PANEL_APPLET (applet),
@@ -758,7 +721,7 @@ cpufreq_applet_setup (CPUFreqApplet *applet)
 			 popup_component = panel_applet_get_popup_component (PANEL_APPLET (applet));
 			 
 			 bonobo_ui_component_set_prop (popup_component,
-									 "/commands/CPUFreqPreferences",
+									 "/commands/CPUFreqAppletPreferences",
 									 "hidden", "1",
 									 NULL);
 	   }
@@ -771,6 +734,11 @@ cpufreq_applet_setup (CPUFreqApplet *applet)
 	   }
 
 	   cpufreq_applet_refresh (applet);
+
+	   g_signal_connect (G_OBJECT (applet->monitor), "changed",
+					 G_CALLBACK (cpufreq_applet_update),
+					 (gpointer) applet);
+	   cpufreq_monitor_run (applet->monitor);
 }
 
 static gboolean

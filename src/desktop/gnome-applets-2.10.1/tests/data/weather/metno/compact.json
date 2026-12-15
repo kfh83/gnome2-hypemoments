@@ -1,0 +1,141 @@
+{
+ "type": "Feature",
+ "properties": {
+  "timeseries": [
+   {
+    "time": "2026-12-14T00:00:00Z",
+    "data": {
+     "instant": {
+      "details": {
+       "air_temperature": 5
+      }
+     },
+     "next_6_hours": {
+      "summary": {
+       "symbol_code": "lightrain"
+      },
+      "details": {
+       "precipitation_amount": 1.2
+      }
+     }
+    }
+   },
+   {
+    "time": "2026-12-14T06:00:00Z",
+    "data": {
+     "instant": {
+      "details": {
+       "air_temperature": 7
+      }
+     },
+     "next_6_hours": {
+      "summary": {
+       "symbol_code": "cloudy"
+      },
+      "details": {
+       "precipitation_amount": 0.0
+      }
+     }
+    }
+   },
+   {
+    "time": "2026-12-14T12:00:00Z",
+    "data": {
+     "instant": {
+      "details": {
+       "air_temperature": 9
+      }
+     },
+     "next_6_hours": {
+      "summary": {
+       "symbol_code": "partlycloudy_day"
+      },
+      "details": {
+       "precipitation_amount": 0.0
+      }
+     }
+    }
+   },
+   {
+    "time": "2026-12-14T18:00:00Z",
+    "data": {
+     "instant": {
+      "details": {
+       "air_temperature": 3
+      }
+     },
+     "next_6_hours": {
+      "summary": {
+       "symbol_code": "rainshowersandthunder_night"
+      },
+      "details": {
+       "precipitation_amount": 0.5
+      }
+     }
+    }
+   },
+   {
+    "time": "2026-12-15T00:00:00Z",
+    "data": {
+     "instant": {
+      "details": {
+       "air_temperature": -2
+      }
+     },
+     "next_6_hours": {
+      "summary": {
+       "symbol_code": "lightssnow"
+      },
+      "details": {
+       "precipitation_amount": 0.0
+      }
+     }
+    }
+   },
+   {
+    "time": "2026-12-15T03:00:00Z",
+    "data": {
+     "instant": {
+      "details": {
+       "air_temperature": -4
+      }
+     },
+     "next_6_hours": {
+      "summary": {
+       "symbol_code": "heavyrain"
+      },
+      "details": {
+       "precipitation_amount": 50.0
+      }
+     }
+    }
+   },
+   {
+    "time": "2026-12-15T12:00:00Z",
+    "data": {
+     "instant": {
+      "details": {
+       "air_temperature": 1
+      }
+     },
+     "next_6_hours": {
+      "summary": {
+       "symbol_code": "clearsky_day"
+      },
+      "details": {}
+     }
+    }
+   },
+   {
+    "time": "2026-12-16T00:00:00Z",
+    "data": {
+     "instant": {
+      "details": {
+       "air_temperature": 0
+      }
+     }
+    }
+   }
+  ]
+ }
+}

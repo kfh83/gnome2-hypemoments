@@ -207,7 +207,7 @@ trash_applet_size_allocate (GtkWidget    *widget,
 			    GdkRectangle *allocation)
 {
 	TrashApplet *applet = TRASH_APPLET (widget);
-	gint new_size;
+	guint new_size;
 
 	if (applet->orient == GTK_ORIENTATION_HORIZONTAL)
 		new_size = allocation->height;
@@ -227,7 +227,7 @@ trash_applet_change_orient (PanelApplet       *panel_applet,
 			    PanelAppletOrient  orient)
 {
 	TrashApplet *applet = TRASH_APPLET (panel_applet);
-	gint new_size;
+	guint new_size = applet->size;
 
 	switch (orient) {
 	case PANEL_APPLET_ORIENT_LEFT:
@@ -480,7 +480,6 @@ update_transfer_callback (GnomeVFSAsyncHandle *handle,
                          gpointer user_data)
 {
        /* UI updates here */
-       TrashApplet *applet = TRASH_APPLET (user_data);
 
        return 1;
 }
@@ -655,7 +654,7 @@ confirm_delete_immediately (GtkWidget *parent_view,
 			    gboolean all)
 {
 	GdkScreen *screen;
-	GtkWidget *dialog, *hbox, *vbox, *image, *label, *button;
+	GtkWidget *dialog, *hbox, *vbox, *image, *label;
 	gchar *str, *prompt, *detail;
 	int response;
 
@@ -755,7 +754,6 @@ trash_applet_drag_data_received (GtkWidget        *widget,
 	for (scan = g_list_first (list); scan; scan = g_list_next (scan)) {
 		GnomeVFSURI *source_uri = scan->data;
 		GnomeVFSURI *trash_uri, *target_uri;
-		gboolean is_local;
 		gchar *source_basename;
 
 		/* find the trash directory for this file */

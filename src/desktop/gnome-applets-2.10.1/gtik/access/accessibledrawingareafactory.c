@@ -22,39 +22,15 @@
 #include "accessibledrawingareafactory.h"
 #include "accessibledrawingarea.h"
 
-static void accessible_drawing_area_factory_class_init              (AccessibleDrawingAreaFactoryClass  *klass);
-
 static AtkObject* accessible_drawing_area_factory_create_accessible (GObject *obj);
 
 static GType accessible_drawing_area_factory_get_accessible_type    (void);
 
-GType
-accessible_drawing_area_factory_get_type (void)
+G_DEFINE_TYPE (AccessibleDrawingAreaFactory, accessible_drawing_area_factory, ATK_TYPE_OBJECT_FACTORY)
+
+static void
+accessible_drawing_area_factory_init (AccessibleDrawingAreaFactory *factory)
 {
-	static GType type = 0;
-
-	if (!type)
-	{
-		static const GTypeInfo tinfo =
-		{
-			sizeof (AccessibleDrawingAreaFactoryClass),
-			(GBaseInitFunc) NULL, /* base init */
-			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) accessible_drawing_area_factory_class_init, /* class init */
-			(GClassFinalizeFunc) NULL, /* class finalize */
-			NULL, /* class data */
-			sizeof (AccessibleDrawingAreaFactory), /* instance size */
-			0, /* nb preallocs */
-			(GInstanceInitFunc) NULL, /* instance init */
-			NULL /* value table */
-		};
-
-		type = g_type_register_static (ATK_TYPE_OBJECT_FACTORY, 
-				"AccessibleDrawingAreaFactory",
-				&tinfo, 0);
-	}
-
-	return type;
 }
 
 static void 

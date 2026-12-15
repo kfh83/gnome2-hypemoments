@@ -78,7 +78,7 @@ static CommandLineStockIcon items[] = {
 static void
 register_command_line_stock_icons (GtkIconFactory *factory)
 {
-    gint i;
+    gsize i;
 
     for (i = 0; i < G_N_ELEMENTS (items); ++i) {
        GtkIconSet *icon_set;
@@ -206,7 +206,7 @@ mc_applet_draw (MCData *mc)
         gtk_widget_destroy (mc->applet_box);	
     }
 
-    if ( ((mc->orient == PANEL_APPLET_ORIENT_LEFT) || (mc->orient == PANEL_APPLET_ORIENT_RIGHT)) && (prefs.panel_size_x < GNOME_Vertigo_PANEL_SMALL) )
+    if ( ((mc->orient == PANEL_APPLET_ORIENT_LEFT) || (mc->orient == PANEL_APPLET_ORIENT_RIGHT)) && (prefs.panel_size_x < (int) GNOME_Vertigo_PANEL_SMALL) )
       mc->applet_box = gtk_vbox_new (FALSE, 0);
     else
       mc->applet_box = gtk_hbox_new (FALSE, 0);
@@ -222,12 +222,12 @@ mc_applet_draw (MCData *mc)
 
     /* hbox for message label and buttons */
     if ((mc->orient == PANEL_APPLET_ORIENT_LEFT) || (mc->orient == PANEL_APPLET_ORIENT_RIGHT))
-      if (prefs.panel_size_x < GNOME_Vertigo_PANEL_SMALL)
+      if (prefs.panel_size_x < (int) GNOME_Vertigo_PANEL_SMALL)
 	hbox_buttons = gtk_vbox_new (TRUE, 0);
       else
 	hbox_buttons = gtk_hbox_new (TRUE, 0);
     else
-      if (prefs.normal_size_y > GNOME_Vertigo_PANEL_SMALL)
+      if (prefs.normal_size_y > (int) GNOME_Vertigo_PANEL_SMALL)
 	hbox_buttons = gtk_vbox_new (TRUE, 0);
       else
 	hbox_buttons = gtk_hbox_new (TRUE, 0);

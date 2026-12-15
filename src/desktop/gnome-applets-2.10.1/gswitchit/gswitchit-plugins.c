@@ -27,8 +27,7 @@
 #include <bonobo/bonobo-main.h>
 #include <libgnomeui/gnome-ui-init.h>
 
-#include <libxklavier/xklavier.h>
-#include <libxklavier/xklavier_config.h>
+#include "libgswitchit/gswitchit_engine.h"
 
 extern void
 CappletFillActivePluginList (GSwitchItPluginsCapplet * gswic)
@@ -334,9 +333,11 @@ main (int argc, char **argv)
 	}
 	gconf_error = NULL;
 	/*GSwitchItInstallGlibLogAppender(  );*/
-	XklInit (GDK_DISPLAY ());
-	XklConfigInit ();
-	XklConfigLoadRegistry ();
+	if (GSwitchItGetEngine () == NULL) {
+		g_warning ("[!] The X server doesn't support the keyboard extension XKB");
+		return 1;
+	}
+	GSwitchItGetRegistry ();
 
 	confClient = gconf_client_get_default ();
 	GSwitchItPluginContainerInit (&gswic.pluginContainer, confClient);
@@ -353,9 +354,6 @@ main (int argc, char **argv)
 	GSwitchItAppletConfigTerm (&gswic.appletConfig);
 	GSwitchItKbdConfigTerm (&gswic.kbdConfig);
 	GSwitchItPluginContainerTerm (&gswic.pluginContainer);
-	XklConfigFreeRegistry ();
-	XklConfigTerm ();
-	XklTerm ();
 	return 0;
 }
 

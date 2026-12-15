@@ -46,6 +46,8 @@ struct _ModemAppletClass {
   PanelAppletClass parent_class;
 };
 
+GType modem_applet_get_type (void);
+
 #ifdef __cplusplus
 }
 #endif

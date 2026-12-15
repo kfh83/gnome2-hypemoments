@@ -1,6 +1,6 @@
 session_inc = include_directories('../gnome-session')
 gio_deps = [glib_dep, dependency('gio-unix-2.0')]
-in_folder = find_program('in_folder.py')
+in_folder = find_program('in-folder', 'in_folder.py', dirs: meson.project_source_root() / '../../../tools')
 
 test('environment', executable('test-environment',
 	'test-environment.c',

@@ -19,7 +19,12 @@
  * Authors : Carlos García Campos <carlosgc@gnome.org>
  */
 
-struct _CPUFreqMonitorProtected
+#ifndef __CPUFREQ_MONITOR_PROTECTED_H__
+#define __CPUFREQ_MONITOR_PROTECTED_H__
+
+#include "cpufreq-monitor.h"
+
+typedef struct _CPUFreqMonitorProtected
 {
 	   guint  cpu;
 	   gchar *freq;
@@ -28,4 +33,11 @@ struct _CPUFreqMonitorProtected
 	   gchar *governor;
 	   GList *available_freqs;
 	   guint  timeout_handler;
-};
+} CPUFreqMonitorProtected;
+
+CPUFreqMonitorProtected *cpufreq_monitor_get_protected (CPUFreqMonitor *monitor);
+
+/* Tells the applet what was read. Frequencies are in kHz, and 0 when unknown. */
+void cpufreq_monitor_publish (CPUFreqMonitor *monitor, const gchar *governor, guint32 freq, guint32 max_freq);
+
+#endif /* __CPUFREQ_MONITOR_PROTECTED_H__ */

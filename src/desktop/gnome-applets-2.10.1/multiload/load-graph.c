@@ -112,7 +112,7 @@ load_graph_update (LoadGraph *g)
 void
 load_graph_unalloc (LoadGraph *g)
 {
-    int i;
+    guint i;
 	
     if (!g->allocated)
 		return;
@@ -149,7 +149,7 @@ load_graph_unalloc (LoadGraph *g)
 static void
 load_graph_alloc (LoadGraph *g)
 {
-    int i;
+    guint i;
 
     if (g->allocated)
 		return;
@@ -250,8 +250,9 @@ load_graph_load_config (LoadGraph *g)
 	for (i = 0; i < g->n; i++)
 	{
 		g_snprintf(name, sizeof(name), "%s_color%d", g->name, i);
-		temp = g_strdup_printf("%s", panel_applet_gconf_get_string(g->applet, name, NULL));
-		gdk_color_parse(temp, &(g->colors[i]));
+		temp = panel_applet_gconf_get_string(g->applet, name, NULL);
+		if (temp)
+			gdk_color_parse(temp, &(g->colors[i]));
 		g_free(temp);
 	}
 
@@ -348,7 +349,6 @@ load_graph_new (PanelApplet *applet, guint n, gchar *label,
     object_list = g_list_append (object_list, g);
     
     return g;
-    label = NULL;
 }
 
 void

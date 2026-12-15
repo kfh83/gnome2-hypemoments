@@ -4,6 +4,8 @@ project('gnome-2.10', 'c',
 	default_options: ['buildtype=debugoptimized', 'prefix=/opt/gnome-2.10'],
 )
 
+# Runs a test with TEST_FOLDER set to a temporary folder, which it deletes afterwards.
+meson.override_find_program('in-folder', files('tools/in_folder.py'))
 # Runs a test on a display of its own, so no window appears on the user's.
 meson.override_find_program('with-display', files('tools/with_display.py'))
 # Adds the translations to an XML file.
@@ -35,6 +37,7 @@ foreach component : [
 	'gnome-panel',
 	'gnome-session',
 	'gnome-terminal',
+	'gnome-applets',
 ]
 	subproject(component)
 endforeach

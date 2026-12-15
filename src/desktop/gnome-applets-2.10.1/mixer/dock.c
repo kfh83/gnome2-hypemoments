@@ -47,42 +47,13 @@ static gboolean	cb_button_release			(GtkWidget *widget,
 							 GdkEventButton *button,
 							 gpointer   data);
 
-static GtkWindowClass *parent_class = NULL;
 
-GType
-gnome_volume_applet_dock_get_type (void)
-{
-  static GType gnome_volume_applet_dock_type = 0;
-
-  if (!gnome_volume_applet_dock_type) {
-    static const GTypeInfo gnome_volume_applet_dock_info = {
-      sizeof (GnomeVolumeAppletDockClass),
-      NULL,
-      NULL,
-      (GClassInitFunc) gnome_volume_applet_dock_class_init,
-      NULL,
-      NULL,
-      sizeof (GnomeVolumeAppletDock),
-      0,
-      (GInstanceInitFunc) gnome_volume_applet_dock_init,
-      NULL
-    };
-
-    gnome_volume_applet_dock_type =
-	g_type_register_static (GTK_TYPE_WINDOW, 
-				"GnomeVolumeAppletDock",
-				&gnome_volume_applet_dock_info, 0);
-  }
-
-  return gnome_volume_applet_dock_type;
-}
+G_DEFINE_TYPE (GnomeVolumeAppletDock, gnome_volume_applet_dock, GTK_TYPE_WINDOW)
 
 static void
 gnome_volume_applet_dock_class_init (GnomeVolumeAppletDockClass *klass)
 {
   GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
-
-  parent_class = g_type_class_ref (GTK_TYPE_WINDOW);
 
   gobject_class->dispose = gnome_volume_applet_dock_dispose;
 }
@@ -96,7 +67,8 @@ gnome_volume_applet_dock_init (GnomeVolumeAppletDock *dock)
 }
 
 GtkWidget *
-gnome_volume_applet_dock_new (GtkOrientation orientation)
+gnome_volume_applet_dock_new (GtkOrientation orientation,
+			      GtkAdjustment *adj)
 {
   GtkWidget *table, *button, *scale, *frame;
   GnomeVolumeAppletDock *dock;
@@ -135,7 +107,7 @@ gnome_volume_applet_dock_new (GtkOrientation orientation)
 		    G_CALLBACK (cb_button_release), dock);
   gtk_widget_show (button);
 
-  scale = magic[orientation].sfunc (NULL);
+  scale = magic[orientation].sfunc (adj);
   dock->scale = GTK_RANGE (scale);
   gtk_widget_set_size_request (scale,
 			       magic[orientation].sw,
@@ -177,14 +149,12 @@ gnome_volume_applet_dock_dispose (GObject *object)
 {
   GnomeVolumeAppletDock *dock = GNOME_VOLUME_APPLET_DOCK (object);
 
-  gnome_volume_applet_dock_change (dock, NULL);
-
   if (dock->timeout) {
     g_source_remove (dock->timeout);
     dock->timeout = 0;
   }
 
-  G_OBJECT_CLASS (parent_class)->dispose (object);
+  G_OBJECT_CLASS (gnome_volume_applet_dock_parent_class)->dispose (object);
 }
 
 /*
@@ -250,15 +220,4 @@ cb_button_release (GtkWidget *widget,
   }
 
   return TRUE;
-}
-
-/*
- * Change the active element.
- */
-
-void
-gnome_volume_applet_dock_change (GnomeVolumeAppletDock *dock,
-				 GtkAdjustment *adj)
-{
-  gtk_range_set_adjustment (dock->scale, adj);
 }

@@ -3811,7 +3811,7 @@ msgstr "New York-JFK Arpt"
 #: gweather/gweather.schemas.in.h:3 gweather/weather.c:167
 #: gweather/weather.c:172
 msgid "DEFAULT_RADAR"
-msgstr "nyc"
+msgstr "KOKX"
 
 #. TRANSLATOR: Change this to the default location zone (3rd parameter) in the
 #. gweather/Locations file

@@ -25,6 +25,7 @@
 #include <gconf/gconf-client.h>
 #include <panel-applet.h>
 #include <panel-applet-gconf.h>
+#include <libgnomeui/gnome-help.h>
 
 #include "global.h"
 
@@ -330,7 +331,7 @@ multiload_applet_tooltip_update(LoadGraph *g)
 	/* fill data[0] with the current load */
 	g->get_data (g->draw_height, g->data[0], g);
 	
-	for (i = 0; i < (g->n - 1); i++)
+	for (i = 0; i < (gint) g->n - 1; i++)
 		total_used += g->data[0][i];
 	
 	percent = 100 * (gdouble)total_used / (gdouble)g->draw_height;

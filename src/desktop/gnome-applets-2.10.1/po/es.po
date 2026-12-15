@@ -2366,7 +2366,7 @@ msgstr "LEMD"
 
 #: ../gweather/gweather.schemas.in.h:2
 msgid "DEFAULT_COORDINATES"
-msgstr "LEMD"
+msgstr "40-27N 003-33W"
 
 #. TRANSLATOR: Change this to the default location name (1st parameter) in the
 #. gweather/Locations file

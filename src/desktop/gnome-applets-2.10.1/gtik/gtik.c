@@ -31,16 +31,13 @@
 
 #include <libgnomeui/gnome-help.h>
 #include <libgnomevfs/gnome-vfs.h>
-#include <sys/stat.h>
-#include <unistd.h>
-#include <dirent.h>
-#include <locale.h>
-#include <gdk/gdkx.h>
+#include "accessibledrawingarea.h"
 #include "customdrawingarea.h"
+#include "factory.h"
+#include "quotes.h"
+#include "relate.h"
 
 #define STOCK_QUOTE(sq) ((StockQuote *)(sq))
-
-#define MAX_SYMBOL_LEN 1024
 
 #define NEVER_SENSITIVE		"never_sensitive"
 
@@ -83,7 +80,7 @@
 	{
 		GtkWidget *applet;
 		GtkWidget *label;
-		GnomeVFSAsyncHandle *vfshandle;
+		Quotes *request;
 
 		GdkPixmap *pixmap;
 		GtkWidget * drawing_area;
@@ -103,15 +100,11 @@
 
 		/* end of COLOR vars */
 
-		char *configFileName;
-
 		/*  properties vars */
  	 
 		GtkWidget *tik_syms_entry;
 		
 		GtkWidget *fontDialog;
-
-		GtkWidget *about_dialog;
 
 		GtkWidget * pb;
 		
@@ -128,44 +121,35 @@
 		gint whichlabel;
 	} StockData;
 	
-	void removeSpace(char *buffer); 
-	int configured(StockData *stockdata);
 	static void destroy_applet(GtkWidget *widget, gpointer data) ;
-	char *getSymsFromClist(GtkWidget *clist) ;
-
-	char *splitPrice(char *data);
-	char *splitChange(StockData *stockdata, char *data, StockQuote *quote);
-
 	/* FOR COLOR */
 
 	static gint updateOutput(gpointer data) ;
 	static void reSetOutputArray(StockData *stockdata) ;
-	static void setOutputArray(StockData *stockdata, char *param1) ;
-	void setup_colors(StockData *stockdata);
-	int create_gc(StockData *stockdata) ;
-	void ucolor_set_cb(GnomeColorPicker *cp, guint r, guint g, guint b,
+	static void show_message(StockData *stockdata, const char *message);
+	static void show_quote(StockData *stockdata, const Quote *quote);
+	static void setup_colors(StockData *stockdata);
+	static void create_gc(StockData *stockdata) ;
+	static void ucolor_set_cb(GnomeColorPicker *cp, guint r, guint g, guint b,
 			   guint a, gpointer data) ;
-	void dcolor_set_cb(GnomeColorPicker *cp, guint r, guint g, guint b,
+	static void dcolor_set_cb(GnomeColorPicker *cp, guint r, guint g, guint b,
 			   guint a, gpointer data) ;
-	void bgcolor_set_cb(GnomeColorPicker *cp, guint r, guint g, guint b,
+	static void bgcolor_set_cb(GnomeColorPicker *cp, guint r, guint g, guint b,
 			   guint a, gpointer data) ;
-	void fgcolor_set_cb(GnomeColorPicker *cp, guint r, guint g, guint b,
+	static void fgcolor_set_cb(GnomeColorPicker *cp, guint r, guint g, guint b,
 			   guint a, gpointer data) ;
 
 	/* end of color funcs */
 
 	
 
-        void font_cb(GnomeFontPicker *gfp, const gchar *font_name, gpointer data) ;
-        gint OkClicked( GtkWidget *widget, void *data ) ;
-        gint QuitFontDialog( GtkWidget *widget, void *data ) ;
+        static void font_cb(GnomeFontPicker *gfp, const gchar *font_name, gpointer data) ;
 	/* end font funcs and vars */
 
 	/* accessibility funcs and vars */
 	static GtkWidget *access_drawing_area;
 	static StockData *access_stock;
 
-	extern void set_relation (GtkWidget *widget, GtkLabel *label);
 	static void setup_refchild_nchildren(GtkWidget * vbox);
 	static gint gtik_vbox_accessible_get_n_children(AtkObject *obj);
 	static AtkObject* gtik_vbox_accessible_ref_child(AtkObject *obj, gint i);
@@ -248,91 +232,34 @@
 	}
 
 /*-----------------------------------------------------------------*/
-static void xfer_callback (GnomeVFSAsyncHandle *handle, GnomeVFSXferProgressInfo *info, gpointer data)
+static void quotes_received (const Quote *quotes, gsize count, gpointer data)
 {
 	StockData *stockdata = data;
 
-	if (info->phase == GNOME_VFS_XFER_PHASE_COMPLETED) {
-		stockdata->vfshandle = NULL;
-		if (!configured(stockdata)) {
-			reSetOutputArray(stockdata);
-			setOutputArray(stockdata,
-				       _("Could not retrieve the stock data."));
-		}
+	stockdata->request = NULL;
+	if (!count) {
+		show_message (stockdata, _("Could not retrieve the stock data."));
+		return;
 	}
+
+	reSetOutputArray (stockdata);
+	for (gsize i = 0; i < count; i++)
+		show_quote (stockdata, &quotes[i]);
 }
 
 /*-----------------------------------------------------------------*/
 static gint updateOutput(gpointer data)
 {
 	StockData *stockdata = data;
-	GList *sources, *dests;
-	GnomeVFSURI *source_uri, *dest_uri;
-	char *source_text_uri, *dest_text_uri;
-	GnomeVFSAsyncHandle *vfshandle;
 
-	if (stockdata->vfshandle != NULL) {
-		gnome_vfs_async_cancel (stockdata->vfshandle);
-		stockdata->vfshandle = NULL;
-	}
+	if (stockdata->request)
+		quotes_cancel (stockdata->request);
+	stockdata->request = NULL;
 
-	if (stockdata->props.tik_syms == NULL) {
-		setOutputArray (stockdata, _("No stock list"));
-		return TRUE;
-	}
-        /*
-         * Now using a CSV file to get quotes. Specification of CSV format
-         * is in URL f=sl1c1.
-         * Availables data columns are:
-         * s: ticker symbol
-         * l: last price
-         * d: date 
-         * t: time
-         * c: change
-         * o: open price
-         * h: daily high
-         * g: daily low
-         * v: volume
-         * The digit following some data specifiers change data formating (html/raw)
-         */
-	source_text_uri = g_strconcat("http://finance.yahoo.com/d/quotes.csv?s=",
-				      stockdata->props.tik_syms,
-				      "&f=sl1c1&e=.csv",
-				      NULL);
+	if (stockdata->props.tik_syms)
+		stockdata->request = quotes_request (stockdata->props.tik_syms, quotes_received, stockdata);
 
-	source_uri = gnome_vfs_uri_new(source_text_uri);
-	sources = g_list_append(NULL, source_uri);
-	g_free(source_text_uri);
-	dest_text_uri = g_strconcat ("file://",stockdata->configFileName, NULL);
-
-	dest_uri = gnome_vfs_uri_new(dest_text_uri);
-	dests = g_list_append(NULL, dest_uri);
-	g_free (dest_text_uri);
-	
-	reSetOutputArray(stockdata);
-	setOutputArray(stockdata,  _("Updating..."));
-
-	if (GNOME_VFS_OK !=
-	    gnome_vfs_async_xfer(&stockdata->vfshandle, sources, dests,
-				 GNOME_VFS_XFER_DEFAULT,
-				 GNOME_VFS_XFER_ERROR_MODE_ABORT,
-				 GNOME_VFS_XFER_OVERWRITE_MODE_REPLACE,
-				 GNOME_VFS_PRIORITY_DEFAULT,
-				 (GnomeVFSAsyncXferProgressCallback) xfer_callback,
-				 stockdata, NULL, NULL)) {
-		GnomeVFSXferProgressInfo info;
-
-		info.phase = GNOME_VFS_XFER_PHASE_COMPLETED;
-		xfer_callback(NULL, &info, stockdata);
-		stockdata->vfshandle = NULL;
-	}
-
-	g_list_free(sources);
-	g_list_free(dests);
-
-	gnome_vfs_uri_unref(source_uri);
-	gnome_vfs_uri_unref(dest_uri);
-	
+	show_message (stockdata, stockdata->request ? _("Updating...") : _("No stock list"));
 	return TRUE;
 }
 
@@ -431,93 +358,12 @@ static gint updateOutput(gpointer data)
 
 
 	/*-----------------------------------------------------------------*/
-	static char *parseQuote(char line[MAX_SYMBOL_LEN]) {
-		
-                char *symbol;
-                char *price;
-                char *change;
-                double price_val; 
-                double change_val; 
-                double percent;
-                static char result[512]="";
-
-                /* Yahoo file comme in C format */
-                setlocale(LC_NUMERIC, "C");
-                
-                symbol = strtok(line, ",");
-                symbol++;
-                symbol[strlen(symbol) -1] = 0;
-                g_message ("symbol: %s", symbol); 
-        
-                price = strtok(NULL, ",");
-                price_val = strtod(price, NULL); 
-
-                change = strtok(NULL, ",");
-                /* file in DOS format: remove \r\n */
-                change[strlen(change) -1] = 0;
-                change[strlen(change) -1] = 0;
-                change_val = strtod(change, NULL); 
-               
-		/* GNOME Bug 143737 - prothonotar@tarnation.dyndns.org */ 
-                percent = (change_val/(price_val-change_val))*1E+02; 
-
-                /* Restore numeric format for displaying */
-                setlocale(LC_NUMERIC, getenv("LANG"));
-                
-                if (change_val == 0.0)
-                        sprintf(result,"%s:%1.2f:%1.2f:%1.2f%%",
-                                symbol,price_val,change_val,percent);
-                else
-                        sprintf(result,"%s:%1.2f:%1.2f:%+1.2f%%",
-                                symbol,price_val,change_val,percent);
-        
-                return result;
-
-	}
-
-
-
-	/*-----------------------------------------------------------------*/
-	int configured(StockData *stockdata) {
-		int retVar;
-
-		char  buffer[MAX_SYMBOL_LEN];
-		static FILE *CONFIG;
-
-		CONFIG = fopen((const char *)stockdata->configFileName,"r");
-
-		retVar = 0;
-
-		/* clear the output variable */
-		reSetOutputArray(stockdata);
-
-		if ( CONFIG ) {
-			while ( !feof(CONFIG) ) {
-				fgets(buffer, sizeof(buffer)-1, CONFIG);
-
-				if (!feof(CONFIG)) {
-
-				      setOutputArray(stockdata, parseQuote(buffer));
-				      retVar = 1;
-				}
-				else {
-				      retVar = (retVar > 0) ? retVar : 0;
-				}
-			}
-			fclose(CONFIG);
-
-		}
-		else {
-			retVar = 0;
-		}
-
-		return retVar;
-	}
-
-
-	/*-----------------------------------------------------------------*/
 	static gint expose_event (GtkWidget *widget,GdkEventExpose *event, gpointer data) {
 		StockData *stockdata = data;
+
+		if (!stockdata->pixmap)
+			return FALSE;
+
 		gdk_draw_pixmap(widget->window,
 		widget->style->fg_gc[GTK_WIDGET_STATE(widget)],
 		stockdata->pixmap,
@@ -563,19 +409,19 @@ static gint updateOutput(gpointer data)
 		StockData *stockdata = data;
 		GtkWidget* drawing_area = stockdata->drawing_area;
 		GArray *quotes = stockdata->quotes;
-		PangoFontDescription *my_font = stockdata->my_font;
 		GdkGC *gc = stockdata->gc;
 		GdkRectangle update_rect;
 		PangoLayout *layout;
-		PangoRectangle logical_rect;
 		int	comp;
-		gint n = 0, totalLen2 = 0;
 		int start, end, width, max_height=0, y;
 
 		/* FOR COLOR */
 		int totalLoc;
 		int totalLen;
 		int i;
+
+		if (!stockdata->pixmap)
+			return 1;
 
 		totalLoc = 0;
 		totalLen = 0;
@@ -764,7 +610,7 @@ static gint updateOutput(gpointer data)
 	static void zipLeft(GtkWidget *widget, gpointer data) {
 		StockData *stockdata = data;
 		gboolean current;
-		gint i, temp;
+		gint temp;
 
 		current = stockdata->props.scroll;
 		stockdata->props.scroll = TRUE;
@@ -780,7 +626,7 @@ static gint updateOutput(gpointer data)
 	static void zipRight(GtkWidget *widget, gpointer data) {
 		StockData *stockdata = data;
 		gboolean current;
-		gint i, temp;
+		gint temp;
 
 		current = stockdata->props.scroll;
 		stockdata->props.scroll = FALSE;
@@ -793,14 +639,6 @@ static gint updateOutput(gpointer data)
 	}
 
 	/*-----------------------------------------------------------------*/
-
-	static void selected_cb(GtkCList *clist,gint row, gint column, 
-				GdkEventButton *event, gpointer data) {
-		GtkWidget *button;
-
-		button = GTK_WIDGET(data);
-		soft_set_sensitive(button,TRUE);
-	}
 
 	/*-----------------------------------------------------------------*/
 	static gboolean timeout_cb(GtkWidget *spin, GdkEventFocus *event, gpointer data ) {
@@ -955,14 +793,12 @@ static gint updateOutput(gpointer data)
 		symbol = gtk_editable_get_chars (GTK_EDITABLE (entry), 0, -1);
 		symbol_len = strlen (symbol);
 
-		full_symbol = (char *) malloc ((symbol_len + 1) * sizeof (char));
-		if (!symbol)
-			return;
-
-		if (strlen (symbol) < 1) {
+		if (symbol_len < 1) {
 			g_free (symbol);
 			return;
 		}
+
+		full_symbol = g_malloc (symbol_len + 1);
 		
 		for (i=0; i<symbol_len; i++) {
 			if (symbol[i] == ' ' || symbol[i] == ',') {
@@ -1119,7 +955,7 @@ static gint updateOutput(gpointer data)
 	}
 		
 
-	void font_cb(GnomeFontPicker *gfp, const gchar *font_name, gpointer data) {
+	static void font_cb(GnomeFontPicker *gfp, const gchar *font_name, gpointer data) {
 		StockData *stockdata = data;
 		PanelApplet *applet = PANEL_APPLET (stockdata->applet);
 		
@@ -1135,60 +971,23 @@ static gint updateOutput(gpointer data)
 
 	}
 
-        /*-----------------------------------------------------------------*/
-	static void font2_cb(GnomeFontPicker *gfp, const gchar *font_name, gpointer data) {
-		StockData *stockdata = data;
-		PanelApplet *applet = PANEL_APPLET (stockdata->applet);
-		
-		if (!font_name)
-			return;
-			
-
-	}
-
         static void populatelist(StockData *stockdata, GtkWidget *list) {
 	
-		gchar *symbol;
-		gchar *syms;
-		gchar *temp;
-		GtkTreeModel *model;
-		GtkTreeIter row;
-		
+		GtkListStore *store = GTK_LIST_STORE (gtk_tree_view_get_model (GTK_TREE_VIEW (list)));
+		gchar **symbols;
+		gint i;
+
 		if (!stockdata->props.tik_syms)
 			return;
-			
-		syms = g_strdup(stockdata->props.tik_syms);
 
-		if ((temp=strtok(syms,"+")))
-			symbol = g_strdup(temp);
-		
-		model = gtk_tree_view_get_model (GTK_TREE_VIEW (list));
-		while (symbol) {
-			gtk_list_store_append (GTK_LIST_STORE (model), &row);
-			gtk_list_store_set (GTK_LIST_STORE (model), &row, 
-					    0, symbol, -1);
-			g_free (symbol);
-			if ((temp=strtok(NULL,"+"))) 
-				symbol = g_strdup(temp);
-			else
-				symbol=NULL;
-		}
-		
-		if ((temp=strtok(NULL,""))) {
-			symbol = g_strdup(temp);
-			gtk_list_store_append (GTK_LIST_STORE (model), &row);
-			gtk_list_store_set (GTK_LIST_STORE (model), &row, 
-					    0, symbol, -1);
-			g_free (symbol);
-		}
-		
-		g_free (syms);
-		
+		symbols = g_strsplit (stockdata->props.tik_syms, "+", -1);
+		for (i = 0; symbols[i]; i++)
+			if (*symbols[i])
+				gtk_list_store_insert_with_values (store, NULL, -1, 0, symbols[i], -1);
+		g_strfreev (symbols);
 	}
 
-
 	static GtkWidget *symbolManager(StockData *stockdata) { 
-		GtkWidget *vbox;
 		GtkWidget *mainhbox;
 		GtkWidget *hbox;
 		GtkWidget *list;
@@ -1199,8 +998,7 @@ static gint updateOutput(gpointer data)
 		GtkWidget *swindow;
 		GtkWidget *label;
 		GtkWidget *entry;
-		static GtkWidget *button;
-		GtkSizeGroup *size_group;
+		GtkWidget *button;
 
 		model = gtk_list_store_new (1, G_TYPE_STRING);
 		list = gtk_tree_view_new_with_model (GTK_TREE_MODEL (model));
@@ -1349,7 +1147,7 @@ static gint updateOutput(gpointer data)
 		StockData * stockdata = data;
 		GtkWidget * notebook;
 		GtkWidget * vbox, *behav_vbox, *appear_vbox;
-		GtkWidget * vbox2, *color_vbox;
+		GtkWidget * color_vbox;
 		GtkWidget *hbox, *hbox2, *hbox3, *font_hbox;
 		GtkWidget * label, *spin, *check;
 		GtkWidget *color;
@@ -1357,7 +1155,7 @@ static gint updateOutput(gpointer data)
 		GtkWidget *option, *menu, *menuitem;
 		GtkSizeGroup *size, *size2;
 
-		int ur,ug,ub, dr,dg,db; 
+		guint ur = 0, ug = 0, ub = 0;
 				
 		if (stockdata->pb) {
 			gtk_window_set_screen (GTK_WINDOW (stockdata->pb),
@@ -1701,8 +1499,9 @@ static gint updateOutput(gpointer data)
 	{
 		switch (event->keyval) {	
 		case GDK_u:
-			if (event->state == GDK_CONTROL_MASK)
-				updateOutput(stockdata);
+			if (event->state != GDK_CONTROL_MASK)
+				return FALSE;
+			updateOutput(stockdata);
 			return TRUE;
 		default:
 			break;
@@ -1731,6 +1530,7 @@ static gint updateOutput(gpointer data)
 		GtkWidget *right_arrow;
 
 		gnome_vfs_init();
+		setup_factory ();
 		
 		gtk_window_set_default_icon_name ("gnome-money");
 		panel_applet_add_preferences (applet, "/schemas/apps/gtik/prefs", NULL);
@@ -1740,9 +1540,6 @@ static gint updateOutput(gpointer data)
 		stockdata->applet = GTK_WIDGET (applet);
 		stockdata->timeout = 0;
 		stockdata->delta = 1;
-		stockdata->vfshandle = NULL;
-		stockdata->configFileName = g_strconcat (g_getenv ("HOME"), 
-						         "/.gtik.conf", NULL);
 
 		stockdata->quotes = g_array_new(FALSE, FALSE, sizeof(StockQuote));
 		properties_load(stockdata);	
@@ -1895,31 +1692,42 @@ static gint updateOutput(gpointer data)
 	static void destroy_applet(GtkWidget *widget, gpointer data) {
 		StockData *stockdata = data;
 
-		g_object_unref (G_OBJECT (stockdata->layout));
-		
-		if (stockdata->drawTimeID > 0) { 
-			gtk_timeout_remove(stockdata->drawTimeID); }
-		if (stockdata->updateTimeID >0) { 
-			gtk_timeout_remove(stockdata->updateTimeID); }
-		/*gtk_widget_destroy(stockdata->drawing_area);*/
-		
-		if (stockdata->configFileName)
-			g_free (stockdata->configFileName);
+
+		if (stockdata->request)
+			quotes_cancel (stockdata->request);
+
+		if (stockdata->drawTimeID > 0)
+			g_source_remove (stockdata->drawTimeID);
+		if (stockdata->updateTimeID > 0)
+			g_source_remove (stockdata->updateTimeID);
+
+		if (stockdata->pb)
+			gtk_widget_destroy (stockdata->pb);
+
+		/* The widgets may still send signals while they go away. */
+		g_signal_handlers_disconnect_by_data (widget, stockdata);
+		g_signal_handlers_disconnect_by_data (stockdata->drawing_area, stockdata);
+		if (access_stock == stockdata)
+			access_stock = NULL;
+
+		reSetOutputArray (stockdata);
+		g_array_free (stockdata->quotes, TRUE);
+		g_object_unref (stockdata->layout);
+		if (stockdata->pixmap)
+			g_object_unref (stockdata->pixmap);
+		g_object_unref (stockdata->gc);
 		if (stockdata->my_font)
 			pango_font_description_free (stockdata->my_font);
 
-		if (stockdata->about_dialog)
-			 gtk_widget_destroy (stockdata->about_dialog); 
-		
-		if (stockdata->pb)
-			gtk_widget_destroy (stockdata->pb);
+		g_free (stockdata->props.tik_syms);
+		g_free (stockdata->props.dcolor);
+		g_free (stockdata->props.ucolor);
+		g_free (stockdata->props.bgcolor);
+		g_free (stockdata->props.fgcolor);
+		g_free (stockdata->props.font);
+		g_free (stockdata);
 	}
 
-
-
-
-	
-/*HERE*/
 	/*-----------------------------------------------------------------*/
 	static void reSetOutputArray(StockData *stockdata) {
 		GArray *quotes = stockdata->quotes;
@@ -1935,98 +1743,61 @@ static gint updateOutput(gpointer data)
 
 
 	/*-----------------------------------------------------------------*/
-	char *splitPrice(char *data) {
-		char buff[MAX_SYMBOL_LEN]="";
-		static char buff2[MAX_SYMBOL_LEN]="";
-		char *var1, *var2;
-
-		strcpy(buff,data);
-		var1 = strtok(buff,":");
-		var2 = strtok(NULL,":");
-
-		if (var2)
-			sprintf(buff2,"  %s %s",var1,var2);
-		else 				/* not connected, no data */
-			sprintf(buff2,"  %s",var1);
-
-		return(buff2);
-	}
-
-	/*-----------------------------------------------------------------*/
-	char *splitChange(StockData *stockdata, char *data, StockQuote *quote) {
-		char *buff, *buff2;
-		char *var1, *var2, *var3, *var4;
-
-		buff = g_strdup (data);
-		var1 = strtok(buff,":");
-		var2 = strtok(NULL,":");
-		var3 = strtok(NULL,":");
-		var4 = strtok(NULL,"");
-
-		if (!var3 || !var4)
-			return NULL;
-
-		if (var4[0] == '+') { 
-			quote->color = GREEN;
-			buff2 = g_strdup_printf (_("+%s (%s)"), var3, &var4[1]);
-		}
-		else if (var4[0] == '-') {
-			quote->color = RED;
-			buff2 = g_strdup_printf (_("%s (%s)"), var3, &var4[1]);
-		}
-		else {
-			buff2 = g_strdup(_("(No Change)"));
-			quote->color = WHITE;
-		}
-		g_free (buff);
-
-		return(buff2);
-	}
-
-	/*-----------------------------------------------------------------*/
-	static void setOutputArray(StockData *stockdata, char *param1) {
-		StockQuote quote;
-		char *price;
-		char *change;
+	static void measure(StockData *stockdata, const char *text, int *width, int *height) {
 		PangoRectangle rect;
 
-		price = splitPrice(param1);		
-		change = splitChange(stockdata, param1, &quote);
-
-		quote.price = g_strdup(price);
-		pango_layout_set_text (stockdata->layout, price, -1);
+		pango_layout_set_text (stockdata->layout, text, -1);
 		pango_layout_get_pixel_extents (stockdata->layout, NULL, &rect);
-		quote.pricelen = rect.width;
-		quote.priceheight = rect.height;
-		if (change) {
-			quote.change = g_strdup(change);
-			pango_layout_set_text (stockdata->layout, change, -1);
-			pango_layout_get_pixel_extents (stockdata->layout, NULL, &rect);
-			quote.changelen = rect.width;
-			quote.changeheight = rect.height;
-		}
-		else {
-			quote.change = g_strdup("");
-			quote.changelen = 0;
-			quote.changeheight = 0;
-		}
-		g_free (change);
-		 
+		*width = rect.width;
+		*height = rect.height;
+	}
 
-#if 0
-		g_message("Param1: %s\nPrice: %s\nChange: %s\nColor: %d\n\n", param1, price, change, quote.color);
-#endif
+	/* Takes over both texts. */
+	static void add_output(StockData *stockdata, char *price, char *change, int color) {
+		StockQuote quote = { .price = price, .change = change, .color = color };
+
+		measure (stockdata, price, &quote.pricelen, &quote.priceheight);
+		if (*change)
+			measure (stockdata, change, &quote.changelen, &quote.changeheight);
 
 		g_array_append_val(stockdata->quotes, quote);
-
 		stockdata->setCounter++;
 	}
 
+	/*-----------------------------------------------------------------*/
+	static void show_message(StockData *stockdata, const char *message) {
+		reSetOutputArray (stockdata);
+		add_output (stockdata, g_strconcat ("  ", message, NULL), g_strdup (""), WHITE);
+	}
 
+	/*-----------------------------------------------------------------*/
+	static void show_quote(StockData *stockdata, const Quote *quote) {
+		char change[32], percent[32];
+		char *text;
+		int color;
+
+		g_snprintf (change, sizeof change, "%1.2f", quote->change);
+		g_snprintf (percent, sizeof percent, "%1.2f%%", ABS (quote->percent));
+
+		if (quote->change > 0) {
+			color = GREEN;
+			text = g_strdup_printf (_("+%s (%s)"), change, percent);
+		}
+		else if (quote->change < 0) {
+			color = RED;
+			text = g_strdup_printf (_("%s (%s)"), change, percent);
+		}
+		else {
+			color = WHITE;
+			text = g_strdup (_("(No Change)"));
+		}
+
+		add_output (stockdata, g_strdup_printf ("  %s %1.2f", quote->symbol, quote->price), text, color);
+	}
 
 	/*-----------------------------------------------------------------*/
 
-	void setup_colors(StockData *stockdata) {
+	static void setup_colors(StockData *stockdata) {
 		GdkColormap *colormap;
 
 		colormap = gtk_widget_get_colormap(stockdata->drawing_area);
@@ -2047,13 +1818,12 @@ static gint updateOutput(gpointer data)
 	}
 
 	
-	int create_gc(StockData *stockdata) {
+	static void create_gc(StockData *stockdata) {
 		stockdata->gc = gdk_gc_new( stockdata->drawing_area->window );
 		gdk_gc_copy(stockdata->gc, stockdata->drawing_area->style->white_gc );
-		return 0;
 	}
 
-	void ucolor_set_cb(GnomeColorPicker *cp, guint r, guint g, guint b,
+	static void ucolor_set_cb(GnomeColorPicker *cp, guint r, guint g, guint b,
 			   guint a, gpointer data) {
 		StockData *stockdata = data;
 		PanelApplet *applet = PANEL_APPLET (stockdata->applet);
@@ -2072,7 +1842,7 @@ static gint updateOutput(gpointer data)
 
 
 
-	void dcolor_set_cb(GnomeColorPicker *cp, guint r, guint g, guint b,
+	static void dcolor_set_cb(GnomeColorPicker *cp, guint r, guint g, guint b,
 			   guint a, gpointer data) {
 		StockData *stockdata = data;
 		PanelApplet *applet = PANEL_APPLET (stockdata->applet);
@@ -2088,7 +1858,7 @@ static gint updateOutput(gpointer data)
 		setup_colors(stockdata);
 	}
 	
-	void bgcolor_set_cb(GnomeColorPicker *cp, guint r, guint g, guint b,
+	static void bgcolor_set_cb(GnomeColorPicker *cp, guint r, guint g, guint b,
 			   guint a, gpointer data) {
 		StockData *stockdata = data;
 		PanelApplet *applet = PANEL_APPLET (stockdata->applet);
@@ -2104,7 +1874,7 @@ static gint updateOutput(gpointer data)
 		setup_colors(stockdata);
 	}
 
-	void fgcolor_set_cb(GnomeColorPicker *cp, guint r, guint g, guint b,
+	static void fgcolor_set_cb(GnomeColorPicker *cp, guint r, guint g, guint b,
 			   guint a, gpointer data) {
 		StockData *stockdata = data;
 		PanelApplet *applet = PANEL_APPLET (stockdata->applet);
@@ -2118,48 +1888,6 @@ static gint updateOutput(gpointer data)
 					       stockdata->props.fgcolor, NULL);
 		
 		setup_colors(stockdata);
-	}
-
-	/*------------------------------------------------------------*/
-	void removeSpace(char *buffer) {
-
-		int i;
-		int j;
-		int len;
-		char *buff;
-
-		buff = g_new (char, strlen(buffer)+1);
-		
-		j = 0;
-		if(strlen(buffer) > 1) {
-			for (i = 0;i<strlen(buffer);i++){
-				if ( (unsigned char) buffer[i] > 32 ) {
-					strcpy(buff+j,buffer+i);
-					j++;
-				}
-			}				
-
-
-			j = 0;
-
-			for (i = 0;i<strlen(buff);i++) {
-				if ( (unsigned char) buff[i] > 32 ) {
-					j = i;
-					break;
-				}
-			}
-			strcpy(buffer,buff+j);
-			len = strlen(buffer);
-			for (i = len - 1; i >= 0; i--) {
-				if ( (unsigned char) buff[i] > 32 ) {
-					buffer[i+1] = 0;
-					break;
-				}
-			}
-			memset(buff,0,sizeof(buff));
-		}
-
-		g_free (buff);
 	}
 
 	static void setup_refchild_nchildren(GtkWidget * vbox){
@@ -2184,14 +1912,17 @@ static gint updateOutput(gpointer data)
 		
 	}
 
-	static gchar* gtik_get_text(void) {
-		GArray *quotes = access_stock->quotes;
+	gchar* gtik_get_text(void) {
+		GArray *quotes;
 		gchar **strs = NULL;
 		gchar *buff;
 		gint i;
 
+		if (!access_stock)
+			return g_strdup ("");
+
+		quotes = access_stock->quotes;
 		strs = g_new0 (gchar*, access_stock->setCounter + 1);
-		g_return_val_if_fail (strs != NULL, NULL);
 
 		for(i=0;i<access_stock->setCounter;i++) {
 			if (access_stock->props.output == FALSE) {
@@ -2210,5 +1941,3 @@ static gint updateOutput(gpointer data)
 
 		return buff;
 	}
-
-

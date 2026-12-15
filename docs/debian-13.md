@@ -39,6 +39,8 @@ sudo ldconfig
 
 [!] Programs in `/usr/local/bin` run in place of Debian's programs with the same name.
 
+[!] The CPU frequency applet changes the processor's speed only in `/usr` or `/usr/local`, because the system bus and polkit look for its service only there.
+
 ## [!] Try the panel in a window
 
 [!] Xephyr shows a second X display in a window. Install it with:

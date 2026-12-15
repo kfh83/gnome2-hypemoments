@@ -34,19 +34,9 @@ extern "C" {
 #define ACCESSIBLE_IS_DRAWING_AREA_CLASS(klass)          (G_TYPE_CHECK_CLASS_TYPE ((klass), ACCESSIBLE_TYPE_DRAWING_AREA))
 #define ACCESSIBLE_DRAWING_AREA_GET_CLASS(obj)           (G_TYPE_INSTANCE_GET_CLASS ((obj), ACCESSIBLE_TYPE_DRAWING_AREA, AccessibleDrawingAreaClass))
 
-typedef struct _AccessibleDrawingArea        AccessibleDrawingArea;
-typedef struct _AccessibleDrawingAreaClass   AccessibleDrawingAreaClass;
-
-struct _AccessibleDrawingArea
-{
-	GtkAccessible parent;
-	GailTextUtil *textutil;
-};
-
-struct _AccessibleDrawingAreaClass
-{
-	GtkAccessibleClass parent_class;
-};
+/* The parent is the class that the toolkit gives to drawing areas, so these have no fields of their own. */
+typedef GtkAccessible AccessibleDrawingArea;
+typedef GtkAccessibleClass AccessibleDrawingAreaClass;
 
 GType accessible_drawing_area_get_type (void);
 AtkObject* accessible_drawing_area_new (GtkWidget *widget);

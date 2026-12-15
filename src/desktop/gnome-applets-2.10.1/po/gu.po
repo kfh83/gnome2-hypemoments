@@ -2306,11 +2306,11 @@ msgstr "METAR માહિતી મેળવવામાં નિષ્ફળ�
 #: gweather/gweather.schemas.in.h:1 gweather/weather.c:158
 #: gweather/weather.c:159
 msgid "DEFAULT_CODE"
-msgstr "મૂળભુત કોડ (_C)"
+msgstr ""
 
 #: gweather/gweather.schemas.in.h:2
 msgid "DEFAULT_COORDINATES"
-msgstr "DEFAULT_COORDINATES"
+msgstr ""
 
 #. TRANSLATOR: Change this to the default location name (1st parameter) in the
 #. gweather/Locations file
@@ -2319,7 +2319,7 @@ msgstr "DEFAULT_COORDINATES"
 #: gweather/gweather.schemas.in.h:3 gweather/weather.c:147
 #: gweather/weather.c:148
 msgid "DEFAULT_LOCATION"
-msgstr "મૂળભુત જગ્યા (_L)"
+msgstr ""
 
 #. Translators: Change this to the default location radar (4th parameter) in the
 #. gweather/Locations file
@@ -2328,7 +2328,7 @@ msgstr "મૂળભુત જગ્યા (_L)"
 #: gweather/gweather.schemas.in.h:4 gweather/weather.c:180
 #: gweather/weather.c:181
 msgid "DEFAULT_RADAR"
-msgstr "મૂળભુત રડાર (_R)"
+msgstr ""
 
 #. TRANSLATOR: Change this to the default location zone (3rd parameter) in the
 #. gweather/Locations file
@@ -2337,7 +2337,7 @@ msgstr "મૂળભુત રડાર (_R)"
 #: gweather/gweather.schemas.in.h:5 gweather/weather.c:169
 #: gweather/weather.c:170
 msgid "DEFAULT_ZONE"
-msgstr "મૂળભુત ઝોન (_Z)"
+msgstr ""
 
 #: gweather/gweather.schemas.in.h:6
 msgid ""

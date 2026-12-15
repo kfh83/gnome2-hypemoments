@@ -71,4 +71,6 @@ struct _TrashAppletClass {
 	PanelAppletClass parent_class;
 };
 
+GType trash_applet_get_type (void);
+
 #endif /* __TRASH_APPLET_H__ */

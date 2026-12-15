@@ -1,0 +1,26 @@
+<!-- The parts of NetworkManager that the modem applet uses -->
+<node>
+	<interface name="org.freedesktop.NetworkManager">
+		<method name="ActivateConnection">
+			<arg name="connection" type="o" direction="in"/>
+			<arg name="device" type="o" direction="in"/>
+			<arg name="specific_object" type="o" direction="in"/>
+			<arg name="active_connection" type="o" direction="out"/>
+		</method>
+		<method name="DeactivateConnection">
+			<arg name="active_connection" type="o" direction="in"/>
+		</method>
+	</interface>
+	<interface name="org.freedesktop.NetworkManager.Connection.Active">
+		<property name="Connection" type="o" access="read"/>
+		<property name="Uuid" type="s" access="read"/>
+		<property name="Type" type="s" access="read"/>
+		<property name="State" type="u" access="read"/>
+	</interface>
+	<interface name="org.freedesktop.NetworkManager.Settings.Connection">
+		<method name="GetSettings">
+			<arg name="settings" type="a{sa{sv}}" direction="out"/>
+		</method>
+		<signal name="Updated"/>
+	</interface>
+</node>

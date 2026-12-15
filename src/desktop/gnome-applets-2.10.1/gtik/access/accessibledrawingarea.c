@@ -28,14 +28,13 @@
 #include "accessibledrawingarea.h"
 #include "customdrawingarea.h"
 
-static void accessible_drawing_area_class_init       (AccessibleDrawingAreaClass *klass);
+static void accessible_drawing_area_class_init       (gpointer klass, gpointer data);
 
 static gint accessible_drawing_area_get_n_children   (AtkObject *obj);
 
 static void accessible_drawing_area_real_initialize  (AtkObject *obj, gpointer data);
-static void accessible_drawing_area_finalize         (GObject *object);
 
-static void atk_text_interface_init                  (AtkTextIface *iface);
+static void atk_text_interface_init                  (gpointer iface, gpointer data);
 
 /* AtkText Interfaces */
 static gchar* accessible_drawing_area_get_text (AtkText *text,
@@ -62,6 +61,8 @@ static gunichar accessible_drawing_area_get_character_at_offset (AtkText *text,
 
 static gpointer parent_class = NULL;
 
+#define TEXT_UTIL "gtik-text-util"
+
 GType
 accessible_drawing_area_get_type (void)
 {
@@ -74,7 +75,7 @@ accessible_drawing_area_get_type (void)
 			0, /* class size */
 			(GBaseInitFunc) NULL, /* base init */
 			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) accessible_drawing_area_class_init, /* class init */
+			accessible_drawing_area_class_init, /* class init */
 			(GClassFinalizeFunc) NULL, /* class finalize */
 			NULL, /* class data */
 			0, /* instance size */
@@ -85,7 +86,7 @@ accessible_drawing_area_get_type (void)
 
 		static const GInterfaceInfo atk_text_info =
 		{
-			(GInterfaceInitFunc) atk_text_interface_init,
+			atk_text_interface_init,
 			(GInterfaceFinalizeFunc) NULL,
 			NULL
 		};
@@ -118,15 +119,12 @@ accessible_drawing_area_get_type (void)
 }
 
 static void
-accessible_drawing_area_class_init (AccessibleDrawingAreaClass         *klass)
+accessible_drawing_area_class_init (gpointer klass, gpointer data)
 {
-	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
 
 	g_return_if_fail (class != NULL);
 	parent_class = g_type_class_peek_parent (klass);
-
-	gobject_class->finalize = accessible_drawing_area_finalize;
 
 	class->get_n_children = accessible_drawing_area_get_n_children;
 	class->initialize = accessible_drawing_area_real_initialize;
@@ -136,13 +134,12 @@ static void
 accessible_drawing_area_real_initialize (AtkObject         *obj,
 				gpointer         data)
 {
-	AccessibleDrawingArea *accessible_drawing_area;
 	CustomDrawingArea *custom_draw_area;
 	GtkAccessible *accessible;
 
 	g_return_if_fail (obj != NULL);
 
-	accessible_drawing_area = ACCESSIBLE_DRAWING_AREA(obj);
+	ATK_OBJECT_CLASS (parent_class)->initialize (obj, data);
 
 	custom_draw_area = CUSTOM_DRAWING_AREA(data);
 	g_return_if_fail (custom_draw_area != NULL);
@@ -151,7 +148,7 @@ accessible_drawing_area_real_initialize (AtkObject         *obj,
 	g_return_if_fail (accessible != NULL);
 	accessible->widget = GTK_WIDGET (custom_draw_area);
 
-	accessible_drawing_area->textutil = gail_text_util_new();
+	g_object_set_data_full (G_OBJECT (obj), TEXT_UTIL, gail_text_util_new (), g_object_unref);
 }
 
 AtkObject *
@@ -159,7 +156,6 @@ accessible_drawing_area_new (GtkWidget *widget)
 {
 	GObject *object;
 	AtkObject *accessible;
-	AccessibleDrawingArea *access_draw_area;
 
 	object = g_object_new (ACCESSIBLE_TYPE_DRAWING_AREA, NULL);
 	g_return_val_if_fail (object != NULL, NULL);
@@ -181,14 +177,16 @@ accessible_drawing_area_get_n_children (AtkObject* obj)
 	return 0;
 }
 
-static void
-accessible_drawing_area_finalize (GObject *object)
+/* The text as it is now */
+static GailTextUtil *
+get_text_util (AtkText *text)
 {
-	AccessibleDrawingArea *drawingarea = ACCESSIBLE_DRAWING_AREA(object);
+	GailTextUtil *util = g_object_get_data (G_OBJECT (text), TEXT_UTIL);
+	gchar *text_string = gtik_get_text ();
 
-	g_object_unref (drawingarea->textutil);
-
-	G_OBJECT_CLASS (parent_class)->finalize (object);
+	gail_text_util_text_setup (util, text_string);
+	g_free (text_string);
+	return util;
 }
 
 static gchar*
@@ -196,21 +194,7 @@ accessible_drawing_area_get_text (AtkText         *text,
 				gint         start_pos,
 				gint         end_pos)
 {
-	AccessibleDrawingArea *access_draw_area;
-	gchar *text_string;
-	gchar *utf8;
-
-	g_return_val_if_fail (ACCESSIBLE_IS_DRAWING_AREA (text), NULL);
-	access_draw_area = ACCESSIBLE_DRAWING_AREA (text);
-	g_return_val_if_fail (access_draw_area->textutil, NULL);
-
-	text_string = gtik_get_text ();
-	utf8 = g_locale_to_utf8 (text_string, -1, NULL, NULL, NULL);
-	gail_text_util_text_setup (access_draw_area->textutil, utf8);
-	g_free (text_string);
-	g_free (utf8);
-
- 	return gail_text_util_get_substring (access_draw_area->textutil,
+	return gail_text_util_get_substring (get_text_util (text),
 				start_pos, end_pos);
 }
 
@@ -221,7 +205,7 @@ accessible_drawing_area_get_text_before_offset(AtkText         *text,
 				gint            *start_offset,
 				gint            *end_offset)
 {
-	return gail_text_util_get_text (ACCESSIBLE_DRAWING_AREA (text)->textutil,
+	return gail_text_util_get_text (get_text_util (text),
 				NULL, GAIL_BEFORE_OFFSET,
 				boundary_type, offset,
 				start_offset, end_offset);
@@ -234,7 +218,7 @@ accessible_drawing_area_get_text_after_offset (AtkText         *text,
 				gint            *start_offset,
 				gint            *end_offset)
 {
-	return gail_text_util_get_text (ACCESSIBLE_DRAWING_AREA (text)->textutil,
+	return gail_text_util_get_text (get_text_util (text),
 				NULL, GAIL_AFTER_OFFSET,
 				boundary_type, offset,
 				start_offset, end_offset);
@@ -247,7 +231,7 @@ accessible_drawing_area_get_text_at_offset (AtkText         *text,
 				gint            *start_offset,
 				gint            *end_offset)
 {
-	return gail_text_util_get_text (ACCESSIBLE_DRAWING_AREA (text)->textutil,
+	return gail_text_util_get_text (get_text_util (text),
 				NULL, GAIL_AT_OFFSET,
 				boundary_type, offset,
 				start_offset, end_offset);
@@ -257,14 +241,11 @@ static gint
 accessible_drawing_area_get_character_count (AtkText         *text)
 {
 	gchar *text_string;
-	gchar *utf8;
 	gint len;
 
 	text_string = gtik_get_text ();
-	utf8 = g_locale_to_utf8 (text_string, -1, NULL, NULL, NULL);
-	len = g_utf8_strlen (utf8, -1);
+	len = g_utf8_strlen (text_string, -1);
 	g_free (text_string);
-	g_free (utf8);
 	
 	return len;
 }
@@ -275,23 +256,21 @@ accessible_drawing_area_get_character_at_offset (AtkText         *text,
 {
 	gchar *text_string;
 	gchar *index;
-	gchar *utf8;
 	gunichar c;
 
 	text_string = gtik_get_text ();
-	utf8 = g_locale_to_utf8 (text_string, -1, NULL, NULL, NULL);
-	index = g_utf8_offset_to_pointer (utf8, offset);
-	c = g_utf8_get_char (index);
+	index = offset >= 0 && offset < g_utf8_strlen (text_string, -1)
+		? g_utf8_offset_to_pointer (text_string, offset) : NULL;
+	c = index ? g_utf8_get_char (index) : 0;
 	g_free (text_string);
-	g_free (utf8);
 
 	return c;
 }
 
 static void
-atk_text_interface_init (AtkTextIface         *iface)
+atk_text_interface_init (gpointer data, gpointer unused)
 {
-	g_return_if_fail (iface != NULL);
+	AtkTextIface *iface = data;
 
 	iface->get_text = accessible_drawing_area_get_text;
 	iface->get_text_before_offset = accessible_drawing_area_get_text_before_offset;

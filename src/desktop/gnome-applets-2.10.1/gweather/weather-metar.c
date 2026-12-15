@@ -8,10 +8,16 @@
 #  include <config.h>
 #endif
 
+#include <string.h>
 #include <sys/types.h>
 #include <regex.h>
+#include <time.h>
 #include <gnome.h>
 #include "weather.h"
+
+#ifndef METAR_ADDRESS
+#define METAR_ADDRESS "https://tgftp.nws.noaa.gov/data/observations/metar/stations/"
+#endif
 
 
 enum
@@ -27,7 +33,7 @@ enum
 	RE_NUM
 };
 
-/* Return time of weather report as secs since epoch UTC */
+/* Returns the time of a report made in the last month as seconds since the epoch. */
 static time_t make_time (gint utcDate, gint utcHour, gint utcMin)
 {
     const time_t now = time(NULL);
@@ -35,34 +41,29 @@ static time_t make_time (gint utcDate, gint utcHour, gint utcMin)
 
     gmtime_r (&now, &tm);
 
-    /* If last reading took place just before midnight UTC on the first, adjust the
-     * date downward.  This ASSUMES that the reading won't be more than 24 hrs old! */
-    if (utcDate > tm.tm_mday) {
-        tm.tm_mday--;
-    } else {
-        tm.tm_mday = utcDate;
-    }
+    /* A day after today is in the previous month. */
+    if (utcDate > tm.tm_mday)
+        tm.tm_mon--;
+    tm.tm_mday = utcDate;
     tm.tm_hour = utcHour;
     tm.tm_min  = utcMin;
     tm.tm_sec  = 0;
 
-    /* mktime() assumes value is local, not UTC.  Use tm_gmtoff to compensate */
-   return tm.tm_gmtoff + mktime(&tm);
+    return timegm (&tm);
 }
 
 static void metar_tok_time (gchar *tokp, WeatherInfo *info)
 {
     gint day, hr, min;
 
-    sscanf(tokp, "%2u%2u%2u", &day, &hr, &min);
-    info->update = make_time(day, hr, min);
+    if (sscanf (tokp, "%2d%2d%2d", &day, &hr, &min) == 3)
+        info->update = make_time(day, hr, min);
 }
 
 static void metar_tok_wind (gchar *tokp, WeatherInfo *info)
 {
-    gchar sdir[4], sspd[4], sgust[4];
-    gint dir, spd, gust = -1;
-    gchar *gustp;
+    gchar sdir[4], sspd[4];
+    gint dir, spd;
     size_t glen;
     
     strncpy(sdir, tokp, 3);
@@ -75,15 +76,9 @@ static void metar_tok_wind (gchar *tokp, WeatherInfo *info)
     spd = atoi(sspd);
     tokp += glen + 3;
 
-    gustp = strchr(tokp, 'G');
-    if (gustp) {
-        memset(sgust, 0, sizeof(sgust));
-	glen = strspn(gustp+1, CONST_DIGITS);
-        strncpy(sgust, gustp+1, glen);
-        gust = atoi(sgust);
-    }
-
-    if ((349 <= dir) || (dir <= 11))
+    if (dir < 0)
+        info->wind = WIND_VARIABLE;
+    else if ((349 <= dir) || (dir <= 11))
         info->wind = WIND_N;
     else if ((12 <= dir) && (dir <= 33))
         info->wind = WIND_NNE;
@@ -168,16 +163,10 @@ static void metar_tok_vis (gchar *tokp, WeatherInfo *info)
 
 static void metar_tok_cloud (gchar *tokp, WeatherInfo *info)
 {
-    gchar stype[4], salt[4];
-    gint alt = -1;
+    gchar stype[4];
 
     strncpy(stype, tokp, 3);
     stype[3] = 0;
-    if (strlen(tokp) == 6) {
-        strncpy(salt, tokp+3, 3);
-        salt[3] = 0;
-        alt = atoi(salt);  /* Altitude - currently unused */
-    }
 
     if (!strcmp(stype, "CLR")) {
         info->sky = SKY_CLEAR;
@@ -234,8 +223,9 @@ static void metar_tok_temp (gchar *tokp, WeatherInfo *info)
 
     info->temp = (*ptemp == 'M') ? TEMP_C_TO_F(-atoi(ptemp+1))
                                  : TEMP_C_TO_F(atoi(ptemp));
-    info->dew = (*pdew == 'M') ? TEMP_C_TO_F(-atoi(pdew+1))
-                               : TEMP_C_TO_F(atoi(pdew));
+    if (*pdew != '/')
+        info->dew = (*pdew == 'M') ? TEMP_C_TO_F(-atoi(pdew+1))
+                                   : TEMP_C_TO_F(atoi(pdew));
 }
 
 static void metar_tok_cond (gchar *tokp, WeatherInfo *info)
@@ -450,126 +440,50 @@ static gboolean metar_parse (gchar *metar, WeatherInfo *info)
     return TRUE;
 }
 
-static void metar_finish_read(GnomeVFSAsyncHandle *handle, GnomeVFSResult result, 
-			      gpointer buffer, GnomeVFSFileSize requested, 
-			      GnomeVFSFileSize body_len, gpointer data)
+static void metar_received (const char *contents, gsize length, const char *reason, gpointer data)
 {
-    GWeatherApplet *gw_applet = (GWeatherApplet *)data;
-    WeatherInfo *info;
-    WeatherLocation *loc;
-    gchar *metar, *eoln, *body, *temp;
-    gboolean success = FALSE;
-    gchar *searchkey;
+    WeatherInfo *info = data;
+    const gchar *code = info->location->code;
+    gsize code_length = strlen (code);
+    gchar **lines;
+    gint i;
 
-    g_return_if_fail(gw_applet != NULL);
-    g_return_if_fail(gw_applet->gweather_info != NULL);
-    g_return_if_fail(handle == gw_applet->gweather_info->metar_handle);
-	
-    info = gw_applet->gweather_info;
-    loc = info->location;
-    body = (gchar *)buffer;
+    info->metar_download = NULL;
 
-    body[body_len] = '\0';
-
-    if (info->metar_buffer == NULL)
-    	info->metar_buffer = g_strdup(body);
-    else
-    {
-	temp = g_strdup(info->metar_buffer);
-	g_free(info->metar_buffer);
-	info->metar_buffer = g_strdup_printf("%s%s", temp, body);
-	g_free(temp);
+    if (contents == NULL) {
+        g_warning (_("[!] Failed to get the weather report for %s: %s"), code, reason);
+        requests_done_check (info);
+        return;
     }
-		
-    if (result == GNOME_VFS_ERROR_EOF)
-    {
 
-        searchkey = g_strdup_printf("\n%s", loc->code);
-
-        metar = strstr(info->metar_buffer, searchkey);
-        g_free (searchkey);
-        if (metar == NULL) {
-            success = FALSE;
-        } else {
-            metar += WEATHER_LOCATION_CODE_LEN + 2;
-            eoln = strchr(metar, '\n');
-	    if (eoln != NULL)
-		    *eoln = 0;
-            success = metar_parse(metar, info);
-	    if (eoln != NULL)
-		    *eoln = '\n';
+    /* The file holds the time of the report on one line and the report on the next. */
+    lines = g_strsplit (contents, "\n", -1);
+    for (i = 0; lines[i]; i++) {
+        if (strncmp (lines[i], code, code_length) == 0 && lines[i][code_length] == ' ') {
+            g_strdelimit (lines[i], "\r", ' ');
+            info->valid = metar_parse (lines[i] + code_length + 1, info);
+            break;
         }
+    }
+    g_strfreev (lines);
 
-        info->valid = success;
-    }
-    else if (result != GNOME_VFS_OK) {
-	g_print("%s", gnome_vfs_result_to_string(result));
-        g_warning(_("Failed to get METAR data.\n"));
-    } else {
-	 gnome_vfs_async_read(handle, body, DATA_SIZE - 1, metar_finish_read, gw_applet);
-	 return;      
-    }
-    
-    request_done(info->metar_handle, info);
-    g_free (buffer);
-    return;
+    requests_done_check (info);
 }
 
-static void metar_finish_open (GnomeVFSAsyncHandle *handle, GnomeVFSResult result, gpointer data)
+void metar_start (WeatherInfo *info)
 {
-    GWeatherApplet *gw_applet = (GWeatherApplet *)data;
-    WeatherInfo *info;
-    WeatherLocation *loc;
-    gchar *body;
+    const gchar *code = info->location->code;
+    gchar *address;
+    gsize i;
 
-    g_return_if_fail(gw_applet != NULL);
-    g_return_if_fail(gw_applet->gweather_info != NULL);
-    g_return_if_fail(handle == gw_applet->gweather_info->metar_handle);
+    /* A station code is made of letters and digits. */
+    for (i = 0; code[i]; i++)
+        if (!g_ascii_isalnum (code[i]))
+            return;
+    if (i == 0)
+        return;
 
-    info = gw_applet->gweather_info;
-   
-    body = g_malloc0(DATA_SIZE);
-    
-    if (info->metar_buffer)
-    	g_free (info->metar_buffer);
-    info->metar_buffer = NULL;
-    loc = info->location;
-    if (loc == NULL) {
-	    g_warning (_("WeatherInfo missing location"));
-	    request_done(info->metar_handle, info);
-	    requests_done_check(info);
-	    g_free (body);
-	    return;
-    }
-
-    if (result != GNOME_VFS_OK) {
-        g_warning(_("Failed to get METAR data.\n"));
-        info->metar_handle = NULL;
-	requests_done_check(info); 
-	g_free (body);
-    } else {
-        gnome_vfs_async_read(handle, body, DATA_SIZE - 1, metar_finish_read, gw_applet);
-    }
-    return;
-}
-
-/* Read current conditions and fill in info structure */
-void metar_start_open (WeatherInfo *info)
-{
-    gchar *url;
-    WeatherLocation *loc;
-
-    g_return_if_fail(info != NULL);
-    info->valid = FALSE;
-    loc = info->location;
-    if (loc == NULL) {
-	    g_warning (_("WeatherInfo missing location"));
-	    return;
-    }
-
-    url = g_strdup_printf("http://weather.noaa.gov/cgi-bin/mgetmetar.pl?cccc=%s", loc->code);
-    gnome_vfs_async_open(&info->metar_handle, url, GNOME_VFS_OPEN_READ, 
-    		         0, metar_finish_open, info->applet);
-    g_free(url);
-
+    address = g_strconcat (METAR_ADDRESS, code, ".TXT", NULL);
+    info->metar_download = download_start (address, metar_received, info);
+    g_free (address);
 }

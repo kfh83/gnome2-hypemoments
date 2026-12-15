@@ -189,7 +189,7 @@ void stickynotes_applet_init_icons(void)
 {
 	GtkIconFactory *icon_factory = gtk_icon_factory_new();
 
-	gint i;
+	gsize i;
 	for (i = 0; i < G_N_ELEMENTS(stickynotes_icons); i++) {
 		StickyNotesStockIcon icon = stickynotes_icons[i];
 		GtkIconSource *icon_source = gtk_icon_source_new();
@@ -449,7 +449,7 @@ void stickynotes_applet_update_icon(StickyNotesApplet *applet)
 void
 stickynotes_applet_update_prefs (void)
 {
-	int height, click_behavior;
+	int height;
 	gboolean sys_color, sys_font, sticky, force_default;
 	char *font_str;
 	char *color_str, *font_color_str;
@@ -467,8 +467,6 @@ stickynotes_applet_update_prefs (void)
 			GCONF_PATH "/settings/use_system_color", NULL);
 	sys_font = gconf_client_get_bool (stickynotes->gconf,
 			GCONF_PATH "/settings/use_system_font", NULL);
-	click_behavior = gconf_client_get_int (stickynotes->gconf,
-			GCONF_PATH "/settings/click_behavior", NULL);
 	sticky = gconf_client_get_bool (stickynotes->gconf,
 			GCONF_PATH "/settings/sticky", NULL);
 	force_default = gconf_client_get_bool (stickynotes->gconf,
@@ -565,7 +563,7 @@ void stickynotes_applet_update_menus(void)
 	gboolean locked_writable = gconf_client_key_is_writable(stickynotes->gconf, GCONF_PATH "/settings/locked", NULL);
 	
 	gboolean inconsistent = FALSE;
-	gint i;
+	guint i;
 
 	for (i = 0; i < g_list_length(stickynotes->notes) && !inconsistent; i++) {
 		StickyNote *note = g_list_nth_data(stickynotes->notes, i);
@@ -591,7 +589,6 @@ void stickynotes_applet_update_menus(void)
 void
 stickynotes_applet_update_tooltips (void)
 {
-	int i;
 	int num;
 	char *tooltip, *no_notes;
 	StickyNotesApplet *applet;

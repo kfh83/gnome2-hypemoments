@@ -22,7 +22,7 @@
 #ifndef __COMMAND_LINE_H__
 #define __COMMAND_LINE_H__
 
-#include <glib/gmacros.h>
+#include <glib.h>
 
 G_BEGIN_DECLS
 

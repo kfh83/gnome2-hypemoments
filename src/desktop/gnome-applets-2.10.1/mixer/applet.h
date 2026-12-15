@@ -29,10 +29,9 @@
 #include <gtk/gtkimage.h>
 #include <gconf/gconf-client.h>
 #include <panel-applet-gconf.h>
-#include <gst/gst.h>
-#include <gst/mixer/mixer.h>
 
 #include "dock.h"
+#include "mixer.h"
 
 G_BEGIN_DECLS
 
@@ -49,6 +48,8 @@ G_BEGIN_DECLS
 #define GNOME_IS_VOLUME_APPLET_CLASS(obj) \
   (G_TYPE_CHECK_CLASS_TYPE ((klass), GNOME_TYPE_VOLUME_APPLET))
 
+#define GNOME_VOLUME_APPLET_NUM_ICONS 5
+
 typedef struct _GnomeVolumeApplet {
   PanelApplet parent;
 
@@ -59,26 +60,26 @@ typedef struct _GnomeVolumeApplet {
   GnomeVolumeAppletDock *dock;
   gboolean pop;
 
-  /* list of volume control elements */
-  GList *elements;
-
   /* gconf */
   GConfClient *client;
+  guint notify_id;
 
-  /* element */
-  GstMixer *mixer;
-  GstMixerTrack *track;
+  /* the device that the applet controls */
+  GvaMixer *mixer;
+  MixerKind kind;
+  gchar *track;
+
+  /* the volume in percent, shared with the dock */
+  GtkAdjustment *adjustment;
   gboolean lock;
   gint state;
-
-  /* timeout ID, used to decouple on disposal */
-  guint timeout;
 
   /* preferences */
   GtkWidget *prefs;
 
   /* icon theme */
   GtkIconTheme *icon_theme;
+  GdkPixbuf *pixbufs[GNOME_VOLUME_APPLET_NUM_ICONS];
 } GnomeVolumeApplet;
 
 typedef struct _GnomeVolumeAppletClass {
@@ -86,8 +87,7 @@ typedef struct _GnomeVolumeAppletClass {
 } GnomeVolumeAppletClass;
 
 GType    gnome_volume_applet_get_type (void);
-gboolean gnome_volume_applet_setup    (GnomeVolumeApplet *applet,
-				       GList             *elements);
+void     gnome_volume_applet_setup    (GnomeVolumeApplet *applet);
 
 G_END_DECLS
 

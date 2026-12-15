@@ -70,7 +70,7 @@ install_default_macros_list (GConfClient *client,
 	GConfValue  *value;
 	GSList      *list = NULL;
 	GError      *error;
-	int          i;
+	gsize        i;
 
 	error = NULL;
 	schema = gconf_client_get_schema (client, key, &error);
@@ -124,8 +124,6 @@ main (int argc, char **argv)
 		fprintf (stderr, _("GCONF_DISABLE_MAKEFILE_SCHEMA_INSTALL is set, not installing schemas\n"));
 		return 0;
 	}
-
-	g_type_init ();
 
 	config_source = g_getenv ("GCONF_CONFIG_SOURCE");
 	if (!config_source) {

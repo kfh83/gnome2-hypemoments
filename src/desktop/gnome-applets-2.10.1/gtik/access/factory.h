@@ -25,6 +25,7 @@
 #include "accessibledrawingareafactory.h"
 #include "customdrawingarea.h"
 
-static gboolean is_gail_loaded (GType derived_type);
+/* Makes the text of the ticker readable for assistive technologies, when they are in use. */
+void setup_factory (void);
 
 #endif /* __FACTORY_H__ */

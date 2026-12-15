@@ -1,0 +1,14 @@
+<!-- The parts of UPower that the battery applet reads -->
+<node>
+	<interface name="org.freedesktop.UPower">
+		<property name="OnBattery" type="b" access="read"/>
+	</interface>
+	<interface name="org.freedesktop.UPower.Device">
+		<property name="IsPresent" type="b" access="read"/>
+		<property name="Percentage" type="d" access="read"/>
+		<property name="State" type="u" access="read"/>
+		<property name="WarningLevel" type="u" access="read"/>
+		<property name="TimeToEmpty" type="x" access="read"/>
+		<property name="TimeToFull" type="x" access="read"/>
+	</interface>
+</node>

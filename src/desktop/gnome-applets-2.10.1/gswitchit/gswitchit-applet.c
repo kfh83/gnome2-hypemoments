@@ -30,7 +30,7 @@
 #include <gdk/gdkx.h>
 #include <glade/glade.h>
 
-#include <libxklavier/xklavier_config.h>
+#include "libgswitchit/gswitchit_engine.h"
 
 #define GROUPS_SUBMENU_PATH "/popups/popup/groups"
 
@@ -101,7 +101,7 @@ static void
 GSwitchItAppletSetTooltip (GSwitchItApplet * sia, const char *str)
 {
 	GtkTooltips *tooltips;
-	char buf[XKL_MAX_CI_DESC_LENGTH + 128];
+	gchar *buf;
 
 	if (str == NULL)
 		return;
@@ -110,8 +110,9 @@ GSwitchItAppletSetTooltip (GSwitchItApplet * sia, const char *str)
 	gtk_object_sink (GTK_OBJECT (tooltips));
 	g_object_set_data_full (G_OBJECT (sia->applet), "tooltips",
 				tooltips, (GDestroyNotify) g_object_unref);
-	g_snprintf (buf, sizeof (buf), _("Keyboard Indicator (%s)"), str);
+	buf = g_strdup_printf (_("Keyboard Indicator (%s)"), str);
 	gtk_tooltips_set_tip (tooltips, sia->applet, buf, NULL);
+	g_free (buf);
 }
 
 void
@@ -129,7 +130,7 @@ GSwitchItAppletReinitUi (GSwitchItApplet * sia)
 	GSwitchItAppletRevalidate (sia);
 
 	/* also, update tooltips */
-	currentState = XklGetCurrentState ();
+	currentState = xkl_engine_get_current_state (GSwitchItGetEngine ());
 	if (currentState->group >= 0) {
 		pname = g_slist_nth_data (globals.groupNames, currentState->group);
 		GSwitchItAppletSetTooltip (sia, pname);
@@ -140,9 +141,9 @@ GSwitchItAppletReinitUi (GSwitchItApplet * sia)
 static void
 GSwitchItConfigChanged (GConfClient * client,
 			guint cnxn_id,
-			GConfEntry * entry)
+			GConfEntry * entry, gpointer data)
 {
-	XklDebug (100,
+	xkl_debug (100,
 		  "General configuration changed in GConf - reiniting...\n");
 	GSwitchItConfigLoadFromGConf (&globals.config);
 	GSwitchItConfigActivate (&globals.config);
@@ -155,11 +156,9 @@ GSwitchItConfigChanged (GConfClient * client,
 static void
 GSwitchItAppletConfigChanged (GConfClient * client,
 			      guint cnxn_id,
-			      GConfEntry * entry)
+			      GConfEntry * entry, gpointer data)
 {
-	GSList* enabledPlugins = NULL;
-
-	XklDebug (100,
+	xkl_debug (100,
 		  "Applet configuration changed in GConf - reiniting...\n");
 	GSwitchItAppletConfigLoadFromGConf (&globals.appletConfig);
 	GSwitchItAppletConfigUpdateImages (&globals.appletConfig, &globals.kbdConfig);
@@ -176,9 +175,9 @@ GSwitchItAppletConfigChanged (GConfClient * client,
 
 /* Should be called once for all applets */
 static void
-GSwitchItAppletKbdConfigCallback (void)
+GSwitchItAppletKbdConfigCallback (XklEngine * engine, gpointer data)
 {
-	XklDebug (100,
+	xkl_debug (100,
 		  "XKB configuration changed on X Server - reiniting...\n");
 
 	GSwitchItKbdConfigLoadFromXCurrent (&globals.kbdConfig);
@@ -199,16 +198,17 @@ GSwitchItAppletKbdConfigCallback (void)
 
 /* Should be called once for all applets */
 static void
-GSwitchItAppletStateCallback (XklStateChange changeType,
-			      int group, Bool restore)
+GSwitchItAppletStateCallback (XklEngine * engine,
+			      XklEngineStateChange changeType,
+			      gint group, gboolean restore, gpointer data)
 {
-	XklDebug (150, "group is now %d, restore: %d\n", group, restore);
+	xkl_debug (150, "group is now %d, restore: %d\n", group, restore);
 
 	if (changeType == GROUP_CHANGED) {
 		GSwitchItPluginManagerGroupChanged (&globals.pluginManager,
 						    group);
 		ForAllApplets ()
-			XklDebug (200, "do repaint\n");
+			xkl_debug (200, "do repaint\n");
 			GSwitchItAppletRevalidateGroup (sia, group);
 		NextApplet
 	}
@@ -216,11 +216,11 @@ GSwitchItAppletStateCallback (XklStateChange changeType,
 
 /* Should be called once for all applets */
 GdkFilterReturn
-GSwitchItAppletFilterXEvt (GdkXEvent * xev, GdkEvent * event)
+GSwitchItAppletFilterXEvt (GdkXEvent * xev, GdkEvent * event, gpointer data)
 {
 	XEvent *xevent = (XEvent *) xev;
 
-	XklFilterEvents (xevent);
+	xkl_engine_filter_events (GSwitchItGetEngine (), xevent);
 	switch (xevent->type) {
 	case ReparentNotify:
 		{
@@ -231,7 +231,7 @@ GSwitchItAppletFilterXEvt (GdkXEvent * xev, GdkEvent * event)
 				/* compare the applet's parent window with the even window */
 				if (w != NULL && GDK_WINDOW_XID (w) == rne->window) {
 					/* if so - make it transparent...*/
-					XklSetTransparent (rne->window, TRUE);
+					xkl_engine_set_window_transparent (GSwitchItGetEngine (), rne->window, TRUE);
 					break; /* once is enough */
 				}
 			NextApplet
@@ -246,7 +246,7 @@ void
 GSwitchItAppletRevalidate (GSwitchItApplet * sia)
 {
 	XklState *currentState;
-	currentState = XklGetCurrentState ();
+	currentState = xkl_engine_get_current_state (GSwitchItGetEngine ());
 	if (currentState->group >= 0)
 		GSwitchItAppletRevalidateGroup (sia, currentState->group);
 }
@@ -283,7 +283,7 @@ GSwitchItAppletPrepareDrawing (GSwitchItApplet * sia, int group)
 		    panel_applet_get_orient (PANEL_APPLET (sia->applet));
 		psize =
 		    panel_applet_get_size (PANEL_APPLET (sia->applet)) - 4;
-		XklDebug (150, "Resizing the applet for size %d\n", psize);
+		xkl_debug (150, "Resizing the applet for size %d\n", psize);
 		xyratio =
 		    1.0 * gdk_pixbuf_get_width (image) /
 		    gdk_pixbuf_get_height (image);
@@ -295,6 +295,7 @@ GSwitchItAppletPrepareDrawing (GSwitchItApplet * sia, int group)
 			break;
 		case PANEL_APPLET_ORIENT_LEFT:
 		case PANEL_APPLET_ORIENT_RIGHT:
+			xsize = psize;
 			ysize = psize / xyratio;
 			break;
 		}
@@ -306,39 +307,24 @@ GSwitchItAppletPrepareDrawing (GSwitchItApplet * sia, int group)
 		gtk_container_add (GTK_CONTAINER (sia->ebox), flagImg);
 		g_object_unref (G_OBJECT (scaled));
 	} else {
-		char *layoutName;
-		char *allocLayoutName = NULL;
-		XklConfigItem configItem;
+		const char *layoutName = NULL;
 		GtkWidget *align, *label;
 
-		if (XklGetBackendFeatures() & XKLF_MULTIPLE_LAYOUTS_SUPPORTED) {
-			char *fullLayoutName =
-			    (char *) g_slist_nth_data (globals.kbdConfig.layouts, 
-						       group);
-			char *variantName;
-			if (!GSwitchItKbdConfigSplitItems
-			    (fullLayoutName, &layoutName, &variantName))
-				/* just in case */
+		if (xkl_engine_get_features (GSwitchItGetEngine ()) & XKLF_MULTIPLE_LAYOUTS_SUPPORTED) {
+			const char *fullLayoutName =
+			    g_slist_nth_data (globals.kbdConfig.layouts, group);
+			char *lSDescr, *lDescr, *vSDescr, *vDescr;
+
+			if (GSwitchItKbdConfigGetDescriptions
+			    (fullLayoutName, &lSDescr, &lDescr, &vSDescr, &vDescr)
+			    && *lSDescr != '\0')
+				layoutName = lSDescr;
+			else
 				layoutName = fullLayoutName;
-
-			g_snprintf (configItem.name,
-				    sizeof (configItem.name), "%s",
-				    layoutName);
-
-			if (XklConfigFindLayout (&configItem)) {
-				char *sd = configItem.shortDescription;
-				if (sd != NULL && *sd != '\0') {
-					layoutName = allocLayoutName =
-					    g_locale_to_utf8 (sd, -1, NULL,
-							      NULL, NULL);
-				}
-			}
 		} else
 			layoutName = g_slist_nth_data (globals.groupNames, group);
 		align = gtk_alignment_new (0.5, 0.5, 1.0, 1.0);
 		label = gtk_label_new (layoutName);
-		if (allocLayoutName != NULL)
-			g_free (allocLayoutName);
 		gtk_container_add (GTK_CONTAINER (align), label);
 		gtk_container_add (GTK_CONTAINER (sia->ebox), align);
 
@@ -349,24 +335,19 @@ GSwitchItAppletPrepareDrawing (GSwitchItApplet * sia, int group)
 			  G_CALLBACK
 			  (GSwitchItAppletButtonPressed), sia);
 
-	g_signal_connect (G_OBJECT (sia->applet),
-			  "key_press_event",
-			  G_CALLBACK
-			  (GSwitchItAppletKeyPressed), sia);
-
 	return sia->ebox;
 }
 
 static void
 GSwitchItAppletFillNotebook (GSwitchItApplet * sia)
 {
-	int grp;
-	int totalGroups = XklGetNumGroups ();
+	gint grp;
+	gint totalGroups = (gint) xkl_engine_get_num_groups (GSwitchItGetEngine ());
 	GtkNotebook *notebook = GTK_NOTEBOOK (sia->notebook);
 
 	for (grp = 0; grp < totalGroups; grp++) {
 		GtkWidget *page, *decoratedPage;
-		XklDebug (150,
+		xkl_debug (150,
 			  "The widget for the group %d is not ready, let's prepare it!\n",
 			  grp);
 		page = GSwitchItAppletPrepareDrawing (sia, grp);
@@ -392,7 +373,7 @@ void
 GSwitchItAppletRevalidateGroup (GSwitchItApplet * sia, int group)
 {
 	const char *pname;
-	XklDebug (200, "Revalidating for group %d\n", group);
+	xkl_debug (200, "Revalidating for group %d\n", group);
 
 	gtk_notebook_set_current_page (GTK_NOTEBOOK (sia->notebook), group + 1);
 
@@ -491,7 +472,7 @@ GSwitchItAppletButtonPressed (GtkWidget *
 			      event, GSwitchItAppletConfig * config)
 {
 	if (event->button == 1 && event->type == GDK_BUTTON_PRESS) {
-		XklDebug (150, "Mouse button pressed on applet\n");
+		xkl_debug (150, "Mouse button pressed on applet\n");
 		GSwitchItConfigLockNextGroup ();
 		return TRUE;
 	}
@@ -537,27 +518,30 @@ GSwitchItAppletCmdSetGroup (BonoboUIComponent
 			    * uic, GSwitchItApplet * sia,
 			    const gchar * verb)
 {
+	XklEngine *engine = GSwitchItGetEngine ();
 	XklState st;
 	Window cur;
-	if (sscanf (verb, "Group_%d", &st.group) != 1) {
-		XklDebug (50, "Strange verb: [%s]\n", verb);
+
+	st.indicators = xkl_engine_get_current_state (engine)->indicators;
+	if (sscanf (verb, "Group_%" G_GINT32_FORMAT, &st.group) != 1) {
+		xkl_debug (50, "Strange verb: [%s]\n", verb);
 		return;
 	}
 
-	XklAllowOneSwitchToSecondaryGroup ();
-	cur = XklGetCurrentWindow ();
+	xkl_engine_allow_one_switch_to_secondary_group (engine);
+	cur = xkl_engine_get_current_window (engine);
 	if (cur != (Window) NULL) {
-		XklDebug (150, "Enforcing the state %d for window %lx\n",
-			  st.group, cur);
-		XklSaveState (XklGetCurrentWindow (), &st);
+		xkl_debug (150, "Enforcing the state %" G_GINT32_FORMAT " for window %lx\n",
+			  st.group, (gulong) cur);
+		xkl_engine_save_state (engine, cur, &st);
 /*    XSetInputFocus( GDK_DISPLAY(), cur, RevertToNone, CurrentTime );*/
 	} else {
-		XklDebug (150,
-			  "??? Enforcing the state %d for unknown window\n",
+		xkl_debug (150,
+			  "??? Enforcing the state %" G_GINT32_FORMAT " for unknown window\n",
 			  st.group);
 		/* strange situation - bad things can happen */
 	}
-	XklLockGroup (st.group);
+	xkl_engine_lock_group (engine, st.group);
 }
 
 void
@@ -598,40 +582,40 @@ GSwitchItAppletCmdAbout (BonoboUIComponent *
 static void
 GSwitchItAppletCleanupGroupsSubmenu (GSwitchItApplet * sia)
 {
-	int i;
+	guint i;
 	BonoboUIComponent *popup;
 	popup =
 	    panel_applet_get_popup_component (PANEL_APPLET (sia->applet));
 	for (i = 0;;i++) {
 		char path[80];
 		g_snprintf (path, sizeof (path),
-			    GROUPS_SUBMENU_PATH "/Group_%d", i);
+			    GROUPS_SUBMENU_PATH "/Group_%u", i);
 		if (bonobo_ui_component_path_exists (popup, path, NULL)) {
 			bonobo_ui_component_rm (popup, path, NULL);
-			XklDebug (160,
+			xkl_debug (160,
 				  "Unregistered group menu item \'%s\'\n",
 				  path);
 		} else
 			break;
 	}
 
-	XklDebug (160, "Unregistered group submenu\n");
+	xkl_debug (160, "Unregistered group submenu\n");
 }
 
 static void
 GSwitchItAppletSetupGroupsSubmenu (GSwitchItApplet * sia)
 {
-	unsigned i, nGroups;
+	guint i, nGroups;
 	GSList *nameNode = globals.groupNames;
 	BonoboUIComponent *popup;
 	popup =
 	    panel_applet_get_popup_component (PANEL_APPLET (sia->applet));
-	XklDebug (160, "Registering group submenu\n");
+	xkl_debug (160, "Registering group submenu\n");
 	nGroups = g_slist_length (globals.groupNames);
 	for (i = 0; i < nGroups; i++) {
 		char verb[40];
 		BonoboUINode *node;
-		g_snprintf (verb, sizeof (verb), "Group_%d", i);
+		g_snprintf (verb, sizeof (verb), "Group_%u", i);
 		node = bonobo_ui_node_new ("menuitem");
 		bonobo_ui_node_set_attr (node, "name", verb);
 		bonobo_ui_node_set_attr (node, "verb", verb);
@@ -653,9 +637,9 @@ GSwitchItAppletSetupGroupsSubmenu (GSwitchItApplet * sia)
 		bonobo_ui_component_add_verb (popup, verb, (BonoboUIVerbFn)
 					      GSwitchItAppletCmdSetGroup,
 					      sia);
-		XklDebug (160,
+		xkl_debug (160,
 			  "Registered group menu item \'%s\' as \'%s\'\n",
-			  verb, nameNode->data);
+			  verb, (const char *) nameNode->data);
 		nameNode = g_slist_next (nameNode);
 	}
 }
@@ -675,26 +659,25 @@ static void
 GSwitchItAppletStartListen (GSwitchItApplet * sia)
 {
 	gdk_window_add_filter (NULL,
-			       (GdkFilterFunc) GSwitchItAppletFilterXEvt,
+			       GSwitchItAppletFilterXEvt,
 			       NULL);
 	gdk_window_add_filter (gdk_get_default_root_window (),
-			       (GdkFilterFunc) GSwitchItAppletFilterXEvt,
+			       GSwitchItAppletFilterXEvt,
 			       NULL);
 
-	XklStartListen (XKLL_TRACK_KEYBOARD_STATE);
+	xkl_engine_start_listen (GSwitchItGetEngine (), XKLL_TRACK_KEYBOARD_STATE);
 }
 
 /* Should be called once for all applets */
 static void
 GSwitchItAppletStopListen (GSwitchItApplet * sia)
 {
-	XklStopListen ();
+	xkl_engine_stop_listen (GSwitchItGetEngine (), XKLL_TRACK_KEYBOARD_STATE);
 
-	gdk_window_remove_filter (NULL, (GdkFilterFunc)
-				  GSwitchItAppletFilterXEvt, NULL);
+	gdk_window_remove_filter (NULL, GSwitchItAppletFilterXEvt, NULL);
 	gdk_window_remove_filter
 	    (gdk_get_default_root_window (),
-	     (GdkFilterFunc) GSwitchItAppletFilterXEvt, NULL);
+	     GSwitchItAppletFilterXEvt, NULL);
 }
 
 static void GSwitchItAppletTerm (PanelApplet *
@@ -707,7 +690,7 @@ GSwitchItAppletInit (GSwitchItApplet * sia, PanelApplet * applet)
 	GtkNotebook *notebook;
 	GConfClient *confClient;
 
-	XklDebug (100, "Starting the applet startup process for %p\n", sia);
+	xkl_debug (100, "Starting the applet startup process for %p\n", sia);
 	glade_gnome_init ();
 
 	sia->applet = GTK_WIDGET (applet);
@@ -737,15 +720,14 @@ GSwitchItAppletInit (GSwitchItApplet * sia, PanelApplet * applet)
 
 	if (GSwitchItAppletFirstInstance ()) {
 		/* GSwitchItInstallGlibLogAppender(  ); */
-		if (XklInit (GDK_DISPLAY ()) != 0) {
+		if (GSwitchItGetEngine () == NULL) {
 			GSwitchItAppletSetTooltip (sia,
 						   _("XKB initialization error"));
 			return TRUE;
 		}
-		XklDebug (100, "*** First instance *** \n");
+		xkl_debug (100, "*** First instance *** \n");
 
-		XklConfigInit ();
-		if (!XklConfigLoadRegistry ()) {
+		if (GSwitchItGetRegistry () == NULL) {
 			GSwitchItAppletSetTooltip (sia,
 						   _
 						   ("Error loading XKB configuration registry"));
@@ -756,10 +738,10 @@ GSwitchItAppletInit (GSwitchItApplet * sia, PanelApplet * applet)
 
 		memset (&globals, 0, sizeof(globals));
 
-		XklRegisterStateCallback ((XklStateCallback)
-					  GSwitchItAppletStateCallback, NULL);
-		XklRegisterConfigCallback ((XklConfigCallback)
-					   GSwitchItAppletKbdConfigCallback, NULL);
+		g_signal_connect (GSwitchItGetEngine (), "X-state-changed",
+				  G_CALLBACK (GSwitchItAppletStateCallback), NULL);
+		g_signal_connect (GSwitchItGetEngine (), "X-config-changed",
+				  G_CALLBACK (GSwitchItAppletKbdConfigCallback), NULL);
 		GSwitchItPluginContainerInit (&globals.pluginContainer, confClient);
 
 
@@ -783,16 +765,14 @@ GSwitchItAppletInit (GSwitchItApplet * sia, PanelApplet * applet)
 							  &globals.pluginContainer,
 							  globals.appletConfig.enabledPlugins);
 		GSwitchItConfigStartListen (&globals.config,
-					    (GConfClientNotifyFunc)
 					    GSwitchItConfigChanged,
 					    NULL);
 		GSwitchItAppletConfigStartListen (&globals.appletConfig,
-						  (GConfClientNotifyFunc)
 						  GSwitchItAppletConfigChanged,
 						  NULL);
 		GSwitchItAppletStartListen (sia);
 
-		XklDebug (100, "*** First instance inited globals *** \n");
+		xkl_debug (100, "*** First instance inited globals *** \n");
 	}
 	GSwitchItAppletFillNotebook (sia);
 	GSwitchItAppletRevalidate (sia);
@@ -803,6 +783,8 @@ GSwitchItAppletInit (GSwitchItApplet * sia, PanelApplet * applet)
 			  G_CALLBACK (GSwitchItAppletChangeBackground), sia);
 	g_signal_connect (G_OBJECT (sia->applet), "button_press_event",
 			  G_CALLBACK (GSwitchItAppletButtonPressed), sia);
+	g_signal_connect (G_OBJECT (sia->applet), "key_press_event",
+			  G_CALLBACK (GSwitchItAppletKeyPressed), sia);
 
 	gtk_widget_add_events (sia->applet, GDK_BUTTON_PRESS_MASK);
 
@@ -816,19 +798,21 @@ GSwitchItAppletInit (GSwitchItApplet * sia, PanelApplet * applet)
 void
 GSwitchItAppletTerm (PanelApplet * applet, GSwitchItApplet * sia)
 {
-	XklDebug (100, "Starting the applet shutdown process for %p\n", sia);
+	xkl_debug (100, "Starting the applet shutdown process for %p\n", sia);
 	/* remove BEFORE all termination work is finished */
 	globals.appletInstances = g_slist_remove (globals.appletInstances, sia);
 
 	if (GSwitchItAppletLastInstance ()) {
-		XklDebug (100, "*** Last instance *** \n");
+		xkl_debug (100, "*** Last instance *** \n");
 		GSwitchItAppletStopListen (sia);
 
 		GSwitchItConfigStopListen (&globals.config);
 		GSwitchItAppletConfigStopListen (&globals.appletConfig);
 
-		XklRegisterStateCallback (NULL, NULL);
-		XklRegisterConfigCallback (NULL, NULL);
+		g_signal_handlers_disconnect_by_func (GSwitchItGetEngine (),
+						      G_CALLBACK (GSwitchItAppletStateCallback), NULL);
+		g_signal_handlers_disconnect_by_func (GSwitchItGetEngine (),
+						      G_CALLBACK (GSwitchItAppletKbdConfigCallback), NULL);
 
 		GSwitchItPluginManagerTermInitializedPlugins (&globals.pluginManager);
 		GSwitchItPluginManagerTerm (&globals.pluginManager);
@@ -839,16 +823,13 @@ GSwitchItAppletTerm (PanelApplet * applet, GSwitchItApplet * sia)
 
 		GSwitchItPluginContainerTerm (&globals.pluginContainer);
 
-		XklConfigFreeRegistry ();
-		XklConfigTerm ();
-		XklDebug (100, "*** Last instance terminated globals *** \n");
-		XklTerm ();
+		xkl_debug (100, "*** Last instance terminated globals *** \n");
 	}
 
 	GSwitchItAppletCleanupNotebook (sia);
 
 	g_free (sia);
-	XklDebug (100, "The applet successfully terminated\n");
+	xkl_debug (100, "The applet successfully terminated\n");
 }
 
 gboolean
@@ -865,7 +846,7 @@ GSwitchItAppletNew (PanelApplet * applet)
 	rv = GSwitchItAppletInit (sia, applet);
 	/* append AFTER all initialization work is finished */
 	globals.appletInstances = g_slist_append (globals.appletInstances, sia);
-	XklDebug (100, "The applet successfully started: %d\n", rv);
+	xkl_debug (100, "The applet successfully started: %d\n", rv);
 	return rv;
 }
 

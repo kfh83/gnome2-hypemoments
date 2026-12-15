@@ -76,17 +76,16 @@ command_key_event (GtkEntry   *entry,
 		   MCData      *mc)
 {
     guint key = event->keyval;
-    char *command;
-    static char current_command[MC_MAX_COMMAND_LENGTH];
-    char buffer[MC_MAX_COMMAND_LENGTH];
+    static gchar *current_command = NULL;
     gboolean propagate_event = TRUE;
-    const gchar *str;
+    gchar *str;
 
     if (mc->error) { 
 	   mc->error = FALSE; 
 	   str = gtk_editable_get_chars (GTK_EDITABLE (entry), 0, -1);
 	   gtk_entry_set_text (entry, (gchar *) str + 3);
 	   gtk_editable_set_position (GTK_EDITABLE (entry), strlen (str));
+	   g_free (str);
 	}
     if(key == GDK_Tab
        || key == GDK_KP_Tab
@@ -103,9 +102,12 @@ command_key_event (GtkEntry   *entry,
             else if(event->state != GDK_SHIFT_MASK)
 	        {	
 	                    /* tab key pressed */
-	            strcpy(buffer, (char *) gtk_entry_get_text(GTK_ENTRY(entry)));
-	            mc_cmd_completion (mc, buffer);
-	            gtk_entry_set_text(GTK_ENTRY(entry), (gchar *) buffer);
+	            str = mc_cmd_completion (mc, gtk_entry_get_text (GTK_ENTRY (entry)));
+	            if (str) {
+	                gtk_entry_set_text (GTK_ENTRY (entry), str);
+	                gtk_editable_set_position (GTK_EDITABLE (entry), -1);
+	                g_free (str);
+	            }
 
 	            propagate_event = FALSE;
 	        }
@@ -119,7 +121,8 @@ command_key_event (GtkEntry   *entry,
 	    if(history_position == MC_HISTORY_LIST_LENGTH)
 		{	    
 		    /* store current command line */
-		    strcpy(current_command, (char *) gtk_entry_get_text(entry));
+		    g_free (current_command);
+		    current_command = g_strdup (gtk_entry_get_text (entry));
 		}
 	    if(history_position > 0 && exists_history_entry(history_position - 1))
 		{
@@ -140,7 +143,7 @@ command_key_event (GtkEntry   *entry,
 		}
 	    else if(history_position == MC_HISTORY_LIST_LENGTH - 1)
 		{	    
-		    gtk_entry_set_text(entry, (gchar *) current_command);
+		    gtk_entry_set_text(entry, current_command ? current_command : "");
 		    ++history_position;
 		}
 
@@ -152,14 +155,12 @@ command_key_event (GtkEntry   *entry,
 	    || key == GDK_3270_Enter)
 	{
 	    /* enter pressed -> exec command */
-	    command = (char *) malloc(sizeof(char) * MC_MAX_COMMAND_LENGTH);
-	    strcpy(command, (char *) gtk_entry_get_text(entry));
-	    mc_exec_command(mc, command);
+	    str = g_strdup (gtk_entry_get_text (entry));
+	    mc_exec_command (mc, str);
+	    g_free (str);
 
 	    history_position = MC_HISTORY_LIST_LENGTH;		   
-	    free(command);
-
-	    strcpy(current_command, "");
+	    g_clear_pointer (&current_command, g_free);
 	    propagate_event = FALSE;
 	}
     else if (mc->preferences.auto_complete_history && key >= GDK_space && key <= GDK_asciitilde )

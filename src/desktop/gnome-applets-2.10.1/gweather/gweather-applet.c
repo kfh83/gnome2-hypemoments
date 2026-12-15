@@ -298,30 +298,8 @@ applet_destroy (GtkWidget *widget, GWeatherApplet *gw_applet)
        gw_applet->timeout_tag = 0;
     }
 	
-    if (gw_applet->gweather_info->metar_handle) {
-       gnome_vfs_async_cancel(gw_applet->gweather_info->metar_handle);
-       gw_applet->gweather_info->metar_handle = NULL;
-    }
-
-    if (gw_applet->gweather_info->iwin_handle) {
-       gnome_vfs_async_cancel(gw_applet->gweather_info->iwin_handle);
-       gw_applet->gweather_info->iwin_handle = NULL;
-    }
-
-    if (gw_applet->gweather_info->wx_handle) {
-       gnome_vfs_async_cancel(gw_applet->gweather_info->wx_handle);
-       gw_applet->gweather_info->wx_handle = NULL;
-    }
-
-    if (gw_applet->gweather_info->met_handle) {
-       gnome_vfs_async_cancel(gw_applet->gweather_info->met_handle);
-       gw_applet->gweather_info->met_handle = NULL;
-    }
-
-    if (gw_applet->gweather_info->bom_handle) {
-       gnome_vfs_async_cancel(gw_applet->gweather_info->bom_handle);
-       gw_applet->gweather_info->bom_handle = NULL;
-    }
+    weather_info_free (gw_applet->gweather_info);
+    gw_applet->gweather_info = NULL;
 }
 
 void gweather_applet_create (GWeatherApplet *gw_applet)
@@ -335,7 +313,6 @@ void gweather_applet_create (GWeatherApplet *gw_applet)
     gw_applet->gweather_pref.location = NULL;
     gw_applet->gweather_pref.update_interval = 1800;
     gw_applet->gweather_pref.update_enabled = TRUE;
-    gw_applet->gweather_pref.detailed = FALSE;
     gw_applet->gweather_pref.radar_enabled = TRUE;
 	gw_applet->gweather_pref.temperature_unit = TEMP_UNIT_INVALID;
 	gw_applet->gweather_pref.speed_unit = SPEED_UNIT_INVALID;
@@ -404,42 +381,6 @@ void gweather_applet_create (GWeatherApplet *gw_applet)
 }
 
 
-void gweather_info_save (const gchar *path, GWeatherApplet *gw_applet)
-{
-    gchar *prefix;
-
-    g_return_if_fail(gw_applet->gweather_info != NULL);
-    g_return_if_fail(path != NULL);
-
-    prefix = g_strconcat (path, "WeatherInfo/", NULL);
-    gnome_config_push_prefix(prefix);
-    /* fprintf(stderr, "gweather_info_save: %s\n", prefix); */
-    g_free(prefix);
-
-    weather_info_config_write(gw_applet->gweather_info);
-
-    gnome_config_pop_prefix();
-    gnome_config_sync();
-    gnome_config_drop_all();
-}
-
-void gweather_info_load (const gchar *path, GWeatherApplet *gw_applet)
-{
-    gchar *prefix;
-
-    g_return_if_fail(path != NULL);
-
-    prefix = g_strconcat (path, "WeatherInfo/", NULL);
-    gnome_config_push_prefix(prefix);
-    /* fprintf(stderr, "gweather_info_save: %s\n", prefix); */
-    g_free(prefix);
-
-    weather_info_free (gw_applet->gweather_info);
-    gw_applet->gweather_info = weather_info_config_read(gw_applet->applet);
-
-    gnome_config_pop_prefix();
-}
-
 gint timeout_cb (gpointer data)
 {
     GWeatherApplet *gw_applet = (GWeatherApplet *)data;
@@ -450,54 +391,35 @@ gint timeout_cb (gpointer data)
 
 void update_finish (WeatherInfo *info)
 {
-    static int gw_fault_counter = 0;
-    
-    char *s;
     GWeatherApplet *gw_applet = info->applet;
-  
-    if (FALSE == info->valid)
-    {
-	    /* there has been an error during retrival
-	     * just update the fault counter
-	     */
-	    gw_fault_counter++;
+    char *s;
+
+    /* A failure keeps the last weather in the panel until it repeats. */
+    if (info->valid)
+        gw_applet->fault_count = 0;
+    else
+        gw_applet->fault_count++;
+
+    if (info->valid || gw_applet->fault_count >= MAX_CONSECUTIVE_FAULTS) {
+        weather_info_get_pixbuf_mini (info, &gw_applet->applet_pixbuf);
+        gtk_image_set_from_pixbuf (GTK_IMAGE (gw_applet->image), gw_applet->applet_pixbuf);
+        gtk_label_set_text (GTK_LABEL (gw_applet->label), weather_info_get_temp_summary (info));
+        gweather_dialog_update (gw_applet);
     }
-    else if ((TRUE == info->valid) ||
-	     (gw_fault_counter >= MAX_CONSECUTIVE_FAULTS))
-    {
-	    gw_fault_counter = 0;
-	    weather_info_get_pixbuf_mini (gw_applet->gweather_info, 
-	    				 &(gw_applet->applet_pixbuf));
-	    gtk_image_set_from_pixbuf (GTK_IMAGE (gw_applet->image), 
-	    			       gw_applet->applet_pixbuf);
-	      
-	    gtk_label_set_text (GTK_LABEL (gw_applet->label), 
-	        		weather_info_get_temp_summary(
-					gw_applet->gweather_info));
-	    
-	    s = weather_info_get_weather_summary (gw_applet->gweather_info);
-	    gtk_tooltips_set_tip (gw_applet->tooltips, GTK_WIDGET (
-				    gw_applet->applet), s, NULL);
-	    g_free (s);
-	    
-	    /* Update timer */
-	    if (gw_applet->timeout_tag > 0)
-	        gtk_timeout_remove(gw_applet->timeout_tag);
-	    if (gw_applet->gweather_pref.update_enabled)
-	        gw_applet->timeout_tag =  
-	        	gtk_timeout_add (
-				gw_applet->gweather_pref.update_interval * 1000,
-	                        timeout_cb, gw_applet);
-	    
-	    /* Update dialog -- if one is present */
-	    gweather_dialog_update(gw_applet);
-    }
+
+    s = weather_info_get_weather_summary (info);
+    gtk_tooltips_set_tip (gw_applet->tooltips, GTK_WIDGET (gw_applet->applet), s, NULL);
+    g_free (s);
+
+    if (gw_applet->timeout_tag > 0)
+        g_source_remove (gw_applet->timeout_tag);
+    gw_applet->timeout_tag = 0;
+    if (gw_applet->gweather_pref.update_enabled)
+        gw_applet->timeout_tag = g_timeout_add_seconds (gw_applet->gweather_pref.update_interval, timeout_cb, gw_applet);
 }
 
 void gweather_update (GWeatherApplet *gw_applet)
 {
-    gboolean update_success;
-
     weather_info_get_pixbuf_mini(gw_applet->gweather_info, 
     				 &(gw_applet->applet_pixbuf));
 
@@ -506,26 +428,14 @@ void gweather_update (GWeatherApplet *gw_applet)
     gtk_tooltips_set_tip(gw_applet->tooltips, GTK_WIDGET(gw_applet->applet), 
     			 _("Updating..."), NULL);
 
-    /* Set preferred forecast type */
-    weather_forecast_set(gw_applet->gweather_pref.detailed ? 
-    			 	FORECAST_ZONE : FORECAST_STATE);
-
-    /* Set radar map retrieval option */
-    weather_radar_set(gw_applet->gweather_pref.radar_enabled);
-
     /* Update current conditions */
     if (gw_applet->gweather_info && 
     	weather_location_equal(gw_applet->gweather_info->location, 
     			       gw_applet->gweather_pref.location)) {
-        update_success = weather_info_update(gw_applet, 
-        				      gw_applet->gweather_info, 
-        				      update_finish);
+        weather_info_update (gw_applet, gw_applet->gweather_info);
     } else {
         weather_info_free(gw_applet->gweather_info);
         gw_applet->gweather_info = NULL;
-        update_success = weather_info_new((gpointer)gw_applet, 
-        		 gw_applet->gweather_pref.location, update_finish);
+        weather_info_new (gw_applet, gw_applet->gweather_pref.location);
     }
-    
-    return;
 }

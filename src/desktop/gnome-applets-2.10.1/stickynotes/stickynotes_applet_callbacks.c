@@ -19,6 +19,7 @@
 
 #include <config.h>
 #include "stickynotes_applet_callbacks.h"
+#include <libgnomeui/gnome-help.h>
 #include "stickynotes.h"
 
 #include <gdk/gdkkeysyms.h>

@@ -2326,7 +2326,7 @@ msgstr "EGLL"
 
 #: gweather/gweather.schemas.in.h:2
 msgid "DEFAULT_COORDINATES"
-msgstr "DEFAULT_COORDINATES"
+msgstr "51-29N 000-27W"
 
 #. TRANSLATOR: Change this to the default location name (1st parameter) in the
 #. For example for New York (JFK) the entry is loc14=New\\ York-JFK\\ Arpt KJFK NYZ076 nyc

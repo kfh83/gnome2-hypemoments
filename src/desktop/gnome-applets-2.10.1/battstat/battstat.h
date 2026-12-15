@@ -21,10 +21,11 @@
  */
 
 
-#include <glib.h>
-#include <gdk/gdkgc.h>
-#include <gtk/gtktooltips.h>
-#include <gtk/gtkwidget.h>
+#ifndef BATTSTAT_H
+#define BATTSTAT_H
+
+#include <gtk/gtk.h>
+#include <panel-applet.h>
 
 #define DEBUG 0
 
@@ -97,9 +98,9 @@ typedef struct _ProgressData {
   GtkWidget *full_toggle;
 
   /* flags set from gconf or the properties dialog */
-  guint red_val;
-  guint orange_val;
-  guint yellow_val;
+  gint32 red_val;
+  gint32 orange_val;
+  gint32 yellow_val;
   gboolean lowbattnotification;
   gboolean fullbattnot;
   gboolean beep;
@@ -147,12 +148,12 @@ typedef struct _ProgressData {
   int pixtimer;
 
   /* last_* for the benefit of the check_for_updates function */
-  guint last_batt_life;
-  guint last_acline_status;
-  guint last_batt_state;
+  gint32 last_batt_life;
+  gint32 last_acline_status;     /* 1000 before the first reading */
+  BatteryState last_batt_state;
   StatusPixmapIndex last_pixmap_index;
-  guint last_charging;
-  guint last_minutes;
+  gboolean last_charging;
+  gint32 last_minutes;
 } ProgressData;
 
 /* properties.c */
@@ -165,3 +166,5 @@ void reconfigure_layout( ProgressData *battstat );
 const char *power_management_getinfo( BatteryStatus *status );
 const char *power_management_initialise( void );
 void power_management_cleanup( void );
+
+#endif

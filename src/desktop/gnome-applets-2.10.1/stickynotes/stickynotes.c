@@ -18,6 +18,7 @@
  */
 
 #include <config.h>
+#include <errno.h>
 #include <libxml/parser.h>
 
 #include <gdk/gdkx.h>
@@ -28,7 +29,27 @@
 #include "stickynotes_callbacks.h"
 #include "util.h"
 
+#include <libgnome/gnome-help.h>
+#include <libgnomeui/gnome-popup-menu.h>
+
 static void response_cb (GtkWidget *dialog, gint id, gpointer data);
+
+/* Returns a copy of an attribute of a saved note, or NULL. */
+static gchar *
+get_prop (xmlNodePtr node, const char *name)
+{
+	xmlChar *value = xmlGetProp (node, BAD_CAST name);
+	gchar *copy = g_strdup ((const gchar *) value);
+
+	xmlFree (value);
+	return copy;
+}
+
+static void
+set_prop (xmlNodePtr node, const char *name, const char *value)
+{
+	xmlNewProp (node, BAD_CAST name, BAD_CAST value);
+}
 
 /* Create a new (empty) Sticky Note */
 StickyNote *
@@ -625,17 +646,17 @@ stickynotes_save (void)
 	gint i;
 	
 	/* Create a new XML document */
-	xmlDocPtr doc = xmlNewDoc("1.0");
-	xmlNodePtr root = xmlNewDocNode(doc, NULL, "stickynotes", NULL);
+	xmlDocPtr doc = xmlNewDoc(BAD_CAST "1.0");
+	xmlNodePtr root = xmlNewDocNode(doc, NULL, BAD_CAST "stickynotes", NULL);
 
 	xmlDocSetRootElement(doc, root);
-	xmlNewProp(root, "version", VERSION);
+	set_prop (root, "version", VERSION);
 
 	wnck_screen = wnck_screen_get_default ();
 	wnck_screen_force_update (wnck_screen);
 	
 	/* For all sticky notes */
-	for (i = 0; i < g_list_length(stickynotes->notes); i++) {
+	for (i = 0; i < (gint) g_list_length(stickynotes->notes); i++) {
 		WnckWindow *wnck_win;
 		gulong xid = 0;
 
@@ -676,29 +697,29 @@ stickynotes_save (void)
 
 		/* Save the note as a node in the XML document */
 		{
-			xmlNodePtr node = xmlNewTextChild(root, NULL, "note",
-					body);		
-			xmlNewProp(node, "title", title);
+			xmlNodePtr node = xmlNewTextChild(root, NULL, BAD_CAST "note",
+					BAD_CAST body);		
+			set_prop (node, "title", title);
 			if (note->color)
-				xmlNewProp (node, "color", note->color);
+				set_prop (node, "color", note->color);
 			if (note->font_color)
-				xmlNewProp (node, "font_color",
+				set_prop (node, "font_color",
 						note->font_color);
 			if (note->font)
-				xmlNewProp (node, "font", note->font);
+				set_prop (node, "font", note->font);
 			if (note->locked)
-				xmlNewProp (node, "locked", "true");
-			xmlNewProp (node, "x", x_str);
-			xmlNewProp (node, "y", y_str);
-			xmlNewProp (node, "w", w_str);
-			xmlNewProp (node, "h", h_str);
+				set_prop (node, "locked", "true");
+			set_prop (node, "x", x_str);
+			set_prop (node, "y", y_str);
+			set_prop (node, "w", w_str);
+			set_prop (node, "h", h_str);
 			if (note->workspace > 0)
 			{
 				char *workspace_str;
 				
 				workspace_str = g_strdup_printf ("%i",
 						note->workspace);
-				xmlNewProp (node, "workspace", workspace_str);
+				set_prop (node, "workspace", workspace_str);
 				g_free (workspace_str);
 			}
 		}
@@ -717,7 +738,23 @@ stickynotes_save (void)
 	{
 		gchar *file = g_strdup_printf("%s%s", g_get_home_dir(),
 				XML_PATH);
-		xmlSaveFormatFile(file, doc, 1);
+		xmlChar *contents = NULL;
+		int length = 0;
+		GError *error = NULL;
+
+		gchar *folder = g_path_get_dirname(file);
+
+		g_mkdir_with_parents(folder, 0700);
+		g_free(folder);
+
+		/* Replaces the file in one step, so that a crash keeps the old notes. */
+		xmlDocDumpFormatMemoryEnc(doc, &contents, &length, "UTF-8", 1);
+		if (!contents || !g_file_set_contents(file, (const gchar *) contents, length, &error)) {
+			g_warning(_("[!] Failed to save the notes in %s: %s"), file,
+				  error ? error->message : g_strerror (ENOMEM));
+			g_clear_error(&error);
+		}
+		xmlFree(contents);
 		g_free(file);
 	}
 	
@@ -731,9 +768,8 @@ stickynotes_load (GdkScreen *screen)
 	xmlDocPtr doc;
 	xmlNodePtr root;
 	xmlNodePtr node;
-	WnckScreen *wnck_screen;
-	GList *new_notes, *tmp1;  // Lists of StickyNote*'s
-	GList *new_nodes, *tmp2;  // Lists of xmlNodePtr's
+	GList *new_notes, *tmp1;  /* list of StickyNote's */
+	GList *new_nodes;  /* list of xmlNodePtr's */
 
 	/* The XML file is $HOME/.gnome2/stickynotes_applet, most probably */
 	{
@@ -776,7 +812,7 @@ stickynotes_load (GdkScreen *screen)
 
 			/* Retrieve and set title of the note */
 			{
-				gchar *title = xmlGetProp(node, "title");
+				gchar *title = get_prop (node, "title");
 				if (title)
 					stickynote_set_title (note, title);
 				g_free (title);
@@ -787,9 +823,8 @@ stickynotes_load (GdkScreen *screen)
 				char *color_str;
 				char *font_color_str;
 				
-				color_str = xmlGetProp (node, "color");
-				font_color_str = xmlGetProp (node,
-						"font_color");
+				color_str = get_prop (node, "color");
+				font_color_str = get_prop (node, "font_color");
 				
 				if (color_str || font_color_str)
 					stickynote_set_color (note,
@@ -802,7 +837,7 @@ stickynotes_load (GdkScreen *screen)
 
 			/* Retrieve and set the font of the note */
 			{
-				gchar *font_str = xmlGetProp(node, "font");
+				gchar *font_str = get_prop (node, "font");
 				if (font_str)
 					stickynote_set_font (note, font_str,
 							TRUE);
@@ -811,8 +846,8 @@ stickynotes_load (GdkScreen *screen)
 
 			/* Retrieve and set the window size of the note */
 			{
-				gchar *w_str = xmlGetProp(node, "w");
-				gchar *h_str = xmlGetProp(node, "h");
+				gchar *w_str = get_prop (node, "w");
+				gchar *h_str = get_prop (node, "h");
 				if (w_str && h_str)
 					gtk_window_resize (GTK_WINDOW (
 							note->w_window),
@@ -827,8 +862,8 @@ stickynotes_load (GdkScreen *screen)
 			
 			/* Retrieve and set the window position of the note */
 			{
-				gchar *x_str = xmlGetProp(node, "x");
-				gchar *y_str = xmlGetProp(node, "y");
+				gchar *x_str = get_prop (node, "x");
+				gchar *y_str = get_prop (node, "y");
 				if (x_str && y_str)
 				{
 					if (atoi(x_str) != -1 ||
@@ -851,7 +886,7 @@ stickynotes_load (GdkScreen *screen)
 			{
 				char *workspace_str;
 
-				workspace_str = xmlGetProp (node, "workspace");
+				workspace_str = get_prop (node, "workspace");
 				if (workspace_str)
 				{
 					note->workspace = atoi (workspace_str);
@@ -862,7 +897,7 @@ stickynotes_load (GdkScreen *screen)
 			/* Retrieve and set (if any) the body contents of the
 			 * note */
 			{
-				gchar *body = xmlNodeListGetString(doc,
+				xmlChar *body = xmlNodeListGetString(doc,
 						node->xmlChildrenNode, 1);
 				if (body) {
 					GtkTextBuffer *buffer;
@@ -873,15 +908,15 @@ stickynotes_load (GdkScreen *screen)
 					gtk_text_buffer_get_bounds(
 							buffer, &start, &end);
 					gtk_text_buffer_insert(buffer,
-							&start, body, -1);
+							&start, (const gchar *) body, -1);
 				}
-				g_free(body);
+				xmlFree(body);
 			}
 
 			/* Retrieve and set the locked state of the note,
 			 * by default unlocked */
 			{
-				gchar *locked = xmlGetProp(node, "locked");
+				gchar *locked = get_prop (node, "locked");
 				if (locked)
 					stickynote_set_locked(note,
 						!strcmp(locked, "true"));

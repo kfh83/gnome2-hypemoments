@@ -27,27 +27,8 @@
 
 #include <stdio.h>
 
-#ifdef __FreeBSD__
-#include <machine/apm_bios.h>
-#elif defined(__NetBSD__) || defined(__OpenBSD__)
-#include <sys/param.h>
-#include <machine/apmvar.h>
-#elif __linux__
-#include <apm.h>
-#endif
-
-#include <sys/file.h>
-#include <sys/ioctl.h>
-#include <sys/types.h>
-#include <sys/sysctl.h>
-
-#include <err.h>
 #include <stdlib.h>
 #include <string.h>
-#include <sys/file.h>
-#include <sys/ioctl.h>
-#include <time.h>
-#include <unistd.h>
 
 #include <gdk/gdkx.h>
 
@@ -59,6 +40,7 @@
 
 #include <gconf/gconf-client.h>
 #include <libgnome/gnome-init.h>
+#include <libgnomeui/gnome-help.h>
 #include <libgnomeui/gnome-window-icon.h>
 #include <panel-applet.h>
 #include <panel-applet-gconf.h>
@@ -68,12 +50,6 @@
 
 #ifndef gettext_noop
 #define gettext_noop(String) (String)
-#endif
-
-#if defined(__NetBSD__) || defined(__OpenBSD__)
-extern struct apm_power_info apminfo;
-#else
-extern struct apm_info apminfo;
 #endif
 
 #define NEVER_SENSITIVE		"never_sensitive"
@@ -297,7 +273,6 @@ prop_cb (BonoboUIComponent *uic,
 	 const char        *verb)
 {
   GladeXML  *glade_xml;
-  GtkWidget *layout_table;
   GConfClient *client;
   gboolean   inhibit_command_line;
 
@@ -356,7 +331,6 @@ prop_cb (BonoboUIComponent *uic,
 	  hard_set_sensitive (battstat->suspend_entry, FALSE);
 	  hard_set_sensitive (glade_xml_get_widget (glade_xml, "suspend_label"), FALSE);
   }
-  layout_table = glade_xml_get_widget (glade_xml, "layout_table");
 
   battstat->radio_lay_batt_on = glade_xml_get_widget (glade_xml, "show_batt_toggle");
 

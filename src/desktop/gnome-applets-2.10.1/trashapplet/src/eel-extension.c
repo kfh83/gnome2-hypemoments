@@ -19,6 +19,8 @@
 
 #include <gtk/gtk.h>
 
+#include "eel-extension.h"
+
 /**
  * eel_gtk_button_new_with_stock_icon:
  *

@@ -26,7 +26,8 @@
 #include <gtk/gtkdialog.h>
 #include <panel-applet.h>
 #include <panel-applet-gconf.h>
-#include <gst/mixer/mixer.h>
+
+#include "mixer.h"
 
 G_BEGIN_DECLS
 
@@ -46,11 +47,13 @@ G_BEGIN_DECLS
 typedef struct _GnomeVolumeAppletPreferences {
   GtkDialog parent;
 
-  /* all elements */
-  GList *elements;
+  /* the devices on show, and what kind they are */
+  GvaMixer *mixer;
+  MixerKind kind;
+  gchar *track;
 
-  /* current element that we're working on */
-  GstMixer *mixer;
+  /* set while the widgets follow the settings */
+  gboolean lock;
 
   /* for gconf */
   PanelApplet *applet;
@@ -65,12 +68,12 @@ typedef struct _GnomeVolumeAppletPreferencesClass {
 
 GType	gnome_volume_applet_preferences_get_type (void);
 GtkWidget *gnome_volume_applet_preferences_new	(PanelApplet *applet,
-						 GList       *elements,
-						 GstMixer    *mixer,
-						 GstMixerTrack *track);
+						 GvaMixer    *mixer,
+						 MixerKind    kind,
+						 const gchar *track);
 void	gnome_volume_applet_preferences_change	(GnomeVolumeAppletPreferences *prefs,
-						 GstMixer    *mixer,
-						 GstMixerTrack *track);
+						 MixerKind    kind,
+						 const gchar *track);
 
 G_END_DECLS
 

@@ -45,7 +45,7 @@ mc_macro_with_prefix (MCData *mc,
 
 	if (pattern_len > prefix_len_found &&
 	    !strncmp (command, macro->pattern, pattern_len) &&
-	    (strstr (macro->command, "$1") || pattern_len == strlen (command))) {
+	    (strstr (macro->command, "$1") || (size_t) pattern_len == strlen (command))) {
 		/* found a matching prefix;
 		 * if macro does not contain "$1" then the prefix has
 		 * to to have the same length as the command
@@ -98,58 +98,41 @@ mc_macro_get_prefix (MCData *mc,
     return macro->pattern;
 }
 
-void
-mc_macro_expand_command (MCData *mc,
-			 char   *command)
+gchar *
+mc_macro_expand_command (MCData     *mc,
+			 const char *command)
 {
     GSList *l;
-    char    command_exec [1000];
-
-    command_exec [0] = '\0';
 
     for (l = mc->preferences.macros; l; l = l->next) {
-	regmatch_t  regex_matches [MC_MAX_NUM_MACRO_PARAMETERS];
+	regmatch_t  matches [MC_MAX_NUM_MACRO_PARAMETERS];
 	MCMacro    *macro = l->data;
+	GString    *expanded;
+	const char *p;
 
-	if (regexec (&macro->regex, command, MC_MAX_NUM_MACRO_PARAMETERS, regex_matches, 0) != REG_NOMATCH) {
-	    char  placeholder [100];
-	    char *char_p;
-	    int   inside_placeholder;
-	    int   parameter_number;
+	if (regexec (&macro->regex, command, G_N_ELEMENTS (matches), matches, 0) == REG_NOMATCH)
+	    continue;
 
-	    inside_placeholder = 0;
+	/* A backslash and a number stand for that part of the match. */
+	expanded = g_string_new (NULL);
+	for (p = macro->command; *p != '\0'; p++) {
+	    if (*p == '\\' && g_ascii_isdigit (p[1])) {
+		gchar   *end;
+		guint64  number = g_ascii_strtoull (p + 1, &end, 10);
 
-	    for (char_p = macro->command; *char_p != '\0'; ++char_p) {
-		if (inside_placeholder == 0 &&
-		    *char_p == '\\' &&
-		    *(char_p + 1) >= '0' &&
-		    *(char_p + 1) <= '9') {
-			strcpy (placeholder, "");
-			inside_placeholder = 1;
-		} else if (inside_placeholder &&
-			   (*(char_p + 1) < '0' || *(char_p + 1) > '9'))
-			inside_placeholder = 2;
-			
-		if (inside_placeholder == 0)
-		    strncat (command_exec, char_p, 1);
-		else
-		    strncat (placeholder, char_p, 1);
-
-		if (inside_placeholder == 2) {
-		    parameter_number = atoi (placeholder + 1);
-
-		    if (parameter_number <= MC_MAX_NUM_MACRO_PARAMETERS &&
-			regex_matches [parameter_number].rm_eo > 0)
-			strncat (command_exec,
-				 command + regex_matches [parameter_number].rm_so,
-				 regex_matches [parameter_number].rm_eo - regex_matches [parameter_number].rm_so);
-
-		     inside_placeholder = 0;
-		}
-	    }
+		if (number < G_N_ELEMENTS (matches) && matches [number].rm_so >= 0)
+		    g_string_append_len (expanded, command + matches [number].rm_so,
+					 matches [number].rm_eo - matches [number].rm_so);
+		p = end - 1;
+	    } else
+		g_string_append_c (expanded, *p);
 	}
+
+	if (expanded->len > 0)
+	    return g_string_free (expanded, FALSE);
+	g_string_free (expanded, TRUE);
+	break;
     }
 
-    if (command_exec [0] != '\0')
-	strcpy (command, command_exec);
+    return g_strdup (command);
 }

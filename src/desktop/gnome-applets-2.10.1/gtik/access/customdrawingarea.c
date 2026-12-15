@@ -19,31 +19,16 @@
 
 #include "customdrawingarea.h"
 
-GType
-custom_drawing_area_get_type (void)
+G_DEFINE_TYPE (CustomDrawingArea, custom_drawing_area, GTK_TYPE_DRAWING_AREA)
+
+static void
+custom_drawing_area_init (CustomDrawingArea *area)
 {
-	static GType drawing_area_type = 0;
+}
 
-	if (!drawing_area_type)
-	{
-		static const GTypeInfo drawing_area_info =
-		{
-			sizeof (CustomDrawingAreaClass),
-			NULL,           /* base_init */
-			NULL,           /* base_finalize */
-			NULL,
-			NULL,           /* class_finalize */
-			NULL,           /* class_data */
-			sizeof (CustomDrawingArea),
-			0,             /* n_preallocs */
-			NULL,
-		};
-
-		drawing_area_type = g_type_register_static (GTK_TYPE_DRAWING_AREA,
-				"CustomDrawingArea", &drawing_area_info, 0);
-	}
-
-	return drawing_area_type;
+static void
+custom_drawing_area_class_init (CustomDrawingAreaClass *klass)
+{
 }
 
 CustomDrawingArea *

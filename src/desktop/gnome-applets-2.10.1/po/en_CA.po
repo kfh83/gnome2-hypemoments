@@ -2335,7 +2335,7 @@ msgstr "Ottawa"
 #: ../gweather/gweather.schemas.in.h:4 ../gweather/weather.c:180
 #: ../gweather/weather.c:181
 msgid "DEFAULT_RADAR"
-msgstr "tyx"
+msgstr "KTYX"
 
 #. TRANSLATOR: Change this to the default location zone (3rd parameter) in the
 #. gweather/Locations file

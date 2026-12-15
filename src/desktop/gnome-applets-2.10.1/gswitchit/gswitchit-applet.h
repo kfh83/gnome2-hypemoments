@@ -49,7 +49,8 @@ extern void GSwitchItAppletRevalidateGroup (GSwitchItApplet * sia,
 extern void GSwitchItAppletReinitUi (GSwitchItApplet * sia);
 
 extern GdkFilterReturn GSwitchItAppletFilterXEvt (GdkXEvent * xevent,
-						  GdkEvent * event);
+						  GdkEvent * event,
+						  gpointer data);
 
 extern gboolean GSwitchItAppletNew (PanelApplet * applet);
 

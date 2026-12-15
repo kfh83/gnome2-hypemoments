@@ -30,6 +30,10 @@ G_BEGIN_DECLS
 #define GNOME_VOLUME_APPLET_KEY_ACTIVE_TRACK \
   GNOME_VOLUME_APPLET_KEY ("active-track")
 
+/* Values of the active element. The active track is the name of a device, or empty for the default one. */
+#define GNOME_VOLUME_APPLET_ELEMENT_PLAYBACK "playback"
+#define GNOME_VOLUME_APPLET_ELEMENT_RECORDING "recording"
+
 G_END_DECLS
 
 #endif /* __GVA_KEYS_H__ */

@@ -1,0 +1,13 @@
+<!-- The part of polkit that the processor speed service asks -->
+<node>
+	<interface name="org.freedesktop.PolicyKit1.Authority">
+		<method name="CheckAuthorization">
+			<arg name="subject" type="(sa{sv})" direction="in"/>
+			<arg name="action_id" type="s" direction="in"/>
+			<arg name="details" type="a{ss}" direction="in"/>
+			<arg name="flags" type="u" direction="in"/>
+			<arg name="cancellation_id" type="s" direction="in"/>
+			<arg name="result" type="(bba{ss})" direction="out"/>
+		</method>
+	</interface>
+</node>

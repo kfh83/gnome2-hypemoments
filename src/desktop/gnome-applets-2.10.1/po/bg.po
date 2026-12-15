@@ -2331,7 +2331,7 @@ msgstr "LBSF"
 
 #: ../gweather/gweather.schemas.in.h:2
 msgid "DEFAULT_COORDINATES"
-msgstr "LBSF"
+msgstr "42-39N 023-23E"
 
 #. TRANSLATOR: Change this to the default location name (1st parameter) in the
 #. gweather/Locations file

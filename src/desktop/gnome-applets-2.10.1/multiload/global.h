@@ -6,6 +6,7 @@
 #include <gtk/gtkwidget.h>
 #include <gtk/gtktooltips.h>
 #include <panel-applet.h>
+#include <panel-applet-gconf.h>
 
 G_BEGIN_DECLS
 

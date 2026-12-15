@@ -25,17 +25,13 @@
 #include "cpufreq-monitor.h"
 #include "cpufreq-monitor-protected.h"
 
-#define PARENT_TYPE G_TYPE_OBJECT
-
-#define CPUFREQ_MONITOR_GET_PROTECTED(obj) (G_TYPE_INSTANCE_GET_PRIVATE((obj), TYPE_CPUFREQ_MONITOR, CPUFreqMonitorProtected))
+#define CPUFREQ_MONITOR_GET_PROTECTED(obj) cpufreq_monitor_get_protected (obj)
 
 enum {
 	   PROP_0,
 	   PROP_CPU
 };
 
-static void   cpufreq_monitor_init                    (CPUFreqMonitor *monitor);
-static void   cpufreq_monitor_class_init              (CPUFreqMonitorClass *klass);
 static void   cpufreq_monitor_finalize                (GObject *object);
 
 static void   cpufreq_monitor_set_property            (GObject  *object, guint prop_id,
@@ -43,77 +39,28 @@ static void   cpufreq_monitor_set_property            (GObject  *object, guint p
 static void   cpufreq_monitor_get_property            (GObject  *object, guint prop_id,
 											GValue *value, GParamSpec *spec);
 
-static gchar *cpufreq_monitor_get_human_readable_freq (gint freq);
-static gchar *cpufreq_monitor_get_human_readable_unit (gint freq);
-static gchar *cpufreq_monitor_get_human_readable_perc (gint fmax, gint fmin);
+/* The subclasses reach the private data as the protected part. */
+typedef CPUFreqMonitorProtected CPUFreqMonitorPrivate;
 
-static void   cpufreq_monitor_free_data               (CPUFreqMonitor *monitor);
+G_DEFINE_ABSTRACT_TYPE_WITH_PRIVATE (CPUFreqMonitor, cpufreq_monitor, G_TYPE_OBJECT)
 
-static GObjectClass *parent_class = NULL;
-
-typedef struct _CPUFreqMonitorProtected CPUFreqMonitorProtected;
-
-GType cpufreq_monitor_get_type (void)
+CPUFreqMonitorProtected *
+cpufreq_monitor_get_protected (CPUFreqMonitor *monitor)
 {
-	   static GType type = 0;
-
-	   if (!type) {
-			 static const GTypeInfo info = {
-				    sizeof (CPUFreqMonitorClass),
-				    (GBaseInitFunc) NULL,
-				    (GBaseFinalizeFunc) NULL,
-				    (GClassInitFunc) cpufreq_monitor_class_init,
-				    NULL,
-				    NULL,
-				    sizeof (CPUFreqMonitor),
-				    0,
-				    (GInstanceInitFunc) cpufreq_monitor_init
-			 };
-
-			 type = g_type_register_static (PARENT_TYPE, "CPUFreqMonitor",
-									  &info, G_TYPE_FLAG_ABSTRACT);
-	   }
-
-	   return type;
+	   return cpufreq_monitor_get_instance_private (monitor);
 }
 
 static void
 cpufreq_monitor_init (CPUFreqMonitor *monitor)
 {
-	   CPUFreqMonitorProtected *private;
-
-	   g_return_if_fail (IS_CPUFREQ_MONITOR (monitor));
-
-	   private = CPUFREQ_MONITOR_GET_PROTECTED (monitor);
-	   private->freq = NULL;
-	   private->perc = NULL;
-	   private->unit = NULL;
-	   private->governor = NULL;
-	   private->available_freqs = NULL;
-	   private->timeout_handler = 0;
 }
 
 static void
 cpufreq_monitor_class_init (CPUFreqMonitorClass *klass)
 {
 	   GObjectClass        *object_class = G_OBJECT_CLASS (klass);
-	   CPUFreqMonitorClass *monitor_class = CPUFREQ_MONITOR_CLASS (klass);
-
-	   parent_class = g_type_class_peek_parent (klass);
-	   
 	   object_class->set_property = cpufreq_monitor_set_property;
 	   object_class->get_property = cpufreq_monitor_get_property;
-
-	   /* Public virtual methods */
-	   monitor_class->run = NULL;
-	   monitor_class->get_available_frequencies = NULL;
-
-	   /* Protected methods */
-	   monitor_class->get_human_readable_freq = cpufreq_monitor_get_human_readable_freq;
-	   monitor_class->get_human_readable_unit = cpufreq_monitor_get_human_readable_unit;
-	   monitor_class->get_human_readable_perc = cpufreq_monitor_get_human_readable_perc;
-
-	   monitor_class->free_data = cpufreq_monitor_free_data;
 
 	   /* Porperties */
 	   g_object_class_install_property (object_class, PROP_CPU,
@@ -123,11 +70,8 @@ cpufreq_monitor_class_init (CPUFreqMonitorClass *klass)
 												0, /* Default */
 												G_PARAM_CONSTRUCT | G_PARAM_WRITABLE ));
 
-	   /* Protected attributes */
-	   g_type_class_add_private (klass, sizeof (CPUFreqMonitorProtected));
-
 	   /* Signals */
-	   monitor_class->signals[CHANGED] =
+	   klass->signals[CHANGED] =
 			 g_signal_new ("changed",
 						G_TYPE_FROM_CLASS (klass),
 						G_SIGNAL_RUN_LAST,
@@ -140,68 +84,67 @@ cpufreq_monitor_class_init (CPUFreqMonitorClass *klass)
 }
 
 static void
-free_string (gpointer str, gpointer gdata)
-{
-	   if (str) g_free (str);
-}
-
-static void
 cpufreq_monitor_finalize (GObject *object)
 {
 	   CPUFreqMonitorProtected *private;
 
 	   g_return_if_fail (IS_CPUFREQ_MONITOR (object));
 
-	   private = CPUFREQ_MONITOR_GET_PROTECTED (object);
+	   private = CPUFREQ_MONITOR_GET_PROTECTED (CPUFREQ_MONITOR (object));
 
 	   if (private->timeout_handler > 0)
 			 g_source_remove (private->timeout_handler);
 
-	   cpufreq_monitor_free_data (CPUFREQ_MONITOR (object));
+	   g_free (private->freq);
+	   g_free (private->perc);
+	   g_free (private->unit);
+	   g_free (private->governor);
+	   g_list_free_full (private->available_freqs, g_free);
 
-	   if (private->available_freqs) {
-			 g_list_foreach (private->available_freqs,
-						  free_string, NULL);
-			 g_list_free (private->available_freqs);
-			 private->available_freqs = NULL;
-	   }
-
-	   if (G_OBJECT_CLASS (parent_class)->finalize)
-			 (* G_OBJECT_CLASS (parent_class)->finalize) (object);
+	   G_OBJECT_CLASS (cpufreq_monitor_parent_class)->finalize (object);
 }
 
-static gchar *
-cpufreq_monitor_get_human_readable_freq (gint freq)
+gchar *
+cpufreq_human_readable_freq (guint32 freq)
 {
-	   gint divisor;
+	   const guint32 divisor = freq > 999999 ? 1000000 : 1000;
 
-	   if (freq > 999999) /* freq (kHz) */
-			 divisor = (1000 * 1000);
+	   if (divisor == 1000 || freq % divisor == 0)
+			 return g_strdup_printf ("%" G_GUINT32_FORMAT, freq / divisor);
 	   else
-			 divisor = 1000;
-
-	   if (((freq % divisor) == 0) || divisor == 1000) /* integer */
-			 return g_strdup_printf ("%d", freq / divisor);
-	   else /* float */
-			 return g_strdup_printf ("%3.2f", ((gfloat)freq / divisor));
+			 return g_strdup_printf ("%3.2f", (gdouble) freq / divisor);
 }
 
-static gchar *
-cpufreq_monitor_get_human_readable_unit (gint freq)
+const gchar *
+cpufreq_human_readable_unit (guint32 freq)
 {
-	   if (freq > 999999) /* freq (kHz) */
-			 return g_strdup ("GHz");
-	   else
-			 return g_strdup ("MHz");
+	   return freq > 999999 ? "GHz" : "MHz";
 }
 
-static gchar *
-cpufreq_monitor_get_human_readable_perc (gint fmax, gint fmin)
+static gboolean
+replace_text (gchar **place, gchar *text)
 {
-	   if (fmax > 0)
-			 return g_strdup_printf ("%d%%", (fmin * 100) / fmax);
-	   else
-			 return NULL;
+	   const gboolean changed = g_strcmp0 (*place, text) != 0;
+
+	   g_free (*place);
+	   *place = text;
+	   return changed;
+}
+
+void
+cpufreq_monitor_publish (CPUFreqMonitor *monitor, const gchar *governor, guint32 freq, guint32 max_freq)
+{
+	   CPUFreqMonitorProtected *private = CPUFREQ_MONITOR_GET_PROTECTED (monitor);
+	   gboolean                 changed;
+
+	   changed = replace_text (&private->governor, g_strdup (governor));
+	   changed |= replace_text (&private->freq, freq ? cpufreq_human_readable_freq (freq) : NULL);
+	   changed |= replace_text (&private->unit, freq ? g_strdup (cpufreq_human_readable_unit (freq)) : NULL);
+	   changed |= replace_text (&private->perc, freq && max_freq
+					 ? g_strdup_printf ("%" G_GUINT64_FORMAT "%%", (guint64) freq * 100 / max_freq) : NULL);
+
+	   if (changed)
+			 g_signal_emit (monitor, CPUFREQ_MONITOR_GET_CLASS (monitor)->signals[CHANGED], 0);
 }
 
 static void
@@ -244,36 +187,6 @@ cpufreq_monitor_get_property (GObject  *object, guint prop_id, GValue *value,
 			 break;
 	   default:
 			 G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, spec);
-	   }
-}
-
-static void
-cpufreq_monitor_free_data (CPUFreqMonitor *monitor)
-{
-	   CPUFreqMonitorProtected *private;
-	   
-	   g_return_if_fail (IS_CPUFREQ_MONITOR (monitor));
-
-	   private = CPUFREQ_MONITOR_GET_PROTECTED (monitor);
-	   
-	   if (private->freq) {
-			 g_free (private->freq);
-			 private->freq = NULL;
-	   }
-
-	   if (private->perc) {
-			 g_free (private->perc);
-			 private->perc = NULL;
-	   }
-
-	   if (private->unit) {
-			 g_free (private->unit);
-			 private->unit = NULL;
-	   }
-
-	   if (private->governor) {
-			 g_free (private->governor);
-			 private->governor = NULL;
 	   }
 }
 
@@ -372,7 +285,9 @@ cpufreq_monitor_set_cpu (CPUFreqMonitor *monitor, guint cpu)
 
 	   if (private->cpu != cpu) {
 			 private->cpu = cpu;
-			 g_signal_emit (monitor, CPUFREQ_MONITOR_GET_CLASS (monitor)->signals[CHANGED], 0);
+			 g_list_free_full (private->available_freqs, g_free);
+			 private->available_freqs = NULL;
+			 cpufreq_monitor_run (monitor);
 	   }
 }
 

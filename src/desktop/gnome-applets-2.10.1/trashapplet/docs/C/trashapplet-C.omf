@@ -24,6 +24,7 @@
     <format mime="text/xml" dtd="-//OASIS//DTD DocBook XML V4.1.2//EN"/>
     <identifier url="trashapplet.xml"/>
     <language code="C"/>
+    <relation seriesid="a9009652-b08b-4649-b3d1-7d04112715b0"/>
     <rights type="GNU FDL" license.version="1.1" holder="Michiel Sikkes"/>
    </resource>
 </omf>

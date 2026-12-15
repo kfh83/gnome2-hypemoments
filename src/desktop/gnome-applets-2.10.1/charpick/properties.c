@@ -48,33 +48,6 @@ register_stock_for_edit (void)
   }
 }
 
-static void
-set_atk_relation (GtkWidget *label, GtkWidget *widget)
-{
-  AtkObject *atk_widget;
-  AtkObject *atk_label;
-  AtkRelationSet *relation_set;
-  AtkRelation *relation;
-  AtkObject *targets[1];
-
-  atk_widget = gtk_widget_get_accessible (widget);
-  atk_label = gtk_widget_get_accessible (label);
-  
-  /* set label-for relation */
-  gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);	
-
-  /* return if gail is not loaded */
-  if (GTK_IS_ACCESSIBLE (atk_widget) == FALSE)
-    return;
-
-  /* set label-by relation */
-  relation_set = atk_object_ref_relation_set (atk_widget);
-  targets[0] = atk_label;
-  relation = atk_relation_new (targets, 1, ATK_RELATION_LABELLED_BY);
-  atk_relation_set_add (relation_set, relation);
-  g_object_unref (G_OBJECT (relation)); 
-}
-
 /* sets accessible name and description */
 
 static void
@@ -100,8 +73,6 @@ add_edit_dialog_create (charpick_data *curr_data, gchar *string, gchar *title)
 	GtkWidget *dbox;
 	GtkWidget *vbox, *hbox;
 	GtkWidget *label;
-	gint retval;
-	gchar *new;
 
 	dialog = gtk_dialog_new_with_buttons (_(title), GTK_WINDOW (curr_data->propwindow),
 							    GTK_DIALOG_DESTROY_WITH_PARENT |
