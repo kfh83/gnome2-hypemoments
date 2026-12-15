@@ -140,6 +140,44 @@ test_leaves_override_redirect_window_alone (void)
 }
 
 static void
+test_close_and_reopen_window (void)
+{
+	Wm wm;
+	Window first, second, third;
+	XEvent ev;
+
+	wm_start (&wm);
+
+	first = map_window (wm.display, FALSE);
+	wait_until_framed (wm.display, first);
+	XUnmapWindow (wm.display, first);
+	XDestroyWindow (wm.display, first);
+	XSync (wm.display, False);
+
+	second = map_window (wm.display, FALSE);
+	wait_until_framed (wm.display, second);
+
+	memset (&ev, 0, sizeof (ev));
+	ev.xclient.type = ClientMessage;
+	ev.xclient.window = second;
+	ev.xclient.message_type = XInternAtom (wm.display, "_NET_ACTIVE_WINDOW", False);
+	ev.xclient.format = 32;
+	ev.xclient.data.l[0] = 1;
+	ev.xclient.data.l[1] = CurrentTime;
+	XSendEvent (wm.display, DefaultRootWindow (wm.display), False,
+	            SubstructureRedirectMask | SubstructureNotifyMask, &ev);
+	XSync (wm.display, False);
+
+	XUnmapWindow (wm.display, second);
+	XDestroyWindow (wm.display, second);
+	XSync (wm.display, False);
+
+	third = map_window (wm.display, FALSE);
+	wait_until_framed (wm.display, third);
+	g_free (wm_stop (&wm));
+}
+
+static void
 set_accessibility (const char *value)
 {
 	const char *argv[] = { g_getenv ("TEST_GCONFTOOL"), "--type", "bool", "--set",
@@ -187,6 +225,7 @@ main (int argc, char **argv)
 
 	g_test_add_func ("/wm/frames-normal-window", test_frames_normal_window);
 	g_test_add_func ("/wm/leaves-override-redirect-window-alone", test_leaves_override_redirect_window_alone);
+	g_test_add_func ("/wm/close-and-reopen-window", test_close_and_reopen_window);
 	g_test_add_func ("/wm/accessibility-modules-load-when-found", test_accessibility_modules_load_when_found);
 
 	return g_test_run ();

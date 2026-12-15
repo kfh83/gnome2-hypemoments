@@ -465,6 +465,7 @@ meta_display_open (const char *name)
    * created in screen_new
    */
   display->leader_window = None;
+  display->timestamp_pinging_window = None;
   display->no_focus_window = None;
 
   display->xinerama_cache_invalidated = TRUE;
@@ -613,15 +614,13 @@ meta_display_open (const char *name)
    * that will follow.
    */
   {
-    XSetWindowAttributes attrs;
     gulong data[1];
     XEvent event;
 
-    attrs.event_mask = PropertyChangeMask;
-    attrs.override_redirect = True;
-
     display->leader_window = meta_create_offscreen_window (display->xdisplay,
-                                                           DefaultRootWindow (display->xdisplay));                                                           
+                                                           DefaultRootWindow (display->xdisplay));
+    display->timestamp_pinging_window = meta_create_offscreen_window (display->xdisplay,
+                                                                      DefaultRootWindow (display->xdisplay));
 
     set_utf8_string_hint (display,
                           display->leader_window,
@@ -846,6 +845,9 @@ meta_display_close (MetaDisplay *display)
 
   if (display->leader_window != None)
     XDestroyWindow (display->xdisplay, display->leader_window);
+
+  if (display->timestamp_pinging_window != None)
+    XDestroyWindow (display->xdisplay, display->timestamp_pinging_window);
 
   XFlush (display->xdisplay);
 
@@ -1125,6 +1127,18 @@ meta_display_get_current_time (MetaDisplay *display)
   return display->current_time;
 }
 
+static Bool
+find_timestamp_predicate (Display  *xdisplay,
+                          XEvent   *ev,
+                          XPointer  arg)
+{
+  MetaDisplay *display = (MetaDisplay *) arg;
+
+  return (ev->type == PropertyNotify &&
+          ev->xproperty.window == display->timestamp_pinging_window &&
+          ev->xproperty.atom == XA_PRIMARY);
+}
+
 /* Get a timestamp, even if it means a roundtrip */
 guint32
 meta_display_get_current_time_roundtrip (MetaDisplay *display)
@@ -1138,15 +1152,18 @@ meta_display_get_current_time_roundtrip (MetaDisplay *display)
 
       /* Using the property XA_PRIMARY because it's safe; nothing
        * would use it as a property. The type doesn't matter.
+       * Ping timestamp_pinging_window rather than leader_window because
+       * GDK selects StructureNotifyMask on the _NET_SUPPORTING_WM_CHECK
+       * window and clears PropertyChangeMask on this shared Display.
        */
       XChangeProperty (display->xdisplay,
-                       display->leader_window,
+                       display->timestamp_pinging_window,
                        XA_PRIMARY, XA_STRING, 8,
                        PropModeAppend, NULL, 0);
-      XWindowEvent (display->xdisplay,
-                    display->leader_window,
-                    PropertyChangeMask,
-                    &property_event);
+      XIfEvent (display->xdisplay,
+                &property_event,
+                find_timestamp_predicate,
+                (XPointer) display);
 
       timestamp = property_event.xproperty.time;
     }
