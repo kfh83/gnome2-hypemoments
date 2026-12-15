@@ -35,11 +35,12 @@
 DomText *
 dom_Text_splitText (DomText *text, gulong offset, DomException *exc)
 {
-	gint datalength = g_utf8_strlen (DOM_NODE (text)->xmlnode->content, -1);
+	gulong datalength = g_utf8_strlen ((const gchar *) DOM_NODE (text)->xmlnode->content, -1);
 	DomString *substring;
 	DomNode *new_node;
+	xmlNode *node;
 	
-	if (offset > datalength || offset < 0) {
+	if (offset > datalength) {
 		DOM_SET_EXCEPTION (DOM_INDEX_SIZE_ERR);
 		return NULL;
 	}
@@ -47,14 +48,23 @@ dom_Text_splitText (DomText *text, gulong offset, DomException *exc)
 	/* First, substring the data from offset to the end of the string */
 	substring = dom_CharacterData_substringData (DOM_CHARACTER_DATA (text), offset, datalength - offset, NULL);
 
-	/* Then delete the data from the node */
-	dom_CharacterData_deleteData (DOM_CHARACTER_DATA (text), 0, offset, NULL);
+	/* Then delete it from this node, which keeps the data before offset */
+	dom_CharacterData_deleteData (DOM_CHARACTER_DATA (text), offset, datalength - offset, NULL);
 
-	/* Finally create a new node */
-	new_node = dom_Node_mkref (xmlNewDocTextLen (DOM_NODE (text)->xmlnode->doc, substring, strlen (substring)));
+	/* Create the new node */
+	new_node = dom_Node_mkref (xmlNewDocTextLen (DOM_NODE (text)->xmlnode->doc, BAD_CAST substring, strlen (substring)));
+	g_free (substring);
 
-	/* And append it */
-	xmlAddNextSibling (DOM_NODE (text)->xmlnode, new_node->xmlnode);
+	/* And link it in after this node. xmlAddNextSibling would merge the two text nodes back into one and free the new one. */
+	node = DOM_NODE (text)->xmlnode;
+	new_node->xmlnode->parent = node->parent;
+	new_node->xmlnode->prev = node;
+	new_node->xmlnode->next = node->next;
+	if (node->next)
+		node->next->prev = new_node->xmlnode;
+	else if (node->parent)
+		node->parent->last = new_node->xmlnode;
+	node->next = new_node->xmlnode;
 
 	/* Finally, return the new text node */
 	return DOM_TEXT (new_node);
@@ -70,26 +80,4 @@ dom_text_init (DomText *doc)
 {
 }
 
-GType
-dom_text_get_type (void)
-{
-	static GType dom_text_type = 0;
-
-	if (!dom_text_type) {
-		static const GTypeInfo dom_text_info = {
-			sizeof (DomTextClass),
-			NULL, /* base_init */
-			NULL, /* base_finalize */
-			(GClassInitFunc) dom_text_class_init,
-			NULL, /* class_finalize */
-			NULL, /* class_data */
-			sizeof (DomText),
-			16,   /* n_preallocs */
-			(GInstanceInitFunc) dom_text_init,
-		};
-
-		dom_text_type = g_type_register_static (DOM_TYPE_CHARACTER_DATA, "DomText", &dom_text_info, 0);
-	}
-
-	return dom_text_type;
-}
+G_DEFINE_TYPE (DomText, dom_text, DOM_TYPE_CHARACTER_DATA)

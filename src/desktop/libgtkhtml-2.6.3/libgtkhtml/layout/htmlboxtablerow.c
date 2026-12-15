@@ -184,8 +184,10 @@ html_box_table_row_append_child (HtmlBox *self, HtmlBox *child)
 }
 
 static void
-html_box_table_row_class_init (HtmlBoxTableClass *klass)
+html_box_table_row_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlBoxTableClass *klass = g_klass;
+
 	HtmlBoxClass *box_class = (HtmlBoxClass *)klass;
 	GObjectClass *object_class = (GObjectClass *)klass;
 	
@@ -200,7 +202,7 @@ html_box_table_row_class_init (HtmlBoxTableClass *klass)
 }
 
 static void
-html_box_table_row_init (HtmlBox *box)
+html_box_table_row_init (GTypeInstance *g_box, gpointer g_class)
 {
 }
 
@@ -214,12 +216,12 @@ html_box_table_row_get_type (void)
 		       sizeof (HtmlBoxTableRowClass),
 		       NULL,
 		       NULL,
-		       (GClassInitFunc) html_box_table_row_class_init,
+		       html_box_table_row_class_init,
 		       NULL,
 		       NULL,
                        sizeof (HtmlBoxTableRow),
 		       16,
-                       (GInstanceInitFunc) html_box_table_row_init
+                       html_box_table_row_init, NULL
                };
 
                html_type = g_type_register_static (HTML_TYPE_BOX, "HtmlBoxTableRow", &type_info, 0);

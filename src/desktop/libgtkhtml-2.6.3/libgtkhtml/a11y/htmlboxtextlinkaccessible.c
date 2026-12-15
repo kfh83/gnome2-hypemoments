@@ -24,12 +24,12 @@
 #include "htmlboxtextlinkaccessible.h"
 #include "htmllinkaccessible.h"
 
-static void     html_box_text_link_accessible_class_init      (HtmlBoxTextAccessibleClass *klass);
+static void     html_box_text_link_accessible_class_init (gpointer g_klass, gpointer data);
 static void     html_box_text_link_accessible_finalize        (GObject   *object);
 static void     html_box_text_link_accessible_real_initialize (AtkObject *object,
                                                                gpointer  data);
 
-static void     html_box_text_link_accessible_hypertext_interface_init (AtkHypertextIface	  *iface);
+static void     html_box_text_link_accessible_hypertext_interface_init (gpointer g_iface, gpointer data);
 
 static AtkHyperlink* html_box_text_link_accessible_get_link    (AtkHypertext *hypertext,
                                                          	gint         link_index);
@@ -60,7 +60,7 @@ html_box_text_link_accessible_get_type (void)
 			sizeof (HtmlBoxTextLinkAccessibleClass),
 			(GBaseInitFunc) NULL, /* base init */
 			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) html_box_text_link_accessible_class_init,
+			html_box_text_link_accessible_class_init,
 			(GClassFinalizeFunc) NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (HtmlBoxTextLinkAccessible),
@@ -70,7 +70,7 @@ html_box_text_link_accessible_get_type (void)
 		};
 
 		static const GInterfaceInfo atk_hypertext_info = {
-       			(GInterfaceInitFunc) html_box_text_link_accessible_hypertext_interface_init,
+       			html_box_text_link_accessible_hypertext_interface_init,
 			(GInterfaceFinalizeFunc) NULL,
 			NULL
 		};
@@ -95,8 +95,10 @@ html_box_text_link_accessible_new (GObject *obj)
 }
 
 static void
-html_box_text_link_accessible_class_init (HtmlBoxTextAccessibleClass *klass)
+html_box_text_link_accessible_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlBoxTextAccessibleClass *klass = g_klass;
+
 	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
 
@@ -121,7 +123,6 @@ html_box_text_link_accessible_real_initialize (AtkObject *object,
                                                 gpointer  data)
 {
 	HtmlBoxTextLinkAccessible *text;
-	HtmlBox *box;
 
 	ATK_OBJECT_CLASS (parent_class)->initialize (object, data);
 
@@ -130,8 +131,10 @@ html_box_text_link_accessible_real_initialize (AtkObject *object,
 }
 
 static void
-html_box_text_link_accessible_hypertext_interface_init (AtkHypertextIface *iface)
+html_box_text_link_accessible_hypertext_interface_init (gpointer g_iface, gpointer data)
 {
+	AtkHypertextIface *iface = g_iface;
+
  	g_return_if_fail (iface != NULL);
 
 	iface->get_link = html_box_text_link_accessible_get_link;
@@ -140,7 +143,7 @@ html_box_text_link_accessible_hypertext_interface_init (AtkHypertextIface *iface
 }
 
 static void
-box_link_destroyed (gpointer data)
+box_link_destroyed (gpointer data, GObject *where_the_object_was)
 {
 	HtmlLinkAccessible *link;
 
@@ -182,7 +185,7 @@ html_box_text_link_accessible_get_link (AtkHypertext *hypertext,
 		link->box = box_link;
 		link->index = 0;
 		g_object_weak_ref (G_OBJECT (box_link),
-				   (GWeakNotify) box_link_destroyed,
+				   box_link_destroyed,
 				   hyperlink);
 		g_object_set_data (G_OBJECT (box_link), link_hyperlink, hyperlink);
 		/* Store HtmlView on box_link */
@@ -200,8 +203,6 @@ html_box_text_link_accessible_get_n_links (AtkHypertext *hypertext)
 {
 	AtkGObjectAccessible *atk_gobj;
 	GObject *g_obj;
-	HtmlBox *box;
-	gint n_links;
 
 	atk_gobj = ATK_GOBJECT_ACCESSIBLE (hypertext);
 	g_obj = atk_gobject_accessible_get_object (atk_gobj);
@@ -217,8 +218,6 @@ html_box_text_link_accessible_get_link_index (AtkHypertext *hypertext,
 {
 	AtkGObjectAccessible *atk_gobj;
 	GObject *g_obj;
-	HtmlBox *box;
-	gint link_index;
 
 	atk_gobj = ATK_GOBJECT_ACCESSIBLE (hypertext);
 	g_obj = atk_gobject_accessible_get_object (atk_gobj);

@@ -33,7 +33,7 @@
 DomString *
 dom_DocumentType__get_name (DomDocumentType *dtd)
 {
-	return g_strdup (DOM_NODE (dtd)->xmlnode->name);
+	return g_strdup ((const char *) DOM_NODE (dtd)->xmlnode->name);
 }
 
 /**
@@ -47,7 +47,7 @@ dom_DocumentType__get_name (DomDocumentType *dtd)
 DomString *
 dom_DocumentType__get_publicId (DomDocumentType *dtd)
 {
-	return g_strdup (((xmlDtd *)DOM_NODE (dtd)->xmlnode)->ExternalID);
+	return g_strdup ((const char *) ((xmlDtd *)DOM_NODE (dtd)->xmlnode)->ExternalID);
 }
 
 /**
@@ -61,7 +61,7 @@ dom_DocumentType__get_publicId (DomDocumentType *dtd)
 DomString *
 dom_DocumentType__get_systemId (DomDocumentType *dtd)
 {
-	return g_strdup (((xmlDtd *)DOM_NODE (dtd)->xmlnode)->SystemID);
+	return g_strdup ((const char *) ((xmlDtd *)DOM_NODE (dtd)->xmlnode)->SystemID);
 }
 
 DomNamedNodeMap *
@@ -88,26 +88,4 @@ dom_document_type_init (DomDocumentType *doc)
 {
 }
 
-GType
-dom_document_type_get_type (void)
-{
-	static GType dom_document_type_type = 0;
-
-	if (!dom_document_type_type) {
-		static const GTypeInfo dom_document_type_info = {
-			sizeof (DomDocumentTypeClass),
-			NULL, /* base_init */
-			NULL, /* base_finalize */
-			(GClassInitFunc) dom_document_type_class_init,
-			NULL, /* class_finalize */
-			NULL, /* class_type */
-			sizeof (DomDocumentType),
-			16,   /* n_preallocs */
-			(GInstanceInitFunc) dom_document_type_init,
-		};
-
-		dom_document_type_type = g_type_register_static (DOM_TYPE_NODE, "DomDocumentType", &dom_document_type_info, 0);
-	}
-
-	return dom_document_type_type;
-}
+G_DEFINE_TYPE (DomDocumentType, dom_document_type, DOM_TYPE_NODE)

@@ -24,6 +24,7 @@
 #include "layout/htmlbox.h"
 #include "layout/htmlboxtext.h"
 #include "layout/html/htmlboxform.h"
+#include "layout/html/htmlboximage.h"
 #include "layout/htmlboxinline.h"
 #include "layout/htmlboxtablerow.h"
 #include "gtkhtmlcontext.h"
@@ -150,17 +151,7 @@ simple_margin (HtmlStyle *style)
 static gboolean
 need_containing_width (HtmlBox *box, gint width)
 {
-	HtmlStyle *style;
-
-	if (width > 0)
-		return FALSE;
-
-	style = HTML_BOX_GET_STYLE (box);
-
-	if (simple_margin (style))
-		return FALSE;
-
-	return TRUE;
+	return width <= 0 && html_box_get_containing_block (box) != NULL;
 }
 
 gint
@@ -307,7 +298,7 @@ html_box_left_margin (HtmlBox *box, gint width)
 	else if (style->surround->margin.left.type != HTML_LENGTH_AUTO &&
 		 style->surround->margin.right.type != HTML_LENGTH_AUTO) {
 
-		if (HTML_BOX_GET_STYLE (box->parent)->inherited->direction == HTML_DIRECTION_RTL) {
+		if (HTML_BOX_GET_STYLE (html_box_get_containing_block (box))->inherited->direction == HTML_DIRECTION_RTL) {
 
 			return width - html_length_get_value (&style->box->width, width) -
 				html_box_left_padding (box, width) - html_box_right_padding (box, width) -
@@ -347,7 +338,7 @@ html_box_right_margin (HtmlBox *box, gint width)
 	else if (style->surround->margin.left.type != HTML_LENGTH_AUTO &&
 		 style->surround->margin.right.type != HTML_LENGTH_AUTO) {
 
-		if (HTML_BOX_GET_STYLE (box->parent)->inherited->direction == HTML_DIRECTION_LTR) {
+		if (HTML_BOX_GET_STYLE (html_box_get_containing_block (box))->inherited->direction == HTML_DIRECTION_LTR) {
 
 			return width - html_length_get_value (&style->box->width, width) -
 				html_box_left_padding (box, width) - html_box_right_padding (box, width) -
@@ -817,35 +808,38 @@ void
 html_box_check_min_max_width_height (HtmlBox *self, gint *boxwidth, gint *boxheight) 
 {
 	int tmp;
+	gint old_width = *boxwidth;
+	gint old_height = *boxheight;
+	HtmlBox *parent = html_box_get_containing_block (self);
 
-	if (self->parent) {
+	if (parent) {
 		if (HTML_BOX_GET_STYLE (self)->box->min_width.type != HTML_LENGTH_AUTO) {
-			tmp = html_length_get_value (&HTML_BOX_GET_STYLE (self)->box->min_width, self->parent->width -
-						     html_box_horizontal_mbp_sum (self->parent) - html_box_horizontal_mbp_sum (self));
+			tmp = html_length_get_value (&HTML_BOX_GET_STYLE (self)->box->min_width, parent->width -
+						     html_box_horizontal_mbp_sum (parent) - html_box_horizontal_mbp_sum (self));
 			if (*boxwidth < tmp)
 				*boxwidth = tmp;		
 
 		}
 		
 		if (HTML_BOX_GET_STYLE (self)->box->max_width.type != HTML_LENGTH_AUTO) {
-			tmp = html_length_get_value (&HTML_BOX_GET_STYLE (self)->box->max_width, self->parent->width -
-						     html_box_horizontal_mbp_sum (self->parent) - html_box_horizontal_mbp_sum (self));
+			tmp = html_length_get_value (&HTML_BOX_GET_STYLE (self)->box->max_width, parent->width -
+						     html_box_horizontal_mbp_sum (parent) - html_box_horizontal_mbp_sum (self));
 			if (*boxwidth > tmp)
 				*boxwidth = tmp;		
 
 		}
 		
 		if (HTML_BOX_GET_STYLE (self)->box->min_height.type != HTML_LENGTH_AUTO) {
-			tmp = html_length_get_value (&HTML_BOX_GET_STYLE (self)->box->min_height, self->parent->height -
-						     html_box_horizontal_mbp_sum (self->parent) - html_box_horizontal_mbp_sum (self));
+			tmp = html_length_get_value (&HTML_BOX_GET_STYLE (self)->box->min_height, parent->height -
+						     html_box_horizontal_mbp_sum (parent) - html_box_horizontal_mbp_sum (self));
 			if (*boxheight < tmp)
 				*boxheight = tmp;		
 
 		}
 		
 		if (HTML_BOX_GET_STYLE (self)->box->max_height.type != HTML_LENGTH_AUTO) {
-			tmp = html_length_get_value (&HTML_BOX_GET_STYLE (self)->box->max_height, self->parent->height -
-						     html_box_horizontal_mbp_sum (self->parent) - html_box_horizontal_mbp_sum (self));
+			tmp = html_length_get_value (&HTML_BOX_GET_STYLE (self)->box->max_height, parent->height -
+						     html_box_horizontal_mbp_sum (parent) - html_box_horizontal_mbp_sum (self));
 			if (*boxheight > tmp)
 				*boxheight = tmp;		
 
@@ -867,6 +861,18 @@ html_box_check_min_max_width_height (HtmlBox *self, gint *boxwidth, gint *boxhei
 		if (HTML_BOX_GET_STYLE (self)->box->max_height.type != HTML_LENGTH_AUTO)
 			if (*boxheight > html_length_get_value (&HTML_BOX_GET_STYLE (self)->box->max_height, 0))
 				*boxheight = html_length_get_value (&HTML_BOX_GET_STYLE (self)->box->max_height, 0);
+	}
+
+	/* An image keeps its aspect ratio: the side that a limit changed scales the other one */
+	if (HTML_IS_BOX_IMAGE (self) && old_width > 0 && old_height > 0) {
+		if (*boxwidth > old_width && *boxheight >= old_height)
+			*boxheight = *boxheight * ((gdouble) *boxwidth / old_width);
+		else if (*boxheight > old_height && *boxwidth >= old_width)
+			*boxwidth = *boxwidth * ((gdouble) *boxheight / old_height);
+		else if (*boxwidth < old_width && *boxheight <= old_height)
+			*boxheight = *boxheight * ((gdouble) *boxwidth / old_width);
+		else if (*boxheight < old_height && *boxwidth <= old_width)
+			*boxwidth = *boxwidth * ((gdouble) *boxheight / old_height);
 	}
 }
 
@@ -902,29 +908,7 @@ html_box_init (HtmlBox *box)
 	box->parent = NULL;
 }
 
-GType 
-html_box_get_type (void)
-{
-	static GType html_type = 0;
-
-	if (!html_type) {
-		static GTypeInfo type_info = {
-			sizeof (HtmlBoxClass),
-			NULL,
-			NULL,
-			(GClassInitFunc) html_box_class_init,
-			NULL,
-			NULL,
-			sizeof (HtmlBox),
-			16,
-			(GInstanceInitFunc) html_box_init
-		};
-
-		html_type = g_type_register_static (G_TYPE_OBJECT, "HtmlBox", &type_info, 0);
-	}
-
-	return html_type;
-}
+G_DEFINE_TYPE (HtmlBox, html_box, G_TYPE_OBJECT)
 
 /**
  * html_box_set_unrelayouted_up:

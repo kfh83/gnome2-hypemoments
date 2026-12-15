@@ -90,7 +90,7 @@ dom_Document__get_documentElement (DomDocument *doc)
 DomElement *
 dom_Document_createElement (DomDocument *doc, const DomString *tagName)
 {
-	return DOM_ELEMENT (dom_Node_mkref (xmlNewDocNode (((xmlDoc *)DOM_NODE (doc)->xmlnode), NULL, tagName, NULL)));
+	return DOM_ELEMENT (dom_Node_mkref (xmlNewDocNode (((xmlDoc *)DOM_NODE (doc)->xmlnode), NULL, BAD_CAST tagName, NULL)));
 }
 
 
@@ -106,7 +106,7 @@ dom_Document_createElement (DomDocument *doc, const DomString *tagName)
 DomText *
 dom_Document_createTextNode (DomDocument *doc, const DomString *data)
 {
-	return DOM_TEXT (dom_Node_mkref (xmlNewDocTextLen ((xmlDoc *)DOM_NODE (doc)->xmlnode, data, strlen (data))));
+	return DOM_TEXT (dom_Node_mkref (xmlNewDocTextLen ((xmlDoc *)DOM_NODE (doc)->xmlnode, BAD_CAST data, strlen (data))));
 }
 
 /**
@@ -121,7 +121,7 @@ dom_Document_createTextNode (DomDocument *doc, const DomString *data)
 DomComment *
 dom_Document_createComment (DomDocument *doc, const DomString *data)
 {
-	return DOM_COMMENT (dom_Node_mkref (xmlNewDocComment ((xmlDoc *)DOM_NODE (doc)->xmlnode, data)));
+	return DOM_COMMENT (dom_Node_mkref (xmlNewDocComment ((xmlDoc *)DOM_NODE (doc)->xmlnode, BAD_CAST data)));
 }
 
 DomDocumentType *
@@ -154,18 +154,20 @@ dom_Document_createNodeIterator (DomDocumentTraversal *traversal, DomNode *root,
 }
 
 static void
-dom_document_traversal_init (DomDocumentTraversalIface *iface)
+dom_document_traversal_init (gpointer g_iface, gpointer data)
 {
+	DomDocumentTraversalIface *iface = g_iface;
+
 	iface->createNodeIterator = dom_Document_createNodeIterator;
 }
 
 static void
-dom_document_class_init (DomDocumentClass *klass)
+dom_document_class_init (gpointer g_klass, gpointer data)
 {
 }
 
 static void
-dom_document_init (DomDocument *doc)
+dom_document_init (GTypeInstance *g_doc, gpointer g_class)
 {
 }
 
@@ -179,16 +181,16 @@ dom_document_get_type (void)
 			sizeof (DomDocumentClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) dom_document_class_init,
+			dom_document_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (DomDocument),
 			16,   /* n_preallocs */
-			(GInstanceInitFunc) dom_document_init,
+			dom_document_init, NULL
 		};
 
 		static const GInterfaceInfo dom_document_traversal_info = {
-			(GInterfaceInitFunc) dom_document_traversal_init,
+			dom_document_traversal_init,
 			NULL,
 			NULL
 		};

@@ -33,7 +33,7 @@ G_BEGIN_DECLS
 
 HtmlBox *       html_box_factory_get_box     (HtmlView *view, DomNode *node, HtmlBox *parent_box);
 HtmlStyleChange html_box_factory_restyle_box (HtmlView *view, HtmlBox *box, HtmlAtom pseudo);
-HtmlBox *       html_box_factory_new_box     (HtmlView *view, DomNode *node);
+HtmlBox *       html_box_factory_new_box     (HtmlView *view, DomNode *node, gboolean force_new);
 
 G_END_DECLS
 

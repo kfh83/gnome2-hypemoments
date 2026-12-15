@@ -96,7 +96,7 @@ dom_event_target_get_type (void)
 			NULL,		/* class_data */
 			0,
 			0,              /* n_preallocs */
-			NULL
+			NULL, NULL
 		};
 		
 		event_target_type = g_type_register_static (G_TYPE_INTERFACE, "DomEventTarget", &event_target_info, 0);

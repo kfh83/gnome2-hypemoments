@@ -26,7 +26,7 @@
 
 #undef DUMP_BOXES
 
-static void       html_view_accessible_class_init          (HtmlViewAccessibleClass *klass);
+static void       html_view_accessible_class_init (gpointer g_klass, gpointer data);
 static void       html_view_accessible_finalize            (GObject            *obj);
 static void       html_view_accessible_initialize          (AtkObject          *obj,
                                                             gpointer           data);
@@ -39,8 +39,8 @@ static void       html_view_accessible_grab_focus_cb       (GtkWidget          *
 static AtkObject* html_view_accessible_get_focus_object    (GtkWidget          *widget,
                                                             gint               *link_index);
 
-static void       focus_object_destroyed                   (gpointer           data);       
-static void       root_object_destroyed                    (gpointer           data);
+static void       focus_object_destroyed                   (gpointer data, GObject *where_the_object_was);       
+static void       root_object_destroyed                    (gpointer data, GObject *where_the_object_was);
 static void       set_root_object                          (GObject            *obj,
                                                             HtmlBox            *root);
 
@@ -117,7 +117,7 @@ html_view_accessible_get_type (void)
 			0, /* class size */
 			(GBaseInitFunc) NULL, /* base init */
 			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) html_view_accessible_class_init,
+			html_view_accessible_class_init,
 			(GClassFinalizeFunc) NULL, /* class finalize */
 			NULL, /* class data */
 			0, /* instance size */
@@ -149,8 +149,10 @@ html_view_accessible_get_type (void)
 }
 
 static void
-html_view_accessible_class_init (HtmlViewAccessibleClass *klass)
+html_view_accessible_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlViewAccessibleClass *klass = g_klass;
+
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
 	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
 
@@ -203,7 +205,7 @@ html_view_accessible_finalize (GObject *obj)
 	focus_obj = g_object_get_data (obj, gail_focus_object);
 	if (focus_obj) {
 		g_object_weak_unref (focus_obj, 
-				     (GWeakNotify) focus_object_destroyed,
+				     focus_object_destroyed,
 				     obj);
 	}
 	G_OBJECT_CLASS (parent_class)->finalize (obj);
@@ -286,12 +288,15 @@ html_view_accessible_grab_focus_cb (GtkWidget *widget)
 
 	obj = gtk_widget_get_accessible (widget);
 	if (GTK_WIDGET_HAS_FOCUS (widget)) {
+		/* GTK 2's accessibility modules still report focus through the focus tracker, which ATK deprecates. */
+		G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 		if (focus_object) {
 			atk_focus_tracker_notify (focus_object);
 			g_signal_emit_by_name (focus_object, "link-selected", link_index);
 		} else {
 			atk_focus_tracker_notify (obj);
 		}
+		G_GNUC_END_IGNORE_DEPRECATIONS
 	}
 }
 
@@ -307,7 +312,7 @@ get_link_index (HtmlBox *root, HtmlBox *link_box, gint *link_index)
 	if (HTML_IS_BOX_INLINE (root)) {
 		if (root == link_box)
 			return TRUE;
-		*link_index++;
+		(*link_index)++;
 	}
 	
 	box = root->children;
@@ -392,13 +397,13 @@ html_view_accessible_ref_state_set (AtkObject *obj)
 }
 
 static void
-focus_object_destroyed (gpointer data)
+focus_object_destroyed (gpointer data, GObject *where_the_object_was)
 {
 	g_object_set_data (G_OBJECT (data), gail_focus_object, NULL);
 }       
 
 static void
-root_object_destroyed (gpointer data)
+root_object_destroyed (gpointer data, GObject *where_the_object_was)
 {
 	set_root_object (G_OBJECT (data), NULL);
 	g_signal_emit_by_name (data, "children_changed::remove", 0, NULL, NULL);
@@ -413,12 +418,12 @@ set_root_object (GObject *obj,
 	old_root = g_object_get_data (obj, html_root);
 	if (old_root && root) {
 		g_object_weak_unref (old_root, 
-				     (GWeakNotify) root_object_destroyed,
+				     root_object_destroyed,
 				     obj);
 	}
 	if (root) {
 		g_object_weak_ref (G_OBJECT (root), 
-				   (GWeakNotify) root_object_destroyed,
+				   root_object_destroyed,
 				   obj);
 	}
 	g_object_set_data (obj, html_root, root);

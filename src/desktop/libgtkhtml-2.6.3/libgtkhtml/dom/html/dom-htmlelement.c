@@ -146,26 +146,4 @@ dom_html_element_init (DomHTMLElement *element)
 {
 }
 
-GType
-dom_html_element_get_type (void)
-{
-	static GType dom_html_element_type = 0;
-
-	if (!dom_html_element_type) {
-		static const GTypeInfo dom_html_element_info = {
-			sizeof (DomHTMLElementClass),
-			NULL, /* base_init */
-			NULL, /* base_finalize */
-			(GClassInitFunc) dom_html_element_class_init,
-			NULL, /* class_finalize */
-			NULL, /* class_data */
-			sizeof (DomHTMLElement),
-			16,   /* n_preallocs */
-			(GInstanceInitFunc) dom_html_element_init,
-		};
-
-		dom_html_element_type = g_type_register_static (DOM_TYPE_ELEMENT, "DomHTMLElement", &dom_html_element_info, 0);
-	}
-
-	return dom_html_element_type;
-}
+G_DEFINE_TYPE (DomHTMLElement, dom_html_element, DOM_TYPE_ELEMENT)

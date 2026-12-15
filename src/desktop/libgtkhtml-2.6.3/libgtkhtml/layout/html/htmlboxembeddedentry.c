@@ -105,8 +105,10 @@ html_box_embedded_entry_finalize (GObject *object)
 }
 
 static void
-html_box_embedded_entry_class_init (HtmlBoxClass *klass)
+html_box_embedded_entry_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlBoxClass *klass = g_klass;
+
 	GObjectClass *object_class = (GObjectClass *)klass;
 
 	klass->handle_html_properties = html_box_embedded_entry_handle_html_properties;
@@ -116,7 +118,7 @@ html_box_embedded_entry_class_init (HtmlBoxClass *klass)
 }
 
 static void
-html_box_embedded_entry_init (HtmlBoxEmbeddedEntry *entry)
+html_box_embedded_entry_init (GTypeInstance *g_entry, gpointer g_class)
 {
 }
 
@@ -130,12 +132,12 @@ html_box_embedded_entry_get_type (void)
 			sizeof (HtmlBoxEmbeddedEntryClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) html_box_embedded_entry_class_init,		       
+			html_box_embedded_entry_class_init,		       
 			NULL,
 			NULL,
 			sizeof (HtmlBoxEmbeddedEntry),
 			16, 
-			(GInstanceInitFunc) html_box_embedded_entry_init
+			html_box_embedded_entry_init, NULL
 		};
 		html_type = g_type_register_static (HTML_TYPE_BOX_EMBEDDED, "HtmlBoxEmbeddedEntry", &type_info, 0);
 	}

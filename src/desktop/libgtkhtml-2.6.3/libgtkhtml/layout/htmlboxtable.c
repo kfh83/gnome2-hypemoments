@@ -72,9 +72,6 @@ calculate_col_min_max (HtmlBoxTable *table)
 					if (col_max_width < table->max_width[cell_index])
 						col_max_width = table->max_width[cell_index];
 
-#if 0
-					g_assert (col_max_width >= col_min_width);
-#endif
 					if (col_max_width < col_min_width)
 						col_max_width = col_min_width;
 
@@ -482,7 +479,7 @@ html_box_table_get_total_percent (HtmlBoxTable *table)
 static gint
 html_box_table_take_space (HtmlBoxTable *table, HtmlLengthType type, gint space, gint leave)
 {
-	gint i, count = 0, tmp;
+	gint i, tmp;
 	gint max_width = 0;
 	space -= leave;
 
@@ -494,7 +491,6 @@ html_box_table_take_space (HtmlBoxTable *table, HtmlLengthType type, gint space,
 				space -= to_add;
 			}
 			max_width += table->col_info[i].max;
-			count++;
 		}
 	}
 	while (space > 0) {
@@ -1114,7 +1110,6 @@ html_box_table_relayout (HtmlBox *self, HtmlRelayout *relayout)
 
 	init_boxwidth_boxheight (self, relayout, &boxwidth, &boxheight);
 
-#if 1
 	/* We can't use fixed layout on tables with auto width */
 	if (HTML_BOX_GET_STYLE (self)->box->width.type == HTML_LENGTH_AUTO)
 		table_layout = HTML_TABLE_LAYOUT_AUTO;
@@ -1132,11 +1127,6 @@ html_box_table_relayout (HtmlBox *self, HtmlRelayout *relayout)
 		if (table_layout == HTML_TABLE_LAYOUT_AUTO)
 			update_min_max (table, relayout, FALSE);
 	}
-#else
-	update_info (table, relayout);
-	update_min_max (table, relayout, TRUE);
-	init_boxwidth_boxheight (self, relayout, &boxwidth, &boxheight);
-#endif
 	if (table->rows == 0 || table->cols == 0) {
 		self->width  = boxwidth  + html_box_horizontal_mbp_sum (self);
 		self->height = boxheight + html_box_top_mbp_sum (self, -1);
@@ -1169,12 +1159,6 @@ html_box_table_relayout (HtmlBox *self, HtmlRelayout *relayout)
 	update_row_geometry (table, table->header_list, boxwidth, boxheight, &row, cur_x, &cur_y);
 	update_row_geometry (table, table->body_list,   boxwidth, boxheight, &row, cur_x, &cur_y);
 	update_row_geometry (table, table->footer_list, boxwidth, boxheight, &row, cur_x, &cur_y);
-#if 0	
-	for (i=0; i< table->cols; i++)
-		g_print ("%d: min=%d, max=%d width = %d\n", i, table->col_info[i].min, table->col_info[i].max, table->col_info[i].width);
-	for (i=0; i< table->rows; i++)
-		g_print ("row %d:  height = %d\n", i, table->row_height[i]);
-#endif
 	self->width  = boxwidth  + html_box_horizontal_mbp_sum (self);
 	self->height = boxheight + html_box_vertical_mbp_sum (self);
 
@@ -1200,7 +1184,6 @@ static void
 html_box_table_paint (HtmlBox *self, HtmlPainter *painter, GdkRectangle *area, gint tx, gint ty)
 {
 	HtmlBoxTable *table = HTML_BOX_TABLE (self);
-	gint row;
 
 	tx += html_box_left_mbp_sum (self, -1);
 	ty += html_box_top_mbp_sum (self, -1);
@@ -1211,7 +1194,6 @@ html_box_table_paint (HtmlBox *self, HtmlPainter *painter, GdkRectangle *area, g
 	paint_rows (self, painter, area, tx, ty, table->header_list);
 	paint_rows (self, painter, area, tx, ty, table->body_list);
 	paint_rows (self, painter, area, tx, ty, table->footer_list);
-	row = 0;
 }
 
 void
@@ -1339,11 +1321,11 @@ html_box_table_handle_html_properties (HtmlBox *self, xmlNode *n)
 	HtmlBoxTable *table = HTML_BOX_TABLE (self);
 	gchar *str;
 	
-	if ((str = xmlGetProp (n, "cellpadding"))) {
+	if ((str = (gchar *) xmlGetProp (n, BAD_CAST "cellpadding"))) {
 		table->cell_padding = atoi (str);
 		xmlFree (str);
 	}
-	if ((str = xmlGetProp (n, "border"))) {
+	if ((str = (gchar *) xmlGetProp (n, BAD_CAST "border"))) {
 		gint border_width;
 		if (*str == 0)
 			border_width = 1;
@@ -1356,8 +1338,10 @@ html_box_table_handle_html_properties (HtmlBox *self, xmlNode *n)
 }
 
 static void
-html_box_table_class_init (HtmlBoxClass *klass)
+html_box_table_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlBoxClass *klass = g_klass;
+
 	GObjectClass *object_class = (GObjectClass *)klass;
 
 	object_class->finalize = html_box_table_finalize;
@@ -1365,20 +1349,16 @@ html_box_table_class_init (HtmlBoxClass *klass)
 	klass->relayout       = html_box_table_relayout;
 	klass->paint          = html_box_table_paint;
 	klass->append_child   = html_box_table_append_child;
-#if 0
-	klass->left_mbp_sum   = html_box_table_left_mbp_sum;
-	klass->right_mbp_sum  = html_box_table_right_mbp_sum;
-	klass->top_mbp_sum    = html_box_table_top_mbp_sum;
-	klass->bottom_mbp_sum = html_box_table_bottom_mbp_sum;
-#endif
 	klass->handle_html_properties = html_box_table_handle_html_properties;
 
 	parent_class = g_type_class_peek_parent (klass);
 }
 
 static void
-html_box_table_init (HtmlBoxTable *table)
+html_box_table_init (GTypeInstance *g_table, gpointer g_class)
 {
+	HtmlBoxTable *table = (HtmlBoxTable *) g_table;
+
 	table->cell_border = FALSE;
 	table->cell_padding = 0;
 }
@@ -1393,12 +1373,12 @@ html_box_table_get_type (void)
                        sizeof (HtmlBoxTableClass),
 		       NULL,
 		       NULL,
-		       (GClassInitFunc) html_box_table_class_init,
+		       html_box_table_class_init,
 		       NULL,
 		       NULL,
 		       sizeof (HtmlBoxTable),
 		       16,
-                       (GInstanceInitFunc) html_box_table_init
+                       html_box_table_init, NULL
                };
 
                html_type = g_type_register_static (HTML_TYPE_BOX, "HtmlBoxTable", &type_info, 0);

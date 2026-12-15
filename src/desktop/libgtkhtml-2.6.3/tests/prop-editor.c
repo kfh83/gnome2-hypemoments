@@ -26,7 +26,7 @@
 static void
 get_param_specs (GType         type,
                  GParamSpec ***specs,
-                 gint         *n_specs)
+                 guint        *n_specs)
 {
   GObjectClass *class = g_type_class_peek (type);
 
@@ -101,8 +101,10 @@ typedef struct
 } ObjectProperty;
 
 static void
-free_object_property (ObjectProperty *p)
+free_object_property (gpointer data, GClosure *closure)
 {
+  ObjectProperty *p = data;
+
   g_free (p->prop);
   g_free (p);
 }
@@ -121,7 +123,7 @@ connect_controller (GObject *controller,
   p->prop = g_strdup (prop_name);
 
   p->modified_id = g_signal_connect_data (controller, signal, func, p,
-					  (GClosureNotify)free_object_property,
+					  free_object_property,
 					  FALSE);
   g_object_set_data (controller, "object-property", p);
 }
@@ -344,7 +346,7 @@ enum_changed (GObject *object, GParamSpec *pspec, gpointer data)
   GtkOptionMenu *om = GTK_OPTION_MENU (data);
   GValue val = { 0, };  
   GEnumClass *eclass;
-  gint i;
+  guint i;
 
   eclass = G_ENUM_CLASS (g_type_class_peek (pspec->value_type));
   
@@ -359,7 +361,7 @@ enum_changed (GObject *object, GParamSpec *pspec, gpointer data)
       ++i;
     }
   
-  if (gtk_option_menu_get_history (om) != i)
+  if ((guint) gtk_option_menu_get_history (om) != i)
     {
       block_controller (G_OBJECT (om));
       gtk_option_menu_set_history (om, i);
@@ -587,7 +589,7 @@ property_widget (GObject *object, GParamSpec *spec, gboolean can_modify)
     {
       GtkWidget *menu;
       GEnumClass *eclass;
-      gint j;
+      guint j;
       
       prop_edit = gtk_option_menu_new ();
 	
@@ -677,8 +679,8 @@ properties_from_type (GObject     *object,
   GtkWidget *sw;
   GtkWidget *vbox;
   GtkWidget *table;
-  int i;
-  gint n_specs = 0;
+  guint i;
+  guint n_specs = 0;
   GParamSpec **specs = NULL;
 
   get_param_specs (type, &specs, &n_specs);

@@ -36,7 +36,7 @@
 DomString *
 dom_Element__get_tagName (DomElement *element)
 {
-	return g_strdup (DOM_NODE (element)->xmlnode->name);
+	return g_strdup ((const char *) DOM_NODE (element)->xmlnode->name);
 }
 
 /**
@@ -51,7 +51,7 @@ dom_Element__get_tagName (DomElement *element)
 DomString *
 dom_Element_getAttribute (DomElement *element, const DomString *name)
 {
-	return xmlGetProp (DOM_NODE (element)->xmlnode, name);
+	return (DomString *) xmlGetProp (DOM_NODE (element)->xmlnode, BAD_CAST name);
 }
 
 /**
@@ -65,7 +65,7 @@ dom_Element_getAttribute (DomElement *element, const DomString *name)
 void
 dom_Element_setAttribute (DomElement *element, DomString *name, const DomString *value)
 {
-	xmlSetProp (DOM_NODE (element)->xmlnode, name, value);
+	xmlSetProp (DOM_NODE (element)->xmlnode, BAD_CAST name, BAD_CAST value);
 }
 
 
@@ -81,7 +81,9 @@ dom_Element_setAttribute (DomElement *element, DomString *name, const DomString 
 DomBoolean
 dom_Element_hasAttribute (DomElement *element, const DomString *name)
 {
-	return (xmlHasProp (DOM_NODE (element)->xmlnode, name) != NULL);
+	if (!element)
+		return FALSE;
+	return (xmlHasProp (DOM_NODE (element)->xmlnode, BAD_CAST name) != NULL);
 }
 
 /**
@@ -94,7 +96,7 @@ dom_Element_hasAttribute (DomElement *element, const DomString *name)
 void
 dom_Element_removeAttribute (DomElement *element, const DomString *name)
 {
-	xmlRemoveProp (xmlHasProp (DOM_NODE (element)->xmlnode, name));
+	xmlRemoveProp (xmlHasProp (DOM_NODE (element)->xmlnode, BAD_CAST name));
 }
 
 DomAttr *
@@ -105,7 +107,7 @@ dom_Element_getAttributeNode (DomElement *element, const DomString *name)
 	node = DOM_NODE (element)->xmlnode->properties;
 
 	while (node) {
-		if (strcmp (node->name, name) == 0)
+		if (strcmp ((const char *) node->name, name) == 0)
 			return DOM_ATTR (dom_Node_mkref ((xmlNode *)node));
 		
 		node = node->next;
@@ -138,26 +140,4 @@ dom_element_init (DomElement *element)
 	element->tabindex = 0;
 }
 
-GType
-dom_element_get_type (void)
-{
-	static GType dom_element_type = 0;
-
-	if (!dom_element_type) {
-		static const GTypeInfo dom_element_info = {
-			sizeof (DomElementClass),
-			NULL, /* base_init */
-			NULL, /* base_finalize */
-			(GClassInitFunc) dom_element_class_init,
-			NULL, /* class_finalize */
-			NULL, /* class_data */
-			sizeof (DomElement),
-			16,   /* n_preallocs */
-			(GInstanceInitFunc) dom_element_init,
-		};
-
-		dom_element_type = g_type_register_static (DOM_TYPE_NODE, "DomElement", &dom_element_info, 0);
-	}
-
-	return dom_element_type;
-}
+G_DEFINE_TYPE (DomElement, dom_element, DOM_TYPE_NODE)

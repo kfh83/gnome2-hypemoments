@@ -105,7 +105,9 @@ html_style_set_background_image (HtmlStyle *style, HtmlImage *image)
 
 		if (style->background->refcount > 1)
 			html_style_set_style_background (style, html_style_background_dup (style->background));
-		style->background->image = g_object_ref (G_OBJECT (image));
+		if (style->background->image)
+			g_object_unref (style->background->image);
+		style->background->image = image ? g_object_ref (image) : NULL;
 	}
 }
 

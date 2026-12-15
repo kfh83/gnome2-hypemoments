@@ -24,7 +24,7 @@
 #include "layout/htmlboxinline.h"
 #include "layout/htmlboxtext.h"
 
-static void         html_link_accessible_class_init              (HtmlLinkAccessibleClass  *klass);
+static void         html_link_accessible_class_init (gpointer g_klass, gpointer data);
 
 static void         html_link_accessible_finalize                (GObject           *object);
 
@@ -39,15 +39,15 @@ static gint         html_link_accessible_get_n_anchors           (AtkHyperlink  
 
 static gchar*       get_uri_from_box                             (HtmlBox           *box);
 
-static void         html_link_accessible_action_interface_init   (AtkActionIface    *iface);
+static void         html_link_accessible_action_interface_init (gpointer g_iface, gpointer data);
 static gboolean     html_link_accessible_do_action               (AtkAction         *action,
                                                                   gint              i);
 gboolean            idle_do_action                               (gpointer          data);
 static gint         html_link_accessible_get_n_actions           (AtkAction         *action);
 
-static G_CONST_RETURN gchar*   html_link_accessible_get_description  (AtkAction         *action,
+static const gchar*   html_link_accessible_get_description  (AtkAction         *action,
                                                                       gint              i);
-static G_CONST_RETURN gchar*   html_link_accessible_get_name         (AtkAction         *action,
+static const gchar*   html_link_accessible_get_name         (AtkAction         *action,
                                                                       gint              i);
 static gboolean     html_link_accessible_set_description         (AtkAction         *action,
                                                                   gint              i,
@@ -65,7 +65,7 @@ html_link_accessible_get_type (void)
 			sizeof (HtmlLinkAccessibleClass),
 			(GBaseInitFunc) NULL, /* base init */
 			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) html_link_accessible_class_init,
+			html_link_accessible_class_init,
 			(GClassFinalizeFunc) NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (HtmlLinkAccessible),
@@ -75,7 +75,7 @@ html_link_accessible_get_type (void)
 		};
 
 		static const GInterfaceInfo atk_action_info = {
-			(GInterfaceInitFunc) html_link_accessible_action_interface_init,
+			html_link_accessible_action_interface_init,
 			(GInterfaceFinalizeFunc) NULL,
 			NULL
 		};
@@ -88,8 +88,10 @@ html_link_accessible_get_type (void)
 }
 
 static void
-html_link_accessible_class_init (HtmlLinkAccessibleClass *klass)
+html_link_accessible_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlLinkAccessibleClass *klass = g_klass;
+
 	AtkHyperlinkClass *class = ATK_HYPERLINK_CLASS (klass);
 	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
 
@@ -233,8 +235,8 @@ get_uri_from_box (HtmlBox *box)
 		node = box->dom_node;
 
 		if (node->xmlnode->name) {
-			if (strcasecmp (node->xmlnode->name, "a") == 0) {
-			   href_prop = xmlGetProp (node->xmlnode, "href");
+			if (strcasecmp ((const char *) node->xmlnode->name, "a") == 0) {
+			   href_prop = xmlGetProp (node->xmlnode, BAD_CAST "href");
 			   uri = g_strdup ((gchar *)href_prop);
 			}
 		}
@@ -243,8 +245,10 @@ get_uri_from_box (HtmlBox *box)
 }
 
 static void
-html_link_accessible_action_interface_init (AtkActionIface *iface)
+html_link_accessible_action_interface_init (gpointer g_iface, gpointer data)
 {
+	AtkActionIface *iface = g_iface;
+
 	g_return_if_fail (iface != NULL);
 
 	iface->do_action = html_link_accessible_do_action;
@@ -278,7 +282,6 @@ idle_do_action (gpointer data)
 {
 	HtmlLinkAccessible *link;
 
-	HtmlBox *box;
 	GtkWidget *view;
 	gchar *uri;
 
@@ -303,7 +306,7 @@ html_link_accessible_get_n_actions (AtkAction *action)
 	return 1;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 html_link_accessible_get_description (AtkAction *action,
                                       gint      i)
 {
@@ -317,7 +320,7 @@ html_link_accessible_get_description (AtkAction *action,
 	}
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 html_link_accessible_get_name (AtkAction *action,
                                gint      i)
 {

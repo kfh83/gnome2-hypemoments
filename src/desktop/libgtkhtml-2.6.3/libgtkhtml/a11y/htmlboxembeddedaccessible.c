@@ -20,7 +20,7 @@
 #include <libgtkhtml/gtkhtml.h>
 #include "htmlboxembeddedaccessible.h"
 
-static void       html_box_embedded_accessible_class_init      (HtmlBoxEmbeddedAccessibleClass *klass);
+static void       html_box_embedded_accessible_class_init (gpointer g_klass, gpointer data);
 static gint       html_box_embedded_accessible_get_n_children  (AtkObject             *obj);
 static AtkObject* html_box_embedded_accessible_ref_child       (AtkObject             *obj,
                                                                 gint                  i);
@@ -35,7 +35,7 @@ html_box_embedded_accessible_get_type (void)
 			sizeof (HtmlBoxEmbeddedAccessibleClass),
 			(GBaseInitFunc) NULL, /* base init */
 			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) html_box_embedded_accessible_class_init,
+			html_box_embedded_accessible_class_init,
 			(GClassFinalizeFunc) NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (HtmlBoxEmbeddedAccessible),
@@ -65,8 +65,10 @@ html_box_embedded_accessible_new (GObject *obj)
 }
 
 static void
-html_box_embedded_accessible_class_init (HtmlBoxEmbeddedAccessibleClass *klass)
+html_box_embedded_accessible_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlBoxEmbeddedAccessibleClass *klass = g_klass;
+
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
 
 	class->get_n_children = html_box_embedded_accessible_get_n_children;

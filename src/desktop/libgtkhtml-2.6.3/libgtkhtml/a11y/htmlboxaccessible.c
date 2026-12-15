@@ -33,7 +33,7 @@
 #include <libgtkhtml/layout/htmlboxtablecell.h>
 #include <libgtkhtml/dom/core/dom-element.h>
 
-static void         html_box_accessible_class_init               (HtmlBoxAccessibleClass  *klass);
+static void         html_box_accessible_class_init (gpointer g_klass, gpointer data);
 static void         html_box_accessible_initialize               (AtkObject         *obj,
                                                                   gpointer          data);
 static gint         html_box_accessible_get_n_children           (AtkObject         *obj);
@@ -43,7 +43,7 @@ static gint         html_box_accessible_get_index_in_parent      (AtkObject     
 static AtkObject*   html_box_accessible_get_parent               (AtkObject         *obj);
 static AtkStateSet* html_box_accessible_ref_state_set	         (AtkObject         *obj);
 
-static void         html_box_accessible_component_interface_init (AtkComponentIface *iface);
+static void         html_box_accessible_component_interface_init (gpointer g_iface, gpointer data);
 static guint        html_box_accessible_add_focus_handler        (AtkComponent      *component,
                                                                   AtkFocusHandler   handler);
 static void         html_box_accessible_get_extents              (AtkComponent      *component,
@@ -70,7 +70,7 @@ html_box_accessible_get_type (void)
 			sizeof (HtmlBoxAccessibleClass),
 			(GBaseInitFunc) NULL, /* base init */
 			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) html_box_accessible_class_init,
+			html_box_accessible_class_init,
 			(GClassFinalizeFunc) NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (HtmlBoxAccessible),
@@ -80,7 +80,7 @@ html_box_accessible_get_type (void)
 		};
 
 		static const GInterfaceInfo atk_component_info = {
-			(GInterfaceInitFunc) html_box_accessible_component_interface_init,
+			html_box_accessible_component_interface_init,
 			(GInterfaceFinalizeFunc) NULL,
 			NULL
 		};
@@ -93,8 +93,10 @@ html_box_accessible_get_type (void)
 }
 
 static void
-html_box_accessible_class_init (HtmlBoxAccessibleClass *klass)
+html_box_accessible_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlBoxAccessibleClass *klass = g_klass;
+
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -122,9 +124,9 @@ html_box_accessible_new (GObject *obj)
 		if (html_box_text_get_len (text) > 0) {
 			box = HTML_BOX (obj);
 
-			while (!HTML_IS_BOX_BLOCK (box)) {
+			/* A text box outside the layout tree has no block */
+			while (box && !HTML_IS_BOX_BLOCK (box))
 				box = box->parent;
-			}
 			if (!(HTML_IS_BOX_BLOCK (box) &&
 			      box->dom_node &&
 			      strcmp ((char*)box->dom_node->xmlnode->name, "p") == 0)) { 
@@ -418,8 +420,10 @@ html_box_accessible_ref_state_set (AtkObject *obj)
 } 
 
 static void
-html_box_accessible_component_interface_init (AtkComponentIface *iface)
+html_box_accessible_component_interface_init (gpointer g_iface, gpointer data)
 {
+	AtkComponentIface *iface = g_iface;
+
   g_return_if_fail (iface != NULL);
 
   iface->add_focus_handler = html_box_accessible_add_focus_handler;

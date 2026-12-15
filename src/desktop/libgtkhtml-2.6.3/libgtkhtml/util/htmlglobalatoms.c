@@ -22,11 +22,6 @@
 
 #include "htmlglobalatoms.h"
 
-/* Include the marshallers */
-#include <glib-object.h>
-#include "htmlmarshal.h" /* This should be somewhere else */
-#include "htmlmarshal.c" /* This should be somewhere else */
-
 void
 html_global_atoms_initialize (HtmlAtomList *al)
 {

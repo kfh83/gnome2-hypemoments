@@ -37,7 +37,7 @@
 DomString *
 dom_CharacterData__get_data (DomCharacterData *cdata)
 {
-	return g_strdup (DOM_NODE (cdata)->xmlnode->content);
+	return g_strdup ((const char *) DOM_NODE (cdata)->xmlnode->content);
 }
 
 /**
@@ -51,16 +51,15 @@ dom_CharacterData__get_data (DomCharacterData *cdata)
 void
 dom_CharacterData__set_data (DomCharacterData *cdata, const DomString *data, DomException *exc)
 {
-	gchar *oldValue= DOM_NODE (cdata)->xmlnode->content;
-	
-	DOM_NODE (cdata)->xmlnode->content = g_strdup (data);
+	gchar *oldValue = g_strdup ((const gchar *) DOM_NODE (cdata)->xmlnode->content);
+
+	xmlNodeSetContent (DOM_NODE (cdata)->xmlnode, BAD_CAST data);
 
 	/* Emit a mutation event */
 	dom_MutationEvent_invoke (DOM_EVENT_TARGET (cdata), "DOMCharacterDataModified", TRUE, FALSE,
-				  NULL, oldValue, DOM_NODE (cdata)->xmlnode->content, NULL, 0);
+				  NULL, oldValue, (const gchar *) DOM_NODE (cdata)->xmlnode->content, NULL, 0);
 	
-	if (oldValue)
-		xmlFree (oldValue);
+	g_free (oldValue);
 }
 
 /**
@@ -74,7 +73,31 @@ dom_CharacterData__set_data (DomCharacterData *cdata, const DomString *data, Dom
 gulong
 dom_CharacterData__get_length (DomCharacterData *cdata)
 {
-	return g_utf8_strlen (DOM_NODE (cdata)->xmlnode->content, -1);
+	return g_utf8_strlen ((const gchar *) DOM_NODE (cdata)->xmlnode->content, -1);
+}
+
+/* Finds the bytes of count characters from offset. A range that reaches past the end stops at the end, and an offset
+ * past the end is an error, as DOM Level 2 specifies for CharacterData. */
+static gboolean
+find_range (gchar *buf, gulong offset, gulong count, gchar **start_buf, gchar **end_buf)
+{
+	gulong length = g_utf8_strlen (buf, -1);
+
+	if (offset > length)
+		return FALSE;
+
+	*start_buf = g_utf8_offset_to_pointer (buf, offset);
+	*end_buf = g_utf8_offset_to_pointer (*start_buf, MIN (count, length - offset));
+	return TRUE;
+}
+
+/* Replaces the node's text with content and frees content. libxml2 frees the old text, which it may keep in the
+ * document's dictionary. */
+static void
+set_content (DomCharacterData *cdata, gchar *content)
+{
+	xmlNodeSetContent (DOM_NODE (cdata)->xmlnode, BAD_CAST content);
+	g_free (content);
 }
 
 /**
@@ -90,19 +113,15 @@ dom_CharacterData__get_length (DomCharacterData *cdata)
 void
 dom_CharacterData_replaceData (DomCharacterData *cdata, gulong offset, gulong count, DomString *arg, DomException *exc)
 {
-	gint datalen = g_utf8_strlen (DOM_NODE (cdata)->xmlnode->content, -1);
-	gchar *buf = DOM_NODE (cdata)->xmlnode->content;
+	gchar *buf = (gchar *) DOM_NODE (cdata)->xmlnode->content;
 	gchar *start_buf, *end_buf;
-	
-	if (offset < 0 || offset > datalen || count < 0 || count > datalen || count > g_utf8_strlen (arg, -1)) {
+
+	if (!find_range (buf, offset, count, &start_buf, &end_buf)) {
 		DOM_SET_EXCEPTION (DOM_INDEX_SIZE_ERR);
 		return;
 	}
-	
-	start_buf = g_utf8_offset_to_pointer (buf, offset);
-	end_buf = g_utf8_offset_to_pointer (buf, offset + count);
-	
-	memcpy (start_buf, arg, (end_buf - start_buf));
+
+	set_content (cdata, g_strdup_printf ("%.*s%s%s", (int) (start_buf - buf), buf, arg, end_buf));
 }
 
 /**
@@ -119,24 +138,14 @@ dom_CharacterData_replaceData (DomCharacterData *cdata, gulong offset, gulong co
 DomString *
 dom_CharacterData_substringData (DomCharacterData *cdata, gulong offset, gulong count, DomException *exc)
 {
-	gint datalength = g_utf8_strlen (DOM_NODE (cdata)->xmlnode->content, -1);
-	gchar *buf = DOM_NODE (cdata)->xmlnode->content;
-	gchar *end_buf;
-	DomString *result;
-	
-	if (offset < 0 || offset > datalength || count > datalength || count < 0) {
+	gchar *start_buf, *end_buf;
+
+	if (!find_range ((gchar *) DOM_NODE (cdata)->xmlnode->content, offset, count, &start_buf, &end_buf)) {
 		DOM_SET_EXCEPTION (DOM_INDEX_SIZE_ERR);
 		return NULL;
 	}
 
-	buf = g_utf8_offset_to_pointer (buf, offset);
-	end_buf = g_utf8_offset_to_pointer (buf, count);
-	
-	result = g_malloc (end_buf - buf + 1);
-	memcpy (result, buf, end_buf - buf + 1);
-	result [end_buf - buf] = '\0';
-	
-	return result;
+	return g_strndup (start_buf, end_buf - start_buf);
 }
 
 /**
@@ -150,19 +159,7 @@ dom_CharacterData_substringData (DomCharacterData *cdata, gulong offset, gulong 
 void
 dom_CharacterData_appendData (DomCharacterData *cdata, const DomString *arg, DomException *exc)
 {
-	gint len1, len2;
-	gchar *new_str;
-
-	len1 = strlen (DOM_NODE (cdata)->xmlnode->content);
-	len2 = strlen (arg);
-
-	new_str = g_malloc (len1 + len2 + 1);
-	memcpy (new_str, DOM_NODE (cdata)->xmlnode->content, len1);
-	memcpy (new_str + len1, arg, len2 + 1);
-	new_str[len1+len2] = '\0';
-
-	g_free (DOM_NODE (cdata)->xmlnode->content);
-	DOM_NODE (cdata)->xmlnode->content = new_str;
+	xmlNodeAddContent (DOM_NODE (cdata)->xmlnode, BAD_CAST arg);
 }
 
 /**
@@ -177,28 +174,15 @@ dom_CharacterData_appendData (DomCharacterData *cdata, const DomString *arg, Dom
 void
 dom_CharacterData_deleteData (DomCharacterData *cdata, gulong offset, gulong count, DomException *exc)
 {
-	gint buflen = g_utf8_strlen (DOM_NODE (cdata)->xmlnode->content, -1);
-	gchar *buf = DOM_NODE (cdata)->xmlnode->content;
-	gchar *result, *start_buf, *end_buf;
-	
-	if (offset < 0 || offset > buflen || count < 0 || count > buflen) {
+	gchar *buf = (gchar *) DOM_NODE (cdata)->xmlnode->content;
+	gchar *start_buf, *end_buf;
+
+	if (!find_range (buf, offset, count, &start_buf, &end_buf)) {
 		DOM_SET_EXCEPTION (DOM_INDEX_SIZE_ERR);
 		return;
 	}
 
-	start_buf = g_utf8_offset_to_pointer (buf, offset);
-	end_buf = g_utf8_offset_to_pointer (buf, offset + count);
-
-	result = g_malloc (buflen - (end_buf - start_buf) + 1);
-
-	memcpy (result, buf, start_buf - buf);
-	memcpy (result + (start_buf - buf), buf + (end_buf - buf), buflen - (end_buf - buf));
-
-	result[buflen - (end_buf - start_buf)] = '\0';
-
-	g_free (buf);
-	
-	DOM_NODE (cdata)->xmlnode->content = result;
+	set_content (cdata, g_strdup_printf ("%.*s%s", (int) (start_buf - buf), buf, end_buf));
 }
 
 static void
@@ -211,26 +195,4 @@ dom_character_data_init (DomCharacterData *doc)
 {
 }
 
-GType
-dom_character_data_get_type (void)
-{
-	static GType dom_character_data_type = 0;
-
-	if (!dom_character_data_type) {
-		static const GTypeInfo dom_character_data_info = {
-			sizeof (DomCharacterDataClass),
-			NULL, /* base_init */
-			NULL, /* base_finalize */
-			(GClassInitFunc) dom_character_data_class_init,
-			NULL, /* class_finalize */
-			NULL, /* class_data */
-			sizeof (DomCharacterData),
-			16,   /* n_preallocs */
-			(GInstanceInitFunc) dom_character_data_init,
-		};
-
-		dom_character_data_type = g_type_register_static (DOM_TYPE_NODE, "DomCharacterData", &dom_character_data_info, 0);
-	}
-
-	return dom_character_data_type;
-}
+G_DEFINE_TYPE (DomCharacterData, dom_character_data, DOM_TYPE_NODE)

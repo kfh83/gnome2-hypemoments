@@ -142,10 +142,10 @@ html_box_text_finalize (GObject *self)
 {
 	HtmlBoxText *text = HTML_BOX_TEXT (self);
 	HtmlBoxTextMaster *master;
-	HtmlBox *box;
 
 	master = text->master;
 	if (master) {
+		html_box_text_destroy_slaves (HTML_BOX (text));
 		html_box_text_free_master (master);
 		g_free (master);
 		text->master = NULL;
@@ -193,12 +193,10 @@ static guchar *
 html_box_text_canonicalize (guchar *src, guchar *dst, gint src_len, gboolean preserve_leading_space)
 {
 	guchar *src_end = src + src_len;
-	guchar *start;
 	int i;
 	gint bytes;
 	gboolean seen_newline;
 
-	start = src;
 	seen_newline = FALSE;
 
 	if (!preserve_leading_space) {
@@ -207,10 +205,6 @@ html_box_text_canonicalize (guchar *src, guchar *dst, gint src_len, gboolean pre
 				seen_newline = TRUE;
 			src++;
 		}
-#if 0
-		if ((src != start))
-			*dst++ = (seen_newline)?'\n':' ';
-#endif
 	}	
 
 	while (src != src_end) {
@@ -350,7 +344,7 @@ html_box_text_recalc_items (HtmlBoxText *text,
 	master = text->master;
 
 	html_box_text_free_master (master);
-	orig_len = strlen (master->text);
+	orig_len = strlen ((const char *) master->text);
 	
 	/* Split up the canonicalized text into PangoItems and
 	   create slave textboxes for each of them */
@@ -398,7 +392,7 @@ html_box_text_recalc_items (HtmlBoxText *text,
 	items = NULL;
 	if (canon_end > canon_text)
 	    items = pango_itemize (context,
-				   canon_text,
+				   (const char *) canon_text,
 				   0,
 				   canon_end - canon_text,
 				   attrs,
@@ -427,20 +421,21 @@ html_box_text_recalc_items (HtmlBoxText *text,
 		canon_len = item->length;
 
 		if (white_space != HTML_WHITE_SPACE_PRE) {
-			num_chars = g_utf8_pointer_to_offset (canon, canon + canon_len);
+			num_chars = g_utf8_pointer_to_offset ((const gchar *) canon, (const gchar *) canon + canon_len);
 			
 			data->log_attrs = g_new (PangoLogAttr, num_chars + 1);
-			pango_break (canon, canon_len, &data->item->analysis, data->log_attrs, num_chars + 1);
+			pango_default_break ((const char *) canon, canon_len, &data->item->analysis, data->log_attrs, num_chars + 1);
+			pango_tailor_break ((const char *) canon, canon_len, &data->item->analysis, -1, data->log_attrs, num_chars + 1);
 			/* After breaking, convert all '\n' to ' ' to avoid rendering them.
 			 * They were only useful to get is_mandatory_break in log_attrs. */
 			strip_newlines (canon, canon + canon_len);
 			
 			glyphs = pango_glyph_string_new ();
 			
-			pango_shape (canon, canon_len, &data->item->analysis, glyphs);
+			pango_shape ((const char *) canon, canon_len, &data->item->analysis, glyphs);
 			data->log_widths = g_new (PangoGlyphUnit, num_chars);
 			pango_glyph_string_get_logical_widths (glyphs,
-							       canon, canon_len,
+							       (const char *) canon, canon_len,
 							       data->item->analysis.level,
 							       data->log_widths);
 			
@@ -473,7 +468,7 @@ html_box_text_relayout (HtmlBox *self, HtmlRelayout *relayout)
 	guchar *ptr = NULL;
 	guchar *end;
 	HtmlBoxTextMaster *master;
-	gint len, width = 0, height;
+	gint width = 0, height;
 	gboolean create_no_slave = FALSE;
 	PangoRectangle log_rect;
 	guchar *canon_text, *canon_end;
@@ -526,7 +521,6 @@ html_box_text_relayout (HtmlBox *self, HtmlRelayout *relayout)
 					html_box_set_style (box_child, HTML_BOX_GET_STYLE (self));
 				}
 
-
 				html_box_insert_after (self, box_child);
 			} else {
 				child_text = text;
@@ -540,7 +534,6 @@ html_box_text_relayout (HtmlBox *self, HtmlRelayout *relayout)
 	}
 
 	/* Break the item */
-	len = 0;
 	width = 0;
 
 	if (text->glyphs == NULL)
@@ -569,7 +562,7 @@ html_box_text_relayout (HtmlBox *self, HtmlRelayout *relayout)
 				str = text->canon_text;
 				len = ptr - text->canon_text;
 			}
-			pango_shape (str, len, &text->item_data->item->analysis, text->glyphs);
+			pango_shape ((const char *) str, len, &text->item_data->item->analysis, text->glyphs);
 			
 			if (str != text->canon_text)
 				g_free (str);
@@ -597,7 +590,6 @@ html_box_text_relayout (HtmlBox *self, HtmlRelayout *relayout)
 	case HTML_WHITE_SPACE_NORMAL:
 		{
 		gint new_width = 0;
-		gint num_chars;
 		guchar *can, *last_can;
 		HtmlBoxTextItemData *item_data;
 		int pos;
@@ -612,8 +604,6 @@ html_box_text_relayout (HtmlBox *self, HtmlRelayout *relayout)
 			create_no_slave = TRUE;
 			break;
 		}
-
-		num_chars = g_utf8_pointer_to_offset (canon_text, canon_end);
 
 		width = 0;
 		can = canon_text;
@@ -656,14 +646,8 @@ html_box_text_relayout (HtmlBox *self, HtmlRelayout *relayout)
 			last_can = can;
 		} 
 
-#if 0
-		g_print ("broke line of width: %d (target: %d) from %p to %p (%d bytes).\nText: \"", PANGO_PIXELS (width), relayout->max_width, canon_text, last_can, last_can - canon_text);
-		{gchar *c = canon_text; while (c < last_can) g_print ("%c", *c++);}
-		g_print ("\"\n");
-#endif
-				
 		/* Shape the resulting line */
-		pango_shape (canon_text, last_can - canon_text, &item_data->item->analysis, text->glyphs);
+		pango_shape ((const char *) canon_text, last_can - canon_text, &item_data->item->analysis, text->glyphs);
 
 		ptr = last_can;
 		width = PANGO_PIXELS (width);
@@ -681,7 +665,6 @@ html_box_text_relayout (HtmlBox *self, HtmlRelayout *relayout)
 		box_child = html_box_text_new (FALSE);
 		child_text = HTML_BOX_TEXT (box_child);
 		if (self->dom_node) {
-
 			box_child->dom_node = self->dom_node;
 			g_object_add_weak_pointer (G_OBJECT (self->dom_node), (gpointer *) &(box_child->dom_node));
 		}
@@ -693,7 +676,7 @@ html_box_text_relayout (HtmlBox *self, HtmlRelayout *relayout)
 		first_len = ptr - text->canon_text;
 		child_text->length = text->length - first_len;
 		text->length = first_len;
-		child_text->item_offset = text->item_offset + g_utf8_pointer_to_offset (text->canon_text, ptr);
+		child_text->item_offset = text->item_offset + g_utf8_pointer_to_offset ((const gchar *) text->canon_text, (const gchar *) ptr);
 		child_text->item_data = text->item_data;
 		child_text->generated_content = text->generated_content;
 
@@ -740,7 +723,7 @@ html_box_text_get_text (HtmlBoxText *box, int *text_len)
 
 	if (text_len)
 		*text_len = box->length;
-	return box->canon_text;
+	return (gchar *) box->canon_text;
 }
 
 gboolean
@@ -757,7 +740,7 @@ html_box_text_set_text (HtmlBoxText *box, gchar *txt)
 	g_return_if_fail (box != NULL);
 	g_return_if_fail (box->master != NULL);
 
-	box->master->text = txt;
+	box->master->text = (guchar *) txt;
 	box->master->must_relayout = TRUE;
 }
 
@@ -814,7 +797,7 @@ html_box_text_paint_selection (HtmlBox *self, HtmlPainter *painter, GdkRectangle
 		switch (selection) {
 		case HTML_BOX_TEXT_SELECTION_START:
 			pango_glyph_string_index_to_x (text->glyphs,
-						       text->canon_text,
+						       (const char *) text->canon_text,
 						       text->length,
 						       &text->item_data->item->analysis,
 						       start_index,
@@ -829,7 +812,7 @@ html_box_text_paint_selection (HtmlBox *self, HtmlPainter *painter, GdkRectangle
 		case HTML_BOX_TEXT_SELECTION_END:
 			start_pos = tx + self->x;
 			pango_glyph_string_index_to_x (text->glyphs,
-						       text->canon_text,
+						       (const char *) text->canon_text,
 						       text->length,
 						       &text->item_data->item->analysis,
 						       end_index,
@@ -841,14 +824,14 @@ html_box_text_paint_selection (HtmlBox *self, HtmlPainter *painter, GdkRectangle
 
 		case HTML_BOX_TEXT_SELECTION_BOTH:
 			pango_glyph_string_index_to_x (text->glyphs,
-						       text->canon_text,
+						       (const char *) text->canon_text,
 						       text->length,
 						       &text->item_data->item->analysis,
 						       start_index,
 						       FALSE,
 						       &width1);
 			pango_glyph_string_index_to_x (text->glyphs,
-						       text->canon_text,
+						       (const char *) text->canon_text,
 						       text->length,
 						       &text->item_data->item->analysis,
 						       end_index,
@@ -926,7 +909,7 @@ html_box_text_get_index (HtmlBoxText *text, gint x_pos)
 	gint index, trailing;
 
 	pango_glyph_string_x_to_index (text->glyphs,
-				       text->canon_text,
+				       (const char *) text->canon_text,
 				       text->length,
 				       &text->item_data->item->analysis,
 				       x_pos * PANGO_SCALE,
@@ -945,14 +928,14 @@ html_box_text_get_character_extents (HtmlBoxText *text, gint index, GdkRectangle
 
 		box = HTML_BOX (text);
 		pango_glyph_string_index_to_x (text->glyphs,
-					       text->canon_text,
+					       (const char *) text->canon_text,
 					       text->length,
 					       &text->item_data->item->analysis,
 					       index,
 					       FALSE,
 					       &width1);
 		pango_glyph_string_index_to_x (text->glyphs,
-					       text->canon_text,
+					       (const char *) text->canon_text,
 					       text->length,
 					       &text->item_data->item->analysis,
 					       index + 1,
@@ -1056,8 +1039,10 @@ html_box_text_set_selection (HtmlBoxText *text, HtmlBoxTextSelection mode, gint 
 }
 
 static void
-html_box_text_class_init (HtmlBoxClass *klass)
+html_box_text_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlBoxClass *klass = g_klass;
+
 	GObjectClass *object_class;
 
 	object_class = (GObjectClass *)klass;
@@ -1076,8 +1061,10 @@ html_box_text_class_init (HtmlBoxClass *klass)
 
 
 static void
-html_box_text_init (HtmlBox *box)
+html_box_text_init (GTypeInstance *g_box, gpointer g_class)
 {
+	HtmlBox *box = (HtmlBox *) g_box;
+
 	HtmlBoxText *text = HTML_BOX_TEXT (box);
 
 	text->master = NULL;
@@ -1106,12 +1093,12 @@ html_box_text_get_type (void)
 		       sizeof (HtmlBoxTextClass),
 		       NULL,
 		       NULL,
-		       (GClassInitFunc) html_box_text_class_init,
+		       html_box_text_class_init,
 		       NULL,
 		       NULL,
 		       sizeof (HtmlBoxText),
 		       16,
-                       (GInstanceInitFunc) html_box_text_init
+                       html_box_text_init, NULL
                };
 
                html_type = g_type_register_static (HTML_TYPE_BOX, "HtmlBoxText", &type_info, 0);

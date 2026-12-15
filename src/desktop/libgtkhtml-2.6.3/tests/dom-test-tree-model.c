@@ -273,8 +273,10 @@ dom_test_tree_model_get_n_columns (GtkTreeModel *model)
 }
 
 static void
-dom_test_tree_model_tree_model_init (GtkTreeModelIface *iface)
+dom_test_tree_model_tree_model_init (gpointer g_iface, gpointer data)
 {
+	GtkTreeModelIface *iface = g_iface;
+
 	iface->get_n_columns = dom_test_tree_model_get_n_columns;
 	iface->get_column_type = dom_test_tree_model_get_column_type;
 	iface->iter_next = dom_test_tree_model_iter_next;
@@ -302,12 +304,12 @@ dom_test_tree_model_get_type (void)
 			NULL, /* class_data */
 			sizeof (DomTestTreeModel),
 			16,   /* n_preallocs */
-			NULL,
+			NULL, NULL
 		};
 
 		static const GInterfaceInfo tree_model_info =
 		{
-			(GInterfaceInitFunc) dom_test_tree_model_tree_model_init,
+			dom_test_tree_model_tree_model_init,
 			NULL,
 			NULL
 		};

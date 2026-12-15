@@ -27,7 +27,7 @@
 #include "htmlboxblocktextaccessible.h"
 #include "htmlboxblocklinkaccessible.h"
 
-static void       html_box_block_accessible_class_init      (HtmlBoxBlockAccessibleClass *klass);
+static void       html_box_block_accessible_class_init (gpointer g_klass, gpointer data);
 
 GType
 html_box_block_accessible_get_type (void)
@@ -39,7 +39,7 @@ html_box_block_accessible_get_type (void)
 			sizeof (HtmlBoxBlockAccessibleClass),
 			(GBaseInitFunc) NULL, /* base init */
 			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) html_box_block_accessible_class_init,
+			html_box_block_accessible_class_init,
 			(GClassFinalizeFunc) NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (HtmlBoxBlockAccessible),
@@ -138,6 +138,6 @@ html_box_block_accessible_new (GObject *obj)
 }
 
 static void
-html_box_block_accessible_class_init (HtmlBoxBlockAccessibleClass *klass)
+html_box_block_accessible_class_init (gpointer g_klass, gpointer data)
 {
 }

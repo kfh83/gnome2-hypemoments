@@ -21,8 +21,7 @@
 #include "htmlviewaccessiblefactory.h"
 #include "htmlviewaccessible.h"
 
-static void html_view_accessible_factory_class_init (
-                                HtmlViewAccessibleFactoryClass        *klass);
+static void html_view_accessible_factory_class_init (gpointer g_klass, gpointer data);
 
 static AtkObject * html_view_accessible_factory_create_accessible (GObject *obj);
 
@@ -38,7 +37,7 @@ html_view_accessible_factory_get_type (void)
 			sizeof (HtmlViewAccessibleFactoryClass),
  			(GBaseInitFunc) NULL, /* base init */
 			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) html_view_accessible_factory_class_init,
+			html_view_accessible_factory_class_init,
 			(GClassFinalizeFunc) NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (HtmlViewAccessibleFactory),
@@ -52,8 +51,10 @@ html_view_accessible_factory_get_type (void)
 }
 
 static void 
-html_view_accessible_factory_class_init (HtmlViewAccessibleFactoryClass *klass)
+html_view_accessible_factory_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlViewAccessibleFactoryClass *klass = g_klass;
+
 	AtkObjectFactoryClass *class = ATK_OBJECT_FACTORY_CLASS (klass);
 
 	class->create_accessible = html_view_accessible_factory_create_accessible;

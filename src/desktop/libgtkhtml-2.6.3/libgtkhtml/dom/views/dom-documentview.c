@@ -50,7 +50,7 @@ dom_document_view_get_type (void)
 			NULL, /* class_data */
 			0,
 			0,   /* n_preallocs */
-			NULL
+			NULL, NULL
 		};
 
 		dom_document_view_type = g_type_register_static (G_TYPE_OBJECT, "DomDocumentView", &dom_document_view_info, 0);

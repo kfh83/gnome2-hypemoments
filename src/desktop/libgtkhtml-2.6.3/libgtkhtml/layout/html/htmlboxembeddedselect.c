@@ -72,8 +72,7 @@ update_combo_list (GtkTreeModel *model, GtkWidget *widget)
 	gtk_list_select_item (GTK_LIST (GTK_COMBO (widget)->list),
 			      combo_selected);
 #endif
-	g_list_foreach (list, (GFunc)g_free, NULL);
-	g_list_free (list);
+	g_list_free_full (list, g_free);
 
 }
 
@@ -220,8 +219,10 @@ html_box_embedded_select_finalize (GObject *object)
 }
 
 static void
-html_box_embedded_select_class_init (HtmlBoxClass *klass)
+html_box_embedded_select_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlBoxClass *klass = g_klass;
+
 	GObjectClass *object_class = (GObjectClass *)klass;
 
 	klass->relayout = html_box_embedded_select_relayout;
@@ -231,7 +232,7 @@ html_box_embedded_select_class_init (HtmlBoxClass *klass)
 }
 
 static void
-html_box_embedded_select_init (HtmlBoxEmbeddedSelect *select)
+html_box_embedded_select_init (GTypeInstance *g_select, gpointer g_class)
 {
 }
 
@@ -245,12 +246,12 @@ html_box_embedded_select_get_type (void)
 			sizeof (HtmlBoxEmbeddedSelectClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) html_box_embedded_select_class_init,		       
+			html_box_embedded_select_class_init,		       
 			NULL,
 			NULL,
 			sizeof (HtmlBoxEmbeddedSelect),
 			16, 
-			(GInstanceInitFunc) html_box_embedded_select_init
+			html_box_embedded_select_init, NULL
 		};
 		html_type = g_type_register_static (HTML_TYPE_BOX_EMBEDDED, "HtmlBoxEmbeddedSelect", &type_info, 0);
 	}

@@ -43,14 +43,6 @@ struct _GtkHtmlContext {
 	/* List of documents */
 	GSList *documents;
 
-#if 0	/* FIXME: Use these */
-	/* Standard font */
-	HtmlFontSpecification *standard_font;
-
-	/* Standard fixed width font */
-	HtmlFontSpecification *fixed_font;
-#endif
-
 	gboolean debug_painting;
 };
 

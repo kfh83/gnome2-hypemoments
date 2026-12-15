@@ -47,7 +47,7 @@ dom_document_traversal_get_type (void)
 			NULL,		/* class_data */
 			0,
 			0,              /* n_preallocs */
-			NULL
+			NULL, NULL
 		};
 		
 		document_traversal_type = g_type_register_static (G_TYPE_INTERFACE, "DomDocumentTraversal", &document_traversal_info, 0);

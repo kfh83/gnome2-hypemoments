@@ -171,26 +171,4 @@ dom_event_init (DomEvent *event)
 	event->type = NULL;
 }
 
-GType
-dom_event_get_type (void)
-{
-	static GType dom_event_type = 0;
-
-	if (!dom_event_type) {
-		static const GTypeInfo dom_event_info = {
-			sizeof (DomEventClass),
-			NULL, /* base_init */
-			NULL, /* base_finalize */
-			(GClassInitFunc) dom_event_class_init,
-			NULL, /* class_finalize */
-			NULL, /* class_data */
-			sizeof (DomEvent),
-			16,   /* n_preallocs */
-			(GInstanceInitFunc) dom_event_init,
-		};
-
-		dom_event_type = g_type_register_static (G_TYPE_OBJECT, "DomEvent", &dom_event_info, 0);
-	}
-
-	return dom_event_type;
-}
+G_DEFINE_TYPE (DomEvent, dom_event, G_TYPE_OBJECT)

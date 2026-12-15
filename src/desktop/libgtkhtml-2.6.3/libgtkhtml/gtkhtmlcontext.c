@@ -91,29 +91,7 @@ gtk_html_context_init (GtkHtmlContext *html)
 	
 }
 
-GType
-gtk_html_context_get_type (void)
-{
-	static GtkType html_type = 0;
-
-	if (!html_type) {
-		static const GTypeInfo html_info = {
-			sizeof (GtkHtmlContextClass), 
-			NULL,           /* base_init */
-			NULL,           /* base_finalize */
-			(GClassInitFunc) gtk_html_context_class_init,
-			NULL,           /* class_finalize */
-			NULL,           /* class_data */
-			sizeof (GtkHtmlContext),
-			1,              /* n_preallocs */
-			(GInstanceInitFunc) gtk_html_context_init,
-		};
-
-		html_type = g_type_register_static (G_TYPE_OBJECT, "GtkHtmlContext", &html_info, 0);
-	}
-
-	return html_type;
-}
+G_DEFINE_TYPE (GtkHtmlContext, gtk_html_context, G_TYPE_OBJECT)
 
 
 GtkHtmlContext *

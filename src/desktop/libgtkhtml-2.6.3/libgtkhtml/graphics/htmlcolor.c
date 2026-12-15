@@ -262,7 +262,7 @@ html_color_new_from_rgb (gushort red, gushort green, gushort blue)
 HtmlColor *
 html_color_new_from_name (const gchar *color_name)
 {
-  	gint i;
+  	guint i;
 	gshort red = -1, green = -1, blue = -1;
 	HtmlColor *result;
 
@@ -345,8 +345,8 @@ html_color_new_from_name (const gchar *color_name)
 	/* Finally, try the standard colors */
 	else {
 		/* FIXME: Use this */
-		for (i = 0; i < sizeof (standard_colors) / sizeof (standard_colors [0]); i++) {
-			if (g_strcasecmp (color_name, standard_colors [i].name) == 0) {
+		for (i = 0; i < G_N_ELEMENTS (standard_colors); i++) {
+			if (g_ascii_strcasecmp (color_name, standard_colors [i].name) == 0) {
 				red = standard_colors [i].red;
 				green = standard_colors [i].green;
 				blue = standard_colors [i].blue;
@@ -356,8 +356,8 @@ html_color_new_from_name (const gchar *color_name)
 	}
 
 	if (red == -1 || green == -1 || blue == -1) {
-		for (i = 0; i < sizeof (other_colors) / sizeof (other_colors [0]); i++) {
-			if (g_strcasecmp (color_name, other_colors [i].name) == 0) {
+		for (i = 0; i < G_N_ELEMENTS (other_colors); i++) {
+			if (g_ascii_strcasecmp (color_name, other_colors [i].name) == 0) {
 				red = other_colors [i].red;
 				green = other_colors [i].green;
 				blue = other_colors [i].blue;
@@ -456,9 +456,9 @@ html_color_transform (HtmlColor *color, gfloat ratio)
 void
 html_color_set_linkblue (gushort red, gushort green)
 {
-  	gint i;
-	for (i = 0; i < sizeof (other_colors) / sizeof (other_colors [0]); i++) {
-		if (g_strcasecmp ("linkblue", other_colors [i].name) == 0) {
+  	guint i;
+	for (i = 0; i < G_N_ELEMENTS (other_colors); i++) {
+		if (g_ascii_strcasecmp ("linkblue", other_colors [i].name) == 0) {
 			other_colors [i].red = red;
 			other_colors [i].green = green;
 			if (linkblue) {

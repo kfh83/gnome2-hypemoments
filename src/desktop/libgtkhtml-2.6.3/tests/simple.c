@@ -78,7 +78,7 @@ static void
 add_status_docs (GtkTreeStore *model, GtkTreeIter *parent)
 {
 	GtkTreeIter iter;
-	gint i;
+	guint i;
 	
 	for (i = 0; i < G_N_ELEMENTS (status_documents); i++) {
 		gtk_tree_store_append (GTK_TREE_STORE (model), &iter, parent);
@@ -110,7 +110,7 @@ url_requested_timeout (FetchContext *context)
 		
 		while ((i = fread (buf, 1, 4096, f)) != 0) {
 			g_print ("i: %d\n", i);
-			html_stream_write (context->stream, buf, i);
+			html_stream_write (context->stream, (const gchar *) buf, i);
 			
 			if (gtk_events_pending ())
 				gtk_main_iteration ();
@@ -268,7 +268,7 @@ create_tree (void)
 	GtkWidget *tree_view;
 	GtkCellRenderer *cell;
 	GtkTreeViewColumn *column;
-	gint i;
+	guint i;
 	
 	model = gtk_tree_store_new (NUM_COLUMNS, G_TYPE_STRING, G_TYPE_STRING);
 	tree_view = gtk_tree_view_new_with_model (GTK_TREE_MODEL (model));

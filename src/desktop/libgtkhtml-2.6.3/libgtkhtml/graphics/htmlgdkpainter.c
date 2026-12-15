@@ -44,11 +44,23 @@ static void draw_pixbuf (HtmlPainter *painter, GdkRectangle *area, GdkPixbuf *pi
 			 gint dest_x, gint dest_y, gint width, gint height);
 
 static void
+html_gdk_painter_finalize (GObject *object)
+{
+	HtmlGdkPainter *painter = HTML_GDK_PAINTER (object);
+
+	if (painter->gc)
+		g_object_unref (painter->gc);
+
+	G_OBJECT_CLASS (parent_class)->finalize (object);
+}
+
+static void
 html_gdk_painter_class_init (HtmlGdkPainterClass *klass)
 {
 	HtmlPainterClass *painter_class = HTML_PAINTER_CLASS (klass);
 	
 	parent_class = g_type_class_peek_parent (klass);
+	G_OBJECT_CLASS (klass)->finalize = html_gdk_painter_finalize;
 
 	painter_class->set_clip_rectangle = set_clip_rectangle;
 	painter_class->set_foreground_color = set_foreground_color;
@@ -70,29 +82,7 @@ html_gdk_painter_init (HtmlGdkPainter *painter)
 	painter->gc = NULL;
 }
 
-GType
-html_gdk_painter_get_type (void)
-{
-	static GType html_gdk_painter_type = 0;
-
-	if (!html_gdk_painter_type) {
-		static const GTypeInfo html_gdk_painter_info = {
-			sizeof (HtmlGdkPainterClass),
-			NULL,
-			NULL,
-			(GClassInitFunc) html_gdk_painter_class_init,
-			NULL,
-			NULL,
-			sizeof (HtmlGdkPainter),
-			1,
-			(GInstanceInitFunc) html_gdk_painter_init,
-		};		
-		html_gdk_painter_type = g_type_register_static (HTML_PAINTER_TYPE, "HtmlGdkPainter", 
-								&html_gdk_painter_info, 0);
-	}
-
-	return html_gdk_painter_type;
-}
+G_DEFINE_TYPE (HtmlGdkPainter, html_gdk_painter, HTML_PAINTER_TYPE)
 
 HtmlPainter *
 html_gdk_painter_new (void)
@@ -156,7 +146,7 @@ html_gdk_painter_set_window (HtmlGdkPainter *painter, GdkWindow *window)
 	g_return_if_fail (window != NULL);
 	
 	if (painter->gc)
-		gdk_gc_destroy (painter->gc);
+		g_object_unref (painter->gc);
 	
 	painter->gc = gdk_gc_new (window);
 	painter->window = window;
@@ -229,22 +219,6 @@ draw_glyphs (HtmlPainter *painter, gint x, gint y, PangoFont *font, PangoGlyphSt
 	HtmlGdkPainter *gdk_painter = HTML_GDK_PAINTER (painter);
 
 	gdk_draw_glyphs (gdk_painter->window, gdk_painter->gc, font, x, y, glyphs);
-#if 0
-	/* Now check for flags */
-	if (painter->font->decoration & HTML_FONT_DECORATION_OVERLINE) {
-		gdk_draw_line (gdk_painter->window, gdk_painter->gc, x, y, x + get_text_width (painter, text, len), y);
-	}
-	
-	if (painter->font->decoration & HTML_FONT_DECORATION_LINETHROUGH) {
-		gdk_draw_line (gdk_painter->window, gdk_painter->gc, x, y + (get_text_height (painter) >> 1),
-			       x + get_text_width (painter, text, len), y + (get_text_height (painter) >> 1));
-	}
-	
-	if (painter->font->decoration & HTML_FONT_DECORATION_UNDERLINE) {
-		gdk_draw_line (gdk_painter->window, gdk_painter->gc, x, y + gdk_painter->gdk_font->ascent + (gdk_painter->gdk_font->descent >> 1),
-			       x + get_text_width (painter, text, len), y + gdk_painter->gdk_font->ascent + (gdk_painter->gdk_font->descent >> 1));
-	}
-#endif
 }
 
 static void

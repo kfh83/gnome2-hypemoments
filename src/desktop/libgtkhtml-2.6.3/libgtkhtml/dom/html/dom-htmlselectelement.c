@@ -103,7 +103,7 @@ dom_HTMLSelectElement_add (DomHTMLSelectElement *select, DomHTMLElement *element
 			*exception = DOM_NOT_FOUND_ERR;
 			return;
 		}
-		g_slist_insert (select->options, element, position);
+		select->options = g_slist_insert (select->options, element, position);
 	}
 	else {
 		select->options = g_slist_append (select->options, element);
@@ -119,10 +119,15 @@ dom_HTMLSelectElement_add (DomHTMLSelectElement *select, DomHTMLElement *element
 void
 dom_HTMLSelectElement_remove (DomHTMLSelectElement *select, glong index)
 {
-	DomHTMLElement *element = (DomHTMLElement *)g_slist_nth (select->options, index);
+	GSList *link;
+	GtkTreeIter iter;
 
-	if (element)
-		select->options = g_slist_remove (select->options, element);
+	if (index < 0 || (link = g_slist_nth (select->options, index)) == NULL)
+		return;
+
+	select->options = g_slist_delete_link (select->options, link);
+	if (gtk_tree_model_iter_nth_child (GTK_TREE_MODEL (select->list_store), &iter, NULL, index))
+		gtk_list_store_remove (select->list_store, &iter);
 }
 
 GtkTreeModel *
@@ -179,22 +184,27 @@ finalize (GObject *object)
 	DomHTMLSelectElement *select = (DomHTMLSelectElement *)object;
 
 	g_object_unref (G_OBJECT (select->list_store));
+	g_slist_free (select->options);
 
 	parent_class->finalize (object);
 }
 
 
 static void
-dom_html_select_element_class_init (GObjectClass *klass)
+dom_html_select_element_class_init (gpointer g_klass, gpointer data)
 {
+	GObjectClass *klass = g_klass;
+
 	klass->finalize = finalize;
 
 	parent_class = g_type_class_peek_parent (klass);
 }
 
 static void
-dom_html_select_element_init (DomHTMLSelectElement *select)
+dom_html_select_element_init (GTypeInstance *g_select, gpointer g_class)
 {
+	DomHTMLSelectElement *select = (DomHTMLSelectElement *) g_select;
+
 	select->list_store = gtk_list_store_new (3, G_TYPE_STRING, G_TYPE_STRING, G_TYPE_OBJECT);
 }
 
@@ -208,12 +218,12 @@ dom_html_select_element_get_type (void)
 			sizeof (DomHTMLSelectElementClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) dom_html_select_element_class_init,
+			dom_html_select_element_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (DomHTMLSelectElement),
 			16,   /* n_preallocs */
-			(GInstanceInitFunc) dom_html_select_element_init,
+			dom_html_select_element_init, NULL
 		};
 
 		dom_html_select_element_type = g_type_register_static (DOM_TYPE_HTML_ELEMENT, 

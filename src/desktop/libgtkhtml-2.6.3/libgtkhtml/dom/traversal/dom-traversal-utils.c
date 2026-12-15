@@ -34,7 +34,7 @@ struct _DomNodeFilterFocusClass {
 static gshort
 dom_node_filter_focus_acceptNode (DomNodeFilter *filter, const DomNode *node)
 {
-	if (strcasecmp (node->xmlnode->name, "a") != 0) {
+	if (strcasecmp ((const char *) node->xmlnode->name, "a") != 0) {
 		return DOM_NODE_FILTER_SKIP;
 	}
 
@@ -46,8 +46,10 @@ dom_node_filter_focus_acceptNode (DomNodeFilter *filter, const DomNode *node)
 }
 
 static void
-dom_node_filter_focus_node_filter_init (DomNodeFilterIface *iface)
+dom_node_filter_focus_node_filter_init (gpointer g_iface, gpointer data)
 {
+	DomNodeFilterIface *iface = g_iface;
+
 	iface->acceptNode = dom_node_filter_focus_acceptNode;
 }
 
@@ -67,11 +69,11 @@ dom_node_filter_focus_get_type (void)
 			NULL, /* class_data */
 			sizeof (GObject),
 			16,   /* n_preallocs */
-			NULL,
+			NULL, NULL
 		};
 
 		static const GInterfaceInfo dom_node_filter_info = {
-			(GInterfaceInitFunc) dom_node_filter_focus_node_filter_init,
+			dom_node_filter_focus_node_filter_init,
 			NULL,
 			NULL
 		};

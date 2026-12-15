@@ -52,7 +52,7 @@ dom_document_event_get_type (void)
 			NULL, /* class_data */
 			0,
 			0,   /* n_preallocs */
-			NULL
+			NULL, NULL
 		};
 
 		dom_document_event_type = g_type_register_static (G_TYPE_INTERFACE, "DomDocumentEvent", &dom_document_event_info, 0);

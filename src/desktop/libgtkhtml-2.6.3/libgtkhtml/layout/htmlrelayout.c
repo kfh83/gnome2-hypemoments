@@ -154,9 +154,6 @@ html_relayout_get_left_margin_ignore (HtmlRelayout *relayout, HtmlBox *self, gin
 	best       = html_box_get_absolute_x (self);
 	boxx       = best + html_box_left_mbp_sum (self, -1);
 	selfxwidth = best + width;
-#if 0
-	selfxwidth = best + self->width - html_box_right_mbp_sum (self, -1);
-#endif
 	best      += html_box_left_mbp_sum (self, -1);
 	x          = best;
 	y          = html_box_get_absolute_y (self) + html_box_top_mbp_sum  (self, -1) + y;
@@ -317,7 +314,7 @@ void
 html_relayout_make_fit_right (HtmlBox *parent, HtmlRelayout *relayout, HtmlBox *box, gint width, gint y)
 {
 	while (html_relayout_will_fit_right (parent, relayout, box, width, y) == FALSE) {
-		gint max_width, max_width2, next_y;
+		gint max_width, next_y;
 		
 		next_y = html_relayout_next_float_offset (relayout, parent, y, width, box->height);
 		
@@ -326,15 +323,11 @@ html_relayout_make_fit_right (HtmlBox *parent, HtmlRelayout *relayout, HtmlBox *
 		else
 			break;
 		
-		max_width2 = max_width = html_relayout_get_max_width_ignore (relayout, parent, width, box->height, y, box);
+		max_width = html_relayout_get_max_width_ignore (relayout, parent, width, box->height, y, box);
 		if (max_width == -1)
 			max_width = parent->width - html_box_horizontal_mbp_sum (parent);
 
 		box->x = max_width - box->width;
-#if 0
-		if (box->x < 0 && max_width2 == -1)
-			box->x = 0;
-#endif
 	}
 	box->y = y;
 }

@@ -202,27 +202,5 @@ html_box_embedded_init (HtmlBoxEmbedded *embedded)
 {
 }
 
-GType
-html_box_embedded_get_type (void)
-{
-	static GType html_type = 0;
-	
-	if (!html_type) {
-		static GTypeInfo type_info = {
-			sizeof (HtmlBoxEmbeddedClass),
-			NULL,
-			NULL,
-			(GClassInitFunc) html_box_embedded_class_init,		       
-			NULL,
-			NULL,
-			sizeof (HtmlBoxEmbedded),
-			16, 
-			(GInstanceInitFunc) html_box_embedded_init
-		};
-		
-		html_type = g_type_register_static (HTML_TYPE_BOX, "HtmlBoxEmbedded", &type_info, 0);
-	}
-       
-	return html_type;
-}
+G_DEFINE_TYPE (HtmlBoxEmbedded, html_box_embedded, HTML_TYPE_BOX)
 

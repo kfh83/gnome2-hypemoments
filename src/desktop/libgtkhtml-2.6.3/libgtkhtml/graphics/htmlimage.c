@@ -63,10 +63,50 @@ html_image_area_prepared (GdkPixbufLoader *loader, HtmlImage *image)
 	animation = gdk_pixbuf_loader_get_animation (loader);
 
 	if (gdk_pixbuf_animation_is_static_image (animation)) {
-		image->pixbuf = gdk_pixbuf_ref (gdk_pixbuf_loader_get_pixbuf (loader));
+		image->pixbuf = g_object_ref (gdk_pixbuf_loader_get_pixbuf (loader));
 	}
 
 	g_signal_emit (G_OBJECT (image), image_signals [RESIZE_IMAGE], 0);
+}
+
+static void
+stream_destroyed (gpointer data, GObject *stream)
+{
+	HTML_IMAGE (data)->stream = NULL;
+}
+
+/**
+ * html_image_set_stream:
+ * @image: an image without a stream
+ * @stream: the stream that loads @image, with @image as its user data
+ *
+ * Links @image and @stream. The image forgets the stream when the stream is destroyed.
+ **/
+void
+html_image_set_stream (HtmlImage *image, HtmlStream *stream)
+{
+	g_return_if_fail (image->stream == NULL);
+	g_return_if_fail (stream->user_data == image);
+
+	image->stream = stream;
+	g_object_weak_ref (G_OBJECT (stream), stream_destroyed, image);
+}
+
+/**
+ * html_image_unset_stream:
+ * @image: an image
+ *
+ * Unlinks @image from its stream, which stops writing to @image.
+ **/
+void
+html_image_unset_stream (HtmlImage *image)
+{
+	if (image->stream == NULL)
+		return;
+
+	g_object_weak_unref (G_OBJECT (image->stream), stream_destroyed, image);
+	image->stream->user_data = NULL;
+	image->stream = NULL;
 }
 
 static void
@@ -77,7 +117,7 @@ html_image_finalize (GObject *object)
 	g_free (image->uri);
 	
 	if (image->pixbuf)
-		gdk_pixbuf_unref (image->pixbuf);
+		g_object_unref (image->pixbuf);
 
 	if (image->loader) {
 		g_signal_handlers_disconnect_by_func (image->loader, 
@@ -88,8 +128,12 @@ html_image_finalize (GObject *object)
 		g_object_unref (G_OBJECT (image->loader));
 	}
 	
-	if (image->stream)
-		html_stream_cancel (image->stream);
+	if (image->stream) {
+		HtmlStream *stream = image->stream;
+
+		html_image_unset_stream (image);
+		html_stream_cancel (stream);
+	}
 
 	G_OBJECT_CLASS (image_parent_class)->finalize (object);
 }
@@ -156,28 +200,7 @@ html_image_init (HtmlImage *image)
 	
 }
 
-GType
-html_image_get_type (void)
-{
-	static GType html_image_type = 0;
-
-	if (!html_image_type) {
-		GTypeInfo html_image_info = {
-			sizeof (HtmlImageClass),
-			NULL,
-			NULL,
-			(GClassInitFunc) html_image_class_init,
-			NULL,
-			NULL,
-			sizeof (HtmlImage),
-			1,
-			(GInstanceInitFunc) html_image_init,
-		};
-
-		html_image_type = g_type_register_static (G_TYPE_OBJECT, "HtmlImage", &html_image_info, 0);
-	}
-	return html_image_type;
-}
+G_DEFINE_TYPE (HtmlImage, html_image, G_TYPE_OBJECT)
 
 gint
 html_image_get_width (HtmlImage *image)

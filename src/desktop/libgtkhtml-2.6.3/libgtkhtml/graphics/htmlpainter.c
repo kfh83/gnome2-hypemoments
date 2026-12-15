@@ -22,6 +22,7 @@
 
 #include <string.h>
 
+#include <gtk/gtk.h>
 #include <graphics/htmlpainter.h>
 #include "images/loading_image.xpm"
 
@@ -41,35 +42,19 @@ html_painter_class_init (HtmlPainterClass *klass)
 static void
 html_painter_init (HtmlPainter *painter)
 {
+	GtkIconTheme *icon_theme = gtk_icon_theme_get_default ();
+
 	painter->debug = FALSE;
 
-	painter->loading_picture = gdk_pixbuf_new_from_xpm_data (loading_image_xpm);
+	/* The icon theme's picture first, by its name in the naming spec and then by its old GNOME name */
+	painter->loading_picture = gtk_icon_theme_load_icon (icon_theme, "image-loading", 16, GTK_ICON_LOOKUP_FORCE_SIZE, NULL);
+	if (painter->loading_picture == NULL)
+		painter->loading_picture = gtk_icon_theme_load_icon (icon_theme, "gnome-fs-loading-icon", 16, GTK_ICON_LOOKUP_FORCE_SIZE, NULL);
+	if (painter->loading_picture == NULL)
+		painter->loading_picture = gdk_pixbuf_new_from_xpm_data (loading_image_xpm);
 }
 
-GType
-html_painter_get_type (void)
-{
-	static GType html_painter_type = 0;
-
-	if (!html_painter_type) {
-		static const GTypeInfo html_painter_info = {
-			sizeof (HtmlPainterClass),
-			NULL,
-			NULL,
-			(GClassInitFunc) html_painter_class_init,
-			NULL,
-			NULL,
-			sizeof (HtmlPainter),
-			1,
-			(GInstanceInitFunc) html_painter_init,
-		};
-		
-		html_painter_type = g_type_register_static (G_TYPE_OBJECT, "HtmlPainter", &html_painter_info, 
-							    0);
-	}
-
-	return html_painter_type;
-}
+G_DEFINE_TYPE (HtmlPainter, html_painter, G_TYPE_OBJECT)
 
 void
 html_painter_draw_pixbuf (HtmlPainter *painter, GdkRectangle *area, GdkPixbuf *pixbuf, gint src_x, gint src_y,
@@ -160,6 +145,8 @@ html_painter_set_foreground_color (HtmlPainter *painter, HtmlColor *color)
 static void
 html_painter_finalize (GObject *object)
 {
+	g_object_unref (HTML_PAINTER (object)->loading_picture);
+
 	G_OBJECT_CLASS (parent_class)->finalize (object);
 }
 

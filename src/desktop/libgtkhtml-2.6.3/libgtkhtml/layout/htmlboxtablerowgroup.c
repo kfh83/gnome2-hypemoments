@@ -26,22 +26,6 @@
 
 static HtmlBoxClass *parent_class = NULL;
 
-#if 0
-static HtmlBoxTable *
-get_table (HtmlBoxTableRowGroup *row)
-{
-	HtmlBox *parent = HTML_BOX (row)->parent;
-	if (HTML_IS_BOX_TABLE (parent))
-		return HTML_BOX_TABLE (parent);
-	
-	parent = parent->parent;
-	if (HTML_IS_BOX_TABLE (parent))
-		return HTML_BOX_TABLE (parent);
-
-	return NULL;
-}
-#endif
-
 static void
 html_box_table_row_group_append_child (HtmlBox *self, HtmlBox *child)
 {
@@ -59,15 +43,6 @@ html_box_table_row_group_append_child (HtmlBox *self, HtmlBox *child)
 		 * we have to create a new row
 		 */
 		{
-#if 0
-		HtmlBox *row = html_box_table_row_new ();
-		row->style = g_new0 (HtmlStyle, 1);
-		row->style->display = HTML_DISPLAY_TABLE_ROW;
-		row->style->inherited->color = HTML_COLOR (g_object_ref (G_OBJECT (self->style->inherited->color)));
-		row->style->inherited->font = HTML_FONT (g_object_ref (G_OBJECT (self->style->inherited->font)));
-		html_box_append_child (self, row);
-		html_box_append_child (row, child);
-#endif
 		}
 		break;
 	case HTML_DISPLAY_TABLE_CAPTION:
@@ -100,15 +75,17 @@ html_box_table_row_group_append_child (HtmlBox *self, HtmlBox *child)
 }
 
 static void
-html_box_table_row_group_class_init (HtmlBoxClass *klass)
+html_box_table_row_group_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlBoxClass *klass = g_klass;
+
 	klass->append_child = html_box_table_row_group_append_child;
 	parent_class = g_type_class_peek_parent (klass);
 }
 
 
 static void
-html_box_table_row_group_init (HtmlBox *box)
+html_box_table_row_group_init (GTypeInstance *g_box, gpointer g_class)
 {
 }
 
@@ -122,12 +99,12 @@ html_box_table_row_group_get_type (void)
 		       sizeof (HtmlBoxTableRowGroupClass),
 		       NULL,
 		       NULL,
-                       (GClassInitFunc) html_box_table_row_group_class_init,
+                       html_box_table_row_group_class_init,
 		       NULL,
 		       NULL,
                        sizeof (HtmlBoxTableRowGroup),
 		       16,
-                       (GInstanceInitFunc) html_box_table_row_group_init
+                       html_box_table_row_group_init, NULL
                };
 
                html_type = g_type_register_static (HTML_TYPE_BOX, "HtmlBoxTableRowGroup", &type_info, 0);

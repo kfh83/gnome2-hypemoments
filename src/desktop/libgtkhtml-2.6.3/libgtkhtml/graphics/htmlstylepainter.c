@@ -133,6 +133,7 @@ html_style_painter_draw_background_color (HtmlBox *self, HtmlPainter *painter, G
 
 		switch (style->display) {
 		case HTML_DISPLAY_BLOCK:
+		case HTML_DISPLAY_TABLE:
 		case HTML_DISPLAY_TABLE_CELL:
 		case HTML_DISPLAY_TABLE_CAPTION:
 			paint_background (painter, area, tx, ty, self, style, bg_style);
@@ -150,7 +151,7 @@ html_style_painter_draw_top_border (HtmlBox *self, HtmlStyle *style, HtmlPainter
 	gint left = 0, right = 0;
 	gint width = html_box_get_containing_block_width (self);
 	gint x, y, w, h;
-	gint double_line_width, double_line_spacing;
+	gint double_line_width;
 	HtmlColor *tmp_color, *dark_color, *light_color;
 	GdkPoint points[4];
 	gint8 array[2] = {0, 0};
@@ -210,7 +211,6 @@ html_style_painter_draw_top_border (HtmlBox *self, HtmlStyle *style, HtmlPainter
 		break;
 	case HTML_BORDER_STYLE_DOUBLE:
 		double_line_width = style->border->top.width / 3;
-		double_line_spacing = style->border->top.width - double_line_width * 2;
 
 		html_painter_set_foreground_color (painter, tmp_color);
 		
@@ -299,7 +299,7 @@ html_style_painter_draw_bottom_border (HtmlBox *self, HtmlStyle *style, HtmlPain
 	gint left = 0, right = 0;
 	gint width = html_box_get_containing_block_width (self);
 	gint x, y, w, h;
-	gint double_line_width, double_line_spacing;
+	gint double_line_width;
 	HtmlColor *tmp_color, *dark_color, *light_color;
 	GdkPoint points[4];
 	gint8 array[2] = {0, 0};
@@ -357,7 +357,6 @@ html_style_painter_draw_bottom_border (HtmlBox *self, HtmlStyle *style, HtmlPain
 		break;
 	case HTML_BORDER_STYLE_DOUBLE:
 		double_line_width = style->border->bottom.width / 3;
-		double_line_spacing = style->border->bottom.width - double_line_width * 2;
 
 		html_painter_set_foreground_color (painter, tmp_color);
 
@@ -446,7 +445,7 @@ html_style_painter_draw_left_border (HtmlBox *self, HtmlStyle *style, HtmlPainte
 	gint top, bottom;
 	gint width = html_box_get_containing_block_width (self);
 	gint x, y, w, h;
-	gint double_line_width, double_line_spacing;
+	gint double_line_width;
 	HtmlColor *tmp_color, *dark_color, *light_color;
 	GdkPoint points[4];
 	gint8 array[2] = {0, 0};
@@ -504,7 +503,6 @@ html_style_painter_draw_left_border (HtmlBox *self, HtmlStyle *style, HtmlPainte
 		break;
 	case HTML_BORDER_STYLE_DOUBLE:
 		double_line_width = style->border->left.width / 3;
-		double_line_spacing = style->border->left.width - double_line_width * 2;
 
 		html_painter_set_foreground_color (painter, tmp_color);		
 		points[0].x = x;
@@ -591,7 +589,7 @@ html_style_painter_draw_right_border (HtmlBox *self, HtmlStyle *style, HtmlPaint
 	gint top, bottom;
 	gint width = html_box_get_containing_block_width (self);
 	gint x, y, w, h;
-	gint double_line_width, double_line_spacing;
+	gint double_line_width;
 	HtmlColor *tmp_color, *dark_color, *light_color;
 	GdkPoint points[4];
 	gint8 array[2] = {0, 0};
@@ -649,7 +647,6 @@ html_style_painter_draw_right_border (HtmlBox *self, HtmlStyle *style, HtmlPaint
 		break;
 	case HTML_BORDER_STYLE_DOUBLE:
 		double_line_width = style->border->right.width / 3;
-		double_line_spacing = style->border->right.width - double_line_width * 2;
 
 		html_painter_set_foreground_color (painter, tmp_color);
 
@@ -745,10 +742,6 @@ html_style_painter_draw_outline (HtmlBox *self, HtmlStyle *style, HtmlPainter *p
 
 	if (self->width == 0 && self->height == 0)
 		return;
-#if 0
-	if (HTML_IS_BOX_TEXT (self))
-		return;
-#endif
 	width = html_box_get_containing_block_width (self);
 	
 	linew = style->outline->width;
@@ -1002,7 +995,7 @@ html_style_painter_draw_background_image (HtmlBox *self, HtmlPainter *painter, G
 			html_painter_draw_pixbuf (painter, area, tmp_pixbuf, 0, 0,
 						  x, y, width, height);
 
-			gdk_pixbuf_unref (tmp_pixbuf);
+			g_object_unref (tmp_pixbuf);
 		}
 		break;
 
@@ -1053,5 +1046,5 @@ html_style_painter_draw_background_image (HtmlBox *self, HtmlPainter *painter, G
 		break;
 	}
 	if (unref_pixbuf)
-		gdk_pixbuf_unref (pixbuf);
+		g_object_unref (pixbuf);
 }

@@ -59,8 +59,10 @@ html_box_form_finalize (GObject *object)
 }
 
 static void
-html_box_form_class_init (GObjectClass *klass)
+html_box_form_class_init (gpointer g_klass, gpointer data)
 {
+	GObjectClass *klass = g_klass;
+
 	HtmlBoxClass *box_class = (HtmlBoxClass *)klass;
 
 	box_class->append_child = html_box_form_append_child;
@@ -71,8 +73,10 @@ html_box_form_class_init (GObjectClass *klass)
 }
 
 static void
-html_box_form_init (HtmlBoxForm *form)
+html_box_form_init (GTypeInstance *g_form, gpointer g_class)
 {
+	HtmlBoxForm *form = (HtmlBoxForm *) g_form;
+
 	form->radio_groups = g_hash_table_new (g_str_hash, g_str_equal);
 }
 
@@ -86,12 +90,12 @@ html_box_form_get_type (void)
                        sizeof (HtmlBoxFormClass),
 		       NULL,
 		       NULL,
-                       (GClassInitFunc) html_box_form_class_init,		       
+                       html_box_form_class_init,		       
 		       NULL,
 		       NULL,
                        sizeof (HtmlBoxForm),
 		       16, 
-                       (GInstanceInitFunc) html_box_form_init
+                       html_box_form_init, NULL
                };
 
                html_type = g_type_register_static (HTML_TYPE_BOX_BLOCK, "HtmlBoxForm", &type_info, 0);

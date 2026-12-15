@@ -177,29 +177,7 @@ html_box_root_init (HtmlBoxRoot *box)
 {
 }
 
-GType
-html_box_root_get_type (void)
-{
-	static GType html_type = 0;
-
-	if (!html_type) {
-		static GTypeInfo type_info = {
-			sizeof (HtmlBoxRootClass),		  
-			NULL,
-			NULL,
-			(GClassInitFunc) html_box_root_class_init,
-			NULL,
-			NULL,
-			sizeof (HtmlBoxRoot),
-			16,
-			(GInstanceInitFunc) html_box_root_init
-		};
-
-		html_type = g_type_register_static (HTML_TYPE_BOX_BLOCK, "HtmlBoxRoot", &type_info, 0);
-	}
-
-	return html_type;
-}
+G_DEFINE_TYPE (HtmlBoxRoot, html_box_root, HTML_TYPE_BOX_BLOCK)
 
 HtmlBox *
 html_box_root_new (void)

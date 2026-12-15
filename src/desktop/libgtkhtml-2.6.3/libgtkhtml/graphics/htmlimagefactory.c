@@ -38,12 +38,15 @@ enum {
 
 static guint image_factory_signals [LAST_SIGNAL] = { 0 };
 
+static void html_image_factory_finalize (GObject *object);
+
 static void
 html_image_factory_class_init (HtmlImageFactoryClass *klass)
 {
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	factory_parent_class = g_type_class_peek_parent (klass);
+	object_class->finalize = html_image_factory_finalize;
 
 	image_factory_signals [REQUEST_IMAGE] =
 		g_signal_new ("request_image",
@@ -64,29 +67,7 @@ html_image_factory_init (HtmlImageFactory *image_factory)
 	image_factory->image_hash = g_hash_table_new (g_str_hash, g_str_equal);
 }
 
-GType
-html_image_factory_get_type (void)
-{
-	static GType html_image_factory_type = 0;
-
-	if (!html_image_factory_type) {
-		GTypeInfo html_image_factory_info = {
-			sizeof (HtmlImageFactoryClass),
-			NULL,
-			NULL,
-			(GClassInitFunc) html_image_factory_class_init,
-			NULL,
-			NULL,
-			sizeof (HtmlImageFactory),
-			1,
-			(GInstanceInitFunc) html_image_factory_init,
-		};
-
-		html_image_factory_type = g_type_register_static (G_TYPE_OBJECT, "HtmlImageFactory", &html_image_factory_info, 0);
-	}
-
-	return html_image_factory_type;
-}
+G_DEFINE_TYPE (HtmlImageFactory, html_image_factory, G_TYPE_OBJECT)
 
 static void
 write_pixbuf (HtmlStream *stream, const gchar *data, guint size, HtmlImage *image)
@@ -96,7 +77,7 @@ write_pixbuf (HtmlStream *stream, const gchar *data, guint size, HtmlImage *imag
 	if (!image)
 		return;
 
-	gdk_pixbuf_loader_write (image->loader, data, size, &error);
+	gdk_pixbuf_loader_write (image->loader, (const guchar *) data, size, &error);
 
 	if (error) {
 
@@ -123,13 +104,29 @@ close_pixbuf (HtmlStream *stream, HtmlImage *image)
 	gdk_pixbuf_loader_close (image->loader, NULL);
 	g_object_unref (G_OBJECT (image->loader));
 	image->loader = NULL;
-	image->stream = NULL;
+	html_image_unset_stream (image);
 }
 
 static void
 html_image_shutdown (HtmlImage *image, HtmlImageFactory *image_factory)
 {
 	g_hash_table_remove (image_factory->image_hash, image->uri);
+}
+
+static void
+html_image_factory_finalize (GObject *object)
+{
+	HtmlImageFactory *image_factory = HTML_IMAGE_FACTORY (object);
+	GHashTableIter iter;
+	gpointer image;
+
+	/* Images that outlive the factory stop reporting to it */
+	g_hash_table_iter_init (&iter, image_factory->image_hash);
+	while (g_hash_table_iter_next (&iter, NULL, &image))
+		g_signal_handlers_disconnect_by_func (image, html_image_shutdown, image_factory);
+	g_hash_table_destroy (image_factory->image_hash);
+
+	factory_parent_class->finalize (object);
 }
 
 HtmlImage *
@@ -154,8 +151,7 @@ html_image_factory_get_image (HtmlImageFactory *image_factory, const gchar *uri)
 		stream = html_stream_new ((HtmlStreamWriteFunc)write_pixbuf, (HtmlStreamCloseFunc)close_pixbuf,
 					  image);
 
-		image->stream = stream;
-		g_object_add_weak_pointer (G_OBJECT (image), (gpointer *) &(stream->user_data));
+		html_image_set_stream (image, stream);
 
 		g_signal_emit (G_OBJECT (image_factory), image_factory_signals [REQUEST_IMAGE], 0, uri, stream);
 		

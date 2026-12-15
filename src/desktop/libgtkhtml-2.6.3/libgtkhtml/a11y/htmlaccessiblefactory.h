@@ -38,8 +38,10 @@ type_as_function ## _factory_create_accessible (GObject *obj)			\
 }										\
 										\
 static void									\
-type_as_function ## _factory_class_init (AtkObjectFactoryClass *klass)		\
+type_as_function ## _factory_class_init (gpointer g_class, gpointer data)	\
 {										\
+  AtkObjectFactoryClass *klass = g_class;					\
+										\
   klass->create_accessible   = type_as_function ## _factory_create_accessible;	\
   klass->get_accessible_type = type_as_function ## _factory_get_accessible_type;\
 }										\
@@ -55,7 +57,7 @@ type_as_function ## _factory_get_type (void)					\
     static const GTypeInfo tinfo =						\
     {										\
       sizeof (AtkObjectFactoryClass),					\
-      NULL, NULL, (GClassInitFunc) type_as_function ## _factory_class_init,			\
+      NULL, NULL, type_as_function ## _factory_class_init,			\
       NULL, NULL, sizeof (AtkObjectFactory), 0, NULL, NULL			\
     };										\
 										\

@@ -78,10 +78,6 @@ dom_test_force_restyle (gpointer action_callbac, guint action, GtkWidget *widget
 {
 	GtkItemFactory *item_factory = gtk_item_factory_from_widget (widget);
 	HtmlView *view =  g_object_get_data (G_OBJECT (item_factory), "view");      
-#if 0
-	html_view_restyle (view, view->root);
-	html_view_relayout (view);
-#endif	
 	gtk_widget_draw (GTK_WIDGET (view), NULL);
 
 }
@@ -89,12 +85,12 @@ dom_test_force_restyle (gpointer action_callbac, guint action, GtkWidget *widget
 
 static GtkItemFactoryEntry menu_items[] =
 {
-	{ "/_File",                 NULL, NULL,                       0, "<Branch>" },
+	{ "/_File",                 NULL, NULL,                       0, "<Branch>", NULL },
 	{ "/File/_Quit",            NULL, (GtkItemFactoryCallback)gtk_main_quit,           0, "<StockItem>", GTK_STOCK_QUIT },
-	{ "/_Debug",                NULL, NULL,                       0, "<Branch>" },
-	{ "/Debug/Force re_layout", NULL, (GtkItemFactoryCallback)dom_test_force_relayout, 0, NULL },
-	{ "/Debug/Force re_style",  NULL, (GtkItemFactoryCallback)dom_test_force_restyle,  0, NULL },
-	{ "/Debug/Dump layout _tree", NULL, (GtkItemFactoryCallback)dom_test_dump_layout_tree, 0, NULL }
+	{ "/_Debug",                NULL, NULL,                       0, "<Branch>", NULL },
+	{ "/Debug/Force re_layout", NULL, (GtkItemFactoryCallback)dom_test_force_relayout, 0, NULL, NULL },
+	{ "/Debug/Force re_style",  NULL, (GtkItemFactoryCallback)dom_test_force_restyle,  0, NULL, NULL },
+	{ "/Debug/Dump layout _tree", NULL, (GtkItemFactoryCallback)dom_test_dump_layout_tree, 0, NULL, NULL }
 };
 
 static gboolean
@@ -128,71 +124,8 @@ dom_test_window_init (DomTestWindow *doc)
 {
 }
 
-GType
-dom_test_window_get_type (void)
-{
-	static GType dom_test_window_type = 0;
+G_DEFINE_TYPE (DomTestWindow, dom_test_window, GTK_TYPE_WINDOW)
 
-	if (!dom_test_window_type) {
-		static const GTypeInfo dom_test_window_info = {
-			sizeof (DomTestWindowClass),
-			NULL, /* base_init */
-			NULL, /* base_finalize */
-			(GClassInitFunc) dom_test_window_class_init,
-			NULL, /* class_finalize */
-			NULL, /* class_window */
-			sizeof (DomTestWindow),
-			16,   /* n_preallocs */
-			(GInstanceInitFunc) dom_test_window_init,
-		};
-
-		dom_test_window_type = g_type_register_static (GTK_TYPE_WINDOW, "DomTestWindow", &dom_test_window_info, 0);
-	}
-
-	return dom_test_window_type;
-}
-
-#if 0
-static void
-dom_test_orphan_node_cell_data_func (GtkTreeViewColumn *column , GtkCellRenderer *cell, GtkTreeModel *tree_model, GtkTreeIter *iter, gpointer data)
-{
-	DomNode *node;
-	gchar *str;
-	static GdkPixbuf *elem_pixbuf = NULL, *text_pixbuf = NULL;
-	GdkPixbuf *pixbuf;
-	
-	if (!elem_pixbuf) {
-		elem_pixbuf = gdk_pixbuf_new_from_xpm_data (elem_xpm);
-		text_pixbuf = gdk_pixbuf_new_from_xpm_data (text_xpm);
-	}
-	gtk_tree_model_get (tree_model, iter, 0, &node, -1);
-
-	if (node) {
-		switch (dom_Node__get_nodeType (node)) {
-		case DOM_TEXT_NODE:
-			pixbuf = text_pixbuf;
-			str = dom_Node__get_nodeValue (node, NULL);
-			break;
-		case DOM_DOCUMENT_NODE:
-		case DOM_ELEMENT_NODE:
-		default:
-			pixbuf = elem_pixbuf;
-			str = dom_Node__get_nodeName (node);
-			break;
-		}
-		
-		
-		g_object_set (G_OBJECT (cell),
-			      "text", str,
-			      "pixbuf", pixbuf,
-			      NULL);
-
-		if (str)
-			g_free (str);
-	}
-}
-#endif
-  
 void
 dom_test_window_construct (DomTestWindow *window)
 {

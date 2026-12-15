@@ -62,9 +62,6 @@ HtmlStyleBox *
 html_style_box_new (void)
 {
 	HtmlStyleBox *result = g_new0 (HtmlStyleBox, 1);
-#if 0
-	result->refcount = 1;
-#endif	
 	return result;
 }
 

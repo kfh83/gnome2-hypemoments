@@ -39,8 +39,8 @@
 
 #define BUFFER_SIZE 8192
 
-static void browser_window_init		(BrowserWindow		 *window);
-static void browser_window_class_init	(BrowserWindowClass	 *klass);
+static void browser_window_init (GTypeInstance *g_window, gpointer g_class);
+static void browser_window_class_init (gpointer g_klass, gpointer data);
 static void browser_window_load_file (BrowserWindow *window, const gchar *name, HtmlParserType type);
 static void link_clicked (HtmlDocument *doc, const gchar *url, gpointer data);
 
@@ -467,6 +467,8 @@ browser_window_clear_doc (gpointer data, guint action, GtkWidget *widget)
 static void
 browser_window_exit (gpointer data, guint action, GtkWidget *widget)
 {
+	if (baseURI)
+		gnome_vfs_uri_unref (baseURI);
 	gtk_main_quit ();
 }
 
@@ -501,39 +503,39 @@ browser_window_new_view (gpointer data, guint action, GtkWidget *widget)
 }
 
 static GtkItemFactoryEntry menu_items[] = {
-	{ "/_File",          NULL,         NULL, 0, "<Branch>" },
-	{ "/File/_New",      "<Control>N", NULL, 0, NULL },
-	{ "/File/New _View", NULL,         (GtkItemFactoryCallback)browser_window_new_view, 0, NULL },
-	{ "/File/sep1",      NULL,         NULL, 0, "<Separator>" },
-	{ "/File/_Close",    "<Control>W", NULL, 0, NULL },
-	{ "/File/E_xit",     "<Control>Q", (GtkItemFactoryCallback)browser_window_exit, 0, NULL },
-	{ "/Tests",          NULL,         NULL, 0, "<Branch>" },
-	{ "/Tests/Test 1",   NULL,         (GtkItemFactoryCallback)browser_window_load_test, 1, NULL },
-	{ "/Tests/Test 2",   NULL,         (GtkItemFactoryCallback)browser_window_load_test, 2, NULL },
-	{ "/Tests/Test 3",   NULL,         (GtkItemFactoryCallback)browser_window_load_test, 3, NULL },
-	{ "/Tests/Test 4",   NULL,         (GtkItemFactoryCallback)browser_window_load_test, 4, NULL },
-	{ "/Tests/Test 5",   NULL,         (GtkItemFactoryCallback)browser_window_load_test, 5, NULL },
-	{ "/Tests/Test 6",   NULL,         (GtkItemFactoryCallback)browser_window_load_test, 6, NULL },
-	{ "/Tests/Test 7",   NULL,         (GtkItemFactoryCallback)browser_window_load_test, 7, NULL },
-	{ "/Tests/Test 8",   NULL,         (GtkItemFactoryCallback)browser_window_load_test, 8, NULL },
-	{ "/Tests/Test 9",   NULL,         (GtkItemFactoryCallback)browser_window_load_test, 9, NULL },
-	{ "/Tests/Acid test",   NULL,      (GtkItemFactoryCallback)browser_window_load_test, 100, NULL },
-	{ "/Tests/MixMagic",   NULL,       (GtkItemFactoryCallback)browser_window_load_test, 101, NULL },
-	{ "/Tests/Slashdot.org",   NULL,   (GtkItemFactoryCallback)browser_window_load_test, 102, NULL },
-	{ "/Tests/Freshmeat.net",   NULL,  (GtkItemFactoryCallback)browser_window_load_test, 103, NULL },
-	{ "/Tests/Themes.org",   NULL,     (GtkItemFactoryCallback)browser_window_load_test, 104, NULL },
-	{ "/Tests/Linux.com",   NULL,      (GtkItemFactoryCallback)browser_window_load_test, 105, NULL },
-	{ "/Tests/Table stress",   NULL,   (GtkItemFactoryCallback)browser_window_load_test, 106, NULL },
-	{ "/Tests/Mozilla.org",   NULL,    (GtkItemFactoryCallback)browser_window_load_test, 107, NULL },
-	{ "/Tests/gtk.themes.org",   NULL, (GtkItemFactoryCallback)browser_window_load_test, 108, NULL },
-	{ "/Tests/Anders test",   NULL,    (GtkItemFactoryCallback)browser_window_load_test, 109, NULL },
-	{ "/Tests/CSS support",   NULL,    (GtkItemFactoryCallback)browser_window_load_test, 110, NULL },
-	{ "/Tests/DBaron status",   NULL,  (GtkItemFactoryCallback)browser_window_load_test, 111, NULL },
-	{ "/Tests/Jonas test",   NULL,     (GtkItemFactoryCallback)browser_window_load_test, 112, NULL },
-	{ "/Debug",          NULL,         NULL, 0, "<Branch>" },
-	{ "/Debug/Clear doc", NULL,        (GtkItemFactoryCallback)browser_window_clear_doc, 0, NULL },
-	{ "/Debug/Dump boxes", NULL,       (GtkItemFactoryCallback)browser_window_dump, 0, NULL },
-	{ "/Debug/Properties", NULL,       (GtkItemFactoryCallback)browser_window_properties, 0, NULL },
+	{ "/_File",          NULL,         NULL, 0, "<Branch>", NULL },
+	{ "/File/_New",      "<Control>N", NULL, 0, NULL, NULL },
+	{ "/File/New _View", NULL,         (GtkItemFactoryCallback)browser_window_new_view, 0, NULL, NULL },
+	{ "/File/sep1",      NULL,         NULL, 0, "<Separator>", NULL },
+	{ "/File/_Close",    "<Control>W", NULL, 0, NULL, NULL },
+	{ "/File/E_xit",     "<Control>Q", (GtkItemFactoryCallback)browser_window_exit, 0, NULL, NULL },
+	{ "/Tests",          NULL,         NULL, 0, "<Branch>", NULL },
+	{ "/Tests/Test 1",   NULL,         (GtkItemFactoryCallback)browser_window_load_test, 1, NULL, NULL },
+	{ "/Tests/Test 2",   NULL,         (GtkItemFactoryCallback)browser_window_load_test, 2, NULL, NULL },
+	{ "/Tests/Test 3",   NULL,         (GtkItemFactoryCallback)browser_window_load_test, 3, NULL, NULL },
+	{ "/Tests/Test 4",   NULL,         (GtkItemFactoryCallback)browser_window_load_test, 4, NULL, NULL },
+	{ "/Tests/Test 5",   NULL,         (GtkItemFactoryCallback)browser_window_load_test, 5, NULL, NULL },
+	{ "/Tests/Test 6",   NULL,         (GtkItemFactoryCallback)browser_window_load_test, 6, NULL, NULL },
+	{ "/Tests/Test 7",   NULL,         (GtkItemFactoryCallback)browser_window_load_test, 7, NULL, NULL },
+	{ "/Tests/Test 8",   NULL,         (GtkItemFactoryCallback)browser_window_load_test, 8, NULL, NULL },
+	{ "/Tests/Test 9",   NULL,         (GtkItemFactoryCallback)browser_window_load_test, 9, NULL, NULL },
+	{ "/Tests/Acid test",   NULL,      (GtkItemFactoryCallback)browser_window_load_test, 100, NULL, NULL },
+	{ "/Tests/MixMagic",   NULL,       (GtkItemFactoryCallback)browser_window_load_test, 101, NULL, NULL },
+	{ "/Tests/Slashdot.org",   NULL,   (GtkItemFactoryCallback)browser_window_load_test, 102, NULL, NULL },
+	{ "/Tests/Freshmeat.net",   NULL,  (GtkItemFactoryCallback)browser_window_load_test, 103, NULL, NULL },
+	{ "/Tests/Themes.org",   NULL,     (GtkItemFactoryCallback)browser_window_load_test, 104, NULL, NULL },
+	{ "/Tests/Linux.com",   NULL,      (GtkItemFactoryCallback)browser_window_load_test, 105, NULL, NULL },
+	{ "/Tests/Table stress",   NULL,   (GtkItemFactoryCallback)browser_window_load_test, 106, NULL, NULL },
+	{ "/Tests/Mozilla.org",   NULL,    (GtkItemFactoryCallback)browser_window_load_test, 107, NULL, NULL },
+	{ "/Tests/gtk.themes.org",   NULL, (GtkItemFactoryCallback)browser_window_load_test, 108, NULL, NULL },
+	{ "/Tests/Anders test",   NULL,    (GtkItemFactoryCallback)browser_window_load_test, 109, NULL, NULL },
+	{ "/Tests/CSS support",   NULL,    (GtkItemFactoryCallback)browser_window_load_test, 110, NULL, NULL },
+	{ "/Tests/DBaron status",   NULL,  (GtkItemFactoryCallback)browser_window_load_test, 111, NULL, NULL },
+	{ "/Tests/Jonas test",   NULL,     (GtkItemFactoryCallback)browser_window_load_test, 112, NULL, NULL },
+	{ "/Debug",          NULL,         NULL, 0, "<Branch>", NULL },
+	{ "/Debug/Clear doc", NULL,        (GtkItemFactoryCallback)browser_window_clear_doc, 0, NULL, NULL },
+	{ "/Debug/Dump boxes", NULL,       (GtkItemFactoryCallback)browser_window_dump, 0, NULL, NULL },
+	{ "/Debug/Properties", NULL,       (GtkItemFactoryCallback)browser_window_properties, 0, NULL, NULL },
 };
 
 GtkType
@@ -548,16 +550,14 @@ browser_window_get_type (void)
 		    sizeof (BrowserWindowClass),
 		    NULL,
 		    NULL,
-		    (GClassInitFunc) browser_window_class_init,
+		    browser_window_class_init,
 		    NULL,
 		    NULL,
 		    sizeof (BrowserWindow),
 		    16,
-		    (GtkObjectInitFunc) browser_window_init,
+		    browser_window_init,
+		    NULL,
 	    };
-	    
-	    g_print ("gtk_window: %d browser_window: %d\n", sizeof (GtkWindowClass), sizeof (BrowserWindowClass));
-	    
 
 	    window_type = g_type_register_static (GTK_TYPE_WINDOW, "BrowserWindow", &window_info, 0);
     }
@@ -566,12 +566,8 @@ browser_window_get_type (void)
 }
 
 static void
-browser_window_class_init (BrowserWindowClass *klass)
+browser_window_class_init (gpointer g_klass, gpointer data)
 {
-  GtkObjectClass *object_class;
-
-  object_class = (GtkObjectClass*) klass;
-
   parent_class = gtk_type_class (GTK_TYPE_WINDOW);
 
 }
@@ -612,8 +608,10 @@ zoom_changed (GtkSpinButton *spin_button, gpointer user_data)
 }
 
 static void
-browser_window_init (BrowserWindow *window)
+browser_window_init (GTypeInstance *g_window, gpointer g_class)
 {
+	BrowserWindow *window = (BrowserWindow *) g_window;
+
 	GtkWidget *hbox, *frame, *spinner;
 
 	window->doc = NULL;

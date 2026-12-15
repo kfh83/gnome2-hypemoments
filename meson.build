@@ -44,6 +44,7 @@ foreach component : [
 	'nautilus',
 	'metacity',
 	'gnome-doc-utils',
+	'libgtkhtml',
 ]
 	subproject(component)
 endforeach

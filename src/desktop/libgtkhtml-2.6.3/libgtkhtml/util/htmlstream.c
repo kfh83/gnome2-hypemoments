@@ -36,15 +36,17 @@ html_stream_finalize (GObject *object)
 }
 
 static void
-html_stream_class_init (GObjectClass *klass)
+html_stream_class_init (gpointer g_klass, gpointer data)
 {
+	GObjectClass *klass = g_klass;
+
 	klass->finalize = html_stream_finalize;
 
 	parent_class = g_type_class_peek_parent (klass);
 }
 
 static void
-html_stream_init (HtmlStream *stream)
+html_stream_init (GTypeInstance *g_stream, gpointer g_class)
 {
 }
 
@@ -58,12 +60,12 @@ html_stream_get_type (void)
 			sizeof (HtmlStreamClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) html_stream_class_init,
+			html_stream_class_init,
 			NULL,
 			NULL,
 			sizeof (HtmlStream),
 			16,
-			(GInstanceInitFunc) html_stream_init
+			html_stream_init, NULL
 		};
 
 		html_type = g_type_register_static (G_TYPE_OBJECT, "HtmlStream", &type_info, 0);
@@ -112,6 +114,15 @@ html_stream_close (HtmlStream *stream)
 	html_stream_destroy (stream);
 }
 
+/**
+ * html_stream_set_cancel_func:
+ * @stream: a stream
+ * @cancel_func: the function that html_stream_cancel() calls
+ * @cancel_data: the last argument of @cancel_func
+ *
+ * Sets the function that tells the loader of @stream to stop. A loader that writes to @stream after the request
+ * for it returns sets one, because html_stream_cancel() destroys the stream.
+ **/
 void
 html_stream_set_cancel_func (HtmlStream *stream, HtmlStreamCancelFunc cancel_func, gpointer cancel_data)
 {
@@ -121,14 +132,19 @@ html_stream_set_cancel_func (HtmlStream *stream, HtmlStreamCancelFunc cancel_fun
 	stream->cancel_data = cancel_data;
 }
 
+/**
+ * html_stream_cancel:
+ * @stream: a stream
+ *
+ * Tells the loader of @stream to stop, through its cancel function if it has one, and destroys @stream.
+ **/
 void
 html_stream_cancel (HtmlStream *stream)
 {
 	g_return_if_fail (stream != NULL);
 
-	g_return_if_fail (stream->cancel_func != NULL);
-
-	stream->cancel_func (stream, stream->cancel_data, stream->cancel_data);
+	if (stream->cancel_func != NULL)
+		stream->cancel_func (stream, stream->user_data, stream->cancel_data);
 	html_stream_destroy (stream);
 }
 

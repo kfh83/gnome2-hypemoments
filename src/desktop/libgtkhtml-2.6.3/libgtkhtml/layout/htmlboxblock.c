@@ -353,9 +353,8 @@ html_box_block_real_get_boundaries (HtmlBox *self, HtmlRelayout *relayout, gint 
 	}
 
 	/* Get the prefered width */
-	/* If the width wasn't specified by CSS, use the width of the containing box (parent) */
-
-	if (self->parent) {
+	/* If the width wasn't specified by CSS, use the width of the containing block */
+	if (html_box_get_containing_block (self)) {
 
 		if (style->Float != HTML_FLOAT_NONE)
 			new_width = html_length_get_value (&style->box->width, html_box_get_containing_block_width (self));
@@ -364,7 +363,7 @@ html_box_block_real_get_boundaries (HtmlBox *self, HtmlRelayout *relayout, gint 
 		else
 			new_width = html_box_get_containing_block_width (self) -  html_box_horizontal_mbp_sum (self);
 
-			new_height = html_length_get_value (&style->box->height, html_box_get_containing_block_height (self));
+		new_height = html_length_get_value (&style->box->height, html_box_get_containing_block_height (self));
 	}
 	else {
 		new_width  = html_length_get_value (&style->box->width, 0);
@@ -405,9 +404,6 @@ static void
 html_box_block_restore_geometry (HtmlBox *self, gint *boxwidth, gint *boxheight)
 {
 	*boxwidth  = self->width  - html_box_horizontal_mbp_sum (self);
-#if 0
-	*boxheight = self->height - html_box_vertical_mbp_sum   (self);
-#endif
 }
 
 static gint
@@ -459,14 +455,10 @@ html_box_block_relayout (HtmlBox *self, HtmlRelayout *relayout)
 
 	block->full_width = 0;
 
-#if 1
 	block->force_relayout = FALSE;
 
 	if (relayout->type == HTML_RELAYOUT_INCREMENTAL)
 		html_box_block_restore_geometry (self, &boxwidth, &boxheight);
-#else
-	block->force_relayout = TRUE;
-#endif
 	html_box_block_get_boundaries (self, relayout, &boxwidth, &boxheight);
 	html_box_block_create_lines (self, relayout, &boxwidth, &boxheight);
 	block->float_magic_value = html_box_block_calculate_float_magic (self, relayout);
@@ -543,8 +535,10 @@ html_box_block_should_paint (HtmlBox *box, GdkRectangle *area, gint tx, gint ty)
 }
 
 static void
-html_box_block_class_init (HtmlBoxBlockClass *klass)
+html_box_block_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlBoxBlockClass *klass = g_klass;
+
 	GObjectClass *object_class = (GObjectClass *) klass;
 	HtmlBoxClass *box_class = (HtmlBoxClass *) klass;
 	
@@ -561,7 +555,7 @@ html_box_block_class_init (HtmlBoxBlockClass *klass)
 }
 
 static void
-html_box_block_init (HtmlBox *box)
+html_box_block_init (GTypeInstance *g_box, gpointer g_class)
 {
 }
 
@@ -575,12 +569,12 @@ html_box_block_get_type (void)
 		       sizeof (HtmlBoxBlockClass),
 		       NULL,
 		       NULL,
-                       (GClassInitFunc) html_box_block_class_init,
+                       html_box_block_class_init,
 		       NULL,
 		       NULL,
                        sizeof (HtmlBoxBlock),
 		       16,
-                       (GInstanceInitFunc) html_box_block_init
+                       html_box_block_init, NULL
                };
 
                html_type = g_type_register_static (HTML_TYPE_BOX, "HtmlBoxBlock", &type_info, 0);

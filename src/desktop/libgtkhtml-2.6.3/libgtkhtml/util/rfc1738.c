@@ -100,13 +100,3 @@ rfc1738_make_full_url (const gchar *base, const gchar *rel)
 	return ptr;
 }
 
-#if 0
-gint
-main (gint argc, gchar **argv)
-{
-	g_print ("url = %s\n", rfc1738_make_full_url ("http://www.gnome.org/", "foo/bar.html"));
-	g_print ("url = %s\n", rfc1738_make_full_url ("http://www.gnome.org/index.html", "foo/bar.html"));
-	g_print ("url = %s\n", rfc1738_make_full_url ("http://www.gnome.org/gtkhtml2/", "foo/bar.html"));
-	g_print ("url = %s\n", rfc1738_make_full_url ("http://www.gnome.org/gtkhtml2/index.html", "bar.html"));
-}
-#endif

@@ -80,14 +80,13 @@ css_parser_parse_to_char (const gchar *buffer, guchar ch, gint start_pos, gint e
 	while (pos < end_pos) {
 		guchar c = buffer[pos];
 
-		if (c == '\"')
+		/* A quote of the other kind inside a string is part of the string */
+		if (c == '\"' && !in_single_quote)
 			in_double_quote = !in_double_quote;
-		else if (c == '\'')
+		else if (c == '\'' && !in_double_quote)
 			in_single_quote = !in_single_quote;
-		else if (c == ch) {
-			if (!in_double_quote && !in_single_quote) 
-				break;
-		}
+		else if (c == ch && !in_double_quote && !in_single_quote)
+			break;
 		else if (c == '{' && !in_double_quote && !in_single_quote) {
 			tmp_pos = css_parser_parse_to_char (buffer, '}', pos + 1, end_pos);
 			if (tmp_pos == end_pos)
@@ -636,7 +635,12 @@ css_parser_parse_value (const gchar *buffer, gint start_pos, gint end_pos, CssVa
 		pos = css_parser_parse_whitespace (buffer, pos, end_pos);
 	}
 
-	return pos;
+	/* The value ended after a separator, which makes it invalid. The list owns the terms once it exists. */
+	if (list)
+		css_value_unref (list);
+	else if (term)
+		css_value_unref (term);
+	return -1;
 }
 
 
@@ -1163,22 +1167,13 @@ css_parser_prepare_stylesheet (const gchar *str, gint len)
 	result = g_malloc (buffer_size_max);
 
 	while (pos < len) {
-		if (str[pos] == '/' &&
-		    pos + 1 <= len &&
-		    str[pos + 1] == '*') {
-			while (pos + 1 < len &&
-				(str[pos] != '*' ||
-				 str[pos + 1] != '/'))
-				pos++;
-
+		/* Leave out comments. One without an end runs to the end of the sheet. */
+		if (str[pos] == '/' && pos + 1 < len && str[pos + 1] == '*') {
 			pos += 2;
-		}
-		else if (str[pos] == '/' &&
-			 pos + 1 <= len &&
-			 str[pos + 1] == '/') {
-			while (pos < len &&
-			       str[pos] != '\n')
+			while (pos + 1 < len && !(str[pos] == '*' && str[pos + 1] == '/'))
 				pos++;
+			pos = MIN (pos + 2, len);
+			continue;
 		}
 		if (buffer_size == buffer_size_max - 1)
 			result = g_realloc (result, (buffer_size_max <<= 1));
@@ -1401,16 +1396,9 @@ css_parser_parse_stylesheet (const gchar *str, gint len)
 	pos = css_parser_parse_whitespace (buffer, pos, len);
 	end_pos = len;
 	while (pos < len) {
-		if (buffer[pos] == '@') {
+		/* An at-rule's name starts with a letter */
+		if (buffer[pos] == '@' && pos + 1 < len && g_ascii_isalpha (buffer[pos + 1])) {
 			pos = css_parser_parse_atkeyword (buffer, pos + 1, len, &statement);
-#if 0
-			if (statement) {
-				if (n_stat == n_stat_max) 
-					stat = g_realloc (stat, sizeof (CssStatement) *
-							  (n_stat_max <<= 1));
-				stat[n_stat++] = statement;
-			}
-#endif
 		}
 		else {
 			CssRuleset *ruleset;

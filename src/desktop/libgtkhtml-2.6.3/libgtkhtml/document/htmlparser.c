@@ -141,6 +141,12 @@ xmlSAXHandler SAXHandlerStruct = {
     NULL, /* xmlParserError */
     NULL, /* getParameterEntity */
     html_characters, /* cdataBlock; */
+    NULL, /* externalSubset */
+    0, /* initialized */
+    NULL, /* _private */
+    NULL, /* startElementNs */
+    NULL, /* endElementNs */
+    NULL, /* serror */
 };
 
 xmlSAXHandlerPtr SAXHandler = &SAXHandlerStruct;
@@ -248,30 +254,7 @@ html_parser_init (HtmlParser *parser)
 {
 }
 
-GtkType
-html_parser_get_type (void)
-{
-	static GType type = 0;
-
-	if (!type) {
-		static const GTypeInfo info = {
-			sizeof (HtmlParserClass),
-			NULL, /* base_init */
-			NULL, /* base_finalize */
-			(GClassInitFunc) html_parser_class_init,
-			NULL, /* class_finalize */
-			NULL, /* class_data */
-			sizeof (HtmlParser),
-			16,   /* n_preallocs */
-			(GInstanceInitFunc) html_parser_init,
-		};
-
-		type = g_type_register_static (G_TYPE_OBJECT, "HtmlParser", &info, 0);
-		
-	}
-
-	return type;
-}
+G_DEFINE_TYPE (HtmlParser, html_parser, G_TYPE_OBJECT)
 
 static void
 html_parser_set_type (HtmlParser *parser, HtmlParserType parser_type)

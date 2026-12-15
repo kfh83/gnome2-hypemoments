@@ -47,29 +47,7 @@ dom_dom_implementation_init (DomDOMImplementation *doc)
 {
 }
 
-GType
-dom_dom_implementation_get_type (void)
-{
-	static GType dom_dom_implementation_type = 0;
-
-	if (!dom_dom_implementation_type) {
-		static const GTypeInfo dom_dom_implementation_info = {
-			sizeof (DomDOMImplementationClass),
-			NULL, /* base_init */
-			NULL, /* base_finalize */
-			(GClassInitFunc) dom_dom_implementation_class_init,
-			NULL, /* class_finalize */
-			NULL, /* class_data */
-			sizeof (DomDOMImplementation),
-			16,   /* n_preallocs */
-			(GInstanceInitFunc) dom_dom_implementation_init,
-		};
-
-		dom_dom_implementation_type = g_type_register_static (DOM_TYPE_NODE, "DomDOMImplementation", &dom_dom_implementation_info, 0);
-	}
-
-	return dom_dom_implementation_type;
-}
+G_DEFINE_TYPE (DomDOMImplementation, dom_dom_implementation, DOM_TYPE_NODE)
 
 DomDOMImplementation *
 dom_DOMImplementation_new (void)

@@ -227,7 +227,7 @@ dom_HTMLFormElement__get_elements (DomHTMLFormElement *form)
 	collection->length = dom_HTMLFormElement__get_elements_length;
 	collection->namedItem = dom_HTMLFormElement__get_elements_namedItem;
 	
-	collection->node = g_object_ref (G_OBJECT (form));
+	collection->node = DOM_NODE (g_object_ref (form));
 	
 	return collection;
 }
@@ -299,12 +299,12 @@ dom_HTMLFormElement_reset  (DomHTMLFormElement *form)
 }
 
 static void
-dom_html_form_element_class_init (GObjectClass *klass)
+dom_html_form_element_class_init (gpointer g_klass, gpointer data)
 {
 }
 
 static void
-dom_html_form_element_init (DomHTMLFormElement *doc)
+dom_html_form_element_init (GTypeInstance *g_doc, gpointer g_class)
 {
 }
 
@@ -318,12 +318,12 @@ dom_html_form_element_get_type (void)
 			sizeof (DomHTMLFormElementClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) dom_html_form_element_class_init,
+			dom_html_form_element_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (DomHTMLFormElement),
 			16,   /* n_preallocs */
-			(GInstanceInitFunc) dom_html_form_element_init,
+			dom_html_form_element_init, NULL
 		};
 
 		dom_html_form_element_type = g_type_register_static (DOM_TYPE_HTML_ELEMENT, 

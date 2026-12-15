@@ -49,12 +49,12 @@ html_box_embedded_textarea_handle_html_properties (HtmlBox *self, xmlNode *n)
 	gtk_text_view_set_wrap_mode (GTK_TEXT_VIEW (textview), GTK_WRAP_WORD);
 
 
-	if ((str = xmlGetProp (n, "rows"))) {
+	if ((str = (gchar *) xmlGetProp (n, BAD_CAST "rows"))) {
 		/* FIXME */
 		rows = atoi (str);
 		xmlFree (str);
 	}
-	if ((str = xmlGetProp (n, "cols"))) {
+	if ((str = (gchar *) xmlGetProp (n, BAD_CAST "cols"))) {
 		/* FIXME */
 		cols = atoi (str) / 2;
 		xmlFree (str);
@@ -67,7 +67,7 @@ html_box_embedded_textarea_handle_html_properties (HtmlBox *self, xmlNode *n)
 				      rows * style->inherited->font_spec->size + 6);
 	}
 
-	if ((str = xmlGetProp (n, "readonly"))) {
+	if ((str = (gchar *) xmlGetProp (n, BAD_CAST "readonly"))) {
 		
 		gtk_text_view_set_editable (GTK_TEXT_VIEW (textview), FALSE);
 		xmlFree (str);
@@ -75,15 +75,17 @@ html_box_embedded_textarea_handle_html_properties (HtmlBox *self, xmlNode *n)
 }
 
 static void
-html_box_embedded_textarea_class_init (HtmlBoxClass *klass)
+html_box_embedded_textarea_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlBoxClass *klass = g_klass;
+
 	klass->handle_html_properties = html_box_embedded_textarea_handle_html_properties;
 
 	parent_class = g_type_class_peek_parent (klass);
 }
 
 static void
-html_box_embedded_textarea_init (HtmlBoxEmbeddedTextarea *textarea)
+html_box_embedded_textarea_init (GTypeInstance *g_textarea, gpointer g_class)
 {
 }
 
@@ -97,12 +99,12 @@ html_box_embedded_textarea_get_type (void)
 			sizeof (HtmlBoxEmbeddedTextareaClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) html_box_embedded_textarea_class_init,		       
+			html_box_embedded_textarea_class_init,		       
 			NULL,
 			NULL,
 			sizeof (HtmlBoxEmbeddedTextarea),
 			16, 
-			(GInstanceInitFunc) html_box_embedded_textarea_init
+			html_box_embedded_textarea_init, NULL
 		};
 		html_type = g_type_register_static (HTML_TYPE_BOX_EMBEDDED, "HtmlBoxEmbeddedTextarea", &type_info, 0);
 	}

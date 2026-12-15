@@ -70,8 +70,10 @@ html_box_inline_mbp_sum (HtmlBox *box, gint width)
 }
 
 static void
-html_box_inline_class_init (HtmlBoxClass *klass)
+html_box_inline_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlBoxClass *klass = g_klass;
+
 	klass->paint = html_box_inline_paint;
 	klass->handles_events = html_box_inline_handles_events;
 	klass->left_mbp_sum   = html_box_inline_mbp_sum;
@@ -81,7 +83,7 @@ html_box_inline_class_init (HtmlBoxClass *klass)
 }
 
 static void
-html_box_inline_init (HtmlBox *box)
+html_box_inline_init (GTypeInstance *g_box, gpointer g_class)
 {
 }
 
@@ -95,12 +97,12 @@ html_box_inline_get_type (void)
                        sizeof (HtmlBoxInlineClass),
 		       NULL,
 		       NULL,
-                       (GClassInitFunc) html_box_inline_class_init,
+                       html_box_inline_class_init,
 		       NULL,
 		       NULL,
 		       sizeof (HtmlBoxInline),
 		       16,
-                       (GInstanceInitFunc) html_box_inline_init
+                       html_box_inline_init, NULL
                };
 
                html_type = g_type_register_static (HTML_TYPE_BOX, "HtmlBoxInline", &type_info, 0);

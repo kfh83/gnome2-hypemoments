@@ -51,7 +51,7 @@ dom_style_event_get_type (void)
 			NULL, /* class_data */
 			sizeof (DomStyleEvent),
 			16,   /* n_preallocs */
-			NULL,
+			NULL, NULL
 		};
 
 		dom_style_event_type = g_type_register_static (DOM_TYPE_EVENT, "DomStyleEvent", &dom_style_event_info, 0);

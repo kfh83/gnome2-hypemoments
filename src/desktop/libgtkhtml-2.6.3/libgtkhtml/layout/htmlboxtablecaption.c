@@ -70,8 +70,10 @@ html_box_table_caption_finalize (GObject *object)
 }
 
 static void
-html_box_table_caption_class_init (HtmlBoxTableCaptionClass *klass)
+html_box_table_caption_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlBoxTableCaptionClass *klass = g_klass;
+
 	GObjectClass *object_class = (GObjectClass *) klass;
 	HtmlBoxBlockClass *block_class = (HtmlBoxBlockClass *) klass;
 
@@ -82,7 +84,7 @@ html_box_table_caption_class_init (HtmlBoxTableCaptionClass *klass)
 }
 
 static void
-html_box_table_caption_init (HtmlBox *box)
+html_box_table_caption_init (GTypeInstance *g_box, gpointer g_class)
 {
 }
 
@@ -96,12 +98,12 @@ html_box_table_caption_get_type (void)
 		       sizeof (HtmlBoxTableCaptionClass),
 		       NULL,
 		       NULL,
-                       (GClassInitFunc) html_box_table_caption_class_init,
+                       html_box_table_caption_class_init,
 		       NULL,
 		       NULL,
                        sizeof (HtmlBoxTableCaption),
 		       16,
-                       (GInstanceInitFunc) html_box_table_caption_init
+                       html_box_table_caption_init, NULL
                };
 
                html_type = g_type_register_static (HTML_TYPE_BOX_BLOCK, "HtmlBoxTableCaption", &type_info, 0);

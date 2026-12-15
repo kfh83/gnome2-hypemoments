@@ -54,7 +54,7 @@ static void
 html_box_embedded_button_set_label (HtmlBoxEmbeddedButton *button)
 {
 	HtmlBoxEmbedded *embedded = HTML_BOX_EMBEDDED (button);
-	const gchar *value = dom_HTMLInputElement__get_value (DOM_HTML_INPUT_ELEMENT (HTML_BOX (embedded)->dom_node));
+	gchar *value = dom_HTMLInputElement__get_value (DOM_HTML_INPUT_ELEMENT (HTML_BOX (embedded)->dom_node));
 
 	if (value && strlen (value))
 		gtk_label_set_text (GTK_LABEL (GTK_BIN (embedded->widget)->child), value);
@@ -68,6 +68,7 @@ html_box_embedded_button_set_label (HtmlBoxEmbeddedButton *button)
 			break;
 		}
 	}
+	g_free (value);
 }
 
 static void
@@ -82,15 +83,17 @@ html_box_embedded_button_handle_html_properties (HtmlBox *self, xmlNode *n)
 }
 
 static void
-html_box_embedded_button_class_init (HtmlBoxClass *klass)
+html_box_embedded_button_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlBoxClass *klass = g_klass;
+
 	klass->handle_html_properties = html_box_embedded_button_handle_html_properties;
 
 	parent_class = g_type_class_peek_parent (klass);
 }
 
 static void
-html_box_embedded_button_init (HtmlBoxEmbeddedButton *button)
+html_box_embedded_button_init (GTypeInstance *g_button, gpointer g_class)
 {
 }
 
@@ -104,12 +107,12 @@ html_box_embedded_button_get_type (void)
 			sizeof (HtmlBoxEmbeddedButtonClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) html_box_embedded_button_class_init,		       
+			html_box_embedded_button_class_init,		       
 			NULL,
 			NULL,
 			sizeof (HtmlBoxEmbeddedButton),
 			16, 
-			(GInstanceInitFunc) html_box_embedded_button_init
+			html_box_embedded_button_init, NULL
 		};
 		
 		html_type = g_type_register_static (HTML_TYPE_BOX_EMBEDDED, "HtmlBoxEmbeddedButton", &type_info, 0);

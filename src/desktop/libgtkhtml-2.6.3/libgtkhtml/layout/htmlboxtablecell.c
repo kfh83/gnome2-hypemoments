@@ -275,7 +275,7 @@ html_box_table_cell_handle_html_properties (HtmlBox *self, xmlNode *n)
 	HtmlBoxTableCell *cell = HTML_BOX_TABLE_CELL (self);
 	gchar *str;
 
-	if ((str = xmlGetProp (n, "colspan"))) {
+	if ((str = (gchar *) xmlGetProp (n, BAD_CAST "colspan"))) {
 
 		cell->colspan = atoi (str);
 		/* Try to ignore stupid values */
@@ -284,7 +284,7 @@ html_box_table_cell_handle_html_properties (HtmlBox *self, xmlNode *n)
 
 		xmlFree (str);
 	}
-	if ((str = xmlGetProp (n, "rowspan"))) {
+	if ((str = (gchar *) xmlGetProp (n, BAD_CAST "rowspan"))) {
 
 		cell->rowspan = atoi (str);
 		/* Try to ignore stupid values */
@@ -296,8 +296,10 @@ html_box_table_cell_handle_html_properties (HtmlBox *self, xmlNode *n)
 }
 
 static void
-html_box_table_cell_class_init (HtmlBoxTableCellClass *klass)
+html_box_table_cell_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlBoxTableCellClass *klass = g_klass;
+
 	HtmlBoxClass *box_class = (HtmlBoxClass *) klass;
 	HtmlBoxBlockClass *block_class = (HtmlBoxBlockClass *) klass;
 
@@ -315,8 +317,10 @@ html_box_table_cell_class_init (HtmlBoxTableCellClass *klass)
 }
 
 static void
-html_box_table_cell_init (HtmlBox *box)
+html_box_table_cell_init (GTypeInstance *g_box, gpointer g_class)
 {
+	HtmlBox *box = (HtmlBox *) g_box;
+
 	HtmlBoxTableCell *cell = HTML_BOX_TABLE_CELL (box);
 
 	cell->rowspan = cell->colspan = 1;
@@ -332,12 +336,12 @@ html_box_table_cell_get_type (void)
 		       sizeof (HtmlBoxTableCellClass),
 		       NULL,
 		       NULL,
-                       (GClassInitFunc) html_box_table_cell_class_init,
+                       html_box_table_cell_class_init,
 		       NULL,
 		       NULL,
                        sizeof (HtmlBoxTableCell),
 		       16,
-                       (GInstanceInitFunc) html_box_table_cell_init
+                       html_box_table_cell_init, NULL
                };
 
                html_type = g_type_register_static (HTML_TYPE_BOX_BLOCK, "HtmlBoxTableCell", &type_info, 0);

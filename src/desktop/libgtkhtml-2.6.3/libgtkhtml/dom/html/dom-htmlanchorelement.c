@@ -63,8 +63,10 @@ is_focusable (DomElement *element)
 }
 
 static void
-dom_html_anchor_element_class_init (GObjectClass *klass)
+dom_html_anchor_element_class_init (gpointer g_klass, gpointer data)
 {
+	GObjectClass *klass = g_klass;
+
 	DomHTMLElementClass *html_element_class = (DomHTMLElementClass *)klass;
 	DomElementClass *element_class = (DomElementClass *)klass;
 	
@@ -77,7 +79,7 @@ dom_html_anchor_element_class_init (GObjectClass *klass)
 }
 
 static void
-dom_html_anchor_element_init (DomHTMLAnchorElement *doc)
+dom_html_anchor_element_init (GTypeInstance *g_doc, gpointer g_class)
 {
 }
 
@@ -91,12 +93,12 @@ dom_html_anchor_element_get_type (void)
 			sizeof (DomHTMLAnchorElementClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) dom_html_anchor_element_class_init,
+			dom_html_anchor_element_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (DomHTMLAnchorElement),
 			16,   /* n_preallocs */
-			(GInstanceInitFunc) dom_html_anchor_element_init,
+			dom_html_anchor_element_init, NULL
 		};
 
 		dom_html_anchor_element_type = g_type_register_static (DOM_TYPE_HTML_ELEMENT, 

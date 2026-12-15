@@ -300,6 +300,40 @@ get_new_font_size (HtmlStyle *style, CssValue *val, HtmlFontSpecification *font_
 		*size = (gint) (val->v.d * old_size);
 		return TRUE;
 	default:
+		break;
+	}
+
+	/* Size keywords scale the parent's size by the factors of the built-in style sheet's headings. Larger and
+	 * smaller use the factor 1.2 that CSS 2.1 section 15.7 suggests. */
+	switch (val->v.atom) {
+	case HTML_ATOM_XX_SMALL:
+		*size = (gint) (0.67 * old_size);
+		return TRUE;
+	case HTML_ATOM_X_SMALL:
+		*size = (gint) (0.75 * old_size);
+		return TRUE;
+	case HTML_ATOM_SMALL:
+		*size = (gint) (0.83 * old_size);
+		return TRUE;
+	case HTML_ATOM_MEDIUM:
+		*size = old_size;
+		return TRUE;
+	case HTML_ATOM_LARGE:
+		*size = (gint) (1.17 * old_size);
+		return TRUE;
+	case HTML_ATOM_X_LARGE:
+		*size = (gint) (1.5 * old_size);
+		return TRUE;
+	case HTML_ATOM_XX_LARGE:
+		*size = 2 * old_size;
+		return TRUE;
+	case HTML_ATOM_LARGER:
+		*size = (gint) (1.2 * old_size);
+		return TRUE;
+	case HTML_ATOM_SMALLER:
+		*size = (gint) (old_size / 1.2);
+		return TRUE;
+	default:
 		return FALSE;
 	}
 }
@@ -332,11 +366,7 @@ void
 html_style_set_font_size (HtmlStyle *style, HtmlFontSpecification *font_spec, CssValue *val)
 {
 	gint size;
-	/* FIXME: implement this: */
-#if 0
-	if (val->v.atom == HTML_ATOM_INHERIT)
-		size = style->parent->inherited->font_spec->size;
-#endif
+
 	if (!get_new_font_size (style, val, font_spec, &size))
 		return;
 
@@ -347,11 +377,7 @@ void
 html_style_set_line_height (HtmlStyle *style, HtmlFontSpecification *font_spec, CssValue *val)
 {
 	gint size;
-	/* FIXME: implement this: */
-#if 0
-	if (val->v.atom == HTML_ATOM_INHERIT)
-		size = style->parent->inherited->line_height;
-#endif
+
 	if (!get_new_font_size (style, val, font_spec, &size))
 		return;
 

@@ -84,26 +84,4 @@ dom_node_list_init (DomNodeList *list)
 	list->str = NULL;
 }
 
-GType
-dom_node_list_get_type (void)
-{
-	static GType dom_node_list_type = 0;
-
-	if (!dom_node_list_type) {
-		static const GTypeInfo dom_node_list_info = {
-			sizeof (DomNodeListClass),
-			NULL, /* base_init */
-			NULL, /* base_finalize */
-			(GClassInitFunc) dom_node_list_class_init,
-			NULL, /* class_finalize */
-			NULL, /* class_data */
-			sizeof (DomNodeList),
-			16,   /* n_preallocs */
-			(GInstanceInitFunc) dom_node_list_init,
-		};
-
-		dom_node_list_type = g_type_register_static (G_TYPE_OBJECT, "DomNodeList", &dom_node_list_info, 0);
-	}
-
-	return dom_node_list_type;
-}
+G_DEFINE_TYPE (DomNodeList, dom_node_list, G_TYPE_OBJECT)

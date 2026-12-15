@@ -26,6 +26,9 @@
 
 static HtmlBoxClass *parent_class = NULL;
 
+static void html_box_embedded_image_resize_image (HtmlImage *image, HtmlBoxEmbeddedImage *box);
+static void html_box_embedded_image_repaint_image (HtmlImage *image, gint x, gint y, gint width, gint height, HtmlBoxEmbeddedImage *box);
+
 static void
 html_box_embedded_image_paint (HtmlBox *box, HtmlPainter *painter, GdkRectangle *area, gint tx, gint ty)
 {
@@ -64,9 +67,25 @@ html_box_embedded_image_relayout (HtmlBox *box, HtmlRelayout *relayout)
 }
 
 static void
-html_box_embedded_image_class_init (HtmlBoxClass *klass)
+html_box_embedded_image_finalize (GObject *object)
 {
-	
+	HtmlBoxEmbeddedImage *image = HTML_BOX_EMBEDDED_IMAGE (object);
+
+	if (image->image) {
+		g_signal_handlers_disconnect_by_func (image->image, html_box_embedded_image_resize_image, image);
+		g_signal_handlers_disconnect_by_func (image->image, html_box_embedded_image_repaint_image, image);
+		g_object_unref (image->image);
+	}
+
+	G_OBJECT_CLASS (parent_class)->finalize (object);
+}
+
+static void
+html_box_embedded_image_class_init (gpointer g_klass, gpointer data)
+{
+	HtmlBoxClass *klass = g_klass;
+
+	G_OBJECT_CLASS (klass)->finalize = html_box_embedded_image_finalize;
 	klass->paint    = html_box_embedded_image_paint;
 	klass->relayout = html_box_embedded_image_relayout;
 
@@ -95,11 +114,11 @@ html_box_embedded_image_set_image (HtmlBoxEmbeddedImage *box, HtmlImage *image)
 			  G_CALLBACK (html_box_embedded_image_resize_image), box);
 	g_signal_connect (G_OBJECT (image), "repaint_image",
 			   G_CALLBACK (html_box_embedded_image_repaint_image), box);
-	box->image = image;
+	box->image = g_object_ref (image);
 }
 
 static void
-html_box_embedded_image_init (HtmlBoxEmbeddedImage *image)
+html_box_embedded_image_init (GTypeInstance *g_image, gpointer g_class)
 {
 }
 
@@ -113,12 +132,12 @@ html_box_embedded_image_get_type (void)
 			sizeof (HtmlBoxEmbeddedImageClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) html_box_embedded_image_class_init,		       
+			html_box_embedded_image_class_init,		       
 			NULL,
 			NULL,
 			sizeof (HtmlBoxEmbeddedImage),
 			16, 
-			(GInstanceInitFunc) html_box_embedded_image_init
+			html_box_embedded_image_init, NULL
 		};
 		
 		html_type = g_type_register_static (HTML_TYPE_BOX_EMBEDDED, "HtmlBoxEmbeddedImage", &type_info, 0);

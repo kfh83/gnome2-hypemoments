@@ -99,7 +99,7 @@ add_before_and_after_elements (HtmlDocument *document, HtmlBox *box, HtmlStyle *
 
 
 HtmlBox *
-html_box_factory_new_box (HtmlView *view, DomNode *node)
+html_box_factory_new_box (HtmlView *view, DomNode *node, gboolean force_new)
 {
 	HtmlBox *box = NULL, *parent_box;
 	HtmlStyle *style = node->style, *parent_style = NULL;
@@ -117,10 +117,10 @@ html_box_factory_new_box (HtmlView *view, DomNode *node)
 
 		box = parent_box->children;
 
-		while (box) {
+		while (box && !force_new) {
 			if (HTML_IS_BOX_TEXT (box) && box->dom_node == node) {
 				
-				html_box_text_set_text (HTML_BOX_TEXT (box), node->xmlnode->content);
+				html_box_text_set_text (HTML_BOX_TEXT (box), (gchar *) node->xmlnode->content);
 				box = NULL;
 				make_new_text_box = FALSE;
 				
@@ -131,11 +131,7 @@ html_box_factory_new_box (HtmlView *view, DomNode *node)
 		
 		if (make_new_text_box) {
 			box = html_box_text_new (TRUE);
-			html_box_text_set_text (HTML_BOX_TEXT (box), node->xmlnode->content);
-#if 0
-			html_box_set_style (box, HTML_BOX_GET_STYLE (parent_box));
-			box->dom_node = node;
-#endif
+			html_box_text_set_text (HTML_BOX_TEXT (box), (gchar *) node->xmlnode->content);
 		}
 		
 		return box;
@@ -145,7 +141,7 @@ html_box_factory_new_box (HtmlView *view, DomNode *node)
 			box = html_box_root_new ();
 			break;
 		}
-		switch (html_atom_list_get_atom (html_atom_list, node->xmlnode->name)) {
+		switch (html_atom_list_get_atom (html_atom_list, (const gchar *) node->xmlnode->name)) {
 		case HTML_ATOM_FORM:
 			box = html_box_form_new ();
 			break;
@@ -159,7 +155,7 @@ html_box_factory_new_box (HtmlView *view, DomNode *node)
 			box = html_box_embedded_object_new (view, node);
 			break;
 		case HTML_ATOM_INPUT:
-			if ((str = xmlGetProp (node->xmlnode, "type"))) {
+			if ((str = (gchar *) xmlGetProp (node->xmlnode, BAD_CAST "type"))) {
 				switch (html_atom_list_get_atom (html_atom_list, str)) {
 				case HTML_ATOM_SUBMIT:
 					box = html_box_embedded_button_new (view, HTML_BOX_EMBEDDED_BUTTON_TYPE_SUBMIT);
@@ -183,7 +179,7 @@ html_box_factory_new_box (HtmlView *view, DomNode *node)
 					xmlFree (str);
 					return NULL;
 				case HTML_ATOM_IMAGE:
-					if (xmlHasProp (node->xmlnode, "src")) {
+					if (xmlHasProp (node->xmlnode, BAD_CAST "src")) {
 						
 						HtmlImage *image = g_object_get_data (G_OBJECT (node), "image");
 						box = html_box_embedded_image_new (view);
@@ -201,7 +197,7 @@ html_box_factory_new_box (HtmlView *view, DomNode *node)
 				box = html_box_embedded_entry_new (view, HTML_BOX_EMBEDDED_ENTRY_TYPE_TEXT);
 			break;
 		case HTML_ATOM_IMG:
-			if (xmlHasProp (node->xmlnode, "src")) {
+			if (xmlHasProp (node->xmlnode, BAD_CAST "src")) {
 				
 				HtmlImage *image = g_object_get_data (G_OBJECT (node), "image");
 				box = html_box_image_new (view);
@@ -252,10 +248,6 @@ html_box_factory_new_box (HtmlView *view, DomNode *node)
 	default:
 		return NULL;
 	}
-#if 0
-	html_box_set_style (box, style);
-	box->dom_node = node;
-#endif
 	
 	return box;
 }

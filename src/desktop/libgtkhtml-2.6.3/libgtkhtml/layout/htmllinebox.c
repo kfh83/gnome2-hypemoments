@@ -28,8 +28,6 @@
 #include "htmlboxroot.h"
 #include "htmlrelayout.h"
 
-static GMemChunk *html_line_box_mem_chunk;
-
 static GSList *
 reorder_items_recurse (GSList *items, int n_items)
 {
@@ -157,19 +155,6 @@ html_line_box_layout_boxes (HtmlLineBox *line, gint offset)
 	}
 }
 
-#if 0
-static void
-debug_print_layout_list (GSList *tmp)
-{
-	int i = 0;
-
-	while (tmp) {
-		g_print ("%d: %p, level = %d\n", ++i, tmp->data, html_box_get_bidi_level (HTML_BOX (tmp->data)));
-		tmp = tmp->next;
-	}
-}
-#endif
-
 static gboolean
 html_line_box_update_geometry (HtmlLineBox *line, HtmlBox *box, HtmlRelayout *relayout, HtmlBox *parent, 
 			       gint y, gint left_margin, gint max_width, gint boxwidth)
@@ -197,9 +182,6 @@ static gint get_real_max_width (HtmlBox *parent, gint max_width, gint left_margi
 {
 	if (max_width == -1)
 		max_width = boxwidth;
-#if 0
-		max_width = parent->width - html_box_horizontal_mbp_sum (parent);
-#endif
 	max_width -= left_margin;
 
 	return max_width;
@@ -473,12 +455,7 @@ html_line_box_new (HtmlLineBoxType type)
 {
 	HtmlLineBox *line;
 
-	if (html_line_box_mem_chunk == NULL) {
-
-		html_line_box_mem_chunk = g_mem_chunk_new ("html_line_box", sizeof (HtmlLineBox), sizeof (HtmlLineBox) * 1000, G_ALLOC_AND_FREE);
-		g_return_val_if_fail (html_line_box_mem_chunk, NULL);
-	}
-	line = g_mem_chunk_alloc0 (html_line_box_mem_chunk);
+	line = g_slice_new0 (HtmlLineBox);
 
 	line->type = type;
 
@@ -490,7 +467,7 @@ html_line_box_destroy (HtmlLineBox *line)
 {
 	g_slist_free (line->item_list);
 
-	g_mem_chunk_free (html_line_box_mem_chunk, line);
+	g_slice_free (HtmlLineBox, line);
 }
 
 

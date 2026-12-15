@@ -76,13 +76,13 @@ css_matcher_match_simple_selector (CssSimpleSelector *simple, xmlNode *node, Htm
 	if (!node || node->type != XML_ELEMENT_NODE)
 		return FALSE;
 
-	element_name = html_atom_list_get_atom (html_atom_list, node->name);
+	element_name = html_atom_list_get_atom (html_atom_list, (const gchar *) node->name);
 	
 	/* Look at the element name */
 	if (!simple->is_star && simple->element_name != element_name)
 		return FALSE;
 
-	str = xmlGetProp (node, "id");
+	str = (gchar *) xmlGetProp (node, BAD_CAST "id");
 	if (str) {
 		element_id = html_atom_list_get_atom (html_atom_list, str);
 		xmlFree (str);
@@ -95,7 +95,7 @@ css_matcher_match_simple_selector (CssSimpleSelector *simple, xmlNode *node, Htm
 		    tail->t.id_sel.id != element_id)
 			return FALSE;
 		else if (tail->type == CSS_TAIL_CLASS_SEL) {
-			gchar *element_class = xmlGetProp (node, "class");
+			gchar *element_class = (gchar *) xmlGetProp (node, BAD_CAST "class");
 
 			matched = FALSE;
 			
@@ -128,7 +128,7 @@ css_matcher_match_simple_selector (CssSimpleSelector *simple, xmlNode *node, Htm
 		else if (tail->type == CSS_TAIL_ATTR_SEL) {
 			gchar *str;
 
-			str = xmlGetProp (node, html_atom_list_get_string (html_atom_list, tail->t.attr_sel.att));
+			str = (gchar *) xmlGetProp (node, BAD_CAST html_atom_list_get_string (html_atom_list, tail->t.attr_sel.att));
 
 			if (!str) {
 				return FALSE;
@@ -189,8 +189,7 @@ css_matcher_match_simple_selector (CssSimpleSelector *simple, xmlNode *node, Htm
 			}
 			else if (tail->t.attr_sel.match == CSS_MATCH_DASHMATCH) {
 				const gchar *end, *matchstr = NULL;
-				gint matchlen;
-
+				gsize matchlen, prefix_len;
 
 				if (tail->t.attr_sel.val.type == CSS_ATTR_VAL_IDENT) {
 					matchstr = html_atom_list_get_string (html_atom_list, tail->t.attr_sel.val.a.id);
@@ -200,9 +199,10 @@ css_matcher_match_simple_selector (CssSimpleSelector *simple, xmlNode *node, Htm
 				}
 				matchlen = strlen (matchstr);
 
+				/* The value matches when it equals matchstr or begins with it and a hyphen. */
 				end = strchr (str, '-');
-				if ((end == NULL && strlen (str) != matchlen) ||
-				    end - str != matchlen) {
+				prefix_len = end ? (gsize) (end - str) : strlen (str);
+				if (prefix_len != matchlen) {
 					xmlFree (str);
 					return FALSE;
 				}
@@ -222,7 +222,7 @@ css_matcher_match_simple_selector (CssSimpleSelector *simple, xmlNode *node, Htm
 				/*  This should only match for links that are unvisited, but
 				    we don't have any mekanism for knowing this so we
 				    match all links / jb */
-				if ((href = xmlGetProp (node, "href")))
+				if ((href = (gchar *) xmlGetProp (node, BAD_CAST "href")))
 					xmlFree (href);
 				else
 					return FALSE;
@@ -596,7 +596,9 @@ handle_background_image (HtmlDocument *document, HtmlStyle *style, CssValue *val
 			g_object_unref (G_OBJECT(image));
 			return TRUE;
 		}
-	} 
+	} else if (val->value_type == CSS_IDENT && val->v.atom == HTML_ATOM_NONE) {
+		html_style_set_background_image (style, NULL);
+	}
 	return FALSE;
 }
 
@@ -608,6 +610,7 @@ css_matcher_apply_rule (HtmlDocument *document, HtmlStyle *style, HtmlStyle *par
 	HtmlBorderStyleType border_style;
 	gint border_width;
 	HtmlColor color;
+	HtmlColor transparent = { .transparent = TRUE };
 	
 	if (val->v.atom == HTML_ATOM_INHERIT && !parent_style)
 		return;
@@ -1256,6 +1259,10 @@ css_matcher_apply_rule (HtmlDocument *document, HtmlStyle *style, HtmlStyle *par
 		}
 		else if (val->value_type == CSS_FUNCTION)
 			handle_background_image (document, style, val);
+		else if (val->value_type == CSS_IDENT && val->v.atom == HTML_ATOM_NONE) {
+			handle_background_image (document, style, val);
+			html_style_set_background_color (style, &transparent);
+		}
 		else if (css_parse_color (val, &color))
 			html_style_set_background_color (style, &color);
 
@@ -1273,6 +1280,8 @@ css_matcher_apply_rule (HtmlDocument *document, HtmlStyle *style, HtmlStyle *par
 		
 		if (val->v.atom == HTML_ATOM_INHERIT)
 			html_style_set_background_color (style, &parent_style->background->color);
+		else if (val->v.atom == HTML_ATOM_NONE)
+			html_style_set_background_color (style, &transparent);
 		else if (css_parse_color (val, &color))
 			html_style_set_background_color (style, &color);
 		break;
@@ -1293,7 +1302,8 @@ css_matcher_apply_rule (HtmlDocument *document, HtmlStyle *style, HtmlStyle *par
 		break;
 
 	case HTML_ATOM_TEXT_ALIGN: {
-		HtmlTextAlignType type = HTML_TEXT_ALIGN_DEFAULT;
+		/* A value it doesn't know leaves the alignment as it is, as CSS ignores illegal values */
+		HtmlTextAlignType type = style->inherited->text_align;
 		switch (val->v.atom) {
 		case HTML_ATOM_INHERIT:
 			type = parent_style->inherited->text_align;
@@ -1310,11 +1320,7 @@ css_matcher_apply_rule (HtmlDocument *document, HtmlStyle *style, HtmlStyle *par
 		case HTML_ATOM_JUSTIFY:
 			type = HTML_TEXT_ALIGN_JUSTIFY;
 			break;
-		case HTML_ATOM_BOTTOM:
-			g_warning ("text-align:bottom not supported");
-			break;
 		default:
-			g_assert_not_reached ();
 			break;
 		};
 		html_style_set_text_align (style, type);
@@ -1378,38 +1384,21 @@ css_matcher_apply_rule (HtmlDocument *document, HtmlStyle *style, HtmlStyle *par
 	case HTML_ATOM_FONT_FAMILY:
 		if (val->value_type == CSS_VALUE_LIST) {
 			CssValueEntry *entry;
-			gint len = 0;
-			gchar *str;
-			/* First figure out the length of all the entries */
-			entry = val->v.entry;
-			while (entry) {
-				CssValue *value = entry->value;
-				gchar *value_str = css_value_to_string (value);
-				len += strlen (value_str);
-				if (value_str)
-					g_free (value_str);
-				/* Add space for the ',' character */
-				if (entry->next)
-					len++;
-				entry = entry->next;
+			GString *families = g_string_new (NULL);
+
+			/* The family list: "x,y,z" */
+			for (entry = val->v.entry; entry; entry = entry->next) {
+				gchar *value_str = css_value_to_string (entry->value);
+
+				if (value_str == NULL)
+					continue;
+				if (families->len > 0)
+					g_string_append_c (families, ',');
+				g_string_append (families, value_str);
+				g_free (value_str);
 			}
-			/* Allocate a large enough buffer */
-			str = g_new (gchar, len + 1);
-			str[0] = 0;
-			/* Build the family list string. Format: "x,y,z" */
-			entry = val->v.entry;
-			while (entry) {
-				CssValue *value = entry->value;
-				gchar *value_str = css_value_to_string (value);
-				strcat (str, value_str);
-				if (value_str)
-					g_free (value_str);
-				if (entry->next)
-					strcat (str, ",");
-				entry = entry->next;
-			}
-			html_style_set_font_family (style, str);
-			g_free (str);
+			html_style_set_font_family (style, families->str);
+			g_string_free (families, TRUE);
 		}
 		else {
 			gchar *value_str = css_value_to_string (val);
@@ -2358,40 +2347,6 @@ css_matcher_apply_rule (HtmlDocument *document, HtmlStyle *style, HtmlStyle *par
 	}
 }
 
-#if 0
-static void
-css_matcher_sheet_stream_write (HtmlStream *stream, const gchar *buffer, guint size, CssFetcherContext *context)
-{
-	if (!context->str)
-		context->str = g_string_new_len (buffer, size);
-	else
-		g_string_append_len (context->str, buffer, size);
-}
-
-static void
-css_matcher_sheet_stream_close (HtmlStream *stream, CssFetcherContext *context)
-{
-	CssStylesheet *ss;
-
-	if (html_stream_get_written (stream) != 0) {
-		ss = css_parser_parse_stylesheet (context->str->str, context->str->len);
-
-		context->stat->s.import_rule.fetched = TRUE;
-	
-		if (ss) {
-			context->stat->s.import_rule.sheet = ss;
-		}
-
-		g_string_free (context->str, TRUE);
-
-		html_document_restyle_views (context->doc);
-	}
-
-	g_free (context);
-}
-
-#endif
-
 static void
 css_matcher_apply_stylesheet (HtmlDocument *doc, CssStylesheet *ss, xmlNode *node, GList **declaration_list, gint type, HtmlAtom *pseudo)
 {
@@ -2408,27 +2363,6 @@ css_matcher_apply_stylesheet (HtmlDocument *doc, CssStylesheet *ss, xmlNode *nod
 				}
 			}
 			else if (!stat->s.import_rule.fetching) {
-#if 0
-				HtmlStream *stream;
-				CssFetcherContext *context = g_new0 (CssFetcherContext, 1);
-					
-				/* FIXME: Can we assume this? */
-				gchar *str = g_strndup (stat->s.import_rule.url->v.s->buffer,
-							stat->s.import_rule.url->v.s->len);
-				
-				stream = html_stream_new ((HtmlStreamWriteFunc)css_matcher_sheet_stream_write,
-							  (HtmlStreamCloseFunc)css_matcher_sheet_stream_close,
-							  context);
-				
-				context->stat = stat;
-				context->doc = doc;
-				
-				stat->s.import_rule.fetching = TRUE;
-				
-				gtk_signal_emit_by_name (GTK_OBJECT (doc), "url_requested", str, stream);
-				
-				g_free (str);
-#endif			
 			}
 		}
 		
@@ -2492,8 +2426,8 @@ css_matcher_html_to_css (HtmlDocument *document, HtmlStyle *style, xmlNode *n)
 		return;
 
 
-	if (strcasecmp (n->name, "td") == 0 ||
-	    strcasecmp (n->name, "th") == 0) {
+	if (strcasecmp ((const char *) n->name, "td") == 0 ||
+	    strcasecmp ((const char *) n->name, "th") == 0) {
 		DomNode *node = dom_Node_mkref (n);
 		
 		gint level = 4;
@@ -2530,9 +2464,9 @@ css_matcher_html_to_css (HtmlDocument *document, HtmlStyle *style, xmlNode *n)
 	if (n->properties == NULL)
 		return;
 	
-	if (strcasecmp (n->name, "table") == 0) {
+	if (strcasecmp ((const char *) n->name, "table") == 0) {
 
-		if ((str = xmlGetProp (n, "border"))) {
+		if ((str = (gchar *) xmlGetProp (n, BAD_CAST "border"))) {
 			gint border_width;
 			if (*str == 0)
 				border_width = 1;
@@ -2552,17 +2486,17 @@ css_matcher_html_to_css (HtmlDocument *document, HtmlStyle *style, xmlNode *n)
 			xmlFree (str);
 		}
 	}
-	if (strcasecmp (n->name, "img") == 0 || 
-	    strcasecmp (n->name, "applet") == 0 ||
-	    strcasecmp (n->name, "object") == 0) {
-		if ((str = xmlGetProp (n, "hspace"))) {
+	if (strcasecmp ((const char *) n->name, "img") == 0 || 
+	    strcasecmp ((const char *) n->name, "applet") == 0 ||
+	    strcasecmp ((const char *) n->name, "object") == 0) {
+		if ((str = (gchar *) xmlGetProp (n, BAD_CAST "hspace"))) {
 			HtmlLength length;
 			html_length_set_value (&length, atoi (str), HTML_LENGTH_FIXED);
 			html_style_set_padding_left (style, &length);
 			html_style_set_padding_right (style, &length);
 			xmlFree (str);
 		}
-		if ((str = xmlGetProp (n, "vspace"))) {
+		if ((str = (gchar *) xmlGetProp (n, BAD_CAST "vspace"))) {
 			HtmlLength length;
 			html_length_set_value (&length, atoi (str), HTML_LENGTH_FIXED);
 			html_style_set_padding_top (style, &length);
@@ -2570,8 +2504,8 @@ css_matcher_html_to_css (HtmlDocument *document, HtmlStyle *style, xmlNode *n)
 			xmlFree (str);
 		}
 	}
-	if (strcasecmp (n->name, "body") == 0) {
-		if ((str = xmlGetProp (n, "text"))) {
+	if (strcasecmp ((const char *) n->name, "body") == 0) {
+		if ((str = (gchar *) xmlGetProp (n, BAD_CAST "text"))) {
 			HtmlColor *color = html_color_new_from_name (str);
 			if (color) {
 				html_style_set_color (style, color);
@@ -2580,12 +2514,12 @@ css_matcher_html_to_css (HtmlDocument *document, HtmlStyle *style, xmlNode *n)
 			xmlFree (str);
 		}
 	}
-	else if (strcasecmp (n->name, "font") == 0) {
-		if ((str = xmlGetProp (n, "family"))) {		
+	else if (strcasecmp ((const char *) n->name, "font") == 0) {
+		if ((str = (gchar *) xmlGetProp (n, BAD_CAST "family"))) {		
 			html_style_set_font_family (style, str);
 			xmlFree (str);
 		}
-		if ((str = xmlGetProp (n, "size"))) {		
+		if ((str = (gchar *) xmlGetProp (n, BAD_CAST "size"))) {		
 
 			gint font_size;
 
@@ -2607,17 +2541,17 @@ css_matcher_html_to_css (HtmlDocument *document, HtmlStyle *style, xmlNode *n)
 	
 	/* convert align="left|right|center|justify" to "text-align:x"
 	   * Match against tr, td, th, thead, tfoot, tbody, div, p, h1, h2, h3, h4, h5, h6 */
-	else if ((strcasecmp ("tr", n->name) == 0) || 
-		 (strcasecmp ("td", n->name) == 0) || 
-		 (strcasecmp ("th", n->name) == 0) || 
-		 (strcasecmp ("thead", n->name) == 0) || 
-		 (strcasecmp ("tbody", n->name) == 0) || 
-		 (strcasecmp ("tfoot", n->name) == 0) || 
-		 (strcasecmp ("div", n->name) == 0) || 
-		 (strcasecmp ("p", n->name) == 0) || 
-		 (strlen (n->name) == 2 && tolower(n->name[0]) == 'h' && strchr ("123456", n->name[1]))) {
+	else if ((strcasecmp ("tr", (const char *) n->name) == 0) || 
+		 (strcasecmp ("td", (const char *) n->name) == 0) || 
+		 (strcasecmp ("th", (const char *) n->name) == 0) || 
+		 (strcasecmp ("thead", (const char *) n->name) == 0) || 
+		 (strcasecmp ("tbody", (const char *) n->name) == 0) || 
+		 (strcasecmp ("tfoot", (const char *) n->name) == 0) || 
+		 (strcasecmp ("div", (const char *) n->name) == 0) || 
+		 (strcasecmp ("p", (const char *) n->name) == 0) || 
+		 (strlen ((const char *) n->name) == 2 && tolower(n->name[0]) == 'h' && strchr ("123456", n->name[1]))) {
 
-		if ((str = xmlGetProp (n, "align"))) {
+		if ((str = (gchar *) xmlGetProp (n, BAD_CAST "align"))) {
 			if (strcasecmp (str, "left") == 0)
 				html_style_set_text_align (style, HTML_TEXT_ALIGN_LEFT);
 			else if (strcasecmp (str, "right") == 0)
@@ -2629,7 +2563,7 @@ css_matcher_html_to_css (HtmlDocument *document, HtmlStyle *style, xmlNode *n)
 			xmlFree (str);
 		}
 	}
-	if ((str = xmlGetProp (n, "color"))) {
+	if ((str = (gchar *) xmlGetProp (n, BAD_CAST "color"))) {
 		HtmlColor *color = html_color_new_from_name (str);
 		if (color) {
 			html_style_set_color (style, color);
@@ -2637,7 +2571,7 @@ css_matcher_html_to_css (HtmlDocument *document, HtmlStyle *style, xmlNode *n)
 		}
 		xmlFree (str);
 	}
-	if ((str = xmlGetProp (n, "bgcolor"))) {
+	if ((str = (gchar *) xmlGetProp (n, BAD_CAST "bgcolor"))) {
 		HtmlColor *color = html_color_new_from_name (str);
 		if (color) {
 			html_style_set_background_color (style, color);
@@ -2645,7 +2579,7 @@ css_matcher_html_to_css (HtmlDocument *document, HtmlStyle *style, xmlNode *n)
 		}
 		xmlFree (str);
 	}
-	if ((str = xmlGetProp (n, "background"))) {
+	if ((str = (gchar *) xmlGetProp (n, BAD_CAST "background"))) {
 		HtmlImage *image;
 
 		image = html_image_factory_get_image (document->image_factory, str);
@@ -2654,7 +2588,7 @@ css_matcher_html_to_css (HtmlDocument *document, HtmlStyle *style, xmlNode *n)
 		g_object_unref (G_OBJECT(image));
 		xmlFree (str);
 	}
-	if ((str = xmlGetProp (n, "width"))) {
+	if ((str = (gchar *) xmlGetProp (n, BAD_CAST "width"))) {
 		HtmlLength length;
 
 		str = g_strchug (str);
@@ -2668,7 +2602,7 @@ css_matcher_html_to_css (HtmlDocument *document, HtmlStyle *style, xmlNode *n)
 
 		xmlFree (str);
 	}
-	if ((str = xmlGetProp (n, "height"))) {
+	if ((str = (gchar *) xmlGetProp (n, BAD_CAST "height"))) {
 		HtmlLength length;
 
 		str = g_strchug (str);
@@ -2695,39 +2629,39 @@ css_matcher_html_to_css_after (HtmlStyle *style, xmlNode *n)
 	if (n->properties == NULL)
 		return;
 
-	if (strcasecmp ("body", n->name) == 0) {
-		if ((str = xmlGetProp (n, "leftmargin"))) {
+	if (strcasecmp ("body", (const char *) n->name) == 0) {
+		if ((str = (gchar *) xmlGetProp (n, BAD_CAST "leftmargin"))) {
 			HtmlLength length;
 			html_length_set_value (&length, atoi (str), HTML_LENGTH_FIXED);
 			html_style_set_margin_left (style, &length);
 			xmlFree (str);
 		}
-		if ((str = xmlGetProp (n, "rightmargin"))) {
+		if ((str = (gchar *) xmlGetProp (n, BAD_CAST "rightmargin"))) {
 			HtmlLength length;
 			html_length_set_value (&length, atoi (str), HTML_LENGTH_FIXED);
 			html_style_set_margin_right (style, &length);
 			xmlFree (str);
 		}
-		if ((str = xmlGetProp (n, "topmargin"))) {
+		if ((str = (gchar *) xmlGetProp (n, BAD_CAST "topmargin"))) {
 			HtmlLength length;
 			html_length_set_value (&length, atoi (str), HTML_LENGTH_FIXED);
 			html_style_set_margin_top (style, &length);
 			xmlFree (str);
 		}
-		if ((str = xmlGetProp (n, "bottommargin"))) {
+		if ((str = (gchar *) xmlGetProp (n, BAD_CAST "bottommargin"))) {
 			HtmlLength length;
 			html_length_set_value (&length, atoi (str), HTML_LENGTH_FIXED);
 			html_style_set_margin_bottom (style, &length);
 			xmlFree (str);
 		}
-		if ((str = xmlGetProp (n, "marginwidth"))) {
+		if ((str = (gchar *) xmlGetProp (n, BAD_CAST "marginwidth"))) {
 			HtmlLength length;
 			html_length_set_value (&length, atoi (str), HTML_LENGTH_FIXED);
 			html_style_set_margin_left (style, &length);
 			html_style_set_margin_right (style, &length);
 			xmlFree (str);
 		}
-		if ((str = xmlGetProp (n, "marginheight"))) {
+		if ((str = (gchar *) xmlGetProp (n, BAD_CAST "marginheight"))) {
 			HtmlLength length;
 			html_length_set_value (&length, atoi (str), HTML_LENGTH_FIXED);
 			html_style_set_margin_top (style, &length);
@@ -2735,15 +2669,16 @@ css_matcher_html_to_css_after (HtmlStyle *style, xmlNode *n)
 			xmlFree (str);
 		}
 	}
-	if (strcasecmp ("table", n->name) == 0) {
-		if ((str = xmlGetProp (n, "align"))) {
+	if (strcasecmp ("table", (const char *) n->name) == 0) {
+		/* A table that a style sheet made a block doesn't float */
+		if (style->display != HTML_DISPLAY_BLOCK && (str = (gchar *) xmlGetProp (n, BAD_CAST "align"))) {
 			if (strcasecmp (str, "left") == 0)
 				style->Float = HTML_FLOAT_LEFT;
 			else if (strcasecmp (str, "right") == 0)
 			style->Float = HTML_FLOAT_RIGHT;
 			xmlFree (str);
 		}
-		if ((str = xmlGetProp (n, "cellspacing"))) {
+		if ((str = (gchar *) xmlGetProp (n, BAD_CAST "cellspacing"))) {
 			gint spacing = atoi (str);
 			html_style_set_border_spacing (style, spacing, spacing);
 			xmlFree (str);
@@ -2787,10 +2722,10 @@ css_matcher_get_style (HtmlDocument *doc, HtmlStyle *parent_style, xmlNode *node
 	}
 		
 	/* FIXME: Should we look at namespaces here, yes, but probably global namespaces */
-	prop = xmlGetProp (node, "style");
+	prop = xmlGetProp (node, BAD_CAST "style");
 	
 	if (prop) {
-		CssRuleset *rs = css_parser_parse_style_attr (prop, strlen (prop));
+		CssRuleset *rs = css_parser_parse_style_attr ((const gchar *) prop, strlen ((const char *) prop));
 		gint i;
 		
 		if (rs) {

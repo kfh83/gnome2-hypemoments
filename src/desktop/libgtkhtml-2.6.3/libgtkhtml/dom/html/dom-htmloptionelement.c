@@ -128,13 +128,15 @@ dom_html_option_element_new_character_data (DomHTMLOptionElement *option)
 }
 
 static void
-dom_html_option_element_init (DomHTMLOptionElement *option)
+dom_html_option_element_init (GTypeInstance *g_option, gpointer g_class)
 {
 }
 
 static void
-dom_html_option_element_class_init (GObjectClass *klass)
+dom_html_option_element_class_init (gpointer g_klass, gpointer data)
 {
+	GObjectClass *klass = g_klass;
+
 	DomHTMLElementClass *htmlelement_class = (DomHTMLElementClass *)klass;
 
 	htmlelement_class->parse_html_properties = parse_html_properties;
@@ -150,12 +152,12 @@ dom_html_option_element_get_type (void)
 			sizeof (DomHTMLOptionElementClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) dom_html_option_element_class_init,
+			dom_html_option_element_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (DomHTMLOptionElement),
 			16,   /* n_preallocs */
-			(GInstanceInitFunc) dom_html_option_element_init,
+			dom_html_option_element_init, NULL
 		};
 
 		dom_html_option_element_type = g_type_register_static (DOM_TYPE_HTML_ELEMENT, 

@@ -231,8 +231,6 @@ html_default_style_new (void)
 	HtmlStyleBorder *border = html_style_border_new ();
 	HtmlStyleOutline *outline = html_style_outline_new ();
 	GtkStyle *gtk_style;
-	gchar *font_name;
-	GtkSettings *settings;
 	PangoFontDescription *font_desc;
 	const gchar *family;
 	gfloat size;
@@ -416,7 +414,7 @@ HtmlStyleChange
 html_style_compare (const HtmlStyle *s1, const HtmlStyle *s2)
 {
 	/* RECREATE begin */
-	if (s1->display != s1->display)
+	if (s1->display != s2->display)
 		return HTML_STYLE_CHANGE_RECREATE;
 	/* RECREATE end */
 
@@ -482,18 +480,11 @@ html_style_compare (const HtmlStyle *s1, const HtmlStyle *s2)
 	COMPARE_RELAYOUT_LENGTH (inherited->text_indent);
 	if (strcmp (s1->inherited->font_spec->family, s2->inherited->font_spec->family) != 0)
 		return HTML_STYLE_CHANGE_RELAYOUT;
-#if 0
-	if (html_font_description_equal (s1->inherited->font_spec, s2->inherited->font_spec) == FALSE)
-		return HTML_STYLE_CHANGE_RELAYOUT;
-#endif
 	/* RELAYOUT end */
 
 	/* REPAINT begin */
 	if (html_color_equal (&s1->background->color, &s2->background->color) == FALSE)
 		return HTML_STYLE_CHANGE_REPAINT;
-#if 0
-	COMPARE_REPAINT (background->image);
-#endif
 	COMPARE_REPAINT (background->repeat);
 	COMPARE_REPAINT_COLOR (inherited->color);
 	COMPARE_REPAINT_COLOR (border->top.color);

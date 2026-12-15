@@ -24,7 +24,7 @@
 #include "htmlboxblocktextaccessible.h"
 #include <libgail-util/gail-util.h>
 
-static void     html_box_block_text_accessible_class_init      (HtmlBoxBlockAccessibleClass *klass);
+static void     html_box_block_text_accessible_class_init (gpointer g_klass, gpointer data);
 static void     html_box_block_text_accessible_finalize        (GObject   *object);
 static void     html_box_block_text_accessible_real_initialize (AtkObject *object,
                                                                 gpointer  data);
@@ -35,7 +35,7 @@ static AtkRelationSet* html_box_block_text_accessible_ref_relation_set
                                                                (AtkObject *obj)
 ;
 
-static void     html_box_block_text_accessible_text_interface_init (AtkTextIface	*iface);
+static void     html_box_block_text_accessible_text_interface_init (gpointer g_iface, gpointer data);
 static gchar*   html_box_block_text_accessible_get_text            (AtkText             *text,
                                                                     gint                start_offset,
                                                                     gint                end_offset);
@@ -124,7 +124,7 @@ html_box_block_text_accessible_get_type (void)
 			sizeof (HtmlBoxBlockTextAccessibleClass),
 			(GBaseInitFunc) NULL, /* base init */
 			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) html_box_block_text_accessible_class_init,
+			html_box_block_text_accessible_class_init,
 			(GClassFinalizeFunc) NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (HtmlBoxBlockTextAccessible),
@@ -134,7 +134,7 @@ html_box_block_text_accessible_get_type (void)
 		};
 
 		static const GInterfaceInfo atk_text_info = {
-			(GInterfaceInitFunc) html_box_block_text_accessible_text_interface_init,
+			html_box_block_text_accessible_text_interface_init,
           		(GInterfaceFinalizeFunc) NULL,
 			NULL
 		};
@@ -160,8 +160,10 @@ html_box_block_text_accessible_new (GObject *obj)
 }
 
 static void
-html_box_block_text_accessible_class_init (HtmlBoxBlockAccessibleClass *klass)
+html_box_block_text_accessible_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlBoxBlockAccessibleClass *klass = g_klass;
+
 	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
 
@@ -282,7 +284,6 @@ ref_previous_object (AtkObject *obj)
 	AtkObject *prev;
 	AtkObject *tmp;
 	gint index;
-	gint n_children;
 
 	index = atk_object_get_index_in_parent (obj);
 	parent= atk_object_get_parent (obj);
@@ -290,7 +291,7 @@ ref_previous_object (AtkObject *obj)
 		return NULL;
 
 	if (index > 0) {
-		n_children = atk_object_get_n_accessible_children (obj);
+		atk_object_get_n_accessible_children (obj);
 		prev = atk_object_ref_accessible_child (parent, index - 1);
 		tmp = ref_last_child (prev);
 		if (tmp) {
@@ -306,7 +307,7 @@ ref_previous_object (AtkObject *obj)
 				return NULL;
 
 			if (index > 0) {
-				n_children = atk_object_get_n_accessible_children (obj);
+				atk_object_get_n_accessible_children (obj);
 				prev = atk_object_ref_accessible_child (parent, index - 1);
 				tmp = ref_last_child (prev);
 				if (tmp) {
@@ -407,8 +408,10 @@ html_box_block_text_accessible_ref_relation_set (AtkObject *obj)
 }
 
 static void
-html_box_block_text_accessible_text_interface_init (AtkTextIface *iface)
+html_box_block_text_accessible_text_interface_init (gpointer g_iface, gpointer data)
 {
+	AtkTextIface *iface = g_iface;
+
  	g_return_if_fail (iface != NULL);
 
 	iface->get_text = html_box_block_text_accessible_get_text;
@@ -495,9 +498,9 @@ html_box_block_text_accessible_get_character_at_offset (AtkText *text,
 	gchar *index;
 	gunichar unichar;
 
-	g_return_val_if_fail (text != NULL, NULL);
+	g_return_val_if_fail (text != NULL, 0);
 	block = HTML_BOX_BLOCK_TEXT_ACCESSIBLE (text);
-	g_return_val_if_fail (block->priv->textutil != NULL, NULL);
+	g_return_val_if_fail (block->priv->textutil != NULL, 0);
 	buffer = block->priv->textutil->buffer;
 	if (offset >= gtk_text_buffer_get_char_count (buffer))
 		return '\0';
@@ -518,7 +521,7 @@ html_box_block_text_accessible_get_character_count (AtkText *text)
 	HtmlBoxBlockTextAccessible *block;
 	GtkTextBuffer *buffer;
 
-	g_return_val_if_fail (text != NULL, NULL);
+	g_return_val_if_fail (text != NULL, 0);
 	block = HTML_BOX_BLOCK_TEXT_ACCESSIBLE (text);
 	g_return_val_if_fail (block->priv->textutil, 0);
 	buffer = block->priv->textutil->buffer;
@@ -597,8 +600,6 @@ html_box_block_text_accessible_set_caret_offset (AtkText *text,
                                                  gint    offset)
 {
 	HtmlBoxBlockTextAccessible *block;
-	GtkTextBuffer *buffer;
-	GtkTextIter pos_itr;
 
 	g_return_val_if_fail (HTML_BOX_BLOCK_TEXT_ACCESSIBLE (text), FALSE);
 	block = HTML_BOX_BLOCK_TEXT_ACCESSIBLE (text);
@@ -771,7 +772,7 @@ html_box_block_text_accessible_get_character_extents (AtkText      *text,
 	GdkRectangle rect;
 	gint real_offset;
 
-	atk_component_get_position (ATK_COMPONENT (text), &real_x, &real_y,
+	atk_component_get_extents (ATK_COMPONENT (text), &real_x, &real_y, NULL, NULL,
 				    coords);
 
 	atk_gobj = ATK_GOBJECT_ACCESSIBLE (text);
@@ -840,7 +841,6 @@ html_box_block_text_accessible_get_default_attributes (AtkText *text)
 	gint len;
 	gint int_value;
 	gchar *value;
-	GSList *attr;
 
 	atk_gobj = ATK_GOBJECT_ACCESSIBLE (text);
 	g_obj = atk_gobject_accessible_get_object (atk_gobj);
@@ -998,7 +998,7 @@ html_box_block_text_accessible_get_default_attributes (AtkText *text)
 	attrib_set = gail_misc_add_attribute (attrib_set,
 					      ATK_TEXT_ATTR_PIXELS_ABOVE_LINES,
 					      value);
-	value = g_strdup_printf (atk_text_attribute_get_value (ATK_TEXT_ATTR_EDITABLE, 0));
+	value = g_strdup (atk_text_attribute_get_value (ATK_TEXT_ATTR_EDITABLE, 0));
 	attrib_set = gail_misc_add_attribute (attrib_set,
 					      ATK_TEXT_ATTR_EDITABLE,
 					      value);
@@ -1006,7 +1006,7 @@ html_box_block_text_accessible_get_default_attributes (AtkText *text)
 		int_value = 0;
 	else
 		int_value = 1;
-	value = g_strdup_printf (atk_text_attribute_get_value (ATK_TEXT_ATTR_INVISIBLE, int_value));
+	value = g_strdup (atk_text_attribute_get_value (ATK_TEXT_ATTR_INVISIBLE, int_value));
 	attrib_set = gail_misc_add_attribute (attrib_set,
 					      ATK_TEXT_ATTR_INVISIBLE,
 					      value);
@@ -1086,7 +1086,6 @@ static HtmlBoxText*
 find_next_text (HtmlBox *root, HtmlBox *last)
 {
 	HtmlBox *box;
-	HtmlBox *child;
 	HtmlBoxText *text;
 
 	if (last == NULL)
@@ -1119,7 +1118,6 @@ html_box_block_text_accessible_get_selection (AtkText *text,
 	AtkGObjectAccessible *atk_gobj;
 	GObject *g_obj;
 	HtmlBox *box;
-	HtmlBox *next;
 	HtmlBoxText *box_text;
 	gint start_index;
 	gchar *text_chars;
@@ -1169,7 +1167,6 @@ html_box_block_text_accessible_add_selection (AtkText *text,
 	GObject *g_obj;
 	HtmlBoxText *start_text, *end_text, *box_text;
 	HtmlBox *box;
-	HtmlBox *next;
 	GtkWidget *view;
 	gchar *text_chars;
 	gint start_offset, end_offset;
@@ -1277,7 +1274,7 @@ static gboolean is_text_in_line (HtmlBox       *root,
                                  HtmlBox       *anchor,
                                  GailOffsetType function)
 {
-	gboolean is_in_line;
+	gboolean is_in_line = FALSE;
 	gint anchor_y;
 	gint root_y;
 	gint delta = 1;
@@ -1382,7 +1379,6 @@ get_text_near_offset (AtkText          *text,
 		AtkGObjectAccessible *atk_gobj;
 		GObject *g_obj;
 		HtmlBox *top_box;
-		gchar 	*text_chars;
 
 		atk_gobj = ATK_GOBJECT_ACCESSIBLE (text);
 		g_obj = atk_gobject_accessible_get_object (atk_gobj);

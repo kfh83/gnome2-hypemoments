@@ -50,7 +50,7 @@ dom_event_listener_get_type (void)
 			NULL, /* class_data */
 			0,
 			0,   /* n_preallocs */
-			NULL
+			NULL, NULL
 		};
 
 		dom_event_listener_type = g_type_register_static (G_TYPE_INTERFACE, "DomEventListener", &dom_event_listener_info, 0);

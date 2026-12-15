@@ -49,6 +49,9 @@ struct _HtmlBoxImage {
 	GdkPixbuf *scaled_pixbuf;
 	gboolean updated;
 	HtmlView *view;
+
+	/* The sizes of the last two layouts, newest first */
+	gint last_width[2], last_height[2];
 };
 
 struct _HtmlBoxImageClass {

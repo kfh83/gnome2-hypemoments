@@ -44,14 +44,18 @@ dom_event_listener_signal_handleEvent (DomEventListener *listener, DomEvent *eve
 }
 
 static void
-dom_event_listener_signal_event_listener_init (DomEventListenerIface *iface)
+dom_event_listener_signal_event_listener_init (gpointer g_iface, gpointer data)
 {
+	DomEventListenerIface *iface = g_iface;
+
 	iface->handleEvent = dom_event_listener_signal_handleEvent;
 }
 
 static void
-dom_event_listener_signal_class_init (GObjectClass *klass)
+dom_event_listener_signal_class_init (gpointer g_klass, gpointer data)
 {
+	GObjectClass *klass = g_klass;
+
 	signals[EVENT] = g_signal_new ("event",
 				       G_OBJECT_CLASS_TYPE (klass),
 				       G_SIGNAL_RUN_FIRST,
@@ -73,16 +77,16 @@ dom_event_listener_signal_get_type (void)
 			sizeof (DomEventListenerSignalClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) dom_event_listener_signal_class_init,
+			dom_event_listener_signal_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (GObject),
 			16,   /* n_preallocs */
-			NULL,
+			NULL, NULL
 		};
 
 		static const GInterfaceInfo dom_event_listener_info = {
-			(GInterfaceInitFunc) dom_event_listener_signal_event_listener_init,
+			dom_event_listener_signal_event_listener_init,
 			NULL,
 			NULL
 		};

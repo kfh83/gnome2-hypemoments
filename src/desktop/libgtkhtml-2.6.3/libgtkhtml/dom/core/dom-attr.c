@@ -34,7 +34,7 @@
 DomString *
 dom_Attr__get_name (DomAttr *attr)
 {
-	return g_strdup (DOM_NODE (attr)->xmlnode->name);
+	return g_strdup ((const char *) DOM_NODE (attr)->xmlnode->name);
 }
 
 /**
@@ -51,7 +51,7 @@ dom_Attr__get_value (DomAttr *attr)
 	DomString *result;
 	xmlNode *node = DOM_NODE (attr)->xmlnode;
 	
-	result = xmlNodeListGetString(node->parent->doc, node->children, 1);
+	result = (DomString *) xmlNodeListGetString(node->parent->doc, node->children, 1);
 
 	if (result == NULL)
 		return g_strdup ("");
@@ -72,7 +72,7 @@ dom_Attr__set_value (DomAttr *attr, const DomString *value, DomException *exc)
 {
 	xmlSetProp (DOM_NODE (attr)->xmlnode->parent,
 		    DOM_NODE (attr)->xmlnode->name,
-		    value);
+		    BAD_CAST value);
 }
 
 /**
@@ -114,26 +114,4 @@ dom_attr_init (DomAttr *attr)
 {
 }
 
-GType
-dom_attr_get_type (void)
-{
-	static GType dom_attr_type = 0;
-
-	if (!dom_attr_type) {
-		static const GTypeInfo dom_attr_info = {
-			sizeof (DomAttrClass),
-			NULL, /* base_init */
-			NULL, /* base_finalize */
-			(GClassInitFunc) dom_attr_class_init,
-			NULL, /* class_finalize */
-			NULL, /* class_data */
-			sizeof (DomAttr),
-			16,   /* n_preallocs */
-			(GInstanceInitFunc) dom_attr_init,
-		};
-
-		dom_attr_type = g_type_register_static (DOM_TYPE_NODE, "DomAttr", &dom_attr_info, 0);
-	}
-
-	return dom_attr_type;
-}
+G_DEFINE_TYPE (DomAttr, dom_attr, DOM_TYPE_NODE)

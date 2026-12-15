@@ -27,12 +27,12 @@
 #include "layout/html/htmlembedded.h"
 
 static void
-html_box_embedded_object_class_init (HtmlBoxClass *klass)
+html_box_embedded_object_class_init (gpointer g_klass, gpointer data)
 {
 }
 
 static void
-html_box_embedded_object_init (HtmlBoxEmbeddedObject *object)
+html_box_embedded_object_init (GTypeInstance *g_object, gpointer g_class)
 {
 }
 
@@ -46,12 +46,12 @@ html_box_embedded_object_get_type (void)
 			sizeof (HtmlBoxEmbeddedObjectClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) html_box_embedded_object_class_init,		       
+			html_box_embedded_object_class_init,		       
 			NULL,
 			NULL,
 			sizeof (HtmlBoxEmbeddedObject),
 			16, 
-			(GInstanceInitFunc) html_box_embedded_object_init
+			html_box_embedded_object_init, NULL
 		};
 		
 		html_type = g_type_register_static (HTML_TYPE_BOX_EMBEDDED, "HtmlBoxEmbeddedObject", &type_info, 0);

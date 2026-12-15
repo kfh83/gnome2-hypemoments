@@ -642,7 +642,7 @@ html_view_set_layout (HtmlView *view, const gchar *text)
 		pango_layout_set_text (layout, text, -1);
 }
 
-void
+static void
 add_text (HtmlBox *box, GString *str)
 {
 	HtmlBox *child;
@@ -1137,9 +1137,7 @@ html_view_move_backward_word (HtmlView *view, gint start)
 	gint new_pos = start;
 	PangoLogAttr *log_attrs;
 	gint n_attrs;
-	HtmlBoxText *text;
 	gint box_offset;
-	const char *char_text;
 
 	html_view_setup_layout (view);
 	layout = html_view_get_layout (view);
@@ -1148,7 +1146,7 @@ html_view_move_backward_word (HtmlView *view, gint start)
 
 	new_pos--;
 	box_offset = new_pos;
-	text = html_view_get_box_text_for_offset (view, &box_offset, FALSE);
+	html_view_get_box_text_for_offset (view, &box_offset, FALSE);
 	box_offset = new_pos - box_offset;
 	/* Find the previous word beginning or start of current box*/
 	while (new_pos > 0 && (!log_attrs[new_pos].is_word_start &&
@@ -1200,7 +1198,6 @@ static void
 html_view_get_virtual_cursor_pos (HtmlView *view, gint *x, gint *y)
 {
 	gint virtual_x, virtual_y;
-	gint cursor_x, cursor_y;
 	GdkRectangle pos;
 
 	virtual_x = html_view_get_virtual_cursor_x (view);
@@ -1446,7 +1443,6 @@ html_view_move_cursor_by_line (HtmlView *view, gint count, gint x_pos, gint *off
 {
 	HtmlBoxText *text;
 	HtmlBox *box;
-	HtmlBox *last_box;
 	gint tmp_offset;
 	gint y, height;
 	gint old_y, old_height;
@@ -1502,9 +1498,7 @@ get_end_text_offset (HtmlView *view, gint *pos)
 {
 	HtmlBox *box;
 	HtmlBoxText *text;
-	HtmlBoxText *temp;
 	gint offset;
-	gint temp_offset;
 	gchar *char_text;
 	gint len;
 
@@ -1524,8 +1518,6 @@ get_end_text_offset (HtmlView *view, gint *pos)
 			char_text = html_box_text_get_text (text, &len);
 			len = g_utf8_strlen (char_text, len);
 			html_view_get_offset_for_box_text (view, text, &offset);
-			temp_offset = offset;
-			temp = html_view_get_box_text_for_offset (view, &temp_offset, FALSE);
 			offset += len;
 			*pos = offset;
 			return HTML_BOX (text);
@@ -1569,7 +1561,7 @@ html_view_scroll_pages (HtmlView *view, gint count, gboolean extend_selection)
 	HtmlBox *box;
 	HtmlBoxText *text;
 	GtkAdjustment *adj;
-	gint x, y, height;
+	gint y;
 	gdouble new_value;
 	gdouble old_value;
 	gint cursor_x_pos;
@@ -1671,11 +1663,6 @@ html_view_scroll_to_node (HtmlView *view, DomNode *node, HtmlViewScrollToType ty
 	}
 
 
-#if 0
-	g_print ("%d %d %d\n", (gint)adj->value, y, (gint)(adj->value + adj->page_size));
-	
-	if (adj->value < y || adj->value + adj->page_size > y) 
-#endif
 }
 
 static void
@@ -1908,7 +1895,7 @@ html_view_insert_node (HtmlView *view, DomNode *node)
 
 	g_assert (node->style != NULL);
 
-	new_box = html_box_factory_new_box (view, node);
+	new_box = html_box_factory_new_box (view, node, FALSE);
 	
 	if (new_box) {
 
@@ -1990,6 +1977,10 @@ html_view_removed (HtmlDocument *document, DomNode *node, HtmlView *view)
 		html_box_set_unrelayouted_up (box->parent);		
 
 	if (box) {
+		/* The selection may hold boxes of this subtree */
+		if (view->sel_list)
+			html_selection_clear (view);
+
 		if (box->children)
 			html_view_layout_tree_free (view, box->children);
 
@@ -2127,6 +2118,48 @@ html_view_style_updated (HtmlDocument *document, DomNode *node, HtmlStyleChange 
 	}	
 
 	switch (style_change) {
+	case HTML_STYLE_CHANGE_RECREATE: {
+		HtmlBox *new_box;
+
+		/* A node with display: none keeps its box */
+		if (!style || style->display == HTML_DISPLAY_NONE)
+			break;
+
+		new_box = html_box_factory_new_box (view, node, TRUE);
+		g_assert (new_box);
+
+		new_box->dom_node = node;
+		g_object_add_weak_pointer (G_OBJECT (node), (gpointer *) &(new_box->dom_node));
+		html_box_handle_html_properties (new_box, node->xmlnode);
+
+		/* Put the new box in the old one's place and move the children over */
+		new_box->next = box->next;
+		new_box->prev = box->prev;
+		new_box->parent = box->parent;
+		if (box->parent && box->parent->children == box)
+			box->parent->children = new_box;
+		if (box->next)
+			box->next->prev = new_box;
+		if (box->prev)
+			box->prev->next = new_box;
+
+		while (box->children) {
+			HtmlBox *child = box->children;
+
+			box->children = child->next;
+			html_box_append_child (new_box, child);
+		}
+
+		if (view->root == box)
+			view->root = new_box;
+
+		html_view_remove_layout_box (view, node);
+		g_object_unref (box);
+
+		html_view_add_layout_box (view, node, new_box);
+		html_view_relayout_callback (document, node, view);
+		break;
+	}
 	case HTML_STYLE_CHANGE_REPAINT:
 		html_view_repaint_callback (document, node, view);
 		break;
@@ -2227,6 +2260,20 @@ html_view_size_allocate (GtkWidget *widget, GtkAllocation *allocation)
 	html_view_relayout (view);
 }
 
+/* The painter draws on the window that unrealizing destroys */
+static void
+html_view_unrealize (GtkWidget *widget)
+{
+	HtmlView *view = HTML_VIEW (widget);
+
+	if (view->painter) {
+		g_object_unref (view->painter);
+		view->painter = NULL;
+	}
+
+	GTK_WIDGET_CLASS (parent_class)->unrealize (widget);
+}
+
 static void
 html_view_realize (GtkWidget *widget)
 {
@@ -2240,9 +2287,7 @@ html_view_realize (GtkWidget *widget)
 	 * GtkLayout uses the bg color for background but we want
 	 * to use base color.
 	 */	
-	widget->style = gtk_style_copy (widget->style);
-	widget->style->bg[GTK_STATE_NORMAL] = 
-		widget->style->base[GTK_STATE_NORMAL];
+	gtk_widget_modify_bg (widget, GTK_STATE_NORMAL, &widget->style->base[GTK_STATE_NORMAL]);
 	/*
 	 * Store the font size so we can adjust size of HtmlFontSpecification
 	 * if the size changes.
@@ -2421,7 +2466,7 @@ html_view_key_press (GtkWidget *widget, GdkEventKey *event)
 
 
 static void
-focus_element_destroyed (gpointer data)
+focus_element_destroyed (gpointer data, GObject *where_the_object_was)
 {
 	g_object_set_data (G_OBJECT (data), "saved-focus", NULL);
 }
@@ -2448,7 +2493,7 @@ html_view_destroy (GtkObject *object)
 	saved_focus = g_object_get_data (G_OBJECT (view), "saved-focus");
 	if (saved_focus) {
 		g_object_weak_unref (G_OBJECT (saved_focus),
-			   	     (GWeakNotify) focus_element_destroyed,
+			   	     focus_element_destroyed,
 				     view);
 		g_object_set_data (G_OBJECT (view), "saved-focus", NULL);
 	}
@@ -2457,6 +2502,7 @@ html_view_destroy (GtkObject *object)
 		html_view_disconnect_document (view, view->document);
 		g_object_unref (view->document);
 		view->document = NULL;
+		html_view_layout_tree_free (view, view->root);
 	}
 
 	if (view->node_table) {
@@ -2487,7 +2533,6 @@ static gboolean
 html_view_focus (GtkWidget *widget, GtkDirectionType direction)
 {
 	HtmlView *view = HTML_VIEW (widget);
-	HtmlBox *box;
 	DomElement *new_focus_element = NULL;
 
         if (view->document == NULL || view->document->dom_document == NULL) {
@@ -2891,8 +2936,10 @@ html_view_zoom_reset (HtmlView *view)
 }
 
 static void
-html_view_class_init (HtmlViewClass *klass)
+html_view_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlViewClass *klass = g_klass;
+
 	GObjectClass *object_class = (GObjectClass *)klass;
 	GtkObjectClass *gtkobject_class = (GtkObjectClass *)klass;
 	GtkWidgetClass *widget_class = (GtkWidgetClass *)klass;
@@ -2910,6 +2957,7 @@ html_view_class_init (HtmlViewClass *klass)
 	
 	widget_class->size_allocate = html_view_size_allocate;
 	widget_class->realize = html_view_realize;
+	widget_class->unrealize = html_view_unrealize;
 	widget_class->expose_event = html_view_expose;
 	widget_class->motion_notify_event = html_view_motion_notify;
 	widget_class->button_press_event = html_view_button_press;
@@ -3037,14 +3085,16 @@ html_view_class_init (HtmlViewClass *klass)
 }
 
 static void
-html_view_abstract_view_init (DomAbstractViewIface *iface)
+html_view_abstract_view_init (gpointer g_iface, gpointer data)
 {
 	
 }
 
 static void
-html_view_init (HtmlView *view)
+html_view_init (GTypeInstance *g_view, gpointer g_class)
 {
+	HtmlView *view = (HtmlView *) g_view;
+
 	GTK_WIDGET_SET_FLAGS (view, GTK_CAN_FOCUS);
 	  
 	view->node_table = g_hash_table_new (g_direct_hash, g_direct_equal);
@@ -3067,16 +3117,16 @@ html_view_get_type (void)
 			sizeof (HtmlViewClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) html_view_class_init,
+			html_view_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (HtmlView),
 			16,   /* n_preallocs */
-			(GInstanceInitFunc) html_view_init,
+			html_view_init, NULL
 		};
 
 		static const GInterfaceInfo dom_abstract_view_info = {
-			(GInterfaceInitFunc) html_view_abstract_view_init,
+			html_view_abstract_view_init,
 			NULL,
 			NULL
 		};
@@ -3104,7 +3154,7 @@ html_view_update_box_style_size (HtmlBox *root, gfloat adjust, gint focus_width,
 
 			font_spec = style->inherited->font_spec;
 			if (font_spec) {
-				gint i;
+				guint i;
 				gboolean found = FALSE;
 
 				for (i = 0; i < done->len; i++) {
@@ -3143,9 +3193,11 @@ html_view_style_set (GtkWidget *widget, GtkStyle *previous_style)
 				      "focus-line-width", &focus_width,
 				      NULL);
 
-
- 		widget->style->bg[GTK_STATE_NORMAL] =
- 			widget->style->base[GTK_STATE_NORMAL];
+		/* Changing the background sets the style again, and the second time the colors are equal */
+		if (!gdk_color_equal (&widget->style->bg[GTK_STATE_NORMAL], &widget->style->base[GTK_STATE_NORMAL])) {
+			gtk_widget_modify_bg (widget, GTK_STATE_NORMAL, &widget->style->base[GTK_STATE_NORMAL]);
+			return;
+		}
 		fsize = pango_font_description_get_size (widget->style->font_desc) / (gfloat) PANGO_SCALE;
 		new_isize = (gint) fsize;
 		old_isize = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (widget), "html-view-font-size"));
@@ -3211,11 +3263,11 @@ html_view_set_saved_focus (HtmlView *view)
 	saved_focus = g_object_get_data (G_OBJECT (view), "saved-focus");
 	if (saved_focus) {
 		g_object_weak_unref (G_OBJECT (saved_focus),
-				     (GWeakNotify) focus_element_destroyed,
+				     focus_element_destroyed,
 				     view);
 	}
 	g_object_weak_ref (G_OBJECT (view->document->focus_element),
-			   (GWeakNotify) focus_element_destroyed,
+			   focus_element_destroyed,
 			   view);
 	g_object_set_data (G_OBJECT (view), "saved-focus", view->document->focus_element);
 }
@@ -3228,7 +3280,7 @@ html_view_get_and_unset_saved_focus (HtmlView *view)
 	saved_focus = g_object_get_data (G_OBJECT (view), "saved-focus");
 	if (saved_focus) {
 		g_object_weak_unref (G_OBJECT (saved_focus),
-				     (GWeakNotify) focus_element_destroyed,
+				     focus_element_destroyed,
 				     view);
 		g_object_set_data (G_OBJECT (view), "saved-focus", NULL);
 		return DOM_ELEMENT (saved_focus);

@@ -101,12 +101,6 @@ html_document_restyle_node (HtmlDocument *document, DomNode *node, HtmlAtom *pse
 		style_change = html_style_compare (node->style, new_style);
 		
 		if (style_change != HTML_STYLE_CHANGE_NONE) {
-			
-			/* FIXME: Workaround bug #199, we don't support recreation
-			 * of dom nodes and layout boxes / jonas
-			 */
-			new_style->display = node->style->display;
-
 			html_style_ref (new_style);
 			html_style_unref (node->style);
 			node->style = new_style;
@@ -156,11 +150,11 @@ html_document_node_inserted_traverser (HtmlDocument *document, DomNode *node)
 		HtmlStyle *style, *parent_style;
 		
 		/* First, check for some special nodes that may be of interest */
-		if (strcasecmp (node->xmlnode->name, "link") == 0) {
-			gchar *str = xmlGetProp (node->xmlnode, "rel");
+		if (strcasecmp ((const char *) node->xmlnode->name, "link") == 0) {
+			gchar *str = (gchar *) xmlGetProp (node->xmlnode, BAD_CAST "rel");
 			
 			if (str && (strcasecmp (str, "stylesheet") == 0)) {
-				gchar *url = xmlGetProp (node->xmlnode, "href");
+				gchar *url = (gchar *) xmlGetProp (node->xmlnode, BAD_CAST "href");
 				
 				if (url) {
 					HtmlStream *stream = html_stream_buffer_new (html_document_stylesheet_stream_close, document);
@@ -172,35 +166,35 @@ html_document_node_inserted_traverser (HtmlDocument *document, DomNode *node)
 			if (str)
 				xmlFree (str);
 		}
-		else if (node->xmlnode->type == XML_TEXT_NODE && node->xmlnode->parent && strcasecmp (node->xmlnode->parent->name, "option") == 0) {
+		else if (node->xmlnode->type == XML_TEXT_NODE && node->xmlnode->parent && strcasecmp ((const char *) node->xmlnode->parent->name, "option") == 0) {
 			dom_html_option_element_new_character_data (DOM_HTML_OPTION_ELEMENT (dom_Node__get_parentNode (node)));
 		}
-		else if (node->xmlnode->type == XML_TEXT_NODE && node->xmlnode->parent && strcasecmp (node->xmlnode->parent->name, "textarea") == 0) {
-			dom_HTMLTextAreaElement__set_defaultValue (DOM_HTML_TEXT_AREA_ELEMENT (dom_Node__get_parentNode (node)), node->xmlnode->content);
+		else if (node->xmlnode->type == XML_TEXT_NODE && node->xmlnode->parent && strcasecmp ((const char *) node->xmlnode->parent->name, "textarea") == 0) {
+			dom_HTMLTextAreaElement__set_defaultValue (DOM_HTML_TEXT_AREA_ELEMENT (dom_Node__get_parentNode (node)), (const DomString *) node->xmlnode->content);
 		}
 		else if ((node->xmlnode->type == XML_TEXT_NODE || node->xmlnode->type == XML_COMMENT_NODE) && 
-				node->xmlnode->parent && strcasecmp (node->xmlnode->parent->name, "style") == 0) {
+				node->xmlnode->parent && strcasecmp ((const char *) node->xmlnode->parent->name, "style") == 0) {
 
 			CssStylesheet *ss;
 			HtmlStyleChange style_change;
 			
-			ss = css_parser_parse_stylesheet (node->xmlnode->content, strlen (node->xmlnode->content));
+			ss = css_parser_parse_stylesheet ((const gchar *) node->xmlnode->content, strlen ((const char *) node->xmlnode->content));
 			document->stylesheets = g_slist_append (document->stylesheets, ss);
 
 			/* Restyle the document */
 			style_change = html_document_restyle_node (document, DOM_NODE (dom_Document__get_documentElement (document->dom_document)), NULL, TRUE);
 			g_signal_emit (G_OBJECT (document), document_signals [STYLE_UPDATED], 0, DOM_NODE (dom_Document__get_documentElement (document->dom_document)), style_change);
 		}
-		else if ((node->xmlnode->type == XML_TEXT_NODE || node->xmlnode->type == XML_COMMENT_NODE) && node->xmlnode->parent && strcasecmp (node->xmlnode->parent->name, "script") == 0) {
+		else if ((node->xmlnode->type == XML_TEXT_NODE || node->xmlnode->type == XML_COMMENT_NODE) && node->xmlnode->parent && strcasecmp ((const char *) node->xmlnode->parent->name, "script") == 0) {
 			/*g_print ("whee, we have a script: len %d\n", strlen (node->xmlnode->content));*/
 		}
-		else if (node->xmlnode->type == XML_TEXT_NODE && node->xmlnode->parent && strcasecmp (node->xmlnode->parent->name, "title") == 0) {
+		else if (node->xmlnode->type == XML_TEXT_NODE && node->xmlnode->parent && strcasecmp ((const char *) node->xmlnode->parent->name, "title") == 0) {
 				g_signal_emit (G_OBJECT (document), document_signals [TITLE_CHANGED], 0, node->xmlnode->content);
 		}
-		else if (strcasecmp (node->xmlnode->name, "img") == 0) {
+		else if (strcasecmp ((const char *) node->xmlnode->name, "img") == 0) {
 			gchar *src;
 			
-			if ((src = xmlGetProp (node->xmlnode, "src"))) {
+			if ((src = (gchar *) xmlGetProp (node->xmlnode, BAD_CAST "src"))) {
 				HtmlImage *image;
 				
 				image = html_image_factory_get_image (document->image_factory, src);
@@ -211,10 +205,10 @@ html_document_node_inserted_traverser (HtmlDocument *document, DomNode *node)
 			}
 
 		}
-		else if (strcasecmp (node->xmlnode->name, "base") == 0) {
+		else if (strcasecmp ((const char *) node->xmlnode->name, "base") == 0) {
 			gchar *href;
 
-			if ((href = xmlGetProp (node->xmlnode, "href"))) {
+			if ((href = (gchar *) xmlGetProp (node->xmlnode, BAD_CAST "href"))) {
 				g_signal_emit (G_OBJECT (document), document_signals [SET_BASE], 0, href);
 
 				xmlFree (href);
@@ -622,29 +616,7 @@ html_document_init (HtmlDocument *document)
 			  G_CALLBACK (html_document_request_image), document);
 }
 
-GType
-html_document_get_type (void)
-{
-	static GType type = 0;
-
-	if (!type) {
-		static const GTypeInfo info = {
-			sizeof (HtmlDocumentClass),
-			NULL, /* base_init */
-			NULL, /* base_finalize */
-			(GClassInitFunc) html_document_class_init,
-			NULL, /* class_finalize */
-			NULL, /* class_data */
-			sizeof (HtmlDocument),
-			0,   /* n_preallocs */
-			(GInstanceInitFunc) html_document_init,
-		};
-		
-		type = g_type_register_static (G_TYPE_OBJECT, "HtmlDocument", &info, 0);
-	}
-
-	return type;
-}
+G_DEFINE_TYPE (HtmlDocument, html_document, G_TYPE_OBJECT)
 
 HtmlDocument *
 html_document_new (void)

@@ -78,14 +78,16 @@ html_embedded_get_dom_node (HtmlEmbedded *embedded)
 }
 
 static void
-html_embedded_class_init (GtkWidgetClass *klass)
+html_embedded_class_init (gpointer g_klass, gpointer data)
 {
+	GtkWidgetClass *klass = g_klass;
+
 	klass->size_request = html_embedded_size_request;
 	klass->size_allocate = html_embedded_size_allocate;
 }
 
 static void
-html_embedded_init (HtmlEmbedded *object)
+html_embedded_init (GTypeInstance *g_object, gpointer g_class)
 {
 }
 
@@ -99,12 +101,12 @@ html_embedded_get_type (void)
 			sizeof (HtmlEmbeddedClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) html_embedded_class_init,
+			html_embedded_class_init,
 			NULL,
 			NULL,
 			sizeof (HtmlEmbedded),
 			16, 
-			(GInstanceInitFunc) html_embedded_init
+			html_embedded_init, NULL
 		};
 		
 		html_type = g_type_register_static (GTK_TYPE_BIN, "HtmlEmbedded", &type_info, 0);

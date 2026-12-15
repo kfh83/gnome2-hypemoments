@@ -47,8 +47,6 @@ struct _HtmlBoxListItemClass {
 	HtmlBoxBlockClass parent_class;
 };
 
-static char * toRoman (long decimal);
-
 GType    html_box_list_item_get_type (void);
 
 HtmlBox *html_box_list_item_new      (void);

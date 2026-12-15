@@ -302,7 +302,7 @@ dom_html_input_element_encode (DomHTMLInputElement *input)
 			encoding = g_string_append (encoding, ptr);
 			
 			g_free (ptr);			
-			xmlFree (value);
+			g_free (value);
 		}
 	}
 	else {
@@ -323,8 +323,7 @@ dom_html_input_element_encode (DomHTMLInputElement *input)
 			
 			g_free (ptr);			
 		}
-		if (value)
-			xmlFree (value);
+		g_free (value);
 	}
 	
 	xmlFree (type);
@@ -348,8 +347,10 @@ finalize (GObject *object)
 }
 
 static void
-dom_html_input_element_class_init (GObjectClass *klass)
+dom_html_input_element_class_init (gpointer g_klass, gpointer data)
 {
+	GObjectClass *klass = g_klass;
+
 	DomHTMLElementClass *html_element_class = (DomHTMLElementClass *)klass;
 	DomElementClass *element_class = (DomElementClass *)klass;
 
@@ -382,8 +383,10 @@ dom_html_input_element_class_init (GObjectClass *klass)
 }
 
 static void
-dom_html_input_element_init (DomHTMLInputElement *input)
+dom_html_input_element_init (GTypeInstance *g_input, gpointer g_class)
 {
+	DomHTMLInputElement *input = (DomHTMLInputElement *) g_input;
+
 	input->checked = -1;
 }
 
@@ -397,12 +400,12 @@ dom_html_input_element_get_type (void)
 			sizeof (DomHTMLInputElementClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) dom_html_input_element_class_init,
+			dom_html_input_element_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (DomHTMLInputElement),
 			16,   /* n_preallocs */
-			(GInstanceInitFunc) dom_html_input_element_init,
+			dom_html_input_element_init, NULL
 		};
 
 		dom_html_input_element_type = g_type_register_static (DOM_TYPE_HTML_ELEMENT, 

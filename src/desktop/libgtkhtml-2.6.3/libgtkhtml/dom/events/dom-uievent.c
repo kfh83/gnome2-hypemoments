@@ -100,26 +100,4 @@ dom_ui_event_init (DomUIEvent *doc)
 {
 }
 
-GType
-dom_ui_event_get_type (void)
-{
-	static GType dom_ui_event_type = 0;
-
-	if (!dom_ui_event_type) {
-		static const GTypeInfo dom_ui_event_info = {
-			sizeof (DomUIEventClass),
-			NULL, /* base_init */
-			NULL, /* base_finalize */
-			(GClassInitFunc) dom_ui_event_class_init,
-			NULL, /* class_finalize */
-			NULL, /* class_data */
-			sizeof (DomUIEvent),
-			16,   /* n_preallocs */
-			(GInstanceInitFunc) dom_ui_event_init,
-		};
-
-		dom_ui_event_type = g_type_register_static (DOM_TYPE_EVENT, "DomUIEvent", &dom_ui_event_info, 0);
-	}
-
-	return dom_ui_event_type;
-}
+G_DEFINE_TYPE (DomUIEvent, dom_ui_event, DOM_TYPE_EVENT)

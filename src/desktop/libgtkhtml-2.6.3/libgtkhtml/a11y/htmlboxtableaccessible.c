@@ -25,7 +25,7 @@
 #include <libgtkhtml/layout/htmlboxtable.h>
 #include <libgtkhtml/layout/htmlboxtablecell.h>
 
-static void         html_box_table_accessible_class_init               (HtmlBoxTableAccessibleClass  *klass);
+static void         html_box_table_accessible_class_init (gpointer g_klass, gpointer data);
 static void         html_box_table_accessible_finalize                 (GObject          *object);
 static void	    html_box_table_accessible_real_initialize          (AtkObject        *object,
                                                			        gpointer         data);
@@ -62,7 +62,7 @@ html_box_table_accessible_get_type (void)
 			sizeof (HtmlBoxTableAccessibleClass),
 			(GBaseInitFunc) NULL, /* base init */
 			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) html_box_table_accessible_class_init,
+			html_box_table_accessible_class_init,
 			(GClassFinalizeFunc) NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (HtmlBoxTableAccessible),
@@ -78,8 +78,10 @@ html_box_table_accessible_get_type (void)
 }
 
 static void
-html_box_table_accessible_class_init (HtmlBoxTableAccessibleClass *klass)
+html_box_table_accessible_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlBoxTableAccessibleClass *klass = g_klass;
+
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
 	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
 

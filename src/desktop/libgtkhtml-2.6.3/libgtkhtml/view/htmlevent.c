@@ -201,8 +201,8 @@ get_href (DomNode *node)
 	/* Check if we have a link anywhere */
 	while (node) {
 		if (node->xmlnode->name &&
-		    strcasecmp (node->xmlnode->name, "a") == 0 &&
-		    (href_prop = xmlGetProp (node->xmlnode, "href")))
+		    strcasecmp ((const char *) node->xmlnode->name, "a") == 0 &&
+		    (href_prop = xmlGetProp (node->xmlnode, BAD_CAST "href")))
 			return href_prop;
 
 		node = dom_Node__get_parentNode (node);
@@ -237,7 +237,7 @@ html_event_button_release (HtmlView *view, GdkEventButton *event)
 							     "click",  event)) {
 
 			/* Check if we have a link anywhere */
-			if ((href_prop = get_href (node))) {
+			if ((href_prop = (gchar *) get_href (node))) {
 
 				g_signal_emit_by_name (view->document, 
 						       "link_clicked", 
@@ -354,7 +354,7 @@ html_event_mouse_move (HtmlView *view, GdkEventMotion *event)
 		
 		/* And unref it */
 		if (cursor)
-			gdk_cursor_destroy (cursor);
+			gdk_cursor_unref (cursor);
 	}
 }
 
@@ -367,7 +367,7 @@ html_event_activate (HtmlView *view)
 	if (view->document && view->document->focus_element) {
 		node = DOM_NODE (view->document->focus_element);
 
-		if ((href_prop = get_href (node))) {
+		if ((href_prop = (gchar *) get_href (node))) {
 
 			g_signal_emit_by_name (view->document, 
 					       "link_clicked", 

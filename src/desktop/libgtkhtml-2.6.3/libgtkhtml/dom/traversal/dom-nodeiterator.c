@@ -183,9 +183,11 @@ dom_NodeIterator_previousNode (DomNodeIterator *iterator, DomException *exc)
 void
 dom_NodeIterator_detach (DomNodeIterator *iterator)
 {
-	iterator->detached = TRUE;
+	if (iterator->detached)
+		return;
 
-	g_slist_remove (iterator->document->iterators, iterator);
+	iterator->detached = TRUE;
+	iterator->document->iterators = g_slist_remove (iterator->document->iterators, iterator);
 }
 
 void
@@ -212,9 +214,21 @@ dom_NodeIterator_removeNode (DomNodeIterator *iterator, DomNode *node)
 	}
 }
 
+G_DEFINE_TYPE (DomNodeIterator, dom_node_iterator, G_TYPE_OBJECT)
+
+/* The document lists its iterators to tell them about removed nodes, so an iterator leaves the list when it goes away. */
+static void
+dom_node_iterator_finalize (GObject *object)
+{
+	dom_NodeIterator_detach (DOM_NODE_ITERATOR (object));
+
+	G_OBJECT_CLASS (dom_node_iterator_parent_class)->finalize (object);
+}
+
 static void
 dom_node_iterator_class_init (DomNodeIteratorClass *klass)
 {
+	G_OBJECT_CLASS (klass)->finalize = dom_node_iterator_finalize;
 }
 
 static void
@@ -223,27 +237,3 @@ dom_node_iterator_init (DomNodeIterator *iterator)
 	iterator->forward_direction = TRUE;
 }
 
-
-GType
-dom_node_iterator_get_type (void)
-{
-	static GType dom_node_iterator_type = 0;
-
-	if (!dom_node_iterator_type) {
-		static const GTypeInfo dom_node_iterator_info = {
-			sizeof (DomNodeIteratorClass),
-			NULL, /* base_init */
-			NULL, /* base_finalize */
-			(GClassInitFunc) dom_node_iterator_class_init,
-			NULL, /* class_finalize */
-			NULL, /* class_iterator */
-			sizeof (DomNodeIterator),
-			16,   /* n_preallocs */
-			(GInstanceInitFunc) dom_node_iterator_init,
-		};
-
-		dom_node_iterator_type = g_type_register_static (G_TYPE_OBJECT, "DomNodeIterator", &dom_node_iterator_info, 0);
-	}
-
-	return dom_node_iterator_type;
-}

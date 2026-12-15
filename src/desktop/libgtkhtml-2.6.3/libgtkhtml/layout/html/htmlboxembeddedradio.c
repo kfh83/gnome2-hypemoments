@@ -110,8 +110,10 @@ html_box_embedded_radio_finalize (GObject *object)
 }
 
 static void
-html_box_embedded_radio_class_init (HtmlBoxClass *klass)
+html_box_embedded_radio_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlBoxClass *klass = g_klass;
+
 	GObjectClass *object_class = (GObjectClass *)klass;
 
 	klass->handle_html_properties = html_box_embedded_radio_handle_html_properties;
@@ -122,7 +124,7 @@ html_box_embedded_radio_class_init (HtmlBoxClass *klass)
 }
 
 static void
-html_box_embedded_radio_init (HtmlBoxEmbeddedRadio *radio)
+html_box_embedded_radio_init (GTypeInstance *g_radio, gpointer g_class)
 {
 }
 
@@ -136,12 +138,12 @@ html_box_embedded_radio_get_type (void)
 			sizeof (HtmlBoxEmbeddedRadioClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) html_box_embedded_radio_class_init,		       
+			html_box_embedded_radio_class_init,		       
 			NULL,
 			NULL,
 			sizeof (HtmlBoxEmbeddedRadio),
 			16, 
-			(GInstanceInitFunc) html_box_embedded_radio_init
+			html_box_embedded_radio_init, NULL
 		};
 		
 		html_type = g_type_register_static (HTML_TYPE_BOX_EMBEDDED, "HtmlBoxEmbeddedRadio", &type_info, 0);

@@ -79,8 +79,10 @@ html_box_embedded_checkbox_finalize (GObject *object)
 }
 
 static void
-html_box_embedded_checkbox_class_init (HtmlBoxClass *klass)
+html_box_embedded_checkbox_class_init (gpointer g_klass, gpointer data)
 {
+	HtmlBoxClass *klass = g_klass;
+
 	GObjectClass *object_class = (GObjectClass *)klass;
 
 	klass->handle_html_properties = html_box_embedded_checkbox_handle_html_properties;
@@ -90,7 +92,7 @@ html_box_embedded_checkbox_class_init (HtmlBoxClass *klass)
 }
 
 static void
-html_box_embedded_checkbox_init (HtmlBoxEmbeddedCheckbox *checkbox)
+html_box_embedded_checkbox_init (GTypeInstance *g_checkbox, gpointer g_class)
 {
 }
 
@@ -104,12 +106,12 @@ html_box_embedded_checkbox_get_type (void)
 			sizeof (HtmlBoxEmbeddedCheckboxClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) html_box_embedded_checkbox_class_init,		       
+			html_box_embedded_checkbox_class_init,		       
 			NULL,
 			NULL,
 			sizeof (HtmlBoxEmbeddedCheckbox),
 			16, 
-			(GInstanceInitFunc) html_box_embedded_checkbox_init
+			html_box_embedded_checkbox_init, NULL
 		};
 		html_type = g_type_register_static (HTML_TYPE_BOX_EMBEDDED, "HtmlBoxEmbeddedCheckbox", &type_info, 0);
 	}

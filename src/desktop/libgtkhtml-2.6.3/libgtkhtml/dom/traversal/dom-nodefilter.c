@@ -46,7 +46,7 @@ dom_node_filter_get_type (void)
 			NULL,		/* class_data */
 			0,
 			0,              /* n_preallocs */
-			NULL
+			NULL, NULL
 		};
 		
 		node_filter_type = g_type_register_static (G_TYPE_INTERFACE, "DomNodeFilter", &node_filter_info, 0);

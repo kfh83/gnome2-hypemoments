@@ -66,6 +66,9 @@ GType html_image_get_type (void);
 gint html_image_get_width (HtmlImage *image);
 gint html_image_get_height (HtmlImage *image);
 
+void html_image_set_stream   (HtmlImage *image, HtmlStream *stream);
+void html_image_unset_stream (HtmlImage *image);
+
 G_END_DECLS
 
 #endif /* __HTML_IMAGE_H__ */

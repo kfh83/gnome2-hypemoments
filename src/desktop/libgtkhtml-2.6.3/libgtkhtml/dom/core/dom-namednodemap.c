@@ -40,7 +40,7 @@ dom_NamedNodeMap_getNamedItem (DomNamedNodeMap *map, const DomString *name)
 	xmlNode *attr = map->attr;
 
 	while (attr) {
-		if (attr->type == map->type && strcmp (attr->name, name) == 0)
+		if (attr->type == map->type && strcmp ((const char *) attr->name, name) == 0)
 			return dom_Node_mkref (attr);
 		
 		attr = attr->next;
@@ -81,7 +81,7 @@ dom_NamedNodeMap_setNamedItem (DomNamedNodeMap *map, DomNode *arg, DomException 
 	}
 	
 	while (attr) {
-		if (attr->type == map->type && strcmp (attr->name, arg->xmlnode->name) == 0) {
+		if (attr->type == map->type && strcmp ((const char *) attr->name, (const char *) arg->xmlnode->name) == 0) {
 			return dom_Node_mkref (xmlReplaceNode (attr, arg->xmlnode));
 		}
 
@@ -113,7 +113,7 @@ dom_NamedNodeMap_removeNamedItem (DomNamedNodeMap *map, const DomString *name, D
 	}
 
 	while (attr) {
-		if (attr->type == map->type && strcmp (attr->name, name) == 0) {
+		if (attr->type == map->type && strcmp ((const char *) attr->name, name) == 0) {
 			xmlUnlinkNode (attr);
 
 			return dom_Node_mkref ((xmlNode *)attr);
@@ -191,26 +191,4 @@ dom_named_node_map_init (DomNamedNodeMap *map)
 {
 }
 
-GType
-dom_named_node_map_get_type (void)
-{
-	static GType dom_named_node_map_type = 0;
-
-	if (!dom_named_node_map_type) {
-		static const GTypeInfo dom_named_node_map_info = {
-			sizeof (DomNamedNodeMapClass),
-			NULL, /* base_init */
-			NULL, /* base_finalize */
-			(GClassInitFunc) dom_named_node_map_class_init,
-			NULL, /* class_finalize */
-			NULL, /* class_data */
-			sizeof (DomNamedNodeMap),
-			16,   /* n_preallocs */
-			(GInstanceInitFunc) dom_named_node_map_init,
-		};
-
-		dom_named_node_map_type = g_type_register_static (G_TYPE_OBJECT, "DomNamedNodeMap", &dom_named_node_map_info, 0);
-	}
-
-	return dom_named_node_map_type;
-}
+G_DEFINE_TYPE (DomNamedNodeMap, dom_named_node_map, G_TYPE_OBJECT)

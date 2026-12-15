@@ -1,0 +1,28 @@
+gtkhtml_sources += files(
+	'dom-attr.c',
+	'dom-characterdata.c',
+	'dom-comment.c',
+	'dom-core-utils.c',
+	'dom-domimplementation.c',
+	'dom-document.c',
+	'dom-documenttype.c',
+	'dom-element.c',
+	'dom-entity.c',
+	'dom-namednodemap.c',
+	'dom-nodelist.c',
+	'dom-node.c',
+	'dom-text.c',
+)
+install_headers(
+	'dom-attr.h',
+	'dom-characterdata.h',
+	'dom-comment.h',
+	'dom-core-utils.h',
+	'dom-document.h',
+	'dom-documenttype.h',
+	'dom-element.h',
+	'dom-namednodemap.h',
+	'dom-node.h',
+	'dom-nodelist.h',
+	subdir: headers_dir / 'dom/core',
+)

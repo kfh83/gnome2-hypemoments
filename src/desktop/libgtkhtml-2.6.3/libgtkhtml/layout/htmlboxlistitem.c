@@ -272,29 +272,7 @@ html_box_list_item_init (HtmlBoxListItem *box)
 {
 }
 
-GType 
-html_box_list_item_get_type (void)
-{
-	static GType html_type = 0;
-
-	if (!html_type) {
-		static GTypeInfo type_info = {
-			sizeof (HtmlBoxListItemClass),
-			NULL,
-			NULL,
-			(GClassInitFunc) html_box_list_item_class_init,
-			NULL,
-			NULL,
-			sizeof (HtmlBoxListItem),
-			16,
-			(GInstanceInitFunc) html_box_list_item_init
-		};
-
-		html_type = g_type_register_static (HTML_TYPE_BOX_BLOCK, "HtmlBoxListItem", &type_info, 0);
-	}
-
-	return html_type;
-}
+G_DEFINE_TYPE (HtmlBoxListItem, html_box_list_item, HTML_TYPE_BOX_BLOCK)
 
 HtmlBox *
 html_box_list_item_new (void)

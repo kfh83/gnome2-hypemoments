@@ -73,19 +73,19 @@ dom_Node_mkref (xmlNode *node)
 
 		/* FIXME: Do this only in HTML-namespace / jb */
 
-		if (strcasecmp (node->name, "input") == 0)
+		if (strcasecmp ((const char *) node->name, "input") == 0)
 			result = g_object_new (DOM_TYPE_HTML_INPUT_ELEMENT, NULL);
-		else if (strcasecmp (node->name, "form") == 0)
+		else if (strcasecmp ((const char *) node->name, "form") == 0)
 			result = g_object_new (DOM_TYPE_HTML_FORM_ELEMENT, NULL);
-		else if (strcasecmp (node->name, "a") == 0)
+		else if (strcasecmp ((const char *) node->name, "a") == 0)
 			result = g_object_new (DOM_TYPE_HTML_ANCHOR_ELEMENT, NULL);
-		else if (strcasecmp (node->name, "select") == 0)
+		else if (strcasecmp ((const char *) node->name, "select") == 0)
 			result = g_object_new (DOM_TYPE_HTML_SELECT_ELEMENT, NULL);
-		else if (strcasecmp (node->name, "option") == 0)
+		else if (strcasecmp ((const char *) node->name, "option") == 0)
 			result = g_object_new (DOM_TYPE_HTML_OPTION_ELEMENT, NULL);
-		else if (strcasecmp (node->name, "object") == 0)
+		else if (strcasecmp ((const char *) node->name, "object") == 0)
 			result = g_object_new (DOM_TYPE_HTML_OBJECT_ELEMENT, NULL);
-		else if (strcasecmp (node->name, "textarea") == 0)
+		else if (strcasecmp ((const char *) node->name, "textarea") == 0)
 			result = g_object_new (DOM_TYPE_HTML_TEXT_AREA_ELEMENT, NULL);
 		else
 			result = g_object_new (DOM_TYPE_HTML_ELEMENT, NULL);
@@ -383,7 +383,7 @@ dom_Node__get_localName (DomNode *node)
 		/* FIXME: What about nodes created with DOM1 interfaces here? */
 		return NULL;
 	else
-		return g_strdup (node->xmlnode->name);
+		return g_strdup ((const char *) node->xmlnode->name);
 }
 
 /**
@@ -399,7 +399,7 @@ dom_Node__get_namespaceURI (DomNode *node)
 {
 	if (node->xmlnode->ns &&
 	    node->xmlnode->ns->href)
-		return g_strdup (node->xmlnode->ns->href);
+		return g_strdup ((const char *) node->xmlnode->ns->href);
 	else
 		return NULL;
 }
@@ -524,7 +524,7 @@ dom_Node__get_nodeValue (DomNode *node, DomException *exc)
 		return NULL;
 		break;
 	case XML_TEXT_NODE:
-		return g_strdup (node->xmlnode->content);
+		return g_strdup ((const char *) node->xmlnode->content);
 		break;
 	default:
 		g_warning ("Unknown node type %d", node->xmlnode->type);
@@ -548,7 +548,7 @@ dom_Node__get_nodeName (DomNode *node)
 	case XML_DTD_NODE:
 	case XML_ELEMENT_NODE:
 	case XML_ENTITY_DECL:
-		return g_strdup (node->xmlnode->name);
+		return g_strdup ((const char *) node->xmlnode->name);
 		break;
 	case XML_TEXT_NODE:
 		return g_strdup ("#text");
@@ -608,7 +608,7 @@ dom_Node_addEventListener (DomEventTarget *target, const DomString *type, DomEve
 	/* The event listener did not exist, so add it */
 	info = g_new (DomEventListenerInfo, 1);
 	info->type = g_strdup (type);
-	info->listener = g_object_ref (G_OBJECT (listener));
+	info->listener = g_object_ref (listener);
 	info->useCapture = useCapture;
 
 	handler_list = g_list_append (handler_list, info);
@@ -654,12 +654,8 @@ dom_Node_invokeListener (DomEventTarget *target, const DomString *type, DomEvent
 
 	listener_list = g_object_get_data (G_OBJECT (target), "listener_list");
 	
-	if (event->timeStamp == 0) {
-		GTimeVal tv;
-
-		g_get_current_time (&tv);
-		event->timeStamp = (tv.tv_sec * (guint64)1000) + tv.tv_usec / 1000;
-	}
+	if (event->timeStamp == 0)
+		event->timeStamp = g_get_real_time () / 1000;
 
 	while (listener_list) {
 		DomEventListenerInfo *info = listener_list->data;
@@ -678,7 +674,7 @@ dom_Node_dispatchEvent (DomEventTarget *target, DomEvent *event)
 	DomNode *path_static [256];
 	DomNode **path;
 	DomNode *p;
-	gint i, n_path; 
+	guint i, n_path; 
 	DomBoolean do_capture = TRUE; /* FIXME: We don't want to always capture the events */
 	path = path_static;
 	
@@ -698,7 +694,7 @@ dom_Node_dispatchEvent (DomEventTarget *target, DomEvent *event)
 
 	/* If the node chain won't fit, dynamically reallocate it until it will */
 	if (p != NULL) {
-		gint n_path_max = i << 1;
+		guint n_path_max = i << 1;
 
 		path = g_new (DomNode *, n_path_max);
 		memcpy (path, path_static, sizeof (path_static));
@@ -726,7 +722,7 @@ dom_Node_dispatchEvent (DomEventTarget *target, DomEvent *event)
 			/* Set current target on event before invoking listeners */
 			if (event->currentTarget)
 				g_object_unref (event->currentTarget);
-			event->currentTarget = g_object_ref (path[i]);
+			event->currentTarget = DOM_EVENT_TARGET (g_object_ref (path[i]));
 
 			dom_Node_invokeListener (DOM_EVENT_TARGET (path[i]), event->type, event, TRUE);
 
@@ -741,7 +737,7 @@ dom_Node_dispatchEvent (DomEventTarget *target, DomEvent *event)
 		/* Set current target on event before invoking listeners */
 		if (event->currentTarget)
 			g_object_unref (event->currentTarget);
-		event->currentTarget = g_object_ref (path[0]);
+		event->currentTarget = DOM_EVENT_TARGET (g_object_ref (path[0]));
 
 		dom_Node_invokeListener (DOM_EVENT_TARGET (path[0]), event->type, event, TRUE);
 
@@ -751,7 +747,7 @@ dom_Node_dispatchEvent (DomEventTarget *target, DomEvent *event)
 			for (i = 1; i < n_path; i++) {
 				if (event->currentTarget)
 					g_object_unref (event->currentTarget);
-				event->currentTarget = g_object_ref (path[i]);
+				event->currentTarget = DOM_EVENT_TARGET (g_object_ref (path[i]));
 
 				dom_Node_invokeListener (DOM_EVENT_TARGET (path[i]), event->type, event, FALSE);
 
@@ -775,8 +771,10 @@ dom_Node_dispatchEvent (DomEventTarget *target, DomEvent *event)
 }
 
 static void
-dom_node_event_target_init (DomEventTargetIface *iface)
+dom_node_event_target_init (gpointer g_iface, gpointer data)
 {
+	DomEventTargetIface *iface = g_iface;
+
 	iface->addEventListener = dom_Node_addEventListener;
 	iface->removeEventListener = dom_Node_removeEventListener;
 	iface->dispatchEvent = dom_Node_dispatchEvent;
@@ -806,8 +804,10 @@ dom_node_finalize (GObject *object)
 }
 
 static void
-dom_node_class_init (DomNodeClass *klass)
+dom_node_class_init (gpointer g_klass, gpointer data)
 {
+	DomNodeClass *klass = g_klass;
+
 	GObjectClass *object_class = (GObjectClass *)klass;
 	
 	parent_class = g_type_class_peek_parent (klass);
@@ -816,7 +816,7 @@ dom_node_class_init (DomNodeClass *klass)
 }
 
 static void
-dom_node_init (DomNode *node)
+dom_node_init (GTypeInstance *g_node, gpointer g_class)
 {
 }
 
@@ -830,16 +830,16 @@ dom_node_get_type (void)
 			sizeof (DomNodeClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) dom_node_class_init,
+			dom_node_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (DomNode),
 			16,   /* n_preallocs */
-			(GInstanceInitFunc) dom_node_init,
+			dom_node_init, NULL
 		};
 
 		static const GInterfaceInfo dom_event_target_info = {
-			(GInterfaceInitFunc) dom_node_event_target_init,
+			dom_node_event_target_init,
 			NULL,
 			NULL
 		};

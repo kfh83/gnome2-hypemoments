@@ -156,27 +156,5 @@ dom_mutation_event_init (DomMutationEvent *event)
 {
 }
 
-GType
-dom_mutation_event_get_type (void)
-{
-	static GType dom_mutation_event_type = 0;
-
-	if (!dom_mutation_event_type) {
-		static const GTypeInfo dom_mutation_event_info = {
-			sizeof (DomMutationEventClass),
-			NULL, /* base_init */
-			NULL, /* base_finalize */
-			(GClassInitFunc) dom_mutation_event_class_init,
-			NULL, /* class_finalize */
-			NULL, /* class_data */
-			sizeof (DomMutationEvent),
-			16,   /* n_preallocs */
-			(GInstanceInitFunc) dom_mutation_event_init,
-		};
-
-		dom_mutation_event_type = g_type_register_static (DOM_TYPE_EVENT, "DomMutationEvent", &dom_mutation_event_info, 0);
-	}
-
-	return dom_mutation_event_type;
-}
+G_DEFINE_TYPE (DomMutationEvent, dom_mutation_event, DOM_TYPE_EVENT)
 

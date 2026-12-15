@@ -23,23 +23,26 @@
 #include <math.h>
 #include "dom/events/dom-event-utils.h"
 #include "layout/html/htmlboximage.h"
-#include "graphics/images/error_image.xpm"
-#include "graphics/images/loading_image.xpm"
 
 static GObjectClass *parent_class = NULL;
+
+static void html_box_image_resize_image (HtmlImage *image, HtmlBoxImage *box);
+static void html_box_image_repaint_image (HtmlImage *image, gint x, gint y, gint width, gint height, HtmlBoxImage *box);
 
 static void
 html_box_image_paint_border (HtmlBox *box, HtmlPainter *painter, GdkRectangle *area, gint tx, gint ty)
 {
 	HtmlBoxImage *image = HTML_BOX_IMAGE (box);
 	static HtmlColor *dark_grey = NULL, *light_grey = NULL;
-	static GdkPixbuf *error_image = NULL, *loading_image = NULL;
+	static GdkPixbuf *error_image = NULL;
+	GdkPixbuf *loading_image = painter->loading_picture;
 	gint x, y, width, height;
-	
+
+	/* The icon theme's picture, or GTK's own when the theme has none */
 	if (error_image == NULL)
-		error_image = gdk_pixbuf_new_from_xpm_data (error_image_xpm);
-	if (loading_image == NULL)
-		loading_image = gdk_pixbuf_new_from_xpm_data (loading_image_xpm);
+		error_image = gtk_icon_theme_load_icon (gtk_icon_theme_get_default (), "image-missing", 16, GTK_ICON_LOOKUP_FORCE_SIZE, NULL);
+	if (error_image == NULL)
+		error_image = gtk_widget_render_icon (GTK_WIDGET (image->view), GTK_STOCK_MISSING_IMAGE, GTK_ICON_SIZE_MENU, "html");
 
 	if (!dark_grey) {
 		dark_grey = html_color_new_from_rgb (127, 127, 127);
@@ -61,8 +64,8 @@ html_box_image_paint_border (HtmlBox *box, HtmlPainter *painter, GdkRectangle *a
 	html_painter_draw_line (painter, x + width - 1, y,
 				x + width - 1, y + height - 1);
 
-	if (width  > gdk_pixbuf_get_width (error_image) + 4 &&
-	    height > gdk_pixbuf_get_height (error_image) + 4) {
+	if (width  >= gdk_pixbuf_get_width (error_image) + 4 &&
+	    height >= gdk_pixbuf_get_height (error_image) + 4) {
 		
 		if (image->image->broken) {
 			html_painter_draw_pixbuf (painter, area, error_image, 0, 0,
@@ -128,8 +131,9 @@ html_box_image_relayout (HtmlBox *box, HtmlRelayout *relayout)
 	GdkPixbuf *pixbuf = image->image->pixbuf;
 	HtmlStyleBox *style = HTML_BOX_GET_STYLE (box)->box;
 	gint old_width, old_height;
-	
-	gint width = 4, height = 4;
+
+	/* Room for the loading and missing pictures */
+	gint width = 20, height = 20;
 
 	old_width = image->content_width;
 	old_height = image->content_height;
@@ -137,7 +141,7 @@ html_box_image_relayout (HtmlBox *box, HtmlRelayout *relayout)
 	if (pixbuf) {
 
 		if (style->width.type == HTML_LENGTH_AUTO &&
-		    style->width.type == HTML_LENGTH_AUTO) {
+		    style->height.type == HTML_LENGTH_AUTO) {
 			width = gdk_pixbuf_get_width (pixbuf);
 			height = gdk_pixbuf_get_height (pixbuf);
 		}
@@ -157,8 +161,25 @@ html_box_image_relayout (HtmlBox *box, HtmlRelayout *relayout)
 			}
 		}
 
-		if (old_width != width || old_height != height)
+		html_box_check_min_max_width_height (box, &width, &height);
+
+		/* A size limit keeps the aspect ratio, so a new size can need a scrollbar, and the scrollbar can bring
+		 * back the size before. Going back to the size of two layouts ago keeps the current size instead. */
+		if ((old_width != width || old_height != height) &&
+		    (width != image->last_width[1] || height != image->last_height[1])) {
 			html_box_image_update_scaled_pixbuf (image, width, height);
+			image->last_width[1] = image->last_width[0];
+			image->last_height[1] = image->last_height[0];
+			image->last_width[0] = width;
+			image->last_height[0] = height;
+		} else {
+			image->last_width[1] = image->last_width[0];
+			image->last_height[1] = image->last_height[0];
+			image->last_width[0] = width;
+			image->last_height[0] = height;
+			width = old_width;
+			height = old_height;
+		}
 	}
 	else {
 		if (style->width.type != HTML_LENGTH_AUTO)
@@ -186,6 +207,12 @@ html_box_image_finalize (GObject *object)
 {
 	HtmlBoxImage *image = HTML_BOX_IMAGE (object);
 
+	if (image->image) {
+		g_signal_handlers_disconnect_by_func (image->image, html_box_image_resize_image, image);
+		g_signal_handlers_disconnect_by_func (image->image, html_box_image_repaint_image, image);
+		g_object_unref (image->image);
+	}
+
 	if (image->scaled_pixbuf)
 		g_object_unref (image->scaled_pixbuf);
 
@@ -209,35 +236,13 @@ html_box_image_class_init (HtmlBoxImageClass *klass)
 static void
 html_box_image_init (HtmlBoxImage *image)
 {
-	image->content_width = 0;
-	image->content_height = 0;
+	image->content_width = 20;
+	image->content_height = 20;
 	image->image = NULL;
 	image->scaled_pixbuf = NULL;
 }
 
-GType
-html_box_image_get_type (void)
-{
-	static GType html_type = 0;
-
-	if (!html_type) {
-		static GTypeInfo type_info = {
-			sizeof (HtmlBoxImageClass),
-			NULL,
-			NULL,
-			(GClassInitFunc) html_box_image_class_init,
-			NULL,
-			NULL,
-			sizeof (HtmlBoxImage),
-			16,
-			(GInstanceInitFunc) html_box_image_init
-		};
-
-		html_type = g_type_register_static (HTML_TYPE_BOX, "HtmlBoxImage", &type_info, 0);
-	}
-
-	return html_type;
-}
+G_DEFINE_TYPE (HtmlBoxImage, html_box_image, HTML_TYPE_BOX)
 
 HtmlBox *
 html_box_image_new (HtmlView *view)
@@ -288,6 +293,6 @@ html_box_image_set_image (HtmlBoxImage *box, HtmlImage *image)
 			  G_CALLBACK (html_box_image_resize_image), box);
 	g_signal_connect (G_OBJECT (image), "repaint_image",
 			  G_CALLBACK (html_box_image_repaint_image), box);
-	box->image = image;
+	box->image = g_object_ref (image);
 }
 
