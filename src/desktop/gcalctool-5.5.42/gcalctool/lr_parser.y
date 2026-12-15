@@ -222,9 +222,6 @@ number:
 
 %%
 
-int lrerror(char *s) {return 0;}
+int lrerror(const char *s) {return 0;}
 
 
-#if 0
-
-#endif

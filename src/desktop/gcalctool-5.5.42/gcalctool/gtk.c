@@ -40,16 +40,16 @@
 #include <gconf/gconf-client.h>
 #include "ce_parser.h"
 
-#define BUT_0_BAS     X->bas_buttons[24]       /* 0 - in "Basic" mode */
-#define BUT_1_BAS     X->bas_buttons[16]       /* 1 - in "Basic" mode */
-#define BUT_2_BAS     X->bas_buttons[17]       /* 2 - in "Basic" mode */
-#define BUT_3_BAS     X->bas_buttons[18]       /* 3 - in "Basic" mode */
+#define BUT_0_BAS     X->bas_buttons[16]       /* 0 - in "Basic" mode */
+#define BUT_1_BAS     X->bas_buttons[12]       /* 1 - in "Basic" mode */
+#define BUT_2_BAS     X->bas_buttons[13]       /* 2 - in "Basic" mode */
+#define BUT_3_BAS     X->bas_buttons[14]       /* 3 - in "Basic" mode */
 #define BUT_4_BAS     X->bas_buttons[8]        /* 4 - in "Basic" mode */
 #define BUT_5_BAS     X->bas_buttons[9]        /* 5 - in "Basic" mode */
 #define BUT_6_BAS     X->bas_buttons[10]       /* 6 - in "Basic" mode */
-#define BUT_7_BAS     X->bas_buttons[0]        /* 7 - in "Basic" mode */
-#define BUT_8_BAS     X->bas_buttons[1]        /* 8 - in "Basic" mode */
-#define BUT_9_BAS     X->bas_buttons[2]        /* 9 - in "Basic" mode */
+#define BUT_7_BAS     X->bas_buttons[4]        /* 7 - in "Basic" mode */
+#define BUT_8_BAS     X->bas_buttons[5]        /* 8 - in "Basic" mode */
+#define BUT_9_BAS     X->bas_buttons[6]        /* 9 - in "Basic" mode */
 
 #define BUT_0_ADV     X->adv_buttons[24]       /* 0 - in "Advanced" mode */
 #define BUT_1_ADV     X->adv_buttons[16]       /* 1 - in "Advanced" mode */
@@ -210,10 +210,10 @@ static XVars X;
 /* Menubar menus. */
 
 static GtkActionEntry entries[] = {
-    { "CalculatorMenu", NULL, N_("_Calculator") },
-    { "EditMenu",       NULL, N_("_Edit") },
-    { "ViewMenu",       NULL, N_("_View") },
-    { "HelpMenu",       NULL, N_("_Help") },
+    { "CalculatorMenu", NULL, N_("_Calculator"), NULL, NULL, NULL },
+    { "EditMenu",       NULL, N_("_Edit"), NULL, NULL, NULL },
+    { "ViewMenu",       NULL, N_("_View"), NULL, NULL, NULL },
+    { "HelpMenu",       NULL, N_("_Help"), NULL, NULL, NULL },
 
     { "Quit", GTK_STOCK_QUIT, N_("_Quit"), "<control>Q",
       N_("Quit the calculator"), G_CALLBACK(mb_proc) },
@@ -528,7 +528,7 @@ add_cf_column(GtkTreeView *treeview, gchar *name, gint colno, gboolean editable)
         g_signal_connect(G_OBJECT(renderer), "edited",
                          G_CALLBACK(cell_edited), model);
     }
-    g_object_set_data(G_OBJECT(renderer), "column", (gint *) colno);
+    g_object_set_data(G_OBJECT(renderer), "column", GINT_TO_POINTER(colno));
 
     if (editable) {
         gtk_tree_view_insert_column_with_attributes(GTK_TREE_VIEW(treeview),
@@ -605,7 +605,7 @@ astz_proc(GtkAction *action)
 static void
 base_cb(GtkToggleButton *button, gpointer user_data)
 {
-    do_base((enum base_type) g_object_get_data(G_OBJECT(button), "base"));
+    do_base((enum base_type) GPOINTER_TO_INT(g_object_get_data(G_OBJECT(button), "base")));
 }
 
 
@@ -702,7 +702,7 @@ cfframe_response_cb(GtkDialog *dialog, gint id, gpointer data)
     CF_Item item;
     int i;
     enum menu_type mtype = (enum menu_type)
-                               g_object_get_data(G_OBJECT(dialog), "mtype");
+                               GPOINTER_TO_INT(g_object_get_data(G_OBJECT(dialog), "mtype"));
     GArray *entries = (GArray *) g_object_get_data(G_OBJECT(dialog), "entries");
 
     if (id == GTK_RESPONSE_HELP) {
@@ -717,7 +717,7 @@ cfframe_response_cb(GtkDialog *dialog, gint id, gpointer data)
             d = gtk_message_dialog_new(NULL,
                              GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT,
                              GTK_MESSAGE_ERROR, GTK_BUTTONS_OK,
-                             error->message);
+                             "%s", error->message);
             gtk_dialog_run(GTK_DIALOG(d));
             gtk_widget_destroy(d);
             g_error_free(error);
@@ -736,7 +736,7 @@ cfframe_response_cb(GtkDialog *dialog, gint id, gpointer data)
                 put_constant(i, item.value, item.description);
             } else {
                 STRCPY(v->fun_vals[i], convert(item.value));
-                SPRINTF(v->fun_names[i], item.description);
+                STRCPY(v->fun_names[i], item.description);
                 put_function(i, item.value, item.description);
             }
         }    
@@ -847,7 +847,7 @@ create_cf_model(enum menu_type mtype, GtkWidget *dialog)
     model = gtk_list_store_new(NUM_COLUMNS, G_TYPE_INT, G_TYPE_STRING,
                                G_TYPE_STRING, G_TYPE_BOOLEAN);
  
-    for (i = 0; i < entries->len; i++) {
+    for (i = 0; (guint) i < entries->len; i++) {
         gtk_list_store_append(model, &iter);
    
         gtk_list_store_set(model, &iter,
@@ -1328,7 +1328,7 @@ create_mode_panel(GtkWidget *main_vbox)
     for (i = 0; i < MAXTRIGMODES; i++) {
         X->trig[i] = gtk_radio_button_new_with_mnemonic(NULL, _(ttype_str[i]));
         gtk_tooltips_set_tip(X->tips, X->trig[i], _(ttype_desc[i]), "");
-        g_object_set_data(G_OBJECT(X->trig[i]), "trig", (gpointer) i);
+        g_object_set_data(G_OBJECT(X->trig[i]), "trig", GINT_TO_POINTER(i));
         gtk_widget_show(X->trig[i]);
         gtk_box_pack_start(GTK_BOX(trig_hbox), X->trig[i], FALSE, FALSE, 0);
         gtk_radio_button_set_group(GTK_RADIO_BUTTON(X->trig[i]), trig_gr);
@@ -1349,7 +1349,7 @@ create_mode_panel(GtkWidget *main_vbox)
     for (i = 0; i < MAXBASES; i++) {
         X->base[i] = gtk_radio_button_new_with_mnemonic(NULL, _(base_str[i]));
         gtk_tooltips_set_tip(X->tips, X->base[i], _(base_desc[i]), "");
-        g_object_set_data(G_OBJECT(X->base[i]), "base", (gpointer) i);
+        g_object_set_data(G_OBJECT(X->base[i]), "base", GINT_TO_POINTER(i));
         gtk_widget_show(X->base[i]);
         gtk_box_pack_start(GTK_BOX(base_hbox), X->base[i], FALSE, FALSE, 0);
         gtk_radio_button_set_group(GTK_RADIO_BUTTON(X->base[i]), base_gr);
@@ -1388,7 +1388,7 @@ create_mode_panel(GtkWidget *main_vbox)
     for (i = 0; i < MAXTRIGMODES; i++) {
         X->disp[i] = gtk_radio_button_new_with_mnemonic(NULL, _(dtype_str[i]));
         gtk_tooltips_set_tip(X->tips, X->disp[i], _(dtype_desc[i]), "");
-        g_object_set_data(G_OBJECT(X->disp[i]), "disp", (gpointer) i);
+        g_object_set_data(G_OBJECT(X->disp[i]), "disp", GINT_TO_POINTER(i));
         gtk_widget_show(X->disp[i]);
         gtk_box_pack_start(GTK_BOX(disp_hbox), X->disp[i], FALSE, FALSE, 0);
         gtk_radio_button_set_group(GTK_RADIO_BUTTON(X->disp[i]), disp_gr);
@@ -1540,10 +1540,10 @@ create_menu_item_with_markup(char *label, int menu_no, int user_data)
     gtk_accel_label_set_accel_widget(GTK_ACCEL_LABEL(accel_label), menu_item);
     gtk_widget_show(accel_label);
     gtk_widget_show(menu_item);
-    g_object_set_data(G_OBJECT(menu_item), "mtype", (gpointer) menu_no);
+    g_object_set_data(G_OBJECT(menu_item), "mtype", GINT_TO_POINTER(menu_no));
     gtk_menu_shell_append(GTK_MENU_SHELL(X->menus[menu_no]), menu_item);
     g_signal_connect(G_OBJECT(menu_item), "activate",
-                     G_CALLBACK(menu_proc_cb), (gpointer) user_data);
+                     G_CALLBACK(menu_proc_cb), GINT_TO_POINTER(user_data));
 }
 
 
@@ -1551,7 +1551,7 @@ create_menu_item_with_markup(char *label, int menu_no, int user_data)
 static void
 disp_cb(GtkToggleButton *button, gpointer user_data)
 {
-    do_numtype((enum num_type) g_object_get_data(G_OBJECT(button), "disp"));
+    do_numtype((enum num_type) GPOINTER_TO_INT(g_object_get_data(G_OBJECT(button), "disp")));
 }
 
 
@@ -1794,8 +1794,8 @@ check_vals(int n, int keyval, int state,
     for (i = 0; i < n; i++) {
         j = 0;
         while (buttons[i].value[j] != 0) {
-            if (buttons[i].value[j] == keyval) {
-                if ((buttons[i].mods[j] & ~GDK_SHIFT_MASK) == state) {
+            if (buttons[i].value[j] == (guint) keyval) {
+                if ((buttons[i].mods[j] & ~GDK_SHIFT_MASK) == (guint) state) {
                     button_proc(GTK_BUTTON(gtk_buttons[i]), NULL);
                     return(TRUE);
                 }
@@ -1980,7 +1980,7 @@ make_but_panel(GtkWidget *vbox, GtkWidget **Gtk_buttons,
             set_accessible_name(Gtk_buttons[n], buttons[n]);
             if (buttons[n].mtype == M_NONE) {
                 g_signal_connect(G_OBJECT(Gtk_buttons[n]), "clicked",
-                             G_CALLBACK(button_proc), (gpointer) (j*cols + i));
+                             G_CALLBACK(button_proc), GINT_TO_POINTER(j*cols + i));
             }
             SPRINTF(name, "%s_button%1d", tag, n);
             gtk_widget_set_name(Gtk_buttons[n], name);
@@ -2059,9 +2059,9 @@ create_menu(enum menu_type mtype, struct button *n)
 static void
 menu_proc_cb(GtkMenuItem *mi, gpointer user_data)
 {
-    int mtype = (int) g_object_get_data(G_OBJECT(mi), "mtype");
+    int mtype = GPOINTER_TO_INT(g_object_get_data(G_OBJECT(mi), "mtype"));
 
-    v->current->value[0] = '0' + (int) user_data;
+    v->current->value[0] = '0' + GPOINTER_TO_INT(user_data);
     
     handle_menu_selection(X->mrec[mtype], v->current->value[0]);
 }
@@ -2138,9 +2138,9 @@ make_menu_button(gchar *label_text, int n)
  
     gtk_widget_set_events(button, GDK_BUTTON_PRESS_MASK);
     g_signal_connect(G_OBJECT(button), "clicked",
-                     G_CALLBACK(menu_button_button_press_cb), (gpointer) n);
+                     G_CALLBACK(menu_button_button_press_cb), GINT_TO_POINTER(n));
     g_signal_connect(G_OBJECT(button), "key-press-event",
-                     G_CALLBACK(menu_button_key_press_cb), (gpointer) n);
+                     G_CALLBACK(menu_button_key_press_cb), GINT_TO_POINTER(n));
  
     gtk_widget_show_all(button);
  
@@ -2281,7 +2281,7 @@ mstz_proc(GtkAction *action)
 static void
 new_cf_value(GtkMenuItem *item, gpointer user_data)
 {
-    enum menu_type mtype = (enum menu_type) user_data;
+    enum menu_type mtype = (enum menu_type) GPOINTER_TO_INT(user_data);
 
     if (mtype == M_CON) {
         X->con_dialog = create_cfframe(mtype, X->con_dialog);
@@ -2364,14 +2364,6 @@ reset_mode_values(enum mode_type mtype)
     show_display(v->MPdisp_val);
     make_registers();
     do_mode();
-}
-
-
-/*ARGUSED*/
-static void
-spframe_adj_cb(GtkAdjustment *adj, gpointer data)
-{
-    g_print("New value is %f\n", adj->value);
 }
 
 
@@ -2821,7 +2813,7 @@ show_precision_frame()      /* Display Set Precision popup. */
 static void
 trig_cb(GtkToggleButton *button, gpointer user_data)
 {
-    do_trigtype((enum trig_type) g_object_get_data(G_OBJECT(button), "trig"));
+    do_trigtype((enum trig_type) GPOINTER_TO_INT(g_object_get_data(G_OBJECT(button), "trig")));
 }
 
 

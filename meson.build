@@ -62,6 +62,7 @@ foreach component : [
 	'gedit',
 	'file-roller',
 	'gconf-editor',
+	'gcalctool',
 ]
 	subproject(component)
 endforeach

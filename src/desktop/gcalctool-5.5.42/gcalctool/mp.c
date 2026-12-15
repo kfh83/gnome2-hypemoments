@@ -37,6 +37,7 @@
  *  THE MP USERS GUIDE.
  */
 
+#include <limits.h>
 #include <stdio.h>
 #include "calctool.h"
 #include "extern.h"
@@ -3774,19 +3775,9 @@ mpset(int *idecpl, int *itmax2, int *maxdr)
  */
 
     for (i = 1; i <= 47; ++i) {
-
-/*  INTEGER OVERFLOW WILL EVENTUALLY OCCUR HERE
- *  IF WORDLENGTH .LT. 48 BITS
- */
-
+        if (w > (INT_MAX - 1) / 2) goto L40;
         w2 = w + w;
         wn = w2 + 1;
-
-/*  APPARENTLY REDUNDANT TESTS MAY BE NECESSARY ON SOME
- *  MACHINES, DEPENDING ON HOW INTEGER OVERFLOW IS HANDLED
- */
-
-        if (wn <= w || wn <= w2 || wn <= 0) goto L40;
         k = i;
         w = wn;
     }

@@ -58,7 +58,7 @@ make_registers()            /* Calculate memory register frame values. */
     for (n = 0; n < MAXREGS; n++) {
         mval = make_number(v->MPmvals[n], v->base, FALSE, TRUE);
 	SPRINTF(fmt, "<span weight=\"bold\">%s%s%%%1ds", 
-                _("R"), "%1d:</span>   %s", MAX_DIGITS - strlen(mval));
+                _("R"), "%1d:</span>   %s", (int) (MAX_DIGITS - strlen(mval)));
        SPRINTF(line, fmt, n, mval, " ");
         make_reg(n, line);
     }
@@ -67,10 +67,3 @@ make_registers()            /* Calculate memory register frame values. */
 
 /* XXX: is this routine needed anymore? */
 
-#if 0
-void
-process_str(char *str)
-{
-
-}
-#endif

@@ -37,13 +37,13 @@
 
 extern struct parser_state parser_state;
 
-int ceerror();                   /* dummy definition TODO: this is a douple */
-int ceparse();                   /* dummy definition. */
-int ceerror(char *s);
+int celex(void);
+int ceparse(void);
+int ceerror(const char *s);
 int ce_parse(char *expression, int result[MP_SIZE]);
 int ce_udf_parse(char *expression);
 
-void reset_ce_tokeniser();
+void reset_ce_tokeniser(void);
 
 /* UTILITY NEEDED BECAUSE GNU SOURCE NOT ALWAYS AWAILABLE. */
 

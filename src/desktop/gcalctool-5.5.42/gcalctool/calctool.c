@@ -23,12 +23,11 @@
 #include <string.h>
 #include <stdlib.h>
 #include <sys/types.h>
+#include <time.h>
 #include "calctool.h"
 #include <gdk/gdkkeysyms.h>
 
 #include "functions.h"
-
-time_t time();
 
 static void init_buttons();
 static void init_text();
@@ -1059,7 +1058,8 @@ struct button s_buttons[S_NOBUTTONS] = {   /* Scientific mode button values. */
     'B',
     M_NONE,
     do_number,
-    NULL
+    NULL,
+    none
 },    
 {     
     N_("C"),
@@ -1264,14 +1264,4 @@ init_text()         /* Setup constant strings. */
 }
 
 
-/* Default math library exception handling routine. */
-
-/*ARGSUSED*/
-int
-matherr(exc)
-struct exception *exc;
-{
-    doerr(_("Error"));
-
-    return(1);
-}
+/* Default math library exception handling routine removed (obsolete SysV API). */

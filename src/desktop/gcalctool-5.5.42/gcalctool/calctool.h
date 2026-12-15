@@ -158,7 +158,7 @@ enum trig_func { SIN=1, COS=2, TAN=4 };
 #define EQUAL(a, b)    (strlen(a)==strlen(b)) & !strcmp(a, b) 
 
 #define INC            { argc--; argv++; }
-#define IS_KEY(v, n)   (v == n)
+#define IS_KEY(v, n)   ((guint)(v) == (guint)(n))
 
 #ifndef LINT_CAST
 #ifdef  lint
@@ -245,7 +245,7 @@ enum button_flags {
 };
 
 struct exprm_state {       /* Expression mode state */
-    int calc_complete : 1;
+    unsigned int calc_complete : 1;
     int numeric_ans : 1;    /* Show answer numerically 
                              * (alternative is symbolically) 
                              */
@@ -470,7 +470,6 @@ void set_mode(enum mode_type);
 void set_title(enum fcp_type, char *);
 void show_display(int *);
 void show_error(char *);
-void srand48();
 void start_tool();
 void str_replace(char **, char *, char *);
 void switch_hands(int);

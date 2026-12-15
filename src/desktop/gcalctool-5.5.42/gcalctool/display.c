@@ -538,7 +538,7 @@ process_item(struct button *button)
     if (v->error) {
         isvalid = 0;                    /* Must press a valid key first. */
         for (i = 0; i < MAXVKEYS; i++) {
-            if (v->current->value[0] == validkeys[i]) {
+            if (v->current->value[0] == (guint) validkeys[i]) {
                 isvalid = 1;
             }
         }

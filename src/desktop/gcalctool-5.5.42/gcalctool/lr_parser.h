@@ -37,12 +37,12 @@
 
 extern struct parser_state parser_state;
 
-int lrerror();            /* Dummy definition. */
-int lrparse();            /* Dummy definition. */
-int ceerror(char *s);
+int lrlex(void);
+int lrparse(void);
+int lrerror(const char *s);
 int lr_parse(char *expression, int result[MP_SIZE]);
 int lr_udf_parse(char *expression);
 
-void reset_ce_tokeniser();
+void reset_lr_tokeniser(void);
 
 #endif /*LR_PARSER_H*/

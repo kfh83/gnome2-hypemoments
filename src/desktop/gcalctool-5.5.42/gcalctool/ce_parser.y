@@ -244,15 +244,8 @@ number:
 
 %%
 
-int ceerror(char *s)
+int ceerror(const char *s)
 {
   return 0;
 }
 
-#if 0
-
-| '(' lexp ')' {cp($2, $$);}
-
-| term term {mpmul($1, $2, $$);}
-
-#endif

@@ -51,7 +51,7 @@ do_accuracy()     /* Set display accuracy. */
     int i;
 
     for (i = 0; i <= 9; i++) {
-        if (v->current->value[0] == get_menu_entry(M_ACC, i)) {
+        if (v->current->value[0] == (guint) get_menu_entry(M_ACC, i)) {
             v->accuracy = char_val(v->current->value[0]);
             SPRINTF(intval, "%d", v->accuracy);
             put_resource(R_ACCURACY, intval);
@@ -871,7 +871,7 @@ do_factorial(int *MPval, int *MPres)
         mpcim(&i, MPa);
         mpcmi(MP1, &i);
         if (!i) {
-            matherr((struct exception *) NULL);
+            doerr(_("Error"));
         } else {
             while (i > 0) {
                 mpmuli(MPa, &i, MPa);
@@ -884,7 +884,7 @@ do_factorial(int *MPval, int *MPres)
             }
         }
     } else {
-        matherr((struct exception *) NULL);
+        doerr(_("Error"));
     }
     mpstr(MPa, MPres);
 }
@@ -1329,7 +1329,7 @@ do_shift()     /* Perform bitwise shift on display value. */
             double dval;
       
             for (i = 0; i <= 15; i++) {
-                if (v->current->value[0] == get_menu_entry(mtype, i)) {
+                if (v->current->value[0] == (guint) get_menu_entry(mtype, i)) {
 	            shift = char_val(v->current->value[0]);
 	            MPstr_to_num(v->display, v->base, MPtemp);
 	            mpcmd(MPtemp, &dval);
@@ -1472,7 +1472,7 @@ val_to_button(struct button buttons[], int max_buttons, int val)
     int i;
 
     for (i = 0; i < max_buttons; i++) {
-        if (buttons[i].value[0] == val) {
+        if (buttons[i].value[0] == (guint) val) {
             return(&buttons[i]);
         }
     }
