@@ -63,10 +63,6 @@ create_window(const gchar * filename)
 
   if(filename)
     if(!ggv_window_load(win, filename)) {
-#if 0
-      ggv_window_close(win);
-      win = NULL;
-#endif
     }
 
   if(NULL != win) {
@@ -191,7 +187,7 @@ main(int argc, char **argv)
     {"geometry", '\0', POPT_ARG_STRING, &win_geometry, 0,
      N_("X geometry specification (see \"X\" man page)."),
      N_("GEOMETRY")},
-    {NULL, '\0', 0, NULL, 0}
+    {NULL, '\0', 0, NULL, 0, NULL, NULL}
   };
 
   bindtextdomain(GETTEXT_PACKAGE, GNOMELOCALEDIR);

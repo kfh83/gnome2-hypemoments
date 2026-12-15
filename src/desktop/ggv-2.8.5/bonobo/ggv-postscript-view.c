@@ -457,7 +457,7 @@ load_ps_from_stream(BonoboPersistStream * ps,
 {
   GgvPostScriptView *ps_view;
   Bonobo_Stream_iobuf *buffer;
-  CORBA_long len_read;
+  CORBA_unsigned_long len_read;
   FILE *tmpfile;
 
   g_return_if_fail(data != NULL);
@@ -888,7 +888,7 @@ ggv_postscript_view_print(GgvPostScriptView * ps_view, gchar * ps)
 
 static gboolean
 ps_view_save_doc(GgvPostScriptView * ps_view, const gchar * fname,
-                 const gchar * doc, gint len)
+                 const gchar * doc, GnomeVFSFileSize len)
 {
   GnomeVFSResult result;
   GnomeVFSHandle *handle;
@@ -1130,13 +1130,11 @@ verb_FirstPage_cb(BonoboUIComponent * uic, gpointer user_data,
                   const char *cname)
 {
   GgvPostScriptView *ps_view;
-  GtkGS *gs;
 
   g_return_if_fail(user_data != NULL);
   g_return_if_fail(GGV_IS_POSTSCRIPT_VIEW(user_data));
 
   ps_view = GGV_POSTSCRIPT_VIEW(user_data);
-  gs = GTK_GS(ps_view->priv->gs);
 
   ggv_postscript_view_goto_page(ps_view, 0);
 }
@@ -1187,10 +1185,8 @@ ggv_postscript_view_create_ui(GgvPostScriptView * ps_view)
                                               ggv_postscript_view_verbs,
                                               ps_view);
   bonobo_ui_component_thaw(ps_view->priv->uic, NULL);
-#if 1
   bonobo_ui_component_object_set(ps_view->priv->uic, "/Sidebar/GgvSidebar",
                                  BONOBO_OBJREF(ps_view->priv->sidebar), NULL);
-#endif
 
   for(i = 0; size_paths[i]; i++)
     bonobo_ui_component_add_listener(ps_view->priv->uic,
@@ -1215,7 +1211,7 @@ ggv_postscript_view_get_page_names(GgvDocument * doc)
 {
   gchar **names = NULL;
   GtkGS *gs;
-  gint i;
+  guint i;
   GgvPostScriptView *ps_view;
 
   ps_view = GGV_POSTSCRIPT_VIEW(doc);
@@ -1266,7 +1262,7 @@ ggv_postscript_view_get_prop(BonoboPropertyBag * bag,
     {
       GNOME_GGV_PageNameList *names;
       GtkGS *gs;
-      int i;
+      guint i;
 
       g_assert(arg->_type == TC_GNOME_GGV_PageNameList);
 
@@ -1439,14 +1435,11 @@ ggv_postscript_view_set_prop(BonoboPropertyBag * bag,
                              CORBA_Environment * ev, gpointer user_data)
 {
   GgvPostScriptView *ps_view;
-  GgvPostScriptViewClass *klass;
 
   g_return_if_fail(user_data != NULL);
   g_return_if_fail(GGV_IS_POSTSCRIPT_VIEW(user_data));
 
   ps_view = GGV_POSTSCRIPT_VIEW(user_data);
-
-  klass = GGV_POSTSCRIPT_VIEW_CLASS(G_OBJECT_GET_CLASS(ps_view));
 
   switch (arg_id) {
   case PROP_PAGE:
@@ -1574,8 +1567,7 @@ ggv_postscript_view_get_object(BonoboItemContainer * item_container,
                 "unknown parameter `%s'", name);
   }
 
-  g_slist_foreach(params, (GFunc) g_free, NULL);
-  g_slist_free(params);
+  g_slist_free_full(params, g_free);
 
   if(object == NULL)
     return NULL;
@@ -1856,7 +1848,8 @@ impl_GNOME_GGV_PostScriptView_getPages(PortableServer_Servant servant,
   gchar *doc;
   CORBA_string retval;
   GtkGS *gs;
-  int i, num;
+  CORBA_unsigned_long i;
+  int num;
 
   ps_view = GGV_POSTSCRIPT_VIEW(bonobo_object_from_servant(servant));
   gs = GTK_GS(ps_view->priv->gs);
@@ -1899,8 +1892,9 @@ impl_GNOME_GGV_PostScriptView_close(PortableServer_Servant servant,
 }
 
 static void
-ggv_postscript_view_class_init(GgvPostScriptViewClass * klass)
+ggv_postscript_view_class_init(gpointer g_class, gpointer class_data)
 {
+  GgvPostScriptViewClass *klass = GGV_POSTSCRIPT_VIEW_CLASS(g_class);
   GObjectClass *object_class = (GObjectClass *) klass;
   BonoboObjectClass *bonobo_object_class = (BonoboObjectClass *) klass;
   POA_GNOME_GGV_PostScriptView__epv *epv;
@@ -1924,63 +1918,62 @@ ggv_postscript_view_class_init(GgvPostScriptViewClass * klass)
 }
 
 static void
-ggv_document_interface_init(GgvDocumentClass * klass, gpointer iface_data)
+ggv_document_interface_init(gpointer g_iface, gpointer iface_data)
 {
+  GgvDocumentClass *klass = (GgvDocumentClass *) g_iface;
+
   klass->get_page_count = ggv_postscript_view_get_page_count;
   klass->get_page_names = ggv_postscript_view_get_page_names;
 }
 
 static void
-ggv_postscript_view_init(GgvPostScriptView * ps_view)
+ggv_postscript_view_init(GTypeInstance * instance, gpointer g_class)
 {
+  GgvPostScriptView *ps_view = GGV_POSTSCRIPT_VIEW(instance);
+
   ps_view->priv = g_new0(GgvPostScriptViewPrivate, 1);
 }
 
 GType
 ggv_postscript_view_get_type(void)
 {
-  static GType type = 0;
+  static gsize type = 0;
 
-  if(type == 0) {
+  if(g_once_init_enter(&type)) {
     static GTypeInfo info = {
       sizeof(GgvPostScriptViewClass),
       (GBaseInitFunc) NULL,
       (GBaseFinalizeFunc) NULL,
-      (GClassInitFunc) ggv_postscript_view_class_init,
+      ggv_postscript_view_class_init,
       NULL, NULL,
       sizeof(GgvPostScriptView),
       0,
-      (GInstanceInitFunc) ggv_postscript_view_init
+      ggv_postscript_view_init,
+      NULL
     };
 
     static const GInterfaceInfo ggv_document_info = {
-      (GInterfaceInitFunc) ggv_document_interface_init,
+      ggv_document_interface_init,
       NULL,
       NULL
     };
 
-    type = bonobo_type_unique(BONOBO_TYPE_OBJECT,
-                              POA_GNOME_GGV_PostScriptView__init,
-                              POA_GNOME_GGV_PostScriptView__fini,
-                              G_STRUCT_OFFSET(GgvPostScriptViewClass,
-                                              epv), &info, "GgvPostScriptView");
+    GType gtype = bonobo_type_unique(BONOBO_TYPE_OBJECT,
+                                     POA_GNOME_GGV_PostScriptView__init,
+                                     POA_GNOME_GGV_PostScriptView__fini,
+                                     G_STRUCT_OFFSET(GgvPostScriptViewClass,
+                                                     epv), &info,
+                                     "GgvPostScriptView");
 
-    g_type_add_interface_static(type, GGV_DOCUMENT_TYPE, &ggv_document_info);
+    g_type_add_interface_static(gtype, GGV_DOCUMENT_TYPE, &ggv_document_info);
+    g_once_init_leave(&type, gtype);
   }
-  return type;
+  return (GType) type;
 }
 
 static void
 interpreter_message_cb(GtkGS * gs, gchar * msg, gpointer data)
 {
-#if 0
-  GgvPostScriptView *ps_view = GGV_POSTSCRIPT_VIEW(data);
-
-  /* actually, these are quite useless, so we don't want to show them,
-     hence the '#if 0'... */
-  if(ps_view->priv->msg_win)
-    ggv_msg_window_add_text(ps_view->priv->msg_win, msg, TRUE);
-#endif
 
 #ifdef DEBUG
   g_warning(msg);
@@ -2013,6 +2006,9 @@ ggv_postscript_view_prefs_changed(GConfClient * client, guint cnxn_id,
 {
   GgvPostScriptView *ps_view = GGV_POSTSCRIPT_VIEW(user_data);
   GtkGS *gs = GTK_GS(ps_view->priv->gs);
+
+  if(!entry || !entry->value)
+    return;
 
   if(!strcmp(entry->key, "/apps/ggv/gtkgs/respect_eof"))
     gtk_gs_set_respect_eof(gs, gconf_value_get_bool(entry->value));

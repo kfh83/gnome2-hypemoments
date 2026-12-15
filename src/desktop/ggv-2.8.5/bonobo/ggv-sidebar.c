@@ -66,12 +66,8 @@ static guint ggv_sidebar_signals[LAST_SIGNAL];
 static void
 ggv_sidebar_destroy(BonoboObject * object)
 {
-  GgvSidebar *sidebar;
-
   g_return_if_fail(object != NULL);
   g_return_if_fail(GGV_IS_SIDEBAR(object));
-
-  sidebar = GGV_SIDEBAR(object);
 
   if(BONOBO_OBJECT_CLASS(ggv_sidebar_parent_class)->destroy)
     BONOBO_OBJECT_CLASS(ggv_sidebar_parent_class)->destroy(object);
@@ -245,22 +241,6 @@ ggv_sidebar_create_page_list(GgvSidebar * sidebar)
 {
   gint page_count, i;
   gchar **page_names;
-#if 0
-  gboolean sel_path;
-  GtkTreePath *path;
-  GtkTreeSelection *sel;
-  GtkTreeIter iter;
-
-  sel = gtk_tree_view_get_selection(GTK_TREE_VIEW(sidebar->priv->checklist));
-  sel_path = gtk_tree_selection_get_selected(sel, NULL, &iter);
-  if(sel_path)
-    path =
-      gtk_tree_model_get_path(GTK_TREE_MODEL
-                              (GTK_CHECK_LIST(sidebar->priv->checklist)->
-                               list_model), &iter);
-  else
-    path = NULL;
-#endif
 
   gtk_check_list_clear(GTK_CHECK_LIST(sidebar->priv->checklist));
 
@@ -275,13 +255,6 @@ ggv_sidebar_create_page_list(GgvSidebar * sidebar)
                               page_names[i]);
   }
   g_strfreev(page_names);
-#if 0
-  if(path) {
-    sel = gtk_tree_view_get_selection(GTK_TREE_VIEW(sidebar->priv->checklist));
-    gtk_tree_selection_select_path(sel, path);
-    gtk_tree_path_free(path);
-  }
-#endif
 }
 
 void

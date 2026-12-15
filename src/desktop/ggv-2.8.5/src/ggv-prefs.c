@@ -99,10 +99,16 @@ static void
 ggv_prefs_changed(GConfClient * client, guint cnxn_id,
                   GConfEntry * entry, gpointer user_data)
 {
+  if(!entry || !entry->key)
+    return;
+
   if(!strcmp(entry->key, "/apps/ggv/printing/command")) {
     if(ggv_print_cmd)
       g_free(ggv_print_cmd);
-    ggv_print_cmd = g_strdup(gconf_value_get_string(entry->value));
+    if(entry->value != NULL && entry->value->type == GCONF_VALUE_STRING)
+      ggv_print_cmd = g_strdup(gconf_value_get_string(entry->value));
+    else
+      ggv_print_cmd = NULL;
     if(!ggv_print_cmd)
       ggv_print_cmd = g_strdup(LPR_PATH " %s");
   }

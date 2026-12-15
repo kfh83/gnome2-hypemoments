@@ -32,7 +32,7 @@ typedef struct _GtkGSDocSink GtkGSDocSink;
 gchar *gtk_gs_get_pages(GtkGS * gs, gint * pages);
 gchar *gtk_gs_get_document(GtkGS * gs);
 
-GtkGSDocSink *gtk_gs_doc_sink_new();
+GtkGSDocSink *gtk_gs_doc_sink_new(void);
 void gtk_gs_doc_sink_free(GtkGSDocSink * sink);
 void gtk_gs_doc_sink_write(GtkGSDocSink * sink, const gchar * buf, int len);
 void gtk_gs_doc_sink_printf_v(GtkGSDocSink * sink, const gchar * fmt,

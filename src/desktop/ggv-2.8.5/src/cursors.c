@@ -51,7 +51,7 @@ static struct {
       hand_closed_data_width, hand_closed_data_height,
       hand_closed_mask_width, hand_closed_mask_height,
       hand_closed_data_width / 2, hand_closed_data_height / 2}, {
-  NULL, NULL, 0, 0, 0, 0}
+  NULL, NULL, 0, 0, 0, 0, 0, 0}
 };
 
 /**

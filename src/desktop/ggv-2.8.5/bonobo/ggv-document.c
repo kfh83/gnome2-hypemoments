@@ -29,8 +29,9 @@
 GType
 ggv_document_get_type(void)
 {
-  static GType type = 0;
-  if(type == 0) {
+  static gsize type = 0;
+
+  if(g_once_init_enter(&type)) {
     static const GTypeInfo info = {
       sizeof(GgvDocumentClass),
       NULL,                     /* base_init */
@@ -40,11 +41,14 @@ ggv_document_get_type(void)
       NULL,                     /* class_data */
       0,
       0,                        /* n_preallocs */
-      NULL                      /* instance_init */
+      NULL,                     /* instance_init */
+      NULL                      /* value_table */
     };
-    type = g_type_register_static(G_TYPE_INTERFACE, "GgvDocument", &info, 0);
+    GType gtype =
+      g_type_register_static(G_TYPE_INTERFACE, "GgvDocument", &info, 0);
+    g_once_init_leave(&type, gtype);
   }
-  return type;
+  return (GType) type;
 }
 
 gint

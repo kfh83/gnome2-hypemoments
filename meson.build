@@ -71,6 +71,7 @@ foreach component : [
 	'gnome-nettool',
 	'vino',
 	'nautilus-cd-burner',
+	'ggv',
 ]
 	subproject(component)
 endforeach

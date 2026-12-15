@@ -38,9 +38,6 @@
 #include <gdk/gdkx.h>
 
 #include <ggv-control.h>
-#if 0
-#   include <ggv-embeddable.h>
-#endif /* 0 */
 
 #include <ggvutils.h>
 
@@ -96,10 +93,6 @@ ggv_postscript_viewer_factory(BonoboGenericFactory * this,
 
   if(!strcmp(oaf_iid, "OAFIID:GNOME_GGV_Control"))
     retval = BONOBO_OBJECT(ggv_control_new(ps_view));
-#if 0
-  else if(!strcmp(oaf_iid, "OAFIID:GNOME_GGV_Embeddable"))
-    retval = BONOBO_OBJECT(ggv_embeddable_new(ps_view));
-#endif /* 0 */
   else if(!strcmp(oaf_iid, "OAFIID:GNOME_GGV_PostScriptView")) {
     retval = BONOBO_OBJECT(ps_view);
     bonobo_object_ref(BONOBO_OBJECT(ps_view));

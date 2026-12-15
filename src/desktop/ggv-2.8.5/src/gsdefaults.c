@@ -437,6 +437,9 @@ static void
 gtk_gs_defaults_changed(GConfClient * client, guint cnxn_id,
                         GConfEntry * entry, gpointer user_data)
 {
+  if(!entry || !entry->value)
+    return;
+
   if(!strcmp(entry->key, "/apps/ggv/gtkgs/respect_eof"))
     gtk_gs_defaults_set_respect_eof
       (gconf_client_get_bool(client, "/apps/ggv/gtkgs/respect_eof", NULL));

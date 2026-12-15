@@ -305,7 +305,7 @@ static GgvStockIcon items[] = {
 static void
 ggv_register_stock_icons(GtkIconFactory * factory)
 {
-  gint i;
+  guint i;
   GtkIconSource *source;
 
   source = gtk_icon_source_new();

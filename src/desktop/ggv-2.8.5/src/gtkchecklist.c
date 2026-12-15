@@ -29,36 +29,7 @@
 #include <gdk/gdkkeysyms.h>
 #include "gtkchecklist.h"
 
-static void gtk_check_list_init(GtkCheckList * check_list);
-static void gtk_check_list_class_init(GtkCheckListClass * class);
-
-static GtkTreeViewClass *parent_class = NULL;
-
-GType
-gtk_check_list_get_type(void)
-{
-  static GType check_list_type = 0;
-
-  if(!check_list_type) {
-    static const GTypeInfo check_list_info = {
-      sizeof(GtkCheckListClass),
-      (GBaseInitFunc) NULL,
-      (GBaseFinalizeFunc) NULL,
-      (GClassInitFunc) gtk_check_list_class_init,
-      (GClassFinalizeFunc) NULL,
-      NULL,
-      sizeof(GtkCheckList),
-      0,
-      (GInstanceInitFunc) gtk_check_list_init,
-    };
-
-    check_list_type = g_type_register_static(GTK_TYPE_TREE_VIEW,
-                                             "GtkCheckList",
-                                             &check_list_info, 0);
-  }
-
-  return check_list_type;
-}
+G_DEFINE_TYPE (GtkCheckList, gtk_check_list, GTK_TYPE_TREE_VIEW)
 
 static gboolean
 multi_sel_func(GtkTreeModel * model, GtkTreePath * path, GtkTreeIter * iter,
@@ -125,8 +96,8 @@ key_press_event(GtkWidget * w, GdkEventKey * e)
   GtkTreePath *path;
 
   if(e->state != 0 || e->type != GDK_KEY_PRESS) {
-    if(GTK_WIDGET_CLASS(parent_class)->key_press_event)
-      (*GTK_WIDGET_CLASS(parent_class)->key_press_event) (w, e);
+    if(GTK_WIDGET_CLASS(gtk_check_list_parent_class)->key_press_event)
+      (*GTK_WIDGET_CLASS(gtk_check_list_parent_class)->key_press_event) (w, e);
     return FALSE;
   }
 
@@ -152,8 +123,8 @@ key_press_event(GtkWidget * w, GdkEventKey * e)
     return TRUE;
   default:
     gtk_tree_path_free(path);
-    if(GTK_WIDGET_CLASS(parent_class)->key_press_event)
-      (*GTK_WIDGET_CLASS(parent_class)->key_press_event) (w, e);
+    if(GTK_WIDGET_CLASS(gtk_check_list_parent_class)->key_press_event)
+      (*GTK_WIDGET_CLASS(gtk_check_list_parent_class)->key_press_event) (w, e);
     return FALSE;
   }
 }
@@ -170,8 +141,6 @@ gtk_check_list_class_init(GtkCheckListClass * klass)
 
   wklass = GTK_WIDGET_CLASS(klass);
   wklass->key_press_event = key_press_event;
-
-  parent_class = g_type_class_peek_parent(klass);
 }
 
 static void

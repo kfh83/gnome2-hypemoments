@@ -29,7 +29,7 @@
 #include "gsdefaults.h"
 #include "ggv-prefs-ui.h"
 
-static GtkDialogClass *parent_class;
+G_DEFINE_TYPE(GgvPrefsDialog, ggv_prefs_dialog, GTK_TYPE_DIALOG)
 
 static GConfClient *gconf_client = NULL;
 
@@ -322,35 +322,6 @@ right_panel_clicked(GtkWidget * w, gpointer user_data)
                         ggv_right_panel, NULL);
 }
 
-#if 0
-static void
-ggv_prefs_dialog_ok_clicked(GtkWidget * widget, gpointer * data)
-{
-  GgvPrefsDialog *dlg = GGV_PREFS_DIALOG(data);
-
-  gtk_widget_hide(GTK_WIDGET(dlg));
-  ggv_prefs_dialog_apply(GGV_PREFS_DIALOG(dlg));
-}
-
-
-static void
-ggv_prefs_dialog_apply_clicked(GtkWidget * widget, gpointer * data)
-{
-  GgvPrefsDialog *dlg = GGV_PREFS_DIALOG(data);
-
-  ggv_prefs_dialog_apply(GGV_PREFS_DIALOG(dlg));
-}
-
-
-static void
-ggv_prefs_dialog_cancel_clicked(GtkWidget * widget, gpointer * data)
-{
-  GgvPrefsDialog *dlg = GGV_PREFS_DIALOG(data);
-
-  gtk_widget_hide(GTK_WIDGET(dlg));
-}
-#endif /* 0 */
-
 static gboolean
 ggv_prefs_dialog_delete_event(GtkWidget * widget, GdkEventAny * event)
 {
@@ -362,8 +333,6 @@ ggv_prefs_dialog_delete_event(GtkWidget * widget, GdkEventAny * event)
 static void
 ggv_prefs_dialog_class_init(GgvPrefsDialogClass * klass)
 {
-  parent_class = g_type_class_peek_parent(klass);
-
   if(gconf_client == NULL)
     gconf_client = ggv_prefs_gconf_client();
 
@@ -496,7 +465,7 @@ ggv_prefs_dialog_response(GtkDialog * dlg, gint resp_id, gpointer user_data)
   if(GTK_RESPONSE_HELP == resp_id) {
     gnome_help_display("ggv.xml", "ggv-settings", &error);
     if(NULL != error) {
-      g_warning(error->message);
+      g_warning("%s", error->message);
       g_error_free(error);
     }
   }
@@ -1007,30 +976,4 @@ ggv_prefs_dialog_new()
   gtk_notebook_append_page(GTK_NOTEBOOK(dlg->notebook), table, label);
 
   return widget;
-}
-
-GType
-ggv_prefs_dialog_get_type(void)
-{
-  static GType ggv_prefs_dialog_type = 0;
-
-  if(!ggv_prefs_dialog_type) {
-    static const GTypeInfo ggv_prefs_dialog_info = {
-      sizeof(GgvPrefsDialogClass),
-      NULL,                     /* base_init */
-      NULL,                     /* base_finalize */
-      (GClassInitFunc) ggv_prefs_dialog_class_init,
-      NULL,                     /* class_finalize */
-      NULL,                     /* class_data */
-      sizeof(GgvPrefsDialog),
-      0,                        /* n_preallocs */
-      (GInstanceInitFunc) ggv_prefs_dialog_init,
-    };
-
-    ggv_prefs_dialog_type = g_type_register_static(GTK_TYPE_DIALOG,
-                                                   "GgvPrefsDialog",
-                                                   &ggv_prefs_dialog_info, 0);
-  }
-
-  return ggv_prefs_dialog_type;
 }

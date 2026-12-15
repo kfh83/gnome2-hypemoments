@@ -69,18 +69,11 @@
 
     /* list of standard paper sizes from Adobe's PPD. */
 
-#if NeedFunctionPrototypes
 static char *readline(char *line, int size, FILE * fp,
                       long *position, unsigned int *line_len);
 static char *gettextline(char *line);
 static char *get_next_text(char *line, char **next_char);
 static int blank(char *line);
-#else
-static char *readline();
-static char *gettextline();
-static char *get_next_text();
-static int blank();
-#endif
 
 
 static struct page *
@@ -226,6 +219,7 @@ psscan(FILE * file, int respect_eof, const gchar * fname)
   int page_size_set = NONE;
   int preread;                  /* flag which tells the readline isn't needed */
   int i;
+  unsigned int u;
   unsigned int maxpages = 0;
   unsigned int nextpage = 1;    /* Next expected page */
   unsigned int thispage;
@@ -624,7 +618,7 @@ psscan(FILE * file, int respect_eof, const gchar * fname)
       }
       else if(page_size_set == NONE && iscomment(line + 2, "PageMedia:")) {
         cp = get_next_text(line + length("%%PageMedia:"), NULL);
-        for(dmp = doc->size, i = 0; i < doc->numsizes; i++, dmp++) {
+        for(dmp = doc->size, u = 0; u < doc->numsizes; u++, dmp++) {
           if(strcmp(cp, dmp->name) == 0) {
             doc->default_page_size = dmp;
             page_size_set = 1;
@@ -752,7 +746,7 @@ psscan(FILE * file, int respect_eof, const gchar * fname)
       }
       else if(page_size_set == NONE && iscomment(line + 2, "PaperSize:")) {
         cp = get_next_text(line + length("%%PaperSize:"), NULL);
-        for(dmp = doc->size, i = 0; i < doc->numsizes; i++, dmp++) {
+        for(dmp = doc->size, u = 0; u < doc->numsizes; u++, dmp++) {
           /* Note: Paper size comment uses down cased paper size
            * name.  Case insensitive compares are only used for
            * PaperSize comments.
@@ -898,7 +892,7 @@ newpage:
       else if(doc->pages[doc->numpages].size == NULL &&
               iscomment(line + 2, "PageMedia:")) {
         cp = get_next_text(line + length("%%PageMedia:"), NULL);
-        for(dmp = doc->size, i = 0; i < doc->numsizes; i++, dmp++) {
+        for(dmp = doc->size, u = 0; u < doc->numsizes; u++, dmp++) {
           if(strcmp(cp, dmp->name) == 0) {
             doc->pages[doc->numpages].size = dmp;
             break;
@@ -909,7 +903,7 @@ newpage:
       else if(doc->pages[doc->numpages].size == NULL &&
               iscomment(line + 2, "PaperSize:")) {
         cp = get_next_text(line + length("%%PaperSize:"), NULL);
-        for(dmp = doc->size, i = 0; i < doc->numsizes; i++, dmp++) {
+        for(dmp = doc->size, u = 0; u < doc->numsizes; u++, dmp++) {
           /* Note: Paper size comment uses down cased paper size
            * name.  Case insensitive compares are only used for
            * PaperSize comments.
@@ -1088,38 +1082,6 @@ newpage:
   doc->endtrailer = position;
   doc->lentrailer = section_len - line_len;
 
-#if 0
-  section_len = line_len;
-  preread = 1;
-  while(preread || readline(line, sizeof line, file, &position, &line_len)) {
-    if(!preread)
-      section_len += line_len;
-    preread = 0;
-    if(DSCcomment(line) && iscomment(line + 2, "Page:")) {
-      g_free(get_next_text(line + length("%%Page:"), &next_char));
-      if(sscanf(next_char, "%d", &thispage) != 1)
-        thispage = 0;
-      if(!ignore && thispage == nextpage) {
-        if(doc->numpages > 0) {
-          doc->pages[doc->numpages - 1].end = position;
-          doc->pages[doc->numpages - 1].len += doc->lentrailer +
-            section_len - line_len;
-        }
-        else {
-          if(doc->endsetup) {
-            doc->endsetup = position;
-            doc->endsetup += doc->lentrailer + section_len - line_len;
-          }
-          else if(doc->endprolog) {
-            doc->endprolog = position;
-            doc->endprolog += doc->lentrailer + section_len - line_len;
-          }
-        }
-        goto newpage;
-      }
-    }
-  }
-#endif
   return doc;
 }
 
@@ -1128,10 +1090,9 @@ newpage:
  */
 
 void
-psfree(doc)
-     struct document *doc;
+psfree(struct document *doc)
 {
-  int i;
+  unsigned int i;
 
   if(doc) {
     /*
@@ -1197,9 +1158,7 @@ gettextline(char *line)
  */
 
 static char *
-get_next_text(line, next_char)
-     char *line;
-     char **next_char;
+get_next_text(char *line, char **next_char)
 {
   char text[PSLINELENGTH];      /* Temporary storage for text */
   char *cp;
@@ -1429,19 +1388,15 @@ readline(lineP, size, fp, positionP, line_lenP)
 #endif
 
 static char *
-readline(line, size, fp, position, line_len)
-     char *line;
-     int size;
-     FILE *fp;
-     long *position;
-     unsigned int *line_len;
+readline(char *line, int size, FILE *fp, long *position,
+         unsigned int *line_len)
 {
   char text[PSLINELENGTH];      /* Temporary storage for text */
   char save[PSLINELENGTH];      /* Temporary storage for text */
   char *cp;
   unsigned int num;
   unsigned int nbytes;
-  int i, j;
+  unsigned int i, j;
   char buf[BUFSIZ];
 
   if(position)
@@ -1574,16 +1529,12 @@ readline(line, size, fp, position, line_len)
  */
 
 void
-pscopy(from, to, begin, end)
-     FILE *from;
-     GtkGSDocSink *to;
-     long begin;                /* set negative to avoid initial seek */
-     long end;
+pscopy(FILE *from, GtkGSDocSink *to, long begin, long end)
 {
   char line[PSLINELENGTH];      /* 255 characters + 1 newline + 1 NULL */
   char text[PSLINELENGTH];      /* Temporary storage for text */
   unsigned int num;
-  int i;
+  unsigned int i;
   char buf[BUFSIZ];
 
   if(begin >= 0)
@@ -1645,7 +1596,7 @@ pscopyuntil(FILE * from, GtkGSDocSink * to, long begin, long end,
   char text[PSLINELENGTH];      /* Temporary storage for text */
   unsigned int num;
   int comment_length;
-  int i;
+  unsigned int i;
   char buf[BUFSIZ];
 
   if(comment != NULL)
@@ -1732,7 +1683,8 @@ pscopydoc(GtkGSDocSink * dest,
   gboolean pages_atend = FALSE;
   int pages;
   int page = 1;
-  int i, j;
+  unsigned int i, j;
+  int order;
   int here;
 
   src_file = fopen(src_filename, "r");
@@ -1757,9 +1709,9 @@ pscopydoc(GtkGSDocSink * dest,
       pages_atend = TRUE;
     }
     else {
-      switch (sscanf(comment + length("%%Pages:"), "%*d %d", &i)) {
+      switch (sscanf(comment + length("%%Pages:"), "%*d %d", &order)) {
       case 1:
-        gtk_gs_doc_sink_printf(dest, "%%%%Pages: %d %d\n", pages, i);
+        gtk_gs_doc_sink_printf(dest, "%%%%Pages: %d %d\n", pages, order);
         break;
       default:
         gtk_gs_doc_sink_printf(dest, "%%%%Pages: %d\n", pages);

@@ -500,7 +500,7 @@ ggv_control_button_press_event(GtkWidget * widget, GdkEventButton * event,
   return FALSE;
 }
 
-gboolean
+static gboolean
 ggv_control_popup_menu(GtkWidget * widget, gpointer data)
 {
   GgvControl *control = GGV_CONTROL(data);
@@ -508,7 +508,7 @@ ggv_control_popup_menu(GtkWidget * widget, gpointer data)
   return bonobo_control_do_popup(BONOBO_CONTROL(control), 3, GDK_CURRENT_TIME);
 }
 
-gboolean
+static gboolean
 ggv_control_key_press_event(GtkWidget * widget, GdkEventKey * event,
                             gpointer data)
 {
@@ -777,13 +777,10 @@ zoom_adj_value_changed_cb(GtkAdjustment * adj, gpointer data)
 static void
 ggv_control_create_ui(GgvControl * control)
 {
-  GgvControlClass *klass;
   int i;
 
   g_return_if_fail(control != NULL);
   g_return_if_fail(GGV_IS_CONTROL(control));
-
-  klass = GGV_CONTROL_CLASS(G_OBJECT_GET_CLASS(control));
 
   bonobo_ui_component_freeze(control->priv->uic, NULL);
   bonobo_ui_util_set_ui(control->priv->uic, DATADIR, "ggv-control-ui.xml",

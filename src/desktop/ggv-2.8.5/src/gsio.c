@@ -63,7 +63,7 @@ gtk_gs_doc_chunk_free(GtkGSDocChunk * c)
 }
 
 GtkGSDocSink *
-gtk_gs_doc_sink_new()
+gtk_gs_doc_sink_new(void)
 {
   GtkGSDocSink *sink;
 
@@ -89,12 +89,15 @@ gtk_gs_doc_sink_write(GtkGSDocSink * sink, const gchar * buf, int len)
 {
   gint real_len;
 
+  if(len <= 0)
+    return;
+
   if(sink->tail == NULL) {
     sink->tail = gtk_gs_doc_chunk_new(CHUNK_SIZE);
     sink->chunks = g_slist_append(sink->chunks, sink->tail);
   }
 
-  real_len = MIN(sink->tail->max_len - sink->tail->len, len);
+  real_len = MIN(sink->tail->max_len - sink->tail->len, (guint) len);
   if(real_len > 0) {
     strncpy(sink->tail->ptr, buf, real_len);
     sink->tail->ptr += real_len;

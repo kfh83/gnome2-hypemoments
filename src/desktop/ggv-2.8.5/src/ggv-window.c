@@ -40,14 +40,10 @@
 #include "ggv-window.h"
 #include "ggvutils.h"
 #include "ggv-recent.h"
-#include "recent-files/egg-recent-view.h"
-#include "recent-files/egg-recent-view-bonobo.h"
-#include "recent-files/egg-recent-view-gtk.h"
-#include "recent-files/egg-recent-model.h"
 
 #define GGV_POSTSCRIPT_VIEWER_CONTROL_IID "OAFIID:GNOME_GGV_Control"
 
-static BonoboWindowClass *parent_class;
+G_DEFINE_TYPE(GgvWindow, ggv_window, BONOBO_TYPE_WINDOW)
 
 static GList *window_list = NULL;
 
@@ -118,43 +114,6 @@ sync_fullscreen_items(GgvWindow * win)
                                  "/commands/ViewFullscreen", "state",
                                  win->fullscreen ? "1" : "0", NULL);
   }
-}
-
-static void
-ggv_window_remove_control(GgvWindow * win)
-{
-  CORBA_Environment ev;
-
-  CORBA_exception_init(&ev);
-
-  if(win->ctlframe != NULL && win->control != CORBA_OBJECT_NIL) {
-    bonobo_control_frame_control_deactivate(win->ctlframe);
-    bonobo_control_frame_bind_to_control(win->ctlframe, NULL, &ev);
-    if(BONOBO_EX(&ev)) {
-      g_warning("Could not bind to NIL: '%s'", bonobo_exception_get_text(&ev));
-      CORBA_exception_free(&ev);
-      return;
-    }
-  }
-  if(win->control != CORBA_OBJECT_NIL) {
-    bonobo_object_release_unref(win->control, NULL);
-    win->control = CORBA_OBJECT_NIL;
-  }
-  if(win->popup_uic) {
-    bonobo_object_unref(win->popup_uic);
-    win->popup_uic = NULL;
-  }
-  if(win->pb) {
-    bonobo_object_release_unref(win->pb, NULL);
-    win->pb = CORBA_OBJECT_NIL;
-  }
-  if(win->filename) {
-    g_free(win->filename);
-    win->filename = NULL;
-  }
-  ggv_window_set_watch_file(win, FALSE);
-  set_file_cmds_sensitivity(win, FALSE);
-  CORBA_exception_free(&ev);
 }
 
 static void
@@ -232,7 +191,7 @@ ggv_window_drag_data_received(GtkWidget * widget,
   if(info != TARGET_URI_LIST)
     return;
 
-  win->uris_to_open = g_strsplit(selection_data->data, "\r\n", 0);
+  win->uris_to_open = g_strsplit((const gchar *) selection_data->data, "\r\n", 0);
   if(context->suggested_action == GDK_ACTION_ASK) {
     GtkWidget *menu = gtk_menu_new();
 
@@ -308,9 +267,7 @@ control_property_changed_handler(BonoboListener * listener,
 static void
 verb_FileOpen(BonoboUIComponent * uic, gpointer data, const char *cname)
 {
-  EggRecentItem *item;
-  EggRecentModel *recent;
-  GSList *uris;
+  GSList *uris, *l;
   GgvWindow *win = GGV_WINDOW(data);
   GtkWidget *chooser;
   GtkWidget *newwin;
@@ -340,12 +297,6 @@ verb_FileOpen(BonoboUIComponent * uic, gpointer data, const char *cname)
   /* postscript is default */
   gtk_file_chooser_set_filter(GTK_FILE_CHOOSER(chooser), ps_filter);
 
-#if 0
-  /* this causes unexplained crashes! */
-  if(win->filename)
-    gtk_file_chooser_set_uri(GTK_FILE_CHOOSER(chooser), win->filename);
-#endif
-
   do {
     uris = NULL;
     if(gtk_dialog_run(GTK_DIALOG(chooser)) == GTK_RESPONSE_OK)
@@ -364,16 +315,16 @@ verb_FileOpen(BonoboUIComponent * uic, gpointer data, const char *cname)
     newwin = NULL;
   else
     newwin = GTK_WIDGET(win);
-  while(uris) {
+  for(l = uris; l != NULL; l = l->next) {
     if(NULL == newwin)
       newwin = ggv_window_new();
-    if(!ggv_window_load(GGV_WINDOW(newwin), (gchar *) uris->data)) {
+    if(!ggv_window_load(GGV_WINDOW(newwin), (gchar *) l->data)) {
       GtkWidget *dlg;
       dlg = gtk_message_dialog_new
         (GTK_WINDOW(win),
          GTK_DIALOG_MODAL,
          GTK_MESSAGE_ERROR,
-         GTK_BUTTONS_OK, _("Unable to load file:\n%s"), (gchar *) uris->data);
+         GTK_BUTTONS_OK, _("Unable to load file:\n%s"), (gchar *) l->data);
       gtk_widget_show(dlg);
       gtk_dialog_run(GTK_DIALOG(dlg));
       gtk_widget_destroy(dlg);
@@ -381,16 +332,10 @@ verb_FileOpen(BonoboUIComponent * uic, gpointer data, const char *cname)
     else {
       if(GTK_WIDGET(win) != newwin)
         gtk_widget_show(newwin);
-      recent = ggv_recent_get_model();
-      item = egg_recent_item_new_from_uri((gchar *) uris->data);
-      egg_recent_item_set_mime_type(item, "application/postscript");
-      egg_recent_item_add_group(item, "ggv");
-      egg_recent_model_add_full(recent, item);
-      egg_recent_item_unref(item);
+      ggv_recent_add_uri((const gchar *) l->data);
       newwin = NULL;
     }
-    g_free(uris->data);
-    uris = uris->next;
+    g_free(l->data);
   }
   if(NULL != newwin && GTK_WIDGET(win) != newwin)
     ggv_window_close(GGV_WINDOW(newwin));
@@ -737,8 +682,8 @@ ggv_window_destroy(GtkObject * object)
     ggv_default_height = h;
   }
 
-  if(GTK_OBJECT_CLASS(parent_class)->destroy)
-    GTK_OBJECT_CLASS(parent_class)->destroy(object);
+  if(GTK_OBJECT_CLASS(ggv_window_parent_class)->destroy)
+    GTK_OBJECT_CLASS(ggv_window_parent_class)->destroy(object);
 }
 
 static gboolean
@@ -753,6 +698,9 @@ prefs_changed(GConfClient * client, guint cnxn_id,
               GConfEntry * entry, gpointer user_data)
 {
   GgvWindow *window = GGV_WINDOW(user_data);
+
+  if(!entry || !entry->value)
+    return;
 
   if(!strcmp(entry->key, "/apps/ggv/layout/showtoolbar")) {
     gboolean state_f = gconf_value_get_bool(entry->value);
@@ -797,25 +745,17 @@ prefs_changed(GConfClient * client, guint cnxn_id,
     }
   }
   else if(!strcmp(entry->key, "/apps/ggv/layout/rightpanel")) {
-#if 0
-    bonobo_control_frame_control_deactivate(window->ctlframe);
-    bonobo_control_frame_control_activate(window->ctlframe);
-#endif
   }
 }
 
 static void
 ggv_window_class_init(GgvWindowClass * class)
 {
-  GObjectClass *gobject_class;
   GtkObjectClass *object_class;
   GtkWidgetClass *widget_class;
 
-  gobject_class = (GObjectClass *) class;
   object_class = (GtkObjectClass *) class;
   widget_class = (GtkWidgetClass *) class;
-
-  parent_class = g_type_class_peek_parent(class);
 
   object_class->destroy = ggv_window_destroy;
 
@@ -829,31 +769,6 @@ ggv_window_init(GgvWindow * window)
   window_list = g_list_prepend(window_list, window);
   window->watch_doc = FALSE;
   window->monitor = NULL;
-}
-
-GType
-ggv_window_get_type(void)
-{
-  static GType ggv_window_type = 0;
-
-  if(!ggv_window_type) {
-    static const GTypeInfo ggv_window_info = {
-      sizeof(GgvWindowClass),
-      NULL,                     /* base_init */
-      NULL,                     /* base_finalize */
-      (GClassInitFunc) ggv_window_class_init,
-      NULL,                     /* class_finalize */
-      NULL,                     /* class_data */
-      sizeof(GgvWindow),
-      0,                        /* n_preallocs */
-      (GInstanceInitFunc) ggv_window_init,
-    };
-
-    ggv_window_type = g_type_register_static(BONOBO_TYPE_WINDOW,
-                                             "GgvWindow", &ggv_window_info, 0);
-  }
-
-  return ggv_window_type;
 }
 
 static void
@@ -927,14 +842,13 @@ key_press_cb(GtkWidget * widget, GdkEventKey * event, gpointer * data)
     return FALSE;
 }
 
-static gboolean
-ggv_file_open_recent(EggRecentView * view, EggRecentItem * item, gpointer data)
+static void
+ggv_file_open_recent_uri(GgvWindow * win, const gchar * uri_utf8)
 {
   GtkWidget *newwin;
-  GgvWindow *win = GGV_WINDOW(data);
-  gchar *uri_utf8;
 
-  uri_utf8 = egg_recent_item_get_uri_utf8(item);
+  if(uri_utf8 == NULL)
+    return;
 
   if(win->page_count <= 0)
     newwin = GTK_WIDGET(win);
@@ -959,18 +873,81 @@ ggv_file_open_recent(EggRecentView * view, EggRecentItem * item, gpointer data)
     if(newwin != GTK_WIDGET(win))
       ggv_window_close(GGV_WINDOW(newwin));
   }
-
-
-  return TRUE;
 }
 
-void
+static void
+ggv_recent_chooser_activated_cb(GtkRecentChooser * chooser, gpointer data)
+{
+  gchar *uri = gtk_recent_chooser_get_current_uri(chooser);
+
+  if(uri != NULL) {
+    ggv_file_open_recent_uri(GGV_WINDOW(data), uri);
+    g_free(uri);
+  }
+}
+
+static void
+ggv_recent_bonobo_verb_cb(BonoboUIComponent * uic, gpointer data,
+                          const char * cname)
+{
+  GgvWindow *win = GGV_WINDOW(data);
+  const gchar *uri;
+
+  uri = g_object_get_data(G_OBJECT(win), cname);
+  if(uri != NULL)
+    ggv_file_open_recent_uri(win, uri);
+}
+
+static void
+ggv_window_update_recent_menu(GgvWindow * win)
+{
+  GList *items, *l;
+  gint idx = 0;
+
+  if(win->uic == NULL)
+    return;
+
+  bonobo_ui_component_freeze(win->uic, NULL);
+  bonobo_ui_component_rm(win->uic, "/menu/File/Recents/*", NULL);
+
+  items = ggv_recent_get_items();
+  for(l = items; l != NULL; l = l->next, idx++) {
+    GtkRecentInfo *info = (GtkRecentInfo *) l->data;
+    const gchar *uri = gtk_recent_info_get_uri(info);
+    const gchar *display = gtk_recent_info_get_display_name(info);
+    gchar *verb_name = g_strdup_printf("GgvRecent%d", idx);
+    gchar *escaped_label = g_markup_escape_text(display ? display : uri, -1);
+    gchar *label = g_strdup_printf("_%d. %s", idx + 1, escaped_label);
+    gchar *xml = g_strdup_printf(
+      "<menuitem name=\"%s\" verb=\"%s\" label=\"%s\"/>",
+      verb_name, verb_name, label);
+
+    g_object_set_data_full(G_OBJECT(win), verb_name, g_strdup(uri), g_free);
+    bonobo_ui_component_add_verb(win->uic, verb_name,
+                                 ggv_recent_bonobo_verb_cb, win);
+    bonobo_ui_component_set_translate(win->uic, "/menu/File/Recents", xml, NULL);
+
+    g_free(xml);
+    g_free(label);
+    g_free(escaped_label);
+    g_free(verb_name);
+    gtk_recent_info_unref(info);
+  }
+  g_list_free(items);
+  bonobo_ui_component_thaw(win->uic, NULL);
+}
+
+static void
+ggv_recent_manager_changed_cb(GtkRecentManager * manager, gpointer data)
+{
+  ggv_window_update_recent_menu(GGV_WINDOW(data));
+}
+
+static void
 ggv_add_open_button(GgvWindow * win, BonoboUIComponent * ui_component,
                     const gchar * path, const gchar * tooltip)
 {
   GtkWidget *menu;
-  EggRecentViewGtk *view;
-  EggRecentModel *model;
   GtkWidget *button;
   GtkTooltips *tooltips;
 
@@ -985,16 +962,20 @@ ggv_add_open_button(GgvWindow * win, BonoboUIComponent * ui_component,
 
   gtk_widget_show_all(GTK_WIDGET(button));
 
-  model = ggv_recent_get_model();
-
-  menu = gtk_menu_new();
+  menu = gtk_recent_chooser_menu_new_for_manager(ggv_recent_get_manager());
+  gtk_recent_chooser_add_filter(GTK_RECENT_CHOOSER(menu),
+                                ggv_recent_create_filter());
+  gtk_recent_chooser_set_limit(GTK_RECENT_CHOOSER(menu), GGV_RECENT_MAX_ENTRIES);
+  gtk_recent_chooser_set_sort_type(GTK_RECENT_CHOOSER(menu),
+                                   GTK_RECENT_SORT_MRU);
+  gtk_recent_chooser_set_show_icons(GTK_RECENT_CHOOSER(menu), TRUE);
+  gtk_recent_chooser_set_show_numbers(GTK_RECENT_CHOOSER(menu), FALSE);
+  g_signal_connect(menu, "item-activated",
+                   G_CALLBACK(ggv_recent_chooser_activated_cb), win);
   gtk_widget_show(menu);
-  view = egg_recent_view_gtk_new(menu, NULL);
-  g_signal_connect(view, "activate", G_CALLBACK(ggv_file_open_recent), win);
-  egg_recent_view_gtk_show_icons(view, TRUE);
-  egg_recent_view_gtk_show_numbers(view, FALSE);
-  egg_recent_view_set_model(EGG_RECENT_VIEW(view), model);
-  g_object_set_data(G_OBJECT(button), "recent-menu", menu);
+  g_object_ref_sink(menu);
+  g_object_set_data_full(G_OBJECT(button), "recent-menu", menu,
+                         (GDestroyNotify) g_object_unref);
   g_signal_connect_object(button, "key_press_event",
                           G_CALLBACK(open_button_key_pressed_cb), win, 0);
   g_signal_connect_object(button, "button_press_event",
@@ -1011,8 +992,6 @@ ggv_window_new(void)
   CORBA_Environment ev;
   Bonobo_Control control;
   GtkWidget *widget;
-  EggRecentViewBonobo *view;
-  EggRecentModel *model;
   Bonobo_PropertyBag pb;
   gchar *mask;
 
@@ -1094,13 +1073,9 @@ ggv_window_new(void)
 
   sync_settings_menu_items(win);
 
-  model = ggv_recent_get_model();
-  view = egg_recent_view_bonobo_new(uic, "/menu/File/Recents");
-  egg_recent_view_bonobo_show_icons(EGG_RECENT_VIEW_BONOBO(view), FALSE);
-  egg_recent_view_set_model(EGG_RECENT_VIEW(view), model);
-
-  g_signal_connect(G_OBJECT(view), "activate",
-                   G_CALLBACK(ggv_file_open_recent), win);
+  ggv_window_update_recent_menu(win);
+  g_signal_connect_object(ggv_recent_get_manager(), "changed",
+                          G_CALLBACK(ggv_recent_manager_changed_cb), win, 0);
   g_signal_connect(G_OBJECT(win), "key_press_event",
                    G_CALLBACK(key_press_cb), NULL);
 

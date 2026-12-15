@@ -87,6 +87,9 @@ void ggv_postscript_view_goto_page(GgvPostScriptView * ps_view, gint page);
 gint ggv_postscript_view_get_current_page(GgvPostScriptView * ps_view);
 
 /* Properties */
+void ggv_postscript_view_set_default_orientation(GgvPostScriptView * ps_view,
+                                                 GNOME_GGV_Orientation orientation);
+GNOME_GGV_Orientation ggv_postscript_view_get_default_orientation(GgvPostScriptView * ps_view);
 void ggv_postscript_view_set_orientation(GgvPostScriptView * ps_view,
                                          GNOME_GGV_Orientation orientation);
 GNOME_GGV_Orientation ggv_postscript_view_get_orientation(GgvPostScriptView * ps_view);

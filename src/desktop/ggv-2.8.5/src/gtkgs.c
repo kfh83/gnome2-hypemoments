@@ -178,8 +178,6 @@ catchPipe(int i)
 }
 
 /* Forward declarations */
-static void gtk_gs_init(GtkGS * gs);
-static void gtk_gs_class_init(GtkGSClass * klass);
 static void gtk_gs_destroy(GtkObject * object);
 static void gtk_gs_realize(GtkWidget * widget);
 static void gtk_gs_size_request(GtkWidget * widget,
@@ -208,7 +206,7 @@ static void stop_interpreter(GtkGS * gs);
 static gint start_interpreter(GtkGS * gs);
 gboolean computeSize(void);
 
-static GtkWidgetClass *parent_class = NULL;
+G_DEFINE_TYPE (GtkGS, gtk_gs, GTK_TYPE_WIDGET)
 
 static GtkGSClass *gs_class = NULL;
 
@@ -274,7 +272,7 @@ ggv_marshaller_VOID__INT(GClosure * closure,
   callback(data1, g_value_get_int(param_values + 1), data2);
 }
 
-void
+static void
 ggv_marshaller_VOID__POINTER_POINTER(GClosure * closure,
                                      GValue * return_value,
                                      guint n_param_values,
@@ -383,13 +381,10 @@ static void
 gtk_gs_class_init(GtkGSClass * klass)
 {
   GtkObjectClass *object_class;
-  GObjectClass *gobject_class;
   GtkWidgetClass *widget_class;
 
   object_class = (GtkObjectClass *) klass;
-  gobject_class = (GObjectClass *) klass;
   widget_class = (GtkWidgetClass *) klass;
-  parent_class = gtk_type_class(gtk_widget_get_type());
   gs_class = klass;
 
   gtk_gs_signals[INTERPRETER_MESSAGE] = g_signal_new("interpreter_message",
@@ -527,8 +522,8 @@ gtk_gs_destroy(GtkObject * object)
     gs->vadj = NULL;
   }
 
-  if(GTK_OBJECT_CLASS(parent_class)->destroy)
-    (*GTK_OBJECT_CLASS(parent_class)->destroy) (object);
+  if(GTK_OBJECT_CLASS(gtk_gs_parent_class)->destroy)
+    (*GTK_OBJECT_CLASS(gtk_gs_parent_class)->destroy) (object);
 }
 
 /* FIXME: I'm not sure if all this is supposed to be here 
@@ -682,11 +677,6 @@ gtk_gs_size_allocate(GtkWidget * widget, GtkAllocation * allocation)
   /* 
    * update the adjustment if necessary (ie. a resize);
    */
-#if 0
-  if(gs->zoom_mode != GTK_GS_ZOOM_ABSOLUTE) {
-    gtk_gs_set_zoom(gs, 0.0);
-  }
-#endif
 
   if(GTK_WIDGET_REALIZED(gs)) {
     gtk_gs_munge_adjustments(gs);
@@ -725,13 +715,6 @@ gtk_gs_value_adjustment_changed(GtkAdjustment * adjustment, gpointer data)
   gs = GTK_GS(data);
   if(gs->bpixmap == NULL)
     return;
-
-#if 0
-  g_print("Adjustment %c: val = %f, page = %f, upper = %f, lower = %f\n",
-          (adjustment == gs->hadj) ? 'H' : 'V',
-          adjustment->value, adjustment->page_size,
-          adjustment->upper, adjustment->lower);
-#endif
 
   gdk_window_get_geometry(gs->pstarget, &x, &y, &width, &height, &depth);
   if(gs->width <= gs->widget.allocation.width)
@@ -892,7 +875,8 @@ set_up_page(GtkGS * gs)
   gdk_property_change(gs->pstarget,
                       gs_class->gs_atom,
                       gs_class->string_atom,
-                      8, GDK_PROP_MODE_REPLACE, buf, strlen(buf));
+                      8, GDK_PROP_MODE_REPLACE, (const guchar *) buf,
+                      strlen(buf));
   gdk_flush();
 }
 
@@ -921,7 +905,7 @@ static void
 output(gpointer data, gint source, GdkInputCondition condition)
 {
   char buf[MAX_BUFSIZE + 1], *msg;
-  guint bytes = 0;
+  ssize_t bytes = 0;
   GtkGS *gs = GTK_GS(data);
 
   if(source == gs->interpreter_output) {
@@ -1566,31 +1550,6 @@ gtk_gs_enable_interpreter(GtkGS * gs)
 
 /* publicly accessible functions */
 
-GType
-gtk_gs_get_type(void)
-{
-  static GType gs_type = 0;
-  if(!gs_type) {
-    GTypeInfo gs_info = {
-      sizeof(GtkGSClass),
-      (GBaseInitFunc) NULL,
-      (GBaseFinalizeFunc) NULL,
-      (GClassInitFunc) gtk_gs_class_init,
-      (GClassFinalizeFunc) NULL,
-      NULL,                     /* class_data */
-      sizeof(GtkGS),
-      0,                        /* n_preallocs */
-      (GInstanceInitFunc) gtk_gs_init
-    };
-
-    gs_type = g_type_register_static(gtk_widget_get_type(),
-                                     "GtkGS", &gs_info, 0);
-  }
-  return gs_type;
-
-
-}
-
 GtkWidget *
 gtk_gs_new(GtkAdjustment * hadj, GtkAdjustment * vadj)
 {
@@ -1875,7 +1834,7 @@ gtk_gs_goto_page(GtkGS * gs, gint page)
     page = 0;
 
   if(gs->structured_doc && gs->doc) {
-    if(page >= gs->doc->numpages)
+    if((guint) page >= gs->doc->numpages)
       page = gs->doc->numpages - 1;
 
     if(page == gs->current_page && !gs->changed)
@@ -1964,7 +1923,7 @@ gtk_gs_set_page_size(GtkGS * gs, gint new_pagesize, gint pageid)
          or the page bbox (if specified)
          or the bounding box
        */
-      if((pageid >= 0) && (gs->doc->numpages > pageid) &&
+      if((pageid >= 0) && (gs->doc->numpages > (guint) pageid) &&
          (gs->doc->pages) && (gs->doc->pages[pageid].size)) {
         new_pagesize = gs->doc->pages[pageid].size - gs->doc->size;
       }
@@ -1972,7 +1931,7 @@ gtk_gs_set_page_size(GtkGS * gs, gint new_pagesize, gint pageid)
         new_pagesize = gs->doc->default_page_size - gs->doc->size;
       }
       else if((pageid >= 0) &&
-              (gs->doc->numpages > pageid) &&
+              (gs->doc->numpages > (guint) pageid) &&
               (gs->doc->pages) &&
               (gs->doc->pages[pageid].boundingbox[URX] >
                gs->doc->pages[pageid].boundingbox[LLX]) &&
@@ -2015,7 +1974,7 @@ gtk_gs_set_page_size(GtkGS * gs, gint new_pagesize, gint pageid)
       new_pagesize = gs->default_size;
     new_llx = new_lly = 0;
     if(gs->doc && !gs->override_size && gs->doc->size &&
-       (new_pagesize < gs->doc->numsizes)) {
+       (new_pagesize >= 0) && ((guint) new_pagesize < gs->doc->numsizes)) {
       new_urx = gs->doc->size[new_pagesize].width;
       new_ury = gs->doc->size[new_pagesize].height;
     }
@@ -2163,7 +2122,7 @@ gtk_gs_zoom_to_fit(GtkGS * gs, gboolean fit_width)
   new_zoom = ((gfloat) avail_w) / ((gfloat) gs->width) * gs->zoom_factor;
   if(!fit_width) {
     new_y = new_zoom * ((gfloat) gs->height) / gs->zoom_factor;
-    if(new_y > avail_h)
+    if(new_y > (gint) avail_h)
       new_zoom = ((gfloat) avail_h) / ((gfloat) gs->height) * gs->zoom_factor;
   }
 
@@ -2329,7 +2288,8 @@ gtk_gs_get_document_page_label(GtkGS * widget, int page)
   g_return_val_if_fail(widget != NULL, NULL);
   g_return_val_if_fail(GTK_IS_GS(widget), NULL);
 
-  if(widget->doc && widget->doc->pages && (widget->doc->numpages >= page))
+  if(widget->doc && widget->doc->pages && (page > 0) &&
+     (widget->doc->numpages >= (guint) page))
     return widget->doc->pages[page - 1].label;
 
   return NULL;

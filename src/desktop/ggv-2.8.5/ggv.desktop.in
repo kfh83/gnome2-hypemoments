@@ -1,7 +1,7 @@
 [Desktop Entry]
 Encoding=UTF-8
-_Name=PostScript Viewer
-_Comment=View PostScript files
+Name=PostScript Viewer
+Comment=View PostScript files
 Icon=gnome-ghostview.png
 Exec=ggv %U
 StartupNotify=true
