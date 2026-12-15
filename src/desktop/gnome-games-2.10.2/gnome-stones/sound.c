@@ -20,26 +20,15 @@
  * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#include <esd.h>
 #include <gnome.h>
 #include "sound.h"
 
-/* Effectively disable all sound until we canfind replacement samples. */
-#define NO_ESD
+/* Sound is disabled until replacement samples are available. */
 
 gboolean sound_enabled = TRUE;
 
-gint title_music = -1;
-gboolean playing_title_music = FALSE;
-
-#define MAX_SAMPLES 1024
-
-gint samples[MAX_SAMPLES];
-gint numsamples=0;
-
-
 gboolean
-get_sound_enabled ()
+get_sound_enabled (void)
 {
   return sound_enabled;
 }
@@ -55,103 +44,34 @@ set_sound_enabled (gboolean value)
 void
 sound_init (void)
 {
-  numsamples = 0; 
-  /* g_print ( "gnome-stones: sound init\n" ); */
 }
 
 void
 sound_close (void)
 {
-#ifndef NO_ESD
- int i;
-
- stop_title_music ();
-
- for (i=0; i<numsamples; ++i)
-   esd_sample_free (gnome_sound_connection_get (), samples[i]);
- 
- /* g_print ( "gnome-stones: sound close\n" ); */
- gnome_sound_shutdown ();
-#endif /* NO_ESD */
 }
 
 void
 sound_play (gint sound_id)
 {
-#ifndef NO_ESD
- if (sound_id < 0)
-   return;
-
- if (! sound_enabled)
-   return;
-
-/* we are waiting for the esound hackers to implement esd_sample_kill */
-/* FIXME: esd_sample_kill( gnome_sound_connection, sound_id );*/
- esd_sample_play (gnome_sound_connection_get (), sound_id);
-#endif
 }
 
 
 gint
 sound_register (char *name)
 {
- gint sample_id = -1;
-#ifndef NO_ESD
- char *buf; 
- char *fullname;
-
-
- if (numsamples >= MAX_SAMPLES-1)
-   return -1;
-
- buf = g_build_filename ("gnome-stones", name, NULL);
- fullname = gnome_program_locate_file (NULL, GNOME_FILE_DOMAIN_APP_SOUND,
-                                       buf, TRUE, NULL);
-
- sample_id = gnome_sound_sample_load (name, fullname);
-
- if (sample_id >= 0)
-   samples[numsamples++] = sample_id;
-/* else
-   g_print ("gnome-stones: cannot register sound %s\n", buf); */
-
- g_free (fullname);
- g_free (buf);
-#endif
- return sample_id;
+  return -1;
 }
 
 
 void
 play_title_music (void)
 {
-#ifndef NO_ESD
-  if (! sound_enabled)
-    return;
-  
-  if (title_music < 0)
-    title_music = sound_register ("title.wav");
-  
-  if(! playing_title_music && title_music>=0)
-    {
-      playing_title_music = TRUE; 
-      esd_sample_loop (gnome_sound_connection_get (), title_music);
-    }
-#endif
 }
 
 void
 stop_title_music (void)
 {
-#ifndef NO_ESD
- if (playing_title_music)
-   {
-     playing_title_music = FALSE; 
-
-     /* FIXME: we want esd_sample_kill once it is implemented */
-     esd_sample_stop (gnome_sound_connection_get (), title_music);
-   }
-#endif
 }
 
 

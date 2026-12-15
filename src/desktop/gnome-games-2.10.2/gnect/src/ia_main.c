@@ -745,9 +745,8 @@ short explore_tree(struct board *board,short side,short depth)
 
 short look_ahed(struct board *board)
 {
-  long def_nodes=0L;
   short x,y,score[BOARDX],sc=IMPOSSIBLE,p;
-  short depth=DEPTH,oracle,set=NO,def_depth=0,cpu_level;
+  short depth=DEPTH,oracle,def_depth=0,cpu_level;
 
 
   maxdepth=0;
@@ -763,7 +762,6 @@ short look_ahed(struct board *board)
 		  makemove(board,x);
 
 		  p=heuristic_play_best(board,2800L);
-		  def_nodes+=board->nodes_visited;
 		  def_depth=max(def_depth,board->maxtreedepth);
 
 		  if(p>=0) score[x]=BADMOVE+board->maxtreedepth;
@@ -783,7 +781,6 @@ short look_ahed(struct board *board)
 			  score[x]+=(oracle<<13);
 			  if(oracle)
 				{
-				  set=YES;
 				  if(!board->oracle[2-board->turn])
 					{
 					  board->lastguess=board->filled+1;

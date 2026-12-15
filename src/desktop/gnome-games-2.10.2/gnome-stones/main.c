@@ -72,7 +72,7 @@ static GConfClient *gconf_client;
 static const struct poptOption options[] = {
   {"game", 'g', POPT_ARG_STRING, &default_game, 0,
    N_("Game to play"), N_("FILENAME")},
-  {NULL, '\0', 0, NULL, 0}
+  {NULL, '\0', 0, NULL, 0, NULL, NULL}
 };
 
 /****************************************************************************/
@@ -129,7 +129,7 @@ load_image_from_path (const char *relative_name)
                                       GTK_DIALOG_DESTROY_WITH_PARENT,
                                       GTK_MESSAGE_ERROR, 
                                       GTK_BUTTONS_OK, 
-                                      message);
+                                      "%s", message);
       gtk_dialog_run(GTK_DIALOG(widget));
 
       gtk_widget_destroy(widget);
@@ -182,14 +182,14 @@ title_image_load (void)
 {
   GdkPixbuf *image;
   GdkGC *gc;
-  GdkPixmap *tile;
+  GdkPixmap *tile = NULL;
 
   image = load_image_from_path ("gnome-stones/title-tile.png");
   if (image != NULL) 
     {
       gdk_pixbuf_render_pixmap_and_mask_for_colormap (image, gdk_colormap_get_system(),
 						      &tile, NULL, 127);
-      gdk_pixbuf_unref (image);
+      g_object_unref (image);
     }
 
   title_template = gdk_pixmap_new (gstones_view->window,
@@ -290,7 +290,7 @@ game_update_title (void)
       static char *gametitle = N_("Game title");
       static char *cavename = N_("Start cave");
 
-      guint width, height;
+      gint width, height;
       PangoLayout *layout;
       PangoFontDescription *pfd;
       GList *tmp = g_list_nth (game->start_caves, start_cave);
@@ -738,10 +738,6 @@ void
 joystick_set_properties (guint32 deviceid, gfloat switch_level)
 {
   joystick_deviceid= deviceid;
-#if 0
-  if (joystick_deviceid != GDK_CORE_POINTER)
-    gdk_input_set_mode (joystick_deviceid, GDK_MODE_SCREEN);
-#endif
   joystick_switch_level= switch_level;
 }
 
@@ -751,46 +747,6 @@ joystick_get_information (gint *x_direction, gint *y_direction)
 {
   /* FIXME: This function should only return a joystick movement, if
      the game_widget has focus.  */
-#if 0
-  if (joystick_deviceid != GDK_CORE_POINTER && joystick_has_focus)
-    {
-      gdouble x;
-      gdouble y;
-      
-      gint xi;
-      gint yi;
-      
-      gint xdir= 0;
-      gint ydir= 0;
-      
-      GdkModifierType mask;
-      
-      gdk_input_window_get_pointer (GTK_WIDGET (joystick_widget)->window, 
-				    joystick_deviceid, 
-				    &x, &y, NULL, NULL, NULL, &mask);
-      gdk_window_get_origin (GTK_WIDGET (joystick_widget)->window, &xi, &yi);
-      
-      /* Unfortunatly there is now way, to get the joystick values
-         directly.  So we have to revert the calculation that GDK does
-         here.  Propably one should extend GDK with an input mode like
-         GDK_MODE_RAW.  */
-
-      x= ((gdouble) xi+x)/gdk_screen_width ()*100.0;
-      y= ((gdouble) yi+y)/gdk_screen_height ()*100.0;
-      
-      if (x > joystick_switch_level)
-	xdir= 1;
-      else if (x < -joystick_switch_level)
-	xdir= -1;
-      else if (y > joystick_switch_level)
-	ydir= 1;
-      else if (y < -joystick_switch_level)
-	ydir= -1;
-      
-      if (x_direction) *x_direction= xdir;
-      if (y_direction) *y_direction= ydir;
-    }
-#endif
 }
 
 
@@ -972,7 +928,10 @@ load_game (const gchar *filename, guint _start_cave)
       game      = newgame;
 
       lastcave = g_list_length (game->start_caves) - 1;
-      start_cave= CLAMP (_start_cave, 0, lastcave);
+      if (lastcave < 0)
+        start_cave = 0;
+      else
+        start_cave = MIN (_start_cave, (guint) lastcave);
 
       /* Update the title image.  */
       game_update_title ();
@@ -1131,7 +1090,7 @@ about_cb (GtkWidget *widget, gpointer data)
 			  pixbuf);
   
   if (pixbuf != NULL)
-		gdk_pixbuf_unref (pixbuf);
+		g_object_unref (pixbuf);
   
   gtk_window_set_transient_for (GTK_WINDOW (about), GTK_WINDOW (app));
   g_signal_connect (G_OBJECT (about), "destroy", G_CALLBACK (gtk_widget_destroyed), &about);

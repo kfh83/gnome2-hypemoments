@@ -419,7 +419,7 @@ KBMap kb_map[KB_MAP_SIZE] = {
   {GDK_nobreakspace, "nobreakspace"},
   {GDK_exclamdown, "exclamdown"},
   {GDK_cent, "cent"},
-  {GDK_sterling, "£"},
+  {GDK_sterling, "\xc2\xa3"},
   {GDK_currency, "currency"},
   {GDK_yen, "yen"},
   {GDK_brokenbar, "brokenbar"},

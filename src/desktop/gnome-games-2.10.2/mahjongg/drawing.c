@@ -158,7 +158,7 @@ void calculate_view_geometry (void)
   
 }
 
-static gint find_tile (guint x, guint y)
+static gint find_tile (gint x, gint y)
 {
   gint i;
   gint tx, ty;
@@ -181,7 +181,7 @@ static gint find_tile (guint x, guint y)
 
 void set_background (gchar * colour)
 {
-  if (!gdk_color_parse (colour, &bgcolour)) {
+  if (!colour || !gdk_color_parse (colour, &bgcolour)) {
     bgcolour.red = bgcolour.green = bgcolour.blue = 0;
   }
 

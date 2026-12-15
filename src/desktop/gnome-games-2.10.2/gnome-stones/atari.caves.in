@@ -1,5 +1,5 @@
 [General]
-_Title=Original Atari caves
+Title=Original Atari caves
 Object size=1
 Plugins=default:gnome-stones
 Frame rate=0.13

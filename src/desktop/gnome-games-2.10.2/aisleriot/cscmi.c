@@ -21,7 +21,9 @@
 #include <config.h>
 #endif
 
+#include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 #include "cscmi.h"
 #include "sol.h"
@@ -51,51 +53,46 @@ lambda_data* game_data = NULL;
 void add_slot(SCM slot_data) 
 {
   hslot_type hslot = malloc(sizeof(slot_type));
+  SCM slot_placement = scm_caddr (slot_data);
+  SCM slot_type = scm_car (slot_placement);
+  SCM slot_pos = scm_cadr (slot_placement);
 
-  hslot->id = SCM_INUM(SCM_CAR(slot_data));
-  hslot->cards = new_deck(SCM_CADR(slot_data));
-  hslot->x = scm_num2dbl (SCM_CAR(SCM_CADR(SCM_CADDR(slot_data))), NULL);
-  hslot->y = scm_num2dbl (SCM_CADR(SCM_CADR(SCM_CADDR(slot_data))), NULL);
+  hslot->id = scm_to_int (scm_car (slot_data));
+  hslot->cards = new_deck (scm_cadr (slot_data));
+  hslot->x = scm_to_double (scm_car (slot_pos));
+  hslot->y = scm_to_double (scm_cadr (slot_pos));
   
   hslot->dx = hslot->dy = 0;
   hslot->expansion_depth = 0;
 
-  if (!strcmp("expanded", SCM_CHARS(SCM_CAR(SCM_CADDR(slot_data))))) {
+  if (scm_is_eq (slot_type, scm_from_utf8_symbol ("expanded"))) {
     hslot->dy = y_expanded_offset;
   }
-  else if (!strcmp("expanded-right", 
-		   SCM_CHARS(SCM_CAR(SCM_CADDR(slot_data))))) {
+  else if (scm_is_eq (slot_type, scm_from_utf8_symbol ("expanded-right"))) {
     hslot->dx = x_expanded_offset;
   }
-  else if (!strcmp("partially-expanded", 
-		   SCM_CHARS(SCM_CAR(SCM_CADDR(slot_data))))) {
+  else if (scm_is_eq (slot_type, scm_from_utf8_symbol ("partially-expanded"))) {
     hslot->dy = y_expanded_offset;
-    hslot->expansion_depth = SCM_INUM (SCM_CADDR(SCM_CADDR(slot_data)));
+    hslot->expansion_depth = scm_to_int (scm_caddr (slot_placement));
   }
-  else if (!strcmp("partially-expanded-right", 
-		   SCM_CHARS(SCM_CAR(SCM_CADDR(slot_data))))) {
+  else if (scm_is_eq (slot_type, scm_from_utf8_symbol ("partially-expanded-right"))) {
     hslot->dx = x_expanded_offset;
-    hslot->expansion_depth = SCM_INUM(SCM_CADDR(SCM_CADDR(slot_data)));
+    hslot->expansion_depth = scm_to_int (scm_caddr (slot_placement));
   }
 
   hslot->length = hslot->exposed = 0;
   update_slot_length(hslot);
 
-  if (slot_list)
-    g_list_append(slot_list, hslot);
-  else {
-    slot_list = g_list_alloc();
-    slot_list->data = hslot;
-  }
+  slot_list = g_list_append (slot_list, hslot);
 }
 
 hcard_type new_card(SCM card_data) 
 {
   hcard_type temp_card = malloc(sizeof(card_type));
 
-  temp_card->value = SCM_INUM(SCM_CAR(card_data));
-  temp_card->suit = SCM_INUM(SCM_CADR(card_data));
-  temp_card->direction = !(SCM_NFALSEP(SCM_CADDR(card_data)));
+  temp_card->value = scm_to_int (scm_car (card_data));
+  temp_card->suit = scm_to_int (scm_cadr (card_data));
+  temp_card->direction = !(scm_is_true (scm_caddr (card_data)));
 
   return temp_card;
 }
@@ -105,9 +102,9 @@ GList* new_deck(SCM deck_data)
   SCM list_el;
   GList* temp_deck = NULL;
 
-  if (SCM_NFALSEP(deck_data)) {
-    for (list_el = deck_data; list_el != SCM_EOL; list_el = SCM_CDR(list_el))
-      add_card(&temp_deck,new_card(SCM_CAR(list_el)));
+  if (scm_is_true (deck_data)) {
+    for (list_el = deck_data; !scm_is_null (list_el); list_el = scm_cdr (list_el))
+      add_card(&temp_deck, new_card(scm_car(list_el)));
   }
   
   return g_list_reverse(temp_deck);
@@ -116,33 +113,31 @@ GList* new_deck(SCM deck_data)
 /* C to Scheme functions... */
 SCM make_card(hcard_type card) 
 {
-  return scm_cons(scm_long2num(card->value),
-		 scm_cons(scm_long2num(card->suit),
-			  scm_cons(SCM_BOOL(!card->direction), SCM_EOL)));
+  return scm_cons(scm_from_long(card->value),
+		 scm_cons(scm_from_long(card->suit),
+			  scm_cons(scm_from_bool(!card->direction), SCM_EOL)));
 }
 
 /* Scheme functions */
 static SCM scm_gettext(SCM message)
 {
-  static char * input = NULL;
-  char * output;
+  char *input;
+  const char *output;
+  SCM retval;
 
-  /* This is needed because we can't free the string before returning
-   * if it isn't translated. This way we have a permanent one-string
-   * memory leak and nothing more. */
-  if (!input)
-    free (input);
-  
-  input = SCM_STRING_CHARS (message);
+  input = scm_to_locale_string (message);
   output = _(input);
-  return scm_makfrom0str (output);
+  retval = scm_from_locale_string (output);
+  free (input);
+
+  return retval;
 }
 
 static SCM scm_undo_set_sensitive (SCM in_state)
 {
   gboolean state;
 
-  state = SCM_NFALSEP (in_state) ? TRUE : FALSE;
+  state = scm_is_true (in_state) ? TRUE : FALSE;
   undo_set_sensitive (state);
 
   return SCM_EOL;
@@ -152,7 +147,7 @@ static SCM scm_redo_set_sensitive (SCM in_state)
 {
   gboolean state;
 
-  state = SCM_NFALSEP (in_state) ? TRUE : FALSE;
+  state = scm_is_true (in_state) ? TRUE : FALSE;
   redo_set_sensitive (state);
 
   return SCM_EOL;
@@ -160,26 +155,29 @@ static SCM scm_redo_set_sensitive (SCM in_state)
 
 static SCM scm_set_statusbar_message(SCM message)
 {
+  char *str = scm_to_locale_string (message);
+
   gnome_appbar_clear_stack (GNOME_APPBAR (GNOME_APP (app)->statusbar));
-  gnome_appbar_push (GNOME_APPBAR(GNOME_APP (app)->statusbar), _(SCM_STRING_CHARS(message)));
+  gnome_appbar_push (GNOME_APPBAR(GNOME_APP (app)->statusbar), _(str));
+  free (str);
   return SCM_EOL;
 }
 
 static SCM scm_set_surface_layout(SCM surface) 
 {
-  if (surface != SCM_EOL) {
+  if (!scm_is_null (surface)) {
     SCM list_el;
   
     delete_surface();
 
-    for (list_el = surface; list_el != SCM_EOL; list_el = SCM_CDR(list_el))
-      add_slot(SCM_CAR(list_el));
+    for (list_el = surface; !scm_is_null (list_el); list_el = scm_cdr (list_el))
+      add_slot(scm_car(list_el));
   }
   return SCM_EOL;
 }
 
 
-static SCM scm_reset_surface() 
+static SCM scm_reset_surface(void) 
 {
   delete_surface();
   return SCM_EOL;
@@ -193,22 +191,22 @@ static SCM gg_scm_add_slot(SCM slot)
 
 static SCM scm_set_slot_y_expansion(SCM scm_slot_id, SCM new_exp_val)
 {
-  hslot_type slot = get_slot(scm_num2int(scm_slot_id, SCM_ARG1, NULL));
-  slot->dy = scm_num2dbl (new_exp_val, NULL);
+  hslot_type slot = get_slot(scm_to_int(scm_slot_id));
+  slot->dy = scm_to_double (new_exp_val);
   return SCM_EOL;
 }
 
 static SCM scm_set_slot_x_expansion(SCM scm_slot_id, SCM new_exp_val)
 {
-  hslot_type slot = get_slot(scm_num2int(scm_slot_id, SCM_ARG1, NULL));
-  slot->dx = scm_num2dbl (new_exp_val, NULL);
+  hslot_type slot = get_slot(scm_to_int(scm_slot_id));
+  slot->dx = scm_to_double (new_exp_val);
   return SCM_EOL;
 }
 
 static SCM scm_get_slot(SCM scm_slot_id) 
 {
   SCM cards = SCM_EOL;
-  hslot_type slot = get_slot(scm_num2int(scm_slot_id, SCM_ARG1, NULL));
+  hslot_type slot = get_slot(scm_to_int(scm_slot_id));
   GList* tempcard;
   if (slot) {
     for (tempcard = slot->cards; tempcard; tempcard = tempcard->next)
@@ -221,16 +219,32 @@ static SCM scm_get_slot(SCM scm_slot_id)
 
 static SCM scm_set_cards(SCM scm_slot_id, SCM new_cards) 
 {
-  hslot_type hslot = get_slot(scm_num2int(scm_slot_id, SCM_ARG1, NULL));
+  hslot_type hslot = get_slot(scm_to_int(scm_slot_id));
   GList* tempptr;
   
   for (tempptr = hslot->cards; tempptr; tempptr = tempptr->next)
     free(tempptr->data);
+  g_list_free(hslot->cards);
 
   hslot->cards = new_deck(new_cards);
   update_slot_length(hslot);
 
   return SCM_BOOL_T;
+}
+
+static void unprotect_game_data(lambda_data *gd)
+{
+  scm_gc_unprotect_object(gd->start_game_lambda);
+  scm_gc_unprotect_object(gd->button_pressed_lambda);
+  scm_gc_unprotect_object(gd->button_released_lambda);
+  scm_gc_unprotect_object(gd->button_clicked_lambda);
+  scm_gc_unprotect_object(gd->button_double_clicked_lambda);
+  scm_gc_unprotect_object(gd->game_over_lambda);
+  scm_gc_unprotect_object(gd->winning_game_lambda);
+  scm_gc_unprotect_object(gd->hint_lambda);
+  scm_gc_unprotect_object(gd->get_options_lambda);
+  scm_gc_unprotect_object(gd->apply_options_lambda);
+  scm_gc_unprotect_object(gd->timeout_lambda);
 }
 
 static SCM scm_set_lambda(SCM start_game_lambda, 
@@ -243,56 +257,58 @@ static SCM scm_set_lambda(SCM start_game_lambda,
                           SCM hint_lambda,
                           SCM rest) 
 {
-  if (!game_data)
-	 game_data = malloc(sizeof(lambda_data));
-  game_data->start_game_lambda = start_game_lambda;
-  game_data->button_pressed_lambda = pressed_lambda;
-  game_data->button_released_lambda = released_lambda;
-  game_data->button_clicked_lambda = clicked_lambda;
-  game_data->button_double_clicked_lambda = dbl_clicked_lambda;
-  game_data->game_over_lambda = game_over_lambda;
-  game_data->winning_game_lambda = winning_game_lambda;
-  game_data->hint_lambda = hint_lambda;
-  game_data->get_options_lambda = SCM_CAR(rest);
-  game_data->apply_options_lambda = SCM_CADR(rest);
-  game_data->timeout_lambda = SCM_CADDR(rest);
+  if (game_data)
+    unprotect_game_data(game_data);
+  else
+    game_data = malloc(sizeof(lambda_data));
+  game_data->start_game_lambda = scm_gc_protect_object(start_game_lambda);
+  game_data->button_pressed_lambda = scm_gc_protect_object(pressed_lambda);
+  game_data->button_released_lambda = scm_gc_protect_object(released_lambda);
+  game_data->button_clicked_lambda = scm_gc_protect_object(clicked_lambda);
+  game_data->button_double_clicked_lambda = scm_gc_protect_object(dbl_clicked_lambda);
+  game_data->game_over_lambda = scm_gc_protect_object(game_over_lambda);
+  game_data->winning_game_lambda = scm_gc_protect_object(winning_game_lambda);
+  game_data->hint_lambda = scm_gc_protect_object(hint_lambda);
+  game_data->get_options_lambda = scm_gc_protect_object(scm_car(rest));
+  game_data->apply_options_lambda = scm_gc_protect_object(scm_cadr(rest));
+  game_data->timeout_lambda = scm_gc_protect_object(scm_caddr(rest));
 
   return SCM_EOL;
 }
 
 static SCM scm_myrandom(SCM range) 
 {
-  return scm_long2num(g_random_int_range(0,SCM_INUM(range)));
+  return scm_from_long(g_random_int_range(0, scm_to_int(range)));
 }
 
-static SCM scm_get_score() 
+static SCM scm_get_score(void) 
 {
-  return scm_long2num(score);
+  return scm_from_long(score);
 }
 
 static SCM scm_set_score(SCM new) 
 {
-  score = scm_num2int(new, SCM_ARG1, NULL);
+  score = scm_to_int(new);
   set_score();
-  return scm_long2num(score);
+  return scm_from_long(score);
 }
 
 static SCM scm_add_to_score(SCM new) 
 {
-  score += scm_num2int(new, SCM_ARG1, NULL);
+  score += scm_to_int(new);
   set_score();
-  return scm_long2num(score);
+  return scm_from_long(score);
 }
 
 static SCM scm_set_timeout (SCM new) 
 {
-  timeout = scm_num2int(new, SCM_ARG1, NULL);
+  timeout = scm_to_int(new);
   return new;
 }
 
-static SCM scm_get_timeout () 
+static SCM scm_get_timeout (void) 
 {
-  return scm_long2num(timeout);
+  return scm_from_long(timeout);
 }
 
 void cscm_init () 
@@ -358,6 +374,19 @@ extern guint32 seed;
 extern gchar *filename;
 
 static void
+write_str (int fd, const char *str)
+{
+  size_t len = strlen (str);
+  while (len > 0) {
+    ssize_t n = write (fd, str, len);
+    if (n <= 0)
+      break;
+    str += n;
+    len -= (size_t) n;
+  }
+}
+
+static void
 cscmi_write_exception_details (int error_fd,
 			       SCM tag,
 			       SCM throw_args)
@@ -367,29 +396,26 @@ cscmi_write_exception_details (int error_fd,
   GList *slots;
   GList *slot_list;
 
-  message = g_strdup_printf ("Variation: %s\n", filename);
-  write (error_fd, message, strlen (message));
+  message = g_strdup_printf ("Variation: %s\n", filename ? filename : game_file);
+  write_str (error_fd, message);
   g_free (message);
 
   message = g_strdup_printf ("Seed: %u\n", seed);
-  write (error_fd, message, strlen (message));
+  write_str (error_fd, message);
   g_free (message);
   
-  message = "Scheme error:\n\t";
-  write (error_fd, message, strlen (message));
+  write_str (error_fd, "Scheme error:\n\t");
 
-  port = scm_fdopen (scm_long2num (error_fd),
-		     scm_mem2string ("w", sizeof (char)));
+  port = scm_fdopen (scm_from_int (error_fd),
+		     scm_from_locale_string ("w"));
   scm_display (throw_args, port);
-  scm_fsync (port);
+  scm_force_output (port);
 
-  message = "\nScheme tag:\n\t";
-  write (error_fd, message, strlen (message));
+  write_str (error_fd, "\nScheme tag:\n\t");
   scm_display (tag, port);
-  scm_fsync (port);
+  scm_force_output (port);
 
-  message = "\n\nDeck State:\n";
-  write (error_fd, message, strlen (message));
+  write_str (error_fd, "\n\nDeck State:\n");
   slots = get_slot_list ();
   if (slots)
     {
@@ -400,7 +426,7 @@ cscmi_write_exception_details (int error_fd,
 
 	  slot = slot_list->data;
 	  message = g_strdup_printf ("\tSlot %d\n", slot->id);
-	  write (error_fd, message, strlen (message));
+	  write_str (error_fd, message);
 	  g_free (message);
 	  if (slot->cards)
 	    {
@@ -410,42 +436,37 @@ cscmi_write_exception_details (int error_fd,
 		  hcard_type card = card_list->data;
 
 		  if (count == 0)
-		    message = "\t\t";
+		    write_str (error_fd, "\t\t");
 		  else
-		    message = ", ";
-		  write (error_fd, message, strlen (message));
+		    write_str (error_fd, ", ");
 
 		  message = g_strdup_printf ("(%d %d %s)",
 					     card->suit,
 					     card->value,
 					     card->direction ? "#t" : "#f");
-		  write (error_fd, message, strlen (message));
+		  write_str (error_fd, message);
 		  g_free (message);
 		  count ++;
 		  if (count == 5)
 		    {
-		      message = "\n";
-		      write (error_fd, message, strlen (message));
+		      write_str (error_fd, "\n");
 		      count = 0;
 		    }
 		}
 	      if (count != 0)
 		{
-		  message = "\n";
-		  write (error_fd, message, strlen (message));
+		  write_str (error_fd, "\n");
 		}
 	    }
 	  else
 	    {
-	      message = "\t\t(Empty)\n";
-	      write (error_fd, message, strlen (message));
+	      write_str (error_fd, "\t\t(Empty)\n");
 	    }
 	}
     }
   else
     {
-      message = "\tNo cards in deck\n";
-      write (error_fd, message, strlen (message));
+      write_str (error_fd, "\tNo cards in deck\n");
     }
 }
 
@@ -485,48 +506,47 @@ cscmi_catch_handler (gpointer data,
 			      VERSION,
 			      getpid (),
 			      error_file);
-  system (exec_str);
+  if (system (exec_str) != 0) {
+    /* ignore */
+  }
+  g_free (exec_str);
   unlink (error_file);
+  g_free (error_file);
   exit (1);
 }
 
-SCM
-cscmi_start_game_lambda (void)
+static SCM
+cscmi_invoke (CallData *call_data)
 {
-  CallData *call_data;
-
-  call_data = g_new0 (CallData, 1);
-  call_data->lambda = game_data->start_game_lambda;
-  call_data->n_args = 0;
   scm_internal_catch (SCM_BOOL_T,
 		      cscmi_call_lambda,
 		      call_data,
 		      cscmi_catch_handler,
 		      NULL);
-  g_free (call_data);
-
   return call_data->retval;
+}
+
+SCM
+cscmi_start_game_lambda (void)
+{
+  CallData call_data = { 0 };
+
+  call_data.lambda = game_data->start_game_lambda;
+  call_data.n_args = 0;
+  return cscmi_invoke (&call_data);
 }
 
 SCM
 cscmi_button_pressed_lambda (SCM slot_id,
 			     SCM cards)
 {
-  CallData *call_data;
+  CallData call_data = { 0 };
 
-  call_data = g_new0 (CallData, 1);
-  call_data->lambda = game_data->button_pressed_lambda;
-  call_data->n_args = 2;
-  call_data->arg1 = slot_id;
-  call_data->arg2 = cards;
-  scm_internal_catch (SCM_BOOL_T,
-		      cscmi_call_lambda,
-		      call_data,
-		      cscmi_catch_handler,
-		      NULL);
-  g_free (call_data);
-
-  return call_data->retval;
+  call_data.lambda = game_data->button_pressed_lambda;
+  call_data.n_args = 2;
+  call_data.arg1 = slot_id;
+  call_data.arg2 = cards;
+  return cscmi_invoke (&call_data);
 }
 
 SCM
@@ -534,167 +554,95 @@ cscmi_button_released_lambda (SCM start_slot,
 			      SCM cards,
 			      SCM end_slot)
 {
-  CallData *call_data;
+  CallData call_data = { 0 };
 
-  call_data = g_new0 (CallData, 1);
-  call_data->lambda = game_data->button_released_lambda;
-  call_data->n_args = 3;
-  call_data->arg1 = start_slot;
-  call_data->arg2 = cards;
-  call_data->arg3 = end_slot;
-  scm_internal_catch (SCM_BOOL_T,
-		      cscmi_call_lambda,
-		      call_data,
-		      cscmi_catch_handler,
-		      NULL);
-  g_free (call_data);
-
-  return call_data->retval;
+  call_data.lambda = game_data->button_released_lambda;
+  call_data.n_args = 3;
+  call_data.arg1 = start_slot;
+  call_data.arg2 = cards;
+  call_data.arg3 = end_slot;
+  return cscmi_invoke (&call_data);
 }
 
 SCM
 cscmi_button_clicked_lambda (SCM slot_id)
 {
-  CallData *call_data;
+  CallData call_data = { 0 };
 
-  call_data = g_new0 (CallData, 1);
-  call_data->lambda = game_data->button_clicked_lambda;
-  call_data->n_args = 1;
-  call_data->arg1 = slot_id;
-  scm_internal_catch (SCM_BOOL_T,
-		      cscmi_call_lambda,
-		      call_data,
-		      cscmi_catch_handler,
-		      NULL);
-  g_free (call_data);
-
-  return call_data->retval;
+  call_data.lambda = game_data->button_clicked_lambda;
+  call_data.n_args = 1;
+  call_data.arg1 = slot_id;
+  return cscmi_invoke (&call_data);
 }
 
 SCM
 cscmi_button_double_clicked_lambda (SCM slot_id)
 {
-  CallData *call_data;
+  CallData call_data = { 0 };
 
-  call_data = g_new0 (CallData, 1);
-  call_data->lambda = game_data->button_double_clicked_lambda;
-  call_data->n_args = 1;
-  call_data->arg1 = slot_id;
-  scm_internal_catch (SCM_BOOL_T,
-		      cscmi_call_lambda,
-		      call_data,
-		      cscmi_catch_handler,
-		      NULL);
-  g_free (call_data);
-
-  return call_data->retval;
+  call_data.lambda = game_data->button_double_clicked_lambda;
+  call_data.n_args = 1;
+  call_data.arg1 = slot_id;
+  return cscmi_invoke (&call_data);
 }
 
 SCM
 cscmi_game_over_lambda (void)
 {
-  CallData *call_data;
+  CallData call_data = { 0 };
 
-  call_data = g_new0 (CallData, 1);
-  call_data->lambda = game_data->game_over_lambda;
-  call_data->n_args = 0;
-  scm_internal_catch (SCM_BOOL_T,
-		      cscmi_call_lambda,
-		      call_data,
-		      cscmi_catch_handler,
-		      NULL);
-  g_free (call_data);
-
-  return call_data->retval;
+  call_data.lambda = game_data->game_over_lambda;
+  call_data.n_args = 0;
+  return cscmi_invoke (&call_data);
 }
 
 SCM
 cscmi_winning_game_lambda (void)
 {
-  CallData *call_data;
+  CallData call_data = { 0 };
 
-  call_data = g_new0 (CallData, 1);
-  call_data->lambda = game_data->winning_game_lambda;
-  call_data->n_args = 0;
-  scm_internal_catch (SCM_BOOL_T,
-		      cscmi_call_lambda,
-		      call_data,
-		      cscmi_catch_handler,
-		      NULL);
-  g_free (call_data);
-
-  return call_data->retval;
+  call_data.lambda = game_data->winning_game_lambda;
+  call_data.n_args = 0;
+  return cscmi_invoke (&call_data);
 }
 
 SCM
 cscmi_hint_lambda (void)
 {
-  CallData *call_data;
+  CallData call_data = { 0 };
 
-  call_data = g_new0 (CallData, 1);
-  call_data->lambda = game_data->hint_lambda;
-  call_data->n_args = 0;
-  scm_internal_catch (SCM_BOOL_T,
-		      cscmi_call_lambda,
-		      call_data,
-		      cscmi_catch_handler,
-		      NULL);
-  g_free (call_data);
-
-  return call_data->retval;
+  call_data.lambda = game_data->hint_lambda;
+  call_data.n_args = 0;
+  return cscmi_invoke (&call_data);
 }
 
 SCM
 cscmi_get_options_lambda (void)
 {
-  CallData *call_data;
+  CallData call_data = { 0 };
 
-  call_data = g_new0 (CallData, 1);
-  call_data->lambda = game_data->get_options_lambda;
-  call_data->n_args = 0;
-  scm_internal_catch (SCM_BOOL_T,
-		      cscmi_call_lambda,
-		      call_data,
-		      cscmi_catch_handler,
-		      NULL);
-  g_free (call_data);
-
-  return call_data->retval;
+  call_data.lambda = game_data->get_options_lambda;
+  call_data.n_args = 0;
+  return cscmi_invoke (&call_data);
 }
 
 SCM
 cscmi_apply_options_lambda (SCM options)
 {
-  CallData *call_data;
+  CallData call_data = { 0 };
 
-  call_data = g_new0 (CallData, 1);
-  call_data->lambda = game_data->apply_options_lambda;
-  call_data->n_args = 1;
-  call_data->arg1 = options;
-  scm_internal_catch (SCM_BOOL_T,
-		      cscmi_call_lambda,
-		      call_data,
-		      cscmi_catch_handler,
-		      NULL);
-  g_free (call_data);
-
-  return call_data->retval;
+  call_data.lambda = game_data->apply_options_lambda;
+  call_data.n_args = 1;
+  call_data.arg1 = options;
+  return cscmi_invoke (&call_data);
 }
 
 SCM
 cscmi_timeout_lambda (void)
 {
-  CallData *call_data;
+  CallData call_data = { 0 };
 
-  call_data = g_new0 (CallData, 1);
-  call_data->lambda = game_data->timeout_lambda;
-  call_data->n_args = 0;
-  scm_internal_catch (SCM_BOOL_T,
-		      cscmi_call_lambda,
-		      call_data,
-		      cscmi_catch_handler,
-		      NULL);
-  g_free (call_data);
-
-  return call_data->retval;
+  call_data.lambda = game_data->timeout_lambda;
+  call_data.n_args = 0;
+  return cscmi_invoke (&call_data);
 }

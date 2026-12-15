@@ -72,9 +72,9 @@ parse_an_arg (poptContext ctx,
 }
 
 static struct poptOption cb_options[] = {
-  {NULL, '\0', POPT_ARG_CALLBACK, &parse_an_arg, 0},
+  {NULL, '\0', POPT_ARG_CALLBACK, &parse_an_arg, 0, NULL, NULL},
   {NULL, 'r', POPT_ARG_NONE, &GyahtzeeAbort, 0, N_("Calculate random die throws (debug)"), NULL},
-  {NULL, '\0', 0, NULL, 0}
+  {NULL, '\0', 0, NULL, 0, NULL, NULL}
 };
 
 const struct poptOption yahtzee_options[] = {
@@ -84,7 +84,7 @@ const struct poptOption yahtzee_options[] = {
   {NULL, 't', POPT_ARG_NONE, &DisplayComputerThoughts, 0, N_("Display computer thoughts"), NULL},
   {NULL, 'n', POPT_ARG_INT, &NumberOfComputers, 0, N_("Number of computer opponents"), N_("NUMBER")},
   {NULL, 'p', POPT_ARG_INT, &NumberOfHumans, 0, N_("Number of human opponents"), N_("NUMBER")},
-  {NULL, '\0', 0, NULL, 0}
+  {NULL, '\0', 0, NULL, 0, NULL, NULL}
 };
 
 static void

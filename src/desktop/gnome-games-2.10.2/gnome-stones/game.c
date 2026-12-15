@@ -52,12 +52,10 @@ game_free (GStonesGame *game)
   g_free (game->config_prefix);
 
   /* Remove list of caves.  */
-  g_list_foreach (game->caves, (GFunc) g_free, NULL);
-  g_list_free (game->caves);
+  g_list_free_full (game->caves, g_free);
   
   /* Remove list of start_caves.  */
-  g_list_foreach (game->start_caves, (GFunc) g_free, NULL);
-  g_list_free (game->start_caves);
+  g_list_free_full (game->start_caves, g_free);
   
   /* Remove list of plugins.  We only stored references to plugins, so
      the plugins themself don't need to get freed.  Same with the

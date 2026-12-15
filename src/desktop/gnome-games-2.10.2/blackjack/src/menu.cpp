@@ -130,6 +130,7 @@ on_help_contents_activate (GtkAction *action,
         GError *error = NULL;
         gnome_help_display_desktop_on_screen (NULL, "blackjack", "blackjack", NULL,
                                               gtk_widget_get_screen (toplevel_window), &error);
+        g_clear_error (&error);
 #endif
 }
 
@@ -167,12 +168,14 @@ on_help_about_activate (GtkAction *action,
                                "logo", pixbuf,
                                "authors", authors,
                                "documenters", documenters,
+                               "translator-credits", strcmp (translator_credits, "translator-credits") != 0 ? translator_credits : NULL,
                                "version", VERSION,
                                "copyright", "Copyright \xc2\xa9 2003-2004 William Jon McCann, Eric Farmer",
                                "comments", _("Blackjack provides a casino-style blackjack card game."),
                                NULL);
 
-        g_object_unref (pixbuf);
+        if (pixbuf != NULL)
+                g_object_unref (pixbuf);
 
         return;
 }

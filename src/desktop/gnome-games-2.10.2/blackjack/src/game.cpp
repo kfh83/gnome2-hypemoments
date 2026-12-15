@@ -60,8 +60,8 @@ gint             dealerSpeed;
 
 gint             numHands;
 
-gchar            *game_file = "";
-gchar            *game_name;
+gchar            *game_file = NULL;
+gchar            *game_name = NULL;
 
 gboolean         allSettled = FALSE;
 gboolean         game_is_done = FALSE;
@@ -128,7 +128,7 @@ bj_game_file_to_name (const gchar* file)
 static const char *
 extension_pointer (const char * path)
 {
-        char * s, * t;
+        const char * s, * t;
         
         g_return_val_if_fail (path != NULL, NULL);
 
@@ -158,8 +158,7 @@ void
 bj_game_find_rules (gchar *variation)
 {
         GDir *dir;
-        G_CONST_RETURN gchar* file_name;
-        gint n_games = 0;
+        const gchar* file_name;
 
         dir = g_dir_open (BJ_RULES_DIR, 0, NULL);
         if (dir == NULL)
@@ -169,7 +168,6 @@ bj_game_find_rules (gchar *variation)
                 if (! bj_is_ruleset (file_name))
                         continue;
 
-                n_games++;
                 rules_list = g_list_append (rules_list, g_strdup (file_name));
                 if (! g_ascii_strcasecmp (variation, file_name)) 
                         bj_set_game_variation (file_name);
@@ -190,10 +188,10 @@ bj_game_get_rules_name ()
         return game_name;
 }
 
-char *
+const char *
 bj_game_get_rules_file ()
 {
-        return game_file;
+        return game_file ? game_file : "";
 }
 
 gboolean
@@ -235,12 +233,14 @@ getnodeset (xmlDocPtr doc,
 
 	context = xmlXPathNewContext (doc);
 	result = xmlXPathEvalExpression (xpath, context);
+	xmlXPathFreeContext (context);
+	if (result == NULL)
+		return NULL;
 	if (xmlXPathNodeSetIsEmpty (result->nodesetval)) {
                 g_warning ("Node set is empty for %s", xpath);
+		xmlXPathFreeObject (result);
 		return NULL;
         }
-
-	xmlXPathFreeContext (context);
 
 	return result;
 }
@@ -258,6 +258,7 @@ get_first_xpath_value (xmlDocPtr doc,
 		nodeset = result->nodesetval;
                 if (nodeset->nodeNr > 0)
                         keyword = xmlGetProp (nodeset->nodeTab[0], (const xmlChar *) "value");
+		xmlXPathFreeObject (result);
 	}
 
         return keyword;
@@ -275,6 +276,7 @@ get_xml_rule_boolean (xmlDocPtr   doc,
         xpath = (xmlChar *)g_strdup_printf ("/BlackjackRuleDefinition/%s", name);
 
         str = get_first_xpath_value (doc, xpath);
+        g_free (xpath);
         if (str)
                 value = (strcmp ((char *)str, "TRUE") == 0);
         else
@@ -297,6 +299,7 @@ get_xml_rule_int (xmlDocPtr   doc,
         xpath = (xmlChar *)g_strdup_printf ("/BlackjackRuleDefinition/%s", name);
 
         str = get_first_xpath_value (doc, xpath);
+        g_free (xpath);
         if (str)
                 value = atoi ((char *)str);
         else
@@ -339,12 +342,13 @@ bj_game_read_rules (char *filename)
         lateSurrender = TRUE;
         ldealerSpeed = 500;
 
-        if (!g_file_get_contents (filename, &contents, &length, &error))
+        if (!g_file_get_contents (filename, &contents, &length, &error)) {
+                g_clear_error (&error);
                 use_default = TRUE;
+        }
 
         if (!use_default) {
              	xmlDocPtr  doc;
-                xmlNodePtr node;
 
                 contents = (char *)g_realloc (contents, length + 1);
                 contents [length] = '\0';
@@ -361,8 +365,6 @@ bj_game_read_rules (char *filename)
                                 xmlFreeDoc (doc);
                         use_default = TRUE;
                 } else {
-                        node = xmlDocGetRootElement (doc);
-
                         lnumDecks = get_xml_rule_int (doc, "NumberOfDecks", lnumDecks);
                         ldealerSpeed = get_xml_rule_int (doc, "DealerSpeed", ldealerSpeed);
 
@@ -509,7 +511,7 @@ bj_game_cancel ()
 }
 
 void
-bj_game_new (gchar* file, guint *seedp )
+bj_game_new (const gchar* file, guint *seedp )
 {
         gint min_w, min_h;
 
@@ -519,18 +521,20 @@ bj_game_new (gchar* file, guint *seedp )
 
         bj_show_balance (bj_get_balance ());
 
-        if (file && strcmp (file, game_file)) {
-                game_file = file;
+        if (file && (!game_file || strcmp (file, game_file))) {
+                g_free (game_file);
+                game_file = g_strdup (file);
                 
-                bj_game_eval_installed_file (file);
-                game_name = bj_game_file_to_name (file);
+                bj_game_eval_installed_file (game_file);
+                g_free (game_name);
+                game_name = bj_game_file_to_name (game_file);
                 
                 if (option_dialog) {
                         gtk_widget_destroy (option_dialog);
                         option_dialog = NULL;
                 }
 
-                bj_set_game_variation (file);
+                bj_set_game_variation (game_file);
         }
 
         if (seedp)

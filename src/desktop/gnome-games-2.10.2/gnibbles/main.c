@@ -71,7 +71,7 @@ guint pixmap_width = 10, pixmap_height = 10;
 static struct _pointers {
 	GdkCursor *current;
 	GdkCursor *invisible;
-} pointers = { NULL };
+} pointers = { NULL, NULL };
 
 static gint add_bonus_cb (gpointer data);
 static void render_logo (void);
@@ -211,7 +211,7 @@ about_cb (GtkWidget *widget, gpointer data)
 				 pixbuf);
    
 	if (pixbuf != NULL)
-		gdk_pixbuf_unref (pixbuf);
+		g_object_unref (pixbuf);
 	
 	gtk_window_set_transient_for (GTK_WINDOW (about), GTK_WINDOW (window));
 	g_signal_connect (G_OBJECT (about), "destroy", G_CALLBACK
@@ -332,8 +332,8 @@ configure_event_cb (GtkWidget *widget, GdkEventConfigure *event)
 	return (FALSE);
 }
 
-static gint
-new_game_2_cb (GtkWidget *widget, gpointer data)
+static gboolean
+new_game_2_cb (gpointer data)
 {
 	if (!paused) {
 		if (!keyboard_id)
@@ -417,7 +417,7 @@ new_game_cb (GtkWidget *widget, gpointer data)
 	if (dummy_id)
 		g_source_remove (dummy_id);
 
-	dummy_id = g_timeout_add (1500, (GSourceFunc) new_game_2_cb, NULL);
+	dummy_id = g_timeout_add (1500, new_game_2_cb, NULL);
 
 	return TRUE;
 }
@@ -426,7 +426,7 @@ gint pause_game_cb (GtkWidget *widget, gpointer data)
 {
 	if (paused) {
 		paused = 0;
-		dummy_id = g_timeout_add (500, (GSourceFunc) new_game_2_cb,
+		dummy_id = g_timeout_add (500, new_game_2_cb,
 					  NULL);
 		/*
 		main_id = gtk_timeout_add (GAMEDELAY * properties->gamespeed,
@@ -534,7 +534,7 @@ static gint restart_game (gpointer data)
 
 	gnibbles_add_bonus (1);
 
-	dummy_id = g_timeout_add (1500, (GSourceFunc) new_game_2_cb,
+	dummy_id = g_timeout_add (1500, new_game_2_cb,
 				  NULL);
 
 	restart_id = 0;
@@ -732,6 +732,9 @@ static void
 gconf_key_change_cb (GConfClient *client, guint cnxn_id,
 		     GConfEntry *entry, gpointer user_data)
 {
+	if (entry->value == NULL)
+		return;
+
 	gnibbles_properties_update (properties);
 }
 

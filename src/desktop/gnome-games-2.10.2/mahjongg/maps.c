@@ -23,6 +23,7 @@
  * USA
  */
 
+#include <string.h>
 #include <gnome.h>
 /* #include <stdlib.h> */
 
@@ -538,10 +539,6 @@ map hardcoded[] = {
         { N_("Tic-Tac-Toe"), "tictactoe", tictactoe_map, TRUE, 0, 0 },
         { N_("Cloud"), "cloud", cloud_map, TRUE, 0, 0 },
         { N_("Red Dragon"), "dragon", reddragon_map, TRUE, 0, 0 },
-#if 0
-        { N_("Four Bridges"), "bridges", fourbridges_map, TRUE, 0, 0 },
-	{ N_("The Ziggurat"), "ziggurat", ziggurat_map, TRUE, 0, 0 }, 
-#endif
 };
 
 
@@ -619,7 +616,7 @@ struct tgs {
 	     {TAG_NAME_ROW, sizeof (TAG_NAME_ROW), TAG_ROW},
 	     {TAG_NAME_COLUMN, sizeof (TAG_NAME_COLUMN), TAG_COLUMN},
 	     {TAG_NAME_TILE, sizeof (TAG_NAME_TILE), TAG_TILE},
-	     {NULL, TAG_END}};
+	     {NULL, 0, TAG_END}};
 struct tgs *t;	       
 
 GMarkupParser parser;
@@ -753,8 +750,10 @@ static void parse_start_el (GMarkupParseContext *context,
 
 /* Sorted such that the bottom leftest are first, and layers decrease
  * Bottom left = high y, low x ! */
-static int compare_tiles (tilepos *a, tilepos *b)
+static int compare_tiles (const void *pa, const void *pb)
 {
+  const tilepos *a = pa;
+  const tilepos *b = pb;
   int dx, dy;
 
   dx = b->x - a->x;
@@ -795,17 +794,17 @@ static void parse_end_el (GMarkupParseContext *context,
     m = maplist->data;
     if (m->current < MAX_TILES)
       g_warning ("Too few tiles in map %s", m->name);
-    qsort (m->map, MAX_TILES, sizeof (tilepos), 
-	   (int (*)(const void *, const void *)) compare_tiles);
+    qsort (m->map, MAX_TILES, sizeof (tilepos), compare_tiles);
   }
 }
 
-static void load_map_from_file (gchar *filename)
+static void load_map_from_file (gpointer data, gpointer user_data)
 {
+  const gchar *filename = data;
   GMarkupParseContext *parse_context;
   gboolean ok;
   gchar *file;
-  gint length;
+  gsize length;
 
   /* Read in a map file. */
   ok = g_file_get_contents (filename, &file, &length, NULL);
@@ -820,6 +819,8 @@ static void load_map_from_file (gchar *filename)
 
   parse_context = g_markup_parse_context_new (&parser, 0, NULL, NULL);
   g_markup_parse_context_parse (parse_context, file, length, NULL);
+  g_markup_parse_context_free (parse_context);
+  g_free (file);
 
   /* FIXME: Handle bad maps (i.e. throw them off the list) */
   /* FIXME: Check for duplicates. */
@@ -827,6 +828,7 @@ static void load_map_from_file (gchar *filename)
 
 void load_maps (void)
 {
+  gsize u;
   int i;
   map *m;
   GamesFileList *filelist;
@@ -841,13 +843,13 @@ void load_maps (void)
   maplist = NULL;
 
   /* Load up the hard-coded games. */
-  for (i=0; i<G_N_ELEMENTS (hardcoded); i++) {
-    maplist = g_list_prepend (maplist, hardcoded + i);
+  for (u = 0; u < G_N_ELEMENTS (hardcoded); u++) {
+    maplist = g_list_prepend (maplist, hardcoded + u);
   }
 
   /* Now read the remainder in from file. */
   filelist = games_file_list_new ("*.map", ".", MAPDIR, NULL);
-  games_file_list_for_each (filelist, (GFunc)load_map_from_file, NULL);
+  games_file_list_for_each (filelist, load_map_from_file, NULL);
 
   /* FIXME: Ideally we would do this transformation, but the old code 
    * expects an array, so we give it one. */
@@ -860,7 +862,7 @@ void load_maps (void)
 
   for (i = 0; i<nmaps; i++) {
     m = maplist->data;
-    g_memmove (maps + i, maplist->data, sizeof (map));
+    memmove (maps + i, maplist->data, sizeof (map));
     if (!m->hardcoded)
       g_free (maplist->data);
     maplist = g_list_delete_link (maplist, maplist);

@@ -320,7 +320,7 @@ static gboolean check_tile_is_free (gint index, gint depth)
 static void check_around (guint index, gint depth)
 {
   guint i;
-  guint target;
+  gint target;
 
   /* See if we've freed anything below us. */
   for (i=0; i<4; i++) {

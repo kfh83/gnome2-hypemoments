@@ -139,16 +139,21 @@ void games_card_pixmaps_set_theme (GamesCardPixmaps * images, gchar * name)
   games_card_pixmaps_purge (images);
 }
 
-static void games_card_pixmaps_finalize (GamesCardPixmaps * images)
+static void games_card_pixmaps_finalize (GObject *object)
 {
+  GamesCardPixmaps *images = GAMES_CARD_PIXMAPS (object);
+
   games_card_pixmaps_purge (images);
+  g_free (images->pixmaps);
+
+  G_OBJECT_CLASS (games_card_pixmaps_parent_class)->finalize (object);
 }
 
 static void games_card_pixmaps_class_init (GamesCardPixmapsClass *class)
 {
   GObjectClass *oclass = G_OBJECT_CLASS (class);
 
-  oclass->finalize = (GObjectFinalizeFunc) games_card_pixmaps_finalize;
+  oclass->finalize = games_card_pixmaps_finalize;
 }
 
 static void games_card_pixmaps_init (GamesCardPixmaps *cardimages)

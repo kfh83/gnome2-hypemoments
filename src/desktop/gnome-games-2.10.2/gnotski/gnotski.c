@@ -86,7 +86,7 @@ void create_space (void);
 void create_menubar (void);
 void create_statusbar (void);
 
-gboolean redraw_all (void);
+gboolean redraw_all (gpointer data);
 void status_message (gchar *);
 void load_image (void);
 void gui_draw_space (void);
@@ -630,16 +630,16 @@ const char *pack_uipath[] = {
 };
 
 const GtkActionEntry entries[] = {
-  { "GameMenu", NULL, N_("_Game") },
-  { "HelpMenu", NULL, N_("_Help") },
+  { "GameMenu", NULL, N_("_Game"), NULL, NULL, NULL },
+  { "HelpMenu", NULL, N_("_Help"), NULL, NULL, NULL },
                            /* set of puzzles */
-  { "HuaRongTrail", NULL, N_("HuaRong Trail") },
+  { "HuaRongTrail", NULL, N_("HuaRong Trail"), NULL, NULL, NULL },
                             /* set of puzzles */
-  { "ChallengePack", NULL, N_("Challenge Pack") },
+  { "ChallengePack", NULL, N_("Challenge Pack"), NULL, NULL, NULL },
                         /* set of puzzles */
-  { "SkillPack", NULL, N_("Skill Pack") },
+  { "SkillPack", NULL, N_("Skill Pack"), NULL, NULL, NULL },
                           /* set of puzzles */
-  { "MinoruClimb", NULL, N_("Minoru Climb") },
+  { "MinoruClimb", NULL, N_("Minoru Climb"), NULL, NULL, NULL },
   { "RestartPuzzle", NULL, N_("_Restart Puzzle"), "<control>R", NULL, G_CALLBACK (restart_level_cb) },
   { "NextPuzzle", NULL, N_("Next Puzzle"), NULL, NULL, G_CALLBACK (next_level_cb) },
   { "PrevPuzzle", NULL, N_("Previous Puzzle"), NULL, NULL, G_CALLBACK (prev_level_cb) },
@@ -680,7 +680,7 @@ const char *ui_description =
 static const struct poptOption options[] = {
   { NULL, 'x', POPT_ARG_INT, &session_xpos, 0, NULL, NULL },
   { NULL, 'y', POPT_ARG_INT, &session_ypos, 0, NULL, NULL },
-  { NULL, '\0', 0, NULL, 0 }
+  { NULL, '\0', 0, NULL, 0, NULL, NULL }
 };
 
 /* ------------------------------------------------------- */
@@ -765,7 +765,7 @@ expose_space (GtkWidget *widget, GdkEventExpose *event)
 }
 
 gboolean
-redraw_all (void)
+redraw_all (gpointer data)
 {
   gint x, y;
 
@@ -988,7 +988,7 @@ game_score ()
 }
 
 static gboolean
-configure_pixmaps_idle (void)
+configure_pixmaps_idle (gpointer data)
 {
   if (tile_size != prior_tile_size) {
 
@@ -1017,7 +1017,7 @@ configure_pixmaps_idle (void)
     g_source_remove (redraw_all_idle_id);
 
   redraw_all_idle_id = g_idle_add_full (G_PRIORITY_DEFAULT_IDLE + 1, 
-                                        (GSourceFunc) redraw_all, 
+                                        redraw_all, 
                                         NULL, NULL);
 
   configure_idle_id = 0;
@@ -1039,7 +1039,7 @@ configure_pixmaps (void)
     if (configure_idle_id)
       g_source_remove (configure_idle_id);
 
-    configure_idle_id = g_idle_add ((GSourceFunc) configure_pixmaps_idle, NULL);
+    configure_idle_id = g_idle_add (configure_pixmaps_idle, NULL);
 
     clear_buffer = TRUE;
   }
@@ -1371,7 +1371,7 @@ copymap (char *dest, char *src)
 }
 
 static void
-prepare_map (current_level)
+prepare_map (gint current_level)
 {
   gint x, y = 0;
   gchar *tmp; 
@@ -1544,7 +1544,7 @@ hint_cb (GtkAction *action)
                                      GTK_DIALOG_DESTROY_WITH_PARENT,
                                      GTK_MESSAGE_INFO,
                                      GTK_BUTTONS_OK,
-                                     message);
+                                     "%s", message);
 
   gtk_dialog_run (GTK_DIALOG (hint_dlg));
   gtk_widget_destroy (hint_dlg);

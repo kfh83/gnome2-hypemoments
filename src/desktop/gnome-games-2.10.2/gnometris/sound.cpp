@@ -21,7 +21,6 @@
  */
 
 #include <gnome.h>
-#include <esd.h>
 
 #include "sound.h"
 
@@ -37,46 +36,41 @@ const char *soundFiles[] = { "gnometris/gameover.wav",
 			     "gnometris/slide.wav", 
 			     "gnometris/turn.wav" };
 
-#ifdef NO_ESD
-
-// In the event of no sound support we just use dummy functions.
-
-Sound::Sound () { }
-
-void Sound::turnOn () { }
-
-void Sound::turnOff () { }
-
-gboolean Sound::isOn () { return FALSE; }
-
-void Sound::playSound (int soundId) { }
-
-#else
-
 Sound::Sound ()
 {
+  int i;
+
   soundOn = FALSE;
   soundInit = FALSE;
+  for (i = 0; i < N_SOUNDS; i++)
+    sampleFiles[i] = NULL;
+}
+
+Sound::~Sound ()
+{
+  int i;
+
+  for (i = 0; i < N_SOUNDS; i++) {
+    g_free (sampleFiles[i]);
+    sampleFiles[i] = NULL;
+  }
 }
 
 void Sound::turnOn ()
 {
   int i;
-  gchar * fullName;
 
   if (soundOn)
     return;
 
   if (!soundInit) {
     gnome_sound_init (NULL);
-    for (i=0; i<N_SOUNDS; i++) {
-      fullName = gnome_program_locate_file (NULL, 
-					    GNOME_FILE_DOMAIN_APP_SOUND,
-					    soundFiles[i], FALSE, NULL);
-      sampleIds[i] = gnome_sound_sample_load ("Dummy", fullName);
-      g_free (fullName);
+    for (i = 0; i < N_SOUNDS; i++) {
+      sampleFiles[i] = gnome_program_locate_file (NULL, 
+						  GNOME_FILE_DOMAIN_APP_SOUND,
+						  soundFiles[i], TRUE, NULL);
     }
-    connection = gnome_sound_connection_get ();
+    soundInit = TRUE;
   }
 
   soundOn = TRUE;
@@ -100,7 +94,9 @@ void Sound::playSound (int soundId)
   if (!soundOn)
     return;
 
-  esd_sample_play (connection, sampleIds[soundId]);
-}
+  if (soundId < 0 || soundId >= N_SOUNDS)
+    return;
 
-#endif
+  if (sampleFiles[soundId] != NULL)
+    gnome_sound_play (sampleFiles[soundId]);
+}

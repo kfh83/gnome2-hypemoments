@@ -734,7 +734,7 @@ field_expose_event (GtkWidget *widget, GdkEventExpose *event, gpointer gp)
 {
 	GdkWindow *window = widget->window;
 	GdkGC *gc;
-	guint x_start, x_end, y_start, y_end, i, j, idx;
+	gint x_start, x_end, y_start, y_end, i, j, idx;
 
 	x_start = event->area.x / boxsize;
 	x_end = (event->area.x + event->area.width - 1) / boxsize + 1;
@@ -1119,7 +1119,7 @@ game_about_callback (GtkWidget *widget, void *data)
 		        pixbuf);
 	
 	if (pixbuf != NULL)
-		gdk_pixbuf_unref (pixbuf);
+		g_object_unref (pixbuf);
 		
 	gtk_window_set_transient_for (GTK_WINDOW (about), GTK_WINDOW(app));
 	g_signal_connect (G_OBJECT(about), "destroy",
@@ -1166,10 +1166,15 @@ bg_color_changed_cb (GConfClient *client,
 {
 	gchar *color;
 
+	if (entry->value == NULL)
+		return;
+
 	color = gconf_client_get_string (client,
 					 KEY_BACKGROUND_COLOR, NULL);
-	if (color != NULL)
+	if (color != NULL) {
 		set_backgnd_color (color);
+		g_free (color);
+	}
 }
 
 static void
@@ -1535,6 +1540,9 @@ ball_theme_changed_cb (GConfClient *client,
 {
 	gchar *theme_tmp = NULL;
 
+	if (entry->value == NULL)
+		return;
+
 	theme_tmp = gconf_client_get_string (client,
 					     KEY_BALL_THEME, NULL);
 
@@ -1560,6 +1568,9 @@ move_timeout_changed_cb (GConfClient *client,
 			 gpointer user_data)
 {
 	gint timeout_tmp;
+
+	if (entry->value == NULL)
+		return;
 
 	timeout_tmp = gconf_client_get_int (client,
 					    KEY_MOVE_TIMEOUT, NULL);

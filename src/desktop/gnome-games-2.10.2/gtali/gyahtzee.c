@@ -138,7 +138,7 @@ CheerWinner (void)
 }
 
 static gboolean
-do_computer_turns (void)
+do_computer_turns (gpointer data)
 {
         if (!players[CurrentPlayer].comp) {
                 last_timeout = 0;
@@ -165,7 +165,7 @@ do_computer_turns (void)
         }
 
         if (!DoDelay)
-                do_computer_turns();
+                do_computer_turns (NULL);
 
         return TRUE;
 }
@@ -210,10 +210,10 @@ NextPlayer (void)
                 if (DoDelay){
                         if (!last_timeout)
                                 last_timeout = g_timeout_add (DELAY_MS,
-                                                              (GSourceFunc)do_computer_turns,
+                                                              do_computer_turns,
                                                               NULL);
                 } else {
-                       do_computer_turns();
+                       do_computer_turns (NULL);
                 }
         }
         UpdateRollLabel ();
@@ -481,7 +481,7 @@ about (GtkWidget *widget, gpointer data)
 				 pixbuf);
 		
         if (pixbuf != NULL)
-                gdk_pixbuf_unref (pixbuf);
+                g_object_unref (pixbuf);
 		  
         gtk_window_set_transient_for (GTK_WINDOW (about),
                                       GTK_WINDOW (window));

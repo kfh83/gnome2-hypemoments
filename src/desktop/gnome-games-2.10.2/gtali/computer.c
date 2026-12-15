@@ -60,11 +60,6 @@ static inline void TagReroll(DiceRank *t, int i)
   t->rerolls[i] = 1;
 }
 
-static inline void ClearReroll(DiceRank *t, int i)
-{
-  t->rerolls[i] = 0;
-}
-
 static inline void ClearRerolls(DiceRank *t)
 {
   MarkAllRerolls(t,0);
@@ -74,16 +69,6 @@ static inline void TagRerolls(DiceRank *t)
 {
   MarkAllRerolls(t,1);
 }
-
-static inline int NeedsReroll(DiceRank *t)
-{
-        int i, j=0;
-        for (i=0; i<5; i++)
-                if (t->rerolls[i])
-                        j++;
-        return j;
-}
-
 
 static char *RerollString(DiceRank *t)
 {

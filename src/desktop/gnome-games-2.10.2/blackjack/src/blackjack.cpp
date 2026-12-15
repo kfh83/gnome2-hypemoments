@@ -292,21 +292,21 @@ create_main_window (void)
                 "</ui>";
 
         static GtkActionEntry entries [] = {
-                { "game-menu", NULL, N_("_Game") },
+                { "game-menu", NULL, N_("_Game"), NULL, NULL, NULL },
                 { "new-game", GTK_STOCK_NEW, N_("_New game"), "<Control>N", N_("Start a new game"), G_CALLBACK (on_game_new_activate) },
                 { "restart-game", GTK_STOCK_REFRESH, N_("_Restart game"), "<Control>R", N_("Restart the current game"), G_CALLBACK (on_game_restart_activate) },
                 { "show-hint", GTK_STOCK_HELP, N_("_Hint"), NULL, N_("Get a hint for the next action"), G_CALLBACK (on_game_hint_activate) },
                 { "quit-game", GTK_STOCK_QUIT, NULL, "<Control>Q", N_("Quit application"), G_CALLBACK (on_game_quit_activate) },
-                { "settings-menu", NULL, N_("_Settings") },
+                { "settings-menu", NULL, N_("_Settings"), NULL, NULL, NULL },
                 { "show-preferences", GTK_STOCK_PREFERENCES, NULL, NULL, N_("Show game preferences"), G_CALLBACK (on_preferences_activate) },
-                { "control-menu", NULL, N_("_Control") },
+                { "control-menu", NULL, N_("_Control"), NULL, NULL, NULL },
                 { "hand-deal", NULL, N_("Deal"), NULL, N_("Deal a new hand"), G_CALLBACK (on_control_deal_activate) },
                 { "hand-hit", NULL, N_("_Hit"), "H", N_("Add a card to the hand"), G_CALLBACK (on_control_hit_activate) },
                 { "hand-stand", NULL, N_("_Stand"), "S", N_("Stop adding cards to the hand"), G_CALLBACK (on_control_stand_activate) },
                 { "hand-surrender", NULL, N_("Surrender"), "R", N_("Surrender the hand"), G_CALLBACK (on_control_surrender_activate) },
                 { "hand-double-down", NULL, N_("_Double down"), "D", N_("Double down"), G_CALLBACK (on_control_double_activate) },
                 { "hand-split", NULL, N_("Split the hand"), "P", N_("Split the hand"), G_CALLBACK (on_control_split_activate) },
-                { "help-menu", NULL, N_("_Help")},
+                { "help-menu", NULL, N_("_Help"), NULL, NULL, NULL },
                 { "show-help-contents", GTK_STOCK_HELP, N_("_Contents"), "F1", N_("Display help for this game"), G_CALLBACK (on_help_contents_activate) },
                 { "show-about", GTK_STOCK_ABOUT, NULL, NULL, N_("About this game"), G_CALLBACK (on_help_about_activate) },
         };
@@ -318,7 +318,10 @@ create_main_window (void)
         toplevel_window = gtk_window_new (GTK_WINDOW_TOPLEVEL);
 
         ui = gtk_ui_manager_new ();
-        gtk_ui_manager_add_ui_from_string (ui, ui_definition, -1, &error);
+        if (!gtk_ui_manager_add_ui_from_string (ui, ui_definition, -1, &error)) {
+                g_warning ("building menus failed: %s", error->message);
+                g_clear_error (&error);
+        }
 
         actions = gtk_action_group_new ("Actions");
         gtk_action_group_set_translation_domain (actions, GETTEXT_PACKAGE);
@@ -395,8 +398,7 @@ create_main_window (void)
 static void
 main_prog (int argc, char *argv[])
 {
-        gchar *lcard_style;
-        gchar *label_string;
+        gchar *variation;
         guint context_id;
 
         create_main_window ();
@@ -410,7 +412,9 @@ main_prog (int argc, char *argv[])
         gtk_statusbar_push (GTK_STATUSBAR (status_bar), context_id,
                             _("Place your wager or deal a hand"));
 
-        bj_game_new (bj_get_game_variation (), NULL);
+        variation = bj_get_game_variation ();
+        bj_game_new (variation, NULL);
+        g_free (variation);
 
         gtk_widget_show_all (toplevel_window);
 
@@ -436,6 +440,9 @@ static void
 bj_gconf_balance_cb (GConfClient *client, guint cnxn_id, 
                      GConfEntry *entry, gpointer user_data)
 {
+        if (entry == NULL || entry->value == NULL)
+                return;
+
         balance_value = gconf_client_get_float (client, GCONF_KEY_BALANCE, NULL);
         bj_show_balance (balance_value);
 }
@@ -446,9 +453,14 @@ bj_gconf_card_style_cb (GConfClient *client, guint cnxn_id,
 {
         gchar *lcard_style;
 
+        if (entry == NULL || entry->value == NULL)
+                return;
+
         lcard_style = bj_get_card_style ();
-        bj_card_set_theme (lcard_style);
-        g_free (lcard_style);
+        if (lcard_style != NULL) {
+                bj_card_set_theme (lcard_style);
+                g_free (lcard_style);
+        }
         bj_draw_refresh_screen ();
 }
 
@@ -456,6 +468,9 @@ static void
 bj_gconf_show_probabilities_cb (GConfClient *client, guint cnxn_id, 
                                 GConfEntry *entry, gpointer user_data)
 {
+        if (entry == NULL || entry->value == NULL)
+                return;
+
         show_probabilities = gconf_client_get_bool (client,
                                                     GCONF_KEY_SHOW_PROBABILITIES,
                                                     NULL);
@@ -466,6 +481,9 @@ static void
 bj_gconf_quick_deal_cb (GConfClient *client, guint cnxn_id, 
                         GConfEntry *entry, gpointer user_data)
 {
+        if (entry == NULL || entry->value == NULL)
+                return;
+
         quick_deals = gconf_client_get_bool (client, GCONF_KEY_QUICK_DEAL, NULL);
         bj_draw_refresh_screen ();
 }
@@ -475,6 +493,9 @@ bj_gconf_show_toolbar_cb (GConfClient *client, guint cnxn_id,
                           GConfEntry *entry, gpointer user_data)
 {
         gboolean lshow_toolbar;
+
+        if (entry == NULL || entry->value == NULL)
+                return;
 
         lshow_toolbar = gconf_client_get_bool (client, GCONF_KEY_SHOW_TOOLBAR, NULL);
         bj_gui_show_toolbar (lshow_toolbar);
@@ -643,11 +664,10 @@ main (int argc, char *argv [])
         GOptionContext     *context;
         GError             *error      = NULL;
         char               *variation  = NULL;
-        gboolean            retval;
         static GOptionEntry entries [] = {
                 { "variation", 0, 0, G_OPTION_ARG_STRING, &variation,
                   N_("Blackjack rule set to use"), NULL },
-                { NULL }
+                { NULL, 0, 0, G_OPTION_ARG_NONE, NULL, NULL, NULL }
         };
 
         bindtextdomain (GETTEXT_PACKAGE, GNOMELOCALEDIR);
@@ -657,11 +677,20 @@ main (int argc, char *argv [])
         context = g_option_context_new (NULL);
         g_option_context_set_ignore_unknown_options (context, TRUE);
         g_option_context_add_main_entries (context, entries, NULL);
-        retval = g_option_context_parse (context, &argc, &argv, &error);
+        if (!g_option_context_parse (context, &argc, &argv, &error)) {
+                g_printerr ("%s\n", error->message);
+                g_clear_error (&error);
+        }
+        g_option_context_free (context);
         if (!variation)
                 variation = g_strdup (DEFAULT_VARIATION);
 
-        gtk_init_with_args (&argc, &argv, NULL, NULL, NULL, &error);
+        if (!gtk_init_with_args (&argc, &argv, NULL, NULL, NULL, &error)) {
+                g_printerr ("%s\n", error->message);
+                g_error_free (error);
+                g_free (variation);
+                return 1;
+        }
 
         gconf_init (argc, argv, NULL);
         gconf_client_add_dir (bj_gconf_client (), GCONF_KEY_DIR,

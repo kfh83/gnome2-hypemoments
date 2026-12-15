@@ -584,7 +584,7 @@ gnome_animate (GStonesCave *cave, guint x, guint y, GStonesObjContext *context)
       {
 	if (anim.sequence == 0)
 	  {
-	    int rnd = g_random_int_range (0, INT_MAX) % 100;
+	    guint rnd = g_random_int_range (0, INT_MAX) % 100;
 	    
 	    for (anim.sequence = sizeof (gnome_anim)/sizeof (gnome_anim[1]);
 		 anim.sequence > 0; anim.sequence--)
@@ -606,7 +606,7 @@ gnome_animate (GStonesCave *cave, guint x, guint y, GStonesObjContext *context)
 	      {
 		anim.offset= 0;
 
-		if ((g_random_int_range (0, INT_MAX) % 100) >=
+		if ((guint) (g_random_int_range (0, INT_MAX) % 100) >=
 		    gnome_anim [anim.sequence-1].repeat_prob)
 		  anim.sequence= 0;
 	      }

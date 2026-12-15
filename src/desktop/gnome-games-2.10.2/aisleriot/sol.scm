@@ -21,9 +21,7 @@
 ;; Compatibility code so we run on both guile 1.3 and 1.5
 
 (define (eval-1 code)
-  (if (string<? (version) "1.5")
-      (eval code)
-      (eval code (current-module))))
+  (eval code (current-module)))
         
 
 ;; Constants:

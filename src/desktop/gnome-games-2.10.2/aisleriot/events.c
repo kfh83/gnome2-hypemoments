@@ -17,6 +17,7 @@
  * USA
  */
 
+#include <math.h>
 #include "events.h"
 #include "sol.h"
 #include "cscmi.h"
@@ -113,11 +114,11 @@ int waiting_for_mouse_up(void) {
 void end_of_game_test() {
   scm_c_eval_string ("(end-move)");
   if(!game_over) { 
-    game_over = !SCM_NFALSEP (cscmi_game_over_lambda ());
+    game_over = scm_is_false (cscmi_game_over_lambda ());
     
     if (game_over) {
       timer_stop ();
-      game_won = SCM_NFALSEP (cscmi_winning_game_lambda ());
+      game_won = scm_is_true (cscmi_winning_game_lambda ());
       refresh_screen ();
       if (game_won) { /* Check because we can undo lost games. */
 	game_in_progress = FALSE;
@@ -143,9 +144,9 @@ void drop_moving_cards(gint x, gint y) {
 
     for (temp = press_data->cards; temp; temp = temp->next)
       cardlist = scm_cons(make_card(temp->data), cardlist);
-    moved = SCM_NFALSEP (cscmi_button_released_lambda (scm_long2num (press_data->hslot->id),
+    moved = scm_is_true (cscmi_button_released_lambda (scm_from_long (press_data->hslot->id),
 						       cardlist, 
-						       scm_long2num (hslot->id)));
+						       scm_from_long (hslot->id)));
   }
 
   if (!moved) {
@@ -253,7 +254,7 @@ gint button_press_event (GtkWidget *widget, GdkEventButton *event, void *d)
     for (; glist; glist = glist->next)
       cardlist = scm_cons(make_card((hcard_type)glist->data), cardlist);
     
-    drag_valid = SCM_NFALSEP (cscmi_button_pressed_lambda (scm_long2num (press_data->hslot->id), 
+    drag_valid = scm_is_true (cscmi_button_pressed_lambda (scm_from_long (press_data->hslot->id), 
 							   cardlist));
   } else {
     drag_valid = FALSE;
@@ -270,9 +271,9 @@ gint button_press_event (GtkWidget *widget, GdkEventButton *event, void *d)
 
   if (double_click) {
     press_data->status = STATUS_NONE; 
-    scm_call_2 (scm_c_eval_string ("record-move"), scm_long2num (-1),
+    scm_call_2 (scm_c_eval_string ("record-move"), scm_from_long (-1),
 	      SCM_EOL);
-    if (SCM_NFALSEP (cscmi_button_double_clicked_lambda (scm_long2num (hslot->id))))
+    if (scm_is_true (cscmi_button_double_clicked_lambda (scm_from_long (hslot->id))))
       scm_call_0 (scm_c_eval_string ("end-move"));
     else {
       scm_call_0 (scm_c_eval_string ("discard-move"));
@@ -318,9 +319,9 @@ gint button_release_event (GtkWidget *widget, GdkEventButton *event, void *d)
   case STATUS_MAYBE_DRAG:
   case STATUS_NOT_DRAG:
     press_data->status = STATUS_CLICK;
-    scm_call_2 (scm_c_eval_string ("record-move"), scm_long2num (-1),
+    scm_call_2 (scm_c_eval_string ("record-move"), scm_from_long (-1),
 	      SCM_EOL);
-    if (SCM_NFALSEP (cscmi_button_clicked_lambda (scm_long2num (press_data->hslot->id))))
+    if (scm_is_true (cscmi_button_clicked_lambda (scm_from_long (press_data->hslot->id))))
 	    scm_call_0 (scm_c_eval_string ("end-move"));
     else
 	    scm_call_0 (scm_c_eval_string ("discard-move"));
@@ -346,8 +347,8 @@ gint motion_notify_event (GtkWidget *widget, GdkEventMotion *event)
     set_cursor (CURSOR_CLOSED);
   }
   else if (press_data->status == STATUS_MAYBE_DRAG &&
-	   (abs(press_data->xoffset - event->x) > 2 ||
-	    abs(press_data->yoffset - event->y) > 2)) {
+	   (fabs (press_data->xoffset - event->x) > 2 ||
+	    fabs (press_data->yoffset - event->y) > 2)) {
     press_data->status = STATUS_IS_DRAG;
     generate_press_data ();
     take_snapshot();

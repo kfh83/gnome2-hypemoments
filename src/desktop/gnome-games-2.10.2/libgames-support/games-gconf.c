@@ -6,7 +6,7 @@
  * Authors: Ross Burton <ross@burtonini.com>
  */
 
-#include <glib/gstrfuncs.h>
+#include <glib.h>
 #include <gtk/gtk.h>
 #include <gconf/gconf-client.h>
 #include <glib/gi18n.h> /* Yuck, this should be glib */
@@ -26,7 +26,8 @@ games_gconf_get_string(GConfClient *client, const gchar* key, const gchar* def)
   value = gconf_client_get (client, key, &error);
 
   if (error != NULL) {
-    g_warning (error->message);
+    g_warning ("%s", error->message);
+    g_error_free (error);
     /* If a default was passed return that, otherwise NULL */
     return def == NULL ? NULL : g_strdup (def);
   }
@@ -40,6 +41,7 @@ games_gconf_get_string(GConfClient *client, const gchar* key, const gchar* def)
   /* check value type */
   if (value->type != GCONF_VALUE_STRING) {
     g_warning ("Key %s is not of type string, using the default instead.", key);
+    gconf_value_free (value);
     return g_strdup (def);
   }
 
@@ -67,6 +69,8 @@ games_gconf_sanity_check_string (GConfClient *client, const gchar* key)
                                      error->message);
     gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
     gtk_dialog_run(GTK_DIALOG(dialog));
+    gtk_widget_destroy (dialog);
+    g_error_free (error);
     return FALSE;
   }
   if (!string) {

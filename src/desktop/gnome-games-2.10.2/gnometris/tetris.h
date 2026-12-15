@@ -151,7 +151,7 @@ private:
 
 	GdkColor bgcolour;
 
-	void fillMenu(GtkWidget *menu, char *pixname, char *dirname, GList ** list, bool addnone = false);
+	void fillMenu(GtkWidget *menu, const char *pixname, const char *dirname, GList ** list, bool addnone = false);
 	
 	GtkWidget *setupdialog;
 	GtkWidget *sentry;
@@ -179,7 +179,7 @@ private:
 	GnomeUIInfo *gameSettingsPtr; 
 
 	void manageFallen();
-	void showScores(gchar *title, guint pos);
+	void showScores(const gchar *title, guint pos);
 
 	bool fastFall;
 	int fastFallPoints;

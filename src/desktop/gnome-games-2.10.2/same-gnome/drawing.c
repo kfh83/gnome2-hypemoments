@@ -580,7 +580,7 @@ gboolean configure_cb (GtkWidget *canvas, GdkEventConfigure *event)
   return FALSE;
 }
 
-static gboolean animation_timer (void)
+static gboolean animation_timer (gpointer data)
 {
 	static float speed = 1.0;
 	int i,j;
@@ -763,7 +763,7 @@ void init_pixmaps (void)
 	int n,m;
 
 	/* 16 frames/second. */
-	g_timeout_add (62, (GSourceFunc)animation_timer, NULL);
+	g_timeout_add (62, animation_timer, NULL);
 
 	for (n=0; n<MAX_COLOURS; n++)
 		for (m=0; m<NFRAMES; m++)

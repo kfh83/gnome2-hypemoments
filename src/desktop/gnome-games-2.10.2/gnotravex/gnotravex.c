@@ -238,7 +238,7 @@ static const struct poptOption options[] = {
   { "size", 's', POPT_ARG_INT, &size,0,
     N_("Size of board (2-6)"),
     N_("SIZE") },
-  { NULL, '\0', 0, NULL, 0 }
+  { NULL, '\0', 0, NULL, 0, NULL, NULL }
 };
 
 /* ------------------------------------------------------- */
@@ -940,7 +940,7 @@ configure_space (GtkWidget *widget, GdkEventConfigure *event)
 void
 redraw_all (void)
 {
-  guint x, y;
+  gint x, y;
   GdkGC *draw_gc;
   GdkRegion *region;
   GdkColor *bg_color;
@@ -1169,7 +1169,8 @@ pause_cb (void)
 void
 gui_draw_pause (void)
 {
-  guint x, y, xadd, yadd, which;
+  gint x, y;
+  guint xadd, yadd, which;
   GdkRegion *region;
   GdkGC *gc;
 
@@ -1512,7 +1513,7 @@ about_cb (GtkWidget *widget, gpointer data)
                            pixbuf);
 	
   if (pixbuf != NULL)
-    gdk_pixbuf_unref (pixbuf);	  
+    g_object_unref (pixbuf);	  
   
   gtk_window_set_transient_for (GTK_WINDOW (about), GTK_WINDOW (window));
   g_signal_connect (G_OBJECT (about), "destroy",

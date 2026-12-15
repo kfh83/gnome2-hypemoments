@@ -65,8 +65,8 @@ struct _GnomeCanvasPImageClass {
 };
 
 
-/* Standard Gtk function */
-GtkType gnome_canvas_pimage_get_type (void);
+/* Standard GType function */
+GType gnome_canvas_pimage_get_type (void);
 
 
 #ifdef __cplusplus

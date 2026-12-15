@@ -145,7 +145,7 @@ void help_about_callback ()
 			    pixbuf);
 	
 	if (pixbuf != NULL)
-		gdk_pixbuf_unref (pixbuf);
+		g_object_unref (pixbuf);
         gtk_window_set_transient_for (GTK_WINDOW (about), GTK_WINDOW (app));
   g_signal_connect (GTK_OBJECT (about),
 		      "destroy",
@@ -209,10 +209,10 @@ void redo_set_sensitive (gboolean state)
 }
 
 const GtkActionEntry actions[] = {
-  { "GameMenu", NULL, N_("_Game") },
-  { "ViewMenu", NULL, N_("_View") },
-  { "ControlMenu", NULL, N_("_Control") },
-  { "HelpMenu", NULL, N_("_Help") },
+  { "GameMenu", NULL, N_("_Game"), NULL, NULL, NULL },
+  { "ViewMenu", NULL, N_("_View"), NULL, NULL, NULL },
+  { "ControlMenu", NULL, N_("_Control"), NULL, NULL, NULL },
+  { "HelpMenu", NULL, N_("_Help"), NULL, NULL, NULL },
 
   { "NewGame", GTK_STOCK_NEW, N_("_New Game"), "<control>N", NULL, G_CALLBACK (random_seed) },
   { "RestartGame", GTK_STOCK_REFRESH, N_("_Restart Game"), "<control>R", NULL, G_CALLBACK (restart_game) },
@@ -234,8 +234,8 @@ const GtkActionEntry actions[] = {
 };
 
 const GtkToggleActionEntry toggles[] = {
-  { "Toolbar", NULL, N_("_Toolbar"), NULL, NULL, G_CALLBACK (toolbar_toggle_callback) },
-  { "ClickToMove", NULL, N_("_Click to Move"), NULL, NULL, G_CALLBACK (clickmove_toggle_callback) },
+  { "Toolbar", NULL, N_("_Toolbar"), NULL, NULL, G_CALLBACK (toolbar_toggle_callback), FALSE },
+  { "ClickToMove", NULL, N_("_Click to Move"), NULL, NULL, G_CALLBACK (clickmove_toggle_callback), FALSE },
 };
 
 const char *ui_description = 

@@ -166,6 +166,7 @@ void eval_installed_file (char *file)
                                        GTK_DIALOG_DESTROY_WITH_PARENT,
                                        GTK_MESSAGE_ERROR,
                                        GTK_BUTTONS_OK,
+                                       "%s",
                                        message);
 
     gtk_dialog_run (GTK_DIALOG(w));
@@ -248,12 +249,12 @@ void new_game (gchar* file, guint *seedp)
   size = cscmi_start_game_lambda ();
   scm_c_eval_string ("(start-game)");
 
-  set_geometry (scm_num2double (SCM_CAR (size), 0, NULL),
-		scm_num2double (SCM_CADR (size), 0, NULL));
+  set_geometry (scm_to_double (scm_car (size)),
+		scm_to_double (scm_cadr (size)));
 
   /* It is possible for some games to not have any moves right from the
    * start. If this happens we redeal. */
-  if (!SCM_NFALSEP (cscmi_game_over_lambda ())) {
+  if (scm_is_false (cscmi_game_over_lambda ())) {
     new_game (file, NULL);
   } else {
     if (surface)
@@ -279,12 +280,12 @@ void set_score ()
 
 GtkWidget *time_value;
 
-static gint timer_cb ()
+static gboolean timer_cb (gpointer data)
 {
   timeout = 3600;
   cscmi_timeout_lambda ();
   end_of_game_test();
-  return 0;	
+  return FALSE;
 }
 
 guint timer_timeout = 0;
@@ -292,7 +293,7 @@ guint timer_timeout = 0;
 void timer_restart (void)
 {
   games_clock_start (GAMES_CLOCK (time_value));
-  timer_timeout = g_timeout_add (timeout*1000 - timer_get (), (GSourceFunc) (timer_cb), NULL);
+  timer_timeout = g_timeout_add (timeout*1000 - timer_get (), timer_cb, NULL);
 }
 
 void timer_start (void)
@@ -302,7 +303,7 @@ void timer_start (void)
   timeout = 3600;
   games_clock_set_seconds (GAMES_CLOCK (time_value), 0);
   games_clock_start (GAMES_CLOCK (time_value));
-  timer_timeout = g_timeout_add (timeout * 1000, (GSourceFunc) (timer_cb), NULL);
+  timer_timeout = g_timeout_add (timeout * 1000, timer_cb, NULL);
 }
 
 void timer_stop (void)
@@ -457,6 +458,17 @@ retrieve_state (GnomeClient *client)
 				       "bonded-new.png");
 }
 
+static void
+statistics_changed_cb (GConfClient *client,
+                       guint        cnxn_id,
+                       GConfEntry  *entry,
+                       gpointer     user_data)
+{
+  if (entry == NULL || entry->value == NULL)
+    return;
+  load_statistics ();
+}
+
 int main (int argc, char *argv [])
 {
   struct poptOption aisleriot_opts[] = {
@@ -485,7 +497,7 @@ int main (int argc, char *argv [])
   gconf_client_add_dir (gconf_client, "/apps/aisleriot", 
 			GCONF_CLIENT_PRELOAD_ONELEVEL, NULL);
   gconf_client_notify_add (gconf_client, STATISTICS_KEY, 
-			   (GConfClientNotifyFunc) load_statistics,
+			   statistics_changed_cb,
 			   NULL, NULL, NULL);
   load_statistics ();
   

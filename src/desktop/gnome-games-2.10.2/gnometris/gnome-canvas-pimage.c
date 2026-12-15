@@ -42,8 +42,8 @@ enum {
 };
 
 
-static void gnome_canvas_pimage_class_init (GnomeCanvasPImageClass *class);
-static void gnome_canvas_pimage_init       (GnomeCanvasPImage *image);
+static void gnome_canvas_pimage_class_init (gpointer g_class, gpointer class_data);
+static void gnome_canvas_pimage_init       (GTypeInstance *instance, gpointer g_class);
 static void gnome_canvas_pimage_destroy    (GtkObject *object);
 static void gnome_canvas_pimage_set_arg    (GtkObject             *object,
 					   GtkArg                *arg,
@@ -66,39 +66,44 @@ static void   gnome_canvas_pimage_render      (GnomeCanvasItem *item, GnomeCanva
 static GnomeCanvasItemClass *parent_class;
 
 
-GtkType
+GType
 gnome_canvas_pimage_get_type (void)
 {
-	static GtkType pimage_type = 0;
+	static gsize pimage_type = 0;
 
-	if (!pimage_type) {
-		GtkTypeInfo pimage_info = {
-			"GnomeCanvasPImage",
-			sizeof (GnomeCanvasPImage),
+	if (g_once_init_enter (&pimage_type)) {
+		static const GTypeInfo pimage_info = {
 			sizeof (GnomeCanvasPImageClass),
-			(GtkClassInitFunc) gnome_canvas_pimage_class_init,
-			(GtkObjectInitFunc) gnome_canvas_pimage_init,
-			NULL, /* reserved_1 */
-			NULL, /* reserved_2 */
-			(GtkClassInitFunc) NULL
+			NULL, /* base_init */
+			NULL, /* base_finalize */
+			gnome_canvas_pimage_class_init,
+			NULL, /* class_finalize */
+			NULL, /* class_data */
+			sizeof (GnomeCanvasPImage),
+			0,    /* n_preallocs */
+			gnome_canvas_pimage_init,
+			NULL  /* value_table */
 		};
-
-		pimage_type = gtk_type_unique (gnome_canvas_item_get_type (), &pimage_info);
+		GType type = g_type_register_static (gnome_canvas_item_get_type (),
+						     "GnomeCanvasPImage",
+						     &pimage_info, 0);
+		g_once_init_leave (&pimage_type, type);
 	}
 
 	return pimage_type;
 }
 
 static void
-gnome_canvas_pimage_class_init (GnomeCanvasPImageClass *class)
+gnome_canvas_pimage_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomeCanvasPImageClass *class = GNOME_CANVAS_PIMAGE_CLASS (g_class);
 	GtkObjectClass *object_class;
 	GnomeCanvasItemClass *item_class;
 
 	object_class = (GtkObjectClass *) class;
 	item_class = (GnomeCanvasItemClass *) class;
 
-	parent_class = gtk_type_class (gnome_canvas_item_get_type ());
+	parent_class = g_type_class_peek_parent (class);
 
 	gtk_object_add_arg_type ("GnomeCanvasPImage::image", GTK_TYPE_POINTER, GTK_ARG_READWRITE, ARG_IMAGE);
 	gtk_object_add_arg_type ("GnomeCanvasPImage::x", GTK_TYPE_DOUBLE, GTK_ARG_READWRITE, ARG_X);
@@ -120,8 +125,10 @@ gnome_canvas_pimage_class_init (GnomeCanvasPImageClass *class)
 }
 
 static void
-gnome_canvas_pimage_init (GnomeCanvasPImage *image)
+gnome_canvas_pimage_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomeCanvasPImage *image = GNOME_CANVAS_PIMAGE (instance);
+
 	image->x = 0.0;
 	image->y = 0.0;
 	image->width = 0.0;
@@ -147,6 +154,11 @@ gnome_canvas_pimage_destroy (GtkObject *object)
 
 	free_pixmap_and_mask (image);
 
+	if (image->im) {
+		g_object_unref (image->im);
+		image->im = NULL;
+	}
+
 	if (GTK_OBJECT_CLASS (parent_class)->destroy)
 		(* GTK_OBJECT_CLASS (parent_class)->destroy) (object);
 }
@@ -155,10 +167,7 @@ gnome_canvas_pimage_destroy (GtkObject *object)
 static void
 get_bounds_item_relative (GnomeCanvasPImage *image, double *px1, double *py1, double *px2, double *py2)
 {
-	GnomeCanvasItem *item;
 	double x, y;
-
-	item = GNOME_CANVAS_ITEM (image);
 
 	/* Get item coordinates */
 
@@ -176,10 +185,7 @@ get_bounds_item_relative (GnomeCanvasPImage *image, double *px1, double *py1, do
 static void
 get_bounds (GnomeCanvasPImage *image, double *px1, double *py1, double *px2, double *py2)
 {
-	GnomeCanvasItem *item;
 	ArtDRect i_bbox;
-
-	item = GNOME_CANVAS_ITEM (image);
 
  	get_bounds_item_relative (image, &i_bbox.x0, &i_bbox.y0,
 				  &i_bbox.x1, &i_bbox.y1);
@@ -197,19 +203,20 @@ gnome_canvas_pimage_set_arg (GtkObject *object, GtkArg *arg, guint arg_id)
 	GnomeCanvasItem *item;
 	GnomeCanvasPImage *image;
 	int update;
-	int calc_bounds;
 
 	item = GNOME_CANVAS_ITEM (object);
 	image = GNOME_CANVAS_PIMAGE (object);
 
 	update = FALSE;
-	calc_bounds = FALSE;
 
 	switch (arg_id) {
 	case ARG_IMAGE:
 		/* The pixmap and mask will be freed when the item is reconfigured */
+		if (image->im)
+			g_object_unref (image->im);
 		image->im = GTK_VALUE_POINTER (*arg);
-		gdk_pixbuf_ref (image->im);
+		if (image->im)
+			g_object_ref (image->im);
 		update = TRUE;
 		break;
 
@@ -529,10 +536,6 @@ gnome_canvas_pimage_bounds (GnomeCanvasItem *item, double *x1, double *y1, doubl
 static void
 gnome_canvas_pimage_render      (GnomeCanvasItem *item, GnomeCanvasBuf *buf)
 {
-	GnomeCanvasPImage *image;
-
-	image = GNOME_CANVAS_PIMAGE (item);
-
         gnome_canvas_buf_ensure_buf (buf);
 
 	buf->is_bg = 0;

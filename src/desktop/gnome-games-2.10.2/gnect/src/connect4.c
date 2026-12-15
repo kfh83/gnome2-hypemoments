@@ -338,19 +338,6 @@ void initboard(struct board *board)
 }
 
 
-#if 0
-static void initTitle(void)
-{
-	g_print("\nVelena Engine %s; revision %s\n", SEARCH_ENGINE_VERSION, __DATE__);
-	g_print("\nAI engine written by Giuliano Bertoletti\n");
-	g_print("Based on the knowledged approach of Victor Allis\n");
-	g_print("Copyright (C) 1996-97 Giuliano Bertoletti ");
-	g_print("and GBE 32241 Software PR.\n");
-	g_print("All rights reserved.\n\n");
-}
-#endif
-
-
 struct board *veleng_init(void)
 {
 	short x;

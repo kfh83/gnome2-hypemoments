@@ -206,8 +206,6 @@ top_ten (GtkWidget *widget, gpointer data)
 static void
 new_game (GtkWidget *widget, gpointer data)
 {
-	gint width, height, w_diff, h_diff;
-	guint size;
 	gint x, y;
 	static gint size_table[3][3] = {{ 8, 8, 10 }, {16, 16, 40}, {30, 16, 99}};
 	GtkMineField *mf = GTK_MINEFIELD (mfield);
@@ -215,12 +213,6 @@ new_game (GtkWidget *widget, gpointer data)
 	games_clock_stop (GAMES_CLOCK (clk));
 	games_clock_set_seconds (GAMES_CLOCK (clk), 0);
 	show_face (pm_smile);
-
-	/* get window size and mine square size (gtk_minefield_restart() may change it) */
-	gtk_window_get_size (GTK_WINDOW (window), &width, &height);
-	size = mf->minesize;
-	w_diff = width  - mfield->allocation.width;
-	h_diff = height - mfield->allocation.height;
 
 	if (fsize == 3) {
 		x = xsize;
@@ -268,7 +260,7 @@ hint (GtkWidget *widget, gpointer data)
 
 	dialog = gtk_message_dialog_new (GTK_WINDOW (window), GTK_DIALOG_MODAL,
 					 GTK_MESSAGE_INFO, GTK_BUTTONS_OK,
-					 message, NULL);
+					 "%s", message);
 	gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
 	gtk_label_set_use_markup (GTK_LABEL (GTK_MESSAGE_DIALOG (dialog)->label), TRUE);
 
@@ -282,7 +274,7 @@ hint (GtkWidget *widget, gpointer data)
 static void
 focus_out_cb (GtkWidget *widget, GdkEventFocus *event, gpointer data)
 {
-	if ((GAMES_CLOCK (clk)->timer_id != -1) 
+	if ((GAMES_CLOCK (clk)->timer_id != (guint) -1) 
 	    && (!disable_hiding)) {
 		gtk_widget_hide (mf_frame);
 		gtk_widget_show (ralign);
@@ -778,7 +770,7 @@ static struct poptOption options[] = {
   {NULL, 'f', POPT_ARG_INT, &fsize, 0, N_("Size of the board (1=small, 3=large)"), NULL},
   {NULL, 'a', POPT_ARG_INT, &xpos, 0, N_("X location of window"), N_("X")},
   {NULL, 'b', POPT_ARG_INT, &ypos, 0, N_("Y location of window"), N_("Y")},
-  {NULL, '\0', 0, NULL, 0}
+  {NULL, '\0', 0, NULL, 0, NULL, NULL}
 };
 
 int

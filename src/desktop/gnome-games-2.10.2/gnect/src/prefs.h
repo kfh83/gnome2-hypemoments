@@ -21,7 +21,7 @@ struct _Prefs {
 	gboolean do_animate;
 	gint     theme_id;
 	LevelID  level[2];
-	gint     keypress[3];
+	guint    keypress[3];
 };
 
 

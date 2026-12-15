@@ -44,7 +44,7 @@ public:
 	int getLinesToBottom();
 	GnomeCanvasItem *generateItem(int x, int y, int color);
 
-	const Block * const getFieldAt(int x, int y) {return &(field[x][y]);}
+	const Block * getFieldAt(int x, int y) {return &(field[x][y]);}
 
 private:
 	bool blockOkHere(int x, int y, int b, int r);

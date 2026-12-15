@@ -70,7 +70,7 @@ static GdkPixmap* get_pixmap (const char* filename)
   im = gdk_pixbuf_new_from_file (fullname, NULL);
   if (im != NULL) {
     gdk_pixbuf_render_pixmap_and_mask_for_colormap (im, gdk_colormap_get_system(), &ret, NULL, 127);
-    gdk_pixbuf_unref (im);
+    g_object_unref (im);
   } else {
     ret = NULL;
   } 
@@ -110,12 +110,7 @@ void free_pixmaps ()
 }
 
 void add_card(GList** card_list, hcard_type temp_card) {
-  if (*card_list)
-	 g_list_append(*card_list, temp_card);
-  else {
-	 *card_list = g_list_alloc();
-	 (*card_list)->data = temp_card;
-  }
+  *card_list = g_list_append (*card_list, temp_card);
 }
 
 void set_card_size (gint width, gint height)

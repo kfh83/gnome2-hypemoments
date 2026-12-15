@@ -22,7 +22,8 @@
 
 #include "gtkgridboard.h"
 
-static GtkWidgetClass *parent_class=NULL;
+G_DEFINE_TYPE (GtkGridBoard, gtk_gridboard, GTK_TYPE_WIDGET)
+
 static guint gridboard_signals[LAST_SIGNAL] = { 0 };
 
 /* Save the flip pixmaps timeout so we can kill it at the games end. */
@@ -36,9 +37,7 @@ static void gtk_gridboard_load_pixmaps (GtkGridBoard * gridboard);
 static gint get_pixmap_num(int piece);
 static gint gtk_gridboard_button_press(GtkWidget *widget, GdkEventButton *event) ;
 static gint gtk_gridboard_expose(GtkWidget * widget, GdkEventExpose * event);
-static void gtk_gridboard_class_init(GtkGridBoardClass * class);
 static void gtk_gridboard_finalize(GObject * object);
-static void gtk_gridboard_init(GtkGridBoard * gridboard);
 static void gtk_gridboard_realize(GtkWidget * widget);
 static void gtk_gridboard_size_allocate(GtkWidget * widget, GtkAllocation * allocation);
 static void gtk_gridboard_size_request(GtkWidget * widget, GtkRequisition * req);
@@ -54,8 +53,6 @@ static void gtk_gridboard_class_init(GtkGridBoardClass * class) {
 
         object_class = (GObjectClass*) class;
         widget_class = (GtkWidgetClass*) class;
-
-        parent_class = gtk_type_class (gtk_widget_get_type ());
 
         object_class->finalize = gtk_gridboard_finalize;
         widget_class->realize = gtk_gridboard_realize;
@@ -102,31 +99,6 @@ GtkWidget * gtk_gridboard_new(gint width, gint height, char * tileset) {
         
         return GTK_WIDGET(gridboard);
         
-}
-
-/* class functions */ 
-
-GtkType gtk_gridboard_get_type() {
-        static GtkType gridboard_type=0;
-
-        if (!gridboard_type) {
-                static GTypeInfo gridboard_info={
-                        sizeof(GtkGridBoardClass),
-                        NULL,
-                        NULL,
-                        (GClassInitFunc) gtk_gridboard_class_init,
-                        NULL,
-                        NULL,
-                        sizeof(GtkGridBoard),
-                        0,
-                        (GInstanceInitFunc) gtk_gridboard_init,
-                };
-                gridboard_type=g_type_register_static (GTK_TYPE_WIDGET,
-                                         "GridBoard",
-                                         &gridboard_info,
-                                         0);
-        }
-        return gridboard_type;
 }
 
 /* event handlers */
@@ -212,8 +184,8 @@ static void gtk_gridboard_finalize(GObject * object) {
         g_free(gridboard->pixmaps);
         g_free(gridboard->selected);
 
-        if (G_OBJECT_CLASS (parent_class)->finalize)
-                (* G_OBJECT_CLASS (parent_class)->finalize) (object);
+        if (G_OBJECT_CLASS (gtk_gridboard_parent_class)->finalize)
+                (* G_OBJECT_CLASS (gtk_gridboard_parent_class)->finalize) (object);
 }
 
 static void gtk_gridboard_size_request(GtkWidget * widget, GtkRequisition * req)
@@ -231,12 +203,8 @@ static void gtk_gridboard_size_request(GtkWidget * widget, GtkRequisition * req)
 static void gtk_gridboard_size_allocate(GtkWidget *widget,
 					GtkAllocation * allocation) 
 {
-        GtkGridBoard *gridboard; 
-
         g_return_if_fail(GTK_IS_GRIDBOARD(widget));
   
-	gridboard = GTK_GRIDBOARD (widget);
-
 	widget->allocation = *allocation;
 
         if (GTK_WIDGET_REALIZED (widget)) {
@@ -262,15 +230,15 @@ void gtk_gridboard_paint(GtkGridBoard * gridboard) {
 
 	if (!gridboard->visibility) return;
 
-        for (x=0; x<gridboard->height; x++) {
-                for (y=0; y<gridboard->width; y++) {
+        for (x=0; x<gridboard->width; x++) {
+                for (y=0; y<gridboard->height; y++) {
                         piecepic=get_pixmap_num(gridboard->board[x][y]);
                         gtk_gridboard_draw_pixmap(gridboard, piecepic, x, y);
                 }
         }
 	/* FIXME: There has to be a better way. */
-        for (x=0; x<gridboard->height; x++) {
-                for (y=0; y<gridboard->width; y++) {
+        for (x=0; x<gridboard->width; x++) {
+                for (y=0; y<gridboard->height; y++) {
 		  if (gridboard->selected[x][y] != SELECTED_NONE)
 			    gtk_gridboard_draw_box(gridboard, x, y);
                 }
@@ -334,6 +302,9 @@ static void gtk_gridboard_draw_box(GtkGridBoard *gridboard, gint x, gint y) {
 		return;
 	}
         gtk_gridboard_draw_box_with_gc(gridboard, gc, x, y);
+        if (selected==SELECTED_B) {
+                g_object_unref(gc);
+        }
 }
 
 static void gtk_gridboard_draw_box_with_gc(GtkGridBoard * gridboard, 
@@ -411,7 +382,7 @@ static void gtk_gridboard_load_pixmaps (GtkGridBoard * gridboard) {
 							&(gridboard->tiles_pixmap), 
 							NULL, 127);
   
-        gdk_pixbuf_unref (image);
+        g_object_unref (image);
 }
 
 
@@ -635,7 +606,7 @@ gpointer gtk_gridboard_revert_state(GtkGridBoard *gridboard)
 	prevstate=gridboard->statelist->prev;
 
 	for (x=0; x<gridboard->width; x++) {
-		for (y=0; y<gridboard->width; y++) {
+		for (y=0; y<gridboard->height; y++) {
 			gridboard->board[x][y]=thisstate->board[x][y];
 		}
 	}

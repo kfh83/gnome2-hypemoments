@@ -57,8 +57,9 @@ int calculate_score (gint nballs)
 	return (nballs - 2)*(nballs - 2);
 }
 
-static void game_state_free (game_state_record *g)
+static void game_state_free (gpointer data)
 {
+	game_state_record *g = data;
 	g_free (g->colours);
 	g_free (g);
 }
@@ -68,8 +69,7 @@ static void free_urlist (GList *l)
 	if (l == NULL)
 		return;
 
-	g_list_foreach (l, (GFunc) game_state_free, NULL);
-	g_list_free (l);
+	g_list_free_full (l, game_state_free);
 }
 
 static void record_game_state (void)

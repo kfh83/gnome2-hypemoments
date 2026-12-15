@@ -65,9 +65,14 @@ GtkWidget * games_card_selector_new (gchar * current)
 
   return GTK_WIDGET (selector);
 }                                                                                
-static void games_card_selector_finalize (GamesCardSelector * selector)
+static void games_card_selector_finalize (GObject *object)
 {
-  g_object_unref (selector->files);
+  GamesCardSelector *selector = GAMES_CARD_SELECTOR (object);
+
+  if (selector->files != NULL)
+    g_object_unref (selector->files);
+
+  G_OBJECT_CLASS (games_card_selector_parent_class)->finalize (object);
 }
 
 static void games_card_selector_init (GamesCardSelector *selector)
@@ -79,7 +84,7 @@ static void games_card_selector_class_init (GamesCardSelectorClass *class)
 {
   GObjectClass *oclass = G_OBJECT_CLASS (class);
   
-  oclass->finalize = (GObjectFinalizeFunc) games_card_selector_finalize;
+  oclass->finalize = games_card_selector_finalize;
 
   signalid = 
     g_signal_new ("changed",

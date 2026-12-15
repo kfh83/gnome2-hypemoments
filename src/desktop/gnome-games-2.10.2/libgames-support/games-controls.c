@@ -32,6 +32,8 @@
 /* FIXME: The listeners for gconf events are still listening after
  * the controls_list is destroyed. */
 
+G_DEFINE_TYPE (GamesControlsList, games_controls_list, GTK_TYPE_VBOX)
+
 enum
 {
 	GCONFKEY_COLUMN = 0,
@@ -43,28 +45,35 @@ enum
 	N_COLUMNS
 };
 
-static void games_controls_list_dispose (GamesControlsList *list)
+static void games_controls_list_dispose (GObject *object)
 {
+	GamesControlsList *list = GAMES_CONTROLS_LIST (object);
 	GConfClient * client;
 	GSList * l;
 
-	if (list->dispose_has_run)
-		return;
-	
-	client = gconf_client_get_default ();
-	l = list->notify_list;
-	while (l) {
-		gconf_client_notify_remove (client,
-			GPOINTER_TO_INT (l->data));
-		l = l->next;
+	if (!list->dispose_has_run) {
+		client = gconf_client_get_default ();
+		l = list->notify_list;
+		while (l) {
+			gconf_client_notify_remove (client,
+				GPOINTER_TO_INT (l->data));
+			l = l->next;
+		}
+		g_object_unref (client);
+		list->dispose_has_run = TRUE;
 	}
 
-	list->dispose_has_run = TRUE;
+	G_OBJECT_CLASS (games_controls_list_parent_class)->dispose (object);
 }
 
-static void games_controls_list_finalize (GamesControlsList *list)
+static void games_controls_list_finalize (GObject *object)
 {
+	GamesControlsList *list = GAMES_CONTROLS_LIST (object);
+
 	g_slist_free (list->notify_list);
+	list->notify_list = NULL;
+
+	G_OBJECT_CLASS (games_controls_list_parent_class)->finalize (object);
 }
 
 static void
@@ -72,8 +81,8 @@ games_controls_list_class_init (GamesControlsListClass *class)
 {
 	GObjectClass *oclass = G_OBJECT_CLASS (class);
 
-	oclass->dispose = (GObjectFinalizeFunc)games_controls_list_dispose;
-	oclass->finalize = (GObjectFinalizeFunc)games_controls_list_finalize;
+	oclass->dispose = games_controls_list_dispose;
+	oclass->finalize = games_controls_list_finalize;
 }
 
 /*
@@ -237,7 +246,6 @@ games_controls_list_init (GamesControlsList *list)
 	column = gtk_tree_view_column_new_with_attributes ("Key",
 	                                                   key_renderer,
 	                                                   "text", KEYNAME_COLUMN,
-	                                                   FALSE,
 	                                                   NULL);
 	gtk_tree_view_append_column (GTK_TREE_VIEW (list->view), column);
 
@@ -271,31 +279,6 @@ games_controls_list_init (GamesControlsList *list)
 	list->notify_list = NULL;
 }
 
-GType
-games_controls_list_get_type (void)
-{
-	static GType type = 0;
-
-	if (!type)
-	{
-		static const GTypeInfo info = {
-			sizeof (GamesControlsListClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) games_controls_list_class_init,
-			(GClassFinalizeFunc) NULL,
-			NULL,
-			sizeof (GamesControlsList),
-			0,
-			(GInstanceInitFunc) games_controls_list_init
-		};
-
-		type = g_type_register_static (GTK_TYPE_VBOX, "GamesControlsList", &info, 0);
-	}
-
-	return type;
-}
-
 GtkWidget *
 games_controls_list_new (void)
 {
@@ -306,9 +289,10 @@ static void
 gconf_key_changed (GConfClient *client,
                    guint cnxn_id,
                    GConfEntry *entry,
-                   GamesControlsList *list)
+                   gpointer user_data)
 {
-	const gchar *gconf_key;
+	GamesControlsList *list = GAMES_CONTROLS_LIST (user_data);
+	gchar *gconf_key;
 	const gchar *keyname;
 	guint keycode;
 	GtkTreeIter iter;
@@ -316,10 +300,12 @@ gconf_key_changed (GConfClient *client,
 	GConfValue *value;
 
 	g_return_if_fail (GAMES_IS_CONTROLS_LIST (list));
+	if (entry == NULL || entry->value == NULL)
+		return;
 
 	keyname = NULL;
 	keycode = 0;
-	value = gconf_client_get (client, entry->key, NULL);
+	value = gconf_entry_get_value (entry);
 	if (value->type == GCONF_VALUE_INT) {
 		keycode = gconf_value_get_int (value);
 		keyname = gdk_keyval_name (keycode);
@@ -338,19 +324,19 @@ gconf_key_changed (GConfClient *client,
 		gtk_tree_model_get (GTK_TREE_MODEL (list->store), &iter,
 		                    GCONFKEY_COLUMN, &gconf_key, -1);
 
-		if (strcmp (entry->key, gconf_key) == 0)
+		if (gconf_key && strcmp (entry->key, gconf_key) == 0)
 		{
 			gtk_list_store_set (list->store, &iter,
 			                    KEYNAME_COLUMN, keyname,
 			                    KEYCODE_COLUMN, keycode,
 			                    EDITABLE_COLUMN, FALSE, -1);
+			g_free (gconf_key);
 			break;
 		}
 
+		g_free (gconf_key);
 		valid = gtk_tree_model_iter_next (GTK_TREE_MODEL (list->store), &iter);
 	}
-
-	gconf_value_free (value);
 }
 
 void
@@ -358,10 +344,10 @@ games_controls_list_add_control (GamesControlsList *list,
                                  const gchar *gconf_key)
 {
 	GConfClient *client;
-	GConfEngine *engine;
 	GConfEntry *entry;
 	GConfSchema *schema;
 	const gchar *label, *keyname;
+	gchar *keyname_alloc = NULL;
 	guint keycode;
 	GtkTreeIter iter;
 	GConfValueType type;
@@ -373,18 +359,19 @@ games_controls_list_add_control (GamesControlsList *list,
 
 	client = gconf_client_get_default ();
 
-	/* We have to go to the root to make sure we can get
-	 * the schemas. */
-	engine = gconf_engine_get_for_address (GCONF_SCHEMA_CONFIG_SOURCE, NULL);
-
-	entry = gconf_engine_get_entry (engine, gconf_key, NULL, TRUE, NULL);
-	g_return_if_fail (entry != NULL);
+	entry = gconf_client_get_entry (client, gconf_key, NULL, TRUE, NULL);
+	if (entry == NULL) {
+		g_object_unref (G_OBJECT (client));
+		return;
+	}
 
 	schemaname = gconf_entry_get_schema_name (entry);
-	schema = gconf_client_get_schema (client,
-	                                  schemaname,
-	                                  NULL);
-	g_return_if_fail (schema != NULL);
+	schema = schemaname ? gconf_client_get_schema (client, schemaname, NULL) : NULL;
+	gconf_entry_unref (entry);
+	if (schema == NULL) {
+		g_object_unref (G_OBJECT (client));
+		return;
+	}
 
 	label = gconf_schema_get_short_desc (schema);
 	if (!label)
@@ -397,9 +384,14 @@ games_controls_list_add_control (GamesControlsList *list,
 		keycode = gconf_client_get_int (client, gconf_key, NULL);
 		keyname = gdk_keyval_name (keycode);
 	} else if (type == GCONF_VALUE_STRING) {
-		keyname = gconf_client_get_string (client, gconf_key, NULL);
-		keycode = gdk_keyval_from_name (keyname);
-	} else return; /* We don't understand anything else. */
+		keyname_alloc = gconf_client_get_string (client, gconf_key, NULL);
+		keyname = keyname_alloc;
+		keycode = keyname ? gdk_keyval_from_name (keyname) : 0;
+	} else {
+		gconf_schema_free (schema);
+		g_object_unref (G_OBJECT (client));
+		return; /* We don't understand anything else. */
+	}
 	if (!keyname)
 		keyname = N_("No key");
 
@@ -413,13 +405,15 @@ games_controls_list_add_control (GamesControlsList *list,
 			    TYPE_COLUMN, type,
 			    -1);
 
+	g_free (keyname_alloc);
+	gconf_schema_free (schema);
+
 	cid = gconf_client_notify_add (client, gconf_key,
-	      	      (GConfClientNotifyFunc)gconf_key_changed, list, 
-		      NULL, NULL);
+				       gconf_key_changed, list,
+				       NULL, NULL);
 
 	list->notify_list = g_slist_prepend (list->notify_list, GINT_TO_POINTER (cid));
 
-	gconf_engine_unref (engine);
 	g_object_unref (G_OBJECT (client));
 }
 
@@ -445,13 +439,4 @@ games_controls_list_add_controls (GamesControlsList *list,
 
 	va_end (args);
 }
-
-#if 0 /* possible TODO stuff */
-
-- add a "Reset to default" button which resets each command to the defaut key
- (the default can be obtained with gconf_client_get_default_from_schema)
-
-- add a "Change" button which activates the currently selected row
-
-#endif
 

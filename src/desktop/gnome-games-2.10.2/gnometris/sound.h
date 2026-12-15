@@ -40,6 +40,7 @@ enum {
 class Sound {
  public:
   Sound ();
+  ~Sound ();
   void turnOn ();
   void turnOff ();
   void playSound (int soundId);
@@ -47,8 +48,7 @@ class Sound {
  private:
   gboolean soundOn;
   gboolean soundInit;
-  gint sampleIds[N_SOUNDS];
-  gint connection;
+  gchar *sampleFiles[N_SOUNDS];
 };
 
 extern Sound *sound;

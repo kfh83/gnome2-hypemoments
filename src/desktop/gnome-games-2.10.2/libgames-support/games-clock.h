@@ -11,7 +11,7 @@
 #ifndef __GAMES_CLOCK_H__
 #define __GAMES_CLOCK_H__
 
-#include <glib/gmacros.h>
+#include <glib.h>
 #include <gtk/gtklabel.h>
 #include <time.h>
 

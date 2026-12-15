@@ -1,7 +1,7 @@
 [Desktop Entry]
 Encoding=UTF-8
-_Name=Tetravex
-_Comment=Play a puzzle game matching tiles together
+Name=Tetravex
+Comment=Play a puzzle game matching tiles together
 Exec=gnotravex
 Icon=gnome-gnotravex.png
 Terminal=false

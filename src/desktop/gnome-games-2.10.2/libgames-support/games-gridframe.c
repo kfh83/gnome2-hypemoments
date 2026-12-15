@@ -27,6 +27,8 @@
 
 #include "games-gridframe.h"
 
+G_DEFINE_TYPE (GamesGridFrame, games_grid_frame, GTK_TYPE_BIN)
+
 enum {
   PROP_0,
   PROP_X_PADDING,
@@ -211,31 +213,6 @@ games_grid_frame_init (GamesGridFrame * frame)
 {
   frame->xmult = 1;
   frame->ymult = 1;
-}
-
-GType
-games_grid_frame_get_type (void)
-{
-  static GType type = 0;
-
-  if (!type) {
-    static const GTypeInfo info = {
-      sizeof (GamesGridFrameClass),
-      NULL,
-      NULL,
-      (GClassInitFunc) games_grid_frame_class_init,
-      NULL,
-      NULL,
-      sizeof (GamesGridFrame),
-      0,
-      (GInstanceInitFunc) games_grid_frame_init,
-    };
-
-    type = g_type_register_static (GTK_TYPE_BIN, "GamesGridFrame",
-				   &info, 0);
-  }
-
-  return type;
 }
 
 GtkWidget *

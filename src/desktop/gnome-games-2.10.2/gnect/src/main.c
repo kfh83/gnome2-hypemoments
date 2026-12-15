@@ -471,28 +471,6 @@ play_sound (SoundID id)
 	/* This has been disabled until we get appropriate sounds. */
 	/* Fixing this should also involve moving away from the 
 	 * gnome_triggers API. */
-#if 0
-	switch (id) {
-	case SOUND_DROP:
-		gnome_triggers_do (NULL, NULL, APPNAME, "drop", NULL);
-		break;
-	case SOUND_I_WIN:
-		gnome_triggers_do (NULL, NULL, APPNAME, "iwin", NULL);
-		break;
-	case SOUND_YOU_WIN:
-		gnome_triggers_do (NULL, NULL, APPNAME, "youwin", NULL);
-		break;
-	case SOUND_PLAYER_WIN:
-		gnome_triggers_do (NULL, NULL, APPNAME, "playerwin", NULL);
-		break;
-	case SOUND_DRAWN_GAME:
-		gnome_triggers_do (NULL, NULL, APPNAME, "draw", NULL);
-		break;
-	case SOUND_COLUMN_FULL:
-		gnome_triggers_do (NULL, NULL, APPNAME, "cantmove", NULL);
-		break;
-	}
-#endif
 }
 
 
@@ -872,16 +850,6 @@ on_settings_toggle_toolbar (GtkMenuItem *m, gpointer user_data)
 
 
 static void
-on_settings_toggle_sound (GtkMenuItem *m, gpointer user_data)
-{
-	p.do_sound = GTK_CHECK_MENU_ITEM(m)->active;
-	gconf_client_set_bool (conf_client, KEY_DO_SOUND, p.do_sound, NULL);
-}
-
-
-
-
-static void
 on_settings_preferences (GtkMenuItem *m, gpointer user_data)
 {
 	prefsbox_open ();
@@ -894,8 +862,8 @@ is_hline_at (PlayerID p, gint r, gint c, gint *r1, gint *c1, gint *r2, gint *c2)
 {
 	*r1 = *r2 = r;
 	*c1 = *c2 = c;
-	while (*c1 > 0 && gboard[r][*c1 - 1] == p) *c1 = *c1 - 1;
-	while (*c2 < 6 && gboard[r][*c2 + 1] == p) *c2 = *c2 + 1;
+	while (*c1 > 0 && gboard[r][*c1 - 1] == (gint) p) *c1 = *c1 - 1;
+	while (*c2 < 6 && gboard[r][*c2 + 1] == (gint) p) *c2 = *c2 + 1;
 	if (*c2 - *c1 >= 3) return TRUE;
 	return FALSE;
 }
@@ -907,8 +875,8 @@ is_vline_at (PlayerID p, gint r, gint c, gint *r1, gint *c1, gint *r2, gint *c2)
 {
 	*r1 = *r2 = r;
 	*c1 = *c2 = c;
-	while (*r1 > 1 && gboard[*r1 - 1][c] == p) *r1 = *r1 - 1;
-	while (*r2 < 6 && gboard[*r2 + 1][c] == p) *r2 = *r2 + 1;
+	while (*r1 > 1 && gboard[*r1 - 1][c] == (gint) p) *r1 = *r1 - 1;
+	while (*r2 < 6 && gboard[*r2 + 1][c] == (gint) p) *r2 = *r2 + 1;
 	if (*r2 - *r1 >= 3) return TRUE;
 	return FALSE;
 }
@@ -921,8 +889,8 @@ is_dline1_at (PlayerID p, gint r, gint c, gint *r1, gint *c1, gint *r2, gint *c2
 	/* upper left to lower right */
 	*r1 = *r2 = r;
 	*c1 = *c2 = c;
-	while (*c1 > 0 && *r1 > 1 && gboard[*r1 - 1][*c1 - 1] == p) {*r1 = *r1 - 1; *c1 = *c1 - 1;}
-	while (*c2 < 6 && *r2 < 6 && gboard[*r2 + 1][*c2 + 1] == p) {*r2 = *r2 + 1; *c2 = *c2 + 1;}
+	while (*c1 > 0 && *r1 > 1 && gboard[*r1 - 1][*c1 - 1] == (gint) p) {*r1 = *r1 - 1; *c1 = *c1 - 1;}
+	while (*c2 < 6 && *r2 < 6 && gboard[*r2 + 1][*c2 + 1] == (gint) p) {*r2 = *r2 + 1; *c2 = *c2 + 1;}
 	if (*r2 - *r1 >= 3) return TRUE;
 	return FALSE;
 }
@@ -935,8 +903,8 @@ is_dline2_at (PlayerID p, gint r, gint c, gint *r1, gint *c1, gint *r2, gint *c2
 	/* upper right to lower left */
 	*r1 = *r2 = r;
 	*c1 = *c2 = c;
-	while (*c1 < 6 && *r1 > 1 && gboard[*r1 - 1][*c1 + 1] == p) {*r1 = *r1 - 1; *c1 = *c1 + 1;}
-	while (*c2 > 0 && *r2 < 6 && gboard[*r2 + 1][*c2 - 1] == p) {*r2 = *r2 + 1; *c2 = *c2 - 1;}
+	while (*c1 < 6 && *r1 > 1 && gboard[*r1 - 1][*c1 + 1] == (gint) p) {*r1 = *r1 - 1; *c1 = *c1 + 1;}
+	while (*c2 > 0 && *r2 < 6 && gboard[*r2 + 1][*c2 - 1] == (gint) p) {*r2 = *r2 + 1; *c2 = *c2 - 1;}
 	if (*r2 - *r1 >= 3) return TRUE;
 	return FALSE;
 }
@@ -1194,11 +1162,6 @@ GnomeUIInfo settings_menu_uiinfo[] =
 	GNOMEUIINFO_TOGGLEITEM(N_("_Toolbar"),
 	                       N_("Show or hide the tool bar"),
 	                       on_settings_toggle_toolbar, NULL),
-#if 0
-	GNOMEUIINFO_TOGGLEITEM(N_("Enable _sound"),
-	                       N_("Enable or disable sound"),
-	                       on_settings_toggle_sound, NULL),
-#endif
 	GNOMEUIINFO_SEPARATOR,
 	GNOMEUIINFO_MENU_PREFERENCES_ITEM(on_settings_preferences, NULL),
 	GNOMEUIINFO_END

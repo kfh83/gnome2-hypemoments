@@ -190,7 +190,7 @@ GnomeUIInfo toolbar_uiinfo [] = {
 		NULL, NULL, GNOME_APP_PIXMAP_STOCK, GTK_STOCK_HELP, GDK_H,
 		GDK_CONTROL_MASK, NULL},
 
-	{GNOME_APP_UI_ENDOFINFO}
+	GNOMEUIINFO_END
 };
 
 #define PAUSE_BUTTON GTK_TOGGLE_BUTTON(toolbar_uiinfo[2].widget)
@@ -206,7 +206,7 @@ void mahjongg_theme_warning (gchar *message)
 					 GTK_MESSAGE_WARNING,
 					 GTK_BUTTONS_CLOSE,
 					 _("Could not load tile set"));
-	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog), message);
+	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog), "%s", message);
 
 	button = gtk_dialog_add_button (GTK_DIALOG (dialog),
 					_("Preferences"), GTK_RESPONSE_ACCEPT
@@ -278,7 +278,7 @@ tileset_changed_cb (GConfClient *client,
 	tile_tmp = gconf_client_get_string (conf_client,
 			"/apps/mahjongg/tileset", NULL);
 	if (tile_tmp) {
-		if (strcmp (tile_tmp, selected_tileset) != 0) {
+		if (!selected_tileset || strcmp (tile_tmp, selected_tileset) != 0) {
 			g_free (selected_tileset);
 			selected_tileset = tile_tmp;
 			load_images (selected_tileset);
@@ -370,6 +370,7 @@ bg_colour_changed_cb (GConfClient *client,
 	colour = gconf_client_get_string (conf_client,
 			"/apps/mahjongg/bgcolour", NULL);
 	set_background (colour);
+	g_free (colour);
 	if (colour_well != NULL)
 	{
 		gtk_color_button_set_color (GTK_COLOR_BUTTON(colour_well),
@@ -381,7 +382,7 @@ bg_colour_changed_cb (GConfClient *client,
 static void
 bg_colour_callback (GtkWidget *widget, gpointer data)
 {
-	static char *tmp = "";
+	char *tmp;
 	GdkColor colour;
 
 	gtk_color_button_get_color (GTK_COLOR_BUTTON (widget), &colour);
@@ -391,6 +392,7 @@ bg_colour_callback (GtkWidget *widget, gpointer data)
 
 	gconf_client_set_string (conf_client,
 			"/apps/mahjongg/bgcolour", tmp, NULL);
+	g_free (tmp);
 }
 
 static void
@@ -587,7 +589,7 @@ tile_event (gint tileno, gint button)
 			select_tile (tileno);
 			return;
 		}
-		if ((tiles[selected_tile].type == tiles[tileno].type) ) {
+		if (tiles[selected_tile].type == tiles[tileno].type) {
 			remove_pair (selected_tile, tileno);
 			return;
 		}
@@ -613,10 +615,7 @@ fill_tile_menu (GtkWidget *menu, gchar *sdir)
 	gchar *dname = NULL;
 
 	if (tileset_list) {
-		g_list_foreach (tileset_list,
-				(GFunc) g_free,
-				NULL);
-		g_list_free (tileset_list);
+		g_list_free_full (tileset_list, g_free);
 	}
 
 	tileset_list = NULL;
@@ -1041,7 +1040,7 @@ about_callback (GtkWidget *widget, gpointer data)
 			  G_CALLBACK (about_destroy), NULL);
 	
 	if (pixbuf != NULL)
-		gdk_pixbuf_unref (pixbuf);
+		g_object_unref (pixbuf);
 	
 	gtk_window_set_transient_for (GTK_WINDOW (about), GTK_WINDOW (window));
 	gtk_widget_show (about);

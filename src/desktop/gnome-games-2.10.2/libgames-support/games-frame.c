@@ -47,47 +47,15 @@ static void games_frame_add          (GtkContainer   *container,
 #define MIN_INDENT 0
 #define DEFAULT_INDENT 4
 
-static GtkFrameClass *parent_class = NULL;
-
-GType
-games_frame_get_type (void)
-{
-  static GType frame_type = 0;
-  
-  if (!frame_type)
-    {
-      static const GTypeInfo frame_info =
-      {
-	sizeof (GamesFrameClass),
-	NULL,		/* base_init */
-	NULL,		/* base_finalize */
-	(GClassInitFunc) games_frame_class_init,
-	NULL,		/* class_finalize */
-	NULL,		/* class_data */
-	sizeof (GamesFrame),
-	0,		/* n_preallocs */
-	(GInstanceInitFunc) games_frame_init,
-      };
-      
-      frame_type =
-	g_type_register_static (GTK_TYPE_FRAME, "GamesFrame",
-				&frame_info, 0);
-    }
-  
-  return frame_type;
-}
+G_DEFINE_TYPE (GamesFrame, games_frame, GTK_TYPE_FRAME)
 
 static void
 games_frame_class_init (GamesFrameClass *class)
 {
   GObjectClass *gobject_class;
-  GtkFrameClass *frame_class;
   GtkContainerClass *container_class;
-  
-  parent_class = g_type_class_peek_parent (class);
 
   gobject_class = (GObjectClass*) class;
-  frame_class = (GtkFrameClass*) class;
   container_class = (GtkContainerClass*) class;
 
   gobject_class->set_property = games_frame_set_property;

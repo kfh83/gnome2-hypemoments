@@ -36,7 +36,7 @@ main(int argc, char *argv[])
 	poptOption options[] = 
 	{
 		{"level", 'l', POPT_ARG_INT, &cmdlineLevel, 0, N_("Set starting level (1-10)"), N_("LEVEL")},
-		{0, '\0', 0, 0, 0}
+		{NULL, '\0', 0, NULL, 0, NULL, NULL}
 	};
 
 	srand(time(0));

@@ -23,8 +23,6 @@
 
 #include <config.h>
 
-using namespace std;
-
 #include "draw.h"
 #include "blackjack.h"
 #include "slot.h"
@@ -176,8 +174,9 @@ bj_draw_chips ()
 }
 
 static void
-calculate_card_location (hslot_type hslot)
+calculate_card_location (gpointer data, gpointer user_data)
 {
+        hslot_type hslot = (hslot_type) data;
         int xofs, yofs;
 
         xofs = xoffset;
@@ -198,8 +197,9 @@ calculate_card_location (hslot_type hslot)
 }
 
 static void
-calculate_stack_location (hstack_type hstack)
+calculate_stack_location (gpointer data, gpointer user_data)
 {
+        hstack_type hstack = (hstack_type) data;
         int xofs, yofs;
 
         xofs = xoffset;
@@ -259,10 +259,10 @@ bj_draw_set_geometry (gint new_width, gint new_height)
         
         /* Recalculate the slot locations. */
         g_list_foreach (bj_slot_get_list (),
-                        (GFunc) calculate_card_location, NULL);
+                        calculate_card_location, NULL);
 
         g_list_foreach (bj_chip_stack_get_list (),
-                        (GFunc) calculate_stack_location, NULL);
+                        calculate_stack_location, NULL);
 }
 
 void

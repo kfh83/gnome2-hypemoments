@@ -51,6 +51,7 @@ void show_game_over_dialog() {
 					       GTK_DIALOG_DESTROY_WITH_PARENT,
 					       GTK_MESSAGE_INFO,
 					       GTK_BUTTONS_NONE,
+					       "%s",
 					       message);
 
   g_free (message);
@@ -124,19 +125,21 @@ select_double_click (GtkWidget *widget, GtkTreePath *path,
   select_game (GTK_WIDGET (dialog), GTK_RESPONSE_OK, NULL);
 }
 
-static void build_list (gchar * filename, GtkWidget * list)
+static void build_list (gpointer data, gpointer user_data)
 {
+  gchar *fname = data;
+  GtkWidget *list = user_data;
   gchar *text;
   GtkTreeIter iter;
 
-  if (g_utf8_collate (filename, "sol.scm") == 0)
+  if (g_utf8_collate (fname, "sol.scm") == 0)
     return;
 
-  text = game_file_to_name (filename);
+  text = game_file_to_name (fname);
   gtk_list_store_append (GTK_LIST_STORE (list), &iter);
   gtk_list_store_set(GTK_LIST_STORE (list), 
                      &iter, 0, text, 1,
-                     filename, -1);
+                     fname, -1);
   if (g_utf8_collate(text,game_name) == 0) {
     memcpy (&selected_iter, &iter, sizeof(GtkTreeIter));
   }
@@ -213,9 +216,9 @@ void show_select_game_dialog (void)
     files = games_file_list_new ("*.scm", gamesdir, NULL);
     games_file_list_transform_basename (files);
  
-    games_file_list_for_each (files, (GFunc) build_list, list);
+    games_file_list_for_each (files, build_list, list);
 
-    g_free (files);
+    g_object_unref (files);
 
     gtk_dialog_set_default_response ( GTK_DIALOG (dialog), GTK_RESPONSE_OK );
 
@@ -260,38 +263,47 @@ void show_hint_dialog()
   else {
     SCM hint = cscmi_hint_lambda ();
 
-    if (!SCM_NFALSEP (hint)) {
+    if (scm_is_false (hint)) {
       gmessage = g_strdup (_("This game does not have hint support yet."));
     }
     else {
-      switch (scm_num2int (SCM_CAR (hint), SCM_ARG1, NULL)) {
+      switch (scm_to_int (scm_car (hint))) {
 
       case 0:
-	gmessage = g_strdup (SCM_STRING_CHARS (SCM_CADR(hint)));
+	str1 = scm_to_locale_string (scm_cadr (hint));
+	gmessage = g_strdup (str1);
+	free (str1);
 	break;
 
       case 1:
-	str1 = SCM_STRING_CHARS (SCM_CADR (hint));
-	str2 = SCM_STRING_CHARS (SCM_CADDR (hint));
+	str1 = scm_to_locale_string (scm_cadr (hint));
+	str2 = scm_to_locale_string (scm_caddr (hint));
 	gmessage = g_strdup_printf (_("Move %s onto %s."), str1, str2);
+	free (str1);
+	free (str2);
 	break;
 
       case 2:
-	str1 = SCM_STRING_CHARS (SCM_CADR (hint));
-	str2 = SCM_STRING_CHARS (SCM_CADDR (hint));
+	str1 = scm_to_locale_string (scm_cadr (hint));
+	str2 = scm_to_locale_string (scm_caddr (hint));
 	gmessage = g_strdup_printf (_("Move %s onto %s."), str1, str2);
+	free (str1);
+	free (str2);
 	break;
 
       case 3: /* This is deprecated (due to i18n issues) do not use.*/
-	str1 = SCM_STRING_CHARS (SCM_CADR (hint));
-	str2 = SCM_STRING_CHARS (SCM_CADDR (hint));
+	str1 = scm_to_locale_string (scm_cadr (hint));
+	str2 = scm_to_locale_string (scm_caddr (hint));
 	gmessage = g_strdup_printf (_("Move %s %s."), str1, str2);
+	free (str1);
+	free (str2);
         g_warning(_("This game uses a deprecated hint method (case 3).\nPlease file a bug at http://bugzilla.gnome.org including this message and\nthe name of the game you where playing (look in the title bar if you \naren't sure)."));
 	break;
 
       case 4:
-	str1 = SCM_STRING_CHARS (SCM_CADR (hint));
+	str1 = scm_to_locale_string (scm_cadr (hint));
 	gmessage = g_strdup_printf (_("You are searching for a %s."), str1);
+	free (str1);
 	break;
 
       default:
@@ -309,6 +321,7 @@ void show_hint_dialog()
 				     GTK_DIALOG_DESTROY_WITH_PARENT,
 				     GTK_MESSAGE_INFO,
 				     GTK_BUTTONS_OK,
+				     "%s",
 				     gmessage);
   if (hint_dlg) {
 	  g_signal_connect (GTK_OBJECT (hint_dlg),
@@ -382,11 +395,11 @@ option_apply (GtkWidget *w, int response)
 		if ( response != GTK_RESPONSE_OK )
 			return;
 		
-    for(; opts != SCM_EOL; item = item->next, opts = SCM_CDR (opts)) {
+    for(; !scm_is_null (opts); item = item->next, opts = scm_cdr (opts)) {
       
-      SCM_SETCAR (SCM_CDAR(opts), 
-		  SCM_BOOL (GTK_TOGGLE_BUTTON 
-			    (((GtkBoxChild *) item->data)->widget)->active));
+      scm_set_car_x (scm_cdar (opts), 
+		     scm_from_bool (GTK_TOGGLE_BUTTON 
+				    (((GtkBoxChild *) item->data)->widget)->active));
     }    
     cscmi_apply_options_lambda (options);
 }
@@ -397,11 +410,13 @@ get_option_page (GtkWidget* option_dialog)
   SCM opts;
   GtkWidget* vbox = gtk_vbox_new(FALSE, GNOME_PAD_SMALL);
 
-  for(opts = options; opts != SCM_EOL; opts = SCM_CDR (opts)) {
+  for(opts = options; !scm_is_null (opts); opts = scm_cdr (opts)) {
+    char *label = scm_to_locale_string (scm_caar (opts));
     GtkWidget *toggle = 
-      gtk_check_button_new_with_label (_(SCM_STRING_CHARS (SCM_CAAR(opts))));
+      gtk_check_button_new_with_label (_(label));
+    free (label);
     gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (toggle), 
-				 SCM_NFALSEP(SCM_CADAR(opts)));
+				 scm_is_true (scm_cadar (opts)));
     gtk_box_pack_end (GTK_BOX (vbox), toggle, 
 		      FALSE, FALSE, GNOME_PAD_SMALL);
   }
@@ -414,7 +429,7 @@ void show_rules_options_dialog ()
   /* Need to call this every time as it might be garbage collected ! */
 	options = cscmi_get_options_lambda ();
   
-  if (!option_dialog && SCM_NFALSEP(options)) {
+  if (!option_dialog && scm_is_true (options)) {
     option_dialog = gtk_dialog_new ();
     gtk_dialog_set_has_separator (GTK_DIALOG (option_dialog), FALSE);
 		notebook = gtk_notebook_new();

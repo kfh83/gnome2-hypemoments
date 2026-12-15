@@ -137,7 +137,7 @@ void
 plugin_load_plugins_in_dir (const gchar *directory)
 {
   GDir *d;
-  G_CONST_RETURN gchar *e;
+  const gchar *e;
   
   if ((d = g_dir_open (directory, 0, NULL)) == NULL)
     return;
@@ -185,7 +185,7 @@ static GStonesObjectDesc frame_description=
   
   "frame.png",
   NULL,
-  0, 0
+  NULL, 0, 0
 };
 
 /*****************************************************************************/
@@ -204,7 +204,7 @@ static GStonesObjectDesc curtain_description=
   
   "animated_curtain.png",
   NULL,
-  0, 0
+  NULL, 0, 0
 };
 
 
@@ -276,7 +276,7 @@ object_register (GStonesPlugin *plugin, GStonesObjectDesc *description)
     {
       gchar *error= g_strdup_printf ("Error while loading image %s: file not found!", 
                                     description->image_name);
-      g_warning (error);
+      g_warning ("%s", error);
       g_free (error);
 
       return NULL;
@@ -290,7 +290,7 @@ object_register (GStonesPlugin *plugin, GStonesObjectDesc *description)
     {
       gchar *error= g_strdup_printf ("Error while registering object %s: image contains no data!", 
                                      description->image_name);
-      g_warning (error);
+      g_warning ("%s", error);
       g_free (error);
 
       return NULL;
@@ -303,7 +303,7 @@ object_register (GStonesPlugin *plugin, GStonesObjectDesc *description)
     {
       char *error= g_strdup_printf ("Error while registering object %s: out of memory!", 
                                     description->image_name);
-      g_warning (error);
+      g_warning ("%s", error);
       g_free (error);
 
       return NULL;
@@ -315,7 +315,7 @@ object_register (GStonesPlugin *plugin, GStonesObjectDesc *description)
     {
       char *error= g_strdup_printf ("Error while registering object %s: out of memory!", 
                                     description->image_name);
-      g_warning (error);
+      g_warning ("%s", error);
       g_free (error);
       g_free (object->image);
 
@@ -388,7 +388,7 @@ object_get_image (GStonesObject *object, gint index)
   else if (index == OBJECT_EDITOR_IMAGE)
     index= object->editor_index;
   
-  g_return_val_if_fail ((index >= 0) && (index <= object->num_images), NULL);
+  g_return_val_if_fail ((index >= 0) && ((guint) index < object->num_images), NULL);
 
   return object->image[index];
 }
@@ -404,7 +404,7 @@ object_get_pixbuf_image (GStonesObject *object, gint index)
   else if (index == OBJECT_EDITOR_IMAGE)
     index= object->editor_index;
   
-  g_return_val_if_fail ((index >= 0) && (index <= object->num_images), NULL);
+  g_return_val_if_fail ((index >= 0) && ((guint) index < object->num_images), NULL);
 
   return object->pixbuf_image[index];
 }

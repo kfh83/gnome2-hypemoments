@@ -28,6 +28,8 @@
 
 #include "games-files.h"
 
+G_DEFINE_TYPE (GamesFileList, games_file_list, G_TYPE_OBJECT)
+
 /* Remove duplicate names form the list */
 static void games_file_list_remove_duplicates (GamesFileList *filelist)
 {
@@ -63,7 +65,7 @@ static GList * games_file_list_new_internal (gchar * glob, va_list path)
     dir = g_dir_open (pathelement, 0, NULL);
     if (dir != NULL) {
       while ((filename = g_dir_read_name (dir)) != NULL) {
-	if (g_pattern_match_string (filespec, filename)) {
+	if (g_pattern_spec_match_string (filespec, filename)) {
 	  fullname = g_build_filename (pathelement, filename, NULL);
 	  if (g_file_test (fullname, G_FILE_TEST_IS_REGULAR)) {
 	    list = g_list_append (list, fullname);
@@ -118,8 +120,8 @@ void games_file_list_transform_basename (GamesFileList * filelist)
   games_file_list_remove_duplicates (filelist);
 }
 
-GSList * image_suffix_list = NULL;
-GStaticMutex image_suffix_mutex = G_STATIC_MUTEX_INIT;
+static GSList * image_suffix_list = NULL;
+static GMutex image_suffix_mutex;
 
 /* We only want to initilise the list of suffixes once, this is
  * the function that does it. It might even be thread safe, not that
@@ -132,12 +134,12 @@ static void games_image_suffix_list_init (void)
   gchar ** suffices;
   gchar ** suffix;
 
-  g_static_mutex_lock (&image_suffix_mutex);
+  g_mutex_lock (&image_suffix_mutex);
   
   /* This check needs to be inside the lock to make sure that another
    * thread haasn't half-completed the list. */
   if (image_suffix_list) {
-    g_static_mutex_unlock (&image_suffix_mutex);
+    g_mutex_unlock (&image_suffix_mutex);
     return;
   }
 
@@ -160,11 +162,9 @@ static void games_image_suffix_list_init (void)
     element = g_slist_next (element);
   }
 
-  pixbuf_formats = gdk_pixbuf_get_formats ();
-
   g_slist_free (pixbuf_formats);
 
-  g_static_mutex_unlock (&image_suffix_mutex);
+  g_mutex_unlock (&image_suffix_mutex);
 }
 
 static GList * games_file_list_new_images_single (gchar * directory)
@@ -205,7 +205,6 @@ static GList * games_file_list_new_images_single (gchar * directory)
 GamesFileList * games_file_list_new_images (gchar * path1, ...)
 {
   GamesFileList * filelist;
-  GList * list;
   gchar * pathentry;
   va_list paths;
 
@@ -214,8 +213,8 @@ GamesFileList * games_file_list_new_images (gchar * path1, ...)
   filelist->list = games_file_list_new_images_single (path1);
   va_start (paths, path1);
   while ((pathentry = va_arg (paths, gchar *)) != NULL) {
-    list = g_list_concat (filelist->list, 
-			  games_file_list_new_images_single (pathentry));
+    filelist->list = g_list_concat (filelist->list, 
+				    games_file_list_new_images_single (pathentry));
   }
   va_end (paths);
 
@@ -252,7 +251,8 @@ GtkWidget * games_file_list_create_widget (GamesFileList * gamesfilelist, gchar 
      * seriously mangle unicode strings. */
     if (flags & GAMES_FILE_LIST_REMOVE_EXTENSION) {
       s = g_strrstr (visible, ".");
-      *s = '\0';
+      if (s)
+	*s = '\0';
     }
     if (flags & GAMES_FILE_LIST_REPLACE_UNDERSCORES) {
       s = visible;
@@ -264,6 +264,7 @@ GtkWidget * games_file_list_create_widget (GamesFileList * gamesfilelist, gchar 
     }
 
     gtk_combo_box_append_text (widget, visible);
+    g_free (visible);
     if (selection && (! g_utf8_collate (string, selection))) {
       gtk_combo_box_set_active (widget, itemno);      
       found = TRUE;
@@ -293,44 +294,27 @@ gchar * games_file_list_get_nth (GamesFileList * filelist, gint n)
   return (gchar *) g_list_nth_data (filelist->list, n);
 }
 
-static void games_file_list_finalize (GamesFileList * filelist)
+static void games_file_list_finalize (GObject *object)
 {
+  GamesFileList *filelist = (GamesFileList *) object;
+
   /* For simplicity we haven't used the dispose method since we can
    * guarantee that everything this references doesn't reference itself. */
 
-  g_list_foreach (filelist->list, (GFunc) g_free, NULL);
-  g_list_free (filelist->list);    
+  g_list_free_full (filelist->list, g_free);
+  filelist->list = NULL;
+
+  G_OBJECT_CLASS (games_file_list_parent_class)->finalize (object);
 }
 
 static void games_file_list_class_init (GamesFileListClass *class)
 {
   GObjectClass *oclass = G_OBJECT_CLASS (class);
 
-  oclass->finalize = (GObjectFinalizeFunc) games_file_list_finalize;
+  oclass->finalize = games_file_list_finalize;
 }
 
 static void games_file_list_init (GamesFileList *filelist)
 {
   filelist->list = NULL;
-}
-
-GType games_file_list_get_type (void)
-{
-  static GType type = 0;
-  static const GTypeInfo info = {
-    sizeof (GamesFileListClass),
-    NULL,
-    NULL,
-    (GClassInitFunc) games_file_list_class_init,
-    NULL,
-    NULL,
-    sizeof (GamesFileList),
-    0,     
-    (GInstanceInitFunc) games_file_list_init
-  };
-
-  if (!type)
-    type = g_type_register_static (G_TYPE_OBJECT, "GamesFileList", &info, 0);
-
-  return type;
 }

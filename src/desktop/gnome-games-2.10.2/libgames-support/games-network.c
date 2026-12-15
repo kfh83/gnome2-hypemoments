@@ -60,7 +60,7 @@
 const char *player_name;
 const char *opponent_name;
 
-char *game_server; 
+char *game_server = "gnothello.gnome.org";
 static char *game_port;
 static pid_t server_pid = - 1;
 
@@ -304,7 +304,7 @@ games_send_gamedata (const gchar *msg)
 
   if (ng) {
     if (ng->status == CONNECTED) {
-      g_string_append_printf (ng->outbuf, msg);
+      g_string_append (ng->outbuf, msg);
       network_io_setup (ng, CALLER_OTHER);
     }
   }
@@ -314,7 +314,7 @@ int
 games_network_allow (void)
 {
   if (netgame && netgame->mycolor)
-    return whose_turn == netgame->mycolor; 
+    return netgame->mycolor > 0 && whose_turn == (guint) netgame->mycolor;
 
   return !netgame;
 }

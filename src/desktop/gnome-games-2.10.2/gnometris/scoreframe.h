@@ -49,10 +49,6 @@ private:
 	GtkWidget *scoreLabel;
 	GtkWidget *linesLabel;
 	GtkWidget *levelLabel;
-	GtkWidget *hbScore;
-	GtkWidget *hbLines;
-	GtkWidget *hbLevel;
-	GtkWidget *vb;
 	char b[20];
 
 	int level;

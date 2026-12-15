@@ -120,7 +120,7 @@ void generate_press_data ( ) {
     hslot->cards = NULL;
 
   scm_call_2 (scm_c_eval_string ("record-move"),
-	      scm_long2num (hslot->id), 
+	      scm_from_long (hslot->id), 
 	      old_cards);
 
   press_data->cards->prev = NULL;

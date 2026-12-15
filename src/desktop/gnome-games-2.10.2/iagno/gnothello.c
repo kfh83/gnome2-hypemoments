@@ -108,8 +108,8 @@ static void new_network_game_cb(GtkWidget *widget, gpointer data);
 static const struct poptOption options[] = {
   {NULL, 'x', POPT_ARG_INT, &session_xpos, 0, NULL, NULL},
   {NULL, 'y', POPT_ARG_INT, &session_ypos, 0, NULL, NULL},
-  {"server", 's', POPT_ARG_STRING, &game_server, 0, N_("Iagno server to use")},
-  {NULL, '\0', 0, NULL, 0}
+  {"server", 's', POPT_ARG_STRING, &game_server, 0, N_("Iagno server to use"), NULL},
+  {NULL, '\0', 0, NULL, 0, NULL, NULL}
 };
 
 GnomeUIInfo game_menu[] = {
@@ -397,7 +397,7 @@ about_cb (GtkWidget *widget, gpointer data)
 				 pixbuf);
 	
 	if (pixbuf != NULL)
-		gdk_pixbuf_unref (pixbuf);
+		g_object_unref (pixbuf);
 				
 	g_signal_connect (G_OBJECT (about), "destroy",
 			  G_CALLBACK (gtk_widget_destroyed), &about);
@@ -558,7 +558,7 @@ load_pixmaps (void)
 							&tiles_pixmap,
 							&tiles_mask, 127);
 
-	gdk_pixbuf_unref (image);
+	g_object_unref (image);
 	g_free (fname);
 }
 
@@ -826,26 +826,26 @@ check_computer_players (void)
 	if (black_computer_level && whose_turn == BLACK_TURN)
 		switch (black_computer_level) {
 		case 1:
-			black_computer_id = g_timeout_add (computer_speed, (GSourceFunc)computer_move_1, (gpointer) BLACK_TURN);
+			black_computer_id = g_timeout_add (computer_speed, computer_move_1, GUINT_TO_POINTER (BLACK_TURN));
 			break;
 		case 2:
-			black_computer_id = g_timeout_add (computer_speed, (GSourceFunc)computer_move_2, (gpointer) BLACK_TURN);
+			black_computer_id = g_timeout_add (computer_speed, computer_move_2, GUINT_TO_POINTER (BLACK_TURN));
 			break;
 		case 3:
-			black_computer_id = g_timeout_add (computer_speed, (GSourceFunc)computer_move_3, (gpointer) BLACK_TURN);
+			black_computer_id = g_timeout_add (computer_speed, computer_move_3, GUINT_TO_POINTER (BLACK_TURN));
 			break;
 		}
 	
 	if (white_computer_level && whose_turn == WHITE_TURN)
 		switch (white_computer_level) {
 		case 1:
-			white_computer_id = g_timeout_add (computer_speed, (GSourceFunc)computer_move_1, (gpointer) WHITE_TURN);
+			white_computer_id = g_timeout_add (computer_speed, computer_move_1, GUINT_TO_POINTER (WHITE_TURN));
 			break;
 		case 2:
-			white_computer_id = g_timeout_add (computer_speed, (GSourceFunc)computer_move_2, (gpointer) WHITE_TURN);
+			white_computer_id = g_timeout_add (computer_speed, computer_move_2, GUINT_TO_POINTER (WHITE_TURN));
 			break;
 		case 3:
-			white_computer_id = g_timeout_add (computer_speed, (GSourceFunc)computer_move_3, (gpointer) WHITE_TURN);
+			white_computer_id = g_timeout_add (computer_speed, computer_move_3, GUINT_TO_POINTER (WHITE_TURN));
 			break;
 		}
 

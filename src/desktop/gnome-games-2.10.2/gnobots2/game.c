@@ -1059,14 +1059,10 @@ safe_move_available (void)
 static gboolean
 player_move (gint dx, gint dy)
 {
-  gint opx, opy;
   gint nx, ny;
 
   nx = player_xpos + dx;
   ny = player_ypos + dy;
-
-  opx = player_xpos;
-  opy = player_ypos;
 
   if (properties_safe_moves ()) {
     if (!try_player_move (dx, dy)) {

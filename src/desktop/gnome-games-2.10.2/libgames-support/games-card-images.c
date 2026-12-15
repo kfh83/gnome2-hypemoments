@@ -186,16 +186,25 @@ void games_card_images_set_theme (GamesCardImages * images, gchar * name)
   games_card_images_purge (images);
 }
 
-static void games_card_images_finalize (GamesCardImages * images)
+static void games_card_images_finalize (GObject *object)
 {
+  GamesCardImages *images = GAMES_CARD_IMAGES (object);
+
   games_card_images_purge (images);
+  g_free (images->themename);
+  if (images->preimage != NULL)
+    g_object_unref (images->preimage);
+  g_free (images->rendered);
+  g_free (images->pixbufs);
+
+  G_OBJECT_CLASS (games_card_images_parent_class)->finalize (object);
 }
 
 static void games_card_images_class_init (GamesCardImagesClass *class)
 {
   GObjectClass *oclass = G_OBJECT_CLASS (class);
 
-  oclass->finalize = (GObjectFinalizeFunc) games_card_images_finalize;
+  oclass->finalize = games_card_images_finalize;
 }
 
 static void games_card_images_init (GamesCardImages *cardimages)

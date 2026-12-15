@@ -84,10 +84,10 @@ is_valid_move (guint x, guint y, guint me)
 /* Check if a given square is a valid move for one of the players */
 
 gint
-is_valid_move_board (gint8 board[8][8], guint x, guint y, guint me)
+is_valid_move_board (gint8 board[8][8], gint x, gint y, gint me)
 {
 	gint tmp_x, tmp_y;
-	guint not_me;
+	gint not_me;
 
 	not_me = (me == WHITE_TURN) ? BLACK_TURN : WHITE_TURN;
 
@@ -189,10 +189,10 @@ move (guint x, guint y, guint me)
 }
 
 gint
-move_board (gint8 board[8][8], guint x, guint y, guint me, gint real)
+move_board (gint8 board[8][8], gint x, gint y, gint me, gint real)
 {
 	gint tmp_x, tmp_y;
-	guint not_me;
+	gint not_me;
 	gint adder = 0, adder_diff = 0;
 	gint count = 1;
 
@@ -444,9 +444,10 @@ move_board (gint8 board[8][8], guint x, guint y, guint me, gint real)
 	return (FALSE);
 }
 
-gint
-computer_move_1 (guint me)
+gboolean
+computer_move_1 (gpointer data)
 {
+	guint me = GPOINTER_TO_UINT (data);
 	guint xs[32], ys[32];
 	guint num_moves = 0;
 	guint i, j;
@@ -465,9 +466,10 @@ computer_move_1 (guint me)
 	return (FALSE);
 }
 
-gint
-computer_move_2 (guint me)
+gboolean
+computer_move_2 (gpointer data)
 {
+	guint me = GPOINTER_TO_UINT (data);
 	guint i, j;
 	guint best_x = 8, best_y = 8;
 	gint best_move = S_LOSING_GAME;
@@ -499,16 +501,17 @@ computer_move_2 (guint me)
 	return (FALSE);
 }
 
-gint
-computer_move_3(guint me)
+gboolean
+computer_move_3 (gpointer data)
 {
+	guint me = GPOINTER_TO_UINT (data);
 	guint best_x, best_y;
 
 
 	find_best_move (board, me, MAX_DEPTH, S_WINNING_GAME, S_LOSING_GAME, &best_x, &best_y);
 	
 	if (best_x == 8 && best_y == 8)
-		computer_move_1 (me);
+		computer_move_1 (data);
 	else
 		move(best_x, best_y, me); 
 
@@ -741,13 +744,10 @@ check_valid_moves (void)
 }
 
 static gint
-eval_heuristic (gint8 board[8][8], guint me)
+eval_heuristic (gint8 board[8][8], gint me)
 {
 	guint i, j;
-	guint not_me;
 	gint score = 0;
-
-	not_me = (me == WHITE_TURN) ? BLACK_TURN : WHITE_TURN;
 
 	for (i = 0; i < 8; i++)
 		for (j = 0; j < 8; j++) {
@@ -759,10 +759,10 @@ eval_heuristic (gint8 board[8][8], guint me)
 }
 
 gint 
-eval_board (gint8 board[8][8], guint me)
+eval_board (gint8 board[8][8], gint me)
 {
 	guint i, j;
-	guint not_me;
+	gint not_me;
 	gint heuristic_score;
 	gint actual_score = 0;
 	gboolean found_me = FALSE;

@@ -63,7 +63,7 @@ static struct poptOption options[] = {
    N_("Set game configuration"), N_("NAME")},
   {"x", 'x', POPT_ARG_INT, &session_xpos, 0, NULL, N_("X")},
   {"y", 'y', POPT_ARG_INT, &session_ypos, 0, NULL, N_("Y")},
-  {NULL, '\0', 0, NULL, 0}
+  {NULL, '\0', 0, NULL, 0, NULL, NULL}
 };
 /**********************************************************************/
 

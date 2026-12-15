@@ -87,9 +87,9 @@ gnect_gconf_get_int (gchar *key, gint default_int)
 		}
 		else {
 			retval = gconf_value_get_int (schema_value);
+			gconf_value_free (schema_value);
 		}
 		gconf_value_free (value);
-		gconf_value_free (schema_value);
 	}
 	return retval;
 }
@@ -118,9 +118,9 @@ gnect_gconf_get_bool (gchar *key, gboolean default_bool)
 		}
 		else {
 			retval = gconf_value_get_bool (schema_value);
+			gconf_value_free (schema_value);
 		}
 		gconf_value_free (value);
-		gconf_value_free (schema_value);
 	}
 	return retval;
 }
@@ -169,6 +169,7 @@ prefsbox_update_player_labels (void)
 static void
 gconf_animate_changed (GConfClient *client, guint cnxn_id, GConfEntry *entry, gpointer user_data)
 {
+	if (entry->value == NULL) return;
 	p.do_animate = gconf_client_get_bool (conf_client, KEY_DO_ANIMATE, NULL);
 	if (prefsbox == NULL) return;
 	gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (checkbutton_animate), p.do_animate);
@@ -179,6 +180,7 @@ gconf_animate_changed (GConfClient *client, guint cnxn_id, GConfEntry *entry, gp
 static void
 gconf_toolbar_changed (GConfClient *client, guint cnxn_id, GConfEntry *entry, gpointer user_data)
 {
+	if (entry->value == NULL) return;
 	p.do_toolbar = gconf_client_get_bool (conf_client, KEY_DO_TOOLBAR, NULL);
 	toolbar_changed ();
 	gtk_check_menu_item_set_active (GTK_CHECK_MENU_ITEM(settings_menu_uiinfo[0].widget), p.do_toolbar);
@@ -189,8 +191,8 @@ gconf_toolbar_changed (GConfClient *client, guint cnxn_id, GConfEntry *entry, gp
 static void
 gconf_sound_changed (GConfClient *client, guint cnxn_id, GConfEntry *entry, gpointer user_data)
 {
+	if (entry->value == NULL) return;
 	p.do_sound = gconf_client_get_bool (conf_client, KEY_DO_SOUND, NULL);
-	gtk_check_menu_item_set_active (GTK_CHECK_MENU_ITEM(settings_menu_uiinfo[1].widget), p.do_sound);
 }
 
 
@@ -198,6 +200,7 @@ gconf_sound_changed (GConfClient *client, guint cnxn_id, GConfEntry *entry, gpoi
 static void
 gconf_keyleft_changed (GConfClient *client, guint cnxn_id, GConfEntry *entry, gpointer user_data)
 {
+	if (entry->value == NULL) return;
 	p.keypress[MOVE_LEFT] = gconf_client_get_int (conf_client, KEY_MOVE_LEFT, NULL);
 }
 
@@ -206,6 +209,7 @@ gconf_keyleft_changed (GConfClient *client, guint cnxn_id, GConfEntry *entry, gp
 static void
 gconf_keyright_changed (GConfClient *client, guint cnxn_id, GConfEntry *entry, gpointer user_data)
 {
+	if (entry->value == NULL) return;
 	p.keypress[MOVE_RIGHT] = gconf_client_get_int (conf_client, KEY_MOVE_RIGHT, NULL);
 }
 
@@ -214,6 +218,7 @@ gconf_keyright_changed (GConfClient *client, guint cnxn_id, GConfEntry *entry, g
 static void
 gconf_keydrop_changed (GConfClient *client, guint cnxn_id, GConfEntry *entry, gpointer user_data)
 {
+	if (entry->value == NULL) return;
 	p.keypress[MOVE_DROP] = gconf_client_get_int (conf_client, KEY_MOVE_DROP, NULL);
 }
 
@@ -224,6 +229,7 @@ gconf_theme_changed (GConfClient *client, guint cnxn_id, GConfEntry *entry, gpoi
 {
 	gint val;
 
+	if (entry->value == NULL) return;
 	val = sane_theme_id (gconf_client_get_int (conf_client, KEY_THEME_ID, NULL));
 	if (val != p.theme_id) {
 		p.theme_id = val;
@@ -297,11 +303,6 @@ prefs_init (gint argc, gchar **argv)
 {
 	gconf_init (argc, argv, NULL);
 	conf_client = gconf_client_get_default ();
-#if 0
-	if (!games_gconf_sanity_check_string (conf_client, "/apps/gnect/theme")) {
-		exit(1);
-	}
-#endif
 	gconf_client_add_dir (conf_client, KEY_DIR, GCONF_CLIENT_PRELOAD_NONE, NULL);
 
 	p.do_toolbar = gnect_gconf_get_bool (KEY_DO_TOOLBAR, DEFAULT_DO_TOOLBAR);

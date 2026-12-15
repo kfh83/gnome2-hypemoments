@@ -45,6 +45,7 @@ extern GStonesCave *cave;
 /*****************************************************************************/
 /* Stuff that is needed for the GTK* type system */
 
+G_DEFINE_TYPE (GStonesView, view, GTK_TYPE_DRAWING_AREA)
 
 static void
 view_class_init (GStonesViewClass *class)
@@ -83,41 +84,6 @@ view_init (GStonesView *view)
 }
 
 
-GType
-view_get_type (void)
-{
-  static GType view_type= 0;
-
-  if (!view_type)
-    {
-      GTypeInfo view_info=
-      {
-	sizeof (GStonesViewClass),
-
-        NULL,
-        NULL,
-
-	(GClassInitFunc) view_class_init,
-        NULL,
-        NULL,
-
-	sizeof (GStonesView),
-        0,
-	(GInstanceInitFunc) view_init,
-        
-	NULL
-      };
-      
-      view_type= g_type_register_static (gtk_drawing_area_get_type (), 
-                                         "GStonesView", 
-                                         &view_info,
-                                         0 );
-    }
-  
-  return view_type;
-} 
-  
-
 /*****************************************************************************/
 
 
@@ -131,7 +97,6 @@ view_new (GdkPixbuf *curtain_image)
   GtkDrawingArea *drawing_area;
 #endif
   GtkWidget      *widget;
-  GtkObject      *object;
 
   g_return_val_if_fail (curtain_image, NULL);
 
@@ -147,7 +112,6 @@ view_new (GdkPixbuf *curtain_image)
   drawing_area= GTK_DRAWING_AREA (view);
 #endif
   widget      = GTK_WIDGET (view);
-  object      = GTK_OBJECT (view);
 
 #ifndef USE_GNOME_CANVAS
 

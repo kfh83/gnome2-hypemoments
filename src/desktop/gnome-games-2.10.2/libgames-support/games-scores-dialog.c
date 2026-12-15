@@ -72,104 +72,34 @@ static void games_scores_dialog_show (GamesScoresDialog * self) G_GNUC_UNUSED;
 static void games_scores_dialog_hide (GamesScoresDialog * self) G_GNUC_UNUSED;
 static void games_scores_dialog_init (GamesScoresDialog * self) G_GNUC_UNUSED;
 
-/* pointer to the class of our parent */
-static GtkDialogClass *parent_class = NULL;
-
-/* Short form macros */
-#define self_new games_scores_dialog_new
-#define self_set_hilight_private games_scores_dialog_set_hilight_private
-#define self_redraw games_scores_dialog_redraw
-#define self_change_category games_scores_dialog_change_category
-#define self_show games_scores_dialog_show
-#define self_hide games_scores_dialog_hide
-#define self_add_category games_scores_dialog_add_category
-#define self_set_category games_scores_dialog_set_category
-#define self_set_style games_scores_dialog_set_style
-#define self_set_category_description games_scores_dialog_set_category_description
-#define self_set_hilight games_scores_dialog_set_hilight
-GType
-games_scores_dialog_get_type (void)
-{
-	static GType type = 0;
-
-	if ___GOB_UNLIKELY(type == 0) {
-		static const GTypeInfo info = {
-			sizeof (GamesScoresDialogClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) games_scores_dialog_class_init,
-			(GClassFinalizeFunc) NULL,
-			NULL /* class_data */,
-			sizeof (GamesScoresDialog),
-			0 /* n_preallocs */,
-			(GInstanceInitFunc) games_scores_dialog_init,
-			NULL
-		};
-
-		type = g_type_register_static (GTK_TYPE_DIALOG, "GamesScoresDialog", &info, (GTypeFlags)0);
-	}
-
-	return type;
-}
+G_DEFINE_TYPE_WITH_PRIVATE (GamesScoresDialog, games_scores_dialog, GTK_TYPE_DIALOG)
 
 /* a macro for creating a new object of our type */
 #define GET_NEW ((GamesScoresDialog *)g_object_new(games_scores_dialog_get_type(), NULL))
 
-/* a function for creating a new object of our type */
-#include <stdarg.h>
-static GamesScoresDialog * GET_NEW_VARG (const char *first, ...) G_GNUC_UNUSED;
-static GamesScoresDialog *
-GET_NEW_VARG (const char *first, ...)
-{
-	GamesScoresDialog *ret;
-	va_list ap;
-	va_start (ap, first);
-	ret = (GamesScoresDialog *)g_object_new_valist (games_scores_dialog_get_type (), first, ap);
-	va_end (ap);
-	return ret;
-}
-
-
 static void
 ___finalize(GObject *obj_self)
 {
-#define __GOB_FUNCTION__ "Games:Scores:Dialog::finalize"
 	GamesScoresDialog *self G_GNUC_UNUSED = GAMES_SCORES_DIALOG (obj_self);
-	gpointer priv G_GNUC_UNUSED = self->_priv;
-	if(G_OBJECT_CLASS(parent_class)->finalize) \
-		(* G_OBJECT_CLASS(parent_class)->finalize)(obj_self);
-#line 45 "games-scores-dialog.gob"
 	if(self->_priv->domain) { g_free ((gpointer) self->_priv->domain); self->_priv->domain = NULL; }
-#line 144 "games-scores-dialog.c"
-#line 46 "games-scores-dialog.gob"
 	if(self->_priv->categories) { g_hash_table_destroy ((gpointer) self->_priv->categories); self->_priv->categories = NULL; }
-#line 147 "games-scores-dialog.c"
-#line 47 "games-scores-dialog.gob"
 	if(self->_priv->catindices) { g_hash_table_destroy ((gpointer) self->_priv->catindices); self->_priv->catindices = NULL; }
-#line 150 "games-scores-dialog.c"
+	if(G_OBJECT_CLASS(games_scores_dialog_parent_class)->finalize)
+		(* G_OBJECT_CLASS(games_scores_dialog_parent_class)->finalize)(obj_self);
 }
-#undef __GOB_FUNCTION__
 
 static void 
 games_scores_dialog_class_init (GamesScoresDialogClass * c G_GNUC_UNUSED)
 {
-#define __GOB_FUNCTION__ "Games:Scores:Dialog::class_init"
 	GObjectClass *g_object_class G_GNUC_UNUSED = (GObjectClass*) c;
-
-	g_type_class_add_private(c,sizeof(GamesScoresDialogPrivate));
-
-	parent_class = g_type_class_ref (GTK_TYPE_DIALOG);
 
 	g_object_class->finalize = ___finalize;
 }
-#undef __GOB_FUNCTION__
-#line 161 "games-scores-dialog.gob"
+
 static void 
 games_scores_dialog_init (GamesScoresDialog * self G_GNUC_UNUSED)
-#line 170 "games-scores-dialog.c"
 {
-#define __GOB_FUNCTION__ "Games:Scores:Dialog::init"
-	self->_priv = G_TYPE_INSTANCE_GET_PRIVATE(self,TYPE_SELF,GamesScoresDialogPrivate);
+	self->_priv = games_scores_dialog_get_instance_private (self);
  {
 #line 161 "games-scores-dialog.gob"
 
@@ -311,7 +241,7 @@ games_scores_dialog_set_hilight_private (GamesScoresDialog * self)
     selection = gtk_tree_view_get_selection (self->_priv->treeview);
     path = gtk_tree_path_new_from_indices (self->_priv->hilight - 1, -1);
     gtk_tree_selection_select_path (selection, path);
-    g_free (path);
+    gtk_tree_path_free (path);
   }}
 #line 317 "games-scores-dialog.c"
 #undef __GOB_FUNCTION__
@@ -325,7 +255,7 @@ games_scores_dialog_redraw (GamesScoresDialog * self)
 {
 #line 90 "games-scores-dialog.gob"
 	
-    gint i,n;
+    gint n;
     GtkTreeIter iter;
     gchar **names = NULL;
     gfloat *scores = NULL;
@@ -346,7 +276,6 @@ games_scores_dialog_redraw (GamesScoresDialog * self)
     n = gnome_score_get_notable (self->_priv->domain, category, 
 				 &names, &scores, &scoretimes);
 
-    i = 1;
     name = names;
     score = scores;
     while (n--) {

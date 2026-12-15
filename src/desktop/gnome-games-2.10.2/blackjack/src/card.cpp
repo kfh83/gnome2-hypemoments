@@ -114,8 +114,6 @@ bj_card_new (gint value, gint suit, gint direction)
 void
 bj_card_set_size (gint width, gint height)
 {
-        GdkPixbuf *scaled = NULL;
-
         bj_slot_set_size (width, height);
         bj_chip_set_size (width / 2, width / 2);
 

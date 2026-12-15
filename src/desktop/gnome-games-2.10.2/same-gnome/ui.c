@@ -143,6 +143,11 @@ static GtkWidget *generate_scores_dialog (void)
 	return dialog;
 }
 
+static void destroy_widget_cb (GtkWidget *widget, gpointer data)
+{
+	gtk_widget_destroy (widget);
+}
+
 void game_over_dialog (gint place)
 {
   static GtkWidget *baddialog;
@@ -182,7 +187,7 @@ void game_over_dialog (gint place)
 			/* This is a bit evil, the dialog doesn't quite suit, so
 			 * we take a machete to it. */
 			gtk_container_foreach (GTK_CONTAINER (GTK_DIALOG (gooddialog)->action_area),
-														 (GtkCallback) (gtk_widget_destroy), NULL);
+														 destroy_widget_cb, NULL);
 			gtk_dialog_add_buttons (GTK_DIALOG (gooddialog), 
 															GTK_STOCK_QUIT, GTK_RESPONSE_CLOSE,
 															_("New Game"), GTK_RESPONSE_ACCEPT,
@@ -408,14 +413,6 @@ static void help_cb (void)
 	gnome_help_display ("same-gnome.xml", NULL, NULL);
 }
 
-/* FIXME: Will we ever want this ? */
-#if 0
-static void custom_size_cb (void)
-{
-
-}
-#endif
-
 static gint window_resize_cb (GtkWidget *window, GdkEventConfigure *event)
 {
 	gconf_client_set_int (gcclient, GCONF_WINDOW_WIDTH_KEY, event->width, NULL);
@@ -427,10 +424,10 @@ static gint window_resize_cb (GtkWidget *window, GdkEventConfigure *event)
 
 
 const GtkActionEntry actions[] = {
-  { "GameMenu", NULL, N_("_Game") },
-  { "ViewMenu", NULL, N_("_View") },
-  { "SizeMenu", NULL, N_("_Size") },
-  { "HelpMenu", NULL, N_("_Help") },
+  { "GameMenu", NULL, N_("_Game"), NULL, NULL, NULL },
+  { "ViewMenu", NULL, N_("_View"), NULL, NULL, NULL },
+  { "SizeMenu", NULL, N_("_Size"), NULL, NULL, NULL },
+  { "HelpMenu", NULL, N_("_Help"), NULL, NULL, NULL },
 
   { "NewGame", GTK_STOCK_NEW, N_("_New Game"), "<control>N", NULL, G_CALLBACK (new_game_cb) },
   { "Scores", NULL, N_("_Scores..."), NULL, NULL, G_CALLBACK (scores_cb) },
@@ -452,7 +449,7 @@ const GtkRadioActionEntry radio_actions[] = {
 };
 
 const GtkToggleActionEntry toggle_actions[] = {
-  { "Fullscreen", NULL, N_("_Fullscreen"), NULL, NULL, G_CALLBACK (fullscreen_cb) }
+  { "Fullscreen", NULL, N_("_Fullscreen"), NULL, NULL, G_CALLBACK (fullscreen_cb), FALSE }
 };
 
 const char *ui_description =

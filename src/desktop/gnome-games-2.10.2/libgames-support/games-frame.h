@@ -54,7 +54,7 @@ struct _GamesFrameClass
 };
 
 
-GType      games_frame_get_type   (void) G_GNUC_CONST;
+GType      games_frame_get_type   (void);
 GtkWidget* games_frame_new        (const gchar *label);
 void       games_frame_set        (GamesFrame  *bold_frame,
                                    gint         indent);

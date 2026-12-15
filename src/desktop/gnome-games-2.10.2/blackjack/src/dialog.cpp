@@ -45,23 +45,22 @@ get_insurance_choice (void)
 {
         GtkWidget  *dialog;
         const char *message;
-        const char *secondary_message;
         gboolean    choice = FALSE;
 
         message = _("Would you like insurance?");
-        secondary_message = _("Insurance is a side wager of 50%% of the original wager"
-                              " that the dealer has a natural 21 (aka blackjack) that is"
-                              " offered when the dealer's face up card is an ace. If the"
-                              " dealer has a natural 21 then the player is paid double.");
         
         dialog = gtk_message_dialog_new (GTK_WINDOW (toplevel_window),
                                          GTK_DIALOG_MODAL,
                                          GTK_MESSAGE_QUESTION,
                                          GTK_BUTTONS_YES_NO,
+                                         "%s",
                                          message);
 
         gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-                                                  secondary_message);
+                                                  _("Insurance is a side wager of 50%% of the original wager"
+                                                    " that the dealer has a natural 21 (aka blackjack) that is"
+                                                    " offered when the dealer's face up card is an ace. If the"
+                                                    " dealer has a natural 21 then the player is paid double."));
 
         gtk_container_set_border_width (GTK_CONTAINER (dialog), 6);
 
@@ -111,10 +110,13 @@ show_hint_dialog (void)
                                            GTK_DIALOG_DESTROY_WITH_PARENT,
                                            GTK_MESSAGE_INFO,
                                            GTK_BUTTONS_OK,
-                                           message);
+                                           "%s",
+                                           message ? message : "");
 
-        gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (hint_dlg),
-                                                  secondary_message);
+        if (secondary_message != NULL)
+                gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (hint_dlg),
+                                                          "%s",
+                                                          secondary_message);
 
         gtk_container_set_border_width (GTK_CONTAINER (hint_dlg), 6);
 
@@ -189,6 +191,7 @@ select_rule_cb (GtkTreeSelection *select, gpointer data)
                         if (data != NULL)
                                 gtk_widget_set_sensitive (GTK_WIDGET (data), TRUE);
                 }
+                g_free (filename);
         }
 }
 

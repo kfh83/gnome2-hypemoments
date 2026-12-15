@@ -130,8 +130,11 @@ void update_statistics_display (void)
   update_labels ();
 }
 
-static void save_single_stat (gchar * name, game_stats * entry, gpointer data)
+static void save_single_stat (gpointer key, gpointer value, gpointer data)
 {
+  const gchar *name = key;
+  game_stats *entry = value;
+
   /* Everything is pushed onto the list in reverse order. */
   stats_list = g_slist_prepend (stats_list, 
 				g_strdup_printf ("%d",entry->worst));
@@ -151,13 +154,13 @@ static void save_statistics (void)
 
   stats_list = NULL;
 
-  g_hash_table_foreach (stats, (GHFunc) save_single_stat, NULL);
+  g_hash_table_foreach (stats, save_single_stat, NULL);
 
   gconf_client_set_list (gconf_client, STATISTICS_KEY, GCONF_VALUE_STRING,
 			 stats_list, NULL);
 
-  g_slist_foreach (stats_list, (GFunc)g_free, NULL);
-  g_slist_free (stats_list);
+  g_slist_free_full (stats_list, g_free);
+  stats_list = NULL;
 }
 
 void load_statistics (void)

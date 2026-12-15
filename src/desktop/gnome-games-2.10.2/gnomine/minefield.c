@@ -72,10 +72,9 @@ enum {
 };
 
 static gint minefield_signals[LAST_SIGNAL] = { 0 };
-static GtkWidgetClass *parent_class;
 
 /*  Prototypes */
-static inline gint cell_idx(GtkMineField *mfield, guint x, guint y);
+static inline gint cell_idx(GtkMineField *mfield, gint x, gint y);
 static void gtk_mine_draw(GtkMineField *mfield, guint x, guint y);
 static gint gtk_minefield_button_press(GtkWidget *widget, GdkEventButton *event);
 static gint gtk_minefield_button_release(GtkWidget *widget, GdkEventButton *event);
@@ -86,7 +85,7 @@ static void gtk_minefield_init (GtkMineField *mfield);
 static void gtk_minefield_lose(GtkMineField *mfield);
 static gint gtk_minefield_motion_notify(GtkWidget *widget, GdkEventMotion *event);
 static void gtk_minefield_multi_release (GtkMineField *mfield, guint x, guint y, guint c, guint really);
-static void gtk_minefield_randomize(GtkMineField *mfield, int curloc);
+static void gtk_minefield_randomize(GtkMineField *mfield, guint curloc);
 static void gtk_minefield_realize(GtkWidget *widget);
 static void gtk_minefield_setup_signs(GtkMineField *mfield);
 static void gtk_minefield_show(GtkMineField *mfield, guint x, guint y);
@@ -100,12 +99,12 @@ static void _setup_sign (sign *signp, const char *file, guint minesize);
 static inline void gtk_minefield_multi_press(GtkMineField *mfield, guint x, guint y, gint c);
 /* end prototypes */
 
+G_DEFINE_TYPE (GtkMineField, gtk_minefield, GTK_TYPE_WIDGET)
 
-
-static inline gint cell_idx(GtkMineField *mfield, guint x, guint y)
+static inline gint cell_idx(GtkMineField *mfield, gint x, gint y)
 {
-	if (x>=0 && x<mfield->xsize && y>=0 && y<mfield->ysize)
-		return x+y*mfield->xsize;
+	if (x >= 0 && x < (gint) mfield->xsize && y >= 0 && y < (gint) mfield->ysize)
+		return x + y * mfield->xsize;
 	return -1;
 }
 
@@ -181,7 +180,7 @@ static void gtk_minefield_setup_signs(GtkMineField *mfield)
 				       GTK_STOCK_QUIT, GTK_RESPONSE_CLOSE);
 
 		gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (warning_dialog), 
-							  warning_message);
+							  "%s", warning_message);
 		g_signal_connect (warning_dialog, 
 				  "response", 
 				  G_CALLBACK (gtk_main_quit), 
@@ -195,7 +194,7 @@ static void
 gtk_minefield_setup_numbers (GtkMineField *mfield)
 {
 	int minesize, pixel_sz, i;
-	static guint last_size = 0;
+	static gint last_size = 0;
 	  
 	minesize = mfield->minesize;
 
@@ -319,8 +318,8 @@ static void gtk_minefield_unrealize (GtkWidget *widget)
 	g_return_if_fail (widget != NULL);
 	g_return_if_fail (GTK_IS_MINEFIELD (widget));
 
-	if (GTK_WIDGET_CLASS (parent_class)->unrealize)
-		(* GTK_WIDGET_CLASS (parent_class)->unrealize) (widget);
+	if (GTK_WIDGET_CLASS (gtk_minefield_parent_class)->unrealize)
+		(* GTK_WIDGET_CLASS (gtk_minefield_parent_class)->unrealize) (widget);
 }
 
 /* The frame makes sure that the minefield is allocated the correct size */
@@ -591,8 +590,8 @@ static void gtk_minefield_check_field(GtkMineField *mfield, gint x, gint y)
 
 		if (x1 < 0) x1 = 0;
 		if (y1 < 0) y1 = 0;
-		if (x2 >= mfield->xsize) x2 = mfield->xsize-1;
-		if (y2 >= mfield->ysize) y2 = mfield->ysize-1;
+		if (x2 >= (gint) mfield->xsize) x2 = mfield->xsize-1;
+		if (y2 >= (gint) mfield->ysize) y2 = mfield->ysize-1;
 		
 		changed = 0;
                 for (x=x1; x<=x2; x++) {
@@ -651,12 +650,12 @@ static void gtk_minefield_win(GtkMineField *mfield)
         mfield->win = 1;
 }
 
-static void gtk_minefield_randomize (GtkMineField *mfield, int curloc)
+static void gtk_minefield_randomize (GtkMineField *mfield, guint curloc)
 {
 	guint i;
 	guint x, y;
 	guint n;
-	guint cidx;
+	gint cidx;
 
 	/* randomly set the mines, but avoid the current location (why ?)*/
 	for (n = 0; n < mfield->mcount; ) {
@@ -778,8 +777,8 @@ static inline void gtk_minefield_multi_press(GtkMineField *mfield,
 
 static void gtk_minefield_multi_release (GtkMineField *mfield, guint x, guint y, guint c, guint really)
 {
-        gint n, nx, ny, i, c2;
-	guint lose = 0;
+        gint nx, ny, i, c2;
+	guint n, lose = 0;
 
         mfield->multi_mode = 0;
 
@@ -827,8 +826,8 @@ static void gtk_minefield_multi_release (GtkMineField *mfield, guint x, guint y,
 static gint gtk_minefield_motion_notify(GtkWidget *widget, GdkEventMotion *event)
 {
         GtkMineField *mfield;
-	guint x, y;
-        guint c;
+	gint x, y;
+        gint c;
         guint multi;
 	guint minesize;
 	
@@ -843,10 +842,10 @@ static gint gtk_minefield_motion_notify(GtkWidget *widget, GdkEventMotion *event
         if (mfield->lose || mfield->win) return FALSE;
 
         if (mfield->bdown[0] || mfield->bdown[1]) {
-                x = event->x/minesize;
-                y = event->y/minesize;
+                x = (gint) (event->x / minesize);
+                y = (gint) (event->y / minesize);
 
-                if (x < 0 || y < 0 || x > mfield->xsize-1 || y > mfield->ysize-1)
+                if (x < 0 || y < 0 || x >= (gint) mfield->xsize || y >= (gint) mfield->ysize)
                         return 0;
 
                 c = cell_idx (mfield, x, y);
@@ -877,8 +876,8 @@ static gint gtk_minefield_motion_notify(GtkWidget *widget, GdkEventMotion *event
 static gint gtk_minefield_button_press(GtkWidget *widget, GdkEventButton *event)
 {
         GtkMineField *mfield;
-	guint x, y;
-	guint c;
+	gint x, y;
+	gint c;
 	guint minesize;
         
         g_return_val_if_fail(widget != NULL, 0);
@@ -892,8 +891,8 @@ static gint gtk_minefield_button_press(GtkWidget *widget, GdkEventButton *event)
 	if (mfield->lose || mfield->win) return FALSE;
 	
         if (event->button <= 3 && !mfield->bdown[1]) {
-                x = event->x/minesize;
-                y = event->y/minesize;
+                x = (gint) (event->x / minesize);
+                y = (gint) (event->y / minesize);
                 c = cell_idx (mfield, x, y);
 		if (c == -1) return FALSE;
                 if (!mfield->bdown[0] && !mfield->bdown[1] && !mfield->bdown[2]) {
@@ -968,8 +967,6 @@ static void gtk_minefield_class_init (GtkMineFieldClass *class)
 {
  	GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (class);
  	GtkObjectClass *object_class = GTK_OBJECT_CLASS (class);
-
-	parent_class = gtk_type_class (gtk_widget_get_type ());
 	
         widget_class->realize = gtk_minefield_realize;
 	widget_class->unrealize = gtk_minefield_unrealize;
@@ -1081,34 +1078,6 @@ void gtk_minefield_set_size(GtkMineField *mfield, guint xsize, guint ysize)
 GtkWidget* gtk_minefield_new (void)
 {
 	return GTK_WIDGET (g_object_new (GTK_TYPE_MINEFIELD, NULL));
-}
-
-GType gtk_minefield_get_type (void)
-{
-        static GType minefield_type = 0;
-        
-	if (minefield_type == 0) {
-                static const GTypeInfo minefield_info =
-                        {
-                                sizeof (GtkMineFieldClass),
-				NULL, /* base_init */
-				NULL, /* base_finalize */
-                                (GClassInitFunc) gtk_minefield_class_init,
-				NULL, /* class_finalize */
-				NULL, /* class_data */
-				sizeof (GtkMineField),
-				0, /* n_preallocs */
-                                (GInstanceInitFunc) gtk_minefield_init,
-				NULL, /* value table */
-                        };
-                        
-                        minefield_type = g_type_register_static (GTK_TYPE_WIDGET,
-					"GtkMineField",
-					&minefield_info,
-					0);
-        }
-        
-        return minefield_type;
 }
 
 void gtk_minefield_restart (GtkMineField *mfield)

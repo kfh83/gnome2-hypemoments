@@ -157,7 +157,7 @@ gboolean
 load_game_graphics (void)
 {
   gint           i;
-  G_CONST_RETURN gchar* dent;
+  const gchar* dent;
   GDir           *dir;
   gchar          *buffer;
   gchar          *bptr;

@@ -113,12 +113,18 @@ Tetris::Tetris(int cmdlLevel):
 	double width;
 	double pts;
 	gchar * outdir;
-	GtkTargetEntry targets[] = {{"text/uri-list", 0, URI_LIST}, 
-				    {"property/bgimage", 0, URI_LIST},
-				    {"text/plain", 0, TEXT_PLAIN},
-				    {"STRING", 0, TEXT_PLAIN},
-				    {"application/x-color", 0, COLOUR},
-				    {"x-special/gnome-reset-background", 0, RESET}};
+	static gchar target_uri_list[] = "text/uri-list";
+	static gchar target_bgimage[] = "property/bgimage";
+	static gchar target_text_plain[] = "text/plain";
+	static gchar target_string[] = "STRING";
+	static gchar target_color[] = "application/x-color";
+	static gchar target_reset[] = "x-special/gnome-reset-background";
+	GtkTargetEntry targets[] = {{target_uri_list, 0, URI_LIST}, 
+				    {target_bgimage, 0, URI_LIST},
+				    {target_text_plain, 0, TEXT_PLAIN},
+				    {target_string, 0, TEXT_PLAIN},
+				    {target_color, 0, COLOUR},
+				    {target_reset, 0, RESET}};
 
 	if (!sound)
 		sound = new Sound();
@@ -478,6 +484,9 @@ Tetris::gconfNotify (GConfClient *tmp_client, guint cnx_id, GConfEntry *tmp_entr
 {
 	Tetris *t = (Tetris *)tmp_data;
 
+	if (tmp_entry == NULL || tmp_entry->value == NULL)
+		return;
+
 	t->initOptions ();
 	t->setOptions ();
 }
@@ -493,6 +502,9 @@ Tetris::gconfGetString (GConfClient *client, const char *key, const char *defaul
 		g_warning ("gconf error: %s\n", error->message);
 		g_error_free (error);
 		error = NULL;
+		g_free (val);
+		val = g_strdup (default_val);
+	} else if (val == NULL) {
 		val = g_strdup (default_val);
 	}
 
@@ -679,7 +691,7 @@ Tetris::startingLevelChanged (GtkWidget *spin, gpointer data)
 }
 
 void
-Tetris::fillMenu(GtkWidget *menu, char *pixname, char *dirname, 
+Tetris::fillMenu(GtkWidget *menu, const char *pixname, const char *dirname, 
 		 GList ** listp, bool addnone /*= false*/)
 {
 	struct dirent *e;
@@ -691,12 +703,15 @@ Tetris::fillMenu(GtkWidget *menu, char *pixname, char *dirname,
 	list = *listp;
 
 	if (list) {
-		g_list_foreach (list, (GFunc) g_free, NULL);
-		g_list_free (list);
+		g_list_free_full (list, g_free);
 		*listp = NULL;
 	}
 	
+	if (!dname)
+		return;
+
 	dir = opendir (dname);
+	g_free (dname);
 
 	if (!dir)
 		return;
@@ -709,14 +724,14 @@ Tetris::fillMenu(GtkWidget *menu, char *pixname, char *dirname,
 
 		if (!(strstr (e->d_name, ".png") || strstr (e->d_name, ".jpg"))) 
 		{
-			free(s);
+			g_free(s);
 			continue;
 		}
 
 		gtk_combo_box_append_text (GTK_COMBO_BOX (menu), s);
 		*listp = g_list_append (*listp, s);
 			  
-		if (!strcmp(pixname, s))
+		if (pixname && !strcmp(pixname, s))
 		{
 		  gtk_combo_box_set_active(GTK_COMBO_BOX (menu), itemno);
 		}
@@ -1358,7 +1373,7 @@ Tetris::endOfGame()
 }
 
 void
-Tetris::showScores(gchar *title, guint pos)
+Tetris::showScores(const gchar *title, guint pos)
 {
 	GtkWidget *dialog;
 
@@ -1461,7 +1476,7 @@ Tetris::gameAbout(GtkWidget *widget, void *d)
 				pixbuf);
 	
 	if (pixbuf != NULL)
-		gdk_pixbuf_unref (pixbuf);
+		g_object_unref (pixbuf);
 	
 	gtk_window_set_transient_for (GTK_WINDOW (about), GTK_WINDOW (t->getWidget()));
 	g_signal_connect (G_OBJECT (about), "destroy", G_CALLBACK (gtk_widget_destroyed), &about);

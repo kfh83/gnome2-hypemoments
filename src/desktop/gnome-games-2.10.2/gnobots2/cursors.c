@@ -217,15 +217,15 @@ void make_cursors (void)
   GdkColor bg = {0, 0, 0, 0};
   GdkPixmap *source;
   GdkPixmap *mask;
-  int i;
+  guint i;
   cursor_props *c;
 
   default_cursor = gdk_cursor_new(GDK_LEFT_PTR);
 
   c = cursor_list;
-  for (i=0; i<sizeof(cursor_list)/sizeof(cursor_props); i++) {
-    source = gdk_bitmap_create_from_data (NULL, c->bits, c->width, c->height);
-    mask = gdk_bitmap_create_from_data (NULL, c->mask, c->width, c->height);
+  for (i=0; i<G_N_ELEMENTS(cursor_list); i++) {
+    source = gdk_bitmap_create_from_data (NULL, (const gchar *) c->bits, c->width, c->height);
+    mask = gdk_bitmap_create_from_data (NULL, (const gchar *) c->mask, c->width, c->height);
 
     c->cursor = gdk_cursor_new_from_pixmap (source, mask, &fg, &bg, 
 					    c->hsx, c->hsy);

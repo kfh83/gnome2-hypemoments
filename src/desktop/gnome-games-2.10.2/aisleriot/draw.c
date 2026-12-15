@@ -50,8 +50,9 @@ int card_height;
 /* The offset of the cards within the slot. */ 
 int xoffset, yoffset;
 
-static void calculate_card_location (hslot_type hslot)
+static void calculate_card_location (gpointer data, gpointer user_data)
 {
+  hslot_type hslot = data;
   int xofs, yofs;
 
   xofs = xoffset;
@@ -105,7 +106,7 @@ void set_geometry (double new_width, double new_height) {
   set_card_size (card_width, card_height);
 
   /* Recalculate the slot locations. */
-  g_list_foreach (get_slot_list (), (GFunc) calculate_card_location, NULL);
+  g_list_foreach (get_slot_list (), calculate_card_location, NULL);
 }
 
 void rescale_cards (void) {

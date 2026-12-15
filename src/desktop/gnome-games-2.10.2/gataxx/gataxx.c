@@ -395,7 +395,7 @@ about_cb(GtkWidget *widget, gpointer data)
                           pixbuf);
 
   if (pixbuf != NULL)
-    gdk_pixbuf_unref (pixbuf);
+    g_object_unref (pixbuf);
   
   g_signal_connect (G_OBJECT (about), "destroy", 
 		    G_CALLBACK (gtk_widget_destroyed), &about);

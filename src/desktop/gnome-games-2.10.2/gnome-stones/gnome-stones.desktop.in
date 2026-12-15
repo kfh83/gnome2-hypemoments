@@ -1,7 +1,7 @@
 [Desktop Entry]
 Encoding=UTF-8
-_Name=Stones
-_Comment=Collect diamonds while avoiding falling boulders
+Name=Stones
+Comment=Collect diamonds while avoiding falling boulders
 Exec=gnome-stones
 Icon=gnome-stones.png
 Terminal=false

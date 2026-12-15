@@ -613,18 +613,16 @@ fill_typemenu (GtkWidget *menu)
 {
   gint i;
 
-#if 0
   /* this is just a place holder so that xgettext can found the strings to
    * translate (those are the default games types)
    */
-  char *just_a_place_holder[]={ 
+  static const char * const just_a_place_holder[] G_GNUC_UNUSED = {
     N_("classic robots"),
     N_("robots2"),
     N_("robots2 easy"),
     N_("robots with safe teleport"),
     N_("nightmare")
   };
-#endif
 
   for (i = 0; i < num_game_configs (); ++i){
     gtk_combo_box_append_text (GTK_COMBO_BOX (menu), _(game_config_name (i)));
@@ -646,11 +644,10 @@ fill_pmapmenu (GtkWidget *menu)
 {
   gint i;
 
-#if 0
   /* this is just a place holder so that xgettext can found the strings to
    * translate (those are the default graphic styles)
    */
-  char *just_a_place_holder[]={
+  static const char * const just_a_place_holder[] G_GNUC_UNUSED = {
     N_("robots"),
     N_("cows"),
     N_("eggs"),
@@ -658,7 +655,6 @@ fill_pmapmenu (GtkWidget *menu)
     N_("mice"),
     N_("windows"),
   };
-#endif
 
   for (i = 0; i < num_game_graphics (); ++i) {
     gtk_combo_box_append_text (GTK_COMBO_BOX (menu),
@@ -773,13 +769,6 @@ show_properties_dialog (void)
 
     selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (list_view));
     gtk_tree_selection_set_mode  (selection, GTK_SELECTION_SINGLE);
-
-#if 0
-    gtk_clist_set_column_width (GTK_CLIST (clist), 0, 400);
-    gtk_clist_set_column_width (GTK_CLIST (clist), 1, 50);
-    gtk_clist_column_titles_passive (GTK_CLIST (clist));
-    gtk_clist_column_titles_show (GTK_CLIST (clist));
-#endif
 
     fill_property_list ();
 

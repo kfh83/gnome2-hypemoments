@@ -289,8 +289,8 @@ gstones_cave_load (GStonesGame *game, const gchar *cavename)
   gchar       *prefix= NULL;
   GStonesCave *cave= NULL;
   GList       *tmp;
-  guint        x;
-  guint        y;
+  gint         x;
+  gint         y;
 
   g_return_val_if_fail (game,  NULL);
 
@@ -360,7 +360,8 @@ gstones_cave_load (GStonesGame *game, const gchar *cavename)
         return NULL;
       }
       
-      for (x= 1 ; x <= MIN (strlen (line), cave->width); x++)
+      gint line_len = (gint) strlen (line);
+      for (x= 1 ; x <= MIN (line_len, cave->width); x++)
 	{
 	  TranslationEntry *entry;
 	  char key[2]= { '\0', '\0'};

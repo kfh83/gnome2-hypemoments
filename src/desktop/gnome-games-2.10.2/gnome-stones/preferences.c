@@ -85,11 +85,7 @@ guint start_cave= 0;
 /* If you use a joystick as input device, this variable holds the
    device's id.  Setting it to GDK_CORE_POINTER disables the Joystick
    support.  */
-#if 0
-  guint32  joystick_deviceid    = GDK_CORE_POINTER;
-#else
   guint32 joystick_deviceid = 0;
-#endif
 gfloat   joystick_switch_level= 0.5;
 
 
@@ -325,26 +321,6 @@ gconf_set_joystick_switch_level (gfloat value)
 void 
 preferences_save (gboolean global)
 {
-#if 0
-  gchar *devicename = NULL;
-  GList *devices;
-
-  for (devices = gdk_devices_list (); devices; devices = devices->next)
-    {
-      GdkDevice *info = devices->data;
-      
-      if (joystick_deviceid == info->deviceid)
-	{
-	  devicename = info->name;
-	  break;
-	}
-    }
-  if (devicename) 
-    gconf_set_joystick_device (devicename);
-
-  gconf_set_joystick_switch_level (joystick_switch_level);
-#endif  
-
   gconf_set_scroll_method (scroll_method_name ());
 
   if (game)
@@ -398,30 +374,6 @@ preferences_restore (void)
   guint        cave;
   gchar       *scroll_method;
   GtkWidget * dialog;
-  
-#if 0
-  gchar       *devicename;
-
-  devicename= gnome_config_get_string ("Preferences/Joystick device=");
-  if (devicename)
-    {
-      GList *devices;
-      
-      for (devices= gdk_input_list_devices (); devices; devices= devices->next)
-	{
-	  GdkDeviceInfo *info = (GdkDeviceInfo *) devices->data;
-	  
-	  if (strcmp (info->name, devicename) == 0)
-	    {
-	      joystick_deviceid= info->deviceid;
-	      break;
-	    }
-	}      
-      g_free (devicename);
-    }
-  if (joystick_deviceid != GDK_CORE_POINTER)
-    gdk_input_set_mode (joystick_deviceid, GDK_MODE_SCREEN);
-#endif
 
   joystick_switch_level = gconf_client_get_float (get_gconf_client (),
                                                   KEY_JOYSTICK_SWITCH,
@@ -526,13 +478,10 @@ game_selector_select_row (GtkTreeSelection * selection,
                           gpointer data)
 {
   PreferencesData *prdata= (PreferencesData *) data;
-  GtkTreeView * view;
   GtkTreeIter iter;
   GtkTreeModel *model;
 
   g_return_if_fail (prdata != NULL);
-
-  view = gtk_tree_selection_get_tree_view(selection);
 
   if (gtk_tree_selection_get_selected (selection, &model, &iter))
     {
@@ -547,29 +496,6 @@ game_selector_select_row (GtkTreeSelection * selection,
   }
 }
 
-
-#if 0
-/* The joystick callbacks.  */
-
-static void
-preferences_set_joystick_device (GtkWidget *widget, gpointer data)
-{
-  guint32 deviceid = GPOINTER_TO_UINT (data);
-    (PreferencesData *) gtk_object_get_user_data (GTK_OBJECT (widget));
-
-  prdata->joystick_deviceid= deviceid;
-
-  if (deviceid == GDK_CORE_POINTER)
-    {
-      gtk_widget_set_sensitive (prdata->level_frame, FALSE);
-    }
-  else
-    {
-      gtk_widget_set_sensitive (prdata->level_frame, TRUE);
-    }
-
-}
-#endif
 
 static void
 preferences_set_joystick_switch_level (GtkAdjustment *adjust, gpointer data)
@@ -590,19 +516,6 @@ preferences_set_scroll_method (GtkWidget *widget, gpointer data)
   gconf_set_scroll_method (scroll_method_name ());
 }
 
-#if 0
-static void
-enable_sound_callback (GtkWidget *widget, gpointer *data)
-{
-  gboolean is_on = gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (widget));
-  gconf_client_set_bool (get_gconf_client (),
-                         KEY_SOUND_ENABLED,
-                         is_on, NULL);
-  set_sound_enabled (is_on);
-  gconf_set_sound_enabled (is_on);
-}
-#endif
-
 static GtkWidget *
 preferences_dialog_new (void)
 {
@@ -612,13 +525,6 @@ preferences_dialog_new (void)
   GtkWidget *list_view;
   GtkWidget *label;
   GtkWidget *scrolled;
-#if 0
-  GtkWidget *frame;
-  GtkWidget *fv;
-#endif
-#if 0
-  GtkWidget *enable_sound_toggle_button;
-#endif
   GtkListStore *list;
   GtkTreeIter iter;
   GtkTreeSelection *selection;
@@ -760,9 +666,6 @@ preferences_dialog_new (void)
     GtkWidget *hbox;
     GtkWidget *vbox;
     GtkWidget *optionmenu;
-#if 0
-    GList     *devices;
-#endif
     frame= games_frame_new (_("Device"));
     gtk_box_pack_start (GTK_BOX (box), frame, FALSE, FALSE, GNOME_PAD_SMALL);
 
@@ -780,33 +683,6 @@ preferences_dialog_new (void)
     /* We definatly have a "disable" entry.  */
     gtk_combo_box_append_text (GTK_COMBO_BOX (optionmenu), _("disabled"));
 
-#if 0
-    g_signal_connect (GTK_OBJECT (menuitem), "activate",
-			(GtkSignalFunc) preferences_set_joystick_device,
-			GUINT_TO_POINTER (GDK_CORE_POINTER));
-#endif
-
-#if 0    
-    for (devices = gdk_input_list_devices (), i= 1; devices; 
-	 devices= devices->next, i++)
-      {
-	GdkDeviceInfo *info = (GdkDeviceInfo *) devices->data;
-
-	if (info->deviceid != GDK_CORE_POINTER)
-	  {
-	    menuitem= gtk_menu_item_new_with_label (info->name);
-
-            g_signal_connect (GTK_OBJECT (menuitem), "activate",
-                                (GtkSignalFunc) preferences_set_joystick_device,
-                                GUINT_TO_POINTER (info->deviceid));
-
-	    gtk_menu_shell_append (GTK_MENU_SHELL (device_menu), menuitem);
-	  }
-
-	if (info->deviceid == prdata->joystick_deviceid)
-	  gtk_menu_set_active (GTK_MENU (device_menu), i);
-      }
-#endif    
     gtk_box_pack_start (GTK_BOX (hbox), optionmenu, FALSE, FALSE, 2);
 
     frame= games_frame_new (_("Digital joystick emulation"));
@@ -831,12 +707,6 @@ preferences_dialog_new (void)
     scale= gtk_hscale_new (GTK_ADJUSTMENT (adjust));
     gtk_scale_set_digits (GTK_SCALE (scale), 2);
     gtk_box_pack_start (GTK_BOX (hbox), scale, TRUE, TRUE, GNOME_PAD_SMALL);
-#if 0    
-    if (prdata->joystick_deviceid == GDK_CORE_POINTER)
-      {
-	gtk_widget_set_sensitive (GTK_WIDGET (frame), FALSE);
-      }
-#endif
     prdata->level_frame= frame;
   }
   
@@ -844,38 +714,6 @@ preferences_dialog_new (void)
   label= gtk_label_new_with_mnemonic (_("_Joystick"));
   gtk_notebook_append_page (GTK_NOTEBOOK (notebook), 
 			    box, label);
-
-  /* The third page of our preferences dialog. */
-
-  box = gtk_vbox_new (FALSE, GNOME_PAD);
-  gtk_container_set_border_width (GTK_CONTAINER (box), GNOME_PAD_SMALL);
-  
-#if 0
-  frame = games_frame_new (_("Sound"));
-  fv = gtk_vbox_new (FALSE, FALSE);
-  gtk_box_set_spacing (GTK_BOX (fv), 6);
-  gtk_container_add (GTK_CONTAINER(frame), fv);
-  gtk_box_pack_start (GTK_BOX(box), frame, 
-                      FALSE, FALSE, 0);
-  
-  enable_sound_toggle_button = 
-    gtk_check_button_new_with_label ( _("Enable sound") );
-  if (get_sound_enabled ()) 
-    {
-      gtk_toggle_button_set_active
-        (GTK_TOGGLE_BUTTON (enable_sound_toggle_button),
-         TRUE);
-    }
-  g_signal_connect (G_OBJECT(enable_sound_toggle_button), "clicked", 
-                    G_CALLBACK (enable_sound_callback), NULL);
-  
-  gtk_container_add (GTK_CONTAINER(fv), enable_sound_toggle_button);
-
-  label = gtk_label_new_with_mnemonic (_("_Sound"));
-  gtk_notebook_append_page (GTK_NOTEBOOK (notebook),
-			    box, label);
-
-#endif  
 
   /* Fourth page is miscellaneous stuff */
   
