@@ -39,7 +39,7 @@
 static void
 my_draw (GnomePrintContext *gpc)
 {
-	gnome_print_beginpage (gpc, "1");
+	gnome_print_beginpage (gpc, (const guchar *) "1");
 
 	gnome_print_moveto (gpc, 100, 100);
 	gnome_print_lineto (gpc, 200, 200);
@@ -58,7 +58,7 @@ my_print (void)
 
 	/* Create the objects */
 	job    = gnome_print_job_new (NULL);
-	dialog = gnome_print_dialog_new (job, "Sample print dialog", 0);
+	dialog = gnome_print_dialog_new (job, (const guchar *) "Sample print dialog", 0);
 	gpc    = gnome_print_job_get_context (job);
 
 	/* Run the dialog */

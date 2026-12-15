@@ -33,7 +33,7 @@
 static void
 my_draw (GnomePrintContext *gpc)
 {
-	gnome_print_beginpage (gpc, "1");
+	gnome_print_beginpage (gpc, (const guchar *) "1");
 
 	gnome_print_moveto (gpc, 100, 100);
 	gnome_print_lineto (gpc, 200, 200);
@@ -63,8 +63,6 @@ my_print (void)
 int
 main (int argc, char * argv[])
 {
-	g_type_init ();
-	
 	my_print ();
 
 	g_print ("Done...\n");

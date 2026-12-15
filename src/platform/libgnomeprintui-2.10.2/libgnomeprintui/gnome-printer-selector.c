@@ -49,8 +49,8 @@
 #define GPS_PAD 4
 #define ADD_PRINTER_APP	"gnome-cups-add"
 
-static void gnome_printer_selector_class_init (GnomePrinterSelectorClass *klass);
-static void gnome_printer_selector_init (GObject *object);
+static void gnome_printer_selector_class_init (gpointer g_class, gpointer class_data);
+static void gnome_printer_selector_init (GTypeInstance *instance, gpointer g_class);
 static gint gnome_printer_selector_construct (GPAWidget *gpa_widget);
 
 static void gnome_printer_selector_finalize (GObject *object);
@@ -67,25 +67,29 @@ static GPAWidgetClass *parent_class;
 GType
 gnome_printer_selector_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GnomePrinterSelectorClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_printer_selector_class_init,
+			gnome_printer_selector_class_init,
 			NULL, NULL,
 			sizeof (GnomePrinterSelector),
 			0,
-			(GInstanceInitFunc) gnome_printer_selector_init
+			gnome_printer_selector_init,
+			NULL
 		};
-		type = g_type_register_static (GPA_TYPE_WIDGET, "GnomePrinterSelector", &info, 0);
+		GType type = g_type_register_static (GPA_TYPE_WIDGET, "GnomePrinterSelector", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gnome_printer_selector_class_init (GnomePrinterSelectorClass *klass)
+gnome_printer_selector_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomePrinterSelectorClass *klass = (GnomePrinterSelectorClass *) g_class;
+
 	GObjectClass *object_class;
 	GPAWidgetClass *gpa_class;
 	
@@ -98,7 +102,7 @@ gnome_printer_selector_class_init (GnomePrinterSelectorClass *klass)
 }
 
 static void
-gnome_printer_selector_init (GObject *object)
+gnome_printer_selector_init (GTypeInstance *instance, gpointer g_class)
 {
 }
 
@@ -137,7 +141,7 @@ static gint
 gnome_printer_selector_construct (GPAWidget *gpa_widget)
 {
 	GnomePrinterSelector *gpw;
-	GtkWidget *t, *b, *l, *v;
+	GtkWidget *t, *b, *v;
 	AtkObject *atko;
 
 	gpw = GNOME_PRINTER_SELECTOR (gpa_widget);
@@ -182,7 +186,6 @@ gnome_printer_selector_construct (GPAWidget *gpa_widget)
 				  GTK_EXPAND | GTK_FILL, GTK_EXPAND | GTK_FILL,
 				  GPS_PAD, GPS_PAD);
 		atko = gtk_widget_get_accessible (b);
-#warning translate after branch
 		atk_object_set_description (atko, "Define a new local printer");
 	}
 
@@ -200,7 +203,7 @@ gnome_printer_selector_construct (GPAWidget *gpa_widget)
 	gtk_table_attach (GTK_TABLE (t), gpw->transport, 1, 3, 2, 3,
 			  GTK_FILL , 0,
 			  GPS_PAD, GPS_PAD);
-	l = gpw_create_label_with_mnemonic (GTK_TABLE (t), 0, 1, 2, 3,
+	gpw_create_label_with_mnemonic (GTK_TABLE (t), 0, 1, 2, 3,
 					_("_Location:"),
 					((GPATransportSelector*) gpw->transport)->combo, GPS_PAD*3);
 	return TRUE;

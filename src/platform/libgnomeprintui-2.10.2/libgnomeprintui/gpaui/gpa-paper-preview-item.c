@@ -120,8 +120,8 @@ struct _GpaPaperPreviewItemClass {
 	GnomeCanvasItemClass parent_class;
 };
 
-static void gpa_paper_preview_item_class_init (GpaPaperPreviewItemClass *klass);
-static void gpa_paper_preview_item_init (GpaPaperPreviewItem *item);
+static void gpa_paper_preview_item_class_init (gpointer g_class, gpointer class_data);
+static void gpa_paper_preview_item_init (GTypeInstance *instance, gpointer g_class);
 static void gpa_paper_preview_item_finalize (GObject *object);
 
 static void gpa_paper_preview_item_update (GnomeCanvasItem *item, gdouble *affine, ArtSVP *clip, gint flags);
@@ -140,25 +140,29 @@ static GnomeCanvasItemClass *item_parent_class;
 GType
 gpa_paper_preview_item_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GpaPaperPreviewItemClass),
 			NULL, NULL,
-			(GClassInitFunc) gpa_paper_preview_item_class_init,
+			gpa_paper_preview_item_class_init,
 			NULL, NULL,
 			sizeof (GpaPaperPreviewItem),
 			0,
-			(GInstanceInitFunc) gpa_paper_preview_item_init
+			gpa_paper_preview_item_init,
+			NULL
 		};
-		type = g_type_register_static (GNOME_TYPE_CANVAS_ITEM, "GpaPaperPreviewItem", &info, 0);
+		GType type = g_type_register_static (GNOME_TYPE_CANVAS_ITEM, "GpaPaperPreviewItem", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gpa_paper_preview_item_class_init (GpaPaperPreviewItemClass *klass)
+gpa_paper_preview_item_class_init (gpointer g_class, gpointer class_data)
 {
+	GpaPaperPreviewItemClass *klass = (GpaPaperPreviewItemClass *) g_class;
+
 	GObjectClass *object_class;
 	GnomeCanvasItemClass *item_class;
 
@@ -174,8 +178,10 @@ gpa_paper_preview_item_class_init (GpaPaperPreviewItemClass *klass)
 }
 
 static void
-gpa_paper_preview_item_init (GpaPaperPreviewItem *pp)
+gpa_paper_preview_item_init (GTypeInstance *instance, gpointer g_class)
 {
+	GpaPaperPreviewItem *pp = (GpaPaperPreviewItem *) instance;
+
 	pp->pw = MM(210);
 	pp->ph = MM(297);
 	pp->lyw = 1.0;
@@ -704,8 +710,8 @@ gpa_paper_preview_item_reload_values (GPANode *node, guint flags, GpaPaperPrevie
 	w = 1;
 	h = 1;
 
-	gnome_print_config_get_length (config, GNOME_PRINT_KEY_PAPER_WIDTH, &w, NULL);
-	gnome_print_config_get_length (config, GNOME_PRINT_KEY_PAPER_HEIGHT, &h, NULL);
+	gnome_print_config_get_length (config, (const guchar *) GNOME_PRINT_KEY_PAPER_WIDTH, &w, NULL);
+	gnome_print_config_get_length (config, (const guchar *) GNOME_PRINT_KEY_PAPER_HEIGHT, &h, NULL);
 	gpa_paper_preview_item_set_physical_size (item, w, h);
 
 	/* Layout */
@@ -731,10 +737,10 @@ gpa_paper_preview_item_reload_values (GPANode *node, guint flags, GpaPaperPrevie
 	mt = MM(10);
 	mb = MM(10);
 
-	gnome_print_config_get_length (config, GNOME_PRINT_KEY_PAPER_MARGIN_LEFT, &ml, NULL);
-	gnome_print_config_get_length (config, GNOME_PRINT_KEY_PAPER_MARGIN_RIGHT, &mr, NULL);
-	gnome_print_config_get_length (config, GNOME_PRINT_KEY_PAPER_MARGIN_TOP, &mt, NULL);
-	gnome_print_config_get_length (config, GNOME_PRINT_KEY_PAPER_MARGIN_BOTTOM, &mb, NULL);
+	gnome_print_config_get_length (config, (const guchar *) GNOME_PRINT_KEY_PAPER_MARGIN_LEFT, &ml, NULL);
+	gnome_print_config_get_length (config, (const guchar *) GNOME_PRINT_KEY_PAPER_MARGIN_RIGHT, &mr, NULL);
+	gnome_print_config_get_length (config, (const guchar *) GNOME_PRINT_KEY_PAPER_MARGIN_TOP, &mt, NULL);
+	gnome_print_config_get_length (config, (const guchar *) GNOME_PRINT_KEY_PAPER_MARGIN_BOTTOM, &mb, NULL);
 
 	gpa_paper_preview_item_set_physical_margins (item, ml, mr, mt, mb);
 
@@ -744,10 +750,10 @@ gpa_paper_preview_item_reload_values (GPANode *node, guint flags, GpaPaperPrevie
 	mt = MM(10);
 	mb = MM(10);
 
-	gnome_print_config_get_length (config, GNOME_PRINT_KEY_PAGE_MARGIN_LEFT, &ml, NULL);
-	gnome_print_config_get_length (config, GNOME_PRINT_KEY_PAGE_MARGIN_RIGHT, &mr, NULL);
-	gnome_print_config_get_length (config, GNOME_PRINT_KEY_PAGE_MARGIN_TOP, &mt, NULL);
-	gnome_print_config_get_length (config, GNOME_PRINT_KEY_PAGE_MARGIN_BOTTOM, &mb, NULL);
+	gnome_print_config_get_length (config, (const guchar *) GNOME_PRINT_KEY_PAGE_MARGIN_LEFT, &ml, NULL);
+	gnome_print_config_get_length (config, (const guchar *) GNOME_PRINT_KEY_PAGE_MARGIN_RIGHT, &mr, NULL);
+	gnome_print_config_get_length (config, (const guchar *) GNOME_PRINT_KEY_PAGE_MARGIN_TOP, &mt, NULL);
+	gnome_print_config_get_length (config, (const guchar *) GNOME_PRINT_KEY_PAGE_MARGIN_BOTTOM, &mb, NULL);
 
 	gpa_paper_preview_item_set_logical_margins (item, ml, mr, mt, mb);
 }
@@ -757,10 +763,10 @@ gpa_paper_preview_item_reload_values (GPANode *node, guint flags, GpaPaperPrevie
 #define STRIPE_ALPHA_VALUE     0x5f
 #define FULL_ALPHA             0xff
 #define GPA_COLOR_RGBA(color, ALPHA)              \
-		((guint32) (ALPHA               | \
-                (((color).red / 256) << 24)     | \
-                (((color).green / 256) << 16)   | \
-                (((color).blue  / 256) << 8)))
+		((guint32) ((guint32) (ALPHA)          | \
+                (((guint32) (color).red / 256) << 24)  | \
+                (((guint32) (color).green / 256) << 16)| \
+                (((guint32) (color).blue  / 256) << 8)))
 static void
 gpa_paper_preview_item_load_colors (GpaPaperPreviewItem *item, GtkWidget *widget)
 {
@@ -805,10 +811,10 @@ static void
 gpa_paper_preview_item_connect (GpaPaperPreviewItem *pp)
 {
 	const guchar *paths[] = {
-		GNOME_PRINT_KEY_PAPER_SIZE,
-		GNOME_PRINT_KEY_PAPER_ORIENTATION,
-		GNOME_PRINT_KEY_PAGE_ORIENTATION,
-		GNOME_PRINT_KEY_LAYOUT,
+		(const guchar *) GNOME_PRINT_KEY_PAPER_SIZE,
+		(const guchar *) GNOME_PRINT_KEY_PAPER_ORIENTATION,
+		(const guchar *) GNOME_PRINT_KEY_PAGE_ORIENTATION,
+		(const guchar *) GNOME_PRINT_KEY_LAYOUT,
 	};
 	gint i, max;
 	

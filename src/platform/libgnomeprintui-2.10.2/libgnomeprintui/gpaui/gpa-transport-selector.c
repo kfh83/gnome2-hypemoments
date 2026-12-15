@@ -39,8 +39,8 @@
 #include <libgnomeprint/private/gpa-key.h>
 #include <libgnomeprint/gnome-print-transport.h>
 
-static void gpa_transport_selector_class_init (GPATransportSelectorClass *klass);
-static void gpa_transport_selector_init (GPATransportSelector *selector);
+static void gpa_transport_selector_class_init (gpointer g_class, gpointer class_data);
+static void gpa_transport_selector_init (GTypeInstance *instance, gpointer g_class);
 static void gpa_transport_selector_finalize (GObject *object);
 static gint gpa_transport_selector_construct (GPAWidget *widget);
 
@@ -54,25 +54,29 @@ static GPAWidgetClass *parent_class;
 GType
 gpa_transport_selector_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPATransportSelectorClass),
 			NULL, NULL,
-			(GClassInitFunc) gpa_transport_selector_class_init,
+			gpa_transport_selector_class_init,
 			NULL, NULL,
 			sizeof (GPATransportSelector),
 			0,
-			(GInstanceInitFunc) gpa_transport_selector_init,
+			gpa_transport_selector_init,
+			NULL
 		};
-		type = g_type_register_static (GPA_TYPE_WIDGET, "GPATransportSelector", &info, 0);
+		GType type = g_type_register_static (GPA_TYPE_WIDGET, "GPATransportSelector", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gpa_transport_selector_class_init (GPATransportSelectorClass *klass)
+gpa_transport_selector_class_init (gpointer g_class, gpointer class_data)
 {
+	GPATransportSelectorClass *klass = (GPATransportSelectorClass *) g_class;
+
 	GObjectClass *object_class;
 	GPAWidgetClass *gpa_class;
 
@@ -88,8 +92,10 @@ gpa_transport_selector_class_init (GPATransportSelectorClass *klass)
 }
 
 static void
-gpa_transport_selector_init (GPATransportSelector *ts)
+gpa_transport_selector_init (GTypeInstance *instance, gpointer g_class)
 {
+	GPATransportSelector *ts = (GPATransportSelector *) instance;
+
 	GtkBox *hbox;
 
 	hbox = (GtkBox *) gtk_hbox_new (FALSE, 4);
@@ -217,12 +223,12 @@ gpa_transport_selector_file_selected_cb (GtkFileChooser *dialog,
 	
 	/* FIXME: One of these should be enough... */
 	gpa_node_set_path_value (ts->config,
-				 "Settings.Output.Job.FileName",
-				 filename);
+				 (const guchar *) "Settings.Output.Job.FileName",
+				 (const guchar *) filename);
 	gpa_node_set_path_value (ts->config,
-				 "Settings.Transport.Backend.FileName",
-				 filename);
-	gpa_node_set_path_value (ts->node, "FileName", filename);
+				 (const guchar *) "Settings.Transport.Backend.FileName",
+				 (const guchar *) filename);
+	gpa_node_set_path_value (ts->node, (const guchar *) "FileName", (const guchar *) filename);
 	g_free (ts->file_name);
 	ts->file_name = filename;
 	gtk_label_set_text (GTK_LABEL (ts->file_name_label), ts->file_name);
@@ -315,9 +321,9 @@ gpa_transport_selector_custom_entry_changed_cb (GtkEntry *entry, GPATransportSel
 	if (ts->updating)
 		return;
 
-	text = gtk_entry_get_text (entry);
+	text = (const guchar *) gtk_entry_get_text (entry);
 	ts->updating = TRUE;
-	gpa_node_set_path_value (ts->node, "Command", text);
+	gpa_node_set_path_value (ts->node, (const guchar *) "Command", text);
 	ts->updating = FALSE;
 }
 
@@ -326,9 +332,9 @@ gpa_transport_selector_update_widgets (GPATransportSelector *ts)
 {
 	gchar *backend, *filename, *command;
 
-	backend  = gpa_node_get_path_value (ts->config, "Settings.Transport.Backend");
-	filename = gpa_node_get_path_value (ts->config, "Settings.Transport.Backend.FileName");
-	command  = gpa_node_get_path_value (ts->config, "Settings.Transport.Backend.Command");
+	backend  = (gchar *) gpa_node_get_path_value (ts->config, (const guchar *) "Settings.Transport.Backend");
+	filename = (gchar *) gpa_node_get_path_value (ts->config, (const guchar *) "Settings.Transport.Backend.FileName");
+	command  = (gchar *) gpa_node_get_path_value (ts->config, (const guchar *) "Settings.Transport.Backend.Command");
 	
 	gtk_widget_hide (ts->file_name_label);
 	gtk_widget_hide (ts->file_button);
@@ -391,10 +397,10 @@ gpa_transport_selector_rebuild_combo (GPATransportSelector *ts)
 		option = GPA_KEY (ts->node)->option;
 		
 		for (child = gpa_node_get_child (option, NULL); child != NULL ; child = next) {
-			mod = gpa_node_get_child_from_path (child, "Module");
+			mod = gpa_node_get_child_from_path (child, (const guchar *) "Module");
 			if (mod != NULL) {
 				mod_name = gpa_node_get_value (mod);
-				if (gnome_print_transport_exists_by_name (mod_name)) {
+				if (gnome_print_transport_exists_by_name ((const gchar *) mod_name)) {
 					trans_name = gpa_node_get_value (child);
 					gtk_list_store_append (model, &iter);
 					gtk_list_store_set (model, &iter,
@@ -440,7 +446,7 @@ gpa_transport_selector_rebuild_combo (GPATransportSelector *ts)
 static void
 gpa_transport_selector_connect (GPATransportSelector *ts)
 {
-	ts->node = gpa_node_lookup (ts->config, "Settings.Transport.Backend");
+	ts->node = gpa_node_lookup (ts->config, (const guchar *) "Settings.Transport.Backend");
 	if (ts->node)
 		ts->handler = g_signal_connect 
 			(G_OBJECT (ts->node), 
@@ -498,8 +504,8 @@ gpa_transport_selector_check_consistency_real (GPATransportSelector *ts)
 	gchar *selected_filename;
 	gsize bytes_read, bytes_written;
 
-	backend  = gpa_node_get_path_value 
-		(ts->config, "Settings.Transport.Backend");
+	backend  = (gchar *) gpa_node_get_path_value 
+		(ts->config, (const guchar *) "Settings.Transport.Backend");
 
 	if (backend == NULL)
 		return TRUE;

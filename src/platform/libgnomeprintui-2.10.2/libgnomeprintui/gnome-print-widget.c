@@ -104,7 +104,7 @@ gnome_print_widget_new (GnomePrintConfig *config, const guchar *path, GnomePrint
 
 	switch (type) {
 	case GNOME_PRINT_WIDGET_CHECKBUTTON:
-		widget = gpa_checkbutton_new (config, path, "Some label here");
+		widget = gpa_checkbutton_new (config, path, (const guchar *) "Some label here");
 		break;
 	default:
 		widget = gtk_check_button_new_with_mnemonic ("_Invalid GnomePrintWidget type");

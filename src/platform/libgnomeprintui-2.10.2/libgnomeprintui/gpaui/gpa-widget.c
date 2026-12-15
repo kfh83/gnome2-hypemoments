@@ -26,8 +26,8 @@
 #include <config.h>
 #include "gpa-widget.h"
 
-static void gpa_widget_class_init (GPAWidgetClass *klass);
-static void gpa_widget_init (GPAWidget *widget);
+static void gpa_widget_class_init (gpointer g_class, gpointer class_data);
+static void gpa_widget_init (GTypeInstance *instance, gpointer g_class);
 
 static void gpa_widget_finalize      (GObject *object);
 static void gpa_widget_show_all      (GtkWidget *widget);
@@ -40,26 +40,28 @@ static GtkBinClass *parent_class;
 GType
 gpa_widget_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPAWidgetClass),
 			NULL, NULL,
-			(GClassInitFunc) gpa_widget_class_init,
+			gpa_widget_class_init,
 			NULL, NULL,
 			sizeof (GPAWidget),
 			0,
-			(GInstanceInitFunc) gpa_widget_init,
-			NULL,
-		};
-		type = g_type_register_static (GTK_TYPE_BIN, "GPAWidget", &info, 0);
+			gpa_widget_init,
+			NULL,};
+		GType type = g_type_register_static (GTK_TYPE_BIN, "GPAWidget", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gpa_widget_class_init (GPAWidgetClass *klass)
+gpa_widget_class_init (gpointer g_class, gpointer class_data)
 {
+	GPAWidgetClass *klass = (GPAWidgetClass *) g_class;
+
 	GObjectClass *object_class;
 	GtkWidgetClass *widget_class;
 
@@ -77,8 +79,10 @@ gpa_widget_class_init (GPAWidgetClass *klass)
 }
 
 static void
-gpa_widget_init (GPAWidget *widget)
+gpa_widget_init (GTypeInstance *instance, gpointer g_class)
 {
+	GPAWidget *widget = (GPAWidget *) instance;
+
 	widget->config = NULL;
 }
 

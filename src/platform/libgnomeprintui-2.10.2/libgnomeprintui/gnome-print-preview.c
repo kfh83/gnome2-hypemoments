@@ -225,7 +225,7 @@ gpp_image (GnomePrintContext *pc, const gdouble *affine, const guchar *px, gint 
 		char *target;
 		int  ix, iy;
 
-		source = px;
+		source = (const gchar *) px;
 		target = dup;
 
 		for (iy = 0; iy < h; iy++){
@@ -374,6 +374,12 @@ gpp_close (GnomePrintContext *pc)
 }
 
 static void
+clear_val (GtkObject *object, void **val)
+{
+	*val = NULL;
+}
+
+static void
 gpp_finalize (GObject *object)
 {
 	GnomePrintPreview *pp = GNOME_PRINT_PREVIEW (object);
@@ -381,8 +387,12 @@ gpp_finalize (GObject *object)
 
 	gp_gc_unref (priv->gc);
 
-	if (priv->page)
+	if (priv->page) {
+		g_signal_handlers_disconnect_by_func (priv->page,
+						      G_CALLBACK (clear_val),
+						      &priv->page);
 		gtk_object_destroy (GTK_OBJECT (priv->page));
+	}
 
 	g_free (priv);
 
@@ -432,6 +442,8 @@ gnome_print_preview_construct (GnomePrintPreview *preview,
 	g_object_unref (config);
 
 	preview->priv->page = GNOME_CANVAS_ITEM (group);
+	g_signal_connect (G_OBJECT (preview->priv->page), "destroy",
+			  (GCallback) clear_val, &preview->priv->page);
 	gp_gc_set_data (preview->priv->gc, group);
 }
 
@@ -458,8 +470,10 @@ gpp_set_property (GObject *gobject, guint param_id,
 }
 
 static void
-class_init (GnomePrintPreviewClass *klass)
+class_init (gpointer g_class, gpointer class_data)
 {
+	GnomePrintPreviewClass *klass = (GnomePrintPreviewClass *) g_class;
+
 	GObjectClass *object_class = (GObjectClass *) klass;
 	GnomePrintContextClass *pc_class = (GnomePrintContextClass *) klass;
 
@@ -496,17 +510,13 @@ class_init (GnomePrintPreviewClass *klass)
 }
 
 static void
-instance_init (GnomePrintPreview *preview)
+instance_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomePrintPreview *preview = (GnomePrintPreview *) instance;
+
 	preview->priv = g_new0 (GnomePrintPreviewPrivate, 1);
 
 	preview->priv->gc = gp_gc_new ();
-}
-
-static void
-clear_val (GtkObject *object, void **val)
-{
-	*val = NULL;
 }
 
 GnomePrintContext *
@@ -580,10 +590,10 @@ gnome_print_preview_new (GnomePrintConfig *config, GnomeCanvas *canvas)
 		bbox.y0 = 0.0;
 		bbox.x1 = 21.0 * (72.0 / 2.54);
 		bbox.y1 = 29.7 * (72.0 / 2.54);
-		if (gnome_print_config_get_length (config, GNOME_PRINT_KEY_PAPER_WIDTH, &bbox.x1, &unit)) {
+		if (gnome_print_config_get_length (config, (const guchar *) GNOME_PRINT_KEY_PAPER_WIDTH, &bbox.x1, &unit)) {
 			gnome_print_convert_distance (&bbox.x1, unit, GNOME_PRINT_PS_UNIT);
 		}
-		if (gnome_print_config_get_length (config, GNOME_PRINT_KEY_PAPER_HEIGHT, &bbox.y1, &unit)) {
+		if (gnome_print_config_get_length (config, (const guchar *) GNOME_PRINT_KEY_PAPER_HEIGHT, &bbox.y1, &unit)) {
 			gnome_print_convert_distance (&bbox.y1, unit, GNOME_PRINT_PS_UNIT);
 		}
 	}
@@ -605,20 +615,20 @@ gnome_print_preview_new (GnomePrintConfig *config, GnomeCanvas *canvas)
 GType
 gnome_print_preview_get_type (void)
 {
-	static GType preview_type = 0;
-	
-	if (!preview_type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo preview_info = {
 			sizeof (GnomePrintPreviewClass),
 			NULL, NULL,
-			(GClassInitFunc) class_init,
+			class_init,
 			NULL, NULL,
 			sizeof (GnomePrintPreview),
 			0,
-			(GInstanceInitFunc) instance_init
+			instance_init,
+			NULL
 		};
-		preview_type = g_type_register_static (GNOME_TYPE_PRINT_CONTEXT, "GnomePrintPreview", &preview_info, 0);
+		GType preview_type = g_type_register_static (GNOME_TYPE_PRINT_CONTEXT, "GnomePrintPreview", &preview_info, 0);
+		g_once_init_leave (&type_id, preview_type);
 	}
-
-	return preview_type;
+	return (GType) type_id;
 }

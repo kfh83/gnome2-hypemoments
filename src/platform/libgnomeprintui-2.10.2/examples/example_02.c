@@ -47,9 +47,9 @@ my_print_image_from_pixbuf (GnomePrintContext *gpc, GdkPixbuf *pixbuf)
 	width     = gdk_pixbuf_get_width (pixbuf);
 	
 	if (has_alpha)
-		gnome_print_rgbaimage (gpc, (char *)raw_image, width, height, rowstride);
+		gnome_print_rgbaimage (gpc, (const guchar *) (char *)raw_image, width, height, rowstride);
 	else
-		gnome_print_rgbimage (gpc, (char *)raw_image, width, height, rowstride);
+		gnome_print_rgbimage (gpc, (const guchar *) (char *)raw_image, width, height, rowstride);
 }
 
 static void
@@ -99,14 +99,14 @@ my_print_image_from_memory (GnomePrintContext *gpc)
 	 */
 	gnome_print_gsave (gpc);
 	gnome_print_scale (gpc, 144, 144);
-	gnome_print_rgbimage (gpc, (char *)color_image, pixels, pixels, pixels * 3);
+	gnome_print_rgbimage (gpc, (const guchar *) (char *)color_image, pixels, pixels, pixels * 3);
 	gnome_print_grestore (gpc);
 }
 
 static void
 my_draw (GnomePrintContext *gpc)
 {
-	gnome_print_beginpage (gpc, "1");
+	gnome_print_beginpage (gpc, (const guchar *) "1");
 
 	gnome_print_translate (gpc, 200, 100);
 	my_print_image_from_memory (gpc);
@@ -138,8 +138,6 @@ my_print (void)
 int
 main (int argc, char * argv[])
 {
-	g_type_init ();
-	
 	my_print ();
 
 	g_print ("Done...\n");

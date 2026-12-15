@@ -84,8 +84,8 @@ struct _GnomePaperSelectorClass {
 	GtkHBoxClass parent_class;
 };
 
-static void gnome_paper_selector_class_init (GnomePaperSelectorClass *klass);
-static void gnome_paper_selector_init (GnomePaperSelector *selector);
+static void gnome_paper_selector_class_init (gpointer g_class, gpointer class_data);
+static void gnome_paper_selector_init (GTypeInstance *instance, gpointer g_class);
 static void gnome_paper_selector_finalize (GObject *object);
 
 static GtkHBoxClass *selector_parent_class;
@@ -93,32 +93,32 @@ static GtkHBoxClass *selector_parent_class;
 GType
 gnome_paper_selector_get_type (void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GnomePaperSelectorClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_paper_selector_class_init,
+			gnome_paper_selector_class_init,
 			NULL, NULL,
 			sizeof (GnomePaperSelector),
 			0,
-			(GInstanceInitFunc) gnome_paper_selector_init
+			gnome_paper_selector_init,
+			NULL
 		};
-		type = g_type_register_static (GTK_TYPE_HBOX, "GnomePaperSelector", &info, 0);
+		GType type = g_type_register_static (GTK_TYPE_HBOX, "GnomePaperSelector", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gnome_paper_selector_class_init (GnomePaperSelectorClass *klass)
+gnome_paper_selector_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomePaperSelectorClass *klass = (GnomePaperSelectorClass *) g_class;
+
 	GObjectClass *object_class;
-	GtkWidgetClass *widget_class;
 
 	object_class = G_OBJECT_CLASS (klass);
-	widget_class = GTK_WIDGET_CLASS (klass);
 
 	selector_parent_class = g_type_class_peek_parent (klass);
 
@@ -179,8 +179,10 @@ gps_m_size_value_changed (GtkAdjustment *adj, GnomePaperSelector *ps)
 }
 
 static void
-gnome_paper_selector_init (GnomePaperSelector *ps)
+gnome_paper_selector_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomePaperSelector *ps = (GnomePaperSelector *) instance;
+
 	ps->config = NULL;
 	ps->flags = 0;
 }
@@ -294,12 +296,12 @@ gnome_print_paper_selector_update_spin_units (GnomePaperSelector *ps)
 	unit = gnome_print_unit_selector_get_unit (ps->us);
 	if (!unit) return;
 
-	gpa_spinbutton_set_unit (ps->m.t, unit->abbr);
-	gpa_spinbutton_set_unit (ps->m.b, unit->abbr);
-	gpa_spinbutton_set_unit (ps->m.r, unit->abbr);
-	gpa_spinbutton_set_unit (ps->m.l, unit->abbr);
-	gpa_spinbutton_set_unit (ps->p.h, unit->abbr);
-	gpa_spinbutton_set_unit (ps->p.w, unit->abbr);
+	gpa_spinbutton_set_unit (ps->m.t, (const gchar *) unit->abbr);
+	gpa_spinbutton_set_unit (ps->m.b, (const gchar *) unit->abbr);
+	gpa_spinbutton_set_unit (ps->m.r, (const gchar *) unit->abbr);
+	gpa_spinbutton_set_unit (ps->m.l, (const gchar *) unit->abbr);
+	gpa_spinbutton_set_unit (ps->p.h, (const gchar *) unit->abbr);
+	gpa_spinbutton_set_unit (ps->p.w, (const gchar *) unit->abbr);
 }
 
 static void
@@ -307,7 +309,7 @@ gnome_paper_selector_unit_changed_cb (GnomePrintUnitSelector *sel, GnomePaperSel
 {
 	const GnomePrintUnit *unit = gnome_print_unit_selector_get_unit (sel);
 	if (NULL != unit)
-		gnome_print_config_set (ps->config, GNOME_PRINT_KEY_PREFERED_UNIT, unit->abbr);
+		gnome_print_config_set (ps->config, (const guchar *) GNOME_PRINT_KEY_PREFERED_UNIT, unit->abbr);
 	gnome_print_paper_selector_update_spin_units (ps);
 }
 
@@ -317,7 +319,7 @@ gnome_paper_unit_selector_request_update_cb (GPANode *node, guint flags,
 {
 	guchar *unit_txt;
 
-	unit_txt = gnome_print_config_get (ps->config, GNOME_PRINT_KEY_PREFERED_UNIT);
+	unit_txt = gnome_print_config_get (ps->config, (const guchar *) GNOME_PRINT_KEY_PREFERED_UNIT);
 	if (!unit_txt) {
 		g_warning ("Could not get GNOME_PRINT_KEY_PREFERED_UNIT");
 		return;
@@ -343,9 +345,9 @@ gnome_paper_selector_paper_size_modified_cb (GPANode *node, guint flags, GnomePa
 	guchar *id;
 	gboolean sensitivity = FALSE;
 
-	id = gnome_print_config_get (ps->config, GNOME_PRINT_KEY_PAPER_SIZE);
+	id = gnome_print_config_get (ps->config, (const guchar *) GNOME_PRINT_KEY_PAPER_SIZE);
 	if (id) {
-		if (*id && !strcmp (id, "Custom")) sensitivity = TRUE;
+		if (*id && !strcmp ((const gchar *) id, "Custom")) sensitivity = TRUE;
 		g_free (id);
 	}
 
@@ -369,7 +371,7 @@ gnome_paper_selector_hook_paper_size (GnomePaperSelector *ps)
 	}
 
 	ps->paper_size_node = gpa_node_get_child_from_path (GNOME_PRINT_CONFIG_NODE (ps->config),
-							    GNOME_PRINT_KEY_PAPER_SIZE);
+							    (const guchar *) GNOME_PRINT_KEY_PAPER_SIZE);
 
 	if (ps->paper_size_node) {
 		ps->handler_paper_size = g_signal_connect (
@@ -401,7 +403,7 @@ gnome_paper_selector_construct (GnomePaperSelector *ps)
 	g_return_if_fail (ps != NULL);
 	g_return_if_fail (ps->config != NULL);
 
-	printer = gpa_node_get_child_from_path (GNOME_PRINT_CONFIG_NODE (ps->config), "Printer");
+	printer = gpa_node_get_child_from_path (GNOME_PRINT_CONFIG_NODE (ps->config), (const guchar *) "Printer");
 	g_return_if_fail (printer != NULL);
 	ps->printer = printer;
 
@@ -411,21 +413,21 @@ gnome_paper_selector_construct (GnomePaperSelector *ps)
 	mt = MM(10);
 	mb = MM(10);
 	gnome_print_config_get_length (ps->config,
-				GNOME_PRINT_KEY_PAGE_MARGIN_LEFT, &ml, NULL);
+				(const guchar *) GNOME_PRINT_KEY_PAGE_MARGIN_LEFT, &ml, NULL);
 	gnome_print_config_get_length (ps->config,
-				GNOME_PRINT_KEY_PAGE_MARGIN_RIGHT, &mr, NULL);
+				(const guchar *) GNOME_PRINT_KEY_PAGE_MARGIN_RIGHT, &mr, NULL);
 	gnome_print_config_get_length (ps->config,
-				GNOME_PRINT_KEY_PAGE_MARGIN_TOP, &mt, NULL);
+				(const guchar *) GNOME_PRINT_KEY_PAGE_MARGIN_TOP, &mt, NULL);
 	gnome_print_config_get_length (ps->config,
-				GNOME_PRINT_KEY_PAGE_MARGIN_BOTTOM, &mb, NULL);
+				(const guchar *) GNOME_PRINT_KEY_PAGE_MARGIN_BOTTOM, &mb, NULL);
 	ps->ml = ml;
 	ps->mr = mr;
 	ps->mt = mt;
 	ps->mb = mb;
 	gnome_print_config_get_length (ps->config,
-			GNOME_PRINT_KEY_PAPER_WIDTH, &pw, NULL);
+			(const guchar *) GNOME_PRINT_KEY_PAPER_WIDTH, &pw, NULL);
 	gnome_print_config_get_length (ps->config,
-			GNOME_PRINT_KEY_PAPER_HEIGHT, &ph, NULL);
+			(const guchar *) GNOME_PRINT_KEY_PAPER_HEIGHT, &ph, NULL);
 	ps->ph = ph;
 	ps->pw = pw;
 
@@ -462,7 +464,7 @@ gnome_paper_selector_construct (GnomePaperSelector *ps)
 	gtk_misc_set_alignment (GTK_MISC (l), 1.0, 0.5);
 	gtk_table_attach_defaults (GTK_TABLE (t), l, 0, 1, 0, 1);
 
-	ps->pmenu = gpa_option_menu_new (ps->config, GNOME_PRINT_KEY_PAPER_SIZE);
+	ps->pmenu = gpa_option_menu_new (ps->config, (const guchar *) GNOME_PRINT_KEY_PAPER_SIZE);
 	gtk_widget_show (ps->pmenu);
 	gtk_table_attach_defaults (GTK_TABLE (t), ps->pmenu, 1, 4, 0, 1);
 	gtk_label_set_mnemonic_widget ((GtkLabel *) l, GPA_OPTION_MENU (ps->pmenu)->menu);
@@ -472,7 +474,7 @@ gnome_paper_selector_construct (GnomePaperSelector *ps)
 	gtk_widget_show (l);
 	gtk_misc_set_alignment (GTK_MISC (l), 1.0, 0.5);
 	gtk_table_attach_defaults (GTK_TABLE (t), l, 1, 2, 1, 2);
-	s = gpa_spinbutton_new (ps->config, GNOME_PRINT_KEY_PAPER_WIDTH,
+	s = gpa_spinbutton_new (ps->config, (const guchar *) GNOME_PRINT_KEY_PAPER_WIDTH,
 		0.0001, 10000, 1, 10, 10, 1, 2);
 	ps->p.w = GPA_SPINBUTTON (s);
 	gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (ps->p.w->spinbutton),
@@ -486,7 +488,7 @@ gnome_paper_selector_construct (GnomePaperSelector *ps)
 	gtk_widget_show (l);
 	gtk_misc_set_alignment (GTK_MISC (l), 1.0, 0.5);
 	gtk_table_attach_defaults (GTK_TABLE (t), l, 1, 2, 2, 3);
-	s = gpa_spinbutton_new (ps->config, GNOME_PRINT_KEY_PAPER_HEIGHT,
+	s = gpa_spinbutton_new (ps->config, (const guchar *) GNOME_PRINT_KEY_PAPER_HEIGHT,
 			0.0001, 10000, 1, 10, 10, 1, 2);
 	ps->p.h = GPA_SPINBUTTON (s);
 	gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (ps->p.h->spinbutton),
@@ -508,7 +510,7 @@ gnome_paper_selector_construct (GnomePaperSelector *ps)
 	gtk_misc_set_alignment (GTK_MISC (l), 1.0, 0.5);
 	gtk_table_attach_defaults (GTK_TABLE (t), l, 0, 1, 3, 4);
 
-	ps->pomenu = gpa_option_menu_new (ps->config, GNOME_PRINT_KEY_PAPER_ORIENTATION);
+	ps->pomenu = gpa_option_menu_new (ps->config, (const guchar *) GNOME_PRINT_KEY_PAPER_ORIENTATION);
 	gtk_table_attach_defaults (GTK_TABLE (t), ps->pomenu, 1, 4, 3, 4);
 	gtk_label_set_mnemonic_widget ((GtkLabel *) l, GPA_OPTION_MENU (ps->pomenu)->menu);
 
@@ -523,7 +525,7 @@ gnome_paper_selector_construct (GnomePaperSelector *ps)
 	gtk_misc_set_alignment (GTK_MISC (l), 1.0, 0.5);
 	gtk_table_attach_defaults (GTK_TABLE (t), l, 0, 1, 4, 5);
 
-	ps->lomenu = gpa_option_menu_new (ps->config, GNOME_PRINT_KEY_PAGE_ORIENTATION);
+	ps->lomenu = gpa_option_menu_new (ps->config, (const guchar *) GNOME_PRINT_KEY_PAGE_ORIENTATION);
 	gtk_widget_show (ps->lomenu);
 	gtk_table_attach_defaults (GTK_TABLE (t), ps->lomenu, 1, 4, 4, 5);
 	gtk_label_set_mnemonic_widget ((GtkLabel *) l, GPA_OPTION_MENU (ps->lomenu)->menu);
@@ -534,7 +536,7 @@ gnome_paper_selector_construct (GnomePaperSelector *ps)
 	gtk_misc_set_alignment (GTK_MISC (l), 1.0, 0.5);
 	gtk_table_attach_defaults (GTK_TABLE (t), l, 0, 1, 5, 6);
 
-	ps->lymenu = gpa_option_menu_new (ps->config, GNOME_PRINT_KEY_LAYOUT);
+	ps->lymenu = gpa_option_menu_new (ps->config, (const guchar *) GNOME_PRINT_KEY_LAYOUT);
 	gtk_widget_show (ps->lymenu);
 	gtk_table_attach_defaults (GTK_TABLE (t), ps->lymenu, 1, 4, 5, 6);
 	gtk_label_set_mnemonic_widget ((GtkLabel *) l, GPA_OPTION_MENU (ps->lymenu)->menu);
@@ -545,7 +547,7 @@ gnome_paper_selector_construct (GnomePaperSelector *ps)
 	gtk_misc_set_alignment (GTK_MISC (l), 1.0, 0.5);
 	gtk_table_attach_defaults (GTK_TABLE (t), l, 0, 1, 6, 7);
 
-	ps->trmenu = gpa_option_menu_new (ps->config, GNOME_PRINT_KEY_PAPER_SOURCE);
+	ps->trmenu = gpa_option_menu_new (ps->config, (const guchar *) GNOME_PRINT_KEY_PAPER_SOURCE);
 	gtk_widget_show(ps->trmenu);
 	gtk_table_attach_defaults (GTK_TABLE (t), ps->trmenu, 1, 4, 6, 7);
 	gtk_label_set_mnemonic_widget ((GtkLabel *) l, GPA_OPTION_MENU (ps->trmenu)->menu);
@@ -586,25 +588,25 @@ gnome_paper_selector_construct (GnomePaperSelector *ps)
 	gtk_container_set_border_width  (GTK_CONTAINER (margin_table), 4);
 
 	s = gpa_spinbutton_new (ps->config,
-		GNOME_PRINT_KEY_PAGE_MARGIN_TOP, 0., ps->ph,
+		(const guchar *) GNOME_PRINT_KEY_PAGE_MARGIN_TOP, 0., ps->ph,
 		1., 10., 10., 1., 2.);
 	ps->m.t = GPA_SPINBUTTON (s);
 	gtk_table_attach (GTK_TABLE (margin_table), s,
 			  0, 1, 1, 2, GTK_FILL, GTK_FILL, 0, 0);
 	s = gpa_spinbutton_new (ps->config,
-		GNOME_PRINT_KEY_PAGE_MARGIN_BOTTOM, 0., ps->ph,
+		(const guchar *) GNOME_PRINT_KEY_PAGE_MARGIN_BOTTOM, 0., ps->ph,
 		1, 10, 10, 1., 2.);
 	ps->m.b = GPA_SPINBUTTON (s);
 	gtk_table_attach (GTK_TABLE (margin_table), s,
 			   0, 1, 7, 8,  GTK_FILL, GTK_FILL, 0, 0);
 	s = gpa_spinbutton_new (ps->config,
-		GNOME_PRINT_KEY_PAGE_MARGIN_LEFT, 0., ps->pw,
+		(const guchar *) GNOME_PRINT_KEY_PAGE_MARGIN_LEFT, 0., ps->pw,
 		1, 10, 10, 1., 2.);
 	ps->m.l = GPA_SPINBUTTON (s);
 	gtk_table_attach (GTK_TABLE (margin_table), s,
 			  0, 1, 3, 4, GTK_FILL, GTK_FILL, 0, 0);
 	s = gpa_spinbutton_new (ps->config,
-		GNOME_PRINT_KEY_PAGE_MARGIN_RIGHT, 0., ps->pw,
+		(const guchar *) GNOME_PRINT_KEY_PAGE_MARGIN_RIGHT, 0., ps->pw,
 		1, 10, 10, 1., 2.);
 	ps->m.r = GPA_SPINBUTTON (s);
 	gtk_table_attach (GTK_TABLE (margin_table), s, 

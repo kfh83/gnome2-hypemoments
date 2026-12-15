@@ -44,32 +44,32 @@ GnomePrintConfigOption frames [] = {
 	{"AsDisplayed",   N_("As _displayed"),   0},
 	{"SelectedFrame", N_("_Selected Frame"), 1},
 	{"Separately",    N_("Print each frame _separately"), 2},
-	{NULL}
+	{NULL, NULL, 0}
 };
 
 GnomePrintConfigOption colors [] = {
 	{"Color",     N_("_Color"),           0},
 	{"Grayscale", N_("_Black and white"), 1},
-	{NULL}
+	{NULL, NULL, 0}
 };
 
 static void
 add_custom_options (GnomePrintConfig *config)
 {
 	gnome_print_config_insert_boolean (
-		config, "Settings.Application.PageTitle",   TRUE);
+		config, (const guchar *) "Settings.Application.PageTitle",   TRUE);
 	gnome_print_config_insert_boolean (
-		config, "Settings.Application.PageURL",     TRUE);
+		config, (const guchar *) "Settings.Application.PageURL",     TRUE);
 	gnome_print_config_insert_boolean (
-		config, "Settings.Application.PageNumbers", TRUE);
+		config, (const guchar *) "Settings.Application.PageNumbers", TRUE);
 	gnome_print_config_insert_boolean (
-		config, "Settings.Application.Date",        TRUE);
+		config, (const guchar *) "Settings.Application.Date",        TRUE);
 
 	gnome_print_config_insert_options (
-		config,  "Settings.Application.Color",
+		config,  (const guchar *) "Settings.Application.Color",
 		colors, "Color");
 	gnome_print_config_insert_options (
-		config,  "Settings.Application.FrameType",
+		config,  (const guchar *) "Settings.Application.FrameType",
 		frames, "AsDisplayed");
 }
 
@@ -84,18 +84,18 @@ add_custom_widgets (GnomePrintConfig *config)
 	box = GTK_BOX (GTK_DIALOG (dialog)->vbox);
 	
 	w1 = gnome_print_checkbutton_new (
-		config, "Settings.Application.PageTitle",   _("Add page title"));
+		config, (const guchar *) "Settings.Application.PageTitle",   (const guchar *) _("Add page title"));
 	w2 = gnome_print_checkbutton_new (
-		config, "Settings.Application.PageURL",     _("Add page URL"));
+		config, (const guchar *) "Settings.Application.PageURL",     (const guchar *) _("Add page URL"));
 	w3 = gnome_print_checkbutton_new (
-		config, "Settings.Application.PageNumbers", _("Show page numbers"));
+		config, (const guchar *) "Settings.Application.PageNumbers", (const guchar *) _("Show page numbers"));
 	w4 = gnome_print_checkbutton_new (
-		config, "Settings.Application.Date",        _("Show date"));
+		config, (const guchar *) "Settings.Application.Date",        (const guchar *) _("Show date"));
 
 	w5 = gnome_print_radiobutton_new (
-		config, "Settings.Application.Color", colors);
+		config, (const guchar *) "Settings.Application.Color", colors);
 	w6 = gnome_print_radiobutton_new (
-		config, "Settings.Application.FrameType",  frames);
+		config, (const guchar *) "Settings.Application.FrameType",  frames);
 	
 	gtk_box_pack_start (box, w1, TRUE, TRUE, 0);
 	gtk_box_pack_start (box, w2, TRUE, TRUE, 0);
@@ -117,33 +117,33 @@ dump_custom_options (GnomePrintConfig *config)
 	gchar *id;
 
 	state = TRUE;
-	gnome_print_config_get_boolean (config, "Settings.Application.PageTitle", &state);
+	gnome_print_config_get_boolean (config, (const guchar *) "Settings.Application.PageTitle", &state);
 	g_print ("Page title: %s\n", state ? "yes" : "no");
 
 	state = TRUE;
-	gnome_print_config_get_boolean (config, "Settings.Application.PageURL", &state);
+	gnome_print_config_get_boolean (config, (const guchar *) "Settings.Application.PageURL", &state);
 	g_print ("Page url:   %s\n", state ? "yes" : "no");
 
 	state = TRUE;
-	gnome_print_config_get_boolean (config, "Settings.Application.PageNumbers", &state);
+	gnome_print_config_get_boolean (config, (const guchar *) "Settings.Application.PageNumbers", &state);
 	g_print ("Page num.:  %s\n", state ? "yes" : "no");
 
 	state = TRUE;
-	gnome_print_config_get_boolean (config, "Settings.Application.Date", &state);
+	gnome_print_config_get_boolean (config, (const guchar *) "Settings.Application.Date", &state);
 	g_print ("Print date: %s\n", state ? "yes" : "no");
 
 	index = 0;
-	gnome_print_config_get_option (config, "Settings.Application.Color", colors, &index);
+	gnome_print_config_get_option (config, (const guchar *) "Settings.Application.Color", colors, &index);
 	g_print ("Color by index: %d\n", index);
 
-	id = gnome_print_config_get (config, "Settings.Application.Color");
+	id = (gchar *) gnome_print_config_get (config, (const guchar *) "Settings.Application.Color");
 	g_print ("Color by id:    %s\n", id);
 
 	index = 0;
-	gnome_print_config_get_option (config, "Settings.Application.FrameType", frames, &index);
+	gnome_print_config_get_option (config, (const guchar *) "Settings.Application.FrameType", frames, &index);
 	g_print ("Frame type by index: %d\n", index);
 
-	id = gnome_print_config_get (config, "Settings.Application.FrameType");
+	id = (gchar *) gnome_print_config_get (config, (const guchar *) "Settings.Application.FrameType");
 	g_print ("Frame type by id   : %s\n", id);
 }
 

@@ -91,9 +91,9 @@ my_print_image_from_pixbuf (GnomePrintContext *gpc, GdkPixbuf *pixbuf)
 	width     = gdk_pixbuf_get_width (pixbuf);
 	
 	if (has_alpha)
-		gnome_print_rgbaimage (gpc, (char *)raw_image, width, height, rowstride);
+		gnome_print_rgbaimage (gpc, (const guchar *) (char *)raw_image, width, height, rowstride);
 	else
-		gnome_print_rgbimage (gpc, (char *)raw_image, width, height, rowstride);
+		gnome_print_rgbimage (gpc, (const guchar *) (char *)raw_image, width, height, rowstride);
 }
 
 static void
@@ -125,11 +125,11 @@ my_draw (GnomePrintContext *gpc, gint page)
 	gchar *t;
 	gchar *page_name;
 
-	font = gnome_font_find_closest ("Sans Regular", 18);
+	font = gnome_font_find_closest ((const guchar *) "Sans Regular", 18);
 	g_assert (font);
 
 	page_name = g_strdup_printf ("%d", page);
-	gnome_print_beginpage (gpc, page_name);
+	gnome_print_beginpage (gpc, (const guchar *) page_name);
 	g_free (page_name);
 
 	gnome_print_moveto (gpc, 1, 1);
@@ -139,7 +139,7 @@ my_draw (GnomePrintContext *gpc, gint page)
 	gnome_print_setfont (gpc, font);
 	gnome_print_moveto  (gpc, 200, 72);
 	t = g_strdup_printf ("Page: %d\n", page + 1);
-	gnome_print_show    (gpc, t);
+	gnome_print_show    (gpc, (const guchar *) t);
 	g_free (t);
 
 	my_print_image_from_disk (gpc);
@@ -165,7 +165,7 @@ my_print (GnomePrintJob *job, gboolean preview)
 		gnome_print_job_print (job);
 	} else {
 		my_status_bar_print ("Print previewing ...");
-		gtk_widget_show (gnome_print_job_preview_new (job, "Title goes here"));
+		gtk_widget_show (gnome_print_job_preview_new (job, (const guchar *) "Title goes here"));
 	}
 }
 
@@ -179,11 +179,11 @@ my_print_cb (void)
 	/* Create the objects */
 	g_assert (app->active_doc);
 	job    = gnome_print_job_new (app->active_doc->config);
-	dialog = gnome_print_dialog_new (job, "Sample print dialog",
+	dialog = gnome_print_dialog_new (job, (const guchar *) "Sample print dialog",
 					 GNOME_PRINT_DIALOG_RANGE | GNOME_PRINT_DIALOG_COPIES);
 	gnome_print_dialog_construct_range_page (GNOME_PRINT_DIALOG (dialog),
 						 GNOME_PRINT_RANGE_ALL | GNOME_PRINT_RANGE_SELECTION,
-						 1, 2, "A", "Lines");
+						 1, 2, (const guchar *) "A", (const guchar *) "Lines");
 
 	response = gnome_print_dialog_run (GNOME_PRINT_DIALOG (dialog));
 	switch (response) {
@@ -217,7 +217,6 @@ my_print_setup_cb (void)
 	GtkWidget *paper_selector;
 	GtkWidget *notebook;
 	GtkWidget *label;
-	gint response;
 
 	notebook = gtk_notebook_new ();
 
@@ -243,7 +242,7 @@ my_print_setup_cb (void)
 	gtk_widget_show_all (dialog);
 
 	
-	response = gtk_dialog_run (GTK_DIALOG (dialog));
+	gtk_dialog_run (GTK_DIALOG (dialog));
 	gtk_widget_destroy (GTK_WIDGET (dialog));
 }
 
@@ -273,9 +272,7 @@ my_font_dialog_cb (void)
 static void
 my_tree_cb (void)
 {
-	GtkWidget *dialog;
-
-	dialog = gpa_tree_viewer_new (GPA_NODE (gpa_root));
+	gpa_tree_viewer_new (GPA_NODE (gpa_root));
 }
 
 
@@ -370,10 +367,6 @@ my_app_load (void)
 
 	app->status_bar = glade_xml_get_widget (gui, "statusbar");
 	app->doc1 = my_new_doc ("doc1", gui);
-#if 0	
-	app->doc2 = my_new_doc ("doc2", gui);
-	app->doc3 = my_new_doc ("doc3", gui);
-#endif
 	app->active_doc = NULL;
 	gtk_widget_grab_focus (app->doc1->view);
 	

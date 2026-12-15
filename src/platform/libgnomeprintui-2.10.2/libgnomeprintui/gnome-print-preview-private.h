@@ -52,10 +52,10 @@ struct _GnomePrintPreviewClass {
 };
 
 #define GPP_COLOR_RGBA(color, ALPHA)              \
-                ((guint32) (ALPHA               | \
-                (((color).red   / 256) << 24)   | \
-                (((color).green / 256) << 16)   | \
-                (((color).blue  / 256) << 8)))
+                ((guint32) ((guint32) (ALPHA)          | \
+                (((guint32) (color).red   / 256) << 24)| \
+                (((guint32) (color).green / 256) << 16)| \
+                (((guint32) (color).blue  / 256) << 8)))
 
 G_END_DECLS
 

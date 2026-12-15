@@ -118,7 +118,7 @@ gpa_tree_viewer_info_refresh (GPANode *node, guint flags, GpaTreeViewer *gtv)
 	gchar *value = NULL;
 	gchar *ref_count;
 	
-	gtk_entry_set_text (GTK_ENTRY (gtv->id),   gpa_node_id (node));
+	gtk_entry_set_text (GTK_ENTRY (gtv->id),   (const gchar *) gpa_node_id (node));
 	gtk_entry_set_text (GTK_ENTRY (gtv->type), G_OBJECT_TYPE_NAME (node));
 
 	location = g_strdup_printf ("0x%x", GPOINTER_TO_UINT (node));
@@ -126,7 +126,7 @@ gpa_tree_viewer_info_refresh (GPANode *node, guint flags, GpaTreeViewer *gtv)
 	g_free (location);
 
 	if (GPA_NODE_GET_CLASS (node)->get_value)
-		value    = gpa_node_get_value (node);
+		value    = (gchar *) gpa_node_get_value (node);
 
 	if (value) {
 		gtk_entry_set_text (GTK_ENTRY (gtv->value),    value);
@@ -173,7 +173,7 @@ gpa_tree_viewer_table_append (GtkTable *table, const guchar *text, guint pos)
 	GtkWidget *label;
 	GtkWidget *entry;
 	
-	label = gtk_label_new (text);
+	label = gtk_label_new ((const gchar *) text);
 	gtk_table_attach_defaults (table, label, 0, 1, pos, pos + 1);
 	entry = gtk_entry_new ();
 	gtk_editable_set_editable (GTK_EDITABLE (entry), FALSE);	
@@ -190,11 +190,11 @@ gpa_tree_viewer_info (GpaTreeViewer *gtv)
 
 	table = (GtkTable *) gtk_table_new (0, 0, FALSE);
 
-	gtv->id        = gpa_tree_viewer_table_append (table, "Id:",       0);
-	gtv->type      = gpa_tree_viewer_table_append (table, "Type:",     1);
-	gtv->value     = gpa_tree_viewer_table_append (table, "Value:",    2);
-	gtv->location  = gpa_tree_viewer_table_append (table, "Location:", 3);
-	gtv->ref_count = gpa_tree_viewer_table_append (table, "RefCount:", 4);
+	gtv->id        = gpa_tree_viewer_table_append (table, (const guchar *) "Id:",       0);
+	gtv->type      = gpa_tree_viewer_table_append (table, (const guchar *) "Type:",     1);
+	gtv->value     = gpa_tree_viewer_table_append (table, (const guchar *) "Value:",    2);
+	gtv->location  = gpa_tree_viewer_table_append (table, (const guchar *) "Location:", 3);
+	gtv->ref_count = gpa_tree_viewer_table_append (table, (const guchar *) "RefCount:", 4);
 
 	frame = gtk_frame_new ("Node Info");
 	gtk_container_set_border_width (GTK_CONTAINER (frame), 12);

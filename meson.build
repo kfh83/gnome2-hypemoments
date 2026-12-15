@@ -49,6 +49,7 @@ foreach component : [
 	'control-center',
 	'gnome2-user-docs',
 	'libgnomeprint',
+	'libgnomeprintui',
 ]
 	subproject(component)
 endforeach

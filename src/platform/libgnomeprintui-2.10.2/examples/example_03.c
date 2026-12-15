@@ -36,14 +36,14 @@ my_draw (GnomePrintContext *gpc)
 	GnomeFont *font;
 	gint i;
 	
-	font = gnome_font_find_closest ("Helvetica", 12);
+	font = gnome_font_find_closest ((const guchar *) "Helvetica", 12);
 	
-	gnome_print_beginpage (gpc, "1");
+	gnome_print_beginpage (gpc, (const guchar *) "1");
 	gnome_print_setfont (gpc, font);
 
 	for (i = 0; i < 100; i++) {
 		gnome_print_moveto (gpc, 100, 100);
-		gnome_print_show (gpc, "This is example_03.c which uses GnomeFont\n");
+		gnome_print_show (gpc, (const guchar *) "This is example_03.c which uses GnomeFont\n");
 	}
 	
 	gnome_print_showpage (gpc);
@@ -72,8 +72,6 @@ my_print (void)
 int
 main (int argc, char * argv[])
 {
-	g_type_init ();
-	
 	my_print ();
 
 	g_print ("Done...\n");

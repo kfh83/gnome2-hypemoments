@@ -33,8 +33,8 @@
 #include <libgnomeprint/private/gpa-node-private.h>
 #include <libgnomeprint/private/gpa-key.h>
 
-static void gpa_checkbutton_class_init (GPACheckbuttonClass *klass);
-static void gpa_checkbutton_init (GPACheckbutton *selector);
+static void gpa_checkbutton_class_init (gpointer g_class, gpointer class_data);
+static void gpa_checkbutton_init (GTypeInstance *instance, gpointer g_class);
 static void gpa_checkbutton_finalize (GObject *object);
 static gint gpa_checkbutton_construct (GPAWidget *widget);
 
@@ -45,25 +45,29 @@ static GPAWidgetClass *parent_class;
 GType
 gpa_checkbutton_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPACheckbuttonClass),
 			NULL, NULL,
-			(GClassInitFunc) gpa_checkbutton_class_init,
+			gpa_checkbutton_class_init,
 			NULL, NULL,
 			sizeof (GPACheckbutton),
 			0,
-			(GInstanceInitFunc) gpa_checkbutton_init,
+			gpa_checkbutton_init,
+			NULL
 		};
-		type = g_type_register_static (GPA_TYPE_WIDGET, "GPACheckbutton", &info, 0);
+		GType type = g_type_register_static (GPA_TYPE_WIDGET, "GPACheckbutton", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gpa_checkbutton_class_init (GPACheckbuttonClass *klass)
+gpa_checkbutton_class_init (gpointer g_class, gpointer class_data)
 {
+	GPACheckbuttonClass *klass = (GPACheckbuttonClass *) g_class;
+
 	GObjectClass *object_class;
 	GPAWidgetClass *gpa_class;
 
@@ -77,7 +81,7 @@ gpa_checkbutton_class_init (GPACheckbuttonClass *klass)
 }
 
 static void
-gpa_checkbutton_init (GPACheckbutton *c)
+gpa_checkbutton_init (GTypeInstance *instance, gpointer g_class)
 {
 	/* Empty */
 }
@@ -123,11 +127,11 @@ gpa_checkbutton_update (GPACheckbutton *c)
 
 	/* FIXME use gpa_node_get_boolean */
 	if (v &&
-	    (!g_ascii_strcasecmp (v, "true") ||
-	     !g_ascii_strcasecmp (v, "yes") ||
-	     !g_ascii_strcasecmp (v, "y") ||
-	     !g_ascii_strcasecmp (v, "yes") ||
-	     (atoi (v) != 0))) {
+	    (!g_ascii_strcasecmp ((const gchar *) v, "true") ||
+	     !g_ascii_strcasecmp ((const gchar *) v, "yes") ||
+	     !g_ascii_strcasecmp ((const gchar *) v, "y") ||
+	     !g_ascii_strcasecmp ((const gchar *) v, "yes") ||
+	     (atoi ((const gchar *) v) != 0))) {
 		state = TRUE;
 	}
 	g_free (v);
@@ -157,7 +161,7 @@ gpa_checkbutton_state_modified_cb (GPANode *node, guint flags, GPACheckbutton *c
 static void
 gpa_checkbutton_connect (GPACheckbutton *c)
 {
-	c->node    = gpa_node_lookup (c->config, c->path);
+	c->node    = gpa_node_lookup (c->config, (const guchar *) c->path);
 	c->handler = g_signal_connect (G_OBJECT (c->node), "modified", (GCallback)
 				       gpa_checkbutton_state_modified_cb, c);
 }
@@ -173,7 +177,7 @@ gpa_checkbutton_toggled_cb (GtkToggleButton *button, GPACheckbutton *c)
 		return;
 
 	c->updating = TRUE;
-	gpa_node_set_value (c->node, state ? "true" : "false");
+	gpa_node_set_value (c->node, (const guchar *) (state ? "true" : "false"));
 	c->updating = FALSE;
 }
 
@@ -216,11 +220,11 @@ gpa_checkbutton_new (GnomePrintConfig *config,
 	GtkButton *b;
 
 	c = gpa_widget_new (GPA_TYPE_CHECKBUTTON, NULL);
-	GPA_CHECKBUTTON (c)->path = g_strdup (path);
+	GPA_CHECKBUTTON (c)->path = g_strdup ((const gchar *) path);
 	gpa_widget_construct (GPA_WIDGET (c), config);
 	b = GTK_BUTTON (GPA_CHECKBUTTON (c)->checkbox);
 	gtk_button_set_use_underline (b, TRUE);
-	gtk_button_set_label (b, label);
+	gtk_button_set_label (b, (const gchar *) label);
 			    
 	return c;
 }

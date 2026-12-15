@@ -34,8 +34,8 @@
 #include <libgnomeprint/private/gpa-node-private.h>
 #include <libgnomeprint/private/gpa-key.h>
 
-static void gpa_radiobutton_class_init (GPARadiobuttonClass *klass);
-static void gpa_radiobutton_init (GPARadiobutton *selector);
+static void gpa_radiobutton_class_init (gpointer g_class, gpointer class_data);
+static void gpa_radiobutton_init (GTypeInstance *instance, gpointer g_class);
 static void gpa_radiobutton_finalize (GObject *object);
 static gint gpa_radiobutton_construct (GPAWidget *widget);
 
@@ -46,25 +46,29 @@ static GPAWidgetClass *parent_class;
 GType
 gpa_radiobutton_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPARadiobuttonClass),
 			NULL, NULL,
-			(GClassInitFunc) gpa_radiobutton_class_init,
+			gpa_radiobutton_class_init,
 			NULL, NULL,
 			sizeof (GPARadiobutton),
 			0,
-			(GInstanceInitFunc) gpa_radiobutton_init,
+			gpa_radiobutton_init,
+			NULL
 		};
-		type = g_type_register_static (GPA_TYPE_WIDGET, "GPARadiobutton", &info, 0);
+		GType type = g_type_register_static (GPA_TYPE_WIDGET, "GPARadiobutton", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gpa_radiobutton_class_init (GPARadiobuttonClass *klass)
+gpa_radiobutton_class_init (gpointer g_class, gpointer class_data)
 {
+	GPARadiobuttonClass *klass = (GPARadiobuttonClass *) g_class;
+
 	GObjectClass *object_class;
 	GPAWidgetClass *gpa_class;
 
@@ -78,7 +82,7 @@ gpa_radiobutton_class_init (GPARadiobuttonClass *klass)
 }
 
 static void
-gpa_radiobutton_init (GPARadiobutton *c)
+gpa_radiobutton_init (GTypeInstance *instance, gpointer g_class)
 {
 	/* Empty */
 }
@@ -127,7 +131,7 @@ gpa_radiobutton_update (GPARadiobutton *c)
 		gchar *id;
 		id = g_object_get_data (G_OBJECT (list->data), "id");
 		g_assert (id);
-		if (strcmp (id, value) == 0) {
+		if (strcmp (id, (const gchar *) value) == 0) {
 			c->updating = TRUE;
 			gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (list->data), TRUE);
 			c->updating = FALSE;
@@ -151,7 +155,7 @@ gpa_radiobutton_state_modified_cb (GPANode *node, guint flags, GPARadiobutton *r
 static void
 gpa_radiobutton_connect (GPARadiobutton *c)
 {
-	c->node    = gpa_node_lookup (c->config, c->path);
+	c->node    = gpa_node_lookup (c->config, (const guchar *) c->path);
 	c->handler = g_signal_connect (G_OBJECT (c->node), "modified", (GCallback)
 				       gpa_radiobutton_state_modified_cb, c);
 }
@@ -173,7 +177,7 @@ gpa_radiobutton_toggled_cb (GtkToggleButton *button, GPARadiobutton *c)
 	c->updating = TRUE;
 	id = g_object_get_data (G_OBJECT (button), "id");
 	g_assert (id);
-	gpa_node_set_value (c->node, id);
+	gpa_node_set_value (c->node, (const guchar *) id);
 	c->updating = FALSE;
 }
 
@@ -231,7 +235,7 @@ gpa_radiobutton_new (GnomePrintConfig *config,
 	GtkWidget *c;
 
 	c = gpa_widget_new (GPA_TYPE_RADIOBUTTON, NULL);
-	GPA_RADIOBUTTON (c)->path = g_strdup (path);
+	GPA_RADIOBUTTON (c)->path = g_strdup ((const gchar *) path);
 	GPA_RADIOBUTTON (c)->options = options;
 	gpa_widget_construct (GPA_WIDGET (c), config);
 			    

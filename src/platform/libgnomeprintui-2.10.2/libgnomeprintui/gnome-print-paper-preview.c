@@ -49,8 +49,8 @@ struct _GnomePaperPreviewClass {
 	GtkHBoxClass parent_class;
 };
 
-static void gnome_paper_preview_class_init (GnomePaperPreviewClass *klass);
-static void gnome_paper_preview_init (GnomePaperPreview *preview);
+static void gnome_paper_preview_class_init (gpointer g_class, gpointer class_data);
+static void gnome_paper_preview_init (GTypeInstance *instance, gpointer g_class);
 static void gnome_paper_preview_finalize (GObject *object);
 
 static void gnome_paper_preview_size_allocate (GtkWidget *widget, GtkAllocation *allocation);
@@ -60,27 +60,29 @@ static GtkHBoxClass *preview_parent_class;
 GType
 gnome_paper_preview_get_type (void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GnomePaperPreviewClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_paper_preview_class_init,
+			gnome_paper_preview_class_init,
 			NULL, NULL,
 			sizeof (GnomePaperPreview),
 			0,
-			(GInstanceInitFunc) gnome_paper_preview_init
+			gnome_paper_preview_init,
+			NULL
 		};
-		type = g_type_register_static (GTK_TYPE_HBOX, "GnomePaperPreview", &info, 0);
+		GType type = g_type_register_static (GTK_TYPE_HBOX, "GnomePaperPreview", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gnome_paper_preview_class_init (GnomePaperPreviewClass *klass)
+gnome_paper_preview_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomePaperPreviewClass *klass = (GnomePaperPreviewClass *) g_class;
+
 	GObjectClass *object_class;
 	GtkWidgetClass *widget_class;
 
@@ -95,8 +97,10 @@ gnome_paper_preview_class_init (GnomePaperPreviewClass *klass)
 }
 
 static void
-gnome_paper_preview_init (GnomePaperPreview *preview)
+gnome_paper_preview_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomePaperPreview *preview = (GnomePaperPreview *) instance;
+
 	preview->item   = NULL;
 	preview->canvas = NULL;
 	preview->config = NULL;

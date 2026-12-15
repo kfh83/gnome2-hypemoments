@@ -17,10 +17,10 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  *
  *  Authors:
- *    Lutz Müller <lutz@users.sourceforge.net>
+ *    Lutz MÃ¼ller <lutz@users.sourceforge.net>
  *    Chema Celorio <chema@ximian.com>
  *
- *  Copyright (C) 2004 Lutz Müller
+ *  Copyright (C) 2004 Lutz MÃ¼ller
  *  Copyright (C) 2003 Ximian, Inc. 
  *
  */
@@ -41,8 +41,8 @@
 #include <ctype.h>
 #include <math.h>
 
-static void gpa_spinbutton_class_init (GPASpinbuttonClass *klass);
-static void gpa_spinbutton_init (GPASpinbutton *selector);
+static void gpa_spinbutton_class_init (gpointer g_class, gpointer class_data);
+static void gpa_spinbutton_init (GTypeInstance *instance, gpointer g_class);
 static void gpa_spinbutton_finalize (GObject *object);
 static gint gpa_spinbutton_construct (GPAWidget *widget);
 
@@ -53,25 +53,29 @@ static GPAWidgetClass *parent_class;
 GType
 gpa_spinbutton_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPASpinbuttonClass),
 			NULL, NULL,
-			(GClassInitFunc) gpa_spinbutton_class_init,
+			gpa_spinbutton_class_init,
 			NULL, NULL,
 			sizeof (GPASpinbutton),
 			0,
-			(GInstanceInitFunc) gpa_spinbutton_init,
+			gpa_spinbutton_init,
+			NULL
 		};
-		type = g_type_register_static (GPA_TYPE_WIDGET, "GPASpinbutton", &info, 0);
+		GType type = g_type_register_static (GPA_TYPE_WIDGET, "GPASpinbutton", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gpa_spinbutton_class_init (GPASpinbuttonClass *klass)
+gpa_spinbutton_class_init (gpointer g_class, gpointer class_data)
 {
+	GPASpinbuttonClass *klass = (GPASpinbuttonClass *) g_class;
+
 	GObjectClass *object_class;
 	GPAWidgetClass *gpa_class;
 
@@ -85,15 +89,17 @@ gpa_spinbutton_class_init (GPASpinbuttonClass *klass)
 }
 
 static void
-gpa_spinbutton_init (GPASpinbutton *c)
+gpa_spinbutton_init (GTypeInstance *instance, gpointer g_class)
 {
+	GPASpinbutton *c = (GPASpinbutton *) instance;
+
 	c->factor = 1.;
 }
 
 static void
 gpa_spinbutton_connect (GPASpinbutton *s)
 {
-	s->node    = gpa_node_lookup (s->config, s->path);
+	s->node    = gpa_node_lookup (s->config, (const guchar *) s->path);
 	s->handler = g_signal_connect (G_OBJECT (s->node), "modified",
 			G_CALLBACK (gpa_spinbutton_state_modified_cb), s);
 }
@@ -167,7 +173,7 @@ gpa_spinbutton_load (GPASpinbutton *s)
 	v = gpa_node_get_value (s->node);
 	if (v) {
 		gchar *stupid_gcc = NULL; /* kludge around silly strict-aliasing warning */
-		s->value = g_ascii_strtod (v, &stupid_gcc);
+		s->value = g_ascii_strtod ((const gchar *) v, &stupid_gcc);
 		e = (guchar *)stupid_gcc;
 
 		if ((errno == 0) && (e != v)) {
@@ -178,7 +184,7 @@ gpa_spinbutton_load (GPASpinbutton *s)
 				if (u) gnome_print_convert_distance (
 					&s->value, u, GNOME_PRINT_PS_UNIT);
 				if (u && !s->unit)
-					gpa_spinbutton_set_unit (s, u->abbr);
+					gpa_spinbutton_set_unit (s, (const gchar *) u->abbr);
 			}
 		}
 		g_free (v);
@@ -221,7 +227,7 @@ gpa_spinbutton_save (GPASpinbutton *s)
 		g_ascii_dtostr (buf, sizeof (buf), s->value * s->factor);
 		v = g_strdup_printf ("%s %s", buf, s->unit);
 	}
-	gpa_node_set_value (s->node, v);
+	gpa_node_set_value (s->node, (const guchar *) v);
 	g_free (v);
 
 	s->saving = FALSE;
@@ -266,7 +272,7 @@ gpa_spinbutton_construct (GPAWidget *gpaw)
 
 	/* Create the spinbutton */
 	a = GTK_ADJUSTMENT (gtk_adjustment_new (s->lower, s->lower,
-		s->upper, s->step_increment, s->page_increment, s->page_size));
+		s->upper, s->step_increment, s->page_increment, 0.0));
 	s->spinbutton = gtk_spin_button_new (a, s->climb_rate, s->digits);
 	gtk_widget_show (s->spinbutton);
 	gtk_container_add (GTK_CONTAINER (s), s->spinbutton);
@@ -289,7 +295,7 @@ gpa_spinbutton_new (GnomePrintConfig *config,
 
 	/* If the node does not exist, create it. */
 	if (!gpa_node_lookup (GNOME_PRINT_CONFIG_NODE (config), path))
-		gpa_key_insert (GNOME_PRINT_CONFIG_NODE (config), path, "");
+		gpa_key_insert (GNOME_PRINT_CONFIG_NODE (config), path, (const guchar *) "");
 
 	c = gpa_widget_new (GPA_TYPE_SPINBUTTON, NULL);
 	GPA_SPINBUTTON (c)->lower = lower;
@@ -299,7 +305,7 @@ gpa_spinbutton_new (GnomePrintConfig *config,
 	GPA_SPINBUTTON (c)->page_size = page_size;
 	GPA_SPINBUTTON (c)->climb_rate = climb_rate;
 	GPA_SPINBUTTON (c)->digits = digits;
-	GPA_SPINBUTTON (c)->path = g_strdup (path);
+	GPA_SPINBUTTON (c)->path = g_strdup ((const gchar *) path);
 	gpa_widget_construct (GPA_WIDGET (c), config);
 
 	return c;
@@ -312,12 +318,12 @@ typedef struct {
 } GPASpinbuttonProps;
                                                                                 
 static const GPASpinbuttonProps props[] = {
-	{N_("%"), 0, 1.0},         /* Percent must be first */
-	{N_("Pt"), 1, 1.0},
-	{N_("mm"), 1, 1.0},
-	{N_("cm"), 2, 0.5},
-	{N_("m"),  3, 0.01},
-	{N_("in"), 2, 0.25},
+	{(guchar *) N_("%"), 0, 1.0},         /* Percent must be first */
+	{(guchar *) N_("Pt"), 1, 1.0},
+	{(guchar *) N_("mm"), 1, 1.0},
+	{(guchar *) N_("cm"), 2, 0.5},
+	{(guchar *) N_("m"),  3, 0.01},
+	{(guchar *) N_("in"), 2, 0.25},
 	{NULL,     2, 1.0}          /* Default must be last */
 };
 
@@ -336,11 +342,11 @@ gpa_spinbutton_set_unit (GPASpinbutton *s, const gchar *unit)
                  s->unit = g_strdup ("%");
 		 s->factor = 100.;
 	} else {
-		u = gnome_print_unit_get_by_abbreviation (unit);
-		if (!u) u = gnome_print_unit_get_by_name (unit);
+		u = gnome_print_unit_get_by_abbreviation ((const guchar *) unit);
+		if (!u) u = gnome_print_unit_get_by_name ((const guchar *) unit);
 		if (u) {
 			g_free (s->unit);
-			s->unit = g_strdup (u->abbr);
+			s->unit = g_strdup ((const gchar *) u->abbr);
 			s->factor = 1. / u->unittobase;
 		}
 	}
@@ -359,7 +365,7 @@ gpa_spinbutton_update (GPASpinbutton *s)
 
 	if (s->unit && !strcmp (s->unit, "%")) i = 0;
 	else for (i = 1; props[i].abbr != NULL; i++)
-		if (s->unit && !strcmp (s->unit, props[i].abbr)) break;
+		if (s->unit && !strcmp (s->unit, (const gchar *) props[i].abbr)) break;
 
 	/* Update the adjustment */
 	a = gtk_spin_button_get_adjustment (GTK_SPIN_BUTTON (s->spinbutton));

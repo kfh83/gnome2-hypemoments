@@ -33,8 +33,8 @@
 #include <libgnomeprint/private/gpa-node-private.h>
 #include <libgnomeprint/private/gpa-key.h>
 
-static void gpa_p2f_class_init (GPAPrintToFileClass *klass);
-static void gpa_p2f_init (GPAPrintToFile *selector);
+static void gpa_p2f_class_init (gpointer g_class, gpointer class_data);
+static void gpa_p2f_init (GTypeInstance *instance, gpointer g_class);
 static void gpa_p2f_finalize (GObject *object);
 static gint gpa_p2f_construct (GPAWidget *widget);
 
@@ -45,25 +45,29 @@ static GPAWidgetClass *parent_class;
 GType
 gpa_p2f_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPAPrintToFileClass),
 			NULL, NULL,
-			(GClassInitFunc) gpa_p2f_class_init,
+			gpa_p2f_class_init,
 			NULL, NULL,
 			sizeof (GPAPrintToFile),
 			0,
-			(GInstanceInitFunc) gpa_p2f_init,
+			gpa_p2f_init,
+			NULL
 		};
-		type = g_type_register_static (GPA_TYPE_WIDGET, "GPAPrintToFile", &info, 0);
+		GType type = g_type_register_static (GPA_TYPE_WIDGET, "GPAPrintToFile", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gpa_p2f_class_init (GPAPrintToFileClass *klass)
+gpa_p2f_class_init (gpointer g_class, gpointer class_data)
 {
+	GPAPrintToFileClass *klass = (GPAPrintToFileClass *) g_class;
+
 	GObjectClass *object_class;
 	GPAWidgetClass *gpa_class;
 
@@ -77,7 +81,7 @@ gpa_p2f_class_init (GPAPrintToFileClass *klass)
 }
 
 static void
-gpa_p2f_init (GPAPrintToFile *c)
+gpa_p2f_init (GTypeInstance *instance, gpointer g_class)
 {
 	/* Empty */
 }
@@ -132,11 +136,11 @@ gpa_p2f_checkbox_update (GPAPrintToFile *p2f)
 
 	/* FIXME use gpa_node_get_boolean (Chema) */
 	if (v &&
-	    (!g_ascii_strcasecmp (v, "true") ||
-	     !g_ascii_strcasecmp (v, "yes") ||
-	     !g_ascii_strcasecmp (v, "y") ||
-	     !g_ascii_strcasecmp (v, "yes") ||
-	     (atoi (v) != 0))) {
+	    (!g_ascii_strcasecmp ((const gchar *) v, "true") ||
+	     !g_ascii_strcasecmp ((const gchar *) v, "yes") ||
+	     !g_ascii_strcasecmp ((const gchar *) v, "y") ||
+	     !g_ascii_strcasecmp ((const gchar *) v, "yes") ||
+	     (atoi ((const gchar *) v) != 0))) {
 		state = TRUE;
 	}
 	g_free (v);
@@ -157,7 +161,7 @@ gpa_p2f_entry_update (GPAPrintToFile *w)
 	v = gpa_node_get_value (w->node_output);
 
 	w->updating = TRUE;
-	gtk_entry_set_text (GTK_ENTRY (w->entry), v);
+	gtk_entry_set_text (GTK_ENTRY (w->entry), (const gchar *) v);
 	w->updating = FALSE;
 
 	g_free (v);
@@ -184,10 +188,10 @@ gpa_p2f_state_modified_cb (GPANode *node, guint flags, GPAPrintToFile *p2f)
 static void
 gpa_p2f_connect (GPAPrintToFile *c)
 {
-	c->node    = gpa_node_lookup (c->config, "Settings.Output.Job.PrintToFile");
+	c->node    = gpa_node_lookup (c->config, (const guchar *) "Settings.Output.Job.PrintToFile");
 	c->handler = g_signal_connect (G_OBJECT (c->node), "modified", (GCallback)
 				       gpa_p2f_state_modified_cb, c);
-	c->node_output    = gpa_node_lookup (c->config, "Settings.Output.Job.Filename");
+	c->node_output    = gpa_node_lookup (c->config, (const guchar *) "Settings.Output.Job.Filename");
 	c->handler_output = g_signal_connect (G_OBJECT (c->node_output), "modified", (GCallback)
 					      gpa_p2f_file_modified_cb, c);
 }
@@ -204,7 +208,7 @@ gpa_p2f_checkbox_toggled_cb (GtkToggleButton *button, GPAPrintToFile *c)
 		return;
 
 	c->updating = TRUE;
-	gpa_node_set_value (c->node, state ? "True" : "False");
+	gpa_node_set_value (c->node, (const guchar *) (state ? "True" : "False"));
 	c->updating = FALSE;
 }
 
@@ -219,7 +223,7 @@ gpa_p2f_entry_changed_cb (GtkEntry *entry, GPAPrintToFile *c)
 	entry_txt = gtk_entry_get_text (GTK_ENTRY (c->entry));
 
 	c->updating = TRUE;
-	gpa_node_set_value (c->node_output, entry_txt);
+	gpa_node_set_value (c->node_output, (const guchar *) entry_txt);
 	c->updating = FALSE;
 }
 

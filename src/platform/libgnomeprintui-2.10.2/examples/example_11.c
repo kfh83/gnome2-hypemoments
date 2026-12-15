@@ -81,7 +81,7 @@ my_print (GnomePrintJob *job, gboolean preview)
 	if (!preview) {
 		gnome_print_job_print (job);
 	} else {
-		gtk_widget_show (gnome_print_job_preview_new (job, "Title goes here"));
+		gtk_widget_show (gnome_print_job_preview_new (job, (const guchar *) "Title goes here"));
 	}
 
 	g_object_unref (G_OBJECT (job));
@@ -97,7 +97,7 @@ main (int argc, char * argv[])
 	gtk_init (&argc, &argv);
 
 	job    = gnome_print_job_new (NULL);
-	dialog = gnome_print_dialog_new (job, "Sample print dialog", 0);
+	dialog = gnome_print_dialog_new (job, (const guchar *) "Sample print dialog", 0);
 
 	/* Run the dialog */
 	response = gtk_dialog_run (GTK_DIALOG (dialog));

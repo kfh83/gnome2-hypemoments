@@ -54,28 +54,28 @@ enum {
 	PROP_PRINT_CONFIG
 };
 
-static void gnome_print_config_dialog_class_init (GnomePrintConfigDialogClass *class);
-static void gnome_print_config_dialog_init (GnomePrintConfigDialog *dialog);
+static void gnome_print_config_dialog_class_init (gpointer g_class, gpointer class_data);
+static void gnome_print_config_dialog_init (GTypeInstance *instance, gpointer g_class);
 
 static GtkDialogClass *parent_class;
 
 GType
 gnome_print_config_dialog_get_type (void)
-{	static GType type = 0;
-	if (!type) {
+{	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GnomePrintConfigDialogClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_print_config_dialog_class_init,
+			gnome_print_config_dialog_class_init,
 			NULL, NULL,
 			sizeof (GnomePrintConfigDialog),
 			0,
-			(GInstanceInitFunc) gnome_print_config_dialog_init,
-			NULL,
-		};
-		type = g_type_register_static (GTK_TYPE_DIALOG, "GnomePrintConfigDialog", &info, 0);
+			gnome_print_config_dialog_init,
+			NULL,};
+		GType type = g_type_register_static (GTK_TYPE_DIALOG, "GnomePrintConfigDialog", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
@@ -118,8 +118,10 @@ gnome_print_config_dialog_set_property (GObject      *object,
 }
 
 static void
-gnome_print_config_dialog_class_init (GnomePrintConfigDialogClass *class)
+gnome_print_config_dialog_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomePrintConfigDialogClass *class = (GnomePrintConfigDialogClass *) g_class;
+
 	GtkObjectClass *object_class;
 	
 	object_class = (GtkObjectClass *) class;
@@ -138,7 +140,7 @@ gnome_print_config_dialog_class_init (GnomePrintConfigDialogClass *class)
 }
 
 static void
-gnome_print_config_dialog_init (GnomePrintConfigDialog *gpd)
+gnome_print_config_dialog_init (GTypeInstance *instance, gpointer g_class)
 {
 	/* Empty */
 }
@@ -150,10 +152,10 @@ gp_config_dialog_read_from_config (GnomePrintConfigDialog *gpd)
 
 	if (gpd->config != NULL &&
 	    gnome_print_config_get_boolean (gpd->config, 
-					    GNOME_PRINT_KEY_DUPLEX, &duplex)) {
+					    (const guchar *) GNOME_PRINT_KEY_DUPLEX, &duplex)) {
 		gboolean tumble = FALSE;
 		gnome_print_config_get_boolean (gpd->config, 
-			GNOME_PRINT_KEY_TUMBLE, &tumble);
+			(const guchar *) GNOME_PRINT_KEY_TUMBLE, &tumble);
 		gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (gpd->duplex), duplex);
 		gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (gpd->tumble), tumble);	
 		gtk_widget_show (gpd->duplex);
@@ -186,7 +188,7 @@ duplex_toggled (GtkWidget *widget, GnomePrintConfigDialog *gpd)
 
 	if (widget != NULL && gpd->config)
 		gnome_print_config_set_boolean (gpd->config, 
-						GNOME_PRINT_KEY_DUPLEX, 
+						(const guchar *) GNOME_PRINT_KEY_DUPLEX, 
 						duplex);
 }
 
@@ -204,7 +206,7 @@ tumble_toggled (GtkWidget *widget, GnomePrintConfigDialog *gpd)
 
 	if (widget != NULL && gpd->config) 
 		gnome_print_config_set_boolean (gpd->config, 
-						GNOME_PRINT_KEY_TUMBLE, 
+						(const guchar *) GNOME_PRINT_KEY_TUMBLE, 
 						tumble);
 }
 
@@ -249,14 +251,14 @@ gnome_print_config_dialog_construct (GnomePrintConfigDialog *gpd)
 	g_return_if_fail (GNOME_IS_PRINT_CONFIG_DIALOG (gpd));
 
 	gtk_window_set_title (GTK_WINDOW (gpd), 
-			      (const guchar *) _("Default Settings"));
+			      (const gchar *) (const guchar *) _("Default Settings"));
 
 	if (gpd->config) {
 		GtkWidget *table;
 		AtkObject *atko;
 		guchar  *title;
 
-		title = gnome_print_config_get (gpd->config, "Printer");
+		title = gnome_print_config_get (gpd->config, (const guchar *) "Printer");
 		if (title) {
 			gtk_window_set_title (GTK_WINDOW (gpd), 
 					      (const gchar *) title);
@@ -331,7 +333,7 @@ gnome_print_config_dialog_construct (GnomePrintConfigDialog *gpd)
 						   0, 1, 2, 3);
 			
 			menu = gpa_option_menu_new (gpd->config, 
-						    GNOME_PRINT_KEY_HOLD);
+						    (const guchar *) GNOME_PRINT_KEY_HOLD);
 			gtk_widget_show(menu);
 			gtk_table_attach_defaults (GTK_TABLE (table), menu, 
 						   1, 2, 2, 3);

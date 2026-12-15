@@ -35,7 +35,7 @@
 static void
 my_draw (GnomePrintContext *gpc)
 {
-	gnome_print_beginpage (gpc, "1");
+	gnome_print_beginpage (gpc, (const guchar *) "1");
 
 	gnome_print_moveto (gpc, 100, 100);
 	gnome_print_lineto (gpc, 200, 200);
@@ -53,8 +53,8 @@ my_set_names (GnomePrintJob *job)
 	config = gnome_print_job_get_config (job);
 
 	/* Set the printer */
-	gnome_print_config_set (config, "Printer", "GENERIC");
-	printer = gnome_print_config_get (config, "Printer");
+	gnome_print_config_set (config, (const guchar *) "Printer", (const guchar *) "GENERIC");
+	printer = (gchar *) gnome_print_config_get (config, (const guchar *) "Printer");
 	if (strcmp (printer, "GENERIC") != 0) {
 		g_warning ("Could not set printer to GENERIC Postscript");
 		return;
@@ -62,7 +62,7 @@ my_set_names (GnomePrintJob *job)
 	g_free (printer);
 	
 	gnome_print_job_print_to_file (job, "output_05.ps");
-	gnome_print_config_set (config, GNOME_PRINT_KEY_DOCUMENT_NAME, "Sample gnome-print document");
+	gnome_print_config_set (config, (const guchar *) GNOME_PRINT_KEY_DOCUMENT_NAME, (const guchar *) "Sample gnome-print document");
 }
 
 static void
@@ -73,7 +73,7 @@ my_dump_orientation (GnomePrintJob *job)
 
 	config = gnome_print_job_get_config (job);
 
-	orientation = gnome_print_config_get (config, GNOME_PRINT_KEY_ORIENTATION);
+	orientation = (gchar *) gnome_print_config_get (config, (const guchar *) GNOME_PRINT_KEY_ORIENTATION);
 	g_print ("Orientation is: %s\n", orientation);
 	if (orientation)
 		g_free (orientation);
@@ -103,8 +103,6 @@ my_print (void)
 int
 main (int argc, char * argv[])
 {
-	g_type_init ();
-	
 	my_print ();
 
 	g_print ("Done...\n");

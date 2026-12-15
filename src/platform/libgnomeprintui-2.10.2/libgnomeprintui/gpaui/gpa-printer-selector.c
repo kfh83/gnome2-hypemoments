@@ -38,8 +38,8 @@
 #include <libgnomeprint/private/gpa-root.h>
 #include <libgnomeprint/private/gpa-config.h>
 
-static void gpa_printer_selector_class_init (GPAPrinterSelectorClass *klass);
-static void gpa_printer_selector_init (GPAPrinterSelector *selector);
+static void gpa_printer_selector_class_init (gpointer g_class, gpointer class_data);
+static void gpa_printer_selector_init (GTypeInstance *instance, gpointer g_class);
 static void gpa_printer_selector_finalize (GObject *object);
 
 static gboolean gpa_printer_selector_construct (GPAWidget *gpa);
@@ -90,25 +90,29 @@ static GPAWidgetClass *parent_class;
 GType
 gpa_printer_selector_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPAPrinterSelectorClass),
 			NULL, NULL,
-			(GClassInitFunc) gpa_printer_selector_class_init,
+			gpa_printer_selector_class_init,
 			NULL, NULL,
 			sizeof (GPAPrinterSelector),
 			0,
-			(GInstanceInitFunc) gpa_printer_selector_init
+			gpa_printer_selector_init,
+			NULL
 		};
-		type = g_type_register_static (GPA_TYPE_WIDGET, "GPAPrinterSelector", &info, 0);
+		GType type = g_type_register_static (GPA_TYPE_WIDGET, "GPAPrinterSelector", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gpa_printer_selector_class_init (GPAPrinterSelectorClass *klass)
+gpa_printer_selector_class_init (gpointer g_class, gpointer class_data)
 {
+	GPAPrinterSelectorClass *klass = (GPAPrinterSelectorClass *) g_class;
+
 	GObjectClass *object_class;
 	GPAWidgetClass *gpa_class;
 
@@ -121,8 +125,10 @@ gpa_printer_selector_class_init (GPAPrinterSelectorClass *klass)
 }
 
 static void
-gpa_printer_selector_init (GPAPrinterSelector *ps)
+gpa_printer_selector_init (GTypeInstance *instance, gpointer g_class)
 {
+	GPAPrinterSelector *ps = (GPAPrinterSelector *) instance;
+
 	GtkCellRenderer *rend;
 	GtkTreeSelection *selection;
 	GtkTreeViewColumn *col;
@@ -233,7 +239,12 @@ printer_has_queue (GPAPrinter *printer)
 	gboolean ret;
 
 	settings = gpa_printer_get_default_settings (GPA_PRINTER (printer));
-	backend = gpa_node_get_path_value (settings, "Transport.Backend");
+	if (settings == NULL)
+		return FALSE;
+	backend = (gchar *) gpa_node_get_path_value (settings, (const guchar *) "Transport.Backend");
+	gpa_node_unref (settings);
+	if (backend == NULL)
+		return FALSE;
 	ret = strcmp (backend, "file") && strcmp (backend, "lpr") && strcmp (backend, "custom");
 	g_free (backend);
 	return ret;
@@ -264,8 +275,8 @@ printer_sort_func (GtkTreeModel *model,
 	else {
 		int ret;
 		char *a_name, *b_name;
-		a_name = gpa_node_get_value (a);
-		b_name = gpa_node_get_value (b);
+		a_name = (gchar *) gpa_node_get_value (a);
+		b_name = (gchar *) gpa_node_get_value (b);
 		ret = strcmp (a_name, b_name);
 		g_free (a_name);
 		g_free (b_name);
@@ -285,7 +296,7 @@ interactive_search_func (GtkTreeModel *model,
 	gboolean ret;
 
 	gtk_tree_model_get (model, iter, 0, &printer, -1);	
-	name = gpa_node_get_value (printer);
+	name = (gchar *) gpa_node_get_value (printer);
 	
 	ret = strncmp (key, name, strlen (key));
 	g_free (name);
@@ -331,7 +342,7 @@ selection_changed_cb (GtkTreeSelection *selection, gpointer data)
          *    value to lookup the new value by id
          * c) gpa_reference_set_reference() doesn't emit the ::modified signal
          */
-	printer = gpa_node_lookup (selector->config, "Printer");
+	printer = gpa_node_lookup (selector->config, (const guchar *) "Printer");
 	gpa_reference_set_reference (GPA_REFERENCE (printer), node);
 	gpa_node_emit_modified (printer);
 	
@@ -352,22 +363,28 @@ get_printer_icon (GPANode *printer)
 {
 	GtkIconTheme *theme = gtk_icon_theme_get_default ();
 	GPANode *settings_list;
-	GPANode *settings;
+	GPANode *settings = NULL;
 	GdkPixbuf *res = NULL;
-	gchar *icon_name;
+	gchar *icon_name = NULL;
 
-	settings_list = gpa_node_get_child_from_path (printer, "Settings");
-	settings = gpa_list_get_default (GPA_LIST (settings_list));
-	icon_name = gpa_node_get_path_value (settings, "Icon.Filename");
+	settings_list = gpa_node_get_child_from_path (printer, (const guchar *) "Settings");
+	if (settings_list != NULL) {
+		settings = gpa_list_get_default (GPA_LIST (settings_list));
+		if (settings != NULL)
+			icon_name = (gchar *) gpa_node_get_path_value (settings, (const guchar *) "Icon.Filename");
+	}
 	if (icon_name != NULL) {
 		res = gtk_icon_theme_load_icon (theme, icon_name,
 						18, 0, NULL);
 		g_free (icon_name);
 	}
+	if (settings != NULL)
+		gpa_node_unref (settings);
+	if (settings_list != NULL)
+		gpa_node_unref (settings_list);
 	if (res == NULL)
 		res = gtk_icon_theme_load_icon (theme, "gnome-dev-printer",
 						18, 0, NULL);
-	/* #warning TODO : allow for transport specific icons to get things like local vs network printing */
 	if (res == NULL)
 		res = gtk_icon_theme_load_icon (theme, GTK_STOCK_MISSING_IMAGE,
 			48, GTK_ICON_LOOKUP_USE_BUILTIN, NULL);
@@ -387,7 +404,8 @@ set_printer_icon (GtkCellLayout   *layout,
 	gtk_tree_model_get (model, iter, 0, &node, -1);
 	pixbuf = get_printer_icon (node);
 	g_object_set (rend, "pixbuf", pixbuf, NULL);
-	g_object_unref (pixbuf);
+	if (pixbuf != NULL)
+		g_object_unref (pixbuf);
 }
 
 static void
@@ -401,7 +419,7 @@ set_printer_name (GtkCellLayout   *layout,
 	gchar *text;
 
 	gtk_tree_model_get (model, iter, 0, &node, -1);
-	text = gpa_node_get_value (node);
+	text = (gchar *) gpa_node_get_value (node);
 	g_object_set (rend, "text", text, NULL);
 	g_free (text);
 }
@@ -419,9 +437,9 @@ set_printer_state (GtkCellLayout   *layout,
 
 	gtk_tree_model_get (model, iter, 0, &node, -1);
 
-	queue_state = gpa_printer_get_state_by_id (GPA_PRINTER (node), "PrinterState");
+	queue_state = gpa_printer_get_state_by_id (GPA_PRINTER (node), (const guchar *) "PrinterState");
 	if (queue_state && printer_has_queue (GPA_PRINTER (node)))
-		text = gpa_node_get_value (queue_state);
+		text = (gchar *) gpa_node_get_value (queue_state);
 	else
 		text = g_strdup ("");
 	g_object_set (rend, "text", text, NULL);
@@ -440,10 +458,10 @@ set_printer_jobs (GtkCellLayout   *layout,
 	gchar *text;
 
 	gtk_tree_model_get (model, iter, 0, &node, -1);
-	queue_state = gpa_printer_get_state_by_id (GPA_PRINTER (node), "QueueLength");
+	queue_state = gpa_printer_get_state_by_id (GPA_PRINTER (node), (const guchar *) "QueueLength");
 	if (queue_state && printer_has_queue (GPA_PRINTER (node)))
 		{
-			text = gpa_node_get_value (queue_state);
+			text = (gchar *) gpa_node_get_value (queue_state);
 			if (text[0] == '0')
 				{
 					g_free (text);
@@ -468,9 +486,9 @@ set_printer_location (GtkCellLayout   *layout,
 	gchar *text;
 
 	gtk_tree_model_get (model, iter, 0, &node, -1);
-	location = gpa_printer_get_state_by_id (GPA_PRINTER (node), "Location");
+	location = gpa_printer_get_state_by_id (GPA_PRINTER (node), (const guchar *) "Location");
 	if (location && printer_has_queue (GPA_PRINTER (node)))
-		text = gpa_node_get_value (location);
+		text = (gchar *) gpa_node_get_value (location);
 	else
 		text = g_strdup ("");
 	g_object_set (rend, "text", text, NULL);

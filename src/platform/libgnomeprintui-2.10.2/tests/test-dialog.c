@@ -69,7 +69,7 @@ static struct poptOption options[] = {
 	{ "debug",    '\0', POPT_ARG_NONE, &debug, 0,
 	  "Print debugging output",          NULL},
 	POPT_AUTOHELP
-	{ NULL }
+	POPT_TABLEEND
 };
 
 typedef struct _TestCase TestCase;
@@ -95,18 +95,18 @@ static TestRetval test_print_multiple (void);
 static TestRetval test_paper_changes_print (void);
 
 static const TestCase test_cases[] = {
-	{ &test_simple,              "Simple checks"},
-	{ &test_show,                "Create and show a GnomePrintDialog"},
-	{ &test_dialog_flags,        "Shows dialogs with different flag options"},
-	{ &test_paper_changes,       "Change paper parameters and monitor dialog for changes"},
-	{ &test_printer_changes,     "Change the selected printer"},
-	{ &test_multiple,            "Create and destroy multiple GnomePrintDialogs."},
-	{ &test_print_ps,            "Print to PS"},
-	{ &test_print_multiple_ps,   "Print multiple times to PS with the same GnomePrintConfig"},
-	{ &test_print_pdf,           "Print to PDF"},
-	{ &test_print_multiple_pdf,  "Print multiple times to PDF with the same GnomePrintConfig"},
-	{ &test_print_multiple,      "Print multiple times alternating between PS & PDF"},
-	{ &test_paper_changes_print, "Change paper parameters and print"},
+	{ &test_simple,              (const guchar *) "Simple checks"},
+	{ &test_show,                (const guchar *) "Create and show a GnomePrintDialog"},
+	{ &test_dialog_flags,        (const guchar *) "Shows dialogs with different flag options"},
+	{ &test_paper_changes,       (const guchar *) "Change paper parameters and monitor dialog for changes"},
+	{ &test_printer_changes,     (const guchar *) "Change the selected printer"},
+	{ &test_multiple,            (const guchar *) "Create and destroy multiple GnomePrintDialogs."},
+	{ &test_print_ps,            (const guchar *) "Print to PS"},
+	{ &test_print_multiple_ps,   (const guchar *) "Print multiple times to PS with the same GnomePrintConfig"},
+	{ &test_print_pdf,           (const guchar *) "Print to PDF"},
+	{ &test_print_multiple_pdf,  (const guchar *) "Print multiple times to PDF with the same GnomePrintConfig"},
+	{ &test_print_multiple,      (const guchar *) "Print multiple times alternating between PS & PDF"},
+	{ &test_paper_changes_print, (const guchar *) "Change paper parameters and print"},
 };
 
 /* Helper functions */
@@ -168,7 +168,7 @@ test_dialog_show_all_pages (GnomePrintConfig *config)
 	GtkWidget *dialog;
 	
 	job = gnome_print_job_new (config);
-	dialog = gnome_print_dialog_new (job, "Sample Print Dialog",
+	dialog = gnome_print_dialog_new (job, (const guchar *) "Sample Print Dialog",
 					 GNOME_PRINT_DIALOG_RANGE | GNOME_PRINT_DIALOG_COPIES);
 	gtk_widget_show (dialog);
 	test_pos_window (dialog);
@@ -178,7 +178,7 @@ test_dialog_show_all_pages (GnomePrintConfig *config)
 	}
 
 	job = gnome_print_job_new (config);
-	dialog = gnome_print_dialog_new (job, "Sample Print Dialog",
+	dialog = gnome_print_dialog_new (job, (const guchar *) "Sample Print Dialog",
 					 GNOME_PRINT_DIALOG_RANGE | GNOME_PRINT_DIALOG_COPIES);
 	gtk_widget_show (dialog);
 	test_dialog_show_page (dialog, 1);
@@ -189,7 +189,7 @@ test_dialog_show_all_pages (GnomePrintConfig *config)
 	}
 
 	job = gnome_print_job_new (config);
-	dialog = gnome_print_dialog_new (job, "Sample Print Dialog",
+	dialog = gnome_print_dialog_new (job, (const guchar *) "Sample Print Dialog",
 					 GNOME_PRINT_DIALOG_RANGE | GNOME_PRINT_DIALOG_COPIES);
 	gtk_widget_show (dialog);
 	test_pos_window (dialog);
@@ -205,24 +205,24 @@ test_dialog_show_all_pages (GnomePrintConfig *config)
 guint tag = 0;
 
 static gboolean
-test_main_quit_real (void)
+test_main_quit_real (gpointer data)
 {
 	gtk_main_quit ();
 	return FALSE;
 }
 
 static gboolean
-test_main_quit (void)
+test_main_quit (gpointer data)
 {
-	gtk_timeout_remove (tag);
-	gtk_idle_add ((GtkFunction) test_main_quit_real, NULL);
-	return TRUE;
+	g_source_remove (tag);
+	g_idle_add (test_main_quit_real, NULL);
+	return FALSE;
 }
 
 static void
 test_run (gint msecs)
 {
-	tag = gtk_timeout_add (msecs, (GSourceFunc) test_main_quit, NULL);
+	tag = g_timeout_add (msecs, test_main_quit, NULL);
 	gtk_main ();
 	return;
 }
@@ -241,7 +241,8 @@ test_printer_changes (void)
 	GPANode *node, *printers, *child;
 	GSList *list, *l;
 	GtkWidget *dialog;
-	GtkWidget *option_menu;
+	GtkTreeView *treeview;
+	GtkTreeSelection *selection;
 	gint len;
 
 	config = gnome_print_config_default ();
@@ -250,14 +251,15 @@ test_printer_changes (void)
 
 	node = GNOME_PRINT_CONFIG_NODE (config);
 	g_return_val_if_fail (GPA_IS_NODE (node), TEST_RETVAL_ERROR);
-	printers = gpa_node_get_child_from_path (node, "Globals.Printers");
+	printers = gpa_node_get_child_from_path (node, (const guchar *) "Globals.Printers");
 	g_return_val_if_fail (GPA_IS_NODE (printers), TEST_RETVAL_ERROR);	
 
-	/* Make sure the gtkoptionmenu changes */
+	/* Make sure the printer selector tree view selection changes */
 	callback_count = 0;
-	option_menu = GPA_PRINTER_SELECTOR (GNOME_PRINTER_SELECTOR (GNOME_PRINT_DIALOG (dialog)->printer)->printers)->menu;
-	g_return_val_if_fail (GTK_IS_OPTION_MENU (option_menu), TEST_RETVAL_ERROR);
-	g_signal_connect (G_OBJECT (option_menu), "changed",
+	treeview = GTK_TREE_VIEW (GPA_PRINTER_SELECTOR (GNOME_PRINTER_SELECTOR (GNOME_PRINT_DIALOG (dialog)->printer)->printers)->treeview);
+	g_return_val_if_fail (GTK_IS_TREE_VIEW (treeview), TEST_RETVAL_ERROR);
+	selection = gtk_tree_view_get_selection (treeview);
+	g_signal_connect (G_OBJECT (selection), "changed",
 			  (GCallback) increment_callback_count, NULL);
 
 	test_run (1000);
@@ -270,7 +272,7 @@ test_printer_changes (void)
 	
 	l = list;
 	while (l) {
-		if (!gnome_print_config_set (config, "Printer", gpa_node_id (l->data))) {
+		if (!gnome_print_config_set (config, (const guchar *) "Printer", gpa_node_id (l->data))) {
 			g_print ("Could not set the Printer to %s\n", gpa_node_id (l->data));
 			return TEST_RETVAL_ERROR;
 		}
@@ -321,13 +323,13 @@ test_paper_changes (void)
 	config = gnome_print_config_default ();
 	test_dialog_show_all_pages (config);
 
-	gnome_print_config_set (config, "Printer", "GENERIC");
+	gnome_print_config_set (config, (const guchar *) "Printer", (const guchar *) "GENERIC");
 
 	test_run (1000);
 
 	max = sizeof (papers) / sizeof (gchar *);
 	for (i = 0; i < max; i++) {
-		if (!gnome_print_config_set (config, GNOME_PRINT_KEY_PAPER_SIZE, papers[i])) {
+		if (!gnome_print_config_set (config, (const guchar *) GNOME_PRINT_KEY_PAPER_SIZE, (const guchar *) papers[i])) {
 			g_print ("Could not set paper size to %s\n", papers[i]);
 			return TEST_RETVAL_ERROR;
 		}
@@ -336,14 +338,14 @@ test_paper_changes (void)
 
 	max = sizeof (orientations) / sizeof (gchar *);
 	for (i = 0; i < max; i++) {
-		if (!gnome_print_config_set (config, GNOME_PRINT_KEY_PAGE_ORIENTATION, orientations[i])) {
+		if (!gnome_print_config_set (config, (const guchar *) GNOME_PRINT_KEY_PAGE_ORIENTATION, (const guchar *) orientations[i])) {
 			g_print ("Could not set the page orientation to %s\n", orientations[i]);
 			return TEST_RETVAL_ERROR;
 		}
 		test_run (150);
 	}
 	for (i = 0; i < max; i++) {
-		if (!gnome_print_config_set (config, GNOME_PRINT_KEY_PAPER_ORIENTATION, orientations[i])) {
+		if (!gnome_print_config_set (config, (const guchar *) GNOME_PRINT_KEY_PAPER_ORIENTATION, (const guchar *) orientations[i])) {
 			g_print ("Could not set the paper orientation to %s\n", orientations[i]);
 			return TEST_RETVAL_ERROR;
 		}
@@ -352,7 +354,7 @@ test_paper_changes (void)
 
 	max = sizeof (layouts) / sizeof (gchar *);
 	for (i = 0; i < max; i++) {
-		if (!gnome_print_config_set (config, GNOME_PRINT_KEY_LAYOUT, layouts[i])) {
+		if (!gnome_print_config_set (config, (const guchar *) GNOME_PRINT_KEY_LAYOUT, (const guchar *) layouts[i])) {
 			g_print ("Could not set the Layout to %s\n", layouts[i]);
 			return TEST_RETVAL_ERROR;
 		}
@@ -375,19 +377,19 @@ test_dialog_flags (void)
 	config = gnome_print_config_default ();
 
 	job = gnome_print_job_new (config);
-	dialog = gnome_print_dialog_new (job, "Sample Print Dialog",
+	dialog = gnome_print_dialog_new (job, (const guchar *) "Sample Print Dialog",
 					 0);
 	gtk_widget_show (dialog);
 	test_pos_window (dialog);
 
 	job = gnome_print_job_new (config);
-	dialog = gnome_print_dialog_new (job, "Sample Print Dialog",
+	dialog = gnome_print_dialog_new (job, (const guchar *) "Sample Print Dialog",
 					 GNOME_PRINT_DIALOG_RANGE);
 	gtk_widget_show (dialog);
 	test_pos_window (dialog);
 	
 	job = gnome_print_job_new (config);
-	dialog = gnome_print_dialog_new (job, "Sample Print Dialog",
+	dialog = gnome_print_dialog_new (job, (const guchar *) "Sample Print Dialog",
 					 GNOME_PRINT_DIALOG_COPIES);
 	gtk_widget_show (dialog);
 	test_pos_window (dialog);
@@ -404,7 +406,7 @@ test_show (void)
 {
 	GtkWidget *dialog;
 
-	dialog = gnome_print_dialog_new (NULL, "Sample Print Dialog", 0);
+	dialog = gnome_print_dialog_new (NULL, (const guchar *) "Sample Print Dialog", 0);
 
 	gtk_widget_show (dialog);
 
@@ -425,7 +427,7 @@ test_multiple (void)
 
 	job = gnome_print_job_new (NULL);
 	config = gnome_print_job_get_config (job);
-	dialog = gnome_print_dialog_new (job, "Sample Print Dialog", 0);
+	dialog = gnome_print_dialog_new (job, (const guchar *) "Sample Print Dialog", 0);
 
 	if (!job || !config || !dialog)
 		return TEST_RETVAL_ERROR;
@@ -440,7 +442,7 @@ test_multiple (void)
 			gtk_widget_show (dialog);
 			test_run (run_for);
 			gtk_widget_destroy (dialog);
-			dialog = gnome_print_dialog_new (job, "Sample Print Dialog", 0);
+			dialog = gnome_print_dialog_new (job, (const guchar *) "Sample Print Dialog", 0);
 		}
 		
 		for (i = 0; i < max; i++) {
@@ -451,7 +453,7 @@ test_multiple (void)
 			g_object_unref (job);
 			config = gnome_print_config_default ();
 			job = gnome_print_job_new (config);
-			dialog = gnome_print_dialog_new (job, "Sample Print Dialog", 0);
+			dialog = gnome_print_dialog_new (job, (const guchar *) "Sample Print Dialog", 0);
 		}
 	}
 	
@@ -473,25 +475,25 @@ test_paper_changes_print (void)
 	if (config == NULL)
 		return TEST_RETVAL_ERROR;
 
- 	gnome_print_config_set (config, "Printer", "GENERIC");
+ 	gnome_print_config_set (config, (const guchar *) "Printer", (const guchar *) "GENERIC");
 				
-	if (!gnome_print_config_set (config, GNOME_PRINT_KEY_PAPER_SIZE, "B3")) {
+	if (!gnome_print_config_set (config, (const guchar *) GNOME_PRINT_KEY_PAPER_SIZE, (const guchar *) "B3")) {
 		g_warning ("Could not change the Paper Size\n");
 		return TEST_RETVAL_ERROR;
 	}
-	if (!gnome_print_config_set (config, GNOME_PRINT_KEY_PAPER_ORIENTATION, "R270")) {
+	if (!gnome_print_config_set (config, (const guchar *) GNOME_PRINT_KEY_PAPER_ORIENTATION, (const guchar *) "R270")) {
 		g_warning ("Could not change the Paper Orientation\n");
 		return TEST_RETVAL_ERROR;
 	}
-	if (!gnome_print_config_set (config, GNOME_PRINT_KEY_PAGE_ORIENTATION, "R90")) {
+	if (!gnome_print_config_set (config, (const guchar *) GNOME_PRINT_KEY_PAGE_ORIENTATION, (const guchar *) "R90")) {
 		g_warning ("Could not change the Page Orientation\n");
 		return TEST_RETVAL_ERROR;
 	}
 
-	dialog = gnome_print_dialog_new (job, "Sample Print Dialog", 0);
+	dialog = gnome_print_dialog_new (job, (const guchar *) "Sample Print Dialog", 0);
 	for (i = 0; i < n; i++) {
 		gtk_widget_destroy (dialog);
-		dialog = gnome_print_dialog_new (job, "Sample Print Dialog", 0);
+		dialog = gnome_print_dialog_new (job, (const guchar *) "Sample Print Dialog", 0);
 		if (!dialog)
 			return TEST_RETVAL_ERROR;
 		gtk_widget_show (dialog);
@@ -519,7 +521,7 @@ test_simple (void)
 	job = gnome_print_job_new (config);
 	if (!job)
 		return TEST_RETVAL_ERROR;
-	dialog = gnome_print_dialog_new (NULL, "Sample Print Dialog", 0);
+	dialog = gnome_print_dialog_new (NULL, (const guchar *) "Sample Print Dialog", 0);
 	if (!dialog)
 		return TEST_RETVAL_ERROR;
 	
@@ -568,7 +570,7 @@ dialog_click (GtkWidget *dialog, gint action)
 }
 
 static gboolean
-dialog_click_print_cb (gpointer dialog, gint action)
+dialog_click_print_cb (gpointer dialog)
 {
 	return dialog_click (dialog, GNOME_PRINT_DIALOG_RESPONSE_PRINT);
 }
@@ -576,7 +578,7 @@ dialog_click_print_cb (gpointer dialog, gint action)
 static TestRetval
 dialog_click_print (GtkWidget *dialog, gint msecs)
 {
-	tag = gtk_timeout_add (msecs, (GSourceFunc) dialog_click_print_cb, dialog);
+	tag = g_timeout_add (msecs, dialog_click_print_cb, dialog);
 
 	return TEST_RETVAL_SUCCESS;
 }
@@ -584,7 +586,7 @@ dialog_click_print (GtkWidget *dialog, gint msecs)
 static void
 my_draw (GnomePrintContext *gpc)
 {
-	gnome_print_beginpage (gpc, "1");
+	gnome_print_beginpage (gpc, (const guchar *) "1");
 	gnome_print_moveto (gpc, 1, 1);
 	gnome_print_lineto (gpc, 200, 200);
 	gnome_print_stroke (gpc);
@@ -606,11 +608,6 @@ my_print (GnomePrintJob *job, gboolean preview)
 	if (!preview) {
 		gnome_print_job_print (job);
 	}
-#if 0
-	else {
-		gtk_widget_show (gnome_print_job_preview_new (job, "Title goes here"));
-	}
-#endif
 }
 
 static TestRetval
@@ -619,7 +616,7 @@ gui_print (GnomePrintJob *job, gint time)
 	GtkWidget *dialog;
 	gint response;
 
-	dialog = gnome_print_dialog_new (job, "Sample Print Dialog", 0);
+	dialog = gnome_print_dialog_new (job, (const guchar *) "Sample Print Dialog", 0);
 	if (!dialog)
 		return TEST_RETVAL_ERROR;
 
@@ -659,7 +656,7 @@ test_print_ps (void)
 	if (!job || !config)
 		return TEST_RETVAL_ERROR;
 
-	gnome_print_config_set (config, "Printer", "GENERIC");
+	gnome_print_config_set (config, (const guchar *) "Printer", (const guchar *) "GENERIC");
 	retval = gui_print (job, 100);
 
 	return retval;
@@ -677,7 +674,7 @@ test_print_pdf (void)
 	if (!job || !config)
 		return TEST_RETVAL_ERROR;
 
-	gnome_print_config_set (config, "Printer", "PDF");
+	gnome_print_config_set (config, (const guchar *) "Printer", (const guchar *) "PDF");
 
 	retval = gui_print (job, 300);
 	
@@ -698,7 +695,7 @@ test_print_multiple_ps (void)
 	if (!job || !config)
 		return TEST_RETVAL_ERROR;
 	
-	gnome_print_config_set (config, "Printer", "GENERIC");
+	gnome_print_config_set (config, (const guchar *) "Printer", (const guchar *) "GENERIC");
 	
 	for (i = 0; i < max; i++) {
 		retval = gui_print (job, 100);
@@ -724,7 +721,7 @@ test_print_multiple_pdf (void)
 	if (!job || !config)
 		return TEST_RETVAL_ERROR;
 
-	gnome_print_config_set (config, "Printer", "PDF");
+	gnome_print_config_set (config, (const guchar *) "Printer", (const guchar *) "PDF");
 	
 	for (i = 0; i < max; i++) {
 		my_print (job, FALSE);		
@@ -754,12 +751,12 @@ test_print_multiple (void)
 		return TEST_RETVAL_ERROR;
 	
 	for (i = 0; i < max; i++) {
-		gnome_print_config_set (config, "Printer", "PDF");
+		gnome_print_config_set (config, (const guchar *) "Printer", (const guchar *) "PDF");
 		retval = gui_print (job, 100);
 		if (retval != TEST_RETVAL_SUCCESS)
 			return retval;
 		
-		gnome_print_config_set (config, "Printer", "GENERIC");
+		gnome_print_config_set (config, (const guchar *) "Printer", (const guchar *) "GENERIC");
 		retval = gui_print (job, 100);
 		if (retval != TEST_RETVAL_SUCCESS)
 			return retval;
@@ -772,12 +769,12 @@ test_print_multiple (void)
 	job = gnome_print_job_new (config);
 	
 	for (i = 0; i < max; i++) {
-		gnome_print_config_set (config, "Printer", "PDF");
+		gnome_print_config_set (config, (const guchar *) "Printer", (const guchar *) "PDF");
 		retval = gui_print (job, 100);
 		if (retval != TEST_RETVAL_SUCCESS)
 			return retval;
 		
-		gnome_print_config_set (config, "Printer", "GENERIC");
+		gnome_print_config_set (config, (const guchar *) "Printer", (const guchar *) "GENERIC");
 		retval = gui_print (job, 100);
 		if (retval != TEST_RETVAL_SUCCESS)
 			return retval;
@@ -877,10 +874,10 @@ parse_command_line (int argc, const char ** argv, gint *num_test)
 		list->next = NULL;
 	}
 	
-	if (*num_test < 0 || (*num_test > max_num_test)) {
+	if (*num_test < 0 || ((guint) *num_test > max_num_test)) {
 		gchar *error;
-		error = g_strdup_printf ("num_test number out of range. Valid range is -1 to %d",
-					 max_num_test);
+		error = g_strdup_printf ("num_test number out of range. Valid range is -1 to %lu",
+					 (unsigned long) max_num_test);
 		usage (error);
 	}
 	
@@ -917,7 +914,7 @@ main (int argc, const char * argv[])
 	parse_command_line (argc, argv, &num_test);
 
 	/* Catch sigsegv signals */
-	memset (&sig, 0, sizeof(sigaction));
+	memset (&sig, 0, sizeof (sig));
 	sig.sa_handler = handle_sigsegv;
 	sigaction (SIGSEGV, &sig, NULL);
 
@@ -941,13 +938,13 @@ main (int argc, const char * argv[])
 		job = gnome_print_job_new (NULL);
 		config = gnome_print_job_get_config (job);
 		if (FALSE) {
-			dialog = gnome_print_dialog_new (job, "Test", 0);
+			dialog = gnome_print_dialog_new (job, (const guchar *) "Test", 0);
 			gtk_dialog_run (GTK_DIALOG (dialog));
 			gtk_widget_destroy (dialog);
 		} else {
-			dialog = gnome_print_dialog_new (job, "Test dialog 1", 0);
+			dialog = gnome_print_dialog_new (job, (const guchar *) "Test dialog 1", 0);
 			gtk_widget_show (dialog);
-			dialog = gnome_print_dialog_new (job, "Test dialog 2", 0);
+			dialog = gnome_print_dialog_new (job, (const guchar *) "Test dialog 2", 0);
 			gtk_widget_show (dialog);
 			gtk_main ();
 		}

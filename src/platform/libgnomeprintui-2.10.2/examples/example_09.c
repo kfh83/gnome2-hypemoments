@@ -104,7 +104,7 @@ my_print (void)
 
 	config = my_config_load_from_file ();
 	job = gnome_print_job_new (config);
-	dialog = gnome_print_dialog_new (job, "Example 09 print dialog", 0);
+	dialog = gnome_print_dialog_new (job, (const guchar *) "Example 09 print dialog", 0);
 	gtk_widget_show (dialog);
 	response = gtk_dialog_run (GTK_DIALOG (dialog));
 	if (response == GNOME_PRINT_DIALOG_RESPONSE_CANCEL) {

@@ -81,8 +81,8 @@ static gchar * font_sizes[] = {
   "32", "36", "40", "48", "56", "64", "72"
 };
 
-static void gnome_font_selection_class_init (GnomeFontSelectionClass *klass);
-static void gnome_font_selection_init (GnomeFontSelection *fontsel);
+static void gnome_font_selection_class_init (gpointer g_class, gpointer class_data);
+static void gnome_font_selection_init (GTypeInstance *instance, gpointer g_class);
 static void gnome_font_selection_destroy (GtkObject *object);
 
 static void gnome_font_selection_select_family (GtkTreeSelection   *selection, gpointer data);
@@ -99,28 +99,30 @@ static GtkHBoxClass *gfs_parent_class = NULL;
 static guint gfs_signals[LAST_SIGNAL] = {0};
 
 GType
-gnome_font_selection_get_type ()
+gnome_font_selection_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GnomeFontSelectionClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_font_selection_class_init,
+			gnome_font_selection_class_init,
 			NULL, NULL,
 			sizeof (GnomeFontSelection),
 			0,
-			(GInstanceInitFunc) gnome_font_selection_init,
+			gnome_font_selection_init,
 			NULL
 		};
-		type = g_type_register_static (GTK_TYPE_HBOX, "GnomeFontSelection", &info, 0);
+		GType type = g_type_register_static (GTK_TYPE_HBOX, "GnomeFontSelection", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gnome_font_selection_class_init (GnomeFontSelectionClass *klass)
+gnome_font_selection_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomeFontSelectionClass *klass = (GnomeFontSelectionClass *) g_class;
 	GtkObjectClass *gtk_object_class;
 	GObjectClass *object_class;
   
@@ -143,8 +145,9 @@ gnome_font_selection_class_init (GnomeFontSelectionClass *klass)
 }
 
 static void
-gnome_font_selection_init (GnomeFontSelection * fontsel)
+gnome_font_selection_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomeFontSelection * fontsel = (GnomeFontSelection *) instance;
 	GtkWidget * f, * sw, * tv, * vb, * hb, * c, * l;
 	GtkListStore *store;
 	GtkTreeSelection *selection;
@@ -154,7 +157,7 @@ gnome_font_selection_init (GnomeFontSelection * fontsel)
 	AtkRelation *relation;
 	AtkObject *relation_targets[1];
 	AtkObject *atko;
-	gint i;
+	guint i;
 	GtkTreeModel *model;
 	gtk_box_set_homogeneous ((GtkBox *) fontsel, TRUE);
 	gtk_box_set_spacing ((GtkBox *) fontsel, 4);
@@ -350,7 +353,6 @@ static void
 gnome_font_selection_select_family (GtkTreeSelection *selection, gpointer data)
 {
 	GnomeFontSelection * fontsel;
-	GtkTreeView *tree_view;
 	GtkTreeModel *model;
 	GtkTreeIter iter;
 	GValue value = { 0 };
@@ -358,7 +360,6 @@ gnome_font_selection_select_family (GtkTreeSelection *selection, gpointer data)
 
 	fontsel = GNOME_FONT_SELECTION (data);
 
-	tree_view = gtk_tree_selection_get_tree_view (selection);
 	if (!gtk_tree_selection_get_selected (selection, &model, &iter))
 		return;
 
@@ -370,7 +371,7 @@ gnome_font_selection_select_family (GtkTreeSelection *selection, gpointer data)
 	}
 
 	if (familyname) {
-		fontsel->selectedfamily = g_strdup (familyname);
+		fontsel->selectedfamily = (guchar *) g_strdup (familyname);
 	} else {
 		fontsel->selectedfamily = NULL;
 	}
@@ -384,7 +385,6 @@ static void
 gnome_font_selection_select_style (GtkTreeSelection *selection, gpointer data)
 {
 	GnomeFontSelection * fontsel;
-	GtkTreeView *tree_view;
 	GtkTreeModel *model;
 	GtkTreeIter iter;
 	GValue value = { 0 };
@@ -395,7 +395,6 @@ gnome_font_selection_select_style (GtkTreeSelection *selection, gpointer data)
 	if (!fontsel->selectedfamily)
 		return;
 
-	tree_view = gtk_tree_selection_get_tree_view (selection);
 	if (!gtk_tree_selection_get_selected (selection, &model, &iter))
 		return;
 
@@ -404,7 +403,7 @@ gnome_font_selection_select_style (GtkTreeSelection *selection, gpointer data)
 
 	if (fontsel->selectedface)
 		gnome_font_face_unref (fontsel->selectedface);
-	fontsel->selectedface = gnome_font_face_find_from_family_and_style (fontsel->selectedfamily, style);
+	fontsel->selectedface = gnome_font_face_find_from_family_and_style (fontsel->selectedfamily, (const guchar *) style);
 
 	if (fontsel->selectedfont)
 		gnome_font_unref (fontsel->selectedfont);
@@ -552,8 +551,8 @@ gnome_font_selection_set_font (GnomeFontSelection * fontsel, GnomeFont * font)
 	g_return_if_fail (GNOME_IS_FONT (font));
 
 	face = gnome_font_get_face (font);
-	familyname = gnome_font_face_get_family_name (face);
-	stylename = gnome_font_face_get_species_name (face);
+	familyname = (const gchar *) gnome_font_face_get_family_name (face);
+	stylename = (const gchar *) gnome_font_face_get_species_name (face);
 	size = gnome_font_get_size (font);
 
 	/* Select the matching family. */
@@ -616,36 +615,38 @@ struct _GnomeFontPreviewClass
 	GtkImageClass parent_class;
 };
 
-static void gnome_font_preview_class_init (GnomeFontPreviewClass *klass);
-static void gnome_font_preview_init (GnomeFontPreview * preview);
+static void gnome_font_preview_class_init (gpointer g_class, gpointer class_data);
+static void gnome_font_preview_init (GTypeInstance *instance, gpointer g_class);
 static void gnome_font_preview_destroy (GtkObject *object);
 static void gnome_font_preview_update (GnomeFontPreview * preview);
 
 static GtkImageClass *gfp_parent_class = NULL;
 
 GType
-gnome_font_preview_get_type ()
+gnome_font_preview_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GnomeFontPreviewClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_font_preview_class_init,
+			gnome_font_preview_class_init,
 			NULL, NULL,
 			sizeof (GnomeFontPreview),
 			0,
-			(GInstanceInitFunc) gnome_font_preview_init,
+			gnome_font_preview_init,
 			NULL
 		};
-		type = g_type_register_static (GTK_TYPE_IMAGE, "GnomeFontPreview", &info, 0);
+		GType type = g_type_register_static (GTK_TYPE_IMAGE, "GnomeFontPreview", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gnome_font_preview_class_init (GnomeFontPreviewClass *klass)
+gnome_font_preview_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomeFontPreviewClass *klass = (GnomeFontPreviewClass *) g_class;
 	GtkObjectClass *object_class;
   
 	object_class = (GtkObjectClass *) klass;
@@ -656,8 +657,9 @@ gnome_font_preview_class_init (GnomeFontPreviewClass *klass)
 }
 
 static void
-gnome_font_preview_init (GnomeFontPreview * preview)
+gnome_font_preview_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomeFontPreview * preview = (GnomeFontPreview *) instance;
 	GtkWidget * w;
 
 	w = (GtkWidget *) preview;
@@ -710,7 +712,7 @@ gnome_font_preview_set_phrase (GnomeFontPreview * preview, const guchar *phrase)
 		g_free (preview->text);
 
 	if (phrase) {
-		preview->text = g_strdup (phrase);
+		preview->text = (guchar *) g_strdup ((const gchar *) phrase);
 	} else {
 		preview->text = NULL;
 	}
@@ -770,7 +772,7 @@ gnome_font_preview_update (GnomeFontPreview *preview)
 		} else {
 			sample = gnome_font_face_get_sample (gnome_font_get_face (preview->font));
 			if (!sample)
-				sample = _("This font does not have sample");
+				sample = (const guchar *) _("This font does not have sample");
 		}
 		gl = gnome_glyphlist_from_text_dumb (preview->font, preview->color, 0.0, 0.0, sample);
 		pgl = gnome_pgl_from_gl (gl, identity, GNOME_PGL_RENDER_DEFAULT);
@@ -817,8 +819,8 @@ struct _GnomeFontDialogClass {
 	GtkDialogClass parent_class;
 };
 
-static void gnome_font_dialog_class_init (GnomeFontDialogClass *klass);
-static void gnome_font_dialog_init (GnomeFontDialog *fontseldiag);
+static void gnome_font_dialog_class_init (gpointer g_class, gpointer class_data);
+static void gnome_font_dialog_init (GTypeInstance *instance, gpointer g_class);
 
 static void gfsd_update_preview (GnomeFontSelection * fs, GnomeFont * font, GnomeFontDialog * gfsd);
 
@@ -827,35 +829,35 @@ static GtkDialogClass *gfsd_parent_class = NULL;
 GType
 gnome_font_dialog_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GnomeFontDialogClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_font_dialog_class_init,
+			gnome_font_dialog_class_init,
 			NULL, NULL,
 			sizeof (GnomeFontDialog),
 			0,
-			(GInstanceInitFunc) gnome_font_dialog_init
+			gnome_font_dialog_init,
+			NULL
 		};
-		type = g_type_register_static (GTK_TYPE_DIALOG, "GnomeFontDialog", &info, 0);
+		GType type = g_type_register_static (GTK_TYPE_DIALOG, "GnomeFontDialog", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gnome_font_dialog_class_init (GnomeFontDialogClass *klass)
+gnome_font_dialog_class_init (gpointer g_class, gpointer class_data)
 {
-	GtkObjectClass *object_class;
-  
-	object_class = (GtkObjectClass*) klass;
-  
 	gfsd_parent_class = gtk_type_class (GTK_TYPE_DIALOG);
 }
 
 static void
-gnome_font_dialog_init (GnomeFontDialog *fontseldiag)
+gnome_font_dialog_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomeFontDialog *fontseldiag = (GnomeFontDialog *) instance;
+
 	GnomeFont * font;
 	AtkObject *atko;
 

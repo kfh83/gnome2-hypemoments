@@ -39,8 +39,8 @@
 #include "libgnomeprint/private/gpa-key.h"
 #include "libgnomeprint/private/gpa-option.h"
 
-static void     gpa_option_menu_class_init (GPAOptionMenuClass *klass);
-static void     gpa_option_menu_init (GPAOptionMenu *om);
+static void     gpa_option_menu_class_init (gpointer g_class, gpointer class_data);
+static void     gpa_option_menu_init (GTypeInstance *instance, gpointer g_class);
 static void     gpa_option_menu_finalize (GObject *object);
 static gboolean gpa_option_menu_mnemonic_activate (GtkWidget *widget,
 						   gboolean group_cycling);
@@ -49,25 +49,29 @@ static GPAWidgetClass *parent_class;
 GType
 gpa_option_menu_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPAOptionMenuClass),
 			NULL, NULL,
-			(GClassInitFunc) gpa_option_menu_class_init,
+			gpa_option_menu_class_init,
 			NULL, NULL,
 			sizeof (GPAOptionMenu),
 			0,
-			(GInstanceInitFunc) gpa_option_menu_init
+			gpa_option_menu_init,
+			NULL
 		};
-		type = g_type_register_static (GPA_TYPE_WIDGET, "GPAOptionMenu", &info, 0);
+		GType type = g_type_register_static (GPA_TYPE_WIDGET, "GPAOptionMenu", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gpa_option_menu_class_init (GPAOptionMenuClass *klass)
+gpa_option_menu_class_init (gpointer g_class, gpointer class_data)
 {
+	GPAOptionMenuClass *klass = (GPAOptionMenuClass *) g_class;
+
 	GObjectClass *object_class;
 	GtkWidgetClass *gtk_class;
 
@@ -79,8 +83,10 @@ gpa_option_menu_class_init (GPAOptionMenuClass *klass)
 }
 
 static void
-gpa_option_menu_init (GPAOptionMenu *om)
+gpa_option_menu_init (GTypeInstance *instance, gpointer g_class)
 {
+	GPAOptionMenu *om = (GPAOptionMenu *) instance;
+
 	om->menu = gtk_option_menu_new ();
 	gtk_container_add (GTK_CONTAINER (om), om->menu);
 	gtk_widget_show (GTK_WIDGET (om->menu));
@@ -129,6 +135,12 @@ gpa_option_menu_mnemonic_activate (GtkWidget *widget,
 }
 
 static void
+gpa_node_unref_notify (gpointer node)
+{
+	gpa_node_unref (GPA_NODE (node));
+}
+
+static void
 gpa_option_menu_item_activate_cb (GtkMenuItem *item, GPAOptionMenu *om)
 {
 	GPANode *node;
@@ -152,21 +164,18 @@ gpa_option_menu_rebuild_menu (GPAOptionMenu *om)
 	gtk_widget_show (menu);
 
 	option = GPA_KEY (om->node)->option;
-	def = gpa_node_get_value (om->node);
+	def = (gchar *) gpa_node_get_value (om->node);
 
 	child = gpa_node_get_child (option, NULL);
 	while (child) {
-		const gchar *id;
 		guchar *name;
 
-		name = gpa_option_get_name (child);
-		item = gtk_menu_item_new_with_label (name);
+		name = (guchar *) gpa_option_get_name (child);
+		item = gtk_menu_item_new_with_label ((const gchar *) name);
 		g_free (name);
 
-		id = gpa_node_id (child);
-		
 		g_signal_connect (G_OBJECT (item), "activate", (GCallback) gpa_option_menu_item_activate_cb, om);
-		g_object_set_data_full (G_OBJECT (item), "node", child, (GtkDestroyNotify) gpa_node_unref);
+		g_object_set_data_full (G_OBJECT (item), "node", child, gpa_node_unref_notify);
 		gtk_widget_show (item);
 		gtk_menu_shell_append (GTK_MENU_SHELL (menu), item);
 		if (GPA_NODE_ID_COMPARE (child, def))
@@ -220,7 +229,7 @@ gpa_option_menu_connect (GPAOptionMenu *om)
 	g_assert (om->handler == 0);
 	g_assert (om->updating == FALSE);
 	
-	node = gpa_node_lookup (om->config, om->key);
+	node = gpa_node_lookup (om->config, (const guchar *) om->key);
 	if (!node) {
 		GtkWidget *menu, *item;
 		gtk_option_menu_remove_menu (GTK_OPTION_MENU (om->menu));
@@ -275,7 +284,7 @@ gpa_option_menu_new (GnomePrintConfig *gpc, const guchar *key)
 	g_return_val_if_fail (key != NULL, NULL);
 
 	om = (GPAOptionMenu *) gpa_widget_new (GPA_TYPE_OPTION_MENU, gpc);
-	om->key    = g_strdup (key);
+	om->key    = g_strdup ((const gchar *) key);
 	om->config = GNOME_PRINT_CONFIG_NODE (gpc);
 	om->handler_config = g_signal_connect (G_OBJECT (om->config), "modified",
 					       (GCallback) gpa_option_menu_config_modified_cb, om);

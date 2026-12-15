@@ -31,8 +31,8 @@
 #include "gpa-settings-selector.h"
 #include "libgnomeprint/private/gnome-print-config-private.h"
 
-static void gpa_settings_selector_class_init (GPASettingsSelectorClass *klass);
-static void gpa_settings_selector_init (GPASettingsSelector *selector);
+static void gpa_settings_selector_class_init (gpointer g_class, gpointer class_data);
+static void gpa_settings_selector_init (GTypeInstance *instance, gpointer g_class);
 static void gpa_settings_selector_finalize (GObject *object);
 static gint gpa_settings_selector_construct (GPAWidget *widget);
 
@@ -45,25 +45,29 @@ static GPAWidgetClass *parent_class;
 GType
 gpa_settings_selector_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GPASettingsSelectorClass),
 			NULL, NULL,
-			(GClassInitFunc) gpa_settings_selector_class_init,
+			gpa_settings_selector_class_init,
 			NULL, NULL,
 			sizeof (GPASettingsSelector),
 			0,
-			(GInstanceInitFunc) gpa_settings_selector_init
+			gpa_settings_selector_init,
+			NULL
 		};
-		type = g_type_register_static (GPA_TYPE_WIDGET, "GPASettingsSelector", &info, 0);
+		GType type = g_type_register_static (GPA_TYPE_WIDGET, "GPASettingsSelector", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gpa_settings_selector_class_init (GPASettingsSelectorClass *klass)
+gpa_settings_selector_class_init (gpointer g_class, gpointer class_data)
 {
+	GPASettingsSelectorClass *klass = (GPASettingsSelectorClass *) g_class;
+
 	GObjectClass *object_class;
 	GPAWidgetClass *gpa_class;
 
@@ -77,8 +81,10 @@ gpa_settings_selector_class_init (GPASettingsSelectorClass *klass)
 }
 
 static void
-gpa_settings_selector_init (GPASettingsSelector *selector)
+gpa_settings_selector_init (GTypeInstance *instance, gpointer g_class)
 {
+	GPASettingsSelector *selector = (GPASettingsSelector *) instance;
+
 	selector->menu = gtk_option_menu_new ();
 	gtk_container_add (GTK_CONTAINER (selector), selector->menu);
 	gtk_widget_show (selector->menu);
@@ -131,8 +137,8 @@ gpa_settings_selector_printer_changed_cb (GPANode *node, guint flags, gpointer s
 	gpa_node_unref (ss->printer);
 	gpa_node_unref (ss->settings);
 	
-	ss->printer  = gpa_node_get_child_from_path (node, "Printer");
-	ss->settings = gpa_node_get_child_from_path (node, "Settings");
+	ss->printer  = gpa_node_get_child_from_path (node, (const guchar *) "Printer");
+	ss->settings = gpa_node_get_child_from_path (node, (const guchar *) "Settings");
 
 	gpa_settings_selector_rebuild_menu (ss);
 }
@@ -146,8 +152,8 @@ gpa_settings_selector_construct (GPAWidget *widget)
 	ss = GPA_SETTINGS_SELECTOR (widget);
 	node = GNOME_PRINT_CONFIG_NODE (widget->config);
 
-	ss->printer  = gpa_node_get_child_from_path (node, "Printer");
-	ss->settings = gpa_node_get_child_from_path (node, "Settings");
+	ss->printer  = gpa_node_get_child_from_path (node, (const guchar *) "Printer");
+	ss->settings = gpa_node_get_child_from_path (node, (const guchar *) "Settings");
 
 	g_return_val_if_fail (ss->printer != NULL, FALSE);
 	g_return_val_if_fail (ss->settings != NULL, FALSE);
@@ -186,7 +192,7 @@ gpa_settings_selector_rebuild_menu (GPASettingsSelector *ss)
 		return;
 	}
 
-	list = gpa_node_get_child_from_path (ss->printer, "Settings");
+	list = gpa_node_get_child_from_path (ss->printer, (const guchar *) "Settings");
 	if (!list) {
 		item = gtk_menu_item_new_with_label (_("No settings available"));
 		gtk_widget_show (item);
@@ -206,7 +212,7 @@ gpa_settings_selector_rebuild_menu (GPASettingsSelector *ss)
 		while (s != NULL) {
 			GPANode *next;
 			gchar *name;
-			name = gpa_node_get_value (s);
+			name = (gchar *) gpa_node_get_value (s);
 			if (name != NULL) {
 				gpa_node_ref (s);
 				ss->settingslist = g_slist_prepend (ss->settingslist, s);
@@ -246,38 +252,11 @@ gpa_settings_selector_rebuild_menu (GPASettingsSelector *ss)
 static void
 gpa_settings_selector_menuitem_activate (GtkWidget *widget, gint index)
 {
-#if 0
-	GPAWidget *gpaw;
-	GPANode *settings;
-	gchar *value;
-
-	gpaw = gtk_object_get_data (G_OBJECT (widget), "GPAWidget");
-	g_return_if_fail (gpaw != NULL);
-	g_return_if_fail (GPA_IS_WIDGET (gpaw));
-
-	settings = g_slist_nth_data (GPA_SETTINGS_SELECTOR (gpaw)->settingslist, index);
-	g_return_if_fail (settings != NULL);
-	g_return_if_fail (GPA_IS_NODE (settings));
-
-	value = gpa_node_get_value (settings);
-	g_return_if_fail (value != NULL);
-
-	gpa_node_set_path_value (gpaw->node, "Settings", value);
-
-	g_free (value);
-#endif
 }
 
 static void
 gpa_settings_selector_add_settings_activate (GtkWidget *widget, GPAWidget *gpaw)
 {
 /* FIXME: Implement add settings (Chema) */
-#if 0
-	GtkWidget *apd;
-
-	apd = gpa_add_settings_dialog_new (gpaw->node);
-
-	gtk_widget_show (apd);
-#endif
 }
 

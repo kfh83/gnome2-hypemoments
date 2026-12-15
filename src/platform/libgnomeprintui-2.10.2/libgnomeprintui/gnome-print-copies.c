@@ -57,8 +57,8 @@ struct _GnomePrintCopiesSelectorClass {
 	void (* collate_set) (GnomePrintCopiesSelector * gpc, gboolean collate);
 };
 
-static void gnome_print_copies_selector_class_init (GnomePrintCopiesSelectorClass *class);
-static void gnome_print_copies_selector_init       (GnomePrintCopiesSelector *gspaper);
+static void gnome_print_copies_selector_class_init (gpointer g_class, gpointer class_data);
+static void gnome_print_copies_selector_init       (GTypeInstance *instance, gpointer g_class);
 static void gnome_print_copies_selector_destroy    (GtkObject *object);
 
 /* again, these images may be here temporarily */
@@ -160,26 +160,28 @@ static guint gpc_signals[LAST_SIGNAL] = {0};
 GType
 gnome_print_copies_selector_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GnomePrintCopiesSelectorClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_print_copies_selector_class_init,
+			gnome_print_copies_selector_class_init,
 			NULL, NULL,
 			sizeof (GnomePrintCopiesSelector),
 			0,
-			(GInstanceInitFunc) gnome_print_copies_selector_init,
-			NULL,
-		};
-		type = g_type_register_static (GTK_TYPE_VBOX, "GnomePrintCopiesSelector", &info, 0);
+			gnome_print_copies_selector_init,
+			NULL,};
+		GType type = g_type_register_static (GTK_TYPE_VBOX, "GnomePrintCopiesSelector", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gnome_print_copies_selector_class_init (GnomePrintCopiesSelectorClass *klass)
+gnome_print_copies_selector_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomePrintCopiesSelectorClass *klass = (GnomePrintCopiesSelectorClass *) g_class;
+
 	GtkObjectClass *gtk_object_class;
 	GObjectClass *object_class;
   
@@ -247,8 +249,10 @@ copies_changed (GtkAdjustment *adj, GnomePrintCopiesSelector *gpc)
 
 
 static void
-gnome_print_copies_selector_init (GnomePrintCopiesSelector *gpc)
+gnome_print_copies_selector_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomePrintCopiesSelector *gpc = (GnomePrintCopiesSelector *) instance;
+
 	GtkWidget *table, *label, *frame;
 	GtkAdjustment *adj;
 	GdkPixbuf *pb;
@@ -275,7 +279,7 @@ gnome_print_copies_selector_init (GnomePrintCopiesSelector *gpc)
 	gtk_widget_show (label);
 	gtk_table_attach_defaults ((GtkTable *)table, label, 0, 1, 0, 1);
 
-	adj = (GtkAdjustment *) gtk_adjustment_new(1, 1, 1000, 1.0, 10.0, 10.0);
+	adj = (GtkAdjustment *) gtk_adjustment_new(1, 1, 1000, 1.0, 10.0, 0.0);
 	gpc->copies = gtk_spin_button_new (adj, 1.0, 0);
 	gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (gpc->copies), TRUE);
 	gtk_widget_show (gpc->copies);
@@ -324,10 +328,6 @@ gnome_print_copies_selector_new (void)
 static void
 gnome_print_copies_selector_destroy (GtkObject *object)
 {
-	GnomePrintCopiesSelector *gpc;
-	
-	gpc = GNOME_PRINT_COPIES_SELECTOR (object);
-
 	if (GTK_OBJECT_CLASS (parent_class)->destroy)
 		(* GTK_OBJECT_CLASS (parent_class)->destroy) (object);
 }

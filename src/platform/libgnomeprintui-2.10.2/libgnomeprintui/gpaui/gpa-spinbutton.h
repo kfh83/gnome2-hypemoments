@@ -18,10 +18,10 @@
  * Boston, MA 02111-1307, USA.
  *
  *  Authors :
- *    Lutz Müller <lutz@users.sourceforge.net>
+ *    Lutz MÃ¼ller <lutz@users.sourceforge.net>
  *    Chema Celorio <chema@ximian.com>
  *
- *  Copyright (C) 2004 Lutz Müller
+ *  Copyright (C) 2004 Lutz MÃ¼ller
  *  Copyright (C) 2003 Ximian, Inc. 
  */
 

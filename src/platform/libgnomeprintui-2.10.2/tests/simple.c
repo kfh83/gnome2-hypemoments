@@ -21,7 +21,7 @@ main (int argc, char * argv[])
 	gtk_timeout_add (2000, (GSourceFunc) gtk_main_quit, NULL);
 	gtk_main ();
 
-	if (!gnome_print_config_set (config, "Printer", "PDF"))
+	if (!gnome_print_config_set (config, (const guchar *) "Printer", (const guchar *) "PDF"))
 		g_assert_not_reached ();
 
 	gtk_timeout_add (2000, (GSourceFunc) gtk_main_quit, NULL);

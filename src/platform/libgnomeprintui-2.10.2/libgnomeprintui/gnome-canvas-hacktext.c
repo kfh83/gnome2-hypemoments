@@ -54,8 +54,8 @@ enum {
 };
 
 
-static void gnome_canvas_hacktext_class_init    (GnomeCanvasHacktextClass *class);
-static void gnome_canvas_hacktext_init          (GnomeCanvasHacktext      *hacktext);
+static void gnome_canvas_hacktext_class_init    (gpointer g_class, gpointer class_data);
+static void gnome_canvas_hacktext_init          (GTypeInstance *instance, gpointer g_class);
 static void gnome_canvas_hacktext_destroy       (GtkObject                *object);
 static void gnome_canvas_hacktext_set_property  (GObject                  *object,
 						 guint                    param_id,
@@ -88,26 +88,28 @@ struct _GnomeCanvasHacktextPriv {
 GType
 gnome_canvas_hacktext_get_type (void)
 {
-	static GType type = 0;
-	if (!type) {
-		GTypeInfo info = {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
+		static const GTypeInfo info = {
 			sizeof (GnomeCanvasHacktextClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_canvas_hacktext_class_init,
+			gnome_canvas_hacktext_class_init,
 			NULL, NULL,
 			sizeof (GnomeCanvasHacktext),
 			0,
-			(GInstanceInitFunc) gnome_canvas_hacktext_init,
+			gnome_canvas_hacktext_init,
 			NULL
 		};
-		type = g_type_register_static (GNOME_TYPE_CANVAS_ITEM, "GnomeCanvasHacktext", &info, 0);
+		GType type = g_type_register_static (GNOME_TYPE_CANVAS_ITEM, "GnomeCanvasHacktext", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
-gnome_canvas_hacktext_class_init (GnomeCanvasHacktextClass *class)
+gnome_canvas_hacktext_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomeCanvasHacktextClass *class = (GnomeCanvasHacktextClass *) g_class;
 	GObjectClass *gobject_class;
 	GtkObjectClass *object_class;
 	GnomeCanvasItemClass *item_class;
@@ -184,8 +186,9 @@ gnome_canvas_hacktext_class_init (GnomeCanvasHacktextClass *class)
 }
 
 static void
-gnome_canvas_hacktext_init (GnomeCanvasHacktext *hacktext)
+gnome_canvas_hacktext_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomeCanvasHacktext *hacktext = (GnomeCanvasHacktext *) instance;
 	hacktext->text = NULL;
 	hacktext->priv = g_new (GnomeCanvasHacktextPriv, 1);
 	hacktext->priv->pgl = NULL;
@@ -440,7 +443,7 @@ gnome_canvas_hacktext_update (GnomeCanvasItem *item, double *affine, ArtSVP *cli
 
 		hacktext->priv->glyphlist = gnome_glyphlist_from_text_dumb (hacktext->priv->font, hacktext->fill_rgba,
 									    0.0, 0.0,
-									    hacktext->text);
+									    (const guchar *) hacktext->text);
 	}
 
 	if (hacktext->priv->glyphlist) {
@@ -465,10 +468,6 @@ gnome_canvas_hacktext_update (GnomeCanvasItem *item, double *affine, ArtSVP *cli
 static void
 gnome_canvas_hacktext_realize (GnomeCanvasItem *item)
 {
-	GnomeCanvasHacktext *hacktext;
-
-	hacktext = (GnomeCanvasHacktext *) item;
-
 	if (parent_class->realize)
 		(* parent_class->realize) (item);
 }
@@ -476,10 +475,6 @@ gnome_canvas_hacktext_realize (GnomeCanvasItem *item)
 static void
 gnome_canvas_hacktext_unrealize (GnomeCanvasItem *item)
 {
-	GnomeCanvasHacktext *hacktext;
-
-	hacktext = (GnomeCanvasHacktext *) item;
-
 	if (parent_class->unrealize)
 		(* parent_class->unrealize) (item);
 }

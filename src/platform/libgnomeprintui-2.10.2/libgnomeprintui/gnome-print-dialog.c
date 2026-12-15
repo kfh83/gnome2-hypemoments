@@ -52,8 +52,8 @@ enum {
 	PROP_PRINT_CONFIG
 };
 
-static void gnome_print_dialog_class_init (GnomePrintDialogClass *class);
-static void gnome_print_dialog_init (GnomePrintDialog *dialog);
+static void gnome_print_dialog_class_init (gpointer g_class, gpointer class_data);
+static void gnome_print_dialog_init (GTypeInstance *instance, gpointer g_class);
 
 static GtkWidget *gpd_create_job_page (GnomePrintDialog *gpd);
 
@@ -61,21 +61,21 @@ static GtkDialogClass *parent_class;
 
 GType
 gnome_print_dialog_get_type (void)
-{	static GType type = 0;
-	if (!type) {
+{	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GnomePrintDialogClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_print_dialog_class_init,
+			gnome_print_dialog_class_init,
 			NULL, NULL,
 			sizeof (GnomePrintDialog),
 			0,
-			(GInstanceInitFunc) gnome_print_dialog_init,
-			NULL,
-		};
-		type = g_type_register_static (GTK_TYPE_DIALOG, "GnomePrintDialog", &info, 0);
+			gnome_print_dialog_init,
+			NULL,};
+		GType type = g_type_register_static (GTK_TYPE_DIALOG, "GnomePrintDialog", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
@@ -118,8 +118,10 @@ gnome_print_dialog_set_property (GObject      *object,
 }
 
 static void
-gnome_print_dialog_class_init (GnomePrintDialogClass *class)
+gnome_print_dialog_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomePrintDialogClass *class = (GnomePrintDialogClass *) g_class;
+
 	GtkObjectClass *object_class;
 	
 	object_class = (GtkObjectClass *) class;
@@ -138,7 +140,7 @@ gnome_print_dialog_class_init (GnomePrintDialogClass *class)
 }
 
 static void
-gnome_print_dialog_init (GnomePrintDialog *gpd)
+gnome_print_dialog_init (GTypeInstance *instance, gpointer g_class)
 {
 	/* Empty */
 }
@@ -165,7 +167,7 @@ gpd_copies_set (GnomePrintCopiesSelector *gpc,
 {
 	if (gpd->config)
 		gnome_print_config_set_int (gpd->config, 
-					    GNOME_PRINT_KEY_NUM_COPIES, 
+					    (const guchar *) GNOME_PRINT_KEY_NUM_COPIES, 
 					    copies);
 }
 
@@ -176,7 +178,7 @@ gpd_collate_set (GnomePrintCopiesSelector *gpc,
 {
 	if (gpd->config)
 		gnome_print_config_set_boolean (gpd->config, 
-						GNOME_PRINT_KEY_COLLATE, 
+						(const guchar *) GNOME_PRINT_KEY_COLLATE, 
 						collate);
 }
 
@@ -233,7 +235,7 @@ gpd_create_range (gint flags, GtkWidget *range, const guchar *clabel, const guch
 	row = 0;
 
 	if (flags & GNOME_PRINT_RANGE_CURRENT) {
-		rb = gtk_radio_button_new_with_mnemonic (group, clabel);
+		rb = gtk_radio_button_new_with_mnemonic (group, (const gchar *) clabel);
 		g_object_set_data (G_OBJECT (t), "current", rb);
 		gtk_widget_show (rb);
 		gtk_table_attach (GTK_TABLE (t), rb, 0, 1, row, row + 1, GTK_FILL | GTK_EXPAND, 
@@ -253,7 +255,7 @@ gpd_create_range (gint flags, GtkWidget *range, const guchar *clabel, const guch
 	}
 
 	if (flags & GNOME_PRINT_RANGE_RANGE) {
-		rb = gtk_radio_button_new_with_mnemonic (group, rlabel);
+		rb = gtk_radio_button_new_with_mnemonic (group, (const gchar *) rlabel);
 		g_object_set_data (G_OBJECT (t), "range", rb);
 		gtk_widget_show (rb);
 		gtk_table_attach (GTK_TABLE (t), rb, 0, 1, row, row + 1, GTK_FILL | GTK_EXPAND, 
@@ -351,10 +353,10 @@ gnome_print_dialog_construct (GnomePrintDialog *gpd, const guchar *title, gint f
 			gboolean collate;
 
 			if (!gnome_print_config_get_int (gpd->config, 
-			        GNOME_PRINT_KEY_NUM_COPIES, &copies))
+			        (const guchar *) GNOME_PRINT_KEY_NUM_COPIES, &copies))
 				copies = 1;
 			if (!gnome_print_config_get_boolean (gpd->config, 
-				GNOME_PRINT_KEY_COLLATE, &collate))
+				(const guchar *) GNOME_PRINT_KEY_COLLATE, &collate))
 				collate = FALSE;
 			gnome_print_dialog_set_copies (gpd, copies, collate);
 		}
@@ -392,8 +394,8 @@ gnome_print_dialog_construct (GnomePrintDialog *gpd, const guchar *title, gint f
 	}
 
 	gtk_window_set_title (GTK_WINDOW (gpd), 
-			      (title) ? title : 
-			      (const guchar *) _("Gnome Print Dialog"));
+			      (title) ? (const gchar *) title : 
+			      _("Gnome Print Dialog"));
 
 	gtk_dialog_set_has_separator (GTK_DIALOG (gpd), FALSE);
 
@@ -547,7 +549,7 @@ gnome_print_dialog_construct_range_page (GnomePrintDialog *gpd, gint flags, gint
 		gtk_widget_show (l);
 		gtk_box_pack_start (GTK_BOX (hbox), l, FALSE, FALSE, 0);
 
-		a = gtk_adjustment_new (start, start, end, 1, 10, 10);
+		a = gtk_adjustment_new (start, start, end, 1, 10, 0);
 		g_object_set_data (G_OBJECT (hbox), "from", a);
 		sb = gtk_spin_button_new (GTK_ADJUSTMENT (a), 1, 0.0);
 		gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (sb), TRUE);
@@ -562,7 +564,7 @@ gnome_print_dialog_construct_range_page (GnomePrintDialog *gpd, gint flags, gint
 		gtk_widget_show (l);
 		gtk_box_pack_start (GTK_BOX (hbox), l, FALSE, FALSE, 0);
 
-		a = gtk_adjustment_new (end, start, end, 1, 10, 10);
+		a = gtk_adjustment_new (end, start, end, 1, 10, 0);
 		g_object_set_data (G_OBJECT (hbox), "to", a);
 		sb = gtk_spin_button_new (GTK_ADJUSTMENT (a), 1, 0.0);
 		gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (sb), TRUE);
@@ -606,19 +608,19 @@ gnome_print_dialog_get_range (GnomePrintDialog *gpd)
 
 	b = g_object_get_data (G_OBJECT (r), "current");
 	if (b && GTK_IS_TOGGLE_BUTTON (b) && gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (b))) 
-		return GNOME_PRINT_RANGE_CURRENT;
+		return (GnomePrintRangeType) GNOME_PRINT_RANGE_CURRENT;
 	
 	b = g_object_get_data (G_OBJECT (r), "all");
 	if (b && GTK_IS_TOGGLE_BUTTON (b) && gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (b))) 
-		return GNOME_PRINT_RANGE_ALL;
+		return (GnomePrintRangeType) GNOME_PRINT_RANGE_ALL;
 
 	b = g_object_get_data (G_OBJECT (r), "range");
 	if (b && GTK_IS_TOGGLE_BUTTON (b) && gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (b))) 
-		return GNOME_PRINT_RANGE_RANGE;
+		return (GnomePrintRangeType) GNOME_PRINT_RANGE_RANGE;
 	
 	b = g_object_get_data (G_OBJECT (r), "selection");
 	if (b && GTK_IS_TOGGLE_BUTTON (b) && gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (b))) 
-		return GNOME_PRINT_RANGE_SELECTION;
+		return (GnomePrintRangeType) GNOME_PRINT_RANGE_SELECTION;
 
 	return 0;
 }

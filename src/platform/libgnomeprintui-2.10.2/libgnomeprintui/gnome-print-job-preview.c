@@ -506,8 +506,8 @@ gnome_print_job_preview_goto_page (GnomePrintJobPreview *jp, guint page)
 	gnome_print_job_preview_update_navigation (jp);
 	gnome_print_job_preview_selection_changed (jp);
 
-	g_snprintf (c, 32, "%d", MIN (page + 1, jp->selection->len));
-	gtk_entry_set_text (GTK_ENTRY (jp->page_entry), c);
+	g_snprintf ((gchar *) c, 32, "%d", MIN (page + 1, jp->selection->len));
+	gtk_entry_set_text (GTK_ENTRY (jp->page_entry), (const gchar *) c);
 
 	if (jp->pointer_t)
 		gnome_print_job_preview_update_pointer (jp, jp->current_page);
@@ -553,7 +553,7 @@ change_page_cmd (GtkEntry *entry, GnomePrintJobPreview *jp)
 	const gchar *text = gtk_entry_get_text (entry);
 	gint page;
 
-	page = CLAMP (atoi (text), 1, jp->selection->len) - 1;
+	page = CLAMP (atoi (text), 1, (gint) jp->selection->len) - 1;
 
 	gnome_print_job_preview_goto_page (jp, page);
 
@@ -575,7 +575,7 @@ gnome_print_job_preview_cmd_insert_real (GnomePrintJobPreview *jp,
 	for (i = 0; i < n; i++)
 		gnome_print_meta_render_page (m_old, m_new, i, TRUE);
 	gnome_print_meta_render (meta, m_new);
-	for (; i < gnome_print_meta_get_pages (m_old); i++)
+	for (; i < (guint) gnome_print_meta_get_pages (m_old); i++)
 		gnome_print_meta_render_page (m_old, m_new, i, TRUE);
 	g_object_set (jp->job, "context", m_new, NULL);
 	g_object_unref (G_OBJECT (m_new));
@@ -833,17 +833,6 @@ gnome_print_job_preview_zoom (GnomePrintJobPreview *jp, gdouble factor)
 	if (!jp->nx || !jp->ny) return;
 
 	screen = gtk_widget_get_screen (GTK_WIDGET (jp->canvas)),
-#if 0
-       /* there is no per monitor physical size info available for now */
-	n = gdk_screen_get_n_monitors (screen);
-	for (i = 0; i < n; i++) {
-		gdk_screen_get_monitor_geometry (screen, i, &monitor);
-		if (x >= monitor.x && x <= monitor.x + monitor.width &&
-		    y >= monitor.y && y <= monitor.y + monitor.height) {
-			break;
-		}
-	}
-#endif
 	/*
 	 * From xdpyinfo.c:
 	 *
@@ -895,7 +884,7 @@ gnome_print_job_preview_zoom (GnomePrintJobPreview *jp, gdouble factor)
 static guint
 gnome_print_job_preview_get_page_at (GnomePrintJobPreview *jp, guint x, guint y)
 {
-	guint ox, oy;
+	gint ox, oy;
 	guint row, col;
 
 	g_return_val_if_fail (GNOME_IS_PRINT_JOB_PREVIEW (jp), 0);
@@ -1244,7 +1233,7 @@ static void
 clipboard_get_func (GtkClipboard *c, GtkSelectionData *selection_data,
 		    guint info, GnomePrintJobPreview *jp)
 {
-	gtk_selection_data_set (selection_data, TARGET_GNOME_PRINT_META, 8,
+	gtk_selection_data_set (selection_data, selection_data->target, 8,
 		gnome_print_meta_get_buffer (GNOME_PRINT_META (jp->clipboard)),
 		gnome_print_meta_get_length (GNOME_PRINT_META (jp->clipboard)));
 }
@@ -1253,8 +1242,12 @@ static void
 clipboard_received_func (GtkClipboard *c, GtkSelectionData *selection_data,
 			 GnomePrintJobPreview *jp)
 {
-	GnomePrintContext *meta = gnome_print_meta_new ();
+	GnomePrintContext *meta;
 
+	if (selection_data->length <= 0 || selection_data->data == NULL)
+		return;
+
+	meta = gnome_print_meta_new ();
 	gnome_print_meta_render_data (meta, selection_data->data,
 				      selection_data->length);
 	gnome_print_job_preview_cmd_insert (jp, jp->current_page,
@@ -1361,6 +1354,8 @@ gnome_print_job_preview_nx_and_ny_changed (GnomePrintJobPreview *jp)
 	/* Remove unnecessary pages */
 	while (jp->pages->len > MIN (jp->nx * jp->ny, jp->selection->len)) {
 		p = g_array_index (jp->pages, GnomePrintJobPreviewPage, 0);
+		if (p.preview)
+			g_object_unref (p.preview);
 		gtk_object_destroy (GTK_OBJECT (p.group));
 		g_array_remove_index (jp->pages, 0);
 	}
@@ -1500,6 +1495,13 @@ on_all_clicked (GtkMenuItem *i, GnomePrintJobPreview *jp)
 }
 
 static void
+multi_popup_selection_done (GtkWidget *menu, gpointer data)
+{
+	gtk_widget_destroy (menu);
+	g_object_unref (menu);
+}
+
+static void
 gnome_print_job_preview_show_multi_popup (GnomePrintJobPreview *jp)
 {
 	GtkWidget *m, *i;
@@ -1507,9 +1509,10 @@ gnome_print_job_preview_show_multi_popup (GnomePrintJobPreview *jp)
 	g_return_if_fail (GNOME_IS_PRINT_JOB_PREVIEW (jp));
 
 	m = gtk_menu_new ();
+	g_object_ref_sink (m);
 	gtk_widget_show (m);
-	g_signal_connect (m, "selection_done", G_CALLBACK (gtk_widget_destroy),
-			  m);
+	g_signal_connect (m, "selection_done", G_CALLBACK (multi_popup_selection_done),
+			  NULL);
 
         i = gtk_menu_item_new_with_label ("1x1");
         gtk_widget_show (i);
@@ -1702,7 +1705,7 @@ on_canvas_key_press_event (GtkWidget *widget, GdkEventKey *event,
 	case GDK_KP_Page_Down:
 	case GDK_Page_Down:
 	page_down:
-		if (y >= GTK_LAYOUT (jp->canvas)->height - height) {
+		if (y >= (gint) (GTK_LAYOUT (jp->canvas)->height - height)) {
 			gnome_print_job_preview_goto_next_screen (jp);
 			return TRUE;
 		} else {
@@ -1808,7 +1811,7 @@ entry_focus_out_event_cb (GtkWidget *widget, GdkEventFocus *event, GnomePrintJob
 	page = atoi (text) - 1;
 	
 	/* Reset the page number only if really needed */
-	if (page != MIN (jp->current_page, jp->selection->len - 1) + 1) {
+	if (page != (gint) (MIN (jp->current_page, jp->selection->len - 1) + 1)) {
 		gchar *str;
 
 		str = g_strdup_printf ("%d", MIN (jp->current_page,
@@ -1890,7 +1893,7 @@ gnome_print_job_preview_check_number_of_pages (GnomePrintJobPreview *jp)
 
 	g_return_if_fail (GNOME_IS_PRINT_JOB_PREVIEW (jp));
 
-	if (jp->selection->len == MAX (0, gnome_print_job_get_pages (jp->job)))
+	if (jp->selection->len == (guint) MAX (0, gnome_print_job_get_pages (jp->job)))
 		return;
 	gnome_print_job_preview_number_of_pages_changed (jp); 
 	gnome_print_job_preview_suggest_nx_and_ny (jp, &nx, &ny);
@@ -1930,7 +1933,6 @@ gnome_print_job_preview_width_height_changed (GnomePrintJobPreview *jp)
 	GdkScreen *s = gdk_display_get_screen (d, 0);
 	gint w, h;
 	GnomeCanvasPoints *points;
-	GnomeCanvasItem *item;
 	GdkGeometry hints;
 
 	g_return_if_fail (GNOME_IS_PRINT_JOB_PREVIEW (jp));
@@ -1946,7 +1948,7 @@ gnome_print_job_preview_width_height_changed (GnomePrintJobPreview *jp)
 	points->coords[2] =             0.; points->coords[3] = 0.;
 	points->coords[4] =             0.; points->coords[5] = jp->pah;
 	points->coords[6] = -jp->paw / 10.; points->coords[7] = jp->pah;
-	item = gnome_canvas_item_new (GNOME_CANVAS_GROUP (jp->pointer_l),
+	gnome_canvas_item_new (GNOME_CANVAS_GROUP (jp->pointer_l),
 			GNOME_TYPE_CANVAS_LINE, "width_pixels", 2,
 			"points", points, "fill_color", "red", NULL);
 
@@ -1955,7 +1957,7 @@ gnome_print_job_preview_width_height_changed (GnomePrintJobPreview *jp)
 		GNOME_TYPE_CANVAS_GROUP, "x", 0., "y", 0., NULL);
 	points->coords[0] = jp->paw / 10.;
 	points->coords[6] = jp->paw / 10.;
-	item = gnome_canvas_item_new (GNOME_CANVAS_GROUP (jp->pointer_r),
+	gnome_canvas_item_new (GNOME_CANVAS_GROUP (jp->pointer_r),
 			GNOME_TYPE_CANVAS_LINE, "width_pixels", 2,
 			"points", points, "fill_color", "red", NULL);
 	gnome_canvas_points_free (points);
@@ -2089,6 +2091,13 @@ gnome_print_job_preview_destroy (GtkObject *object)
 	}
 
 	if (jp->pages != NULL) {
+		guint i;
+
+		for (i = 0; i < jp->pages->len; i++) {
+			GnomePrintJobPreviewPage p = g_array_index (jp->pages, GnomePrintJobPreviewPage, i);
+			if (p.preview)
+				g_object_unref (p.preview);
+		}
 		g_array_free (jp->pages, TRUE);
 		jp->pages = NULL;
 	}
@@ -2179,8 +2188,9 @@ gnome_print_job_preview_set_property (GObject *object, guint n,
 }
 
 static void
-gnome_print_job_preview_class_init (GnomePrintJobPreviewClass *klass)
+gnome_print_job_preview_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomePrintJobPreviewClass *klass = (GnomePrintJobPreviewClass *) g_class;
 	GtkObjectClass *object_class;
 	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
 
@@ -2244,8 +2254,9 @@ on_realize (GtkWidget *widget, GnomePrintJobPreview *jp)
 "</ui>"
 
 static void
-gnome_print_job_preview_init (GnomePrintJobPreview *jp)
+gnome_print_job_preview_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomePrintJobPreview *jp = (GnomePrintJobPreview *) instance;
 	GtkWidget *vbox, *tb, *l, *status;
 	const gchar *env_theme_variable;
 	gchar *text;
@@ -2362,12 +2373,13 @@ gnome_print_job_preview_init (GnomePrintJobPreview *jp)
 		GDK_ACTION_COPY | GDK_ACTION_MOVE);
 
 	gtk_ui_manager_add_ui_from_string (jp->ui_manager,
-		GNOME_PRINT_JOB_PREVIEW_UI_DEFINITION, -1, NULL);
+		GNOME_PRINT_JOB_PREVIEW_UI_DEFINITION, -1, &e);
 	if (!e)
 		tb = gtk_ui_manager_get_widget (jp->ui_manager, "/StandardToolbar");
 	if (e || !tb) {
-		tb = gtk_label_new (e->message);
-		g_error_free (e);
+		tb = gtk_label_new (e ? e->message : "");
+		if (e)
+			g_error_free (e);
 	} else {
 		gtk_toolbar_set_style (GTK_TOOLBAR (tb), GTK_TOOLBAR_ICONS);
 		gtk_toolbar_set_orientation (GTK_TOOLBAR (tb), GTK_ORIENTATION_HORIZONTAL);
@@ -2397,25 +2409,24 @@ gnome_print_job_preview_init (GnomePrintJobPreview *jp)
 	atk_object_set_description (atko, _("The total number of pages in the document"));
 	gtk_widget_show_all (status);
 
-	action_groups = gtk_ui_manager_get_action_groups (jp->ui_manager);
-        while (action_groups) {
+	for (action_groups = gtk_ui_manager_get_action_groups (jp->ui_manager);
+	     action_groups != NULL;
+	     action_groups = action_groups->next) {
 		GtkActionGroup *ag = action_groups->data;
 		GList *actions = gtk_action_group_list_actions (ag);
+		GList *l;
 
-		while (actions) {
-			GtkAction *a = actions->data;
+		for (l = actions; l != NULL; l = l->next) {
+			GtkAction *a = l->data;
 
 			gtk_action_connect_accelerator (a);
 			if (GTK_IS_TOGGLE_ACTION (a))
 				g_signal_connect (G_OBJECT (a), "toggled", G_CALLBACK (on_action_toggled), jp);
 			else
 				g_signal_connect (G_OBJECT (a), "activate", G_CALLBACK (on_action_activate), jp);
-			actions = actions->next;
 		}
 		g_list_free (actions);
-		action_groups = action_groups->next;
 	}
-	g_list_free (action_groups);
 
 	/* Connect the signals */
 	g_signal_connect (G_OBJECT (jp->canvas), "button_press_event", G_CALLBACK (on_canvas_button_press_event), jp);
@@ -2441,28 +2452,29 @@ gnome_print_job_preview_init (GnomePrintJobPreview *jp)
 GType
 gnome_print_job_preview_get_type (void)
 {
-	static GType type;
-	if (!type) {
+	static gsize type_id = 0;
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (GnomePrintJobPreviewClass),
 			NULL, NULL,
-			(GClassInitFunc) gnome_print_job_preview_class_init,
+			gnome_print_job_preview_class_init,
 			NULL, NULL,
 			sizeof (GnomePrintJobPreview),
 			0,
-			(GInstanceInitFunc) gnome_print_job_preview_init,
+			gnome_print_job_preview_init,
 			NULL
 		};
-		type = g_type_register_static (GTK_TYPE_WINDOW, "GnomePrintJobPreview", &info, 0);
+		GType type = g_type_register_static (GTK_TYPE_WINDOW, "GnomePrintJobPreview", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 static void
 allow_cut_copy (GnomePrintJobPreview *jp, gboolean allow)
 {
 	g_object_set (G_OBJECT (jp->ccp.paste),
-		"sensitive", allow_cut_copy,
+		"sensitive", allow,
 		NULL);
 	if (allow)
 		gnome_print_job_preview_set_pointer_type (jp,
@@ -2479,7 +2491,7 @@ cb_clipboard_targets_changed (GtkClipboard     *clipboard,
 			      gint              n_targets,
 			      gpointer		jp)
 {
-	guint i;
+	gint i;
 	for (i = 0; i < n_targets; i++)
 		if (targets[i] == gdk_atom_intern ("GNOME_PRINT_META", TRUE)) {
 			allow_cut_copy (GNOME_PRINT_JOB_PREVIEW (jp), TRUE);
@@ -2513,7 +2525,7 @@ gnome_print_job_preview_new (GnomePrintJob *job, const guchar *title)
 	jp = g_object_new (GNOME_TYPE_PRINT_JOB_PREVIEW, "job", job, NULL);
 
 	gtk_window_set_title (GTK_WINDOW (jp),
-		title ? title : (const guchar *) _("Gnome Print Preview"));
+		title ? (const gchar *) title : _("Gnome Print Preview"));
 
 	/* Start monitoring the clipboard. */
 	clipboard = gtk_clipboard_get_for_display (

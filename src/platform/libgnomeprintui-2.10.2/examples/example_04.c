@@ -57,24 +57,24 @@ my_draw (GnomePrintContext *gpc)
 	 *   http://bibliofile.mc.duke.edu/gww/fonts/Unicode.html
 	 * I used the TTF Caslon Roman.
 	 */
-	font = gnome_font_find_closest ("Caslon Roman", 12);
+	font = gnome_font_find_closest ((const guchar *) "Caslon Roman", 12);
 	font_name = gnome_font_get_name (font);
 	g_print ("Found: %s\n", font_name);
-	if (strcmp (font_name, "Caslon Roman") != 0) {
+	if (strcmp ((const gchar *) font_name, "Caslon Roman") != 0) {
 		g_print ("You might not see cyrillic characters because Caslon Roman was not found.\n");
 	}
 	
-	gnome_print_beginpage (gpc, "1");
+	gnome_print_beginpage (gpc, (const guchar *) "1");
 
 	gnome_print_setfont (gpc, font);
 	
 	gnome_print_moveto (gpc, 100, 700);
-	gnome_print_show (gpc, "Some acented characters:");
+	gnome_print_show (gpc, (const guchar *) "Some acented characters:");
 	gnome_print_moveto (gpc, 100, 680);
 	gnome_print_show (gpc, acented);
 
 	gnome_print_moveto (gpc, 100, 650);
-	gnome_print_show (gpc, "Some cyrillic:");
+	gnome_print_show (gpc, (const guchar *) "Some cyrillic:");
 	gnome_print_moveto (gpc, 100, 630);
 	gnome_print_show (gpc, cyrillic);
 
