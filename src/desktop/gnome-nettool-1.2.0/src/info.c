@@ -211,7 +211,6 @@ static gboolean
 info_nic_update_stats (gpointer data)
 {
 	Netinfo *info = data;
-	GtkTreeModel *model;
 	/*
 	gchar mtu[10], met[10], rx[10], rx_error[10], rx_drop[10], rx_ovr[10];
 	gchar tx[10], tx_error[10], tx_drop[10], tx_ovr[10]; 
@@ -230,7 +229,6 @@ info_nic_update_stats (gpointer data)
 		
 	g_return_val_if_fail (info != NULL, FALSE);
 
-	model = gtk_combo_box_get_model (GTK_COMBO_BOX (info->combo));
 	text = info_get_nic (info);
 	if (!text)
 		return FALSE;
@@ -602,10 +600,10 @@ info_get_nic_information (const gchar *nic, Netinfo *info)
 	freeifaddrs (ifa0);
 }
 
-static gint *
+static gint
 compare (gconstpointer a, gconstpointer b)
 {
-	return (GINT_TO_POINTER (strcmp (a, b)));
+	return strcmp (a, b);
 }
 
 static GList *
@@ -627,7 +625,7 @@ info_get_interfaces (Netinfo *info)
 		}
 
 		if (((ifr->ifa_flags & IFF_UP) != 0) &&
-		    (g_list_find_custom (items, iface, (GCompareFunc) compare) == NULL)) {
+		    (g_list_find_custom (items, iface, compare) == NULL)) {
 			items = g_list_append (items, iface);
 		}
 	}

@@ -170,8 +170,6 @@ mii_get_basic (const char *ifname)
 	int bmcr, bmsr, advert, lkpar;
 	unsigned short autonegotiate = 0;
 	mii_data_result data;
-	struct mii_data *mii = (struct mii_data *) &ifr.ifr_data;
-	int phy_id;
 	int sock;
 
 	memset (data.iface, 0, 100);
@@ -199,7 +197,6 @@ mii_get_basic (const char *ifname)
 		close (sock);
 		return data;
 	}
-	phy_id = mii->phy_id;
 	data.has_data = 1;
 	
 	/* Some bits in the BMSR are latched, but we can't rely on being

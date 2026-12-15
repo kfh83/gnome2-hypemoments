@@ -1,7 +1,7 @@
 [Desktop Entry]
 Encoding=UTF-8
-_Name=Network Tools
-_Comment=Network Information Tools
+Name=Network Tools
+Comment=Network Information Tools
 Exec=gnome-nettool
 Icon=gnome-nettool.png
 Terminal=false

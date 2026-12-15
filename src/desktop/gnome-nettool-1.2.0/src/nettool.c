@@ -172,9 +172,9 @@ netinfo_error_message (Netinfo     * netinfo,
 					 GTK_DIALOG_DESTROY_WITH_PARENT,
 					 GTK_MESSAGE_ERROR,
 					 GTK_BUTTONS_CLOSE,
-					 primary);
+					 "%s", primary);
 	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-						  secondary ? secondary : " ");
+						  "%s", secondary ? secondary : " ");
 
         gtk_container_set_border_width (GTK_CONTAINER (dialog), 6);
 
@@ -312,7 +312,7 @@ netinfo_io_text_buffer_dialog (GIOChannel * channel,
 			       GIOCondition condition, gpointer data)
 {
 	gchar *text = NULL;
-	gint len;
+	gsize len;
 	Netinfo *netinfo = (Netinfo *) data;
 
 	g_return_val_if_fail (channel != NULL, FALSE);

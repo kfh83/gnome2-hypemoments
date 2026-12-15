@@ -129,7 +129,7 @@ on_configure_button_clicked (GtkButton *button, gpointer data)
 	GtkTreeIter iter;
 	GtkWidget *dialog;
 	Netinfo *info;
-	GError *error;
+	GError *error = NULL;
 	gchar *nic;
 
 	g_return_if_fail (data != NULL);
@@ -151,9 +151,10 @@ on_configure_button_clicked (GtkButton *button, gpointer data)
 							 GTK_DIALOG_DESTROY_WITH_PARENT,
 							 GTK_MESSAGE_ERROR,
 							 GTK_BUTTONS_CLOSE,
-							 error->message);
+							 "%s", error->message);
 			gtk_dialog_run (GTK_DIALOG (dialog));
 			gtk_widget_destroy (dialog);
+			g_error_free (error);
 		}
 
 		g_string_free (command_line, TRUE);
@@ -232,7 +233,7 @@ on_finger_activate (GtkWidget * widget, gpointer data)
 		text = g_strdup (gtk_entry_get_text (entry_host));
 		g_strstrip (text);
 
-		if (g_strcasecmp (text, "") != 0)
+		if (g_ascii_strcasecmp (text, "") != 0)
 			gn_combo_history_add (finger->history, text);
 		
 		g_free (text);
@@ -242,7 +243,7 @@ on_finger_activate (GtkWidget * widget, gpointer data)
 		text = g_strdup (gtk_entry_get_text (entry_host));
 		g_strstrip (text);
 		
-		if (g_strcasecmp (text, "") != 0)
+		if (g_ascii_strcasecmp (text, "") != 0)
 			gn_combo_history_add (finger->history_user, text);
 		
 		g_free (text);

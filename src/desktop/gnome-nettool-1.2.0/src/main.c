@@ -98,7 +98,7 @@ main (int argc, char *argv[])
 		{ "whois", 'w', POPT_ARG_STRING, &whois_input, 0,
 		  N_("Perform a whois lookup for a network domain"),
 		  N_("DOMAIN") },
-		{ NULL, '\0', 0, NULL, 0 }
+		{ NULL, '\0', 0, NULL, 0, NULL, NULL }
 	};
 
 #ifdef ENABLE_NLS
@@ -256,7 +256,6 @@ Netinfo *
 load_ping_widgets_from_xml (GladeXML * xml)
 {
 	Netinfo *pinger;
-	GtkWidget *vbox_ping;
 	GtkWidget *label;
 	GtkEntry  *entry_host;
 	GtkTreeModel *model;
@@ -292,8 +291,6 @@ load_ping_widgets_from_xml (GladeXML * xml)
 
 	pinger->status_bar = glade_xml_get_widget (xml, "statusbar");
 	pinger->stbar_text = NULL;
-
-	vbox_ping = glade_xml_get_widget (xml, "vbox_ping");
 
 	label = glade_xml_get_widget (xml, "ping_host_label");
 	gtk_label_set_mnemonic_widget (GTK_LABEL (label), pinger->host);
@@ -344,7 +341,6 @@ Netinfo *
 load_traceroute_widgets_from_xml (GladeXML * xml)
 {
 	Netinfo *tracer;
-	GtkWidget *vbox_traceroute;
 	GtkWidget *label;
 	GtkEntry  *entry_host;
 	GtkTreeModel *model;
@@ -374,8 +370,6 @@ load_traceroute_widgets_from_xml (GladeXML * xml)
 
 	tracer->status_bar = glade_xml_get_widget (xml, "statusbar");
 	tracer->stbar_text = NULL;
-	
-	vbox_traceroute = glade_xml_get_widget (xml, "vbox_traceroute");
 
 	label = glade_xml_get_widget (xml, "traceroute_host_label");
 	gtk_label_set_mnemonic_widget (GTK_LABEL (label), tracer->host);
@@ -422,7 +416,6 @@ Netinfo *
 load_netstat_widgets_from_xml (GladeXML * xml)
 {
 	Netinfo *netstat;
-	GtkWidget *vbox_netstat;
 
 	g_return_val_if_fail (xml != NULL, NULL);
 
@@ -447,9 +440,7 @@ load_netstat_widgets_from_xml (GladeXML * xml)
 
 	netstat->status_bar = glade_xml_get_widget (xml, "statusbar");
 	netstat->stbar_text = NULL;
-	
-	vbox_netstat = glade_xml_get_widget (xml, "vbox_netstat");
-	
+
 	netstat->button_callback = G_CALLBACK (on_netstat_activate);
 	netstat->process_line = NETINFO_FOREACH_FUNC (netstat_foreach_with_tree);
 	netstat->copy_output = NETINFO_COPY_FUNC (netstat_copy_to_clipboard);	
@@ -720,7 +711,6 @@ Netinfo *
 load_lookup_widgets_from_xml (GladeXML * xml)
 {
 	Netinfo *lookup;
-	GtkWidget *vbox_lookup;
 	GtkWidget *label;
 	GtkEntry  *entry_host;
 	GtkTreeModel *model;
@@ -751,8 +741,6 @@ load_lookup_widgets_from_xml (GladeXML * xml)
 
 	lookup->status_bar = glade_xml_get_widget (xml, "statusbar");
 	lookup->stbar_text = NULL;
-	
-	vbox_lookup = glade_xml_get_widget (xml, "vbox_lookup");
 
 	label = glade_xml_get_widget (xml, "lookup_host_label");
 	gtk_label_set_mnemonic_widget (GTK_LABEL (label), lookup->host);
@@ -804,7 +792,6 @@ Netinfo *
 load_finger_widgets_from_xml (GladeXML * xml)
 {
 	Netinfo *finger;
-	GtkWidget *vbox_finger;
 	GtkWidget *label;
 	PangoFontDescription *font_desc;
 	GtkEntry  *entry_host;
@@ -837,8 +824,6 @@ load_finger_widgets_from_xml (GladeXML * xml)
 
 	finger->status_bar = glade_xml_get_widget (xml, "statusbar");
 	finger->stbar_text = NULL;
-	
-	vbox_finger = glade_xml_get_widget (xml, "vbox_finger");
 
 	label = glade_xml_get_widget (xml, "finger_user_label");
 	gtk_label_set_mnemonic_widget (GTK_LABEL (label), finger->user);
@@ -921,7 +906,6 @@ Netinfo *
 load_whois_widgets_from_xml (GladeXML * xml)
 {
 	Netinfo *whois;
-	GtkWidget *vbox_whois;
 	GtkWidget *label;
 	GtkEntry  *entry_host;
 	GtkTreeModel *model;
@@ -953,8 +937,6 @@ load_whois_widgets_from_xml (GladeXML * xml)
 
 	whois->status_bar = glade_xml_get_widget (xml, "statusbar");
 	whois->stbar_text = NULL;
-
-	vbox_whois = glade_xml_get_widget (xml, "vbox_whois");
 
 	label = glade_xml_get_widget (xml, "whois_host_label");
 	gtk_label_set_mnemonic_widget (GTK_LABEL (label), whois->host);

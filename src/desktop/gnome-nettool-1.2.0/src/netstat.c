@@ -47,12 +47,10 @@ void clean_gtk_tree_view (GtkTreeView *widget);
 void
 on_protocol_button_toggled (GtkToggleButton *togglebutton, gpointer user_data)
 {
-	GtkTreeView *widget;
 	Netinfo *netinfo = user_data;
 	/* GtkWidget *parent, *child; */
 	
 	g_return_if_fail (GTK_IS_TREE_VIEW (netinfo->output));
-	widget = GTK_TREE_VIEW (netinfo->output);
 	
 	/*
 	parent = gtk_widget_get_parent (GTK_WIDGET (widget));
@@ -198,7 +196,7 @@ void
 netstat_foreach (Netinfo * netinfo, gchar * line, gint len, gpointer user_data)
 {
 	gchar *text_utf8;
-	gssize bytes_written;
+	gsize bytes_written;
 	GtkTextBuffer *buffer = NULL;
 	GtkTextIter iter;
 	
@@ -210,15 +208,17 @@ netstat_foreach (Netinfo * netinfo, gchar * line, gint len, gpointer user_data)
 
 	if (netstat_get_active_option2 (netinfo) == PROTOCOL) {
 		netstat_protocol_data data;
+#ifdef DEBUG
 		gint count;
 		
 		count = strip_protocol_line (line, &data);
-#ifdef DEBUG
 		if (count == 7 || count == 8) {
 
 			g_print ("%s\t%s:%s\t%s\n", data.protocol,
 				data.ip_src, data.port_src, data.state);
 		}
+#else
+		strip_protocol_line (line, &data);
 #endif /* DEBUG */
 	}
 
@@ -759,13 +759,11 @@ netstat_create_multicast_model (GtkTreeView *widget)
 void
 clean_gtk_tree_view (GtkTreeView *widget)
 {
-	GList *columns, *list;
+	GList *columns;
 	gint n, i;
 	GtkTreeViewColumn *column;
 	
 	columns = gtk_tree_view_get_columns (widget);
-	
-	list = columns;
 	
 	n = g_list_length (columns);
 	

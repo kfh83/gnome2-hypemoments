@@ -1,5 +1,5 @@
 /* 
- * Copyright (C) 2004 by Carlos García Campos
+ * Copyright (C) 2004 by Carlos GarcÃ­a Campos
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by

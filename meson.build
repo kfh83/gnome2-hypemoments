@@ -68,6 +68,7 @@ foreach component : [
 	'bug-buddy',
 	'gnome-system-monitor',
 	'gnome-netstatus',
+	'gnome-nettool',
 ]
 	subproject(component)
 endforeach

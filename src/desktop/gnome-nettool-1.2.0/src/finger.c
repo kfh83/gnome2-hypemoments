@@ -135,7 +135,7 @@ finger_foreach (Netinfo * netinfo, gchar * line, gint len,
 		gpointer user_data)
 {
 	gchar *text_utf8;
-	gssize bytes_written;
+	gsize bytes_written;
 	GtkTextBuffer *buffer = NULL;
 	GtkTextIter iter;
 	

@@ -1,6 +1,6 @@
 /* -*- Mode: C; indent-tabs-mode: t; tab-width: 8; c-basic-offset: 8 -*- */
 /* 
- * Copyright (C) 2004 by Carlos García Campos
+ * Copyright (C) 2004 by Carlos GarcÃ­a Campos
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,8 +22,6 @@
 #include <gconf/gconf-client.h>
 
 #include "gn-combo-history.h"
-
-#define PARENT_TYPE G_TYPE_OBJECT
 
 enum {
 	PROP_0,
@@ -61,30 +59,7 @@ static void     gn_combo_history_gconf_load          (GnComboHistory *history);
 static void     gn_combo_history_gconf_save          (GnComboHistory *history);
 static void     gn_combo_history_set_popdown_strings (GnComboHistory *history);
 
-static GObjectClass *parent_class = NULL;
-
-GType
-gn_combo_history_get_type (void)
-{
-	static GType type = 0;
-
-	if (!type) {
-		static const GTypeInfo info = {
-			sizeof (GnComboHistoryClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) gn_combo_history_class_init,
-			NULL,
-			NULL,
-			sizeof (GnComboHistory),
-			0,
-			(GInstanceInitFunc) gn_combo_history_init
-		};
-		type = g_type_register_static (PARENT_TYPE, "GnComboHistory",
-					       &info, 0);
-	}
-	return type;
-}
+G_DEFINE_TYPE (GnComboHistory, gn_combo_history, G_TYPE_OBJECT)
 
 static void
 gn_combo_history_init (GnComboHistory *history)
@@ -104,8 +79,6 @@ static void
 gn_combo_history_class_init (GnComboHistoryClass *klass)
 {
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
-
-	parent_class = g_type_class_peek_parent (klass);
 
 	object_class->set_property = gn_combo_history_set_property;
 	object_class->get_property = gn_combo_history_get_property;
@@ -157,8 +130,8 @@ gn_combo_history_finalize (GObject *object)
 		}
 	}
 
-	if (G_OBJECT_CLASS (parent_class)->finalize)
-		(* G_OBJECT_CLASS (parent_class)->finalize) (object);
+	if (G_OBJECT_CLASS (gn_combo_history_parent_class)->finalize)
+		(* G_OBJECT_CLASS (gn_combo_history_parent_class)->finalize) (object);
 }
 
 static void
