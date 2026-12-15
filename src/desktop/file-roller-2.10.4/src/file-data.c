@@ -81,12 +81,16 @@ file_data_copy (FileData *src)
 GType
 file_data_get_type (void)
 {
-	static GType type = 0;
-  
-	if (type == 0)
-		type = g_boxed_type_register_static ("FRFileData", (GBoxedCopyFunc) file_data_copy, (GBoxedFreeFunc) file_data_free);
-  
-	return type;
+	static gsize type_id = 0;
+
+	if (g_once_init_enter (&type_id)) {
+		GType type = g_boxed_type_register_static ("FRFileData",
+							   (GBoxedCopyFunc) file_data_copy,
+							   (GBoxedFreeFunc) file_data_free);
+		g_once_init_leave (&type_id, type);
+	}
+
+	return type_id;
 }
 
 

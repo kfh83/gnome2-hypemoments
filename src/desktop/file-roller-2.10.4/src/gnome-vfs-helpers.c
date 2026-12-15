@@ -44,8 +44,8 @@
 
 #include <string.h>
 
-#include <glib/gstrfuncs.h>
-#include <glib/gutils.h>
+#include <glib.h>
+#include <glib.h>
 
 
 #define READ_CHUNK_SIZE 8192

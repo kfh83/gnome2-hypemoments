@@ -33,8 +33,10 @@
 #include "fr-command.h"
 #include "fr-command-rar.h"
 
-static void fr_command_rar_class_init  (FRCommandRarClass *class);
-static void fr_command_rar_init        (FRCommand         *afile);
+static void fr_command_rar_class_init  (gpointer           class,
+					gpointer           class_data);
+static void fr_command_rar_init        (GTypeInstance     *instance,
+					gpointer           g_class);
 static void fr_command_rar_finalize    (GObject           *object);
 
 /* Parent Class */
@@ -93,7 +95,6 @@ process_line (char     *line,
 	FRCommandRar  *rar_comm = FR_COMMAND_RAR (comm);
 	char         **fields;
 	const char    *name_field;
-	gboolean       encrypted;      /* unused */
 
 	g_return_if_fail (line != NULL);
 
@@ -117,8 +118,6 @@ process_line (char     *line,
 
 		/* read file name. */
 	  
-		encrypted = (line[0] == '*') ? TRUE : FALSE;
-		
 		name_field = line + 1;
 
 		if (*name_field == '/') {
@@ -361,7 +360,8 @@ fr_command_rar_handle_error (FRCommand   *comm,
 
 
 static void 
-fr_command_rar_class_init (FRCommandRarClass *class)
+fr_command_rar_class_init (gpointer class,
+			   gpointer class_data)
 {
         GObjectClass *gobject_class = G_OBJECT_CLASS (class);
         FRCommandClass *afc;
@@ -381,8 +381,10 @@ fr_command_rar_class_init (FRCommandRarClass *class)
 
  
 static void 
-fr_command_rar_init (FRCommand *comm)
+fr_command_rar_init (GTypeInstance *instance,
+		     gpointer       g_class)
 {
+	FRCommand *comm = FR_COMMAND (instance);
 	comm->propAddCanUpdate             = TRUE; 
 	comm->propAddCanReplace            = TRUE; 
 	comm->propExtractCanAvoidOverwrite = TRUE;
@@ -406,30 +408,33 @@ fr_command_rar_finalize (GObject *object)
 
 
 GType
-fr_command_rar_get_type ()
+fr_command_rar_get_type (void)
 {
-        static GType type = 0;
+        static gsize type_id = 0;
 
-        if (! type) {
-                GTypeInfo type_info = {
+        if (g_once_init_enter (&type_id)) {
+                static const GTypeInfo type_info = {
 			sizeof (FRCommandRarClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) fr_command_rar_class_init,
+			fr_command_rar_class_init,
 			NULL,
 			NULL,
 			sizeof (FRCommandRar),
 			0,
-			(GInstanceInitFunc) fr_command_rar_init
+			fr_command_rar_init,
+			NULL
 		};
+		GType type;
 
 		type = g_type_register_static (FR_TYPE_COMMAND,
 					       "FRCommandRar",
 					       &type_info,
 					       0);
+		g_once_init_leave (&type_id, type);
         }
 
-        return type;
+        return type_id;
 }
 
 

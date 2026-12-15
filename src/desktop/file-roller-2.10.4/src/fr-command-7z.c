@@ -35,8 +35,10 @@
 #include "fr-command.h"
 #include "fr-command-7z.h"
 
-static void fr_command_7z_class_init  (FRCommand7zClass *class);
-static void fr_command_7z_init        (FRCommand         *afile);
+static void fr_command_7z_class_init  (gpointer           class,
+				       gpointer           class_data);
+static void fr_command_7z_init        (GTypeInstance     *instance,
+				       gpointer           g_class);
 static void fr_command_7z_finalize    (GObject           *object);
 
 /* Parent Class */
@@ -318,7 +320,8 @@ fr_command_7z_test (FRCommand   *comm,
 
 
 static void 
-fr_command_7z_class_init (FRCommand7zClass *class)
+fr_command_7z_class_init (gpointer class,
+			  gpointer class_data)
 {
         GObjectClass   *gobject_class = G_OBJECT_CLASS (class);
         FRCommandClass *afc;
@@ -337,8 +340,10 @@ fr_command_7z_class_init (FRCommand7zClass *class)
 
  
 static void 
-fr_command_7z_init (FRCommand *comm)
+fr_command_7z_init (GTypeInstance *instance,
+		    gpointer       g_class)
 {
+	FRCommand *comm = FR_COMMAND (instance);
 	comm->propAddCanUpdate             = TRUE; 
 	comm->propAddCanReplace            = TRUE; 
 	comm->propExtractCanAvoidOverwrite = FALSE;
@@ -362,30 +367,33 @@ fr_command_7z_finalize (GObject *object)
 
 
 GType
-fr_command_7z_get_type ()
+fr_command_7z_get_type (void)
 {
-        static GType type = 0;
+        static gsize type_id = 0;
 
-        if (! type) {
-                GTypeInfo type_info = {
+        if (g_once_init_enter (&type_id)) {
+                static const GTypeInfo type_info = {
 			sizeof (FRCommand7zClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) fr_command_7z_class_init,
+			fr_command_7z_class_init,
 			NULL,
 			NULL,
 			sizeof (FRCommand7z),
 			0,
-			(GInstanceInitFunc) fr_command_7z_init
+			fr_command_7z_init,
+			NULL
 		};
+		GType type;
 
 		type = g_type_register_static (FR_TYPE_COMMAND,
 					       "FRCommand7z",
 					       &type_info,
 					       0);
+		g_once_init_leave (&type_id, type);
         }
 
-        return type;
+        return type_id;
 }
 
 

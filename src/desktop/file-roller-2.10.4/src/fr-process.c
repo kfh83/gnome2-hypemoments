@@ -45,8 +45,10 @@ enum {
 static GObjectClass *parent_class;
 static guint fr_process_signals[LAST_SIGNAL] = { 0 };
 
-static void fr_process_class_init (FRProcessClass *class);
-static void fr_process_init       (FRProcess      *fr_proc);
+static void fr_process_class_init (gpointer        g_class,
+				   gpointer        class_data);
+static void fr_process_init       (GTypeInstance  *instance,
+				   gpointer        g_class);
 static void fr_process_finalize   (GObject        *object);
 
 
@@ -72,8 +74,7 @@ fr_command_info_free (FRCommandInfo * c_info)
 		return;
 
 	if (c_info->args != NULL) {
-		g_list_foreach (c_info->args, (GFunc) g_free, NULL);
-		g_list_free (c_info->args);
+		g_list_free_full (c_info->args, g_free);
 		c_info->args = NULL;
 	}
 
@@ -89,34 +90,39 @@ fr_command_info_free (FRCommandInfo * c_info)
 GType
 fr_process_get_type (void)
 {
-        static GType type = 0;
+        static gsize type_id = 0;
 
-        if (! type) {
-                GTypeInfo type_info = {
+        if (g_once_init_enter (&type_id)) {
+                static const GTypeInfo type_info = {
 			sizeof (FRProcessClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) fr_process_class_init,
+			fr_process_class_init,
 			NULL,
 			NULL,
 			sizeof (FRProcess),
 			0,
-			(GInstanceInitFunc) fr_process_init
+			fr_process_init,
+			NULL
                 };
+		GType type;
 
 		type = g_type_register_static (G_TYPE_OBJECT,
 					       "FRProcess",
 					       &type_info,
 					       0);
+		g_once_init_leave (&type_id, type);
         }
 
-        return type;
+        return type_id;
 }
 
 
 static void
-fr_process_class_init (FRProcessClass *class)
+fr_process_class_init (gpointer g_class,
+		       gpointer class_data)
 {
+        FRProcessClass *class = FR_PROCESS_CLASS (g_class);
         GObjectClass *gobject_class = G_OBJECT_CLASS (class);
 
         parent_class = g_type_class_peek_parent (class);
@@ -155,8 +161,10 @@ fr_process_class_init (FRProcessClass *class)
 
 
 static void
-fr_process_init (FRProcess *fr_proc)
+fr_process_init (GTypeInstance *instance,
+		 gpointer       g_class)
 {
+	FRProcess *fr_proc = FR_PROCESS (instance);
 	fr_proc->term_on_stop = TRUE;
 
 	fr_proc->comm = g_ptr_array_new ();
@@ -218,14 +226,12 @@ fr_process_finalize (GObject *object)
 	g_ptr_array_free (fr_proc->comm, FALSE);
 
 	if (fr_proc->raw_output != NULL) {
-		g_list_foreach (fr_proc->raw_output, (GFunc) g_free, NULL);
-		g_list_free (fr_proc->raw_output);
+		g_list_free_full (fr_proc->raw_output, g_free);
 		fr_proc->raw_output = NULL;
 	}
 
 	if (fr_proc->raw_error != NULL) {
-		g_list_foreach (fr_proc->raw_error, (GFunc) g_free, NULL);
-		g_list_free (fr_proc->raw_error);
+		g_list_free_full (fr_proc->raw_error, g_free);
 		fr_proc->raw_error = NULL;
 	}
 
@@ -799,14 +805,12 @@ fr_process_start (FRProcess *fr_proc)
 		return;
 
 	if (fr_proc->raw_output != NULL) {
-		g_list_foreach (fr_proc->raw_output, (GFunc) g_free, NULL);
-		g_list_free (fr_proc->raw_output);
+		g_list_free_full (fr_proc->raw_output, g_free);
 		fr_proc->raw_output = NULL;
 	}
 
 	if (fr_proc->raw_error != NULL) {
-		g_list_foreach (fr_proc->raw_error, (GFunc) g_free, NULL);
-		g_list_free (fr_proc->raw_error);
+		g_list_free_full (fr_proc->raw_error, g_free);
 		fr_proc->raw_error = NULL;
 	}
 

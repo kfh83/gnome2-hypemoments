@@ -178,8 +178,7 @@ file_sel_response_cb (GtkWidget    *widget,
 	}
 
 	g_list_free (item_list);
-	g_slist_foreach (selections, (GFunc) g_free, NULL);
-	g_slist_free (selections);
+	g_slist_free_full (selections, g_free);
 	g_free (current_folder);
 
 	gtk_widget_destroy (data->dialog);
@@ -192,26 +191,11 @@ static void
 update_sensitivity (DialogData *data)
 {
 	GSList   *selections;
-	gboolean  can_add_wildcard, wildcard_specified = FALSE;
+	gboolean  can_add_wildcard;
 
 
 	selections = gtk_file_chooser_get_filenames (GTK_FILE_CHOOSER (data->dialog));
 	can_add_wildcard = (selections != NULL);
-
-	if (can_add_wildcard) {
-		const char *files;
-		gboolean    include_wildcard;
-		gboolean    exclude_wildcard;
-
-		files = gtk_entry_get_text (GTK_ENTRY (data->include_files_entry));
-		include_wildcard = ((g_utf8_strchr (files, -1, '*') != NULL) 
-				    || (g_utf8_strchr (files, -1, '?') != NULL));
-
-		files = gtk_entry_get_text (GTK_ENTRY (data->exclude_files_entry));
-		exclude_wildcard = ((g_utf8_strchr (files, -1, '*') != NULL) 
-				    || (g_utf8_strchr (files, -1, '?') != NULL));
-		wildcard_specified = include_wildcard || exclude_wildcard;
-	}
 
 	gtk_widget_set_sensitive (data->include_files_entry, can_add_wildcard);
 	gtk_widget_set_sensitive (data->exclude_files_entry, can_add_wildcard);
@@ -220,8 +204,7 @@ update_sensitivity (DialogData *data)
 	gtk_widget_set_sensitive (data->include_subfold_checkbutton, can_add_wildcard);
 	gtk_widget_set_sensitive (data->exclude_symlinks, gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (data->include_subfold_checkbutton)) && can_add_wildcard);
 
-	g_slist_foreach (selections, (GFunc) g_free, FALSE);
-	g_slist_free (selections);
+	g_slist_free_full (selections, g_free);
 }
 
 

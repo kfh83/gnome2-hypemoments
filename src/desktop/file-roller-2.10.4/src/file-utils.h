@@ -65,7 +65,7 @@ gboolean            ensure_dir_exists            (const gchar *a_path,
 
 gboolean            file_is_hidden               (const gchar *name);
 
-G_CONST_RETURN gchar *             file_name_from_path          (const gchar *path);
+const gchar *             file_name_from_path          (const gchar *path);
 
 gchar *             remove_level_from_path       (const gchar *path);
 

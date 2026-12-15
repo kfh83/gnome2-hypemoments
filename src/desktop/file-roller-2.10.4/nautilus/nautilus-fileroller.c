@@ -299,20 +299,25 @@ nautilus_fr_get_file_items (NautilusMenuProvider *provider,
 
 
 static void 
-nautilus_fr_menu_provider_iface_init (NautilusMenuProviderIface *iface)
+nautilus_fr_menu_provider_iface_init (gpointer g_iface,
+				      gpointer iface_data)
 {
+	NautilusMenuProviderIface *iface = g_iface;
+
 	iface->get_file_items = nautilus_fr_get_file_items;
 }
 
 
 static void 
-nautilus_fr_instance_init (NautilusFr *fr)
+nautilus_fr_instance_init (GTypeInstance *instance,
+			   gpointer       g_class)
 {
 }
 
 
 static void
-nautilus_fr_class_init (NautilusFrClass *class)
+nautilus_fr_class_init (gpointer class,
+			gpointer class_data)
 {
 	parent_class = g_type_class_peek_parent (class);
 }
@@ -335,16 +340,17 @@ nautilus_fr_register_type (GTypeModule *module)
 		sizeof (NautilusFrClass),
 		(GBaseInitFunc) NULL,
 		(GBaseFinalizeFunc) NULL,
-		(GClassInitFunc) nautilus_fr_class_init,
+		nautilus_fr_class_init,
 		NULL, 
 		NULL,
 		sizeof (NautilusFr),
 		0,
-		(GInstanceInitFunc) nautilus_fr_instance_init,
+		nautilus_fr_instance_init,
+		NULL
 	};
 
 	static const GInterfaceInfo menu_provider_iface_info = {
-		(GInterfaceInitFunc) nautilus_fr_menu_provider_iface_init,
+		nautilus_fr_menu_provider_iface_init,
 		NULL,
 		NULL
 	};

@@ -255,14 +255,12 @@ void
 pref_util_restore_window_geometry (GtkWindow  *window,
 				   const char *dialog)
 {
-	int x, y, width, height;
+	int width, height;
 
-	x = get_dialog_property_int (dialog, "x");
-	y = get_dialog_property_int (dialog, "y");
 	width = get_dialog_property_int (dialog, "width");
 	height = get_dialog_property_int (dialog, "height");
 
-	if (width != -1 && height != 1) 
+	if (width != -1 && height != -1) 
 		gtk_window_set_default_size (window, width, height);
 
 	gtk_window_present (window);

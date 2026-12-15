@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/org/gnome/file-roller/icons">
+    <file>add.png</file>
+    <file>extract.png</file>
+    <file>file.png</file>
+    <file>folder.png</file>
+    <file>view.png</file>
+  </gresource>
+</gresources>

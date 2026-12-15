@@ -41,36 +41,39 @@ enum {
 static GObjectClass *parent_class = NULL;
 static guint fr_command_signals[LAST_SIGNAL] = { 0 };
 
-static void fr_command_class_init  (FRCommandClass *class);
-static void fr_command_init        (FRCommand *afile);
+static void fr_command_class_init  (gpointer g_class, gpointer class_data);
+static void fr_command_init        (GTypeInstance *instance, gpointer g_class);
 static void fr_command_finalize    (GObject *object);
 
 
 GType
-fr_command_get_type ()
+fr_command_get_type (void)
 {
-        static GType type = 0;
+        static gsize type_id = 0;
 
-        if (! type) {
-                GTypeInfo type_info = {
+        if (g_once_init_enter (&type_id)) {
+                static const GTypeInfo type_info = {
 			sizeof (FRCommandClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) fr_command_class_init,
+			fr_command_class_init,
 			NULL,
 			NULL,
 			sizeof (FRCommand),
 			0,
-			(GInstanceInitFunc) fr_command_init
+			fr_command_init,
+			NULL
 		};
+		GType type;
 
 		type = g_type_register_static (G_TYPE_OBJECT,
 					       "FRCommand",
 					       &type_info,
 					       0);
+		g_once_init_leave (&type_id, type);
 	}
 
-        return type;
+        return type_id;
 }
 
 
@@ -146,8 +149,10 @@ base_fr_command_handle_error (FRCommand *comm,
 
 
 static void 
-fr_command_class_init (FRCommandClass *class)
+fr_command_class_init (gpointer g_class,
+		       gpointer class_data)
 {
+        FRCommandClass *class = FR_COMMAND_CLASS (g_class);
         GObjectClass *gobject_class = G_OBJECT_CLASS (class);
 
         parent_class = g_type_class_peek_parent (class);
@@ -212,8 +217,10 @@ fr_command_class_init (FRCommandClass *class)
 
 
 static void 
-fr_command_init (FRCommand *comm)
+fr_command_init (GTypeInstance *instance,
+		 gpointer       g_class)
 {
+	FRCommand *comm = FR_COMMAND (instance);
 	comm->filename = NULL;
 	comm->e_filename = NULL;
 	comm->file_list = NULL;
@@ -286,6 +293,13 @@ fr_command_construct (FRCommand  *comm,
 }
 
 
+static void
+file_data_free_cb (gpointer data)
+{
+	file_data_free (data);
+}
+
+
 static void 
 fr_command_finalize (GObject *object)
 {
@@ -302,12 +316,8 @@ fr_command_finalize (GObject *object)
 	if (comm->e_filename != NULL)
 		g_free (comm->e_filename);
 
-	if (comm->file_list != NULL) {
-		g_list_foreach (comm->file_list, 
-				(GFunc) file_data_free, 
-				NULL);
-		g_list_free (comm->file_list);
-	}
+	if (comm->file_list != NULL)
+		g_list_free_full (comm->file_list, file_data_free_cb);
 
 	g_signal_handlers_disconnect_matched (G_OBJECT (comm->process), 
 					      G_SIGNAL_MATCH_DATA, 
@@ -363,8 +373,7 @@ fr_command_list (FRCommand *comm)
 	fr_command_progress (comm, -1.0);
 
 	if (comm->file_list != NULL) {
-		g_list_foreach (comm->file_list, (GFunc) file_data_free, NULL);
-		g_list_free (comm->file_list);
+		g_list_free_full (comm->file_list, file_data_free_cb);
 		comm->file_list = NULL;
 	}
 

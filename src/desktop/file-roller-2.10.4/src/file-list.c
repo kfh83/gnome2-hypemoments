@@ -393,7 +393,6 @@ get_directory_file_list (const char *directory,
 			 const char *base_dir)
 {
 	DirSearchData *                data;
-	GnomeVFSResult                 result;
 	GnomeVFSFileInfoOptions        info_options; 
 	GnomeVFSDirectoryVisitOptions  visit_options;
 	GList *                        list = NULL;
@@ -412,11 +411,11 @@ get_directory_file_list (const char *directory,
 	visit_options = (GNOME_VFS_DIRECTORY_VISIT_LOOPCHECK
 			 | GNOME_VFS_DIRECTORY_VISIT_SAMEFS);
 
-	result = gnome_vfs_directory_visit_uri (data->uri,
-						info_options,
-						visit_options,
-						dir_visit_cb,
-						data);
+	gnome_vfs_directory_visit_uri (data->uri,
+				       info_options,
+				       visit_options,
+				       dir_visit_cb,
+				       data);
 
 	filter_destroy (data->filter);
 	list = data->files;
@@ -495,15 +494,11 @@ path_list_data_free (PathListData *pli)
 	if (pli->uri != NULL)
 		gnome_vfs_uri_unref (pli->uri);
 
-	if (pli->files != NULL) {
-		g_list_foreach (pli->files, (GFunc) g_free, NULL);
-		g_list_free (pli->files);
-	}
+	if (pli->files != NULL)
+		g_list_free_full (pli->files, g_free);
 
-	if (pli->dirs != NULL) {
-		g_list_foreach (pli->dirs, (GFunc) g_free, NULL);
-		g_list_free (pli->dirs);
-	}
+	if (pli->dirs != NULL)
+		g_list_free_full (pli->dirs, g_free);
 
 	g_free (pli);
 }

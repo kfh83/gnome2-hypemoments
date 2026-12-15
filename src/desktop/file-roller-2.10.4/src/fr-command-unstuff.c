@@ -34,8 +34,10 @@
 #include "fr-command.h"
 #include "fr-command-unstuff.h"
 
-static void fr_command_unstuff_class_init  (FRCommandUnstuffClass *class);
-static void fr_command_unstuff_init        (FRCommand         *afile);
+static void fr_command_unstuff_class_init  (gpointer               class,
+					    gpointer               class_data);
+static void fr_command_unstuff_init        (GTypeInstance         *instance,
+					    gpointer               g_class);
 static void fr_command_unstuff_finalize    (GObject           *object);
 
 /* Parent Class */
@@ -220,9 +222,6 @@ fr_command_unstuff_extract (FRCommand  *comm,
 			    gboolean    junk_paths,
 			    const char *password)
 {
-#if 0
-	GList *scan;
-#endif
 	char  *filename;
 
 	fr_process_begin_command (comm->process, "unstuff");
@@ -247,10 +246,6 @@ fr_command_unstuff_extract (FRCommand  *comm,
 	g_free (filename);
 
 	/* FIXME it is not possible to unpack only some files */
-#if 0
-	for (scan = file_list; scan; scan = scan->next)
-		fr_process_add_arg (comm->process, scan->data);
-#endif
 
 	fr_process_end_command (comm->process);
 }
@@ -267,7 +262,8 @@ fr_command_unstuff_handle_error (FRCommand   *comm,
 
 
 static void 
-fr_command_unstuff_class_init (FRCommandUnstuffClass *class)
+fr_command_unstuff_class_init (gpointer class,
+			       gpointer class_data)
 {
         GObjectClass *gobject_class = G_OBJECT_CLASS (class);
         FRCommandClass *afc;
@@ -286,8 +282,10 @@ fr_command_unstuff_class_init (FRCommandUnstuffClass *class)
 
  
 static void 
-fr_command_unstuff_init (FRCommand *comm)
+fr_command_unstuff_init (GTypeInstance *instance,
+			 gpointer       g_class)
 {
+	FRCommand *comm = FR_COMMAND (instance);
 	comm->propCanModify                = FALSE;
 	comm->propAddCanUpdate             = FALSE;
 	comm->propAddCanReplace            = FALSE;
@@ -318,30 +316,33 @@ fr_command_unstuff_finalize (GObject *object)
 
 
 GType
-fr_command_unstuff_get_type ()
+fr_command_unstuff_get_type (void)
 {
-        static GType type = 0;
+        static gsize type_id = 0;
 
-        if (! type) {
-                GTypeInfo type_info = {
+        if (g_once_init_enter (&type_id)) {
+                static const GTypeInfo type_info = {
 			sizeof (FRCommandUnstuffClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) fr_command_unstuff_class_init,
+			fr_command_unstuff_class_init,
 			NULL,
 			NULL,
 			sizeof (FRCommandUnstuff),
 			0,
-			(GInstanceInitFunc) fr_command_unstuff_init
+			fr_command_unstuff_init,
+			NULL
 		};
+		GType type;
 
 		type = g_type_register_static (FR_TYPE_COMMAND,
 					       "FRCommandUnstuff",
 					       &type_info,
 					       0);
+		g_once_init_leave (&type_id, type);
         }
 
-        return type;
+        return type_id;
 }
 
 

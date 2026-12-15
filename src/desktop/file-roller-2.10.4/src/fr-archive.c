@@ -75,42 +75,47 @@ enum {
 static GObjectClass *parent_class;
 static guint fr_archive_signals[LAST_SIGNAL] = { 0 };
 
-static void fr_archive_class_init (FRArchiveClass *class);
-static void fr_archive_init       (FRArchive *archive);
+static void fr_archive_class_init (gpointer g_class, gpointer class_data);
+static void fr_archive_init       (GTypeInstance *instance, gpointer g_class);
 static void fr_archive_finalize   (GObject *object);
 
 
 GType
 fr_archive_get_type (void)
 {
-        static GType type = 0;
+        static gsize type_id = 0;
 
-        if (! type) {
+        if (g_once_init_enter (&type_id)) {
                 static const GTypeInfo type_info = {
 			sizeof (FRArchiveClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) fr_archive_class_init,
+			fr_archive_class_init,
 			NULL,
 			NULL,
 			sizeof (FRArchive),
 			0,
-			(GInstanceInitFunc) fr_archive_init
+			fr_archive_init,
+			NULL
 		};
+		GType type;
 
 		type = g_type_register_static (G_TYPE_OBJECT,
 					       "FRArchive",
 					       &type_info,
 					       0);
+		g_once_init_leave (&type_id, type);
         }
 
-        return type;
+        return type_id;
 }
 
 
 static void
-fr_archive_class_init (FRArchiveClass *class)
+fr_archive_class_init (gpointer g_class,
+		       gpointer class_data)
 {
+        FRArchiveClass *class = FR_ARCHIVE_CLASS (g_class);
         GObjectClass *gobject_class = G_OBJECT_CLASS (class);
 
         parent_class = g_type_class_peek_parent (class);
@@ -191,8 +196,10 @@ archive_sticky_only_cb (FRProcess *process,
 
 
 static void
-fr_archive_init (FRArchive *archive)
+fr_archive_init (GTypeInstance *instance,
+		 gpointer       g_class)
 {
+	FRArchive *archive = FR_ARCHIVE (instance);
 	archive->filename = NULL;
 	archive->command = NULL;
 	archive->is_compressed_file = FALSE;
@@ -313,9 +320,9 @@ get_mime_type_from_content (const char *filename)
 
 
 static gboolean
-hexcmp (const guchar *first_bytes,
-	const guchar *buffer,
-	int           len)
+hexcmp (const char *first_bytes,
+	const char *buffer,
+	int         len)
 {
 	int i;
 	
@@ -1800,7 +1807,7 @@ fr_archive_test (FRArchive  *archive,
  * in reverse order, this is because the file 'foo.tar.gz' must return the 
  * '.tar.gz' and not the '.gz' extension.
  */
-G_CONST_RETURN char *
+const char *
 fr_archive_utils__get_file_name_ext (const char *filename)
 {
 	static char * ext[] = {

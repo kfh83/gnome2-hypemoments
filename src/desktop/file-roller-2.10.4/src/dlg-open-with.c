@@ -111,8 +111,7 @@ open_cb (GtkWidget *widget,
 		eel_gconf_set_string_list (PREF_EDIT_EDITORS, editors);
 	}
 
-	g_slist_foreach (editors, (GFunc) g_free, NULL);
-	g_slist_free (editors);
+	g_slist_free_full (editors, g_free);
 
 	/* exec the application */
 
@@ -255,8 +254,7 @@ delete_recent_cb (GtkWidget *widget,
 	editors = eel_gconf_get_string_list (PREF_EDIT_EDITORS);
 	editors = g_slist_remove (editors, editor);
 	eel_gconf_set_string_list (PREF_EDIT_EDITORS, editors);
-	g_slist_foreach (editors, (GFunc) g_free, NULL);
-	g_slist_free (editors);
+	g_slist_free_full (editors, g_free);
 
 	/**/
 
@@ -422,8 +420,7 @@ dlg_open_with (FRWindow *window,
 				    0, editor,
 				    -1);
 	}
-	g_slist_foreach (editors, (GFunc) g_free, NULL);
-	g_slist_free (editors);
+	g_slist_free_full (editors, g_free);
 
 	renderer = gtk_cell_renderer_text_new ();
 	column = gtk_tree_view_column_new_with_attributes (NULL,

@@ -50,12 +50,13 @@ image_shlib_make_object (PortableServer_POA poa,
 }
 
 static const BonoboActivationPluginObject plugin_list[] = {
-	{ VIEW_IID_ADD, image_shlib_make_object },
-	{ VIEW_IID_EXTRACT, image_shlib_make_object },
-	{ NULL }
+	{ VIEW_IID_ADD, image_shlib_make_object, { NULL } },
+	{ VIEW_IID_EXTRACT, image_shlib_make_object, { NULL } },
+	{ NULL, NULL, { NULL } }
 };
 
 const BonoboActivationPlugin Bonobo_Plugin_info = {
 	plugin_list,
-	"File Roller Component"
+	"File Roller Component",
+	{ NULL }
 };

@@ -25,20 +25,19 @@
 #include <gtk/gtk.h>
 #include <gnome.h>
 #include "fr-stock.h"
-#include "icons/pixbufs.h"
 
 
 static gboolean stock_initialized = FALSE;
 
 
 static struct {
-	const char    *stock_id;
-	gconstpointer  default_pixbuf;
-	gconstpointer  menu_pixbuf;
+	const char *stock_id;
+	const char *default_resource;
+	const char *menu_resource;
 } items[] = {
-	{ FR_STOCK_ADD,     add_24_rgba,     NULL },
-	{ FR_STOCK_EXTRACT, extract_24_rgba, NULL },
-	{ FR_STOCK_VIEW,    view_24_rgba,    NULL },
+	{ FR_STOCK_ADD,     "/org/gnome/file-roller/icons/add.png",     NULL },
+	{ FR_STOCK_EXTRACT, "/org/gnome/file-roller/icons/extract.png", NULL },
+	{ FR_STOCK_VIEW,    "/org/gnome/file-roller/icons/view.png",    NULL },
 };
 
 static const GtkStockItem stock_items [] = {
@@ -52,7 +51,7 @@ void
 fr_stock_init (void)
 {
 	GtkIconFactory *factory;
-	int             i;
+	gsize           i;
 
 	if (stock_initialized)
 		return;
@@ -70,11 +69,8 @@ fr_stock_init (void)
 
 		source = gtk_icon_source_new ();
 
-		if (items[i].menu_pixbuf != NULL) {
-			pixbuf = gdk_pixbuf_new_from_inline (-1, 
-							     items[i].menu_pixbuf, 
-							     FALSE, 
-							     NULL);
+		if (items[i].menu_resource != NULL) {
+			pixbuf = gdk_pixbuf_new_from_resource (items[i].menu_resource, NULL);
 			gtk_icon_source_set_pixbuf (source, pixbuf);
 
 			gtk_icon_source_set_size_wildcarded (source, FALSE);
@@ -84,10 +80,7 @@ fr_stock_init (void)
 			g_object_unref (pixbuf);
 		}
 
-		pixbuf = gdk_pixbuf_new_from_inline (-1, 
-						     items[i].default_pixbuf, 
-						     FALSE, 
-						     NULL);
+		pixbuf = gdk_pixbuf_new_from_resource (items[i].default_resource, NULL);
 		
 		gtk_icon_source_set_pixbuf (source, pixbuf);
 

@@ -67,7 +67,7 @@ impl_Bonobo_Listener_event (PortableServer_Servant servant,
 	char    *cmd, *current_dir, *first_path;
 	char    *cmd_option = NULL;
 	GString *str;
-	int      i;
+	CORBA_unsigned_long i;
 
 	frc = FILE_ROLLER_COMPONENT (bonobo_object_from_servant (servant));
 

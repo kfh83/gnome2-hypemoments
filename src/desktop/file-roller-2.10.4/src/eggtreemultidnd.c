@@ -55,9 +55,9 @@ struct _TreeViewDragInfo
 GType
 egg_tree_multi_drag_source_get_type (void)
 {
-  static GType our_type = 0;
+  static gsize our_type = 0;
 
-  if (!our_type)
+  if (g_once_init_enter (&our_type))
     {
       static const GTypeInfo our_info =
       {
@@ -69,10 +69,13 @@ egg_tree_multi_drag_source_get_type (void)
 	NULL,		/* class_data */
 	0,
 	0,              /* n_preallocs */
+	NULL,
 	NULL
       };
+      GType type;
 
-      our_type = g_type_register_static (G_TYPE_INTERFACE, "EggTreeMultiDragSource", &our_info, 0);
+      type = g_type_register_static (G_TYPE_INTERFACE, "EggTreeMultiDragSource", &our_info, 0);
+      g_once_init_leave (&our_type, type);
     }
   
   return our_type;
@@ -210,10 +213,17 @@ selection_foreach (GtkTreeModel *model,
 }
 
 static void
-path_list_free (GList *path_list)
+row_reference_free_cb (gpointer data)
 {
-  g_list_foreach (path_list, (GFunc) gtk_tree_row_reference_free, NULL);
-  g_list_free (path_list);
+  gtk_tree_row_reference_free (data);
+}
+
+static void
+path_list_free (gpointer data)
+{
+  GList *path_list = data;
+
+  g_list_free_full (path_list, row_reference_free_cb);
 }
 
 static void
@@ -223,7 +233,7 @@ set_context_data (GdkDragContext *context,
   g_object_set_data_full (G_OBJECT (context),
                           "egg-tree-view-multi-source-row",
                           path_list,
-                          (GDestroyNotify) path_list_free);
+                          path_list_free);
 }
 
 static GList *

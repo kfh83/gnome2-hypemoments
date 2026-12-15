@@ -426,8 +426,7 @@ eel_gconf_get_locale_string_list (const char *key)
 		slist = g_slist_prepend (slist, locale);
 	}
 
-	g_slist_foreach (utf8_slist, (GFunc) g_free, NULL);
-	g_slist_free (utf8_slist);
+	g_slist_free_full (utf8_slist, g_free);
 
 	return g_slist_reverse (slist);
 }
@@ -451,8 +450,7 @@ eel_gconf_set_locale_string_list (const char   *key,
 
 	eel_gconf_set_string_list (key, utf8_slist);
 
-	g_slist_foreach (utf8_slist, (GFunc) g_free, NULL);
-	g_slist_free (utf8_slist);
+	g_slist_free_full (utf8_slist, g_free);
 }
 
 

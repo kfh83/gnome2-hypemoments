@@ -85,7 +85,7 @@ struct poptOption options[] = {
           N_("Create destination folder without asking confirmation"),
           0 },
  
-	{ NULL, '\0', 0, NULL, 0 }
+	{ NULL, '\0', 0, NULL, 0, NULL, NULL }
 };
 
 

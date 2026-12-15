@@ -237,7 +237,7 @@ file_copy (const gchar *from,
 	FILE *fin, *fout;
 	gchar buf[BUF_SIZE];
 	gchar *dest_dir;
-	gint  n;
+	size_t n;
 
 	if (strcmp (from, to) == 0) {
 		g_warning ("cannot copy file %s: source and destination are the same\n", from);
@@ -302,7 +302,7 @@ file_is_hidden (const gchar *name)
 
 /* like g_basename but does not warns about NULL and does not
  * alloc a new string. */
-G_CONST_RETURN gchar *
+const gchar *
 file_name_from_path (const gchar *file_name)
 {
 	register gssize base;
@@ -443,10 +443,8 @@ is_mime_type (const char* type, const char* pattern) {
 void
 path_list_free (GList *path_list)
 {
-	if (path_list != NULL) {
-		g_list_foreach (path_list, (GFunc) g_free, NULL);
-		g_list_free (path_list);
-	}
+	if (path_list != NULL)
+		g_list_free_full (path_list, g_free);
 }
 
 
@@ -668,7 +666,7 @@ g_utf8_strchug (char *string)
 		c = g_utf8_get_char (scan);
 	}
 
-	g_memmove (string, scan, strlen (scan) + 1);
+	memmove (string, scan, strlen (scan) + 1);
 	
 	return string;
 }

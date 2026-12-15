@@ -116,8 +116,7 @@ file_sel_response_cb (GtkWidget      *widget,
 		window_archive_add_items (window, item_list, update);
 
 	g_list_free (item_list);
-	g_slist_foreach (selections, (GFunc) g_free, NULL);
-	g_slist_free (selections);
+	g_slist_free_full (selections, g_free);
 	g_free (current_folder);
 
 	gtk_widget_destroy (data->dialog);

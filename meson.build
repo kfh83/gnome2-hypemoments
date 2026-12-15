@@ -60,6 +60,7 @@ foreach component : [
 	'evolution-data-server',
 	'eog',
 	'gedit',
+	'file-roller',
 ]
 	subproject(component)
 endforeach

@@ -36,8 +36,10 @@
 #include "fr-command.h"
 #include "fr-command-cfile.h"
 
-static void fr_command_cfile_class_init  (FRCommandCFileClass *class);
-static void fr_command_cfile_init        (FRCommand           *afile);
+static void fr_command_cfile_class_init  (gpointer             class,
+					  gpointer             class_data);
+static void fr_command_cfile_init        (GTypeInstance       *instance,
+					  gpointer             g_class);
 static void fr_command_cfile_finalize    (GObject             *object);
 
 /* Parent Class */
@@ -440,7 +442,8 @@ fr_command_cfile_extract (FRCommand  *comm,
 
 
 static void 
-fr_command_cfile_class_init (FRCommandCFileClass *class)
+fr_command_cfile_class_init (gpointer class,
+			     gpointer class_data)
 {
         GObjectClass   *gobject_class = G_OBJECT_CLASS (class);
         FRCommandClass *afc;
@@ -458,8 +461,10 @@ fr_command_cfile_class_init (FRCommandCFileClass *class)
 
  
 static void 
-fr_command_cfile_init (FRCommand *comm)
+fr_command_cfile_init (GTypeInstance *instance,
+		       gpointer       g_class)
 {
+	FRCommand *comm = FR_COMMAND (instance);
 	comm->propAddCanUpdate             = FALSE;
 	comm->propAddCanReplace            = FALSE; 
 	comm->propExtractCanAvoidOverwrite = FALSE;
@@ -473,12 +478,8 @@ fr_command_cfile_init (FRCommand *comm)
 static void 
 fr_command_cfile_finalize (GObject *object)
 {
-	FRCommandCFile *comm_tar;
-
         g_return_if_fail (object != NULL);
         g_return_if_fail (FR_IS_COMMAND_CFILE (object));
-
-	comm_tar = FR_COMMAND_CFILE (object);
 
 	 /* Chain up */
         if (G_OBJECT_CLASS (parent_class)->finalize)
@@ -487,30 +488,33 @@ fr_command_cfile_finalize (GObject *object)
 
 
 GType
-fr_command_cfile_get_type ()
+fr_command_cfile_get_type (void)
 {
-        static GType type = 0;
+        static gsize type_id = 0;
 
-        if (! type) {
-                GTypeInfo type_info = {
+        if (g_once_init_enter (&type_id)) {
+                static const GTypeInfo type_info = {
 			sizeof (FRCommandCFileClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) fr_command_cfile_class_init,
+			fr_command_cfile_class_init,
 			NULL,
 			NULL,
 			sizeof (FRCommandCFile),
 			0,
-			(GInstanceInitFunc) fr_command_cfile_init
+			fr_command_cfile_init,
+			NULL
 		};
+		GType type;
 
 		type = g_type_register_static (FR_TYPE_COMMAND,
 					       "FRCommandCFile",
 					       &type_info,
 					       0);
+		g_once_init_leave (&type_id, type);
         }
 
-        return type;
+        return type_id;
 }
 
 

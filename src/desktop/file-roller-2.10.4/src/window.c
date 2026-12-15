@@ -38,8 +38,6 @@
 #include "dlg-delete.h"
 #include "dlg-extract.h"
 #include "dlg-open-with.h"
-#include "egg-recent.h"
-#include "egg-recent-util.h"
 #include "eggtreemultidnd.h"
 #include "fr-archive.h"
 #include "fr-stock.h"
@@ -52,8 +50,6 @@
 #include "typedefs.h"
 #include "ui.h"
 #include "utf8-fnmatch.h"
-
-#include "icons/pixbufs.h"
 
 
 #define LAST_OUTPUT_DIALOG_NAME "last_output"
@@ -150,22 +146,6 @@ _window_history_pop (FRWindow   *window)
 	g_free (first->data);
 	g_list_free (first);
 }
-
-
-#if 0
-static void
-_window_history_print (FRWindow   *window)
-{
-	GList *list;
-
-	g_print ("history:\n");
-	for (list = window->history; list; list = list->next)
-		g_print ("\t%s %s\n", 
-			 (char*) list->data, 
-			 (list == window->history_current)? "<-": "");
-	g_print ("\n");
-}
-#endif
 
 
 /* -- window_update_file_list -- */
@@ -1140,60 +1120,30 @@ _window_update_current_location (FRWindow *window)
 	gtk_widget_set_sensitive (window->location_entry, window->archive_present);
 	gtk_widget_set_sensitive (window->location_label, window->archive_present);
 
-#if 0
-	_window_history_print (window);
-#endif
 }
 
 
 static void
-open_recent_item_activate_cb (EggRecentViewGtk *view, 
-			      EggRecentItem    *item,
+open_recent_item_activate_cb (GtkRecentChooser *chooser,
 			      gpointer          data)
 {
 	FRWindow      *window = data;
-        char          *uri;
-	int            prefix_len = strlen ("file://");
-	gboolean       result = FALSE;
+	GtkRecentInfo *info;
+	const char    *uri;
+	size_t         prefix_len = strlen ("file://");
 
-        uri = egg_recent_item_get_uri (item);
-	g_return_if_fail (uri != NULL);
+	info = gtk_recent_chooser_get_current_item (chooser);
+	if (info == NULL)
+		return;
 
-	if (strlen (uri) > prefix_len) {
+	uri = gtk_recent_info_get_uri (info);
+	if (uri != NULL && strncmp (uri, "file://", prefix_len) == 0 && strlen (uri) > prefix_len) {
 		char *path = gnome_vfs_unescape_string (uri + prefix_len, "");
 		window_archive_open (window, path, GTK_WINDOW (window->app));
 		g_free (path);
-		result = TRUE;
 	}
 
-        g_free (uri);
-}
-
-
-static void
-activate_action_open_recent (GtkAction *action, 
-			     gpointer   data)
-{
-	FRWindow      *window = data;
-	EggRecentItem *item;
-        char          *uri;
-	int            prefix_len = strlen ("file://");
-	gboolean       result = FALSE;
-
-	item = egg_recent_view_uimanager_get_item (window->recent_view, action);
-	g_return_if_fail (item != NULL);
-
-        uri = egg_recent_item_get_uri (item);
-	g_return_if_fail (uri != NULL);
-
-	if (strlen (uri) > prefix_len) {
-		char *path = gnome_vfs_unescape_string (uri + prefix_len, "");
-		window_archive_open (window, path, GTK_WINDOW (window->app));
-		g_free (path);
-		result = TRUE;
-	}
-
-        g_free (uri);
+	gtk_recent_info_unref (info);
 }
 
 
@@ -1456,7 +1406,17 @@ _window_add_to_recent_list (FRWindow *window,
 	filename_e = gnome_vfs_escape_path_string (filename);
 	uri = g_strconcat ("file://", filename_e, NULL);
 
-	egg_recent_model_add (window->recent_model, uri);
+	{
+		GtkRecentData data;
+		char *mime_type = gnome_vfs_get_mime_type (uri);
+		memset (&data, 0, sizeof (data));
+		data.mime_type = mime_type ? mime_type : "application/octet-stream";
+		data.app_name = "File Roller";
+		data.app_exec = "file-roller %u";
+		data.is_private = FALSE;
+		gtk_recent_manager_add_full (window->recent_manager, uri, &data);
+		g_free (mime_type);
+	}
 
 	g_free (uri);
 	g_free (filename_e);
@@ -1476,7 +1436,7 @@ _window_remove_from_recent_list (FRWindow *window,
 	filename_e = gnome_vfs_escape_path_string (filename);
 	uri = g_strconcat ("file://", filename_e, NULL);
 
-	egg_recent_model_delete (window->recent_model, uri);
+	gtk_recent_manager_remove_item (window->recent_manager, uri, NULL);
 
 	g_free (uri);
 	g_free (filename_e);
@@ -2590,7 +2550,7 @@ file_list_drag_data_get  (GtkWidget          *widget,
 	gtk_selection_data_set (selection_data, 
 				selection_data->target,
 				8, 
-				url_list, 
+				(const guchar *) url_list, 
 				strlen (url_list));
 
 	g_free (url_list);
@@ -2885,8 +2845,12 @@ pref_history_len_changed (GConfClient *client,
 			  gpointer     user_data)
 {
 	FRWindow *window = user_data;
-	egg_recent_model_set_limit (window->recent_model, 
-				    eel_gconf_get_integer (PREF_UI_HISTORY_LEN, 5));
+	int       limit = eel_gconf_get_integer (PREF_UI_HISTORY_LEN, 5);
+
+	if (window->recent_menu != NULL)
+		gtk_recent_chooser_set_limit (GTK_RECENT_CHOOSER (window->recent_menu), limit);
+	if (window->recent_toolbar_menu != NULL)
+		gtk_recent_chooser_set_limit (GTK_RECENT_CHOOSER (window->recent_toolbar_menu), limit);
 }
 
 
@@ -2896,11 +2860,16 @@ pref_view_toolbar_changed (GConfClient *client,
 			   GConfEntry  *entry,
 			   gpointer     user_data)
 {
-	FRWindow *window = user_data;
+	FRWindow   *window = user_data;
+	GConfValue *value;
 
 	g_return_if_fail (window != NULL);
 
-	window_set_toolbar_visibility (window, gconf_value_get_bool (gconf_entry_get_value (entry)));
+	value = gconf_entry_get_value (entry);
+	if (value == NULL || value->type != GCONF_VALUE_BOOL)
+		return;
+
+	window_set_toolbar_visibility (window, gconf_value_get_bool (value));
 }
 
 
@@ -2910,8 +2879,16 @@ pref_view_statusbar_changed (GConfClient *client,
 			     GConfEntry  *entry,
 			     gpointer     user_data)
 {
-	FRWindow *window = user_data;
-	window_set_statusbar_visibility (window, gconf_value_get_bool (gconf_entry_get_value (entry)));
+	FRWindow   *window = user_data;
+	GConfValue *value;
+
+	g_return_if_fail (window != NULL);
+
+	value = gconf_entry_get_value (entry);
+	if (value == NULL || value->type != GCONF_VALUE_BOOL)
+		return;
+
+	window_set_statusbar_visibility (window, gconf_value_get_bool (value));
 }
 
 
@@ -3194,53 +3171,94 @@ sort_by_radio_action (GtkAction      *action,
 }
 
 
-static char*
-recent_set_tooltip (EggRecentItem *item,
-		    gpointer       user_data)
+static gboolean
+recent_filter_func (const GtkRecentFilterInfo *filter_info,
+		    gpointer                   user_data)
 {
-	gchar *uri;
-	gchar *escaped;
-	gchar *tooltip;
+	static const char *const mime_types[] = {
+		"application/x-tar",
+		"application/x-compressed-tar",
+		"application/x-bzip-compressed-tar",
+		"application/x-lzop-compressed-tar",
+		"application/x-arj",
+		"application/zip",
+		"application/x-zip",
+		"application/x-lha",
+		"application/x-rar",
+		"application/x-rar-compressed",
+		"application/x-rpm",
+		"application/x-stuffit",
+		"application/x-gzip",
+		"application/x-bzip",
+		"application/x-compress",
+		"application/x-lzop",
+		"application/x-zoo",
+		"application/x-java-archive",
+		"application/x-jar",
+		"application/x-cd-image",
+		"application/x-deb",
+		"application/x-ar",
+		NULL
+	};
+	GtkRecentInfo *info;
+	const char *mime;
+	gboolean match = FALSE;
+	int i;
 
-	uri = egg_recent_item_get_uri_for_display (item);
-	if (uri == NULL)
-		return NULL;
+	if (filter_info->uri == NULL || strncmp (filter_info->uri, "file://", 7) != 0)
+		return FALSE;
 
-	escaped = egg_recent_util_escape_underlines (uri);
-	tooltip = g_strdup_printf (_("Open '%s'"), escaped);
+	info = gtk_recent_manager_lookup_item (gtk_recent_manager_get_default (),
+					       filter_info->uri, NULL);
+	if (info == NULL)
+		return FALSE;
 
-	g_free (uri);
-	g_free (escaped);
-	
-	return tooltip;
+	if (!gtk_recent_info_get_private_hint (info)) {
+		mime = gtk_recent_info_get_mime_type (info);
+		if (mime != NULL) {
+			for (i = 0; mime_types[i] != NULL; i++) {
+				if (strcmp (mime, mime_types[i]) == 0) {
+					match = TRUE;
+					break;
+				}
+			}
+		}
+	}
+
+	gtk_recent_info_unref (info);
+	return match;
 }
 
-
-static void
-recent_gtk_set_tooltip (GtkTooltips   *tooltips,
-			GtkWidget     *menu,
-			EggRecentItem *item,
-			gpointer       user_data)
+static GtkWidget *
+create_recent_chooser_menu (FRWindow *window,
+			    gboolean  show_icons,
+			    gboolean  show_numbers)
 {
-	gchar *uri;
-	gchar *escaped;
-	gchar *tooltip;
+	GtkWidget *menu;
+	GtkRecentFilter *filter;
+	int limit;
 
-	uri = egg_recent_item_get_uri_for_display (item);
-	if (uri == NULL)
-		return;
+	limit = eel_gconf_get_integer (PREF_UI_HISTORY_LEN, MAX_HISTORY_LEN);
 
-	escaped = egg_recent_util_escape_underlines (uri);
-	tooltip = g_strdup_printf (_("Open '%s'"), escaped);
+	filter = gtk_recent_filter_new ();
+	gtk_recent_filter_add_custom (filter,
+				      GTK_RECENT_FILTER_URI | GTK_RECENT_FILTER_DISPLAY_NAME,
+				      recent_filter_func, NULL, NULL);
 
-	gtk_tooltips_set_tip (tooltips,
-			      menu,
-			      tooltip,
-			      NULL);
-
-	g_free (uri);
-	g_free (escaped);
-	g_free (tooltip);
+	menu = gtk_recent_chooser_menu_new_for_manager (window->recent_manager);
+	g_object_set (menu,
+		      "filter", filter,
+		      "limit", limit,
+		      "show-icons", show_icons,
+		      "show-numbers", show_numbers,
+		      "show-tips", TRUE,
+		      "sort-type", GTK_RECENT_SORT_MRU,
+		      NULL);
+	g_signal_connect (menu,
+			  "item-activated",
+			  G_CALLBACK (open_recent_item_activate_cb),
+			  window);
+	return menu;
 }
 
 
@@ -3286,8 +3304,6 @@ window_new (void)
 	GtkWidget        *location_box;
 	GtkTreeSelection *selection;
 	int               i;
-	EggRecentModel   *recent_model;
-        EggRecentViewUIManager *view;
 	int               icon_width, icon_height;
 	GtkActionGroup   *actions;
 	GtkUIManager     *ui;
@@ -3297,9 +3313,9 @@ window_new (void)
 	/* data common to all windows. */
 
 	if (file_pixbuf == NULL) 
-		file_pixbuf = gdk_pixbuf_new_from_inline (-1, file_rgba, FALSE, NULL);
+		file_pixbuf = gdk_pixbuf_new_from_resource ("/org/gnome/file-roller/icons/file.png", NULL);
 	if (folder_pixbuf == NULL)
-		folder_pixbuf = gdk_pixbuf_new_from_inline (-1, folder_rgba, FALSE, NULL);
+		folder_pixbuf = gdk_pixbuf_new_from_resource ("/org/gnome/file-roller/icons/folder.png", NULL);
 
 	if (pixbuf_hash == NULL)
 		pixbuf_hash = g_hash_table_new (g_str_hash, g_str_equal);
@@ -3684,7 +3700,8 @@ window_new (void)
 
 	/* Add the recent menu tool item */
 	
-	window->recent_toolbar_menu = gtk_menu_new ();
+	window->recent_manager = gtk_recent_manager_get_default ();
+	window->recent_toolbar_menu = create_recent_chooser_menu (window, TRUE, FALSE);
 	open_recent_tool_item = gtk_menu_tool_button_new_from_stock (GTK_STOCK_OPEN);
 	gtk_menu_tool_button_set_menu (GTK_MENU_TOOL_BUTTON (open_recent_tool_item), window->recent_toolbar_menu);
 	gtk_tool_item_set_homogeneous (open_recent_tool_item, FALSE);
@@ -3724,60 +3741,15 @@ window_new (void)
 	gnome_app_set_statusbar (GNOME_APP (window->app), window->statusbar);
 	gtk_statusbar_set_has_resize_grip (GTK_STATUSBAR (window->statusbar), TRUE);
 
-	/* Create the Egg::Recent model */
+	/* Attach GtkRecentChooserMenu to the 'Open Recent' submenu. */
 
-	recent_model = egg_recent_model_new (EGG_RECENT_MODEL_SORT_MRU);
-	egg_recent_model_set_filter_mime_types (recent_model, 
-						"application/x-tar",
-						"application/x-compressed-tar",
-						"application/x-bzip-compressed-tar",
-						"application/x-lzop-compressed-tar",
-						"application/x-arj",
-						"application/zip",
-						"application/x-zip",
-						"application/x-lha",
-						"application/x-rar",
-						"application/x-rar-compressed",
-						"application/x-rpm",
-						"application/x-stuffit",
-						"application/x-gzip",
-						"application/x-bzip",
-						"application/x-compress",
-						"application/x-lzop",
-						"application/x-zoo",
-						"application/x-java-archive",
-						"application/x-jar",
-                                                "application/x-cd-image",
-                                                "application/x-deb",
-                                                "application/x-ar",
-						NULL);
-        egg_recent_model_set_filter_uri_schemes (recent_model, "file", NULL);
-	egg_recent_model_set_limit (recent_model, eel_gconf_get_integer (PREF_UI_HISTORY_LEN, MAX_HISTORY_LEN));
-
-	/* Create the UIManager view used in the 'Open Recent' submenu. */
-
-	window->recent_view = view = egg_recent_view_uimanager_new (ui, 
-								    "/MenuBar/Archive/OpenRecent",
-								    G_CALLBACK (activate_action_open_recent),
-								    window);
-	egg_recent_view_uimanager_show_icons (EGG_RECENT_VIEW_UIMANAGER (view), FALSE);
-	egg_recent_view_uimanager_set_tooltip_func (view, recent_set_tooltip, window);
-	egg_recent_view_set_model (EGG_RECENT_VIEW (view), recent_model); 
-
-	/* Create the Gtk view used in the toolbar. */
-
-	window->recent_view_toolbar = egg_recent_view_gtk_new (window->recent_toolbar_menu, NULL);
-	egg_recent_view_gtk_show_icons (EGG_RECENT_VIEW_GTK (window->recent_view_toolbar), TRUE);
-	egg_recent_view_gtk_show_numbers (EGG_RECENT_VIEW_GTK (window->recent_view_toolbar), FALSE);
-	egg_recent_view_gtk_set_tooltip_func (EGG_RECENT_VIEW_GTK (window->recent_view_toolbar), recent_gtk_set_tooltip, window);
-	g_signal_connect (window->recent_view_toolbar,
-			  "activate",
-			  G_CALLBACK (open_recent_item_activate_cb),
-			  window);
-	egg_recent_view_set_model (EGG_RECENT_VIEW (window->recent_view_toolbar), recent_model);
-
-	window->recent_model = recent_model;
-	g_object_unref (recent_model);
+	{
+		GtkWidget *open_recent_item = gtk_ui_manager_get_widget (ui, "/MenuBar/Archive/OpenRecent");
+		if (open_recent_item != NULL) {
+			window->recent_menu = create_recent_chooser_menu (window, FALSE, TRUE);
+			gtk_menu_item_set_submenu (GTK_MENU_ITEM (open_recent_item), window->recent_menu);
+		}
+	}
 
 	/**/
 
@@ -3850,8 +3822,10 @@ _window_remove_notifications (FRWindow *window)
 	int i;
 
 	for (i = 0; i < GCONF_NOTIFICATIONS; i++)
-		if (window->cnxn_id[i] != -1)
+		if (window->cnxn_id[i] != EEL_GCONF_UNDEFINED_CONNECTION) {
 			eel_gconf_notification_remove (window->cnxn_id[i]);
+			window->cnxn_id[i] = EEL_GCONF_UNDEFINED_CONNECTION;
+		}
 }
 
 
@@ -3957,10 +3931,8 @@ window_close (FRWindow *window)
 	g_return_if_fail (window != NULL);
 
 	_window_remove_notifications (window);
-	if (window->recent_view != NULL) {
-		g_object_unref (window->recent_view);
-		window->recent_view = NULL;
-	}
+	window->recent_menu = NULL;
+	window->recent_manager = NULL;
 
 	if (window->open_action != NULL) {
 		g_object_unref (window->open_action);

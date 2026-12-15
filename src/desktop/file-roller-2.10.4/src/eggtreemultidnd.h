@@ -50,7 +50,7 @@ struct _EggTreeMultiDragSourceIface
                                          GList                  *path_list);
 };
 
-GType    egg_tree_multi_drag_source_get_type         (void) G_GNUC_CONST;
+GType    egg_tree_multi_drag_source_get_type         (void);
 
 /* Returns whether the given row can be dragged */
 gboolean egg_tree_multi_drag_source_row_draggable    (EggTreeMultiDragSource *drag_source,

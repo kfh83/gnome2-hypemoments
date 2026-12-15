@@ -31,12 +31,12 @@
 
 
 static GtkActionEntry action_entries[] = {
-	{ "ArchiveMenu", NULL, N_("_Archive") },
-	{ "EditMenu", NULL, N_("_Edit") },
-	{ "ViewMenu", NULL, N_("_View") },
-	{ "HelpMenu", NULL, N_("_Help") },
-	{ "ArrangeFilesMenu", NULL, N_("_Arrange Files") },
-	{ "RecentFilesMenu", NULL, N_("Open R_ecent") },
+	{ "ArchiveMenu", NULL, N_("_Archive"), NULL, NULL, NULL },
+	{ "EditMenu", NULL, N_("_Edit"), NULL, NULL, NULL },
+	{ "ViewMenu", NULL, N_("_View"), NULL, NULL, NULL },
+	{ "HelpMenu", NULL, N_("_Help"), NULL, NULL, NULL },
+	{ "ArrangeFilesMenu", NULL, N_("_Arrange Files"), NULL, NULL, NULL },
+	{ "RecentFilesMenu", NULL, N_("Open R_ecent"), NULL, NULL, NULL },
 
 	{ "About", GNOME_STOCK_ABOUT,
 	  N_("_About"), NULL,
