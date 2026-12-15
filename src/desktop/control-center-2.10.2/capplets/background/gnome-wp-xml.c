@@ -28,14 +28,14 @@ static gboolean gnome_wp_xml_get_bool (const xmlNode * parent,
   g_return_val_if_fail (parent != NULL, FALSE);
   g_return_val_if_fail (prop_name != NULL, FALSE);
 
-  prop = xmlGetProp ((xmlNode *) parent, prop_name);
+  prop = (gchar *) xmlGetProp ((xmlNode *) parent, BAD_CAST prop_name);
   if (prop != NULL) {
-    if (!g_strcasecmp (prop, "true") || !g_strcasecmp (prop, "1")) {
+    if (!g_ascii_strcasecmp (prop, "true") || !g_ascii_strcasecmp (prop, "1")) {
       ret_val = TRUE;
     } else {
       ret_val = FALSE;
     }
-    g_free (prop);
+    xmlFree (prop);
   }
 
   return ret_val;
@@ -47,9 +47,9 @@ static void gnome_wp_xml_set_bool (const xmlNode * parent,
   g_return_if_fail (prop_name != NULL);
 
   if (value) {
-    xmlSetProp ((xmlNode *) parent, prop_name, "true");
+    xmlSetProp ((xmlNode *) parent, BAD_CAST prop_name, BAD_CAST "true");
   } else {
-    xmlSetProp ((xmlNode *) parent, prop_name, "false");
+    xmlSetProp ((xmlNode *) parent, BAD_CAST prop_name, BAD_CAST "false");
   }
 }
 
@@ -88,6 +88,7 @@ static void gnome_wp_load_legacy (GnomeWPCapplet * capplet) {
       g_free (foo);
     }
   }
+  g_free (filename);
 }
 
 static void gnome_wp_xml_load_xml (GnomeWPCapplet * capplet,
@@ -105,11 +106,18 @@ static void gnome_wp_xml_load_xml (GnomeWPCapplet * capplet,
 #endif
 
   wplist = xmlParseFile (filename);
+  if (wplist == NULL) {
+    return;
+  }
 
   root = xmlDocGetRootElement (wplist);
+  if (root == NULL) {
+    xmlFreeDoc (wplist);
+    return;
+  }
 
   for (list = root->children; list != NULL; list = list->next) {
-    if (!strcmp (list->name, "wallpaper")) {
+    if (!strcmp ((const char*) list->name, "wallpaper")) {
       GnomeWPItem * wp;
 
       wp = g_new0 (GnomeWPItem, 1);
@@ -117,22 +125,26 @@ static void gnome_wp_xml_load_xml (GnomeWPCapplet * capplet,
       wp->deleted = gnome_wp_xml_get_bool (list, "deleted");
 
       for (wpa = list->children; wpa != NULL; wpa = wpa->next) {
-	if (!strcmp (wpa->name, "filename")) {
+	if (wpa->type != XML_ELEMENT_NODE) {
+	  continue;
+	}
+	if (!strcmp ((const char*) wpa->name, "filename")) {
 	  if (wpa->last != NULL && wpa->last->content != NULL) {
-	    wp->filename = g_strdup (g_strstrip (wpa->last->content));
+	    wp->filename = g_strdup (g_strstrip ((gchar *) wpa->last->content));
 	  } else {
 	    break;
 	  }
-	} else if (!strcmp (wpa->name, "name")) {
+	} else if (!strcmp ((const char*) wpa->name, "name")) {
 	  if (wpa->last != NULL && wpa->last->content != NULL) {
-	    nodelang = xmlNodeGetLang (wpa->last);
+	    nodelang = (char*) xmlNodeGetLang (wpa->last);
 
 	    if (wp->name == NULL && nodelang == NULL) {
-	       wp->name = g_strdup (g_strstrip (wpa->last->content));
-            } else {
+	       wp->name = g_strdup (g_strstrip ((gchar *) wpa->last->content));
+            } else if (nodelang != NULL) {
 	       for (i = 0; syslangs[i] != NULL; i++) {
 	         if (!strcmp (syslangs[i], nodelang)) {
-	           wp->name = g_strdup (g_strstrip (wpa->last->content));
+	           g_free (wp->name);
+	           wp->name = g_strdup (g_strstrip ((gchar *) wpa->last->content));
 	         }
 	       }
 	    }
@@ -141,30 +153,30 @@ static void gnome_wp_xml_load_xml (GnomeWPCapplet * capplet,
 	  } else {
 	    break;
 	  }
-	} else if (!strcmp (wpa->name, "imguri")) {
+	} else if (!strcmp ((const char*) wpa->name, "imguri")) {
 	  if (wpa->last != NULL) {
-	    wp->imguri = g_strdup (g_strstrip (wpa->last->content));
+	    wp->imguri = g_strdup (g_strstrip ((gchar *) wpa->last->content));
 	  }
-	} else if (!strcmp (wpa->name, "options")) {
+	} else if (!strcmp ((const char*) wpa->name, "options")) {
 	  if (wpa->last != NULL) {
-	    wp->options = g_strdup (g_strstrip (wpa->last->content));
+	    wp->options = g_strdup (g_strstrip ((gchar *) wpa->last->content));
 	  } else {
 	    wp->options = gconf_client_get_string (capplet->client,
 						   WP_OPTIONS_KEY, NULL);
 	  }
-	} else if (!strcmp (wpa->name, "shade_type")) {
+	} else if (!strcmp ((const char*) wpa->name, "shade_type")) {
 	  if (wpa->last != NULL) {
-	    wp->shade_type = g_strdup (g_strstrip (wpa->last->content));
+	    wp->shade_type = g_strdup (g_strstrip ((gchar *) wpa->last->content));
 	  }
-	} else if (!strcmp (wpa->name, "pcolor")) {
+	} else if (!strcmp ((const char*) wpa->name, "pcolor")) {
 	  if (wpa->last != NULL) {
-	    wp->pri_color = g_strdup (g_strstrip (wpa->last->content));
+	    wp->pri_color = g_strdup (g_strstrip ((gchar *) wpa->last->content));
 	  }
-	} else if (!strcmp (wpa->name, "scolor")) {
+	} else if (!strcmp ((const char*) wpa->name, "scolor")) {
 	  if (wpa->last != NULL) {
-	    wp->sec_color = g_strdup (g_strstrip (wpa->last->content));
+	    wp->sec_color = g_strdup (g_strstrip ((gchar *) wpa->last->content));
 	  }
-	} else if (!strcmp (wpa->name, "text")) {
+	} else if (!strcmp ((const char*) wpa->name, "text")) {
 	  /* Do nothing here, libxml2 is being weird */
 	} else {
 	  g_warning ("Unknown Tag: %s\n", wpa->name);
@@ -254,6 +266,7 @@ void gnome_wp_xml_load_list (GnomeWPCapplet * capplet) {
   if (g_file_test (wpdbfile, G_FILE_TEST_EXISTS)) {
     gnome_wp_xml_load_xml (capplet, wpdbfile);
   } else {
+    g_free (wpdbfile);
     wpdbfile = g_build_filename (g_get_home_dir (),
 				 ".gnome2",
 				 "wp-list.xml",
@@ -265,8 +278,10 @@ void gnome_wp_xml_load_list (GnomeWPCapplet * capplet) {
   g_free (wpdbfile);
 
   xdgdirslist = g_strdup (g_getenv ("XDG_DATA_DIRS"));
-  if (xdgdirslist == NULL || strlen (xdgdirslist) == 0)
+  if (xdgdirslist == NULL || strlen (xdgdirslist) == 0) {
+    g_free (xdgdirslist);
     xdgdirslist = g_strdup ("/usr/local/share:/usr/share");
+  }
 
   xdgdirs = g_strsplit (xdgdirslist, ":", -1);
   for (i = 0; xdgdirs && xdgdirs[i]; i++) {
@@ -290,7 +305,7 @@ void gnome_wp_xml_load_list (GnomeWPCapplet * capplet) {
 	  g_free (filename);
 	}
       }
-      g_list_free (list);
+      gnome_vfs_file_info_list_free (list);
 
       gnome_vfs_monitor_add (&handle, datadir, GNOME_VFS_MONITOR_DIRECTORY,
 			     (GnomeVFSMonitorCallback) gnome_wp_file_changed,
@@ -317,7 +332,7 @@ void gnome_wp_xml_load_list (GnomeWPCapplet * capplet) {
 	g_free (filename);
       }
     }
-    g_list_free (list);
+    gnome_vfs_file_info_list_free (list);
 
     gnome_vfs_monitor_add (&handle, WALLPAPER_DATADIR, GNOME_VFS_MONITOR_DIRECTORY,
 			   (GnomeVFSMonitorCallback) gnome_wp_file_changed,
@@ -337,7 +352,7 @@ static void gnome_wp_list_flatten (const gchar * key, GnomeWPItem * item,
 
 void gnome_wp_xml_save_list (GnomeWPCapplet * capplet) {
   xmlDoc * wplist;
-  xmlNode * root, * wallpaper, * item;
+  xmlNode * root, * wallpaper;
   GList * list = NULL, * wp = NULL;
   gchar * wpfile;
 
@@ -351,25 +366,26 @@ void gnome_wp_xml_save_list (GnomeWPCapplet * capplet) {
 
   xmlKeepBlanksDefault (0);
 
-  wplist = xmlNewDoc ("1.0");
-  xmlCreateIntSubset (wplist, "wallpapers", NULL, "gnome-wp-list.dtd");
-  root = xmlNewNode (NULL, "wallpapers");
+  wplist = xmlNewDoc (BAD_CAST "1.0");
+  xmlCreateIntSubset (wplist, BAD_CAST "wallpapers", NULL, BAD_CAST "gnome-wp-list.dtd");
+  root = xmlNewNode (NULL, BAD_CAST "wallpapers");
   xmlDocSetRootElement (wplist, root);
 
   for (wp = list; wp != NULL; wp = wp->next) {
     GnomeWPItem * wpitem = wp->data;
 
-    wallpaper = xmlNewChild (root, NULL, "wallpaper", NULL);
+    wallpaper = xmlNewChild (root, NULL, BAD_CAST "wallpaper", NULL);
     gnome_wp_xml_set_bool (wallpaper, "deleted", wpitem->deleted);
-    item = xmlNewTextChild (wallpaper, NULL, "name", wpitem->name);
-    item = xmlNewTextChild (wallpaper, NULL, "filename", wpitem->filename);
-    item = xmlNewTextChild (wallpaper, NULL, "options", wpitem->options);
-    item = xmlNewTextChild (wallpaper, NULL, "shade_type", wpitem->shade_type);
-    item = xmlNewTextChild (wallpaper, NULL, "pcolor", wpitem->pri_color);
-    item = xmlNewTextChild (wallpaper, NULL, "scolor", wpitem->sec_color);
+    xmlNewTextChild (wallpaper, NULL, BAD_CAST "name", BAD_CAST wpitem->name);
+    xmlNewTextChild (wallpaper, NULL, BAD_CAST "filename", BAD_CAST wpitem->filename);
+    xmlNewTextChild (wallpaper, NULL, BAD_CAST "options", BAD_CAST wpitem->options);
+    xmlNewTextChild (wallpaper, NULL, BAD_CAST "shade_type", BAD_CAST wpitem->shade_type);
+    xmlNewTextChild (wallpaper, NULL, BAD_CAST "pcolor", BAD_CAST wpitem->pri_color);
+    xmlNewTextChild (wallpaper, NULL, BAD_CAST "scolor", BAD_CAST wpitem->sec_color);
   }
   xmlSaveFormatFile (wpfile, wplist, 1);
   xmlFreeDoc (wplist);
+  g_list_free (list);
   g_free (wpfile);
 }
 

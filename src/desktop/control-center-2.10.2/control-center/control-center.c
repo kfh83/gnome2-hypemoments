@@ -207,10 +207,10 @@ start_again :
 
 		max_width = 0.;
 		/* 0.1) Find the maximum width for this column */
-		for (line = 0 ; line < breaks->len ; ) {
+		for (line = 0 ; (guint) line < breaks->len ; ) {
 			line_col = col + g_array_index (breaks, int, line);
 			line++;
-			if (line < breaks->len && line_col >= g_array_index (breaks, int, line))
+			if ((guint) line < breaks->len && line_col >= g_array_index (breaks, int, line))
 				continue;
 
 			/* 0.2) check the nth row within a category */
@@ -247,11 +247,11 @@ start_again :
 		}
 
 		/* 0.3) Now go back and assign the max width */
-		for (line = 0 ; line < breaks->len ; ) {
+		for (line = 0 ; (guint) line < breaks->len ; ) {
 			line_col = col + g_array_index (breaks, int, line);
 			d (fprintf (stderr, "col[%d] line[%d] == %g\n", col, line, max_width));
 			line++;
-			if (line < breaks->len && line_col >= g_array_index (breaks, int, line))
+			if ((guint) line < breaks->len && line_col >= g_array_index (breaks, int, line))
 				continue;
 
 			for (j = 0; j < count; j++) {
@@ -340,10 +340,10 @@ start_again :
 				/* If this a new line break start again.
 				 * The new layout will never be narrower, but
 				 * the content of the extra line may expand */
-				for (line = 0 ; line < breaks->len ; line++)
+				for (line = 0 ; (guint) line < breaks->len ; line++)
 					if (g_array_index (breaks, int, line) == j)
 						break;
-				if (line >= breaks->len) {
+				if ((guint) line >= breaks->len) {
 					g_array_append_val (breaks, j);
 					goto start_again;
 				}
@@ -849,11 +849,6 @@ rebuild_canvas (ControlCenter *cc, ControlCenterInformation *info)
 	int i;
 	int j;
 	int vert_pos = BORDERS;
-#if 0
-	int preferred_height;
-	int preferred_width;
-	int preferred_max_width;
-#endif
 
 	cc->info = info;
 	cc->under_cover = gnome_canvas_item_new (gnome_canvas_root (cc->canvas),
@@ -997,29 +992,6 @@ gnome_cc_die (void)
 	gtk_main_quit ();
 }
 
-#if 0
-static void
-gnome_cc_about (void)
-{
-	static GtkWidget *about;
-	const char *authors[] = { "Christopher James Lahey <clahey@ximian.com>", NULL };
-	const char *documenters[] = { NULL };
-	if (about) {
-		gdk_window_raise (about->window);
-	} else {
-		gtk_widget_show (about = gnome_about_new (_("GNOME Control Center"),
-						  VERSION,
-						  "Copyright 2002, Ximian, Inc.",
-						  NULL,
-						  authors,
-						  documenters,
-						  NULL,
-						  NULL));
-		g_object_add_weak_pointer (G_OBJECT (about), (void **) &about);
-	}
-}
-#endif
-
 static void
 canvas_draw_background (GnomeCanvas *canvas, GdkDrawable *drawable,
 			int x, int y, int width, int height, ControlCenter *user_data)
@@ -1149,13 +1121,11 @@ create_window (void)
 int
 main (int argc, char *argv[])
 {
-	GnomeProgram *ccprogram;
-
         bindtextdomain (GETTEXT_PACKAGE, GNOMELOCALEDIR);
 	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
         textdomain (GETTEXT_PACKAGE);
 
-	ccprogram = gnome_program_init ("gnome-control-center",
+	gnome_program_init ("gnome-control-center",
 			    VERSION, LIBGNOMEUI_MODULE,
 			    argc, argv,
 			    GNOME_PARAM_APP_DATADIR, GNOMECC_DATA_DIR,

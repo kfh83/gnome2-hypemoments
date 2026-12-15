@@ -45,9 +45,18 @@ gnome_window_manager_new (GnomeDesktopItem *it)
         gboolean success;
 
         settings_lib = gnome_desktop_item_get_string (it, "X-GNOME-WMSettingsModule");
+        if (settings_lib == NULL)
+                return NULL;
 
-        module_name = g_module_build_path (GNOME_WINDOW_MANAGER_MODULE_PATH,
-                                           settings_lib);
+        if (g_path_is_absolute (settings_lib)) {
+                module_name = g_strdup (settings_lib);
+        } else {
+                const char *prefix = g_str_has_prefix (settings_lib, "lib") ? "" : "lib";
+                const char *suffix = g_str_has_suffix (settings_lib, "." G_MODULE_SUFFIX) ? "" : "." G_MODULE_SUFFIX;
+                char *file = g_strconcat (prefix, settings_lib, suffix, NULL);
+                module_name = g_build_filename (GNOME_WINDOW_MANAGER_MODULE_PATH, file, NULL);
+                g_free (file);
+        }
 
         module = g_module_open (module_name, G_MODULE_BIND_LAZY);
         if (module == NULL) {
@@ -150,8 +159,9 @@ gnome_window_manager_get_settings (GnomeWindowManager *wm,
 }
 
 static void
-gnome_window_manager_init (GnomeWindowManager *gnome_window_manager, GnomeWindowManagerClass *class)
+gnome_window_manager_init (GTypeInstance *instance, gpointer g_class)
 {
+	GnomeWindowManager *gnome_window_manager = GNOME_WINDOW_MANAGER (instance);
 	gnome_window_manager->p = g_new0 (GnomeWindowManagerPrivate, 1);
 }
 
@@ -165,6 +175,9 @@ gnome_window_manager_finalize (GObject *object)
 
 	gnome_window_manager = GNOME_WINDOW_MANAGER (object);
 
+	g_free (gnome_window_manager->p->window_manager_name);
+	if (gnome_window_manager->p->ditem != NULL)
+		gnome_desktop_item_unref (gnome_window_manager->p->ditem);
 	g_free (gnome_window_manager->p);
 
 	parent_class->finalize (object);
@@ -178,13 +191,12 @@ enum {
 static guint signals[LAST_SIGNAL] = { 0 };
 
 static void
-gnome_window_manager_class_init (GnomeWindowManagerClass *class) 
+gnome_window_manager_class_init (gpointer g_class, gpointer class_data) 
 {
+	GnomeWindowManagerClass *class = g_class;
 	GObjectClass *object_class;
-	GnomeWindowManagerClass *wm_class;
 
 	object_class = G_OBJECT_CLASS (class);
-	wm_class = GNOME_WINDOW_MANAGER_CLASS (class);
 
 	object_class->finalize = gnome_window_manager_finalize;
         
@@ -205,26 +217,27 @@ gnome_window_manager_class_init (GnomeWindowManagerClass *class)
 GType
 gnome_window_manager_get_type (void)
 {
-	static GType gnome_window_manager_type = 0;
+	static gsize gnome_window_manager_type = 0;
 
-	if (!gnome_window_manager_type) {
-		static GTypeInfo gnome_window_manager_info = {
+	if (g_once_init_enter (&gnome_window_manager_type)) {
+		static const GTypeInfo gnome_window_manager_info = {
 			sizeof (GnomeWindowManagerClass),
 			NULL, /* GBaseInitFunc */
 			NULL, /* GBaseFinalizeFunc */
-			(GClassInitFunc) gnome_window_manager_class_init,
+			gnome_window_manager_class_init,
 			NULL, /* GClassFinalizeFunc */
 			NULL, /* user-supplied data */
 			sizeof (GnomeWindowManager),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) gnome_window_manager_init,
+			gnome_window_manager_init,
 			NULL
 		};
 
-		gnome_window_manager_type = 
+		GType type =
 			g_type_register_static (G_TYPE_OBJECT, 
 						"GnomeWindowManager",
-						&gnome_window_manager_info, 0);                
+						&gnome_window_manager_info, 0);
+		g_once_init_leave (&gnome_window_manager_type, type);
 	}
 
 	return gnome_window_manager_type;

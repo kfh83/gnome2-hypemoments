@@ -26,7 +26,10 @@ setup_typing_break (gboolean enabled)
   if (enabled)
     {
       if (typing_monitor_idle_id != 0)
-	g_source_remove (typing_monitor_idle_id);
+	{
+	  g_source_remove (typing_monitor_idle_id);
+	  typing_monitor_idle_id = 0;
+	}
       if (typing_monitor_pid == 0)
 	{
 	  GError *error = NULL;
@@ -73,7 +76,7 @@ typing_break_callback (GConfEntry *entry)
 {
   if (! strcmp (entry->key, "/desktop/gnome/typing_break/enabled"))
     {
-      if (entry->value->type == GCONF_VALUE_BOOL)
+      if (entry->value != NULL && entry->value->type == GCONF_VALUE_BOOL)
 	setup_typing_break (gconf_value_get_bool (entry->value));
     }
 }

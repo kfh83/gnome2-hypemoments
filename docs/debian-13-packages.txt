@@ -61,6 +61,7 @@ libxmu-dev
 libxrandr-dev
 libxrender-dev
 libxres-dev
+libxss-dev
 libxt-dev
 libxtst-dev
 

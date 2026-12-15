@@ -3,6 +3,7 @@
 #include <gconf/gconf.h>
 #include <libgnome/gnome-i18n.h>
 #include "gnome-settings-daemon.h"
+#include "gnome-settings-font.h"
 #include <dirent.h>
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -26,7 +27,11 @@ load_xcursor_theme (GConfClient *client)
 			       "/desktop/gnome/peripherals/mouse/cursor_size",
 			       NULL);
   if (cursor_theme == NULL || size <= 0)
-    return;
+    {
+      g_free (cursor_theme);
+      g_string_free (add_string, TRUE);
+      return;
+    }
 
   g_string_append_printf (add_string,
 			  "Xcursor.theme: %s\n", cursor_theme);
@@ -36,6 +41,7 @@ load_xcursor_theme (GConfClient *client)
 
   gnome_settings_daemon_spawn_with_input (add, add_string->str);
 
+  g_free (cursor_theme);
   g_string_free (add_string, TRUE);
 }
 
@@ -52,7 +58,6 @@ load_cursor (GConfClient *client)
   gint n_fonts;
   gint new_n_fonts;
   gint i;
-  gchar *mkfontdir_cmd;
 
   /* setting up the dir */
   font_dir_name = g_build_path (G_DIR_SEPARATOR_S, g_get_home_dir (), ".gnome2", NULL);
@@ -89,7 +94,7 @@ load_cursor (GConfClient *client)
 
   dir_name = g_build_path (G_DIR_SEPARATOR_S, g_get_home_dir (), ".gnome2/share/cursor-fonts", NULL);
   if (! g_file_test (dir_name, G_FILE_TEST_EXISTS))
-    mkdir (dir_name, 0755);
+    g_mkdir_with_parents (dir_name, 0755);
 
   if (! g_file_test (dir_name, G_FILE_TEST_IS_DIR))
     {
@@ -110,25 +115,27 @@ load_cursor (GConfClient *client)
     }
 
   dir = opendir (dir_name);
-  
-  while ((file_dirent = readdir (dir)) != NULL)
+  if (dir != NULL)
     {
-      struct stat st;
-      gchar *link_name;
+      while ((file_dirent = readdir (dir)) != NULL)
+        {
+          struct stat st;
+          gchar *link_name;
 
-      link_name = g_build_filename (dir_name, file_dirent->d_name, NULL);
-      if (lstat (link_name, &st))
-	{
-	  g_free (link_name);
-	  continue;
-	} 
-      g_free (link_name);
-      	  
-      if (S_ISLNK (st.st_mode))
-	unlink (link_name);
+          link_name = g_build_filename (dir_name, file_dirent->d_name, NULL);
+          if (lstat (link_name, &st))
+            {
+              g_free (link_name);
+              continue;
+            }
+
+          if (S_ISLNK (st.st_mode))
+            unlink (link_name);
+          g_free (link_name);
+        }
+
+      closedir (dir);
     }
-
-  closedir (dir);
 
   cursor_font = gconf_client_get_string (client,
 					 "/desktop/gnome/peripherals/mouse/cursor_font",
@@ -150,12 +157,10 @@ load_cursor (GConfClient *client)
 
 
   /* run mkfontdir */
-  mkfontdir_cmd = g_strdup_printf ("mkfontdir %s %s", dir_name, font_dir_name);
-  /* maybe check for error...
-   * also, it's not going to like that if there are spaces in dir_name/font_dir_name.
-   */
-  g_spawn_command_line_sync (mkfontdir_cmd, NULL, NULL, NULL, NULL);
-  g_free (mkfontdir_cmd);
+  {
+    gchar *mkfontdir_argv[] = { "mkfontdir", dir_name, font_dir_name, NULL };
+    g_spawn_sync (NULL, mkfontdir_argv, NULL, G_SPAWN_SEARCH_PATH, NULL, NULL, NULL, NULL, NULL, NULL);
+  }
 
   /* Set the font path */
   font_path = XGetFontPath (gdk_x11_get_default_xdisplay (), &n_fonts);

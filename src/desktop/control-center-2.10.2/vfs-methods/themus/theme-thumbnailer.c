@@ -114,7 +114,7 @@ save_pixbuf(GdkPixbuf *pixbuf, gchar *filename)
 					 trim_right - trim_left,
 					 trim_bottom - trim_top);
     gdk_pixbuf_save(subpixbuf, filename, "png", NULL, NULL);
-    gdk_pixbuf_unref(subpixbuf);
+    g_object_unref(subpixbuf);
 }
 
 int
@@ -145,7 +145,7 @@ main(int argc, char **argv)
 	    pixbuf = generate_theme_thumbnail (theme, TRUE);
 	    
 	    save_pixbuf(pixbuf, argv[2]);
-	    gdk_pixbuf_unref(pixbuf);
+	    g_object_unref(pixbuf);
 	}
 	else {
 	    g_printerr("usage: gnome-theme-thumbnailer theme output-image\n");

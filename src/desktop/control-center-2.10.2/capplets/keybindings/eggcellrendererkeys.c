@@ -21,8 +21,8 @@
 #define TOOLTIP_TEXT _("New accelerator...")
 
 static void             egg_cell_renderer_keys_finalize      (GObject             *object);
-static void             egg_cell_renderer_keys_init          (EggCellRendererKeys *cell_keys);
-static void             egg_cell_renderer_keys_class_init    (EggCellRendererKeysClass *cell_keys_class);
+static void             egg_cell_renderer_keys_init          (GTypeInstance *instance, gpointer g_class);
+static void             egg_cell_renderer_keys_class_init    (gpointer g_class, gpointer class_data);
 static GtkCellEditable *egg_cell_renderer_keys_start_editing (GtkCellRenderer          *cell,
 							      GdkEvent                 *event,
 							      GtkWidget                *widget,
@@ -72,12 +72,13 @@ egg_cell_renderer_keys_get_type (void)
         sizeof (EggCellRendererKeysClass),
 	NULL,		/* base_init */
 	NULL,		/* base_finalize */
-        (GClassInitFunc)egg_cell_renderer_keys_class_init,
+        egg_cell_renderer_keys_class_init,
 	NULL,		/* class_finalize */
 	NULL,		/* class_data */
         sizeof (EggCellRendererKeys),
 	0,              /* n_preallocs */
-        (GInstanceInitFunc) egg_cell_renderer_keys_init
+        egg_cell_renderer_keys_init,
+	NULL
       };
 
       cell_keys_type = g_type_register_static (GTK_TYPE_CELL_RENDERER_TEXT, "EggCellRendererKeys", &cell_keys_info, 0);
@@ -87,8 +88,9 @@ egg_cell_renderer_keys_get_type (void)
 }
 
 static void
-egg_cell_renderer_keys_init (EggCellRendererKeys *cell_keys)
+egg_cell_renderer_keys_init (GTypeInstance *instance, gpointer g_class)
 {
+  EggCellRendererKeys *cell_keys = EGG_CELL_RENDERER_KEYS (instance);
   cell_keys->accel_mode = EGG_CELL_RENDERER_KEYS_MODE_GTK;
 }
 
@@ -136,8 +138,9 @@ marshal_VOID__STRING_UINT_FLAGS_UINT (GClosure     *closure,
 }
 
 static void
-egg_cell_renderer_keys_class_init (EggCellRendererKeysClass *cell_keys_class)
+egg_cell_renderer_keys_class_init (gpointer g_class, gpointer class_data)
 {
+  EggCellRendererKeysClass *cell_keys_class = g_class;
   GObjectClass *object_class;
   GtkCellRendererClass *cell_renderer_class;
 
@@ -506,8 +509,9 @@ pointless_eventbox_start_editing (GtkCellEditable *cell_editable,
 }
 
 static void
-pointless_eventbox_cell_editable_init (GtkCellEditableIface *iface)
+pointless_eventbox_cell_editable_init (gpointer g_iface, gpointer iface_data)
 {
+  GtkCellEditableIface *iface = g_iface;
   iface->start_editing = pointless_eventbox_start_editing;
 }
 
@@ -529,10 +533,11 @@ pointless_eventbox_subclass_get_type (void)
         sizeof (GtkEventBox),
 	0,              /* n_preallocs */
         (GInstanceInitFunc) NULL,
+	NULL
       };
 
       static const GInterfaceInfo cell_editable_info = {
-        (GInterfaceInitFunc) pointless_eventbox_cell_editable_init,
+        pointless_eventbox_cell_editable_init,
         NULL, NULL };
 
       eventbox_type = g_type_register_static (GTK_TYPE_EVENT_BOX, "EggCellEditableEventBox", &eventbox_info, 0);
@@ -628,7 +633,6 @@ egg_cell_renderer_keys_set_accelerator (EggCellRendererKeys *keys,
 {
   char *text;
   gboolean changed;
-  GtkCellRendererText *celltext;
 
   g_return_if_fail (EGG_IS_CELL_RENDERER_KEYS (keys));
 
@@ -663,7 +667,6 @@ egg_cell_renderer_keys_set_accelerator (EggCellRendererKeys *keys,
   if (changed)
     {
       /* sync string to the key values */
-      celltext = GTK_CELL_RENDERER_TEXT (keys);
       text = convert_keysym_state_to_string (keys->accel_key, keys->keycode, keys->accel_mask);
       g_object_set (keys, "text", text, NULL);
       g_free (text);

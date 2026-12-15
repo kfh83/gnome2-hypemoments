@@ -50,8 +50,10 @@ enum {
 };
 
 
-static void     drw_monitor_class_init    (DrwMonitorClass *klass);
-static void     drw_monitor_init          (DrwMonitor      *monitor);
+static void     drw_monitor_class_init    (gpointer         g_class,
+					   gpointer         class_data);
+static void     drw_monitor_init          (GTypeInstance   *instance,
+					   gpointer         g_class);
 static void     drw_monitor_finalize      (GObject         *object);
 static gboolean drw_monitor_setup         (DrwMonitor      *monitor);
 
@@ -69,12 +71,13 @@ drw_monitor_get_type (void)
 			sizeof (DrwMonitorClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) drw_monitor_class_init,
+			drw_monitor_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (DrwMonitor),
 			0,              /* n_preallocs */
-			(GInstanceInitFunc) drw_monitor_init,
+			drw_monitor_init,
+			NULL
 		};
 
 		object_type = g_type_register_static (G_TYPE_OBJECT,
@@ -86,8 +89,9 @@ drw_monitor_get_type (void)
 }
 
 static void
-drw_monitor_class_init (DrwMonitorClass *klass)
+drw_monitor_class_init (gpointer g_class, gpointer class_data)
 {
+        DrwMonitorClass *klass = g_class;
         GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	
         parent_class = G_OBJECT_CLASS (g_type_class_peek_parent (klass));
@@ -105,8 +109,9 @@ drw_monitor_class_init (DrwMonitorClass *klass)
 }
 
 static void
-drw_monitor_init (DrwMonitor *monitor)
+drw_monitor_init (GTypeInstance *instance, gpointer g_class)
 {
+        DrwMonitor     *monitor = DRW_MONITOR (instance);
         DrwMonitorPriv *priv;
         
         priv = g_new0 (DrwMonitorPriv, 1);

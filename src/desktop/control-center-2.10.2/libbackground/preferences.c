@@ -34,9 +34,10 @@
 
 static GObjectClass *parent_class;
 
-static void      bg_preferences_init       (BGPreferences      *prefs,
-					    BGPreferencesClass *class);
-static void      bg_preferences_class_init (BGPreferencesClass *class);
+static void      bg_preferences_init       (GTypeInstance      *instance,
+					    gpointer            g_class);
+static void      bg_preferences_class_init (gpointer            g_class,
+					    gpointer            class_data);
 
 static void      bg_preferences_finalize   (GObject            *object);
 
@@ -98,12 +99,13 @@ bg_preferences_get_type (void)
 			sizeof (BGPreferencesClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) bg_preferences_class_init,
+			bg_preferences_class_init,
 			NULL,
 			NULL,
 			sizeof (BGPreferences),
 			0,
-			(GInstanceInitFunc) bg_preferences_init,
+			bg_preferences_init,
+			NULL
 		};
 
 		bg_preferences_type = 
@@ -114,9 +116,10 @@ bg_preferences_get_type (void)
 }
 
 static void
-bg_preferences_init (BGPreferences      *prefs,
-		     BGPreferencesClass *class)
+bg_preferences_init (GTypeInstance *instance,
+		     gpointer       g_class)
 {
+	BGPreferences *prefs = BG_PREFERENCES (instance);
 	prefs->frozen             = FALSE;
 
 	/* Load default values */
@@ -136,8 +139,9 @@ bg_preferences_init (BGPreferences      *prefs,
 }
 
 static void
-bg_preferences_class_init (BGPreferencesClass *class) 
+bg_preferences_class_init (gpointer g_class, gpointer class_data)
 {
+	BGPreferencesClass *class = g_class;
 	GObjectClass *object_class;
 
 	object_class = (GObjectClass *) class;
@@ -290,7 +294,12 @@ bg_preferences_merge_entry (BGPreferences    *prefs,
 	g_return_if_fail (prefs != NULL);
 	g_return_if_fail (IS_BG_PREFERENCES (prefs));
 
+	if (value == NULL)
+		return;
+
 	if (!strcmp (entry->key, BG_PREFERENCES_PICTURE_OPTIONS)) {
+		if (value->type != GCONF_VALUE_STRING)
+			return;
   	        wallpaper_type_t wallpaper_type = read_wptype_from_string (g_strdup (gconf_value_get_string (value)));
 		if (wallpaper_type == WPTYPE_UNSET) {
 		  prefs->wallpaper_enabled = FALSE;
@@ -300,6 +309,9 @@ bg_preferences_merge_entry (BGPreferences    *prefs,
 		}
 	}
 	else if (!strcmp (entry->key, BG_PREFERENCES_PICTURE_FILENAME)) {
+		if (value->type != GCONF_VALUE_STRING)
+			return;
+		g_free (prefs->wallpaper_filename);
 		prefs->wallpaper_filename = g_strdup (gconf_value_get_string (value));
 
 		if (prefs->wallpaper_filename != NULL &&
@@ -342,7 +354,7 @@ bg_preferences_merge_entry (BGPreferences    *prefs,
 		else
 			prefs->enabled = FALSE;
 	} else {
-		g_warning ("%s: Unknown property: %s", G_GNUC_FUNCTION, entry->key);
+		g_warning ("%s: Unknown property: %s", G_STRFUNC, entry->key);
 	}
 }
 

@@ -48,7 +48,6 @@
 #include "gnome-settings-keyboard-xkb.h"
 #include "gnome-settings-keyboard.h"
 #include "gnome-settings-background.h"
-#include "gnome-settings-sound.h"
 #include "gnome-settings-accessibility-keyboard.h"
 #include "gnome-settings-screensaver.h"
 #include "gnome-settings-default-editor.h"
@@ -63,7 +62,7 @@
 static GObjectClass *parent_class = NULL;
 
 struct _GnomeSettingsDaemonPrivate {
-	int dummy;
+	gboolean terminated;
 };
 
 static GSList *directories = NULL;
@@ -162,14 +161,11 @@ manager_event_filter (GdkXEvent *xevent,
     return GDK_FILTER_CONTINUE;
 }
 
-CORBA_boolean
+static CORBA_boolean
 awake_impl (PortableServer_Servant servant,
 	    const CORBA_char      *service,
 	    CORBA_Environment     *ev)
 {
-#if 0
-  printf ("I received an activate request for %s\n", service);
-#endif
   return TRUE;
 }
 
@@ -185,8 +181,14 @@ finalize (GObject *object)
 	  return;
 	}
 
-	for (i = 0; managers && managers [i]; i++)
-		xsettings_manager_destroy (managers [i]);
+	if (managers != NULL) {
+		for (i = 0; managers [i]; i++) {
+			gdk_window_remove_filter (NULL, manager_event_filter, GINT_TO_POINTER (i));
+			xsettings_manager_destroy (managers [i]);
+		}
+		g_free (managers);
+		managers = NULL;
+	}
 
 	g_free (daemon->private);
 	daemon->private = NULL;
@@ -211,16 +213,21 @@ gnome_settings_daemon_class_init (GnomeSettingsDaemonClass *klass)
 static void
 gnome_settings_daemon_init (GnomeSettingsDaemon *settings)
 {
-  settings->private = g_new (GnomeSettingsDaemonPrivate, 1);
+  settings->private = g_new0 (GnomeSettingsDaemonPrivate, 1);
 }
 
 BONOBO_TYPE_FUNC_FULL(GnomeSettingsDaemon, GNOME_SettingsDaemon,
 		      BONOBO_TYPE_OBJECT, gnome_settings_daemon)
 
+static void
+post_activation_load_modmap (void *user_data)
+{
+  gnome_settings_load_modmap_files ();
+}
+
 GObject *
 gnome_settings_daemon_new (void)
 {
-  gboolean terminated = FALSE;
   GConfClient *client;
   GSList *list;
   GnomeSettingsDaemon *daemon;
@@ -241,7 +248,7 @@ gnome_settings_daemon_new (void)
       exit (1);
     }
       
-  if (!terminated)
+  if (!daemon->private->terminated)
     {
       managers = g_new (XSettingsManager *, n_screens + 1);
 
@@ -254,7 +261,7 @@ gnome_settings_daemon_new (void)
           managers [i] = xsettings_manager_new (
 				gdk_x11_display_get_xdisplay (display),
 				gdk_screen_get_number (screen),
-				terminate_cb, &terminated);
+				terminate_cb, &daemon->private->terminated);
           if (!managers [i])
 	    {
 	      fprintf (stderr, "Could not create xsettings manager for screen %d!\n", i);
@@ -276,12 +283,11 @@ gnome_settings_daemon_new (void)
   gnome_settings_xsettings_init (client);
   gnome_settings_mouse_init (client);
 /* Essential - xkb initialization should happen before */
-  gnome_settings_keyboard_xkb_set_post_activation_callback (gnome_settings_load_modmap_files, NULL);
+  gnome_settings_keyboard_xkb_set_post_activation_callback (post_activation_load_modmap, NULL);
   gnome_settings_keyboard_xkb_init (client);
   gnome_settings_keyboard_init (client);
   gnome_settings_multimedia_keys_init (client);
 /* */
-  gnome_settings_sound_init (client);
   gnome_settings_accessibility_keyboard_init (client);
   gnome_settings_screensaver_init (client);
   gnome_settings_default_editor_init (client);
@@ -318,12 +324,7 @@ gnome_settings_daemon_new (void)
  
   for (i = 0; i < n_screens; i++) 
     {
-      GdkScreen *screen;
-
-      screen = gdk_display_get_screen (display, i);
-      gdk_window_add_filter (
-		gdk_screen_get_root_window (screen),
-		manager_event_filter, GINT_TO_POINTER (i));
+      gdk_window_add_filter (NULL, manager_event_filter, GINT_TO_POINTER (i));
     }
 
 /*  gnome_settings_disk_load (client);*/
@@ -335,7 +336,6 @@ gnome_settings_daemon_new (void)
   gnome_settings_keyboard_load (client);
   gnome_settings_multimedia_keys_load (client);
 /* */
-  gnome_settings_sound_load (client);
   gnome_settings_accessibility_keyboard_load (client);
   gnome_settings_screensaver_load (client);
   gnome_settings_default_editor_load (client);
@@ -355,7 +355,7 @@ gnome_settings_daemon_new (void)
  * Helper function for spawn_with_input() - wait for a child
  * to exit.
  */
-gboolean
+static gboolean
 wait_for_child (int  pid,
 		int *status)
 {

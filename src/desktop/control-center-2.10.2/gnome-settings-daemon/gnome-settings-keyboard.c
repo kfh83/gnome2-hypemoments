@@ -2,7 +2,7 @@
 
 /* gnome-settings-keyboard.c
  *
- * Copyright © 2001 Ximian, Inc.
+ * Copyright Â© 2001 Ximian, Inc.
  *
  * Written by Bradford Hovinen <hovinen@ximian.com>
  *
@@ -33,40 +33,12 @@
 #include "gnome-settings-keyboard.h"
 #include "gnome-settings-daemon.h"
 
-#ifdef HAVE_X11_EXTENSIONS_XF86MISC_H
-#  include <X11/extensions/xf86misc.h>
-#endif
 #ifdef HAVE_X11_EXTENSIONS_XKB_H
 #include <X11/XKBlib.h>
 #endif
 
 #include <string.h>
 
-#ifdef HAVE_X11_EXTENSIONS_XF86MISC_H
-static gboolean
-xfree86_set_keyboard_autorepeat_rate (int delay, int rate)
-{
-	gboolean res = FALSE;
-	int event_base_return, error_base_return;
-
-	if (XF86MiscQueryExtension (GDK_DISPLAY (),
-				    &event_base_return,
-				    &error_base_return) == True)
-	{
-		/* load the current settings */
-		XF86MiscKbdSettings kbdsettings;
-		XF86MiscGetKbdSettings (GDK_DISPLAY (), &kbdsettings);
-
-		/* assign the new values */
-		kbdsettings.delay = delay;
-		kbdsettings.rate = rate;
-		XF86MiscSetKbdSettings (GDK_DISPLAY (), &kbdsettings);
-		res = TRUE;
-	}
-
-	return res;
-}
-#endif /* HAVE_X11_EXTENSIONS_XF86MISC_H */
 #ifdef HAVE_X11_EXTENSIONS_XKB_H
 static gboolean
 xkb_set_keyboard_autorepeat_rate (int delay, int rate)
@@ -97,9 +69,6 @@ apply_settings (void)
 	rate          = gconf_client_get_int   (client, "/desktop/gnome/peripherals/keyboard/rate",          NULL);
 	delay         = gconf_client_get_int   (client, "/desktop/gnome/peripherals/keyboard/delay",         NULL);
 	click_volume  = gconf_client_get_int   (client, "/desktop/gnome/peripherals/keyboard/click_volume",  NULL);
-#if 0
-	bell_volume   = gconf_client_get_int   (client, "/desktop/gnome/peripherals/keyboard/bell_volume",   NULL);
-#endif
 	bell_pitch    = gconf_client_get_int   (client, "/desktop/gnome/peripherals/keyboard/bell_pitch",    NULL);
 	bell_duration = gconf_client_get_int   (client, "/desktop/gnome/peripherals/keyboard/bell_duration", NULL);
 
@@ -112,16 +81,12 @@ apply_settings (void)
 		gboolean rate_set = FALSE;
 
 		XAutoRepeatOn (GDK_DISPLAY ());
-		/* Use XKB in preference */
+		/* Use XKB for autorepeat rate */
 #if defined (HAVE_X11_EXTENSIONS_XKB_H)
 		rate_set = xkb_set_keyboard_autorepeat_rate (delay, rate);
 #endif
-#ifdef HAVE_X11_EXTENSIONS_XF86MISC_H
 		if (!rate_set)
-			rate_set = xfree86_set_keyboard_autorepeat_rate (delay, rate);
-#endif
-		if (!rate_set)
-			g_warning ("Neither XKeyboard not Xfree86's keyboard extensions are available,\n"
+			g_warning ("XKeyboard extension is not available,\n"
 				   "no way to support keyboard autorepeat rate settings");
 	} else
 		XAutoRepeatOff (GDK_DISPLAY ());
@@ -141,13 +106,20 @@ apply_settings (void)
 
 	XSync (GDK_DISPLAY (), FALSE);
 	gdk_error_trap_pop ();
+	g_object_unref (client);
+}
+
+static void
+apply_settings_cb (GConfEntry *entry)
+{
+	apply_settings ();
 }
 
 
 void
 gnome_settings_keyboard_init (GConfClient *client)
 {
-	gnome_settings_daemon_register_callback ("/desktop/gnome/peripherals/keyboard", (KeyCallbackFunc) apply_settings);
+	gnome_settings_daemon_register_callback ("/desktop/gnome/peripherals/keyboard", apply_settings_cb);
 }
 
 void

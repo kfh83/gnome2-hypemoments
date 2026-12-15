@@ -46,6 +46,7 @@ foreach component : [
 	'gnome-doc-utils',
 	'libgtkhtml',
 	'yelp',
+	'control-center',
 ]
 	subproject(component)
 endforeach

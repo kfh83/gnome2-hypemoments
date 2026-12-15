@@ -69,12 +69,18 @@ gnome_settings_screensaver_load (GConfClient *client)
 	GError *gerr = NULL;
 	gboolean start_screensaver;
 	gboolean show_error;
+	gchar *program;
 	GtkWidget *dialog, *toggle;
  
 	start_screensaver = gconf_client_get_bool (client, START_SCREENSAVER_KEY, NULL);
 
 	if (!start_screensaver)
 		return;
+
+	program = g_find_program_in_path ("xscreensaver");
+	if (program == NULL)
+		return;
+	g_free (program);
 
 	if (g_spawn_command_line_async (XSCREENSAVER_COMMAND, &gerr))
 		return;

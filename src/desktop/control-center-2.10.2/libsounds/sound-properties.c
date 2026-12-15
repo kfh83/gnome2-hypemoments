@@ -64,7 +64,7 @@ static void
 sound_properties_destroy (GtkObject *object)
 {
 	SoundProperties *props = SOUND_PROPERTIES (object);
-	int i;
+	guint i;
 
 	if (props->priv != NULL) {
 		g_hash_table_foreach (props->priv->hash, cleanup_cb, NULL);
@@ -73,7 +73,7 @@ sound_properties_destroy (GtkObject *object)
 		for (i = 0; i < props->priv->events->len; i++)
 			sound_event_free (g_ptr_array_index (props->priv->events, i)); 
 
-		g_ptr_array_free (props->priv->events, FALSE);
+		g_ptr_array_free (props->priv->events, TRUE);
 		
 		g_free (props->priv);
 		props->priv = NULL;
@@ -84,8 +84,9 @@ sound_properties_destroy (GtkObject *object)
 }
 
 static void
-sound_properties_class_init (GtkObjectClass *object_class)
+sound_properties_class_init (gpointer g_class, gpointer class_data)
 {
+	GtkObjectClass *object_class = GTK_OBJECT_CLASS (g_class);
 	sound_properties_parent_class = gtk_type_class (gtk_object_get_type ());
 
 	sound_properties_signals[EVENT_ADDED] =
@@ -128,9 +129,9 @@ sound_properties_class_init (GtkObjectClass *object_class)
 }
 
 static void
-sound_properties_init (GtkObject *object)
+sound_properties_init (GTypeInstance *instance, gpointer g_class)
 {
-	SoundProperties *props = SOUND_PROPERTIES (object);
+	SoundProperties *props = SOUND_PROPERTIES (instance);
 	
 	props->priv = g_new0 (SoundPropertiesPrivate, 1);
 	props->priv->hash = g_hash_table_new (g_str_hash, g_str_equal);
@@ -151,11 +152,12 @@ sound_properties_get_type (void)
 		{
 			sizeof (SoundPropertiesClass),
 			NULL, NULL,
-			(GClassInitFunc) sound_properties_class_init,
+			sound_properties_class_init,
 			NULL, NULL,
 			sizeof (SoundProperties),
 			0,
-			(GInstanceInitFunc) sound_properties_init
+			sound_properties_init,
+			NULL
 		};
 		
 		type = g_type_register_static (GTK_TYPE_OBJECT, "SoundProperties", &info, 0);
@@ -484,7 +486,7 @@ void
 sound_properties_foreach (SoundProperties *props,
 			  SoundPropertiesForeachFunc func, gpointer user_data)
 {
-	int i;
+	guint i;
 	
 	g_return_if_fail (SOUND_IS_PROPERTIES (props));
 	
@@ -517,7 +519,7 @@ sound_properties_remove_event (SoundProperties *props, SoundEvent *event)
 void
 sound_properties_save (SoundProperties *props, gchar *directory, gboolean save_theme)
 {
-	int i;
+	guint i;
 	
 	g_return_if_fail (SOUND_IS_PROPERTIES (props));
 	g_return_if_fail (directory != NULL);

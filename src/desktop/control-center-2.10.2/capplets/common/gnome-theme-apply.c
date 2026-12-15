@@ -17,10 +17,12 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
 
+#include <config.h>
 #include <string.h>
 #include <gconf/gconf-client.h>
 #include <gnome-wm-manager.h>
 #include "gnome-theme-apply.h"
+#include "theme-link.h"
 
 #define GTK_THEME_KEY      "/desktop/gnome/interface/gtk_theme"
 #define ICON_THEME_KEY     "/desktop/gnome/interface/icon_theme"
@@ -41,8 +43,9 @@ gnome_meta_theme_set (GnomeThemeMetaInfo *meta_theme_info)
   client = gconf_client_get_default ();
 
   /* Set the gtk+ key */
+  gnome_theme_ensure_gtk_link (meta_theme_info->gtk_theme_name, DATADIR);
   old_key = gconf_client_get_string (client, GTK_THEME_KEY, NULL);
-  if (old_key && strcmp (old_key, meta_theme_info->gtk_theme_name))
+  if (!old_key || strcmp (old_key, meta_theme_info->gtk_theme_name))
     {
       gconf_client_set_string (client, GTK_THEME_KEY, meta_theme_info->gtk_theme_name, NULL);
     }
@@ -56,9 +59,10 @@ gnome_meta_theme_set (GnomeThemeMetaInfo *meta_theme_info)
 
   /* set the icon theme */
   old_key = gconf_client_get_string (client, ICON_THEME_KEY, NULL);
-  if (old_key && strcmp (old_key, meta_theme_info->icon_theme_name))
+  if (!old_key || strcmp (old_key, meta_theme_info->icon_theme_name))
     {
       gconf_client_set_string (client, ICON_THEME_KEY, meta_theme_info->icon_theme_name, NULL);
     }
   g_free (old_key);
+  g_object_unref (client);
 }

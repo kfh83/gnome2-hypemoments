@@ -30,12 +30,12 @@
 #include <glade/glade.h>
 
 #include "libgswitchit/gswitchit_config.h"
+#include "libgswitchit/gswitchit_engine.h"
 
 #include "capplet-util.h"
 #include "gconf-property-editor.h"
 #include "activate-settings-daemon.h"
 #include "capplet-stock-icons.h"
-#include <../accessibility/keyboard/accessibility-keyboard.h>
 
 #include "gnome-keyboard-properties-xkb.h"
 #include "libkbdraw/keyboard-drawing.h"
@@ -101,9 +101,9 @@ def_group_in_gconf_changed (GConfClient * client,
                             guint cnxn_id,
                             GConfEntry * entry, GladeXML* dialog)
 {
-  GConfValue *value = gconf_entry_get_value (entry);
+  GConfValue *value = entry != NULL ? gconf_entry_get_value (entry) : NULL;
 
-  if (value->type == GCONF_VALUE_INT)
+  if (value != NULL && value->type == GCONF_VALUE_INT)
     {
       GtkWidget* treeView = WID ("xkb_layouts_selected");
       GtkTreeModel *model = GTK_TREE_MODEL (gtk_tree_view_get_model (GTK_TREE_VIEW (treeView)));
@@ -130,9 +130,11 @@ def_group_in_gconf_changed (GConfClient * client,
 }
 
 static void
-add_variant_to_available_layouts_tree (const XklConfigItemPtr configItem, 
-                                       GladeXML * chooserDialog)
+add_variant_to_available_layouts_tree (XklConfigRegistry * registry,
+                                       const XklConfigItem * configItem, 
+                                       gpointer data)
 {
+  GladeXML *chooserDialog = GLADE_XML (data);
   GtkWidget *layoutsTree = CWID ("xkb_layouts_available");
   GtkTreeIter iter;
   GtkTreeStore *treeStore =
@@ -149,9 +151,11 @@ add_variant_to_available_layouts_tree (const XklConfigItemPtr configItem,
 }
 
 static void
-add_layout_to_available_layouts_tree (const XklConfigItemPtr configItem, 
-                                      GladeXML * chooserDialog)
+add_layout_to_available_layouts_tree (XklConfigRegistry * registry,
+                                      const XklConfigItem * configItem, 
+                                      gpointer data)
 {
+  GladeXML *chooserDialog = GLADE_XML (data);
   GtkWidget *layoutsTree = CWID ("xkb_layouts_available");
   GtkTreeStore *treeStore =
     GTK_TREE_STORE (gtk_tree_view_get_model (GTK_TREE_VIEW (layoutsTree)));
@@ -165,9 +169,9 @@ add_layout_to_available_layouts_tree (const XklConfigItemPtr configItem,
 
   current1stLevelId = configItem->name;
 
-  XklConfigEnumLayoutVariants (configItem->name,
-			       (ConfigItemProcessFunc)add_variant_to_available_layouts_tree, 
-                               chooserDialog);
+  xkl_config_registry_foreach_layout_variant (registry, configItem->name,
+                                              add_variant_to_available_layouts_tree,
+                                              chooserDialog);
 }
 
 static void
@@ -272,7 +276,7 @@ xkb_layouts_prepare_selected_tree (GladeXML * dialog, GConfChangeSet * changeset
   g_signal_connect_swapped (G_OBJECT (selection), "changed",
 			    G_CALLBACK
 			    (xkb_layouts_enable_disable_buttons), dialog);
-  maxSelectedLayouts = XklGetMaxNumGroups();
+  maxSelectedLayouts = (int) xkl_engine_get_max_num_groups (GSwitchItGetEngine ());
 
   gconf_client_notify_add (xkbGConfClient,
                            GSWITCHIT_CONFIG_KEY_DEFAULT_GROUP,
@@ -306,18 +310,16 @@ xkb_layouts_fill_selected_tree (GladeXML * dialog)
     {
       GtkTreeIter iter;
       char *l, *sl, *v, *sv;
-      char *v1, *utfVisible;
+      char *v1;
       const char *visible = (char *) curLayout->data;
       gtk_list_store_append (listStore, &iter);
       if (GSwitchItKbdConfigGetDescriptions (visible, &sl, &l, &sv, &v))
 	visible = GSwitchItKbdConfigFormatFullLayout (l, v);
-      v1 = g_strdup (visible);
-      utfVisible = g_locale_to_utf8 (g_strstrip (v1), -1, NULL, NULL, NULL);
+      v1 = g_strstrip (g_strdup (visible));
       gtk_list_store_set (listStore, &iter,
-			  SEL_LAYOUT_TREE_COL_DESCRIPTION, utfVisible, 
+			  SEL_LAYOUT_TREE_COL_DESCRIPTION, v1, 
 			  SEL_LAYOUT_TREE_COL_DEFAULT, FALSE, 
 			  SEL_LAYOUT_TREE_COL_ID, curLayout->data, -1);
-      g_free (utfVisible);
       g_free (v1);
     }
 
@@ -376,8 +378,13 @@ xkb_layouts_fill_available_tree (GladeXML * chooserDialog)
 			   GTK_TREE_MODEL (treeStore));
   gtk_tree_view_append_column (GTK_TREE_VIEW (treeView), column);
 
-  XklConfigEnumLayouts ((ConfigItemProcessFunc)
-			add_layout_to_available_layouts_tree, chooserDialog);
+  {
+    XklConfigRegistry *registry = GSwitchItGetRegistry ();
+    if (registry != NULL)
+      xkl_config_registry_foreach_layout (registry,
+                                          add_layout_to_available_layouts_tree,
+                                          chooserDialog);
+  }
 
   sort_tree_content (treeView);
   g_signal_connect_swapped (G_OBJECT (selection), "changed",
@@ -514,15 +521,19 @@ xkb_layout_chooser_response(GtkDialog *dialog,
                 }
               if (!anySwitcher)
                 {
-                  XklConfigItem ci;
-                  g_snprintf( ci.name, XKL_MAX_CI_NAME_LENGTH, DEFAULT_GROUP_SWITCH );           
-                  if (XklConfigFindOption( GROUP_SWITCHERS_GROUP,
-                                           &ci ))
+                  XklConfigRegistry *registry = GSwitchItGetRegistry ();
+                  XklConfigItem *ci = xkl_config_item_new ();
+                  xkl_config_item_set_name (ci, DEFAULT_GROUP_SWITCH);
+                  if (registry != NULL &&
+                      xkl_config_registry_find_option (registry,
+                                                       GROUP_SWITCHERS_GROUP,
+                                                       ci))
                     {
-                      const gchar* id = GSwitchItKbdConfigMergeItems (GROUP_SWITCHERS_GROUP, DEFAULT_GROUP_SWITCH);
-                      optionsList = g_slist_append (optionsList, g_strdup (id));
+                      const gchar* opt_id = GSwitchItKbdConfigMergeItems (GROUP_SWITCHERS_GROUP, DEFAULT_GROUP_SWITCH);
+                      optionsList = g_slist_append (optionsList, g_strdup (opt_id));
                       xkb_options_set_selected_list (optionsList);
                     }
+                  g_object_unref (ci);
                 }
               clear_xkb_elements_list (optionsList);
             }
@@ -561,7 +572,7 @@ xkb_layout_choose (GladeXML * dialog)
   xkb_layout_chooser_selection_changed (chooserDialog);
   
 #ifdef HAVE_X11_EXTENSIONS_XKB_H
-  if (!strcmp (XklGetBackendName(), "XKB"))
+  if (!strcmp (xkl_engine_get_backend_name (GSwitchItGetEngine ()), "XKB"))
   {
     kbdraw = xkb_layout_preview_create_widget (chooserDialog);
     g_object_set_data (G_OBJECT (chooser), "kbdraw", kbdraw);

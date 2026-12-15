@@ -127,10 +127,6 @@ setup_dialog (GladeXML       *dialog,
 	      GConfChangeSet *changeset)
 {
 	GObject *peditor;
-	GnomeProgram *program;
-
-	/* load all the images */
-	program = gnome_program_get ();
 
 	capplet_init_stock_icons ();
 	
@@ -186,24 +182,10 @@ get_legacy_settings (void)
 	COPY_FROM_LEGACY (int,  "/gnome/desktop/peripherals/keyboard/rate",          "/Desktop/Keyboard/rate=30");
 	COPY_FROM_LEGACY (int,  "/gnome/desktop/peripherals/keyboard/delay",         "/Desktop/Keyboard/delay=500");
 	COPY_FROM_LEGACY (int,  "/gnome/desktop/peripherals/keyboard/volume",        "/Desktop/Keyboard/clickvolume=0");
-#if 0
-	COPY_FROM_LEGACY (int,  "/gnome/desktop/peripherals/keyboard/bell_volume",   "/Desktop/Bell/percent=50");
-#endif
 	COPY_FROM_LEGACY (int,  "/gnome/desktop/peripherals/keyboard/bell_pitch",    "/Desktop/Bell/pitch=50");
 	COPY_FROM_LEGACY (int,  "/gnome/desktop/peripherals/keyboard/bell_duration", "/Desktop/Bell/duration=100");
 	g_object_unref (G_OBJECT (client));
 }
-
-#if 0
-static void
-setup_accessibility (GladeXML *dialog, GConfChangeSet *changeset)
-{
-	GtkWidget *notebook = WID ("notebook1");
-	GtkWidget *label = gtk_label_new_with_mnemonic (_("_Accessibility"));
-	GtkWidget *page = setup_accessX_dialog (changeset, FALSE);
-	gtk_notebook_append_page (GTK_NOTEBOOK (notebook), page, label);
-}
-#endif
 
 int
 main (int argc, char **argv) 

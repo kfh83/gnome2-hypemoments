@@ -204,7 +204,6 @@ setup_dialog (GladeXML *dialog)
 {
 	GConfClient *client;
 	GtkWidget *widget;
-	GObject *peditor;
 	
 	client = gconf_client_get_default ();
 	
@@ -216,9 +215,9 @@ setup_dialog (GladeXML *dialog)
 			  G_CALLBACK (at_enable_toggled),   
 			  dialog);
 	
-	peditor = gconf_peditor_new_boolean (NULL, ACCESSIBILITY_KEY,
-					     widget,
-					     NULL);
+	gconf_peditor_new_boolean (NULL, ACCESSIBILITY_KEY,
+				   widget,
+				   NULL);
 	
 	at_enable_update (client, dialog);
 	

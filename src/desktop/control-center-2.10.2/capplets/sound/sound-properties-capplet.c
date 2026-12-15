@@ -111,7 +111,7 @@ bell_flash_to_widget (GConfPropertyEditor *peditor, const GConfValue *value)
 	str = (value && (value->type == GCONF_VALUE_STRING)) ? gconf_value_get_string (value) : NULL;
 
 	new_value = gconf_value_new (GCONF_VALUE_INT);
-	if (value->type == GCONF_VALUE_STRING) {
+	if (str != NULL) {
 		gconf_string_to_enum (bell_flash_enums,
 				      str,
 				      &val);
@@ -172,12 +172,15 @@ static void
 setup_dialog (GladeXML *dialog, GConfChangeSet *changeset) 
 {
 	GObject *peditor;
+	GtkWidget *enable_toggle;
 
-	peditor = gconf_peditor_new_boolean (NULL, ENABLE_ESD_KEY, WID ("enable_toggle"), NULL);
-	gconf_peditor_widget_set_guard (GCONF_PROPERTY_EDITOR (peditor), WID ("events_toggle"));
+	/* ESounD is no longer used; libgnome plays event sounds on demand via libcanberra. */
+	enable_toggle = WID ("enable_toggle");
+	gtk_widget_set_no_show_all (enable_toggle, TRUE);
+	gtk_widget_hide (enable_toggle);
+
+	peditor = gconf_peditor_new_boolean (NULL, EVENT_SOUNDS_KEY, WID ("events_toggle"), NULL);
 	gconf_peditor_widget_set_guard (GCONF_PROPERTY_EDITOR (peditor), WID ("events_vbox"));
-
-	gconf_peditor_new_boolean (NULL, EVENT_SOUNDS_KEY, WID ("events_toggle"), NULL);
 
 	gconf_peditor_new_boolean (NULL, AUDIO_BELL_KEY, WID ("bell_audible_toggle"), NULL);
 

@@ -25,6 +25,7 @@
 #include <ft2build.h>
 #include FT_FREETYPE_H
 #include <libgnomevfs/gnome-vfs.h>
+#include "ftstream-vfs.h"
 
 static unsigned long
 vfs_stream_read(FT_Stream stream,

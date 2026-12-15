@@ -114,10 +114,11 @@ struct _BGApplierPrivate
 
 static GObjectClass *parent_class;
 
-static void bg_applier_init          (BGApplier           *prefs,
-				      BGApplierClass      *class);
-static void bg_applier_class_init    (BGApplierClass      *class);
-static void bg_applier_base_init     (BGApplierClass      *class);
+static void bg_applier_init          (GTypeInstance       *instance,
+				      gpointer             g_class);
+static void bg_applier_class_init    (gpointer             g_class,
+				      gpointer             class_data);
+static void bg_applier_base_init     (gpointer             g_class);
 
 static void bg_applier_set_prop      (GObject           *object, 
 				      guint              prop_id,
@@ -199,14 +200,14 @@ bg_applier_get_type (void)
 	if (!bg_applier_type) {
 		static GTypeInfo bg_applier_info = {
 			sizeof (BGApplierClass),
-			(GBaseInitFunc) bg_applier_base_init,
+			bg_applier_base_init,
 			NULL, /* GBaseFinalizeFunc */
-			(GClassInitFunc) bg_applier_class_init,
+			bg_applier_class_init,
 			NULL, /* GClassFinalizeFunc */
 			NULL, /* user-supplied data */
 			sizeof (BGApplier),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) bg_applier_init,
+			bg_applier_init,
 			NULL
 		};
 
@@ -220,8 +221,9 @@ bg_applier_get_type (void)
 }
 
 static void
-bg_applier_init (BGApplier *bg_applier, BGApplierClass *class)
+bg_applier_init (GTypeInstance *instance, gpointer g_class)
 {
+	BGApplier *bg_applier = BG_APPLIER (instance);
 	bg_applier->p                     = g_new0 (BGApplierPrivate, 1);
 	bg_applier->p->last_prefs         = NULL;
 	bg_applier->p->pixbuf             = NULL;
@@ -238,8 +240,9 @@ bg_applier_init (BGApplier *bg_applier, BGApplierClass *class)
 }
 
 static void
-bg_applier_class_init (BGApplierClass *class) 
+bg_applier_class_init (gpointer g_class, gpointer class_data)
 {
+	BGApplierClass *class = g_class;
 	GObjectClass *object_class;
 
 	object_class = G_OBJECT_CLASS (class);
@@ -286,7 +289,7 @@ bg_applier_class_init (BGApplierClass *class)
 }
 
 static void
-bg_applier_base_init (BGApplierClass *class) 
+bg_applier_base_init (gpointer g_class) 
 {
 }
 
@@ -1010,12 +1013,8 @@ render_to_screen (BGApplier *bg_applier, const BGPreferences *prefs)
 		{
 			gboolean success;
 
-#if 0
-			gdk_color_alloc (gdk_window_get_colormap (bg_applier->p->root_window), prefs->color1);
-#else
 			gdk_colormap_alloc_colors (gdk_drawable_get_colormap (bg_applier->p->root_window),
 						   prefs->color1, 1, FALSE, TRUE, &success);
-#endif
 
 			gdk_gc_set_foreground (gc, prefs->color1);
 			gdk_draw_rectangle (bg_applier->p->pixmap, gc, TRUE,
@@ -1039,24 +1038,16 @@ render_to_screen (BGApplier *bg_applier, const BGPreferences *prefs)
 		if (bg_applier->p->type == BG_APPLIER_ROOT) {
 			gboolean success;
 
-#if 0
-			gdk_color_alloc (gdk_window_get_colormap (bg_applier->p->root_window), prefs->color1);
-#else
 			gdk_colormap_alloc_colors (gdk_drawable_get_colormap (bg_applier->p->root_window),
 						   prefs->color1, 1, FALSE, TRUE, &success);
-#endif
 			gdk_window_set_background (bg_applier->p->root_window, prefs->color1);
 			gdk_window_clear (bg_applier->p->root_window);
 		}
 		else if (bg_applier->p->type == BG_APPLIER_PREVIEW) {
 			gboolean success;
 
-#if 0
-			gdk_color_alloc (gdk_window_get_colormap (bg_applier->p->preview_widget->window), prefs->color1);
-#else
 			gdk_colormap_alloc_colors (gdk_drawable_get_colormap (bg_applier->p->root_window),
 						   prefs->color1, 1, FALSE, TRUE, &success);
-#endif
 
 			if (bg_applier->p->type == BG_APPLIER_PREVIEW) {
 				gdk_gc_set_foreground (gc, prefs->color1);
@@ -1116,12 +1107,8 @@ create_pixmap (BGApplier *bg_applier, const BGPreferences *prefs)
 		if (!GTK_WIDGET_REALIZED (bg_applier->p->preview_widget))
 			gtk_widget_realize (bg_applier->p->preview_widget);
 
-#if 0
-		bg_applier->p->pixmap = GTK_PIXMAP (bg_applier->p->preview_widget)->pixmap;
-#else
 		if (!bg_applier->p->pixmap)
 			gtk_image_get_pixmap (GTK_IMAGE (bg_applier->p->preview_widget), &bg_applier->p->pixmap, NULL);
-#endif
 		bg_applier->p->pixmap_is_set = TRUE;
 		break;
 	}
@@ -1713,7 +1700,6 @@ is_nautilus_running (void)
 	int actual_format;
 	unsigned long nitems, bytes_after;
 	unsigned char *data;
-	int retval;
 	Atom wmclass_atom;
 	gboolean running;
 	gint error;
@@ -1723,10 +1709,10 @@ is_nautilus_running (void)
 
 	if (window_id_atom == None) return FALSE;
 
-	retval = XGetWindowProperty (GDK_DISPLAY (), GDK_ROOT_WINDOW (),
-				     window_id_atom, 0, 1, False, XA_WINDOW,
-				     &actual_type, &actual_format, &nitems,
-				     &bytes_after, &data);
+	XGetWindowProperty (GDK_DISPLAY (), GDK_ROOT_WINDOW (),
+			    window_id_atom, 0, 1, False, XA_WINDOW,
+			    &actual_type, &actual_format, &nitems,
+			    &bytes_after, &data);
 
 	if (data != NULL) {
 		nautilus_xid = *(Window *) data;
@@ -1742,10 +1728,10 @@ is_nautilus_running (void)
 
 	gdk_error_trap_push ();
 
-	retval = XGetWindowProperty (GDK_DISPLAY (), nautilus_xid,
-				     wmclass_atom, 0, 24, False, XA_STRING,
-				     &actual_type, &actual_format, &nitems,
-				     &bytes_after, &data);
+	XGetWindowProperty (GDK_DISPLAY (), nautilus_xid,
+			    wmclass_atom, 0, 24, False, XA_STRING,
+			    &actual_type, &actual_format, &nitems,
+			    &bytes_after, &data);
 
 	error = gdk_error_trap_pop ();
 

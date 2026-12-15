@@ -31,12 +31,12 @@
 #include <glade/glade.h>
 
 #include "libgswitchit/gswitchit_config.h"
+#include "libgswitchit/gswitchit_engine.h"
 
 #include "capplet-util.h"
 #include "gconf-property-editor.h"
 #include "activate-settings-daemon.h"
 #include "capplet-stock-icons.h"
-#include <../accessibility/keyboard/accessibility-keyboard.h>
 
 #include "gnome-keyboard-properties-xkb.h"
 
@@ -45,11 +45,15 @@ static GSwitchItKbdConfig initialConfig;
 GConfClient *xkbGConfClient;
 
 char *
-xci_desc_to_utf8 (XklConfigItem * ci)
+xci_desc_to_utf8 (const XklConfigItem * ci)
 {
-  char *sd = g_strstrip (ci->description);
-  return sd[0] == 0 ? g_strdup (ci->name) :
-    g_locale_to_utf8 (sd, -1, NULL, NULL, NULL);
+  char *sd = g_strstrip (g_strdup (ci->description));
+  if (sd[0] == '\0')
+    {
+      g_free (sd);
+      return g_strdup (ci->name);
+    }
+  return sd;
 }
 
 static GConfValue *
@@ -78,33 +82,34 @@ model_to_widget (GConfPropertyEditor * peditor, GConfValue * value)
 
   new_value = gconf_value_new (GCONF_VALUE_STRING);
 
-  if (value->type == GCONF_VALUE_STRING)
+  if (value != NULL && value->type == GCONF_VALUE_STRING)
     {
-      XklConfigItem ci;
-      g_snprintf( ci.name, sizeof (ci.name), "%s", gconf_value_get_string( value ) );
-      if ( XklConfigFindModel( &ci ) )
+      XklConfigRegistry *registry = GSwitchItGetRegistry ();
+      XklConfigItem *ci = xkl_config_item_new ();
+      const gchar *model_name = gconf_value_get_string (value);
+
+      xkl_config_item_set_name (ci, model_name);
+      if (registry != NULL && xkl_config_registry_find_model (registry, ci))
       {
         GObject* widget = gconf_property_editor_get_ui_control(peditor);
-        gchar* d = xci_desc_to_utf8 (&ci);
+        gchar* d = xci_desc_to_utf8 (ci);
 
-        g_object_set_data_full (widget, "xkbModelName", g_strdup (ci.name), g_free);
+        g_object_set_data_full (widget, "xkbModelName", g_strdup (ci->name), g_free);
         gconf_value_set_string (new_value, d);
         g_free (d);
       }
       else
         gconf_value_set_string (new_value, _("Unknown"));
+      g_object_unref (ci);
     }
 
   return new_value;
 }
 
 static void
-cleanup_xkb_tabs (GladeXML * dialog)
+cleanup_xkb_tabs (GtkObject * object, GladeXML * dialog)
 {
   GSwitchItKbdConfigTerm (&initialConfig);
-  XklConfigFreeRegistry ();
-  XklConfigTerm ();
-  XklTerm ();
   g_object_unref (xkbGConfClient);
   xkbGConfClient = NULL;
 }
@@ -140,9 +145,7 @@ setup_xkb_tabs (GladeXML * dialog, GConfChangeSet * changeset)
   GObject * peditor;
   xkbGConfClient = gconf_client_get_default ();
 
-  XklInit (GDK_DISPLAY ());
-  XklConfigInit ();
-  XklConfigLoadRegistry ();
+  GSwitchItGetRegistry ();
 
   gconf_peditor_new_string
     (changeset, (gchar *) GSWITCHIT_KBD_CONFIG_KEY_MODEL,

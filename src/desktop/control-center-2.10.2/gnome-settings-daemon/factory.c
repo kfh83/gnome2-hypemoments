@@ -55,5 +55,8 @@ int main (int argc, char *argv [])
 
   gtk_main();
 
-  return -1;
-}                                                                             
+  if (services_server != NULL)
+    bonobo_object_unref (services_server);
+
+  return 0;
+}

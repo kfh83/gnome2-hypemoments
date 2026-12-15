@@ -2,7 +2,7 @@
 
 /* gnome-settings-keyboard-xkb.c
  *
- * Copyright © 2001 Udaltsoft
+ * Copyright Â© 2001 Udaltsoft
  *
  * Written by Sergey V. Oudaltsov <svu@users.sourceforge.net>
  *
@@ -38,8 +38,8 @@
 #include <libgnome/gnome-i18n.h>
 
 #include <libxklavier/xklavier.h>
-#include <libxklavier/xklavier_config.h>
 #include <libgswitchit/gswitchit_config.h>
+#include <libgswitchit/gswitchit_engine.h>
 
 #include "gnome-settings-keyboard-xkb.h"
 #include "gnome-settings-daemon.h"
@@ -64,23 +64,6 @@ typedef enum {
 	RESPONSE_USE_X,
 	RESPONSE_USE_GNOME
 } SysConfigChangedMsgResponse;
-
-#define noGSDKX
-
-#ifdef GSDKX
-static FILE *logfile;
-
-static void
-gnome_settings_keyboard_log_appender (const char file[], const char function[],
-                      int level, const char format[], va_list args)
-{
-        time_t now = time (NULL);
-        fprintf (logfile, "[%08ld,%03d,%s:%s/] \t", now,
-               level, file, function);
-        vfprintf (logfile, format, args);
-	fflush(logfile);
-}
-#endif
 
 static void
 activation_error (void)
@@ -140,6 +123,12 @@ apply_settings (void)
 }
 
 static void
+apply_settings_cb (GConfEntry *entry)
+{
+	apply_settings ();
+}
+
+static void
 apply_xkb_settings (void)
 {
 	GConfClient *confClient;
@@ -172,10 +161,16 @@ apply_xkb_settings (void)
 				activation_error ();
 			}
 		} else
-			XklDebug (100, "Actual KBD configuration was not changed: redundant notification\n");
+			xkl_debug (100, "Actual KBD configuration was not changed: redundant notification\n");
 	}
 
 	GSwitchItKbdConfigTerm (&currentSysKbdConfig);
+}
+
+static void
+apply_xkb_settings_cb (GConfEntry *entry)
+{
+	apply_xkb_settings ();
 }
 
 static void
@@ -272,7 +267,7 @@ static gboolean
 gnome_settings_chk_file_list (void)
 {
 	GDir *homeDir;
-	G_CONST_RETURN gchar *fname;
+	const gchar *fname;
 	GSList *file_list = NULL;
 	GSList *last_login_file_list = NULL;
 	GSList *tmp = NULL;
@@ -281,12 +276,14 @@ gnome_settings_chk_file_list (void)
 	GConfClient *confClient = gconf_client_get_default ();
 
 	homeDir = g_dir_open (g_get_home_dir (), 0, NULL);
-	while ((fname = g_dir_read_name (homeDir)) != NULL) {
-		if (g_strrstr (fname, "modmap")) {
-			file_list = g_slist_append (file_list, g_strdup (fname));
+	if (homeDir != NULL) {
+		while ((fname = g_dir_read_name (homeDir)) != NULL) {
+			if (g_strrstr (fname, "modmap")) {
+				file_list = g_slist_append (file_list, g_strdup (fname));
+			}
 		}
+		g_dir_close (homeDir);
 	}
-	g_dir_close (homeDir);
 
 	last_login_file_list = gconf_client_get_list (confClient, KNOWN_FILES_KEY, GCONF_VALUE_STRING, NULL);
 
@@ -313,11 +310,9 @@ gnome_settings_chk_file_list (void)
 	if (new_file_exist)
 		gconf_client_set_list (confClient, KNOWN_FILES_KEY, GCONF_VALUE_STRING, file_list, NULL);
 
-	g_slist_foreach (file_list, (GFunc) g_free, NULL);
-	g_slist_free (file_list);
+	g_slist_free_full (file_list, g_free);
 
-	g_slist_foreach (last_login_file_list, (GFunc) g_free, NULL);
-	g_slist_free (last_login_file_list);
+	g_slist_free_full (last_login_file_list, g_free);
 
 	g_object_unref (G_OBJECT (confClient));
 
@@ -345,43 +340,42 @@ gnome_settings_keyboard_xkb_set_post_activation_callback
 
 static GdkFilterReturn
 gnome_settings_keyboard_xkb_evt_filter (GdkXEvent * xev,
-                           GdkEvent * event)
+                           GdkEvent * event,
+                           gpointer data)
 {
         XEvent *xevent = (XEvent *) xev;
-        XklFilterEvents (xevent);
+        XklEngine *engine = GSwitchItGetEngine ();
+        if (engine != NULL)
+                xkl_engine_filter_events (engine, xevent);
         return GDK_FILTER_CONTINUE;
 }
 
 void
 gnome_settings_keyboard_xkb_init (GConfClient * client)
 {
-#ifdef GSDKX
-	XklSetDebugLevel (200);
-	logfile = fopen ("/tmp/gsdkx.log", "a");
-        XklSetLogAppender (gnome_settings_keyboard_log_appender);
-#endif
+	XklEngine *engine = GSwitchItGetEngine ();
 
-	if (!XklInit (GDK_DISPLAY ())) {
+	if (engine != NULL) {
 		initedOk = TRUE;
-		XklBackupNamesProp ();
+		xkl_engine_backup_names_prop (engine);
 		gnome_settings_keyboard_xkb_analyze_sysconfig ();
 		gnome_settings_keyboard_xkb_chk_lcl_xmm ();
 
 		gnome_settings_daemon_register_callback
 		    (GSWITCHIT_CONFIG_DIR,
-		     (KeyCallbackFunc) apply_settings);
+		     apply_settings_cb);
 
 		gnome_settings_daemon_register_callback
 		    (GSWITCHIT_KBD_CONFIG_DIR,
-		     (KeyCallbackFunc) apply_xkb_settings);
+		     apply_xkb_settings_cb);
 
 		gdk_window_add_filter (NULL,
-				       (GdkFilterFunc) gnome_settings_keyboard_xkb_evt_filter,
+				       gnome_settings_keyboard_xkb_evt_filter,
 				       NULL);
 		gdk_window_add_filter (gdk_get_default_root_window(),
-				       (GdkFilterFunc) gnome_settings_keyboard_xkb_evt_filter,
+				       gnome_settings_keyboard_xkb_evt_filter,
 				       NULL);
-		XklStartListen (XKLL_MANAGE_LAYOUTS | XKLL_MANAGE_WINDOW_STATES);
+		xkl_engine_start_listen (engine, XKLL_MANAGE_LAYOUTS | XKLL_MANAGE_WINDOW_STATES);
 	}
 }
 

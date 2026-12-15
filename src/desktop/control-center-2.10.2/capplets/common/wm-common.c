@@ -54,13 +54,13 @@ wm_common_get_current_window_manager (void)
       return WM_COMMON_UNKNOWN;
     }
 
-  if (!g_utf8_validate (val, nitems, NULL))
+  if (!g_utf8_validate ((const char*) val, nitems, NULL))
     {
       XFree (val);
       return WM_COMMON_UNKNOWN;
     }
 
-  retval = g_strndup (val, nitems);
+  retval = g_strndup ((const char*) val, nitems);
 
   XFree (val);
 

@@ -7,6 +7,7 @@
 #include <string.h>
 #include "gnome-settings-locate-pointer.h"
 #include "gnome-settings-daemon.h"
+#include "gnome-settings-mouse.h"
 
 #define DEFAULT_PTR_MAP_SIZE 128
 
@@ -265,6 +266,9 @@ set_locate_pointer (gboolean locate_pointer)
 static void
 mouse_callback (GConfEntry *entry)
 {
+  if (entry->value == NULL)
+    return;
+
   if (! strcmp (entry->key, "/desktop/gnome/peripherals/mouse/left_handed"))
     {
       if (entry->value->type == GCONF_VALUE_BOOL)

@@ -61,8 +61,9 @@ gnomecc_event_box_point (GnomeCanvasItem *item, double x, double y, int cx, int 
 }
 
 static void
-gnomecc_event_box_class_init (GnomeccEventBoxClass *class)
+gnomecc_event_box_class_init (gpointer g_class, gpointer class_data)
 {
+	GnomeccEventBoxClass *class = g_class;
 	GnomeCanvasItemClass *item_class;
 
 	item_class = (GnomeCanvasItemClass *) class;
@@ -82,7 +83,7 @@ gnomecc_event_box_get_type (void)
 			sizeof (GnomeccEventBoxClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) gnomecc_event_box_class_init,
+			gnomecc_event_box_class_init,
 			(GClassFinalizeFunc) NULL,
 			NULL,			/* class_data */
 			sizeof (GnomeccEventBox),

@@ -104,7 +104,7 @@ screen_exec_display_string (GdkScreen *screen)
  * mainly ripped from egg_screen_exec_display_string in
  * gnome-panel/egg-screen-exec.c
  **/
-char **
+static char **
 get_exec_environment (XEvent *xevent)
 {
   char **retval = NULL;
@@ -169,7 +169,7 @@ parse_binding (Binding *binding)
   return TRUE;
 }
 
-gboolean 
+static gboolean 
 bindings_get_entry (char *subdir)
 {
   GConfValue *value;
@@ -199,8 +199,14 @@ bindings_get_entry (char *subdir)
 	  if (!action)
 	    {
 	      value = gconf_entry_get_value (entry);
-	      if (value->type != GCONF_VALUE_STRING)
-		return FALSE;
+	      if (value == NULL || value->type != GCONF_VALUE_STRING)
+		{
+		  g_free (key_name);
+		  g_slist_free_full (list, (GDestroyNotify) gconf_entry_unref);
+		  g_free (gconf_key);
+		  g_free (key);
+		  return FALSE;
+		}
 	      action = g_strdup (gconf_value_get_string (value));
 	    }
 	  else
@@ -212,18 +218,30 @@ bindings_get_entry (char *subdir)
 	  if (!key)
 	    {
 	      value = gconf_entry_get_value (entry);
-	      if (value->type != GCONF_VALUE_STRING)
-		return FALSE;
+	      if (value == NULL || value->type != GCONF_VALUE_STRING)
+		{
+		  g_free (key_name);
+		  g_slist_free_full (list, (GDestroyNotify) gconf_entry_unref);
+		  g_free (gconf_key);
+		  g_free (action);
+		  return FALSE;
+		}
 	      key = g_strdup (gconf_value_get_string (value));
 	    }
 	  else
 	    g_warning (_("Key Binding (%s) has its binding defined multiple times\n"),
 		       gconf_key);
 	}
+      g_free (key_name);
     }
+  g_slist_free_full (list, (GDestroyNotify) gconf_entry_unref);
+
   if (!action || !key)
     { 
       g_warning (_("Key Binding (%s) is incomplete\n"), gconf_key);
+      g_free (gconf_key);
+      g_free (action);
+      g_free (key);
       return FALSE;
     }
     
@@ -237,6 +255,7 @@ bindings_get_entry (char *subdir)
       new_binding = (Binding*) tmp_elem->data;
       g_free (new_binding->binding_str);
       g_free (new_binding->action);
+      g_free (new_binding->gconf_key);
     }
   
   new_binding->binding_str = key;
@@ -248,12 +267,22 @@ bindings_get_entry (char *subdir)
   new_binding->previous_key.keycode = new_binding->key.keycode;
 
   if (parse_binding (new_binding))
-      binding_list = g_slist_append (binding_list, new_binding);
+    {
+      if (!tmp_elem)
+	binding_list = g_slist_append (binding_list, new_binding);
+    }
   else
     {
       g_warning (_("Key Binding (%s) is invalid\n"), gconf_key);
       g_free (new_binding->binding_str);
       g_free (new_binding->action);
+      new_binding->binding_str = NULL;
+      new_binding->action = NULL;
+      if (!tmp_elem)
+	{
+	  g_free (new_binding->gconf_key);
+	  g_free (new_binding);
+	}
       return FALSE;
     }
   return TRUE;
@@ -329,7 +358,7 @@ do_grab (gboolean grab,
 	}
 }
 
-void
+static void
 binding_register_keys (void)
 {
   GSList *li;
@@ -368,9 +397,17 @@ bindings_callback (GConfEntry *entry)
 {
   /* ensure we get binding dir not a sub component */
   gchar** key_elems = g_strsplit (gconf_entry_get_key (entry), "/", 15);
-  gchar* binding_entry  = g_strdup_printf ("/%s/%s/%s/%s", key_elems[1], 
-					   key_elems[2], key_elems[3], 
-					   key_elems[4]);					 
+  gchar* binding_entry;
+
+  if (g_strv_length (key_elems) < 5)
+    {
+      g_strfreev (key_elems);
+      return;
+    }
+
+  binding_entry = g_strdup_printf ("/%s/%s/%s/%s", key_elems[1], 
+				   key_elems[2], key_elems[3], 
+				   key_elems[4]);					 
   g_strfreev (key_elems);
   
   bindings_get_entry (binding_entry);
@@ -379,7 +416,7 @@ bindings_callback (GConfEntry *entry)
   binding_register_keys ();
 }
 
-GdkFilterReturn
+static GdkFilterReturn
 keybindings_filter (GdkXEvent *gdk_xevent,
 		    GdkEvent *event,
 		    gpointer data)

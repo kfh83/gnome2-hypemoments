@@ -22,26 +22,17 @@
 
 #include "config.h"
 #include "acme-volume.h"
-#ifdef HAVE_OSS
-#include "acme-volume-oss.h"
-#endif
-#ifdef HAVE_ALSA
-#include "acme-volume-alsa.h"
-#endif
-#ifdef HAVE_GSTREAMER
-#include "acme-volume-gstreamer.h"
+#ifdef HAVE_PULSE
+#include "acme-volume-pulse.h"
 #endif
 #include "acme-volume-dummy.h"
-
-static GObjectClass *parent_class = NULL;
 
 G_DEFINE_TYPE (AcmeVolume, acme_volume, G_TYPE_OBJECT)
 
 static void
 acme_volume_class_init (AcmeVolumeClass *klass)
 {
-	parent_class = g_type_class_peek_parent (klass);
-};
+}
 
 static void
 acme_volume_init (AcmeVolume *vol)
@@ -98,23 +89,10 @@ acme_volume_mute_toggle (AcmeVolume * self)
 
 AcmeVolume *acme_volume_new (void)
 {
-	AcmeVolume *vol;
-
-#ifdef HAVE_GSTREAMER
-	vol = ACME_VOLUME (g_object_new (acme_volume_gstreamer_get_type (), NULL));
-	return vol;
+#ifdef HAVE_PULSE
+	return ACME_VOLUME (g_object_new (ACME_TYPE_VOLUME_PULSE, NULL));
+#else
+	return ACME_VOLUME (g_object_new (acme_volume_dummy_get_type (), NULL));
 #endif
-#ifdef HAVE_ALSA
-	vol = ACME_VOLUME  (g_object_new (acme_volume_alsa_get_type (), NULL));
-	if (vol != NULL && ACME_VOLUME_ALSA (vol)->_priv != NULL)
-		return vol;
-	if (ACME_VOLUME_ALSA (vol)->_priv == NULL)
-		g_object_unref (vol);
-#endif
-#ifdef HAVE_OSS
-	vol = ACME_VOLUME  (g_object_new (acme_volume_oss_get_type (), NULL));
-	return vol;
-#endif
-	return ACME_VOLUME  (g_object_new (acme_volume_dummy_get_type (), NULL));
 }
 

@@ -15,6 +15,7 @@
 #include "gnome-theme-details.h"
 #include "gnome-theme-installer.h"
 #include "gnome-theme-info.h"
+#include "theme-link.h"
 
 #define MAX_ELEMENTS_BEFORE_SCROLLING 12
 
@@ -252,7 +253,9 @@ update_gconf_key_from_selection (GtkTreeSelection *selection,
       gchar *old_key;
 
       old_key = gconf_client_get_string (client, gconf_key, NULL);
-      if (old_key && strcmp (old_key, new_key))
+      if (strcmp (gconf_key, GTK_THEME_KEY) == 0)
+        gnome_theme_ensure_gtk_link (new_key, DATADIR);
+      if (!old_key || strcmp (old_key, new_key))
 	{
 	  gconf_client_set_string (client, gconf_key, new_key, NULL);
 	}
@@ -269,9 +272,7 @@ update_gconf_key_from_selection (GtkTreeSelection *selection,
 void
 gnome_theme_details_init (void)
 {
-  GConfClient *client;
   GtkWidget *parent, *widget;
-  GnomeWindowManager *window_manager;
   GladeXML *dialog;
 
   if (theme_details_initted)
@@ -279,8 +280,6 @@ gnome_theme_details_init (void)
   theme_details_initted = TRUE;
 
   dialog = gnome_theme_manager_get_theme_dialog ();
-  client = gconf_client_get_default ();
-  window_manager = gnome_wm_manager_get_current (gdk_display_get_default_screen (gdk_display_get_default ()));
   parent = WID ("theme_details_dialog");
 
   setup_tree_view (GTK_TREE_VIEW (WID ("control_theme_treeview")),
@@ -361,7 +360,6 @@ gnome_theme_details_reread_themes_from_disk (void)
   GList *string_list;
   GList *list;
   GnomeWindowManager *window_manager;
-  GtkWidget *notebook;
 
   gboolean have_gtk_theme;
   gboolean have_window_theme;
@@ -372,7 +370,6 @@ gnome_theme_details_reread_themes_from_disk (void)
 
   dialog = gnome_theme_manager_get_theme_dialog ();
   window_manager = gnome_wm_manager_get_current (gdk_display_get_default_screen (gdk_display_get_default ()));
-  notebook = WID ("theme_notebook");
 
   /* First, we update the GTK+ themes page */
   theme_list = gnome_theme_info_find_by_type (GNOME_THEME_GTK_2);

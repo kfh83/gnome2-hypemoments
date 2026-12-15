@@ -3,7 +3,7 @@
 
 /* gnome-settings-background.c
  *
- * Copyright © 2001 Ximian, Inc.
+ * Copyright Â© 2001 Ximian, Inc.
  *
  * Written by Bradford Hovinen <hovinen@ximian.com>
  *
@@ -33,6 +33,7 @@
 
 #include "gnome-settings-keyboard.h"
 #include "gnome-settings-daemon.h"
+#include "gnome-settings-background.h"
 
 #include "preferences.h"
 #include "applier.h"

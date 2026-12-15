@@ -8,6 +8,7 @@
 #include "gnome-settings-daemon.h"
 #include "gnome-settings-xsettings.h"
 #include "xsettings-manager.h"
+#include "theme-link.h"
 
 extern XSettingsManager **managers;
 
@@ -77,6 +78,24 @@ translate_string_string (TranslationEntry *trans,
 }
 
 static void
+translate_gtk_theme (TranslationEntry *trans,
+                     GConfValue       *value)
+{
+  const char *name;
+  int i;
+
+  g_assert (value->type == trans->gconf_type);
+
+  name = gconf_value_get_string (value);
+  gnome_theme_ensure_gtk_link (name, DATADIR);
+
+  for (i = 0; managers [i]; i++)
+    xsettings_manager_set_string (managers [i],
+                                  trans->xsetting_name,
+                                  name);
+}
+
+static void
 translate_string_string_toolbar (TranslationEntry *trans,
 				 GConfValue       *value)
 {
@@ -108,7 +127,7 @@ static TranslationEntry translations [] = {
   { "/desktop/gnome/interface/font_name",		"Gtk/FontName",
       GCONF_VALUE_STRING,	translate_string_string },
   { "/desktop/gnome/interface/gtk_key_theme",		"Gtk/KeyThemeName",
-      GCONF_VALUE_STRING,	translate_string_string },
+      GCONF_VALUE_STRING,	translate_gtk_theme },
   { "/desktop/gnome/interface/toolbar_style",			"Gtk/ToolbarStyle",
       GCONF_VALUE_STRING,	translate_string_string_toolbar },
   { "/desktop/gnome/interface/toolbar_icon_size",		"Gtk/ToolbarIconSize",
@@ -120,7 +139,7 @@ static TranslationEntry translations [] = {
   { "/desktop/gnome/interface/cursor_blink_time",	"Net/CursorBlinkTime",
       GCONF_VALUE_INT,		translate_int_int },
   { "/desktop/gnome/interface/gtk_theme",		"Net/ThemeName",
-      GCONF_VALUE_STRING,	translate_string_string },
+      GCONF_VALUE_STRING,	translate_gtk_theme },
   { "/desktop/gnome/interface/gtk-im-preedit-style",	"Gtk/IMPreeditStyle",
       GCONF_VALUE_STRING,	translate_string_string },
   { "/desktop/gnome/interface/gtk-im-status-style",	"Gtk/IMStatusStyle",
@@ -136,7 +155,7 @@ static TranslationEntry translations [] = {
 static TranslationEntry*
 find_translation_entry (const char *gconf_key)
 {
-  int i;
+  gsize i;
 
   i = 0;
   while (i < G_N_ELEMENTS (translations))
@@ -290,7 +309,7 @@ gnome_xft_settings_get (GConfClient      *client,
 
   if (rgba_order)
     {
-      int i;
+      gsize i;
       gboolean found = FALSE;
 
       for (i = 0; i < G_N_ELEMENTS (rgba_types) && !found; i++)
@@ -415,7 +434,7 @@ gnome_settings_update_xft (GConfClient *client)
 void
 gnome_settings_xsettings_load (GConfClient *client)
 {
-  int i;
+  gsize i;
 
   i = 0;
   while (i < G_N_ELEMENTS (translations))

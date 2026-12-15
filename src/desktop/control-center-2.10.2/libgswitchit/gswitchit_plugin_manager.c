@@ -18,7 +18,7 @@
 
 #include <string.h>
 
-#include <libxklavier/xklavier.h>
+#include "gswitchit_engine.h"
 
 #include "gswitchit_plugin_manager.h"
 
@@ -46,11 +46,11 @@ _GSwitchItPluginManagerAddPluginsDir (GSwitchItPluginManager *
 	if (dir == NULL)
 		return;
 
-	XklDebug (100, "Scanning [%s]...\n", dirname);
+	xkl_debug (100, "Scanning [%s]...\n", dirname);
 	while ((filename = g_dir_read_name (dir)) != NULL) {
 		gchar *fullPath =
 		    g_build_filename (dirname, filename, NULL);
-		XklDebug (100, "Loading plugin module [%s]...\n",
+		xkl_debug (100, "Loading plugin module [%s]...\n",
 			  fullPath);
 		if (fullPath != NULL) {
 			GModule *module = g_module_open (fullPath, 0);
@@ -68,7 +68,7 @@ _GSwitchItPluginManagerAddPluginsDir (GSwitchItPluginManager *
 						    g_new0
 						    (GSwitchItPluginManagerRecord,
 						     1);
-						XklDebug (100,
+						xkl_debug (100,
 							  "Loaded plugin from [%s]: [%s]/[%s]...\n",
 							  fullPath,
 							  plugin->name,
@@ -84,12 +84,12 @@ _GSwitchItPluginManagerAddPluginsDir (GSwitchItPluginManager *
 						continue;
 					}
 				} else
-					XklDebug (0,
+					xkl_debug (0,
 						  "Bad plugin: [%s]\n",
 						  fullPath);
 				g_module_close (module);
 			} else
-				XklDebug (0, "Bad module: [%s], %s\n",
+				xkl_debug (0, "Bad module: [%s], %s\n",
 					  fullPath, g_module_error());
 			g_free (fullPath);
 		}
@@ -101,7 +101,7 @@ static void
 _GSwitchItPluginManagerLoadAll (GSwitchItPluginManager * manager)
 {
 	if (!g_module_supported ()) {
-		XklDebug (0, "Modules are not supported - no plugins!\n");
+		xkl_debug (0, "Modules are not supported - no plugins!\n");
 		return;
 	}
 	_GSwitchItPluginManagerAddPluginsDir (manager, SYS_PLUGIN_DIR);
@@ -113,7 +113,7 @@ _GSwitchItPluginManagerRecTerm (GSwitchItPluginManagerRecord *
 {
 	const GSwitchItPlugin *plugin = rec->plugin;
 	if (plugin != NULL) {
-		XklDebug (100, "Terminating plugin: [%s]...\n",
+		xkl_debug (100, "Terminating plugin: [%s]...\n",
 			  plugin->name);
 		if (plugin->termCallback)
 			(*plugin->termCallback) ();
@@ -123,7 +123,7 @@ _GSwitchItPluginManagerRecTerm (GSwitchItPluginManagerRecord *
 static void
 _GSwitchItPluginManagerRecDestroy (GSwitchItPluginManagerRecord * rec)
 {
-	XklDebug (100, "Unloading plugin: [%s]...\n", rec->plugin->name);
+	xkl_debug (100, "Unloading plugin: [%s]...\n", rec->plugin->name);
 
 	g_module_close (rec->module);
 	g_free (rec);
@@ -159,7 +159,7 @@ GSwitchItPluginManagerInitEnabledPlugins (GSwitchItPluginManager *
 	GSList *pluginNameNode = enabledPlugins;
 	if (manager->allPluginRecs == NULL)
 		return;
-	XklDebug (100, "Initializing all enabled plugins...\n");
+	xkl_debug (100, "Initializing all enabled plugins...\n");
 	while (pluginNameNode != NULL) {
 		const char *fullPath = pluginNameNode->data;
 		if (fullPath != NULL) {
@@ -172,7 +172,7 @@ GSwitchItPluginManagerInitEnabledPlugins (GSwitchItPluginManager *
 				const GSwitchItPlugin *plugin =
 				    rec->plugin;
 				gboolean initialized = FALSE;
-				XklDebug (100,
+				xkl_debug (100,
 					  "Initializing plugin: [%s] from [%s]...\n",
 					  plugin->name, fullPath);
 				if (plugin->initCallback != NULL)
@@ -184,7 +184,7 @@ GSwitchItPluginManagerInitEnabledPlugins (GSwitchItPluginManager *
 				manager->initedPluginRecs =
 				    g_slist_append (manager->
 						    initedPluginRecs, rec);
-				XklDebug (100,
+				xkl_debug (100,
 					  "Plugin [%s] initialized: %d\n",
 					  plugin->name, initialized);
 			}
@@ -317,7 +317,7 @@ GSwitchItPluginManagerWindowCreated (GSwitchItPluginManager *
 		int groupToAssign =
 		    (*plugin->windowCreatedCallback) (win, parent);
 		if (groupToAssign != -1) {
-			XklDebug (100,
+			xkl_debug (100,
 				  "Plugin [%s] assigned group %d to new window %ld\n",
 				  plugin->name, groupToAssign, win);
 			return groupToAssign;
@@ -343,7 +343,7 @@ GSwitchItPluginManagerDecorateWidget (GSwitchItPluginManager *
 						       groupDescription,
 						       kbdConfig);
 		if (decoratedWidget != NULL) {
-			XklDebug (100,
+			xkl_debug (100,
 				  "Plugin [%s] decorated widget %p to %p\n",
 				  plugin->name, widget, decoratedWidget);
 			return decoratedWidget;
@@ -383,5 +383,5 @@ GSwitchItPluginContainerTerm (GSwitchItPluginContainer * pc)
 guint
 GSwitchItPluginGetNumGroups (GSwitchItPluginContainer * pc)
 {
-	return XklGetNumGroups ();
+	return xkl_engine_get_num_groups (GSwitchItGetEngine ());
 }

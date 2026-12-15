@@ -2,7 +2,7 @@
 
 /* gnome-settings-keyboard-xkb.h
  *
- * Copyright © 2001 Udaltsoft
+ * Copyright Â© 2001 Udaltsoft
  *
  * Written by Sergey V. Oudaltsov <svu@users.sourceforge.net>
  *

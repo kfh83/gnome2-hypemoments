@@ -47,9 +47,9 @@ static GType fcm_type = 0;
 static GObjectClass *parent_class = NULL;
 static GConfClient *default_client = NULL;
 
-static void fontilus_context_menu_init       (FontilusContextMenu *self);
-static void fontilus_context_menu_class_init (FontilusContextMenuClass *class);
-static void menu_provider_iface_init (NautilusMenuProviderIface *iface);
+static void fontilus_context_menu_init       (GTypeInstance *instance, gpointer g_class);
+static void fontilus_context_menu_class_init (gpointer g_class, gpointer class_data);
+static void menu_provider_iface_init         (gpointer g_iface, gpointer iface_data);
 
 static GList *fontilus_context_menu_get_file_items (NautilusMenuProvider *provider,
 						    GtkWidget *window,
@@ -68,17 +68,18 @@ fontilus_context_menu_register_type (GTypeModule *module)
 {
     static const GTypeInfo info = {
 	sizeof (FontilusContextMenuClass),
-	(GBaseInitFunc) NULL,
-	(GBaseFinalizeFunc) NULL,
-	(GClassInitFunc) fontilus_context_menu_class_init,
+	NULL,
+	NULL,
+	fontilus_context_menu_class_init,
 	NULL,
 	NULL,
 	sizeof (FontilusContextMenu),
 	0,
-	(GInstanceInitFunc) fontilus_context_menu_init
+	fontilus_context_menu_init,
+	NULL
     };
     static const GInterfaceInfo menu_provider_iface_info = {
-	(GInterfaceInitFunc)menu_provider_iface_init,
+	menu_provider_iface_init,
 	NULL,
 	NULL
     };
@@ -94,16 +95,17 @@ fontilus_context_menu_register_type (GTypeModule *module)
 }
 
 static void
-fontilus_context_menu_class_init (FontilusContextMenuClass *class)
+fontilus_context_menu_class_init (gpointer g_class, gpointer class_data)
 {
-    parent_class = g_type_class_peek_parent (class);
+    parent_class = g_type_class_peek_parent (g_class);
 }
-static void menu_provider_iface_init (NautilusMenuProviderIface *iface)
+static void menu_provider_iface_init (gpointer g_iface, gpointer iface_data)
 {
+    NautilusMenuProviderIface *iface = g_iface;
     iface->get_file_items = fontilus_context_menu_get_file_items;
 }
 static void
-fontilus_context_menu_init (FontilusContextMenu *self)
+fontilus_context_menu_init (GTypeInstance *instance, gpointer g_class)
 {
 }
 

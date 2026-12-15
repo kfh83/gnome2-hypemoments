@@ -57,7 +57,7 @@ get_pango_name(FcPattern *pat)
     gint i;
 
     FcPatternGetString(pat, FC_FAMILY, 0, &family);
-    str = g_string_new(family);
+    str = g_string_new((const char*) family);
     g_string_append_c(str, ',');
 
     /* add weight word */
@@ -100,7 +100,8 @@ get_pango_name(FcPattern *pat)
      * if not, remove the comma. */
     if (str->str[str->len-1] == ',') {
 	const gchar *lastword;
-	gint wordlen, i;
+	gint wordlen;
+	gsize idx;
 	gboolean word_matches;
 	const char *modifier_words[] = {
 	    "Oblique", "Italic", "Small-Caps", "Ultra-Light", "Light",
@@ -117,8 +118,8 @@ get_pango_name(FcPattern *pat)
 	wordlen = strlen(lastword) - 1; /* exclude comma */
 
 	word_matches = FALSE;
-	for (i = 0; i < G_N_ELEMENTS(modifier_words); i++) {
-	    if (g_ascii_strncasecmp(modifier_words[i], lastword, wordlen)==0) {
+	for (idx = 0; idx < G_N_ELEMENTS(modifier_words); idx++) {
+	    if (g_ascii_strncasecmp(modifier_words[idx], lastword, wordlen)==0) {
 		word_matches = TRUE;
 		break;
 	    }
@@ -159,7 +160,7 @@ ensure_font_list(void)
     }
 
     pat = FcPatternCreate();
-    os = FcObjectSetBuild(FC_FILE, FC_FAMILY, FC_WEIGHT, FC_SLANT, 0);
+    os = FcObjectSetBuild(FC_FILE, FC_FAMILY, FC_WEIGHT, FC_SLANT, NULL);
 
     font_list = FcFontList(NULL, pat, os);
 
@@ -172,7 +173,7 @@ ensure_font_list(void)
     }
 
     /* set up name list and hash */
-    font_names = g_new(gchar *, font_list->nfont);
+    font_names = g_new0(gchar *, font_list->nfont + 1);
     font_hash = g_hash_table_new(g_str_hash, g_str_equal);
     for (i = 0; i < font_list->nfont; i++) {
 	font_names[i] = get_pango_name(font_list->fonts[i]);
@@ -248,7 +249,7 @@ fill_file_info(GnomeVFSFileInfo *file_info, GnomeVFSFileInfoOptions options,
     gchar *uri;
     GnomeVFSResult result;
 
-    uri = gnome_vfs_get_uri_from_local_path(file);
+    uri = gnome_vfs_get_uri_from_local_path((const char*) file);
     result = gnome_vfs_get_file_info(uri, file_info, options);
     g_free (uri);
     if (result == GNOME_VFS_OK) {
@@ -431,7 +432,7 @@ do_open(GnomeVFSMethod *method,
 	GnomeVFSURI *font_uri;
 
 	FcPatternGetString(font, FC_FILE, 0, &file);
-	text_uri = gnome_vfs_get_uri_from_local_path(file);
+	text_uri = gnome_vfs_get_uri_from_local_path((const char*) file);
 	font_uri = gnome_vfs_uri_new(text_uri);
 	g_free(text_uri);
 
@@ -522,7 +523,13 @@ do_tell(GnomeVFSMethod *method,
 	GnomeVFSMethodHandle *method_handle,
 	GnomeVFSFileOffset *offset_return)
 {
-    return gnome_vfs_tell((GnomeVFSHandle *)method_handle, offset_return);
+    GnomeVFSFileSize size = 0;
+    GnomeVFSResult res;
+
+    res = gnome_vfs_tell((GnomeVFSHandle *)method_handle, &size);
+    if (res == GNOME_VFS_OK && offset_return != NULL)
+	*offset_return = (GnomeVFSFileOffset) size;
+    return res;
 }
 
 static GnomeVFSResult
@@ -634,7 +641,7 @@ do_is_local(GnomeVFSMethod *method,
 	    GnomeVFSURI *file_uri;
 
 	    FcPatternGetString(font, FC_FILE, 0, &file);
-	    file_text_uri = gnome_vfs_get_uri_from_local_path(file);
+	    file_text_uri = gnome_vfs_get_uri_from_local_path((const char*) file);
 	    file_uri = gnome_vfs_uri_new(file_text_uri);
 	    g_free(file_text_uri);
 
@@ -680,7 +687,7 @@ do_unlink(GnomeVFSMethod *method,
 	    GnomeVFSURI *file_uri;
 
 	    FcPatternGetString(font, FC_FILE, 0, &file);
-	    file_text_uri = gnome_vfs_get_uri_from_local_path(file);
+	    file_text_uri = gnome_vfs_get_uri_from_local_path((const char*) file);
 	    file_uri = gnome_vfs_uri_new(file_text_uri);
 	    g_free(file_text_uri);
 
@@ -793,6 +800,7 @@ static GnomeVFSMethod method = {
     NULL,
     do_monitor_add,
     do_monitor_cancel,
+    NULL,
     NULL
 };
 

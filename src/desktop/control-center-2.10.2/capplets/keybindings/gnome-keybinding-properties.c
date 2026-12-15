@@ -57,7 +57,7 @@ const KeyListEntry desktop_key_list[] =
   { "/apps/gnome_settings_daemon/keybindings/brightness_down", ALWAYS_VISIBLE, 0 },
   { "/apps/gnome_settings_daemon/keybindings/brightness_up", ALWAYS_VISIBLE, 0 },
 #endif
-  { NULL }
+  { NULL, ALWAYS_VISIBLE, 0 }
 };
 const KeyListEntry sounds_key_list[] =
 {
@@ -71,7 +71,7 @@ const KeyListEntry sounds_key_list[] =
   { "/apps/gnome_settings_daemon/keybindings/previous", ALWAYS_VISIBLE, 0 },
   { "/apps/gnome_settings_daemon/keybindings/next", ALWAYS_VISIBLE, 0 },
   { "/apps/gnome_settings_daemon/keybindings/eject", ALWAYS_VISIBLE, 0 },
-  { NULL }
+  { NULL, ALWAYS_VISIBLE, 0 }
 };
 
 const KeyListEntry metacity_key_list[] =
@@ -130,7 +130,7 @@ const KeyListEntry metacity_key_list[] =
   { "/apps/metacity/global_keybindings/switch_to_workspace_right", N_WORKSPACES_GT, 1 },
   { "/apps/metacity/global_keybindings/switch_to_workspace_up",    N_WORKSPACES_GT, 1 },
   { "/apps/metacity/global_keybindings/switch_to_workspace_down",  N_WORKSPACES_GT, 1 },
-  { NULL }
+  { NULL, ALWAYS_VISIBLE, 0 }
 };
 
 enum
@@ -290,7 +290,9 @@ keybinding_key_changed (GConfClient *client,
   const gchar *key_value;
 
   key_entry = (KeyEntry *)user_data;
-  key_value = gconf_value_get_string (entry->value);
+  key_value = (entry->value != NULL && entry->value->type == GCONF_VALUE_STRING)
+    ? gconf_value_get_string (entry->value)
+    : NULL;
 
   binding_from_string (key_value, &key_entry->keyval, &key_entry->keycode, &key_entry->mask);
   key_entry->editable = gconf_entry_get_is_writable (entry);

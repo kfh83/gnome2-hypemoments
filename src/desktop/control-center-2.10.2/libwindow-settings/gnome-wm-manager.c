@@ -59,6 +59,8 @@ static GList *available_wms;
 static void
 wm_free (AvailableWindowManager *wm)
 {
+        if (wm->ditem != NULL)
+                gnome_desktop_item_unref (wm->ditem);
         g_free (wm->name);
         g_free (wm->exec);
         g_free (wm->config_exec);
@@ -123,7 +125,7 @@ wm_load (const char *desktop_file,
         wm = g_new0 (AvailableWindowManager, 1);
         
         wm->ditem = gnome_desktop_item_new_from_file (desktop_file,
-                                                      GNOME_DESKTOP_ITEM_TYPE_APPLICATION,
+                                                      0,
                                                       NULL);
 
         if (wm->ditem == NULL) {
@@ -213,8 +215,7 @@ scan_wm_directory (gchar *directory, gboolean is_user)
                 tmp_list = tmp_list->next;
         }
 
-        g_list_foreach (files, (GFunc) g_free, NULL);
-        g_list_free (files);
+        g_list_free_full (files, g_free);
 }
 
 void

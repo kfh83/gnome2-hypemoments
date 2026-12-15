@@ -15,6 +15,7 @@ sound_event_free (SoundEvent *event)
 	g_free (event->category);
 	g_free (event->name);
 	g_free (event->file);
+	g_free (event->desc);
 	g_free (event);
 }
 

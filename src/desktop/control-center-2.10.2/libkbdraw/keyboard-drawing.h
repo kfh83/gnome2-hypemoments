@@ -168,18 +168,18 @@ struct _KeyboardDrawingClass
                         guint            keycode);
 };
 
-GType                 keyboard_drawing_get_type         ();
-GtkWidget *           keyboard_drawing_new              ();
+GType                 keyboard_drawing_get_type         (void);
+GtkWidget *           keyboard_drawing_new              (void);
 
 GdkPixbuf *           keyboard_drawing_get_pixbuf       (KeyboardDrawing      *kbdrawing);
 gboolean              keyboard_drawing_set_keyboard     (KeyboardDrawing      *kbdrawing, 
                                                          XkbComponentNamesRec *names);
 
-G_CONST_RETURN gchar *keyboard_drawing_get_keycodes     (KeyboardDrawing      *kbdrawing);
-G_CONST_RETURN gchar *keyboard_drawing_get_geometry     (KeyboardDrawing      *kbdrawing);
-G_CONST_RETURN gchar *keyboard_drawing_get_symbols      (KeyboardDrawing      *kbdrawing);
-G_CONST_RETURN gchar *keyboard_drawing_get_types        (KeyboardDrawing      *kbdrawing);
-G_CONST_RETURN gchar *keyboard_drawing_get_compat       (KeyboardDrawing      *kbdrawing);
+const gchar *         keyboard_drawing_get_keycodes     (KeyboardDrawing      *kbdrawing);
+const gchar *         keyboard_drawing_get_geometry     (KeyboardDrawing      *kbdrawing);
+const gchar *         keyboard_drawing_get_symbols      (KeyboardDrawing      *kbdrawing);
+const gchar *         keyboard_drawing_get_types        (KeyboardDrawing      *kbdrawing);
+const gchar *         keyboard_drawing_get_compat       (KeyboardDrawing      *kbdrawing);
 
 void                  keyboard_drawing_set_track_modifiers (KeyboardDrawing      *kbdrawing, 
                                                             gboolean              enable);

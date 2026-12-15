@@ -21,7 +21,6 @@
 
 #include <config.h>
 #include "gnomecc-rounded-rect.h"
-#include "gnomecc-rounded-rect-pixbuf.h"
 #include <glib-object.h>
 #include <math.h>
 
@@ -53,8 +52,8 @@ gnomecc_rounded_rect_draw (GnomeCanvasItem *item, GdkDrawable *drawable,
 	GNOME_CANVAS_ITEM_CLASS (gnomecc_rounded_rect_parent_class)->draw (item, drawable, x, y, width, height);
 
 	if (corner_pixbuf == NULL)
-		corner_pixbuf = gdk_pixbuf_new_from_inline (-1,
-			gnomecc_rounded_rect_frame, FALSE, NULL);
+		corner_pixbuf = gdk_pixbuf_new_from_resource (
+			"/org/gnome/control-center/text-selection-frame.png", NULL);
 	src_width = gdk_pixbuf_get_width (corner_pixbuf);
 	src_height = gdk_pixbuf_get_height (corner_pixbuf);
 

@@ -84,8 +84,10 @@ write_contents (const char *rc_filename,
 
 	if (g_io_channel_shutdown (channel, TRUE, &err) != G_IO_STATUS_NORMAL) {
 		g_warning ("Error closing %s: %s", tmp_filename, err->message);
+		g_io_channel_unref (channel);
 		goto bail1;
 	}
+	g_io_channel_unref (channel);
 
 	if (rename (tmp_filename, rc_filename) < 0) {
 		g_warning ("Cannot move %s to %s: %s", tmp_filename, rc_filename, g_strerror (errno));
@@ -99,6 +101,7 @@ write_contents (const char *rc_filename,
 
  bail0:
 	g_io_channel_shutdown (channel, FALSE, NULL);
+	g_io_channel_unref (channel);
  bail1:
 	unlink (tmp_filename);
  bail2:
@@ -150,8 +153,8 @@ apply_settings (void)
 	gchar *current_theme;
 	gchar *theme_filename;
 	gchar *rc_filename;
-	gchar *current_contents;
-	gsize current_length;
+	gchar *current_contents = NULL;
+	gsize current_length = 0;
 	gchar *new_contents;
 	GError *err = NULL;
 
@@ -187,9 +190,9 @@ apply_settings (void)
 
 	rc_filename = g_build_filename (g_get_home_dir(), ".gtkrc-1.2-gnome2", NULL);
 	
-	if (!g_file_get_contents (rc_filename, &current_contents, &current_length, &err) &&
-	    !g_error_matches (err, G_FILE_ERROR, G_FILE_ERROR_NOENT)) {
-		g_warning ("Can't get contents of %s: %s", rc_filename, err->message);
+	if (!g_file_get_contents (rc_filename, &current_contents, &current_length, &err)) {
+		if (!g_error_matches (err, G_FILE_ERROR, G_FILE_ERROR_NOENT))
+			g_warning ("Can't get contents of %s: %s", rc_filename, err->message);
 		g_clear_error (&err);
 	}
 	
@@ -209,10 +212,16 @@ apply_settings (void)
 	g_free (rc_filename);
 }
 
+static void
+apply_settings_cb (GConfEntry *entry)
+{
+	apply_settings ();
+}
+
 void
 gnome_settings_gtk1_theme_init (GConfClient *client)
 {
-	gnome_settings_daemon_register_callback (GTK_THEME_KEY, (KeyCallbackFunc) apply_settings);
+	gnome_settings_daemon_register_callback (GTK_THEME_KEY, apply_settings_cb);
 }
 
 void

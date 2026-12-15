@@ -520,6 +520,9 @@ gconf_notify_cb (GConfClient *client,
 {
 	DrWright  *dr = user_data;
 	GtkWidget *item;
+
+	if (entry->value == NULL)
+		return;
 	
 	if (!strcmp (entry->key, GCONF_PATH "/type_time")) {
 		if (entry->value->type == GCONF_VALUE_INT) {

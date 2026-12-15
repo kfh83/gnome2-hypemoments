@@ -40,9 +40,10 @@ struct ThemusPropertiesViewDetails {
 
 static GType tpv_type = 0;
 static GObjectClass *parent_class = NULL;
-static void themus_properties_view_init (ThemusPropertiesView *self);
-static void themus_properties_view_class_init (ThemusPropertiesViewClass *class);
+static void themus_properties_view_init (GTypeInstance *instance, gpointer g_class);
+static void themus_properties_view_class_init (gpointer g_class, gpointer class_data);
 static void themus_properties_view_destroy (GtkObject *object);
+static void themus_properties_view_finalize (GObject *object);
 
 GType
 themus_properties_view_get_type (void)
@@ -55,14 +56,15 @@ themus_properties_view_register_type (GTypeModule *module)
 {
     static const GTypeInfo info = {
 	sizeof (ThemusPropertiesViewClass),
-        (GBaseInitFunc) NULL,
-        (GBaseFinalizeFunc) NULL,
-        (GClassInitFunc) themus_properties_view_class_init,
+        NULL,
+        NULL,
+        themus_properties_view_class_init,
         NULL,
         NULL,
         sizeof (ThemusPropertiesView),
         0,
-        (GInstanceInitFunc) themus_properties_view_init
+        themus_properties_view_init,
+        NULL
     };
 
     tpv_type = g_type_module_register_type (module, GTK_TYPE_TABLE,
@@ -71,11 +73,11 @@ themus_properties_view_register_type (GTypeModule *module)
 }
 
 static void
-themus_properties_view_class_init (ThemusPropertiesViewClass *class)
+themus_properties_view_class_init (gpointer g_class, gpointer class_data)
 {
-    g_type_class_add_private (class, sizeof (ThemusPropertiesViewDetails));
-    parent_class = g_type_class_peek_parent (class);
-    GTK_OBJECT_CLASS (class)->destroy = themus_properties_view_destroy;
+    parent_class = g_type_class_peek_parent (g_class);
+    G_OBJECT_CLASS (g_class)->finalize = themus_properties_view_finalize;
+    GTK_OBJECT_CLASS (g_class)->destroy = themus_properties_view_destroy;
 }
 
 static void
@@ -109,13 +111,12 @@ do_table_attach (GtkTable *table, GtkWidget *child,
 }
 
 static void
-themus_properties_view_init (ThemusPropertiesView *self)
+themus_properties_view_init (GTypeInstance *instance, gpointer g_class)
 {
+    ThemusPropertiesView *self = THEMUS_PROPERTIES_VIEW (instance);
     gchar *str;
 
-    self->details = G_TYPE_INSTANCE_GET_PRIVATE (self,
-						 THEMUS_TYPE_PROPERTIES_VIEW,
-						 ThemusPropertiesViewDetails);
+    self->details = g_new0 (ThemusPropertiesViewDetails, 1);
 
     gnome_theme_init (NULL);
 
@@ -187,16 +188,29 @@ themus_properties_view_destroy (GtkObject *object)
 
     self = THEMUS_PROPERTIES_VIEW (object);
 
-    self->details->description_caption = NULL;
-    self->details->description = NULL;
-    self->details->gtk_caption = NULL;
-    self->details->gtk_theme = NULL;
-    self->details->window_caption = NULL;
-    self->details->window_theme = NULL;
-    self->details->icon_caption = NULL;
-    self->details->icon_theme = NULL;
+    if (self->details != NULL) {
+	self->details->description_caption = NULL;
+	self->details->description = NULL;
+	self->details->gtk_caption = NULL;
+	self->details->gtk_theme = NULL;
+	self->details->window_caption = NULL;
+	self->details->window_theme = NULL;
+	self->details->icon_caption = NULL;
+	self->details->icon_theme = NULL;
+    }
 
     GTK_OBJECT_CLASS (parent_class)->destroy (object);
+}
+
+static void
+themus_properties_view_finalize (GObject *object)
+{
+    ThemusPropertiesView *self = THEMUS_PROPERTIES_VIEW (object);
+
+    g_free (self->details);
+    self->details = NULL;
+
+    parent_class->finalize (object);
 }
 
 GtkWidget *
@@ -219,20 +233,24 @@ themus_properties_view_set_location (ThemusPropertiesView *self,
 	
     g_assert (THEMUS_IS_PROPERTIES_VIEW (self));
 
+    theme = NULL;
     if (location) {
 	uri = gnome_vfs_uri_new (location);
+	if (uri != NULL) {
+	    theme = gnome_theme_read_meta_theme (uri);
+	    gnome_vfs_uri_unref (uri);
+	}
+    }
 
-	theme = gnome_theme_read_meta_theme (uri);
-	gnome_vfs_uri_unref (uri);
-	
+    if (theme != NULL) {
 	gtk_label_set_text (GTK_LABEL (self->details->description),
-			    theme->comment);
+			    theme->comment ? theme->comment : "");
 	gtk_label_set_text (GTK_LABEL (self->details->gtk_theme),
-			    theme->gtk_theme_name);
+			    theme->gtk_theme_name ? theme->gtk_theme_name : "");
 	gtk_label_set_text (GTK_LABEL (self->details->window_theme),
-			    theme->metacity_theme_name);
+			    theme->metacity_theme_name ? theme->metacity_theme_name : "");
 	gtk_label_set_text (GTK_LABEL (self->details->icon_theme),
-			    theme->icon_theme_name);
+			    theme->icon_theme_name ? theme->icon_theme_name : "");
 
 	gnome_theme_meta_info_free (theme);
     } else {

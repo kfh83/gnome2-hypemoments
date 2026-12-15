@@ -24,7 +24,6 @@
 #include <gtk/gtk.h>
 #include <gdk/gdkx.h>
 #include <gdk/gdkkeysyms.h>
-#include <pango/pangoxft.h>
 #include <X11/XKBlib.h>
 #include <X11/extensions/XKBgeom.h>
 #include <stdlib.h>
@@ -89,7 +88,7 @@ draw_polygon (
   GdkGC *gc;
   GdkPoint *points;
   gboolean filled;
-  gint i;
+  guint i;
 
   if (drawing->pixmap == NULL)
     return;
@@ -167,16 +166,22 @@ draw_rectangle (
   else
     {
       XkbPointRec points[4];
+      gint rx, ry;
 
       points[0].x = xkb_x;
       points[0].y = xkb_y;
       rotate_coordinate (xkb_x, xkb_y, xkb_x + xkb_width, xkb_y, angle,
-                         (gint *) & points[1].x, (gint *) & points[1].y);
+                         &rx, &ry);
+      points[1].x = (short) rx;
+      points[1].y = (short) ry;
       rotate_coordinate (xkb_x, xkb_y, xkb_x + xkb_width, xkb_y + xkb_height,
-                         angle, (gint *) & points[2].x,
-                         (gint *) & points[2].y);
+                         angle, &rx, &ry);
+      points[2].x = (short) rx;
+      points[2].y = (short) ry;
       rotate_coordinate (xkb_x, xkb_y, xkb_x, xkb_y + xkb_height, angle,
-                         (gint *) & points[3].x, (gint *) & points[3].y);
+                         &rx, &ry);
+      points[3].x = (short) rx;
+      points[3].y = (short) ry;
 
       /* the points we've calculated are relative to 0,0 */
       draw_polygon (drawing, fill_color, 0, 0, points, 4);
@@ -310,14 +315,24 @@ find_keycode (
   KeyboardDrawing * drawing,
   gchar * key_name)
 {
+  const gchar *target = key_name;
   guint i;
+
+  if (drawing->xkb->names->key_aliases != NULL)
+    {
+      for (i = 0; i < drawing->xkb->names->num_key_aliases; i++)
+        {
+          if (strncmp (drawing->xkb->names->key_aliases[i].alias, key_name, XkbKeyNameLength) == 0)
+            {
+              target = drawing->xkb->names->key_aliases[i].real;
+              break;
+            }
+        }
+    }
 
   for (i = drawing->xkb->min_key_code; i <= drawing->xkb->max_key_code; i++)
     {
-      if (drawing->xkb->names->keys[i].name[0] == key_name[0] &&
-          drawing->xkb->names->keys[i].name[1] == key_name[1] &&
-          drawing->xkb->names->keys[i].name[2] == key_name[2] &&
-          drawing->xkb->names->keys[i].name[3] == key_name[3])
+      if (strncmp (drawing->xkb->names->keys[i].name, target, XkbKeyNameLength) == 0)
         return i;
     }
 
@@ -609,21 +624,6 @@ is_key_flipped (
 }
 
 static void
-substitute_func_diagonal_baseline (
-  FcPattern * pattern,
-  gpointer data)
-{
-  gint angle = GPOINTER_TO_INT (data);
-  FcMatrix matrix;
-  FcBool ret;
-
-  FcMatrixInit (&matrix);
-  FcMatrixRotate (&matrix, cos (-M_PI * angle / 1800.0),
-                  sin (-M_PI * angle / 1800.0));
-  ret = FcPatternAddMatrix (pattern, FC_MATRIX, &matrix);
-}
-
-static void
 draw_layout (
   KeyboardDrawing * drawing,
   gint angle,
@@ -632,75 +632,18 @@ draw_layout (
   PangoLayout * layout)
 {
   GtkStateType state = GTK_WIDGET_STATE (GTK_WIDGET (drawing));
-  PangoLayoutLine *line;
-  gint x_off, y_off;
-  gint i;
+  cairo_t *cr;
 
   if (drawing->pixmap == NULL)
     return;
 
-  if (angle != drawing->angle)
-    {
-      if (angle == 0)
-        {
-          pango_xft_set_default_substitute (drawing->display,
-                                            drawing->screen_num, NULL, NULL,
-                                            NULL);
-          pango_xft_substitute_changed (drawing->display,
-                                        drawing->screen_num);
-        }
-      else
-        {
-          pango_xft_set_default_substitute (drawing->display,
-                                            drawing->screen_num,
-                                            substitute_func_diagonal_baseline,
-                                            GINT_TO_POINTER (angle), NULL);
-          pango_xft_substitute_changed (drawing->display,
-                                        drawing->screen_num);
-        }
-
-      pango_layout_context_changed (drawing->layout);
-      drawing->angle = angle;
-    }
-
-  i = 0;
-  y_off = 0;
-  for (line = pango_layout_get_line (drawing->layout, i);
-       line != NULL; line = pango_layout_get_line (drawing->layout, ++i))
-    {
-      GSList *runp;
-      PangoRectangle line_extents;
-
-      x_off = 0;
-
-      for (runp = line->runs; runp != NULL; runp = runp->next)
-        {
-          PangoGlyphItem *run = runp->data;
-          gint j;
-
-          for (j = 0; j < run->glyphs->num_glyphs; j++)
-            {
-              PangoGlyphGeometry *geometry;
-              gint xx, yy;
-
-              geometry = &run->glyphs->glyphs[j].geometry;
-
-              rotate_coordinate (0, 0, x_off, y_off, angle, &xx, &yy);
-              geometry->x_offset -= x_off - xx;
-              geometry->y_offset -= y_off - yy;
-
-              x_off += geometry->width;
-            }
-        }
-
-      pango_layout_line_get_extents (line, NULL, &line_extents);
-      y_off +=
-        line_extents.height + pango_layout_get_spacing (drawing->layout);
-    }
-
-  gdk_draw_layout (drawing->pixmap,
-                   GTK_WIDGET (drawing)->style->text_gc[state], x, y,
-                   drawing->layout);
+  cr = gdk_cairo_create (drawing->pixmap);
+  gdk_cairo_set_source_color (cr, &GTK_WIDGET (drawing)->style->text[state]);
+  cairo_translate (cr, x, y);
+  if (angle != 0)
+    cairo_rotate (cr, angle * M_PI / 1800.0);
+  pango_cairo_show_layout (cr, drawing->layout);
+  cairo_destroy (cr);
 }
 
 static void
@@ -782,6 +725,9 @@ draw_key_label (
   gboolean flipped;
   gint padding;
   gint g, l, glp;
+
+  if (drawing->groupLevels == NULL)
+    return;
 
   padding = 23 * drawing->scale_numerator / drawing->scale_denominator; /* 2.3mm */
 
@@ -1355,8 +1301,9 @@ init_keys_and_doodads (
         }
     }
 
-  g_list_sort (drawing->keyboard_items,
-               (GCompareFunc) compare_keyboard_item_priorities);
+  drawing->keyboard_items =
+    g_list_sort (drawing->keyboard_items,
+                 (GCompareFunc) compare_keyboard_item_priorities);
 }
 
 static void
@@ -1411,7 +1358,9 @@ free_keys_and_doodads_and_colors (
   drawing->keyboard_items = NULL;
 
   g_free (drawing->keys);
+  drawing->keys = NULL;
   g_free (drawing->colors);
+  drawing->colors = NULL;
 }
 
 static GdkFilterReturn
@@ -1450,7 +1399,7 @@ xkb_state_notify_event_filter (
             /* Good question: should we track indicators when the keyboard is
                NOT really taken from the screen */
             XkbIndicatorNotifyEvent *iev = &((XkbEvent *) gdkxev)->indicators;
-            gint i;
+            gsize i;
 
             for (i = 0; i <= drawing->xkb->indicators->phys_indicators; i++)
               if (drawing->physical_indicators[i] != NULL &&
@@ -1504,14 +1453,38 @@ destroy (
       g_source_remove (drawing->timeout);
       drawing->timeout = 0;
     }
+  free_keys_and_doodads_and_colors (drawing);
+  if (drawing->xkb != NULL)
+    {
+      XkbFreeKeyboard (drawing->xkb, 0, TRUE);
+      drawing->xkb = NULL;
+    }
+  g_free (drawing->physical_indicators);
+  drawing->physical_indicators = NULL;
+  if (drawing->font_desc != NULL)
+    {
+      pango_font_description_free (drawing->font_desc);
+      drawing->font_desc = NULL;
+    }
+  if (drawing->layout != NULL)
+    {
+      g_object_unref (drawing->layout);
+      drawing->layout = NULL;
+    }
+  if (drawing->pixmap != NULL)
+    {
+      g_object_unref (drawing->pixmap);
+      drawing->pixmap = NULL;
+    }
 }
 
 static void
 keyboard_drawing_init (
-  KeyboardDrawing * drawing)
+  GTypeInstance * instance,
+  gpointer g_class)
 {
+  KeyboardDrawing *drawing = KEYBOARD_DRAWING (instance);
   gint opcode = 0, error = 0, major = 1, minor = 0;
-  PangoContext *context;
   gint mask;
 
   drawing->display = GDK_DISPLAY_XDISPLAY (gdk_display_get_default ());
@@ -1529,9 +1502,7 @@ keyboard_drawing_init (
     drawing->screen_num = gdk_screen_get_number (gdk_screen_get_default ());
 
   drawing->pixmap = NULL;
-  context = pango_xft_get_context (drawing->display, drawing->screen_num);
-  drawing->layout = pango_layout_new (context);
-  g_object_unref (context);
+  drawing->layout = gtk_widget_create_pango_layout (GTK_WIDGET (drawing), NULL);
   drawing->font_desc =
     pango_font_description_copy (GTK_WIDGET (drawing)->style->font_desc);
   drawing->keyboard_items = NULL;
@@ -1619,8 +1590,10 @@ keyboard_drawing_new (void)
 
 static void
 keyboard_drawing_class_init (
-  KeyboardDrawingClass * klass)
+  gpointer g_class,
+  gpointer class_data)
 {
+  KeyboardDrawingClass *klass = g_class;
   klass->bad_keycode = NULL;
 
   keyboard_drawing_signals[BAD_KEYCODE] =
@@ -1642,12 +1615,13 @@ keyboard_drawing_get_type (void)
         sizeof (KeyboardDrawingClass),
         NULL,                   /* base_init */
         NULL,                   /* base_finalize */
-        (GClassInitFunc) keyboard_drawing_class_init,
+        keyboard_drawing_class_init,
         NULL,                   /* class_finalize */
         NULL,                   /* class_data */
         sizeof (KeyboardDrawing),
         0,                      /* n_preallocs */
-        (GInstanceInitFunc) keyboard_drawing_init,
+        keyboard_drawing_init,
+        NULL
       };
 
       keyboard_drawing_type =
@@ -1738,7 +1712,7 @@ keyboard_drawing_set_keyboard (
   return TRUE;
 }
 
-G_CONST_RETURN gchar *
+const gchar *
 keyboard_drawing_get_keycodes (
   KeyboardDrawing * kbdrawing)
 {
@@ -1748,7 +1722,7 @@ keyboard_drawing_get_keycodes (
     return XGetAtomName (kbdrawing->display, kbdrawing->xkb->names->keycodes);
 }
 
-G_CONST_RETURN gchar *
+const gchar *
 keyboard_drawing_get_geometry (
   KeyboardDrawing * kbdrawing)
 {
@@ -1758,7 +1732,7 @@ keyboard_drawing_get_geometry (
     return XGetAtomName (kbdrawing->display, kbdrawing->xkb->names->geometry);
 }
 
-G_CONST_RETURN gchar *
+const gchar *
 keyboard_drawing_get_symbols (
   KeyboardDrawing * kbdrawing)
 {
@@ -1768,7 +1742,7 @@ keyboard_drawing_get_symbols (
     return XGetAtomName (kbdrawing->display, kbdrawing->xkb->names->symbols);
 }
 
-G_CONST_RETURN gchar *
+const gchar *
 keyboard_drawing_get_types (
   KeyboardDrawing * kbdrawing)
 {
@@ -1778,7 +1752,7 @@ keyboard_drawing_get_types (
     return XGetAtomName (kbdrawing->display, kbdrawing->xkb->names->types);
 }
 
-G_CONST_RETURN gchar *
+const gchar *
 keyboard_drawing_get_compat (
   KeyboardDrawing * kbdrawing)
 {

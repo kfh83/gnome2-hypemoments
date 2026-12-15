@@ -31,12 +31,12 @@
 #include <glade/glade.h>
 
 #include "libgswitchit/gswitchit_config.h"
+#include "libgswitchit/gswitchit_engine.h"
 
 #include "capplet-util.h"
 #include "gconf-property-editor.h"
 #include "activate-settings-daemon.h"
 #include "capplet-stock-icons.h"
-#include <../accessibility/keyboard/accessibility-keyboard.h>
 
 #include "gnome-keyboard-properties-xkb.h"
 
@@ -77,8 +77,9 @@ xkb_options_expander_highlight (GtkWidget * expander)
 {
   char * utfGroupName = g_object_get_data (G_OBJECT (expander), "utfGroupName");
   int counter = xkb_options_expander_selcounter_get (expander);
-  gchar *titlemarkup = g_strconcat (counter > 0 ? "<span weight=\"bold\">" : "<span>", 
-                                    utfGroupName, "</span>", NULL);
+  gchar *titlemarkup = g_markup_printf_escaped (
+      counter > 0 ? "<span weight=\"bold\">%s</span>" : "<span>%s</span>",
+      utfGroupName);
   gtk_expander_set_label (GTK_EXPANDER (expander), titlemarkup);
   g_free (titlemarkup);
 }
@@ -183,8 +184,9 @@ option_update_cb (GConfClient * client,
    This function makes particular use of the current... variables at
    the top of this file. */
 static void
-xkb_options_add_option (const XklConfigItemPtr
-                                          configItem, GladeXML * dialog)
+xkb_options_add_option (XklConfigRegistry * registry,
+                        const XklConfigItem * configItem,
+                        gpointer data)
 {
   GtkWidget *option_check;
   gchar *utfOptionName = xci_desc_to_utf8 (configItem);
@@ -237,17 +239,19 @@ xkb_options_add_option (const XklConfigItemPtr
 /* Add a group of options: create title and layout widgets and then
    add widgets for all the options in the group. */
 static void
-xkb_options_add_group (const XklConfigItemPtr
-                                         configItem,
-                                         Bool allowMultipleSelection,
-                                         GladeXML * dialog)
+xkb_options_add_group (XklConfigRegistry * registry,
+                       const XklConfigItem * configItem,
+                       gpointer data)
 {
+  GladeXML *dialog = GLADE_XML (data);
+  gboolean allowMultipleSelection = GPOINTER_TO_INT (
+      g_object_get_data (G_OBJECT (configItem), XCI_PROP_ALLOW_MULTIPLE_SELECTION)) != 0;
   GtkWidget *expander, *align, *vbox;
 
   GSList * expanders_list = g_object_get_data (G_OBJECT (dialog), EXPANDERS_PROP);
 
   gchar *utfGroupName = xci_desc_to_utf8 (configItem);
-  gchar *titlemarkup = g_strconcat ("<span>", utfGroupName, "</span>", NULL);
+  gchar *titlemarkup = g_markup_printf_escaped ("<span>%s</span>", utfGroupName);
 
   expander = gtk_expander_new (titlemarkup);
   g_object_set_data_full (G_OBJECT (expander), "utfGroupName", utfGroupName, g_free);
@@ -261,12 +265,12 @@ xkb_options_add_group (const XklConfigItemPtr
   gtk_container_add (GTK_CONTAINER (expander), align);
   currentVbox = vbox;
 
-  currentMultiSelect = (gboolean) allowMultipleSelection;
+  currentMultiSelect = allowMultipleSelection;
   currentRadioGroup = NULL;
 
   current1stLevelId = configItem->name;
-  XklConfigEnumOptions (configItem->name, (ConfigItemProcessFunc)
-                        xkb_options_add_option, dialog);
+  xkl_config_registry_foreach_option (registry, configItem->name,
+                                      xkb_options_add_option, dialog);
 
   xkb_options_expander_highlight (expander);
 
@@ -291,8 +295,12 @@ xkb_options_load_options (GladeXML * dialog)
   GtkWidget * expander;
 
   /* fill the list */
-  XklConfigEnumOptionGroups ((GroupProcessFunc)
-			     xkb_options_add_group, dialog);
+  {
+    XklConfigRegistry *registry = GSwitchItGetRegistry ();
+    if (registry != NULL)
+      xkl_config_registry_foreach_option_group (registry,
+                                                xkb_options_add_group, dialog);
+  }
   /* sort it */
   expanders_list = g_object_get_data (G_OBJECT (dialog), EXPANDERS_PROP);
   expanders_list = g_slist_sort (expanders_list, (GCompareFunc)xkb_options_expanders_compare);

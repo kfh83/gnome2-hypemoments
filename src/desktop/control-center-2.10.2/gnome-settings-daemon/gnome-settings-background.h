@@ -2,7 +2,7 @@
 
 /* gnome-settings-background.h
  *
- * Copyright © 2001 Ximian, Inc.
+ * Copyright Â© 2001 Ximian, Inc.
  *
  * Written by Bradford Hovinen <hovinen@ximian.com>
  *

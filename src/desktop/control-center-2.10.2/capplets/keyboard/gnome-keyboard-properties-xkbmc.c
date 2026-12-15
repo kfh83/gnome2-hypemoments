@@ -31,20 +31,23 @@
 #include <glade/glade.h>
 
 #include "libgswitchit/gswitchit_config.h"
+#include "libgswitchit/gswitchit_engine.h"
 
 #include "capplet-util.h"
 #include "gconf-property-editor.h"
 #include "activate-settings-daemon.h"
 #include "capplet-stock-icons.h"
-#include <../accessibility/keyboard/accessibility-keyboard.h>
 
 #include "gnome-keyboard-properties-xkb.h"
 
 static gchar* currentModelName = NULL;
 
 static void
-add_model_to_list (const XklConfigItemPtr configItem, GtkTreeView * modelsList)
+add_model_to_list (XklConfigRegistry * registry,
+                   const XklConfigItem * configItem,
+                   gpointer data)
 {
+  GtkTreeView *modelsList = GTK_TREE_VIEW (data);
   GtkTreeIter iter;
   GtkListStore * listStore = GTK_LIST_STORE (gtk_tree_view_get_model (modelsList));
   char *utfModelName = xci_desc_to_utf8 (configItem);
@@ -87,8 +90,11 @@ fill_models_list (GladeXML * chooserDialog)
   gtk_tree_sortable_set_sort_column_id (GTK_TREE_SORTABLE (listStore),
                                         0, GTK_SORT_ASCENDING);
 
-  XklConfigEnumModels ((ConfigItemProcessFunc)
-		       add_model_to_list, modelsList);
+  {
+    XklConfigRegistry *registry = GSwitchItGetRegistry ();
+    if (registry != NULL)
+      xkl_config_registry_foreach_model (registry, add_model_to_list, modelsList);
+  }
 
   if (currentModelName != NULL)
   {

@@ -143,12 +143,6 @@ on_text_custom_properties_clicked (GtkWidget *w, GladeXML *dialog)
 	mime_app->requires_terminal = GTK_TOGGLE_BUTTON (WID ("text_custom_terminal_toggle"))->active;
 	mime_app->expects_uris = GNOME_VFS_MIME_APPLICATION_ARGUMENT_TYPE_PATHS;
 
-#if 0
-	GTK_TOGGLE_BUTTON (WID ("text_custom_uri_toggle"))->active
-		? GNOME_VFS_MIME_APPLICATION_ARGUMENT_TYPE_URIS_FOR_NON_FILES
-		: GNOME_VFS_MIME_APPLICATION_ARGUMENT_TYPE_PATHS;
-#endif
-
 	gnome_vfs_application_registry_save_mime_application (mime_app);
 
 	gnome_vfs_mime_set_default_application ("text/plain", mime_app->id);
@@ -214,7 +208,7 @@ validate (GHashTable *unique, char const *name, char const *exec_name)
 static void
 initialize_default_applications (void)
 {
-        gint i;
+        gsize i;
 	GHashTable *unique;
 
 	text_editors = gnome_vfs_mime_get_all_applications ("text/plain");
@@ -397,7 +391,7 @@ read_browser (GConfClient *client,
 	GError *error = NULL;
 	gchar *browser;
 	gboolean needs_term;
-	gint i;
+	gsize i;
 
 	needs_term = gconf_client_get_bool (client, DEFAULT_APPS_KEY_HTTP_NEEDS_TERM, &error);
 	if (error) {
@@ -441,7 +435,7 @@ read_mailer (GConfClient *client,
 	GError *error = NULL;
 	gchar *mailer;
 	gboolean needs_term;
-	gint i;
+	gsize i;
 
 	needs_term = gconf_client_get_bool (client, DEFAULT_APPS_KEY_MAILER_NEEDS_TERM, &error);
 	if (error) {
@@ -484,7 +478,7 @@ static void
 browser_setup_custom (GtkWidget *entry,
 		      GladeXML  *dialog)
 {
-	gint i;
+	gsize i;
 	const gchar *browser = gtk_entry_get_text (GTK_ENTRY (entry));
 
 	for (i = 0; i < G_N_ELEMENTS (possible_browsers); i++ ) {
@@ -502,7 +496,7 @@ static void
 mailer_setup_custom (GtkWidget *entry,
 		     GladeXML  *dialog)
 {
-	gint i;
+	gsize i;
 	const gchar *mailer = gtk_entry_get_text (GTK_ENTRY (entry));
 
 	for (i = 0; i < G_N_ELEMENTS (possible_mailers); i++ ) {
@@ -524,7 +518,7 @@ read_terminal (GConfClient *client,
 	GError *error = NULL;
 	gchar *exec;
 	gchar *exec_arg;
-	gint i;
+	gsize i;
 
 	exec = gconf_client_get_string (client, DEFAULT_APPS_KEY_TERMINAL_EXEC, &error);
 	if (error) {
@@ -563,7 +557,7 @@ static void
 terminal_setup_custom (GtkWidget *entry,
 		       GladeXML  *dialog)
 {
-	gint i;
+	gsize i;
 	const gchar *terminal = gtk_entry_get_text (GTK_ENTRY (entry));
 
 	for (i = 0; i < G_N_ELEMENTS (possible_terminals); i++ ) {
@@ -605,7 +599,7 @@ create_dialog (GConfClient *client)
 {
 	GladeXML *dialog;
 	GList *strings = NULL, *li;
-	gint i;
+	gsize i;
 	dialog = glade_xml_new (GNOMECC_DATA_DIR "/interfaces/gnome-default-applications-properties.glade", NULL, NULL);
 	capplet_set_icon (WID ("default_applications_dialog"), "gnome-settings-default-applications");
 
@@ -757,8 +751,6 @@ get_legacy_settings (void)
 int
 main (int argc, char **argv)
 {
-	GladeXML       *dialog;
-
 	static gboolean get_legacy;
 	static struct poptOption cap_options[] = {
 		{ "get-legacy", '\0', POPT_ARG_NONE, &get_legacy, 0,
@@ -785,7 +777,7 @@ main (int argc, char **argv)
 		get_legacy_settings ();
 	} else {
 		initialize_default_applications ();
-		dialog = create_dialog (client);
+		create_dialog (client);
 		gtk_main ();
 	}
 

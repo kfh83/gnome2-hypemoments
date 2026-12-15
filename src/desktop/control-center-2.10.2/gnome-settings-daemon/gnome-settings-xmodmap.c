@@ -52,19 +52,21 @@ check_button_callback (GtkWidget *chk_button,
 }
 
 void
-gnome_settings_load_modmap_files ()
+gnome_settings_load_modmap_files (void)
 {
 	GConfClient *confClient = gconf_client_get_default ();
 	GSList *tmp = NULL;
 	GSList *loaded_file_list = gconf_client_get_list (confClient, LOADED_FILES_KEY, GCONF_VALUE_STRING, NULL);
 	tmp = loaded_file_list;
 	while (tmp != NULL) {
-		gchar *command = NULL;
-		command = g_strdup_printf ("xmodmap %s", g_build_filename (g_get_home_dir (), (gchar *)tmp->data, NULL));
-		g_spawn_command_line_async (command, NULL);
+		gchar *path = g_build_filename (g_get_home_dir (), (gchar *) tmp->data, NULL);
+		gchar *argv[] = { "xmodmap", path, NULL };
+		g_spawn_async (NULL, argv, NULL, G_SPAWN_SEARCH_PATH, NULL, NULL, NULL, NULL);
+		g_free (path);
 		tmp = tmp->next;
-		g_free (command);
 	}
+	g_slist_free_full (loaded_file_list, g_free);
+	g_object_unref (confClient);
 }
 
 static void
@@ -115,7 +117,7 @@ remove_string_from_list (GSList     *list,
 
 	if (tmp != NULL) {
 		g_free (tmp->data);
-		list = g_slist_remove (list, tmp->data);
+		list = g_slist_delete_link (list, tmp);
 	}
 
 	return list;
@@ -170,8 +172,8 @@ remove_button_clicked_callback (GtkWidget *button,
 		tmp = tmp->next;
 	}
 
-	g_slist_foreach (loaded_files, (GFunc) g_free, NULL);
-        g_slist_free (loaded_files);
+	g_slist_free_full (loaded_files, g_free);
+	g_slist_free_full (filenames, g_free);
 
         g_object_unref (G_OBJECT (confClient));
 }
@@ -207,14 +209,18 @@ load_button_clicked_callback (GtkWidget *button,
 	loaded_files = gconf_client_get_list (confClient, LOADED_FILES_KEY, GCONF_VALUE_STRING, NULL);
 	tmp = loaded_files;
 	while (tmp != NULL) {
-		if (strcmp (tmp->data, (char *)filenames->data) == 0)
-			return;;
+		if (strcmp (tmp->data, (char *)filenames->data) == 0) {
+			g_slist_free_full (loaded_files, g_free);
+			g_slist_free_full (filenames, g_free);
+			g_object_unref (G_OBJECT (confClient));
+			return;
+		}
 
 		tmp = tmp->next;
 
 	}
 
-	loaded_files = g_slist_append (loaded_files, (char *)filenames->data);
+	loaded_files = g_slist_append (loaded_files, g_strdup ((char *)filenames->data));
 	gconf_client_set_list (confClient, LOADED_FILES_KEY,
 			       GCONF_VALUE_STRING, loaded_files,
 			       NULL);
@@ -231,8 +237,8 @@ load_button_clicked_callback (GtkWidget *button,
 				    -1);
 		tmp = tmp->next;
  	}
-	g_slist_foreach (loaded_files, (GFunc) g_free, NULL);
-        g_slist_free (loaded_files);
+	g_slist_free_full (loaded_files, g_free);
+	g_slist_free_full (filenames, g_free);
 
         g_object_unref (G_OBJECT (confClient));
 }
@@ -257,15 +263,19 @@ gnome_settings_modmap_dialog_call (void)
 	GSList *tmp = NULL;
 	GDir *homeDir;
 	GSList *loaded_files = NULL;
-	G_CONST_RETURN gchar *fname;
+	const gchar *fname;
 	GConfClient *confClient = gconf_client_get_default ();
 	homeDir = g_dir_open (g_get_home_dir (), 0, NULL);
-	if (homeDir == NULL)
+	if (homeDir == NULL) {
+		g_object_unref (confClient);
 		return;
+	}
 	xml = glade_xml_new (GNOMECC_DATA_DIR "/interfaces/modmap-dialog.glade", "dialog1", NULL);
 
 	if (! xml) {
 		g_warning ("Could not find  GLADE_FILE \n");
+		g_dir_close (homeDir);
+		g_object_unref (confClient);
 		return;
 	}
 

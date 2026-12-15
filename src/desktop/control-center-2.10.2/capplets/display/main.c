@@ -44,7 +44,7 @@ struct DisplayInfo {
 static void generate_rate_menu (struct ScreenInfo *screen_info);
 static void generate_resolution_menu(struct ScreenInfo* screen_info);
 
-struct DisplayInfo *
+static struct DisplayInfo *
 read_display_info (GdkDisplay *display)
 {
   struct DisplayInfo *info;
@@ -77,7 +77,7 @@ read_display_info (GdkDisplay *display)
   return info;
 }
 
-void
+static void
 update_display_info (struct DisplayInfo *info, GdkDisplay *display)
 {
   struct ScreenInfo *screen_info;
@@ -165,7 +165,6 @@ apply_config (struct DisplayInfo *info)
   for (i = 0; i < info->n_screens; i++)
     {
       struct ScreenInfo *screen_info = &info->screens[i];
-      Status status;
       GdkWindow *root_window;
       int new_res, new_rate;
 
@@ -179,13 +178,13 @@ apply_config (struct DisplayInfo *info)
 	  new_rate != screen_info->current_rate)
 	{
 	  changed = TRUE; 
-	  status = XRRSetScreenConfigAndRate (xdisplay, 
-					      screen_info->config,
-					      gdk_x11_drawable_get_xid (GDK_DRAWABLE (root_window)),
-					      new_res,
-					      screen_info->current_rotation,
-					      new_rate,
-					      GDK_CURRENT_TIME);
+	  XRRSetScreenConfigAndRate (xdisplay, 
+				     screen_info->config,
+				     gdk_x11_drawable_get_xid (GDK_DRAWABLE (root_window)),
+				     new_res,
+				     screen_info->current_rotation,
+				     new_rate,
+				     GDK_CURRENT_TIME);
 	}
     }
 
@@ -213,19 +212,18 @@ revert_config (struct DisplayInfo *info)
   for (i = 0; i < info->n_screens; i++)
     {
       struct ScreenInfo *screen_info = &info->screens[i];
-      Status status;
       GdkWindow *root_window;
 
       screen = gdk_display_get_screen (display, i);
       root_window = gdk_screen_get_root_window (screen);
 
-      status = XRRSetScreenConfigAndRate (xdisplay, 
-					  screen_info->config,
-					  gdk_x11_drawable_get_xid (GDK_DRAWABLE (root_window)),
-					  screen_info->old_size,
-					  screen_info->old_rotation,
-					  screen_info->old_rate,
-					  GDK_CURRENT_TIME);
+      XRRSetScreenConfigAndRate (xdisplay, 
+				 screen_info->config,
+				 gdk_x11_drawable_get_xid (GDK_DRAWABLE (root_window)),
+				 screen_info->old_size,
+				 screen_info->old_rotation,
+				 screen_info->old_rate,
+				 GDK_CURRENT_TIME);
       
     }
 
@@ -538,21 +536,25 @@ create_dialog (struct DisplayInfo *info)
       strcmp (hostname, "localhost.localdomain") != 0)
     {
       
+      gboolean has_per_computer;
+
       str = g_strdup_printf (_("_Make default for this computer (%s) only"), hostname);
       per_computer_check = gtk_check_button_new_with_mnemonic (str);
+      g_free (str);
 
       /* If we previously set the resolution specifically for this hostname, default
 	 to it on */
       client = gconf_client_get_default ();
       key = g_strconcat ("/desktop/gnome/screen/", hostname,  "/0/resolution",NULL);
       resolution = gconf_client_get_string (client, key, NULL);
+      has_per_computer = (resolution != NULL);
       g_free (resolution);
       g_free (key);
       g_object_unref (client);
       
       gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (per_computer_check),
-				    resolution != NULL);
-      info->was_per_computer = resolution != NULL;
+				    has_per_computer);
+      info->was_per_computer = has_per_computer;
       
       gtk_widget_show (per_computer_check);
       
@@ -574,13 +576,13 @@ struct TimeoutData {
   gboolean timed_out;
 };
 
-char *
+static char *
 timeout_string (int time)
 {
   return g_strdup_printf (ngettext ("Testing the new settings. If you don't respond in %d second the previous settings will be restored.", "Testing the new settings. If you don't respond in %d seconds the previous settings will be restored.", time), time);
 }
 
-gboolean
+static gboolean
 save_timeout_callback (gpointer _data)
 {
   struct TimeoutData *data = _data;
@@ -676,7 +678,6 @@ static void
 save_to_gconf (struct DisplayInfo *info, gboolean save_computer, gboolean clear_computer)
 {
   GConfClient    *client;
-  gboolean res;
 #ifdef HOST_NAME_MAX
   char hostname[HOST_NAME_MAX + 1];
 #else
@@ -727,12 +728,12 @@ save_to_gconf (struct DisplayInfo *info, gboolean save_computer, gboolean clear_
 			     screen_info->sizes[new_res].width,
 			     screen_info->sizes[new_res].height);
       
-      res = gconf_client_set_string  (client, key, str, NULL);
+      gconf_client_set_string  (client, key, str, NULL);
       g_free (str);
       g_free (key);
       
       key = g_strdup_printf ("%s%d/rate", path, i);
-      res = gconf_client_set_int  (client, key, new_rate, NULL);
+      gconf_client_set_int  (client, key, new_rate, NULL);
       g_free (key);
     }
 

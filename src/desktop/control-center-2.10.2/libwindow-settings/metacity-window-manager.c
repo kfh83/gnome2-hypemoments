@@ -398,9 +398,10 @@ metacity_get_double_click_actions (GnomeWindowManager              *wm,
 }
 
 static void
-metacity_window_manager_init (MetacityWindowManager *metacity_window_manager,
-                              MetacityWindowManagerClass *class)
+metacity_window_manager_init (GTypeInstance *instance,
+                              gpointer       g_class)
 {
+        MetacityWindowManager *metacity_window_manager = METACITY_WINDOW_MANAGER (instance);
         metacity_window_manager->p = g_new0 (MetacityWindowManagerPrivate, 1);
         metacity_window_manager->p->gconf = gconf_client_get_default ();
         metacity_window_manager->p->font = NULL;
@@ -432,6 +433,9 @@ metacity_window_manager_finalize (GObject *object)
                                               metacity_window_manager);
         
         g_object_unref (G_OBJECT (metacity_window_manager->p->gconf));
+        g_free (metacity_window_manager->p->font);
+        g_free (metacity_window_manager->p->theme);
+        g_free (metacity_window_manager->p->mouse_modifier);
         g_free (metacity_window_manager->p);
 
         G_OBJECT_CLASS (parent_class)->finalize (object);
@@ -439,8 +443,9 @@ metacity_window_manager_finalize (GObject *object)
 
 
 static void
-metacity_window_manager_class_init (MetacityWindowManagerClass *class) 
+metacity_window_manager_class_init (gpointer g_class, gpointer class_data) 
 {
+        MetacityWindowManagerClass *class = g_class;
         GObjectClass *object_class;
         GnomeWindowManagerClass *wm_class;
 
@@ -469,12 +474,12 @@ metacity_window_manager_get_type (void)
                         sizeof (MetacityWindowManagerClass),
                         NULL, /* GBaseInitFunc */
                         NULL, /* GBaseFinalizeFunc */
-                        (GClassInitFunc) metacity_window_manager_class_init,
+                        metacity_window_manager_class_init,
                         NULL, /* GClassFinalizeFunc */
                         NULL, /* user-supplied data */
                         sizeof (MetacityWindowManager),
                         0, /* n_preallocs */
-                        (GInstanceInitFunc) metacity_window_manager_init,
+                        metacity_window_manager_init,
                         NULL
                 };
 

@@ -1,6 +1,6 @@
 /* gnome-settings-accessibility-keyboard.h
  *
- * Copyright © 2002 Ximian, Inc.
+ * Copyright Â© 2002 Ximian, Inc.
  *
  * Written by Jody Goldberg <jody@gnome.org>
  *

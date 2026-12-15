@@ -72,7 +72,8 @@ static void
 sync_changes_cb (GConfEntry *entry)
 {
 	GConfValue *value = gconf_entry_get_value (entry);
-	sync_changes = gconf_value_get_bool (value);
+	if (value != NULL && value->type == GCONF_VALUE_BOOL)
+		sync_changes = gconf_value_get_bool (value);
 
 	PRINT_STATE;
 }
@@ -113,6 +114,7 @@ vfs_change_cb (GnomeVFSMIMEMonitor *monitor, GConfClient *client)
 	action = gnome_vfs_mime_get_default_action_type ("text/plain");
 
 	gnome_vfs_mime_set_default_application ("text/*", plain_app->id);
+	gnome_vfs_mime_application_free (star_app);
 	gnome_vfs_mime_application_free (plain_app);
 
 	gnome_vfs_mime_set_default_action_type ("text/*", action);

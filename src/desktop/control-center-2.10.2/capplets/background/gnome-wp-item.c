@@ -102,7 +102,7 @@ void gnome_wp_item_free (GnomeWPItem * item) {
 
   gtk_tree_row_reference_free (item->rowref);
 
-  item = NULL;
+  g_free (item);
 }
 
 static void collect_save_options (GdkPixbuf * pixbuf,
@@ -205,14 +205,18 @@ GdkPixbuf * gnome_wp_item_get_thumbnail (GnomeWPItem * item,
   } else if (!strcmp (item->filename, "(none)")) {
     return bgpixbuf;
   } else {
+    gchar *escaped_uri = gnome_vfs_get_uri_from_local_path (item->filename);
     pixbuf = gnome_thumbnail_factory_generate_thumbnail (thumbs,
-							 gnome_vfs_escape_path_string (item->filename),
+							 escaped_uri,
 							 item->fileinfo->mime_type);
-    gnome_thumbnail_factory_save_thumbnail (thumbs, pixbuf,
-					    gnome_vfs_escape_path_string (item->filename),
-					    item->fileinfo->mtime);
-    g_object_unref (pixbuf);
-    pixbuf = gdk_pixbuf_new_from_file (item->fileinfo->thumburi, NULL);
+    if (pixbuf != NULL) {
+      gnome_thumbnail_factory_save_thumbnail (thumbs, pixbuf,
+					      escaped_uri,
+					      item->fileinfo->mtime);
+      g_object_unref (pixbuf);
+      pixbuf = gdk_pixbuf_new_from_file (item->fileinfo->thumburi, NULL);
+    }
+    g_free (escaped_uri);
   }
 
   if (pixbuf != NULL) {

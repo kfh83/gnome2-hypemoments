@@ -2,7 +2,7 @@
 
 /* gnome-settings-xrdb
  *
- * Copyright © 2003 Ross Burton
+ * Copyright Â© 2003 Ross Burton
  *
  * Written by Ross Burton <ross@burtonini.com>
  *

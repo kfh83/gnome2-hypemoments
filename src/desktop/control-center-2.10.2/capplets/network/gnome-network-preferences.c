@@ -118,14 +118,17 @@ cb_add_url (GtkButton *button, gpointer data)
 	GConfClient *client;
 
 	new_url = g_strdup(gtk_entry_get_text(GTK_ENTRY(WID("entry_url"))));
-	if (strlen (new_url) == 0)
+	if (strlen (new_url) == 0) {
+		g_free (new_url);
 		return;
-	g_slist_append(ignore_hosts, new_url);
+	}
+	ignore_hosts = g_slist_append(ignore_hosts, new_url);
 	populate_listmodel(GTK_LIST_STORE(model), ignore_hosts);
 	gtk_entry_set_text(GTK_ENTRY(WID("entry_url")), "");
 		
 	client = gconf_client_get_default ();
 	gconf_client_set_list (client, IGNORE_HOSTS_KEY, GCONF_VALUE_STRING, ignore_hosts, NULL);
+	g_object_unref (client);
 
 }
 
@@ -206,7 +209,6 @@ cb_http_details_button_clicked (GtkWidget *button,
 {
 	GladeXML  *dialog;
 	GtkWidget *widget;
-	GConfPropertyEditor *peditor;
 
 	if (details_dialog != NULL) {
 		gtk_window_present (GTK_WINDOW (details_dialog));
@@ -228,15 +230,15 @@ cb_http_details_button_clicked (GtkWidget *button,
 			  G_CALLBACK (cb_use_auth_toggled),
 			  WID ("auth_table"));
 
-	peditor = GCONF_PROPERTY_EDITOR (gconf_peditor_new_boolean (
+	gconf_peditor_new_boolean (
 			NULL, HTTP_USE_AUTH_KEY, WID ("use_auth_checkbutton"),
-			NULL));
-	peditor = GCONF_PROPERTY_EDITOR (gconf_peditor_new_string (
+			NULL);
+	gconf_peditor_new_string (
 			NULL, HTTP_AUTH_USER_KEY, WID ("username_entry"),
-			NULL));
-	peditor = GCONF_PROPERTY_EDITOR (gconf_peditor_new_string (
+			NULL);
+	gconf_peditor_new_string (
 			NULL, HTTP_AUTH_PASSWD_KEY, WID ("password_entry"), 
-			NULL));
+			NULL);
 
 	g_signal_connect (widget, "response",
 			  G_CALLBACK (cb_details_dialog_response), NULL);
@@ -310,7 +312,6 @@ connect_sensitivity_signals (GladeXML *dialog, GSList *mode_group)
 static void
 setup_dialog (GladeXML *dialog)
 {
-	GConfPropertyEditor *peditor;
 	GSList *mode_group;
 	GType mode_type = 0;
 	GConfClient *client;
@@ -332,20 +333,20 @@ setup_dialog (GladeXML *dialog)
 	mode_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (WID ("none_radiobutton")));
 	connect_sensitivity_signals (dialog, mode_group);
 
-	peditor = GCONF_PROPERTY_EDITOR (gconf_peditor_new_select_radio_with_enum (NULL, 
+	gconf_peditor_new_select_radio_with_enum (NULL, 
 			PROXY_MODE_KEY, mode_group, mode_type, 
-			TRUE, NULL));
+			TRUE, NULL);
 	
 	/* Http */
 	port_value = gconf_client_get_int (client, HTTP_PROXY_PORT_KEY, NULL);
 	gtk_spin_button_set_value (GTK_SPIN_BUTTON (WID ("http_port_spinbutton")), (gdouble) port_value);
-	peditor = GCONF_PROPERTY_EDITOR (gconf_peditor_new_string (
+	gconf_peditor_new_string (
 			NULL, HTTP_PROXY_HOST_KEY, WID ("http_host_entry"),
 			"conv-from-widget-cb", extract_proxy_host,
-			NULL));
-	peditor = GCONF_PROPERTY_EDITOR (gconf_peditor_new_integer (
+			NULL);
+	gconf_peditor_new_integer (
 			NULL, HTTP_PROXY_PORT_KEY, WID ("http_port_spinbutton"), 
-			NULL));
+			NULL);
 	g_signal_connect (G_OBJECT (WID ("details_button")),
 			  "clicked",
 			  G_CALLBACK (cb_http_details_button_clicked),
@@ -354,40 +355,40 @@ setup_dialog (GladeXML *dialog)
 	/* Secure */
  	port_value = gconf_client_get_int (client, SECURE_PROXY_PORT_KEY, NULL);
 	gtk_spin_button_set_value (GTK_SPIN_BUTTON (WID ("secure_port_spinbutton")), (gdouble) port_value);
-	peditor = GCONF_PROPERTY_EDITOR (gconf_peditor_new_string (
+	gconf_peditor_new_string (
 			NULL, SECURE_PROXY_HOST_KEY, WID ("secure_host_entry"),
 			"conv-from-widget-cb", extract_proxy_host,
-			NULL));
-	peditor = GCONF_PROPERTY_EDITOR (gconf_peditor_new_integer (
+			NULL);
+	gconf_peditor_new_integer (
 			NULL, SECURE_PROXY_PORT_KEY, WID ("secure_port_spinbutton"), 
-			NULL));
+			NULL);
 
 	/* Ftp */
  	port_value = gconf_client_get_int (client, FTP_PROXY_PORT_KEY, NULL);
 	gtk_spin_button_set_value (GTK_SPIN_BUTTON (WID ("ftp_port_spinbutton")), (gdouble) port_value);
-	peditor = GCONF_PROPERTY_EDITOR (gconf_peditor_new_string (
+	gconf_peditor_new_string (
 			NULL, FTP_PROXY_HOST_KEY, WID ("ftp_host_entry"),
 			"conv-from-widget-cb", extract_proxy_host,
-			NULL));
-	peditor = GCONF_PROPERTY_EDITOR (gconf_peditor_new_integer (
+			NULL);
+	gconf_peditor_new_integer (
 			NULL, FTP_PROXY_PORT_KEY, WID ("ftp_port_spinbutton"), 
-			NULL));
+			NULL);
 
 	/* Socks */
  	port_value = gconf_client_get_int (client, SOCKS_PROXY_PORT_KEY, NULL);
 	gtk_spin_button_set_value (GTK_SPIN_BUTTON (WID ("socks_port_spinbutton")), (gdouble) port_value);
-	peditor = GCONF_PROPERTY_EDITOR (gconf_peditor_new_string (
+	gconf_peditor_new_string (
 			NULL, SOCKS_PROXY_HOST_KEY, WID ("socks_host_entry"),
 			"conv-from-widget-cb", extract_proxy_host,
-			NULL));
-	peditor = GCONF_PROPERTY_EDITOR (gconf_peditor_new_integer (
+			NULL);
+	gconf_peditor_new_integer (
 			NULL, SOCKS_PROXY_PORT_KEY, WID ("socks_port_spinbutton"), 
-			NULL));
+			NULL);
 
 	/* Autoconfiguration */
-	peditor = GCONF_PROPERTY_EDITOR (gconf_peditor_new_string (
+	gconf_peditor_new_string (
 			NULL, PROXY_AUTOCONFIG_URL_KEY, WID ("autoconfig_entry"),
-			NULL));
+			NULL);
 
 	g_signal_connect (WID ("network_dialog"), "response",
 			  G_CALLBACK (cb_dialog_response), NULL);

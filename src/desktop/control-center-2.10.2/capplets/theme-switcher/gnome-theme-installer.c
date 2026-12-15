@@ -50,8 +50,8 @@ cleanup_tmp_dir(theme_properties *theme_props)
 	
 	if (gnome_vfs_remove_directory (theme_props->target_tmp_dir) == GNOME_VFS_ERROR_DIRECTORY_NOT_EMPTY) {
 		list = g_list_prepend (NULL, gnome_vfs_uri_new (theme_props->target_tmp_dir));
-		gnome_vfs_xfer_delete_list (list, GNOME_VFS_XFER_RECURSIVE,
-					GNOME_VFS_XFER_ERROR_MODE_ABORT, NULL, NULL);
+		gnome_vfs_xfer_delete_list (list, GNOME_VFS_XFER_ERROR_MODE_ABORT,
+					GNOME_VFS_XFER_RECURSIVE, NULL, NULL);
 		gnome_vfs_uri_list_free(list);
 	}
 }
@@ -70,21 +70,34 @@ file_theme_type(gchar *dir)
 	src_uri = gnome_vfs_uri_new (filename);
 	if (gnome_vfs_uri_exists(src_uri)) {
 		uri = gnome_vfs_get_uri_from_local_path (filename);
-		gnome_vfs_read_entire_file (uri,&file_size,&file_contents);
-		
-		pattern = g_pattern_spec_new ("*[Icon Theme]*");
-		if (g_pattern_match_string(pattern,file_contents)) {
-			g_free (filename);
-			gnome_vfs_uri_unref (src_uri);
-			return THEME_ICON;
+		if (gnome_vfs_read_entire_file (uri, &file_size, &file_contents) == GNOME_VFS_OK) {
+			gchar *nul_contents = g_strndup (file_contents, (gsize) file_size);
+			gboolean is_icon, is_gnome;
+
+			g_free (file_contents);
+			pattern = g_pattern_spec_new ("*[Icon Theme]*");
+			is_icon = g_pattern_spec_match_string (pattern, nul_contents);
+			g_pattern_spec_free (pattern);
+			if (is_icon) {
+				g_free (nul_contents);
+				g_free (uri);
+				g_free (filename);
+				gnome_vfs_uri_unref (src_uri);
+				return THEME_ICON;
+			}
+
+			pattern = g_pattern_spec_new ("*[X-GNOME-Metatheme]*");
+			is_gnome = g_pattern_spec_match_string (pattern, nul_contents);
+			g_pattern_spec_free (pattern);
+			g_free (nul_contents);
+			if (is_gnome) {
+				g_free (uri);
+				g_free (filename);
+				gnome_vfs_uri_unref (src_uri);
+				return THEME_GNOME;
+			}
 		}
-		
-		pattern = g_pattern_spec_new ("*[X-GNOME-Metatheme]*");
-		if (g_pattern_match_string(pattern,file_contents)) {
-			g_free (filename);
-			gnome_vfs_uri_unref (src_uri);
-			return THEME_GNOME;
-		}
+		g_free (uri);
 	}
 	g_free (filename);	
 	gnome_vfs_uri_unref (src_uri);
@@ -96,6 +109,7 @@ file_theme_type(gchar *dir)
 		gnome_vfs_uri_unref (src_uri);
 		return THEME_GTK;
 	}
+	gnome_vfs_uri_unref (src_uri);
 	
 	filename = g_strdup_printf ("%s/metacity-1/metacity-theme-1.xml",dir);
 	src_uri = gnome_vfs_uri_new (filename);
@@ -104,6 +118,7 @@ file_theme_type(gchar *dir)
 		gnome_vfs_uri_unref (src_uri);
 		return THEME_METACITY;
 	}
+	gnome_vfs_uri_unref (src_uri);
 	
 	
 	filename = g_strdup_printf ("%s/configure.in",dir);
@@ -113,6 +128,7 @@ file_theme_type(gchar *dir)
 		gnome_vfs_uri_unref (src_uri);
 		return THEME_ENGINE;
 	}
+	gnome_vfs_uri_unref (src_uri);
 	
 	return THEME_INVALID;
 }
@@ -139,21 +155,14 @@ static gboolean
 transfer_done_targz_idle_cb (gpointer data)
 {
 	int status;
-	gchar *command, *filename;
 	theme_properties *theme_props = data;
-		
-	/* this should be something more clever and nonblocking */
-	filename = g_shell_quote(theme_props->filename);
-	command = g_strdup_printf ("sh -c 'cd \"%s\"; /bin/gzip -d -c < \"%s\" | /bin/tar xf - '",
-				    theme_props->target_tmp_dir, filename);
-	g_free(filename);
-	if (g_spawn_command_line_sync (command, NULL, NULL, &status, NULL) && status == 0) {
-		g_free (command);
-		return TRUE;
-	} else {	
-		g_free (command);
-		return FALSE;
-	}
+	gchar *argv[] = {
+		"/bin/sh", "-c",
+		"cd \"$1\" && gzip -d -c < \"$2\" | tar xf -",
+		"sh", theme_props->target_tmp_dir, theme_props->filename, NULL
+	};
+
+	return g_spawn_sync (NULL, argv, NULL, 0, NULL, NULL, NULL, NULL, &status, NULL) && status == 0;
 }
 
 
@@ -171,21 +180,14 @@ static gboolean
 transfer_done_tarbz2_idle_cb (gpointer data)
 {
 	int status;
-	gchar *command, *filename;
 	theme_properties *theme_props = data;
-	
-	filename = g_shell_quote(theme_props->filename);
-	/* this should be something more clever and nonblocking */
-	command = g_strdup_printf ("sh -c 'cd \"%s\"; /usr/bin/bzip2 -d -c < \"%s\" | /bin/tar xf - '",
-				   theme_props->target_tmp_dir, filename);
-	g_free (filename);
-	if (g_spawn_command_line_sync (command, NULL, NULL, &status, NULL) && status == 0) {
-		g_free (command);
-		return TRUE;
-	} else {
-		g_free (command);
-		return FALSE;
-	}
+	gchar *argv[] = {
+		"/bin/sh", "-c",
+		"cd \"$1\" && bzip2 -d -c < \"$2\" | tar xf -",
+		"sh", theme_props->target_tmp_dir, theme_props->filename, NULL
+	};
+
+	return g_spawn_sync (NULL, argv, NULL, 0, NULL, NULL, NULL, NULL, &status, NULL) && status == 0;
 }
 
 static void
@@ -193,7 +195,8 @@ transfer_done_cb (GtkWidget *dlg, gchar *path)
 {
 	GtkWidget *dialog;
 	int len = strlen (path);
-	gchar *command,**dir, *first_line, *filename;
+	const gchar *list_script;
+	gchar **dir, *first_line = NULL;
 	int status,theme_type;
 	theme_properties *theme_props;
 	GnomeVFSURI *theme_source_dir, *theme_dest_dir;
@@ -208,17 +211,11 @@ transfer_done_cb (GtkWidget *dlg, gchar *path)
 		
 	
 	if (path && len > 7 && ( (!strcmp (path + len - 7, ".tar.gz")) || (!strcmp (path + len - 4, ".tgz")) )) {
-		filename = g_shell_quote (path);
-		command = g_strdup_printf ("sh -c '/bin/gzip -d -c < \"%s\" | /bin/tar ft -  | head -1'",
-					    filename);
+		list_script = "gzip -d -c < \"$1\" | tar ft - | head -1";
 		theme_props->filetype=TARGZ;
-		g_free (filename);
 	} else if (path && len > 8 && !strcmp (path + len - 8, ".tar.bz2")) {
-		filename = g_shell_quote (path);
-		command = g_strdup_printf ("sh -c '/usr/bin/bzip2 -d -c < \"%s\" | /bin/tar ft - | head -1'",
-					    filename);
+		list_script = "bzip2 -d -c < \"$1\" | tar ft - | head -1";
 		theme_props->filetype=TARBZ;
-		g_free (filename);
 	} else {
 		dialog = gtk_message_dialog_new (NULL,
 						GTK_DIALOG_MODAL,
@@ -244,7 +241,6 @@ transfer_done_cb (GtkWidget *dlg, gchar *path)
 						_("Failed to create temporary directory"));
 		gtk_dialog_run (GTK_DIALOG (dialog));
 		gtk_widget_destroy (dialog);			
-		g_free (command);
 		g_free (theme_props->target_tmp_dir);
 		g_free (theme_props);
 		return;	
@@ -254,7 +250,8 @@ transfer_done_cb (GtkWidget *dlg, gchar *path)
 	theme_props->filename=g_strdup(path);
 	
 	if (theme_props->filetype == TARBZ ) {
-		if (!g_file_test ("/usr/bin/bzip2", G_FILE_TEST_EXISTS)) {
+		gchar *bzip2_bin = g_find_program_in_path ("bzip2");
+		if (bzip2_bin == NULL) {
 			GtkWidget *dialog;
 				
 			dialog = gtk_message_dialog_new (NULL,
@@ -265,12 +262,12 @@ transfer_done_cb (GtkWidget *dlg, gchar *path)
 			gtk_dialog_run (GTK_DIALOG (dialog));
 			gtk_widget_destroy (dialog);
 			gnome_vfs_unlink(path);			
-			g_free (command);
 			g_free (theme_props->target_tmp_dir);
 			g_free (theme_props->filename);
 			g_free (theme_props);
 			return;	
 		}
+		g_free (bzip2_bin);
 		
 		if (!transfer_done_tarbz2_idle_cb(theme_props)) {
 			GtkWidget *dialog;
@@ -286,13 +283,13 @@ transfer_done_cb (GtkWidget *dlg, gchar *path)
 			g_free (theme_props->target_tmp_dir);
 			g_free (theme_props->filename);
 			g_free (theme_props);
-			g_free (command);
 			return;	
 		}
 	}
 	
 	if (theme_props->filetype == TARGZ ) {
-		if (!g_file_test ("/bin/gzip", G_FILE_TEST_EXISTS)) {
+		gchar *gzip_bin = g_find_program_in_path ("gzip");
+		if (gzip_bin == NULL) {
 			GtkWidget *dialog;
 
 			dialog = gtk_message_dialog_new (NULL,
@@ -303,12 +300,12 @@ transfer_done_cb (GtkWidget *dlg, gchar *path)
 			gtk_dialog_run (GTK_DIALOG (dialog));
 			gtk_widget_destroy (dialog);
 			gnome_vfs_unlink(path);
-			g_free (command);
 			g_free (theme_props->target_tmp_dir);
 			g_free (theme_props->filename);
 			g_free (theme_props);
 			return;	
 		}
+		g_free (gzip_bin);
 		if (!transfer_done_targz_idle_cb(theme_props)) {
 			GtkWidget *dialog;
 				
@@ -323,114 +320,111 @@ transfer_done_cb (GtkWidget *dlg, gchar *path)
 			g_free (theme_props->target_tmp_dir);
 			g_free (theme_props->filename);
 			g_free (theme_props);
-			g_free (command);
 			return;	
 		}	
 	}
 	
 	/* What type of theme it is ? */	
-	if (g_spawn_command_line_sync (command, &first_line, NULL, &status, NULL) && status == 0) {
-		dir = g_strsplit(g_strchomp(first_line),"/",0);
-		theme_props->theme_tmp_dir=g_build_filename(theme_props->target_tmp_dir,dir[0],NULL);
-		
-		theme_type = file_theme_type(theme_props->theme_tmp_dir);
-		gnome_vfs_unlink (theme_props->filename); 
-		if (theme_type == THEME_ICON) {
-			theme_props->target_dir=g_strdup_printf("%s/.icons/%s",g_get_home_dir(),dir[0]);	
-			theme_props->user_message=g_strdup_printf(_("Icon Theme %s correctly installed.\nYou can select it in the theme details."),dir[0]);
-		} else if (theme_type == THEME_GNOME) {
-			theme_props->target_dir = g_strdup_printf("%s/.themes/%s",g_get_home_dir(),dir[0]);
-			theme_props->user_message=g_strdup_printf(_("Gnome Theme %s correctly installed"),dir[0]);
-		} else if (theme_type == THEME_METACITY) {
-			theme_props->target_dir = g_strdup_printf("%s/.themes/%s",g_get_home_dir(),dir[0]);
-			theme_props->user_message=g_strdup_printf(_("Windows Border Theme %s correctly installed.\nYou can select it in the theme details."),dir[0]);
-		} else if (theme_type == THEME_GTK) {
-			theme_props->target_dir = g_strdup_printf("%s/.themes/%s",g_get_home_dir(),dir[0]);
-			theme_props->user_message=g_strdup_printf(_("Controls Theme %s correctly installed.\nYou can select it in the theme details."),dir[0]);
-		} else if (theme_type == THEME_ENGINE) {
-			GtkWidget *dialog;
+	{
+		gchar *list_argv[] = { "/bin/sh", "-c", (gchar *) list_script, "sh", path, NULL };
+		if (g_spawn_sync (NULL, list_argv, NULL, 0, NULL, NULL, &first_line, NULL, &status, NULL) && status == 0) {
+			dir = g_strsplit(g_strchomp(first_line),"/",0);
+			g_free (first_line);
+			theme_props->theme_tmp_dir=g_build_filename(theme_props->target_tmp_dir,dir[0],NULL);
+			
+			theme_type = file_theme_type(theme_props->theme_tmp_dir);
+			gnome_vfs_unlink (theme_props->filename); 
+			if (theme_type == THEME_ICON) {
+				theme_props->target_dir=g_strdup_printf("%s/.icons/%s",g_get_home_dir(),dir[0]);	
+				theme_props->user_message=g_strdup_printf(_("Icon Theme %s correctly installed.\nYou can select it in the theme details."),dir[0]);
+			} else if (theme_type == THEME_GNOME) {
+				theme_props->target_dir = g_strdup_printf("%s/.themes/%s",g_get_home_dir(),dir[0]);
+				theme_props->user_message=g_strdup_printf(_("Gnome Theme %s correctly installed"),dir[0]);
+			} else if (theme_type == THEME_METACITY) {
+				theme_props->target_dir = g_strdup_printf("%s/.themes/%s",g_get_home_dir(),dir[0]);
+				theme_props->user_message=g_strdup_printf(_("Windows Border Theme %s correctly installed.\nYou can select it in the theme details."),dir[0]);
+			} else if (theme_type == THEME_GTK) {
+				theme_props->target_dir = g_strdup_printf("%s/.themes/%s",g_get_home_dir(),dir[0]);
+				theme_props->user_message=g_strdup_printf(_("Controls Theme %s correctly installed.\nYou can select it in the theme details."),dir[0]);
+			} else if (theme_type == THEME_ENGINE) {
+				GtkWidget *dialog;
 
-			dialog = gtk_message_dialog_new (NULL,
-			  	       GTK_DIALOG_MODAL,
-				       GTK_MESSAGE_ERROR,
-				       GTK_BUTTONS_OK,
-				       _("The theme is an engine. You need to compile the theme."));
-			gtk_dialog_run (GTK_DIALOG (dialog));
-			gtk_widget_destroy (dialog);
-			cleanup_tmp_dir(theme_props);
+				dialog = gtk_message_dialog_new (NULL,
+					       GTK_DIALOG_MODAL,
+					       GTK_MESSAGE_ERROR,
+					       GTK_BUTTONS_OK,
+					       _("The theme is an engine. You need to compile the theme."));
+				gtk_dialog_run (GTK_DIALOG (dialog));
+				gtk_widget_destroy (dialog);
+				cleanup_tmp_dir(theme_props);
+				g_strfreev (dir);
+				g_free (theme_props->target_tmp_dir);
+				g_free (theme_props->filename);
+				g_free (theme_props->theme_tmp_dir);
+				g_free (theme_props);
+				return;	
+			} else {
+				GtkWidget *dialog;
+					
+				dialog = gtk_message_dialog_new (NULL,
+					       GTK_DIALOG_MODAL,
+					       GTK_MESSAGE_ERROR,
+					       GTK_BUTTONS_OK,
+					       _("The file format is invalid"));
+				gtk_dialog_run (GTK_DIALOG (dialog));
+				gtk_widget_destroy (dialog);
+				cleanup_tmp_dir(theme_props);
+				g_strfreev (dir);
+				g_free (theme_props->target_tmp_dir);
+				g_free (theme_props->filename);
+				g_free (theme_props->theme_tmp_dir);
+				g_free (theme_props);
+				return;	
+			}
+			g_strfreev (dir);
+			/* Move the Dir to the target dir */
+			theme_source_dir = gnome_vfs_uri_new (theme_props->theme_tmp_dir);
+			theme_dest_dir = gnome_vfs_uri_new (theme_props->target_dir);
+			
+			if (gnome_vfs_xfer_uri (theme_source_dir,theme_dest_dir,
+									GNOME_VFS_XFER_DELETE_ITEMS | GNOME_VFS_XFER_RECURSIVE | GNOME_VFS_XFER_REMOVESOURCE,
+									GNOME_VFS_XFER_ERROR_MODE_ABORT,
+									GNOME_VFS_XFER_OVERWRITE_MODE_REPLACE,
+									NULL,NULL) != GNOME_VFS_OK) {
+				GtkWidget *dialog;
+					
+				dialog = gtk_message_dialog_new (NULL,
+							GTK_DIALOG_MODAL,
+							GTK_MESSAGE_ERROR,
+							GTK_BUTTONS_OK,
+							_("Installation Failed"));
+				gtk_dialog_run (GTK_DIALOG (dialog));
+				gtk_widget_destroy (dialog);
+			} else {
+				GtkWidget *dialog;
+							
+				dialog = gtk_message_dialog_new (NULL,
+					       GTK_DIALOG_MODAL,
+					       GTK_MESSAGE_INFO,
+					       GTK_BUTTONS_OK,
+					       "%s",
+					       theme_props->user_message );
+				gtk_dialog_run (GTK_DIALOG (dialog));
+				gtk_widget_destroy (dialog);
+			}
+			gnome_vfs_uri_unref (theme_source_dir);
+			gnome_vfs_uri_unref (theme_dest_dir);
+			cleanup_tmp_dir (theme_props);
 			g_free (theme_props->target_tmp_dir);
 			g_free (theme_props->filename);
 			g_free (theme_props->theme_tmp_dir);
+			g_free (theme_props->target_dir);
+			g_free (theme_props->user_message);
 			g_free (theme_props);
-			g_free (command);
-			return;	
-		} else {
-			GtkWidget *dialog;
-				
-			dialog = gtk_message_dialog_new (NULL,
-			  	       GTK_DIALOG_MODAL,
-				       GTK_MESSAGE_ERROR,
-				       GTK_BUTTONS_OK,
-				       _("The file format is invalid"));
-			gtk_dialog_run (GTK_DIALOG (dialog));
-			gtk_widget_destroy (dialog);
-                        g_free (theme_props->target_tmp_dir);
-                        g_free (theme_props->filename);
-                        g_free (theme_props->theme_tmp_dir);
-                        g_free (theme_props);
-			g_free (command);
-			return;	
+			return;
 		}
-		/* Move the Dir to the target dir */
-		theme_source_dir = gnome_vfs_uri_new (theme_props->theme_tmp_dir);
-		theme_dest_dir = gnome_vfs_uri_new (theme_props->target_dir);
-		
-		if (gnome_vfs_xfer_uri (theme_source_dir,theme_dest_dir,
-								GNOME_VFS_XFER_DELETE_ITEMS | GNOME_VFS_XFER_RECURSIVE | GNOME_VFS_XFER_REMOVESOURCE,
-								GNOME_VFS_XFER_ERROR_MODE_ABORT,
-								GNOME_VFS_XFER_OVERWRITE_MODE_REPLACE,
-								NULL,NULL) != GNOME_VFS_OK) {
-			GtkWidget *dialog;
-				
-			dialog = gtk_message_dialog_new (NULL,
-						GTK_DIALOG_MODAL,
-						GTK_MESSAGE_ERROR,
-						GTK_BUTTONS_OK,
-						_("Installation Failed"));
-			gtk_dialog_run (GTK_DIALOG (dialog));
-			gtk_widget_destroy (dialog);
-			cleanup_tmp_dir(theme_props);
-                        g_free (theme_props->target_tmp_dir);
-                        g_free (theme_props->filename);
-                        g_free (theme_props->theme_tmp_dir);
-			g_free (theme_props->target_dir);
-			g_free (theme_props->user_message);
-                        g_free (theme_props);
-			g_free (command);
-			return;	
-		} else {
-			GtkWidget *dialog;
-						
-			dialog = gtk_message_dialog_new (NULL,
-			  	       GTK_DIALOG_MODAL,
-				       GTK_MESSAGE_INFO,
-				       GTK_BUTTONS_OK,
-				       theme_props->user_message );
-			gtk_dialog_run (GTK_DIALOG (dialog));
-			gtk_widget_destroy (dialog);
-			cleanup_tmp_dir (theme_props);			
-                        g_free (theme_props->target_tmp_dir);
-                        g_free (theme_props->filename);
-                        g_free (theme_props->theme_tmp_dir);
-			g_free (theme_props->target_dir);
-			g_free (theme_props->user_message);
-                        g_free (theme_props);
-			g_free (command);
-			return;	
-		}
-		
+		g_free (first_line);
 	}
-	g_free (command);
 	g_free (theme_props->target_tmp_dir);
 	g_free (theme_props->filename);
 	g_free (theme_props);

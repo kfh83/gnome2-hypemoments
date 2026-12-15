@@ -147,7 +147,8 @@ toolbar_detachable_cb (GConfPropertyEditor *peditor,
 		       GConfValue          *value,
 		       GladeXML            *dialog)
 {
-  show_handlebar (dialog, gconf_value_get_bool (value));
+  if (value != NULL && value->type == GCONF_VALUE_BOOL)
+    show_handlebar (dialog, gconf_value_get_bool (value));
 }
 
 static void
@@ -156,7 +157,8 @@ toolbar_style_cb (GConfPropertyEditor *peditor,
 		  GConfValue          *value,
 		  GladeXML            *dialog)
 {
-  set_toolbar_style (dialog, gconf_value_get_string (value));
+  if (value != NULL && value->type == GCONF_VALUE_STRING)
+    set_toolbar_style (dialog, gconf_value_get_string (value));
 }
 
 static void
@@ -193,9 +195,12 @@ set_have_icons (GladeXML *dialog, gboolean value)
       else
 	{
 	  image = gtk_image_menu_item_get_image (item);
-	  g_object_set_data (G_OBJECT (item), "image", image);
-	  g_object_ref (image);
-	  gtk_image_menu_item_set_image (item, NULL);
+	  if (image != NULL)
+	    {
+	      g_object_set_data (G_OBJECT (item), "image", image);
+	      g_object_ref (image);
+	      gtk_image_menu_item_set_image (item, NULL);
+	    }
 	}
     }
 }
@@ -206,7 +211,8 @@ menus_have_icons_cb (GConfPropertyEditor *peditor,
 		     GConfValue          *value,
 		     GladeXML            *dialog)
 {
-  set_have_icons (dialog, gconf_value_get_bool (value));
+  if (value != NULL && value->type == GCONF_VALUE_BOOL)
+    set_have_icons (dialog, gconf_value_get_bool (value));
 }
 
 static gint

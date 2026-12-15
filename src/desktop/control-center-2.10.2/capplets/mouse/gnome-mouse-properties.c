@@ -47,6 +47,7 @@
  */
 typedef struct { GtkCheckButton parent; } MouseCappletCheckButton;
 typedef struct { GtkCheckButtonClass parent; } MouseCappletCheckButtonClass;
+static GType mouse_capplet_check_button_get_type (void);
 GNOME_CLASS_BOILERPLATE (MouseCappletCheckButton, mouse_capplet_check_button,
 			 GtkCheckButton, GTK_TYPE_CHECK_BUTTON)
 static void mouse_capplet_check_button_instance_init (MouseCappletCheckButton *obj) { }
@@ -305,7 +306,7 @@ get_legacy_settings (void)
 
 struct test_data_t 
 {
-	gint *timeout_id;
+	guint *timeout_id;
 	GtkWidget *image;
 };
 
@@ -331,7 +332,7 @@ event_box_button_press_event (GtkWidget   *widget,
 			      GdkEventButton *event,
 			      GConfChangeSet *changeset)
 {
-	gint                       double_click_time;
+	guint                      double_click_time;
 	GConfValue                *value;
 	static struct test_data_t  data;
 	static guint               test_on_timeout_id     = 0;
@@ -545,11 +546,9 @@ setup_dialog (GladeXML *dialog, GConfChangeSet *changeset)
 	gchar             *cursor_font;
 	gchar             *font_path;
 	gchar             *cursor_string;
-	gboolean           found_default;
 	gchar             *message;
 
 	program = gnome_program_get ();
-	found_default = FALSE;
 	
 	/* Buttons page */
 	/* Left-handed toggle */
@@ -611,7 +610,6 @@ setup_dialog (GladeXML *dialog, GConfChangeSet *changeset)
 	gtk_list_store_append (GTK_LIST_STORE (model), &iter);
 	if (cursor_font == NULL) {
 		cursor_string = g_strdup_printf ("<b>%s</b>\n%s", _("Default Cursor - Current"), _("The default cursor that ships with X"));
-		found_default = TRUE;
 	} else {
 		cursor_string = g_strdup_printf ("<b>%s</b>\n%s", _("Default Cursor"), _("The default cursor that ships with X"));
 	}
@@ -632,7 +630,6 @@ setup_dialog (GladeXML *dialog, GConfChangeSet *changeset)
 	gtk_list_store_append (GTK_LIST_STORE (model), &iter);
 	if (cursor_font && ! strcmp (cursor_font, font_path)) {
 		cursor_string = g_strdup_printf ("<b>%s</b>\n%s", _("White Cursor - Current"), _("The default cursor inverted"));
-		found_default = TRUE;
 	} else {
 		cursor_string = g_strdup_printf ("<b>%s</b>\n%s", _("White Cursor"), _("The default cursor inverted"));
 	}
@@ -654,7 +651,6 @@ setup_dialog (GladeXML *dialog, GConfChangeSet *changeset)
 	gtk_list_store_append (GTK_LIST_STORE (model), &iter);
 	if (cursor_font && ! strcmp (cursor_font, font_path)) {
 		cursor_string = g_strdup_printf ("<b>%s</b>\n%s", _("Large Cursor - Current"), _("Large version of normal cursor"));
-		found_default = TRUE;
 	} else {
 		cursor_string = g_strdup_printf ("<b>%s</b>\n%s", _("Large Cursor"), _("Large version of normal cursor"));
 	}
@@ -676,7 +672,6 @@ setup_dialog (GladeXML *dialog, GConfChangeSet *changeset)
 	gtk_list_store_append (GTK_LIST_STORE (model), &iter);
 	if (cursor_font && ! strcmp (cursor_font, font_path)) {
 		cursor_string = g_strdup_printf ("<b>%s</b>\n%s", _("Large White Cursor - Current"), _("Large version of white cursor"));
-		found_default = TRUE;
 	} else {
 		cursor_string = g_strdup_printf ("<b>%s</b>\n%s", _("Large White Cursor"), _("Large version of white cursor"));
 	}

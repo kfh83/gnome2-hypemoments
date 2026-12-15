@@ -325,6 +325,7 @@ gnome_theme_read_meta_theme (GnomeVFSURI *meta_theme_uri)
      str = gnome_desktop_item_get_localestring (meta_theme_ditem, GNOME_DESKTOP_ITEM_NAME);
      if (!str) /* shouldn't reach */
        {
+         gnome_desktop_item_unref (meta_theme_ditem);
          gnome_theme_meta_info_free (meta_theme_info);
          return NULL;
        }
@@ -345,6 +346,7 @@ gnome_theme_read_meta_theme (GnomeVFSURI *meta_theme_uri)
   str = gnome_desktop_item_get_string (meta_theme_ditem, GTK_THEME_KEY);
   if (str == NULL)
     {
+      gnome_desktop_item_unref (meta_theme_ditem);
       gnome_theme_meta_info_free (meta_theme_info);
       return NULL;
     }
@@ -353,6 +355,7 @@ gnome_theme_read_meta_theme (GnomeVFSURI *meta_theme_uri)
   str = gnome_desktop_item_get_string (meta_theme_ditem, METACITY_THEME_KEY);
   if (str == NULL)
     {
+      gnome_desktop_item_unref (meta_theme_ditem);
       gnome_theme_meta_info_free (meta_theme_info);
       return NULL;
     }
@@ -361,6 +364,7 @@ gnome_theme_read_meta_theme (GnomeVFSURI *meta_theme_uri)
   str = gnome_desktop_item_get_string (meta_theme_ditem, ICON_THEME_KEY);
   if (str == NULL)
     {
+      gnome_desktop_item_unref (meta_theme_ditem);
       gnome_theme_meta_info_free (meta_theme_info);
       return NULL;
     }
@@ -1589,7 +1593,6 @@ gnome_theme_init (gboolean *monitor_not_added)
   gchar *top_theme_dir_string;
   gboolean real_monitor_not_added = FALSE;
   static gboolean initted = FALSE;
-  GnomeVFSResult result;
   const gchar *gtk_data_dir;
   if (initted)
     return;
@@ -1605,12 +1608,25 @@ gnome_theme_init (gboolean *monitor_not_added)
 
 
   /* Add all the toplevel theme dirs. */
-  /* $datadir/themes */
+  /* system GTK theme dir */
   top_theme_dir_string = gtk_rc_get_theme_dir ();
   top_theme_dir_uri = gnome_vfs_uri_new (top_theme_dir_string);
-  result = add_top_theme_dir_monitor (top_theme_dir_uri, &real_monitor_not_added, 1, NULL);
-  g_free (top_theme_dir_string);
+  add_top_theme_dir_monitor (top_theme_dir_uri, &real_monitor_not_added, 2, NULL);
   gnome_vfs_uri_unref (top_theme_dir_uri);
+
+  /* $datadir/themes (prefix themes) */
+  {
+    gchar *prefix_theme_dir = g_build_filename (DATADIR, "themes", NULL);
+    if (strcmp (prefix_theme_dir, top_theme_dir_string) != 0 &&
+        g_file_test (prefix_theme_dir, G_FILE_TEST_IS_DIR))
+      {
+        top_theme_dir_uri = gnome_vfs_uri_new (prefix_theme_dir);
+        add_top_theme_dir_monitor (top_theme_dir_uri, &real_monitor_not_added, 1, NULL);
+        gnome_vfs_uri_unref (top_theme_dir_uri);
+      }
+    g_free (prefix_theme_dir);
+  }
+  g_free (top_theme_dir_string);
 
   /* ~/.themes */
   top_theme_dir_string  = g_build_filename (g_get_home_dir (), ".themes", NULL);
@@ -1618,15 +1634,16 @@ gnome_theme_init (gboolean *monitor_not_added)
   g_free (top_theme_dir_string);
   if (!gnome_vfs_uri_exists (top_theme_dir_uri))
     gnome_vfs_make_directory_for_uri (top_theme_dir_uri, 0775);
-  result = add_top_theme_dir_monitor (top_theme_dir_uri, &real_monitor_not_added, 0, NULL);
+  add_top_theme_dir_monitor (top_theme_dir_uri, &real_monitor_not_added, 0, NULL);
   gnome_vfs_uri_unref (top_theme_dir_uri);
 
-  /* The weird /usr/share/icons */
-  top_theme_dir_uri = gnome_vfs_uri_new ("/usr/share/icons");
-  if (!gnome_vfs_uri_exists (top_theme_dir_uri))
-    gnome_vfs_make_directory_for_uri (top_theme_dir_uri, 0775);
-  result = add_top_icon_theme_dir_monitor (top_theme_dir_uri, &real_monitor_not_added, 2, NULL);
-  gnome_vfs_uri_unref (top_theme_dir_uri);
+  /* /usr/share/icons */
+  if (g_file_test ("/usr/share/icons", G_FILE_TEST_IS_DIR))
+    {
+      top_theme_dir_uri = gnome_vfs_uri_new ("/usr/share/icons");
+      add_top_icon_theme_dir_monitor (top_theme_dir_uri, &real_monitor_not_added, 3, NULL);
+      gnome_vfs_uri_unref (top_theme_dir_uri);
+    }
 
   /* $datadir/icons */
   gtk_data_dir = g_getenv ("GTK_DATA_PREFIX");
@@ -1636,15 +1653,26 @@ gnome_theme_init (gboolean *monitor_not_added)
     }
   else
     {
-      top_theme_dir_string = g_build_filename (INSTALL_PREFIX, "share", "icons", NULL);
+      top_theme_dir_string = g_build_filename (DATADIR, "icons", NULL);
     }
-  top_theme_dir_uri = gnome_vfs_uri_new (top_theme_dir_string);
+  if (strcmp (top_theme_dir_string, "/usr/share/icons") != 0 &&
+      g_file_test (top_theme_dir_string, G_FILE_TEST_IS_DIR))
+    {
+      top_theme_dir_uri = gnome_vfs_uri_new (top_theme_dir_string);
+      add_top_icon_theme_dir_monitor (top_theme_dir_uri, &real_monitor_not_added, 2, NULL);
+      gnome_vfs_uri_unref (top_theme_dir_uri);
+    }
   g_free (top_theme_dir_string);
 
-  if (!gnome_vfs_uri_exists (top_theme_dir_uri))
-    gnome_vfs_make_directory_for_uri (top_theme_dir_uri, 0775);
-  result = add_top_icon_theme_dir_monitor (top_theme_dir_uri, &real_monitor_not_added, 1, NULL);
-  gnome_vfs_uri_unref (top_theme_dir_uri);
+  /* $XDG_DATA_HOME/icons (includes gnome-icon-theme-bridge themes) */
+  top_theme_dir_string = g_build_filename (g_get_user_data_dir (), "icons", NULL);
+  if (g_file_test (top_theme_dir_string, G_FILE_TEST_IS_DIR))
+    {
+      top_theme_dir_uri = gnome_vfs_uri_new (top_theme_dir_string);
+      add_top_icon_theme_dir_monitor (top_theme_dir_uri, &real_monitor_not_added, 1, NULL);
+      gnome_vfs_uri_unref (top_theme_dir_uri);
+    }
+  g_free (top_theme_dir_string);
 
   /* ~/.icons */
   top_theme_dir_string  = g_build_filename (g_get_home_dir (), ".icons", NULL);
@@ -1653,7 +1681,7 @@ gnome_theme_init (gboolean *monitor_not_added)
 
   if (!gnome_vfs_uri_exists (top_theme_dir_uri))
     gnome_vfs_make_directory_for_uri (top_theme_dir_uri, 0775);
-  result = add_top_icon_theme_dir_monitor (top_theme_dir_uri, &real_monitor_not_added, 0, NULL);
+  add_top_icon_theme_dir_monitor (top_theme_dir_uri, &real_monitor_not_added, 0, NULL);
   gnome_vfs_uri_unref (top_theme_dir_uri);
 
   /* done */
@@ -1664,18 +1692,3 @@ gnome_theme_init (gboolean *monitor_not_added)
     *monitor_not_added = real_monitor_not_added;
 }
 
-#if 0
-int
-main (int argc, char *argv[])
-{
-  gtk_init (&argc, &argv);
-  gnome_vfs_init ();
-  gboolean monitor_not_added = FALSE;
-
-  gnome_theme_init (&monitor_not_added);
-
-  gtk_main ();
-
-  return 0;
-}
-#endif

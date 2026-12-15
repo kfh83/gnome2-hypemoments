@@ -78,10 +78,11 @@ static guint peditor_signals[LAST_SIGNAL];
 
 static GObjectClass *parent_class;
 
-static void gconf_property_editor_init        (GConfPropertyEditor      *gconf_property_editor,
-					       GConfPropertyEditorClass *class);
-static void gconf_property_editor_class_init  (GConfPropertyEditorClass *class);
-static void gconf_property_editor_base_init   (GConfPropertyEditorClass *class);
+static void gconf_property_editor_init        (GTypeInstance *instance,
+					       gpointer       g_class);
+static void gconf_property_editor_class_init  (gpointer       g_class,
+					       gpointer       class_data);
+static void gconf_property_editor_base_init   (gpointer       g_class);
 
 static void gconf_property_editor_set_prop    (GObject      *object, 
 					       guint         prop_id,
@@ -111,14 +112,14 @@ gconf_property_editor_get_type (void)
 	if (!gconf_property_editor_type) {
 		GTypeInfo gconf_property_editor_info = {
 			sizeof (GConfPropertyEditorClass),
-			(GBaseInitFunc) gconf_property_editor_base_init,
+			gconf_property_editor_base_init,
 			NULL, /* GBaseFinalizeFunc */
-			(GClassInitFunc) gconf_property_editor_class_init,
+			gconf_property_editor_class_init,
 			NULL, /* GClassFinalizeFunc */
 			NULL, /* user-supplied data */
 			sizeof (GConfPropertyEditor),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) gconf_property_editor_init,
+			gconf_property_editor_init,
 			NULL
 		};
 
@@ -139,9 +140,10 @@ gconf_property_editor_conv_default (GConfPropertyEditor *peditor,
 }
 
 static void
-gconf_property_editor_init (GConfPropertyEditor      *gconf_property_editor,
-			    GConfPropertyEditorClass *class)
+gconf_property_editor_init (GTypeInstance *instance,
+			    gpointer       g_class)
 {
+	GConfPropertyEditor *gconf_property_editor = GCONF_PROPERTY_EDITOR (instance);
 	gconf_property_editor->p = g_new0 (GConfPropertyEditorPrivate, 1);
 	gconf_property_editor->p->conv_to_widget_cb = gconf_property_editor_conv_default;
 	gconf_property_editor->p->conv_from_widget_cb = gconf_property_editor_conv_default;
@@ -149,13 +151,14 @@ gconf_property_editor_init (GConfPropertyEditor      *gconf_property_editor,
 }
 
 static void
-gconf_property_editor_base_init (GConfPropertyEditorClass *class) 
+gconf_property_editor_base_init (gpointer g_class)
 {
 }
 
 static void
-gconf_property_editor_class_init (GConfPropertyEditorClass *class) 
+gconf_property_editor_class_init (gpointer g_class, gpointer class_data)
 {
+	GConfPropertyEditorClass *class = g_class;
 	GObjectClass *object_class;
 
 	object_class = G_OBJECT_CLASS (class);
@@ -230,6 +233,12 @@ gconf_property_editor_class_init (GConfPropertyEditorClass *class)
 }
 
 static void
+ui_control_weak_notify (gpointer data, GObject *where_the_object_was)
+{
+	g_object_unref (data);
+}
+
+static void
 gconf_property_editor_set_prop (GObject      *object,
 				guint         prop_id,
 				const GValue *value,
@@ -277,7 +286,7 @@ gconf_property_editor_set_prop (GObject      *object,
 
 	case PROP_UI_CONTROL:
 		peditor->p->ui_control = g_value_get_object (value);
-		g_object_weak_ref (peditor->p->ui_control, (GWeakNotify) g_object_unref, object);
+		g_object_weak_ref (peditor->p->ui_control, ui_control_weak_notify, object);
 		break;
 	case PROP_DATA:
 		peditor->p->data = g_value_get_pointer (value);
@@ -1197,7 +1206,7 @@ guard_get_bool (GConfPropertyEditor *peditor, const GConfValue *value)
 	{
 		GConfPropertyEditorEnumData *data = peditor->p->data;
 		int index = peditor_enum_int_from_string (data->enum_type, gconf_value_get_string (value), data->use_nick);
-		return (index != data->enum_val_false);
+		return (index != (int) data->enum_val_false);
 	}
 }
 
@@ -1431,7 +1440,7 @@ peditor_enum_toggle_conv_to_widget (GConfPropertyEditor *peditor,
 {
 	GConfValue *ret;
 	GConfPropertyEditorEnumData *data = peditor->p->data;
-	int index;
+	guint index;
 	
 	if (value->type == GCONF_VALUE_BOOL)
 		return gconf_value_copy (value);
@@ -1526,7 +1535,7 @@ gconf_peditor_new_enum_toggle  (GConfChangeSet 	 *changeset,
 	return G_OBJECT (peditor);
 }
 
-gboolean
+static gboolean
 peditor_image_set_filename (GConfPropertyEditor *peditor, const gchar *filename)
 {
 	GdkPixbuf *pixbuf = NULL;
@@ -1584,6 +1593,7 @@ peditor_image_set_filename (GConfPropertyEditor *peditor, const gchar *filename)
 						      GTK_DIALOG_MODAL,
 						      GTK_MESSAGE_ERROR,
 						      GTK_BUTTONS_OK,
+						      "%s",
 						      message);
 			gtk_dialog_run (GTK_DIALOG (box));
 			gtk_widget_destroy (box);
@@ -1602,7 +1612,7 @@ peditor_image_set_filename (GConfPropertyEditor *peditor, const gchar *filename)
 	return TRUE;
 }
 
-void
+static void
 peditor_image_chooser_response_cb (GtkWidget *chooser,
 				   gint response,
 				   GConfPropertyEditor *peditor)
@@ -1640,7 +1650,7 @@ peditor_image_chooser_response_cb (GtkWidget *chooser,
 	gtk_widget_destroy (chooser);
 }
 
-void
+static void
 peditor_image_chooser_update_preview_cb (GtkFileChooser *chooser,
 					 GtkImage *preview)
 {
@@ -1658,10 +1668,10 @@ peditor_image_chooser_update_preview_cb (GtkFileChooser *chooser,
 	g_free (filename);
 
 	if (pixbuf != NULL)
-		gdk_pixbuf_unref (pixbuf);
+		g_object_unref (pixbuf);
 }
 
-void
+static void
 peditor_image_clicked_cb (GConfPropertyEditor *peditor, GtkButton *button)
 {
 	GConfValue *value = NULL, *value_wid;

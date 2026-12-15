@@ -29,10 +29,11 @@
 #include <libgnomevfs/gnome-vfs.h>
 #include <gdk-pixbuf/gdk-pixbuf.h>
 
-const gchar *
+static const gchar *
 get_ft_error(FT_Error error)
 {
 #undef __FTERRORS_H__
+#undef FTERRORS_H_
 #define FT_ERRORDEF(e,v,s) case e: return s;
 #define FT_ERROR_START_LIST
 #define FT_ERROR_END_LIST
@@ -46,10 +47,7 @@ get_ft_error(FT_Error error)
 #define FONT_SIZE 64
 #define PAD_PIXELS 4
 
-FT_Error FT_New_Face_From_URI(FT_Library library,
-			      const gchar *uri,
-			      FT_Long face_index,
-			      FT_Face *aface);
+#include "ftstream-vfs.h"
 
 static void
 draw_bitmap(GdkPixbuf *pixbuf, FT_Bitmap *bitmap, gint off_x, gint off_y)
@@ -63,10 +61,10 @@ draw_bitmap(GdkPixbuf *pixbuf, FT_Bitmap *bitmap, gint off_x, gint off_y)
     p_height    = gdk_pixbuf_get_height(pixbuf);
     p_rowstride = gdk_pixbuf_get_rowstride(pixbuf);
 
-    for (j = 0; j < bitmap->rows; j++) {
+    for (j = 0; j < (gint) bitmap->rows; j++) {
 	if (j + off_y < 0 || j + off_y >= p_height)
 	    continue;
-	for (i = 0; i < bitmap->width; i++) {
+	for (i = 0; i < (gint) bitmap->width; i++) {
 	    guchar pixel;
 	    gint pos;
 
@@ -211,7 +209,7 @@ save_pixbuf(GdkPixbuf *pixbuf, gchar *filename)
 					 trim_right - trim_left,
 					 trim_bottom - trim_top);
     gdk_pixbuf_save(subpixbuf, filename, "png", NULL, NULL);
-    gdk_pixbuf_unref(subpixbuf);
+    g_object_unref(subpixbuf);
 }
 
 int
@@ -247,6 +245,9 @@ main(int argc, char **argv)
     if (error) {
 	g_printerr("could not load face '%s': %s\n", uri,
 		   get_ft_error(error));
+	g_free (uri);
+	FT_Done_FreeType(library);
+	gnome_vfs_shutdown();
 	return 1;
     }
     g_free (uri);
@@ -296,7 +297,7 @@ main(int argc, char **argv)
     draw_char(pixbuf, face, glyph_index2, &pen_x, &pen_y);
 
     save_pixbuf(pixbuf, argv[2]);
-    gdk_pixbuf_unref(pixbuf);
+    g_object_unref(pixbuf);
 
     /* freeing the face causes a crash I haven't tracked down yet */
     error = FT_Done_Face(face);

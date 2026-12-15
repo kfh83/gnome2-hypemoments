@@ -2,7 +2,7 @@
 
 /* gnome-settings-xrdb.c
  *
- * Copyright © 2003 Ross Burton
+ * Copyright Â© 2003 Ross Burton
  *
  * Written by Ross Burton <ross@burtonini.com>
  *
@@ -31,7 +31,9 @@
 #include "gnome-settings-daemon.h"
 #include "gnome-settings-xrdb.h"
 
+#ifndef SYSTEM_AD_DIR
 #define SYSTEM_AD_DIR DATADIR "/control-center-2.0/xrdb"
+#endif
 #define GENERAL_AD SYSTEM_AD_DIR "/General.ad"
 #define USER_AD_DIR ".gnome2/xrdb"
 #define USER_X_RESOURCES ".Xresources"
@@ -170,8 +172,6 @@ scan_ad_directory (const char *path, GError **error)
 		return NULL;
 	}
 	while ((entry = g_dir_read_name (dir)) != NULL) {
-		int len;
-		len = strlen (entry);
 		if (g_str_has_suffix (entry, ".ad")) {
 			list = g_slist_prepend (list, g_strdup_printf ("%s/%s", path, entry));
 		}
@@ -202,8 +202,7 @@ scan_for_files (GError **error)
 		if (g_file_test (user_ad, G_FILE_TEST_IS_DIR)) {
 			user_list = scan_ad_directory (user_ad, error);
 			if (*error) {
-				g_slist_foreach (system_list, (GFunc)g_free, NULL);
-				g_slist_free (system_list);
+				g_slist_free_full (system_list, g_free);
 				g_free (user_ad);
 				return NULL;
 			}
@@ -268,7 +267,7 @@ append_xresource_file (const char * filename, GString *string, GError **error)
 		if (*error) {
 			g_warning ("%s", (*error)->message);
 			g_error_free (*error);
-			error = NULL;
+			*error = NULL;
 		}
 	}
 	g_free (xresources);
@@ -290,27 +289,26 @@ apply_settings (GtkStyle *style)
 
 	list = scan_for_files (&error);
 	if (error) {
-		g_warning (error->message);
+		g_warning ("%s", error->message);
 		g_error_free (error);
 		error = NULL;
 	}
 	for (p = list; p != NULL; p=g_slist_next (p)) {
 		append_file (p->data, string, &error);
 		if (error) {
-			g_warning (error->message);
+			g_warning ("%s", error->message);
 			g_error_free (error);
 			error = NULL;
 		}
 	}
 	
-	g_slist_foreach (list, (GFunc)g_free, NULL);
-	g_slist_free (list);
+	g_slist_free_full (list, g_free);
 	
 	append_xresource_file (USER_X_RESOURCES, string, &error);
 	append_xresource_file (USER_X_DEFAULTS, string, &error);
 
 	if (error) {
-		g_warning (error->message);
+		g_warning ("%s", error->message);
 		g_error_free (error);
 		error = NULL;
 	}

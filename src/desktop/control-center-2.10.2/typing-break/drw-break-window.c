@@ -58,8 +58,10 @@ enum {
 	LAST_SIGNAL
 };
 
-static void         drw_break_window_class_init    (DrwBreakWindowClass *klass);
-static void         drw_break_window_init          (DrwBreakWindow      *window);
+static void         drw_break_window_class_init    (gpointer             g_class,
+						    gpointer             class_data);
+static void         drw_break_window_init          (GTypeInstance       *instance,
+						    gpointer             g_class);
 static void         drw_break_window_finalize      (GObject             *object);
 static void         drw_break_window_dispose       (GObject             *object);
 static gboolean     postpone_sensitize_cb          (DrwBreakWindow      *window);
@@ -87,12 +89,13 @@ drw_break_window_get_type (void)
 			sizeof (DrwBreakWindowClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) drw_break_window_class_init,
+			drw_break_window_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (DrwBreakWindow),
 			0,              /* n_preallocs */
-			(GInstanceInitFunc) drw_break_window_init,
+			drw_break_window_init,
+			NULL
 		};
 		
 		object_type = g_type_register_static (GTK_TYPE_WINDOW,
@@ -105,8 +108,9 @@ drw_break_window_get_type (void)
 }
 
 static void
-drw_break_window_class_init (DrwBreakWindowClass *klass)
+drw_break_window_class_init (gpointer g_class, gpointer class_data)
 {
+        DrwBreakWindowClass *klass = g_class;
         GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	
         parent_class = G_OBJECT_CLASS (g_type_class_peek_parent (klass));
@@ -134,8 +138,9 @@ drw_break_window_class_init (DrwBreakWindowClass *klass)
 }
 
 static void
-drw_break_window_init (DrwBreakWindow *window)
+drw_break_window_init (GTypeInstance *instance, gpointer g_class)
 {
+        DrwBreakWindow     *window = DRW_BREAK_WINDOW (instance);
         DrwBreakWindowPriv *priv;
 	GtkWidget          *vbox;
 	GtkWidget          *hbox;

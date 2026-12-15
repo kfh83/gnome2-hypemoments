@@ -1,7 +1,7 @@
 /* vim: set sw=8: -*- Mode: C; tab-width: 8; indent-tabs-mode: t; c-basic-offset: 8 -*- */
 /* gnome-settings-keyboard.c
  *
- * Copyright © 2001 Ximian, Inc.
+ * Copyright Â© 2001 Ximian, Inc.
  *
  * Written by Jody Goldberg <jody@gnome.org>
  *
@@ -70,6 +70,7 @@ xkb_enabled (void)
 		&& XkbUseExtension (GDK_DISPLAY (), &major, &minor);
 	XSync (GDK_DISPLAY (), FALSE);
 	gdk_error_trap_pop ();
+	initialized = TRUE;
 
 	return have_xkb;
 }
@@ -292,7 +293,6 @@ ax_response_callback (gint response_id, guint revert_controls_mask, gboolean ena
 {
 	GConfClient *client = gconf_client_get_default ();
 	GError *err = NULL;
-	gboolean success;
 
 	switch (response_id)
 	{
@@ -302,15 +302,13 @@ ax_response_callback (gint response_id, guint revert_controls_mask, gboolean ena
 		    d ("cancelling AccessX request");
 		    if (revert_controls_mask == XkbStickyKeysMask)
 		    {
-			    success = gconf_client_set_bool (client, CONFIG_ROOT "/stickykeys_enable", !enabled, &err);
-			    if (err != NULL) 
-				    g_error_free (err);
+			    gconf_client_set_bool (client, CONFIG_ROOT "/stickykeys_enable", !enabled, &err);
+			    g_clear_error (&err);
 		    }
 		    if (revert_controls_mask == XkbSlowKeysMask)
 		    {
-			    success = gconf_client_set_bool (client, CONFIG_ROOT "/slowkeys_enable", !enabled, &err);
-			    if (err != NULL)
-				    g_error_free (err);
+			    gconf_client_set_bool (client, CONFIG_ROOT "/slowkeys_enable", !enabled, &err);
+			    g_clear_error (&err);
 		    }
 		    gconf_client_suggest_sync (client, NULL);
 		    set_server_from_gconf (NULL);
@@ -594,6 +592,7 @@ gnome_settings_accessibility_keyboard_load (GConfClient *client)
 
 	gdk_window_add_filter (NULL, 
 			       &cb_xkb_event_filter, NULL);
+	has_filter = TRUE;
 }
 
 

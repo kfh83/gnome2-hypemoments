@@ -40,7 +40,7 @@ static char *
 remove_icon_suffix (const char *icon)
 {
 	static const char *icon_suffixes[] = { ".svg", ".svgz", ".png", ".jpg", ".xpm" };
-	int i;
+	gsize i;
 
 	for (i = 0; i < G_N_ELEMENTS (icon_suffixes); i++)
 		if (g_str_has_suffix (icon, icon_suffixes [i]))
@@ -56,8 +56,9 @@ load_icon (const char *icon)
 	GdkPixbuf    *retval;
 
 	icon_theme = gtk_icon_theme_get_default ();
+	retval = NULL;
 
-	if (!g_path_is_absolute (icon)) {
+	if (icon != NULL && !g_path_is_absolute (icon)) {
 		char *no_suffix;
 
 		no_suffix = remove_icon_suffix (icon);
@@ -71,7 +72,7 @@ load_icon (const char *icon)
 			retval = gdk_pixbuf_new_from_file (path, NULL);
 			g_free (path);
 		}
-	} else {
+	} else if (icon != NULL) {
 		retval = gdk_pixbuf_new_from_file (icon, NULL);
 	}
 

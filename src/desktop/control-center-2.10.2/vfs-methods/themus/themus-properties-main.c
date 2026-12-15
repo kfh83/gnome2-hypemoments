@@ -29,7 +29,7 @@
 #include <libnautilus-extension/nautilus-property-page-provider.h>
 
 static GType tpp_type = 0;
-static void   property_page_provider_iface_init (NautilusPropertyPageProviderIface *iface);
+static void   property_page_provider_iface_init (gpointer g_iface, gpointer iface_data);
 static GList *themus_properties_get_pages (NautilusPropertyPageProvider *provider,
 					   GList *files);
 
@@ -38,17 +38,18 @@ themus_properties_plugin_register_type (GTypeModule *module)
 {
     static const GTypeInfo info = {
         sizeof (GObjectClass),
-        (GBaseInitFunc) NULL,
-        (GBaseFinalizeFunc) NULL,
-        (GClassInitFunc) NULL,
+        NULL,
+        NULL,
+        NULL,
         NULL,
         NULL,
         sizeof (GObject),
         0,
-        (GInstanceInitFunc) NULL
+        NULL,
+        NULL
     };
     static const GInterfaceInfo property_page_provider_iface_info = {
-        (GInterfaceInitFunc)property_page_provider_iface_init,
+        property_page_provider_iface_init,
         NULL,
         NULL
     };
@@ -63,8 +64,9 @@ themus_properties_plugin_register_type (GTypeModule *module)
 }
 
 static void
-property_page_provider_iface_init (NautilusPropertyPageProviderIface *iface)
+property_page_provider_iface_init (gpointer g_iface, gpointer iface_data)
 {
+    NautilusPropertyPageProviderIface *iface = g_iface;
     iface->get_pages = themus_properties_get_pages;
 }
 

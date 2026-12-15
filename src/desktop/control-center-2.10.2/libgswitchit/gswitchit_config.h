@@ -20,7 +20,6 @@
 #include <X11/Xlib.h>
 
 #include <glib.h>
-#include <glib/gslist.h>
 #include <gdk/gdk.h>
 #include <gtk/gtk.h>
 
@@ -148,7 +147,7 @@ extern const char *GSwitchItKbdConfigMergeItems (const char *parent,
 extern gboolean GSwitchItKbdConfigSplitItems (const char *merged,
 					      char **parent, char **child);
 
-extern Bool GSwitchItKbdConfigGetDescriptions (const char *name,
+extern gboolean GSwitchItKbdConfigGetDescriptions (const char *name,
 					       char **layoutShortDescr,
 					       char **layoutDescr,
 					       char **variantShortDescr,

@@ -53,7 +53,6 @@ int
 main (int argc, char *argv[])
 {
 	gint          i;
-	DrWright     *drwright;
 	DrwSelection *selection;
 	gboolean      no_check = FALSE;
 
@@ -114,7 +113,7 @@ main (int argc, char *argv[])
 		gtk_widget_destroy (dialog);
 	}
 	
-	drwright = drwright_new ();
+	drwright_new ();
 
 	gtk_main ();
 

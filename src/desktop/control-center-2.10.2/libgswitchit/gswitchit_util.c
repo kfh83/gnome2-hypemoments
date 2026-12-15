@@ -60,17 +60,17 @@ GSwitchItHelp (GtkWidget * appWidget, const gchar * bookmark)
 }
 
 static void
-GSwitchItLogAppender (const char file[], const char function[],
-		      int level, const char format[], va_list args)
+GSwitchItLogAppender (const gchar file[], const gchar function[],
+		      gint level, const gchar format[], va_list args)
 {
-	time_t now = time (NULL);
-	g_log (NULL, G_LOG_LEVEL_DEBUG, "[%08ld,%03d,%s:%s/] \t",
-	       (long)now, level, file, function);
+	gint64 now = (gint64) time (NULL);
+	g_log (NULL, G_LOG_LEVEL_DEBUG, "[%08" G_GINT64_FORMAT ",%03d,%s:%s/] \t",
+	       now, level, file, function);
 	g_logv (NULL, G_LOG_LEVEL_DEBUG, format, args);
 }
 
 void
 GSwitchItInstallGlibLogAppender (void)
 {
-	XklSetLogAppender (GSwitchItLogAppender);
+	xkl_set_log_appender (GSwitchItLogAppender);
 }

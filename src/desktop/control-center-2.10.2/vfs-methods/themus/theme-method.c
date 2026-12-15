@@ -45,15 +45,15 @@ static gboolean
 transfer_done_targz_idle_cb (gpointer data)
 {
 	int status;
-	gchar *command;
 	gchar *path = data;
+	gchar *argv[] = {
+		"/bin/sh", "-c",
+		"cd \"$1/.themes\" && gzip -d -c < \"$2\" | tar xf -",
+		"sh", (gchar *) g_get_home_dir (), path, NULL
+	};
 
-	/* this should be something more clever and nonblocking */
-	command = g_strdup_printf ("sh -c 'cd \"%s/.themes\"; gzip -d -c < \"%s\" | tar xf -'",
-				   g_get_home_dir (), path);
-	if (g_spawn_command_line_sync (command, NULL, NULL, &status, NULL) && status == 0)
+	if (g_spawn_sync (NULL, argv, NULL, 0, NULL, NULL, NULL, NULL, &status, NULL) && status == 0)
 		gnome_vfs_unlink (path);
-	g_free (command);
 	g_free (path);
 
 	return FALSE;
@@ -63,15 +63,15 @@ static gboolean
 transfer_done_tarbz2_idle_cb (gpointer data)
 {
 	int status;
-	gchar *command;
 	gchar *path = data;
+	gchar *argv[] = {
+		"/bin/sh", "-c",
+		"cd \"$1/.themes\" && bzip2 -d -c < \"$2\" | tar xf -",
+		"sh", (gchar *) g_get_home_dir (), path, NULL
+	};
 
-	/* this should be something more clever and nonblocking */
-	command = g_strdup_printf ("sh -c 'cd \"%s/.themes\"; bzip2 -d -c < \"%s\" | tar xf -'",
-				   g_get_home_dir (), path);
-	if (g_spawn_command_line_sync (command, NULL, NULL, &status, NULL) && status == 0)
+	if (g_spawn_sync (NULL, argv, NULL, 0, NULL, NULL, NULL, NULL, &status, NULL) && status == 0)
 		gnome_vfs_unlink (path);
-	g_free (command);
 	g_free (path);
 
 	return FALSE;
@@ -136,22 +136,25 @@ theme_meta_info_sort_func (GnomeThemeMetaInfo *a, GnomeThemeMetaInfo *b)
 static GnomeThemeMetaInfo*
 theme_meta_info_find (GnomeVFSURI *uri)
 {
-	GList *theme;
+	GList *themes, *theme;
+	GnomeThemeMetaInfo *found = NULL;
 	gchar *path;
 	
 	path = get_path_from_uri (uri);
-	for (theme = gnome_theme_meta_info_find_all (); theme != NULL;
-								theme=theme->next)
-		if (!strcmp ( g_strconcat ("/",
-			((GnomeThemeMetaInfo*)(theme->data))->readable_name, NULL),
-			path))
-			{
-				g_free (path);
-				return ((GnomeThemeMetaInfo*)(theme->data));
-			}
-	
+	if (path == NULL)
+		return NULL;
+
+	themes = gnome_theme_meta_info_find_all ();
+	for (theme = themes; theme != NULL; theme = theme->next) {
+		GnomeThemeMetaInfo *info = theme->data;
+		if (path[0] == '/' && strcmp (info->readable_name, path + 1) == 0) {
+			found = info;
+			break;
+		}
+	}
+	g_list_free (themes);
 	g_free (path);
-	return NULL;
+	return found;
 }
 
 static GnomeVFSResult
@@ -182,37 +185,37 @@ GnomeThemeMetaInfo *theme)
 		file_info->valid_fields |= 
 					GNOME_VFS_FILE_INFO_FIELDS_TYPE;
 		
-		if (info->valid_fields || GNOME_VFS_FILE_INFO_FIELDS_PERMISSIONS)
+		if (info->valid_fields & GNOME_VFS_FILE_INFO_FIELDS_PERMISSIONS)
 		{
 			file_info->permissions = info->permissions;
 			file_info->valid_fields |= 
 					GNOME_VFS_FILE_INFO_FIELDS_PERMISSIONS;
 		}
 
-		if (info->valid_fields || GNOME_VFS_FILE_INFO_FIELDS_ATIME)
+		if (info->valid_fields & GNOME_VFS_FILE_INFO_FIELDS_ATIME)
 		{
 			file_info->atime = info->atime;
 			file_info->valid_fields |= 
 					GNOME_VFS_FILE_INFO_FIELDS_ATIME;
 		}
 
-		if (info->valid_fields || GNOME_VFS_FILE_INFO_FIELDS_CTIME)
+		if (info->valid_fields & GNOME_VFS_FILE_INFO_FIELDS_CTIME)
 		{
 			file_info->ctime = info->ctime;
 			file_info->valid_fields |= 
 					GNOME_VFS_FILE_INFO_FIELDS_CTIME;
 		}
 
-		if (info->valid_fields || GNOME_VFS_FILE_INFO_FIELDS_SIZE)
+		if (info->valid_fields & GNOME_VFS_FILE_INFO_FIELDS_SIZE)
 		{
 			file_info->size = info->size;
 			file_info->valid_fields |= 
 					GNOME_VFS_FILE_INFO_FIELDS_SIZE;
 		}
-
-		gnome_vfs_uri_unref (theme_uri);
-		gnome_vfs_file_info_unref (info);
 	}
+
+	gnome_vfs_uri_unref (theme_uri);
+	gnome_vfs_file_info_unref (info);
 
 	return result;
 }
@@ -222,6 +225,7 @@ struct _ThemeHandle {
     GnomeVFSMethodHandle *handle;
 
     /* if we're listing themes.... */
+    GList *themes;
     GList *theme;
     GnomeVFSFileInfoOptions options;
     gboolean seen_dotdirectory;
@@ -246,9 +250,10 @@ do_open_directory(GnomeVFSMethod *method,
 	{
 		handle = g_new0(ThemeHandle, 1);
 		handle->handle = (GnomeVFSMethodHandle *) method_handle;
-		handle->theme = gnome_theme_meta_info_find_all ();
-		handle->theme = g_list_sort (handle->theme,
+		handle->themes = gnome_theme_meta_info_find_all ();
+		handle->themes = g_list_sort (handle->themes,
 					(GCompareFunc)theme_meta_info_sort_func);
+		handle->theme = handle->themes;
 		handle->options = options;
 		handle->seen_dotdirectory = FALSE;
 		*method_handle = (GnomeVFSMethodHandle *)handle;
@@ -266,7 +271,10 @@ do_close_directory(GnomeVFSMethod *method,
 		   GnomeVFSMethodHandle *method_handle,
 		   GnomeVFSContext *context)
 {
-	g_free ((ThemeHandle*)method_handle);
+	ThemeHandle *handle = (ThemeHandle *) method_handle;
+
+	g_list_free (handle->themes);
+	g_free (handle);
 	return GNOME_VFS_OK;
 }
 
@@ -480,9 +488,15 @@ do_tell(GnomeVFSMethod *method,
 	GnomeVFSMethodHandle *method_handle,
 	GnomeVFSFileOffset *offset_return)
 {
-	return gnome_vfs_tell(
+	GnomeVFSFileSize size = 0;
+	GnomeVFSResult res;
+
+	res = gnome_vfs_tell(
 			(GnomeVFSHandle*)(((ThemeHandle*)(method_handle))->handle),
-			offset_return);
+			&size);
+	if (res == GNOME_VFS_OK && offset_return != NULL)
+		*offset_return = (GnomeVFSFileOffset) size;
+	return res;
 }
 
 static GnomeVFSResult
@@ -696,6 +710,7 @@ static GnomeVFSMethod method = {
     do_monitor_add,
     do_monitor_cancel,
 
+    NULL,
     NULL
 };
 

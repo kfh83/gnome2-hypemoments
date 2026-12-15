@@ -26,21 +26,18 @@
 
 /* Gnome headers */
 #include <gdk/gdkx.h>
+#include <gio/gio.h>
 #include <gnome.h>
 #include <glade/glade.h>
 #include <gconf/gconf-client.h>
 
 #include "eggaccelerators.h"
 
-#if defined(__powerpc__) && defined (__linux__)
-#define USE_FBLEVEL
-#include "actions/acme-fb-level.h"
-#else
-#undef USE_FBLEVEL
-#endif
-
 #include "actions/acme.h"
 #include "actions/acme-volume.h"
+#include "gnome-settings-multimedia-keys.h"
+
+#define LOGIND_TIMEOUT 5000     /* D-Bus call timeout in ms */
 
 #define DIALOG_TIMEOUT 1000     /* dialog timeout in ms */
 #define VOLUME_STEP 6           /* percents for one volume button press */
@@ -56,9 +53,6 @@
 
 typedef struct {
 	AcmeVolume *volobj;
-#ifdef USE_FBLEVEL
-	AcmeFblevel *levobj;
-#endif
 	GladeXML *xml;
 	GtkWidget *dialog;
 	GConfClient *conf_client;
@@ -132,38 +126,88 @@ execute (char *cmd, gboolean sync)
 	}
 }
 
-static void
-do_sleep_action (char *cmd1, char *cmd2)
+static gboolean
+logind_suspend (void)
 {
-	if (g_spawn_command_line_async (cmd1, NULL) == FALSE)
-	{
-		if (g_spawn_command_line_async (cmd2, NULL) == FALSE)
-		{
-			acme_error (_("Couldn't put the machine to sleep.\n"
-					"Verify that the machine is correctly configured."));
+	GDBusConnection *bus;
+	GVariant *reply;
+	GError *error = NULL;
+	const char *answer;
+
+	bus = g_bus_get_sync (G_BUS_TYPE_SYSTEM, NULL, NULL);
+	if (bus == NULL)
+		return FALSE;
+
+	reply = g_dbus_connection_call_sync (bus,
+					     "org.freedesktop.login1",
+					     "/org/freedesktop/login1",
+					     "org.freedesktop.login1.Manager",
+					     "CanSuspend", NULL,
+					     G_VARIANT_TYPE ("(s)"),
+					     G_DBUS_CALL_FLAGS_NONE,
+					     LOGIND_TIMEOUT, NULL, NULL);
+	if (reply == NULL) {
+		g_object_unref (bus);
+		return FALSE;
+	}
+	g_variant_get (reply, "(&s)", &answer);
+	if (strcmp (answer, "yes") != 0) {
+		g_variant_unref (reply);
+		g_object_unref (bus);
+		return FALSE;
+	}
+	g_variant_unref (reply);
+
+	reply = g_dbus_connection_call_sync (bus,
+					     "org.freedesktop.login1",
+					     "/org/freedesktop/login1",
+					     "org.freedesktop.login1.Manager",
+					     "Suspend",
+					     g_variant_new ("(b)", FALSE),
+					     NULL,
+					     G_DBUS_CALL_FLAGS_NONE,
+					     LOGIND_TIMEOUT, NULL, &error);
+	g_object_unref (bus);
+	if (reply == NULL) {
+		if (error != NULL) {
+			if (!g_error_matches (error, G_DBUS_ERROR, G_DBUS_ERROR_SERVICE_UNKNOWN))
+				g_warning ("logind Suspend failed: %s", error->message);
+			g_error_free (error);
 		}
+		return FALSE;
+	}
+
+	g_variant_unref (reply);
+	return TRUE;
+}
+
+static void
+do_sleep_action (const char *fallback_cmd)
+{
+	if (logind_suspend ())
+		return;
+
+	if (g_spawn_command_line_async (fallback_cmd, NULL) == FALSE) {
+		acme_error (_("Couldn't put the machine to sleep.\n"
+			      "Verify that the machine is correctly configured."));
 	}
 }
 
-#ifdef USE_FBLEVEL
-static char*
-permission_problem_string (const char *file)
+static char *
+substitute_url (const char *template_str, const char *url)
 {
-	return g_strdup_printf (_("Permissions on the file %s are broken\n"), file);
+	const char *marker;
+	GString *result;
+
+	marker = strstr (template_str, "%s");
+	if (marker == NULL)
+		return g_strdup (template_str);
+
+	result = g_string_new_len (template_str, (gssize) (marker - template_str));
+	g_string_append (result, url != NULL ? url : "");
+	g_string_append (result, marker + 2);
+	return g_string_free (result, FALSE);
 }
-
-static void
-fblevel_problem_cb (void)
-{
-	char *msg;
-
-	msg = permission_problem_string ("/dev/pmu");
-	acme_error (msg);
-	g_free (msg);
-
-	return;
-}
-#endif
 
 static char *images[] = {
 	PIXMAPSDIR "/gnome-speakernotes-muted.png",
@@ -583,7 +627,7 @@ do_unknown_action (Acme *acme, const char *url)
 	if (string == NULL || strcmp (string, "") == 0)
 		return;
 
-	command = g_strdup_printf (string, url);
+	command = substitute_url (string, url);
 
 	execute (command, FALSE);
 
@@ -600,13 +644,14 @@ do_help_action (Acme *acme)
 			"/desktop/gnome/url-handlers/ghelp/command",
 			NULL);
 
-	if (string == NULL && strcmp (string, "") == 0)
+	if (string == NULL || strcmp (string, "") == 0)
 	{
+		g_free (string);
 		do_unknown_action (acme, "ghelp:");
 		return;
 	}
 
-	command = g_strdup_printf (string, "");
+	command = substitute_url (string, "");
 
 	execute (command, FALSE);
 
@@ -623,10 +668,12 @@ do_mail_action (Acme *acme)
 			"/desktop/gnome/url-handlers/mailto/command",
 			NULL);
 
-	if (string == NULL || strcmp (string, "") == 0)
+	if (string == NULL || strcmp (string, "") == 0) {
+		g_free (string);
 		return;
+	}
 
-	command = g_strdup_printf (string, "");
+	command = substitute_url (string, "");
 
 	execute (command, FALSE);
 
@@ -645,14 +692,12 @@ do_www_action (Acme *acme, const char *url)
 
 	if (string == NULL || strcmp (string, "") == 0)
 	{
+		g_free (string);
 		do_unknown_action (acme, url ? url : "");
 		return;
 	}
 
-	if (url == NULL)
-		command = g_strdup_printf (string, "");
-	else
-		command = g_strdup_printf (string, url);
+	command = substitute_url (string, url);
 
 	execute (command, FALSE);
 
@@ -679,13 +724,17 @@ do_eject_action (Acme *acme)
 	}
 
 	dialog_init (acme);
-	progress = glade_xml_get_widget (acme->xml, "progressbar");
-	gtk_progress_bar_set_fraction (GTK_PROGRESS_BAR (progress),
-			(double) 0);
-	gtk_widget_set_sensitive (progress, FALSE);
+	if (acme->xml != NULL) {
+		progress = glade_xml_get_widget (acme->xml, "progressbar");
+		gtk_progress_bar_set_fraction (GTK_PROGRESS_BAR (progress),
+				(double) 0);
+		gtk_widget_set_sensitive (progress, FALSE);
 
-	acme_image_set (acme, ICON_EJECT);
-	dialog_show (acme);
+		acme_image_set (acme, ICON_EJECT);
+		dialog_show (acme);
+	} else {
+		progress = NULL;
+	}
 
 	command = gconf_client_get_string (acme->conf_client,
 			GCONF_MISC_DIR "/eject_command", NULL);
@@ -693,49 +742,11 @@ do_eject_action (Acme *acme)
 		execute (command, TRUE);
 	else
 		execute ("eject", TRUE);
+	g_free (command);
 
-	gtk_widget_set_sensitive (progress, TRUE);
+	if (progress != NULL)
+		gtk_widget_set_sensitive (progress, TRUE);
 }
-
-#ifdef USE_FBLEVEL
-static void
-do_brightness_action (Acme *acme, int type)
-{
-	GtkWidget *progress;
-	int level;
-
-	if (acme->levobj == NULL)
-		return;
-
-	if (acme->dialog_timeout != 0)
-	{
-		gtk_timeout_remove (acme->dialog_timeout);
-		acme->dialog_timeout = 0;
-	}
-
-	level = acme_fblevel_get_level (acme->levobj);
-
-	dialog_init (acme);
-	acme_image_set (acme, ICON_BRIGHT);
-
-	switch (type) {
-	case BRIGHT_DOWN_KEY:
-		acme_fblevel_set_level (acme->levobj, level - 1);
-		break;
-	case BRIGHT_UP_KEY:
-		acme_fblevel_set_level (acme->levobj, level + 1);
-		break;
-	}
-
-	level = acme_fblevel_get_level (acme->levobj);
-
-	progress = glade_xml_get_widget (acme->xml, "progressbar");
-	gtk_progress_bar_set_fraction (GTK_PROGRESS_BAR (progress),
-			(double) level / 15);
-
-	dialog_show (acme);
-}
-#endif
 
 static void
 do_sound_action (Acme *acme, int type)
@@ -787,6 +798,8 @@ do_sound_action (Acme *acme, int type)
 
 	muted = acme_volume_get_mute(acme->volobj);
 	dialog_init (acme);
+	if (acme->xml == NULL)
+		return;
 	acme_image_set (acme, muted ? ICON_MUTED : ICON_LOUD);
 
 	vol = acme_volume_get_volume (acme->volobj);
@@ -823,7 +836,7 @@ do_action (Acme *acme, int type)
 		do_mail_action (acme);
 		break;
 	case SLEEP_KEY:
-		do_sleep_action ("apm", "xset dpms force off");
+		do_sleep_action ("xset dpms force off");
 		break;
 	case SCREENSAVER_KEY:
 		execute ("xscreensaver-command -lock", FALSE);
@@ -834,12 +847,6 @@ do_action (Acme *acme, int type)
 	case WWW_KEY:
 		do_www_action (acme, NULL);
 		break;
-#ifdef USE_FBLEVEL
-	case BRIGHT_DOWN_KEY:
-	case BRIGHT_UP_KEY:
-		do_brightness_action (acme, type);
-		break;
-#endif
 	default:
 		g_assert_not_reached ();
 	}
@@ -890,10 +897,6 @@ acme_filter_events (GdkXEvent *xevent, GdkEvent *event, gpointer data)
 			switch (keys[i].key_type) {
 			case VOLUME_DOWN_KEY:
 			case VOLUME_UP_KEY:
-#ifdef USE_FBLEVEL
-			case BRIGHT_DOWN_KEY:
-			case BRIGHT_UP_KEY:
-#endif
 				/* auto-repeatable keys */
 				if (xev->type != KeyPress)
 					return GDK_FILTER_CONTINUE;
@@ -939,16 +942,6 @@ gnome_settings_multimedia_keys_load (GConfClient *client)
 
 	/* initialise Volume handler */
 	acme->volobj = acme_volume_new();
-
-#ifdef USE_FBLEVEL
-	/* initialise Frame Buffer level handler */
-	if (acme_fblevel_is_powerbook () != FALSE)
-	{
-		acme->levobj = acme_fblevel_new();
-		if (acme->levobj == NULL)
-			fblevel_problem_cb ();
-	}
-#endif
 
 	/* Start filtering the events */
 	for (l = acme->screens; l != NULL; l = l->next)

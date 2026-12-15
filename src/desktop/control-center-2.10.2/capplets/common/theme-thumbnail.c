@@ -205,18 +205,25 @@ create_image (ThemeThumbnailData *theme_thumbnail_data,
  
   g_object_unref (icon_theme);
 
-  filename = gtk_icon_info_get_filename (folder_icon_info);
- 
-  if (filename != NULL)
+  if (folder_icon_info != NULL)
     {
-      folder_icon = gdk_pixbuf_new_from_file (filename, NULL);
+      filename = gtk_icon_info_get_filename (folder_icon_info);
+
+      if (filename != NULL)
+	{
+	  folder_icon = gdk_pixbuf_new_from_file (filename, NULL);
+	}
+      else
+	{
+	  folder_icon = NULL;
+	}
+
+      gtk_icon_info_free (folder_icon_info);
     }
   else
     {
       folder_icon = NULL;
     }
-
-  gtk_icon_info_free (folder_icon_info);
 
   /* render the icon to the thumbnail */
   if (folder_icon)
@@ -253,12 +260,12 @@ handle_bytes (const gchar        *buffer,
 	  nil = memchr (ptr, '\000', bytes_read);
 	  if (nil == NULL)
 	    {
-	      g_byte_array_append (theme_thumbnail_data->control_theme_name, ptr, bytes_read);
+	      g_byte_array_append (theme_thumbnail_data->control_theme_name, (const guint8 *) ptr, bytes_read);
 	      bytes_read = 0;
 	    }
 	  else
 	    {
-	      g_byte_array_append (theme_thumbnail_data->control_theme_name, ptr, nil - ptr + 1);
+	      g_byte_array_append (theme_thumbnail_data->control_theme_name, (const guint8 *) ptr, nil - ptr + 1);
 	      bytes_read -= (nil - ptr + 1);
 	      ptr = nil + 1;
 	      theme_thumbnail_data->status = READING_WM_THEME_NAME;
@@ -268,12 +275,12 @@ handle_bytes (const gchar        *buffer,
 	  nil = memchr (ptr, '\000', bytes_read);
 	  if (nil == NULL)
 	    {
-	      g_byte_array_append (theme_thumbnail_data->wm_theme_name, ptr, bytes_read);
+	      g_byte_array_append (theme_thumbnail_data->wm_theme_name, (const guint8 *) ptr, bytes_read);
 	      bytes_read = 0;
 	    }
 	  else
 	    {
-	      g_byte_array_append (theme_thumbnail_data->wm_theme_name, ptr, nil - ptr + 1);
+	      g_byte_array_append (theme_thumbnail_data->wm_theme_name, (const guint8 *) ptr, nil - ptr + 1);
 	      bytes_read -= (nil - ptr + 1);
 	      ptr = nil + 1;
 	      theme_thumbnail_data->status = READING_ICON_THEME_NAME;
@@ -283,12 +290,12 @@ handle_bytes (const gchar        *buffer,
 	  nil = memchr (ptr, '\000', bytes_read);
 	  if (nil == NULL)
 	    {
-	      g_byte_array_append (theme_thumbnail_data->icon_theme_name, ptr, bytes_read);
+	      g_byte_array_append (theme_thumbnail_data->icon_theme_name, (const guint8 *) ptr, bytes_read);
 	      bytes_read = 0;
 	    }
 	  else
 	    {
-	      g_byte_array_append (theme_thumbnail_data->icon_theme_name, ptr, nil - ptr + 1);
+	      g_byte_array_append (theme_thumbnail_data->icon_theme_name, (const guint8 *) ptr, nil - ptr + 1);
 	      bytes_read -= (nil - ptr + 1);
 	      ptr = nil + 1;
 	      theme_thumbnail_data->status = READING_APPLICATION_FONT;
@@ -298,12 +305,12 @@ handle_bytes (const gchar        *buffer,
 	  nil = memchr (ptr, '\000', bytes_read);
 	  if (nil == NULL)
 	    {
-	      g_byte_array_append (theme_thumbnail_data->application_font, ptr, bytes_read);
+	      g_byte_array_append (theme_thumbnail_data->application_font, (const guint8 *) ptr, bytes_read);
 	      bytes_read = 0;
 	    }
 	  else
 	    {
-	      g_byte_array_append (theme_thumbnail_data->application_font, ptr, nil - ptr + 1);
+	      g_byte_array_append (theme_thumbnail_data->application_font, (const guint8 *) ptr, nil - ptr + 1);
 	      bytes_read -= (nil - ptr + 1);
 	      ptr = nil + 1;
 	      theme_thumbnail_data->status = WRITING_PIXBUF_DATA;
@@ -325,7 +332,7 @@ message_from_capplet (GIOChannel   *source,
   gsize bytes_read;
   GdkPixbuf *pixbuf;
   gint i, rowstride;
-  char *pixels;
+  guchar *pixels;
   ThemeThumbnailData *theme_thumbnail_data;
 
   theme_thumbnail_data = (ThemeThumbnailData *)data;
@@ -392,12 +399,12 @@ message_from_child (GIOChannel   *source,
   switch (status)
     {
     case G_IO_STATUS_NORMAL:
-      g_byte_array_append (async_data.data, buffer, bytes_read);
+      g_byte_array_append (async_data.data, (const guint8 *) buffer, bytes_read);
       if (async_data.data->len == ICON_SIZE_WIDTH * ICON_SIZE_HEIGHT * 4)
 	{
 	  GdkPixbuf *pixbuf;
 	  GdkPixbuf *scaled_pixbuf;
-	  gchar *pixels;
+	  guchar *pixels;
 	  gint i, rowstride;
 
 	  pixbuf = gdk_pixbuf_new (GDK_COLORSPACE_RGB, TRUE, 8, ICON_SIZE_WIDTH, ICON_SIZE_HEIGHT);
@@ -458,7 +465,7 @@ generate_theme_thumbnail (GnomeThemeMetaInfo *meta_theme_info,
   GdkPixbuf *retval = NULL;
   GdkPixbuf *pixbuf = NULL;
   gint i, rowstride;
-  char *pixels;
+  guchar *pixels;
 
   g_return_val_if_fail (async_data.set == FALSE, NULL);
 

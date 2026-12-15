@@ -4,6 +4,8 @@
 #include <libgnome/libgnome.h>
 #include <libgnomeui/libgnomeui.h>
 #include <libgnomevfs/gnome-vfs-mime-utils.h>
+#include <libgnomevfs/gnome-vfs-ops.h>
+#include <libgnomevfs/gnome-vfs-utils.h>
 
 static GtkVBoxClass *sound_view_parent_class;
 
@@ -64,8 +66,9 @@ sound_view_destroy (GtkObject *object)
 }
 
 static void
-sound_view_class_init (GtkObjectClass *object_class)
+sound_view_class_init (gpointer g_class, gpointer class_data)
 {
+	GtkObjectClass *object_class = GTK_OBJECT_CLASS (g_class);
 	sound_view_parent_class = gtk_type_class (gtk_vbox_get_type ());
 
 	object_class->destroy = sound_view_destroy;
@@ -124,7 +127,7 @@ play_cb (GtkButton *button, SoundView *view)
 					     0,
 					     GTK_MESSAGE_ERROR,
 					     GTK_BUTTONS_CLOSE,
-					     msg);
+					     "%s", msg);
 
 		gtk_dialog_run (GTK_DIALOG (md));
 		gtk_widget_destroy (md);
@@ -149,7 +152,7 @@ play_cb (GtkButton *button, SoundView *view)
 			msg = _("The sound file for this event does not exist.\n"
 				"You may want to install the gnome-audio package\n"
 				"for a set of default sounds.");
-		md = gtk_message_dialog_new (NULL, 0, GTK_MESSAGE_ERROR, GTK_BUTTONS_CLOSE, msg);
+		md = gtk_message_dialog_new (NULL, 0, GTK_MESSAGE_ERROR, GTK_BUTTONS_CLOSE, "%s", msg);
 		gtk_dialog_set_has_separator (GTK_DIALOG (md), FALSE);
 		gtk_dialog_run (GTK_DIALOG (md));
 		gtk_widget_destroy (md);
@@ -212,17 +215,38 @@ entry_changed_cb (GtkEditable *entry, SoundView *view)
 	event = g_value_get_pointer (&eval);
 
 	file = gtk_entry_get_text (GTK_ENTRY (entry));
-	mime_type = gnome_vfs_get_mime_type (file);
+	if (g_path_is_absolute (file)) {
+		GnomeVFSFileInfo *info = gnome_vfs_file_info_new ();
+		gchar *uri = gnome_vfs_get_uri_from_local_path (file);
+		if (gnome_vfs_get_file_info (uri, info,
+					     GNOME_VFS_FILE_INFO_GET_MIME_TYPE |
+					     GNOME_VFS_FILE_INFO_FORCE_SLOW_MIME_TYPE |
+					     GNOME_VFS_FILE_INFO_FOLLOW_LINKS) == GNOME_VFS_OK &&
+		    info->mime_type != NULL) {
+			mime_type = g_strdup (info->mime_type);
+		} else {
+			mime_type = gnome_vfs_get_mime_type (uri);
+		}
+		gnome_vfs_file_info_unref (info);
+		g_free (uri);
+	} else {
+		mime_type = gnome_vfs_get_mime_type (file);
+	}
 	if (mime_type) {
-		if (!strcmp (mime_type, "audio/x-wav")){
+		if (!strcmp (mime_type, "audio/x-wav") ||
+		    !strcmp (mime_type, "audio/wav") ||
+		    !strcmp (mime_type, "audio/vnd.wave") ||
+		    !strcmp (mime_type, "audio/ogg") ||
+		    !strcmp (mime_type, "application/ogg") ||
+		    !strcmp (mime_type, "audio/x-vorbis+ogg")) {
 			sound_event_set_file (event, (gchar *) file);
 			sound_properties_event_changed (view->priv->props, event);
 		} else {
 			GtkWidget *msg_dialog;
 			gchar *msg;
 
-			msg = g_strdup_printf (_("The file %s is not a valid wav file"),file);
-			msg_dialog = gtk_message_dialog_new (NULL, GTK_DIALOG_MODAL, GTK_MESSAGE_ERROR, GTK_BUTTONS_CLOSE, msg);
+			msg = g_strdup_printf (_("The file %s is not a valid wav file"), file);
+			msg_dialog = gtk_message_dialog_new (NULL, GTK_DIALOG_MODAL, GTK_MESSAGE_ERROR, GTK_BUTTONS_CLOSE, "%s", msg);
 			gtk_dialog_run (GTK_DIALOG (msg_dialog));
 			gtk_widget_destroy (msg_dialog);
 			g_free (msg);
@@ -251,11 +275,11 @@ event_changed_cb (SoundProperties *props, SoundEvent *event, SoundView *view)
 }
 
 static void
-sound_view_init (GtkObject *object)
+sound_view_init (GTypeInstance *instance, gpointer g_class)
 {
 	GtkCellRenderer *renderer;
 	GtkTreeViewColumn *column;
-	SoundView *view = SOUND_VIEW (object);
+	SoundView *view = SOUND_VIEW (instance);
 	GtkWidget *widget, *hbox, *bbox;
 	GtkWidget *vbox;
 	GtkWidget *label;
@@ -278,10 +302,8 @@ sound_view_init (GtkObject *object)
 	g_signal_connect (G_OBJECT (view->priv->selection), "changed",
 			  (GCallback) select_row_cb, view);
 
-#if 1
 	gtk_tree_sortable_set_sort_func (GTK_TREE_SORTABLE (view->priv->smodel),
 					SORT_DATA_COLUMN, (GtkTreeIterCompareFunc) compare_func, NULL, NULL);
-#endif
 	gtk_tree_sortable_set_sort_column_id (GTK_TREE_SORTABLE (view->priv->smodel),
 					      SORT_DATA_COLUMN, GTK_SORT_ASCENDING);
 
@@ -388,11 +410,12 @@ sound_view_get_type (void)
 		{
 			sizeof (SoundViewClass),
 			NULL, NULL,
-			(GClassInitFunc) sound_view_class_init,
+			sound_view_class_init,
 			NULL, NULL,
 			sizeof (SoundView),
 			0,
-			(GInstanceInitFunc) sound_view_init
+			sound_view_init,
+			NULL
 		};
 		
 		type = g_type_register_static (gtk_vbox_get_type (), "SoundView", &info, 0);

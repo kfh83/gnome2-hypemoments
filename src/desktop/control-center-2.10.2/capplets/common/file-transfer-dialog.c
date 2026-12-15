@@ -168,8 +168,9 @@ file_transfer_dialog_get_prop (GObject *object, guint prop_id, GValue *value, GP
 }
 
 static void
-file_transfer_dialog_class_init (FileTransferDialogClass *klass)
+file_transfer_dialog_class_init (gpointer g_class, gpointer class_data)
 {
+	FileTransferDialogClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	
 	klass->cancel = file_transfer_dialog_cancel;
@@ -242,8 +243,9 @@ file_transfer_dialog_class_init (FileTransferDialogClass *klass)
 }
 
 static void
-file_transfer_dialog_init (FileTransferDialog *dlg)
+file_transfer_dialog_init (GTypeInstance *instance, gpointer g_class)
 {
+	FileTransferDialog *dlg = FILE_TRANSFER_DIALOG (instance);
 	GtkWidget *hbox;
 
 	dlg->priv = g_new0 (FileTransferDialogPrivate, 1);
@@ -309,12 +311,12 @@ file_transfer_dialog_get_type (void)
 			sizeof (FileTransferDialogClass),
 			NULL, /* GBaseInitFunc */
 			NULL, /* GBaseFinalizeFunc */
-			(GClassInitFunc) file_transfer_dialog_class_init,
+			file_transfer_dialog_class_init,
 			NULL, /* GClassFinalizeFunc */
 			NULL, /* data */
 			sizeof (FileTransferDialog),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) file_transfer_dialog_init,
+			file_transfer_dialog_init,
 			NULL
 		};
 

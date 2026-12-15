@@ -25,6 +25,8 @@
 #  include <config.h>
 #endif
 
+#include "accessibility-keyboard.h"
+
 #include <gnome.h>
 #include <gconf/gconf-client.h>
 #include <glade/glade.h>
@@ -136,7 +138,6 @@ cb_feature_toggled (GtkToggleButton *btn, gpointer feature_index)
 static void
 setup_toggles (GladeXML *dialog, GConfChangeSet *changeset)
 {
-	GObject *peditor;
 	GtkWidget *checkbox;
 	GtkWidget *checkbox_label;
 	int i = G_N_ELEMENTS (features);
@@ -154,7 +155,7 @@ setup_toggles (GladeXML *dialog, GConfChangeSet *changeset)
 		g_signal_connect (G_OBJECT (checkbox),
 			"toggled",
 			G_CALLBACK (cb_feature_toggled), GINT_TO_POINTER (i));
-		peditor = gconf_peditor_new_boolean (changeset,
+		gconf_peditor_new_boolean (changeset,
 			(gchar *)features [i].gconf_key, checkbox, NULL);
 	}
 }
@@ -190,7 +191,6 @@ setup_simple_toggles (GladeXML *dialog, GConfChangeSet *changeset)
 static void
 setup_ranges (GladeXML *dialog, GConfChangeSet *changeset)
 {
-	GObject *peditor;
 	GtkWidget *slide, *spin;
 	GtkAdjustment  *adjustment;
 	int i = G_N_ELEMENTS (ranges);
@@ -215,7 +215,7 @@ setup_ranges (GladeXML *dialog, GConfChangeSet *changeset)
 		gtk_adjustment_changed (adjustment);
 		gtk_spin_button_configure (GTK_SPIN_BUTTON (spin), adjustment,
 			ranges [i].step_size, 0);
-		peditor = gconf_peditor_new_numeric_range (changeset,
+		gconf_peditor_new_numeric_range (changeset,
 			(gchar *)ranges [i].gconf_key, slide,
 			 NULL);
 	}
@@ -315,6 +315,7 @@ xrm_get_int (GConfClient *client, XrmDatabase *db, char const *gconf_key,
 
 	while (log_scale-- > 0)
 		scale /= 10.;
+	(void) scale;
 
 	gconf_client_set_int (client, gconf_key, value, NULL);
 
