@@ -74,8 +74,9 @@ static gboolean vino_http_data_writable (GIOChannel     *source,
 					 GIOCondition    condition,
 					 VinoHTTPClient *client);
 
+G_DEFINE_TYPE (VinoHTTP, vino_http, G_TYPE_OBJECT)
+
 static VinoHTTP *singleton_http = NULL;
-static gpointer  parent_class;
 
 
 static inline GString *
@@ -151,7 +152,7 @@ vino_http_perform_substitutions (VinoHTTP *http,
   p = response->str;
   while ((p = strchr (p, '$')))
     {
-      int i;
+      gsize i;
 
       for (i = 0; i < G_N_ELEMENTS (vino_http_substitutions); i++)
 	{
@@ -203,7 +204,7 @@ vino_http_construct_response (VinoHTTP       *http,
   char    *path;
   char    *freeme = NULL;
   char    *contents;
-  int      len;
+  gsize    len;
 
   if (!filename)
     return invalid_request_response ();
@@ -452,7 +453,7 @@ vino_http_data_pending (GIOChannel     *source,
 
       if (client->header->len  > VINO_HTTP_MAX_HEADER_LEN)
 	{
-	  g_warning ("HTTP header far too long (%d bytes). Disconnecting client",
+	  g_warning ("HTTP header far too long (%" G_GSIZE_FORMAT " bytes). Disconnecting client",
 		     client->header->len);
 	  goto invalid_request;
 	}
@@ -704,12 +705,12 @@ vino_http_finalize (GObject *object)
 
   singleton_http = NULL;
 
-  if (G_OBJECT_CLASS (parent_class)->finalize)
-    G_OBJECT_CLASS (parent_class)->finalize (object);
+  if (G_OBJECT_CLASS (vino_http_parent_class)->finalize)
+    G_OBJECT_CLASS (vino_http_parent_class)->finalize (object);
 }
 
 static void
-vino_http_instance_init (VinoHTTP *http)
+vino_http_init (VinoHTTP *http)
 {
   http->priv = g_new0 (VinoHTTPPrivate, 1);
 }
@@ -719,39 +720,8 @@ vino_http_class_init (VinoHTTPClass *klass)
 {
   GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
   
-  parent_class = g_type_class_peek_parent (klass);
-  
   gobject_class->finalize = vino_http_finalize;
 }
-
-GType
-vino_http_get_type (void)
-{
-  static GType object_type = 0;
-
-  if (!object_type)
-    {
-      static const GTypeInfo object_info =
-	{
-	  sizeof (VinoHTTPClass),
-	  (GBaseInitFunc) NULL,
-	  (GBaseFinalizeFunc) NULL,
-	  (GClassInitFunc) vino_http_class_init,
-	  NULL,           /* class_finalize */
-	  NULL,           /* class_data */
-	  sizeof (VinoHTTP),
-	  0,              /* n_preallocs */
-	  (GInstanceInitFunc) vino_http_instance_init,
-	};
-      
-      object_type = g_type_register_static (G_TYPE_OBJECT,
-                                            "VinoHTTP",
-                                            &object_info, 0);
-    }
-
-  return object_type;
-}
-
 
 VinoHTTP *
 vino_http_get (int rfb_port)

@@ -69,6 +69,7 @@ foreach component : [
 	'gnome-system-monitor',
 	'gnome-netstatus',
 	'gnome-nettool',
+	'vino',
 ]
 	subproject(component)
 endforeach

@@ -645,10 +645,6 @@ sraRgnPopRect(sraRegion *rgn, sraRect *rect, unsigned long flags) {
 	sraSpanDestroy(vcurr);
       }
 
-#if 0
-      printf("poprect:(%dx%d)-(%dx%d)\n",
-	     rect->x1, rect->y1, rect->x2, rect->y2);
-#endif
       return 1;
     }
   }
@@ -739,7 +735,7 @@ rfbBool sraRgnIteratorNext(sraRectangleIterator* i,sraRect* r)
       i->ptrSize += DEFSTEP;
       i->sPtrs = (sraSpan**)realloc(i->sPtrs, sizeof(sraSpan*)*i->ptrSize);
     }
-    i->ptrPos =+ 2;
+    i->ptrPos += 2;
     if(sraReverse(i)) {
       i->sPtrs[i->ptrPos]   =   i->sPtrs[i->ptrPos-2]->subspan->back._prev;
       i->sPtrs[i->ptrPos+1] = &(i->sPtrs[i->ptrPos-2]->subspan->front);

@@ -32,19 +32,12 @@ void
 rfbAuthInitScreen(rfbScreenInfoPtr rfbScreen)
 {
 #ifdef HAVE_GNUTLS
-#define DH_BITS 1024
-
     gnutls_global_init();
-  
+
     gnutls_anon_allocate_server_credentials(&rfbScreen->anonCredentials);
-
-    gnutls_dh_params_init(&rfbScreen->dhParams);
-    gnutls_dh_params_generate2(rfbScreen->dhParams, DH_BITS);
-
-    gnutls_anon_set_server_dh_params(rfbScreen->anonCredentials,
-				     rfbScreen->dhParams);
-
-#undef DH_BITS
+    rfbScreen->dhParams = NULL;
+    gnutls_anon_set_server_known_dh_params(rfbScreen->anonCredentials,
+					   GNUTLS_SEC_PARAM_MEDIUM);
 #endif /* HAVE_GNUTLS */
 }
 
@@ -52,10 +45,13 @@ void
 rfbAuthCleanupScreen(rfbScreenInfoPtr rfbScreen)
 {
 #ifdef HAVE_GNUTLS
-    gnutls_dh_params_deinit(rfbScreen->dhParams);
+    if (rfbScreen->dhParams) {
+	gnutls_dh_params_deinit(rfbScreen->dhParams);
+	rfbScreen->dhParams = NULL;
+    }
 
     gnutls_anon_free_server_credentials(rfbScreen->anonCredentials);
-  
+
     gnutls_global_deinit();
 #endif /* HAVE_GNUTLS */
 }
@@ -64,18 +60,25 @@ rfbAuthCleanupScreen(rfbScreenInfoPtr rfbScreen)
 static rfbBool
 rfbAuthTLSHandshake(rfbClientPtr cl)
 {
-    static const int kx_priority[] = { GNUTLS_KX_ANON_DH, 0 };
-    int              err;
-    
+    int err;
+
     gnutls_init(&cl->tlsSession, GNUTLS_SERVER);
 
-    gnutls_set_default_priority(cl->tlsSession);
-    gnutls_kx_set_priority(cl->tlsSession, kx_priority);
+    err = gnutls_priority_set_direct(cl->tlsSession,
+				     "NORMAL:+ANON-DH:+ANON-ECDH",
+				     NULL);
+    if (err != GNUTLS_E_SUCCESS) {
+	rfbErr("TLS priority setup failed: %s\n", gnutls_strerror(err));
+	gnutls_deinit(cl->tlsSession);
+	cl->tlsSession = NULL;
+	rfbCloseClient(cl);
+	return FALSE;
+    }
 
     gnutls_credentials_set(cl->tlsSession,
 			   GNUTLS_CRD_ANON,
 			   cl->screen->anonCredentials);
-    gnutls_transport_set_ptr(cl->tlsSession, (gnutls_transport_ptr) cl->sock);
+    gnutls_transport_set_int(cl->tlsSession, cl->sock);
 
     err = gnutls_handshake(cl->tlsSession);
     if (err != GNUTLS_E_SUCCESS && !gnutls_error_is_fatal(err)) {

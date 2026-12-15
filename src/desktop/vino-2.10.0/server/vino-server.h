@@ -58,7 +58,7 @@ struct _VinoServerClass
   GObjectClass base_class;
 };
 
-GType                vino_server_get_type               (void) G_GNUC_CONST;
+GType                vino_server_get_type               (void);
 
 VinoServer          *vino_server_new                    (GdkScreen      *screen,
 							 gboolean        view_only);
@@ -80,7 +80,7 @@ void                 vino_server_set_auth_methods       (VinoServer     *server,
 VinoAuthMethod       vino_server_get_auth_methods       (VinoServer     *server);
 void                 vino_server_set_vnc_password       (VinoServer     *server,
 							 const char     *vnc_password);
-G_CONST_RETURN char *vino_server_get_vnc_password       (VinoServer     *server);
+const char          *vino_server_get_vnc_password       (VinoServer     *server);
 
 G_END_DECLS
 

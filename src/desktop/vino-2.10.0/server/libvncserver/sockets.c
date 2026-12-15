@@ -173,7 +173,7 @@ void
 rfbProcessNewConnection(rfbScreenInfoPtr rfbScreen)
 {
     struct sockaddr_in addr;
-    size_t addrlen = sizeof(addr);
+    socklen_t addrlen = sizeof(addr);
     const int one = 1;
     int sock;
 
@@ -268,8 +268,7 @@ rfbCheckFds(rfbScreenInfoPtr rfbScreen,long usec)
 }
 
 void
-rfbCloseClient(cl)
-     rfbClientPtr cl;
+rfbCloseClient(rfbClientPtr cl)
 {
     rfbAuthCleanupClient(cl);
 
@@ -297,10 +296,7 @@ rfbCloseClient(cl)
  */
 
 int
-rfbConnect(rfbScreen, host, port)
-    rfbScreenInfoPtr rfbScreen;
-    char *host;
-    int port;
+rfbConnect(rfbScreenInfoPtr rfbScreen, char *host, int port)
 {
     int sock;
     int one = 1;
@@ -537,8 +533,7 @@ WriteExact(rfbClientPtr cl, const char* buf, int len)
 }
 
 int
-ListenOnTCPPort(port)
-    int port;
+ListenOnTCPPort(int port)
 {
     struct sockaddr_in addr;
     int sock;
@@ -571,9 +566,7 @@ ListenOnTCPPort(port)
 }
 
 int
-ConnectToTcpAddr(host, port)
-    char *host;
-    int port;
+ConnectToTcpAddr(char *host, int port)
 {
     struct hostent *hp;
     int sock;

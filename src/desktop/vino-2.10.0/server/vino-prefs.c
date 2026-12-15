@@ -53,7 +53,8 @@ static char           *vino_vnc_password       = NULL;
 static void
 vino_prefs_enabled_changed (GConfClient *client,
 			    guint        cnxn_id,
-			    GConfEntry  *entry)
+			    GConfEntry  *entry,
+			    gpointer     user_data)
 {
   gboolean  enabled;
   GSList   *l;
@@ -77,7 +78,8 @@ vino_prefs_enabled_changed (GConfClient *client,
 static void
 vino_prefs_prompt_enabled_changed (GConfClient *client,
 				   guint        cnxn_id,
-				   GConfEntry  *entry)
+				   GConfEntry  *entry,
+				   gpointer     user_data)
 {
   gboolean  prompt_enabled;
   GSList   *l;
@@ -101,7 +103,8 @@ vino_prefs_prompt_enabled_changed (GConfClient *client,
 static void
 vino_prefs_view_only_changed (GConfClient *client,
 			      guint        cnxn_id,
-			      GConfEntry  *entry)
+			      GConfEntry  *entry,
+			      gpointer     user_data)
 {
   gboolean  view_only;
   GSList   *l;
@@ -125,7 +128,8 @@ vino_prefs_view_only_changed (GConfClient *client,
 static void
 vino_prefs_require_encryption_changed (GConfClient *client,
 				       guint        cnxn_id,
-				       GConfEntry  *entry)
+				       GConfEntry  *entry,
+				       gpointer     user_data)
 {
   gboolean  require_encryption;
   GSList   *l;
@@ -177,7 +181,8 @@ vino_prefs_translate_auth_methods_list (GSList   *auth_methods_list,
 static void
 vino_prefs_authentication_methods_changed (GConfClient *client,
 					   guint        cnxn_id,
-					   GConfEntry  *entry)
+					   GConfEntry  *entry,
+					   gpointer     user_data)
 {
   VinoAuthMethod  auth_methods;
   GSList         *auth_methods_list;
@@ -205,7 +210,8 @@ vino_prefs_authentication_methods_changed (GConfClient *client,
 static void
 vino_prefs_vnc_password_changed (GConfClient *client,
 				 guint        cnxn_id,
-				 GConfEntry  *entry)
+				 GConfEntry  *entry,
+				 gpointer     user_data)
 {
   const char *vnc_password;
   GSList     *l;
@@ -310,14 +316,14 @@ vino_prefs_init (gboolean view_only)
   vino_listeners [i] =
     gconf_client_notify_add (vino_client,
 			     VINO_PREFS_ENABLED,
-			     (GConfClientNotifyFunc) vino_prefs_enabled_changed,
+			     vino_prefs_enabled_changed,
 			     NULL, NULL, NULL);
   i++;
 
   vino_listeners [i] =
     gconf_client_notify_add (vino_client,
 			     VINO_PREFS_PROMPT_ENABLED,
-			     (GConfClientNotifyFunc) vino_prefs_prompt_enabled_changed,
+			     vino_prefs_prompt_enabled_changed,
 			     NULL, NULL, NULL);
   i++;
 
@@ -326,7 +332,7 @@ vino_prefs_init (gboolean view_only)
       vino_listeners [i] =
 	gconf_client_notify_add (vino_client,
 				 VINO_PREFS_VIEW_ONLY,
-				 (GConfClientNotifyFunc) vino_prefs_view_only_changed,
+				 vino_prefs_view_only_changed,
 				 NULL, NULL, NULL);
     }
   i++;
@@ -334,21 +340,21 @@ vino_prefs_init (gboolean view_only)
   vino_listeners [i] =
     gconf_client_notify_add (vino_client,
 			     VINO_PREFS_REQUIRE_ENCRYPTION,
-			     (GConfClientNotifyFunc) vino_prefs_require_encryption_changed,
+			     vino_prefs_require_encryption_changed,
 			     NULL, NULL, NULL);
   i++;
 
   vino_listeners [i] =
     gconf_client_notify_add (vino_client,
 			     VINO_PREFS_AUTHENTICATION_METHODS,
-			     (GConfClientNotifyFunc) vino_prefs_authentication_methods_changed,
+			     vino_prefs_authentication_methods_changed,
 			     NULL, NULL, NULL);
   i++;
 
   vino_listeners [i] =
     gconf_client_notify_add (vino_client,
 			     VINO_PREFS_VNC_PASSWORD,
-			     (GConfClientNotifyFunc) vino_prefs_vnc_password_changed,
+			     vino_prefs_vnc_password_changed,
 			     NULL, NULL, NULL);
   i++;
 

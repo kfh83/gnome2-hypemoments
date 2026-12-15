@@ -34,7 +34,7 @@
 
 #define VINO_SERVER_IID "OAFIID:GNOME_RemoteDesktopServer"
 
-static GType vino_shell_get_type (void) G_GNUC_CONST;
+static GType vino_shell_get_type (void);
 
 gboolean
 vino_shell_register (int   *argc,
@@ -100,7 +100,7 @@ typedef struct
 static GObjectClass *vino_shell_parent_class = NULL;
 
 static gboolean
-vino_shell_idle_quit (void)
+vino_shell_idle_quit (gpointer user_data)
 {
   if (gtk_main_level ())
     gtk_main_quit ();
@@ -111,7 +111,7 @@ vino_shell_idle_quit (void)
 static void
 vino_shell_destroy (BonoboObject *bobject)
 {
-  g_idle_add ((GSourceFunc) vino_shell_idle_quit, NULL);
+  g_idle_add (vino_shell_idle_quit, NULL);
   
   BONOBO_OBJECT_CLASS (vino_shell_parent_class)->destroy (bobject);
 }

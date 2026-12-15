@@ -55,13 +55,8 @@
 #undef SOCKET
 #define SOCKET int
 #else
-#if 0
-#include <rfb/rfbconfig.h>
-#include <rfb/rfbint.h>
-#else
 #include <config.h>
 #include <stdint.h>
-#endif
 #endif
 #include <rfb/keysym.h>
 

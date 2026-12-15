@@ -51,9 +51,6 @@ struct _VinoURLPrivate
   guint          underline_modified : 1;
 };
 
-static void vino_url_class_init    (VinoURLClass *klass);
-static void vino_url_instance_init (VinoURL      *url);
-
 static void vino_url_finalize     (GObject      *object);
 static void vino_url_set_property (GObject      *object,
 				   guint         prop_id,
@@ -93,43 +90,13 @@ static void vino_url_set_use_underline         (VinoURL        *url,
 static void vino_url_set_use_url_color         (VinoURL        *url,
 						gboolean        use_underline);
 
-static GtkLabelClass *parent_class = NULL;
-
-GType
-vino_url_get_type (void)
-{
-  static GType url_type = 0;
-  
-  if (!url_type)
-    {
-      static const GTypeInfo url_info =
-      {
-	sizeof (VinoURLClass),
-	NULL,		/* base_init */
-	NULL,		/* base_finalize */
-	(GClassInitFunc) vino_url_class_init,
-	NULL,		/* class_finalize */
-	NULL,		/* class_data */
-	sizeof (VinoURL),
-	0,		/* n_preallocs */
-	(GInstanceInitFunc) vino_url_instance_init,
-      };
-      
-      url_type = g_type_register_static (GTK_TYPE_LABEL,
-					 "VinoURL",
-					 &url_info, 0);
-    }
-  
-  return url_type;
-}
+G_DEFINE_TYPE (VinoURL, vino_url, GTK_TYPE_LABEL)
 
 static void
 vino_url_class_init (VinoURLClass *klass)
 {
   GObjectClass  *gobject_class;
   GtkWidgetClass *widget_class;
-
-  parent_class = g_type_class_peek_parent (klass);
 
   gobject_class = (GObjectClass *)   klass;
   widget_class  = (GtkWidgetClass *) klass;
@@ -186,7 +153,7 @@ vino_url_class_init (VinoURLClass *klass)
 }
 
 static void
-vino_url_instance_init (VinoURL *url)
+vino_url_init (VinoURL *url)
 {
   url->priv = g_new0 (VinoURLPrivate, 1);
 
@@ -194,8 +161,7 @@ vino_url_instance_init (VinoURL *url)
   vino_url_set_use_underline (url, TRUE);
 
   url->priv->tooltips = gtk_tooltips_new ();
-  g_object_ref (url->priv->tooltips);
-  gtk_object_sink (GTK_OBJECT (url->priv->tooltips));
+  g_object_ref_sink (url->priv->tooltips);
 
   /* Chain up to the label's focus handling code
    * which is meant for selection, even though
@@ -224,7 +190,7 @@ vino_url_finalize (GObject *object)
   g_free (url->priv);
   url->priv = NULL;
 
-  G_OBJECT_CLASS (parent_class)->finalize (object);
+  G_OBJECT_CLASS (vino_url_parent_class)->finalize (object);
 }
 
 static void
@@ -279,7 +245,7 @@ vino_url_realize (GtkWidget *widget)
   GdkCursor     *cursor = NULL;
   gint           attributes_mask;
 
-  GTK_WIDGET_CLASS (parent_class)->realize (widget);
+  GTK_WIDGET_CLASS (vino_url_parent_class)->realize (widget);
 
   attributes.window_type = GDK_WINDOW_CHILD;
   attributes.x           = widget->allocation.x;
@@ -323,7 +289,7 @@ vino_url_unrealize (GtkWidget *widget)
       url->priv->event_window = NULL;
     }
 
-  GTK_WIDGET_CLASS (parent_class)->unrealize (widget);
+  GTK_WIDGET_CLASS (vino_url_parent_class)->unrealize (widget);
 }
 
 static void
@@ -338,7 +304,7 @@ vino_url_size_request (GtkWidget      *widget,
                         "focus-padding", &focus_pad,
                         NULL);
 
-  GTK_WIDGET_CLASS (parent_class)->size_request (widget, requisition);
+  GTK_WIDGET_CLASS (vino_url_parent_class)->size_request (widget, requisition);
 
   requisition->width  += 2 * (focus_width + focus_pad);
   requisition->height += 2 * (focus_width + focus_pad);
@@ -350,7 +316,7 @@ vino_url_size_allocate (GtkWidget     *widget,
 {
   VinoURL *url = VINO_URL (widget);
   
-  GTK_WIDGET_CLASS (parent_class)->size_allocate (widget, allocation);
+  GTK_WIDGET_CLASS (vino_url_parent_class)->size_allocate (widget, allocation);
 
   if (GTK_WIDGET_REALIZED (widget))
     {
@@ -367,7 +333,7 @@ vino_url_map (GtkWidget *widget)
 {
   VinoURL *url = VINO_URL (widget);
 
-  GTK_WIDGET_CLASS (parent_class)->map (widget);
+  GTK_WIDGET_CLASS (vino_url_parent_class)->map (widget);
 
   if (url->priv->event_window)
     gdk_window_show (url->priv->event_window);
@@ -381,7 +347,7 @@ vino_url_unmap (GtkWidget *widget)
   if (url->priv->event_window)
     gdk_window_hide (url->priv->event_window);
 
-  GTK_WIDGET_CLASS (parent_class)->unmap (widget);
+  GTK_WIDGET_CLASS (vino_url_parent_class)->unmap (widget);
 }
 
 static gboolean
@@ -409,7 +375,7 @@ vino_url_expose (GtkWidget      *widget,
   widget->allocation.width  -= 2 * (focus_width + focus_pad);
   widget->allocation.height -= 2 * (focus_width + focus_pad);
 
-  GTK_WIDGET_CLASS (parent_class)->expose_event (widget, event);
+  GTK_WIDGET_CLASS (vino_url_parent_class)->expose_event (widget, event);
 
   layout = gtk_label_get_layout (GTK_LABEL (widget));
 
@@ -610,7 +576,7 @@ vino_url_set_address (VinoURL    *url,
   g_object_notify (G_OBJECT (url), "address");
 }
 
-G_CONST_RETURN char *
+const char *
 vino_url_get_address (VinoURL *url)
 {
   g_return_val_if_fail (VINO_IS_URL (url), NULL);
@@ -635,7 +601,7 @@ vino_url_set_tooltip (VinoURL    *url,
   g_object_notify (G_OBJECT (url), "tooltip");
 }
 
-G_CONST_RETURN char *
+const char *
 vino_url_get_tooltip (VinoURL *url)
 {
   g_return_val_if_fail (VINO_IS_URL (url), NULL);

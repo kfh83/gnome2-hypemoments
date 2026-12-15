@@ -50,7 +50,7 @@ struct _VinoHTTPClass
   GObjectClass base_class;
 };
 
-GType     vino_http_get_type        (void) G_GNUC_CONST;
+GType     vino_http_get_type        (void);
 
 VinoHTTP *vino_http_get             (int       rfb_port);
 

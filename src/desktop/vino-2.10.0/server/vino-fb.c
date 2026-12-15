@@ -119,7 +119,8 @@ static GdkFilterReturn vino_fb_xdamage_event_filter (GdkXEvent *xevent,
 						     VinoFB    *vfb);
 #endif
 
-static gpointer parent_class;
+G_DEFINE_TYPE (VinoFB, vino_fb, G_TYPE_OBJECT)
+
 static guint    signals [LAST_SIGNAL] = { 0 };
 
 
@@ -868,8 +869,8 @@ vino_fb_finalize (GObject *object)
   g_free (vfb->priv);
   vfb->priv = NULL;
 
-  if (G_OBJECT_CLASS (parent_class)->finalize)
-    G_OBJECT_CLASS (parent_class)->finalize (object);
+  if (G_OBJECT_CLASS (vino_fb_parent_class)->finalize)
+    G_OBJECT_CLASS (vino_fb_parent_class)->finalize (object);
 }
 
 static void
@@ -911,7 +912,7 @@ vino_fb_get_property (GObject    *object,
 }
 
 static void
-vino_fb_instance_init (VinoFB *vfb)
+vino_fb_init (VinoFB *vfb)
 {
   vfb->priv = g_new0 (VinoFBPrivate, 1);
 
@@ -931,8 +932,6 @@ static void
 vino_fb_class_init (VinoFBClass *klass)
 {
   GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
-  
-  parent_class = g_type_class_peek_parent (klass);
   
   gobject_class->finalize     = vino_fb_finalize;
   gobject_class->set_property = vino_fb_set_property;
@@ -967,35 +966,6 @@ vino_fb_class_init (VinoFBClass *klass)
                   g_cclosure_marshal_VOID__VOID,
                   G_TYPE_NONE, 0);
 }
-
-GType
-vino_fb_get_type (void)
-{
-  static GType object_type = 0;
-
-  if (!object_type)
-    {
-      static const GTypeInfo object_info =
-	{
-	  sizeof (VinoFBClass),
-	  (GBaseInitFunc) NULL,
-	  (GBaseFinalizeFunc) NULL,
-	  (GClassInitFunc) vino_fb_class_init,
-	  NULL,           /* class_finalize */
-	  NULL,           /* class_data */
-	  sizeof (VinoFB),
-	  0,              /* n_preallocs */
-	  (GInstanceInitFunc) vino_fb_instance_init,
-	};
-      
-      object_type = g_type_register_static (G_TYPE_OBJECT,
-                                            "VinoFB",
-                                            &object_info, 0);
-    }
-
-  return object_type;
-}
-
 
 VinoFB *
 vino_fb_new (GdkScreen *screen)

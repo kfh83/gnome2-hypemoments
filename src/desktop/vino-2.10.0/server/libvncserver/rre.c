@@ -53,9 +53,7 @@ static uint32_t getBgColour(char *data, int size, int bpp);
  */
 
 rfbBool
-rfbSendRectEncodingRRE(cl, x, y, w, h)
-    rfbClientPtr cl;
-    int x, y, w, h;
+rfbSendRectEncodingRRE(rfbClientPtr cl, int x, int y, int w, int h)
 {
     rfbFramebufferUpdateRectHeader rect;
     rfbRREHeader hdr;
@@ -175,10 +173,7 @@ rfbSendRectEncodingRRE(cl, x, y, w, h)
 
 #define DEFINE_SUBRECT_ENCODE(bpp)                                            \
 static int                                                                    \
-subrectEncode##bpp(data,w,h)                                                  \
-    uint##bpp##_t *data;                                                          \
-    int w;                                                                    \
-    int h;                                                                    \
+subrectEncode##bpp(uint##bpp##_t *data, int w, int h)                         \
 {                                                                             \
     uint##bpp##_t cl;                                                             \
     rfbRectangle subrect;                                                     \
@@ -275,10 +270,7 @@ DEFINE_SUBRECT_ENCODE(32)
  * getBgColour() gets the most prevalent colour in a byte array.
  */
 static uint32_t
-getBgColour(data,size,bpp)
-    char *data;
-    int size;
-    int bpp;
+getBgColour(char *data, int size, int bpp)
 {
     
 #define NUMCLRS 256

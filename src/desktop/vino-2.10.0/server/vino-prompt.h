@@ -63,7 +63,7 @@ struct _VinoPromptClass
 		     VinoPromptResponse  response);
 };
 
-GType       vino_prompt_get_type      (void) G_GNUC_CONST;
+GType       vino_prompt_get_type      (void);
 
 VinoPrompt *vino_prompt_new           (GdkScreen    *screen);
 

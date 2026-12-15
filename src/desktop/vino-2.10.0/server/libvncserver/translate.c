@@ -215,8 +215,7 @@ rfbTranslateNone(char *table, rfbPixelFormat *in, rfbPixelFormat *out,
  */
 
 rfbBool
-rfbSetTranslateFunction(cl)
-    rfbClientPtr cl;
+rfbSetTranslateFunction(rfbClientPtr cl)
 {
     rfbLog("Pixel format for client %s:\n",cl->host);
     PrintPixelFormat(&cl->format);
@@ -328,8 +327,7 @@ rfbSetTranslateFunction(cl)
  */
 
 static rfbBool
-rfbSetClientColourMapBGR233(cl)
-    rfbClientPtr cl;
+rfbSetClientColourMapBGR233(rfbClientPtr cl)
 {
     char buf[sz_rfbSetColourMapEntriesMsg + 256 * 3 * 2];
     rfbSetColourMapEntriesMsg *scme = (rfbSetColourMapEntriesMsg *)buf;
@@ -383,10 +381,7 @@ rfbSetClientColourMapBGR233(cl)
  */
 
 rfbBool
-rfbSetClientColourMap(cl, firstColour, nColours)
-    rfbClientPtr cl;
-    int firstColour;
-    int nColours;
+rfbSetClientColourMap(rfbClientPtr cl, int firstColour, int nColours)
 {
     if (cl->screen->rfbServerFormat.trueColour || !cl->readyForSetColourMapEntries) {
 	return TRUE;
@@ -417,10 +412,7 @@ rfbSetClientColourMap(cl, firstColour, nColours)
  */
 
 void
-rfbSetClientColourMaps(rfbScreen, firstColour, nColours)
-    rfbScreenInfoPtr rfbScreen;
-    int firstColour;
-    int nColours;
+rfbSetClientColourMaps(rfbScreenInfoPtr rfbScreen, int firstColour, int nColours)
 {
     rfbClientIteratorPtr i;
     rfbClientPtr cl;
@@ -432,8 +424,7 @@ rfbSetClientColourMaps(rfbScreen, firstColour, nColours)
 }
 
 static void
-PrintPixelFormat(pf)
-    rfbPixelFormat *pf;
+PrintPixelFormat(rfbPixelFormat *pf)
 {
     if (pf->bitsPerPixel == 1) {
         rfbLog("  1 bpp, %s sig bit in each byte is leftmost on the screen.\n",

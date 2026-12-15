@@ -200,9 +200,7 @@ static void JpegSetDstManager(j_compress_ptr cinfo);
  */
 
 int
-rfbNumCodedRectsTight(cl, x, y, w, h)
-    rfbClientPtr cl;
-    int x, y, w, h;
+rfbNumCodedRectsTight(rfbClientPtr cl, int x, int y, int w, int h)
 {
     int maxRectSize, maxRectWidth;
     int subrectMaxWidth, subrectMaxHeight;
@@ -226,9 +224,7 @@ rfbNumCodedRectsTight(cl, x, y, w, h)
 }
 
 rfbBool
-rfbSendRectEncodingTight(cl, x, y, w, h)
-    rfbClientPtr cl;
-    int x, y, w, h;
+rfbSendRectEncodingTight(rfbClientPtr cl, int x, int y, int w, int h)
 {
     int nMaxRows;
     uint32_t colorValue;
@@ -366,11 +362,8 @@ rfbSendRectEncodingTight(cl, x, y, w, h)
 }
 
 static void
-FindBestSolidArea(cl, x, y, w, h, colorValue, w_ptr, h_ptr)
-    rfbClientPtr cl;
-    int x, y, w, h;
-    uint32_t colorValue;
-    int *w_ptr, *h_ptr;
+FindBestSolidArea(rfbClientPtr cl, int x, int y, int w, int h,
+                  uint32_t colorValue, int *w_ptr, int *h_ptr)
 {
     int dx, dy, dw, dh;
     int w_prev;
@@ -408,11 +401,8 @@ FindBestSolidArea(cl, x, y, w, h, colorValue, w_ptr, h_ptr)
 }
 
 static void
-ExtendSolidArea(cl, x, y, w, h, colorValue, x_ptr, y_ptr, w_ptr, h_ptr)
-    rfbClientPtr cl;
-    int x, y, w, h;
-    uint32_t colorValue;
-    int *x_ptr, *y_ptr, *w_ptr, *h_ptr;
+ExtendSolidArea(rfbClientPtr cl, int x, int y, int w, int h,
+                uint32_t colorValue, int *x_ptr, int *y_ptr, int *w_ptr, int *h_ptr)
 {
     int cx, cy;
 
@@ -497,9 +487,7 @@ DEFINE_CHECK_SOLID_FUNCTION(16)
 DEFINE_CHECK_SOLID_FUNCTION(32)
 
 static rfbBool
-SendRectSimple(cl, x, y, w, h)
-    rfbClientPtr cl;
-    int x, y, w, h;
+SendRectSimple(rfbClientPtr cl, int x, int y, int w, int h)
 {
     int maxBeforeSize, maxAfterSize;
     int maxRectSize, maxRectWidth;
@@ -552,9 +540,7 @@ SendRectSimple(cl, x, y, w, h)
 }
 
 static rfbBool
-SendSubrect(cl, x, y, w, h)
-    rfbClientPtr cl;
-    int x, y, w, h;
+SendSubrect(rfbClientPtr cl, int x, int y, int w, int h)
 {
     char *fbptr;
     rfbBool success = FALSE;
@@ -628,9 +614,7 @@ SendSubrect(cl, x, y, w, h)
 }
 
 static rfbBool
-SendTightHeader(cl, x, y, w, h)
-    rfbClientPtr cl;
-    int x, y, w, h;
+SendTightHeader(rfbClientPtr cl, int x, int y, int w, int h)
 {
     rfbFramebufferUpdateRectHeader rect;
 
@@ -660,8 +644,7 @@ SendTightHeader(cl, x, y, w, h)
  */
 
 static rfbBool
-SendSolidRect(cl)
-    rfbClientPtr cl;
+SendSolidRect(rfbClientPtr cl)
 {
     int len;
 
@@ -686,9 +669,7 @@ SendSolidRect(cl)
 }
 
 static rfbBool
-SendMonoRect(cl, w, h)
-    rfbClientPtr cl;
-    int w, h;
+SendMonoRect(rfbClientPtr cl, int w, int h)
 {
     int streamId = 1;
     int paletteLen, dataLen;
@@ -751,9 +732,7 @@ SendMonoRect(cl, w, h)
 }
 
 static rfbBool
-SendIndexedRect(cl, w, h)
-    rfbClientPtr cl;
-    int w, h;
+SendIndexedRect(rfbClientPtr cl, int w, int h)
 {
     int streamId = 2;
     int i, entryLen;
@@ -814,9 +793,7 @@ SendIndexedRect(cl, w, h)
 }
 
 static rfbBool
-SendFullColorRect(cl, w, h)
-    rfbClientPtr cl;
-    int w, h;
+SendFullColorRect(rfbClientPtr cl, int w, int h)
 {
     int streamId = 0;
     int len;
@@ -841,9 +818,7 @@ SendFullColorRect(cl, w, h)
 }
 
 static rfbBool
-SendGradientRect(cl, w, h)
-    rfbClientPtr cl;
-    int w, h;
+SendGradientRect(rfbClientPtr cl, int w, int h)
 {
     int streamId = 3;
     int len;
@@ -880,9 +855,7 @@ SendGradientRect(cl, w, h)
 }
 
 static rfbBool
-CompressData(cl, streamId, dataLen, zlibLevel, zlibStrategy)
-    rfbClientPtr cl;
-    int streamId, dataLen, zlibLevel, zlibStrategy;
+CompressData(rfbClientPtr cl, int streamId, int dataLen, int zlibLevel, int zlibStrategy)
 {
     z_streamp pz;
     int err;
@@ -934,9 +907,7 @@ CompressData(cl, streamId, dataLen, zlibLevel, zlibStrategy)
     return SendCompressedData(cl, tightAfterBufSize - pz->avail_out);
 }
 
-static rfbBool SendCompressedData(cl, compressedLen)
-    rfbClientPtr cl;
-    int compressedLen;
+static rfbBool SendCompressedData(rfbClientPtr cl, int compressedLen)
 {
     int i, portionLen;
 
@@ -975,8 +946,7 @@ static rfbBool SendCompressedData(cl, compressedLen)
  */
 
 static void
-FillPalette8(count)
-    int count;
+FillPalette8(int count)
 {
     uint8_t *data = (uint8_t *)tightBeforeBuf;
     uint8_t c0, c1;
@@ -1020,8 +990,7 @@ FillPalette8(count)
 #define DEFINE_FILL_PALETTE_FUNCTION(bpp)                               \
                                                                         \
 static void                                                             \
-FillPalette##bpp(count)                                                 \
-    int count;                                                          \
+FillPalette##bpp(int count)                                             \
 {                                                                       \
     uint##bpp##_t *data = (uint##bpp##_t *)tightBeforeBuf;                      \
     uint##bpp##_t c0, c1, ci;                                               \
@@ -1100,10 +1069,7 @@ PaletteReset(void)
 }
 
 static int
-PaletteInsert(rgb, numPixels, bpp)
-    uint32_t rgb;
-    int numPixels;
-    int bpp;
+PaletteInsert(uint32_t rgb, int numPixels, int bpp)
 {
     COLOR_LIST *pnode;
     COLOR_LIST *prev_pnode = NULL;
@@ -1172,11 +1138,7 @@ PaletteInsert(rgb, numPixels, bpp)
  * Color components assumed to be byte-aligned.
  */
 
-static void Pack24(cl, buf, fmt, count)
-    rfbClientPtr cl;
-    char *buf;
-    rfbPixelFormat *fmt;
-    int count;
+static void Pack24(rfbClientPtr cl, char *buf, rfbPixelFormat *fmt, int count)
 {
     uint32_t *buf32;
     uint32_t pix;
@@ -1210,9 +1172,7 @@ static void Pack24(cl, buf, fmt, count)
 #define DEFINE_IDX_ENCODE_FUNCTION(bpp)                                 \
                                                                         \
 static void                                                             \
-EncodeIndexedRect##bpp(buf, count)                                      \
-    uint8_t *buf;                                                         \
-    int count;                                                          \
+EncodeIndexedRect##bpp(uint8_t *buf, int count)                         \
 {                                                                       \
     COLOR_LIST *pnode;                                                  \
     uint##bpp##_t *src;                                                     \
@@ -1247,9 +1207,7 @@ DEFINE_IDX_ENCODE_FUNCTION(32)
 #define DEFINE_MONO_ENCODE_FUNCTION(bpp)                                \
                                                                         \
 static void                                                             \
-EncodeMonoRect##bpp(buf, w, h)                                          \
-    uint8_t *buf;                                                         \
-    int w, h;                                                           \
+EncodeMonoRect##bpp(uint8_t *buf, int w, int h)                         \
 {                                                                       \
     uint##bpp##_t *ptr;                                                     \
     uint##bpp##_t bg;                                                       \
@@ -1309,11 +1267,7 @@ DEFINE_MONO_ENCODE_FUNCTION(32)
  */
 
 static void
-FilterGradient24(cl, buf, fmt, w, h)
-    rfbClientPtr cl;
-    char *buf;
-    rfbPixelFormat *fmt;
-    int w, h;
+FilterGradient24(rfbClientPtr cl, char *buf, rfbPixelFormat *fmt, int w, int h)
 {
     uint32_t *buf32;
     uint32_t pix32;
@@ -1371,11 +1325,8 @@ FilterGradient24(cl, buf, fmt, w, h)
 #define DEFINE_GRADIENT_FILTER_FUNCTION(bpp)                             \
                                                                          \
 static void                                                              \
-FilterGradient##bpp(cl, buf, fmt, w, h)                                      \
-    rfbClientPtr cl; \
-    uint##bpp##_t *buf;                                                      \
-    rfbPixelFormat *fmt;                                                 \
-    int w, h;                                                            \
+FilterGradient##bpp(rfbClientPtr cl, uint##bpp##_t *buf,                 \
+                    rfbPixelFormat *fmt, int w, int h)                   \
 {                                                                        \
     uint##bpp##_t pix, diff;                                                 \
     rfbBool endianMismatch;                                                 \
@@ -1448,10 +1399,7 @@ DEFINE_GRADIENT_FILTER_FUNCTION(32)
 #define DETECT_MIN_HEIGHT      8
 
 static int
-DetectSmoothImage (cl, fmt, w, h)
-    rfbClientPtr cl;
-    rfbPixelFormat *fmt;
-    int w, h;
+DetectSmoothImage (rfbClientPtr cl, rfbPixelFormat *fmt, int w, int h)
 {
     long avgError;
 
@@ -1491,10 +1439,7 @@ DetectSmoothImage (cl, fmt, w, h)
 }
 
 static unsigned long
-DetectSmoothImage24 (cl, fmt, w, h)
-    rfbClientPtr cl;
-    rfbPixelFormat *fmt;
-    int w, h;
+DetectSmoothImage24 (rfbClientPtr cl, rfbPixelFormat *fmt, int w, int h)
 {
     int off;
     int x, y, d, dx, c;
@@ -1553,10 +1498,7 @@ DetectSmoothImage24 (cl, fmt, w, h)
 #define DEFINE_DETECT_FUNCTION(bpp)                                          \
                                                                              \
 static unsigned long                                                         \
-DetectSmoothImage##bpp (cl, fmt, w, h)                                           \
-    rfbClientPtr cl; \
-    rfbPixelFormat *fmt;                                                     \
-    int w, h;                                                                \
+DetectSmoothImage##bpp (rfbClientPtr cl, rfbPixelFormat *fmt, int w, int h)  \
 {                                                                            \
     rfbBool endianMismatch;                                                     \
     uint##bpp##_t pix;                                                           \
@@ -1644,10 +1586,7 @@ static rfbBool jpegError;
 static int jpegDstDataLen;
 
 static rfbBool
-SendJpegRect(cl, x, y, w, h, quality)
-    rfbClientPtr cl;
-    int x, y, w, h;
-    int quality;
+SendJpegRect(rfbClientPtr cl, int x, int y, int w, int h, int quality)
 {
     struct jpeg_compress_struct cinfo;
     struct jpeg_error_mgr jerr;
@@ -1707,10 +1646,7 @@ SendJpegRect(cl, x, y, w, h, quality)
 }
 
 static void
-PrepareRowForJpeg(cl, dst, x, y, count)
-    rfbClientPtr cl;
-    uint8_t *dst;
-    int x, y, count;
+PrepareRowForJpeg(rfbClientPtr cl, uint8_t *dst, int x, int y, int count)
 {
     if (cl->screen->rfbServerFormat.bitsPerPixel == 32) {
         if ( cl->screen->rfbServerFormat.redMax == 0xFF &&
@@ -1727,10 +1663,7 @@ PrepareRowForJpeg(cl, dst, x, y, count)
 }
 
 static void
-PrepareRowForJpeg24(cl, dst, x, y, count)
-    rfbClientPtr cl;
-    uint8_t *dst;
-    int x, y, count;
+PrepareRowForJpeg24(rfbClientPtr cl, uint8_t *dst, int x, int y, int count)
 {
     uint32_t *fbptr;
     uint32_t pix;
@@ -1749,10 +1682,8 @@ PrepareRowForJpeg24(cl, dst, x, y, count)
 #define DEFINE_JPEG_GET_ROW_FUNCTION(bpp)                                   \
                                                                             \
 static void                                                                 \
-PrepareRowForJpeg##bpp(cl, dst, x, y, count)                                    \
-    rfbClientPtr cl; \
-    uint8_t *dst;                                                             \
-    int x, y, count;                                                        \
+PrepareRowForJpeg##bpp(rfbClientPtr cl, uint8_t *dst,                       \
+                       int x, int y, int count)                             \
 {                                                                           \
     uint##bpp##_t *fbptr;                                                       \
     uint##bpp##_t pix;                                                          \

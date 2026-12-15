@@ -25,7 +25,7 @@
 
 #include <config.h>
 #include <libintl.h>
-#include <glib/gmacros.h>
+#include <glib.h>
 
 G_BEGIN_DECLS
 

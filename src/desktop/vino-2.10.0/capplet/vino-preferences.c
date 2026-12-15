@@ -957,7 +957,7 @@ vino_preferences_dialog_finalize (VinoPreferencesDialog *dialog)
 int
 main (int argc, char **argv)
 {
-  VinoPreferencesDialog dialog = { NULL, };
+  VinoPreferencesDialog dialog = { 0 };
 
   bindtextdomain (GETTEXT_PACKAGE, VINO_LOCALEDIR);
   bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");

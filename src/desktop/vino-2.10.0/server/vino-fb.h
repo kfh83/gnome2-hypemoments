@@ -54,7 +54,7 @@ struct _VinoFBClass
   void (* size_changed)  (VinoFB *vfb);
 };
 
-GType         vino_fb_get_type           (void) G_GNUC_CONST;
+GType         vino_fb_get_type           (void);
 
 VinoFB       *vino_fb_new                (GdkScreen *screen);
 

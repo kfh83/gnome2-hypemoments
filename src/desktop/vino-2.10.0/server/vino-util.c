@@ -71,7 +71,7 @@ vino_init_stock_items (void)
   static gboolean  initialized = FALSE;
   GtkIconFactory  *factory;
   GtkStockItem    *items;
-  int              i;
+  gsize            i;
 
   if (initialized)
     return;

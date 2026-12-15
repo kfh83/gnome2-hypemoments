@@ -30,8 +30,7 @@
  */
 
 rfbBool
-rfbSendCursorShape(cl)
-    rfbClientPtr cl;
+rfbSendCursorShape(rfbClientPtr cl)
 {
     rfbCursorPtr pCursor;
     rfbFramebufferUpdateRectHeader rect;

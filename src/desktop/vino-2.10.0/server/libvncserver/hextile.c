@@ -37,9 +37,7 @@ static rfbBool sendHextiles32(rfbClientPtr cl, int x, int y, int w, int h);
  */
 
 rfbBool
-rfbSendRectEncodingHextile(cl, x, y, w, h)
-    rfbClientPtr cl;
-    int x, y, w, h;
+rfbSendRectEncodingHextile(rfbClientPtr cl, int x, int y, int w, int h)
 {
     rfbFramebufferUpdateRectHeader rect;
 
@@ -99,10 +97,8 @@ static void testColours##bpp(uint##bpp##_t *data, int size, rfbBool *mono,      
  * rfbSendHextiles                                                              \
  */                                                                             \
                                                                                 \
-static rfbBool                                                                     \
-sendHextiles##bpp(cl, rx, ry, rw, rh)                                           \
-    rfbClientPtr cl;                                                            \
-    int rx, ry, rw, rh;                                                         \
+static rfbBool                                                                  \
+sendHextiles##bpp(rfbClientPtr cl, int rx, int ry, int rw, int rh)              \
 {                                                                               \
     int x, y, w, h;                                                             \
     int startUblen;                                                             \
@@ -295,13 +291,8 @@ subrectEncode##bpp(rfbClientPtr cl, uint##bpp##_t *data, int w, int h,          
  */                                                                             \
                                                                                 \
 static void                                                                     \
-testColours##bpp(data,size,mono,solid,bg,fg)                                    \
-    uint##bpp##_t *data;                                                            \
-    int size;                                                                   \
-    rfbBool *mono;                                                                 \
-    rfbBool *solid;                                                                \
-    uint##bpp##_t *bg;                                                              \
-    uint##bpp##_t *fg;                                                              \
+testColours##bpp(uint##bpp##_t *data, int size, rfbBool *mono,                  \
+                 rfbBool *solid, uint##bpp##_t *bg, uint##bpp##_t *fg)          \
 {                                                                               \
     uint##bpp##_t colour1 = 0, colour2 = 0;                                         \
     int n1 = 0, n2 = 0;                                                         \

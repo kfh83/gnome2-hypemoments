@@ -60,10 +60,10 @@ GtkWidget           *vino_url_new                  (const char     *address,
 						    const char     *tooltip);
 void                 vino_url_set_address          (VinoURL        *url,
 						    const char     *address);
-G_CONST_RETURN char *vino_url_get_address          (VinoURL        *url);
+const char          *vino_url_get_address          (VinoURL        *url);
 void                 vino_url_set_tooltip          (VinoURL        *url,
 						    const char     *tooltip);
-G_CONST_RETURN char *vino_url_get_tooltip          (VinoURL        *url);
+const char          *vino_url_get_tooltip          (VinoURL        *url);
 void                 vino_url_change_attribute     (VinoURL        *url,
 						    PangoAttribute *attribute);
 void                 vino_url_unset_attribute_type (VinoURL        *url,

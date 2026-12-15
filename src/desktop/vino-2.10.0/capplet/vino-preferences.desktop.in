@@ -1,7 +1,7 @@
 [Desktop Entry]
 Encoding=UTF-8
-_Name=Remote Desktop
-_Comment=Set your remote desktop access preferences
+Name=Remote Desktop
+Comment=Set your remote desktop access preferences
 Exec=vino-preferences
 Icon=gnome-remote-desktop.png
 Terminal=false

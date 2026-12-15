@@ -102,7 +102,7 @@ static enum rfbNewClientAction vino_server_auth_client (VinoServer           *se
 static void vino_server_setup_framebuffer   (VinoServer *server);
 static void vino_server_release_framebuffer (VinoServer *server);
 
-static gpointer parent_class;
+G_DEFINE_TYPE (VinoServer, vino_server, G_TYPE_OBJECT)
 
 static void
 vino_server_handle_client_gone (rfbClientPtr rfb_client)
@@ -750,8 +750,8 @@ vino_server_finalize (GObject *object)
   g_free (server->priv);
   server->priv = NULL;
 
-  if (G_OBJECT_CLASS (parent_class)->finalize)
-    G_OBJECT_CLASS (parent_class)->finalize (object);
+  if (G_OBJECT_CLASS (vino_server_parent_class)->finalize)
+    G_OBJECT_CLASS (vino_server_parent_class)->finalize (object);
 }
 
 static void
@@ -829,7 +829,7 @@ vino_server_get_property (GObject    *object,
 }
 
 static void
-vino_server_instance_init (VinoServer *server)
+vino_server_init (VinoServer *server)
 {
   server->priv = g_new0 (VinoServerPrivate, 1);
 }
@@ -838,8 +838,6 @@ static void
 vino_server_class_init (VinoServerClass *klass)
 {
   GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
-  
-  parent_class = g_type_class_peek_parent (klass);
   
   gobject_class->finalize     = vino_server_finalize;
   gobject_class->set_property = vino_server_set_property;
@@ -902,35 +900,6 @@ vino_server_class_init (VinoServerClass *klass)
 							NULL,
 							G_PARAM_READWRITE | G_PARAM_CONSTRUCT));
 }
-
-GType
-vino_server_get_type (void)
-{
-  static GType object_type = 0;
-
-  if (!object_type)
-    {
-      static const GTypeInfo object_info =
-	{
-	  sizeof (VinoServerClass),
-	  (GBaseInitFunc) NULL,
-	  (GBaseFinalizeFunc) NULL,
-	  (GClassInitFunc) vino_server_class_init,
-	  NULL,           /* class_finalize */
-	  NULL,           /* class_data */
-	  sizeof (VinoServer),
-	  0,              /* n_preallocs */
-	  (GInstanceInitFunc) vino_server_instance_init,
-	};
-      
-      object_type = g_type_register_static (G_TYPE_OBJECT,
-                                            "VinoServer",
-                                            &object_info, 0);
-    }
-
-  return object_type;
-}
-
 
 VinoServer *
 vino_server_new (GdkScreen *screen,
@@ -1135,7 +1104,7 @@ vino_server_set_vnc_password (VinoServer *server,
   g_object_notify (G_OBJECT (server), "vnc-password");
 }
 
-G_CONST_RETURN char *
+const char *
 vino_server_get_vnc_password (VinoServer *server)
 {
   g_return_val_if_fail (VINO_IS_SERVER (server), NULL);
