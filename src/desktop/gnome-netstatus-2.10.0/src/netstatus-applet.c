@@ -49,9 +49,6 @@ struct _NetstatusAppletPrivate
   guint           notify_id;
 };
 
-static void     netstatus_applet_instance_init             (NetstatusApplet           *applet,
-							    NetstatusAppletClass      *klass);
-static void     netstatus_applet_class_init                (NetstatusAppletClass      *klass);
 static void     netstatus_applet_finalize                  (GObject                   *object);
 static gboolean netstatus_applet_key_press_event           (GtkWidget                 *widget,
 							    GdkEventKey               *event);
@@ -62,15 +59,16 @@ static void     netstatus_applet_background_changed        (NetstatusApplet     
 							    GdkColor                  *colour,
 							    GdkPixmap                 *pixmap);
 static void     netstatus_applet_display_help              (BonoboUIComponent         *uic,
-							    NetstatusApplet           *applet);
+							    gpointer                   user_data,
+							    const char                *verb);
 static void     netstatus_applet_display_about_dialog      (BonoboUIComponent         *uic,
-							    NetstatusApplet           *applet);
+							    gpointer                   user_data,
+							    const char                *verb);
 static void     netstatus_applet_display_properties_dialog (BonoboUIComponent         *uic,
-							    NetstatusApplet           *applet);
+							    gpointer                   user_data,
+							    const char                *verb);
 static void     netstatus_applet_display_status_dialog     (NetstatusApplet           *applet);
 static void     netstatus_applet_iface_name_changed        (NetstatusApplet           *applet);
-
-static GObjectClass *parent_class;
 
 static const BonoboUIVerb netstatus_menu_verbs [] =
   {
@@ -81,38 +79,11 @@ static const BonoboUIVerb netstatus_menu_verbs [] =
     BONOBO_UI_VERB_END
   };
 
-GType
-netstatus_applet_get_type (void)
-{
-  static GType type = 0;
-
-  if (!type)
-    {
-      static const GTypeInfo info =
-      {
-	sizeof (NetstatusAppletClass),
-	NULL,
-	NULL,
-	(GClassInitFunc) netstatus_applet_class_init,
-	NULL,
-	NULL,
-	sizeof (NetstatusApplet),
-	0,
-	(GInstanceInitFunc) netstatus_applet_instance_init,
-	NULL
-      };
-
-      type = g_type_register_static (PANEL_TYPE_APPLET, "NetstatusApplet", &info, 0);
-
-      netstatus_setup_debug_flags ();
-    }
-
-  return type;
-}
+G_DEFINE_TYPE_WITH_CODE (NetstatusApplet, netstatus_applet, PANEL_TYPE_APPLET,
+			 netstatus_setup_debug_flags ();)
 
 static void
-netstatus_applet_instance_init (NetstatusApplet      *applet,
-				NetstatusAppletClass *klass)
+netstatus_applet_init (NetstatusApplet *applet)
 {
   AtkObject *obj;
 
@@ -151,8 +122,6 @@ netstatus_applet_class_init (NetstatusAppletClass *klass)
   GObjectClass *gobject_class  = (GObjectClass *) klass;
   GtkWidgetClass *widget_class = (GtkWidgetClass *) klass;
 
-  parent_class = g_type_class_peek_parent (klass);
-
   gobject_class->finalize = netstatus_applet_finalize;
 
   widget_class->key_press_event = netstatus_applet_key_press_event;
@@ -186,7 +155,7 @@ netstatus_applet_finalize (GObject *object)
   g_free (applet->priv);
   applet->priv = NULL;
 
-  parent_class->finalize (object);
+  G_OBJECT_CLASS (netstatus_applet_parent_class)->finalize (object);
 }
 
 static gboolean
@@ -209,13 +178,16 @@ netstatus_applet_key_press_event (GtkWidget   *widget,
       break;
     }
 
-  return GTK_WIDGET_CLASS (parent_class)->key_press_event (widget, event);
+  return GTK_WIDGET_CLASS (netstatus_applet_parent_class)->key_press_event (widget, event);
 }
 
 static void
 netstatus_applet_display_properties_dialog (BonoboUIComponent *uic,
-					    NetstatusApplet   *applet)
+					    gpointer           user_data,
+					    const char        *verb)
 {
+  NetstatusApplet *applet = user_data;
+
   netstatus_applet_display_status_dialog (applet);
 }
 
@@ -231,6 +203,8 @@ netstatus_applet_display_status_dialog (NetstatusApplet *applet)
     }
 
   applet->priv->status_dialog = netstatus_dialog_new (applet->priv->iface);
+  if (!applet->priv->status_dialog)
+    return;
 
   gtk_window_set_screen (GTK_WINDOW (applet->priv->status_dialog),
 			 gtk_widget_get_screen (GTK_WIDGET (applet)));
@@ -245,8 +219,10 @@ netstatus_applet_display_status_dialog (NetstatusApplet *applet)
 
 static void
 netstatus_applet_display_help (BonoboUIComponent *uic,
-			       NetstatusApplet   *applet)
+			       gpointer           user_data,
+			       const char        *verb)
 {
+  NetstatusApplet *applet = user_data;
   GError *error = NULL;
   
   gnome_help_display_on_screen ("gnome-netstatus", NULL,
@@ -271,8 +247,10 @@ netstatus_applet_display_help (BonoboUIComponent *uic,
 
 static void
 netstatus_applet_display_about_dialog (BonoboUIComponent *uic,
-				       NetstatusApplet   *applet)
+				       gpointer           user_data,
+				       const char        *verb)
 {
+  NetstatusApplet *applet = user_data;
   static const char *authors [] =
     {
       "Mark McLoughlin <mark@skynet.ie>",
@@ -296,8 +274,11 @@ netstatus_applet_display_about_dialog (BonoboUIComponent *uic,
   
   file = gnome_program_locate_file (NULL, GNOME_FILE_DOMAIN_PIXMAP,
 				    "gnome-netstatus-tx.png", TRUE, NULL);
-  pixbuf = gdk_pixbuf_new_from_file (file, NULL);
-  g_free (file);
+  if (file)
+    {
+      pixbuf = gdk_pixbuf_new_from_file (file, NULL);
+      g_free (file);
+    }
 
   applet->priv->about_dialog =
     gnome_about_new (_("Network Monitor"), VERSION,
@@ -365,6 +346,7 @@ netstatus_applet_background_changed (NetstatusApplet		*applet,
 
 		gtk_widget_set_style (GTK_WIDGET (applet), style);
 		gtk_widget_set_style (GTK_WIDGET (applet->priv->icon), style);
+		g_object_unref (style);
 		break;
 	}
 
@@ -406,11 +388,13 @@ netstatus_applet_iface_name_changed (NetstatusApplet *applet)
 }
 
 static void
-netstatus_applet_iface_pref_changed (GConfClient     *client,
-				     guint            cnxn_id,
-				     GConfEntry      *entry,
-				     NetstatusApplet *applet)
+netstatus_applet_iface_pref_changed (GConfClient *client,
+				     guint        cnxn_id,
+				     GConfEntry  *entry,
+				     gpointer     user_data)
 {
+  NetstatusApplet *applet = user_data;
+
   if (entry->value && entry->value->type == GCONF_VALUE_STRING)
     {
       const char *iface_name;
@@ -421,9 +405,11 @@ netstatus_applet_iface_pref_changed (GConfClient     *client,
 }
 
 static gboolean
-netstatus_applet_create (NetstatusApplet *applet,
-			 const char      *iid)
+netstatus_applet_create (PanelApplet *panel_applet,
+			 const char  *iid,
+			 gpointer     user_data)
 {
+  NetstatusApplet *applet = NETSTATUS_APPLET (panel_applet);
   char *iface_name;
   char *key;
 
@@ -484,7 +470,7 @@ netstatus_applet_create (NetstatusApplet *applet,
   applet->priv->notify_id =
     gconf_client_notify_add (applet->priv->client,
 			     key,
-			     (GConfClientNotifyFunc) netstatus_applet_iface_pref_changed,
+			     netstatus_applet_iface_pref_changed,
 			     applet,
 			     NULL,
 			     NULL);
@@ -497,5 +483,5 @@ PANEL_APPLET_BONOBO_FACTORY ("OAFIID:GNOME_NetstatusApplet_Factory",
 			     NETSTATUS_TYPE_APPLET,
 			     "gnome-netstatus",
 			     VERSION,
-			     (PanelAppletFactoryCallback) netstatus_applet_create,
+			     netstatus_applet_create,
 			     NULL)

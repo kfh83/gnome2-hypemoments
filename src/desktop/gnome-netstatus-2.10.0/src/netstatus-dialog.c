@@ -137,23 +137,23 @@ print_bytes_string (GString *str,
     {
       bytes = (bytes * 10) / (1 << 30);
 
-      g_string_append_printf (str, " (%lld.%lld Gb)", bytes / 10, bytes % 10);
+      g_string_append_printf (str, " (%" G_GUINT64_FORMAT ".%" G_GUINT64_FORMAT " Gb)", bytes / 10, bytes % 10);
     }
   else if (bytes > 1 << 20)
     {
       bytes = (bytes * 10) / (1 << 20);
 
-      g_string_append_printf (str, " (%lld.%lld Mb)", bytes / 10, bytes % 10);
+      g_string_append_printf (str, " (%" G_GUINT64_FORMAT ".%" G_GUINT64_FORMAT " Mb)", bytes / 10, bytes % 10);
     }
   else if (bytes > 1 << 10)
     {
       bytes = (bytes * 10) / (1 << 10);
 
-      g_string_append_printf (str, " (%lld.%lld Kb)", bytes / 10, bytes % 10);
+      g_string_append_printf (str, " (%" G_GUINT64_FORMAT ".%" G_GUINT64_FORMAT " Kb)", bytes / 10, bytes % 10);
     }
-  else if (bytes >= 0)
+  else
     {
-      g_string_append_printf (str, " (%lld.%lld b)", bytes / 10, bytes % 10);
+      g_string_append_printf (str, " (%" G_GUINT64_FORMAT ".%" G_GUINT64_FORMAT " b)", bytes / 10, bytes % 10);
     }
 }
 
@@ -476,12 +476,14 @@ netstatus_dialog_check_config_tool (NetstatusDialogData *dialog_data,
 }
 
 static void
-netstatus_dialog_config_tool_notify (GConfClient         *client,
-				     guint                cnx_id,
-				     GConfEntry          *entry,
-				     NetstatusDialogData *dialog_data)
+netstatus_dialog_config_tool_notify (GConfClient *client,
+				     guint        cnx_id,
+				     GConfEntry  *entry,
+				     gpointer     user_data)
 {
-  if (!entry->value || !entry->value->type == GCONF_VALUE_STRING)
+  NetstatusDialogData *dialog_data = user_data;
+
+  if (!entry->value || entry->value->type != GCONF_VALUE_STRING)
     return;
 
   netstatus_dialog_check_config_tool (dialog_data,
@@ -491,8 +493,8 @@ netstatus_dialog_config_tool_notify (GConfClient         *client,
 static void
 netstatus_dialog_detect_configuration_tool (NetstatusDialogData *dialog_data)
 {
-  char *config_tool;
-  int   i;
+  char  *config_tool;
+  gsize  i;
 
   dialog_data->client = gconf_client_get_default ();
 
@@ -504,7 +506,7 @@ netstatus_dialog_detect_configuration_tool (NetstatusDialogData *dialog_data)
   dialog_data->listener =
     gconf_client_notify_add (dialog_data->client,
 			     NETWORK_CONFIG_TOOL_KEY,
-			     (GConfClientNotifyFunc) netstatus_dialog_config_tool_notify,
+			     netstatus_dialog_config_tool_notify,
 			     dialog_data, NULL, NULL);
 
   config_tool = gconf_client_get_string (dialog_data->client,
@@ -515,6 +517,7 @@ netstatus_dialog_detect_configuration_tool (NetstatusDialogData *dialog_data)
       g_free (config_tool);
       return;
     }
+  g_free (config_tool);
 
   for (i = 0; i < G_N_ELEMENTS (network_config_tools); i++)
     {

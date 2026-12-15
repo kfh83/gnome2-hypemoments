@@ -80,9 +80,6 @@ struct _NetstatusIfacePrivate
   guint           is_wireless : 1;
 };
 
-static void     netstatus_iface_instance_init   (NetstatusIface      *iface,
-						 NetstatusIfaceClass *klass);
-static void     netstatus_iface_class_init      (NetstatusIfaceClass *klass);
 static void     netstatus_iface_finalize        (GObject             *object);
 static void     netstatus_iface_set_property    (GObject             *object,
 						 guint                property_id,
@@ -95,41 +92,10 @@ static void     netstatus_iface_get_property    (GObject             *object,
 static gboolean netstatus_iface_monitor_timeout (NetstatusIface      *iface);
 static void     netstatus_iface_init_monitor    (NetstatusIface      *iface);
 
-
-
-static GObjectClass *parent_class;
-
-GType
-netstatus_iface_get_type (void)
-{
-  static GType type = 0;
-
-  if (!type)
-    {
-      static const GTypeInfo info =
-      {
-	sizeof (NetstatusIfaceClass),
-	NULL,
-	NULL,
-	(GClassInitFunc) netstatus_iface_class_init,
-	NULL,
-	NULL,
-	sizeof (NetstatusIface),
-	0,
-	(GInstanceInitFunc) netstatus_iface_instance_init,
-	NULL
-      };
-
-      type = g_type_register_static (G_TYPE_OBJECT, "NetstatusIface", &info, 0);
-    }
-
-  return type;
-}
-
+G_DEFINE_TYPE (NetstatusIface, netstatus_iface, G_TYPE_OBJECT)
 
 static void
-netstatus_iface_instance_init (NetstatusIface      *iface,
-			       NetstatusIfaceClass *klass)
+netstatus_iface_init (NetstatusIface *iface)
 {
   iface->priv = g_new0 (NetstatusIfacePrivate, 1);
   
@@ -140,8 +106,6 @@ static void
 netstatus_iface_class_init (NetstatusIfaceClass *klass)
 {
   GObjectClass *gobject_class = (GObjectClass *) klass;
-
-  parent_class = g_type_class_peek_parent (klass);
 
   gobject_class->finalize     = netstatus_iface_finalize;
   gobject_class->get_property = netstatus_iface_get_property;
@@ -222,7 +186,7 @@ netstatus_iface_finalize (GObject *object)
   g_free (iface->priv);
   iface->priv = NULL;
 
-  parent_class->finalize (object);
+  G_OBJECT_CLASS (netstatus_iface_parent_class)->finalize (object);
 }
 
 static void 
@@ -274,6 +238,7 @@ netstatus_iface_get_property (GObject    *object,
       break;
     case PROP_ERROR:
       g_value_set_boxed (value, iface->priv->error);
+      break;
     default:
       G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, pspec);
       break;
@@ -313,7 +278,7 @@ netstatus_iface_set_name (NetstatusIface *iface,
   g_object_notify (G_OBJECT (iface), "name");
 }
 
-G_CONST_RETURN char *
+const char *
 netstatus_iface_get_name (NetstatusIface *iface)
 {
   g_return_val_if_fail (NETSTATUS_IS_IFACE (iface), NULL);
@@ -373,7 +338,7 @@ netstatus_iface_set_error (NetstatusIface *iface,
     }
 }
 
-G_CONST_RETURN GError *
+const GError *
 netstatus_iface_get_error (NetstatusIface *iface)
 {
   g_return_val_if_fail (NETSTATUS_IS_IFACE (iface), NULL);
@@ -400,7 +365,7 @@ netstatus_iface_clear_error (NetstatusIface *iface,
     }
 }
 
-static void
+static void G_GNUC_PRINTF (3, 4)
 netstatus_iface_set_polling_error (NetstatusIface *iface,
 				   NetstatusError  code,
 				   const char     *format,
@@ -413,7 +378,7 @@ netstatus_iface_set_polling_error (NetstatusIface *iface,
   va_start (args, format);
 
   error_message = g_strdup_vprintf (format, args);
-  error = g_error_new (NETSTATUS_ERROR, code, error_message);
+  error = g_error_new_literal (NETSTATUS_ERROR, code, error_message);
 
   dprintf (POLLING, "ERROR: %s\n", error->message);
   netstatus_iface_set_error (iface, error);
@@ -467,6 +432,7 @@ netstatus_iface_poll_iface_statistics (NetstatusIface *iface,
     {
       netstatus_iface_set_polling_error (iface,
 					 NETSTATUS_ERROR_STATISTICS,
+					 "%s",
 					 error_message);
       g_free (error_message);
       
@@ -515,10 +481,10 @@ netstatus_iface_poll_state (NetstatusIface *iface)
   if (!netstatus_iface_poll_iface_statistics (iface, &in_packets, &out_packets, &in_bytes, &out_bytes))
     return NETSTATUS_STATE_IDLE;
 
-  dprintf (POLLING, "Packets in: %ld out: %ld. Prev in: %ld out: %ld\n",
+  dprintf (POLLING, "Packets in: %lu out: %lu. Prev in: %lu out: %lu\n",
 	   in_packets, out_packets,
 	   iface->priv->stats.in_packets, iface->priv->stats.out_packets);
-  dprintf (POLLING, "Bytes in: %ld out: %ld. Prev in: %ld out: %ld\n",
+  dprintf (POLLING, "Bytes in: %lu out: %lu. Prev in: %lu out: %lu\n",
 	   in_bytes, out_bytes,
 	   iface->priv->stats.in_bytes, iface->priv->stats.out_bytes);
   
@@ -564,6 +530,7 @@ netstatus_iface_poll_wireless_details (NetstatusIface *iface,
     {
       netstatus_iface_set_polling_error (iface,
 					 NETSTATUS_ERROR_WIRELESS_DETAILS,
+					 "%s",
 					 error_message);
       g_free (error_message);
       
@@ -692,6 +659,8 @@ netstatus_iface_get_inet4_details (NetstatusIface  *iface,
     *addr = NULL;
   if (dest)
     *dest = NULL;
+  if (bcast)
+    *bcast = NULL;
   if (mask)
     *mask = NULL;
 
@@ -773,7 +742,7 @@ print_ash_addr (guchar *p)
 
   str = g_string_new ("[");
   
-  while (p [i] != 0xc9 && p [i] != 0xff && (i < ASH_ALEN))
+  while ((i < ASH_ALEN) && p [i] != 0xc9 && p [i] != 0xff)
     g_string_append_printf (str, "%1x", p [i++]);
 
   g_string_append_c (str, ']');
@@ -829,7 +798,7 @@ print_rose_addr (guchar *p)
 static char *
 print_x25_addr (guchar *p)
 {
-  return g_strdup (p);
+  return g_strdup ((const char *) p);
 }
 
 static char *
@@ -841,7 +810,11 @@ print_arcnet_addr (guchar *p)
 static char *
 print_dlci_addr (guchar *p)
 {
-  return g_strdup_printf ("%i", *(short *) p);
+  short val;
+
+  memcpy (&val, p, sizeof (val));
+
+  return g_strdup_printf ("%i", val);
 }
 
 static char *
@@ -1026,7 +999,7 @@ netstatus_iface_get_hw_details (NetstatusIface  *iface,
   static struct HwType *hw_type = NULL;
   struct ifreq          if_req;
   int                   fd;
-  int                   i;
+  gsize                 i;
 
   if (hw_addr)
     *hw_addr = NULL;
@@ -1067,8 +1040,8 @@ netstatus_iface_get_hw_details (NetstatusIface  *iface,
       return NULL;
     }
 
-  if (hw_addr && if_req.ifr_hwaddr.sa_data && hw_type->print_hw_addr)
-    *hw_addr = hw_type->print_hw_addr (if_req.ifr_hwaddr.sa_data);
+  if (hw_addr && hw_type->print_hw_addr)
+    *hw_addr = hw_type->print_hw_addr ((guchar *) if_req.ifr_hwaddr.sa_data);
 
   return hw_type;
 
@@ -1222,7 +1195,7 @@ netstatus_list_interface_names (GError **error)
 
       if (ioctl (fd, SIOCGIFFLAGS, if_req) < 0)
 	{
-	  if (error)
+	  if (error && !*error)
 	    *error = g_error_new (NETSTATUS_ERROR,
 				  NETSTATUS_ERROR_IOCTL_IFFLAGS,
 				  _("SIOCGIFFLAGS error: %s"),

@@ -29,7 +29,6 @@
 
 #include "netstatus-util.h"
 #include "netstatus-enums.h"
-#include "netstatus-fallback-pixbuf.h"
 
 typedef enum
 {
@@ -89,8 +88,9 @@ static void netstatus_icon_init_pixbufs (NetstatusIcon *icon);
 static void netstatus_icon_scale_icons  (NetstatusIcon *icon,
 					 int            height);
 
-static GObjectClass *parent_class;
 static guint icon_signals [LAST_SIGNAL] = { 0 };
+
+G_DEFINE_TYPE (NetstatusIcon, netstatus_icon, GTK_TYPE_BOX)
 
 
 static GdkPixbuf *
@@ -100,10 +100,9 @@ netstatus_icon_get_default_pixbuf (NetstatusIcon *icon)
 
   if (!fallback_pixbuf)
     {
-      fallback_pixbuf = gdk_pixbuf_new_from_inline (-1,
-						    fallback_icon_data,
-						    FALSE,
-						    NULL);
+      fallback_pixbuf = gdk_pixbuf_new_from_resource (
+						"/org/gnome/netstatus/gnome-netstatus-error.png",
+						NULL);
       g_object_add_weak_pointer (G_OBJECT (fallback_pixbuf),
 				 (gpointer) &fallback_pixbuf);
 
@@ -121,19 +120,27 @@ netstatus_icon_theme_changed (NetstatusIcon *icon,
 
   for (i = 0; i < NETSTATUS_STATE_LAST; i++)
     {
-      g_object_unref (icon->priv->scaled_icons [i]);
+      if (icon->priv->scaled_icons [i])
+	g_object_unref (icon->priv->scaled_icons [i]);
       icon->priv->scaled_icons [i] = NULL;
 
-      g_object_unref (icon->priv->icons [i]);
+      if (icon->priv->icons [i])
+	g_object_unref (icon->priv->icons [i]);
       icon->priv->icons [i] = NULL;
     }
   
   for (i = 0; i < NETSTATUS_SIGNAL_LAST; i++)
     {
-      g_object_unref (icon->priv->scaled_signal_icons [i]);
+      if (icon->priv->scaled_signal_icons [i])
+	g_object_unref (icon->priv->scaled_signal_icons [i]);
       icon->priv->scaled_signal_icons [i] = NULL;
 
-      g_object_unref (icon->priv->signal_icons [i]);
+      if (icon->priv->rotated_signal_icons [i])
+	g_object_unref (icon->priv->rotated_signal_icons [i]);
+      icon->priv->rotated_signal_icons [i] = NULL;
+
+      if (icon->priv->signal_icons [i])
+	g_object_unref (icon->priv->signal_icons [i]);
       icon->priv->signal_icons [i] = NULL;
     }
 
@@ -202,9 +209,9 @@ netstatus_icon_init_pixbuf (NetstatusIcon  *icon,
       if (error)
 	{
 	  netstatus_adopt_error (error, NETSTATUS_ERROR_ICONS);
-	  netstatus_iface_set_error (icon->priv->iface, error);
+	  if (icon->priv->iface)
+	    netstatus_iface_set_error (icon->priv->iface, error);
 	  g_error_free (error);
-      
 	}
 
       g_free (filename);
@@ -481,7 +488,7 @@ netstatus_icon_destroy (GtkObject *widget)
   
   icon->priv->image = NULL;
 
-  GTK_OBJECT_CLASS (parent_class)->destroy (widget);
+  GTK_OBJECT_CLASS (netstatus_icon_parent_class)->destroy (widget);
 }
 
 static GdkPixbuf *
@@ -614,7 +621,7 @@ netstatus_icon_size_allocate (GtkWidget     *widget,
   else
     size = allocation->width;
 
-  if (icon->priv->size != size)
+  if (icon->priv->size != size && size > 0)
     {
       icon->priv->size = size;
 
@@ -777,10 +784,25 @@ netstatus_icon_finalize (GObject *object)
       icon->priv->scaled_icons [i] = NULL;
     }
 
+  for (i = 0; i < NETSTATUS_SIGNAL_LAST; i++)
+    {
+      if (icon->priv->signal_icons [i])
+	g_object_unref (icon->priv->signal_icons [i]);
+      icon->priv->signal_icons [i] = NULL;
+
+      if (icon->priv->rotated_signal_icons [i])
+	g_object_unref (icon->priv->rotated_signal_icons [i]);
+      icon->priv->rotated_signal_icons [i] = NULL;
+
+      if (icon->priv->scaled_signal_icons [i])
+	g_object_unref (icon->priv->scaled_signal_icons [i]);
+      icon->priv->scaled_signal_icons [i] = NULL;
+    }
+
   g_free (icon->priv);
   icon->priv = NULL;
 
-  parent_class->finalize (object);
+  G_OBJECT_CLASS (netstatus_icon_parent_class)->finalize (object);
 }
 
 static void
@@ -789,8 +811,6 @@ netstatus_icon_class_init (NetstatusIconClass *klass)
   GObjectClass   *gobject_class   = (GObjectClass   *) klass;
   GtkObjectClass *gtkobject_class = (GtkObjectClass *) klass;
   GtkWidgetClass *widget_class    = (GtkWidgetClass *) klass;
-
-  parent_class = g_type_class_peek_parent (klass);
 
   gobject_class->set_property = netstatus_icon_set_property;
   gobject_class->get_property = netstatus_icon_get_property;
@@ -847,8 +867,7 @@ netstatus_icon_class_init (NetstatusIconClass *klass)
 }
 
 static void
-netstatus_icon_instance_init (NetstatusIcon      *icon,
-			      NetstatusIconClass *klass)
+netstatus_icon_init (NetstatusIcon *icon)
 {
   icon->priv = g_new0 (NetstatusIconPrivate, 1);
 
@@ -878,33 +897,6 @@ netstatus_icon_instance_init (NetstatusIcon      *icon,
 			 GDK_BUTTON_PRESS_MASK | GDK_ENTER_NOTIFY_MASK | GDK_LEAVE_NOTIFY_MASK);
 }
 
-GType
-netstatus_icon_get_type (void)
-{
-  static GType type = 0;
-
-  if (!type)
-    {
-      static const GTypeInfo info =
-	{
-	  sizeof (NetstatusIconClass),
-	  NULL,
-	  NULL,
-	  (GClassInitFunc) netstatus_icon_class_init,
-	  NULL,
-	  NULL,
-	  sizeof (NetstatusIcon),
-	  0,
-	  (GInstanceInitFunc) netstatus_icon_instance_init,
-	  NULL
-	};
-
-      type = g_type_register_static (GTK_TYPE_BOX, "NetstatusIcon", &info, 0);
-    }
-
-  return type;
-}
-
 GtkWidget *
 netstatus_icon_new (NetstatusIface *iface)
 {
@@ -917,6 +909,9 @@ void
 netstatus_icon_invoke (NetstatusIcon *icon)
 {
   g_return_if_fail (NETSTATUS_IS_ICON (icon));
+
+  if (!icon->priv->iface)
+    return;
 
   if (netstatus_iface_get_state (icon->priv->iface) != NETSTATUS_STATE_ERROR)
     {
@@ -986,6 +981,10 @@ netstatus_icon_set_iface (NetstatusIcon  *icon,
 				       icon->priv->wireless_changed_id);
 	  g_signal_handler_disconnect (icon->priv->iface,
 				       icon->priv->signal_changed_id);
+	  icon->priv->state_changed_id    = 0;
+	  icon->priv->name_changed_id     = 0;
+	  icon->priv->wireless_changed_id = 0;
+	  icon->priv->signal_changed_id   = 0;
 	}
 
       if (iface)
@@ -995,19 +994,22 @@ netstatus_icon_set_iface (NetstatusIcon  *icon,
       if (old_iface)
 	g_object_unref (old_iface);
 
-      icon->priv->state_changed_id     = g_signal_connect (icon->priv->iface, "notify::state",
-							   G_CALLBACK (netstatus_icon_state_changed), icon);
-      icon->priv->name_changed_id      = g_signal_connect (icon->priv->iface, "notify::name",
-							   G_CALLBACK (netstatus_icon_name_changed), icon);
-      icon->priv->wireless_changed_id  = g_signal_connect (icon->priv->iface, "notify::wireless",
-							   G_CALLBACK (netstatus_icon_is_wireless_changed), icon);
-      icon->priv->signal_changed_id    = g_signal_connect (icon->priv->iface, "notify::signal-strength",
-							   G_CALLBACK (netstatus_icon_signal_changed), icon);
+      if (icon->priv->iface)
+	{
+	  icon->priv->state_changed_id    = g_signal_connect (icon->priv->iface, "notify::state",
+							      G_CALLBACK (netstatus_icon_state_changed), icon);
+	  icon->priv->name_changed_id     = g_signal_connect (icon->priv->iface, "notify::name",
+							      G_CALLBACK (netstatus_icon_name_changed), icon);
+	  icon->priv->wireless_changed_id = g_signal_connect (icon->priv->iface, "notify::wireless",
+							      G_CALLBACK (netstatus_icon_is_wireless_changed), icon);
+	  icon->priv->signal_changed_id   = g_signal_connect (icon->priv->iface, "notify::signal-strength",
+							      G_CALLBACK (netstatus_icon_signal_changed), icon);
 
-      netstatus_icon_state_changed       (icon->priv->iface, NULL, icon);
-      netstatus_icon_name_changed        (icon->priv->iface, NULL, icon);
-      netstatus_icon_is_wireless_changed (icon->priv->iface, NULL, icon);
-      netstatus_icon_signal_changed      (icon->priv->iface, NULL, icon);
+	  netstatus_icon_state_changed       (icon->priv->iface, NULL, icon);
+	  netstatus_icon_name_changed        (icon->priv->iface, NULL, icon);
+	  netstatus_icon_is_wireless_changed (icon->priv->iface, NULL, icon);
+	  netstatus_icon_signal_changed      (icon->priv->iface, NULL, icon);
+	}
 
       g_object_notify (G_OBJECT (icon), "iface");
     }
@@ -1016,7 +1018,7 @@ netstatus_icon_set_iface (NetstatusIcon  *icon,
 NetstatusIface *
 netstatus_icon_get_iface (NetstatusIcon *icon)
 {
-  g_return_val_if_fail (NETSTATUS_IS_ICON (icon), 0);
+  g_return_val_if_fail (NETSTATUS_IS_ICON (icon), NULL);
 
   return icon->priv->iface;
 }
@@ -1074,7 +1076,7 @@ netstatus_icon_set_tooltips_enabled (NetstatusIcon *icon,
 gboolean
 netstatus_icon_get_tooltips_enabled (NetstatusIcon *icon)
 {
-  g_return_val_if_fail (NETSTATUS_ICON (icon), TRUE);
+  g_return_val_if_fail (NETSTATUS_IS_ICON (icon), TRUE);
 
   return icon->priv->tooltips_enabled;
 }
@@ -1091,7 +1093,7 @@ netstatus_icon_set_show_signal (NetstatusIcon *icon,
     {
       icon->priv->show_signal = show_signal;
 
-      if (show_signal && netstatus_iface_get_is_wireless (icon->priv->iface))
+      if (show_signal && icon->priv->iface && netstatus_iface_get_is_wireless (icon->priv->iface))
 	gtk_widget_show (icon->priv->signal_image);
       else
 	gtk_widget_hide (icon->priv->signal_image);
@@ -1103,7 +1105,7 @@ netstatus_icon_set_show_signal (NetstatusIcon *icon,
 gboolean
 netstatus_icon_get_show_signal (NetstatusIcon *icon)
 {
-  g_return_val_if_fail (NETSTATUS_ICON (icon), TRUE);
+  g_return_val_if_fail (NETSTATUS_IS_ICON (icon), TRUE);
 
   return icon->priv->show_signal;
 }

@@ -50,7 +50,7 @@ struct _NetstatusAppletClass
   PanelAppletClass parent_class;
 };
 
-GType netstatus_applet_get_type (void) G_GNUC_CONST;
+GType netstatus_applet_get_type (void);
 
 G_END_DECLS
 

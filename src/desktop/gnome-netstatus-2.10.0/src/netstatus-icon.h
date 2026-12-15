@@ -54,7 +54,7 @@ struct _NetstatusIconClass
   void (*invoked) (NetstatusIcon *icon);
 };
 
-GType           netstatus_icon_get_type            (void) G_GNUC_CONST;
+GType           netstatus_icon_get_type            (void);
 
 GtkWidget *     netstatus_icon_new                  (NetstatusIface *iface);
 

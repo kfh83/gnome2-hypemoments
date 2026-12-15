@@ -71,7 +71,7 @@ parse_stats (char    *buf,
 #if !defined (__FreeBSD__)
 
 static inline char *
-parse_iface_name (const char *buf)
+parse_iface_name (char *buf)
 {
   char *p1;
 
@@ -160,23 +160,31 @@ netstatus_sysdeps_read_iface_statistics (const char  *iface,
   g_return_val_if_fail (in_bytes != NULL, NULL);
   g_return_val_if_fail (out_bytes != NULL, NULL);
   
-  *in_packets  = -1;
-  *out_packets = -1;
-  *in_bytes    = -1;
-  *out_bytes   = -1;
+  *in_packets  = (gulong) -1;
+  *out_packets = (gulong) -1;
+  *in_bytes    = (gulong) -1;
+  *out_bytes   = (gulong) -1;
 
   fh = get_proc_net_dev_fh ();
   if (!fh)
     return g_strdup_printf (_("Cannot open /proc/net/dev: %s"),
 			    g_strerror (errno));
 
-  fgets (buf, sizeof (buf), fh);
-  fgets (buf, sizeof (buf), fh);
+  if (!fgets (buf, sizeof (buf), fh) || !fgets (buf, sizeof (buf), fh))
+    {
+      rewind (fh);
+      fflush (fh);
+      return g_strdup (_("Could not parse /proc/net/dev. Unknown format."));
+    }
 
   parse_stats_header (buf, &prx_idx, &ptx_idx, &brx_idx, &btx_idx);
   if (prx_idx == -1 || ptx_idx == -1 ||
       brx_idx == -1 || btx_idx == -1)
-    return g_strdup (_("Could not parse /proc/net/dev. Unknown format."));
+    {
+      rewind (fh);
+      fflush (fh);
+      return g_strdup (_("Could not parse /proc/net/dev. Unknown format."));
+    }
 
   while (fgets (buf, sizeof (buf), fh))
     {
@@ -213,7 +221,8 @@ netstatus_sysdeps_read_iface_statistics (const char  *iface,
       break;
     }
 
-  if ((*in_packets == -1 || *out_packets == -1 || *in_bytes == -1 || *out_bytes == -1) && !error_message)
+  if ((*in_packets == (gulong) -1 || *out_packets == (gulong) -1 ||
+       *in_bytes == (gulong) -1 || *out_bytes == (gulong) -1) && !error_message)
     error_message = g_strdup_printf ("Could not find information on interface '%s' in /proc/net/dev", iface);
 
   rewind (fh);
@@ -296,12 +305,20 @@ netstatus_sysdeps_read_iface_wireless_details (const char *iface,
   if (!fh)
     return NULL;
 
-  fgets (buf, sizeof (buf), fh);
-  fgets (buf, sizeof (buf), fh);
+  if (!fgets (buf, sizeof (buf), fh) || !fgets (buf, sizeof (buf), fh))
+    {
+      rewind (fh);
+      fflush (fh);
+      return g_strdup (_("Could not parse /proc/net/wireless. Unknown format."));
+    }
 
   link_idx = parse_wireless_header (buf);
   if (link_idx == -1)
-    return g_strdup (_("Could not parse /proc/net/wireless. Unknown format."));
+    {
+      rewind (fh);
+      fflush (fh);
+      return g_strdup (_("Could not parse /proc/net/wireless. Unknown format."));
+    }
 
   while (fgets (buf, sizeof (buf), fh))
     {
@@ -334,8 +351,13 @@ netstatus_sysdeps_read_iface_wireless_details (const char *iface,
 	}
 
       /* Stolen from the wireless applet */
-      *signal_strength = (int) rint ((log (link) / log (92)) * 100.0);
-      *signal_strength = CLAMP (*signal_strength, 0, 100);
+      if (link <= 0)
+	*signal_strength = 0;
+      else
+	{
+	  *signal_strength = (int) rint ((log (link) / log (92)) * 100.0);
+	  *signal_strength = CLAMP (*signal_strength, 0, 100);
+	}
       *is_wireless = TRUE;
 
       break;
@@ -403,10 +425,10 @@ netstatus_sysdeps_read_iface_statistics (const char *iface,
   g_return_val_if_fail (in_bytes != NULL, NULL);
   g_return_val_if_fail (out_bytes != NULL, NULL);
 
-  *in_packets  = -1;
-  *out_packets = -1;
-  *in_bytes    = -1;
-  *out_bytes   = -1;
+  *in_packets  = (gulong) -1;
+  *out_packets = (gulong) -1;
+  *in_bytes    = (gulong) -1;
+  *out_bytes   = (gulong) -1;
 
   error = NULL;
   command_line = g_strdup_printf ("/usr/bin/netstat -n -I %s -b -f inet", iface);
@@ -463,7 +485,8 @@ netstatus_sysdeps_read_iface_statistics (const char *iface,
 					     "prx_idx = %d; ptx_idx = %d; brx_idx = %d; btx_idx = %d;"),
 					   buf, prx_idx, ptx_idx, brx_idx, btx_idx);
 	}
-      else if (*in_packets == -1 || *out_packets == -1 || *in_bytes == -1 || *out_bytes == -1)
+      else if (*in_packets == (gulong) -1 || *out_packets == (gulong) -1 ||
+	       *in_bytes == (gulong) -1 || *out_bytes == (gulong) -1)
 	{
 	  error_message = g_strdup_printf ("Could not obtain information on interface '%s' from netstat",
 					   iface);
@@ -494,7 +517,7 @@ netstatus_sysdeps_read_iface_wireless_details (const char *iface,
 {
   g_return_val_if_fail (iface != NULL, NULL);
   g_return_val_if_fail (is_wireless != NULL, NULL);
-  g_return_val_if_fail (signal_strength_wireless != NULL, NULL);
+  g_return_val_if_fail (signal_strength != NULL, NULL);
 
   if (is_wireless)
     *is_wireless = FALSE;

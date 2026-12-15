@@ -68,12 +68,15 @@ netstatus_error_quark (void)
 GType
 netstatus_g_error_get_type (void)
 {
-  static GType type_id = 0;
+  static gsize type_id = 0;
 
-  if (type_id == 0)
-    type_id = g_boxed_type_register_static ("NetstatusGError",
-					    (GBoxedCopyFunc) g_error_copy,
-					    (GBoxedFreeFunc) g_error_free);
+  if (g_once_init_enter (&type_id))
+    {
+      GType type = g_boxed_type_register_static ("NetstatusGError",
+						 (GBoxedCopyFunc) g_error_copy,
+						 (GBoxedFreeFunc) g_error_free);
+      g_once_init_leave (&type_id, type);
+    }
 
   return type_id;
 }
@@ -81,7 +84,7 @@ netstatus_g_error_get_type (void)
 static NetstatusStats *
 netstatus_stats_copy (NetstatusStats *stats)
 {
-  return (NetstatusStats *)g_memdup (stats, sizeof (NetstatusStats));
+  return (NetstatusStats *) g_memdup2 (stats, sizeof (NetstatusStats));
 }
 
 static void
@@ -93,12 +96,15 @@ netstatus_stats_free (NetstatusStats *stats)
 GType
 netstatus_stats_get_type (void)
 {
-  static GType type_id = 0;
+  static gsize type_id = 0;
 
-  if (type_id == 0)
-    type_id = g_boxed_type_register_static ("NetstatusStats",
-					    (GBoxedCopyFunc) netstatus_stats_copy,
-					    (GBoxedFreeFunc) netstatus_stats_free);
+  if (g_once_init_enter (&type_id))
+    {
+      GType type = g_boxed_type_register_static ("NetstatusStats",
+						 (GBoxedCopyFunc) netstatus_stats_copy,
+						 (GBoxedFreeFunc) netstatus_stats_free);
+      g_once_init_leave (&type_id, type);
+    }
 
   return type_id;
 }
@@ -141,10 +147,10 @@ netstatus_connect_signal_while_alive (gpointer    object,
   g_signal_connect_closure_by_id (object, signal_id, detail, closure, FALSE);
 }
 
-G_CONST_RETURN char *
+const char *
 netstatus_get_state_string (NetstatusState state)
 {
-  char *retval = NULL;
+  const char *retval = NULL;
 
   switch (state)
     {
