@@ -166,8 +166,10 @@ void e_webcal_display_error (const gchar * title, const gchar * message,
 
   pixbuf = gtk_widget_render_icon (dialog, GTK_STOCK_DIALOG_ERROR,
 				   GTK_ICON_SIZE_DIALOG, "error-dialog");
-  gtk_window_set_icon (GTK_WINDOW (dialog), pixbuf);
-  g_object_unref (pixbuf);
+  if (pixbuf != NULL) {
+    gtk_window_set_icon (GTK_WINDOW (dialog), pixbuf);
+    g_object_unref (pixbuf);
+  }
 
   gdk_window_set_decorations (GDK_WINDOW (dialog->window), GDK_DECOR_BORDER);
 
@@ -198,17 +200,13 @@ void e_webcal_display_error (const gchar * title, const gchar * message,
   g_free (markup);
 
   label = gtk_label_new (message);
-  gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
   gtk_misc_set_alignment (GTK_MISC (label), 0, 0.5);
   gtk_label_set_line_wrap (GTK_LABEL (label), TRUE);
   gtk_box_pack_start (GTK_BOX (vbox), label, FALSE, FALSE, 0);
   gtk_widget_show (label);
 
-  switch (gtk_dialog_run (GTK_DIALOG (dialog))) {
-  case GTK_RESPONSE_OK:
-    gtk_widget_destroy (dialog);
-    break;
-  }
+  gtk_dialog_run (GTK_DIALOG (dialog));
+  gtk_widget_destroy (dialog);
 }
 
 static void select_source (ESource * source, icalcomponent_kind kind) {
@@ -228,10 +226,10 @@ static void select_source (ESource * source, icalcomponent_kind kind) {
   config = gconf_client_get_default ();
 
   list = gconf_client_get_list (config, key, GCONF_VALUE_STRING, NULL);
-  list = g_slist_append (list, (char *) e_source_peek_uid (source));
+  list = g_slist_append (list, g_strdup (e_source_peek_uid (source)));
   gconf_client_set_list (config, key, GCONF_VALUE_STRING, list, NULL);
 
-  g_slist_free (list);
+  g_slist_free_full (list, g_free);
 
   g_object_unref (config);
 }
@@ -262,7 +260,9 @@ void e_webcal_query_user (const gchar * name, const gchar * desc,
   guint32 icolor = 0;
 
   tmpuri = soup_uri_new (caluri);
-  tmpname = g_path_get_basename (tmpuri->path);
+  tmpname = (tmpuri != NULL && tmpuri->path != NULL)
+    ? g_path_get_basename (tmpuri->path)
+    : g_strdup (caluri);
 
   /* If we are already subscribed, pop up an error dialog */
   if (!has_events && !has_tasks) {
@@ -275,7 +275,8 @@ void e_webcal_query_user (const gchar * name, const gchar * desc,
     g_free (msg);
 
     g_free (tmpname);
-    soup_uri_free (tmpuri);
+    if (tmpuri != NULL)
+      soup_uri_free (tmpuri);
     
     bonobo_main_quit ();
     return;
@@ -294,6 +295,7 @@ void e_webcal_query_user (const gchar * name, const gchar * desc,
     /* Create the Webcal source group */
     events_group = e_source_group_new ("On The Web", WEBCAL_BASE_URI);
     e_source_list_add_group (events_sources, events_group, -1);
+    g_object_unref (events_group);
   }
 
   tasks_sources  = e_source_list_new_for_gconf_default (TASKS_SOURCES_KEY);
@@ -309,6 +311,7 @@ void e_webcal_query_user (const gchar * name, const gchar * desc,
     /* Create the Webcal source group */
     tasks_group = e_source_group_new ("On The Web", WEBCAL_BASE_URI);
     e_source_list_add_group (tasks_sources, tasks_group, -1);
+    g_object_unref (tasks_group);
   }
 
   if (has_events)
@@ -334,7 +337,8 @@ void e_webcal_query_user (const gchar * name, const gchar * desc,
     g_free (msg);
 
     g_free (tmpname);
-    soup_uri_free (tmpuri);
+    if (tmpuri != NULL)
+      soup_uri_free (tmpuri);
     
     g_object_unref (events_sources);
     g_object_unref (tasks_sources);
@@ -430,7 +434,7 @@ void e_webcal_query_user (const gchar * name, const gchar * desc,
   gtk_widget_show (vbox);
 
   /* Name */
-  mrkname = g_strdup_printf ("<b>%s</b>", name ? name : tmpname);
+  mrkname = g_markup_printf_escaped ("<b>%s</b>", name ? name : tmpname);
   label = e_webcal_label_new (mrkname);
   e_webcal_label_handle_resize (label, vbox);
   g_free (mrkname);
@@ -441,7 +445,7 @@ void e_webcal_query_user (const gchar * name, const gchar * desc,
   /* Description */
   label = e_webcal_label_new (desc ? desc : _("No Description"));
   e_webcal_label_handle_resize (label, vbox);
-  gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
+  gtk_label_set_use_markup (GTK_LABEL (label), FALSE);
   gtk_misc_set_alignment (GTK_MISC (label), 0, 0.5);
   gtk_box_pack_start (GTK_BOX (vbox), label, FALSE, FALSE, 0);
   gtk_widget_show (label);
@@ -526,21 +530,24 @@ void e_webcal_query_user (const gchar * name, const gchar * desc,
   gtk_box_pack_start (GTK_BOX (hbox), cbutton, FALSE, FALSE, 0);
   gtk_widget_show (cbutton);
 
-  scolor = g_strdup_printf ("#%s", e_source_get_property (source, "color"));
-  gdk_color_parse (scolor, &color);
-  gtk_color_button_set_color (GTK_COLOR_BUTTON (cbutton), &color);
-  g_free (scolor);
+  {
+    const gchar * color_prop = e_source_get_property (source, "color");
+    if (color_prop != NULL) {
+      scolor = g_strdup_printf ("#%s", color_prop);
+      if (gdk_color_parse (scolor, &color))
+        gtk_color_button_set_color (GTK_COLOR_BUTTON (cbutton), &color);
+      g_free (scolor);
+    }
+  }
 
   gtk_label_set_mnemonic_widget (GTK_LABEL (clabel), cbutton);
 
   g_free (icofile);
   g_free (tmpname);
-  soup_uri_free (tmpuri);
+  if (tmpuri != NULL)
+    soup_uri_free (tmpuri);
 
-  switch (gtk_dialog_run (GTK_DIALOG (dialog->dialog))) {
-  case GTK_RESPONSE_HELP:
-    break;
-  case GTK_RESPONSE_OK:
+  if (gtk_dialog_run (GTK_DIALOG (dialog->dialog)) == GTK_RESPONSE_OK) {
     switch (e_webcal_option_menu_get (GTK_OPTION_MENU (toption))) {
     case E_ICALSHARE_TIMEOUT_DAYS:
       ref_multi = 1440;
@@ -553,6 +560,9 @@ void e_webcal_query_user (const gchar * name, const gchar * desc,
       break;
     case E_ICALSHARE_TIMEOUT_WEEKS:
       ref_multi = 1440 * 7;
+      break;
+    default:
+      ref_multi = 60;
       break;
     }
     ref_timeout = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (tspinb));
@@ -581,17 +591,16 @@ void e_webcal_query_user (const gchar * name, const gchar * desc,
       e_source_list_sync (tasks_sources, NULL);
       select_source (source, ICAL_VTODO_COMPONENT);
     }
-
-    /* We fall through to the CANCEL/default cases to handle all the unreffing
-       and widget destruction */
-  case GTK_RESPONSE_CANCEL:
-  default:
-    g_object_unref (events_sources);
-    g_object_unref (tasks_sources);
-    g_object_unref (source);
-
-    g_object_unref (dialog->theme);
-    gtk_widget_destroy (dialog->dialog);
-    break;
   }
+
+  g_object_unref (events_sources);
+  g_object_unref (tasks_sources);
+  g_object_unref (source);
+
+  g_signal_handlers_disconnect_by_func (dialog->theme,
+                                        G_CALLBACK (e_webcal_icon_theme_changed),
+                                        dialog);
+  g_object_unref (dialog->theme);
+  gtk_widget_destroy (dialog->dialog);
+  g_free (dialog);
 }

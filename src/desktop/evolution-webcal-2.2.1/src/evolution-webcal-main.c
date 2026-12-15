@@ -40,7 +40,7 @@ static void e_webcal_load (const gchar * body, const gchar * uri)
   icalcomponent * comp;
   icalproperty * prop;
   gint i, numprops;
-  const gchar * name = NULL, * desc = NULL;
+  gchar * name = NULL, * desc = NULL;
   gboolean has_events, has_tasks;
 
   comp = icalparser_parse_string (body);
@@ -49,7 +49,9 @@ static void e_webcal_load (const gchar * body, const gchar * uri)
     gchar * message, * tmpname;
 
     tmpuri = soup_uri_new (uri);
-    tmpname = g_path_get_basename (tmpuri->path);
+    tmpname = (tmpuri != NULL && tmpuri->path != NULL)
+      ? g_path_get_basename (tmpuri->path)
+      : g_strdup (uri);
 
     message = g_strdup_printf (_("There was an error parsing the calendar, "
 				 "\"%s\". Please verify that it is a valid "
@@ -61,7 +63,8 @@ static void e_webcal_load (const gchar * body, const gchar * uri)
 			       NULL);
 
     g_free (tmpname);
-    soup_uri_free (tmpuri);
+    if (tmpuri != NULL)
+      soup_uri_free (tmpuri);
     g_free (message);
 
     bonobo_main_quit ();
@@ -81,12 +84,13 @@ static void e_webcal_load (const gchar * body, const gchar * uri)
       
       if (propname != NULL) {
 	if (!strcmp (propname, "X-WR-CALNAME")) {
-	  name = icalproperty_get_value_as_string (prop);
+	  g_free (name);
+	  name = g_strdup (icalproperty_get_value_as_string (prop));
 	} else if (!strcmp (propname, "X-WR-CALDESC")) {
-	  desc = icalproperty_get_value_as_string (prop);
+	  g_free (desc);
+	  desc = g_strdup (icalproperty_get_value_as_string (prop));
 	}
       }
-      icalproperty_free (prop);
     }
   }
 
@@ -96,6 +100,9 @@ static void e_webcal_load (const gchar * body, const gchar * uri)
   icalcomponent_free (comp);
 
   e_webcal_query_user (name, desc, uri, has_events, has_tasks);
+
+  g_free (name);
+  g_free (desc);
 
   bonobo_main_quit ();
 }
@@ -112,15 +119,18 @@ static void e_webcal_read (SoupMessage * msg, gpointer data) {
     header = soup_message_get_header (msg->response_headers, "Location");
     if (header) {
       e_webcal_open_cal_http (header, uri);
+      g_free (data);
+      return;
     }
-    return;
   }
 
   if (!SOUP_STATUS_IS_SUCCESSFUL (msg->status_code)) {
     gchar * errorstring;
     gchar * errorname;
 
-    errorname = g_path_get_basename (tmpuri->path);
+    errorname = (tmpuri != NULL && tmpuri->path != NULL)
+      ? g_path_get_basename (tmpuri->path)
+      : g_strdup (uri);
     switch (msg->status_code) {
       /* Handle some common error codes here */
     case SOUP_STATUS_FORBIDDEN:
@@ -154,7 +164,9 @@ static void e_webcal_read (SoupMessage * msg, gpointer data) {
     return;
   }
 
-  body = g_strndup (msg->response.body, msg->response.length);
+  body = msg->response.body != NULL
+    ? g_strndup (msg->response.body, msg->response.length)
+    : g_strdup ("");
   e_webcal_load (body, uri);
   g_free (body);
 
@@ -195,7 +207,7 @@ static void e_webcal_open_cal_http (const gchar * uri, const gchar * old) {
 static void e_webcal_open_cal (const gchar * uri) {
   gchar * newuri;
 
-  if (strstr (uri, "webcal://")) {
+  if (g_str_has_prefix (uri, "webcal://")) {
     newuri = g_strdup_printf ("http://%s", uri + strlen ("webcal://"));
     e_webcal_open_cal_http (newuri, uri);
     g_free (newuri);
@@ -209,15 +221,16 @@ static void e_webcal_open_cal (const gchar * uri) {
 }
 
 static gboolean e_webcal_idle_callback (void * data) {
-  GSList * p = (GSList *) data;
+  GSList * uri_list = (GSList *) data;
+  GSList * p;
 
-  if (p != NULL) {
-    for (; p && p->data; p = p->next) {
+  if (uri_list != NULL) {
+    for (p = uri_list; p && p->data; p = p->next) {
       const gchar * uri = p->data;
 
       e_webcal_open_cal (uri);
     }
-    g_slist_free (p);
+    g_slist_free_full (uri_list, g_free);
   } else {
     e_webcal_display_error (_("No URI Specified"),
 			    _("No URI to load was specified. You need to "
@@ -231,7 +244,6 @@ static gboolean e_webcal_idle_callback (void * data) {
 }
 
 gint main (gint argc, gchar ** argv) {
-  CORBA_ORB orb;
   GnomeProgram * program;
   GSList * uri_list = NULL;
   poptContext ctx;
@@ -244,31 +256,28 @@ gint main (gint argc, gchar ** argv) {
   textdomain (GETTEXT_PACKAGE);
 #endif
 
-  g_thread_init (NULL);
   program = gnome_program_init ("evolution-webcal", VERSION,
 				LIBGNOMEUI_MODULE,
 				argc, argv, GNOME_PARAM_POPT_TABLE,
 				NULL, NULL);
 
   if (!bonobo_activation_is_initialized ()) {
-    orb = bonobo_activation_init (argc, argv);
-  } else {
-    orb = bonobo_activation_orb_get ();
+    bonobo_activation_init (argc, argv);
   }
 
   g_object_get_property (G_OBJECT (program), GNOME_PARAM_POPT_CONTEXT,
 			 g_value_init (&context, G_TYPE_POINTER));
   ctx = g_value_get_pointer (&context);
+  g_value_unset (&context);
 
-  args = poptGetArgs (ctx);
+  args = ctx != NULL ? poptGetArgs (ctx) : NULL;
   if (args != NULL) {
     const gchar ** p;
 
     for (p = args; *p != NULL; p++) {
-      uri_list = g_slist_prepend (uri_list, (char *) *p);
+      uri_list = g_slist_prepend (uri_list, g_strdup (*p));
     }
   }
-  poptFreeContext (ctx);
 
   session = soup_session_async_new ();
 
