@@ -31,16 +31,14 @@ typedef struct
 }
 UnicodeRange;
 
-typedef struct _ScriptCodepointListPrivate ScriptCodepointListPrivate;
+typedef struct _GucharmapScriptCodepointListPrivate GucharmapScriptCodepointListPrivate;
 
-struct _ScriptCodepointListPrivate 
+struct _GucharmapScriptCodepointListPrivate 
 {
   GPtrArray *ranges;
 };
 
-#define GUCHARMAP_SCRIPT_CODEPOINT_LIST_GET_PRIVATE(o) \
-            (G_TYPE_INSTANCE_GET_PRIVATE ((o), gucharmap_script_codepoint_list_get_type (), \
-                                          ScriptCodepointListPrivate))
+G_DEFINE_TYPE_WITH_PRIVATE (GucharmapScriptCodepointList, gucharmap_script_codepoint_list, gucharmap_codepoint_list_get_type ())
 
 static gint
 find_script (const gchar *script)
@@ -71,15 +69,16 @@ static gboolean
 get_other_chars (UnicodeRange **ranges,
                  gint          *size)
 {
-  gint i, j;
-  gint prev_end;
+  gsize i;
+  gint j;
+  gunichar next_start;
   gint index;
 
-  for (i = 0, j = 0, prev_end = -1;  i < G_N_ELEMENTS (unicode_scripts);  i++)
+  for (i = 0, j = 0, next_start = 0;  i < G_N_ELEMENTS (unicode_scripts);  i++)
     {
-      if (unicode_scripts[i].start > prev_end + 1)
+      if (unicode_scripts[i].start > next_start)
         j++;
-      prev_end = unicode_scripts[i].end;
+      next_start = unicode_scripts[i].end + 1;
     }
   if (unicode_scripts[i-1].end < UNICHAR_MAX)
     j++;
@@ -87,11 +86,11 @@ get_other_chars (UnicodeRange **ranges,
   *size = j;
   *ranges = g_new (UnicodeRange, *size);
 
-  for (i = 0, j = 0, index = 0, prev_end = -1;  i < G_N_ELEMENTS (unicode_scripts);  i++)
+  for (i = 0, j = 0, index = 0, next_start = 0;  i < G_N_ELEMENTS (unicode_scripts);  i++)
     {
-      if (unicode_scripts[i].start > prev_end + 1)
+      if (unicode_scripts[i].start > next_start)
         {
-          (*ranges)[j].start = prev_end + 1;
+          (*ranges)[j].start = next_start;
           (*ranges)[j].end = unicode_scripts[i].start - 1;
           (*ranges)[j].index = index;
   
@@ -99,7 +98,7 @@ get_other_chars (UnicodeRange **ranges,
           j++;
         }
 
-      prev_end = unicode_scripts[i].end;
+      next_start = unicode_scripts[i].end + 1;
     }
 
   if (unicode_scripts[i-1].end < UNICHAR_MAX)
@@ -121,7 +120,8 @@ get_chars_for_script (const gchar            *script,
                       UnicodeRange          **ranges,
                       gint                   *size)
 {
-  gint i, j, index;
+  gsize i;
+  gint j, index;
   gint script_index;
 
   if (strcmp (script, "Common") == 0)
@@ -157,7 +157,7 @@ get_chars_for_script (const gchar            *script,
 static void
 ensure_initialized (GucharmapScriptCodepointList *guscl)
 {
-  ScriptCodepointListPrivate *priv = GUCHARMAP_SCRIPT_CODEPOINT_LIST_GET_PRIVATE (guscl);
+  GucharmapScriptCodepointListPrivate *priv = gucharmap_script_codepoint_list_get_instance_private (guscl);
   gboolean success;
 
   if (priv->ranges != NULL)
@@ -173,7 +173,7 @@ get_char (GucharmapCodepointList *list,
           gint                    index)
 {
   GucharmapScriptCodepointList *guscl = GUCHARMAP_SCRIPT_CODEPOINT_LIST (list);
-  ScriptCodepointListPrivate *priv = GUCHARMAP_SCRIPT_CODEPOINT_LIST_GET_PRIVATE (guscl);
+  GucharmapScriptCodepointListPrivate *priv = gucharmap_script_codepoint_list_get_instance_private (guscl);
   gint min, mid, max;
 
   ensure_initialized (guscl);
@@ -188,7 +188,7 @@ get_char (GucharmapCodepointList *list,
       mid = (min + max) / 2;
       range = (UnicodeRange *) (priv->ranges->pdata[mid]);
 
-      if (index > range->index + range->end - range->start)
+      if (index > range->index + (gint) (range->end - range->start))
         min = mid + 1;
       else if (index < range->index)
         max = mid - 1;
@@ -205,8 +205,8 @@ get_index (GucharmapCodepointList *list,
            gunichar                wc)
 {
   GucharmapScriptCodepointList *guscl = GUCHARMAP_SCRIPT_CODEPOINT_LIST (list);
-  ScriptCodepointListPrivate *priv = GUCHARMAP_SCRIPT_CODEPOINT_LIST_GET_PRIVATE (guscl);
-  gint i;
+  GucharmapScriptCodepointListPrivate *priv = gucharmap_script_codepoint_list_get_instance_private (guscl);
+  guint i;
 
   ensure_initialized (guscl);
 
@@ -224,7 +224,7 @@ static gint
 get_last_index (GucharmapCodepointList *list)
 {
   GucharmapScriptCodepointList *guscl = GUCHARMAP_SCRIPT_CODEPOINT_LIST (list);
-  ScriptCodepointListPrivate *priv = GUCHARMAP_SCRIPT_CODEPOINT_LIST_GET_PRIVATE (guscl);
+  GucharmapScriptCodepointListPrivate *priv = gucharmap_script_codepoint_list_get_instance_private (guscl);
   UnicodeRange *last_range;
 
   ensure_initialized (guscl);
@@ -238,10 +238,12 @@ static void
 finalize (GObject *object)
 {
   GucharmapScriptCodepointList *guscl = GUCHARMAP_SCRIPT_CODEPOINT_LIST (object);
-  ScriptCodepointListPrivate *priv = GUCHARMAP_SCRIPT_CODEPOINT_LIST_GET_PRIVATE (guscl);
+  GucharmapScriptCodepointListPrivate *priv = gucharmap_script_codepoint_list_get_instance_private (guscl);
 
   if (priv->ranges)
     g_ptr_array_free (priv->ranges, TRUE);
+
+  G_OBJECT_CLASS (gucharmap_script_codepoint_list_parent_class)->finalize (object);
 }
 
 static void
@@ -249,8 +251,6 @@ gucharmap_script_codepoint_list_class_init (GucharmapScriptCodepointListClass *c
 {
   GucharmapCodepointListClass *codepoint_list_class = GUCHARMAP_CODEPOINT_LIST_CLASS (clazz);
   GObjectClass *gobject_class = G_OBJECT_CLASS (clazz);
-
-  g_type_class_add_private (codepoint_list_class, sizeof (ScriptCodepointListPrivate));
 
   codepoint_list_class->get_char = get_char;
   codepoint_list_class->get_index = get_index;
@@ -262,36 +262,8 @@ gucharmap_script_codepoint_list_class_init (GucharmapScriptCodepointListClass *c
 static void 
 gucharmap_script_codepoint_list_init (GucharmapScriptCodepointList *guscl)
 {
-  ScriptCodepointListPrivate *priv = GUCHARMAP_SCRIPT_CODEPOINT_LIST_GET_PRIVATE (guscl);
+  GucharmapScriptCodepointListPrivate *priv = gucharmap_script_codepoint_list_get_instance_private (guscl);
   priv->ranges = NULL;
-}
-
-GType
-gucharmap_script_codepoint_list_get_type ()
-{
-  static GType t = 0;
-
-  if (t == 0)
-    {
-      static const GTypeInfo type_info =
-        {
-          sizeof (GucharmapScriptCodepointListClass),
-          NULL,
-          NULL,
-          (GClassInitFunc) gucharmap_script_codepoint_list_class_init,
-          NULL,
-          NULL,
-          sizeof (GucharmapScriptCodepointList),
-          0,
-          (GInstanceInitFunc) gucharmap_script_codepoint_list_init,
-          NULL
-        };
-
-      t = g_type_register_static (gucharmap_codepoint_list_get_type (), 
-                                  "GucharmapScriptCodepointList", &type_info, 0);
-    }
-
-  return t;
 }
 
 /**
@@ -303,7 +275,7 @@ gucharmap_script_codepoint_list_get_type ()
  * g_object_unref() to free the result.
  **/
 GucharmapCodepointList * 
-gucharmap_script_codepoint_list_new ()
+gucharmap_script_codepoint_list_new (void)
 {
   return GUCHARMAP_CODEPOINT_LIST (g_object_new (gucharmap_script_codepoint_list_get_type (), NULL));
 }
@@ -345,7 +317,7 @@ gboolean
 gucharmap_script_codepoint_list_set_scripts (GucharmapScriptCodepointList  *list,
 	                                     const gchar                  **scripts)
 {
-  ScriptCodepointListPrivate *priv = GUCHARMAP_SCRIPT_CODEPOINT_LIST_GET_PRIVATE (list);
+  GucharmapScriptCodepointListPrivate *priv = gucharmap_script_codepoint_list_get_instance_private (list);
   UnicodeRange *ranges;
   gint i, j, size;
   
@@ -354,7 +326,7 @@ gucharmap_script_codepoint_list_set_scripts (GucharmapScriptCodepointList  *list
     if (get_chars_for_script (scripts[i], &ranges, &size))
       {
         for (j = 0;  j < size;  j++)
-          g_ptr_array_add (priv->ranges, g_memdup (ranges + j, sizeof (ranges[j])));
+          g_ptr_array_add (priv->ranges, g_memdup2 (ranges + j, sizeof (ranges[j])));
         g_free (ranges);
       }
     else
@@ -380,7 +352,7 @@ gboolean
 gucharmap_script_codepoint_list_append_script (GucharmapScriptCodepointList  *list,
                                                const gchar                   *script)
 {
-  ScriptCodepointListPrivate *priv = GUCHARMAP_SCRIPT_CODEPOINT_LIST_GET_PRIVATE (list);
+  GucharmapScriptCodepointListPrivate *priv = gucharmap_script_codepoint_list_get_instance_private (list);
   UnicodeRange *ranges;
   gint j, size, index0;
 
@@ -399,7 +371,7 @@ gucharmap_script_codepoint_list_append_script (GucharmapScriptCodepointList  *li
     {
       for (j = 0;  j < size;  j++)
         {
-          UnicodeRange *range = g_memdup (ranges + j, sizeof (ranges[j]));
+          UnicodeRange *range = g_memdup2 (ranges + j, sizeof (ranges[j]));
           range->index += index0;
           g_ptr_array_add (priv->ranges, range);
         }
@@ -418,8 +390,8 @@ gucharmap_script_codepoint_list_append_script (GucharmapScriptCodepointList  *li
  * marked for translation with N_(). Neither the list nor the scripts
  * should be modified by the caller.
  **/
-G_CONST_RETURN gchar **
-gucharmap_unicode_list_scripts ()
+const gchar **
+gucharmap_unicode_list_scripts (void)
 {
   return unicode_script_list;
 }
@@ -432,7 +404,7 @@ gucharmap_unicode_list_scripts ()
  * character belongs. Characters that don't belong to an actual script
  * return %"Common".
  **/
-G_CONST_RETURN gchar *
+const gchar *
 gucharmap_unicode_get_script_for_char (gunichar wc)
 {
   gint min = 0;

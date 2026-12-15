@@ -27,9 +27,7 @@
 #include "gucharmap-marshal.h"
 #include "gucharmap-intl.h"
 
-#define GUCHARMAP_SEARCH_DIALOG_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), gucharmap_search_dialog_get_type (), GucharmapSearchDialogPrivate))
-
-extern GdkCursor * _gucharmap_window_progress_cursor ();
+extern GdkCursor * _gucharmap_window_progress_cursor (void);
 
 enum
 {
@@ -77,6 +75,11 @@ struct _GucharmapSearchDialogPrivate
   GtkWidget             *prev_button;
   GtkWidget             *next_button;
 };
+
+G_DEFINE_TYPE_WITH_PRIVATE (GucharmapSearchDialog, gucharmap_search_dialog, GTK_TYPE_DIALOG)
+
+#define GUCHARMAP_SEARCH_DIALOG_GET_PRIVATE(o) \
+  (gucharmap_search_dialog_get_instance_private (GUCHARMAP_SEARCH_DIALOG (o)))
 
 static const gchar *
 utf8_strcasestr (const gchar *haystack, 
@@ -288,8 +291,9 @@ quick_checks_after (GucharmapSearchState *search_state)
 }
 
 static gboolean
-idle_search (GucharmapSearchDialog *search_dialog)
+idle_search (gpointer data)
 {
+  GucharmapSearchDialog *search_dialog = GUCHARMAP_SEARCH_DIALOG (data);
   GucharmapSearchDialogPrivate *priv = GUCHARMAP_SEARCH_DIALOG_GET_PRIVATE (search_dialog);
   GTimer *timer = g_timer_new ();
   gunichar wc;
@@ -452,8 +456,9 @@ information_dialog (GucharmapSearchDialog *search_dialog,
 }
 
 static void
-search_completed (GucharmapSearchDialog *search_dialog)
+search_completed (gpointer data)
 {
+  GucharmapSearchDialog *search_dialog = GUCHARMAP_SEARCH_DIALOG (data);
   GucharmapSearchDialogPrivate *priv = GUCHARMAP_SEARCH_DIALOG_GET_PRIVATE (search_dialog);
   gunichar found_char = gucharmap_search_state_get_found_char (priv->search_state);
 
@@ -511,7 +516,7 @@ gucharmap_search_dialog_start_search (GucharmapSearchDialog *search_dialog,
   priv->search_state->searching = TRUE;
   priv->search_state->strings_checked = 0;
 
-  g_idle_add_full (G_PRIORITY_DEFAULT_IDLE, (GSourceFunc) idle_search, search_dialog, (GDestroyNotify) search_completed);
+  g_idle_add_full (G_PRIORITY_DEFAULT_IDLE, idle_search, search_dialog, search_completed);
   g_signal_emit (search_dialog, gucharmap_search_dialog_signals[SEARCH_START], 0);
 }
 
@@ -650,13 +655,13 @@ gucharmap_search_dialog_finalize (GObject *object)
 
   if (priv->search_state)
     gucharmap_search_state_free (priv->search_state);
+
+  G_OBJECT_CLASS (gucharmap_search_dialog_parent_class)->finalize (object);
 }
 
 static void
 gucharmap_search_dialog_class_init (GucharmapSearchDialogClass *clazz)
 {
-  g_type_class_add_private (clazz, sizeof (GucharmapSearchDialogPrivate));
-
   G_OBJECT_CLASS (clazz)->finalize = gucharmap_search_dialog_finalize;
 
   clazz->search_start = NULL;
@@ -670,33 +675,6 @@ gucharmap_search_dialog_class_init (GucharmapSearchDialogClass *clazz)
       g_signal_new ("search-finish", gucharmap_search_dialog_get_type (), G_SIGNAL_RUN_FIRST, 
                     G_STRUCT_OFFSET (GucharmapSearchDialogClass, search_finish), NULL, NULL, 
                     gucharmap_marshal_VOID__UINT, G_TYPE_NONE, 1, G_TYPE_UINT);
-}
-
-GType
-gucharmap_search_dialog_get_type ()
-{
-  static GType t = 0;
-
-  if (t == 0)
-    {
-      static const GTypeInfo type_info =
-        {
-          sizeof (GucharmapSearchDialogClass),
-          NULL,
-          NULL,
-          (GClassInitFunc) gucharmap_search_dialog_class_init,
-          NULL,
-          NULL,
-          sizeof (GucharmapSearchDialog),
-          0,
-          (GInstanceInitFunc) gucharmap_search_dialog_init,
-          NULL
-        };
-
-      t = g_type_register_static (gtk_dialog_get_type (), "GucharmapSearchDialog", &type_info, 0);
-    }
-
-  return t;
 }
 
 GtkWidget * 

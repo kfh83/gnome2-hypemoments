@@ -60,7 +60,7 @@ static const gchar * const JAMO_T_TABLE[] = {
   "S", "SS", "NG", "J", "C", "K", "T", "P", "H"
 };
 
-G_CONST_RETURN gchar *
+const gchar *
 gucharmap_get_unicode_name (gunichar wc)
 {
   static gchar buf[32];
@@ -112,7 +112,7 @@ gucharmap_get_unicode_name (gunichar wc)
     }
 }
 
-G_CONST_RETURN gchar *
+const gchar *
 gucharmap_get_unicode_category_name (gunichar wc)
 {
   switch (gucharmap_unichar_type (wc))
@@ -127,7 +127,7 @@ gucharmap_get_unicode_category_name (gunichar wc)
       case G_UNICODE_OTHER_LETTER: return _("Letter, Other");
       case G_UNICODE_TITLECASE_LETTER: return _("Letter, Titlecase");
       case G_UNICODE_UPPERCASE_LETTER: return _("Letter, Uppercase");
-      case G_UNICODE_COMBINING_MARK: return _("Mark, Spacing Combining");
+      case G_UNICODE_SPACING_MARK: return _("Mark, Spacing Combining");
       case G_UNICODE_ENCLOSING_MARK: return _("Mark, Enclosing");
       case G_UNICODE_NON_SPACING_MARK: return _("Mark, Non-Spacing");
       case G_UNICODE_DECIMAL_NUMBER: return _("Number, Decimal Digit");
@@ -151,40 +151,6 @@ gucharmap_get_unicode_category_name (gunichar wc)
     }
 }
 
-/* http://www.unicode.org/unicode/reports/tr15/#Hangul */
-static gunichar *
-hangul_decomposition (gunichar s, gsize *result_len)
-{
-  gunichar *r = g_malloc (3 * sizeof (gunichar));
-  gint SIndex = s - SBase;
-
-  /* not a hangul syllable */
-  if (SIndex < 0 || SIndex >= SCount)
-    {
-      r[0] = s;
-      *result_len = 1;
-    }
-  else
-    {
-      gunichar L = LBase + SIndex / NCount;
-      gunichar V = VBase + (SIndex % NCount) / TCount;
-      gunichar T = TBase + SIndex % TCount;
-
-      r[0] = L;
-      r[1] = V;
-
-      if (T != TBase) 
-        {
-          r[2] = T;
-          *result_len = 3;
-        }
-      else
-        *result_len = 2;
-    }
-
-  return r;
-}
-
 /*
  * See http://bugzilla.gnome.org/show_bug.cgi?id=100456
  *
@@ -201,17 +167,25 @@ gunichar *
 gucharmap_unicode_canonical_decomposition (gunichar ch, 
                                            gsize *result_len)
 {
-  if (GLIB_CHECK_VERSION (2,3,1))
-    return g_unicode_canonical_decomposition (ch, result_len);
+  gunichar buf[G_UNICHAR_MAX_DECOMPOSITION_LENGTH];
+  gunichar *r;
+  gsize len;
+
+  len = g_unichar_fully_decompose (ch, FALSE, buf, G_N_ELEMENTS (buf));
+  r = g_new (gunichar, len);
+  if (len <= G_N_ELEMENTS (buf))
+    memcpy (r, buf, len * sizeof (gunichar));
   else
-    if (ch >= 0xac00 && ch <= 0xd7af)  /* Hangul syllable */
-      return hangul_decomposition (ch, result_len);
-    else 
-      return g_unicode_canonical_decomposition (ch, result_len);
+    g_unichar_fully_decompose (ch, FALSE, r, len);
+
+  if (result_len != NULL)
+    *result_len = len;
+
+  return r;
 }
 
 /* does a binary search on unicode_names */
-G_CONST_RETURN gchar *
+const gchar *
 gucharmap_get_unicode_data_name (gunichar uc)
 {
   gint min = 0;
@@ -236,7 +210,7 @@ gucharmap_get_unicode_data_name (gunichar uc)
 }
 
 gint
-gucharmap_get_unicode_data_name_count ()
+gucharmap_get_unicode_data_name_count (void)
 {
   return G_N_ELEMENTS (unicode_names);
 }
@@ -244,14 +218,14 @@ gucharmap_get_unicode_data_name_count ()
 #if ENABLE_UNIHAN
 
 gint
-gucharmap_get_unihan_count ()
+gucharmap_get_unihan_count (void)
 {
   return G_N_ELEMENTS (unihan);
 }
 
 /* does a binary search; also caches most recent, since it will often be
  * called in succession on the same character */
-static G_CONST_RETURN Unihan *
+static const Unihan *
 _get_unihan (gunichar uc)
 {
   static gunichar most_recent_searched;
@@ -286,7 +260,7 @@ _get_unihan (gunichar uc)
   return NULL;
 }
 
-G_CONST_RETURN gchar * 
+const gchar * 
 gucharmap_get_unicode_kDefinition (gunichar uc)
 {
   const Unihan *uh = _get_unihan (uc);
@@ -296,7 +270,7 @@ gucharmap_get_unicode_kDefinition (gunichar uc)
     return uh->kDefinition;
 }
 
-G_CONST_RETURN gchar * 
+const gchar * 
 gucharmap_get_unicode_kCantonese (gunichar uc)
 {
   const Unihan *uh = _get_unihan (uc);
@@ -306,7 +280,7 @@ gucharmap_get_unicode_kCantonese (gunichar uc)
     return uh->kCantonese;
 }
 
-G_CONST_RETURN gchar * 
+const gchar * 
 gucharmap_get_unicode_kMandarin (gunichar uc)
 {
   const Unihan *uh = _get_unihan (uc);
@@ -316,7 +290,7 @@ gucharmap_get_unicode_kMandarin (gunichar uc)
     return uh->kMandarin;
 }
 
-G_CONST_RETURN gchar * 
+const gchar * 
 gucharmap_get_unicode_kTang (gunichar uc)
 {
   const Unihan *uh = _get_unihan (uc);
@@ -326,7 +300,7 @@ gucharmap_get_unicode_kTang (gunichar uc)
     return uh->kTang;
 }
 
-G_CONST_RETURN gchar * 
+const gchar * 
 gucharmap_get_unicode_kKorean (gunichar uc)
 {
   const Unihan *uh = _get_unihan (uc);
@@ -336,7 +310,7 @@ gucharmap_get_unicode_kKorean (gunichar uc)
     return uh->kKorean;
 }
 
-G_CONST_RETURN gchar * 
+const gchar * 
 gucharmap_get_unicode_kJapaneseKun (gunichar uc)
 {
   const Unihan *uh = _get_unihan (uc);
@@ -346,7 +320,7 @@ gucharmap_get_unicode_kJapaneseKun (gunichar uc)
     return uh->kJapeneseKun;
 }
 
-G_CONST_RETURN gchar * 
+const gchar * 
 gucharmap_get_unicode_kJapaneseOn (gunichar uc)
 {
   const Unihan *uh = _get_unihan (uc);
@@ -359,48 +333,48 @@ gucharmap_get_unicode_kJapaneseOn (gunichar uc)
 #else /* #if ENABLE_UNIHAN */
 
 gint
-gucharmap_get_unihan_count ()
+gucharmap_get_unihan_count (void)
 {
   return 0;
 }
 
-G_CONST_RETURN gchar * 
+const gchar * 
 gucharmap_get_unicode_kDefinition (gunichar uc)
 {
   return "This feature was not compiled in.";
 }
 
-G_CONST_RETURN gchar * 
+const gchar * 
 gucharmap_get_unicode_kCantonese (gunichar uc)
 {
   return "This feature was not compiled in.";
 }
 
-G_CONST_RETURN gchar * 
+const gchar * 
 gucharmap_get_unicode_kMandarin (gunichar uc)
 {
   return "This feature was not compiled in.";
 }
 
-G_CONST_RETURN gchar * 
+const gchar * 
 gucharmap_get_unicode_kTang (gunichar uc)
 {
   return "This feature was not compiled in.";
 }
 
-G_CONST_RETURN gchar * 
+const gchar * 
 gucharmap_get_unicode_kKorean (gunichar uc)
 {
   return "This feature was not compiled in.";
 }
 
-G_CONST_RETURN gchar * 
+const gchar * 
 gucharmap_get_unicode_kJapaneseKun (gunichar uc)
 {
   return "This feature was not compiled in.";
 }
 
-G_CONST_RETURN gchar * 
+const gchar * 
 gucharmap_get_unicode_kJapaneseOn (gunichar uc)
 {
   return "This feature was not compiled in.";
@@ -410,7 +384,7 @@ gucharmap_get_unicode_kJapaneseOn (gunichar uc)
 
 /* does a binary search; also caches most recent, since it will often be
  * called in succession on the same character */
-static G_CONST_RETURN NamesList *
+static const NamesList *
 get_nameslist (gunichar uc)
 {
   static gunichar most_recent_searched;
@@ -478,7 +452,7 @@ gucharmap_get_nameslist_exes (gunichar uc)
 
 /* returns newly allocated null-terminated array of gchar* */
 /* the items are const, but the array should be freed by the caller */
-G_CONST_RETURN gchar **
+const gchar **
 gucharmap_get_nameslist_equals (gunichar uc)
 {
   const NamesList *nl;
@@ -504,7 +478,7 @@ gucharmap_get_nameslist_equals (gunichar uc)
 
 /* returns newly allocated null-terminated array of gchar* */
 /* the items are const, but the array should be freed by the caller */
-G_CONST_RETURN gchar **
+const gchar **
 gucharmap_get_nameslist_stars (gunichar uc)
 {
   const NamesList *nl;
@@ -530,7 +504,7 @@ gucharmap_get_nameslist_stars (gunichar uc)
 
 /* returns newly allocated null-terminated array of gchar* */
 /* the items are const, but the array should be freed by the caller */
-G_CONST_RETURN gchar **
+const gchar **
 gucharmap_get_nameslist_pounds (gunichar uc)
 {
   const NamesList *nl;
@@ -556,7 +530,7 @@ gucharmap_get_nameslist_pounds (gunichar uc)
 
 /* returns newly allocated null-terminated array of gchar* */
 /* the items are const, but the array should be freed by the caller */
-G_CONST_RETURN gchar **
+const gchar **
 gucharmap_get_nameslist_colons (gunichar uc)
 {
   const NamesList *nl;
@@ -627,7 +601,7 @@ gucharmap_unichar_to_printable_utf8 (gunichar uc, gchar *outbuf)
   if (! gucharmap_unichar_validate (uc) || (! gucharmap_unichar_isgraph (uc) 
       && gucharmap_unichar_type (uc) != G_UNICODE_PRIVATE_USE))
     return 0;
-  else if (gucharmap_unichar_type (uc) == G_UNICODE_COMBINING_MARK
+  else if (gucharmap_unichar_type (uc) == G_UNICODE_SPACING_MARK
       || gucharmap_unichar_type (uc) == G_UNICODE_ENCLOSING_MARK
       || gucharmap_unichar_type (uc) == G_UNICODE_NON_SPACING_MARK)
     {

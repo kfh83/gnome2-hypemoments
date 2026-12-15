@@ -29,6 +29,8 @@ enum
 
 static guint gucharmap_chapters_signals[NUM_SIGNALS] = { 0 };
 
+G_DEFINE_TYPE (GucharmapChapters, gucharmap_chapters, GTK_TYPE_SCROLLED_WINDOW)
+
 static GucharmapCodepointList * 
 default_get_codepoint_list (GucharmapChapters *chapters)
 {
@@ -58,33 +60,6 @@ gucharmap_chapters_class_init (GucharmapChaptersClass *clazz)
                     NULL, NULL, gucharmap_marshal_VOID__VOID, G_TYPE_NONE, 0);
 }
 
-GType 
-gucharmap_chapters_get_type ()
-{
-  static GType t = 0;
-
-  if (t == 0)
-    {
-      static const GTypeInfo type_info =
-        {
-          sizeof (GucharmapChaptersClass),
-          NULL,
-          NULL,
-          (GClassInitFunc) gucharmap_chapters_class_init,
-          NULL,
-          NULL,
-          sizeof (GucharmapChapters),
-          0,
-          (GInstanceInitFunc) gucharmap_chapters_init,
-          NULL
-        };
-
-      t = g_type_register_static (GTK_TYPE_SCROLLED_WINDOW, "GucharmapChapters", &type_info, 0);
-    }
-
-  return t;
-}
-
 /**
  * gucharmap_chapters_get_codepoint_list:
  * @chapters: a #GucharmapChapters
@@ -111,7 +86,7 @@ gucharmap_chapters_get_codepoint_list (GucharmapChapters *chapters)
  * Return value: a #GucharmapCodepointList representing all the characters
  * in all the chapters. It should not be modified or freed.
  **/
-G_CONST_RETURN GucharmapCodepointList * 
+const GucharmapCodepointList * 
 gucharmap_chapters_get_book_codepoint_list (GucharmapChapters *chapters)
 {
   g_return_val_if_fail (IS_GUCHARMAP_CHAPTERS (chapters), NULL);

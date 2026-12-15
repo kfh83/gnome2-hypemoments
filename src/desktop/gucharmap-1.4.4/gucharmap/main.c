@@ -40,7 +40,7 @@ static struct poptOption options[] =
 #if !HAVE_GNOME
   POPT_AUTOHELP  /* gnome does this automatically */
 #endif
-  { NULL, '\0', 0, NULL, 0 }
+  { NULL, '\0', 0, NULL, 0, NULL, NULL }
 };
 
 gint

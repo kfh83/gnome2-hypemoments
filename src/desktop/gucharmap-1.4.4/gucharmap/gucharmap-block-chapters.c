@@ -29,6 +29,8 @@ enum
   BLOCK_CHAPTERS_NUM_COLUMNS
 };
 
+G_DEFINE_TYPE (GucharmapBlockChapters, gucharmap_block_chapters, gucharmap_chapters_get_type ())
+
 static void
 selection_changed (GtkTreeSelection       *selection,
                    GucharmapBlockChapters *chapters)
@@ -50,7 +52,7 @@ gucharmap_block_chapters_init (GucharmapBlockChapters *chapters)
   GtkTreeIter iter;
   GtkTreeViewColumn *column;
   GtkTreeSelection *selection;
-  gint i;
+  gsize i;
 
   parent->book_list = NULL;
   parent->tree_model = GTK_TREE_MODEL (gtk_list_store_new (BLOCK_CHAPTERS_NUM_COLUMNS, 
@@ -103,6 +105,8 @@ finalize (GObject *object)
 
   if (chapters->book_list)
     g_object_unref (chapters->book_list);
+
+  G_OBJECT_CLASS (gucharmap_block_chapters_parent_class)->finalize (object);
 }
 
 static GucharmapCodepointList * 
@@ -129,7 +133,7 @@ get_codepoint_list (GucharmapChapters *chapters)
     return NULL;
 }
 
-static G_CONST_RETURN GucharmapCodepointList * 
+static const GucharmapCodepointList * 
 get_book_codepoint_list (GucharmapChapters *chapters)
 {
   if (chapters->book_list == NULL)
@@ -198,35 +202,8 @@ gucharmap_block_chapters_class_init (GucharmapBlockChaptersClass *clazz)
   chapters_class->go_to_character = go_to_character;
 }
 
-GType 
-gucharmap_block_chapters_get_type ()
-{
-  static GType t = 0;
-
-  if (t == 0)
-    {
-      static const GTypeInfo type_info =
-        {
-          sizeof (GucharmapBlockChaptersClass),
-          NULL,
-          NULL,
-          (GClassInitFunc) gucharmap_block_chapters_class_init,
-          NULL,
-          NULL,
-          sizeof (GucharmapBlockChapters),
-          0,
-          (GInstanceInitFunc) gucharmap_block_chapters_init,
-          NULL
-        };
-
-      t = g_type_register_static (gucharmap_chapters_get_type (), "GucharmapBlockChapters", &type_info, 0);
-    }
-
-  return t;
-}
-
 GtkWidget * 
-gucharmap_block_chapters_new ()
+gucharmap_block_chapters_new (void)
 {
   return GTK_WIDGET (g_object_new (gucharmap_block_chapters_get_type (), NULL));
 }

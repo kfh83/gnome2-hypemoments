@@ -38,9 +38,6 @@
 # define ICON_PATH ""
 #endif
 
-#define GUCHARMAP_WINDOW_GET_PRIVATE(o) \
-            (G_TYPE_INSTANCE_GET_PRIVATE ((o), gucharmap_window_get_type (), GucharmapWindowPrivate))
-
 typedef enum
 {
   CHAPTERS_SCRIPT,
@@ -82,6 +79,11 @@ struct _GucharmapWindowPrivate
   ChaptersMode chapters_mode; 
 };
 
+G_DEFINE_TYPE_WITH_PRIVATE (GucharmapWindow, gucharmap_window, GTK_TYPE_WINDOW)
+
+#define GUCHARMAP_WINDOW_GET_PRIVATE(o) \
+  (gucharmap_window_get_instance_private (GUCHARMAP_WINDOW (o)))
+
 static void
 status_message (GtkWidget       *widget, 
                 const gchar     *message, 
@@ -96,8 +98,9 @@ status_message (GtkWidget       *widget,
 }
 
 static gboolean
-update_progress_bar (GucharmapWindow *guw)
+update_progress_bar (gpointer data)
 {
+  GucharmapWindow *guw = GUCHARMAP_WINDOW (data);
   GucharmapWindowPrivate *priv = GUCHARMAP_WINDOW_GET_PRIVATE (guw);
   gdouble fraction_completed;
 
@@ -120,7 +123,7 @@ update_progress_bar (GucharmapWindow *guw)
  * from mozilla 
  * caller should gdk_cursor_unref */
 GdkCursor *
-_gucharmap_window_progress_cursor ()
+_gucharmap_window_progress_cursor (void)
 {
   /* MOZ_CURSOR_SPINNING */
   static const char moz_spinning_bits[] = 
@@ -187,7 +190,7 @@ search_start (GucharmapSearchDialog *search_dialog,
   gtk_widget_set_sensitive (priv->find_prev_menu_item, FALSE);
 
   gtk_progress_bar_set_text (GTK_PROGRESS_BAR (priv->progress), _("Searching..."));
-  g_timeout_add (100, (GSourceFunc) update_progress_bar, guw);
+  g_timeout_add (100, update_progress_bar, guw);
 }
 
 static void
@@ -446,19 +449,7 @@ make_menu (GucharmapWindow *guw)
 #if HAVE_GNOME
   GtkWidget *help_menu_item;
 #endif
-  guint forward_keysym, back_keysym;
   GSList *group = NULL; 
-
-  if (gtk_widget_get_direction (GTK_WIDGET (guw)) == GTK_TEXT_DIR_RTL)
-    {
-      forward_keysym = GDK_Left;
-      back_keysym = GDK_Right;
-    }
-  else
-    {
-      forward_keysym = GDK_Right;
-      back_keysym = GDK_Left;
-    }
 
   priv->accel_group = gtk_accel_group_new ();
   gtk_window_add_accel_group (GTK_WINDOW (guw), priv->accel_group);
@@ -737,7 +728,7 @@ make_text_to_copy (GucharmapWindow *guw)
   return hbox;
 }
 
-void
+static void
 load_icon (GucharmapWindow *guw)
 {
   GucharmapWindowPrivate *priv = GUCHARMAP_WINDOW_GET_PRIVATE (guw);
@@ -836,11 +827,6 @@ pack_stuff_in_window (GucharmapWindow *guw)
   priv->progress = gtk_progress_bar_new ();
   gtk_box_pack_start (GTK_BOX (hbox), priv->progress, FALSE, FALSE, 0);;
 
-#if 0
-  grip = gtk_statusbar_new ();
-  gtk_statusbar_set_has_resize_grip (GTK_STATUSBAR (grip), TRUE);
-  gtk_box_pack_start (GTK_BOX (hbox), grip, FALSE, FALSE, 0);;
-#endif
   gtk_widget_show_all (hbox);
 
   g_signal_connect (guw->charmap, "status-message", G_CALLBACK (status_message), guw);
@@ -875,58 +861,13 @@ show_all (GtkWidget *widget)
 }
 
 static void
-window_finalize (GObject *object)
-{
-#if 0
-  GucharmapWindow *guw = GUCHARMAP_WINDOW (object);
-  GucharmapWindowPrivate *priv = GUCHARMAP_WINDOW_GET_PRIVATE (guw);
-
-  /*
-  if (priv->last_search)
-    g_free (priv->last_search);
-    */
-#endif
-}
-
-static void
 gucharmap_window_class_init (GucharmapWindowClass *clazz)
 {
   GTK_WIDGET_CLASS (clazz)->show_all = show_all;
-  G_OBJECT_CLASS (clazz)->finalize = window_finalize;
-  g_type_class_add_private (clazz, sizeof (GucharmapWindowPrivate));
-}
-
-GType 
-gucharmap_window_get_type ()
-{
-  static GType gucharmap_window_type = 0;
-
-  if (! gucharmap_window_type)
-    {
-      static const GTypeInfo gucharmap_window_info =
-        {
-          sizeof (GucharmapWindowClass),
-          NULL,
-          NULL,
-          (GClassInitFunc) gucharmap_window_class_init,
-          NULL,
-          NULL,
-          sizeof (GucharmapWindow),
-          0,
-          (GInstanceInitFunc) gucharmap_window_init,
-        };
-
-      gucharmap_window_type = g_type_register_static (GTK_TYPE_WINDOW,
-                                                      "GucharmapWindow",
-                                                      &gucharmap_window_info,
-                                                      0);
-    }
-
-  return gucharmap_window_type;
 }
 
 GtkWidget * 
-gucharmap_window_new ()
+gucharmap_window_new (void)
 {
   return GTK_WIDGET (g_object_new (gucharmap_window_get_type (), NULL));
 }

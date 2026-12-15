@@ -163,7 +163,8 @@ cell_info_remove (ChartableAccessible  *table,
 
 
 static void
-cell_destroyed (gpointer data)
+cell_destroyed (gpointer  data,
+                GObject  *where_the_object_was)
 {
   AtkObject *cell;
   AtkObject *parent;
@@ -195,7 +196,7 @@ cell_info_new (ChartableAccessible *table,
   /* Setup weak reference notification */
 
   g_object_weak_ref (G_OBJECT (cell),
-                     (GWeakNotify) cell_destroyed,
+                     cell_destroyed,
                      cell);
 }
 
@@ -329,8 +330,11 @@ chartable_accessible_ref_accessible_at_point (AtkComponent *component,
 
 
 static void
-chartable_accessible_component_interface_init (AtkComponentIface *iface)
+chartable_accessible_component_interface_init (gpointer g_iface,
+                                               gpointer iface_data)
 {
+  AtkComponentIface *iface = g_iface;
+
   g_return_if_fail (iface != NULL);
 
   iface->ref_accessible_at_point = chartable_accessible_ref_accessible_at_point;
@@ -513,13 +517,11 @@ chartable_accessible_initialize (AtkObject *obj,
 {
   GtkWidget *widget;
   AtkObject *focus_obj;
-  ChartableAccessible *table;
   GucharmapTable *chartable;
 
   ATK_OBJECT_CLASS (parent_class)->initialize (obj, data);
 
   widget = GTK_WIDGET (data);
-  table = CHARTABLE_ACCESSIBLE (obj);
   chartable = get_chartable (widget);
   g_signal_connect (chartable->adjustment, "value_changed",
                     G_CALLBACK (adjustment_changed), obj);
@@ -534,8 +536,10 @@ chartable_accessible_initialize (AtkObject *obj,
 
 
 static void
-chartable_accessible_class_init (ChartableAccessibleClass *klass)
+chartable_accessible_class_init (gpointer g_class,
+                                 gpointer class_data)
 {
+  ChartableAccessibleClass *klass = g_class;
   GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
   AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
 
@@ -685,8 +689,11 @@ chartable_accessible_get_row_at_index (AtkTable *table,
 
 
 static void
-chartable_accessible_table_interface_init (AtkTableIface *iface)
+chartable_accessible_table_interface_init (gpointer g_iface,
+                                           gpointer iface_data)
 {
+  AtkTableIface *iface = g_iface;
+
   g_return_if_fail (iface != NULL);
 
   iface->ref_at = chartable_accessible_ref_at;
@@ -703,16 +710,16 @@ chartable_accessible_table_interface_init (AtkTableIface *iface)
 GType
 chartable_accessible_get_type (void)
 {
-  static GType type = 0;
+  static gsize type = 0;
 
-  if (!type)
+  if (g_once_init_enter (&type))
   {
     static GTypeInfo tinfo =
     {
       sizeof (ChartableAccessibleClass),
       (GBaseInitFunc) NULL, /* base init */
       (GBaseFinalizeFunc) NULL, /* base finalize */
-      (GClassInitFunc) chartable_accessible_class_init, /* class init */
+      chartable_accessible_class_init, /* class init */
       (GClassFinalizeFunc) NULL, /* class finalize */
       NULL, /* class data */
       sizeof (ChartableAccessible), /* instance size */
@@ -723,14 +730,14 @@ chartable_accessible_get_type (void)
 
     static const GInterfaceInfo atk_table_info =
     {
-        (GInterfaceInitFunc) chartable_accessible_table_interface_init,
+        chartable_accessible_table_interface_init,
         (GInterfaceFinalizeFunc) NULL,
         NULL
     };
 
     static const GInterfaceInfo atk_component_info =
     {
-        (GInterfaceInitFunc) chartable_accessible_component_interface_init,
+        chartable_accessible_component_interface_init,
         (GInterfaceFinalizeFunc) NULL,
         NULL
     };
@@ -743,6 +750,7 @@ chartable_accessible_get_type (void)
     GType derived_type;
     GTypeQuery query;
     GType derived_atk_type;
+    GType g_define_type_id;
 
     derived_type = g_type_parent (GTK_TYPE_DRAWING_AREA);
     factory = atk_registry_get_factory (atk_get_default_registry (), 
@@ -752,13 +760,14 @@ chartable_accessible_get_type (void)
     tinfo.class_size = query.class_size;
     tinfo.instance_size = query.instance_size;
 
-    type = g_type_register_static (derived_atk_type,
-                                   "ChartableAccessible", &tinfo, 0);
+    g_define_type_id = g_type_register_static (derived_atk_type,
+                                               "ChartableAccessible", &tinfo, 0);
 
-    g_type_add_interface_static (type, ATK_TYPE_TABLE,
+    g_type_add_interface_static (g_define_type_id, ATK_TYPE_TABLE,
                                  &atk_table_info);
-    g_type_add_interface_static (type, ATK_TYPE_COMPONENT,
+    g_type_add_interface_static (g_define_type_id, ATK_TYPE_COMPONENT,
                                  &atk_component_info);
+    g_once_init_leave (&type, g_define_type_id);
   }
 
   return type;

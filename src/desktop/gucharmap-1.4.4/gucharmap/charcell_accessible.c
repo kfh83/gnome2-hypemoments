@@ -90,8 +90,10 @@ charcell_accessible_ref_state_set (AtkObject *obj)
 
 
 static void	 
-charcell_accessible_class_init (CharcellAccessibleClass *klass)
+charcell_accessible_class_init (gpointer g_class,
+                                gpointer class_data)
 {
+  CharcellAccessibleClass *klass = g_class;
   AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
   GObjectClass *g_object_class = G_OBJECT_CLASS (klass);
 
@@ -104,8 +106,11 @@ charcell_accessible_class_init (CharcellAccessibleClass *klass)
 
 
 static void
-charcell_accessible_object_init (CharcellAccessible *cell)
+charcell_accessible_object_init (GTypeInstance *instance,
+                                 gpointer       g_class)
 {
+  CharcellAccessible *cell = CHARCELL_ACCESSIBLE (instance);
+
   cell->state_set = atk_state_set_new ();
   cell->widget = NULL;
   cell->index = 0;
@@ -177,8 +182,11 @@ charcell_accessible_grab_focus (AtkComponent *component)
 
 
 static void
-charcell_accessible_component_interface_init (AtkComponentIface *iface)
+charcell_accessible_component_interface_init (gpointer g_iface,
+                                              gpointer iface_data)
 {
+  AtkComponentIface *iface = g_iface;
+
   g_return_if_fail (iface != NULL);
 
   iface->get_extents = charcell_accessible_get_extents;
@@ -228,7 +236,7 @@ charcell_accessible_action_do_action (AtkAction *action,
 }
 
 
-static G_CONST_RETURN gchar*
+static const gchar*
 charcell_accessible_action_get_name (AtkAction *action,
                           gint      index)
 {
@@ -239,7 +247,7 @@ charcell_accessible_action_get_name (AtkAction *action,
 }
 
 
-static G_CONST_RETURN gchar *
+static const gchar *
 charcell_accessible_action_get_description (AtkAction *action,
                                  gint      index)
 {
@@ -274,8 +282,11 @@ charcell_accessible_action_set_description (AtkAction   *action,
 
 
 static void
-charcell_accessible_action_interface_init (AtkActionIface *iface)
+charcell_accessible_action_interface_init (gpointer g_iface,
+                                           gpointer iface_data)
 {
+  AtkActionIface *iface = g_iface;
+
   g_return_if_fail (iface != NULL);
 
   iface->get_n_actions = charcell_accessible_action_get_n_actions;
@@ -289,44 +300,45 @@ charcell_accessible_action_interface_init (AtkActionIface *iface)
 GType
 charcell_accessible_get_type (void)
 {
-  static GType type = 0;
+  static gsize type = 0;
 
-  if (!type)
+  if (g_once_init_enter (&type))
     {
       static const GTypeInfo tinfo =
       {
         sizeof (CharcellAccessibleClass),
         (GBaseInitFunc) NULL, /* base init */
         (GBaseFinalizeFunc) NULL, /* base finalize */
-        (GClassInitFunc) charcell_accessible_class_init, /* class init */
+        charcell_accessible_class_init, /* class init */
         (GClassFinalizeFunc) NULL, /* class finalize */
         NULL, /* class data */
         sizeof (CharcellAccessible), /* instance size */
         0, /* nb preallocs */
-        (GInstanceInitFunc) charcell_accessible_object_init, /* instance init */
+        charcell_accessible_object_init, /* instance init */
         NULL /* value table */
       };
 
       static const GInterfaceInfo atk_component_info =
       {
-        (GInterfaceInitFunc) charcell_accessible_component_interface_init,
+        charcell_accessible_component_interface_init,
         (GInterfaceFinalizeFunc) NULL,
         NULL
       };
 
-     static const GInterfaceInfo atk_action_info =
-     {
-       (GInterfaceInitFunc) charcell_accessible_action_interface_init,
-       (GInterfaceFinalizeFunc) NULL,
-       NULL
-     };
+      static const GInterfaceInfo atk_action_info =
+      {
+        charcell_accessible_action_interface_init,
+        (GInterfaceFinalizeFunc) NULL,
+        NULL
+      };
 
-      type = g_type_register_static (ATK_TYPE_OBJECT,
-                                     "CharcellAccessible", &tinfo, 0);
-      g_type_add_interface_static (type, ATK_TYPE_COMPONENT,
+      GType g_define_type_id = g_type_register_static (ATK_TYPE_OBJECT,
+                                                       "CharcellAccessible", &tinfo, 0);
+      g_type_add_interface_static (g_define_type_id, ATK_TYPE_COMPONENT,
                                    &atk_component_info);
-      g_type_add_interface_static (type, ATK_TYPE_ACTION,
+      g_type_add_interface_static (g_define_type_id, ATK_TYPE_ACTION,
                                    &atk_action_info);
+      g_once_init_leave (&type, g_define_type_id);
     }
   return type;
 }

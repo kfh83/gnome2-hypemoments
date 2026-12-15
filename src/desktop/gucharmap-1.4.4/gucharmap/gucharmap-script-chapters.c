@@ -34,6 +34,8 @@ enum
   SCRIPT_CHAPTERS_NUM_COLUMNS
 };
 
+G_DEFINE_TYPE (GucharmapScriptChapters, gucharmap_script_chapters, gucharmap_chapters_get_type ())
+
 static void
 selection_changed (GtkTreeSelection        *selection,
                    GucharmapScriptChapters *chapters)
@@ -101,6 +103,11 @@ finalize (GObject *object)
   /* XXX: what to free and how? */
   g_object_unref (chapters->tree_model);
   /* g_object_unref (chapters->tree_view); */
+
+  if (chapters->book_list)
+    g_object_unref (chapters->book_list);
+
+  G_OBJECT_CLASS (gucharmap_script_chapters_parent_class)->finalize (object);
 }
 
 static GucharmapCodepointList * 
@@ -134,27 +141,29 @@ get_codepoint_list (GucharmapChapters *chapters)
 }
 
 static gboolean
-append_script (GtkTreeModel                 *model,
-               GtkTreePath                  *path,
-               GtkTreeIter                  *iter,
-               GucharmapScriptCodepointList *list)
+append_script (GtkTreeModel *model,
+               GtkTreePath  *path,
+               GtkTreeIter  *iter,
+               gpointer      data)
 {
+  GucharmapScriptCodepointList *list = data;
   gchar *script_untranslated;
 
   gtk_tree_model_get (model, iter, SCRIPT_CHAPTERS_SCRIPT_UNTRANSLATED, &script_untranslated, -1);
 
   gucharmap_script_codepoint_list_append_script (list, script_untranslated);
+  g_free (script_untranslated);
 
   return FALSE;
 }
 
-static G_CONST_RETURN GucharmapCodepointList * 
+static const GucharmapCodepointList * 
 get_book_codepoint_list (GucharmapChapters *chapters)
 {
   if (chapters->book_list == NULL)
     {
       chapters->book_list = gucharmap_script_codepoint_list_new ();
-      gtk_tree_model_foreach (chapters->tree_model, (GtkTreeModelForeachFunc) append_script, chapters->book_list);
+      gtk_tree_model_foreach (chapters->tree_model, append_script, chapters->book_list);
     }
 
   return chapters->book_list;
@@ -208,35 +217,8 @@ gucharmap_script_chapters_class_init (GucharmapScriptChaptersClass *clazz)
   chapters_class->go_to_character = go_to_character;
 }
 
-GType 
-gucharmap_script_chapters_get_type ()
-{
-  static GType t = 0;
-
-  if (t == 0)
-    {
-      static const GTypeInfo type_info =
-        {
-          sizeof (GucharmapScriptChaptersClass),
-          NULL,
-          NULL,
-          (GClassInitFunc) gucharmap_script_chapters_class_init,
-          NULL,
-          NULL,
-          sizeof (GucharmapScriptChapters),
-          0,
-          (GInstanceInitFunc) gucharmap_script_chapters_init,
-          NULL
-        };
-
-      t = g_type_register_static (gucharmap_chapters_get_type (), "GucharmapScriptChapters", &type_info, 0);
-    }
-
-  return t;
-}
-
 GtkWidget * 
-gucharmap_script_chapters_new ()
+gucharmap_script_chapters_new (void)
 {
   return GTK_WIDGET (g_object_new (gucharmap_script_chapters_get_type (), NULL));
 }

@@ -63,6 +63,7 @@ foreach component : [
 	'file-roller',
 	'gconf-editor',
 	'gcalctool',
+	'gucharmap',
 ]
 	subproject(component)
 endforeach

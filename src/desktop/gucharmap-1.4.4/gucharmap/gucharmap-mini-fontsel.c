@@ -39,6 +39,8 @@ enum
 
 static guint gucharmap_mini_font_selection_signals[NUM_SIGNALS] = { 0 };
 
+G_DEFINE_TYPE (GucharmapMiniFontSelection, gucharmap_mini_font_selection, GTK_TYPE_HBOX)
+
 
 /* looks up PangoFontFamily by family name, since no such function is in
  * the api */
@@ -142,6 +144,8 @@ mini_font_selection_finalize (GObject *object)
 {
   GucharmapMiniFontSelection *fontsel = GUCHARMAP_MINI_FONT_SELECTION (object);
   pango_font_description_free (fontsel->font_desc);
+
+  G_OBJECT_CLASS (gucharmap_mini_font_selection_parent_class)->finalize (object);
 }
 
 
@@ -251,39 +255,10 @@ gucharmap_mini_font_selection_init (GucharmapMiniFontSelection *fontsel)
 
 
 GtkWidget *
-gucharmap_mini_font_selection_new ()
+gucharmap_mini_font_selection_new (void)
 {
   return GTK_WIDGET (g_object_new (gucharmap_mini_font_selection_get_type (), 
                                    NULL));
-}
-
-
-GType
-gucharmap_mini_font_selection_get_type ()
-{
-  static GType gucharmap_mini_font_selection_type = 0;
-
-  if (gucharmap_mini_font_selection_type == 0)
-    {
-      static const GTypeInfo gucharmap_mini_font_selection_info =
-      {
-        sizeof (GucharmapMiniFontSelectionClass),
-        NULL,           /* base_init */
-        NULL,           /* base_finalize */
-        (GClassInitFunc) gucharmap_mini_font_selection_class_init,
-        NULL,           /* class_finalize */
-        NULL,           /* class_data */
-        sizeof (GucharmapMiniFontSelection),
-        0,              /* n_preallocs */
-        (GInstanceInitFunc) gucharmap_mini_font_selection_init
-      };
-
-      gucharmap_mini_font_selection_type = g_type_register_static (
-              GTK_TYPE_HBOX, "GucharmapMiniFontSelection", 
-              &gucharmap_mini_font_selection_info, 0);
-    }
-
-  return gucharmap_mini_font_selection_type;
 }
 
 

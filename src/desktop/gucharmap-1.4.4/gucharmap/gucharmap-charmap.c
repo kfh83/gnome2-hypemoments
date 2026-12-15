@@ -42,6 +42,8 @@ enum
 
 static guint gucharmap_charmap_signals[NUM_SIGNALS] = { 0, 0 };
 
+G_DEFINE_TYPE (GucharmapCharmap, gucharmap_charmap, GTK_TYPE_HPANED)
+
 static void
 status_message (GucharmapCharmap *charmap, const gchar *message)
 {
@@ -54,11 +56,15 @@ charmap_finalize (GObject *object)
 {
   GucharmapCharmap *charmap = GUCHARMAP_CHARMAP (object);
 
-  gdk_cursor_unref (charmap->hand_cursor);
-  gdk_cursor_unref (charmap->regular_cursor);
+  if (charmap->hand_cursor)
+    gdk_cursor_unref (charmap->hand_cursor);
+  if (charmap->regular_cursor)
+    gdk_cursor_unref (charmap->regular_cursor);
+
+  G_OBJECT_CLASS (gucharmap_charmap_parent_class)->finalize (object);
 }
 
-void
+static void
 gucharmap_charmap_class_init (GucharmapCharmapClass *clazz)
 {
   clazz->status_message = NULL;
@@ -148,11 +154,12 @@ insert_chocolate_detail_codepoints (GucharmapCharmap *charmap,
 static const gchar *
 find_codepoint (const gchar *str)
 {
-  gint i;
+  gsize i, len;
 
   /* what we are searching for is ascii; in this case, we don't have to
    * worry about multibyte characters at all */
-  for (i = 0;  i + 3 < strlen (str);  i++)
+  len = strlen (str);
+  for (i = 0;  i + 3 < len;  i++)
     {
       if (is_hex_digit (str[i]) && is_hex_digit (str[i+1]) 
           && is_hex_digit (str[i+2]) && is_hex_digit (str[i+3]))
@@ -237,7 +244,7 @@ conditionally_insert_canonical_decomposition (GucharmapCharmap *charmap,
 {
   gunichar *decomposition;
   gsize result_len;
-  gint i;
+  gsize i;
 
   decomposition = gucharmap_unicode_canonical_decomposition (uc, &result_len);
 
@@ -272,7 +279,7 @@ set_details (GucharmapCharmap *charmap,
   gchar *temp;
   const gchar *csp;
   gchar buf[12];
-  guchar ubuf[7];
+  gchar ubuf[7];
   gint n, i;
   const gchar **csarr;
   gunichar *ucs;
@@ -286,8 +293,7 @@ set_details (GucharmapCharmap *charmap,
 
   n = gucharmap_unichar_to_printable_utf8 (uc, buf);
   if (n == 0)
-    gtk_text_buffer_insert_with_tags_by_name (
-            buffer, &iter, _("[not a printable character]"), -1, NULL);
+    gtk_text_buffer_insert (buffer, &iter, _("[not a printable character]"), -1);
   else
     gtk_text_buffer_insert_with_tags_by_name (buffer, &iter, buf, n, 
                                               "gimongous", NULL);
@@ -317,7 +323,7 @@ set_details (GucharmapCharmap *charmap,
   /* UTF-8 */
   gstemp = g_string_new (NULL);
   for (i = 0;  i < n;  i++)
-    g_string_append_printf (gstemp, "0x%2.2X ", ubuf[i]);
+    g_string_append_printf (gstemp, "0x%2.2X ", (guchar) ubuf[i]);
   g_string_erase (gstemp, gstemp->len - 1, -1);
   insert_vanilla_detail (charmap, buffer, &iter, _("UTF-8:"), gstemp->str);
   g_string_free (gstemp, TRUE);
@@ -325,7 +331,7 @@ set_details (GucharmapCharmap *charmap,
   /* octal \012\234 UTF-8 */
   gstemp = g_string_new (NULL);
   for (i = 0;  i < n;  i++)
-    g_string_append_printf (gstemp, "\\%3.3o", ubuf[i]);
+    g_string_append_printf (gstemp, "\\%3.3o", (guchar) ubuf[i]);
   insert_vanilla_detail (charmap, buffer, &iter, 
                          _("Octal escaped UTF-8:"), gstemp->str);
   g_string_free (gstemp, TRUE);
@@ -599,11 +605,8 @@ set_cursor_if_appropriate (GucharmapCharmap *charmap,
                            gint y)
 {
   GSList *tags = NULL, *tagp = NULL;
-  GtkTextBuffer *buffer;
   GtkTextIter iter;
   gboolean hovering_over_link = FALSE;
-
-  buffer = gtk_text_view_get_buffer (GTK_TEXT_VIEW (charmap->details));
 
   gtk_text_view_get_iter_at_location (GTK_TEXT_VIEW (charmap->details), 
                                       &iter, x, y);
@@ -768,35 +771,6 @@ gucharmap_charmap_new (GucharmapChapters *chapters)
   set_details (charmap, gucharmap_table_get_active_character (charmap->chartable));
 
   return GTK_WIDGET (charmap);
-}
-
-GType
-gucharmap_charmap_get_type (void)
-{
-  static GType gucharmap_charmap_type = 0;
-
-  if (!gucharmap_charmap_type)
-    {
-      static const GTypeInfo gucharmap_charmap_info =
-      {
-        sizeof (GucharmapCharmapClass),
-        NULL,           /* base_init */
-        NULL,           /* base_finalize */
-        (GClassInitFunc) gucharmap_charmap_class_init,
-        NULL,           /* class_finalize */
-        NULL,           /* class_data */
-        sizeof (GucharmapCharmap),
-        0,              /* n_preallocs */
-        (GInstanceInitFunc) gucharmap_charmap_init,
-      };
-
-      gucharmap_charmap_type = g_type_register_static (GTK_TYPE_HPANED, 
-                                                       "GucharmapCharmap", 
-                                                       &gucharmap_charmap_info,
-                                                       0);
-    }
-
-  return gucharmap_charmap_type;
 }
 
 

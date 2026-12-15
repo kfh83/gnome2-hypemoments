@@ -36,6 +36,8 @@ enum
 
 static guint gucharmap_table_signals[NUM_SIGNALS] = { 0, 0, 0 };
 
+G_DEFINE_TYPE (GucharmapTable, gucharmap_table, GTK_TYPE_HBOX)
+
 static const GtkTargetEntry dnd_target_table[] =
 {
   { "UTF8_STRING", 0, 0 },
@@ -45,7 +47,7 @@ static const GtkTargetEntry dnd_target_table[] =
 };
 
 /* depends on directionality */
-static guint
+static gint
 get_cell_at_rowcol (GucharmapTable *chartable,
                     gint            row,
                     gint            col)
@@ -468,8 +470,11 @@ chartable_accessible_factory_get_accessible_type (void)
 }
 
 static void
-chartable_accessible_factory_class_init (AtkObjectFactoryClass *clazz)
+chartable_accessible_factory_class_init (gpointer g_class,
+                                         gpointer class_data)
 {
+  AtkObjectFactoryClass *clazz = g_class;
+
   clazz->create_accessible = chartable_accessible_factory_create_accessible;
   clazz->get_accessible_type = chartable_accessible_factory_get_accessible_type;
 }
@@ -477,33 +482,34 @@ chartable_accessible_factory_class_init (AtkObjectFactoryClass *clazz)
 static GType
 chartable_accessible_factory_get_type (void)
 {
-  static GType t = 0;
+  static gsize t = 0;
 
-  if (!t)
+  if (g_once_init_enter (&t))
     {
       static const GTypeInfo tinfo =
       {
         sizeof (AtkObjectFactoryClass),
         NULL,
         NULL,
-        (GClassInitFunc) chartable_accessible_factory_class_init,
+        chartable_accessible_factory_class_init,
         NULL,
         NULL,
-        sizeof (AtkObjectClass),
+        sizeof (AtkObjectFactory),
         0,
         NULL,
         NULL
       };
-      t = g_type_register_static (ATK_TYPE_OBJECT_FACTORY, 
-                                  "ChartableAccessibleFactory",
-                                  &tinfo, 0);
+      GType g_define_type_id = g_type_register_static (ATK_TYPE_OBJECT_FACTORY,
+                                                       "ChartableAccessibleFactory",
+                                                       &tinfo, 0);
+      g_once_init_leave (&t, g_define_type_id);
     }
   return t;
 }
 
 static void
 set_active_cell (GucharmapTable *chartable,
-                 guint           cell)
+                 gint            cell)
 {
   chartable->old_active_cell = chartable->active_cell;
   chartable->old_page_first_cell = chartable->page_first_cell;
@@ -511,7 +517,8 @@ set_active_cell (GucharmapTable *chartable,
   chartable->active_cell = cell;
 
   /* update page, if necessary */
-  if (cell - chartable->page_first_cell >= chartable->rows * chartable->cols)
+  if (cell < chartable->page_first_cell
+      || cell - chartable->page_first_cell >= chartable->rows * chartable->cols)
     {
       /* move the page_first_cell as far as active_cell has moved */
       gint offset = (gint) chartable->active_cell - (gint) chartable->old_active_cell;
@@ -537,7 +544,7 @@ static void
 set_active_char (GucharmapTable *chartable,
                  gunichar        wc)
 {
-  guint cell = gucharmap_codepoint_list_get_index (chartable->codepoint_list, wc);
+  gint cell = gucharmap_codepoint_list_get_index (chartable->codepoint_list, wc);
   set_active_cell (chartable, cell);
 }
 
@@ -587,20 +594,20 @@ set_scrollbar_adjustment (GucharmapTable *chartable)
                             chartable->adjustment_changed_handler_id);
 }
 
-static guint
+static gint
 get_last_cell (GucharmapTable *chartable)
 {
   return gucharmap_codepoint_list_get_last_index (chartable->codepoint_list);
 }
 
 /* for mouse clicks */
-static gunichar
+static gint
 get_cell_at_xy (GucharmapTable *chartable, 
                 gint            x, 
                 gint            y)
 {
   gint r, c, x0, y0;
-  guint cell;
+  gint cell;
 
   for (c = 0, x0 = 0;  x0 <= x && c < chartable->cols;  c++)
     x0 += gucharmap_table_column_width (chartable, c);
@@ -627,7 +634,7 @@ draw_character (GucharmapTable *chartable,
   gint char_width, char_height;
   gint square_width, square_height; 
   gunichar wc;
-  guint cell;
+  gint cell;
   GdkGC *gc;
   gchar buf[10];
   gint n;
@@ -669,7 +676,7 @@ draw_square_bg (GucharmapTable *chartable, gint row, gint col)
   gint square_width, square_height; 
   GdkGC *gc;
   GdkColor untinted;
-  guint cell;
+  gint cell;
   gunichar wc;
 
   cell = get_cell_at_rowcol (chartable, row, col);
@@ -722,7 +729,7 @@ draw_square (GucharmapTable *chartable, gint row, gint col)
 
 static void
 draw_and_expose_cell (GucharmapTable *chartable,
-                      guint cell)
+                      gint cell)
 {
   gint row = (cell - chartable->page_first_cell) / chartable->cols;
   gint col = gucharmap_table_cell_column (chartable, cell);
@@ -1381,7 +1388,7 @@ motion_notify_event (GtkWidget *widget,
 
   if ((event->state & GDK_BUTTON3_MASK) != 0 && chartable->zoom_window)
     {
-      guint cell = get_cell_at_xy (chartable, MAX (0, event->x), MAX (0, event->y));
+      gint cell = get_cell_at_xy (chartable, MAX (0, event->x), MAX (0, event->y));
 
       if (cell != chartable->active_cell)
         {
@@ -1498,7 +1505,7 @@ drag_data_received (GtkWidget *widget,
   gchar *text;
   gunichar wc;
 
-  text = gtk_selection_data_get_text (selection_data);
+  text = (gchar *) gtk_selection_data_get_text (selection_data);
 
   if (text == NULL) /* XXX: say something in the statusbar? */
     return;
@@ -1507,7 +1514,7 @@ drag_data_received (GtkWidget *widget,
 
   if (wc == (gunichar)(-2) || wc == (gunichar)(-1) || wc > UNICHAR_MAX)
     status_message (chartable, _("Unknown character, unable to identify."));
-  else if (gucharmap_codepoint_list_get_index (chartable->codepoint_list, wc) == (guint)(-1))
+  else if (gucharmap_codepoint_list_get_index (chartable->codepoint_list, wc) == -1)
     status_message (chartable, _("Not found."));
   else
     {
@@ -1657,33 +1664,6 @@ GtkWidget *
 gucharmap_table_new (void)
 {
   return GTK_WIDGET (g_object_new (gucharmap_table_get_type (), NULL));
-}
-
-GType
-gucharmap_table_get_type (void)
-{
-  static GType gucharmap_table_type = 0;
-
-  if (!gucharmap_table_type)
-    {
-      static const GTypeInfo gucharmap_table_info =
-      {
-        sizeof (GucharmapTableClass),
-        NULL,           /* base_init */
-        NULL,           /* base_finalize */
-        (GClassInitFunc) gucharmap_table_class_init,
-        NULL,           /* class_finalize */
-        NULL,           /* class_data */
-        sizeof (GucharmapTable),
-        0,              /* n_preallocs */
-        (GInstanceInitFunc) gucharmap_table_init,
-      };
-
-      gucharmap_table_type = g_type_register_static (GTK_TYPE_HBOX, "GucharmapTable", 
-                                                     &gucharmap_table_info, 0);
-    }
-
-  return gucharmap_table_type;
 }
 
 void
