@@ -351,7 +351,7 @@ get_local_auths (GdmDisplay *d)
 			    is_local = TRUE;
 	    }
 
-	    for (i = 0; ! is_local && i < d->addr_count; i++) {
+	    for (i = 0; ! is_local && (int) i < d->addr_count; i++) {
 #ifdef ENABLE_IPV6
 		    if (d->addrs[i].ss_family == AF_INET6) {
 			    if (gdm_is_local_addr6 (&((struct sockaddr_in6 *)(&(d->addrs[i])))->sin6_addr)) {
@@ -429,7 +429,7 @@ get_local_auths (GdmDisplay *d)
     
     /* Network access: Write out an authentication entry for each of
      * this host's official addresses */
-    for (i = 0; i < d->addr_count; i++) {
+    for (i = 0; (int) i < d->addr_count; i++) {
 #ifdef ENABLE_IPV6
 	    struct in6_addr *ia6;
 #endif   

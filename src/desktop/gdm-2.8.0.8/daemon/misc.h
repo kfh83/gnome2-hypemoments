@@ -177,6 +177,7 @@ char * gdm_get_last_info (const char *username);
 gboolean gdm_ok_console_language (void);
 const char * gdm_console_translate (const char *str);
 /* Use with C_(N_("foo")) to make gettext work it out right */
+#undef C_
 #define C_(x) (gdm_console_translate(x))
 
 #endif /* GDM_MISC_H */

@@ -167,7 +167,7 @@ static unsigned char old_cookie[16];
 void 
 gdm_cookie_generate (GdmDisplay *d)
 {
-    int i;
+    gsize i;
     struct GdmMD5Context ctx;
     unsigned char digest[16];
     unsigned char buf[MAXBUFFERSIZE];
@@ -230,7 +230,7 @@ gdm_cookie_generate (GdmDisplay *d)
 		lseek (fd, rngs[i].seek, SEEK_SET);
 
 	    if G_LIKELY (select (fd+1, &rfds, NULL, NULL, &tv) > 0) {
-	        VE_IGNORE_EINTR (r = read (fd, buf, MIN (sizeof (buf), rngs[i].length)));
+	        VE_IGNORE_EINTR (r = read (fd, buf, MIN (sizeof (buf), (size_t) rngs[i].length)));
 	    }
 
 	    if G_LIKELY (r > 0)

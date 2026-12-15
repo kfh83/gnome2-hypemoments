@@ -1889,7 +1889,7 @@ greeter_is_capslock_on (void)
 }
 
 static gboolean
-gdm_login_ctrl_handler (GIOChannel *source, GIOCondition cond, gint fd)
+gdm_login_ctrl_handler (GIOChannel *source, GIOCondition cond, gpointer data)
 {
     gchar buf[PIPE_SIZE];
     gsize len;
@@ -3141,12 +3141,6 @@ gdm_login_gui_init (void)
                                GTK_BUTTONBOX_END);
     gtk_box_set_spacing (GTK_BOX (button_box), 10);
 
-#if 0
-    gtk_box_pack_end (GTK_BOX (button_box), GTK_WIDGET (help_button),
-                      FALSE, TRUE, 0);
-    gtk_button_box_set_child_secondary (GTK_BUTTON_BOX (button_box), help_button, TRUE);
-#endif
-
     gtk_box_pack_end (GTK_BOX (button_box), GTK_WIDGET (cancel_button),
 		      FALSE, TRUE, 0);
     gtk_box_pack_end (GTK_BOX (button_box), GTK_WIDGET (ok_button),
@@ -3765,7 +3759,7 @@ main (int argc, char *argv[])
 	    gdm_common_abort (_("Could not set signal mask!"));
     }
 
-    g_atexit (gdm_kill_thingies);
+    atexit (gdm_kill_thingies);
     back_prog_launch_after_timeout ();
 
     if G_LIKELY ( ! DOING_GDM_DEVELOPMENT) {
@@ -3774,7 +3768,7 @@ main (int argc, char *argv[])
 	    g_io_channel_set_buffered (ctrlch, FALSE);
 	    g_io_add_watch (ctrlch, 
 			    G_IO_IN | G_IO_PRI | G_IO_ERR | G_IO_HUP | G_IO_NVAL,
-			    (GIOFunc) gdm_login_ctrl_handler,
+			    gdm_login_ctrl_handler,
 			    NULL);
 	    g_io_channel_unref (ctrlch);
     }

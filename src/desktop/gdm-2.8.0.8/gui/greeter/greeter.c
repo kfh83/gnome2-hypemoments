@@ -345,7 +345,7 @@ greeter_parse_config (void)
 static gboolean
 greeter_ctrl_handler (GIOChannel *source,
 		      GIOCondition cond,
-		      gint fd)
+		      gpointer data)
 {
     gchar buf[PIPE_SIZE];
     gsize len;
@@ -1311,7 +1311,7 @@ main (int argc, char *argv[])
     g_io_channel_set_buffered (ctrlch, FALSE);
     g_io_add_watch (ctrlch, 
 		    G_IO_IN | G_IO_PRI | G_IO_ERR | G_IO_HUP | G_IO_NVAL,
-		    (GIOFunc) greeter_ctrl_handler,
+		    greeter_ctrl_handler,
 		    NULL);
     g_io_channel_unref (ctrlch);
   }

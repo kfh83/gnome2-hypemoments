@@ -22,7 +22,7 @@
 #include <string.h>
 #include <gtk/gtk.h>
 #include <libgnome/libgnome.h>
-#include <librsvg/rsvg.h>
+#include <gnome-compat/svg-pixbuf.h>
 #include "vicious.h"
 
 #include "gdm.h"
@@ -44,7 +44,7 @@ apply_tint (GdkPixbuf *pixbuf, guint32 tint_color)
   guint w, h, stride;
   guint pixel_stride;
   guchar *line;
-  int i;
+  guint i;
   
   pixels = gdk_pixbuf_get_pixels (pixbuf);
   has_alpha = gdk_pixbuf_get_has_alpha (pixbuf);
@@ -263,8 +263,13 @@ greeter_item_create_canvas_item (GreeterItemInfo *item)
 		strcmp (item->data.pixmap.files[0], item->data.pixmap.files[i]) == 0)
 	      item->data.pixmap.pixbufs[i] = g_object_ref (item->data.pixmap.pixbufs[0]);
 	    else
-	      item->data.pixmap.pixbufs[i] =
-                  gdk_pixbuf_new_from_file_at_size (item->data.pixmap.files[i], rect.width, rect.height, NULL);
+	      {
+		item->data.pixmap.pixbufs[i] =
+		  gdk_pixbuf_new_from_file_at_size (item->data.pixmap.files[i], rect.width, rect.height, NULL);
+		if (item->data.pixmap.pixbufs[i] == NULL)
+		  item->data.pixmap.pixbufs[i] =
+		    gnome_compat_svg_load_at_max_size (item->data.pixmap.files[i], rect.width, rect.height, NULL);
+	      }
 	  }
 	else
 	  item->data.pixmap.pixbufs[i] = NULL;
@@ -353,7 +358,7 @@ greeter_item_create_canvas_item (GreeterItemInfo *item)
 	g_signal_connect_data (G_OBJECT (fake_button), "clicked",
 			       G_CALLBACK (activate_button),
 			       g_strdup (button->id),
-			       (GClosureNotify)g_free,
+			       (GClosureNotify) (void (*)(void)) g_free,
 			       0 /* connect_flags */);
       }
     

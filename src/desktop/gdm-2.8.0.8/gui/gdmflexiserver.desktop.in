@@ -1,8 +1,8 @@
 [Desktop Entry]
 Encoding=UTF-8
-_Name=New Login
-_GenericName=New Login
-_Comment=Log in as another user without logging out
+Name=New Login
+GenericName=New Login
+Comment=Log in as another user without logging out
 Exec=gdmflexiserver
 Icon=gdm
 Terminal=false

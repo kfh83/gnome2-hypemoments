@@ -56,6 +56,7 @@ foreach component : [
 	'gtksourceview',
 	'at-spi',
 	'libgail-gnome',
+	'gdm',
 ]
 	subproject(component)
 endforeach

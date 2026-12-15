@@ -36,6 +36,7 @@ struct _SignalSource {
 	int         signal;
 	guint8      index;
 	guint8      shift;
+	VeSignalFunc func;
 };
 
 static	guint32	signals_notified[8] = { 0, 0, 0, 0, 0, 0, 0, 0 };
@@ -58,6 +59,12 @@ ve_signal_check (GSource *source)
 }
 
 static gboolean
+ve_signal_dummy_cb (gpointer user_data)
+{
+	return FALSE;
+}
+
+static gboolean
 ve_signal_dispatch (GSource     *source,
 		    GSourceFunc  callback,
 		    gpointer     user_data)
@@ -66,13 +73,16 @@ ve_signal_dispatch (GSource     *source,
 
 	signals_notified[ss->index] &= ~(1 << ss->shift);
 
-	return ((VeSignalFunc)callback) (ss->signal, user_data);
+	return ss->func (ss->signal, user_data);
 }
 
 static GSourceFuncs signal_funcs = {
 	ve_signal_prepare,
 	ve_signal_check,
-	ve_signal_dispatch
+	ve_signal_dispatch,
+	NULL,
+	NULL,
+	NULL
 };
 
 guint
@@ -102,11 +112,12 @@ ve_signal_add_full (int            priority,
 	ss->signal = signal;
 	ss->index = s / 32;
 	ss->shift = s % 32;
+	ss->func = function;
 
 	g_assert (ss->index < 8);
 
 	g_source_set_priority (source, priority);
-	g_source_set_callback (source, (GSourceFunc)function, data, destroy);
+	g_source_set_callback (source, ve_signal_dummy_cb, data, destroy);
 	g_source_set_can_recurse (source, TRUE);
 
 	return g_source_attach (source, NULL);

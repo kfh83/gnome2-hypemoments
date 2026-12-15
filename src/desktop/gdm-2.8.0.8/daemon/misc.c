@@ -419,8 +419,7 @@ gdm_saveenv (void)
 {
 	int i;
 
-	g_list_foreach (stored_env, (GFunc)g_free, NULL);
-	g_list_free (stored_env);
+	g_list_free_full (stored_env, g_free);
 	stored_env = NULL;
 
 	for (i = 0; environ[i] != NULL; i++) {
@@ -1049,8 +1048,7 @@ gdm_peek_local_address_list (void)
 	if (last_time + 5 > time (NULL))
 		return the_list;
 
-	g_list_foreach (the_list, (GFunc)g_free, NULL);
-	g_list_free (the_list);
+	g_list_free_full (the_list, g_free);
 	the_list = NULL;
 
 	last_time = time (NULL);

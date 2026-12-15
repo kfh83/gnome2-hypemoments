@@ -387,8 +387,10 @@ gdm_verify_pam_conv (int num_msg, const struct pam_message **msg,
     /* Should never happen unless PAM is on crack and keeps asking questions
        after we told it to go away.  So tell it to go away again and
        maybe it will listen */
-    if ( ! gdm_slave_action_pending ())
+    if ( ! gdm_slave_action_pending ()) {
+        free (reply);
         return PAM_CONV_ERR;
+    }
 
     memset (reply, 0, sizeof (struct pam_response) * num_msg);
 
@@ -444,8 +446,8 @@ gdm_verify_pam_conv (int num_msg, const struct pam_message **msg,
 	    if (gdm_slave_greeter_check_interruption ()) {
 		    g_free (s);
 		    for (i = 0; i < replies; i++)
-			    if (reply[replies].resp != NULL)
-				    free (reply[replies].resp);
+			    if (reply[i].resp != NULL)
+				    free (reply[i].resp);
 		    free (reply);
 		    return PAM_CONV_ERR;
 	    }
@@ -486,8 +488,8 @@ gdm_verify_pam_conv (int num_msg, const struct pam_message **msg,
 	    if (gdm_slave_greeter_check_interruption ()) {
 		    g_free (s);
 		    for (i = 0; i < replies; i++)
-			    if (reply[replies].resp != NULL)
-				    free (reply[replies].resp);
+			    if (reply[i].resp != NULL)
+				    free (reply[i].resp);
 		    free (reply);
 		    return PAM_CONV_ERR;
 	    }
@@ -512,8 +514,8 @@ gdm_verify_pam_conv (int num_msg, const struct pam_message **msg,
 	default:
 	    /* PAM has been smoking serious crack */
 	    for (i = 0; i < replies; i++)
-		    if (reply[replies].resp != NULL)
-			    free (reply[replies].resp);
+		    if (reply[i].resp != NULL)
+			    free (reply[i].resp);
 	    free (reply);
 	    return PAM_CONV_ERR;
 	}
@@ -616,8 +618,8 @@ gdm_verify_standalone_pam_conv (int num_msg, const struct pam_message **msg,
 		default:
 			/* PAM has been smoking serious crack */
 			for (i = 0; i < replies; i++)
-				if (reply[replies].resp != NULL)
-					free (reply[replies].resp);
+				if (reply[i].resp != NULL)
+					free (reply[i].resp);
 			free (reply);
 			return PAM_CONV_ERR;
 		}
@@ -633,6 +635,24 @@ static struct pam_conv standalone_pamc = {
     NULL
 };
 
+/* Inform PAM of the user's tty and X display so pam_systemd / logind
+ * can register a proper graphical session on the display's VT. */
+static void
+setup_pam_session_env (pam_handle_t *ph, GdmDisplay *d)
+{
+	pam_putenv (ph, "XDG_SESSION_TYPE=x11");
+	pam_putenv (ph, "XDG_SESSION_CLASS=user");
+
+	if (d->attached) {
+		pam_putenv (ph, "XDG_SEAT=seat0");
+		if (d->vt > 0) {
+			char *vtnr = g_strdup_printf ("XDG_VTNR=%d", d->vt);
+			pam_putenv (ph, vtnr);
+			g_free (vtnr);
+		}
+	}
+}
+
 /* Creates a pam handle for the auto login */
 static gboolean
 create_pamh (GdmDisplay *d,
@@ -642,6 +662,9 @@ create_pamh (GdmDisplay *d,
 	     const char *display,
 	     int *pamerr)
 {
+	char tty_buf[32];
+	const char *tty_name = display;
+
 	if (display == NULL) {
 		gdm_error (_("Cannot setup pam handle with null display"));
 		return FALSE;
@@ -665,15 +688,22 @@ create_pamh (GdmDisplay *d,
 		return FALSE;
 	}
 
-	/* Inform PAM of the user's tty */
+	/* Inform PAM of the user's X display and tty */
+#ifdef PAM_XDISPLAY
+	(void) pam_set_item (pamh, PAM_XDISPLAY, display);
+#endif
+	if (d->attached && d->vt > 0) {
+		g_snprintf (tty_buf, sizeof (tty_buf), "tty%d", d->vt);
+		tty_name = tty_buf;
+	}
 #ifdef	sun
 	if (d->attached == 0)
 		(void) pam_set_item (pamh, PAM_TTY, "/dev/console");
 	else 
 #endif	/* sun */
-	if ((*pamerr = pam_set_item (pamh, PAM_TTY, display)) != PAM_SUCCESS) {
+	if ((*pamerr = pam_set_item (pamh, PAM_TTY, tty_name)) != PAM_SUCCESS) {
 		if (gdm_slave_action_pending ())
-			gdm_error (_("Can't set PAM_TTY=%s"), display);
+			gdm_error (_("Can't set PAM_TTY=%s"), tty_name);
 		return FALSE;
 	}
 
@@ -778,15 +808,6 @@ authenticate_again:
     }
 
     pam_set_item (pamh, PAM_USER_PROMPT, _("Username:"));
-
-#if 0
-    /* FIXME: this makes things wait at the wrong places! such as
-       when running the configurator.  We wish to ourselves cancel logins
-       without a delay, so ... evil */
-#ifdef PAM_FAIL_DELAY
-    pam_fail_delay (pamh, GdmRetryDelay * 1000000);
-#endif /* PAM_FAIL_DELAY */
-#endif
 
     did_we_ask_for_password = FALSE;
 
@@ -963,6 +984,8 @@ authenticate_again:
     }
 
     credentials_set = TRUE;
+
+    setup_pam_session_env (pamh, d);
 
     opened_session = TRUE;
     /* Register the session */
@@ -1182,22 +1205,6 @@ gdm_verify_setup_user (GdmDisplay *d, const gchar *login, const gchar *display,
 	 * we shouldn't be asking for new pw since we never
 	 * authenticated the user.  I suppose just ignoring
 	 * this would be OK */
-#if	0	/* don't change password */
-	if ((pamerr = pam_chauthtok (pamh, PAM_CHANGE_EXPIRED_AUTHTOK)) != PAM_SUCCESS) {
-	    gdm_error (_("Authentication token change failed for user %s"), login);
-	    gdm_error_box (cur_gdm_disp,
-			   GTK_MESSAGE_ERROR,
-		    _("\nThe change of the authentication token failed. "
-		      "Please try again later or contact the system administrator."));
-#ifdef  HAVE_ADT
-		pw_change = PW_FAILED;
-#endif	/* HAVE_ADT */
-	    goto setup_pamerr;
-	}
-#ifdef  HAVE_ADT
-    pw_change = PW_TRUE;
-#endif	/* HAVE_ADT */
-#endif	/* 0 */
         break;
     case PAM_ACCT_EXPIRED :
 	gdm_error (_("User %s no longer permitted to access the system"), login);
@@ -1246,6 +1253,8 @@ gdm_verify_setup_user (GdmDisplay *d, const gchar *login, const gchar *display,
 		    gdm_error (_("Couldn't set credentials for %s"), login);
 	    goto setup_pamerr;
     }
+
+    setup_pam_session_env (pamh, d);
 
     opened_session = TRUE;
 

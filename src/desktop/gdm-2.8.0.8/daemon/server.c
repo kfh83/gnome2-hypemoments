@@ -1381,7 +1381,7 @@ gdm_server_alloc (gint id, const gchar *command)
     
     hostname[1023] = '\0';
     if (gethostname (hostname, 1023) == -1)
-	    strcmp (hostname, "localhost.localdomain");
+	    strcpy (hostname, "localhost.localdomain");
 
     d = g_new0 (GdmDisplay, 1);
 
@@ -1466,7 +1466,7 @@ gdm_server_whack_clients (Display *dsp)
 		while (XQueryTree (dsp, root, &root_ret, &parent_ret,
 				   &childs, &childs_count) &&
 		       childs_count > 0) {
-			int ii;
+			guint ii;
 
 			for (ii = 0; ii < childs_count; ii++) {
 				XKillClient (dsp, childs[ii]);

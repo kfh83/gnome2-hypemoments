@@ -110,12 +110,12 @@ ve_find_file (const char *filename, const GList *directories)
 const GList *
 ve_i18n_get_language_list (const gchar *category_name)
 {
-	static GStaticRecMutex lang_list_lock = G_STATIC_REC_MUTEX_INIT;
+	static GRecMutex lang_list_lock;
 	static GList *list = NULL;
 	const char * const* langs;
 	int i;
 
-	g_static_rec_mutex_lock (&lang_list_lock);
+	g_rec_mutex_lock (&lang_list_lock);
 
 	if (list == NULL) {
 		langs = g_get_language_names ();
@@ -126,7 +126,7 @@ ve_i18n_get_language_list (const gchar *category_name)
 		list = g_list_reverse (list);
 	}
 
-	g_static_rec_mutex_unlock (&lang_list_lock);
+	g_rec_mutex_unlock (&lang_list_lock);
 
 	return list;
 }

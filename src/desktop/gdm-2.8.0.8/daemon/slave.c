@@ -252,7 +252,7 @@ enum {
 	} else {									\
 		/* evil! how this this happen */					\
 		if (slave_start_jmp_error_to_print != NULL)				\
-			gdm_error (slave_start_jmp_error_to_print);			\
+			gdm_error ("%s", slave_start_jmp_error_to_print);		\
 		gdm_error ("Bad (very very VERY bad!) things happening in signal");	\
 		_exit (DISPLAY_REMANAGE);						\
 	}										\
@@ -393,7 +393,7 @@ run_session_output (gboolean read_until_eof)
 
 		/* there wasn't more then buf available, so no need to try reading
 		 * again, unless we really want to */
-		if (r < sizeof (buf) && ! read_until_eof)
+		if (r < (int) sizeof (buf) && ! read_until_eof)
 			break;
 	}
 
@@ -678,7 +678,7 @@ term_session_stop_and_quit (void)
 	need_to_quit_after_session_stop = TRUE;
 
 	if (slave_start_jmp_error_to_print != NULL)
-		gdm_error (slave_start_jmp_error_to_print);
+		gdm_error ("%s", slave_start_jmp_error_to_print);
 	slave_start_jmp_error_to_print = NULL;
 
 	/* only if we're not hanging in session stop and getting a
@@ -707,7 +707,7 @@ term_quit (void)
 	need_to_quit_after_session_stop = TRUE;
 
 	if (slave_start_jmp_error_to_print != NULL)
-		gdm_error (slave_start_jmp_error_to_print);
+		gdm_error ("%s", slave_start_jmp_error_to_print);
 	slave_start_jmp_error_to_print = NULL;
 
 	gdm_debug ("term_quit: Final cleanup");
@@ -1282,7 +1282,7 @@ gdm_slave_check_user_wants_to_log_in (const char *user)
 
 		gdm_debug ("Slave not exiting in order to hold open the connection to the parent display");
 
-		wait_for_display_to_die (d->parent_dsp, d->parent_disp);
+		wait_for_display_to_die (parent_dsp, d->parent_disp);
 
 		gdm_slave_quick_exit (DISPLAY_ABORT);
 	}
@@ -2468,8 +2468,8 @@ run_pictures (void)
 			if (bytes <= 0)
 				break;
 
-			if G_UNLIKELY (i + bytes > s.st_size)
-				bytes = s.st_size - i;
+			if G_UNLIKELY (i + (off_t) bytes > s.st_size)
+				bytes = (size_t) (s.st_size - i);
 
 			/* write until we succeed in writing something */
 			VE_IGNORE_EINTR (written = write (greeter_fd_out, buf, bytes));
@@ -2483,7 +2483,7 @@ run_pictures (void)
 				written = 0;
 
 			/* write until we succeed in writing everything */
-			while (written < bytes) {
+			while ((size_t) written < bytes) {
 				int n;
 				VE_IGNORE_EINTR (n = write (greeter_fd_out, &buf[written], bytes-written));
 				if G_UNLIKELY (n < 0 &&
@@ -2503,7 +2503,7 @@ run_pictures (void)
 
 		/* eek, this "could" happen, so just send some garbage */
 		while G_UNLIKELY (i < s.st_size) {
-			bytes = MIN (sizeof (buf), s.st_size - i);
+			bytes = MIN (sizeof (buf), (size_t) (s.st_size - i));
 			errno = 0;
 			bytes = write (greeter_fd_out, buf, bytes);
 			if G_UNLIKELY (bytes < 0 && (errno == EPIPE || errno == EBADF)) {

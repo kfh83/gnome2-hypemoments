@@ -1,0 +1,57 @@
+greeter_c_args = [
+  '-DGDM_CONFIG_FILE="@0@"'.format(sysconfdir / 'gdm/gdm.conf'),
+  '-DGNOMELOCALEDIR="@0@"'.format(datadir / 'locale'),
+  '-DGREETERTHEMEDIR="@0@"'.format(datadir / 'gdm/themes'),
+]
+
+gdmgreeter = executable('gdmgreeter',
+  'greeter.c',
+  'greeter_action_language.c',
+  'greeter_canvas_text.c',
+  'greeter_canvas_item.c',
+  'greeter_events.c',
+  'greeter_geometry.c',
+  'greeter_item.c',
+  'greeter_item_timed.c',
+  'greeter_item_capslock.c',
+  'greeter_item_clock.c',
+  'greeter_item_pam.c',
+  'greeter_item_ulist.c',
+  'greeter_item_customlist.c',
+  'greeter_parser.c',
+  'greeter_session.c',
+  'greeter_system.c',
+  include_directories: [root_inc, include_directories('.'), gui_inc, daemon_inc, vicious_inc],
+  c_args: greeter_c_args,
+  link_with: [libgdmwm, libgdmcommon, libviciousui_minimal],
+  dependencies: [
+    gtk_dep,
+    pango_dep,
+    pangoft2_dep,
+    gdk_dep,
+    gdk_pixbuf_dep,
+    libgnome_dep,
+    libglade_dep,
+    libgnomecanvas_dep,
+    libxml_dep,
+    libart_dep,
+    gnome_compat_dep,
+    x11_dep,
+    xinerama_dep,
+    xi_dep,
+  ],
+  install: true,
+  install_dir: libexecdir,
+  install_rpath: install_rpath,
+)
+
+configure_file(
+  input: 'gdmthemetester.in',
+  output: 'gdmthemetester',
+  configuration: subst,
+  install: true,
+  install_dir: bindir,
+  install_mode: 'rwxr-xr-x',
+)
+
+subdir('themes')

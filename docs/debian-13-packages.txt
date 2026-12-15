@@ -52,6 +52,7 @@ libxau-dev
 libxcomposite-dev
 libxcursor-dev
 libxdamage-dev
+libxdmcp-dev
 libxext-dev
 libxfixes-dev
 libxft-dev

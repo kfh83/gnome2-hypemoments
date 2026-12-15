@@ -138,7 +138,7 @@ gdm_user_alloc (const gchar *logname,
 		loader = gdk_pixbuf_loader_new ();
 
 		while ((n = read (STDIN_FILENO, buffer,
-				  MIN (sizeof (buffer), bufsize-pos))) > 0) {
+				  MIN (sizeof (buffer), (size_t) (bufsize-pos)))) > 0) {
 			gdk_pixbuf_loader_write (loader, buffer, n, NULL);
 			pos += n;
 			if (pos >= bufsize)
@@ -190,7 +190,7 @@ gdm_check_exclude (struct passwd *pwent, char **excludes, gboolean is_local)
         if ( ! GdmAllowRemoteRoot && ! is_local && pwent->pw_uid == 0)
                 return TRUE;
 
-	if (pwent->pw_uid < GdmMinimalUID)
+	if ((gint) pwent->pw_uid < GdmMinimalUID)
 		return TRUE;
 
 	for (i=0 ; lockout_passes[i] != NULL ; i++)  {

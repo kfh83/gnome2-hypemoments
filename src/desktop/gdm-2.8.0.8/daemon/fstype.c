@@ -164,9 +164,6 @@ fstype_to_string (t)
   switch (t)
     {
     case MNT_AIX:
-#if 0				/* NFS filesystems are actually MNT_AIX. */
-      return "aix";
-#endif
     case MNT_NFS:
       return "nfs";
     case MNT_JFS:

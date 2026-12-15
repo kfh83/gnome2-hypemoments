@@ -24,6 +24,7 @@
 #include "greeter_configuration.h"
 #include "greeter_system.h"
 #include "greeter_item.h"
+#include "greeter_item_ulist.h"
 
 #include <syslog.h>
 #include <unistd.h>

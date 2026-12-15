@@ -118,8 +118,7 @@ free_gesture (Gesture *gesture)
 	if (gesture == NULL)
 		return;
 
-	g_slist_foreach (gesture->actions, (GFunc)g_free, NULL);
-	g_slist_free (gesture->actions);
+	g_slist_free_full (gesture->actions, g_free);
 	g_free (gesture->gesture_str);
 	g_free (gesture);
 }
@@ -622,7 +621,6 @@ gestures_filter (GdkXEvent *gdk_xevent,
 	XEvent  *xevent = (XEvent *)gdk_xevent;
 	GSList  *li, *act_li;
 	Gesture *curr_gesture = NULL;
-	XID xinput_device = None;
 	
 	static XEvent *last_event = NULL;
 	static gint seq_count = 0;
@@ -656,7 +654,7 @@ gestures_filter (GdkXEvent *gdk_xevent,
 		    if (debug_gestures)
 			syslog (LOG_WARNING,
 			   "last event wasn't a release, resetting seq");
-			seq_count = 0;
+		    seq_count = 0;
 		}
 		else if (seq_count > 0 &&
 		    keycodes_equal (last_event, xevent)) {
@@ -681,7 +679,7 @@ gestures_filter (GdkXEvent *gdk_xevent,
 			/* xevent time values are in milliseconds. */
 			/* The config file spec is in ms           */
 			if (curr_gesture->timeout > 0 && seq_count > 0 && 
-			    elapsed_time (last_event, xevent) >
+			    (guint) elapsed_time (last_event, xevent) >
 			    curr_gesture->timeout) {
 
 				if (debug_gestures)
@@ -731,7 +729,7 @@ gestures_filter (GdkXEvent *gdk_xevent,
 				 curr_gesture->gesture_str);
 
 			if ((curr_gesture->duration > 0) &&
-			    (elapsed_time (last_event, xevent) < curr_gesture->duration)) {
+			    (guint) elapsed_time (last_event, xevent) < curr_gesture->duration) {
 
 				seq_count = 0;
 				curr_gesture = NULL;
@@ -748,12 +746,10 @@ gestures_filter (GdkXEvent *gdk_xevent,
 	}
 	else if ((xevent->type == ButtonPress) ||
 		 (xevent->type == xinput_types[XINPUT_TYPE_BUTTON_PRESS])) {
-		gint button = 0;
-		gint time = 0;
+		guint button = 0;
 
 		if (xevent->type == ButtonPress) {
 			button = xevent->xbutton.button;
-			time = xevent->xbutton.time;
 
 			if (debug_gestures)
 				syslog (LOG_WARNING, "button press: %d", button);
@@ -767,7 +763,6 @@ gestures_filter (GdkXEvent *gdk_xevent,
 #ifdef HAVE_XINPUT
 		else {
 			button = ((XDeviceButtonEvent *) xevent)->button;
-			time =  ((XDeviceButtonEvent *) xevent)->time;
 			if (debug_gestures)
 				syslog (LOG_WARNING, "xinput button press: %d", button);
 			if (seq_count > 0 &&
@@ -796,7 +791,7 @@ gestures_filter (GdkXEvent *gdk_xevent,
 
 				/* xevent time values are in milliseconds. */
 				/* The config file spec is in ms           */
-				if (elapsed_time (last_event, xevent) > curr_gesture->timeout) {
+				if ((guint) elapsed_time (last_event, xevent) > curr_gesture->timeout) {
 
  					/* Timeout has elapsed. Reset the sequence. */
 					seq_count    = 0;
@@ -813,13 +808,11 @@ gestures_filter (GdkXEvent *gdk_xevent,
 	else if ((xevent->type == ButtonRelease) ||
 		 (xevent->type == xinput_types[XINPUT_TYPE_BUTTON_RELEASE]))
 	{
-		gint button = 0;
-		gint time = 0;
+		guint button = 0;
 		
 		if (xevent->type == ButtonRelease) 
 		{
 			button = xevent->xbutton.button;
-			time = xevent->xbutton.time;
 			if (seq_count > 0 &&
 			    (last_event->type != ButtonPress ||
 			     last_event->xbutton.button != button)) {
@@ -833,8 +826,6 @@ gestures_filter (GdkXEvent *gdk_xevent,
 		else
 		{
 			button        = ((XDeviceButtonEvent *)(xevent))->button;
-			time          = ((XDeviceButtonEvent *)(xevent))->time;
-			xinput_device = ((XDeviceButtonEvent *)(xevent))->deviceid;
 
 			if (seq_count > 0 &&
 			    (last_event->type != xinput_types[XINPUT_TYPE_BUTTON_PRESS] ||
@@ -857,7 +848,7 @@ gestures_filter (GdkXEvent *gdk_xevent,
 			    syslog (LOG_WARNING, "found match for release");
 			curr_gesture = li->data;
 			if ((curr_gesture->duration > 0) &&
-			    (elapsed_time (last_event, xevent) < curr_gesture->duration)) {
+			    (guint) elapsed_time (last_event, xevent) < curr_gesture->duration) {
 				seq_count = 0;
 				curr_gesture = NULL;
 				if (debug_gestures)
@@ -878,7 +869,7 @@ gestures_filter (GdkXEvent *gdk_xevent,
 	 */
 	last_event = memcpy (last_event, xevent, sizeof(XEvent));
 	if (curr_gesture) {
-		if (seq_count != curr_gesture->n_times) {
+		if ((guint) seq_count != curr_gesture->n_times) {
 
 			if (debug_gestures)
 			    syslog (LOG_WARNING,

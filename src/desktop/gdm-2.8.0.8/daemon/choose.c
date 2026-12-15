@@ -81,11 +81,11 @@ gdm_choose_data (const char *data)
 {
 	int id;
 	int t;
-	int status = 0;  /* 4 for IPv4 and 6 for IPv6  */
-	struct in_addr addr;
 #ifdef ENABLE_IPV6
+	int status = 0;  /* 4 for IPv4 and 6 for IPv6  */
 	struct in6_addr addr6;
 #endif
+	struct in_addr addr;
 	GSList *li;
 	char *msg = g_strdup (data);
 	char *p;
@@ -111,18 +111,15 @@ gdm_choose_data (const char *data)
 
 	t = inet_pton (AF_INET, p, &addr);   /* Check if address is IPv4  */
 
+#ifdef ENABLE_IPV6
 	if (t > 0)
 		status = AF_INET;  /* Yes, it's an IPv4 address */
-	else
-	{
-		if (t == 0) {         /* It might be an IPv6 one */
-#ifdef ENABLE_IPV6
-			t = inet_pton (AF_INET6, p, &addr6);
-#endif
-			if (t > 0)
-				status = AF_INET6;
-		}
+	else if (t == 0) {         /* It might be an IPv6 one */
+		t = inet_pton (AF_INET6, p, &addr6);
+		if (t > 0)
+			status = AF_INET6;
 	}
+#endif
 
 	if (p == NULL || t <= 0) {
 		g_free (msg);
@@ -243,12 +240,12 @@ gdm_choose_indirect_dispose_empty_id (guint id)
 		if (idisp == NULL)
 			continue;
 
-		if (idisp->id == id) {
+		if ((guint) idisp->id == id) {
 			if (
 #ifdef ENABLE_IPV6
 			    (idisp->chosen_host6 == NULL) ||
 #endif
-			    (idisp->chosen_host == NULL))
+			    idisp->chosen_host == NULL)
 				gdm_choose_indirect_dispose (idisp);
 			return;
 		}

@@ -270,8 +270,8 @@ gdm_common_get_face (const char *filename,
 			h = max_height;
 		}
 
-		if (w != gdk_pixbuf_get_width (pixbuf) ||
-		    h != gdk_pixbuf_get_height (pixbuf)) {
+		if ((int) w != gdk_pixbuf_get_width (pixbuf) ||
+		    (int) h != gdk_pixbuf_get_height (pixbuf)) {
 			GdkPixbuf *img;
 
 			img = gdk_pixbuf_scale_simple (pixbuf, w, h, GDK_INTERP_BILINEAR);

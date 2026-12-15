@@ -157,7 +157,7 @@ greeter_canvas_text_init_layout (GreeterCanvasText *greeter_item)
       pango_ft2_font_map_set_resolution (font_map, dpi, dpi);
     }
 
-  context = pango_ft2_font_map_create_context (font_map);
+  context = pango_font_map_create_context (PANGO_FONT_MAP (font_map));
 
   pango_context_set_language (context, 
                               pango_context_get_language (gtk_context));

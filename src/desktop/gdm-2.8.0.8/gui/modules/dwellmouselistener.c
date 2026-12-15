@@ -288,8 +288,7 @@ free_binding (Binding *binding)
 	if (binding == NULL)
 		return;
 
-	g_slist_foreach (binding->actions, (GFunc)g_free, NULL);
-	g_slist_free (binding->actions);
+	g_slist_free_full (binding->actions, g_free);
 	g_free (binding->binding_str);
 	g_free (binding->input.gesture);
 	g_free (binding);
@@ -327,7 +326,8 @@ parse_line(gchar *buf)
 		BindingDirection bd;
 		guint timeout;
 		gchar *tmp_string;
-		int i, j;
+		size_t i;
+		guint j;
 
 		tmp_binding->input.gesture = g_new0 (BindingType,
 			strlen (tmp_binding->binding_str));
@@ -698,7 +698,7 @@ static void
 create_event_watcher (void)
 {
 	GdkDisplay *display;
-	gint i;
+	guint i;
 
 	display = gdk_display_get_default ();
 	if (!display)

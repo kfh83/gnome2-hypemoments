@@ -41,6 +41,9 @@
 #include <errno.h>
 #include <syslog.h>
 #include <locale.h>
+#ifdef HAVE_SYSTEMD
+#include <systemd/sd-daemon.h>
+#endif
 
 /* This should be moved to auth.c I suppose */
 
@@ -120,8 +123,8 @@ GdmConnection *pipeconn = NULL; /* slavepipe (handled just like Fifo for compati
 GdmConnection *unixconn = NULL; /* UNIX Socket connection */
 int slave_fifo_pipe_fd = -1; /* the slavepipe connection */
 
-unsigned char *gdm_global_cookie = NULL;
-unsigned char *gdm_global_bcookie = NULL;
+char *gdm_global_cookie = NULL;
+char *gdm_global_bcookie = NULL;
 
 char *gdm_charset = NULL;
 
@@ -731,7 +734,7 @@ gdm_config_parse (void)
 		    g_free (GdmTimedLogin);
 		    GdmTimedLogin = NULL;
 	    } else {
-		    char *s = g_strdup_printf
+		    char *s = g_strdup
 			    (C_(N_("XDMCP is disabled and GDM "
 				   "cannot find any static server "
 				   "to start.  Aborting!  Please "
@@ -769,7 +772,7 @@ gdm_config_parse (void)
     }
 
     if G_UNLIKELY (GdmUserId == 0) {
-	    char *s = g_strdup_printf
+	    char *s = g_strdup
 		    (C_(N_("The GDM user is set to be root, but "
 			   "this is not allowed since it can "
 			   "pose a security risk.  Please "
@@ -798,7 +801,7 @@ gdm_config_parse (void)
     }
 
     if G_UNLIKELY (GdmGroupId == 0) {
-	    char *s = g_strdup_printf
+	    char *s = g_strdup
 		    (C_(N_("The GDM group is set to be root, but "
 			   "this is not allowed since it can "
 			   "pose a security risk. Please "
@@ -1058,6 +1061,10 @@ gdm_final_cleanup (void)
 
 	gdm_in_final_cleanup = TRUE;
 
+#ifdef HAVE_SYSTEMD
+	sd_notify (0, "STOPPING=1");
+#endif
+
 	if (extra_process > 1) {
 		/* we sigterm extra processes, and we
 		 * don't wait */
@@ -1252,7 +1259,7 @@ deal_with_x_crashes (GdmDisplay *d)
 		    /* yaikes! */
 		    _exit (32);
 	    } else if (pid > 0) {
-		    int status;
+		    int status = 0;
 
 		    if (extra_process > 1) {
 			    int ret;
@@ -1502,8 +1509,8 @@ gdm_cleanup_children (void)
 	    if (d->servpid > 1)
 		    kill (d->servpid, SIGTERM);
 	    d->servpid = 0;
-        if (GdmDynamicXServers)  /* XXX - This needs to be handled better */
-            gdm_server_whack_lockfile (d);
+	    if (GdmDynamicXServers)  /* XXX - This needs to be handled better */
+		    gdm_server_whack_lockfile (d);
 
 	    /* race avoider */
 	    gdm_sleep_no_signal (1);
@@ -1874,6 +1881,9 @@ mainloop_sig_callback (int sig, gpointer data)
 #endif
 
     case SIGHUP:
+#ifdef HAVE_SYSTEMD
+      sd_notify (0, "RELOADING=1");
+#endif
       gdm_restart_now ();
       break;
 
@@ -2005,7 +2015,7 @@ struct poptOption options [] = {
 	{ "monte-carlo-sqrt2", 0, POPT_ARG_NONE,
 	  &monte_carlo_sqrt2, 0, NULL, NULL },
         POPT_AUTOHELP
-	{ NULL, 0, 0, NULL, 0}
+	{ NULL, 0, 0, NULL, 0, NULL, NULL }
 };
 
 static gboolean
@@ -2388,6 +2398,10 @@ main (int argc, char *argv[])
 	gdm_debug ("Accepting XDMCP connections...");
 	gdm_xdmcp_run();
     }
+
+#ifdef HAVE_SYSTEMD
+    sd_notify (0, "READY=1");
+#endif
 
     /* We always exit via exit(), and sadly we need to g_main_quit()
      * at times not knowing if it's this main or a recursive one we're

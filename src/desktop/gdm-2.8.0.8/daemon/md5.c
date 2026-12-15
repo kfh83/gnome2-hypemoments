@@ -159,7 +159,7 @@ gdm_md5_final (unsigned char digest[16], struct GdmMD5Context *ctx)
     gdm_md5_transform (ctx->buf, (guint32 *) ctx->in);
     byteReverse ((unsigned char *) ctx->buf, 4);
     memcpy (digest, ctx->buf, 16);
-    memset (ctx, 0, sizeof(ctx));	/* In case it's sensitive */
+    memset (ctx, 0, sizeof (*ctx));	/* In case it's sensitive */
 }
 
 

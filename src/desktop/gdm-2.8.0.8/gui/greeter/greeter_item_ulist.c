@@ -32,7 +32,6 @@
 #include <string.h>
 #include <gtk/gtk.h>
 #include <libgnome/libgnome.h>
-#include <librsvg/rsvg.h>
 #include "vicious.h"
 
 #include "gdm.h"

@@ -22,7 +22,6 @@
 #include <libxml/parser.h>
 #include <string.h>
 #include <stdlib.h>
-#include <librsvg/rsvg.h>
 #include <math.h>
 #include <gdk/gdkx.h>
 #include <locale.h>
@@ -1708,8 +1707,7 @@ greeter_parse (const char *file, const char *datadir,
       g_list_free (button_stack);
       button_stack = NULL;
 
-      g_list_foreach (items, (GFunc) greeter_item_info_free, NULL);
-      g_list_free (items);
+      g_list_free_full (items, (GDestroyNotify) greeter_item_info_free);
       items = NULL;
 
       greeter_item_info_free (root);

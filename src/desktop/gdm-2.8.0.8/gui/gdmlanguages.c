@@ -50,190 +50,190 @@ struct _Language {
  * The available languages come from the supplied locale.alias */
 static Language languages [] = {
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Afrikaans"), "af_ZA", NULL, 0 },
+	{ N_("A-M|Afrikaans"), "af_ZA", NULL, 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Albanian"), "sq_AL", "Shqip", 0 },
+	{ N_("A-M|Albanian"), "sq_AL", "Shqip", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Amharic"), "am_ET", NULL, 0 },
+	{ N_("A-M|Amharic"), "am_ET", NULL, 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Arabic (Egypt)"), "ar_EG", NULL, 0 },
+	{ N_("A-M|Arabic (Egypt)"), "ar_EG", NULL, 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Arabic (Lebanon)"), "ar_LB", NULL, 0 },
+	{ N_("A-M|Arabic (Lebanon)"), "ar_LB", NULL, 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Armenian"), "hy_AM", "Հայերեն", 0 },
+	{ N_("A-M|Armenian"), "hy_AM", "Հայերեն", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Azerbaijani"), "az_AZ", "Azərbaycanca", 0 },
+	{ N_("A-M|Azerbaijani"), "az_AZ", "Azərbaycanca", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Basque"), "eu_ES", "Euskara", 0 },
+	{ N_("A-M|Basque"), "eu_ES", "Euskara", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Belarusian"), "be_BY", "Беларуская мова", 0 },
+	{ N_("A-M|Belarusian"), "be_BY", "Беларуская мова", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Bengali"), "bn_BD", "বাংলা", 0 },
+	{ N_("A-M|Bengali"), "bn_BD", "বাংলা", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Bengali (India)"), "bn_IN", "বাংলা", 0 },
+	{ N_("A-M|Bengali (India)"), "bn_IN", "বাংলা", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Bulgarian"), "bg_BG", "Български", 0 },
+	{ N_("A-M|Bulgarian"), "bg_BG", "Български", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Bosnian"), "bs_BA", "Bosanski", 0 },
+	{ N_("A-M|Bosnian"), "bs_BA", "Bosanski", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Catalan"), "ca_ES", "Català", 0 },
+	{ N_("A-M|Catalan"), "ca_ES", "Català", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Chinese (China Mainland)"), "zh_CN", "中文 (中国大陆)", 0 },
+	{ N_("A-M|Chinese (China Mainland)"), "zh_CN", "中文 (中国大陆)", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Chinese (Hong Kong)"), "zh_HK", "中文 (香港)", 0 },
+	{ N_("A-M|Chinese (Hong Kong)"), "zh_HK", "中文 (香港)", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Chinese (Singapore)"), "zh_SG", "中文 (新加坡)", 0 },
+	{ N_("A-M|Chinese (Singapore)"), "zh_SG", "中文 (新加坡)", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Chinese (Taiwan)"), "zh_TW", "中文 (台灣)", 0 },
+	{ N_("A-M|Chinese (Taiwan)"), "zh_TW", "中文 (台灣)", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Croatian"), "hr_HR", "Hrvatski", 0 },
+	{ N_("A-M|Croatian"), "hr_HR", "Hrvatski", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Czech"), "cs_CZ", "čeština", 0 },
+	{ N_("A-M|Czech"), "cs_CZ", "čeština", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Danish"), "da_DK", "dansk", 0 },
+	{ N_("A-M|Danish"), "da_DK", "dansk", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Dutch"), "nl_NL", "Nederlands", 0 },
+	{ N_("A-M|Dutch"), "nl_NL", "Nederlands", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|English (USA)"), "en_US", "American English", 0 },
+	{ N_("A-M|English (USA)"), "en_US", "American English", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|English (Australia)"), "en_AU", "Australian English", 0 },
+	{ N_("A-M|English (Australia)"), "en_AU", "Australian English", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|English (UK)"), "en_GB", "British English", 0 },
+	{ N_("A-M|English (UK)"), "en_GB", "British English", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|English (Canada)"), "en_CA", "Canadian English", 0 },
+	{ N_("A-M|English (Canada)"), "en_CA", "Canadian English", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|English (Ireland)"), "en_IE", "Irish English", 0 },
+	{ N_("A-M|English (Ireland)"), "en_IE", "Irish English", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|English (Denmark)"), "en_DK", "Danish English", 0 },
+	{ N_("A-M|English (Denmark)"), "en_DK", "Danish English", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|English (South Africa)"), "en_ZA", "South African English", 0 },
+	{ N_("A-M|English (South Africa)"), "en_ZA", "South African English", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Estonian"), "et_EE", "Eesti", 0 },
+	{ N_("A-M|Estonian"), "et_EE", "Eesti", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Finnish"), "fi_FI", "Suomi", 0 },
+	{ N_("A-M|Finnish"), "fi_FI", "Suomi", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|French"), "fr_FR", "Français", 0 },
+	{ N_("A-M|French"), "fr_FR", "Français", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|French (Belgium)"), "fr_BE", "Français (Belgique)", 0 },
+	{ N_("A-M|French (Belgium)"), "fr_BE", "Français (Belgique)", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|French (Switzerland)"), "fr_CH", "Français (Suisse)", 0 },
+	{ N_("A-M|French (Switzerland)"), "fr_CH", "Français (Suisse)", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Galician"), "gl_ES", "Galego", 0 },
+	{ N_("A-M|Galician"), "gl_ES", "Galego", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|German"), "de_DE", "Deutsch", 0 },
+	{ N_("A-M|German"), "de_DE", "Deutsch", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|German (Austria)"), "de_AT", "Deutsch (Österreich)", 0 },
+	{ N_("A-M|German (Austria)"), "de_AT", "Deutsch (Österreich)", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|German (Switzerland)"), "de_CH", "Deutsch (Schweiz)", 0 },
+	{ N_("A-M|German (Switzerland)"), "de_CH", "Deutsch (Schweiz)", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Greek"), "el_GR", "Ελληνικά", 0 },
+	{ N_("A-M|Greek"), "el_GR", "Ελληνικά", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Gujarati"), "gu_IN", "ગુજરાતી", 0 },
+	{ N_("A-M|Gujarati"), "gu_IN", "ગુજરાતી", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Hebrew"), "he_IL", "עברית", 0 },
+	{ N_("A-M|Hebrew"), "he_IL", "עברית", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Hebrew"), "iw_IL", "עברית", 0 },
+	{ N_("A-M|Hebrew"), "iw_IL", "עברית", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Hindi"), "hi_IN", "हिंदी", 0 },
+	{ N_("A-M|Hindi"), "hi_IN", "हिंदी", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Hungarian"), "hu_HU", "Magyar", 0 },
+	{ N_("A-M|Hungarian"), "hu_HU", "Magyar", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Icelandic"), "is_IS", NULL, 0 },
+	{ N_("A-M|Icelandic"), "is_IS", NULL, 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Indonesian"), "id_ID", "Bahasa Indonesia", 0 },
+	{ N_("A-M|Indonesian"), "id_ID", "Bahasa Indonesia", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Interlingua"), "ia", NULL, 0 },
+	{ N_("A-M|Interlingua"), "ia", NULL, 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Irish"), "ga_IE", "Gaeilge", 0 },
+	{ N_("A-M|Irish"), "ga_IE", "Gaeilge", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Italian"), "it_IT", "Italiano", 0 },
+	{ N_("A-M|Italian"), "it_IT", "Italiano", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Japanese"), "ja_JP", "日本語", 0 },
+	{ N_("A-M|Japanese"), "ja_JP", "日本語", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Kannada"), "kn_IN", "﻿ಕನ್ನಡ", 0 },
+	{ N_("A-M|Kannada"), "kn_IN", "﻿ಕನ್ನಡ", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
         /*Note translate the A-M to the A-M you used in the group label */
-        { N_("A-M|Kinyarwanda"), "rw_RW", "Kinyarwanda", 0 },
-	{ N_("A-M|Korean"), "ko_KR", "한국어", 0 },
+        { N_("A-M|Kinyarwanda"), "rw_RW", "Kinyarwanda", 0, NULL },
+	{ N_("A-M|Korean"), "ko_KR", "한국어", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Latvian"), "lv_LV", "Latviešu", 0 },
+	{ N_("A-M|Latvian"), "lv_LV", "Latviešu", 0, NULL },
 	/*Note translate the A-M to the A-M you used in the group label */
-	{ N_("A-M|Lithuanian"), "lt_LT", "Lietuvių", 0 },
+	{ N_("A-M|Lithuanian"), "lt_LT", "Lietuvių", 0, NULL },
         /*Note translate the A-M to the A-M you used in the group label */
-        { N_("A-M|Macedonian"), "mk_MK", NULL, 0 },
+        { N_("A-M|Macedonian"), "mk_MK", NULL, 0, NULL },
         /*Note translate the A-M to the A-M you used in the group label */
-        { N_("A-M|Malay"), "ms_MY", "Bahasa Melayu", 0 },
+        { N_("A-M|Malay"), "ms_MY", "Bahasa Melayu", 0, NULL },
         /*Note translate the A-M to the A-M you used in the group label */
-        { N_("A-M|Malayalam"), "ml_IN", "മലയാളം", 0 },
+        { N_("A-M|Malayalam"), "ml_IN", "മലയാളം", 0, NULL },
         /*Note translate the A-M to the A-M you used in the group label */
-        { N_("A-M|Marathi"), "mr_IN", NULL, 0 },
+        { N_("A-M|Marathi"), "mr_IN", NULL, 0, NULL },
         /*Note translate the A-M to the A-M you used in the group label */
-        { N_("A-M|Mongolian"), "mn_MN", "Монгол", 0 },
+        { N_("A-M|Mongolian"), "mn_MN", "Монгол", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Northern Sotho"), "nso_ZA", "Sesotho sa Leboa", 0 },
+	{ N_("N-Z|Northern Sotho"), "nso_ZA", "Sesotho sa Leboa", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Norwegian (bokmal)"), "no_NO", "Norsk (bokmål)", 0 },
+	{ N_("N-Z|Norwegian (bokmal)"), "no_NO", "Norsk (bokmål)", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Norwegian (nynorsk)"), "nn_NO", "Norsk (nynorsk)", 0 },
+	{ N_("N-Z|Norwegian (nynorsk)"), "nn_NO", "Norsk (nynorsk)", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Oriya"), "or_IN", NULL, 0 },
+	{ N_("N-Z|Oriya"), "or_IN", NULL, 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Panjabi"), "pa_IN", NULL, 0 },
+	{ N_("N-Z|Panjabi"), "pa_IN", NULL, 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Persian"), "fa_IR", "فارسی", 0 },
+	{ N_("N-Z|Persian"), "fa_IR", "فارسی", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Polish"), "pl_PL", "Polski", 0 },
+	{ N_("N-Z|Polish"), "pl_PL", "Polski", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Portuguese"), "pt_PT", "Português", 0 },
+	{ N_("N-Z|Portuguese"), "pt_PT", "Português", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Portuguese (Brazilian)"), "pt_BR", "Português do Brasil", 0 },
+	{ N_("N-Z|Portuguese (Brazilian)"), "pt_BR", "Português do Brasil", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Romanian"), "ro_RO", "Română", 0 },
+	{ N_("N-Z|Romanian"), "ro_RO", "Română", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Russian"), "ru_RU", "русский", 0 },
+	{ N_("N-Z|Russian"), "ru_RU", "русский", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Serbian"), "sr_YU", "српски", 0 },
+	{ N_("N-Z|Serbian"), "sr_YU", "српски", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Serbian"), "sr_CS", "српски", 0 },
+	{ N_("N-Z|Serbian"), "sr_CS", "српски", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Serbian (Latin)"), "sr_CS@Latn", "srpski (latinica)", 0 },
+	{ N_("N-Z|Serbian (Latin)"), "sr_CS@Latn", "srpski (latinica)", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Serbian (Jekavian)"), "sr_CS@ije", "српски (ијекавски)", 0 },
+	{ N_("N-Z|Serbian (Jekavian)"), "sr_CS@ije", "српски (ијекавски)", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Slovak"), "sk_SK", "Slovenský", 0 },
+	{ N_("N-Z|Slovak"), "sk_SK", "Slovenský", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Slovenian"), "sl_SI", "Slovenščina", 0 },
+	{ N_("N-Z|Slovenian"), "sl_SI", "Slovenščina", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Spanish"), "es_ES", "Español", 0 },
+	{ N_("N-Z|Spanish"), "es_ES", "Español", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Spanish (Mexico)"), "es_MX", "Español (Mexico)", 0 },
+	{ N_("N-Z|Spanish (Mexico)"), "es_MX", "Español (Mexico)", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Swedish"), "sv_SE", "Svenska", 0 },
+	{ N_("N-Z|Swedish"), "sv_SE", "Svenska", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Swedish (Finland)"), "sv_FI", "Svenska (Finland)", 0 },
+	{ N_("N-Z|Swedish (Finland)"), "sv_FI", "Svenska (Finland)", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Tamil"), "ta_IN", NULL, 0 },
+	{ N_("N-Z|Tamil"), "ta_IN", NULL, 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Telugu"), "te_IN", NULL, 0 },
+	{ N_("N-Z|Telugu"), "te_IN", NULL, 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Thai"), "th_TH", "ไทย", 0 },
+	{ N_("N-Z|Thai"), "th_TH", "ไทย", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Turkish"), "tr_TR", "Türkçe", 0 },
+	{ N_("N-Z|Turkish"), "tr_TR", "Türkçe", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Ukrainian"), "uk_UA", "Українська", 0 },
+	{ N_("N-Z|Ukrainian"), "uk_UA", "Українська", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Vietnamese"), "vi_VN", "Việt Nam", 0 },
+	{ N_("N-Z|Vietnamese"), "vi_VN", "Việt Nam", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Walloon"), "wa_BE", "Walon", 0 },
+	{ N_("N-Z|Walloon"), "wa_BE", "Walon", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Welsh"), "cy_GB", "Cymraeg", 0 },
+	{ N_("N-Z|Welsh"), "cy_GB", "Cymraeg", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Yiddish"), "yi", "ייִדיש", 0 },
+	{ N_("N-Z|Yiddish"), "yi", "ייִדיש", 0, NULL },
 	/*Note translate the N-Z to the N-Z you used in the group label */
-	{ N_("N-Z|Zulu"), "zu_ZA", "IsiZulu", 0 },
+	{ N_("N-Z|Zulu"), "zu_ZA", "IsiZulu", 0, NULL },
 	/* This is the POSIX/C locale for english, should really be in Other */
-	{ N_("Other|POSIX/C English"), "C", "POSIX/C English", 0 },
-	{ NULL, NULL }
+	{ N_("Other|POSIX/C English"), "C", "POSIX/C English", 0, NULL },
+	{ NULL, NULL, NULL, 0, NULL }
 };
 
 static GHashTable *lang_names = NULL;
@@ -485,7 +485,7 @@ gdm_lang_read_locale_file (const char *locale_file)
 
 	gdm_lang_init ();
 
-	dupcheck = g_hash_table_new (g_str_hash, g_str_equal);
+	dupcheck = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
 
 	for (;;) {
 		char *name;
@@ -568,7 +568,6 @@ gdm_lang_read_locale_file (const char *locale_file)
 		g_strfreev (lang_list);
 	}
 
-	g_hash_table_foreach (dupcheck, (GHFunc) g_free, NULL);
 	g_hash_table_destroy (dupcheck);
 
 	/* If we haven't found any english locale, add american

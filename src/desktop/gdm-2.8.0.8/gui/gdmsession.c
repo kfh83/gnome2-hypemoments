@@ -83,7 +83,7 @@ gdm_session_sort_func (const char *a, const char *b)
                 return 1;
 
         /* put everything else in the middle in alphabetical order */
-                return strcmp (a, b);
+        return strcmp (a, b);
 }
 
 const char *

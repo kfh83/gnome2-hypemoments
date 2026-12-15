@@ -4,8 +4,8 @@
 [GdmGreeterTheme]
 Encoding=UTF-8
 Greeter=happygnome.xml
-_Name=Happy GNOME
-_Description=GNOME Art variation of Circles
-_Author=GNOME Artists
-_Copyright=(c) 2002 GNOME
+Name=Happy GNOME
+Description=GNOME Art variation of Circles
+Author=GNOME Artists
+Copyright=(c) 2002 GNOME
 Screenshot=screenshot.png

@@ -283,7 +283,7 @@ gdm_chooser_host_alloc (const char *hostname,
 		host->picture = gdk_pixbuf_scale_simple (img, w, h,
 							 GDK_INTERP_BILINEAR);
 	else
-		host->picture = g_object_ref (G_OBJECT (img));
+		host->picture = GDK_PIXBUF (g_object_ref (img));
 	
 	g_object_unref (G_OBJECT (img));
     } else if (defhostimg != NULL) {
@@ -470,7 +470,7 @@ gdm_chooser_decode_packet (GIOChannel   *source,
     gchar *status = NULL;
     ARRAY8 auth = {0}, host = {0}, stat = {0};
     GdmChooserHost *gh;
-    int pipe_buf;
+    gsize pipe_buf;
     gboolean host_not_willing = FALSE;
 
     if ( ! (condition & G_IO_IN)) 
@@ -1052,7 +1052,7 @@ gdm_chooser_add_hosts (char **hosts)
 		}
 		else
 #endif
-		if ((qa->sin_addr.s_addr = inet_addr (name)) != -1) {
+		if ((qa->sin_addr.s_addr = inet_addr (name)) != INADDR_NONE) {
 			queryaddr = g_slist_append (queryaddr, qa);
 #ifdef ENABLE_IPV6
 			g_free (qa6);
@@ -1174,13 +1174,18 @@ gdm_chooser_choose_host (const char *hostname)
       int fd;
       char buf[1024];
       XdmcpBuffer buffer;
-      long family, port, addr;
+      long port, addr;
+#ifdef ENABLE_IPV6
+      long family;
+#endif
 
       if (strlen (xdm_address) > 64 ||
 	  from_hex (xdm_address, xdm_addr, strlen (xdm_address)) != 0)
 	      gdm_chooser_abort ("gdm_chooser_chooser_host: Invalid xdm address.");
 
+#ifdef ENABLE_IPV6
       family = (xdm_addr[0] << 8) | xdm_addr[1];
+#endif
       port = (xdm_addr[2] << 8) | xdm_addr[3];
 
 #ifdef ENABLE_IPV6
@@ -1951,7 +1956,7 @@ struct poptOption xdm_options [] = {
 	  &connection_type, 0,
 	  N_("Connection type to return in response to xdm"), N_("TYPE") },
         POPT_AUTOHELP
-	{ NULL, 0, 0, NULL, 0}
+	{ NULL, 0, 0, NULL, 0, NULL, NULL }
 };
 
 static gboolean

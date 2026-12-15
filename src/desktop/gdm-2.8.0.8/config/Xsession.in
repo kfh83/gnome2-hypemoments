@@ -41,6 +41,11 @@ test -f "$HOME/.profile" && . "$HOME/.profile"
 test -f /etc/xprofile && . /etc/xprofile
 test -f "$HOME/.xprofile" && . "$HOME/.xprofile"
 
+case ":$PATH:" in
+  *":@EXPANDED_BINDIR@:"*) ;;
+  *) PATH="@EXPANDED_BINDIR@:$PATH"; export PATH ;;
+esac
+
 # Translation stuff
 if [ -x "@EXPANDED_LIBEXECDIR@/gdmtranslate" ] ; then
   gdmtranslate="@EXPANDED_LIBEXECDIR@/gdmtranslate"

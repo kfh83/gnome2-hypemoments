@@ -315,14 +315,14 @@ get_typed_property_data (Display *xdisplay,
     }
   if (!abort && bytes_after_return)
     {
-      g_warning (G_GNUC_PRETTY_FUNCTION "(): Eeek, property has more than %u bytes, stored on harddisk?",
-		 prop_buffer_lengh);
+      g_warning ("%s(): Eeek, property has more than %u bytes, stored on harddisk?",
+		 G_STRFUNC, prop_buffer_lengh);
       abort++;
     }
-  if (!abort && expected_format && expected_format != format_returned)
+  if (!abort && expected_format && (gint) expected_format != format_returned)
     {
-      g_warning (G_GNUC_PRETTY_FUNCTION "(): Expected format (%u) unmatched (%d), programmer was drunk?",
-		 expected_format, format_returned);
+      g_warning ("%s(): Expected format (%u) unmatched (%d), programmer was drunk?",
+		 G_STRFUNC, expected_format, format_returned);
       abort++;
     }
   if (!abort && prop_data && nitems_return && format_returned)
@@ -336,7 +336,7 @@ get_typed_property_data (Display *xdisplay,
 	      guint32 i, *mem = g_malloc0 (*size_p + 1);
 	      gulong *prop_longs = (gulong*) prop_data;
 
-	      for (i = 0; i < *size_p / 4; i++)
+	      for (i = 0; i < (guint32) (*size_p / 4); i++)
 		mem[i] = prop_longs[i];
 	      data = mem;
 	    }
@@ -445,7 +445,7 @@ wm_protocol_check_support (Window xwin,
 
   trap_pop ();
 
-  for (i = 0; i < n_pids; i++)
+  for (i = 0; (gint) i < n_pids; i++)
     if (pdata[i] == check_atom)
       {
 	is_supported = TRUE;
@@ -654,9 +654,9 @@ center_x_window (GdmWindow *gw, Window w, Window hintwin)
 	/* we replace the x,y and width,height with some new values */
 
 	if (can_resize) {
-		if (width > gdm_wm_screen.width)
+		if ((gint) width > gdm_wm_screen.width)
 			width = gdm_wm_screen.width;
-		if (height > gdm_wm_screen.height)
+		if ((gint) height > gdm_wm_screen.height)
 			height = gdm_wm_screen.height;
 	}
 
@@ -974,7 +974,7 @@ add_all_current_windows (void)
 			&xparent,
 			&children,
 			&size)) {
-		int i;
+		guint i;
 
 		for (i = 0; i < size; i++) {
 			XWindowAttributes attribs = {0};
@@ -1242,7 +1242,10 @@ event_dispatch (GSource     *source,
 static GSourceFuncs event_funcs = {
 	event_prepare,
 	event_check,
-	event_dispatch
+	event_dispatch,
+	NULL,
+	NULL,
+	NULL
 };
 
 void
@@ -1415,7 +1418,7 @@ gdm_wm_save_wm_order (void)
 			&xparent,
 			&children,
 			&size)) {
-		int i;
+		guint i;
 		Atom atom;
 		data = g_new0 (unsigned long, size);
 

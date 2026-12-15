@@ -403,7 +403,6 @@ xserver_update_delete_sensitivity()
 	GtkListStore *store;
 	GtkTreeIter iter;
 	GSList *xservers;
-	GdmXServer *xserver;
 	gchar *text;
 	gchar *selected;
 	gboolean valid;
@@ -427,9 +426,6 @@ xserver_update_delete_sensitivity()
 	if (i < 0) {
 		gtk_widget_set_sensitive(delete_button, FALSE);
 	} else {
-		/* Get the xserver selected */
-		xserver = g_slist_nth_data(xservers, i);
-	
 		/* Sensitivity of delete_button */
 		if (g_slist_length(xservers) <= 1) {
 			/* Can't delete the laster server */
@@ -612,7 +608,6 @@ combobox_timeout (GtkWidget *combo_box)
 		GtkWidget *name_entry, *command_entry;
 		GtkWidget *handled_check, *flexible_check;
 		GtkWidget *greeter_radio, *chooser_radio;
-		GtkWidget *create_button, *delete_button;
 		GtkListStore *store;
 		GSList *xservers;
 		GdmXServer *xserver;
@@ -635,10 +630,6 @@ combobox_timeout (GtkWidget *combo_box)
 		                                    GTK_TYPE_RADIO_BUTTON);
 		modify_combobox = glade_helper_get (xml, "xserver_mod_combobox",
 		                                    GTK_TYPE_COMBO_BOX);
-		create_button   = glade_helper_get (xml, "xserver_create_button",
-		                                    GTK_TYPE_BUTTON);
-		delete_button   = glade_helper_get (xml, "xserver_delete_button",
-		                                    GTK_TYPE_BUTTON);
 
 	    /* Get list of servers that are set to start */
 		store = gtk_list_store_new (XSERVER_NUM_COLUMNS,
@@ -929,10 +920,8 @@ setup_user_combobox_list (const char *name, const char *key)
 	if (selected != -1)
 		gtk_combo_box_set_active (GTK_COMBO_BOX (combobox_entry), selected);
 
-	g_list_foreach (users, (GFunc)g_free, NULL);
-	g_list_free (users);
-	g_list_foreach (users_string, (GFunc)g_free, NULL);
-	g_list_free (users_string);
+	g_list_free_full (users, g_free);
+	g_list_free_full (users_string, g_free);
 	g_free (selected_user);
 }
 
@@ -3417,7 +3406,6 @@ delete_theme (GtkWidget *button, gpointer data)
 	GtkListStore *store = data;
 	GtkWidget *theme_list;
 	GtkWidget *setup_dialog;
-	GtkWidget *del_button;
 	GtkTreeSelection *selection;
         char *dir, *name;
 	GtkTreeModel *model;
@@ -3429,8 +3417,6 @@ delete_theme (GtkWidget *button, gpointer data)
 	setup_dialog = glade_helper_get (xml, "setup_dialog", GTK_TYPE_WINDOW);
 	theme_list = glade_helper_get (xml, "gg_theme_list",
 				       GTK_TYPE_TREE_VIEW);
-	del_button = glade_helper_get (xml, "gg_delete_theme",
-				       GTK_TYPE_BUTTON);
 
 	selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (theme_list));
 
@@ -3741,7 +3727,7 @@ static void
 xserver_add(gpointer data)
 {
 	VeConfig *cfg;
-	GtkWidget *spinner, *combo, *entry, *button;
+	GtkWidget *spinner, *combo, *entry;
 	gchar *string;
 	char spinner_value[3], *key;
 
@@ -3752,8 +3738,6 @@ xserver_add(gpointer data)
 	                              GTK_TYPE_ENTRY);
 	combo = glade_helper_get (xml, "xserver_server_combobox",
 		                                    GTK_TYPE_COMBO_BOX);
-	button   = glade_helper_get (xml, "xserver_add_button",
-		                                    GTK_TYPE_BUTTON);
 
 	/* Section in config to modify */
 	key = g_object_get_data (G_OBJECT (combo), "key");
@@ -3785,78 +3769,6 @@ xserver_add(gpointer data)
    section modifications) */
 /* Create a server definition (not the same as removing a server
  * from the list of servers to start) */
-#if 0
-static void
-xserver_create(gpointer data)
-{
-	VeConfig *cfg;
-	gboolean success;
-
-	/* Init Widgets */
-	GtkWidget *frame, *modify_combobox;
-	GtkWidget *name_entry, *command_entry;
-	GtkWidget *handled_check, *flexible_check;
-	GtkWidget *greeter_radio, *chooser_radio;
-	GtkWidget *create_button, *delete_button;
-
-	/* Get Widgets from glade */
-	frame           = glade_helper_get (xml, "xserver_modify_frame",
-	                                    GTK_TYPE_FRAME);
-	name_entry      = glade_helper_get (xml, "xserver_name_entry",
-                                        GTK_TYPE_ENTRY);
-	command_entry   = glade_helper_get (xml, "xserver_command_entry",
-	                                    GTK_TYPE_ENTRY);
-	handled_check   = glade_helper_get (xml, "xserver_handled_checkbutton",
-	                                    GTK_TYPE_CHECK_BUTTON);
-	flexible_check  = glade_helper_get (xml, "xserver_flexible_checkbutton",
-	                                    GTK_TYPE_CHECK_BUTTON);
-	greeter_radio   = glade_helper_get (xml, "xserver_greeter_radiobutton",
-	                                    GTK_TYPE_RADIO_BUTTON);
-	chooser_radio   = glade_helper_get (xml, "xserver_chooser_radiobutton",
-	                                    GTK_TYPE_RADIO_BUTTON);
-	modify_combobox = glade_helper_get (xml, "xserver_mod_combobox",
-	                                    GTK_TYPE_COMBO_BOX);
-	create_button   = glade_helper_get (xml, "xserver_create_button",
-	                                    GTK_TYPE_BUTTON);
-	delete_button   = glade_helper_get (xml, "xserver_delete_button",
-	                                    GTK_TYPE_BUTTON);
-
-	gtk_combo_box_append_text (GTK_COMBO_BOX (modify_combobox),
-	                           "New Server");
-
-	/* TODO: Create a new section for this server */
-	/* TODO: Write this value to the config and update xservers list */
-	cfg = ve_config_get (config_file);
-	success = FALSE;
-	/* success = ve_config_add_section (cfg, SECTION_NAME); */
-
-	if (success)
-	{
-		gint i;
-
-		/* Update settings for new server */
-		gtk_widget_set_sensitive (frame, TRUE);
-		gtk_widget_set_sensitive (delete_button, TRUE);
-		gtk_widget_grab_focus (name_entry);
-		gtk_entry_set_text (GTK_ENTRY (name_entry), "New Server");
-		gtk_editable_select_region (GTK_EDITABLE (name_entry), 0, -1);
-		gtk_entry_set_text (GTK_ENTRY (command_entry), X_SERVER);
-		gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (greeter_radio),
-		                              TRUE);
-		gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (chooser_radio),
-		                              FALSE);
-		gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (handled_check),
-		                              TRUE);
-		gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (flexible_check),
-		                              FALSE);
-
-		/* Select the new server in the combobox */
-		i = gtk_tree_model_iter_n_children (
-		   gtk_combo_box_get_model (GTK_COMBO_BOX (modify_combobox)), NULL) - 1;
-		gtk_combo_box_set_active (GTK_COMBO_BOX (modify_combobox), i);
-	}
-}
-#endif 
 
 static void
 xserver_init_definitions()
@@ -3932,12 +3844,12 @@ xserver_delete(gpointer data)
 static void
 setup_xserver_support (void)
 {
-	GtkWidget *frame, *treeview;
+	GtkWidget *treeview;
 	GtkWidget *modify_combobox, *server_combobox;
 	GtkWidget *name_entry, *command_entry;
 	GtkWidget *handled_check, *flexible_check;
-	GtkWidget *greeter_radio, *chooser_radio;
-	GtkWidget *create_button, *delete_button, *add_button, *remove_button;
+	GtkWidget *chooser_radio;
+	GtkWidget *delete_button, *add_button, *remove_button;
     GtkCellRenderer  *renderer;
     GtkTreeViewColumn *column;
 	GtkTreeSelection *selection;
@@ -3950,8 +3862,6 @@ setup_xserver_support (void)
 	/* setup_xrandr_support (); */
 
 	/* Get Widgets from glade */
-	frame           = glade_helper_get (xml, "xserver_modify_frame",
-	                                    GTK_TYPE_FRAME);
 	treeview        = glade_helper_get (xml, "xserver_tree_view",
 	                                    GTK_TYPE_TREE_VIEW);
 	name_entry      = glade_helper_get (xml, "xserver_name_entry",
@@ -3962,16 +3872,12 @@ setup_xserver_support (void)
 	                                    GTK_TYPE_CHECK_BUTTON);
 	flexible_check  = glade_helper_get (xml, "xserver_flexible_checkbutton",
 	                                    GTK_TYPE_CHECK_BUTTON);
-	greeter_radio   = glade_helper_get (xml, "xserver_greeter_radiobutton",
-	                                    GTK_TYPE_RADIO_BUTTON);
 	chooser_radio   = glade_helper_get (xml, "xserver_chooser_radiobutton",
 	                                    GTK_TYPE_RADIO_BUTTON);
 	modify_combobox = glade_helper_get (xml, "xserver_mod_combobox",
 	                                    GTK_TYPE_COMBO_BOX);
 	server_combobox = glade_helper_get (xml, "xserver_server_combobox",
 	                                    GTK_TYPE_COMBO_BOX);
-	create_button   = glade_helper_get (xml, "xserver_create_button",
-	                                    GTK_TYPE_BUTTON);
 	delete_button   = glade_helper_get (xml, "xserver_delete_button",
 	                                    GTK_TYPE_BUTTON);
 	remove_button   = glade_helper_get (xml, "xserver_remove_button",
@@ -4594,7 +4500,7 @@ gdm_event (GSignalInvocationHint *ihint,
 
 struct poptOption options [] = {
         { "config", 'c', POPT_ARG_STRING, &config_file, 0, N_("Alternative configuration file"), N_("CONFIGFILE") },
-        { NULL, 0, 0, NULL, 0}
+        { NULL, 0, 0, NULL, 0, NULL, NULL }
 };
 
 int 

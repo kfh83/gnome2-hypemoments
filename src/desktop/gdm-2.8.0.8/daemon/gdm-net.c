@@ -495,8 +495,7 @@ gdm_connection_close (GdmConnection *conn)
 
 	list = conn->subconnections;
 	conn->subconnections = NULL;
-	g_list_foreach (list, (GFunc) gdm_connection_close, NULL);
-	g_list_free (list);
+	g_list_free_full (list, (GDestroyNotify) gdm_connection_close);
 
 	if (conn->destroy_notify != NULL) {
 		conn->destroy_notify (conn->data);

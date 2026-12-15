@@ -19,7 +19,7 @@
 #include "config.h"
 
 #include <gtk/gtk.h>
-#include <librsvg/rsvg.h>
+#include <gnome-compat/svg-pixbuf.h>
 #include "gdmwm.h"
 #include "greeter_geometry.h"
 #include "greeter_canvas_item.h"
@@ -554,10 +554,13 @@ greeter_item_size_request (GreeterItemInfo *item,
     {
       GdkPixbuf *svg;
 
-      svg = rsvg_pixbuf_from_file (item->data.pixmap.files[0], NULL);
-      req->width = gdk_pixbuf_get_width (svg);
-      req->height = gdk_pixbuf_get_height (svg);
-      g_object_unref (svg);
+      svg = gnome_compat_svg_load (item->data.pixmap.files[0], NULL);
+      if (svg != NULL)
+        {
+          req->width = gdk_pixbuf_get_width (svg);
+          req->height = gdk_pixbuf_get_height (svg);
+          g_object_unref (svg);
+        }
     }
  
   if (req->width > 0 && req->height > 0)

@@ -697,7 +697,7 @@ struct poptOption options [] = {
         { "startnew", 's', POPT_ARG_NONE, &startnew, 0, N_("Start new flexible session; do not show popup"), NULL },
 	{ "monte-carlo-pi", 0, POPT_ARG_NONE, &monte_carlo_pi, 0, NULL, NULL },
 	POPT_AUTOHELP
-	{ NULL, 0, 0, NULL, 0}
+	{ NULL, 0, 0, NULL, 0, NULL, NULL }
 };
 
 
@@ -884,60 +884,3 @@ main (int argc, char *argv[])
 }
 
 /* Used for torture testing the socket */
-#if 0
-static void
-torture (void)
-{
-	struct sockaddr_un addr;
-	int fd;
-	int i;
-	int times;
-
-	srand (getpid () * time (NULL));
-
-	fd = socket (AF_UNIX, SOCK_STREAM, 0);
-	if (fd < 0) {
-		return;
-	}
-
-	strcpy (addr.sun_path, "/tmp/.gdm_socket");
-	addr.sun_family = AF_UNIX;
-
-	if (connect (fd, &addr, sizeof (addr)) < 0) {
-		close (fd);
-		return;
-	}
-
-	g_print ("OPEN ");
-
-	times = rand () % 500;
-	for (i = 0; i < rand () % 500; i++) {
-		int len = rand () % 5000;
-		char *buf = g_new (char, len);
-		int ii;
-		for (ii = 0; ii < len; ii ++)
-			buf[ii] = rand () % 256;
-		write (fd, buf, len); 
-		g_free (buf);
-		g_print ("SENT(%d) ", len);
-	}
-
-	close (fd);
-}
-
-static void
-torture_test (void)
-{
-	int i;
-
-	srand (getpid () * time (NULL));
-
-	for (i = 0; i < 500; i ++) {
-		if (fork () == 0) {
-			torture ();
-			_exit (0);
-		}
-		usleep (1000);
-	}
-}
-#endif

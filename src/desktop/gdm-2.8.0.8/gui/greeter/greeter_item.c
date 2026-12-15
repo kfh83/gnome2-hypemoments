@@ -103,13 +103,11 @@ greeter_item_info_free (GreeterItemInfo *info)
 
   list = info->fixed_children;
   info->fixed_children = NULL;
-  g_list_foreach (list, (GFunc) greeter_item_info_free, NULL);
-  g_list_free (list);
+  g_list_free_full (list, (GDestroyNotify) greeter_item_info_free);
 
   list = info->box_children;
   info->box_children = NULL;
-  g_list_foreach (list, (GFunc) greeter_item_info_free, NULL);
-  g_list_free (list);
+  g_list_free_full (list, (GDestroyNotify) greeter_item_info_free);
 
   if (GREETER_ITEM_TYPE_IS_TEXT (info))
     g_free (info->data.text.orig_text);

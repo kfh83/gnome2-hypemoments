@@ -372,7 +372,7 @@ gdm_xdmcp_init (void)
     if G_UNLIKELY (gethostname (hostbuf, 1023) != 0) {
 	gdm_error (_("%s: Could not get server hostname: %s!"), 
 		   "gdm_xdmcp_init", strerror (errno));
-	strcmp (hostbuf, "localhost.localdomain");
+	strcpy (hostbuf, "localhost.localdomain");
     }
 
     if ( ! initted) {

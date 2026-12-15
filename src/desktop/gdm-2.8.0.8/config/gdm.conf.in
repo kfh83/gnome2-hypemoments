@@ -108,7 +108,7 @@ BaseXsession=@EXPANDED_SYSCONFDIR@/gdm/Xsession
 # It is really a PATH style variable since 2.4.4.2 to allow actual
 # interoperability with KDM.  Note that <sysconfdir>/dm/Sessions is there
 # for backwards compatibility reasons with 2.4.4.x
-#SessionDesktopDir=/etc/X11/sessions/:@EXPANDED_SYSCONFDIR@/dm/Sessions/:@EXPANDED_DATADIR@/gdm/BuiltInSessions/:@EXPANDED_DATADIR@/xsessions/
+#SessionDesktopDir=/etc/X11/sessions/:@EXPANDED_SYSCONFDIR@/dm/Sessions/:@EXPANDED_DATADIR@/gdm/BuiltInSessions/:@EXPANDED_DATADIR@/xsessions/:/usr/share/xsessions/
 # This is the default .desktop session.  One of the ones in SessionDesktopDir
 #DefaultSession=gnome.desktop
 # Better leave this blank and HOME will be used.  You can use syntax ~/ below

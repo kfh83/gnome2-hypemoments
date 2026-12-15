@@ -168,7 +168,7 @@ static const struct poptOption xnest_only_options[] = {
 	{ "xnest", 'x', POPT_ARG_STRING, &xnest_binary, 0, N_("Xnest command line"), N_("STRING") },
 	{ "xnest-extra-options", 'o', POPT_ARG_STRING, &xnest_options, 0, N_("Extra options for Xnest"), N_("OPTIONS") },
 	{ "background", 'b', POPT_ARG_NONE, &background, 0, N_("Run in background"), NULL },
-	{ NULL } 
+	{ NULL, 0, 0, NULL, 0, NULL, NULL } 
 };
 
 static const struct poptOption options[] = {
@@ -179,48 +179,8 @@ static const struct poptOption options[] = {
 	{ "broadcast", 'B', POPT_ARG_NONE, &do_broadcast, 0, N_("Run broadcast instead of indirect (chooser)"), NULL },
 	{ "background", 'b', POPT_ARG_NONE, &background, 0, N_("Run in background"), NULL },
 	{ "no-gdm-check", '\0', POPT_ARG_NONE, &no_gdm_check, 0, N_("Don't check for running gdm"), NULL },
-	{ NULL } 
+	{ NULL, 0, 0, NULL, 0, NULL, NULL } 
 };
-
-#if 0
-/* Perhaps this may be useful sometime */
-static gboolean
-test_opt (const char *cmd, const char *help, const char *option)
-{
-	char *q = g_shell_quote (cmd);
-	char *full;
-	char buf[1024];
-	FILE *fp;
-
-	full = g_strdup_printf ("%s %s 2>&1", q, help);
-	g_free (q);
-
-	fp = popen (full, "r");
-	g_free (full);
-
-	if (fp == NULL)
-		return FALSE;
-
-	while (fgets (buf, sizeof (buf), fp) != NULL) {
-		char *p = strstr (buf, option);
-		char end;
-		if (p == NULL)
-			continue;
-		/* must be a full word */
-		end = *(p + strlen (option));
-		if ((end >= 'a' && end <= 'z') ||
-		    (end >= 'A' && end <= 'Z') ||
-		    (end >= '0' && end <= '9') ||
-		    end == '_')
-			continue;
-
-		fclose (fp);
-		return TRUE;
-	}
-	fclose (fp);
-	return FALSE;
-}
-#endif
 
 static char *
 get_font_path (const char *display)

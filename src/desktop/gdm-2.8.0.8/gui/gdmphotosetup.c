@@ -106,7 +106,7 @@ set_preview_pixbuf (GtkImage  *image,
 	preview_pixbuf = scale_pixbuf (pixbuf);
 	gtk_image_set_from_pixbuf (GTK_IMAGE (image), preview_pixbuf);
 
-	gdk_pixbuf_unref (preview_pixbuf);
+	g_object_unref (preview_pixbuf);
 }
 
 static void
@@ -133,7 +133,7 @@ update_preview_cb (GtkFileChooser *file_chooser,
 
 	if (pixbuf) {
 		set_preview_pixbuf (image, pixbuf);
-		gdk_pixbuf_unref (pixbuf);
+		g_object_unref (pixbuf);
 	}
 
 	gtk_file_chooser_set_preview_widget_active (file_chooser, have_preview);
@@ -454,10 +454,7 @@ main (int argc, char *argv[])
 	GtkWidget  *browse_button;
 	GtkWidget  *face_image;
 	GtkWidget  *iconview;
-	gboolean    face_browser;
 	gchar	   *config_file, *config_prefix;
-	char	   *greeter;
-	int	    max_size;
 
 	bindtextdomain (GETTEXT_PACKAGE, GNOMELOCALEDIR);
 	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
@@ -482,11 +479,8 @@ main (int argc, char *argv[])
 	g_free (config_file);
 
 	gnome_config_push_prefix (config_prefix);
-	face_browser = gnome_config_get_bool (GDM_KEY_BROWSER);
-	max_size = gnome_config_get_int (GDM_KEY_MAXFILE);
 	max_width = gnome_config_get_int (GDM_KEY_ICONWIDTH);
 	max_height = gnome_config_get_int (GDM_KEY_ICONHEIGHT);
-	greeter = gnome_config_get_string (GDM_KEY_GREETER);
 
 	facedir = gnome_config_get_string (GDM_KEY_FACEDIR);
 	gnome_config_pop_prefix ();
