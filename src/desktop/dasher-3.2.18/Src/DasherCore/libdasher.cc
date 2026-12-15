@@ -478,7 +478,8 @@ const char* dasher_get_training_file()
 
 int dasher_get_alphabets( const char **alphabetlist, int s )
 {
-  vector< string > alist;
+  static vector< string > alist;
+  alist.clear();
   interface->GetAlphabets( &alist );
 
   int i(0);
@@ -496,12 +497,15 @@ int dasher_get_alphabets( const char **alphabetlist, int s )
 
 const char* dasher_get_current_alphabet()
 {
-  return(interface->GetCurrentAlphabet().c_str());
+  static string current_alphabet;
+  current_alphabet = interface->GetCurrentAlphabet();
+  return(current_alphabet.c_str());
 }
 
 int dasher_get_colours( const char **colourlist, int s )
 {
-  vector< string > alist;
+  static vector< string > alist;
+  alist.clear();
   interface->GetColours( &alist );
 
   int i(0);
@@ -519,7 +523,9 @@ int dasher_get_colours( const char **colourlist, int s )
 
 const char* dasher_get_current_colours()
 {
-  return(interface->GetCurrentColours().c_str());
+  static string current_colours;
+  current_colours = interface->GetCurrentColours();
+  return(current_colours.c_str());
 }
 
 void dasher_set_string_callback( void(*_cb)( string_param, const char * ) )

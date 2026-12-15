@@ -3,11 +3,10 @@
 #include "accessibility.h"
 #include "canvas.h"
 #include <iostream>
-#include <libwnck/libwnck.h>
 
-extern int paused;
+extern gboolean paused;
 extern bool keyboardmodeon;
-extern bool mouseposstart;
+extern gboolean mouseposstart;
 extern bool onedmode;
 extern gboolean stdoutpipe;
 
@@ -671,15 +670,14 @@ void set_editbox_font(std::string FontName)
 
 #ifdef GNOME_A11Y
 void set_textbox(Accessible* newtextbox) {
-  AccessibleText_unref(textbox);
-  AccessibleEditableText_unref(textbox);
+  if (textbox != NULL)
+    AccessibleText_unref(textbox);
+  if (edittextbox != NULL)
+    AccessibleEditableText_unref(edittextbox);
   if (newtextbox==NULL) {
     textbox=NULL;
     edittextbox=NULL;
   } else {
-    AccessibleComponent *component;
-    component=Accessible_getComponent(newtextbox);
-    //    AccessibleComponent_grabFocus(component);
     textbox=Accessible_getText(newtextbox);
     edittextbox=Accessible_getEditableText(newtextbox);
   }

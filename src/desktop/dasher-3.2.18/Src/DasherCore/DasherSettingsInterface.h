@@ -17,6 +17,7 @@ namespace Dasher {class CDasherSettingsInterface;}
 class Dasher::CDasherSettingsInterface
 {
 public:
+	virtual ~CDasherSettingsInterface() {}
 	void SettingsDefaults(CSettingsStore* Store);
 	
 	// These actually affect the way Dasher works

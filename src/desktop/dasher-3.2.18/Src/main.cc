@@ -40,7 +40,7 @@
 
 static const struct poptOption options [] =
 {
-  {NULL, '\0', 0, NULL, 0}
+  {NULL, '\0', 0, NULL, 0, NULL, NULL}
 };
 #endif
 
@@ -111,8 +111,7 @@ main(int argc, char *argv[])
 #endif
 
 #ifdef GNOME_LIBS
-  GnomeProgram *program=0;
-  program = gnome_program_init("Dasher", PACKAGE_VERSION, LIBGNOMEUI_MODULE, argc, argv, GNOME_PARAM_POPT_TABLE, options, GNOME_PROGRAM_STANDARD_PROPERTIES, GNOME_PARAM_HUMAN_READABLE_NAME, _("Dasher Text Entry"), NULL);
+  gnome_program_init("Dasher", PACKAGE_VERSION, LIBGNOMEUI_MODULE, argc, argv, GNOME_PARAM_POPT_TABLE, options, GNOME_PROGRAM_STANDARD_PROPERTIES, GNOME_PARAM_HUMAN_READABLE_NAME, _("Dasher Text Entry"), NULL);
 
   gnome_vfs_init();
 #endif

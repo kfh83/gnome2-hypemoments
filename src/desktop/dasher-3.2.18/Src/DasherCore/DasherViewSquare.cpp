@@ -660,6 +660,8 @@ void CDasherViewSquare::VisibleRegion( myint &iDasherMinX, myint &iDasherMinY, m
     Screen2Dasher(0,0,iDasherMinX,iDasherMinY,true);
     Screen2Dasher(Screen().GetWidth(),Screen().GetHeight(),iDasherMaxX,iDasherMaxY,true);
     break;
+  default:
+    break;
   }
 }
 

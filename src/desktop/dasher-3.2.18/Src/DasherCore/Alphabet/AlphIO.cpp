@@ -7,6 +7,7 @@
 /////////////////////////////////////////////////////////////////////////////
 
 #include "../../Common/Common.h"
+#include <cstring>
 
 #include "AlphIO.h"
 
@@ -151,11 +152,12 @@ void CAlphIO::Save(const std::string& AlphID)
 	// is very simple. There are line breaks though as it is very hard to read
 	// without. I'm going to ignore AlphID and save all alphabets as the
 	// overhead doesn't seem to matter and it makes things much easier.
-	char Number[sizeof(int)];
+	char Number[32];
 	FILE* Output;
 	string Filename = UserLocation + "alphabet.xml";
 	if ((Output = fopen (Filename.c_str(), "w")) == (FILE*)0) {
 		// could not open file
+		return;
 	}
 	
 	fwrite("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n", sizeof(char), 39, Output);

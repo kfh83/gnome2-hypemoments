@@ -73,7 +73,7 @@ void CDasherNode::Get_string_under(const int iNormalization,const myint miY1,con
 
 /////////////////////////////////////////////////////////////////////////////
 
-CDasherNode * const CDasherNode::Get_node_under(int iNormalization,myint miY1,myint miY2,myint miMousex,myint miMousey) 
+CDasherNode * CDasherNode::Get_node_under(int iNormalization,myint miY1,myint miY2,myint miMousex,myint miMousey) 
 {
 	if ( Children() ) 
 	{

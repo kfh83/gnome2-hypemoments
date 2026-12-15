@@ -12,6 +12,7 @@
 #include "DasherViewSquare.h"
 
 #include <iostream>
+#include <memory>
 
 #include "DasherInterface.h"
 
@@ -37,6 +38,7 @@ m_SettingsStore(0),
 m_SettingsUI(0),
 m_AlphIO(0), 
 m_ColourIO(0), 
+m_pInput(NULL),
 AlphabetID(""), 
 m_LanguageModelID(-1), 
 m_ViewID(-1),
@@ -52,8 +54,7 @@ m_TrainFile(""),
 m_DasherFont(""), 
 m_DasherFontSize(Opts::Normal), 
 m_EditFont(""), 
-m_EditFontSize(0),
-m_pInput(NULL)
+m_EditFontSize(0)
 
 {
   m_Params = new CLanguageModelParams;
@@ -306,7 +307,7 @@ void CDasherInterface::ChangeAlphabet(const std::string& NewAlphabetID)
 	  
 	  AlphabetID = m_AlphInfo.AlphID.c_str();
 
-	  std::auto_ptr<CAlphabet> ptrOld(m_Alphabet);   // So we can delete the old alphabet later
+	  std::unique_ptr<CAlphabet> ptrOld(m_Alphabet);   // So we can delete the old alphabet later
 
 	  m_Alphabet = new CAlphabet(m_AlphInfo);
 	
@@ -368,7 +369,7 @@ void CDasherInterface::ChangeColours(const std::string& NewColourID)
 	m_ColourInfo = m_ColourIO->GetInfo(NewColourID);
 
 	// delete old colours on editing function
-	std::auto_ptr<CCustomColours> ptrColours(m_pColours);
+	std::unique_ptr<CCustomColours> ptrColours(m_pColours);
 
 	m_pColours = new CCustomColours(m_ColourInfo);
 
@@ -404,11 +405,11 @@ void CDasherInterface::ChangeMaxBitRate(double NewMaxBitRate)
 	}
 }
 
-void CDasherInterface::ChangeLanguageModel(int NewLanguageModelID)
+void CDasherInterface::ChangeLanguageModel(unsigned int NewLanguageModelID)
 {
 
-  if( NewLanguageModelID != m_LanguageModelID ) {
-    m_LanguageModelID = NewLanguageModelID;
+  if( (int)NewLanguageModelID != m_LanguageModelID ) {
+    m_LanguageModelID = (int)NewLanguageModelID;
     if (m_Alphabet!=0) {
      
       CreateDasherModel();

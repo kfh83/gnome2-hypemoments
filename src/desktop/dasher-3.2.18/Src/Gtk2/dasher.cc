@@ -71,7 +71,7 @@ GtkWidget *import_filesel;
 GtkWidget *append_filesel;
 std::string alphabet;
 std::string colourscheme;
-char *system_data_dir;
+const char *system_data_dir;
 char *user_data_dir;
 GtkWidget *train_dialog;
 GThread *trainthread;
@@ -167,9 +167,8 @@ change_alphabet(gpointer alph)
   // This is launched as a separate thread in order to let the main thread
   // carry on updating the training window
   dasher_set_parameter_string( STRING_ALPHABET, (gchar*)alph );
-  //  g_free(alph);
+  g_free(alph);
   g_async_queue_push(trainqueue,(void *)1);
-  g_thread_exit(NULL);
   return NULL;
 }
 
@@ -187,7 +186,8 @@ extern "C" void alphabet_select(GtkTreeSelection *selection, gpointer data)
       alphabet=alph;
 #ifndef WITH_GPE
       // Don't let them select another alphabet while we're training the first one
-      if (training==true) {
+      if (training==TRUE) {
+	g_free(alph);
 	return;
       }
 
@@ -195,7 +195,7 @@ extern "C" void alphabet_select(GtkTreeSelection *selection, gpointer data)
       // doing anything that would conflict with the other thread
       training=TRUE;
       trainqueue=g_async_queue_new();
-      trainthread=g_thread_create(change_alphabet,alph,false,NULL);
+      trainthread=g_thread_new("change_alphabet", change_alphabet, g_strdup(alph));
       train_dialog = gtk_message_dialog_new(GTK_WINDOW(window),GTK_DIALOG_MODAL, GTK_MESSAGE_INFO,GTK_BUTTONS_NONE, _("Training Dasher, please wait"));
       gtk_window_set_resizable(GTK_WINDOW(train_dialog), FALSE);
       gtk_window_present(GTK_WINDOW(train_dialog));
@@ -907,6 +907,10 @@ timer_callback(gpointer data)
 	training=FALSE;
 	// Get rid of the training dialog and thread
 	g_async_queue_unref(trainqueue);
+	if (trainthread != NULL) {
+	  g_thread_join(trainthread);
+	  trainthread = NULL;
+	}
 	gtk_widget_hide(train_dialog);
 	// We need to do this again to get the configuration saved, as we
 	// can't do gconf stuff from the other thread
@@ -1767,7 +1771,7 @@ extern "C" void about_dasher(GtkWidget *widget, gpointer user_data)
   //GdkPixbuf* pixbuf = NULL;
 
   // In alphabetical order
-  gchar *authors[] = {
+  const gchar *authors[] = {
     "Chris Ball",
     "Phil Cowans",
     "Frederik Eaton",
@@ -1803,7 +1807,7 @@ extern "C" void about_dasher(GtkWidget *widget, gpointer user_data)
   };
     
   // Yeah, should really do some Gnome documentation for it...
-  gchar *documenters[] = {
+  const gchar *documenters[] = {
     "Chris Ball",
     "Matthew Garrett",
     "David MacKay",
@@ -1823,7 +1827,7 @@ extern "C" void about_dasher(GtkWidget *widget, gpointer user_data)
   };
 
   // This gets pulled out via gettext
-  gchar *translator_credits = _("translator_credits");
+  const gchar *translator_credits = _("translator_credits");
   
   about = gnome_about_new (_("Dasher"), 
 			   PACKAGE_VERSION, 
@@ -2314,59 +2318,63 @@ void scan_alphabet_files()
   // Hurrah for glib making this a nice easy thing to do
   // rather than the WORLD OF PAIN it would otherwise be
   GDir* directory;
-  G_CONST_RETURN gchar* filename;
+  const gchar* filename;
   alphabetglob=g_pattern_spec_new("alphabet*xml");
   directory = g_dir_open(system_data_dir,0,NULL);
 
-  while((filename=g_dir_read_name(directory))) {
-    if (alphabet_filter(filename)) {
-      add_alphabet_filename(filename);
+  if (directory != NULL) {
+    while((filename=g_dir_read_name(directory))) {
+      if (alphabet_filter(filename)) {
+        add_alphabet_filename(filename);
+      }
     }
+    g_dir_close(directory);
   }
-
-  g_dir_close(directory);
   directory = g_dir_open(user_data_dir,0,NULL);
 
-  while((filename=g_dir_read_name(directory))) {
-    if (alphabet_filter(filename)) {
-      add_alphabet_filename(filename);
+  if (directory != NULL) {
+    while((filename=g_dir_read_name(directory))) {
+      if (alphabet_filter(filename)) {
+        add_alphabet_filename(filename);
+      }
     }
+    g_dir_close(directory);
   }
-
-  g_dir_close(directory);
 }
 
 void scan_colour_files()
 {
   GDir* directory;
-  G_CONST_RETURN gchar* filename;
+  const gchar* filename;
   colourglob=g_pattern_spec_new("colour*xml");
   directory = g_dir_open(system_data_dir,0,NULL);
 
-  while((filename=g_dir_read_name(directory))) {
-    if (colour_filter(filename)) {
-      add_colour_filename(filename);
+  if (directory != NULL) {
+    while((filename=g_dir_read_name(directory))) {
+      if (colour_filter(filename)) {
+        add_colour_filename(filename);
+      }
     }
+    g_dir_close(directory);
   }
-
-  g_dir_close(directory);
   directory = g_dir_open(user_data_dir,0,NULL);
 
-  while((filename=g_dir_read_name(directory))) {
-    if (colour_filter(filename)) {
-      add_colour_filename(filename);
+  if (directory != NULL) {
+    while((filename=g_dir_read_name(directory))) {
+      if (colour_filter(filename)) {
+        add_colour_filename(filename);
+      }
     }
+    g_dir_close(directory);
   }
-
-  g_dir_close(directory);
 }
 
 int alphabet_filter(const gchar* filename)
 {
-  return int(g_pattern_match_string(alphabetglob,filename));
+  return int(g_pattern_spec_match_string(alphabetglob,filename));
 }
 
 int colour_filter(const gchar* filename)
 {
-  return int(g_pattern_match_string(colourglob,filename));
+  return int(g_pattern_spec_match_string(colourglob,filename));
 }

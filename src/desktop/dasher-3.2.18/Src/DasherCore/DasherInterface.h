@@ -133,7 +133,7 @@ public:
 
 	// DJW - nasty thing about this is - we dont necessarily want the LM to rebuild every
 	// time a parameter is change - e.g. if we change 2 or 3 params in a row ???
-	void ChangeLanguageModel(int NewLanguageModelID);
+	void ChangeLanguageModel(unsigned int NewLanguageModelID);
 	void ChangeLMOption( const std::string &pname, long int Value );
 
 	void ChangeView(unsigned int NewViewID);
@@ -220,7 +220,6 @@ private:
 	bool m_KeyControl;
 	bool m_Dimensions;
 	bool m_Eyetracker;
-	bool m_WindowPause;
 	bool m_ControlMode;
 	bool m_ColourMode;
 	bool m_KeyboardMode;

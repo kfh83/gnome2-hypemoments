@@ -3,7 +3,7 @@
 #include <iostream>
 
 GConfClient *the_gconf_client;
-extern bool training;
+extern gboolean training;
 
 bool get_bool_option_callback(const std::string& Key, bool *value)
 {
@@ -14,8 +14,14 @@ bool get_bool_option_callback(const std::string& Key, bool *value)
   GError *the_error=NULL;
 
   GConfValue* got_value = gconf_client_get_without_default( the_gconf_client, keypath, &the_error);
+  g_clear_error(&the_error);
 
   if (got_value==NULL) {
+    return false;
+  }
+
+  if (got_value->type != GCONF_VALUE_BOOL) {
+    gconf_value_free(got_value);
     return false;
   }
 
@@ -33,9 +39,15 @@ bool get_long_option_callback(const std::string& Key, long *value)
   GError *the_error=NULL;
 
   GConfValue* got_value = gconf_client_get_without_default( the_gconf_client, keypath, &the_error);
+  g_clear_error(&the_error);
 
   if (got_value==NULL)
     return false;
+
+  if (got_value->type != GCONF_VALUE_INT) {
+    gconf_value_free(got_value);
+    return false;
+  }
 
   *value = gconf_value_get_int(got_value);
   gconf_value_free(got_value);
@@ -51,11 +63,23 @@ bool get_string_option_callback(const std::string& Key, std::string *value)
   GError *the_error=NULL;
 
   GConfValue* got_value = gconf_client_get_without_default( the_gconf_client, keypath, &the_error);
+  g_clear_error(&the_error);
 
   if (got_value==NULL)
     return false;
 
-  *value = gconf_value_get_string(got_value);
+  if (got_value->type != GCONF_VALUE_STRING) {
+    gconf_value_free(got_value);
+    return false;
+  }
+
+  const char *str = gconf_value_get_string(got_value);
+  if (str == NULL) {
+    gconf_value_free(got_value);
+    return false;
+  }
+
+  *value = str;
   gconf_value_free(got_value);
   return( true );
 }
@@ -69,6 +93,7 @@ void set_bool_option_callback(const std::string& Key, bool Value)
   GError *the_error=NULL;
 
   gconf_client_set_bool( the_gconf_client, keypath, Value, &the_error );
+  g_clear_error(&the_error);
 }
 
 void set_long_option_callback(const std::string& Key, long Value)
@@ -80,11 +105,12 @@ void set_long_option_callback(const std::string& Key, long Value)
   GError *the_error=NULL;
 
   gconf_client_set_int( the_gconf_client, keypath, Value, &the_error );
+  g_clear_error(&the_error);
 }
 
 void set_string_option_callback(const std::string& Key, const std::string& Value)
 {
-  if (training==true) {
+  if (training==TRUE) {
     return;
   }
 
@@ -95,4 +121,5 @@ void set_string_option_callback(const std::string& Key, const std::string& Value
   GError *the_error=NULL;
 
   gconf_client_set_string( the_gconf_client, keypath, Value.c_str(), &the_error );
+  g_clear_error(&the_error);
 }

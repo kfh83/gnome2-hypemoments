@@ -9,6 +9,7 @@
 #ifndef __DasherViewSquare_h__
 #define __DasherViewSquare_h__
 
+#include <climits>
 #include "DasherScreen.h"
 #include "DasherModel.h"
 #include "DasherView.h"
@@ -33,7 +34,7 @@ public:
 	virtual void RenderNodes();
 	
 	void ChangeScreen(CDasherScreen* NewScreen);
-	void CDasherViewSquare::DrawGoTo(screenint mousex, screenint mousey);
+	void DrawGoTo(screenint mousex, screenint mousey);
 	void DrawMouse(screenint mousex, screenint mousey);
 	void DrawMouseLine(screenint mousex, screenint mousey);
 	void DrawKeyboard();

@@ -7,6 +7,7 @@
 /////////////////////////////////////////////////////////////////////////////
 
 #include "../Common/Common.h"
+#include <cstring>
 
 #include "ColourIO.h"
 using namespace Dasher;

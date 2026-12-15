@@ -2,7 +2,11 @@
 #include "accessibility.h"
 #include "edit.h"
 #include <libintl.h>
+#include <cstdlib>
 #include <iostream>
+#ifndef WNCK_I_KNOW_THIS_IS_UNSTABLE
+#define WNCK_I_KNOW_THIS_IS_UNSTABLE
+#endif
 #include <libwnck/libwnck.h>
 
 ControlTree *menutree;
@@ -542,6 +546,7 @@ bool buildmenutree(Accessible *parent,ControlTree *ctree,accessibletype Type) {
 	  relations=Accessible_getRelationSet(parent);
 	  if (relations == NULL || *relations == NULL) {
 	    NewNode->text=_("Unknown");
+	    free(relations);
 	  } else {
 	    for (int i=0; relations[i]; i++) {
 	      if (AccessibleRelation_getRelationType(relations[i])==SPI_RELATION_LABELED_BY) {
@@ -551,7 +556,10 @@ bool buildmenutree(Accessible *parent,ControlTree *ctree,accessibletype Type) {
 		break;
 	      }	      
 	    }
-	    delete relations;
+	    for (int i=0; relations[i]; i++) {
+	      AccessibleRelation_unref(relations[i]);
+	    }
+	    free(relations);
 	  }
 	  useful=true;
 	}

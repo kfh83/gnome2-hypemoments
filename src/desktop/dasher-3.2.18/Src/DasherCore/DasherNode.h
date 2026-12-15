@@ -30,7 +30,7 @@ public:
 	~CDasherNode();
 	
 	// Node relationships
-	CDasherNode ** const Children() const;
+	CDasherNode ** Children() const;
 	unsigned int ChildCount() const {return m_iChildCount;}
 	CDasherNode* Parent() const {return m_pParent;}
 	bool NodeIsParent(CDasherNode *oldnode) const;
@@ -67,7 +67,7 @@ public:
 	Opts::ColorSchemes ColorScheme() const {return m_ColorScheme;}
 	int Colour() const {return m_iColour;}
 	
-	CDasherNode* const Get_node_under(int,myint y1,myint y2,myint smousex,myint smousey); // find node under given co-ords
+	CDasherNode* Get_node_under(int,myint y1,myint y2,myint smousex,myint smousey); // find node under given co-ords
 	void Get_string_under(const int,const myint y1,const myint y2,const myint smousex,const myint smousey,std::vector<symbol>&) const; // get string under given co-ords
 
 	void Delete_children();
@@ -93,8 +93,6 @@ private:
 	Opts::ColorSchemes m_ColorScheme;
 	int m_iPhase;                      // index for coloring
 	int m_iColour;                     // for the advanced colour mode
-
-	const CDasherModel& m_DasherModel;
 
 	// Language Modelling 
 	CLanguageModel* m_pLanguageModel;   // pointer to the language model - in future, could be different for each node	
@@ -131,7 +129,6 @@ inline CDasherNode::CDasherNode(const CDasherModel& dashermodel, CDasherNode* pP
 	m_ColorScheme(ColorScheme),
 	m_iPhase(iphase),
 	m_iColour(Colour),
-	m_DasherModel(dashermodel),
 	m_pLanguageModel(lm),
 	m_Context(0), 
 	m_pParent(pParent),
@@ -202,7 +199,7 @@ inline void CDasherNode::SetChildren(CDasherNode** ppChildren, int iChildCount)
 
 /////////////////////////////////////////////////////////////////////////////
 
-inline CDasherNode** const CDasherNode::Children() const
+inline CDasherNode** CDasherNode::Children() const
 {
 	return m_ppChildren;
 }

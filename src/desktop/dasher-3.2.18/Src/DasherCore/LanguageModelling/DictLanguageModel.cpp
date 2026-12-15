@@ -9,6 +9,7 @@
 #include "../../Common/Common.h"
 #include "DictLanguageModel.h"
 
+#include <climits>
 #include <math.h>
 #include <stack>
 #include <iostream>

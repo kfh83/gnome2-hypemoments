@@ -32,13 +32,19 @@
 
 #else
 
+	#include <climits>
+
 	typedef long long int int64;
 	typedef unsigned long long int uint64;
 	typedef int int32;
 	typedef unsigned int uint32;
-   	      
-	#define LLONG_MAX 9223372036854775807LL
-    #define LLONG_MIN (-LLONG_MAX - 1LL)
+
+	#ifndef LLONG_MAX
+		#define LLONG_MAX 9223372036854775807LL
+	#endif
+	#ifndef LLONG_MIN
+		#define LLONG_MIN (-LLONG_MAX - 1LL)
+	#endif
 
 #endif
 
