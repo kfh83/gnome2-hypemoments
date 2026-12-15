@@ -21,9 +21,28 @@ metacity_private = library('metacity-private',
 	install: true,
 	install_rpath: install_rpath,
 )
-install_headers('common.h', 'gradient.h', 'preview-widget.h', 'theme.h', 'theme-parser.h', 'util.h',
+metacity_private_headers = ['common.h', 'gradient.h', 'preview-widget.h', 'theme.h', 'theme-parser.h', 'util.h']
+install_headers(metacity_private_headers,
 	subdir: 'metacity-1/metacity-private',
 )
+run_command(
+	find_program('python3'), '-c',
+	'import os, sys; dst = sys.argv[1]; src = sys.argv[2]; os.makedirs(dst, exist_ok=True)\n'
+	+ 'for h in sys.argv[3:]:\n'
+	+ '    p = os.path.join(dst, h)\n'
+	+ '    if os.path.lexists(p): os.unlink(p)\n'
+	+ '    os.symlink(os.path.join(src, h), p)\n',
+	meson.current_build_dir() / 'public/metacity-private',
+	meson.current_source_dir(),
+	metacity_private_headers,
+	check: true,
+)
+meson.override_dependency('libmetacity-private', declare_dependency(
+	compile_args: ['-I' + (meson.current_build_dir() / 'public')],
+	link_with: metacity_private,
+	dependencies: gtk_dep,
+	version: meson.project_version(),
+))
 configure_file(
 	input: 'libmetacity-private.pc.in',
 	output: 'libmetacity-private.pc',
