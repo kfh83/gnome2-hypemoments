@@ -45,9 +45,9 @@ struct _BonoboSocketAtkObjectFactoryClass
   AtkObjectFactoryClass parent_class;
 };
 
-GType bonobo_socket_atk_object_factory_get_type();
+GType bonobo_socket_atk_object_factory_get_type(void);
 
-AtkObjectFactory *bonobo_socket_atk_object_factory_new();
+AtkObjectFactory *bonobo_socket_atk_object_factory_new(void);
 
 G_END_DECLS
 

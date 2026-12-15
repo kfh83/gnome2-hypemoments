@@ -121,6 +121,10 @@ gail_accessibility_init (void)
   gail_bonobo_ui_register_atk_factories (); 
 }
 
+int gtk_module_init (gint *argc, char **argv[]);
+void gnome_accessibility_module_init (void);
+void gnome_accessibility_module_shutdown (void);
+
 int
 gtk_module_init(gint *argc, char** argv[])
 {

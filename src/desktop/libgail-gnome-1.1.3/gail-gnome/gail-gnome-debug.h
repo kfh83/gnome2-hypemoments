@@ -21,10 +21,11 @@
 #ifndef __GAIL_GNOME_DEBUG_H__
 #define __GAIL_GNOME_DEBUG_H__
 
-#include <glib/gmacros.h>
+#include <glib.h>
 
 G_BEGIN_DECLS
 
+#undef dprintf
 #ifdef GAIL_GNOME_DEBUG
 
 #include <stdio.h>
@@ -33,7 +34,8 @@ G_BEGIN_DECLS
 
 #else /* G_ENABLE_DEBUG */
 
-static inline void dprintf (const char *format, ...) { };
+static inline void gail_gnome_dprintf (const char *format, ...) { (void) format; }
+#define dprintf gail_gnome_dprintf
 
 #endif /* G_ENABLE_DEBUG */
 

@@ -45,8 +45,8 @@ struct _BonoboPlugAtkObjectFactoryClass
   AtkObjectFactoryClass parent_class;
 };
 
-GType             bonobo_plug_atk_object_factory_get_type ();
-AtkObjectFactory *bonobo_plug_atk_object_factory_new      ();
+GType             bonobo_plug_atk_object_factory_get_type (void);
+AtkObjectFactory *bonobo_plug_atk_object_factory_new      (void);
 
 G_END_DECLS
 

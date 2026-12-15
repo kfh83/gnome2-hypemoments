@@ -31,7 +31,7 @@ static GtkWidget *inproc_widget = NULL;
 static GtkWidget *outproc_widget = NULL;
 static GtkWidget *container = NULL;
 
-void
+static void
 setup_inproc_control (void)
 {
 	AtkObject          *atko;
@@ -55,7 +55,7 @@ setup_inproc_control (void)
 	bonobo_object_unref (BONOBO_OBJECT (control));
 }
 
-void
+static void
 setup_outproc_control (void)
 {
 	AtkObject *atko;
@@ -145,7 +145,7 @@ test_spi_stuff (BonoboWidget *widget)
 	CORBA_exception_free (&env);
 }
 
-void
+static void
 test_gail_gnome (void)
 {
 	GtkWidget *window = gtk_window_new (GTK_WINDOW_TOPLEVEL);
@@ -162,7 +162,7 @@ test_gail_gnome (void)
 	fprintf (stderr, "destroying components...\n");
 }
 
-gboolean 
+static gboolean 
 end_test (void *data)
 {
 	gtk_widget_destroy (outproc_widget);

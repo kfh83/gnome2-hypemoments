@@ -35,16 +35,16 @@ static GType bonobo_plug_atk_object_factory_get_accessible_type (void);
 GType
 bonobo_plug_atk_object_factory_get_type ()
 {
-  static GType type = 0;
+  static gsize type = 0;
 
-  if (!type) 
-  {
+  if (g_once_init_enter (&type))
+{
     static const GTypeInfo tinfo =
     {
       sizeof (BonoboPlugAtkObjectFactoryClass),
       (GBaseInitFunc) NULL, /* base init */
       (GBaseFinalizeFunc) NULL, /* base finalize */
-      (GClassInitFunc) bonobo_plug_atk_object_factory_class_init, /* class init */
+      (GClassInitFunc) (void (*)(void)) bonobo_plug_atk_object_factory_class_init, /* class init */
       (GClassFinalizeFunc) NULL, /* class finalize */
       NULL, /* class data */
       sizeof (BonoboPlugAtkObjectFactory), /* instance size */
@@ -52,8 +52,9 @@ bonobo_plug_atk_object_factory_get_type ()
       (GInstanceInitFunc) NULL, /* instance init */
       NULL /* value table */
     };
-    type = g_type_register_static (ATK_TYPE_OBJECT_FACTORY, 
+    GType gtype_id = g_type_register_static (ATK_TYPE_OBJECT_FACTORY, 
                            "BonoboPlugAtkObjectFactory" , &tinfo, 0);
+  	g_once_init_leave (&type, gtype_id);
   }
 
   return type;

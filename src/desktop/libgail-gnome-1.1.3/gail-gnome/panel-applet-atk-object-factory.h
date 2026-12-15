@@ -45,9 +45,9 @@ struct _PanelAppletAtkObjectFactoryClass
   AtkObjectFactoryClass parent_class;
 };
 
-GType panel_applet_atk_object_factory_get_type();
+GType panel_applet_atk_object_factory_get_type(void);
 
-AtkObjectFactory *panel_applet_atk_object_factory_new();
+AtkObjectFactory *panel_applet_atk_object_factory_new(void);
 
 G_END_DECLS
 

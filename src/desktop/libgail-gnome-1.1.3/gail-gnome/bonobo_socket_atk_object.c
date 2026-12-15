@@ -115,24 +115,25 @@ bonobo_socket_atk_object_remote_init (SpiRemoteObjectIface *iface)
 GType
 bonobo_socket_atk_object_get_type (void)
 {
-  static GType type = 0;
+  static gsize type = 0;
 
-  if (!type)
-    {
+  if (g_once_init_enter (&type))
+{
       static GTypeInfo typeInfo =
       {
         0,
         (GBaseInitFunc) NULL,
         (GBaseFinalizeFunc) NULL,
-        (GClassInitFunc) bonobo_socket_atk_object_class_init,
+        (GClassInitFunc) (void (*)(void)) bonobo_socket_atk_object_class_init,
         (GClassFinalizeFunc) NULL,
         NULL, 0, 0,
-        (GInstanceInitFunc) bonobo_socket_atk_object_init,
+        (GInstanceInitFunc) (void (*)(void)) bonobo_socket_atk_object_init,
+        NULL
       };
 
       static const GInterfaceInfo remote_info =
       {
-	(GInterfaceInitFunc) bonobo_socket_atk_object_remote_init,
+	(GInterfaceInitFunc) (void (*)(void)) bonobo_socket_atk_object_remote_init,
 	NULL,
 	NULL
       };
@@ -148,9 +149,10 @@ bonobo_socket_atk_object_get_type (void)
       typeInfo.class_size = query.class_size;
       typeInfo.instance_size = query.instance_size;
 
-      type = g_type_register_static (derived_type, "BonoboSocketAtkObject", &typeInfo, 0) ;
+      GType gtype_id = g_type_register_static (derived_type, "BonoboSocketAtkObject", &typeInfo, 0) ;
 
-      g_type_add_interface_static (type, SPI_TYPE_REMOTE_OBJECT, &remote_info);
+      g_type_add_interface_static (gtype_id, SPI_TYPE_REMOTE_OBJECT, &remote_info);
+  	g_once_init_leave (&type, gtype_id);
     }
 
   return type;

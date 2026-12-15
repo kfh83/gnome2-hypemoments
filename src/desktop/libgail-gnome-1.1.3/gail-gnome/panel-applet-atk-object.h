@@ -46,7 +46,7 @@ struct _PanelAppletAtkObjectClass
   GtkAccessibleClass parent_class;
 };
 
-GType      panel_applet_atk_object_get_type ();
+GType      panel_applet_atk_object_get_type (void);
 
 AtkObject *panel_applet_atk_object_new (PanelApplet *applet);
 

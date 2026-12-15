@@ -55,19 +55,20 @@ panel_applet_atk_object_private_destroy (PanelAppletAtkObjectPriv *priv)
 GType
 panel_applet_atk_object_get_type (void)
 {
-  static GType type = 0;
+  static gsize type = 0;
 
-  if (!type)
-    {
+  if (g_once_init_enter (&type))
+{
       static GTypeInfo tinfo =
       {
         0,
         (GBaseInitFunc) NULL,
         (GBaseFinalizeFunc) NULL,
-        (GClassInitFunc) panel_applet_atk_object_class_init,
+        (GClassInitFunc) (void (*)(void)) panel_applet_atk_object_class_init,
         (GClassFinalizeFunc) NULL,
         NULL, 0, 0,
         (GInstanceInitFunc) NULL,
+        NULL
       };
 
       /*
@@ -79,7 +80,7 @@ panel_applet_atk_object_get_type (void)
       GTypeQuery        query;
 
       static const GInterfaceInfo atk_action_info = {
-	      (GInterfaceInitFunc) panel_applet_action_interface_init,
+	      (GInterfaceInitFunc) (void (*)(void)) panel_applet_action_interface_init,
 	      (GInterfaceFinalizeFunc) NULL,
 	      NULL
       };
@@ -91,8 +92,9 @@ panel_applet_atk_object_get_type (void)
       tinfo.class_size = query.class_size;
       tinfo.instance_size = query.instance_size;
 
-      type = g_type_register_static (derived_atk_type, "PanelAppletAtkObject", &tinfo, 0) ;
-      g_type_add_interface_static (type, ATK_TYPE_ACTION, &atk_action_info);
+      GType gtype_id = g_type_register_static (derived_atk_type, "PanelAppletAtkObject", &tinfo, 0) ;
+      g_type_add_interface_static (gtype_id, ATK_TYPE_ACTION, &atk_action_info);
+  	g_once_init_leave (&type, gtype_id);
     }
 
   return type;
@@ -177,7 +179,7 @@ panel_applet_do_action (AtkAction *action,
 	{
 	  applet_atk_object_priv->action_queue = g_queue_new ();
 	}
-      g_queue_push_head (applet_atk_object_priv->action_queue, (gpointer) i);
+      g_queue_push_head (applet_atk_object_priv->action_queue, GINT_TO_POINTER (i));
       if (!applet_atk_object_priv->action_idle_handler) {
 	applet_atk_object_priv->action_idle_handler = g_idle_add (idle_do_action, action);
       }
@@ -216,7 +218,7 @@ idle_do_action (gpointer data)
   while (!g_queue_is_empty (applet_atk_object_priv->action_queue)) 
     {
       GdkEvent tmp_event;
-      gint action_number = (gint) g_queue_pop_head (applet_atk_object_priv->action_queue);
+      gint action_number = GPOINTER_TO_INT (g_queue_pop_head (applet_atk_object_priv->action_queue));
       switch (action_number)
 	{
 	case 0:
@@ -250,7 +252,7 @@ idle_do_action (gpointer data)
   return FALSE; 
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 panel_applet_action_get_name (AtkAction *action,
 			      gint      i)
 {
@@ -266,7 +268,7 @@ panel_applet_action_get_name (AtkAction *action,
     }
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 panel_applet_action_get_description (AtkAction *action,
 				     gint      i)
 {

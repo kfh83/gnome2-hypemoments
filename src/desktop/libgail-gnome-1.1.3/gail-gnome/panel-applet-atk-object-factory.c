@@ -36,16 +36,16 @@ static GType panel_applet_atk_object_factory_get_object_type (void);
 GType
 panel_applet_atk_object_factory_get_type ()
 {
-  static GType type = 0;
+  static gsize type = 0;
 
-  if (!type) 
-  {
+  if (g_once_init_enter (&type))
+{
     static const GTypeInfo tinfo =
     {
       sizeof (PanelAppletAtkObjectFactoryClass),
       (GBaseInitFunc) NULL, /* base init */
       (GBaseFinalizeFunc) NULL, /* base finalize */
-      (GClassInitFunc) panel_applet_atk_object_factory_class_init, /* class init */
+      (GClassInitFunc) (void (*)(void)) panel_applet_atk_object_factory_class_init, /* class init */
       (GClassFinalizeFunc) NULL, /* class finalize */
       NULL, /* class data */
       sizeof (PanelAppletAtkObjectFactory), /* instance size */
@@ -53,8 +53,9 @@ panel_applet_atk_object_factory_get_type ()
       (GInstanceInitFunc) NULL, /* instance init */
       NULL /* value table */
     };
-    type = g_type_register_static (ATK_TYPE_OBJECT_FACTORY, 
+    GType gtype_id = g_type_register_static (ATK_TYPE_OBJECT_FACTORY, 
                            "PanelAppletAtkObjectFactory" , &tinfo, 0);
+  	g_once_init_leave (&type, gtype_id);
   }
 
   return type;
