@@ -28,14 +28,13 @@
 #ifndef __TOTEM_PRIVATE_H__
 #define __TOTEM_PRIVATE_H__
 
+#include <gtk/gtk.h>
 #include <glade/glade.h>
 #include <gconf/gconf-client.h>
 #include <libgnomevfs/gnome-vfs.h>
 
 #include "totem-remote.h"
 #include "totem-scrsaver.h"
-#include "egg-recent-model.h"
-#include "egg-recent-view-gtk.h"
 #include "totem-playlist.h"
 #include "bacon-message-connection.h"
 #include "bacon-video-widget.h"
@@ -114,8 +113,9 @@ struct Totem {
 	TotemScrsaver *scr;
 
 	/* recent file stuff */
-	EggRecentModel *recent_model;
-	EggRecentViewGtk *recent_view;
+	GtkRecentManager *recent_manager;
+	GList *recent_menu_items;
+	gulong recent_changed_id;
 
 	/* Monitor to automatically unmount */
 	GnomeVFSVolumeMonitor *monitor;

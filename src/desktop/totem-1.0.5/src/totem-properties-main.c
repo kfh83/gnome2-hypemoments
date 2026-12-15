@@ -39,7 +39,7 @@
 
 static GType tpp_type = 0;
 static void property_page_provider_iface_init
-	(NautilusPropertyPageProviderIface *iface);
+	(gpointer g_iface, gpointer iface_data);
 static GList *totem_properties_get_pages
 	(NautilusPropertyPageProvider *provider, GList *files);
 
@@ -55,10 +55,11 @@ totem_properties_plugin_register_type (GTypeModule *module)
 		NULL,
 		sizeof (GObject),
 		0,
-		(GInstanceInitFunc) NULL
+		(GInstanceInitFunc) NULL,
+		NULL
 	};
 	static const GInterfaceInfo property_page_provider_iface_info = {
-		(GInterfaceInitFunc)property_page_provider_iface_init,
+		property_page_provider_iface_init,
 		NULL,
 		NULL
 	};
@@ -73,8 +74,10 @@ totem_properties_plugin_register_type (GTypeModule *module)
 }
 
 static void
-property_page_provider_iface_init (NautilusPropertyPageProviderIface *iface)
+property_page_provider_iface_init (gpointer g_iface, gpointer iface_data)
 {
+	NautilusPropertyPageProviderIface *iface = g_iface;
+
 	iface->get_pages = totem_properties_get_pages;
 }
 

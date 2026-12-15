@@ -73,7 +73,7 @@ struct _TotemStatusbarClass
 };
 
 
-GType      totem_statusbar_get_type     	(void) G_GNUC_CONST;
+GType      totem_statusbar_get_type     	(void);
 GtkWidget* totem_statusbar_new          	(void);
 
 void       totem_statusbar_set_time		(TotemStatusbar *statusbar,

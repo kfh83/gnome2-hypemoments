@@ -173,9 +173,9 @@ totem_playlist_error (char *title, char *reason, TotemPlaylist *playlist)
 				GTK_DIALOG_MODAL,
 				GTK_MESSAGE_ERROR,
 				GTK_BUTTONS_OK,
-				title);
+				"%s", title);
 	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (error_dialog),
-						  reason);
+						  "%s", reason);
 
 	gtk_container_set_border_width (GTK_CONTAINER (error_dialog), 5);
 	gtk_dialog_set_default_response (GTK_DIALOG (error_dialog),
@@ -336,7 +336,7 @@ drop_cb (GtkWidget     *widget,
 {
 	GList *list, *p, *file_list;
 
-	list = gnome_vfs_uri_list_parse (data->data);
+	list = gnome_vfs_uri_list_parse ((const char *) data->data);
 
 	if (list == NULL) {
 		gtk_drag_finish (context, FALSE, FALSE, time);
@@ -419,6 +419,8 @@ on_copy1_activate (GtkButton *button, TotemPlaylist *playlist)
 
 	l = gtk_tree_selection_get_selected_rows (playlist->_priv->selection,
 			NULL);
+	if (l == NULL)
+		return;
 	path = l->data;
 
 	gtk_tree_model_get_iter (playlist->_priv->model, &iter, path);
@@ -437,8 +439,7 @@ on_copy1_activate (GtkButton *button, TotemPlaylist *playlist)
 	gtk_clipboard_set_text (clip, url, -1);
 	g_free (url);
 
-	g_list_foreach (l, (GFunc) gtk_tree_path_free, NULL);
-	g_list_free (l);
+	g_list_free_full (l, (GDestroyNotify) gtk_tree_path_free);
 }
 
 static gboolean
@@ -504,7 +505,7 @@ totem_playlist_set_reorderable (TotemPlaylist *playlist, gboolean set)
 		if (pixbuf == NULL)
 			continue;
 
-		gdk_pixbuf_unref (pixbuf);
+		g_object_unref (pixbuf);
 		gtk_tree_path_free (playlist->_priv->current);
 		playlist->_priv->current = gtk_tree_path_new_from_indices (i, -1);
 		g_signal_emit (G_OBJECT (playlist),
@@ -519,7 +520,7 @@ static gboolean
 button_press_cb (GtkWidget *treeview, GdkEventButton *event, gpointer data)
 { 
 	gtk_drag_dest_unset (treeview);
-	g_signal_handlers_block_by_func (treeview, (GFunc) drop_cb, data);
+	g_signal_handlers_block_by_func (treeview, G_CALLBACK (drop_cb), data);
 
 	totem_playlist_set_reorderable ((TotemPlaylist *) data, TRUE);
 
@@ -539,7 +540,7 @@ button_release_cb (GtkWidget *treeview, GdkEventButton *event, gpointer data)
 				GDK_ACTION_COPY | GDK_ACTION_MOVE);
 
 		g_signal_handlers_unblock_by_func (treeview,
-				(GFunc) drop_cb, data);
+				G_CALLBACK (drop_cb), data);
 	}
 
 	return FALSE;
@@ -566,7 +567,7 @@ drag_end_cb (GtkWidget *treeview, GdkDragContext *context, gpointer data)
         		G_N_ELEMENTS (target_table),
 			GDK_ACTION_COPY | GDK_ACTION_MOVE);
 
-	g_signal_handlers_unblock_by_func (treeview, (GFunc) drop_cb, data);
+	g_signal_handlers_unblock_by_func (treeview, G_CALLBACK (drop_cb), data);
 
 	return;
 }
@@ -929,8 +930,7 @@ totem_playlist_move_files (TotemPlaylist *playlist, gboolean direction_up)
 				pos = MIN (cur_pos, pos);
 		}
 	}
-	g_list_foreach (paths, (GFunc) gtk_tree_path_free, NULL);
-	g_list_free (paths);
+	g_list_free_full (paths, (GDestroyNotify) gtk_tree_path_free);
 
 	refs = g_list_reverse (refs);
 
@@ -975,8 +975,7 @@ totem_playlist_move_files (TotemPlaylist *playlist, gboolean direction_up)
 		}
 	}
 
-	g_list_foreach (refs, (GFunc) gtk_tree_row_reference_free, NULL);
-	g_list_free (refs);
+	g_list_free_full (refs, (GDestroyNotify) gtk_tree_row_reference_free);
 
 	/* Update the current path */
 	if (current != NULL)
@@ -1104,7 +1103,7 @@ treeview_row_changed (GtkTreeView *treeview, GtkTreePath *arg1,
 			NULL);
 
 	g_signal_handlers_unblock_by_func (treeview,
-			(GFunc) drop_cb, playlist);
+			G_CALLBACK (drop_cb), playlist);
 }
 
 static void
@@ -1410,7 +1409,7 @@ totem_playlist_finalize (GObject *object)
 	if (playlist->_priv->current != NULL)
 		gtk_tree_path_free (playlist->_priv->current);
 	if (playlist->_priv->icon != NULL)
-		gdk_pixbuf_unref (playlist->_priv->icon);
+		g_object_unref (playlist->_priv->icon);
 	g_object_unref (playlist->_priv->parser);
 
 	if (G_OBJECT_CLASS (parent_class)->finalize != NULL) {
@@ -1909,11 +1908,9 @@ totem_playlist_set_title (TotemPlaylist *playlist, const gchar *title)
 		return FALSE;
 
 	store = GTK_LIST_STORE (playlist->_priv->model);
-	gtk_tree_model_get_iter (playlist->_priv->model,
+	if (gtk_tree_model_get_iter (playlist->_priv->model,
 			&iter,
-			playlist->_priv->current);
-
-	if (&iter == NULL)
+			playlist->_priv->current) == FALSE)
 		return FALSE;
 
 	gtk_list_store_set (store, &iter,
@@ -1935,11 +1932,10 @@ totem_playlist_set_playing (TotemPlaylist *playlist, gboolean state)
 		return FALSE;
 
 	store = GTK_LIST_STORE (playlist->_priv->model);
-	gtk_tree_model_get_iter (playlist->_priv->model,
+	if (gtk_tree_model_get_iter (playlist->_priv->model,
 			&iter,
-			playlist->_priv->current);
-
-	g_return_val_if_fail (&iter != NULL, FALSE);
+			playlist->_priv->current) == FALSE)
+		return FALSE;
 
 	if (state != FALSE)
 		gtk_list_store_set (store, &iter,
@@ -2163,7 +2159,7 @@ totem_playlist_set_current (TotemPlaylist *playlist, guint index)
 static void
 totem_playlist_class_init (TotemPlaylistClass *klass)
 {
-	parent_class = gtk_type_class (gtk_dialog_get_type ());
+	parent_class = g_type_class_peek_parent (klass);
 
 	G_OBJECT_CLASS (klass)->finalize = totem_playlist_finalize;
 	GTK_WIDGET_CLASS (klass)->realize = totem_playlist_realize;

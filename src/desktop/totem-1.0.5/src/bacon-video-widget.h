@@ -39,7 +39,7 @@ G_BEGIN_DECLS
 #define BACON_VIDEO_WIDGET(obj)              (G_TYPE_CHECK_INSTANCE_CAST ((obj), bacon_video_widget_get_type (), BaconVideoWidget))
 #define BACON_VIDEO_WIDGET_CLASS(klass)      (G_TYPE_CHECK_CLASS_CAST ((klass), bacon_video_widget_get_type (), BaconVideoWidgetClass))
 #define BACON_IS_VIDEO_WIDGET(obj)           (G_TYPE_CHECK_INSTANCE_TYPE (obj, bacon_video_widget_get_type ()))
-#define BACON_IS_VIDEO_WIDGET_CLASS(klass)   (G_CHECK_INSTANCE_GET_CLASS ((klass), bacon_video_widget_get_type ()))
+#define BACON_IS_VIDEO_WIDGET_CLASS(klass)   (G_TYPE_CHECK_CLASS_TYPE ((klass), bacon_video_widget_get_type ()))
 #define BVW_ERROR bacon_video_widget_error_quark ()
 
 typedef struct BaconVideoWidgetPrivate BaconVideoWidgetPrivate;
@@ -95,7 +95,7 @@ typedef enum {
 	BVW_ERROR_STILL_IMAGE
 } BvwError;
 
-GQuark bacon_video_widget_error_quark		 (void) G_GNUC_CONST;
+GQuark bacon_video_widget_error_quark		 (void);
 GType bacon_video_widget_get_type                (void);
 struct poptOption *bacon_video_widget_get_popt_table    (void);
 /* This can be used if the app does not use popt */
@@ -176,7 +176,7 @@ void bacon_video_widget_set_media_device         (BaconVideoWidget *bvw,
 						  const char *path);
 gboolean bacon_video_widget_can_play             (BaconVideoWidget *bvw,
 						  MediaType type);
-G_CONST_RETURN gchar **bacon_video_widget_get_mrls
+const gchar **bacon_video_widget_get_mrls
 						 (BaconVideoWidget *bvw,
 						  MediaType type);
 

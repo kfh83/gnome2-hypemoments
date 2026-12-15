@@ -62,7 +62,18 @@ totem_skipto_init (TotemSkipto *skipto)
 static void
 totem_skipto_finalize (GObject *object)
 {
+	TotemSkipto *skipto;
+
 	g_return_if_fail (object != NULL);
+
+	skipto = TOTEM_SKIPTO (object);
+	if (skipto->_priv != NULL)
+	{
+		if (skipto->_priv->xml != NULL)
+			g_object_unref (skipto->_priv->xml);
+		g_free (skipto->_priv);
+		skipto->_priv = NULL;
+	}
 
 	if (G_OBJECT_CLASS (parent_class)->finalize != NULL) {
 		(* G_OBJECT_CLASS (parent_class)->finalize) (object);
@@ -118,7 +129,7 @@ GtkWidget*
 totem_skipto_new (const char *glade_filename)
 {
 	TotemSkipto *skipto;
-	GtkWidget *container, *item;
+	GtkWidget *container;
 
 	g_return_val_if_fail (glade_filename != NULL, NULL);
 
@@ -127,7 +138,7 @@ totem_skipto_new (const char *glade_filename)
 	skipto->_priv->xml = glade_xml_new (glade_filename, "tstw_skip_vbox", NULL);
 	if (skipto->_priv->xml == NULL)
 	{
-		totem_skipto_finalize (G_OBJECT (skipto));
+		gtk_widget_destroy (GTK_WIDGET (skipto));
 		return NULL;
 	}
 	skipto->_priv->label = glade_xml_get_widget
@@ -145,8 +156,6 @@ totem_skipto_new (const char *glade_filename)
 			NULL);
 
 	/* Skipto dialog */
-	item = glade_xml_get_widget (skipto->_priv->xml,
-			"totem_skipto_window");
 	g_signal_connect (G_OBJECT (skipto->_priv->spinbutton), "changed",
 			G_CALLBACK (spin_button_value_changed_cb), skipto);
 	g_signal_connect (G_OBJECT (skipto->_priv->spinbutton), "activate",
@@ -168,7 +177,7 @@ totem_skipto_new (const char *glade_filename)
 static void
 totem_skipto_class_init (TotemSkiptoClass *klass)
 {
-	parent_class = gtk_type_class (gtk_dialog_get_type ());
+	parent_class = g_type_class_peek_parent (klass);
 
 	G_OBJECT_CLASS (klass)->finalize = totem_skipto_finalize;
 }

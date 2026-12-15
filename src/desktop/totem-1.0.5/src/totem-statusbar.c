@@ -65,11 +65,9 @@ totem_statusbar_class_init (TotemStatusbarClass *class)
 {
   GtkObjectClass *object_class;
   GtkWidgetClass *widget_class;
-  GtkContainerClass *container_class;
 
   object_class = (GtkObjectClass *) class;
   widget_class = (GtkWidgetClass *) class;
-  container_class = (GtkContainerClass *) class;
 
   parent_class = g_type_class_peek_parent (class);
   
@@ -129,7 +127,7 @@ totem_statusbar_init (TotemStatusbar *statusbar)
   /* progressbar for network streams */
   statusbar->progress = gtk_progress_bar_new ();
   gtk_progress_bar_set_orientation (GTK_PROGRESS_BAR (statusbar->progress),
-				    GTK_ORIENTATION_HORIZONTAL);
+				    GTK_PROGRESS_LEFT_TO_RIGHT);
   gtk_progress_bar_set_fraction (GTK_PROGRESS_BAR (statusbar->progress), 0.);
   gtk_box_pack_start (GTK_BOX (hbox), statusbar->progress, FALSE, TRUE, 0);
   gtk_widget_set_size_request (statusbar->progress, 150, 10);
@@ -210,6 +208,7 @@ totem_statusbar_timeout_pop (TotemStatusbar *statusbar)
   g_free (statusbar->saved_label);
   statusbar->saved_label = NULL;
   statusbar->pushed = 0;
+  statusbar->timeout = 0;
   gtk_widget_hide (statusbar->progress);
 
   return FALSE;
@@ -313,12 +312,17 @@ static void
 totem_statusbar_destroy (GtkObject *object)
 {
   TotemStatusbar *statusbar;
-  TotemStatusbarClass *class;
 
   g_return_if_fail (TOTEM_IS_STATUSBAR (object));
 
   statusbar = TOTEM_STATUSBAR (object);
-  class = TOTEM_STATUSBAR_GET_CLASS (statusbar);
+
+  if (statusbar->timeout != 0) {
+    g_source_remove (statusbar->timeout);
+    statusbar->timeout = 0;
+  }
+  g_free (statusbar->saved_label);
+  statusbar->saved_label = NULL;
 
   GTK_OBJECT_CLASS (parent_class)->destroy (object);
 }

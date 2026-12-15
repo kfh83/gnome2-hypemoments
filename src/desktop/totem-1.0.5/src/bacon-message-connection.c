@@ -86,12 +86,14 @@ server_cb (GIOChannel *source, GIOCondition condition, gpointer data)
 {
 	BaconMessageConnection *conn = (BaconMessageConnection *)data;
 	char *message, *subs, buf;
-	int cd, alen, rc, offset;
+	int cd, rc, offset;
 	gboolean finished;
 
 	offset = 0;
 	if (conn->serverfd == g_io_channel_unix_get_fd (source)) {
-		cd = accept (conn->serverfd, NULL, (guint *)&alen);
+		cd = accept (conn->serverfd, NULL, NULL);
+		if (cd < 0)
+			return TRUE;
 		conn->fd = cd;
 		setup_connection (conn);
 		return TRUE;
@@ -162,13 +164,16 @@ try_server (BaconMessageConnection *conn)
 {
 	struct sockaddr_un uaddr;
 
+	memset (&uaddr, 0, sizeof (uaddr));
 	uaddr.sun_family = AF_UNIX;
-	strncpy (uaddr.sun_path, conn->path,
-			MIN (strlen(conn->path)+1, UNIX_PATH_MAX));
+	strncpy (uaddr.sun_path, conn->path, sizeof (uaddr.sun_path) - 1);
 	conn->serverfd = conn->fd = socket (PF_UNIX, SOCK_STREAM, 0);
+	if (conn->fd == -1)
+		return FALSE;
 	if (bind (conn->fd, (struct sockaddr *) &uaddr, sizeof (uaddr)) == -1)
 	{
-		conn->fd = -1;
+		close (conn->fd);
+		conn->serverfd = conn->fd = -1;
 		return FALSE;
 	}
 	listen (conn->fd, 5);
@@ -176,6 +181,7 @@ try_server (BaconMessageConnection *conn)
 	if (!setup_connection (conn))
 		return FALSE;
 	conn->server_conn_id = conn->conn_id;
+	conn->conn_id = 0;
 	return TRUE;
 }
 
@@ -184,14 +190,17 @@ try_client (BaconMessageConnection *conn)
 {
 	struct sockaddr_un uaddr;
 
+	memset (&uaddr, 0, sizeof (uaddr));
 	uaddr.sun_family = AF_UNIX;
-	strncpy (uaddr.sun_path, conn->path,
-			MIN(strlen(conn->path)+1, UNIX_PATH_MAX));
+	strncpy (uaddr.sun_path, conn->path, sizeof (uaddr.sun_path) - 1);
 	conn->fd = socket (PF_UNIX, SOCK_STREAM, 0);
 	conn->serverfd = -1;
+	if (conn->fd == -1)
+		return FALSE;
 	if (connect (conn->fd, (struct sockaddr *) &uaddr,
 				sizeof (uaddr)) == -1)
 	{
+		close (conn->fd);
 		conn->fd = -1;
 		return FALSE;
 	}

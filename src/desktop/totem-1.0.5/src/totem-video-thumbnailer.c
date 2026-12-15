@@ -45,7 +45,7 @@
 #define MIN_LEN_FOR_SEEK 25000
 #define HALF_SECOND G_USEC_PER_SEC * .5
 
-gboolean finished = FALSE;
+static volatile gint finished = 0;
 
 #ifdef THUMB_DEBUG
 static void
@@ -77,7 +77,7 @@ add_holes_to_pixbuf_small (GdkPixbuf *pixbuf, int width, int height)
 
 	if (holes == NULL)
 	{
-		gdk_pixbuf_ref (pixbuf);
+		g_object_ref (pixbuf);
 		return pixbuf;
 	}
 
@@ -94,7 +94,7 @@ add_holes_to_pixbuf_small (GdkPixbuf *pixbuf, int width, int height)
 	}
 
 	tmp = gdk_pixbuf_flip (holes, FALSE);
-	gdk_pixbuf_unref (holes);
+	g_object_unref (holes);
 	holes = tmp;
 
 	for (i = 0; i < height; i += gdk_pixbuf_get_height (holes))
@@ -107,7 +107,7 @@ add_holes_to_pixbuf_small (GdkPixbuf *pixbuf, int width, int height)
 				1, 1, GDK_INTERP_NEAREST, 255);
 	}
 
-	gdk_pixbuf_unref (holes);
+	g_object_unref (holes);
 
 	return target;
 }
@@ -129,7 +129,7 @@ add_holes_to_pixbuf_large (GdkPixbuf *pixbuf, int size)
 
 	if (left == NULL)
 	{
-		gdk_pixbuf_ref (pixbuf);
+		g_object_ref (pixbuf);
 		return pixbuf;
 	}
 
@@ -140,8 +140,8 @@ add_holes_to_pixbuf_large (GdkPixbuf *pixbuf, int size)
 
 	if (right == NULL)
 	{
-		gdk_pixbuf_unref (left);
-		gdk_pixbuf_ref (pixbuf);
+		g_object_unref (left);
+		g_object_ref (pixbuf);
 		return pixbuf;
 	}
 
@@ -202,6 +202,9 @@ add_holes_to_pixbuf_large (GdkPixbuf *pixbuf, int size)
 
 	/* TODO Add a one pixel border of 0x33333300 all around */
 
+	g_object_unref (left);
+	g_object_unref (right);
+
 	return small;
 }
 
@@ -234,7 +237,7 @@ save_pixbuf (GdkPixbuf *pixbuf, const char *path,
 		with_holes = add_holes_to_pixbuf_small (small,
 				d_width, d_height);
 		g_return_if_fail (with_holes != NULL);
-		gdk_pixbuf_unref (small);
+		g_object_unref (small);
 	} else {
 		with_holes = add_holes_to_pixbuf_large (pixbuf, size);
 		g_return_if_fail (with_holes != NULL);
@@ -250,7 +253,7 @@ save_pixbuf (GdkPixbuf *pixbuf, const char *path,
 			g_print ("totem-video-thumbnailer couln't write the thumbnail '%s' for video '%s'\n", path, video_path);
 		}
 
-		gdk_pixbuf_unref (with_holes);
+		g_object_unref (with_holes);
 		return;
 	}
 
@@ -258,7 +261,7 @@ save_pixbuf (GdkPixbuf *pixbuf, const char *path,
 	show_pixbuf (with_holes);
 #endif
 
-	gdk_pixbuf_unref (with_holes);
+	g_object_unref (with_holes);
 }
 
 static void
@@ -294,7 +297,7 @@ save_still_pixbuf (GdkPixbuf *pixbuf, const char *path,
 			g_print ("totem-video-thumbnailer couln't write the thumbnail '%s' for video '%s'\n", path, video_path);
 		}
 
-		gdk_pixbuf_unref (small);
+		g_object_unref (small);
 		return;
 	}
 
@@ -302,7 +305,7 @@ save_still_pixbuf (GdkPixbuf *pixbuf, const char *path,
 	show_pixbuf (small);
 #endif
 
-	gdk_pixbuf_unref (small);
+	g_object_unref (small);
 }
 
 static gpointer
@@ -310,7 +313,7 @@ time_monitor (gpointer data)
 {
 	g_usleep (30 * G_USEC_PER_SEC);
 
-	if (finished != FALSE)
+	if (g_atomic_int_get (&finished) != 0)
 		g_thread_exit (NULL);
 
 	g_print ("totem-video-thumbnailer couln't thumbnail file: '%s'\n"
@@ -323,8 +326,9 @@ int main (int argc, char *argv[])
 {
 	GError *err = NULL;
 	BaconVideoWidget *bvw;
-	GdkPixbuf *pixbuf;
-	int i, length, size;
+	GdkPixbuf *pixbuf = NULL;
+	int i, size;
+	gint64 length;
 	char *input, *output;
 
 	if (argc <= 2 || strcmp (argv[1], "-h") == 0 ||
@@ -333,20 +337,23 @@ int main (int argc, char *argv[])
 		return -1;
 	}
 
-	nice (20);
+	if (nice (20) == -1) {
+		/* ignore */
+	}
 
-	g_thread_init (NULL);
-#ifndef THUMB_DEBUG
-	g_type_init ();
-#else
+#ifdef THUMB_DEBUG
 	gtk_init (&argc, &argv);
 #endif
 	bacon_video_widget_init_backend (&argc, &argv);
 
 	if (!strcmp (argv[1], "-s")) {
+		if (argc < 5) {
+			g_print ("Usage: %s [-s <size>] <input> <output> [backend options]\n", argv[0]);
+			return -1;
+		}
 		input = argv[3];
 		output = argv[4];
-		size = g_strtod (argv[2], NULL);
+		size = (int) g_strtod (argv[2], NULL);
 	} else {
 		input = argv[1];
 		output = argv[2];
@@ -354,19 +361,22 @@ int main (int argc, char *argv[])
 	}
 
 	bvw = BACON_VIDEO_WIDGET (bacon_video_widget_new (-1, -1, BVW_USE_TYPE_CAPTURE, &err));
-	if (err != NULL)
+	if (err != NULL || bvw == NULL)
 	{
 		g_print ("totem-video-thumbnailer couln't create the video "
-				"widget.\nReason: %s.\n", err->message);
-		g_error_free (err);
+				"widget.\nReason: %s.\n",
+				err ? err->message : "unknown error");
+		if (err != NULL)
+			g_error_free (err);
 		exit (1);
 	}
+	g_object_ref_sink (bvw);
 
-	g_thread_create (time_monitor, (gpointer) input, FALSE, NULL);
+	g_thread_unref (g_thread_new ("time-monitor", time_monitor, (gpointer) input));
 
 	if (bacon_video_widget_open (bvw, input, &err) == FALSE)
 	{
-		if (err->code == BVW_ERROR_STILL_IMAGE)
+		if (err != NULL && err->code == BVW_ERROR_STILL_IMAGE)
 		{
 			g_error_free (err);
 			err = NULL;
@@ -375,19 +385,28 @@ int main (int argc, char *argv[])
 			{
 				save_still_pixbuf (pixbuf,
 						output, input, size);
-				gdk_pixbuf_unref (pixbuf);
+				g_object_unref (pixbuf);
+				gtk_object_destroy (GTK_OBJECT (bvw));
+				g_object_unref (bvw);
 				exit (0);
 			}
 			g_print ("totem-video-thumbnailer couln't open file '%s'\n"
-					"Reason: %s.\n", input, err->message);
-			g_error_free (err);
+					"Reason: %s.\n", input,
+					err ? err->message : "unknown error");
+			if (err != NULL)
+				g_error_free (err);
+			gtk_object_destroy (GTK_OBJECT (bvw));
+			g_object_unref (bvw);
 			exit (1);
 		}
 
 		g_print ("totem-video-thumbnailer couln't open file '%s'\n"
 				"Reason: %s.\n",
-				input, err->message);
-		g_error_free (err);
+				input, err ? err->message : "unknown error");
+		if (err != NULL)
+			g_error_free (err);
+		gtk_object_destroy (GTK_OBJECT (bvw));
+		g_object_unref (bvw);
 		exit (1);
 	}
 
@@ -398,6 +417,9 @@ int main (int argc, char *argv[])
 				"Reason: %s.\n",
 				input, err->message);
 		g_error_free (err);
+		bacon_video_widget_close (bvw);
+		gtk_object_destroy (GTK_OBJECT (bvw));
+		g_object_unref (bvw);
 		exit (1);
 	}
 
@@ -406,7 +428,8 @@ int main (int argc, char *argv[])
 	do {
 		if (i != 0) {
 			g_usleep (HALF_SECOND);
-			g_main_iteration (FALSE);
+			while (g_main_context_iteration (NULL, FALSE))
+				;
 		}
 		length = bacon_video_widget_get_stream_length (bvw);
 		i++;
@@ -427,8 +450,10 @@ int main (int argc, char *argv[])
 				"Reason: %s\n",
 				input, err ? err->message : "programming error");
 		bacon_video_widget_close (bvw);
-		gtk_widget_destroy (GTK_WIDGET (bvw));
-		g_error_free (err);
+		gtk_object_destroy (GTK_OBJECT (bvw));
+		g_object_unref (bvw);
+		if (err != NULL)
+			g_error_free (err);
 
 		exit (1);
 	}
@@ -437,17 +462,20 @@ int main (int argc, char *argv[])
 	i = 0;
 	do {
 		/* This is a hack for the gst backend because it resyncs
-		 * after a seekj asynchronously, and so a direct get_frame()
+		 * after a seek asynchronously, and so a direct get_frame()
 		 * would still return the old frame. */
 		g_usleep (HALF_SECOND);
+		while (g_main_context_iteration (NULL, FALSE))
+			;
 		pixbuf = bacon_video_widget_get_current_frame (bvw);
 		i++;
 	} while (pixbuf == NULL && i < 20);
 
 	/* Cleanup */
 	bacon_video_widget_close (bvw);
-	finished = TRUE;
-	gtk_widget_destroy (GTK_WIDGET (bvw));
+	g_atomic_int_set (&finished, 1);
+	gtk_object_destroy (GTK_OBJECT (bvw));
+	g_object_unref (bvw);
 
 	if (pixbuf == NULL)
 	{
@@ -457,7 +485,7 @@ int main (int argc, char *argv[])
 	}
 
 	save_pixbuf (pixbuf, output, input, size);
-	gdk_pixbuf_unref (pixbuf);
+	g_object_unref (pixbuf);
 
 	return 0;
 }

@@ -47,14 +47,21 @@ static struct poptOption options[] = {
 	{"quit", '\0', POPT_ARG_NONE, NULL, 0, N_("Quit"), NULL},
 	{"enqueue", '\0', POPT_ARG_NONE, NULL, 0, N_("Enqueue"), NULL},
 	{"replace", '\0', POPT_ARG_NONE, NULL, 0, N_("Replace"), NULL},
-	{NULL, '\0', 0, NULL, 0} /* end the list */
+	{NULL, '\0', 0, NULL, 0, NULL, NULL} /* end the list */
 };
 
 poptOption
 totem_options_get_options (void)
 {
-	options[0].arg = bacon_video_widget_get_popt_table ();
-	return options;
+	struct poptOption *backend;
+
+	backend = bacon_video_widget_get_popt_table ();
+	if (backend != NULL) {
+		options[0].arg = backend;
+		return options;
+	}
+
+	return options + 1;
 }
 
 gboolean

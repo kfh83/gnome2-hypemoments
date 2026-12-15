@@ -42,7 +42,6 @@ struct TotemPropertiesViewPriv {
 	guint timeout_id, try;
 };
 
-static GObjectClass *parent_class = NULL;
 static void totem_properties_view_init (TotemPropertiesView *self);
 static void totem_properties_view_class_init (TotemPropertiesViewClass *class);
 static void totem_properties_view_finalize (GObject *object);
@@ -58,7 +57,6 @@ totem_properties_view_register_type (GTypeModule *module)
 static void
 totem_properties_view_class_init (TotemPropertiesViewClass *class)
 {
-	parent_class = g_type_class_peek_parent (class);
 	G_OBJECT_CLASS (class)->finalize = totem_properties_view_finalize;
 }
 
@@ -70,8 +68,10 @@ on_got_metadata_event (BaconVideoWidget *bvw, TotemPropertiesView *props)
 }
 
 static gboolean
-on_timeout_event (TotemPropertiesView *props)
+on_timeout_event (gpointer data)
 {
+	TotemPropertiesView *props = TOTEM_PROPERTIES_VIEW (data);
+
 	/* FIXME: hack for the GStreamer backend which signals metadata
 	 * in small chunks instead of all-at-once. */
 	if (props->priv->try++ >= 5) {
@@ -98,25 +98,27 @@ totem_properties_view_init (TotemPropertiesView *props)
 
 	if (props->priv->bvw != NULL)
 	{
-		/* Reference it, so that it's not floating */
-		g_object_ref (props->priv->bvw);
-
-		//FIXME
+		/* Sink floating reference */
+		g_object_ref_sink (props->priv->bvw);
 
 		g_signal_connect (G_OBJECT (props->priv->bvw),
 				"got-metadata",
 				G_CALLBACK (on_got_metadata_event),
 				props);
 	} else {
-		g_error ("Error: %s", err ? err->message : "bla");
+		g_warning ("Error creating BaconVideoWidget: %s",
+			   err ? err->message : "unknown error");
+		if (err != NULL)
+			g_error_free (err);
 	}
 
 	props->priv->vbox = bacon_video_widget_properties_new ();
 	gtk_table_resize (GTK_TABLE (props), 1, 1);
-	gtk_container_add (GTK_CONTAINER (props), props->priv->vbox);
+	if (props->priv->vbox != NULL) {
+		gtk_container_add (GTK_CONTAINER (props), props->priv->vbox);
+		props->priv->props = BACON_VIDEO_WIDGET_PROPERTIES (props->priv->vbox);
+	}
 	gtk_widget_show (GTK_WIDGET (props));
-
-	props->priv->props = BACON_VIDEO_WIDGET_PROPERTIES (props->priv->vbox);
 }
 
 static void
@@ -128,19 +130,22 @@ totem_properties_view_finalize (GObject *object)
 
 	if (props->priv != NULL)
 	{
-		g_object_unref (G_OBJECT (props->priv->bvw));
-		props->priv->bvw = NULL;
+		if (props->priv->timeout_id != 0) {
+			g_source_remove (props->priv->timeout_id);
+			props->priv->timeout_id = 0;
+		}
+		if (props->priv->bvw != NULL) {
+			gtk_object_destroy (GTK_OBJECT (props->priv->bvw));
+			g_object_unref (G_OBJECT (props->priv->bvw));
+			props->priv->bvw = NULL;
+		}
 		g_free (props->priv->location);
 		props->priv->location = NULL;
-		if (props->priv->timeout_id != 0) {
-	                g_source_remove (props->priv->timeout_id);
-        	        props->priv->timeout_id = 0;
-		}
 		g_free (props->priv);
 	}
 	props->priv = NULL;
 
-	G_OBJECT_CLASS (parent_class)->finalize (object);
+	G_OBJECT_CLASS (totem_properties_view_parent_class)->finalize (object);
 }
 
 GtkWidget *
@@ -160,10 +165,19 @@ totem_properties_view_set_location (TotemPropertiesView *props,
 {
 	g_assert (TOTEM_IS_PROPERTIES_VIEW (props));
 
+	if (props->priv->timeout_id != 0) {
+		g_source_remove (props->priv->timeout_id);
+		props->priv->timeout_id = 0;
+	}
+	props->priv->try = 0;
+
+	if (props->priv->bvw == NULL || props->priv->props == NULL)
+		return;
+
 	if (location != NULL) {
 		GError *error = NULL;
 
-		g_free(props->priv->location);
+		g_free (props->priv->location);
 		bacon_video_widget_close (props->priv->bvw);
 		props->priv->location = g_strdup (location);
 		bacon_video_widget_properties_update (props->priv->props,
@@ -171,8 +185,10 @@ totem_properties_view_set_location (TotemPropertiesView *props,
 		if (bacon_video_widget_open (props->priv->bvw, location, &error) == FALSE) {
 			g_free (props->priv->location);
 			props->priv->location = NULL;
-			g_warning ("Couldn't open %s: %s", location, error->message);
-			g_error_free (error);
+			g_warning ("Couldn't open %s: %s", location,
+				   error ? error->message : "unknown error");
+			if (error != NULL)
+				g_error_free (error);
 			return;
 		}
 		/* Already closed? */
@@ -182,13 +198,15 @@ totem_properties_view_set_location (TotemPropertiesView *props,
 		if (bacon_video_widget_play (props->priv->bvw, &error) == FALSE) {
 			g_free (props->priv->location);
 			props->priv->location = NULL;
-			g_warning ("Couldn't play %s: %s", location, error->message);
-			g_error_free (error);
+			g_warning ("Couldn't play %s: %s", location,
+				   error ? error->message : "unknown error");
+			if (error != NULL)
+				g_error_free (error);
 			bacon_video_widget_close (props->priv->bvw);
+			return;
 		}
 		props->priv->timeout_id =
-			g_timeout_add (200, (GSourceFunc) on_timeout_event,
-				       props);
+			g_timeout_add (200, on_timeout_event, props);
 	} else {
 		bacon_video_widget_properties_update (props->priv->props,
 				props->priv->bvw, TRUE);

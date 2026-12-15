@@ -43,10 +43,6 @@ struct TotemScreenshotPrivate
 	char *temp_file;
 };
 
-static const GtkTargetEntry target_table[] = {
-	{ "text/uri-list", 0, 0 },
-};
-
 static GtkTargetEntry source_table[] = {
 	{ "text/uri-list", 0, 0 },
 };
@@ -70,8 +66,8 @@ totem_screenshot_action_error (char *title, char *reason,
 				GTK_DIALOG_MODAL,
 				GTK_MESSAGE_ERROR,
 				GTK_BUTTONS_OK,
-				title);
-	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (error_dialog), reason);
+				"%s", title);
+	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (error_dialog), "%s", reason);
 
 	gtk_container_set_border_width (GTK_CONTAINER (error_dialog), 5);
 	gtk_dialog_set_default_response (GTK_DIALOG (error_dialog),
@@ -248,6 +244,8 @@ totem_screenshot_temp_file (TotemScreenshot *screenshot, gboolean create)
 		screenshot->_priv->temp_file = g_build_filename
 			(g_get_tmp_dir (),
 			 dir, _("Screenshot.png"), NULL);
+		g_free (fulldir);
+		g_free (dir);
 	} else {
 		char *dirname;
 
@@ -260,6 +258,7 @@ totem_screenshot_temp_file (TotemScreenshot *screenshot, gboolean create)
 		g_free (dirname);
 
 		g_free (screenshot->_priv->temp_file);
+		screenshot->_priv->temp_file = NULL;
 	}
 }
 
@@ -270,12 +269,20 @@ totem_screenshot_finalize (GObject *object)
 
 	g_return_if_fail (object != NULL);
 
-	totem_screenshot_temp_file (screenshot, FALSE);
+	if (screenshot->_priv != NULL)
+	{
+		totem_screenshot_temp_file (screenshot, FALSE);
 
-	if (screenshot->_priv->pixbuf != NULL)
-		gdk_pixbuf_unref (screenshot->_priv->pixbuf);
-	if (screenshot->_priv->scaled != NULL)
-		gdk_pixbuf_unref (screenshot->_priv->scaled);
+		if (screenshot->_priv->pixbuf != NULL)
+			g_object_unref (screenshot->_priv->pixbuf);
+		if (screenshot->_priv->scaled != NULL)
+			g_object_unref (screenshot->_priv->scaled);
+		if (screenshot->_priv->xml != NULL)
+			g_object_unref (screenshot->_priv->xml);
+
+		g_free (screenshot->_priv);
+		screenshot->_priv = NULL;
+	}
 
 	if (G_OBJECT_CLASS (parent_class)->finalize != NULL) {
 		(* G_OBJECT_CLASS (parent_class)->finalize) (object);
@@ -300,7 +307,7 @@ drag_data_get (GtkWidget          *widget,
 			screenshot->_priv->temp_file);
 	gtk_selection_data_set (selection_data,
 			selection_data->target,
-			8, string, strlen (string)+1);
+			8, (const guchar *) string, strlen (string)+1);
 	g_free (string);
 }
 
@@ -326,7 +333,7 @@ totem_screenshot_new (const char *glade_filename, GdkPixbuf *screen_image)
 	TotemScreenshot *screenshot;
 	GtkWidget *container, *item;
 	char *filename;
-	GtkWidget *dialog, *image, *entry;
+	GtkWidget *image, *entry;
 	int width, height;
 
 	g_return_val_if_fail (glade_filename != NULL, NULL);
@@ -336,7 +343,7 @@ totem_screenshot_new (const char *glade_filename, GdkPixbuf *screen_image)
 	screenshot->_priv->xml = glade_xml_new (glade_filename, "vbox11", NULL);
 	if (screenshot->_priv->xml == NULL)
 	{
-		totem_screenshot_finalize (G_OBJECT (screenshot));
+		gtk_widget_destroy (GTK_WIDGET (screenshot));
 		return NULL;
 	}
 
@@ -377,8 +384,6 @@ totem_screenshot_new (const char *glade_filename, GdkPixbuf *screen_image)
 	screenshot->_priv->scaled = gdk_pixbuf_scale_simple (screen_image,
 			width, height, GDK_INTERP_BILINEAR);
 
-	dialog = glade_xml_get_widget (screenshot->_priv->xml,
-			"totem_screenshot_window");
 	image = glade_xml_get_widget (screenshot->_priv->xml, "tsw_shot_image");
 	gtk_image_set_from_pixbuf (GTK_IMAGE (image),
 			screenshot->_priv->scaled);
@@ -423,7 +428,7 @@ totem_screenshot_new (const char *glade_filename, GdkPixbuf *screen_image)
 static void
 totem_screenshot_class_init (TotemScreenshotClass *klass)
 {
-	parent_class = gtk_type_class (gtk_dialog_get_type ());
+	parent_class = g_type_class_peek_parent (klass);
 
 	G_OBJECT_CLASS (klass)->finalize = totem_screenshot_finalize;
 	//FIXME override response

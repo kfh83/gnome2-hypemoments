@@ -381,6 +381,8 @@ visual_menu_changed (GtkComboBox *combobox, Totem *totem)
 	i = gtk_combo_box_get_active (combobox);
 	list = bacon_video_widget_get_visuals_list (totem->bvw);
 	name = g_list_nth_data (list, i);
+	if (name == NULL)
+		return;
 
 	old_name = gconf_client_get_string (totem->gc,
 			GCONF_PREFIX"/visual", NULL);
@@ -501,7 +503,7 @@ audio_out_menu_changed (GtkComboBox *combobox, Totem *totem)
 void
 totem_setup_preferences (Totem *totem)
 {
-	GtkWidget *item, *menu;
+	GtkWidget *item;
 	gboolean show_visuals, auto_resize, is_local, deinterlace;
 	int connection_speed, i;
 	char *path, *visual, *mediadev;
@@ -537,7 +539,7 @@ totem_setup_preferences (Totem *totem)
 	g_signal_connect (G_OBJECT (totem->prefs), "response",
 			G_CALLBACK (gtk_widget_hide), NULL);
 	g_signal_connect (G_OBJECT (totem->prefs), "delete-event",
-			G_CALLBACK (gtk_widget_hide), NULL);
+			G_CALLBACK (gtk_widget_hide_on_delete), NULL);
 
 	/* Auto-resize */
 	auto_resize = gconf_client_get_bool (totem->gc,
@@ -551,8 +553,8 @@ totem_setup_preferences (Totem *totem)
 
 	/* Media device */
 	item = glade_xml_get_widget (totem->xml, "tpw_device_combo");
-	mediadev = g_strdup (gconf_client_get_string
-		(totem->gc, GCONF_PREFIX"/mediadev", NULL));
+	mediadev = gconf_client_get_string
+		(totem->gc, GCONF_PREFIX"/mediadev", NULL);
 	if (mediadev == NULL || (strcmp (mediadev, "") == 0)
 			|| (strcmp (mediadev, "auto") == 0))
 	{
@@ -616,8 +618,6 @@ totem_setup_preferences (Totem *totem)
 
 	/* Visuals list */
 	list = bacon_video_widget_get_visuals_list (totem->bvw);
-	menu = gtk_menu_new ();
-	gtk_widget_show (menu);
 
 	visual = gconf_client_get_string (totem->gc,
 			GCONF_PREFIX"/visual", NULL);

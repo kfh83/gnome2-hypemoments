@@ -17,9 +17,14 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Cambridge, MA 02139, USA.
  */
 
+#ifndef BACON_RESIZE_H
+#define BACON_RESIZE_H
+
 #include <glib.h>
 
 gboolean bacon_resize_init (void);
 void bacon_resize (void);
 void bacon_restore (void);
+
+#endif /* BACON_RESIZE_H */
 

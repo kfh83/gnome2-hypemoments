@@ -75,6 +75,7 @@ foreach component : [
 	'gnome-utils',
 	'gpdf',
 	'gnome-media',
+	'totem',
 ]
 	subproject(component)
 endforeach

@@ -98,20 +98,22 @@ fake_event (TotemScrsaver *scr)
 static void
 totem_scrsaver_init (TotemScrsaver *scr)
 {
-	int a, b, c, d;
-
 	scr->priv = g_new0 (TotemScrsaverPrivate, 1);
 
 #ifdef HAVE_XTEST
-	XLockDisplay (GDK_DISPLAY());
-	scr->priv->have_xtest = XTestQueryExtension (GDK_DISPLAY(), &a, &b, &c, &d);
-	if(scr->priv->have_xtest == True)
 	{
-		scr->priv->keycode1 = XKeysymToKeycode (GDK_DISPLAY(), XK_Shift_L);
-		scr->priv->keycode2 = XKeysymToKeycode (GDK_DISPLAY(), XK_Control_L);
-		scr->priv->keycode = &scr->priv->keycode1;
+		int a, b, c, d;
+
+		XLockDisplay (GDK_DISPLAY());
+		scr->priv->have_xtest = XTestQueryExtension (GDK_DISPLAY(), &a, &b, &c, &d);
+		if(scr->priv->have_xtest == True)
+		{
+			scr->priv->keycode1 = XKeysymToKeycode (GDK_DISPLAY(), XK_Shift_L);
+			scr->priv->keycode2 = XKeysymToKeycode (GDK_DISPLAY(), XK_Control_L);
+			scr->priv->keycode = &scr->priv->keycode1;
+		}
+		XUnlockDisplay (GDK_DISPLAY());
 	}
-	XUnlockDisplay (GDK_DISPLAY());
 #endif /* HAVE_XTEST */
 }
 

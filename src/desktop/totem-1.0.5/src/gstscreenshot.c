@@ -1,4 +1,4 @@
-/* Small helper element for format conversion
+/* Small helper for converting video frames to GdkPixbuf
  * (c) 2004 Ronald Bultje <rbultje@ronald.bitfreak.net>
  *
  * This library is free software; you can redistribute it and/or
@@ -21,150 +21,90 @@
 #include "config.h"
 #endif
 
+#include <string.h>
 #include <gst/gst.h>
+#include <gst/video/video.h>
 #include "gstscreenshot.h"
 
-#define BVW_TYPE_FRAME_CONV \
-  (bvw_frame_conv_get_type ())
-#define BVW_FRAME_CONV(obj) \
-  (G_TYPE_CHECK_INSTANCE_CAST ((obj), BVW_TYPE_FRAME_CONV, BvwFrameConv))
-#define BVW_FRAME_CONV_CLASS(klass) \
-  (G_TYPE_CHECK_CLASS_CAST ((klass), BVW_TYPE_FRAME_CONV, BvwFrameConvClass))
-#define BVW_IS_FRAME_CONV(obj) \
-  (G_TYPE_CHECK_INSTANCE_TYPE ((obj), BVW_TYPE_FRAME_CONV))
-#define BVW_IS_FRAME_CONV_CLASS(obj) \
-  (G_TYPE_CHECK_CLASS_TYPE ((klass), BVW_TYPE_FRAME_CONV))
-
-typedef struct _BvwFrameConv {
-  GstElement parent;
-
-  GstPad *src;
-  GstBuffer *in, *out;
-} BvwFrameConv;
-
-typedef struct _BvwFrameConvClass {
-  GstElementClass klass;
-} BvwFrameConvClass;
-
-static GType	bvw_frame_conv_get_type	(void);
-static GstData *bvw_frame_conv_get	(GstPad * pad);
-static void	bvw_frame_conv_put	(GstElement * el,
-    GstBuffer * buf, GstPad * pad, gpointer data);
-
-GST_BOILERPLATE (BvwFrameConv, bvw_frame_conv, GstElement, GST_TYPE_ELEMENT);
-
-static void
-bvw_frame_conv_base_init (gpointer klass)
+GdkPixbuf *
+bvw_frame_conv_convert_sample (GstSample *sample)
 {
-  static GstElementDetails details = {
-    "Frame format conversion bin",
-    "General/Bin",
-    "Converts frames between colorspace formats",
-    "Ronald Bultje <rbultje@ronald.bitfreak.net>",
-  };
+  GstCaps *caps;
+  GstBuffer *buffer;
+  GstVideoInfo info;
+  GstVideoFrame frame;
+  GdkPixbuf *pixbuf;
+  gint width, height, y;
+  gint src_stride, dst_stride;
+  guint8 *src;
+  guchar *dst;
+  gsize row_bytes;
 
-  gst_element_class_set_details (klass, &details);
-}
+  g_return_val_if_fail (sample != NULL, NULL);
 
-static void
-bvw_frame_conv_class_init (BvwFrameConvClass * klass)
-{
-}
-
-static void
-bvw_frame_conv_init (BvwFrameConv * conv)
-{
-  conv->src = gst_pad_new ("src", GST_PAD_SRC);
-  gst_pad_use_explicit_caps (conv->src);
-  gst_pad_set_get_function (conv->src, bvw_frame_conv_get);
-  gst_element_add_pad (GST_ELEMENT (conv), conv->src);
-
-  conv->in = conv->out = NULL;
-}
-
-static GstData *
-bvw_frame_conv_get (GstPad * pad)
-{
-  BvwFrameConv *conv = BVW_FRAME_CONV (gst_pad_get_parent (pad));
-  GstData *ret;
-
-  if (conv->in) {
-    ret = GST_DATA (conv->in);
-    conv->in = NULL;
-  } else {
-    ret = GST_DATA (gst_event_new (GST_EVENT_EOS));
-    gst_element_set_eos (GST_ELEMENT (conv));
-  }
-
-  return ret;
-}
-
-static void
-bvw_frame_conv_put (GstElement * el,
-    GstBuffer * buf, GstPad * pad, gpointer data)
-{
-  BvwFrameConv *conv = BVW_FRAME_CONV (data);
-
-  g_assert (conv->out == NULL);
-  conv->out = gst_buffer_ref (buf);
-}
-
-GstBuffer *
-bvw_frame_conv_convert (GstBuffer * buf,
-    GstCaps * from, GstCaps * to)
-{
-  GstElement *pipe, *csp, *scl, *sink;
-  BvwFrameConv *conv;
-  GstBuffer *ret;
-
-  /* simple setup: source, colorspace, scale, sink */
-  pipe = gst_pipeline_new ("pipe");
-  conv = g_object_new (BVW_TYPE_FRAME_CONV, NULL);
-  gst_object_set_name (GST_OBJECT (conv), "conv");
-  csp = gst_element_factory_make ("ffmpegcolorspace", "csp");
-  scl = gst_element_factory_make ("videoscale", "scl");
-  sink = gst_element_factory_make ("fakesink", "sink");
-  g_object_set (G_OBJECT (sink), "signal-handoffs", TRUE, NULL);
-  if (!csp || !scl || !sink) {
-    g_warning ("missing elements, please fix installation");
+  caps = gst_sample_get_caps (sample);
+  buffer = gst_sample_get_buffer (sample);
+  if (caps == NULL || buffer == NULL)
     return NULL;
-  }
-  if (!gst_element_link_pads (GST_ELEMENT (conv),
-          "src", csp, "sink") ||
-      !gst_element_link_pads (csp, "src", scl, "sink") ||
-      !gst_element_link_pads_filtered (scl, "src",
-           sink, "sink", to)) {
-    g_warning ("link failed");
-    return NULL;
-  }
-  gst_bin_add_many (GST_BIN (pipe),
-      GST_ELEMENT (conv), csp, scl, sink, NULL);
-  g_signal_connect (sink, "handoff",
-      G_CALLBACK (bvw_frame_conv_put), conv);
-  conv->in = buf;
 
-  /* set to paused (ready for nego), set explicit caps
-   * on source and set caps on output. */
-  if (gst_element_set_state (GST_ELEMENT (pipe),
-          GST_STATE_PAUSED) != GST_STATE_SUCCESS ||
-      !gst_pad_set_explicit_caps (conv->src, from) ||
-      gst_element_set_state (GST_ELEMENT (pipe),
-          GST_STATE_PLAYING) != GST_STATE_SUCCESS) {
-    gst_object_unref (GST_OBJECT (pipe));
-    gst_buffer_unref (buf);
+  if (!gst_video_info_from_caps (&info, caps))
+    return NULL;
+
+  if (GST_VIDEO_INFO_FORMAT (&info) != GST_VIDEO_FORMAT_RGB)
+    return NULL;
+
+  width = GST_VIDEO_INFO_WIDTH (&info);
+  height = GST_VIDEO_INFO_HEIGHT (&info);
+  if (width <= 0 || height <= 0)
+    return NULL;
+
+  if (!gst_video_frame_map (&frame, &info, buffer, GST_MAP_READ))
+    return NULL;
+
+  pixbuf = gdk_pixbuf_new (GDK_COLORSPACE_RGB, FALSE, 8, width, height);
+  if (pixbuf == NULL) {
+    gst_video_frame_unmap (&frame);
     return NULL;
   }
 
-  /* iterate until we've got output */
-  while (conv->in != NULL || conv->out == NULL) {
-    if (!gst_bin_iterate (GST_BIN (pipe)))
-      break;
+  src = GST_VIDEO_FRAME_PLANE_DATA (&frame, 0);
+  src_stride = GST_VIDEO_FRAME_PLANE_STRIDE (&frame, 0);
+  dst = gdk_pixbuf_get_pixels (pixbuf);
+  dst_stride = gdk_pixbuf_get_rowstride (pixbuf);
+  row_bytes = (gsize) width * 3;
+
+  for (y = 0; y < height; y++) {
+    memcpy (dst + (gsize) y * (gsize) dst_stride,
+            src + (gsize) y * (gsize) src_stride,
+            row_bytes);
   }
-  ret = conv->out;
 
-  /* clean up */
-  gst_element_set_state (GST_ELEMENT (pipe), GST_STATE_NULL);
-  gst_object_unref (GST_OBJECT (pipe));
+  gst_video_frame_unmap (&frame);
 
-  return ret;
+  return pixbuf;
+}
+
+GdkPixbuf *
+bvw_frame_conv_get_pixbuf (GstElement *play)
+{
+  GstCaps *caps;
+  GstSample *sample = NULL;
+  GdkPixbuf *pixbuf;
+
+  g_return_val_if_fail (GST_IS_ELEMENT (play), NULL);
+
+  caps = gst_caps_new_simple ("video/x-raw",
+                              "format", G_TYPE_STRING, "RGB",
+                              "pixel-aspect-ratio", GST_TYPE_FRACTION, 1, 1,
+                              NULL);
+  g_signal_emit_by_name (play, "convert-sample", caps, &sample);
+  gst_caps_unref (caps);
+
+  if (sample == NULL)
+    return NULL;
+
+  pixbuf = bvw_frame_conv_convert_sample (sample);
+  gst_sample_unref (sample);
+
+  return pixbuf;
 }

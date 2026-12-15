@@ -45,7 +45,7 @@ struct BaconVideoWidgetPropertiesClass {
 	GtkVBoxClass parent_class;
 };
 
-GtkType bacon_video_widget_properties_get_type		(void);
+GType bacon_video_widget_properties_get_type		(void);
 GtkWidget *bacon_video_widget_properties_new		(void);
 
 void bacon_video_widget_properties_update		(BaconVideoWidgetProperties *props,

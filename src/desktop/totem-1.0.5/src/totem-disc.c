@@ -181,8 +181,7 @@ cd_cache_get_dev_from_volumes (GnomeVFSVolumeMonitor *mon, const char *device,
     }
     g_free (pdev2);
   }
-  g_list_foreach (or, (GFunc) gnome_vfs_volume_unref, NULL);
-  g_list_free (or);
+  g_list_free_full (or, (GDestroyNotify) gnome_vfs_volume_unref);
 
   return found;
 }
@@ -232,10 +231,9 @@ cd_cache_get_dev_from_drives (GnomeVFSVolumeMonitor *mon, const char *device,
     }
     g_free (pdev2);
   }
-  g_list_foreach (or, (GFunc) gnome_vfs_drive_unref, NULL);
-  g_list_free (or);
+  g_list_free_full (or, (GDestroyNotify) gnome_vfs_drive_unref);
 
-  *d = drive;
+  *d = found ? drive : NULL;
 
   return found;
 }
@@ -284,6 +282,7 @@ cd_cache_new (const char *dev,
     g_set_error (error, 0, 0,
 	_("Failed to find mountpoint for device %s in /etc/fstab"),
 	device);
+    g_free (device);
     return NULL;
   }
 
@@ -644,8 +643,10 @@ totem_cd_detect_type_with_url (const char *device,
     return MEDIA_TYPE_ERROR;
 
   type = cd_cache_disc_is_cdda (cache, error);
-  if (type == MEDIA_TYPE_ERROR && *error != NULL)
+  if (type == MEDIA_TYPE_ERROR && error != NULL && *error != NULL) {
+    cd_cache_free (cache);
     return type;
+  }
 
   if ((type == MEDIA_TYPE_DATA || type == MEDIA_TYPE_ERROR) &&
       (type = cd_cache_disc_is_vcd (cache, error)) == MEDIA_TYPE_DATA &&

@@ -86,7 +86,10 @@ totem_gromit_ensure_config_file (void)
 		return;
 	}
 
-	write (fd, DEFAULT_CONFIG, sizeof (DEFAULT_CONFIG));
+	if (write (fd, DEFAULT_CONFIG, sizeof (DEFAULT_CONFIG) - 1) < 0) {
+		close (fd);
+		return;
+	}
 	close (fd);
 }
 
@@ -157,8 +160,6 @@ totem_gromit_toggle (void)
 			return;
 		}
 	} else if (id == -1) { /* Started but disabled */
-		g_source_remove (id);
-		id = -1;
 		launch (toggle_cmd);
 	} else {
 		/* Started and visible */

@@ -124,7 +124,7 @@ static const char *subtitle_ext[] = {
 char *
 totem_uri_get_subtitle_uri (const char *uri)
 {
-	char *suffix, *subtitle, *full;
+	char *suffix, *subtitle;
 	guint len, i;
 
 	if (g_str_has_prefix (uri, "file://") == FALSE) {
@@ -136,11 +136,10 @@ totem_uri_get_subtitle_uri (const char *uri)
 	}
 
 	len = strlen (uri);
-	if (uri[len-4] != '.') {
+	if (len < 4 || uri[len-4] != '.') {
 		return NULL;
 	}
 
-	full = NULL;
 	subtitle = g_strdup (uri);
 	suffix = subtitle + len - 4;
 	for (i = 0; i < G_N_ELEMENTS(subtitle_ext) ; i++) {
@@ -190,6 +189,7 @@ totem_uri_escape_for_display (const char *uri)
 		return tmp;
 	}
 
+	g_free (disp);
 	return g_strdup (uri);
 }
 

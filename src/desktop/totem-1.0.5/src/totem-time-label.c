@@ -4,7 +4,7 @@
 #include "video-utils.h"
 
 static void totem_time_label_class_init (TotemTimeLabelClass *class);
-static void totem_time_label_init       (TotemTimeLabel      *label);
+static void totem_time_label_finalize   (GObject             *object);
 
 struct TotemTimeLabelPrivate {
 	gint64 time;
@@ -40,13 +40,24 @@ totem_time_label_new (void)
 }
 
 static void
+totem_time_label_finalize (GObject *object)
+{
+	TotemTimeLabel *label = TOTEM_TIME_LABEL (object);
+
+	g_free (label->priv);
+	label->priv = NULL;
+
+	if (G_OBJECT_CLASS (parent_class)->finalize != NULL)
+		G_OBJECT_CLASS (parent_class)->finalize (object);
+}
+
+static void
 totem_time_label_class_init (TotemTimeLabelClass *klass)
 {
-	GtkWidgetClass *widget_class;
+	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
-	
-	widget_class = GTK_WIDGET_CLASS (klass);
+	object_class->finalize = totem_time_label_finalize;
 }
 
 void

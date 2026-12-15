@@ -58,8 +58,6 @@
 #include "totem-interface.h"
 #include "video-utils.h"
 
-#include "egg-recent-view.h"
-
 #include "totem.h"
 #include "totem-private.h"
 #include "totem-preferences.h"
@@ -92,6 +90,8 @@
 
 #define BVW_VBOX_BORDER_WIDTH 1
 
+#define TOTEM_MAX_RECENT 5
+
 static const GtkTargetEntry target_table[] = {
 	{ "text/uri-list", 0, 0 },
 	{ "_NETSCAPE_URL", 0, 1 },
@@ -116,6 +116,7 @@ static gboolean totem_is_fullscreen (Totem *totem);
 static void play_pause_set_label (Totem *totem, TotemStates state);
 static gboolean on_video_motion_notify_event (GtkWidget *widget, GdkEventMotion *event, Totem *totem);
 static void popup_timeout_remove (Totem *totem);
+static void totem_action_add_recent (Totem *totem, const char *filename);
 
 static void
 long_action (void)
@@ -128,7 +129,7 @@ void
 totem_action_error (const char *title, const char *reason, Totem *totem)
 {
 	totem_interface_error (title, reason,
-			GTK_WINDOW (totem->win));
+			totem ? GTK_WINDOW (totem->win) : NULL);
 }
 
 static void
@@ -136,7 +137,7 @@ totem_action_error_and_exit (const char *title,
 		const char *reason, Totem *totem)
 {
 	totem_interface_error_blocking (title, reason,
-			GTK_WINDOW (totem->win));
+			totem ? GTK_WINDOW (totem->win) : NULL);
 	totem_action_exit (totem);
 }
 
@@ -191,6 +192,15 @@ totem_action_exit (Totem *totem)
 				GCONF_PREFIX"/volume",
 				bacon_video_widget_get_volume (totem->bvw),
 				NULL);
+
+	if (totem->recent_manager != NULL && totem->recent_changed_id != 0)
+	{
+		g_signal_handler_disconnect (totem->recent_manager,
+				totem->recent_changed_id);
+		totem->recent_changed_id = 0;
+	}
+	g_list_free (totem->recent_menu_items);
+	totem->recent_menu_items = NULL;
 
 	if (totem->playlist)
 		gtk_widget_destroy (GTK_WIDGET (totem->playlist));
@@ -278,7 +288,7 @@ static void
 totem_action_eject (Totem *totem)
 {
 	GError *err = NULL;
-	char *cmd, *prefix;
+	char *cmd, *prefix, *mediadev;
 	const char *needle;
 
 	needle = strchr (totem->mrl, ':');
@@ -288,8 +298,12 @@ totem_action_eject (Totem *totem)
 	totem_playlist_clear_with_prefix (totem->playlist, prefix);
 	g_free (prefix);
 
-	cmd = g_strdup_printf ("eject %s", gconf_client_get_string
-			(totem->gc, GCONF_PREFIX"/mediadev", NULL));
+	mediadev = gconf_client_get_string (totem->gc, GCONF_PREFIX"/mediadev", NULL);
+	if (mediadev == NULL)
+		return;
+
+	cmd = g_strdup_printf ("eject %s", mediadev);
+	g_free (mediadev);
 	if (g_spawn_command_line_sync (cmd, NULL, NULL, NULL, &err) == FALSE)
 	{
 		totem_action_error (_("Totem could not eject the optical media."), err->message, totem);
@@ -920,7 +934,7 @@ totem_action_toggle_aspect_ratio (Totem *totem)
 {		
 	GtkWidget  *item;
 	int  tmp;
-	const char const *widgets[] = {
+	const char *const widgets[] = {
 		"tmw_aspect_ratio_auto_menu_item",
 		"tmw_aspect_ratio_square_menu_item",
 		"tmw_aspect_ratio_fbt_menu_item",
@@ -962,7 +976,7 @@ totem_action_drop_files (Totem *totem, GtkSelectionData *data,
 	GList *list, *p, *file_list;
 	gboolean cleared = FALSE;
 
-	list = gnome_vfs_uri_list_parse (data->data);
+	list = gnome_vfs_uri_list_parse ((const char *) data->data);
 
 	if (list == NULL)
 		return FALSE;
@@ -1139,20 +1153,24 @@ on_playlist_button_toggled (GtkToggleButton *button, Totem *totem)
 }
 
 static void
-on_recent_file_activate (EggRecentViewGtk *view, EggRecentItem *item,
-                         Totem *totem)
+on_recent_file_activate (GtkMenuItem *menu_item, Totem *totem)
 {
+	const char *stored_uri;
 	char *uri;
 	gboolean playlist_changed;
 	guint end;
 
-	uri = egg_recent_item_get_uri (item);
+	stored_uri = g_object_get_data (G_OBJECT (menu_item), "totem-recent-uri");
+	if (stored_uri == NULL)
+		return;
+
+	uri = g_strdup (stored_uri);
 
 	totem_signal_block_by_data (totem->playlist, totem);
 
 	end = totem_playlist_get_last (totem->playlist);
 	playlist_changed = totem_playlist_add_mrl (totem->playlist, uri, NULL);
-	egg_recent_model_add_full (totem->recent_model, item);
+	totem_action_add_recent (totem, uri);
 
 	totem_signal_unblock_by_data (totem->playlist, totem);
 
@@ -1448,14 +1466,26 @@ vol_cb (GtkWidget *widget, Totem *totem)
 static void
 totem_action_add_recent (Totem *totem, const char *filename)
 {
-	EggRecentItem *item;
+	GtkRecentData data;
+	const char *groups[] = { "Totem", NULL };
+	char *mime_type;
+
+	if (totem->recent_manager == NULL || filename == NULL)
+		return;
 
 	if (strstr (filename, "file:///") == NULL)
 		return;
 
-	item = egg_recent_item_new_from_uri (filename);
-	egg_recent_item_add_group (item, "Totem");
-	egg_recent_model_add_full (totem->recent_model, item);
+	mime_type = gnome_vfs_get_mime_type (filename);
+	memset (&data, 0, sizeof (data));
+	data.mime_type = mime_type ? mime_type : "application/octet-stream";
+	data.app_name = "totem";
+	data.app_exec = "totem %u";
+	data.groups = (char **) groups;
+	data.is_private = FALSE;
+
+	gtk_recent_manager_add_full (totem->recent_manager, filename, &data);
+	g_free (mime_type);
 }
 
 static void
@@ -1601,8 +1631,7 @@ on_open1_activate (GtkButton *button, Totem *totem)
 				filenames);
 		if (playlist_modified == FALSE)
 		{
-			g_slist_foreach (filenames, (GFunc) g_free, NULL);
-			g_slist_free (filenames);
+			g_slist_free_full (filenames, g_free);
 			continue;
 		}
 
@@ -1616,8 +1645,7 @@ on_open1_activate (GtkButton *button, Totem *totem)
 			path = g_path_get_dirname (filenames->data);
 		}
 
-		g_slist_foreach (filenames, (GFunc) g_free, NULL);
-		g_slist_free (filenames);
+		g_slist_free_full (filenames, g_free);
 
 		mrl = totem_playlist_get_current_mrl (totem->playlist);
 		totem_action_set_mrl_and_play (totem, mrl);
@@ -1994,7 +2022,7 @@ on_about1_activate (GtkButton *button, Totem *totem)
 	g_free (description);
 
 	if (pixbuf != NULL)
-		gdk_pixbuf_unref (pixbuf);
+		g_object_unref (pixbuf);
 
 	g_object_add_weak_pointer (G_OBJECT (totem->about),
 			(gpointer *)&totem->about);
@@ -2036,9 +2064,12 @@ on_take_screenshot1_activate (GtkButton *button, Totem *totem)
 	dialog = totem_screenshot_new (filename, pixbuf);
 	g_free (filename);
 
-	gtk_dialog_run (GTK_DIALOG (dialog));
-	gtk_widget_destroy (dialog);
-	gdk_pixbuf_unref (pixbuf);
+	if (dialog != NULL)
+	{
+		gtk_dialog_run (GTK_DIALOG (dialog));
+		gtk_widget_destroy (dialog);
+	}
+	g_object_unref (pixbuf);
 }
 
 static void
@@ -3418,6 +3449,132 @@ totem_time_display_create (void)
 	return widget;
 }
 
+static char *
+escape_underscores (const char *str)
+{
+	GString *escaped;
+	const char *p;
+
+	escaped = g_string_new (NULL);
+	for (p = str; *p != '\0'; p++)
+	{
+		if (*p == '_')
+			g_string_append_c (escaped, '_');
+		g_string_append_c (escaped, *p);
+	}
+
+	return g_string_free (escaped, FALSE);
+}
+
+static int
+recent_info_compare_mru (gconstpointer a, gconstpointer b)
+{
+	time_t ta = gtk_recent_info_get_modified ((GtkRecentInfo *) a);
+	time_t tb = gtk_recent_info_get_modified ((GtkRecentInfo *) b);
+
+	if (ta > tb)
+		return -1;
+	if (ta < tb)
+		return 1;
+	return 0;
+}
+
+static void
+totem_recent_update_menu (Totem *totem)
+{
+	GtkWidget *menu_item;
+	GtkWidget *menu;
+	GtkWidget *sep;
+	GList *children;
+	GList *items;
+	GList *filtered = NULL;
+	GList *l;
+	int pos;
+	guint count = 0;
+
+	if (totem->recent_manager == NULL || totem->xml == NULL)
+		return;
+
+	for (l = totem->recent_menu_items; l != NULL; l = l->next)
+		gtk_widget_destroy (GTK_WIDGET (l->data));
+	g_list_free (totem->recent_menu_items);
+	totem->recent_menu_items = NULL;
+
+	menu_item = glade_xml_get_widget (totem->xml, "tmw_menu_item_movie");
+	if (menu_item == NULL)
+		return;
+	menu = gtk_menu_item_get_submenu (GTK_MENU_ITEM (menu_item));
+	sep = glade_xml_get_widget (totem->xml, "tmw_menu_recent_separator");
+	if (menu == NULL || sep == NULL)
+		return;
+
+	children = gtk_container_get_children (GTK_CONTAINER (menu));
+	pos = g_list_index (children, sep);
+	g_list_free (children);
+	if (pos < 0)
+		return;
+
+	items = gtk_recent_manager_get_items (totem->recent_manager);
+	for (l = items; l != NULL; l = l->next)
+	{
+		GtkRecentInfo *info = l->data;
+
+		if (!gtk_recent_info_get_private_hint (info) &&
+		    gtk_recent_info_has_group (info, "Totem"))
+		{
+			filtered = g_list_prepend (filtered, info);
+		}
+	}
+
+	filtered = g_list_sort (filtered, recent_info_compare_mru);
+
+	for (l = filtered; l != NULL && count < TOTEM_MAX_RECENT; l = l->next)
+	{
+		GtkRecentInfo *info = l->data;
+		const char *uri = gtk_recent_info_get_uri (info);
+		const char *display_name = gtk_recent_info_get_display_name (info);
+		char *escaped;
+		char *label;
+		GtkWidget *item;
+
+		if (uri == NULL)
+			continue;
+
+		count++;
+		escaped = escape_underscores (display_name ? display_name : uri);
+		label = g_strdup_printf ("_%u. %s", count, escaped);
+
+		item = gtk_menu_item_new_with_mnemonic (label);
+		g_object_set_data_full (G_OBJECT (item), "totem-recent-uri",
+				g_strdup (uri), g_free);
+		g_signal_connect (item, "activate",
+				G_CALLBACK (on_recent_file_activate), totem);
+		gtk_widget_show (item);
+		gtk_menu_shell_insert (GTK_MENU_SHELL (menu), item, ++pos);
+		totem->recent_menu_items = g_list_prepend (totem->recent_menu_items, item);
+
+		g_free (label);
+		g_free (escaped);
+	}
+
+	if (count > 0)
+	{
+		GtkWidget *trailing_sep = gtk_separator_menu_item_new ();
+		gtk_widget_show (trailing_sep);
+		gtk_menu_shell_insert (GTK_MENU_SHELL (menu), trailing_sep, ++pos);
+		totem->recent_menu_items = g_list_prepend (totem->recent_menu_items, trailing_sep);
+	}
+
+	g_list_free (filtered);
+	g_list_free_full (items, (GDestroyNotify) gtk_recent_info_unref);
+}
+
+static void
+on_recent_manager_changed (GtkRecentManager *manager, Totem *totem)
+{
+	totem_recent_update_menu (totem);
+}
+
 static void
 totem_setup_recent (Totem *totem)
 {
@@ -3432,23 +3589,10 @@ totem_setup_recent (Totem *totem)
 	g_return_if_fail (menu != NULL);
 	g_return_if_fail (menu_item != NULL);
 
-	/* it would be better if we just filtered by mime-type, but there
-	 * doesn't seem to be an easy way to figure out which mime-types we
-	 * can handle */
-	totem->recent_model = egg_recent_model_new (EGG_RECENT_MODEL_SORT_MRU);
-
-	totem->recent_view = egg_recent_view_gtk_new (menu, menu_item);
-	egg_recent_view_gtk_show_icons (EGG_RECENT_VIEW_GTK
-			(totem->recent_view), FALSE);
-	egg_recent_model_set_limit (totem->recent_model, 5);
-	egg_recent_view_set_model (EGG_RECENT_VIEW (totem->recent_view),
-			totem->recent_model);
-	egg_recent_model_set_filter_groups (totem->recent_model,
-			"Totem", NULL);
-	egg_recent_view_gtk_set_trailing_sep (totem->recent_view, TRUE);
-
-	g_signal_connect (totem->recent_view, "activate",
-			G_CALLBACK (on_recent_file_activate), totem);
+	totem->recent_manager = gtk_recent_manager_get_default ();
+	totem->recent_changed_id = g_signal_connect (totem->recent_manager,
+			"changed", G_CALLBACK (on_recent_manager_changed), totem);
+	totem_recent_update_menu (totem);
 }
 
 static void
@@ -3492,8 +3636,6 @@ main (int argc, char **argv)
 		totem_action_error_and_exit (_("Could not initialise the thread-safe libraries."), _("Verify your system installation. Totem will now exit."), NULL);
 	}
 
-	g_thread_init (NULL);
-
 #ifdef HAVE_GTK_ONLY
 	gtk_init (&argc, &argv);
 #else
@@ -3504,6 +3646,7 @@ main (int argc, char **argv)
 			GNOME_PARAM_POPT_TABLE, totem_options_get_options (),
 			GNOME_PARAM_NONE);
 #endif /* HAVE_GTK_ONLY */
+	bacon_video_widget_init_backend (&argc, &argv);
 
 	g_set_application_name (_("Totem Movie Player"));
 	gnome_vfs_init ();

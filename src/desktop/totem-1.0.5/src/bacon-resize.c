@@ -27,50 +27,24 @@
 #include <X11/X.h>
 #include <X11/Xlib.h>
 #include <X11/Xproto.h>
-#include <X11/Xlib.h>
 
 #include <X11/extensions/xf86vmode.h>
 #include <X11/extensions/Xrandr.h>
 #include <X11/extensions/Xrender.h>
 
 /* XVidMode */
-XF86VidModeModeInfo **modelines;
-int nr_modeline;
+static XF86VidModeModeInfo **modelines = NULL;
 
 /* XRandR */
-XRRScreenConfiguration *xr_screen_conf;
-XRRScreenSize *xr_sizes;
-Rotation xr_current_rotation;
-SizeID xr_original_size;
+static XRRScreenConfiguration *xr_screen_conf = NULL;
+static Rotation xr_current_rotation;
+static SizeID xr_original_size;
 #endif
 
 gboolean
 bacon_resize_init (void)
 {
-#ifdef HAVE_XVIDMODE
-	int event_basep, error_basep, res;
-
-	//FIXME https://bugs.freedesktop.org/show_bug.cgi?id=1976
-	return FALSE;
-
-	XLockDisplay (GDK_DISPLAY());
-
-	res = XF86VidModeQueryExtension (GDK_DISPLAY(), &event_basep, &error_basep) || !XRRQueryExtension (GDK_DISPLAY(), &event_basep, &error_basep);
-
-	if (!res) {
-		XUnlockDisplay (GDK_DISPLAY());
-		return FALSE;
-	}
-
-	res = XF86VidModeGetAllModeLines (GDK_DISPLAY(), XDefaultScreen (GDK_DISPLAY()), &nr_modeline, &modelines);
-
-	xr_screen_conf = XRRGetScreenInfo (GDK_DISPLAY(), GDK_ROOT_WINDOW());
-
-	XUnlockDisplay (GDK_DISPLAY());
-
-	return TRUE;
-
-#endif /* HAVE_XVIDMODE */
+	/* Disabled upstream: https://bugs.freedesktop.org/show_bug.cgi?id=1976 */
 	return FALSE;
 }
 
@@ -81,6 +55,9 @@ bacon_resize (void)
 	int width, height, i, xr_nsize;
 	XRRScreenSize *xr_sizes;
 	gboolean found = FALSE;
+
+	if (modelines == NULL || xr_screen_conf == NULL)
+		return;
 
 	XLockDisplay (GDK_DISPLAY());
 
@@ -126,6 +103,9 @@ void
 bacon_restore (void)
 {
 #ifdef HAVE_XVIDMODE
+	if (xr_screen_conf == NULL)
+		return;
+
 	XLockDisplay (GDK_DISPLAY());
 	XRRSetScreenConfig (GDK_DISPLAY(),
 			xr_screen_conf,

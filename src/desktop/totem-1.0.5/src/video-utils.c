@@ -135,6 +135,7 @@ gdk_wmspec_change_state (gboolean   add,
 #define _NET_WM_STATE_ADD           1    /* add/set property */
 #define _NET_WM_STATE_TOGGLE        2    /* toggle property  */  
   
+  memset (&xev, 0, sizeof (xev));
   xev.xclient.type = ClientMessage;
   xev.xclient.serial = 0;
   xev.xclient.send_event = True;
@@ -194,7 +195,10 @@ void totem_create_symlinks (const char *orig, const char *dest)
 		return;
 
 	if (g_file_test (dest, G_FILE_TEST_IS_DIR) == FALSE)
+	{
+		g_dir_close (dir);
 		return;
+	}
 
 	name = g_dir_read_name (dir);
 	while (name != NULL)
@@ -206,7 +210,10 @@ void totem_create_symlinks (const char *orig, const char *dest)
 
 		/* We don't check the return value, that's normal,
 		 * we're very silent people */
-		symlink (orig_full, dest_full);
+		if (symlink (orig_full, dest_full) != 0)
+		{
+			/* ignored */
+		}
 
 		g_free (orig_full);
 		g_free (dest_full);
@@ -235,7 +242,7 @@ gboolean totem_display_is_local (void)
 
 	/* Get to the character after the colon */
 	work++;
-	if (work == NULL)
+	if (*work == '\0')
 		return TRUE;
 
 	if (sscanf (work, "%d.%d", &display, &screen) != 2)
@@ -270,8 +277,6 @@ totem_time_to_string (gint64 msecs)
 		/* minutes:seconds */
 		return g_strdup_printf ("%d:%02d", min, sec);
 	}
-
-	return NULL;
 }
 
 char *
@@ -327,7 +332,10 @@ cb_unset_size (gpointer data)
 {
   GtkWidget *widget = data;
 
-  gtk_widget_queue_resize_no_redraw (widget);
+  if (!GTK_OBJECT_FLAGS (widget) || !(GTK_OBJECT_FLAGS (widget) & GTK_IN_DESTRUCTION))
+    gtk_widget_queue_resize_no_redraw (widget);
+
+  g_object_unref (widget);
 
   return FALSE;
 }
@@ -342,8 +350,14 @@ cb_set_preferred_size (GtkWidget *widget, GtkRequisition *req,
   req->height = size->height;
 
   g_signal_handler_disconnect (widget, size->sig_id);
-  g_free (size);
+  g_object_ref (widget);
   g_idle_add (cb_unset_size, widget);
+}
+
+static void
+pref_size_free (gpointer data, GClosure *closure)
+{
+  g_free (data);
 }
 
 void
@@ -354,9 +368,11 @@ totem_widget_set_preferred_size (GtkWidget *widget, gint width,
 
   size->width = width;
   size->height = height;
-  size->sig_id = g_signal_connect (widget, "size-request",
-				   G_CALLBACK (cb_set_preferred_size),
-				   size);
+  size->sig_id = g_signal_connect_data (widget, "size-request",
+				        G_CALLBACK (cb_set_preferred_size),
+				        size,
+				        pref_size_free,
+				        0);
 
   gtk_widget_queue_resize (widget);
 }
@@ -366,6 +382,8 @@ totem_ratio_fits_screen (GdkWindow *video_window, int video_width,
 			 int video_height, gfloat ratio)
 {
 	GdkRectangle fullscreen_rect;
+	GdkScreen *screen;
+	int monitor;
 	int new_w, new_h;
 
 	if (video_width <= 0 || video_height <= 0)
@@ -374,11 +392,14 @@ totem_ratio_fits_screen (GdkWindow *video_window, int video_width,
 	new_w = video_width * ratio;
 	new_h = video_height * ratio;
 
-	gdk_screen_get_monitor_geometry (gdk_screen_get_default (),
-			gdk_screen_get_monitor_at_window
-			(gdk_screen_get_default (),
-			 video_window),
-			&fullscreen_rect);
+	screen = gdk_screen_get_default ();
+	if (screen == NULL)
+		return TRUE;
+
+	monitor = (video_window != NULL)
+		? gdk_screen_get_monitor_at_window (screen, video_window)
+		: 0;
+	gdk_screen_get_monitor_geometry (screen, monitor, &fullscreen_rect);
 
 	if (new_w > (fullscreen_rect.width - 128) ||
 			new_h > (fullscreen_rect.height - 128))

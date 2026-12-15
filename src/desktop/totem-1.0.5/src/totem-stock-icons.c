@@ -58,8 +58,11 @@ totem_get_icon_from_theme (const char *id, GtkIconSize size)
 	}
 
 	filename = gtk_icon_info_get_filename (icon);
-	pixbuf = gdk_pixbuf_new_from_file_at_size (filename,
-			width, height, NULL);
+	if (filename != NULL)
+		pixbuf = gdk_pixbuf_new_from_file_at_size (filename,
+				width, height, NULL);
+	else
+		pixbuf = gtk_icon_info_load_icon (icon, NULL);
 	gtk_icon_info_free (icon);
 
 	return pixbuf;
@@ -68,7 +71,7 @@ totem_get_icon_from_theme (const char *id, GtkIconSize size)
 static gboolean
 remove_value (gpointer key, GdkPixbuf *pixbuf, Totem *totem)
 {
-	gdk_pixbuf_unref (pixbuf);
+	g_object_unref (pixbuf);
 	return TRUE;
 }
 

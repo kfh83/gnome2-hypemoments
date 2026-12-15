@@ -1,4 +1,4 @@
-/* Small helper element for format conversion
+/* Small helper for converting video frames to GdkPixbuf
  * (c) 2004 Ronald Bultje <rbultje@ronald.bitfreak.net>
  *
  * This library is free software; you can redistribute it and/or
@@ -21,12 +21,12 @@
 #define __BVW_FRAME_CONV_H__
 
 #include <gst/gst.h>
+#include <gdk-pixbuf/gdk-pixbuf.h>
 
 G_BEGIN_DECLS
 
-GstBuffer *	bvw_frame_conv_convert	(GstBuffer *buf,
-					 GstCaps   *from,
-					 GstCaps   *to);
+GdkPixbuf *bvw_frame_conv_convert_sample (GstSample  *sample);
+GdkPixbuf *bvw_frame_conv_get_pixbuf     (GstElement *play);
 
 G_END_DECLS
 

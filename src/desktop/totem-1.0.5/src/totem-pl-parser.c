@@ -330,7 +330,10 @@ totem_pl_parser_write_pls (TotemPlParser *parser, GtkTreeModel *model,
 	success = write_string (handle, buf, error);
 	g_free (buf);
 	if (success == FALSE)
+	{
+		gnome_vfs_close (handle);
 		return FALSE;
+	}
 
 	buf = g_strdup_printf ("NumberOfEntries=%d\n", num_entries);
 	success = write_string (handle, buf, error);
@@ -479,11 +482,15 @@ totem_pl_parser_write_m3u (TotemPlParser *parser, GtkTreeModel *model,
 			char *relative;
 
 			relative = totem_pl_parser_relative (url, output);
-			buf = g_strdup_printf ("%s\n", relative);
+			buf = g_strdup_printf ("%s\n", relative ? relative : url);
 			g_free (relative);
 		}
 
-		success = write_string (handle, url, error);
+		g_free (url);
+		g_free (title);
+
+		success = write_string (handle, buf, error);
+		g_free (buf);
 
 		if (success == FALSE)
 		{
@@ -492,6 +499,7 @@ totem_pl_parser_write_m3u (TotemPlParser *parser, GtkTreeModel *model,
 		}
 	}
 
+	gnome_vfs_close (handle);
 	return TRUE;
 }
 
@@ -592,7 +600,8 @@ totem_pl_parser_finalize (GObject *object)
 	g_return_if_fail (object != NULL);
 	g_return_if_fail (parser->priv != NULL);
 
-	g_list_foreach (parser->priv->ignore_schemes, (GFunc) g_free, NULL);
+	g_list_free_full (parser->priv->ignore_schemes, g_free);
+	parser->priv->ignore_schemes = NULL;
 	g_free (parser->priv);
 	parser->priv = NULL;
 
@@ -977,7 +986,8 @@ parse_asx_entry (TotemPlParser *parser, char *base, xmlDocPtr doc,
 		xmlNodePtr parent, const char *pl_title)
 {
 	xmlNodePtr node;
-	char *title, *url, *fullpath;
+	xmlChar *title, *url;
+	char *fullpath;
 	gboolean retval = FALSE;
 
 	title = NULL;
@@ -988,38 +998,42 @@ parse_asx_entry (TotemPlParser *parser, char *base, xmlDocPtr doc,
 			continue;
 
 		/* ENTRY should only have one ref and one title nodes */
-		if (g_ascii_strcasecmp (node->name, "ref") == 0
-				|| g_ascii_strcasecmp (node->name, "entryref") == 0) {
-			url = xmlGetProp (node, "href");
+		if (g_ascii_strcasecmp ((const char *) node->name, "ref") == 0
+				|| g_ascii_strcasecmp ((const char *) node->name, "entryref") == 0) {
+			xmlFree (url);
+			url = xmlGetProp (node, BAD_CAST "href");
 			if (url == NULL)
-				url = xmlGetProp (node, "HREF");
+				url = xmlGetProp (node, BAD_CAST "HREF");
 			continue;
 		}
 
-		if (g_ascii_strcasecmp (node->name, "title") == 0)
-			title = xmlNodeListGetString(doc, node->children, 1);
+		if (g_ascii_strcasecmp ((const char *) node->name, "title") == 0) {
+			xmlFree (title);
+			title = xmlNodeListGetString (doc, node->children, 1);
+		}
 	}
 
 	if (url == NULL) {
-		g_free (title);
+		xmlFree (title);
 		return FALSE;
 	}
 
-	if (strstr ((char *)url, "://") == NULL && url[0] != '/') {
-		fullpath = g_strdup_printf ("%s/%s", base, url);
+	if (strstr ((const char *) url, "://") == NULL && url[0] != '/') {
+		fullpath = g_strdup_printf ("%s/%s", base, (const char *) url);
 	} else {
-		fullpath = g_strdup ((char *)url);
+		fullpath = g_strdup ((const char *) url);
 	}
 
 	/* .asx files can contain references to other .asx files */
 	if (totem_pl_parser_parse_internal (parser, fullpath) != TOTEM_PL_PARSER_RESULT_SUCCESS) {
 		totem_pl_parser_add_one_url (parser, fullpath,
-				(char *)title ? (char *)title : pl_title);
+				title ? (const char *) title : pl_title);
 	}
+	retval = TRUE;
 
 	g_free (fullpath);
-	g_free (title);
-	g_free (url);
+	xmlFree (title);
+	xmlFree (url);
 
 	return retval;
 }
@@ -1028,7 +1042,7 @@ static gboolean
 parse_asx_entries (TotemPlParser *parser, char *base, xmlDocPtr doc,
 		xmlNodePtr parent)
 {
-	char *title = NULL;
+	xmlChar *title = NULL;
 	xmlNodePtr node;
 	gboolean retval = FALSE;
 
@@ -1036,29 +1050,30 @@ parse_asx_entries (TotemPlParser *parser, char *base, xmlDocPtr doc,
 		if (node->name == NULL)
 			continue;
 
-		if (g_ascii_strcasecmp (node->name, "title") == 0) {
-			title = xmlNodeListGetString(doc, node->children, 1);
+		if (g_ascii_strcasecmp ((const char *) node->name, "title") == 0) {
+			xmlFree (title);
+			title = xmlNodeListGetString (doc, node->children, 1);
 		}
 
-		if (g_ascii_strcasecmp (node->name, "entry") == 0) {
+		if (g_ascii_strcasecmp ((const char *) node->name, "entry") == 0) {
 			/* Whee found an entry here, find the REF and TITLE */
-			if (parse_asx_entry (parser, base, doc, node, title) != FALSE)
+			if (parse_asx_entry (parser, base, doc, node, (const char *) title) != FALSE)
 				retval = TRUE;
 		}
-		if (g_ascii_strcasecmp (node->name, "entryref") == 0) {
+		if (g_ascii_strcasecmp ((const char *) node->name, "entryref") == 0) {
 			/* Found an entryref, give the parent instead of the
 			 * children to the parser */
-			if (parse_asx_entry (parser, base, doc, parent, title) != FALSE)
+			if (parse_asx_entry (parser, base, doc, parent, (const char *) title) != FALSE)
 				retval = TRUE;
 		}
-		if (g_ascii_strcasecmp (node->name, "repeat") == 0) {
+		if (g_ascii_strcasecmp ((const char *) node->name, "repeat") == 0) {
 			/* Repeat at the top-level */
 			if (parse_asx_entries (parser, base, doc, node) != FALSE)
 				retval = TRUE;
 		}
 	}
 
-	g_free (title);
+	xmlFree (title);
 
 	return retval;
 }
@@ -1138,7 +1153,7 @@ parse_smil_entry (TotemPlParser *parser, char *base, xmlDocPtr doc,
 		xmlNodePtr parent)
 {
 	xmlNodePtr node;
-	char *title, *url;
+	xmlChar *title, *url;
 	gboolean retval = FALSE;
 
 	title = NULL;
@@ -1150,18 +1165,20 @@ parse_smil_entry (TotemPlParser *parser, char *base, xmlDocPtr doc,
 			continue;
 
 		/* ENTRY should only have one ref and one title nodes */
-		if (g_ascii_strcasecmp (node->name, "video") == 0) {
-			url = xmlGetProp (node, "src");
-			title = xmlGetProp (node, "title");
+		if (g_ascii_strcasecmp ((const char *) node->name, "video") == 0) {
+			url = xmlGetProp (node, BAD_CAST "src");
+			title = xmlGetProp (node, BAD_CAST "title");
 
 			if (url != NULL) {
 				if (parse_smil_video_entry (parser,
-						base, url, title) != FALSE)
+						base, (char *) url, (char *) title) != FALSE)
 					retval = TRUE;
 			}
 
-			g_free (title);
-			g_free (url);
+			xmlFree (title);
+			xmlFree (url);
+			title = NULL;
+			url = NULL;
 		} else {
 			if (parse_smil_entry (parser,
 						base, doc, node) != FALSE)
@@ -1183,7 +1200,7 @@ parse_smil_entries (TotemPlParser *parser, char *base, xmlDocPtr doc,
 		if (node->name == NULL)
 			continue;
 
-		if (g_ascii_strcasecmp (node->name, "body") == 0) {
+		if (g_ascii_strcasecmp ((const char *) node->name, "body") == 0) {
 			if (parse_smil_entry (parser, base,
 						doc, node) != FALSE)
 				retval = TRUE;
@@ -1217,7 +1234,7 @@ totem_pl_parser_add_smil (TotemPlParser *parser, const char *url, gpointer data)
 	/* If the document has no root, or no name */
 	if(!doc || !doc->children
 			|| !doc->children->name
-			|| g_ascii_strcasecmp (doc->children->name,
+			|| g_ascii_strcasecmp ((const char *) doc->children->name,
 				"smil") != 0) {
 		if (doc != NULL)
 			xmlFreeDoc (doc);
@@ -1354,12 +1371,12 @@ totem_pl_parser_add_directory (TotemPlParser *parser, const char *url,
 
 		if (totem_pl_parser_parse_internal (parser, fullpath) != TOTEM_PL_PARSER_RESULT_SUCCESS)
 			totem_pl_parser_add_one_url (parser, fullpath, NULL);
+		g_free (fullpath);
 
 		l = l->next;
 	}
 
-	g_list_foreach (list, (GFunc) gnome_vfs_file_info_unref, NULL);
-	g_list_free (list);
+	g_list_free_full (list, (GDestroyNotify) gnome_vfs_file_info_unref);
 
 	return TOTEM_PL_PARSER_RESULT_SUCCESS;
 }
@@ -1367,6 +1384,8 @@ totem_pl_parser_add_directory (TotemPlParser *parser, const char *url,
 /* These ones need a special treatment, mostly parser formats */
 static PlaylistTypes special_types[] = {
 	{ "audio/x-mpegurl", totem_pl_parser_add_m3u },
+	{ "audio/mpegurl", totem_pl_parser_add_m3u },
+	{ "application/vnd.apple.mpegurl", totem_pl_parser_add_m3u },
 	{ "audio/playlist", totem_pl_parser_add_m3u },
 	{ "audio/x-ms-asx", totem_pl_parser_add_asx },
 	{ "audio/x-scpls", totem_pl_parser_add_pls },
@@ -1441,6 +1460,7 @@ totem_pl_parser_ignore (TotemPlParser *parser, const char *url)
 static TotemPlParserResult
 totem_pl_parser_parse_internal (TotemPlParser *parser, const char *url)
 {
+	char *owned_mime;
 	const char *mimetype;
 	guint i;
 	gpointer data = NULL;
@@ -1452,12 +1472,15 @@ totem_pl_parser_parse_internal (TotemPlParser *parser, const char *url)
 	if (totem_pl_parser_ignore (parser, url) != FALSE)
 		return TOTEM_PL_PARSER_RESULT_UNHANDLED;
 
-	mimetype = gnome_vfs_get_mime_type (url);
+	owned_mime = gnome_vfs_get_mime_type (url);
+	mimetype = owned_mime;
 	if (!mimetype)
 		mimetype = my_gnome_vfs_get_mime_type_with_data (url, &data);
 
-	if (mimetype == NULL)
+	if (mimetype == NULL) {
+		g_free (data);
 		return TOTEM_PL_PARSER_RESULT_UNHANDLED;
+	}
 
 	parser->priv->recurse_level++;
 
@@ -1465,6 +1488,7 @@ totem_pl_parser_parse_internal (TotemPlParser *parser, const char *url)
 		if (strcmp (special_types[i].mimetype, mimetype) == 0) {
 			ret = (* special_types[i].func) (parser, url, data);
 			g_free (data);
+			data = NULL;
 			break;
 		}
 	}
@@ -1476,9 +1500,13 @@ totem_pl_parser_parse_internal (TotemPlParser *parser, const char *url)
 			}
 			ret = (* dual_types[i].func) (parser, url, data);
 			g_free (data);
+			data = NULL;
 			break;
 		}
 	}
+
+	g_free (data);
+	g_free (owned_mime);
 
 	parser->priv->recurse_level--;
 

@@ -37,14 +37,12 @@ struct BaconVideoWidgetPropertiesPrivate
 	GtkWidget *vbox;
 };
 
-static GtkWidgetClass *parent_class = NULL;
-
 static void bacon_video_widget_properties_class_init
 	(BaconVideoWidgetPropertiesClass *class);
 static void bacon_video_widget_properties_init
 	(BaconVideoWidgetProperties *props);
 
-G_DEFINE_TYPE(BaconVideoWidgetProperties, bacon_video_widget_properties, GTK_TYPE_VBOX)
+G_DEFINE_TYPE (BaconVideoWidgetProperties, bacon_video_widget_properties, GTK_TYPE_VBOX)
 
 static void
 bacon_video_widget_properties_init (BaconVideoWidgetProperties *props)
@@ -61,10 +59,17 @@ bacon_video_widget_properties_finalize (GObject *object)
 
 	g_return_if_fail (object != NULL);
 
-	g_object_unref (props->priv->xml);
+	if (props->priv != NULL) {
+		if (props->priv->xml != NULL) {
+			g_object_unref (props->priv->xml);
+			props->priv->xml = NULL;
+		}
+		g_free (props->priv);
+		props->priv = NULL;
+	}
 
-	if (G_OBJECT_CLASS (parent_class)->finalize != NULL) {
-		(* G_OBJECT_CLASS (parent_class)->finalize) (object);
+	if (G_OBJECT_CLASS (bacon_video_widget_properties_parent_class)->finalize != NULL) {
+		(* G_OBJECT_CLASS (bacon_video_widget_properties_parent_class)->finalize) (object);
 	}
 }
 
@@ -156,7 +161,7 @@ bacon_video_widget_properties_set_from_current
 	bacon_video_widget_get_metadata (BACON_VIDEO_WIDGET (bvw),
 			BVW_INFO_DURATION, &value);
 	string = totem_time_to_string_text
-		(g_value_get_int (&value) * 1000);
+		((gint64) g_value_get_int (&value) * 1000);
 	bacon_video_widget_properties_set_label (props, "duration", string);
 	g_free (string);
 	g_value_unset (&value);
@@ -285,8 +290,6 @@ bacon_video_widget_properties_new (void)
 static void
 bacon_video_widget_properties_class_init (BaconVideoWidgetPropertiesClass *klass)
 {
-	parent_class = gtk_type_class (gtk_vbox_get_type ());
-
 	G_OBJECT_CLASS (klass)->finalize = bacon_video_widget_properties_finalize;
 }
 
