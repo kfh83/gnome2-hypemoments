@@ -12,6 +12,5 @@ ui_files += files('GNOME_AccessxApplet.xml')
 manuals += {'accessx-status': 'accessx-status/docs'}
 install_subdir('pixmaps',
 	install_dir: pixmapdir / 'accessx-status-applet',
-	exclude_files: 'ax-applet.png',
 	strip_directory: true,
 )
