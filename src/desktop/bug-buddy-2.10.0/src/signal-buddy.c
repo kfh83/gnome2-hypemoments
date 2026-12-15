@@ -2,11 +2,12 @@
 
 typedef struct _SignalSource SignalSource;
 struct _SignalSource {
-	GSource     source;
+	GSource       source;
 
-	gint8       signal;
-	guint8      index;
-	guint8      shift;
+	BBSignalFunc  func;
+	gint8         signal;
+	guint8        index;
+	guint8        shift;
 };
 
 static	guint32	signals_notified[8] = { 0, 0, 0, 0, 0, 0, 0, 0 };
@@ -17,7 +18,7 @@ bb_signal_prepare (GSource  *source,
 {
 	SignalSource *ss = (SignalSource *)source;
 
-	return signals_notified[ss->index] & (1 << ss->shift);
+	return (signals_notified[ss->index] & (1U << ss->shift)) != 0;
 }
 
 static gboolean
@@ -25,7 +26,7 @@ bb_signal_check (GSource *source)
 {
 	SignalSource *ss = (SignalSource *)source;
 
-	return signals_notified[ss->index] & (1 << ss->shift);
+	return (signals_notified[ss->index] & (1U << ss->shift)) != 0;
 }
 
 static gboolean
@@ -35,15 +36,21 @@ bb_signal_dispatch (GSource     *source,
 {
 	SignalSource *ss = (SignalSource *)source;
 
-	signals_notified[ss->index] &= ~(1 << ss->shift);
+	signals_notified[ss->index] &= ~(1U << ss->shift);
 
-	return ((BBSignalFunc)callback) (ss->signal, user_data);
+	if (!ss->func)
+		return FALSE;
+
+	return ss->func (ss->signal, user_data);
 }
 
 static GSourceFuncs signal_funcs = {
 	bb_signal_prepare,
 	bb_signal_check,
-	bb_signal_dispatch
+	bb_signal_dispatch,
+	NULL,
+	NULL,
+	NULL
 };
 
 guint
@@ -64,21 +71,26 @@ bb_signal_add_full (gint           priority,
 	GSource *source;
 	SignalSource *ss;
 	guint s = 128 + signal;
+	guint id;
 
 	g_return_val_if_fail (function != NULL, 0);
 
 	source = g_source_new (&signal_funcs, sizeof (SignalSource));
 	ss = (SignalSource *)source;
 
+	ss->func = function;
 	ss->signal = signal;
 	ss->index = s / 32;
 	ss->shift = s % 32;
 
 	g_source_set_priority (source, priority);
-	g_source_set_callback (source, (GSourceFunc)function, data, destroy);
+	g_source_set_callback (source, NULL, data, destroy);
 	g_source_set_can_recurse (source, TRUE);
 
-	return g_source_attach (source, NULL);
+	id = g_source_attach (source, NULL);
+	g_source_unref (source);
+
+	return id;
 }
 
 void
@@ -90,5 +102,5 @@ bb_signal_notify (gint8 signal)
 	index = s / 32;
 	shift = s % 32;
 
-	signals_notified[index] |= 1 << shift;
+	signals_notified[index] |= 1U << shift;
 }

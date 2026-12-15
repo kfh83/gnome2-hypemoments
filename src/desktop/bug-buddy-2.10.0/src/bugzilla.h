@@ -156,9 +156,11 @@ void load_bugzillas (void);
 void load_bugzilla_xml (void);
 
 void products_list_load (void);
+void update_version_menu (BugzillaProduct *prod);
 void bugzilla_product_add_components_to_clist (BugzillaProduct *product);
 
 gboolean bugzilla_add_mostfreq (BugzillaBTS *bts);
+gboolean open_mostfreq_bug (const char *path_str);
 
 char *generate_email_text (gboolean include_headers);
 

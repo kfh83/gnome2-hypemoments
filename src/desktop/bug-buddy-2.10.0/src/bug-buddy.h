@@ -148,10 +148,6 @@ typedef struct {
 	GnomeCanvasItem *side_image;
 
 	/* throbber */
-#if 0
-	GnomeCanvasItem *throbber;
-	GdkPixbuf *throbber_pb;
-#endif
 
 	char              *bts_file;
 
@@ -267,5 +263,7 @@ void  buddy_set_text_widget (GtkWidget *w, const char *s);
 
 void gconf_buddy_connect_string (const char *key, const char *opt_widget);
 void gconf_buddy_connect_bool   (const char *key, const char *opt_widget);
+
+void init_gconf_stuff (void);
 
 #endif /* __bug_buddy_h__ */

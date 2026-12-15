@@ -65,6 +65,7 @@ foreach component : [
 	'gcalctool',
 	'gucharmap',
 	'zenity',
+	'bug-buddy',
 ]
 	subproject(component)
 endforeach

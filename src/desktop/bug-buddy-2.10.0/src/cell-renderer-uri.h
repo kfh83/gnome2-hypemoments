@@ -27,6 +27,7 @@ typedef struct {
 } CellRendererUriClass;
 
 GType cell_renderer_uri_get_type (void);
+GtkCellRenderer *cell_renderer_uri_new (void);
 
 G_END_DECLS
 

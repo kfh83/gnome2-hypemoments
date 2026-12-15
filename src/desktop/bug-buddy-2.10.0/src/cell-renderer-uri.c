@@ -5,8 +5,6 @@
 #include "bugzilla.h"
 
 #include <libgnome/gnome-i18n.h>
-#include <libgnome/gnome-macros.h>
-#include <libgnome/gnome-url.h>
 
 enum {
 	PROP_0,
@@ -21,8 +19,7 @@ enum {
 
 static guint uri_cell_signals[LAST_SIGNAL] = { 0 };
 
-GNOME_CLASS_BOILERPLATE (CellRendererUri, cell_renderer_uri, 
-			 GtkCellRendererText, GTK_TYPE_CELL_RENDERER_TEXT)
+G_DEFINE_TYPE (CellRendererUri, cell_renderer_uri, GTK_TYPE_CELL_RENDERER_TEXT)
 
 static void
 cell_renderer_uri_get_property (GObject    *object,
@@ -109,7 +106,9 @@ cell_renderer_uri_render (GtkCellRenderer *cell,
 		      "foreground", cru->shown ? "#840084" : "#0000ff",
 		      NULL);
 
-	GNOME_CALL_PARENT (GTK_CELL_RENDERER_CLASS, render, (cell, window, widget, background_area, cell_area, expose_area, flags));
+	if (GTK_CELL_RENDERER_CLASS (cell_renderer_uri_parent_class)->render)
+		GTK_CELL_RENDERER_CLASS (cell_renderer_uri_parent_class)->render (
+			cell, window, widget, background_area, cell_area, expose_area, flags);
 }
 
 static void
@@ -118,11 +117,12 @@ cell_renderer_uri_finalize (GObject *object)
 	CellRendererUri *cru = CELL_RENDERER_URI (object);
 	g_free (cru->uri);
 	cru->uri = NULL;
-	GNOME_CALL_PARENT (G_OBJECT_CLASS, finalize, (object));
+	if (G_OBJECT_CLASS (cell_renderer_uri_parent_class)->finalize)
+		G_OBJECT_CLASS (cell_renderer_uri_parent_class)->finalize (object);
 }
 
 static void
-cell_renderer_uri_instance_init (CellRendererUri *cru)
+cell_renderer_uri_init (CellRendererUri *cru)
 {
 	/* FIXME: get from style properties */
 	g_object_set (G_OBJECT (cru),
@@ -169,4 +169,10 @@ cell_renderer_uri_class_init (CellRendererUriClass *class)
 			      NULL, NULL,
 			      _bb_marshal_VOID__STRING,
 			      G_TYPE_NONE, 1, G_TYPE_STRING);
+}
+
+GtkCellRenderer *
+cell_renderer_uri_new (void)
+{
+	return g_object_new (TYPE_CELL_RENDERER_URI, NULL);
 }

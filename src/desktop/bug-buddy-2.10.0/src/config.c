@@ -78,7 +78,6 @@ init_gconf_stuff (void)
 
 	gchar *tmp;
 	GtkWidget *entry;
-	guint notify_id;
 
 	conf_client = gconf_client_get_default ();
 	gconf_client_add_dir (conf_client, "/apps/bug-buddy",
@@ -105,10 +104,11 @@ init_gconf_stuff (void)
 
 	tmp = gconf_client_get_string (conf_client,
 					"/apps/bug-buddy/mailer", NULL);
-	if (tmp!=NULL && tmp!="" && g_file_test (tmp, G_FILE_TEST_EXISTS)) {
+	if (tmp != NULL && *tmp != '\0' && g_file_test (tmp, G_FILE_TEST_EXISTS)) {
 		buddy_set_text ("email-sendmail-entry", tmp);
 		g_free (tmp);
 	} else {
+		g_free (tmp);
 		tmp = g_find_program_in_path ("sendmail");
 		if (tmp==NULL) {
 			if (g_file_test ("/usr/sbin/sendmail", G_FILE_TEST_EXISTS)) {
@@ -150,11 +150,11 @@ init_gconf_stuff (void)
 	g_signal_connect (G_OBJECT (entry), "activate",
 			  G_CALLBACK (config_entry_commit),
 			  NULL);
-	notify_id = gconf_client_notify_add (conf_client,
-					     "/apps/bug-buddy/name",
-					     entry_changed_notify,
-					     entry,
-					     NULL, NULL);
+	gconf_client_notify_add (conf_client,
+				 "/apps/bug-buddy/name",
+				 entry_changed_notify,
+				 entry,
+				 NULL, NULL);
 
 	entry = GET_WIDGET ("email-email-entry");
 	g_object_set_data (G_OBJECT (entry), "client", conf_client);
@@ -165,11 +165,11 @@ init_gconf_stuff (void)
 	g_signal_connect (G_OBJECT (entry), "activate",
 			  G_CALLBACK (config_entry_commit),
 			  NULL);
-	notify_id = gconf_client_notify_add (conf_client,
-					     "/apps/bug-buddy/email_address",
-					     entry_changed_notify,
-					     entry,
-					     NULL, NULL);
+	gconf_client_notify_add (conf_client,
+				 "/apps/bug-buddy/email_address",
+				 entry_changed_notify,
+				 entry,
+				 NULL, NULL);
 
 	entry = GET_WIDGET ("email-sendmail-entry");
 	g_object_set_data (G_OBJECT (entry), "client", conf_client);
@@ -180,11 +180,11 @@ init_gconf_stuff (void)
 	g_signal_connect (G_OBJECT (entry), "activate",
 			  G_CALLBACK (config_entry_commit),
 			  NULL);
-	notify_id = gconf_client_notify_add (conf_client,
-					     "/apps/bug-buddy/mailer",
-					     entry_changed_notify,
-					     entry,
-					     NULL, NULL);
+	gconf_client_notify_add (conf_client,
+				 "/apps/bug-buddy/mailer",
+				 entry_changed_notify,
+				 entry,
+				 NULL, NULL);
 
 	entry = GET_WIDGET ("email-file-entry");
 	g_object_set_data (G_OBJECT (entry), "client", conf_client);
@@ -195,11 +195,11 @@ init_gconf_stuff (void)
 	g_signal_connect (G_OBJECT (entry), "activate",
 			  G_CALLBACK (config_entry_commit),
 			  NULL);
-	notify_id = gconf_client_notify_add (conf_client,
-					     "/apps/bug-buddy/bugfile",
-					     entry_changed_notify,
-					     entry,
-					     NULL, NULL);
+	gconf_client_notify_add (conf_client,
+				 "/apps/bug-buddy/bugfile",
+				 entry_changed_notify,
+				 entry,
+				 NULL, NULL);
 
 
 }

@@ -32,10 +32,6 @@
 #include <math.h>
 #include <string.h>
 
-#if 0
-#include <libart_lgpl/libart.h>
-#endif
-
 #define d(x)
 
 static guint throbber_id = 0;
@@ -46,12 +42,6 @@ static void get_trace_from_pair (const gchar *app, const gchar *extra);
 static gint
 animate (gpointer data)
 {
-#if 0
-	double affine[6];
-
-	art_affine_rotate (affine, -36);
-	gnome_canvas_item_affine_relative (druid_data.throbber, affine);
-#endif
 
 	gtk_progress_bar_pulse (GTK_PROGRESS_BAR (GET_WIDGET ("gdb-progress")));
 	return TRUE;
@@ -147,7 +137,6 @@ get_trace_from_core (const gchar *core_file)
 	gchar *gdb_cmd;
 	gchar buf[1024];
 	gchar *binary = NULL;
-	int status;
 	FILE *f;
 
 	gdb_cmd = g_strdup_printf ("gdb --batch --core=%s", core_file);
@@ -178,7 +167,7 @@ get_trace_from_core (const gchar *core_file)
 		}
 	}
 
-	status = pclose(f);
+	pclose (f);
 
 	if (!binary) {
 		buddy_error (GET_WIDGET ("druid-window"),
@@ -306,7 +295,7 @@ get_trace_from_pair (const gchar *app, const gchar *extra)
 					       NULL, 
 					       &druid_data.fd, 
 					       NULL, &error)) {
-			buddy_error (GTK_WIDGET ("druid-window"),
+			buddy_error (GET_WIDGET ("druid-window"),
 				     _("There was an error running gdb:\n\n%s"),
 				     error->message);
 			g_error_free (error);

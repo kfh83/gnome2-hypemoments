@@ -1,7 +1,7 @@
 [Desktop Entry]
 Encoding=UTF-8
-_Name=Bug Report Tool
-_Comment=Report a bug in GNOME-based applications
+Name=Bug Report Tool
+Comment=Report a bug in GNOME-based applications
 Exec=bug-buddy
 Icon=bug-buddy.png
 Terminal=false

@@ -85,7 +85,7 @@ static const struct poptOption options[] = {
 	{ "core",        0, POPT_ARG_STRING, &popt_data.core_file,    0, N_("Core file from program"),             N_("FILE") },
 	{ "include",     0, POPT_ARG_STRING, &popt_data.include_file, 0, N_("Text file to include in the report"), N_("FILE") },
 	{ "kill",        0, POPT_ARG_INT,    &popt_data.kill,         0, N_("PID of the program to kill after the report"), N_("KILL") },
-	{ NULL } 
+	{ NULL, '\0', 0, NULL, 0, NULL, NULL }
 };
 
 void
@@ -447,7 +447,7 @@ init_gnome_version_stuff (void)
 	xmlDoc *doc;
 	char *xml_file;
 	xmlNode *node;
-	char *platform, *minor, *micro, *distributor, *date;
+	xmlChar *platform, *minor, *micro, *distributor, *date;
 
 
 	druid_data.gnome_version = g_getenv ("BUG_BUDDY_GNOME_VERSION");
@@ -463,29 +463,32 @@ init_gnome_version_stuff (void)
 	if (!doc)
 		return;
 
-	platform = minor = micro = distributor = NULL;
+	platform = minor = micro = distributor = date = NULL;
 	
 	for (node = xmlDocGetRootElement (doc)->children; node; node = node->next) {
-		if (!strcmp (node->name, "platform"))
+		if (!strcmp ((const char *) node->name, "platform"))
 			platform = xmlNodeGetContent (node);
-		else if (!strcmp (node->name, "minor"))
+		else if (!strcmp ((const char *) node->name, "minor"))
 			minor = xmlNodeGetContent (node);
-		else if (!strcmp (node->name, "micro"))
+		else if (!strcmp ((const char *) node->name, "micro"))
 			micro = xmlNodeGetContent (node);
-		else if (!strcmp (node->name, "distributor"))
+		else if (!strcmp ((const char *) node->name, "distributor"))
 			distributor = xmlNodeGetContent (node);
-		else if (!strcmp (node->name, "date"))
+		else if (!strcmp ((const char *) node->name, "date"))
 			date = xmlNodeGetContent (node);
 	}
 	
 	if (platform && minor && micro)
-		druid_data.gnome_platform_version = g_strdup_printf ("GNOME%s.%s.%s", platform, minor, micro);
+		druid_data.gnome_platform_version = g_strdup_printf ("GNOME%s.%s.%s",
+								     (const char *) platform,
+								     (const char *) minor,
+								     (const char *) micro);
   
 	if (distributor && *distributor)
-		druid_data.gnome_distributor = g_strdup (distributor);
+		druid_data.gnome_distributor = g_strdup ((const char *) distributor);
 	
 	if (date && *date)
-		druid_data.gnome_date = g_strdup (date);
+		druid_data.gnome_date = g_strdup ((const char *) date);
 
 	xmlFree (platform);
 	xmlFree (minor);
@@ -621,12 +624,11 @@ init_ui (void)
 	/* crearte lock tag for the email review page */
 	{
 		GtkTextBuffer *email_buffer;
-		GtkTextTag *tag;
 
 		email_buffer = gtk_text_view_get_buffer (GTK_TEXT_VIEW
 						(GET_WIDGET ("email-text")));
-		tag = gtk_text_buffer_create_tag (email_buffer, "lock_tag",
-						"editable", FALSE, NULL);
+		gtk_text_buffer_create_tag (email_buffer, "lock_tag",
+					    "editable", FALSE, NULL);
 	}
 
 

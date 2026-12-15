@@ -48,19 +48,7 @@ extern Phylum redhat_phy;
 extern Phylum turbolinux_phy;
 extern Phylum irix_phy;
 
-static Distribution distros[] = {
-	{ "Slackware",     "/etc/slackware-version",  &debian_phy },
-	{ "Debian",        "/etc/debian_version",     &debian_phy },
-	{ "Mandrake",      "/etc/mandrake-release",   &redhat_phy },
-	{ "TurboLinux",    "/etc/turbolinux-release", &turbolinux_phy },
-	{ "SuSE",          "/etc/SuSE-release",       &redhat_phy },
-	{ "Red Hat",       "/etc/redhat-release",     &redhat_phy },
-	{ "Fedora",        "/etc/fedora-release",     &redhat_phy },
-	{ "Gentoo",        "/etc/gentoo-release",     &redhat_phy },
-	{ "Solaris",       "/etc/release",  	      &redhat_phy },
-	{ "IRIX Freeware", "/bin/hinv",               &irix_phy },
-	{ NULL }
-};
-
+void get_distro_name_from_file (void);
+void get_distro_name (void);
 
 #endif /* __DISTRIBUTION_H__ */

@@ -72,17 +72,19 @@ bugzilla_product_insert_component (BugzillaProduct *prod, BugzillaComponent *com
 /* they aren't anymore, and my iconv on solaris isn't doing UTF-8 for
  * some reason */
 static char *
-gify (char *x)
+gify (xmlChar *x)
 {
 	char *g;
-	g = g_convert (x, strlen (x), "UTF-8", "ISO8859-1", NULL, NULL, NULL);
+	if (!x)
+		return NULL;
+	g = g_convert ((const char *) x, strlen ((const char *) x), "UTF-8", "ISO8859-1", NULL, NULL, NULL);
 	if (!g)
-		g = g_strdup (x);
+		g = g_strdup ((const char *) x);
 	xmlFree (x);
 	return g;
 }
 	
-#define XML_NODE_GET_PROP(node, name) (gify (xmlGetProp ((node), (name))))
+#define XML_NODE_GET_PROP(node, name) (gify (xmlGetProp ((node), BAD_CAST (name))))
 #define XML_NODE_GET_CONTENT(node)    (gify (xmlNodeGetContent ((node))))
 
 static void
@@ -98,17 +100,17 @@ load_mostfreq_xml (BugzillaBTS *bts, xmlDoc *doc)
 	for (prod = xmlDocGetRootElement (doc)->children; prod; prod = prod->next) {
 		d(g_print ("\t%s\n", prod->name));
 
-		if (strcmp (prod->name, "product"))
+		if (strcmp ((const char *) prod->name, "product"))
 			continue;
 
 		for (comp = prod->children; comp; comp = comp->next) {
 			d(g_print ("\t\t%s\n", comp->name));
-			if (strcmp (comp->name, "component"))
+			if (strcmp ((const char *) comp->name, "component"))
 				continue;
 
 			for (bug = comp->children; bug; bug = bug->next) {
 				d(g_print ("\t\t\t%s\n", bug->name));
-				if (strcmp (bug->name, "bug"))
+				if (strcmp ((const char *) bug->name, "bug"))
 					continue;
 				
 				bbug = g_new0 (BugzillaBug, 1);
@@ -120,9 +122,9 @@ load_mostfreq_xml (BugzillaBTS *bts, xmlDoc *doc)
 				for (node = bug->children; node; node = node->next) {
 					d(g_print ("\t\t\t\t%s\n", node->name));
 
-					if (!strcmp (node->name, "desc"))
+					if (!strcmp ((const char *) node->name, "desc"))
 						bbug->desc = XML_NODE_GET_CONTENT (node);
-					else if (!strcmp (node->name, "url"))
+					else if (!strcmp ((const char *) node->name, "url"))
 						bbug->url = XML_NODE_GET_CONTENT (node);
 				}
 				bts->bugs = g_slist_prepend (bts->bugs, bbug);
@@ -146,19 +148,19 @@ load_config_xml (BugzillaBTS *bts, xmlDoc *doc)
 
 	for (node = xmlDocGetRootElement (doc)->children; node; node = node->next) {
 		d(g_print ("\t%s\n", node->name));
-		if (!strcmp (node->name, bts->severity_node)) {
+		if (!strcmp ((const char *) node->name, bts->severity_node)) {
 			for (cur = node->children; cur; cur = cur->next) {
 				d(g_print ("\t\t%s\n", cur->name));
-				if (strcmp (cur->name, bts->severity_item))
+				if (strcmp ((const char *) cur->name, bts->severity_item))
 					continue;
 				bts->severities = g_slist_append (
 					bts->severities,
 					XML_NODE_GET_CONTENT (cur));
 			}
-		} else if (!strcmp (node->name, "opsys_list")) {
+		} else if (!strcmp ((const char *) node->name, "opsys_list")) {
 			for (cur = node->children; cur; cur = cur->next) {
 				d(g_print ("\t\t%s\n", cur->name));
-				if (strcmp (cur->name, "opsys"))
+				if (strcmp ((const char *) cur->name, "opsys"))
 					continue;
 				bts->opsys = g_slist_append (
 					bts->opsys,
@@ -185,10 +187,10 @@ load_products_xml (BugzillaBTS *bts, xmlDoc *doc)
 
 	for (node = xmlDocGetRootElement (doc)->children; node; node = node->next) {
 		d(g_print ("\t%s\n", node->name));
-		if (!strcmp (node->name, "product")) {
+		if (!strcmp ((const char *) node->name, "product")) {
 
-			tmp = xmlGetProp (node, "disallownew");
-			if (tmp && !strcmp(tmp, "1")) {
+			tmp = xmlGetProp (node, BAD_CAST "disallownew");
+			if (tmp && !strcmp ((const char *) tmp, "1")) {
 				xmlFree (tmp);
 				continue;
 			}
@@ -208,11 +210,11 @@ load_products_xml (BugzillaBTS *bts, xmlDoc *doc)
 
 			for (cur = node->children; cur; cur = cur->next) {
 				d(g_print ("\t\t%s\n", node->name));
-				if (!strcmp (cur->name, "component")) {
+				if (!strcmp ((const char *) cur->name, "component")) {
 					/* This is a workaround for bad generated products.xml
 					   We really need to strict validation on bugzilla side
 					   or rewrote the script generating products.xml*/
-					tmp = xmlGetProp (cur, "value");
+					tmp = xmlGetProp (cur, BAD_CAST "value");
 					if (!tmp) {
 						continue;
 					} 
@@ -224,7 +226,7 @@ load_products_xml (BugzillaBTS *bts, xmlDoc *doc)
 					comp->description = XML_NODE_GET_PROP (cur, "description");
 
 					bugzilla_product_insert_component (prod, comp);
-				} else if (!strcmp (cur->name, "version")) {
+				} else if (!strcmp ((const char *) cur->name, "version")) {
 					prod->versions = g_slist_append(prod->versions, XML_NODE_GET_PROP (cur, "value"));
 				}
 			}
@@ -233,32 +235,6 @@ load_products_xml (BugzillaBTS *bts, xmlDoc *doc)
 
 	xmlFreeDoc (doc);
 }
-
-#if 0
-static void
-print_comp (gpointer data, gpointer user_data)
-{
-	BugzillaComponent *comp = data;
-
-	g_print ("\t\t%s (%s)\n", comp->name, comp->description);
-}
-
-static void
-print_product (gpointer data, gpointer user_data)
-{
-	BugzillaProduct *prod = data;
-
-	g_print ("\t%s (%s)\n", prod->name, prod->description);
-
-	g_slist_foreach (prod->components, print_comp, NULL);
-}
-
-static void
-print_item (gpointer data, gpointer user_data)
-{
-	g_print ("\t%s\n", (char *)data);
-}
-#endif
 
 static int
 async_update (GnomeVFSAsyncHandle *handle, GnomeVFSXferProgressInfo *info, gpointer data)
@@ -277,7 +253,7 @@ async_update (GnomeVFSAsyncHandle *handle, GnomeVFSXferProgressInfo *info, gpoin
 		char *text_count;
 		if (info->file_index>0)
 			count++;
-		text_count = g_strdup_printf (_("%d of %d"), info->file_index, info->files_total);
+		text_count = g_strdup_printf (_("%lu of %lu"), info->file_index, info->files_total);
 		buddy_set_text ("progress-count", text_count);
 		g_free (text_count);
 		gtk_progress_bar_set_fraction (GTK_PROGRESS_BAR (GET_WIDGET ("progress-progress")), 
@@ -346,10 +322,7 @@ get_xml_file (BugzillaBTS *bts, const char *key, char md5[33], XMLFunc parse_fun
 {
 	BugzillaXMLFile *xmlfile;
 	char *localdir, *tmppath, *src_uri, *tmp_key;
-	guchar digest[16];
-	int res;
-	
-	gboolean need_to_download = FALSE;
+	guchar digest[16] = { 0 };
 	
 
 	src_uri = gnome_config_get_string (key);
@@ -378,7 +351,7 @@ get_xml_file (BugzillaBTS *bts, const char *key, char md5[33], XMLFunc parse_fun
 	
 	g_free (localdir);
 
-	if (!bts->md5s_downloaded || !md5 || md5=="") {
+	if (!bts->md5s_downloaded || !md5 || *md5 == '\0') {
 		g_free (src_uri);
 		return xmlfile;
 	}
@@ -569,18 +542,6 @@ load_bugzilla (const char *filename)
 	return bts;
 }
 
-#if 0
-void
-on_progress_cancel_clicked (GtkWidget *w, gpointer data)
-{
-	d(g_print ("clicked!!\n"));
-	gnome_vfs_async_cancel (druid_data.vfshandle);
-	d(g_print ("shaggy?\n"));
-	goto_product_page ();
-	d(g_print ("scooby dooby doo!\n"));
-}
-#endif
-
 static xmlDoc *
 load_bugzilla_xml_file (BugzillaXMLFile *xml_file)
 {
@@ -637,21 +598,6 @@ load_bugzilla_xml (void)
 	d(g_print ("loading xml..\n"));
 
 	g_hash_table_foreach (druid_data.bugzillas, (GHFunc)load_bugzilla_xml_cb, NULL);
-}
-
-static void
-p_string (GnomeVFSURI *uri, gpointer data)
-{
-	char *s;
-	
-	s = gnome_vfs_uri_to_string (uri, GNOME_VFS_URI_HIDE_NONE);
-	g_print ("\t%s\n", s);
-	g_free (s);
-
-	return;
-
-	/* reference ourselves to make gcc quiet */
-	p_string (NULL, NULL);
 }
 
 static void
@@ -765,7 +711,7 @@ open_mostfreq_bug (const char *path_str)
 		                                                                                           
 	path = gtk_tree_path_new_from_string (path_str);
 	gtk_tree_model_get_iter (GTK_TREE_MODEL (store), &iter, path);
-	g_free(path);
+	gtk_tree_path_free (path);
 					                                                                                           
 	gtk_tree_model_get_value (GTK_TREE_MODEL (store), &iter, MOSTFREQ_URL, &value);
 	d(g_print("Asked to go to %s\n", g_value_get_string (&value)));
@@ -895,7 +841,7 @@ load_bugzillas (void)
 
 	dir = opendir (BUDDY_DATADIR"/bugzilla/");
 	if (!dir) {
-		buddy_error (GTK_WIDGET ("druid-window"), 
+		buddy_error (GET_WIDGET ("druid-window"), 
 			     _("Bug Buddy could not open '%s'.\n"
 			       "Please make sure Bug Buddy was "
 			       "installed correctly.\n\n"
@@ -941,11 +887,6 @@ load_bugzillas (void)
 			       "Bug Buddy will now quit."));
 		exit (0);
 	}
-
-	d(g_print ("downloading:\n"));
-	d(g_list_foreach (druid_data.dlsources, (GFunc)p_string, NULL));
-	d(g_print ("to:\n"));
-	d(g_list_foreach (druid_data.dldests, (GFunc)p_string, NULL));
 }
 
 #define APPLET_REQUIREMENTS \
@@ -1084,7 +1025,7 @@ load_applets (GnomeIconTheme *git)
 	Bonobo_ServerInfo *info;
 	CORBA_Environment ev;
 	GSList *langs;
-	int i;
+	CORBA_unsigned_long i;
 
 	CORBA_exception_init (&ev);
 	info_list = bonobo_activation_query (APPLET_REQUIREMENTS, NULL, &ev);
@@ -1181,7 +1122,7 @@ load_applications (void)
 	GnomeIconTheme *git;
 	GSList         *all_applications;
 	GSList         *l;
-	const char     *prev_name;
+	char           *prev_name = NULL;
 	GError	       *error = NULL;
 
 	druid_data.program_to_application = g_hash_table_new (g_str_hash, g_str_equal);
@@ -1203,7 +1144,7 @@ load_applications (void)
 							 0, &error);
 		if (!ditem) {
 			if (error) {
-				g_warning ("Couldn't load %s: %s", desktop_entry_get_path (entry),
+				g_warning ("Couldn't load %s: %s", menu_tree_entry_get_desktop_file_path (entry),
 					   error->message);
 				g_error_free (error);
 				error = NULL;
@@ -1231,10 +1172,12 @@ load_applications (void)
 			gnome_desktop_item_get_string (ditem, GNOME_DESKTOP_ITEM_EXEC),
 			gnome_desktop_item_get_string (ditem, BUGZILLA_OTHER_BINARIES));
 		g_free (icon);
-		prev_name = menu_tree_entry_get_name (entry);
+		g_free (prev_name);
+		prev_name = g_strdup (menu_tree_entry_get_name (entry));
 		gnome_desktop_item_unref (ditem);	
 		menu_tree_entry_unref (entry);
 	}
+	g_free (prev_name);
 	g_slist_free (all_applications);
 
 	load_applets (git);
@@ -1346,24 +1289,13 @@ update_version_menu (BugzillaProduct *prod)
 
 
 
-static gboolean
-unselect (gpointer data)
-{
-	gtk_tree_selection_unselect_all (data);
-	return FALSE;
-}
-
 void
 products_list_load (void)
 {
-	BugzillaApplication *app;
 	GtkTreeView *view;
 	GtkListStore *store;
-	GtkTreeSelection *selection;
-	GtkTreeIter *iter = NULL;
 
 	view = GTK_TREE_VIEW (GET_WIDGET ("product-list"));
-	selection = gtk_tree_view_get_selection (view);
 	g_object_get (G_OBJECT (view), "model", &store, NULL);
 	gtk_list_store_clear (store);
 
@@ -1560,10 +1492,6 @@ generate_email_text (gboolean include_headers)
 		g_string_append_printf (email, "@product = %s\n", druid_data.product->name);
 		g_string_append_printf (email, "@component = %s\n", druid_data.component->name);
 		g_string_append_printf (email, "@version = %s\n", version);
-#if 0
-		g_string_append_printf (email, "@op_sys = %s\n", opsys);
-		g_string_append_printf (email, "@rep_platform = %s\n", platform);
-#endif
 		g_string_append_printf (email, "@severity = %s\n", severity);
 	}
 

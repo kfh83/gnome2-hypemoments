@@ -289,7 +289,7 @@ setup_sigchld_handler (AsyncXferData *xfer_data)
 static gboolean
 bb_write_buffer_to_fd (GtkWindow *parent, const char *wait_msg, int fd, int pid, const char *buffer, gssize buflen, GError **error)
 {
-	AsyncXferData xfer_data = { NULL };
+	AsyncXferData xfer_data = { 0 };
 
 	xfer_data.ioc = g_io_channel_unix_new (fd);
 
@@ -342,7 +342,7 @@ bb_write_buffer_to_fd (GtkWindow *parent, const char *wait_msg, int fd, int pid,
 		g_source_remove (xfer_data.timeout_id);
 
 	if (pid > 0)
-		waitpid (xfer_data.pid, NULL, NULL);
+		waitpid (xfer_data.pid, NULL, 0);
 
 	/* We wrote all the data if ioc is NULL */
 	if (xfer_data.ioc || xfer_data.cancelled)
@@ -448,52 +448,6 @@ bb_write_buffer_to_file (GtkWindow *parent, const char *wait_msg, const char *fi
 		g_set_error (error, BB_SAVE_ERROR, errno, " ");
 		goto out;
 	}
-
-#if 0
-	encoding_setting = gedit_prefs_manager_get_save_encoding ();
-
-	if (encoding_setting == GEDIT_SAVE_CURRENT_LOCALE_IF_POSSIBLE) {
-		GError *conv_error = NULL;
-		char* converted_file_contents = NULL;
-
-		gedit_debug (DEBUG_DOCUMENT, "Using current locale's encoding");
-
-		converted_file_contents = g_locale_from_utf8 (chars, -1, NULL, NULL, &conv_error);
-
-		if (conv_error != NULL) {
-			/* Conversion error */
-			g_error_free (conv_error);
-		} else {
-			g_free (chars);
-			chars = converted_file_contents;
-		}
-	} else {
-		if ((doc->priv->encoding != NULL) &&
-		    ((encoding_setting == GEDIT_SAVE_ORIGINAL_FILE_ENCODING_IF_POSSIBLE) ||
-		     (encoding_setting == GEDIT_SAVE_ORIGINAL_FILE_ENCODING_IF_POSSIBLE_NCL)))
-		{
-			GError *conv_error = NULL;
-			char* converted_file_contents = NULL;
-
-			gedit_debug (DEBUG_DOCUMENT, "Using encoding %s", doc->priv->encoding);
-
-			/* Try to convert it from UTF-8 to original encoding */
-			converted_file_contents = g_convert (chars, -1, 
-							     doc->priv->encoding, "UTF-8", 
-							     NULL, NULL, &conv_error); 
-
-			if (conv_error != NULL) {
-				/* Conversion error */
-				g_error_free (conv_error);
-			} else {
-				g_free (chars);
-				chars = converted_file_contents;
-			}
-		} else
-			gedit_debug (DEBUG_DOCUMENT, "Using UTF-8 (Null)");
-
-	}	    
-#endif
 
 	if (!bb_write_buffer_to_fd (parent, wait_msg, fd, -1, buffer, buflen, error)) {
 		unlink (temp_filename);

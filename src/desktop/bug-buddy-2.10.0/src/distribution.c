@@ -52,6 +52,20 @@ Phylum irix_phy = {
 	get_irix_version
 };
 
+static Distribution distros[] = {
+	{ "Slackware",     "/etc/slackware-version",  &debian_phy },
+	{ "Debian",        "/etc/debian_version",     &debian_phy },
+	{ "Mandrake",      "/etc/mandrake-release",   &redhat_phy },
+	{ "TurboLinux",    "/etc/turbolinux-release", &turbolinux_phy },
+	{ "SuSE",          "/etc/SuSE-release",       &redhat_phy },
+	{ "Red Hat",       "/etc/redhat-release",     &redhat_phy },
+	{ "Fedora",        "/etc/fedora-release",     &redhat_phy },
+	{ "Gentoo",        "/etc/gentoo-release",     &redhat_phy },
+	{ "Solaris",       "/etc/release",            &redhat_phy },
+	{ "IRIX Freeware", "/bin/hinv",               &irix_phy },
+	{ NULL,            NULL,                      NULL }
+};
+
 
 
 
@@ -61,7 +75,7 @@ DistroVersionFunc debian_ver = get_debian_version;
 DistroVersionFunc irix_ver =  get_irix_version;
 
 
-char *
+static char *
 get_line_from_fd (int fd)
 {
 	char buf[1024];
@@ -80,7 +94,7 @@ get_line_from_fd (int fd)
 	return g_strdup (buf);
 }
 
-char *
+static char *
 get_line_from_file (const char *filename)
 {
 	char *retval;

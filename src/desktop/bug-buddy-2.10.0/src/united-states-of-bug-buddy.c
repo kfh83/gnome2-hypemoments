@@ -37,21 +37,6 @@
 #include <sysexits.h>
 #include <sys/wait.h>
 
-#if 0
-static char *help_pages[] = {
-	"index.html",
-	"debug-info.html",
-	"description.html",
-	"updating.html",
-	"product.html",
-	"component.html",
-	"system-config.html",
-	"submit-report.html",
-	"summary.html",
-	NULL
-};
-#endif
-
 static char *state_title[] = {
 	N_("Welcome to Bug Buddy"),
 	N_("Collecting debug info"),
@@ -146,16 +131,17 @@ check_old_version (void)
 		return FALSE;
 	}
 
+	gboolean is_old;
 	gnome_date = g_date_new_dmy (day, month, year);
 	current_date = g_date_new ();
-	g_date_set_time (current_date, time (NULL));
+	g_date_set_time_t (current_date, time (NULL));
 	g_date_add_months (gnome_date, 6);
 
-	if (g_date_compare (gnome_date, current_date) < 0) {
-		return TRUE;
-	}
+	is_old = g_date_compare (gnome_date, current_date) < 0;
+	g_date_free (gnome_date);
+	g_date_free (current_date);
 
-	return FALSE;
+	return is_old;
 }
 
 void
@@ -261,35 +247,28 @@ on_druid_about_clicked (GtkWidget *button, gpointer data)
 					 ? translators : NULL), pixbuf);
 
 	if (pixbuf != NULL)
-		gdk_pixbuf_unref (pixbuf);
+		g_object_unref (pixbuf);
 	
 	g_signal_connect (G_OBJECT (about), "destroy",
 			  G_CALLBACK (gtk_widget_destroyed),
 			  &about);
 
-#if 0
-	{
-		GtkWidget *href;
-		href = gnome_href_new ("http://bug-buddy.org/",
-				       _("The lame Bug Buddy web page"));
-		gtk_box_pack_start (GTK_BOX (GNOME_DIALOG (about)->vbox),
-				    href, FALSE, FALSE, 0);
-		gtk_widget_show (href);
-	}
-#endif
 	gtk_window_set_transient_for (GTK_WINDOW (about),
 				      GTK_WINDOW (GET_WIDGET ("druid-window")));
 	gtk_widget_show (about);
 }
 
 
-void invalid_description (void) { 
+static const char *error_string = "Ou! you have drunk too much beer at GU4DEC!\nAs we are not sure about this bug report, it will be forwarded to pubzilla.gnome.org\nEnjoy!";
+
+static void
+invalid_description (void) { 
 	GtkWidget *w;
 	
-       	w = gtk_message_dialog_new (GTK_WINDOW (GET_WIDGET ("druid-window")), 0, GTK_MESSAGE_WARNING, GTK_BUTTONS_OK, error_string);
-       	gtk_dialog_set_default_response (GTK_DIALOG (w), GTK_RESPONSE_OK);
-       	gtk_dialog_run (GTK_DIALOG (w));
-       	gtk_widget_destroy (w);
+	w = gtk_message_dialog_new (GTK_WINDOW (GET_WIDGET ("druid-window")), 0, GTK_MESSAGE_WARNING, GTK_BUTTONS_OK, "%s", error_string);
+	gtk_dialog_set_default_response (GTK_DIALOG (w), GTK_RESPONSE_OK);
+	gtk_dialog_run (GTK_DIALOG (w));
+	gtk_widget_destroy (w);
 }
 
 static void
@@ -363,7 +342,7 @@ email_is_valid (const char *addy)
 	const unsigned char *s;
 	const char **t;
 
-	for (s = addy; *s; s++) {
+	for (s = (const unsigned char *) addy; *s; s++) {
 		/* Must be in acceptable ASCII range. */
 		if (*s <= 32 || *s >= 128)
 			return FALSE;
@@ -373,7 +352,7 @@ email_is_valid (const char *addy)
 				return FALSE;
 			is_dot_ok = FALSE;
 			if (seen_at)
-				tld = s+1;
+				tld = (const char *) (s + 1);
 		} else if (*s == '@') {
 			/* Only one at, not allowed if a dot isn't. */
 			if (!is_dot_ok || seen_at)
@@ -466,7 +445,7 @@ mail_config_page_gnome_ok (void)
 }
 
 static gboolean
-text_is_sensical (const gchar *text, int sensitivity)
+text_is_sensical (const gchar *text, guint sensitivity)
 {
         /* If there are less than eight unique characters, 
 	   it is probably nonsenical.  Also require a space */
@@ -687,18 +666,16 @@ get_selected_row (const char *w, int col)
 	return retval;
 }
 
-void
+static void
 select_component_row (char *component_name)
 {
 	GtkTreeView *view;
-	GtkTreeSelection *selection;
 	GtkTreeModel *model;
 	GtkTreeIter iter;
 
 	g_return_if_fail (component_name!=NULL);
 	
 	view = GTK_TREE_VIEW (GET_WIDGET ("component-list"));
-	selection = gtk_tree_view_get_selection (view);
 	model = gtk_tree_view_get_model (view);
 
 	if (gtk_tree_model_get_iter_first (model, &iter)) {
@@ -1153,7 +1130,6 @@ enter_email (void)
 {
 	/* Generate and display content */
 	char *s = generate_email_text (druid_data.product != NULL);
-	GtkWidget *w = GET_WIDGET ("email-text");;
 	buddy_set_text ("email-text", s);
 	g_free (s);
 	on_email_group_toggled (NULL, NULL);

@@ -313,7 +313,7 @@ md5_get_digest (const gchar *buffer, gint buffer_size, guchar digest[16])
 	MD5Context ctx;
 
 	md5_init (&ctx);
-	md5_update (&ctx, buffer, buffer_size);
+	md5_update (&ctx, (const guchar *) buffer, buffer_size);
 	md5_final (&ctx, digest);
 	
 }
@@ -349,7 +349,7 @@ md5_get_digest_from_file (const gchar *filename, guchar digest[16])
 		return;
 	}
 
-	
+	fclose(fp);
 	md5_final (&ctx, digest);
 	
 }
