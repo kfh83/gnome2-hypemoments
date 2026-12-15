@@ -51,6 +51,7 @@ foreach component : [
 	'libgnomeprint',
 	'libgnomeprintui',
 	'gal',
+	'gtkhtml',
 ]
 	subproject(component)
 endforeach

@@ -123,10 +123,8 @@ static GList *
 point_get_parent_list (HTMLPoint *point, gint level, gboolean include_offset)
 {
 	GList *list;
-	HTMLObject *o;
 
 	list = include_offset ? g_list_prepend (NULL, GINT_TO_POINTER (point->offset)) : NULL;
-	o    = point->object;
 
 	object_get_parent_list (point->object, level, &list);
 
@@ -1246,7 +1244,7 @@ use_pictograms (HTMLEngine *e)
 		uc = html_text_get_char (HTML_TEXT (e->cursor->object), pos);
 		relative = 0;
 		while (picto_chars [state + relative]) {
-			if (picto_chars [state + relative] == uc)
+			if ((gunichar) (guchar) picto_chars [state + relative] == uc)
 				break;
 			relative ++;
 		}
@@ -1478,9 +1476,6 @@ change_link (HTMLObject *o, HTMLEngine *e, gpointer data)
 	changed = d->url ? html_object_set_link (o, d->color, d->url, d->target) : html_object_remove_link (o, d->color);
 	if (changed) {
 		if (o->parent) {
-			HTMLObject *prev;
-
-			prev = o->prev;
 			g_assert (HTML_OBJECT_TYPE (o->parent) == HTML_TYPE_CLUEFLOW);
 
 			html_clue_append_after (HTML_CLUE (o->parent), changed, o);

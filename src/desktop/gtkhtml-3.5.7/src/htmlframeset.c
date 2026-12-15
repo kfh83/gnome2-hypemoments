@@ -90,7 +90,7 @@ static void
 calc_dimension (GPtrArray *dim, gint *span, gint total)
 {
 	HTMLLength *len;
-	int i;
+	guint i;
 	int adj;
 	int remain;
 	int num_frac = 0;
@@ -150,7 +150,7 @@ html_frameset_real_calc_size (HTMLObject *o, HTMLPainter *painter, GList **chang
 
 	gint remain_x;
 	gint remain_y;
-	gint r, c, i;
+	guint r, c, i;
 
 	gint *widths;
 	gint *heights;
@@ -237,7 +237,7 @@ draw (HTMLObject *o,
       gint tx, gint ty)
 {
 	HTMLFrameset *set;
-	int i;
+	guint i;
 	set = HTML_FRAMESET (o);
 
 	tx += o->x;
@@ -257,7 +257,7 @@ static void
 destroy (HTMLObject *self)
 {
 	HTMLFrameset *set;
-	gint i;	
+	guint i;	
 
 	set = HTML_FRAMESET (self);
 	for (i = 0; i < set->frames->len; i++)
@@ -273,8 +273,7 @@ static void
 set_max_width (HTMLObject *o, HTMLPainter *painter, gint w)
 {
 	HTMLFrameset *set = HTML_FRAMESET (o);
-	gint remain_x;
-	gint c, i;
+	guint c, i;
 	gint *widths;
 
 	(* HTML_OBJECT_CLASS (parent_class)->set_max_width) (o, painter, w);
@@ -282,12 +281,10 @@ set_max_width (HTMLObject *o, HTMLPainter *painter, gint w)
 
 	calc_dimension (set->cols, widths, w);
 
-	remain_x = w;
 	for (i = 0; i < set->frames->len; i++) {
 		c = i % set->cols->len;
 		if (i < set->frames->len)
 			html_object_set_max_width (HTML_OBJECT (g_ptr_array_index (set->frames, i)), painter, widths [c]);
-		remain_x -= widths[c];
 	}
 	g_free (widths);
 }
@@ -301,7 +298,7 @@ check_point (HTMLObject *self,
 {
 	HTMLFrameset *set = HTML_FRAMESET (self);
 	HTMLObject   *obj;
-	int i;
+	guint i;
 
 
 	x -= self->x;
@@ -345,7 +342,7 @@ forall (HTMLObject *self,
 	gpointer data)
 {
 	HTMLFrameset *set;
-	gint i;
+	guint i;
 
 	set = HTML_FRAMESET (self);
 	for (i = 0; i < set->frames->len; i++)

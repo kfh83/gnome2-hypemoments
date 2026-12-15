@@ -33,10 +33,10 @@
 #include "object.h"
 #include "utils.h"
 
-static void html_a11y_class_init (HTMLA11YClass *klass);
-static void html_a11y_init       (HTMLA11Y *a11y_paragraph);
+static void html_a11y_class_init (gpointer g_class, gpointer class_data);
+static void html_a11y_init       (GTypeInstance *instance, gpointer g_class);
 
-static void atk_component_interface_init (AtkComponentIface *iface);
+static void atk_component_interface_init (gpointer g_iface, gpointer iface_data);
 static AtkObject*  html_a11y_get_parent (AtkObject *accessible);
 static gint html_a11y_get_index_in_parent (AtkObject *accessible);
 static AtkStateSet * html_a11y_ref_state_set (AtkObject *accessible);
@@ -50,38 +50,41 @@ static AtkObjectClass *parent_class = NULL;
 GType
 html_a11y_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo tinfo = {
 			sizeof (HTMLA11YClass),
 			NULL,                                                      /* base init */
 			NULL,                                                      /* base finalize */
-			(GClassInitFunc) html_a11y_class_init,                     /* class init */
+			html_a11y_class_init,                                      /* class init */
 			NULL,                                                      /* class finalize */
 			NULL,                                                      /* class data */
 			sizeof (HTMLA11Y),                                         /* instance size */
 			0,                                                         /* nb preallocs */
-			(GInstanceInitFunc) html_a11y_init,                        /* instance init */
+			html_a11y_init,                                            /* instance init */
 			NULL                                                       /* value table */
 		};
 
 		static const GInterfaceInfo atk_component_info = {
-			(GInterfaceInitFunc) atk_component_interface_init,
-			(GInterfaceFinalizeFunc) NULL,
+			atk_component_interface_init,
+			NULL,
 			NULL
 		};
 
-		type = g_type_register_static (ATK_TYPE_OBJECT, "HTMLA11Y", &tinfo, 0);
-		g_type_add_interface_static (type, ATK_TYPE_COMPONENT, &atk_component_info);
+		GType gtype = g_type_register_static (ATK_TYPE_OBJECT, "HTMLA11Y", &tinfo, 0);
+		g_type_add_interface_static (gtype, ATK_TYPE_COMPONENT, &atk_component_info);
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;
 }
 
 static void 
-atk_component_interface_init (AtkComponentIface *iface)
+atk_component_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkComponentIface *iface = g_iface;
+
 	g_return_if_fail (iface != NULL);
 
 	iface->get_extents = html_a11y_get_extents;
@@ -116,12 +119,12 @@ html_a11y_initialize (AtkObject *obj, gpointer data)
 }
 
 static void
-html_a11y_class_init (HTMLA11YClass *klass)
+html_a11y_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
-	AtkObjectClass *atk_class = ATK_OBJECT_CLASS (klass);
+	GObjectClass *gobject_class = G_OBJECT_CLASS (g_class);
+	AtkObjectClass *atk_class = ATK_OBJECT_CLASS (g_class);
 
-	parent_class = g_type_class_peek_parent (klass);
+	parent_class = g_type_class_peek_parent (g_class);
 
 	atk_class->initialize = html_a11y_initialize;
 	atk_class->get_parent = html_a11y_get_parent;
@@ -134,7 +137,7 @@ html_a11y_class_init (HTMLA11YClass *klass)
 }
 
 static void
-html_a11y_init (HTMLA11Y *a11y_paragraph)
+html_a11y_init (GTypeInstance *instance, gpointer g_class)
 {
 }
 

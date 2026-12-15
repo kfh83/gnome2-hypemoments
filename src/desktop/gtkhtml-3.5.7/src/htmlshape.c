@@ -93,7 +93,7 @@ html_length_array_parse (GPtrArray *array, char *str)
 void
 html_length_array_destroy (GPtrArray *array)
 {
-	int i;
+	guint i;
 	
 	for (i = 0; i < array->len; i++)
 		g_free (g_ptr_array_index (array, i));
@@ -104,8 +104,8 @@ html_length_array_destroy (GPtrArray *array)
 gboolean
 html_shape_point (HTMLShape *shape, gint x, gint y)
 {
-	int i;
-	int j = 0;
+	guint i;
+	guint j = 0;
 	int odd = 0;
 
 	HTMLLength **poly = (HTMLLength **)shape->coords->pdata;

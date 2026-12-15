@@ -56,13 +56,14 @@ get_content_types (BonoboPersist *persist, CORBA_Environment *ev)
 }
 
 static void
-gtk_html_persist_stream_class_init (GtkHTMLPersistStreamClass *klass)
+gtk_html_persist_stream_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *object_class = G_OBJECT_CLASS (klass);
-	BonoboPersistClass *persist_class = BONOBO_PERSIST_CLASS (klass);
+	GtkHTMLPersistStreamClass *klass = GTK_HTML_PERSIST_STREAM_CLASS (g_class);
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
+	BonoboPersistClass *persist_class = BONOBO_PERSIST_CLASS (g_class);
 	POA_Bonobo_PersistStream__epv *epv = &klass->epv;
 	
-	gtk_html_persist_stream_parent_class = g_type_class_peek_parent (klass);
+	gtk_html_persist_stream_parent_class = g_type_class_peek_parent (g_class);
 
 	epv->load = impl_load;
 	epv->save = impl_save;
@@ -74,26 +75,28 @@ gtk_html_persist_stream_class_init (GtkHTMLPersistStreamClass *klass)
 GType
 gtk_html_persist_stream_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
-		GTypeInfo info = {
+	if (g_once_init_enter (&type)) {
+		static const GTypeInfo info = {
 			sizeof (GtkHTMLPersistStreamClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) gtk_html_persist_stream_class_init,
+			NULL,
+			NULL,
+			gtk_html_persist_stream_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (GtkHTMLPersistStream),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) NULL
+			NULL,
+			NULL, /* value_table */
 		};
 
-		type = bonobo_type_unique (
+		GType gtype = bonobo_type_unique (
 			BONOBO_TYPE_PERSIST,
 			POA_Bonobo_PersistStream__init, POA_Bonobo_PersistStream__fini,
 			G_STRUCT_OFFSET (GtkHTMLPersistStreamClass, epv),
 			&info, "GtkHTMLPersistStream");
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;
@@ -142,7 +145,7 @@ impl_load (PortableServer_Servant servant, const Bonobo_Stream stream, const COR
 			break;
 		}
 
-		gtk_html_write (persist->html, handle, buffer->_buffer, buffer->_length);
+		gtk_html_write (persist->html, handle, (const gchar *) buffer->_buffer, buffer->_length);
 		CORBA_free (buffer);
 	} while (1);
 
@@ -160,7 +163,7 @@ struct _SaveState {
 typedef struct _SaveState SaveState;
 
 static gboolean
-save_receiver (const HTMLEngine *engine, const gchar *data, guint length, gpointer user_data)
+save_receiver (gpointer engine, const gchar *data, size_t length, gpointer user_data)
 {
 	Bonobo_Stream_iobuf buffer;
 	SaveState *state;
@@ -175,7 +178,7 @@ save_receiver (const HTMLEngine *engine, const gchar *data, guint length, gpoint
 
 	buffer._maximum = length;
 	buffer._length = length;
-	buffer._buffer = (CORBA_char *) data; /* Should be safe.  */
+	buffer._buffer = (CORBA_octet *) data; /* Should be safe.  */
 
 	Bonobo_Stream_write (state->stream, &buffer, state->ev);
 
@@ -197,7 +200,7 @@ impl_save (PortableServer_Servant servant, const Bonobo_Stream stream, const COR
 		save_state.stream = CORBA_Object_duplicate (stream, ev);
 		if (ev->_major == CORBA_NO_EXCEPTION)
 			/* if ( */
-			gtk_html_export (persist->html, (char *) type, (GtkHTMLSaveReceiverFn) save_receiver, &save_state);
+			gtk_html_export (persist->html, (char *) type, save_receiver, &save_state);
 		/* )
 		   FIX2 bonobo_persist_stream_set_dirty (ps, TRUE); */
 				

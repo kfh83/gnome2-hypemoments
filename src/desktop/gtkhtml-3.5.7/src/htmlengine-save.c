@@ -123,7 +123,7 @@ html_encode_entities (const gchar *input, guint len, guint *encoded_len_return)
 	if (encoded_len_return)
 		*encoded_len_return = out - buffer;
 
-	return buffer;
+	return (gchar *) buffer;
 }
 
 gboolean
@@ -131,7 +131,7 @@ html_engine_save_encode (HTMLEngineSaveState *state,
 			 const gchar *buffer,
 			 guint length)
 {
-	guchar *encoded_buffer;
+	gchar *encoded_buffer;
 	guint encoded_length;
 	gboolean success;
 
@@ -141,7 +141,7 @@ html_engine_save_encode (HTMLEngineSaveState *state,
 	if (length == 0)
 		return TRUE;
 
-	encoded_buffer = html_encode_entities ((const guchar *) buffer, length, &encoded_length);
+	encoded_buffer = html_encode_entities (buffer, length, &encoded_length);
 	success = state->receiver (state->engine, encoded_buffer, encoded_length, state->user_data);
 
 	g_free (encoded_buffer);
@@ -222,7 +222,7 @@ get_body (HTMLEngine *e)
 	gchar *bg;
 	gchar *bg_image;
 	gchar *link;
-	char *dir = NULL;
+	const char *dir = "";
 	gchar *lm, *rm, *tm, *bm;
 	gchar *url = NULL;
 
@@ -247,7 +247,7 @@ get_body (HTMLEngine *e)
 	tm = e->topBorder != TOP_BORDER ? g_strdup_printf (" TOPMARGIN=\"%d\"", e->topBorder) : g_strdup ("");
 	bm = e->bottomBorder != BOTTOM_BORDER ? g_strdup_printf (" BOTTOMMARGIN=\"%d\"", e->bottomBorder) : g_strdup ("");
 
-	body = g_strconcat ("<BODY", text, link, bg, bg_image, lm, rm, tm, bm, ">\n", NULL);
+	body = g_strconcat ("<BODY", dir, text, link, bg, bg_image, lm, rm, tm, bm, ">\n", NULL);
 
 	g_free (lm);
 	g_free (rm);
@@ -383,12 +383,12 @@ html_engine_save_plain (HTMLEngine *engine,
 }
 
 static gboolean
-html_engine_save_buffer_receiver (const HTMLEngine *engine,
-				  const gchar      *data,
-				  guint             len,
-				  gpointer          user_data)
+html_engine_save_buffer_receiver (gpointer     engine,
+				  const gchar *data,
+				  size_t       len,
+				  gpointer     user_data)
 {
-	g_string_append ((GString *)user_data, (gchar *)data);
+	g_string_append_len ((GString *) user_data, data, len);
 
 	return TRUE;
 }
@@ -414,7 +414,7 @@ html_engine_save_buffer_peek_text (HTMLEngineSaveState *state)
 	g_return_val_if_fail (state != NULL, NULL);
 	string = (GString *)state->user_data;
 	
-	return string->str;
+	return (guchar *) string->str;
 }
 
 int
@@ -435,7 +435,7 @@ html_engine_save_buffer_new (HTMLEngine *engine, gboolean inline_frames)
 
 	if (state) {
 		state->engine = engine;
-		state->receiver = (HTMLEngineSaveReceiverFn)html_engine_save_buffer_receiver;
+		state->receiver = html_engine_save_buffer_receiver;
 		state->br_count = 0;
 		state->error = FALSE;
 		state->inline_frames = inline_frames;

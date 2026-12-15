@@ -168,7 +168,7 @@ set_font_size (GtkWidget *w, GtkHTMLControlData *cd)
 }
 
 static void
-font_size_changed (GtkWidget *w, GtkHTMLParagraphStyle style, GtkHTMLControlData *cd)
+font_size_changed (GtkWidget *w, GtkHTMLFontStyle style, GtkHTMLControlData *cd)
 {
 	if (style == GTK_HTML_FONT_STYLE_DEFAULT)
 		style = GTK_HTML_FONT_STYLE_SIZE_3;
@@ -511,11 +511,11 @@ enum EditorAlignmentButtons {
 };
 static GnomeUIInfo editor_toolbar_alignment_group[] = {
 	{ GNOME_APP_UI_ITEM, N_("Left align"), N_("Left justifies the paragraphs"),
-	  editor_toolbar_left_align_cb, NULL, NULL, GNOME_APP_PIXMAP_FILENAME },
+	  editor_toolbar_left_align_cb, NULL, NULL, GNOME_APP_PIXMAP_FILENAME, NULL, 0, 0, NULL },
 	{ GNOME_APP_UI_ITEM, N_("Center"), N_("Center justifies the paragraphs"),
-	  editor_toolbar_center_cb, NULL, NULL, GNOME_APP_PIXMAP_FILENAME },
+	  editor_toolbar_center_cb, NULL, NULL, GNOME_APP_PIXMAP_FILENAME, NULL, 0, 0, NULL },
 	{ GNOME_APP_UI_ITEM, N_("Right align"), N_("Right justifies the paragraphs"),
-	  editor_toolbar_right_align_cb, NULL, NULL, GNOME_APP_PIXMAP_FILENAME },
+	  editor_toolbar_right_align_cb, NULL, NULL, GNOME_APP_PIXMAP_FILENAME, NULL, 0, 0, NULL },
 	GNOMEUIINFO_END
 };
 
@@ -535,15 +535,15 @@ enum EditorToolbarButtons {
 static GnomeUIInfo editor_toolbar_style_uiinfo[] = {
 
 	{ GNOME_APP_UI_TOGGLEITEM, N_("Typewriter"), N_("Toggle typewriter font style"),
-	  editor_toolbar_tt_cb, NULL, NULL, GNOME_APP_PIXMAP_FILENAME },
+	  editor_toolbar_tt_cb, NULL, NULL, GNOME_APP_PIXMAP_FILENAME, NULL, 0, 0, NULL },
 	{ GNOME_APP_UI_TOGGLEITEM, N_("Bold"), N_("Makes the text bold"),
-	  editor_toolbar_bold_cb, NULL, NULL, GNOME_APP_PIXMAP_FILENAME },
+	  editor_toolbar_bold_cb, NULL, NULL, GNOME_APP_PIXMAP_FILENAME, NULL, 0, 0, NULL },
 	{ GNOME_APP_UI_TOGGLEITEM, N_("Italic"), N_("Makes the text italic"),
-	  editor_toolbar_italic_cb, NULL, NULL, GNOME_APP_PIXMAP_FILENAME },
+	  editor_toolbar_italic_cb, NULL, NULL, GNOME_APP_PIXMAP_FILENAME, NULL, 0, 0, NULL },
 	{ GNOME_APP_UI_TOGGLEITEM, N_("Underline"), N_("Underlines the text"),
-	  editor_toolbar_underline_cb, NULL, NULL, GNOME_APP_PIXMAP_FILENAME },
+	  editor_toolbar_underline_cb, NULL, NULL, GNOME_APP_PIXMAP_FILENAME, NULL, 0, 0, NULL },
 	{ GNOME_APP_UI_TOGGLEITEM, N_("Strikeout"), N_("Strikes out the text"),
-	  editor_toolbar_strikeout_cb, NULL, NULL, GNOME_APP_PIXMAP_FILENAME },
+	  editor_toolbar_strikeout_cb, NULL, NULL, GNOME_APP_PIXMAP_FILENAME, NULL, 0, 0, NULL },
 
 	GNOMEUIINFO_SEPARATOR,
 
@@ -552,9 +552,9 @@ static GnomeUIInfo editor_toolbar_style_uiinfo[] = {
 	GNOMEUIINFO_SEPARATOR,
 
 	{ GNOME_APP_UI_ITEM, N_("Unindent"), N_("Indents the paragraphs less"),
-	  editor_toolbar_unindent_cb, NULL, NULL, GNOME_APP_PIXMAP_FILENAME },
+	  editor_toolbar_unindent_cb, NULL, NULL, GNOME_APP_PIXMAP_FILENAME, NULL, 0, 0, NULL },
 	{ GNOME_APP_UI_ITEM, N_("Indent"), N_("Indents the paragraphs more"),
-	  editor_toolbar_indent_cb, NULL, NULL, GNOME_APP_PIXMAP_FILENAME },
+	  editor_toolbar_indent_cb, NULL, NULL, GNOME_APP_PIXMAP_FILENAME, NULL, 0, 0, NULL },
 
 	GNOMEUIINFO_END
 };

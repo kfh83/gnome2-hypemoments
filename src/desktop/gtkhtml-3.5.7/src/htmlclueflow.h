@@ -107,17 +107,6 @@ GByteArray *       html_clueflow_dup_levels                   (HTMLClueFlow     
 void               html_clueflow_set_levels                   (HTMLClueFlow       *flow,
 							       HTMLEngine         *engine,
 							       GByteArray         *levels);
-#if 0
-void               html_clueflow_set_properties               (HTMLClueFlow       *flow,
-							       HTMLEngine         *engine,
-							       HTMLClueFlowStyle   style,
-							       guint8              indentation,
-							       HTMLHAlignType      alignment);
-void               html_clueflow_get_properties               (HTMLClueFlow       *flow,
-							       HTMLClueFlowStyle  *style_return,
-							       guint8             *indentation_return,
-							       HTMLHAlignType     *alignment_return);
-#endif
 void               html_clueflow_spell_check                  (HTMLClueFlow       *flow,
 							       HTMLEngine         *e,
 							       HTMLInterval       *i);

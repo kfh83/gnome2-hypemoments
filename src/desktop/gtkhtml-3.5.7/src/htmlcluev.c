@@ -478,9 +478,6 @@ check_point (HTMLObject *self,
 	for (clue = HTML_CLUEALIGNED (HTML_CLUEV (self)->align_left_list);
 	     clue != NULL;
 	     clue = clue->next_aligned) {
-		HTMLObject *parent;
-
-		parent = HTML_OBJECT (clue)->parent;
 		obj = html_object_check_point (HTML_OBJECT (clue),
 					       painter,
 					       x - HTML_OBJECT (clue)->parent->x,
@@ -495,9 +492,6 @@ check_point (HTMLObject *self,
 	for (clue = HTML_CLUEALIGNED (HTML_CLUEV (self)->align_right_list);
 	     clue != NULL;
 	     clue = clue->next_aligned) {
-		HTMLObject *parent;
-
-		parent = HTML_OBJECT (clue)->parent;
 		obj = html_object_check_point (HTML_OBJECT (clue),
 					       painter,
 					       x - HTML_OBJECT (clue)->parent->x,

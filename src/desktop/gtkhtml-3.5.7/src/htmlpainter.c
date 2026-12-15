@@ -107,11 +107,9 @@ DEFINE_UNIMPLEMENTED (get_page_width)
 DEFINE_UNIMPLEMENTED (get_page_height)
 
 static void
-html_painter_init (GObject *object, HTMLPainterClass *real_klass)
+html_painter_init (GTypeInstance *instance, gpointer g_class)
 {
-	HTMLPainter *painter;
-
-	painter = HTML_PAINTER (object);
+	HTMLPainter *painter = HTML_PAINTER (instance);
 	html_font_manager_init (&painter->font_manager, painter);
 	painter->font_style = GTK_HTML_FONT_STYLE_DEFAULT;
 	painter->font_face = NULL;
@@ -218,8 +216,9 @@ text_size (HTMLPainter *painter, PangoFontDescription *desc, const gchar *text, 
 }
 
 static void
-html_painter_class_init (GObjectClass *object_class)
+html_painter_class_init (gpointer g_class, gpointer class_data)
 {
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 	HTMLPainterClass *class;
 
 	class = HTML_PAINTER_CLASS (object_class);
@@ -261,21 +260,23 @@ html_painter_class_init (GObjectClass *object_class)
 GType
 html_painter_get_type (void)
 {
-	static GType html_painter_type = 0;
+	static gsize html_painter_type = 0;
 
-	if (html_painter_type == 0) {
+	if (g_once_init_enter (&html_painter_type)) {
 		static const GTypeInfo html_painter_info = {
 			sizeof (HTMLPainterClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) html_painter_class_init,
+			html_painter_class_init,
 			NULL,
 			NULL,
 			sizeof (HTMLPainter),
 			1,
-			(GInstanceInitFunc) html_painter_init,
+			html_painter_init,
+			NULL,
 		};
-		html_painter_type = g_type_register_static (G_TYPE_OBJECT, "HTMLPainter", &html_painter_info, 0);
+		GType gtype = g_type_register_static (G_TYPE_OBJECT, "HTMLPainter", &html_painter_info, 0);
+		g_once_init_leave (&html_painter_type, gtype);
 	}
 
 	return html_painter_type;

@@ -198,8 +198,10 @@ forward (HTMLCursor *cursor)
 	retval = TRUE;
 	if (!html_object_cursor_forward (cursor->object, cursor)) {
 		HTMLObject *next;
+		gint offset = cursor->offset;
 
-		next = html_object_next_cursor (cursor->object, &cursor->offset);
+		next = html_object_next_cursor (cursor->object, &offset);
+		cursor->offset = offset;
 		if (next) {
 			if (!html_object_is_container (next))
 				cursor->offset = (next->parent == cursor->object->parent) ? 1 : 0;
@@ -240,8 +242,10 @@ backward (HTMLCursor *cursor)
 	retval = TRUE;
 	if (!html_object_cursor_backward (cursor->object, cursor)) {
 		HTMLObject *prev;
+		gint offset = cursor->offset;
 
-		prev = html_object_prev_cursor (cursor->object, &cursor->offset);
+		prev = html_object_prev_cursor (cursor->object, &offset);
+		cursor->offset = offset;
 		if (prev) {
 			if (!html_object_is_container (prev))
 				cursor->offset = html_object_get_length (prev);
@@ -286,7 +290,6 @@ html_cursor_up (HTMLCursor *cursor,
 	gint prev_x, prev_y;
 	gint x, y;
 	gint target_x;
-	gint orig_y;
 	gboolean new_line;
 
 	gtk_html_im_reset (engine->widget);
@@ -317,8 +320,6 @@ html_cursor_up (HTMLCursor *cursor,
 	}
 
 	target_x = cursor->target_x;
-
-	orig_y = y;
 
 	new_line = FALSE;
 
@@ -404,7 +405,6 @@ html_cursor_down (HTMLCursor *cursor,
 	gint prev_x, prev_y;
 	gint x, y;
 	gint target_x;
-	gint orig_y;
 	gboolean new_line;
 
 	gtk_html_im_reset (engine->widget);
@@ -435,8 +435,6 @@ html_cursor_down (HTMLCursor *cursor,
 	}
 
 	target_x = cursor->target_x;
-
-	orig_y = y;
 
 	new_line = FALSE;
 
@@ -846,8 +844,10 @@ static gboolean
 move_to_next_object (HTMLCursor *cursor)
 {
 	HTMLObject *next;
+	gint offset = cursor->offset;
 
-	next = html_object_next_cursor (cursor->object, &cursor->offset);
+	next = html_object_next_cursor (cursor->object, &offset);
+	cursor->offset = offset;
 	if (next && next->parent) {
 		cursor->object = next;
 		cursor->position ++;
@@ -870,8 +870,10 @@ static gboolean
 move_to_prev_object (HTMLCursor *cursor)
 {
 	HTMLObject *prev;
+	gint offset = cursor->offset;
 
-	prev = html_object_prev_cursor (cursor->object, &cursor->offset);
+	prev = html_object_prev_cursor (cursor->object, &offset);
+	cursor->offset = offset;
 	if (prev && prev->parent) {
 		cursor->object = prev;
 		cursor->position --;
@@ -932,7 +934,7 @@ left_in_flow (HTMLCursor *cursor)
 	gboolean retval;
 
 	retval = TRUE;
-	if (cursor->offset != html_object_get_left_edge_offset (cursor->object, cursor->offset) && html_object_is_container (cursor->object)) {
+	if ((gint) cursor->offset != html_object_get_left_edge_offset (cursor->object, cursor->offset) && html_object_is_container (cursor->object)) {
 		HTMLObject *obj;
 
 		obj = cursor->object;
@@ -1032,7 +1034,7 @@ right_in_flow (HTMLCursor *cursor)
 	gboolean retval;
 
 	retval = TRUE;
-	if (cursor->offset != html_object_get_right_edge_offset (cursor->object, cursor->offset)) {
+	if ((gint) cursor->offset != html_object_get_right_edge_offset (cursor->object, cursor->offset)) {
 		if (html_object_is_container (cursor->object)) {
 			HTMLObject *obj;
 

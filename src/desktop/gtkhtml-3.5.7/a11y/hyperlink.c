@@ -30,15 +30,15 @@
 #include "html.h"
 #include "hyperlink.h"
 
-static void html_a11y_hyper_link_class_init    (HTMLA11YHyperLinkClass *klass);
-static void html_a11y_hyper_link_init          (HTMLA11YHyperLink *a11y_hyper_link);
+static void html_a11y_hyper_link_class_init    (gpointer g_class, gpointer class_data);
+static void html_a11y_hyper_link_init          (GTypeInstance *instance, gpointer g_class);
 
-static void atk_action_interface_init (AtkActionIface *iface);
+static void atk_action_interface_init (gpointer g_iface, gpointer iface_data);
 
 static gboolean html_a11y_hyper_link_do_action (AtkAction *action, gint i);
 static gint html_a11y_hyper_link_get_n_actions (AtkAction *action);
-static G_CONST_RETURN gchar * html_a11y_hyper_link_get_description (AtkAction *action, gint i);
-static G_CONST_RETURN gchar * html_a11y_hyper_link_get_name (AtkAction *action, gint i);
+static const gchar * html_a11y_hyper_link_get_description (AtkAction *action, gint i);
+static const gchar * html_a11y_hyper_link_get_name (AtkAction *action, gint i);
 static gboolean html_a11y_hyper_link_set_description (AtkAction *action, gint i, const gchar *description);
 
 static AtkObjectClass *parent_class = NULL;
@@ -46,38 +46,41 @@ static AtkObjectClass *parent_class = NULL;
 GType
 html_a11y_hyper_link_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo tinfo = {
 			sizeof (HTMLA11YHyperLinkClass),
 			NULL,                                                      /* base init */
 			NULL,                                                      /* base finalize */
-			(GClassInitFunc) html_a11y_hyper_link_class_init,                /* class init */
+			html_a11y_hyper_link_class_init,                           /* class init */
 			NULL,                                                      /* class finalize */
 			NULL,                                                      /* class data */
 			sizeof (HTMLA11YHyperLink),                                     /* instance size */
 			0,                                                         /* nb preallocs */
-			(GInstanceInitFunc) html_a11y_hyper_link_init,                   /* instance init */
+			html_a11y_hyper_link_init,                                 /* instance init */
 			NULL                                                       /* value table */
 		};
 
 		static const GInterfaceInfo atk_action_info = {
-			(GInterfaceInitFunc) atk_action_interface_init,
-			(GInterfaceFinalizeFunc) NULL,
+			atk_action_interface_init,
+			NULL,
 			NULL
 		};
 
-		type = g_type_register_static (ATK_TYPE_HYPERLINK, "HTMLA11YHyperLink", &tinfo, 0);
-		g_type_add_interface_static (type, ATK_TYPE_ACTION, &atk_action_info);
+		GType gtype = g_type_register_static (ATK_TYPE_HYPERLINK, "HTMLA11YHyperLink", &tinfo, 0);
+		g_type_add_interface_static (gtype, ATK_TYPE_ACTION, &atk_action_info);
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;
 }
 
 static void
-atk_action_interface_init (AtkActionIface *iface)
+atk_action_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkActionIface *iface = g_iface;
+
 	g_return_if_fail (iface != NULL);
 
 	iface->do_action       = html_a11y_hyper_link_do_action;
@@ -100,18 +103,20 @@ html_a11y_hyper_link_finalize (GObject *obj)
 }
 
 static void
-html_a11y_hyper_link_class_init (HTMLA11YHyperLinkClass *klass)
+html_a11y_hyper_link_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
+	GObjectClass *gobject_class = G_OBJECT_CLASS (g_class);
 
-	parent_class = g_type_class_peek_parent (klass);
+	parent_class = g_type_class_peek_parent (g_class);
 
 	gobject_class->finalize = html_a11y_hyper_link_finalize;
 }
 
 static void
-html_a11y_hyper_link_init (HTMLA11YHyperLink *a11y_hyper_link)
+html_a11y_hyper_link_init (GTypeInstance *instance, gpointer g_class)
 {
+	HTMLA11YHyperLink *a11y_hyper_link = HTML_A11Y_HYPER_LINK (instance);
+
 	a11y_hyper_link->description = NULL;
 }
 
@@ -166,7 +171,7 @@ html_a11y_hyper_link_get_n_actions (AtkAction *action)
 	return 1;
 }
 
-static G_CONST_RETURN gchar *
+static const gchar *
 html_a11y_hyper_link_get_description (AtkAction *action, gint i)
 {
 	if (i == 0) {
@@ -180,7 +185,7 @@ html_a11y_hyper_link_get_description (AtkAction *action, gint i)
 	return NULL;
 }
 
-static G_CONST_RETURN gchar *
+static const gchar *
 html_a11y_hyper_link_get_name (AtkAction *action, gint i)
 {
 	return i == 0 ? "link click" : NULL;

@@ -314,7 +314,6 @@ gboolean                   gtk_html_has_undo                      (GtkHTML      
 void                       gtk_html_drop_undo                     (GtkHTML                   *html);
 
 /* DEPRECATED */
-#if 1
 gboolean                   gtk_html_build_with_gconf              (void);
 void                       gtk_html_set_default_content_type      (GtkHTML                   *html,
 								   gchar                     *content_type);
@@ -327,6 +326,5 @@ gboolean                   gtk_html_save                          (GtkHTML      
 GtkHTMLStream             *gtk_html_begin_content                 (GtkHTML                   *html,
 								   gchar                     *content_type);
 void                       gtk_html_drag_dest_set                 (GtkHTML                   *html);
-#endif
 
 #endif /* _GTKHTML_H_ */

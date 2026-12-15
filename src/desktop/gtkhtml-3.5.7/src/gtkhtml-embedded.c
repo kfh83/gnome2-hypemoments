@@ -27,8 +27,8 @@
 #include "gtkhtml-embedded.h"
 #include "htmlengine.h"
 
-static void gtk_html_embedded_class_init (GtkHTMLEmbeddedClass *class);
-static void gtk_html_embedded_init       (GtkHTMLEmbedded *gspaper);
+static void gtk_html_embedded_class_init (gpointer g_class, gpointer class_data);
+static void gtk_html_embedded_init       (GTypeInstance *instance, gpointer g_class);
 
 static void gtk_html_embedded_size_request (GtkWidget *widget, GtkRequisition *requisition);
 static void gtk_html_embedded_size_allocate (GtkWidget *widget, GtkAllocation *allocation);
@@ -51,23 +51,25 @@ static guint signals [LAST_SIGNAL] = { 0 };
 GType
 gtk_html_embedded_get_type (void)
 {
-	static GType embedded_type = 0;
+	static gsize embedded_type = 0;
   
-	if (!embedded_type) {
+	if (g_once_init_enter (&embedded_type)) {
 		static const GTypeInfo embedded_info =
 			{
 				sizeof (GtkHTMLEmbeddedClass),
 				NULL,           /* base_init */
 				NULL,           /* base_finalize */
-				(GClassInitFunc) gtk_html_embedded_class_init,
+				gtk_html_embedded_class_init,
 				NULL,           /* class_finalize */
 				NULL,           /* class_data */
 				sizeof (GtkHTMLEmbedded),
 				4,              /* n_preallocs */
-				(GInstanceInitFunc) gtk_html_embedded_init,
+				gtk_html_embedded_init,
+				NULL,           /* value_table */
 			};
 
-		embedded_type = g_type_register_static (GTK_TYPE_BIN, "GtkHTMLEmbedded", &embedded_info, 0);
+		GType gtype = g_type_register_static (GTK_TYPE_BIN, "GtkHTMLEmbedded", &embedded_info, 0);
+		g_once_init_leave (&embedded_type, gtype);
 	}
   
 	return embedded_type;
@@ -158,8 +160,9 @@ draw_gdk_signal_marshaller (GClosure     *closure,
 }
 
 static void
-gtk_html_embedded_class_init (GtkHTMLEmbeddedClass *class)
+gtk_html_embedded_class_init (gpointer g_class, gpointer class_data)
 {
+	GtkHTMLEmbeddedClass *class = GTK_HTML_EMBEDDED_CLASS (g_class);
 	GObjectClass *gobject_class;
 	GtkObjectClass *object_class;
 	GtkWidgetClass *widget_class;
@@ -246,8 +249,10 @@ gtk_html_embedded_size_allocate (GtkWidget *widget, GtkAllocation *allocation)
 }
 
 static void
-gtk_html_embedded_init (GtkHTMLEmbedded *ge)
+gtk_html_embedded_init (GTypeInstance *instance, gpointer g_class)
 {
+	GtkHTMLEmbedded *ge = GTK_HTML_EMBEDDED (instance);
+
 	ge->descent = 0;
 	ge->params  = g_hash_table_new (g_str_hash, g_str_equal);
 }

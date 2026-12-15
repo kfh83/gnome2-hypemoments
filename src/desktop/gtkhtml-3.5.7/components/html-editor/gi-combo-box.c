@@ -132,8 +132,9 @@ gi_combo_box_mnemonic_activate (GtkWidget *w, gboolean group_cycling)
 }
 
 static void
-gi_combo_box_class_init (GObjectClass *object_class)
+gi_combo_box_class_init (gpointer g_class, gpointer class_data)
 {
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 	GtkWidgetClass *widget_class = (GtkWidgetClass *)object_class;
 	gi_combo_box_parent_class = g_type_class_peek_parent (object_class);
 
@@ -222,18 +223,22 @@ gi_combo_box_popup_hide_unconditional (GiComboBox *combo_box)
 	gtk_grab_remove (combo_box->priv->toplevel);
 	gdk_pointer_ungrab (GDK_CURRENT_TIME);
 		
-	g_object_ref (combo_box->priv->pop_down_widget);
-	g_signal_emit (combo_box,
-		       gi_combo_box_signals [POP_DOWN_DONE], 0,
-		       combo_box->priv->pop_down_widget, &popup_info_destroyed);
+	{
+		GtkWidget *pop_down_widget = combo_box->priv->pop_down_widget;
 
-	if (popup_info_destroyed){
-		gtk_container_remove (
-			GTK_CONTAINER (combo_box->priv->frame),
-			combo_box->priv->pop_down_widget);
-		combo_box->priv->pop_down_widget = NULL;
+		g_object_ref (pop_down_widget);
+		g_signal_emit (combo_box,
+			       gi_combo_box_signals [POP_DOWN_DONE], 0,
+			       pop_down_widget, &popup_info_destroyed);
+
+		if (popup_info_destroyed){
+			gtk_container_remove (
+				GTK_CONTAINER (combo_box->priv->frame),
+				pop_down_widget);
+			combo_box->priv->pop_down_widget = NULL;
+		}
+		g_object_unref (pop_down_widget);
 	}
-	g_object_unref (combo_box->priv->pop_down_widget);
 	deactivate_arrow (combo_box);
 
 	g_signal_emit (combo_box, gi_combo_box_signals [POST_POP_HIDE], 0);
@@ -395,8 +400,9 @@ cb_state_change (GtkWidget *widget, GtkStateType old_state, GiComboBox *combo_bo
 }
 
 static void
-gi_combo_box_init (GiComboBox *combo_box)
+gi_combo_box_init (GTypeInstance *instance, gpointer g_class)
 {
+	GiComboBox *combo_box = GI_COMBO_BOX (instance);
 	GtkWidget *arrow;
 	GdkCursor *cursor;
 	combo_box->priv = g_new0 (GiComboBoxPrivate, 1);
@@ -581,7 +587,8 @@ gtk_combo_set_tearoff_state (GiComboBox *combo,
 	g_return_if_fail (combo != NULL);
 	g_return_if_fail (GI_IS_COMBO_BOX (combo));
 	
-	if (combo->priv->torn_off != torn_off) {
+	torn_off = torn_off != FALSE;
+	if ((gboolean) combo->priv->torn_off != torn_off) {
 		combo->priv->torn_off = torn_off;
 		
 		if (combo->priv->torn_off) {

@@ -95,12 +95,6 @@ copy (HTMLObject *self,
 	HTML_TEXT_SLAVE (dest)->glyph_items = NULL;
 }
 
-static inline gint
-html_text_slave_get_start_byte_offset (HTMLTextSlave *slave)
-{
-	return html_text_slave_get_text (slave) - slave->owner->text;
-}
-
 static void
 hts_update_asc_dsc (HTMLPainter *painter, PangoItem *item, gint *asc, gint *dsc)
 {
@@ -173,13 +167,13 @@ glyphs_destroy (GList *glyphs)
 	g_list_free (glyphs);
 }
 
-inline static void
-glyph_items_destroy (GList *glyph_items)
+static void
+glyph_items_destroy (GSList *glyph_items)
 {
-	GList *l;
+	GSList *l;
 
-	for (l = glyph_items; l; l = l->next->next) {
-		HTMLTextSlaveGlyphItem *gi = (HTMLTextSlaveGlyphItem *) gi;
+	for (l = glyph_items; l; l = l->next) {
+		HTMLTextSlaveGlyphItem *gi = (HTMLTextSlaveGlyphItem *) l->data;
 
 		if (gi->type == HTML_TEXT_SLAVE_GLYPH_ITEM_CREATED) {
 			pango_item_free (gi->glyph_item.item);
@@ -189,7 +183,7 @@ glyph_items_destroy (GList *glyph_items)
 
 		g_free (gi);
 	}
-	g_list_free (glyph_items);
+	g_slist_free (glyph_items);
 }
 
 static gboolean
@@ -396,8 +390,8 @@ hts_fit_line (HTMLObject *o, HTMLPainter *painter,
 	line_offset = html_text_get_line_offset (slave->owner, painter, offset);
 	lbsp = s = html_text_slave_get_text (slave);
 
-	while ((force_fit || widthLeft > lbw) && offset < slave->posStart + slave->posLen) {
-		if (offset > slave->posStart && offset > lbo && html_text_is_line_break (pi->attrs [offset]))
+	while ((force_fit || widthLeft > lbw) && (guint) offset < slave->posStart + slave->posLen) {
+		if ((guint) offset > slave->posStart && offset > lbo && html_text_is_line_break (pi->attrs [offset]))
 			if (update_lb (slave, painter, widthLeft, offset, s, ii, io, line_offset, w, &lwl, &lbw, &lbo, &lbsp, &force_fit))
 				break;
 
@@ -427,11 +421,11 @@ hts_fit_line (HTMLObject *o, HTMLPainter *painter,
 		offset ++;
 	}
 
-	if (offset == slave->posStart + slave->posLen && (widthLeft >= w || force_fit)) {
+	if ((guint) offset == slave->posStart + slave->posLen && (widthLeft >= w || force_fit)) {
 		rv = HTML_FIT_COMPLETE;
 		if (slave->posLen)
 			o->width = html_painter_pango_to_engine (painter, w);
-	} else if (lbo > slave->posStart) {
+	} else if ((guint) lbo > slave->posStart) {
 		split (slave, lbo - slave->posStart - lwl, lwl, lbsp);
 		rv = HTML_FIT_PARTIAL;
 		o->width = html_painter_pango_to_engine (painter, lbw);
@@ -644,8 +638,14 @@ get_glyph_items_in_range (HTMLTextSlave *slave, HTMLPainter *painter, int start_
 		offset += item->num_chars;
 	}
 
-	if (glyph_items)
-		glyph_items = reorder_glyph_items (g_slist_reverse (glyph_items), n_items);
+	if (glyph_items) {
+		GSList *reordered;
+
+		glyph_items = g_slist_reverse (glyph_items);
+		reordered = reorder_glyph_items (glyph_items, n_items);
+		g_slist_free (glyph_items);
+		glyph_items = reordered;
+	}
 
 	return glyph_items;
 }
@@ -845,7 +845,7 @@ draw_focus_rectangle  (HTMLPainter *painter, GdkRectangle *box)
 {
 	HTMLGdkPainter *p;
 	GdkGCValues values;
-	gchar dash [2];
+	gint8 dash [2];
 	HTMLEngine *e;
 
 	if (painter->widget && GTK_IS_HTML (painter->widget))
@@ -877,15 +877,15 @@ draw_focus (HTMLTextSlave *slave, HTMLPainter *p, gint tx, gint ty)
 	GdkRectangle rect;
 	Link *link = html_text_get_link_at_offset (slave->owner, slave->owner->focused_link_offset);
 
-	if (link && MAX (link->start_offset, slave->posStart) < MIN (link->end_offset, slave->posStart + slave->posLen)) {
+	if (link && MAX ((guint) link->start_offset, slave->posStart) < MIN ((guint) link->end_offset, slave->posStart + slave->posLen)) {
 		gint bw = 0;
 		html_object_get_bounds (HTML_OBJECT (slave), &rect);
-		if (slave->posStart < link->start_offset)
+		if (slave->posStart < (guint) link->start_offset)
 			bw = html_text_calc_part_width (slave->owner, p, html_text_slave_get_text (slave),
 							slave->posStart, link->start_offset - slave->posStart, NULL, NULL);
 		rect.x += tx + bw;
 		rect.width -= bw;
-		if (slave->posStart + slave->posLen > link->end_offset)
+		if (slave->posStart + slave->posLen > (guint) link->end_offset)
 			rect.width -= html_text_calc_part_width (slave->owner, p, slave->owner->text + link->end_index, link->end_offset,
 								 slave->posStart + slave->posLen - link->end_offset, NULL, NULL);
 		rect.y += ty;
@@ -903,7 +903,6 @@ draw (HTMLObject *o,
 	HTMLTextSlave *slave;
 	HTMLText *owner;
 	GtkHTMLFontStyle font_style;
-	guint end;
 	GdkRectangle paint;
 
 	/* printf ("slave draw %p\n", o); */
@@ -915,7 +914,6 @@ draw (HTMLObject *o,
 	owner = slave->owner;
 	font_style = html_text_get_font_style (owner);
 
-	end = slave->posStart + slave->posLen;
 	draw_text (slave, p, font_style, x, y, width, height, tx, ty);
 	
 	if (HTML_OBJECT (owner)->draw_focused)
@@ -1055,8 +1053,8 @@ static void
 clear_glyph_items (HTMLTextSlave *slave)
 {
 	if (slave->glyph_items) {
-		glyph_items_destroy (slave->glyphs);
-		slave->glyphs = NULL;
+		glyph_items_destroy (slave->glyph_items);
+		slave->glyph_items = NULL;
 	}
 }
 
@@ -1066,6 +1064,7 @@ destroy (HTMLObject *obj)
 	HTMLTextSlave *slave = HTML_TEXT_SLAVE (obj);
 
 	clear_glyphs (slave);
+	clear_glyph_items (slave);
 
 	HTML_OBJECT_CLASS (parent_class)->destroy (obj);
 }
@@ -1109,11 +1108,9 @@ html_text_slave_init (HTMLTextSlave *slave,
 		      guint posStart,
 		      guint posLen)
 {
-	HTMLText *owner_text;
 	HTMLObject *object;
 
 	object = HTML_OBJECT (slave);
-	owner_text = HTML_TEXT (owner);
 
 	html_object_init (object, HTML_OBJECT_CLASS (klass));
 
@@ -1153,7 +1150,7 @@ html_text_slave_is_index_in_glyph (HTMLTextSlave *slave, HTMLTextSlave *next_sla
 			&& (index < item->offset + item->length
 			    || (index == item->offset + item->length &&
 				(!cur->next
-				 || (!next_slave && slave->owner->text_bytes == item->offset + item->length)
+				 || (!next_slave && slave->owner->text_bytes == (guint) (item->offset + item->length))
 				 || (next_slave && html_text_slave_get_text (next_slave) - next_slave->owner->text == item->offset + item->length))));
 	} else {
 		/* RTL */
@@ -1161,7 +1158,7 @@ html_text_slave_is_index_in_glyph (HTMLTextSlave *slave, HTMLTextSlave *next_sla
 			&& (item->offset < index
 			    || (index == item->offset &&
 				(!cur->next
-				 || (!next_slave && slave->owner->text_bytes == item->offset + item->length)
+				 || (!next_slave && slave->owner->text_bytes == (guint) (item->offset + item->length))
 				 || (next_slave && html_text_slave_get_text (next_slave) - next_slave->owner->text == item->offset))));
 	}
 }
@@ -1387,7 +1384,7 @@ html_text_slave_get_left_edge (HTMLTextSlave *slave, HTMLCursor *cursor)
 
 	cursor->offset = html_text_slave_get_left_edge_offset (slave);
 
-	if (pi->attrs [cursor->offset].is_cursor_position && old_offset != cursor->offset)
+	if (pi->attrs [cursor->offset].is_cursor_position && (guint) old_offset != cursor->offset)
 		return TRUE;
 	else {
 		if (html_text_slave_cursor_right (slave, cursor)) {
@@ -1408,7 +1405,7 @@ html_text_slave_get_right_edge (HTMLTextSlave *slave, HTMLCursor *cursor)
 
 	cursor->offset = html_text_slave_get_right_edge_offset (slave);
 
-	if (pi->attrs [cursor->offset].is_cursor_position && old_offset != cursor->offset)
+	if (pi->attrs [cursor->offset].is_cursor_position && (guint) old_offset != cursor->offset)
 		return TRUE;
 	else {
 		if (html_text_slave_cursor_left (slave, cursor)) {

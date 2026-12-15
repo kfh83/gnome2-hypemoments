@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: t; c-basic-offset: 8 -*- */
 /*  This file is part of the GtkHTML library.
 
-    Copyright (C) 2000 Jonas Borgström <jonas_b@bitsmart.com>.
+    Copyright (C) 2000 Jonas BorgstrÃ¶m <jonas_b@bitsmart.com>.
     Copyright (C) 2000, 2001, 2002 Ximian, Inc.
 
     This library is free software; you can redistribute it and/or
@@ -285,11 +285,9 @@ html_select_init (HTMLSelect *select,
 {
 
 	HTMLEmbedded *element;
-	HTMLObject *object;
 	GtkWidget *widget;
 
 	element = HTML_EMBEDDED (select);
-	object = HTML_OBJECT (select);
 
 	html_embedded_init (element, HTML_EMBEDDED_CLASS (klass),
 			   parent, name, NULL);
@@ -386,7 +384,7 @@ static char *
 longest_string (HTMLSelect *s)
 {
 	GList *i = s->strings;
-	gint max = 0;
+	gsize max = 0;
 	gchar *str = NULL;
 
 	while (i) {

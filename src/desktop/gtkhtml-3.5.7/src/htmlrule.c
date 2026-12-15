@@ -86,7 +86,7 @@ fit_line (HTMLObject *o,
 
 	if (o->percent == 0) {
 		gint pixel_size = html_painter_get_pixel_size (painter);
-		if (HTML_RULE (o)->length * pixel_size > width_left) {
+		if ((gint) (HTML_RULE (o)->length * pixel_size) > width_left) {
 			o->width = HTML_RULE (o)->length * pixel_size;
 		}
 	}

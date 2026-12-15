@@ -31,8 +31,8 @@
 #include "text.h"
 #include <glib/gi18n.h>
 
-static void gtk_html_a11y_class_init (GtkHTMLA11YClass *klass);
-static void gtk_html_a11y_init       (GtkHTMLA11Y *a11y);
+static void gtk_html_a11y_class_init (gpointer g_class, gpointer class_data);
+static void gtk_html_a11y_init       (GTypeInstance *instance, gpointer g_class);
 
 static GtkAccessibleClass *parent_class = NULL;
 
@@ -43,7 +43,7 @@ get_n_actions (AtkAction *action)
 	return 1;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 get_description (AtkAction *action, gint i)
 {
 	if (i == 0)
@@ -52,7 +52,7 @@ get_description (AtkAction *action, gint i)
 	return NULL;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 action_get_name (AtkAction *action, gint i)
 {
 	if (i == 0)
@@ -93,8 +93,10 @@ do_action (AtkAction * action, gint i)
 }
 
 static void
-atk_action_interface_init (AtkActionIface *iface)
+atk_action_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkActionIface *iface = g_iface;
+
 	g_return_if_fail (iface != NULL);
 
 	iface->do_action = do_action;
@@ -106,25 +108,25 @@ atk_action_interface_init (AtkActionIface *iface)
 GType
 gtk_html_a11y_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static GTypeInfo tinfo = {
 			sizeof (GtkHTMLA11YClass),
 			NULL,                                            /* base init */
 			NULL,                                            /* base finalize */
-			(GClassInitFunc) gtk_html_a11y_class_init,       /* class init */
+			gtk_html_a11y_class_init,                        /* class init */
 			NULL,                                            /* class finalize */
 			NULL,                                            /* class data */
 			sizeof (GtkHTMLA11Y),                            /* instance size */
 			0,                                               /* nb preallocs */
-			(GInstanceInitFunc) gtk_html_a11y_init,          /* instance init */
+			gtk_html_a11y_init,                              /* instance init */
 			NULL                                             /* value table */
 		};
 
 		static const GInterfaceInfo atk_action_info = {
-			(GInterfaceInitFunc) atk_action_interface_init,
-			(GInterfaceFinalizeFunc) NULL,
+			atk_action_interface_init,
+			NULL,
 			NULL
 		};
 
@@ -135,6 +137,7 @@ gtk_html_a11y_get_type (void)
 		AtkObjectFactory *factory;
 		GTypeQuery query;
 		GType derived_atk_type;
+		GType gtype;
 
 		factory = atk_registry_get_factory (atk_get_default_registry (), GTK_TYPE_WIDGET);
 		derived_atk_type = atk_object_factory_get_accessible_type (factory);
@@ -142,9 +145,10 @@ gtk_html_a11y_get_type (void)
 		tinfo.class_size = query.class_size;
 		tinfo.instance_size = query.instance_size;
 
-		type = g_type_register_static (derived_atk_type, "GtkHTMLA11Y", &tinfo, 0);
+		gtype = g_type_register_static (derived_atk_type, "GtkHTMLA11Y", &tinfo, 0);
 
-		g_type_add_interface_static (type, ATK_TYPE_ACTION, &atk_action_info);
+		g_type_add_interface_static (gtype, ATK_TYPE_ACTION, &atk_action_info);
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;
@@ -246,7 +250,7 @@ gtk_html_a11y_ref_child (AtkObject *accessible, gint index)
 	return accessible_child;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 gtk_html_a11y_get_name (AtkObject *obj)
 {
 	if (obj->name != NULL) {
@@ -257,12 +261,12 @@ gtk_html_a11y_get_name (AtkObject *obj)
 }
 
 static void
-gtk_html_a11y_class_init (GtkHTMLA11YClass *klass)
+gtk_html_a11y_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
-	AtkObjectClass *atk_class = ATK_OBJECT_CLASS (klass);
+	GObjectClass *gobject_class = G_OBJECT_CLASS (g_class);
+	AtkObjectClass *atk_class = ATK_OBJECT_CLASS (g_class);
 
-	parent_class = g_type_class_peek_parent (klass);
+	parent_class = g_type_class_peek_parent (g_class);
 
 	atk_class->initialize = gtk_html_a11y_initialize;
 	atk_class->get_n_children = gtk_html_a11y_get_n_children;
@@ -273,7 +277,7 @@ gtk_html_a11y_class_init (GtkHTMLA11YClass *klass)
 }
 
 static void
-gtk_html_a11y_init (GtkHTMLA11Y *a11y)
+gtk_html_a11y_init (GTypeInstance *instance, gpointer g_class)
 {
 }
 
@@ -314,7 +318,7 @@ gtk_html_a11y_grab_focus_cb(GtkWidget * widget)
 	clue = html_utils_get_accessible(GTK_HTML(widget)->engine->clue, obj);
 	atk_object_set_parent(clue, obj);
 
-	atk_focus_tracker_notify (focus_object);
+	atk_object_notify_state_change (focus_object, ATK_STATE_FOCUSED, TRUE);
 
 }
 
@@ -333,7 +337,7 @@ gtk_html_a11y_cursor_changed_cb (GtkWidget *widget)
 	if (gtk_html_a11y_focus_object != focus_object) {
 		gtk_html_a11y_focus_object = focus_object;
         	g_object_set_data (G_OBJECT(obj), "gail-focus-object", focus_object);
-        	atk_focus_tracker_notify (focus_object);
+        	atk_object_notify_state_change (focus_object, ATK_STATE_FOCUSED, TRUE);
 	} else {
 		if (G_IS_HTML_A11Y_TEXT(focus_object)) {
 			gint offset;
@@ -356,7 +360,7 @@ gtk_html_a11y_insert_object_cb (GtkWidget * widget, int pos, int len)
 	if (gtk_html_a11y_focus_object != a11y) {
 		gtk_html_a11y_focus_object = a11y;
         	g_object_set_data (G_OBJECT(obj), "gail-focus-object", a11y);
-        	atk_focus_tracker_notify (a11y);
+        	atk_object_notify_state_change (a11y, ATK_STATE_FOCUSED, TRUE);
 	}
 
 	if (G_IS_HTML_A11Y_TEXT(a11y)) {
@@ -377,7 +381,7 @@ gtk_html_a11y_delete_object_cb (GtkWidget * widget, int pos, int len)
 	if (gtk_html_a11y_focus_object != a11y) {
 		gtk_html_a11y_focus_object = a11y;
         	g_object_set_data (G_OBJECT(obj), "gail-focus-object", a11y);
-        	atk_focus_tracker_notify (a11y);
+        	atk_object_notify_state_change (a11y, ATK_STATE_FOCUSED, TRUE);
 	}
 
 	if (G_IS_HTML_A11Y_TEXT(a11y)) {

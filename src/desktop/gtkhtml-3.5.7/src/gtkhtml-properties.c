@@ -142,12 +142,14 @@ static GEnumValue _gtk_html_cursor_skip_values[] = {
 };
 
 GType
-gtk_html_cursor_skip_get_type ()
+gtk_html_cursor_skip_get_type (void)
 {
-	static GType cursor_skip_type = 0;
+	static gsize cursor_skip_type = 0;
 
-	if (!cursor_skip_type)
-		cursor_skip_type = g_enum_register_static ("GTK_HTML_CURSOR_SKIP", _gtk_html_cursor_skip_values);
+	if (g_once_init_enter (&cursor_skip_type)) {
+		GType gtype = g_enum_register_static ("GTK_HTML_CURSOR_SKIP", _gtk_html_cursor_skip_values);
+		g_once_init_leave (&cursor_skip_type, gtype);
+	}
 
 	return cursor_skip_type;
 }
@@ -307,12 +309,14 @@ static GEnumValue _gtk_html_command_values[] = {
 };
 
 GType
-gtk_html_command_get_type ()
+gtk_html_command_get_type (void)
 {
-	static GType command_type = 0;
+	static gsize command_type = 0;
 
-	if (!command_type)
-		command_type = g_enum_register_static ("GTK_HTML_COMMAND", _gtk_html_command_values);
+	if (g_once_init_enter (&command_type)) {
+		GType gtype = g_enum_register_static ("GTK_HTML_COMMAND", _gtk_html_command_values);
+		g_once_init_leave (&command_type, gtype);
+	}
 
 	return command_type;
 }

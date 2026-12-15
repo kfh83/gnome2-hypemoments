@@ -165,8 +165,9 @@ static void               add_unichar(HTMLTokenizer *t, gunichar wc);
 static GObjectClass *parent_class = NULL;
 
 static void
-html_tokenizer_class_init (HTMLTokenizerClass *klass)
+html_tokenizer_class_init (gpointer g_class, gpointer class_data)
 {
+	HTMLTokenizerClass *klass = HTML_TOKENIZER_CLASS (g_class);
 	GObjectClass *object_class = (GObjectClass *) klass;
 
 	parent_class = g_type_class_ref (G_TYPE_OBJECT);
@@ -204,8 +205,9 @@ html_tokenizer_class_init (HTMLTokenizerClass *klass)
 }
 
 static void
-html_tokenizer_init (HTMLTokenizer *t)
+html_tokenizer_init (GTypeInstance *instance, gpointer g_class)
 {
+	HTMLTokenizer *t = HTML_TOKENIZER (instance);
 	struct _HTMLTokenizerPrivate *p;
 
 	t->priv = p = g_new0 (struct _HTMLTokenizerPrivate, 1);
@@ -261,24 +263,26 @@ html_tokenizer_finalize (GObject *obj)
 	t->priv = NULL;
 }
 
-GtkType
+GType
 html_tokenizer_get_type (void)
 {
-	static GtkType html_tokenizer_type = 0;
+	static gsize html_tokenizer_type = 0;
 
-	if (!html_tokenizer_type) {
+	if (g_once_init_enter (&html_tokenizer_type)) {
 		static const GTypeInfo html_tokenizer_info = {
 			sizeof (HTMLTokenizerClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) html_tokenizer_class_init,
+			html_tokenizer_class_init,
 			NULL,
 			NULL,
 			sizeof (HTMLTokenizer),
 			1,
-			(GInstanceInitFunc) html_tokenizer_init,
+			html_tokenizer_init,
+			NULL,
 		};
-		html_tokenizer_type = g_type_register_static (G_TYPE_OBJECT, "HTMLTokenizer", &html_tokenizer_info, 0);
+		GType gtype = g_type_register_static (G_TYPE_OBJECT, "HTMLTokenizer", &html_tokenizer_info, 0);
+		g_once_init_leave (&html_tokenizer_type, gtype);
 	}
 
 	return html_tokenizer_type;
@@ -490,12 +494,6 @@ html_tokenizer_real_begin (HTMLTokenizer *t, gchar *content_type)
 	
 	p->utf8 = charset_is_utf8 (content_type);
 	p->utf8_length = 0;
-#if 0
-	if (p->utf8) 
-		g_warning ("Trying UTF-8");
-	else 
-		g_warning ("Trying ISO-8859-1");
-#endif
 
 }
 
@@ -825,11 +823,11 @@ add_byte (HTMLTokenizer *t, const gchar **src)
 		p->utf8_length++;
 
 		wc = g_utf8_get_char_validated ((const gchar *)p->utf8_buffer, p->utf8_length);
-		if (wc == -1 || p->utf8_length >= (sizeof(p->utf8_buffer)/sizeof(p->utf8_buffer[0]))) {
+		if (wc == (gunichar) -1 || (gsize) p->utf8_length >= G_N_ELEMENTS (p->utf8_buffer)) {
 			add_unichar (t, INVALID_CHARACTER_MARKER);
 			(*src)++;
 			return;
-		} else if (wc == -2) {
+		} else if (wc == (gunichar) -2) {
 			/* incomplete character check again */
 			(*src)++;
 			return;
@@ -1308,7 +1306,7 @@ html_tokenizer_real_write (HTMLTokenizer *t, const gchar *string, size_t size)
 {
 	const gchar *src = string;
 
-	while ((src - string) < size)
+	while ((size_t) (src - string) < size)
 		html_tokenizer_tokenize_one_char (t, &src);
 }
 

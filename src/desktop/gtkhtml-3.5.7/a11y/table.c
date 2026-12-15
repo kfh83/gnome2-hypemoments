@@ -34,9 +34,9 @@
 #include "table.h"
 #include "utils.h"
 
-static void html_a11y_table_class_init    (HTMLA11YTableClass *klass);
-static void html_a11y_table_init          (HTMLA11YTable *a11y_table);
-static void atk_table_interface_init      (AtkTableIface *iface);
+static void html_a11y_table_class_init    (gpointer g_class, gpointer class_data);
+static void html_a11y_table_init          (GTypeInstance *instance, gpointer g_class);
+static void atk_table_interface_init      (gpointer g_iface, gpointer iface_data);
 
 static AtkObject * html_a11y_table_ref_at (AtkTable *table, gint row, gint column);
 static gint html_a11y_table_get_index_at (AtkTable *table, gint row, gint column);
@@ -55,38 +55,41 @@ static AtkObjectClass *parent_class = NULL;
 GType
 html_a11y_table_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo tinfo = {
 			sizeof (HTMLA11YTableClass),
 			NULL,                                                      /* base init */
 			NULL,                                                      /* base finalize */
-			(GClassInitFunc) html_a11y_table_class_init,           /* class init */
+			html_a11y_table_class_init,                                /* class init */
 			NULL,                                                      /* class finalize */
 			NULL,                                                      /* class data */
 			sizeof (HTMLA11YTable),                                /* instance size */
 			0,                                                         /* nb preallocs */
-			(GInstanceInitFunc) html_a11y_table_init,              /* instance init */
+			html_a11y_table_init,                                      /* instance init */
 			NULL                                                       /* value table */
 		};
 
 		static const GInterfaceInfo atk_table_info = {
-			(GInterfaceInitFunc) atk_table_interface_init,
-			(GInterfaceFinalizeFunc) NULL,
+			atk_table_interface_init,
+			NULL,
 			NULL
 		};
 
-		type = g_type_register_static (G_TYPE_HTML_A11Y, "HTMLA11YTable", &tinfo, 0);
-		g_type_add_interface_static (type, ATK_TYPE_TABLE, &atk_table_info);
+		GType gtype = g_type_register_static (G_TYPE_HTML_A11Y, "HTMLA11YTable", &tinfo, 0);
+		g_type_add_interface_static (gtype, ATK_TYPE_TABLE, &atk_table_info);
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;
 }
 
 static void 
-atk_table_interface_init (AtkTableIface *iface)
+atk_table_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkTableIface *iface = g_iface;
+
 	g_return_if_fail (iface != NULL);
 
 	iface->ref_at = html_a11y_table_ref_at;
@@ -116,19 +119,19 @@ html_a11y_table_initialize (AtkObject *obj, gpointer data)
 }
 
 static void
-html_a11y_table_class_init (HTMLA11YTableClass *klass)
+html_a11y_table_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
-	AtkObjectClass *atk_class = ATK_OBJECT_CLASS (klass);
+	GObjectClass *gobject_class = G_OBJECT_CLASS (g_class);
+	AtkObjectClass *atk_class = ATK_OBJECT_CLASS (g_class);
 
-	parent_class = g_type_class_peek_parent (klass);
+	parent_class = g_type_class_peek_parent (g_class);
 
 	atk_class->initialize = html_a11y_table_initialize;
 	gobject_class->finalize = html_a11y_table_finalize;
 }
 
 static void
-html_a11y_table_init (HTMLA11YTable *a11y_table)
+html_a11y_table_init (GTypeInstance *instance, gpointer g_class)
 {
 }
 
@@ -335,10 +338,10 @@ html_a11y_table_get_row_header (AtkTable *table, gint row)
 
   AtkObject*
                     (* get_caption)              (AtkTable      *table);
-  G_CONST_RETURN gchar*
+  const gchar*
                     (* get_column_description)   (AtkTable      *table,
                                                   gint          column);
-  G_CONST_RETURN gchar*
+  const gchar*
                     (* get_row_description)      (AtkTable      *table,
                                                   gint          row);
   AtkObject*        (* get_summary)              (AtkTable      *table);

@@ -537,7 +537,7 @@ html_engine_indent_paragraph (HTMLEngine *e)
 				if (prev != ' ' && prev != '\t') {
 					html_engine_insert_text (e, " ", 1);
 					line_offset ++;
-				} else if (position > e->cursor->position)
+				} else if (position > (guint) e->cursor->position)
 					position --;
 				last_space = line_offset - 1;
 			} else {
@@ -594,7 +594,7 @@ html_engine_indent_pre_line (HTMLEngine *e)
 				html_cursor_forward (e->cursor, e);
 				if ((uc = html_cursor_get_current_char (e->cursor))) {
 					html_engine_insert_empty_paragraph (e);
-					if (position >= e->cursor->position)
+					if (position >= (guint) e->cursor->position)
 						position++;
 				}
 			}	
@@ -614,7 +614,6 @@ html_engine_fill_pre_line (HTMLEngine *e)
 	guint position;
 	guint line_offset;
 	guint last_space;
-	HTMLObject *flow;
 	gunichar uc;
 
 	g_assert (e->cursor->object);
@@ -630,8 +629,7 @@ html_engine_fill_pre_line (HTMLEngine *e)
 
 	html_cursor_beginning_of_paragraph (e->cursor, e);
 
-	flow = e->cursor->object->parent;
-	while (html_cursor_forward (e->cursor, e) && (e->cursor->position < position - 1)) {
+	while (html_cursor_forward (e->cursor, e) && ((guint) e->cursor->position + 1 < position)) {
 		uc = html_cursor_get_current_char (e->cursor);
 		line_offset = inc_line_offset (line_offset, uc);
 		
@@ -646,7 +644,7 @@ html_engine_fill_pre_line (HTMLEngine *e)
 				html_cursor_forward (e->cursor, e);
 				if ((uc = html_cursor_get_current_char (e->cursor))) {
 					html_engine_insert_empty_paragraph (e);
-					if (position >= e->cursor->position)
+					if (position >= (guint) e->cursor->position)
 						position++;
 
 					line_offset = 0;

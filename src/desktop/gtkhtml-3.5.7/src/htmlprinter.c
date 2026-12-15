@@ -152,20 +152,6 @@ html_printer_coordinates_to_gnome_print (HTMLPrinter *printer,
 	*print_y_return = print_y;
 }
 
-#if 0
-static void
-gnome_print_coordinates_to_engine (HTMLPrinter *printer,
-				   gdouble print_x, gdouble print_y,
-				   gint *engine_x_return, gint *engine_y_return)
-{
-	print_x -= get_lmargin (printer);
-	print_y -= get_bmargin (printer);
-
-	*engine_x_return = SCALE_ENGINE_TO_GNOME_PRINT (print_x);
-	*engine_y_return = SCALE_GNOME_PRINT_TO_ENGINE (get_page_height (printer) - print_y);
-}
-#endif
-
 
 /* GtkObject methods.  */
 
@@ -207,7 +193,7 @@ begin (HTMLPainter *painter,
 	pc      = printer->context;
 	g_return_if_fail (pc);
 
-	gnome_print_beginpage (pc, "page");
+	gnome_print_beginpage (pc, (const guchar *) "page");
 	gnome_print_gsave (pc);
 
 	html_printer_coordinates_to_gnome_print (printer, x1, y1, &printer_x1, &printer_y1);
@@ -502,15 +488,11 @@ static void
 draw_pixmap (HTMLPainter *painter, GdkPixbuf *pixbuf, gint x, gint y, gint scale_width, gint scale_height, const GdkColor *color)
 {
 	HTMLPrinter *printer;
-	gint width, height;
 	double print_x, print_y;
 	double print_scale_width, print_scale_height;
 
 	printer = HTML_PRINTER (painter);
 	g_return_if_fail (printer->context != NULL);
-
-	width = gdk_pixbuf_get_width (pixbuf);
-	height = gdk_pixbuf_get_height (pixbuf);
 
 	html_printer_coordinates_to_gnome_print (printer, x, y, &print_x, &print_y);
 
@@ -708,8 +690,9 @@ get_page_height (HTMLPainter *painter, HTMLEngine *e)
 }
 
 static void
-html_printer_init (GObject *object)
+html_printer_init (GTypeInstance *instance, gpointer g_class)
 {
+	GObject *object = G_OBJECT (instance);
 	HTMLPrinter *printer;
 
 	printer                = HTML_PRINTER (object);
@@ -720,8 +703,9 @@ html_printer_init (GObject *object)
 }
 
 static void
-html_printer_class_init (GObjectClass *object_class)
+html_printer_class_init (gpointer g_class, gpointer class_data)
 {
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 	HTMLPainterClass *painter_class;
 
 	painter_class = HTML_PAINTER_CLASS (object_class);
@@ -755,21 +739,23 @@ html_printer_class_init (GObjectClass *object_class)
 GType
 html_printer_get_type (void)
 {
-	static GType html_printer_type = 0;
+	static gsize html_printer_type = 0;
 
-	if (html_printer_type == 0) {
+	if (g_once_init_enter (&html_printer_type)) {
 		static const GTypeInfo html_printer_info = {
 			sizeof (HTMLPrinterClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) html_printer_class_init,
+			html_printer_class_init,
 			NULL,
 			NULL,
 			sizeof (HTMLPrinter),
 			1,
-			(GInstanceInitFunc) html_printer_init,
+			html_printer_init,
+			NULL,
 		};
-		html_printer_type = g_type_register_static (HTML_TYPE_PAINTER, "HTMLPrinter", &html_printer_info, 0);
+		GType gtype = g_type_register_static (HTML_TYPE_PAINTER, "HTMLPrinter", &html_printer_info, 0);
+		g_once_init_leave (&html_printer_type, gtype);
 	}
 
 	return html_printer_type;

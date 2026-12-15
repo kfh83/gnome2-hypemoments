@@ -162,7 +162,7 @@ static void     cursor_move            (GtkHTML *html, GtkDirectionType dir_type
 static gboolean command                (GtkHTML *html, GtkHTMLCommandType com_type);
 static gint     mouse_change_pos       (GtkWidget *widget, GdkWindow *window, gint x, gint y, gint state);
 static void     add_bindings           (GtkHTMLClass *klass);
-static gchar *  get_value_nick         (GtkHTMLCommandType com_type);					
+static const gchar *  get_value_nick         (GtkHTMLCommandType com_type);					
 
 
 /* Values for selection information.  FIXME: what about COMPOUND_STRING and
@@ -826,7 +826,7 @@ set_caret_mode(HTMLEngine *engine, gboolean caret_mode)
 
 	engine->caret_mode = caret_mode;
 
-	if (caret_mode && !engine->parsing && !engine->timerId == 0)
+	if (caret_mode && !engine->parsing && engine->timerId == 0)
 		gtk_html_edit_make_cursor_visible(engine->widget);
 
 	/* Normally, blink cursor handler is setup in focus in event.
@@ -1235,7 +1235,7 @@ mouse_change_pos (GtkWidget *widget, GdkWindow *window, gint x, gint y, gint sta
 	HTMLEngine *engine;
 	HTMLObject *obj;
 	HTMLType type;
-	gint offset;
+	guint offset;
 
 	if (!GTK_WIDGET_REALIZED (widget))
 		return FALSE;
@@ -1369,40 +1369,6 @@ path_len (const char *base, gboolean absolute)
 
 	return last - base;
 }
-
-#if 0
-char *
-collapse_path (char *url)
-{
-	char *start;
-	char *end;
-	char *cur;
-	size_t len;
-
-	start = skip_host (url);
-
-	cur = start;
-	while ((cur = strstr (cur, "/../"))) {
-		end = cur + 3;
-		
-		/* handle the case of a rootlevel /../ specialy */
-		if (cur == start) {
-			len = strlen (end);
-			memmove (cur, end, len + 1);
-		}
-			
-		while (cur > start) {
-			cur--;
-			if ((*cur == '/') || (cur == start)) {
-				len = strlen (end);
-				memmove (cur, end, len + 1);
-				break;
-			}
-		}
-	}
-	return url;
-}
-#endif
 
 static gboolean
 url_is_absolute (const char *url)
@@ -1721,7 +1687,7 @@ button_press_event (GtkWidget *widget,
 			} else {
 				HTMLObject *obj;
 				HTMLEngine *orig_e;
-				gint offset;
+				guint offset;
 
 				orig_e = GTK_HTML (orig_widget)->engine;
 				obj = html_engine_get_object_at (engine, x, y, &offset, FALSE);
@@ -1928,22 +1894,17 @@ selection_get (GtkWidget        *widget,
 	GtkHTML *html;
 	gchar *selection_string = NULL;
 	HTMLObject *selection_object = NULL;
-	guint selection_object_len = 0;
 
 	g_return_if_fail (widget != NULL);
 	g_return_if_fail (GTK_IS_HTML (widget));
 	
 	html = GTK_HTML (widget);
 	if (selection_data->selection == GDK_SELECTION_PRIMARY) {
-		if (html->engine->primary) {
+		if (html->engine->primary)
 			selection_object = html->engine->primary;
-			selection_object_len = html->engine->primary_len;
-		}			
 	} else	/* CLIPBOARD */ {
-  		if (html->engine->clipboard) {
+  		if (html->engine->clipboard)
 			selection_object = html->engine->clipboard;
-			selection_object_len = html->engine->clipboard_len;
-  		}
 	}
   
  	if (info == TARGET_HTML) {
@@ -1966,7 +1927,7 @@ selection_get (GtkWidget        *widget,
 			if (selection_string)
   				gtk_selection_data_set (selection_data,
 							gdk_atom_intern ("text/html", FALSE), 8,
-							selection_string,
+							(const guchar *) selection_string,
 							len);
   			
 			//html_engine_save_buffer_free (state);
@@ -2013,7 +1974,7 @@ ucs2_to_utf8_with_bom_check (guchar  *data, guint len) {
 		break;
 	}
 
-	utf8_ret = g_convert (data, len, "UTF-8", fromcode, &read_len, &written_len, &error);
+	utf8_ret = g_convert ((const gchar *) data, len, "UTF-8", fromcode, &read_len, &written_len, &error);
 
 	if (error) {
 		g_warning ("g_convert error: %s\n", error->message);
@@ -2103,7 +2064,7 @@ selection_received (GtkWidget *widget,
 			 */
 
 			if (len > 1 && 
-			    !g_utf8_validate (data, len - 1, NULL)) {
+			    !g_utf8_validate ((const gchar *) data, len - 1, NULL)) {
 				utf8 = ucs2_to_utf8_with_bom_check (data, len);
 				d_s (g_warning ("UCS-2 selection = %s", utf8);)
 			} else if (len > 0) {
@@ -2131,7 +2092,7 @@ selection_received (GtkWidget *widget,
 				g_warning ("selection was empty");
 
 			g_free (utf8);			
-		} else if ((utf8 = gtk_selection_data_get_text (selection_data))) {
+		} else if ((utf8 = (gchar *) gtk_selection_data_get_text (selection_data))) {
 			if (as_cite) {
 				char *encoded;
 				
@@ -2164,7 +2125,7 @@ gtk_html_request_paste (GtkHTML *html, GdkAtom selection, gint type, gint32 time
 	GdkAtom format_atom;
 	static char *formats[] = {"text/html", "UTF8_STRING", "COMPOUND_TEXT", "TEXT", "STRING"};
 
-	if (type >= sizeof (formats) / sizeof (formats[0])) {
+	if (type < 0 || (gsize) type >= G_N_ELEMENTS (formats)) {
 		/* we have now tried all the slection types we support */
 		html->priv->selection_type = -1;
 		if (html_engine_get_editable (html->engine))
@@ -2237,7 +2198,7 @@ client_notify_spell_widget (GConfClient* client, guint cnxn_id, GConfEntry* entr
 
 	if (!strcmp (tkey, "/language")) {
 		g_free (prop->language);
-		prop->language = g_strdup (gconf_client_get_string (client, entry->key, NULL));
+		prop->language = gconf_client_get_string (client, entry->key, NULL);
 		if (!html->engine->language)
 			gtk_html_api_set_language (html);
 	}
@@ -2433,7 +2394,7 @@ drag_data_get (GtkWidget *widget, GdkDragContext *context, GtkSelectionData *sel
 					 */
 					char *ucs2;
 					char *utf8;
-					int written_len;
+					gsize written_len;
 
 					if (HTML_IS_TEXT (obj)) {
 						Link *link = html_text_get_link_at_offset (HTML_TEXT (obj), offset);
@@ -2442,18 +2403,19 @@ drag_data_get (GtkWidget *widget, GdkDragContext *context, GtkSelectionData *sel
 						g_return_if_fail (link);
 						text = g_strndup (HTML_TEXT (obj)->text + link->start_index, link->end_index - link->start_index);
 						utf8 = g_strconcat (complete_url, "\n", text, NULL);
+						g_free (text);
 					} else
 						utf8 = g_strconcat (complete_url, "\n", complete_url, NULL);
 
 					ucs2 = g_convert (utf8, strlen (utf8), "UCS-2", "UTF-8", NULL, &written_len, NULL);
 					gtk_selection_data_set (selection_data, selection_data->target, 8,
-								ucs2, written_len);
+								(const guchar *) ucs2, written_len);
 					g_free (utf8);
 					g_free (complete_url);
 					GTK_HTML (widget)->priv->dnd_url = ucs2;
 				} else {
 					gtk_selection_data_set (selection_data, selection_data->target, 8,
-								complete_url, strlen (complete_url));
+								(const guchar *) complete_url, strlen (complete_url));
 				        /* printf ("complete URL %s\n", complete_url); */
 					GTK_HTML (widget)->priv->dnd_url = complete_url;
 				}
@@ -2474,7 +2436,8 @@ drag_data_delete (GtkWidget *widget, GdkDragContext *context)
 static gchar *
 next_uri (guchar **uri_list, gint *len, gint *list_len)
 {
-	guchar *uri, *begin;
+	gchar *uri;
+	guchar *begin;
 
 	begin = *uri_list;
 	*len = 0;
@@ -2484,7 +2447,7 @@ next_uri (guchar **uri_list, gint *len, gint *list_len)
 		(*list_len) --;
 	}
 
-	uri = g_strndup (begin, *len);
+	uri = g_strndup ((const gchar *) begin, *len);
 
 	while ((!**uri_list || **uri_list == '\n' || **uri_list == '\r') && *list_len) {
 		(*uri_list) ++;
@@ -2720,9 +2683,9 @@ gtk_html_direction_changed (GtkWidget *widget, GtkTextDirection previous_dir)
 }
 
 static void
-gtk_html_class_init (GtkHTMLClass *klass)
+gtk_html_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass      *gobject_class;
+	GtkHTMLClass      *klass = GTK_HTML_CLASS (g_class);
 	GtkHTMLClass      *html_class;
 	GtkWidgetClass    *widget_class;
 	GtkObjectClass    *object_class;
@@ -2730,7 +2693,6 @@ gtk_html_class_init (GtkHTMLClass *klass)
 	GtkContainerClass *container_class;
 	
 	html_class = (GtkHTMLClass *) klass;
-	gobject_class = (GObjectClass *) klass;
 	widget_class = (GtkWidgetClass *) klass;
 	object_class = (GtkObjectClass *) klass;
 	layout_class = (GtkLayoutClass *) klass;
@@ -3090,9 +3052,7 @@ gtk_html_class_init (GtkHTMLClass *klass)
 static void
 init_properties_widget (GtkHTML *html)
 {
-	GtkHTMLClassProperties *prop;
-
-	prop = get_class_properties (html);
+	get_class_properties (html);
 
 	html->priv->notify_spell_id = gconf_client_notify_add (gconf_client, GNOME_SPELL_GCONF_DIR,
 							       client_notify_spell_widget, html, NULL, &gconf_error);
@@ -3305,8 +3265,9 @@ gtk_html_im_delete_surrounding_cb (GtkIMContext *slave, gint offset, gint n_char
 }
 
 static void
-gtk_html_init (GtkHTML* html)
+gtk_html_init (GTypeInstance *instance, gpointer g_class)
 {
+	GtkHTML *html = GTK_HTML (instance);
 	static const GtkTargetEntry targets[] = {
 		{ "text/html", 0, TARGET_HTML },
 		{ "UTF8_STRING", 0, TARGET_UTF8_STRING },
@@ -3383,22 +3344,24 @@ gtk_html_init (GtkHTML* html)
 GType
 gtk_html_get_type (void)
 {
-	static GType html_type = 0;
+	static gsize html_type = 0;
 
-	if (!html_type) {
+	if (g_once_init_enter (&html_type)) {
 		static const GTypeInfo html_info = {
 			sizeof (GtkHTMLClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) gtk_html_class_init,
+			gtk_html_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (GtkHTML),
 			1,              /* n_preallocs */
-			(GInstanceInitFunc) gtk_html_init,
+			gtk_html_init,
+			NULL,           /* value_table */
 		};
 		
-		html_type = g_type_register_static (GTK_TYPE_LAYOUT, "GtkHTML", &html_info, 0);
+		GType gtype = g_type_register_static (GTK_TYPE_LAYOUT, "GtkHTML", &html_info, 0);
+		g_once_init_leave (&html_type, gtype);
 	}
 
 	return html_type;
@@ -3814,7 +3777,7 @@ gtk_html_private_calc_scrollbars (GtkHTML *html, gboolean *changed_x, gboolean *
 	hadj->step_increment = 14; /* FIXME */
 	hadj->page_increment = html->engine->width;
 
-	if ((width != layout->width) || (height != layout->height)) {
+	if (((guint) width != layout->width) || ((guint) height != layout->height)) {
 		g_signal_emit (html, signals [SIZE_CHANGED], 0);
 		gtk_layout_set_size (layout, width, height);
 	}
@@ -4208,7 +4171,7 @@ gtk_html_toggle_font_style (GtkHTML *html,
 GtkHTMLParagraphAlignment
 gtk_html_get_paragraph_alignment (GtkHTML *html)
 {
-	return paragraph_alignment_to_html (html_engine_get_current_clueflow_alignment (html->engine));
+	return html_alignment_to_paragraph (html_engine_get_current_clueflow_alignment (html->engine));
 }
 
 void
@@ -5423,7 +5386,7 @@ gtk_html_set_editor_api (GtkHTML *html, GtkHTMLEditorAPI *api, gpointer data)
 	gtk_html_api_set_language (html);
 }
 
-static gchar *
+static const gchar *
 get_value_nick (GtkHTMLCommandType com_type)
 {
 	GEnumValue *val;

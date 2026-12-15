@@ -109,8 +109,10 @@
 #include <libgnomeui/gnome-dialog-util.h>
 #endif
 
-static void      html_engine_class_init       (HTMLEngineClass     *klass);
-static void      html_engine_init             (HTMLEngine          *engine);
+static void      html_engine_class_init       (gpointer             g_class,
+					       gpointer             class_data);
+static void      html_engine_init             (GTypeInstance       *instance,
+					       gpointer             g_class);
 static gboolean  html_engine_timer_event      (HTMLEngine          *e);
 static gboolean  html_engine_update_event     (HTMLEngine          *e);
 static void      html_engine_queue_redraw_all (HTMLEngine *e);
@@ -325,28 +327,6 @@ html_element_get_attr (HTMLElement *node, char *name, char **value)
 }
 #endif
 
-#if 0
-static void
-html_element_parse_i18n (HTMLElement *node)
-{
-	char *value;
-	/*
-	  <!ENTITY % i18n
-	  "lang        %LanguageCode; #IMPLIED  -- language code --
-	  dir         (ltr|rtl)      #IMPLIED  -- direction for weak/neutral text --"
-	  >
-	*/
-	
-	if (html_element_get_attr (node, "dir", &value)) {
-		printf ("dir = %s\n", value);
-	}
-
-	if (html_element_get_attr (node, "lang", &value)) {
-		printf ("lang = %s\n", value);
-	}
-}
-#endif
-
 static void
 html_element_parse_coreattrs (HTMLElement *node)
 {
@@ -375,27 +355,6 @@ html_element_set_coreattr_to_object (HTMLElement *element, HTMLObject *o, HTMLEn
 		html_engine_add_object_with_id (engine, value, o);
 	}
 }
-
-#if 0
-static void
-html_element_parse_events (HTMLElement *node)
-{
-	/* 
-	   <!ENTITY % events
-	   "onclick     %Script;       #IMPLIED  -- a pointer button was clicked --
-	   ondblclick  %Script;       #IMPLIED  -- a pointer button was double clicked--
-	   onmousedown %Script;       #IMPLIED  -- a pointer button was pressed down --
-	   onmouseup   %Script;       #IMPLIED  -- a pointer button was released --
-	   onmouseover %Script;       #IMPLIED  -- a pointer was moved onto --
-	   onmousemove %Script;       #IMPLIED  -- a pointer was moved within --
-	   onmouseout  %Script;       #IMPLIED  -- a pointer was moved away --
-	   onkeypress  %Script;       #IMPLIED  -- a key was pressed and released --
-	   onkeydown   %Script;       #IMPLIED  -- a key was pressed down --
-	   onkeyup     %Script;       #IMPLIED  -- a key was released --"
-	   >
-	*/
-}
-#endif
 
 static void
 html_element_free (HTMLElement *element)
@@ -619,7 +578,7 @@ current_alignment (HTMLEngine *e)
 {
 	HTMLElement *span;
 	GList *item;
-	gint maxLevel = 0;
+	HTMLDisplayType maxLevel = 0;
 
 	for (item = e->span_stack->list; item; item = item->next) {
 		span = item->data;
@@ -868,7 +827,6 @@ insert_text (HTMLEngine *e,
 	GtkHTMLFontStyle font_style;
 	HTMLObject *prev;
 	HTMLColor *color;
-	gchar *face;
 	gboolean create_link;
 	gint last_pos = 0;
 	gint last_bytes = 0;
@@ -889,7 +847,6 @@ insert_text (HTMLEngine *e,
 
 	font_style = current_font_style (e);
 	color = current_color (e);
-	face = current_font_face (e);
 
 	if ((create_link || e->flow == NULL || HTML_CLUE (e->flow)->head == NULL) && !e->inPre) {
 		while (*text == ' ')
@@ -1079,12 +1036,12 @@ pop_element_by_type (HTMLEngine *e, HTMLDisplayType display)
 {
 	HTMLElement *elem = NULL;
 	GList *l;
-	gint maxLevel = display;
+	HTMLDisplayType maxLevel = display;
 
 	l = e->span_stack->list;
 	
 	while (l) {
-		gint cd;
+		HTMLDisplayType cd;
 		elem = l->data;
 		
 		cd = elem->style->display;
@@ -1119,7 +1076,7 @@ pop_element (HTMLEngine *e, char *name)
 {
 	HTMLElement *elem = NULL;
 	GList *l;
-	gint maxLevel;
+	HTMLDisplayType maxLevel;
 	GQuark id = g_quark_from_string (name);
 
 	l = e->span_stack->list;
@@ -1435,7 +1392,7 @@ parse_object_params(HTMLEngine *p, HTMLObject *clue)
 		
 		if (*str == '\0' || 
 		    *str == '\n' ||
-		    is_leading_space (str)) {
+		    is_leading_space ((guchar *) str)) {
 				str = html_tokenizer_next_token (p->ht);
 				/* printf ("\"%s\": was the string\n", str); */
 				continue;
@@ -1470,7 +1427,6 @@ element_parse_object (HTMLEngine *e, HTMLObject *clue, const gchar *attr)
 	char *classid = NULL;
 	char *name    = NULL;
 	char *type    = NULL;
-	char *str     = NULL;
 	char *data    = NULL;
 	char *value   = NULL;
 	int width=-1,height=-1;
@@ -1511,7 +1467,7 @@ element_parse_object (HTMLEngine *e, HTMLObject *clue, const gchar *attr)
 		width = element->style->width->val;
 
 	if (element->style->height)
-		width = element->style->height->val;
+		height = element->style->height->val;
 
 	eb = (GtkHTMLEmbedded *) gtk_html_embedded_new (classid, name, type, data, 
 							width, height);
@@ -1537,7 +1493,7 @@ element_parse_object (HTMLEngine *e, HTMLObject *clue, const gchar *attr)
 			html_form_add_element (e->form, HTML_EMBEDDED (el));
 
 		/* throw away the contents we can deal with the object */
-		str = discard_body (e, end);
+		discard_body (e, end);
 	} else {
 		html_object_destroy (HTML_OBJECT (el));
 	}
@@ -1626,7 +1582,6 @@ element_parse_iframe (HTMLEngine *e, HTMLObject *clue, const char *str)
 	gint margin_width    = -1;
 	gint margin_height   = -1;
 	HTMLHAlignType halign = HTML_HALIGN_NONE;
-	HTMLVAlignType valign = HTML_VALIGN_NONE;
 
 	element = html_element_new (e, str);
 
@@ -1656,12 +1611,6 @@ element_parse_iframe (HTMLEngine *e, HTMLObject *clue, const char *str)
 			halign = HTML_HALIGN_LEFT;
 		else if (strcasecmp ("right", value) == 0)
 			halign = HTML_HALIGN_RIGHT;
-		else if (strcasecmp ("top", value) == 0)
-			valign = HTML_VALIGN_TOP;
-		else if (strcasecmp ("middle", value) == 0)
-			valign = HTML_VALIGN_MIDDLE;
-		else if (strcasecmp ("bottom", value) == 0) 
-			valign = HTML_VALIGN_BOTTOM;
 	}
         element->style = html_style_set_display (element->style, DISPLAY_NONE);
 	/*
@@ -1675,7 +1624,7 @@ element_parse_iframe (HTMLEngine *e, HTMLObject *clue, const char *str)
 			width = element->style->width->val;
 
 		if (element->style->height)
-			width = element->style->height->val;
+			height = element->style->height->val;
 		
 		iframe = html_iframe_new (GTK_WIDGET (e->widget), src, width, height, border);
 		if (margin_height >= 0)
@@ -1935,17 +1884,9 @@ element_parse_p (HTMLEngine *e, HTMLObject *clue, const gchar *str)
 				new_flow (e, clue, NULL, HTML_CLEAR_NONE, HTML_DIRECTION_DERIVED);
 			new_flow (e, clue, NULL, HTML_CLEAR_NONE, dir);
 		} else {
-#if 1
 			update_flow_align (e, clue);
 			if (e->flow)
 				HTML_CLUEFLOW (e->flow)->dir = dir;
-#else
-			if (e->flow)
-				HTML_CLUE (e->flow)->halign = current_alignment (e);
-			else 
-				new_flow (e, clue, NULL, HTML_CLEAR_NONE, HTML_DIRECTION_DERIVED);
-
-#endif
 		}
 		g_free (class);
 
@@ -2328,21 +2269,6 @@ element_parse_frame (HTMLEngine *e, HTMLObject *clue, const gchar *str)
 	if (html_element_get_attr (element, "scrolling", &value))
 		scroll = parse_scroll (value);
 
-#if 0
-	if (html_element_has_attr (element, "noresize"))
-		;
-
-	if (html_element_get_attr (element, "frameborder", &value))
-		;
-		
-	/*
-	 * Netscape and Mozilla recognize this to turn of all the between
-	 * frame decoration.
-	 */
-	if (html_element_get_attr (element, "border", &value))
-		;
-#endif
-	
 	frame = html_frame_new (GTK_WIDGET (e->widget), src, -1 , -1, FALSE);
 	if (!html_frameset_append (html_stack_top (e->frame_stack), frame))
 		html_object_destroy (frame);
@@ -2702,11 +2628,9 @@ static void
 element_parse_li (HTMLEngine *e, HTMLObject *clue, const gchar *str)
 {
 	HTMLListType listType;
-	gint listLevel;
 	gint itemNumber;
 	
 	listType = HTML_LIST_TYPE_UNORDERED;
-	listLevel = 1;
 	itemNumber = 1;
 	
 	pop_element (e, ID_LI);
@@ -3360,7 +3284,11 @@ element_parse_cell (HTMLEngine *e, HTMLObject *clue, const gchar *str)
 	pop_element_by_type (e, DISPLAY_TABLE_CELL);
 	pop_element_by_type (e, DISPLAY_TABLE_CAPTION);
 
-	html_object_set_bg_color (HTML_OBJECT (cell), element->style->bg_color ? &element->style->bg_color->color : &current_row_bg_color (e)->color);
+	{
+		HTMLColor *bg_color = element->style->bg_color ? element->style->bg_color : current_row_bg_color (e);
+
+		html_object_set_bg_color (HTML_OBJECT (cell), bg_color ? &bg_color->color : NULL);
+	}
 
 	image_url = element->style->bg_image ? element->style->bg_image : current_row_bg_image (e);	
 	if (image_url) {
@@ -3747,21 +3675,23 @@ parse_one_token (HTMLEngine *e, HTMLObject *clue, const gchar *str)
 GType
 html_engine_get_type (void)
 {
-	static GType html_engine_type = 0;
+	static gsize html_engine_type = 0;
 
-	if (html_engine_type == 0) {
+	if (g_once_init_enter (&html_engine_type)) {
 		static const GTypeInfo html_engine_info = {
 			sizeof (HTMLEngineClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) html_engine_class_init,
+			html_engine_class_init,
 			NULL,
 			NULL,
 			sizeof (HTMLEngine),
 			1,
-			(GInstanceInitFunc) html_engine_init,
+			html_engine_init,
+			NULL,
 		};
-		html_engine_type = g_type_register_static (G_TYPE_OBJECT, "HTMLEngine", &html_engine_info, 0);
+		GType gtype = g_type_register_static (G_TYPE_OBJECT, "HTMLEngine", &html_engine_info, 0);
+		g_once_init_leave (&html_engine_type, gtype);
 	}
 
 	return html_engine_type;
@@ -3969,8 +3899,6 @@ html_engine_set_property (GObject *object, guint id, const GValue *value, GParam
 	HTMLEngine *engine = HTML_ENGINE (object);
 
 	if (id == 1) {
-		GtkHTMLClassProperties *prop;
-
 		engine->widget          = GTK_HTML (g_value_get_object (value));
 		engine->painter         = html_gdk_painter_new (GTK_WIDGET (engine->widget), TRUE);
 		engine->settings        = html_settings_new (GTK_WIDGET (engine->widget));
@@ -3978,14 +3906,13 @@ html_engine_set_property (GObject *object, guint id, const GValue *value, GParam
 
 		engine->insertion_color = html_colorset_get_color (engine->settings->color_set, HTMLTextColor);
 		html_color_ref (engine->insertion_color);
-
-		prop = GTK_HTML_CLASS (GTK_WIDGET_GET_CLASS (engine->widget))->properties;
 	}
 }
 
 static void
-html_engine_class_init (HTMLEngineClass *klass)
+html_engine_class_init (gpointer g_class, gpointer class_data)
 {
+	HTMLEngineClass *klass = HTML_ENGINE_CLASS (g_class);
 	GObjectClass *object_class;
 	GParamSpec *pspec;
 
@@ -4097,8 +4024,10 @@ html_engine_class_init (HTMLEngineClass *klass)
 }
 
 static void
-html_engine_init (HTMLEngine *engine)
+html_engine_init (GTypeInstance *instance, gpointer g_class)
 {
+	HTMLEngine *engine = HTML_ENGINE (instance);
+
 	engine->clue = engine->parser_clue = NULL;
 
 	/* STUFF might be missing here!   */
@@ -4455,7 +4384,7 @@ html_engine_stream_write (GtkHTMLStream *handle,
 	if (buffer == NULL)
 		return;
 
-	html_tokenizer_write (e->ht, buffer, size == -1 ? strlen (buffer) : size);
+	html_tokenizer_write (e->ht, buffer, size == (size_t) -1 ? strlen (buffer) : size);
 
 	if (e->parsing && e->timerId == 0) {
 		e->timerId = gtk_timeout_add (10, (GtkFunction) html_engine_timer_event, e);
@@ -4599,37 +4528,10 @@ html_engine_goto_anchor (HTMLEngine *e,
 	return TRUE;
 }
 
-#if 0
-struct {
-	HTMLEngine *e;
-	HTMLObject *o;
-} respon
-
-static void 
-find_engine (HTMLObject *o, HTMLEngine *e, HTMLEngine **parent_engine)
-{
-	
-}
-
-gchar *
-html_engine_get_object_base (HTMLEngine *e, HTMLObject *o) 
-{
-	HTMLEngine *parent_engine = NULL;
-	
-	g_return_if_fail (e != NULL);
-	g_return_if_fail (o != NULL);
-	
-	html_object_forall (o, e, find_engine, &parent_engine);
-
-	
-}
-#endif 
-
 static gboolean
 html_engine_timer_event (HTMLEngine *e)
 {
 	static const gchar *end[] = { NULL };
-	gint lastHeight;
 	gboolean retval = TRUE;
 
 	DI (printf ("html_engine_timer_event idle %p\n", e);)
@@ -4639,9 +4541,6 @@ html_engine_timer_event (HTMLEngine *e)
 		retval = FALSE;
 		goto out;
 	}
-
-	/* Getting height */
-	lastHeight = html_engine_get_doc_height (e);
 
 	e->parseCount = e->granularity;
 
@@ -4942,8 +4841,8 @@ html_engine_calc_size (HTMLEngine *e, GList **changed_objs)
 	html_object_reset (e->clue);
 
 	max_width = MIN (html_engine_get_max_width (e),
-			 html_painter_get_pixel_size (e->painter)
-			 * (MAX_WIDGET_WIDTH - html_engine_get_left_border (e) - html_engine_get_right_border (e)));
+			 (gint) (html_painter_get_pixel_size (e->painter)
+				 * (MAX_WIDGET_WIDTH - html_engine_get_left_border (e) - html_engine_get_right_border (e))));
 	/* max_height = MIN (html_engine_get_max_height (e),
 			 html_painter_get_pixel_size (e->painter)
 			 * (MAX_WIDGET_WIDTH - e->topBorder - e->bottomBorder)); */
@@ -5087,7 +4986,7 @@ const gchar *
 html_engine_get_link_at (HTMLEngine *e, gint x, gint y)
 {
 	HTMLObject *obj;
-	gint offset;
+	guint offset;
 
 	if (e->clue == NULL)
 		return NULL;
@@ -5763,7 +5662,6 @@ html_engine_get_spell_word (HTMLEngine *e)
 	GString *text;
 	HTMLCursor *cursor;
 	gchar *word;
-	gint pos;
 	gunichar uc;
 	gboolean cited, cited_tmp, cited2;
 
@@ -5773,7 +5671,6 @@ html_engine_get_spell_word (HTMLEngine *e)
 		return NULL;
 
 	cursor = html_cursor_dup (e->cursor);
-	pos    = cursor->position;
 	text   = g_string_new (NULL);
 
 	/* move to the beginning of word */
@@ -5813,7 +5710,7 @@ html_engine_spell_word_is_valid (HTMLEngine *e)
 	HTMLText   *text;
 	GList *cur;
 	gboolean valid = TRUE;
-	gint offset;
+	guint offset;
 	gchar prev, curr;
 	gboolean cited;
 
@@ -6259,7 +6156,7 @@ draw_focus_object (HTMLEngine *e, HTMLObject *o, gint offset)
 }
 
 static void
-reset_focus_object_forall (HTMLObject *o, HTMLEngine *e)
+reset_focus_object_forall (HTMLObject *o, HTMLEngine *e, gpointer data)
 {
 	if (e->focus_object) {
 		/* printf ("reset focus object\n"); */
@@ -6283,8 +6180,8 @@ reset_focus_object (HTMLEngine *e)
 	e_top = html_engine_get_top_html_engine (e);
 
 	if (e_top && e_top->clue) {
-		reset_focus_object_forall (NULL, e_top);
-		html_object_forall (e_top->clue, e_top, (HTMLObjectForallFunc) reset_focus_object_forall, NULL);
+		reset_focus_object_forall (NULL, e_top, NULL);
+		html_object_forall (e_top->clue, e_top, reset_focus_object_forall, NULL);
 	}
 }
 

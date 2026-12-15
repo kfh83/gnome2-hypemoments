@@ -70,8 +70,9 @@ gi_color_combo_set_color_internal (GiColorCombo *cc, GdkColor *color)
 }
 
 static void
-gi_color_combo_class_init (GObjectClass *object_class)
+gi_color_combo_class_init (gpointer g_class, gpointer class_data)
 {
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 	gi_color_combo_parent_class = g_type_class_ref (PARENT_TYPE);
 
 	gi_color_combo_signals [CHANGED] =
@@ -199,7 +200,7 @@ gi_color_combo_construct (GiColorCombo *cc, GdkPixbuf *icon,
 			"y",      0.0,
 			"anchor", GTK_ANCHOR_NW,
 			NULL);
-		gdk_pixbuf_unref (icon);
+		g_object_unref (icon);
 
 		cc->preview_color_item = gnome_canvas_item_new (
 			GNOME_CANVAS_GROUP (gnome_canvas_root (cc->preview_canvas)),

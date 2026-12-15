@@ -261,10 +261,8 @@ static HTMLObject *
 op_copy (HTMLObject *self, HTMLObject *parent, HTMLEngine *e, GList *from, GList *to, guint *len)
 {
 	HTMLObject *dup, *clue;
-	GtkHTML *html;
 
 	dup = html_object_dup (self);
-	html = GTK_HTML (HTML_IFRAME (dup)->html);
 	clue = GTK_HTML (HTML_IFRAME (self)->html)->engine->clue;
 	GTK_HTML (HTML_IFRAME (dup)->html)->engine->clue =
 		html_object_op_copy (clue, dup, GTK_HTML (HTML_IFRAME (self)->html)->engine,
@@ -465,7 +463,7 @@ save (HTMLObject *s,
 
 		if (state->error || 
 		    !html_engine_save_output_buffer (state,
-						     html_engine_save_buffer_peek_text (buffer),
+						     (const gchar *) html_engine_save_buffer_peek_text (buffer),
 						     html_engine_save_buffer_peek_text_bytes (buffer))) {
 			html_engine_save_buffer_free (buffer);
 			return FALSE;
@@ -518,7 +516,7 @@ save_plain (HTMLObject *s,
 		html_object_save_plain (e->clue, buffer, requested_width);
 		if (state->error || 
 		    !html_engine_save_output_buffer (state,
-						     html_engine_save_buffer_peek_text (buffer),
+						     (const gchar *) html_engine_save_buffer_peek_text (buffer),
 						     html_engine_save_buffer_peek_text_bytes (buffer))) {
 			html_engine_save_buffer_free (buffer);
 			return FALSE;
@@ -621,18 +619,6 @@ html_iframe_init (HTMLIFrame *iframe,
 
 	new_html->engine->clue->parent = HTML_OBJECT (iframe);
 	
-#if 0
-	/* NOTE: because of peculiarities of the frame/gtkhtml relationship
-	 * on_url and link_clicked are emitted from the toplevel widget not
-	 * proxied like url_requested is.
-	 */
-	gtk_signal_connect (GTK_OBJECT (new_html), "on_url",
-			    GTK_SIGNAL_FUNC (iframe_on_url), 
-			    (gpointer)iframe);
-	gtk_signal_connect (GTK_OBJECT (new_html), "link_clicked",
-			    GTK_SIGNAL_FUNC (iframe_link_clicked),
-			    (gpointer)iframe);	
-#endif 
 	g_signal_connect (new_html, "size_changed", G_CALLBACK (iframe_size_changed), iframe);	
 	g_signal_connect (new_html, "set_base", G_CALLBACK (iframe_set_base), iframe);	
 	g_signal_connect (new_html, "object_requested", G_CALLBACK (iframe_object_requested), iframe);	

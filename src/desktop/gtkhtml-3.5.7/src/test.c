@@ -79,7 +79,7 @@ url_requested (GtkHTML *html, const char *url, GtkHTMLStream *stream, gpointer d
 	if (fd != -1) {
 #define MY_BUF_SIZE 32768
 		gchar *buf;
-		size_t size;
+		ssize_t size;
 
 		buf = alloca (MY_BUF_SIZE);
 		while ((size = read (fd, buf, MY_BUF_SIZE)) > 0) {
@@ -169,10 +169,10 @@ print_cb (GtkWidget *widget, gpointer data)
 	gpc = gnome_print_job_get_context (job);
 	config = gnome_print_job_get_config (job);
 
-	gnome_print_config_set (config, "Printer", "GENERIC");
+	gnome_print_config_set (config, (const guchar *) "Printer", (const guchar *) "GENERIC");
 	gnome_print_job_print_to_file (job, "o.ps");
 	
-	gnome_print_config_set (config, GNOME_PRINT_KEY_PAPER_SIZE, "USLetter");
+	gnome_print_config_set (config, (const guchar *) GNOME_PRINT_KEY_PAPER_SIZE, (const guchar *) "USLetter");
 	
 	gtk_html_print (GTK_HTML (html), gpc);
 
@@ -224,8 +224,8 @@ compare_examples (const void *a,
 		}
 
 		if (p_digit) {
-			int num_a = atoi (p);
-			int num_b = atoi (q);
+			int num_a = atoi ((const char *) p);
+			int num_b = atoi ((const char *) q);
 
 			if (num_a < num_b) {
 				result = -1;
@@ -250,8 +250,8 @@ compare_examples (const void *a,
 			while (*(q + q_len) && !g_ascii_isdigit (*(q + q_len)))
 				q_len++;
 
-			p_str = g_strndup (p, p_len);
-			q_str = g_strndup (q, q_len);
+			p_str = g_strndup ((const gchar *) p, p_len);
+			q_str = g_strndup ((const gchar *) q, q_len);
 
 			result = g_utf8_collate (p_str, q_str);
 			g_free (p_str);
@@ -330,7 +330,7 @@ main (int argc, char **argv)
 	GtkWidget *combo_box;
 	GtkWidget *swindow;
 	GtkWidget *action_button;
-	int i = 0;
+	guint i = 0;
 	 
 	gnome_program_init ("libgtkhtml test", "0.0", LIBGNOMEUI_MODULE, argc, argv, NULL);
 

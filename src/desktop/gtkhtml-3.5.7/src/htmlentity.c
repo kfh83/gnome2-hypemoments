@@ -314,7 +314,7 @@ html_entity_parse (const gchar *s, guint len)
 	gchar *t;
 
 	if (!ehash) {
-		gint i;
+		gsize i;
 
 		ehash = g_hash_table_new (g_str_hash, html_g_str_case_equal);
 

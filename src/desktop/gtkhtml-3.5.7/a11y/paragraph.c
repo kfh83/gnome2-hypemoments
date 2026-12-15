@@ -24,31 +24,32 @@
 #include "htmlclueflow.h"
 #include "paragraph.h"
 
-static void html_a11y_paragraph_class_init (HTMLA11YParagraphClass *klass);
-static void html_a11y_paragraph_init       (HTMLA11YParagraph *a11y_paragraph);
+static void html_a11y_paragraph_class_init (gpointer g_class, gpointer class_data);
+static void html_a11y_paragraph_init       (GTypeInstance *instance, gpointer g_class);
 
 static AtkObjectClass *parent_class = NULL;
 
 GType
 html_a11y_paragraph_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo tinfo = {
 			sizeof (HTMLA11YParagraphClass),
 			NULL,                                                      /* base init */
 			NULL,                                                      /* base finalize */
-			(GClassInitFunc) html_a11y_paragraph_class_init,           /* class init */
+			html_a11y_paragraph_class_init,                            /* class init */
 			NULL,                                                      /* class finalize */
 			NULL,                                                      /* class data */
 			sizeof (HTMLA11YParagraph),                                /* instance size */
 			0,                                                         /* nb preallocs */
-			(GInstanceInitFunc) html_a11y_paragraph_init,              /* instance init */
+			html_a11y_paragraph_init,                                  /* instance init */
 			NULL                                                       /* value table */
 		};
 
-		type = g_type_register_static (G_TYPE_HTML_A11Y, "HTMLA11YParagraph", &tinfo, 0);
+		GType gtype = g_type_register_static (G_TYPE_HTML_A11Y, "HTMLA11YParagraph", &tinfo, 0);
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;
@@ -69,19 +70,19 @@ html_a11y_paragraph_initialize (AtkObject *obj, gpointer data)
 }
 
 static void
-html_a11y_paragraph_class_init (HTMLA11YParagraphClass *klass)
+html_a11y_paragraph_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
-	AtkObjectClass *atk_class = ATK_OBJECT_CLASS (klass);
+	GObjectClass *gobject_class = G_OBJECT_CLASS (g_class);
+	AtkObjectClass *atk_class = ATK_OBJECT_CLASS (g_class);
 
-	parent_class = g_type_class_peek_parent (klass);
+	parent_class = g_type_class_peek_parent (g_class);
 
 	atk_class->initialize = html_a11y_paragraph_initialize;
 	gobject_class->finalize = html_a11y_paragraph_finalize;
 }
 
 static void
-html_a11y_paragraph_init (HTMLA11YParagraph *a11y_paragraph)
+html_a11y_paragraph_init (GTypeInstance *instance, gpointer g_class)
 {
 }
 

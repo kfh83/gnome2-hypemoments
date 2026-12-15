@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: t; c-basic-offset: 8 -*- */
 /*  This file is part of the GtkHTML widget.
 
-    Copyright (C) 2000 Jonas Borgström <jonas_b@bitsmart.com>
+    Copyright (C) 2000 Jonas BorgstrÃ¶m <jonas_b@bitsmart.com>
 
     This library is free software; you can redistribute it and/or
     modify it under the terms of the GNU Library General Public
@@ -91,7 +91,7 @@ destroy_hidden (gpointer o, gpointer data)
 }
 
 static void
-destroy_radio (char *key, gpointer *master)
+destroy_radio (gpointer key, gpointer master, gpointer user_data)
 {
 	g_free (key);
 	gtk_widget_unref (GTK_WIDGET (master));
@@ -110,7 +110,7 @@ html_form_destroy (HTMLForm *form)
 	g_list_free (form->elements);
 	g_list_free (form->hidden);
 
-	g_hash_table_foreach (form->radio_group, (GHFunc)destroy_radio, NULL);
+	g_hash_table_foreach (form->radio_group, destroy_radio, NULL);
 	g_hash_table_destroy (form->radio_group);
 
 	g_free (form->action);

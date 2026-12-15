@@ -31,53 +31,56 @@
 
 #include <glib/gi18n.h>
 
-static void html_a11y_image_class_init    (HTMLA11YImageClass *klass);
-static void html_a11y_image_init          (HTMLA11YImage *a11y_image);
-static void atk_image_interface_init      (AtkImageIface *iface);
+static void html_a11y_image_class_init    (gpointer g_class, gpointer class_data);
+static void html_a11y_image_init          (GTypeInstance *instance, gpointer g_class);
+static void atk_image_interface_init      (gpointer g_iface, gpointer iface_data);
 
-static G_CONST_RETURN gchar * html_a11y_image_get_name (AtkObject *accessible);
+static const gchar * html_a11y_image_get_name (AtkObject *accessible);
 
 static void html_a11y_image_get_image_position (AtkImage *image, gint *x, gint *y, AtkCoordType coord_type);
 static void html_a11y_image_get_image_size (AtkImage *image, gint *width, gint *height);
-static G_CONST_RETURN gchar *html_a11y_image_get_image_description (AtkImage *image);
+static const gchar *html_a11y_image_get_image_description (AtkImage *image);
 
 static AtkObjectClass *parent_class = NULL;
 
 GType
 html_a11y_image_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo tinfo = {
 			sizeof (HTMLA11YImageClass),
 			NULL,                                                      /* base init */
 			NULL,                                                      /* base finalize */
-			(GClassInitFunc) html_a11y_image_class_init,           /* class init */
+			html_a11y_image_class_init,                                /* class init */
 			NULL,                                                      /* class finalize */
 			NULL,                                                      /* class data */
 			sizeof (HTMLA11YImage),                                /* instance size */
 			0,                                                         /* nb preallocs */
-			(GInstanceInitFunc) html_a11y_image_init,              /* instance init */
+			html_a11y_image_init,                                      /* instance init */
 			NULL                                                       /* value table */
 		};
 
 		static const GInterfaceInfo atk_image_info = {
-			(GInterfaceInitFunc) atk_image_interface_init,
-			(GInterfaceFinalizeFunc) NULL,
+			atk_image_interface_init,
+			NULL,
 			NULL
 		};
 
-		type = g_type_register_static (G_TYPE_HTML_A11Y, "HTMLA11YImage", &tinfo, 0);
-		g_type_add_interface_static (type, ATK_TYPE_IMAGE, &atk_image_info);
+		GType gtype = g_type_register_static (G_TYPE_HTML_A11Y, "HTMLA11YImage", &tinfo, 0);
+		g_type_add_interface_static (gtype, ATK_TYPE_IMAGE, &atk_image_info);
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;
 }
 
 static void 
-atk_image_interface_init (AtkImageIface *iface)
+atk_image_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkImageIface *iface = g_iface;
+
 	g_return_if_fail (iface != NULL);
 
 	iface->get_image_position = html_a11y_image_get_image_position;
@@ -100,12 +103,12 @@ html_a11y_image_initialize (AtkObject *obj, gpointer data)
 }
 
 static void
-html_a11y_image_class_init (HTMLA11YImageClass *klass)
+html_a11y_image_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
-	AtkObjectClass *atk_class = ATK_OBJECT_CLASS (klass);
+	GObjectClass *gobject_class = G_OBJECT_CLASS (g_class);
+	AtkObjectClass *atk_class = ATK_OBJECT_CLASS (g_class);
 
-	parent_class = g_type_class_peek_parent (klass);
+	parent_class = g_type_class_peek_parent (g_class);
 
 	atk_class->get_name = html_a11y_image_get_name;
 	atk_class->initialize = html_a11y_image_initialize;
@@ -113,7 +116,7 @@ html_a11y_image_class_init (HTMLA11YImageClass *klass)
 }
 
 static void
-html_a11y_image_init (HTMLA11YImage *a11y_image)
+html_a11y_image_init (GTypeInstance *instance, gpointer g_class)
 {
 }
 
@@ -137,7 +140,7 @@ html_a11y_image_new (HTMLObject *html_obj)
 	return accessible;
 }
 
-static G_CONST_RETURN gchar *
+static const gchar *
 html_a11y_image_get_name (AtkObject *accessible)
 {
 	HTMLImage *img = HTML_IMAGE (HTML_A11Y_HTML (accessible));
@@ -166,7 +169,9 @@ html_a11y_image_get_image_position (AtkImage *image, gint *x, gint *y, AtkCoordT
 {
 	HTMLImage *img = HTML_IMAGE (HTML_A11Y_HTML (image));
 
-	atk_component_get_position (ATK_COMPONENT (image), x, y, coord_type);
+	gint w, h;
+
+	atk_component_get_extents (ATK_COMPONENT (image), x, y, &w, &h, coord_type);
 
 	*x += img->hspace + img->border;
 	*y += img->vspace + img->border;
@@ -177,13 +182,15 @@ html_a11y_image_get_image_size (AtkImage *image, gint *width, gint *height)
 {
 	HTMLImage *img = HTML_IMAGE (HTML_A11Y_HTML (image));
 
-	atk_component_get_size (ATK_COMPONENT (image), width, height);
+	gint x, y;
+
+	atk_component_get_extents (ATK_COMPONENT (image), &x, &y, width, height, ATK_XY_SCREEN);
 
 	*width  -= 2*(img->hspace + img->border);
 	*height -= 2*(img->vspace + img->border);
 }
 
-static G_CONST_RETURN gchar *
+static const gchar *
 html_a11y_image_get_image_description (AtkImage *image)
 {
 	return  html_a11y_image_get_name (ATK_OBJECT (image));

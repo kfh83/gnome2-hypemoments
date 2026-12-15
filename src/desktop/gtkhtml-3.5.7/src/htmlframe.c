@@ -436,7 +436,6 @@ html_frame_init (HTMLFrame *frame,
 	GtkHTML   *new_html;
 	GtkHTML   *parent_html;
 	GtkWidget *scrolled_window;
-	gint depth;
 
 	g_assert (GTK_IS_HTML (parent));
 	parent_html = GTK_HTML (parent);
@@ -465,7 +464,7 @@ html_frame_init (HTMLFrame *frame,
 	frame->height = height;
 	frame->gdk_painter = NULL;
 	gtk_html_set_base (new_html, src);
-	depth = gtk_html_set_iframe_parent (new_html, parent, HTML_OBJECT (frame));
+	gtk_html_set_iframe_parent (new_html, parent, HTML_OBJECT (frame));
 	gtk_container_add (GTK_CONTAINER (scrolled_window), new_widget);
 	gtk_widget_show (new_widget);
 
@@ -483,18 +482,6 @@ html_frame_init (HTMLFrame *frame,
 
 	new_html->engine->clue->parent = HTML_OBJECT (frame);
 
-#if 0
-	/* NOTE: because of peculiarities of the frame/gtkhtml relationship
-	 * on_url and link_clicked are emitted from the toplevel widget not
-	 * proxied like url_requested is.
-	 */
-	gtk_signal_connect (GTK_OBJECT (new_html), "on_url",
-			    GTK_SIGNAL_FUNC (frame_on_url), 
-			    (gpointer)frame);
-	gtk_signal_connect (GTK_OBJECT (new_html), "link_clicked",
-			    GTK_SIGNAL_FUNC (frame_link_clicked),
-			    (gpointer)frame);	
-#endif
 	g_signal_connect (new_html, "size_changed", G_CALLBACK (frame_size_changed), frame);	
 	g_signal_connect (new_html, "object_requested", G_CALLBACK (frame_object_requested), frame);	
 	g_signal_connect (new_html, "submit", G_CALLBACK (frame_submit), frame);

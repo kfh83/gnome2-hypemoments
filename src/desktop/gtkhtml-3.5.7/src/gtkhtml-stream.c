@@ -163,7 +163,7 @@ stream_log_write (GtkHTMLStream *stream,
 	       gpointer user_data)
 {
 	GtkHTMLLog *log = user_data;
-	gint i;
+	gsize i;
 
 	for (i=0; i<size; i++)
 		fprintf (log->file, "%c", buffer [i]);

@@ -84,7 +84,7 @@ destroy (HTMLObject *o)
 {
 	HTMLTable *table = HTML_TABLE (o);
 	HTMLTableCell *cell;
-	guint r, c;
+	gint r, c;
 
 	if (table->allocRows && table->totalCols)
 		for (r = table->allocRows - 1; ; r--) {
@@ -154,7 +154,7 @@ static HTMLObject *
 copy_as_leaf (HTMLObject *self, HTMLObject *parent, HTMLEngine *e, GList *from, GList *to, guint *len)
 {
 	if ((!from || GPOINTER_TO_INT (from->data) == 0)
-	    && (!to || GPOINTER_TO_INT (to->data) == html_object_get_length (self)))
+	    && (!to || (guint) GPOINTER_TO_INT (to->data) == html_object_get_length (self)))
 		return op_copy (self, parent, e, NULL, NULL, len);
 	else
 		return html_engine_new_text_empty (e);
@@ -231,7 +231,7 @@ static gint
 get_n_children (HTMLObject *self)
 {
 	HTMLTable *t = HTML_TABLE (self);
-	guint r, c, n_children = 0;
+	gint r, c, n_children = 0;
 
 	for (r = 0; r < t->totalRows; r++)
 		for (c = 0; c < t->totalCols; c++)
@@ -248,7 +248,7 @@ get_child (HTMLObject *self, gint index)
 {
 	HTMLTable *t = HTML_TABLE (self);
 	HTMLObject *child = NULL;
-	guint r, c, n = 0;
+	gint r, c, n = 0;
 
 	for (r = 0; r < t->totalRows && !child; r++)
 		for (c = 0; c < t->totalCols; c++)
@@ -269,7 +269,7 @@ static gint
 get_child_index (HTMLObject *self, HTMLObject *child)
 {
 	HTMLTable *t = HTML_TABLE (self);
-	guint r, c;
+	gint r, c;
 	gint n = 0;
 
 	for (r = 0; r < t->totalRows; r++)
@@ -292,7 +292,8 @@ static guint
 get_recursive_length (HTMLObject *self)
 {
 	HTMLTable *t = HTML_TABLE (self);
-	guint r, c, len = 0;
+	gint r, c;
+	guint len = 0;
 
 	for (r = 0; r < t->totalRows; r++)
 		for (c = 0; c < t->totalCols; c++)
@@ -739,7 +740,7 @@ forall (HTMLObject *self, HTMLEngine *e, HTMLObjectForallFunc func, gpointer dat
 {
 	HTMLTableCell *cell;
 	HTMLTable *table;
-	guint r, c;
+	gint r, c;
 
 	table = HTML_TABLE (self);
 
@@ -1322,7 +1323,7 @@ calc_preferred_width (HTMLObject *o,
 				    table->columnPref);
 
 	return o->flags & HTML_OBJECT_FLAG_FIXEDWIDTH
-		? MAX (html_painter_get_pixel_size (painter) * table->specified_width, min_width)
+		? MAX ((gint) (html_painter_get_pixel_size (painter) * table->specified_width), min_width)
 		: COLUMN_PREF (table, table->totalCols) + table->border * html_painter_get_pixel_size (painter);
 }
 
@@ -1768,7 +1769,7 @@ reset (HTMLObject *o)
 {
 	HTMLTable *table = HTML_TABLE (o);
 	HTMLTableCell *cell;
-	guint r, c;
+	gint r, c;
 
 	for (r = 0; r < table->totalRows; r++)
 		for (c = 0; c < table->totalCols; c++) {
@@ -1784,7 +1785,7 @@ find_anchor (HTMLObject *self, const char *name, gint *x, gint *y)
 	HTMLTable *table;
 	HTMLTableCell *cell;
 	HTMLAnchor *anchor;
-	unsigned int r, c;
+	gint r, c;
 
 	table = HTML_TABLE (self);
 
@@ -1919,7 +1920,7 @@ search (HTMLObject *obj, HTMLSearch *info)
 	HTMLTable *table = HTML_TABLE (obj);
 	HTMLTableCell *cell;
 	HTMLObject    *cur = NULL;
-	guint r, c, i, j;
+	gint r, c, i, j;
 	gboolean next = FALSE;
 
 	/* search_next? */
@@ -1998,7 +1999,8 @@ append_selection_string (HTMLObject *self,
 	HTMLTable *table;
 	HTMLTableCell *cell;
 	gboolean tab;
-	gint r, c, len, rlen, tabs;
+	gint r, c;
+	gsize len, rlen, tabs;
 
 	table = HTML_TABLE (self);
 	for (r = 0; r < table->totalRows; r++) {

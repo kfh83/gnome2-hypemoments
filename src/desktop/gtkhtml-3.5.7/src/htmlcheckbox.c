@@ -1,7 +1,7 @@
 /* -*- Mode: C; tab-width: 8; indent-tabs-mode: t; c-basic-offset: 8 -*- */
 /*  This file is part of the GtkHTML library.
 
-    Copyright (C) 2000 Jonas Borgström <jonas_b@bitsmart.com>.
+    Copyright (C) 2000 Jonas BorgstrÃ¶m <jonas_b@bitsmart.com>.
 
     This library is free software; you can redistribute it and/or
     modify it under the terms of the GNU Library General Public
@@ -110,11 +110,9 @@ html_checkbox_init (HTMLCheckBox *checkbox,
 		    gboolean checked) 
 {
 	HTMLEmbedded *element;
-	HTMLObject *object;
 	GtkWidget  *check;
 
 	element = HTML_EMBEDDED (checkbox);
-	object = HTML_OBJECT (checkbox);
 
 	if (value == NULL)
 		value = g_strdup ("on");

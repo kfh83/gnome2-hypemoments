@@ -69,7 +69,7 @@ move_to_found (HTMLSearch *info)
 	while (first->next && HTML_OBJECT_TYPE (first->next) == HTML_TYPE_TEXTSLAVE) {
 		first = first->next;
 		slave = HTML_TEXT_SLAVE (first);
-		if (slave->posStart+slave->posLen >= info->start_pos) {
+		if ((gint) (slave->posStart + slave->posLen) >= info->start_pos) {
 			html_object_calc_abs_position (HTML_OBJECT (slave), &x, &y);
 			add_iframe_off (e, &x, &y);
 			break;
@@ -82,7 +82,7 @@ move_to_found (HTMLSearch *info)
 	while (last->next && HTML_OBJECT_TYPE (last->next) == HTML_TYPE_TEXTSLAVE) {
 		last = last->next;
 		slave = HTML_TEXT_SLAVE (last);
-		if (slave->posStart+slave->posLen >= info->start_pos) {
+		if ((gint) (slave->posStart + slave->posLen) >= info->start_pos) {
 			html_object_calc_abs_position (HTML_OBJECT (slave), &ex, &ey);
 			add_iframe_off (e, &ex, &ey);
 			break;

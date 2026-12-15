@@ -55,7 +55,7 @@ typedef struct {
 
 #define COLOR_GROUP_TYPE     (color_group_get_type ())
 #define COLOR_GROUP(obj)     (G_TYPE_CHECK_INSTANCE_CAST ((obj), COLOR_GROUP_TYPE, ColorGroup))
-#define COLOR_GROUP_CLASS(k) (G_TYPE_CHECK_CLASS_CAST (k), COLOR_GROUP_TYPE)
+#define COLOR_GROUP_CLASS(k) (G_TYPE_CHECK_CLASS_CAST ((k), COLOR_GROUP_TYPE, ColorGroupClass))
 #define IS_COLOR_GROUP(obj)  (G_TYPE_CHECK_INSTANCE_TYPE ((obj), COLOR_GROUP_TYPE))
 
 GType           color_group_get_type (void);

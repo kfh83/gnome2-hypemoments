@@ -1076,12 +1076,6 @@ main (gint argc, gchar *argv[])
 	g_signal_connect (html, "object_requested", G_CALLBACK (object_requested_cmd), NULL);
 	g_signal_connect (html, "motion_notify_event", G_CALLBACK (motion_notify_event), app);
 
-#if 0
-	gtk_box_pack_start_defaults (GTK_BOX (hbox), GTK_WIDGET (html));
-	vscrollbar = gtk_vscrollbar_new (GTK_LAYOUT (html)->vadjustment);
-	gtk_box_pack_start (GTK_BOX (hbox), vscrollbar, FALSE, TRUE, 0);
-	
-#endif
 	gtk_widget_realize (GTK_WIDGET (html));
 
 	gtk_window_set_default_size (GTK_WINDOW (app), 540, 400);

@@ -1,6 +1,6 @@
 #include <string.h>
 #include <stdio.h>
-#include <glib/gstring.h>
+#include <glib.h>
 #include <gtk/gtkmain.h>
 #include <gtk/gtkwindow.h>
 #include "gtkhtml.h"
@@ -67,7 +67,7 @@ static void load_editable (GtkHTML *html, char *s)
 }
 
 static gboolean
-plain_save_receiver (gpointer engine, const char *data, unsigned int len, gpointer user_data)
+plain_save_receiver (gpointer engine, const char *data, size_t len, gpointer user_data)
 {
 	GString *str = (GString *) user_data;
 
@@ -196,47 +196,47 @@ static int test_cursor_left_right_on_items_boundaries (GtkHTML *html)
 	load_editable (html, "ab<b>cde</b>ef");
 
 	html_cursor_jump_to_position (html->engine->cursor, html->engine, 1);
-	if (html->engine->cursor->position != html->engine->cursor->offset
+	if ((guint) html->engine->cursor->position != html->engine->cursor->offset
 	    || html->engine->cursor->position != 1
 	    || !html_cursor_right (html->engine->cursor, html->engine)
-	    || html->engine->cursor->position != html->engine->cursor->offset
+	    || (guint) html->engine->cursor->position != html->engine->cursor->offset
 	    || html->engine->cursor->position != 2
 	    || !html_cursor_right (html->engine->cursor, html->engine)
-	    || html->engine->cursor->position != html->engine->cursor->offset
+	    || (guint) html->engine->cursor->position != html->engine->cursor->offset
 	    || html->engine->cursor->position != 3)
 		return FALSE;
 
 	html_cursor_jump_to_position (html->engine->cursor, html->engine, 3);
-	if (html->engine->cursor->position != html->engine->cursor->offset
+	if ((guint) html->engine->cursor->position != html->engine->cursor->offset
 	    || html->engine->cursor->position != 3
 	    || !html_cursor_left (html->engine->cursor, html->engine)
-	    || html->engine->cursor->position != html->engine->cursor->offset
+	    || (guint) html->engine->cursor->position != html->engine->cursor->offset
 	    || html->engine->cursor->position != 2
 	    || !html_cursor_left (html->engine->cursor, html->engine)
-	    || html->engine->cursor->position != html->engine->cursor->offset
+	    || (guint) html->engine->cursor->position != html->engine->cursor->offset
 	    || html->engine->cursor->position != 1)
 		return FALSE;
 
 
 	html_cursor_jump_to_position (html->engine->cursor, html->engine, 4);
-	if (html->engine->cursor->position != html->engine->cursor->offset
+	if ((guint) html->engine->cursor->position != html->engine->cursor->offset
 	    || html->engine->cursor->position != 4
 	    || !html_cursor_right (html->engine->cursor, html->engine)
-	    || html->engine->cursor->position != html->engine->cursor->offset
+	    || (guint) html->engine->cursor->position != html->engine->cursor->offset
 	    || html->engine->cursor->position != 5
 	    || !html_cursor_right (html->engine->cursor, html->engine)
-	    || html->engine->cursor->position != html->engine->cursor->offset
+	    || (guint) html->engine->cursor->position != html->engine->cursor->offset
 	    || html->engine->cursor->position != 6)
 		return FALSE;
 
 	html_cursor_jump_to_position (html->engine->cursor, html->engine, 6);
-	if (html->engine->cursor->position != html->engine->cursor->offset
+	if ((guint) html->engine->cursor->position != html->engine->cursor->offset
 	    || html->engine->cursor->position != 6
 	    || !html_cursor_left (html->engine->cursor, html->engine)
-	    || html->engine->cursor->position != html->engine->cursor->offset
+	    || (guint) html->engine->cursor->position != html->engine->cursor->offset
 	    || html->engine->cursor->position != 5
 	    || !html_cursor_left (html->engine->cursor, html->engine)
-	    || html->engine->cursor->position != html->engine->cursor->offset
+	    || (guint) html->engine->cursor->position != html->engine->cursor->offset
 	    || html->engine->cursor->position != 4)
 		return FALSE;
 
@@ -335,13 +335,13 @@ static int test_cursor_beol (GtkHTML *html)
 	/* first test it on 1st line */
 	printf ("test_cursor_beol: testing 1st line eol\n");
 	if (!html_engine_end_of_line (html->engine)
-	    || html->engine->cursor->offset != html->engine->cursor->position
+	    || html->engine->cursor->offset != (guint) html->engine->cursor->position
 	    || html->engine->cursor->offset != 11)
 		return FALSE;
 
 	printf ("test_cursor_beol: testing 1st line bol\n");
 	if (!html_engine_beginning_of_line (html->engine)
-	    || html->engine->cursor->offset != html->engine->cursor->position
+	    || html->engine->cursor->offset != (guint) html->engine->cursor->position
 	    || html->engine->cursor->offset != 0)
 		return FALSE;
 
@@ -374,13 +374,13 @@ static int test_cursor_beol_rtl (GtkHTML *html)
 	/* first test it on 1st line */
 	printf ("test_cursor_beol_rtl: testing 1st line eol\n");
 	if (!html_engine_end_of_line (html->engine)
-	    || html->engine->cursor->offset != html->engine->cursor->position
+	    || html->engine->cursor->offset != (guint) html->engine->cursor->position
 	    || html->engine->cursor->offset != 35)
 		return FALSE;
 
 	printf ("test_cursor_beol_rtl: testing 1st line bol\n");
 	if (!html_engine_beginning_of_line (html->engine)
-	    || html->engine->cursor->offset != html->engine->cursor->position
+	    || html->engine->cursor->offset != (guint) html->engine->cursor->position
 	    || html->engine->cursor->offset != 0)
 		return FALSE;
 
@@ -428,7 +428,7 @@ test_quotes_in_div_block (GtkHTML *html)
 	flow_levels = HTML_CLUEFLOW (HTML_CLUE (HTML_CLUE (e->clue)->head)->head)->levels;
 
 	/* test if levels are OK */
-	if (!flow_levels || !flow_levels->len == 1 || flow_levels->data [0] != HTML_LIST_TYPE_BLOCKQUOTE_CITE)
+	if (!flow_levels || flow_levels->len != 1 || flow_levels->data [0] != HTML_LIST_TYPE_BLOCKQUOTE_CITE)
 		return FALSE;
 
 	return TRUE;
@@ -464,7 +464,7 @@ test_quotes_in_table (GtkHTML *html)
 	flow_levels = HTML_CLUEFLOW (HTML_CLUE (table->cells [0][0])->head)->levels;
 
 	/* test if levels are OK */
-	if (!flow_levels || !flow_levels->len == 0)
+	if (!flow_levels || flow_levels->len != 0)
 		return FALSE;
 
 	return TRUE;

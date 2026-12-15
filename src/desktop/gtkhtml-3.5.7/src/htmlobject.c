@@ -23,8 +23,7 @@
 
 #include <config.h>
 #include <string.h>
-#include <glib/gdataset.h>
-#include <glib/gquark.h>
+#include <glib.h>
 
 #include "htmlclue.h"
 #include "htmlclueflow.h"
@@ -114,7 +113,7 @@ static HTMLObject *
 op_copy (HTMLObject *self, HTMLObject *parent, HTMLEngine *e, GList *from, GList *to, guint *len)
 {
 	if ((!from || GPOINTER_TO_INT (from->data) == 0)
-	    && (!to || GPOINTER_TO_INT (to->data) == html_object_get_length (self))) {
+	    && (!to || (guint) GPOINTER_TO_INT (to->data) == html_object_get_length (self))) {
 		*len += html_object_get_recursive_length (self);
 
 		return html_object_dup (self);
@@ -126,7 +125,7 @@ static HTMLObject *
 op_cut (HTMLObject *self, HTMLEngine *e, GList *from, GList *to, GList *left, GList *right, guint *len)
 {
 	if ((!from || GPOINTER_TO_INT (from->data) == 0)
-	    && (!to || GPOINTER_TO_INT (to->data) == html_object_get_length (self))) {
+	    && (!to || (guint) GPOINTER_TO_INT (to->data) == html_object_get_length (self))) {
 		if (!html_object_could_remove_whole (self, from, to, left, right)) {
 			HTMLObject *empty = html_engine_new_text_empty (e);
 
@@ -172,7 +171,7 @@ remove_child (HTMLObject *self, HTMLObject *child)
 static void
 split (HTMLObject *self, HTMLEngine *e, HTMLObject *child, gint offset, gint level, GList **left, GList **right)
 {
-	if (child || (offset && html_object_get_length (self) != offset)) {
+	if (child || (offset && html_object_get_length (self) != (guint) offset)) {
 		g_warning ("don't know how to SPLIT ");
 		gtk_html_debug_dump_object_type (self);
 		return;
@@ -353,8 +352,8 @@ relayout (HTMLObject *self,
 {
 	/* FIXME int types of this stuff might change in `htmlobject.h',
            remember to sync.  */
-	guint prev_width;
-	guint prev_ascent, prev_descent;
+	gint prev_width;
+	gint prev_ascent, prev_descent;
 	gboolean changed;
 
 	if (html_engine_frozen (engine))
@@ -603,7 +602,7 @@ html_object_real_get_direction (HTMLObject *o)
 static gboolean
 html_object_real_cursor_forward (HTMLObject *self, HTMLCursor *cursor)
 {
-	gint len;
+	guint len;
 
 	g_assert (self);
 	g_assert (cursor->object == self);
@@ -653,7 +652,7 @@ html_object_real_cursor_right (HTMLObject *self, HTMLCursor *cursor)
 		return FALSE;
 
 	if (dir == HTML_DIRECTION_LTR) {
-		gint len;
+		guint len;
 
 		len = html_object_get_length (self);
 
@@ -696,7 +695,7 @@ html_object_real_cursor_left (HTMLObject *self, HTMLCursor *cursor)
 			return TRUE;
 		}
 	} else {
-		gint len;
+		guint len;
 
 		len = html_object_get_length (self);
 
@@ -1119,14 +1118,6 @@ html_object_calc_preferred_width (HTMLObject *o,
 	}
 	return o->pref_width;
 }
-
-#if 0
-gint
-html_object_get_uris (HTMLObject *o, char **link, char **target, char **src) 
-{
-	return TRUE;
-}
-#endif 
 
 const gchar *
 html_object_get_url (HTMLObject *o, gint offset)

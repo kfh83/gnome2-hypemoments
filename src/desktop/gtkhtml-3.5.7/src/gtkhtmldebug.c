@@ -159,12 +159,13 @@ gtk_html_debug_dump_object (HTMLObject *obj,
 		 direction_to_string (html_object_get_direction (obj)));
 
 	if (HTML_OBJECT_TYPE (obj) == HTML_TYPE_CLUEFLOW) {
+		guint j;
 		g_print (" [%s, %d]",
 			 clueflow_style_to_string (HTML_CLUEFLOW (obj)->style), HTML_CLUEFLOW (obj)->levels->len);
 		g_print (" levels: [");
-		for (i = 0; i < HTML_CLUEFLOW (obj)->levels->len; i ++) {
-			g_print ("%d", HTML_CLUEFLOW (obj)->levels->data [i]);
-			if (i < HTML_CLUEFLOW (obj)->levels->len - 1)
+		for (j = 0; j < HTML_CLUEFLOW (obj)->levels->len; j ++) {
+			g_print ("%d", HTML_CLUEFLOW (obj)->levels->data [j]);
+			if (j < HTML_CLUEFLOW (obj)->levels->len - 1)
 				g_print (" ");
 		}
 		g_print ("]");
@@ -205,7 +206,7 @@ gtk_html_debug_dump_object (HTMLObject *obj,
 		ii = html_text_get_item_index (HTML_TEXT_SLAVE (obj)->owner, NULL, HTML_TEXT_SLAVE (obj)->posStart, &io);
 		tw = 0;
 		offset = 0;
-		while (offset < HTML_TEXT_SLAVE (obj)->posLen) {
+		while ((guint) offset < HTML_TEXT_SLAVE (obj)->posLen) {
 			tw += HTML_TEXT_SLAVE (obj)->owner->pi->entries [ii].widths [io];
 			g_print ("%d ", HTML_TEXT_SLAVE (obj)->owner->pi->entries [ii].widths [io]);
 			html_text_pi_forward (HTML_TEXT_SLAVE (obj)->owner->pi, &ii, &io);
@@ -233,13 +234,13 @@ gtk_html_debug_dump_object (HTMLObject *obj,
 			for (i =0; i < text->pi->n; i ++)
 				g_print ("item %d offset: %d length: %d\n", i, text->pi->entries [i].glyph_item.item->offset, text->pi->entries [i].glyph_item.item->length);
 				
-			for (i = 0; i < text->text_len; i ++) {
+			for (guint j = 0; j < text->text_len; j ++) {
 				union {
 					PangoLogAttr attr;
 					guint as_int;
 				} u;
-				u.attr = text->pi->attrs [i];
-				g_print ("log attrs[%d]: %d\n\t", i, u.as_int & 0x7ff);
+				u.attr = text->pi->attrs [j];
+				g_print ("log attrs[%u]: %d\n\t", j, u.as_int & 0x7ff);
 				if (u.attr.is_line_break)
 					g_print ("line break, ");
 				if (u.attr.is_mandatory_break)
@@ -291,7 +292,7 @@ gtk_html_debug_dump_object (HTMLObject *obj,
 		g_print ("Location: %s\n", HTML_IMAGE (obj)->image_ptr->url);
 		break;
 	case HTML_TYPE_FRAMESET: {
-		gint i;
+		guint i;
 
 		for (i = 0; i < HTML_FRAMESET (obj)->frames->len; i++)
 			gtk_html_debug_dump_tree (g_ptr_array_index (HTML_FRAMESET (obj)->frames, i), level + 1);

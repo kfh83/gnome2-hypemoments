@@ -343,7 +343,7 @@ language_cb (BonoboUIComponent *uic, const char *path, Bonobo_UIComponent_EventT
 	GtkHTMLControlData *cd = (GtkHTMLControlData *) user_data;
 	GString *str, *lang;
 	gchar *val;
-	gint i;
+	guint i;
 
 	if (cd->block_language_changes || !cd->languages)
 		return;
@@ -392,7 +392,7 @@ spell_create_language_menu (GtkHTMLControlData *cd)
 	if (seq && seq->_length > 0) {
 		GString *str;
 		gchar *line;
-		gint i;
+		guint i;
 
 		str = g_string_new ("<submenu name=\"EditSpellLanguagesSubmenu\" _label=\"");
 		g_string_append (str, _("Current _Languages"));

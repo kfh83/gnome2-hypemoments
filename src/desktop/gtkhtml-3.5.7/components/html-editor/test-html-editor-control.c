@@ -127,7 +127,7 @@ save_through_plain_persist_stream (const gchar *filename,
 
 		stream_mem = BONOBO_STREAM_MEM (stream);
 		text = g_byte_array_new ();
-		g_byte_array_append (text, stream_mem->buffer, stream_mem->pos);
+		g_byte_array_append (text, (const guint8 *) stream_mem->buffer, stream_mem->pos);
 		bonobo_object_unref (BONOBO_OBJECT (stream));
 
 		fd = creat (filename, 0622);
@@ -237,22 +237,25 @@ view_source_dialog (BonoboWindow *app, char *type, gboolean as_html)
 }    
 
 static void
-view_html_source_cb (GtkWidget *widget,
-		     gpointer data)
+view_html_source_cb (BonoboUIComponent *uic,
+		     gpointer data,
+		     const char *cname)
 {
 	view_source_dialog (data, "text/html", FALSE);
 }
 
 static void
-view_plain_source_cb (GtkWidget *widget,
-		      gpointer data)
+view_plain_source_cb (BonoboUIComponent *uic,
+		      gpointer data,
+		      const char *cname)
 {
 	view_source_dialog (data, "text/plain", FALSE);
 }
 
 static void
-view_html_source_html_cb (GtkWidget *widget,
-			  gpointer data)
+view_html_source_html_cb (BonoboUIComponent *uic,
+			  gpointer data,
+			  const char *cname)
 {
 	view_source_dialog (data, "text/html", TRUE);
 }
@@ -350,48 +353,54 @@ open_or_save_as_dialog (BonoboWindow *app,
 
 /* "Open through persist stream" dialog.  */
 static void
-open_through_persist_stream_cb (GtkWidget *widget,
-				gpointer data)
+open_through_persist_stream_cb (BonoboUIComponent *uic,
+				gpointer data,
+				const char *cname)
 {
 	open_or_save_as_dialog (BONOBO_WINDOW (data), OP_LOAD_THROUGH_PERSIST_STREAM);
 }
 
 /* "Save through persist stream" dialog.  */
 static void
-save_through_persist_stream_cb (GtkWidget *widget,
-				gpointer data)
+save_through_persist_stream_cb (BonoboUIComponent *uic,
+				gpointer data,
+				const char *cname)
 {
 	open_or_save_as_dialog (BONOBO_WINDOW (data), OP_SAVE_THROUGH_PERSIST_STREAM);
 }
 
 /* "Save through persist stream" dialog.  */
 static void
-save_through_plain_persist_stream_cb (GtkWidget *widget,
-				gpointer data)
+save_through_plain_persist_stream_cb (BonoboUIComponent *uic,
+				      gpointer data,
+				      const char *cname)
 {
 	open_or_save_as_dialog (BONOBO_WINDOW (data), OP_SAVE_THROUGH_PLAIN_PERSIST_STREAM);
 }
 
 /* "Open through persist file" dialog.  */
 static void
-open_through_persist_file_cb (GtkWidget *widget,
-			      gpointer data)
+open_through_persist_file_cb (BonoboUIComponent *uic,
+			      gpointer data,
+			      const char *cname)
 {
 	open_or_save_as_dialog (BONOBO_WINDOW (data), OP_LOAD_THROUGH_PERSIST_FILE);
 }
 
 /* "Save through persist file" dialog.  */
 static void
-save_through_persist_file_cb (GtkWidget *widget,
-			      gpointer data)
+save_through_persist_file_cb (BonoboUIComponent *uic,
+			      gpointer data,
+			      const char *cname)
 {
 	open_or_save_as_dialog (BONOBO_WINDOW (data), OP_SAVE_THROUGH_PERSIST_FILE);
 }
 
 
 static void
-exit_cb (GtkWidget *widget,
-	 gpointer data)
+exit_cb (BonoboUIComponent *uic,
+	 gpointer data,
+	 const char *cname)
 {
 	gtk_widget_destroy (GTK_WIDGET (data));
 	bonobo_main_quit ();
@@ -400,15 +409,15 @@ exit_cb (GtkWidget *widget,
 
 
 static BonoboUIVerb verbs [] = {
-	BONOBO_UI_UNSAFE_VERB ("OpenFile",   open_through_persist_file_cb),
-	BONOBO_UI_UNSAFE_VERB ("SaveFile",   save_through_persist_file_cb),
-	BONOBO_UI_UNSAFE_VERB ("OpenStream", open_through_persist_stream_cb),
-	BONOBO_UI_UNSAFE_VERB ("SaveStream", save_through_persist_stream_cb),
-	BONOBO_UI_UNSAFE_VERB ("SavePlainStream", save_through_plain_persist_stream_cb),
-	BONOBO_UI_UNSAFE_VERB ("ViewHTMLSource", view_html_source_cb),
-	BONOBO_UI_UNSAFE_VERB ("ViewHTMLSourceHTML", view_html_source_html_cb),
-	BONOBO_UI_UNSAFE_VERB ("ViewPlainSource", view_plain_source_cb),
-	BONOBO_UI_UNSAFE_VERB ("FileExit", exit_cb),
+	BONOBO_UI_VERB ("OpenFile",   open_through_persist_file_cb),
+	BONOBO_UI_VERB ("SaveFile",   save_through_persist_file_cb),
+	BONOBO_UI_VERB ("OpenStream", open_through_persist_stream_cb),
+	BONOBO_UI_VERB ("SaveStream", save_through_persist_stream_cb),
+	BONOBO_UI_VERB ("SavePlainStream", save_through_plain_persist_stream_cb),
+	BONOBO_UI_VERB ("ViewHTMLSource", view_html_source_cb),
+	BONOBO_UI_VERB ("ViewHTMLSourceHTML", view_html_source_html_cb),
+	BONOBO_UI_VERB ("ViewPlainSource", view_plain_source_cb),
+	BONOBO_UI_VERB ("FileExit", exit_cb),
 
 	BONOBO_UI_VERB_END
 };
@@ -477,8 +486,8 @@ app_delete_cb (GtkWidget *widget, GdkEvent *event, gpointer dummy)
 	return FALSE;
 }
 
-static guint
-container_create (void)
+static gboolean
+container_create (gpointer data)
 {
 	GtkWidget *win;
 	GtkWindow *window;
@@ -571,7 +580,7 @@ main (int argc, char **argv)
 
 	/* We can't make any CORBA calls unless we're in the main loop.  So we
 	   delay creating the container here. */
-	gtk_idle_add ((GtkFunction) container_create, NULL);
+	g_idle_add (container_create, NULL);
 	if (argc > 1 && *argv [argc - 1] != '-')
 		gtk_idle_add ((GtkFunction) load_file, argv [argc - 1]);
 

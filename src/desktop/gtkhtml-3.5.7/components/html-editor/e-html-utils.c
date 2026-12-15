@@ -53,16 +53,16 @@ static int special_chars[] = {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 2, 0, 0     /*    p - del  */
 };
 
-#define is_addr_char(c) (isprint (c) && !(special_chars[c] & 1))
-#define is_trailing_garbage(c) (!isprint(c) || (special_chars[c] & 2))
+#define is_addr_char(c) ((guchar)(c) < 128 && isprint ((guchar)(c)) && !(special_chars[(guchar)(c)] & 1))
+#define is_trailing_garbage(c) ((guchar)(c) >= 128 || !isprint ((guchar)(c)) || (special_chars[(guchar)(c)] & 2))
 
 static char *
-url_extract (const unsigned char **text, gboolean check)
+url_extract (const char **text, gboolean check)
 {
-	const unsigned char *end = *text, *p;
+	const char *end = *text, *p;
 	char *out;
 
-	while (*end && !isspace (*end) && (*end != '"') && (*end < 0x80))
+	while (*end && !isspace ((guchar) *end) && (*end != '"') && ((guchar) *end < 0x80))
 		end++;
 
 	/* Back up if we probably went too far. */
@@ -82,9 +82,9 @@ url_extract (const unsigned char **text, gboolean check)
 }
 
 static char *
-email_address_extract (const unsigned char **cur, char **out, const unsigned char *linestart)
+email_address_extract (const char **cur, char **out, const char *linestart)
 {
-	const unsigned char *start, *end, *dot;
+	const char *start, *end, *dot;
 	char *addr;
 
 	/* *cur points to the '@'. Look backward for a valid local-part */
@@ -115,7 +115,7 @@ email_address_extract (const unsigned char **cur, char **out, const unsigned cha
 }
 
 static gboolean
-is_citation (const unsigned char *c, gboolean saw_citation)
+is_citation (const char *c, gboolean saw_citation)
 {
 	gunichar u;
 	gint i;
@@ -124,7 +124,7 @@ is_citation (const unsigned char *c, gboolean saw_citation)
 	 * just mbox From-mangling...
 	 */
 	if (*c == '>') {
-		const unsigned char *p;
+		const char *p;
 
 		if (strncmp (c, ">From ", 6) != 0)
 			return TRUE;
@@ -136,7 +136,7 @@ is_citation (const unsigned char *c, gboolean saw_citation)
 			return TRUE;
 
 		/* Same if the next line is */
-		p = (const unsigned char *)strchr ((const char *)c, '\n');
+		p = strchr (c, '\n');
 		if (p && *++p == '>')
 			return TRUE;
 
@@ -203,7 +203,7 @@ is_citation (const unsigned char *c, gboolean saw_citation)
 char *
 e_text_to_html_full (const char *input, unsigned int flags, guint32 color)
 {
-	const unsigned char *cur, *next, *linestart;
+	const char *cur, *next, *linestart;
 	char *buffer = NULL;
 	char *out = NULL;
 	int buffer_size = 0, col;
@@ -267,8 +267,8 @@ e_text_to_html_full (const char *input, unsigned int flags, guint32 color)
 					dispurl = g_strdup (refurl);
 				}
 			} else if (!strncasecmp (cur, "www.", 4) &&
-				   (*(cur + 4) < 0x80) &&
-				   g_unichar_isalnum (*(cur + 4))) {
+				   ((guchar) *(cur + 4) < 0x80) &&
+				   g_unichar_isalnum ((guchar) *(cur + 4))) {
 				tmpurl = url_extract (&cur, FALSE);
 				dispurl = e_text_to_html (tmpurl, 0);
 				refurl = g_strdup_printf ("http://%s",
@@ -316,7 +316,7 @@ e_text_to_html_full (const char *input, unsigned int flags, guint32 color)
 			/* Sigh. Someone sent undeclared 8-bit data.
 			 * Assume it's iso-8859-1.
 			 */
-			u = *cur;
+			u = (guchar) *cur;
 			next = cur + 1;
 		} else
 			next = g_utf8_next_char (cur);
@@ -374,7 +374,7 @@ e_text_to_html_full (const char *input, unsigned int flags, guint32 color)
 
 		case ' ':
 			if (flags & E_TEXT_TO_HTML_CONVERT_SPACES) {
-				if (cur == (const unsigned char *)input ||
+				if (cur == input ||
 				    *(cur + 1) == ' ' || *(cur + 1) == '\t' ||
 				    *(cur - 1) == '\n') {
 					strcpy (out, "&nbsp;");

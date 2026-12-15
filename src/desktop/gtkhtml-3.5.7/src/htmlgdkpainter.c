@@ -609,7 +609,7 @@ draw_pixmap (HTMLPainter *painter,
 
 	if (color != NULL) {
 		guchar *p, *q;
-		guint i, j;
+		gint i, j;
 
 		n_channels = gdk_pixbuf_get_n_channels (tmp_pixbuf);
 		p = q = gdk_pixbuf_get_pixels (tmp_pixbuf);
@@ -651,7 +651,7 @@ draw_pixmap (HTMLPainter *painter,
 			 paint.height,
 			 GDK_RGB_DITHER_NORMAL,
 			 paint.x, paint.y);
-	gdk_pixbuf_unref (tmp_pixbuf);
+	g_object_unref (tmp_pixbuf);
 }
 
 static void
@@ -673,7 +673,7 @@ draw_spell_error (HTMLPainter *painter, int x, int y, int width)
 {
 	HTMLGdkPainter *gdk_painter;
 	GdkGCValues values;
-	gchar dash [2];
+	gint8 dash [2];
 
 	gdk_painter = HTML_GDK_PAINTER (painter);
 
@@ -805,7 +805,7 @@ draw_glyphs (HTMLPainter *painter, gint x, gint y, PangoItem *item, PangoGlyphSt
 	if (properties.strikethrough || properties.underline)
 		cw = draw_lines (glyphs, x, y, gdk_painter->pixmap, gdk_painter->gc, item, &properties);
 	else
-		for (i=0; i < glyphs->num_glyphs; i ++)
+		for (i = 0; (gint) i < glyphs->num_glyphs; i ++)
 			cw += glyphs->glyphs [i].geometry.width;
 
 	if (bg_text_color)
@@ -860,8 +860,9 @@ init_color (GdkColor *color, gushort red, gushort green, gushort blue)
 }
 
 static void
-html_gdk_painter_init (GObject *object)
+html_gdk_painter_init (GTypeInstance *instance, gpointer g_class)
 {
+	GObject *object = G_OBJECT (instance);
 	HTMLPainter *painter;
 	HTMLGdkPainter *gdk_painter;
 
@@ -898,8 +899,9 @@ html_gdk_painter_real_set_widget (HTMLPainter *painter, GtkWidget *widget)
 }
 
 static void
-html_gdk_painter_class_init (GObjectClass *object_class)
+html_gdk_painter_class_init (gpointer g_class, gpointer class_data)
 {
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 	HTMLPainterClass *painter_class;
 
 	painter_class = HTML_PAINTER_CLASS (object_class);
@@ -936,22 +938,24 @@ html_gdk_painter_class_init (GObjectClass *object_class)
 GType
 html_gdk_painter_get_type (void)
 {
-	static GType html_gdk_painter_type = 0;
+	static gsize html_gdk_painter_type = 0;
 
-	if (html_gdk_painter_type == 0) {
+	if (g_once_init_enter (&html_gdk_painter_type)) {
 		static const GTypeInfo html_gdk_painter_info = {
 			sizeof (HTMLGdkPainterClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) html_gdk_painter_class_init,
+			html_gdk_painter_class_init,
 			NULL,
 			NULL,
 			sizeof (HTMLGdkPainter),
 			1,
-			(GInstanceInitFunc) html_gdk_painter_init,
+			html_gdk_painter_init,
+			NULL,
 		};
-		html_gdk_painter_type = g_type_register_static (HTML_TYPE_PAINTER, "HTMLGdkPainter",
-								&html_gdk_painter_info, 0);
+		GType gtype = g_type_register_static (HTML_TYPE_PAINTER, "HTMLGdkPainter",
+						      &html_gdk_painter_info, 0);
+		g_once_init_leave (&html_gdk_painter_type, gtype);
 	}
 
 	return html_gdk_painter_type;

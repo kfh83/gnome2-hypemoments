@@ -645,7 +645,7 @@ menubar_set_languages (GtkHTMLControlData *cd)
 {
 	GString *str;
 	gboolean enabled;
-	gint i;
+	guint i;
 
 	if (!cd->languages)
 		return;
@@ -749,7 +749,7 @@ menubar_setup (BonoboUIComponent  *uic,
 	       GtkHTMLControlData *cd)
 {
 	char *domain;
-	int i;
+	gsize i;
 	g_return_if_fail (cd->html != NULL);
 	g_return_if_fail (GTK_IS_HTML (cd->html));
 	g_return_if_fail (BONOBO_IS_UI_COMPONENT (uic));

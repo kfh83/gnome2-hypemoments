@@ -37,6 +37,7 @@
 #include "htmlengine-edit-cut-and-paste.h"
 #include "htmlengine-edit-table.h"
 #include "htmlengine-edit-tablecell.h"
+#include "htmlengine-edit-text.h"
 #include "htmlimage.h"
 #include "htmlselection.h"
 #include "htmltable.h"
@@ -375,7 +376,8 @@ insert_html (GtkWidget *mi, GtkHTMLControlData *cd)
 static gint
 get_n_languages (GtkHTMLControlData *cd)
 {
-	gint i, n = 0;
+	CORBA_unsigned_long i;
+	gint n = 0;
 
 	if (cd->languages)
 		for (i = 0; i < cd->languages->_length; i ++)
@@ -388,7 +390,7 @@ get_n_languages (GtkHTMLControlData *cd)
 static const gchar *
 get_language (GtkHTMLControlData *cd)
 {
-	gint i;
+	guint i;
 	const gchar *abbrev = NULL;
 
 	if (cd->languages)
@@ -524,7 +526,7 @@ prepare_properties_and_menu (GtkHTMLControlData *cd, guint *items, guint *props)
 		ADD_ITEM (_("Check Word Spelling..."), spell_check_cb, NONE);
 		if (get_n_languages (cd) > 1) {
 			gchar *lang;
-			gint i;
+			guint i;
 
 			SUBMENU (_("Add Word to"));
 
@@ -568,9 +570,14 @@ popup_show (GtkHTMLControlData *cd, GdkEventButton *event)
 
 	menu = prepare_properties_and_menu (cd, &items, &props);
 
-	if (items)
+	if (items) {
 		gtk_menu_popup (GTK_MENU (menu), NULL, NULL, NULL, NULL,
 				event ? event->button : 0, event ? event->time : 0);
+	} else {
+		g_object_ref_sink (menu);
+		gtk_widget_destroy (menu);
+		g_object_unref (menu);
+	}
 
 	return (items > 0);
 }
@@ -595,9 +602,14 @@ popup_show_at_cursor (GtkHTMLControlData *cd)
 	guint items, props;
 
 	menu = prepare_properties_and_menu (cd, &items, &props);
-	gtk_widget_show (menu);
-	if (items)
+	if (items) {
+		gtk_widget_show (menu);
 		gtk_menu_popup (GTK_MENU (menu), NULL, NULL, set_position, cd, 0, 0);
+	} else {
+		g_object_ref_sink (menu);
+		gtk_widget_destroy (menu);
+		g_object_unref (menu);
+	}
 
 	return (items > 0);
 }
@@ -609,7 +621,9 @@ property_dialog_show (GtkHTMLControlData *cd)
 	guint items, props;
 
 	menu = prepare_properties_and_menu (cd, &items, &props);
-	gtk_object_sink (GTK_OBJECT (menu));
+	g_object_ref_sink (menu);
+	gtk_widget_destroy (menu);
+	g_object_unref (menu);
 	if (props)
 		show_prop_dialog (cd, GTK_HTML_EDIT_PROPERTY_NONE);
 }

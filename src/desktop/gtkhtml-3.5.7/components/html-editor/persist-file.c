@@ -68,13 +68,14 @@ get_content_types (BonoboPersist *persist, CORBA_Environment *ev)
 }
 
 static void
-gtk_html_persist_file_class_init (GtkHTMLPersistFileClass *klass)
+gtk_html_persist_file_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *object_class = G_OBJECT_CLASS (klass);
-	BonoboPersistClass *persist_class = BONOBO_PERSIST_CLASS (klass);
+	GtkHTMLPersistFileClass *klass = GTK_HTML_PERSIST_FILE_CLASS (g_class);
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
+	BonoboPersistClass *persist_class = BONOBO_PERSIST_CLASS (g_class);
 	POA_Bonobo_PersistFile__epv *epv = &klass->epv;
 	
-	gtk_html_persist_file_parent_class = g_type_class_peek_parent (klass);
+	gtk_html_persist_file_parent_class = g_type_class_peek_parent (g_class);
 
 	epv->load = impl_load;
 	epv->save = impl_save;
@@ -88,26 +89,28 @@ gtk_html_persist_file_class_init (GtkHTMLPersistFileClass *klass)
 GType
 gtk_html_persist_file_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
-		GTypeInfo info = {
+	if (g_once_init_enter (&type)) {
+		static const GTypeInfo info = {
 			sizeof (GtkHTMLPersistFileClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) gtk_html_persist_file_class_init,
+			NULL,
+			NULL,
+			gtk_html_persist_file_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (GtkHTMLPersistFile),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) NULL
+			NULL,
+			NULL, /* value_table */
 		};
 
-		type = bonobo_type_unique (
+		GType gtype = bonobo_type_unique (
 			BONOBO_TYPE_PERSIST,
 			POA_Bonobo_PersistFile__init, POA_Bonobo_PersistFile__fini,
 			G_STRUCT_OFFSET (GtkHTMLPersistFileClass, epv),
 			&info, "GtkHTMLPersistFile");
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;
@@ -184,8 +187,8 @@ impl_load (PortableServer_Servant servant, const CORBA_char *path, CORBA_Environ
 	file->uri = g_strdup (path);
 }
 
-static CORBA_boolean
-save_receiver  (const HTMLEngine *engine, const char *data, unsigned int len, void *user_data)
+static gboolean
+save_receiver  (gpointer engine, const char *data, size_t len, void *user_data)
 {
 	int fd;
 
@@ -216,7 +219,7 @@ impl_save (PortableServer_Servant servant, const CORBA_char *path, CORBA_Environ
 	if (fd == -1)
 		return;
 
-	gtk_html_save (file->html, (GtkHTMLSaveReceiverFn) save_receiver, GINT_TO_POINTER (fd));
+	gtk_html_save (file->html, save_receiver, GINT_TO_POINTER (fd));
 	close (fd);
 	file->html->engine->saved_step_count = html_undo_get_step_count (file->html->engine->undo);
 

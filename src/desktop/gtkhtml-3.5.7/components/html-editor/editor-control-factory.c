@@ -234,7 +234,7 @@ load_from_file (GtkHTML *html,
 		const char *url,
 		GtkHTMLStream *handle)
 {
-	unsigned char buffer[4096];
+	char buffer[4096];
 	int len;
 	int fd;
         char *path;

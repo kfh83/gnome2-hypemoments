@@ -185,19 +185,6 @@ html_url_new (const gchar *s)
 	if (new->path == NULL)
 		new->path = g_strdup ("/");
 
-#if 0
-#define STRING_OR_NULL(s) ((s) == NULL ? "(null)" : (s))
-	printf ("*** PARSING `%s'\n", s);
-	printf ("\tprotocol: %s\n", STRING_OR_NULL (new->protocol));
-	printf ("\tusername: %s\n", STRING_OR_NULL (new->username));
-	printf ("\tpassword: %s\n", STRING_OR_NULL (new->password));
-	printf ("\thostname: %s\n", STRING_OR_NULL (new->hostname));
-	printf ("\tport: %u\n", (guint) new->port);
-	printf ("\tpath: %s\n", STRING_OR_NULL (new->path));
-	printf ("\treference: %s\n", STRING_OR_NULL (new->reference));
-#undef STRING_OR_NULL
-#endif
-
 	return new;
 }
 

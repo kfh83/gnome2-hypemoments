@@ -27,6 +27,7 @@
 #include <sys/types.h>
 #include <regex.h>
 
+#include <fribidi.h>
 #include <pango/pango.h>
 
 #include "htmltext.h"
@@ -65,10 +66,27 @@ debug_spell_errors (GList *se)
 		printf ("SE: %4d, %4d\n", ((SpellError *) se->data)->off, ((SpellError *) se->data)->len);
 } */
 
-static inline gboolean
-is_in_the_save_cluev (HTMLObject *text, HTMLObject *o)
+static PangoDirection
+find_base_dir (const gchar *text, gint length)
 {
-	return html_object_nth_parent (o, 2) == html_object_nth_parent (text, 2);
+	PangoDirection dir = PANGO_DIRECTION_NEUTRAL;
+	const gchar *p;
+
+	g_return_val_if_fail (text != NULL || length == 0, PANGO_DIRECTION_NEUTRAL);
+
+	p = text;
+	while ((length < 0 || p < text + length) && *p) {
+		gunichar wc = g_utf8_get_char (p);
+		FriBidiCharType type = fribidi_get_bidi_type (wc);
+
+		if (FRIBIDI_IS_STRONG (type)) {
+			dir = FRIBIDI_IS_RTL (type) ? PANGO_DIRECTION_RTL : PANGO_DIRECTION_LTR;
+			break;
+		}
+		p = g_utf8_next_char (p);
+	}
+
+	return dir;
 }
 
 /* HTMLObject methods.  */
@@ -351,11 +369,11 @@ html_text_op_copy_helper (HTMLText *text, GList *from, GList *to, guint *len)
 	rvt->spell_errors = remove_spell_errors (rvt->spell_errors, 0, begin);
 	rvt->spell_errors = remove_spell_errors (rvt->spell_errors, end, text->text_len - end);
 
-	if (end_index < text->text_bytes)
+	if ((guint) end_index < text->text_bytes)
 		cut_attr_list (rvt, end_index, text->text_bytes);
 	if (begin_index > 0)
 		cut_attr_list (rvt, 0, begin_index);
-	if (end < text->text_len)
+	if ((guint) end < text->text_len)
 		cut_links (rvt, end, text->text_len, end_index, text->text_bytes);
 	if (begin > 0)
 		cut_links (rvt, 0, begin, 0, begin_index);
@@ -374,13 +392,13 @@ html_text_op_cut_helper (HTMLText *text, HTMLEngine *e, GList *from, GList *to, 
 	end   = (to)   ? GPOINTER_TO_INT (to->data)   : text->text_len;
 
 	g_assert (begin <= end);
-	g_assert (end <= text->text_len);
+	g_assert ((guint) end <= text->text_len);
 
 	/* printf ("before cut '%s'\n", text->text);
 	   debug_word_width (text); */
 
 	remove_text_slaves (HTML_OBJECT (text));
-	if (!html_object_could_remove_whole (HTML_OBJECT (text), from, to, left, right) || begin || end < text->text_len) {
+	if (!html_object_could_remove_whole (HTML_OBJECT (text), from, to, left, right) || begin || (guint) end < text->text_len) {
 		gchar *nt, *tail;
 		gint begin_index, end_index;
 
@@ -396,12 +414,12 @@ html_text_op_cut_helper (HTMLText *text, HTMLEngine *e, GList *from, GList *to, 
 		text->text_bytes -= tail - (text->text + begin_index);
 		text->text [begin_index] = 0;
 		cut_attr_list (text, begin_index, end_index);
-		if (end_index < rvt->text_bytes)
+		if ((guint) end_index < rvt->text_bytes)
 			cut_attr_list (rvt, end_index, rvt->text_bytes);
 		if (begin_index > 0)
 			cut_attr_list (rvt, 0, begin_index);
 		cut_links (text, begin, end, begin_index, end_index);
-		if (end < rvt->text_len)
+		if ((guint) end < rvt->text_len)
 			cut_links (rvt, end, rvt->text_len, end_index, rvt->text_bytes);
 		if (begin > 0)
 			cut_links (rvt, 0, begin, 0, begin_index);
@@ -551,7 +569,7 @@ object_merge (HTMLObject *self, HTMLObject *with, HTMLEngine *e, GList **left, G
 static gboolean
 split_attrs_filter_head (PangoAttribute *attr, gpointer data)
 {
-	gint index = GPOINTER_TO_INT (data);
+	guint index = GPOINTER_TO_INT (data);
 
 	if (attr->start_index >= index)
 		return TRUE;
@@ -564,7 +582,7 @@ split_attrs_filter_head (PangoAttribute *attr, gpointer data)
 static gboolean
 split_attrs_filter_tail (PangoAttribute *attr, gpointer data)
 {
-	gint index = GPOINTER_TO_INT (data);
+	guint index = GPOINTER_TO_INT (data);
 	
 	if (attr->end_index <= index)
 		return TRUE;
@@ -775,9 +793,9 @@ html_text_text_line_length (const gchar *text, gint *line_offset, guint len, gin
 	l = 0;
 	sum_skip = skip = 0;
 	tab = text;
-	while (tab && (found_tab = html_utf8_strnchr (tab, '\t', len - l, &cl)) && l < len) {
+	while (tab && (found_tab = html_utf8_strnchr (tab, '\t', len - l, &cl)) && (guint) l < len) {
 		l   += cl;
-		if (l >= len)
+		if ((guint) l >= len)
 			break;
 		if (*line_offset != -1) {
 			*line_offset  += cl;
@@ -881,12 +899,12 @@ html_text_get_attr_list_list (PangoAttrList *get_attrs, PangoAttrList *attr_list
 				for (c = l; c; c = c->next) {
 					PangoAttribute *attr = (PangoAttribute *) c->data;
 
-					if (attr->start_index < start_index)
+					if (attr->start_index < (guint) start_index)
 						attr->start_index = 0;
 					else
 						attr->start_index -= start_index;
 
-					if (attr->end_index > end_index)
+					if (attr->end_index > (guint) end_index)
 						attr->end_index = end_index - start_index;
 					else
 						attr->end_index -= start_index;
@@ -936,7 +954,7 @@ html_text_calc_part_width (HTMLText *text, HTMLPainter *painter, char *start, gi
 	gchar *s = start;
 
 	g_return_val_if_fail (offset >= 0, 0);
-	g_return_val_if_fail (offset + len <= text->text_len, 0);
+	g_return_val_if_fail ((guint) (offset + len) <= text->text_len, 0);
 
 	if (need_ascent_descent) {
 		ascent = html_painter_engine_to_pango (painter,
@@ -1052,68 +1070,6 @@ ht_fit_line (HTMLObject *o,
 	html_clue_append_after (HTML_CLUE (o->parent), text_slave, o);
 
 	return HTML_FIT_COMPLETE;
-}
-
-static gint
-min_word_width_calc_tabs (HTMLText *text, HTMLPainter *p, gint idx, gint *len)
-{
-	gchar *str, *end;
-	gint rv = 0, line_offset, wt, wl, i;
-	gint epos;
-	gboolean tab = FALSE;
-	
-	if (!html_clueflow_tabs (HTML_CLUEFLOW (HTML_OBJECT (text)->parent), p))
-		return 0;
-
-	/* printf ("tabs %d\n", idx); */
-
-	str = text->text;
-	i = idx;
-	while (i > 0 && *str) {
-		if (*str == ' ')
-			i--;
-
-		str = g_utf8_next_char (str);
-	}
-
-	if (!*str)
-		return 0;
-
-	epos = 0;
-	end = str;
-	while (*end && *end != ' ') {
-		tab |= *end == '\t';
-
-		end = g_utf8_next_char (end);
-		epos++;
-	}
-	
-
-	if (tab) {
-		line_offset = 0;
-		
-		if (idx == 0) {
-			HTMLObject *prev;
-			
-			prev = html_object_prev_not_slave (HTML_OBJECT (text));
-			if (prev && html_object_is_text (prev) /* FIXME-words && HTML_TEXT (prev)->words > 0 */) {
-				min_word_width_calc_tabs (HTML_TEXT (prev), p, /* FIXME-words HTML_TEXT (prev)->words - 1 */ HTML_TEXT (prev)->text_len - 1, &line_offset);
-				/* printf ("lo: %d\n", line_offset); */
-			}
-		}
-
-		wl = html_text_text_line_length (str, &line_offset, epos, &wt);
-	} else {
-		wl = epos;
-	}
-	
-	rv = wl - epos;
-		
-	if (len)
-		*len = wl;
-
-	/* printf ("tabs delta %d\n", rv); */
-	return rv;
 }
 
 gint
@@ -1240,7 +1196,7 @@ PangoDirection
 html_text_get_pango_direction (HTMLText *text)
 {
 	if (HTML_OBJECT (text)->change & HTML_CHANGE_RECALC_PI)
-		return pango_find_base_dir (text->text, text->text_bytes);
+		return find_base_dir (text->text, text->text_bytes);
 	else
 		return text->direction;
 }
@@ -1258,7 +1214,7 @@ get_pango_base_direction (HTMLText *text)
 		if (text->text)
 			return html_text_get_pango_direction (text);
 		else
-			return HTML_DIRECTION_LTR;
+			return PANGO_DIRECTION_LTR;
 	}
 }
 
@@ -1359,7 +1315,7 @@ html_text_get_pango_info (HTMLText *text, HTMLPainter *painter)
 	if (HTML_OBJECT (text)->change & HTML_CHANGE_RECALC_PI)	{
 		pango_info_destroy (text);
 		HTML_OBJECT (text)->change &= ~HTML_CHANGE_RECALC_PI;
-		text->direction = pango_find_base_dir (text->text, text->text_bytes);
+		text->direction = find_base_dir (text->text, text->text_bytes);
 	}
 	if (!text->pi) {
 		GList *items, *cur;
@@ -1399,7 +1355,8 @@ html_text_get_pango_info (HTMLText *text, HTMLPainter *painter)
 					break;
 			}
 
-			pango_break (text->text + tmp_item.offset, tmp_item.length, &tmp_item.analysis, text->pi->attrs + start_offset, tmp_item.num_chars + 1);
+			pango_default_break (text->text + tmp_item.offset, tmp_item.length, &tmp_item.analysis, text->pi->attrs + start_offset, tmp_item.num_chars + 1);
+			pango_tailor_break (text->text + tmp_item.offset, tmp_item.length, &tmp_item.analysis, -1, text->pi->attrs + start_offset, tmp_item.num_chars + 1);
 		}
 
 		if (text->pi && text->pi->attrs)
@@ -1540,7 +1497,7 @@ calc_min_width (HTMLObject *self, HTMLPainter *painter)
 	ii = io = 0;
 	line_offset = html_text_get_line_offset (text, painter, 0);
 	s = text->text;
-	while (offset < text->text_len) {
+	while ((guint) offset < text->text_len) {
 		if (offset > 0 && html_text_is_line_break (pi->attrs [offset]))
 			update_mw (text, painter, offset, &last_offset, &ww, &mw, ii, io, s, line_offset);
 
@@ -1776,11 +1733,11 @@ save (HTMLObject *self, HTMLEngineSaveState *state)
 
 		do {
 			GSList *attrs;
-			guint start_index, end_index;
+			gint start_index, end_index;
 
 			attrs = pango_attr_iterator_get_attrs (iter);
 			pango_attr_iterator_range (iter, &start_index, &end_index);
-			if (end_index > text->text_bytes)
+			if (end_index < 0 || (guint) end_index > text->text_bytes)
 				end_index = text->text_bytes;
 
 			if (attrs)
@@ -1976,17 +1933,17 @@ convert_nbsp (gchar *fill, const gchar *text)
 }
 
 static void
-update_index_interval (int *start_index, int *end_index, GSList *changes)
+update_index_interval (guint *start_index, guint *end_index, GSList *changes)
 {
 	GSList *c;
 	int index, delta;
 
 	index = delta = 0;
 
-	for (c = changes; c && *start_index > index; c = c->next) {
+	for (c = changes; c && *start_index > (guint) index; c = c->next) {
 		struct TmpDeltaRecord *rec = c->data;
 
-		if (*start_index > index && *start_index <= rec->index) {
+		if (*start_index > (guint) index && *start_index <= (guint) rec->index) {
 			(*start_index) += delta;
 			break;
 		}
@@ -1994,16 +1951,16 @@ update_index_interval (int *start_index, int *end_index, GSList *changes)
 		delta = rec->delta;
 	}
 
-	if (c == NULL && *start_index > index) {
+	if (c == NULL && *start_index > (guint) index) {
 		(*start_index) += delta;
 		(*end_index) += delta;
 		return;
 	}
 
-	for (; c && *end_index > index; c = c->next) {
+	for (; c && *end_index > (guint) index; c = c->next) {
 		struct TmpDeltaRecord *rec = c->data;
 
-		if (*end_index > index && *end_index <= rec->index) {
+		if (*end_index > (guint) index && *end_index <= (guint) rec->index) {
 			(*start_index) += delta;
 			break;
 		}
@@ -2011,7 +1968,7 @@ update_index_interval (int *start_index, int *end_index, GSList *changes)
 		delta = rec->delta;
 	}
 
-	if (c == NULL && *end_index > index)
+	if (c == NULL && *end_index > (guint) index)
 		(*end_index) += delta;
 }
 
@@ -2262,7 +2219,7 @@ select_range (HTMLObject *self,
 
 	/* printf ("updated offset: %d length: %d (end offset %d)\n", offset, length, offset + length); */
 
-	if (offset != text->select_start || length != text->select_length)
+	if ((guint) offset != text->select_start || (guint) length != text->select_length)
 		changed = TRUE;
 	else
 		changed = FALSE;
@@ -2354,7 +2311,7 @@ append_selection_string (HTMLObject *self,
 	last = html_text_get_text (text,
 				   text->select_start + text->select_length);
 	*/
-	html_engine_save_string_append_nonbsp (buffer, p, last - p);
+	html_engine_save_string_append_nonbsp (buffer, (const guchar *) p, last - p);
 
 }
 
@@ -2438,10 +2395,10 @@ html_text_get_slave_at_offset (HTMLText *text, HTMLTextSlave *start, int offset)
 {
 	HTMLObject *obj = start ? HTML_OBJECT (start) : HTML_OBJECT (text)->next;
 
-	while (obj && HTML_IS_TEXT_SLAVE (obj) && HTML_TEXT_SLAVE (obj)->posStart + HTML_TEXT_SLAVE (obj)->posLen < offset)
+	while (obj && HTML_IS_TEXT_SLAVE (obj) && (gint) (HTML_TEXT_SLAVE (obj)->posStart + HTML_TEXT_SLAVE (obj)->posLen) < offset)
 		obj = obj->next;
 
-	if (obj && HTML_IS_TEXT_SLAVE (obj) && HTML_TEXT_SLAVE (obj)->posStart + HTML_TEXT_SLAVE (obj)->posLen >= offset)
+	if (obj && HTML_IS_TEXT_SLAVE (obj) && (gint) (HTML_TEXT_SLAVE (obj)->posStart + HTML_TEXT_SLAVE (obj)->posLen) >= offset)
 		return HTML_TEXT_SLAVE (obj);
 
 	return NULL;
@@ -2688,7 +2645,8 @@ html_text_init (HTMLText *text,
 
 	text->text_bytes = html_text_sanitize (&str, &len);
 	text->text_len = len;
-	text->text = g_memdup (str, text->text_bytes + 1);
+	text->text = g_malloc (text->text_bytes + 1);
+	memcpy (text->text, str, text->text_bytes);
 	text->text [text->text_bytes] = '\0';
 
 	text->font_style    = font_style;
@@ -2767,10 +2725,13 @@ html_text_set_font_face (HTMLText *text, HTMLFontFace *face)
 void
 html_text_set_text (HTMLText *text, const gchar *new_text)
 {
+	gint len = -1;
+
 	g_free (text->text);
-	text->text_len = -1;
-	text->text_bytes = html_text_sanitize (&new_text, &text->text_len);
-	text->text = g_memdup (new_text, text->text_bytes + 1);
+	text->text_bytes = html_text_sanitize (&new_text, &len);
+	text->text_len = len;
+	text->text = g_malloc (text->text_bytes + 1);
+	memcpy (text->text, new_text, text->text_bytes);
 	text->text [text->text_bytes] = '\0';
 	html_object_change_set (HTML_OBJECT (text), HTML_CHANGE_ALL);
 }
@@ -2796,10 +2757,16 @@ spell_error_destroy (SpellError *se)
 	g_free (se);
 }
 
+static void
+spell_error_destroy_cb (gpointer data, gpointer user_data)
+{
+	spell_error_destroy ((SpellError *) data);
+}
+
 void
 html_text_spell_errors_clear (HTMLText *text)
 {
-	g_list_foreach (text->spell_errors, (GFunc) spell_error_destroy, NULL);
+	g_list_foreach (text->spell_errors, spell_error_destroy_cb, NULL);
 	g_list_free    (text->spell_errors);
 	text->spell_errors = NULL;
 }
@@ -2916,7 +2883,7 @@ static HTMLMagicInsertMatch mim [] = {
 void
 html_engine_init_magic_links (void)
 {
-	gint i;
+	gsize i;
 
 	for (i=0; i<MIM_N; i++) {
 		mim [i].preg = g_new0 (regex_t, 1);
@@ -2946,7 +2913,7 @@ gboolean
 html_text_magic_link (HTMLText *text, HTMLEngine *engine, guint offset)
 {
 	regmatch_t pmatch [2];
-	gint i;
+	gsize i;
 	gboolean rv = FALSE, exec = TRUE;
 	gint saved_position;
 	gunichar uc;

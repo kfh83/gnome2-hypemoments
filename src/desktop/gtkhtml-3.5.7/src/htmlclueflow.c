@@ -65,7 +65,7 @@ static int            get_similar_depth                     (HTMLClueFlow *self,
 static void
 copy_levels (GByteArray *dst, GByteArray *src)
 {
-	int i;
+	guint i;
 
 	g_byte_array_set_size (dst, src->len);
 
@@ -447,8 +447,8 @@ need_blockquote_padding  (HTMLClueFlow *flow, HTMLClueFlow *prev)
 	 * If the levels don't match up the the current flow
 	 * level the padding should be handled the other way.
 	 */
-	if (i < flow->levels->len || flow->levels->len == 0) {
-		if (i < prev->levels->len)
+	if ((guint) i < flow->levels->len || flow->levels->len == 0) {
+		if ((guint) i < prev->levels->len)
 			return TRUE;
                 else 
 			return FALSE;
@@ -711,8 +711,8 @@ pref_right_margin (HTMLPainter *p, HTMLObject *o, int indent)
 
 	if (html_object_get_direction (o) != HTML_DIRECTION_RTL) {
 		if (HTML_CLUEFLOW (o)->style != HTML_CLUEFLOW_STYLE_PRE && HTML_IS_PLAIN_PAINTER(p))
-			return MIN (margin, 72 * (MAX (html_painter_get_space_width (p, GTK_HTML_FONT_STYLE_SIZE_3 | GTK_HTML_FONT_STYLE_FIXED, NULL),
-						       html_painter_get_e_width (p, GTK_HTML_FONT_STYLE_SIZE_3 | GTK_HTML_FONT_STYLE_FIXED, NULL))));
+			return MIN (margin, (gint) (72 * (MAX (html_painter_get_space_width (p, GTK_HTML_FONT_STYLE_SIZE_3 | GTK_HTML_FONT_STYLE_FIXED, NULL),
+							       html_painter_get_e_width (p, GTK_HTML_FONT_STYLE_SIZE_3 | GTK_HTML_FONT_STYLE_FIXED, NULL)))));
 	} else {
 		if (indent > o->width - margin)
 			margin = o->width - indent;
@@ -1200,7 +1200,7 @@ draw_quotes (HTMLObject *self, HTMLPainter *painter,
 {
 	HTMLClueFlow *flow;
 	GdkRectangle paint, area, clip;
-	int i;
+	guint i;
 	int indent = 0;
 	int last_indent = 0;
 	gint pixel_size = html_painter_get_pixel_size (painter);
@@ -1364,7 +1364,7 @@ check_point (HTMLObject *self,
 	 * left edge of the flow.
 	 */
 	if (for_cursor)
-		x = MAX (x, get_indent (HTML_CLUEFLOW (self), painter));
+		x = MAX (x, (gint) get_indent (HTML_CLUEFLOW (self), painter));
 
 	for (p = clue->head; p; ) {
 
@@ -1455,12 +1455,6 @@ write_indent (HTMLEngineSaveState *state, gint level)
 	}
 
 	return TRUE;
-}
-
-inline static gint
-get_level (HTMLClueFlow *cf)
-{
-	return cf->levels->len;
 }
 
 static gchar *
@@ -1631,7 +1625,6 @@ get_p_str (HTMLClueFlow *self, HTMLEngineSaveState *state)
 static gboolean
 write_flow_tag (HTMLClueFlow *self, HTMLEngineSaveState *state) 
 {
-	int d;
 	HTMLClueFlow *next = NULL;
 	HTMLClueFlow *prev = NULL;
 	HTMLHAlignType halign;
@@ -1661,12 +1654,11 @@ write_flow_tag (HTMLClueFlow *self, HTMLEngineSaveState *state)
 		char *p_str = get_p_str (self, state);
 
 		if (p_str) {
-			if (! html_engine_save_output_string (state, p_str))
+			if (! html_engine_save_output_string (state, "%s", p_str))
 				return FALSE;
 		}
 	}
 
-	d = get_similar_depth (self, prev);
 	if (is_item (self)) {
 		char *li = get_list_start_tag (self);
 
@@ -1713,13 +1705,13 @@ write_flow_tag (HTMLClueFlow *self, HTMLEngineSaveState *state)
 
 	if (is_item (self)) {
 		if (next && is_levels_equal (self, next) && !is_item (next) && !html_clueflow_contains_table (self)) {
-			if (!html_engine_save_output_string (state, br_str))
+			if (!html_engine_save_output_string (state, "%s", br_str))
 				return FALSE;
 		} else if (!html_engine_save_output_string (state, "\n"))
 			return FALSE;
 	} else if (is_levels_equal (self, next) && self->style == next->style) {
 		if (self->style != HTML_CLUEFLOW_STYLE_PRE && !html_clueflow_contains_table (self)) {
-			if (!html_engine_save_output_string (state, br_str))
+			if (!html_engine_save_output_string (state, "%s", br_str))
 				return FALSE;
 		} else {
 			if (!html_engine_save_output_string (state, "\n"))
@@ -1730,7 +1722,7 @@ write_flow_tag (HTMLClueFlow *self, HTMLEngineSaveState *state)
 
 		if (self->style != HTML_CLUEFLOW_STYLE_PRE) {
 			if ((!html_clueflow_contains_table (self) && !end && next && self->style == next->style) || html_clueflow_is_empty (self)) {
-				if (!html_engine_save_output_string (state, br_str))
+				if (!html_engine_save_output_string (state, "%s", br_str))
 					return FALSE;
 			} else {
 				if (!html_engine_save_output_string (state, "\n"))
@@ -1782,7 +1774,7 @@ save (HTMLObject *s,
 		prev = HTML_CLUEFLOW (HTML_OBJECT (self)->prev);
 
 	d = i = get_similar_depth (self, prev);
-	while (i < self->levels->len) {
+	while ((guint) i < self->levels->len) {
 		const char *stag = get_start_indent_item (self->levels->data[i]);
 		
 		if (!write_indent (state, i) 
@@ -1818,7 +1810,7 @@ write_item_marker (GString *pad_string, HTMLClueFlow *flow)
 	marker = get_item_marker_str (flow, TRUE);
 
 	if (marker) {
-		gint marker_len = strlen (marker);
+		gsize marker_len = strlen (marker);
 		gint len = pad_string->len - 1;
 		char *str = pad_string->str;
 
@@ -1841,7 +1833,7 @@ plain_padding (HTMLClueFlow *flow, GString *out, gboolean firstline)
 {
 	GString *pad_string = NULL;
 	gint pad_len = 0;
-	gint i;
+	guint i;
 
 	pad_string = g_string_new ("");
 
@@ -1955,7 +1947,7 @@ save_plain (HTMLObject *self,
 	if (HTML_OBJECT_CLASS (&html_clue_class)->save_plain (self, 
 							      buffer_state, 
 							      max_width)) {
-		guchar *s;
+		gchar *s;
 		int offset;
 		
 		if (get_pre_padding (flow, calc_padding (state->engine->painter)) > 0) {
@@ -1963,7 +1955,7 @@ save_plain (HTMLObject *self,
 			g_string_append (out, "\n");
 		}
 
-		s = html_engine_save_buffer_peek_text (buffer_state);
+		s = (gchar *) html_engine_save_buffer_peek_text (buffer_state);
 
 		if (*s == 0) {
 		        plain_padding (flow, out, TRUE);
@@ -1987,9 +1979,8 @@ save_plain (HTMLObject *self,
 			offset = 0;
 			for (i = 0; i < n_items; i ++) {
 				PangoItem tmp_item;
-				int start_i, start_offset;
+				int start_offset;
 
-				start_i = i;
 				start_offset = offset;
 				offset += items [i]->num_chars;
 				tmp_item = *items [i];
@@ -2003,7 +1994,8 @@ save_plain (HTMLObject *self,
 						break;
 				}
 
-				pango_break (s + tmp_item.offset, tmp_item.length, &tmp_item.analysis, lattrs + start_offset, tmp_item.num_chars + 1);
+				pango_default_break (s + tmp_item.offset, tmp_item.length, &tmp_item.analysis, lattrs + start_offset, tmp_item.num_chars + 1);
+				pango_tailor_break (s + tmp_item.offset, tmp_item.length, &tmp_item.analysis, -1, lattrs + start_offset, tmp_item.num_chars + 1);
 			}
 
 			html_text_remove_unwanted_line_breaks (s, slen, lattrs);
@@ -2089,8 +2081,8 @@ save_plain (HTMLObject *self,
 					align_pad--;
 				}
 
-				bytes = ((guchar *) g_utf8_offset_to_pointer (s, len)) - s;
-				html_engine_save_string_append_nonbsp (out, s, bytes);
+				bytes = g_utf8_offset_to_pointer (s, len) - s;
+				html_engine_save_string_append_nonbsp (out, (const guchar *) s, bytes);
 				s += bytes;
 				s = g_utf8_offset_to_pointer (s, skip);
 				clen += len + skip;
@@ -2159,7 +2151,7 @@ get_default_font_style (const HTMLClueFlow *self)
 }
 
 static void
-search_set_info (HTMLObject *cur, HTMLSearch *info, guchar *text, guint index, guint bytes)
+search_set_info (HTMLObject *cur, HTMLSearch *info, gchar *text, guint index, guint bytes)
 {
 	guint text_bytes = 0;
 	guint cur_bytes;
@@ -2204,7 +2196,7 @@ search_text (HTMLObject **beg, HTMLSearch *info)
 	HTMLObject *cur = *beg;
 	HTMLObject *end = cur;
 	HTMLObject *head;
-	guchar *par, *pp;
+	gchar *par, *pp;
 	guint text_bytes;
 	guint eq_bytes;
 	gint index;
@@ -2251,7 +2243,7 @@ search_text (HTMLObject **beg, HTMLSearch *info)
 		/* set eq_bytes and pos counters */
 		eq_bytes = 0;
 		if (info->found) {
-			index = ((guchar *)g_utf8_offset_to_pointer (par, info->start_pos + ((info->forward) ? 1 : -1))) - par;
+			index = g_utf8_offset_to_pointer (par, info->start_pos + ((info->forward) ? 1 : -1)) - par;
 		} else {
 			index = (info->forward) ? 0 : text_bytes - 1;
 		}
@@ -2260,7 +2252,7 @@ search_text (HTMLObject **beg, HTMLSearch *info)
 		if (!info->forward)
 			par [index+1] = 0;
 
-		if ((info->forward && index < text_bytes)
+		if ((info->forward && index >= 0 && (guint) index < text_bytes)
 		    || (!info->forward && index > 0)) {
 			if (info->reb) {
 				/* regex search */
@@ -2278,7 +2270,7 @@ search_text (HTMLObject **beg, HTMLSearch *info)
 					p += (info->forward) ? 1 : -1;
 					} */
 
-				while ((info->forward && index < text_bytes)
+				while ((info->forward && index >= 0 && (guint) index < text_bytes)
 				       || (!info->forward && index >= 0)) {
 					rv = regexec (info->reb,
 						      par + index,
@@ -2290,8 +2282,8 @@ search_text (HTMLObject **beg, HTMLSearch *info)
 						break;
 					}
 					index += (info->forward)
-						? (((guchar *) g_utf8_next_char (par + index)) - par - index)
-						: (((guchar *) g_utf8_prev_char (par + index)) - par - index);
+						? (g_utf8_next_char (par + index) - par - index)
+						: (g_utf8_prev_char (par + index) - par - index);
 				}
 #else
 				rv = re_search (info->reb, par, text_bytes, index,
@@ -2316,12 +2308,12 @@ search_text (HTMLObject **beg, HTMLSearch *info)
 				while (par [index]) {
 					if (info->trans [(guchar) info->text
 							[(info->forward) ? eq_bytes : info->text_bytes - eq_bytes - 1]]
-					    == info->trans [par [index]]) {
+					    == info->trans [(guchar) par [index]]) {
 						eq_bytes ++;
 						if (eq_bytes == info->text_bytes) {
 							search_set_info (head, info, par,
 									 index - (info->forward
-										  ? -(((guchar *) g_utf8_next_char (par + index - eq_bytes)) - par - index)
+										  ? -(g_utf8_next_char (par + index - eq_bytes) - par - index)
 										  : 0),
 									 info->text_bytes);
 							retval=TRUE;
@@ -2332,8 +2324,8 @@ search_text (HTMLObject **beg, HTMLSearch *info)
 						eq_bytes = 0;
 					}
 					index += (info->forward)
-						? (((guchar *) g_utf8_next_char (par + index)) - par - index)
-						: (((guchar *) g_utf8_prev_char (par + index)) - par - index);
+						? (g_utf8_next_char (par + index) - par - index)
+						: (g_utf8_prev_char (par + index) - par - index);
 				}
 			}
 		}
@@ -2855,43 +2847,6 @@ html_clueflow_get_indentation (HTMLClueFlow *flow)
 	return flow->levels->len;
 }
 
-#if 0
-void
-html_clueflow_set_properties (HTMLClueFlow *flow,
-			      HTMLEngine *engine,
-			      HTMLClueFlowStyle style,
-			      guint8 indentation,
-			      HTMLHAlignType alignment)
-{
-	g_return_if_fail (flow != NULL);
-	g_return_if_fail (engine != NULL);
-	g_return_if_fail (HTML_IS_ENGINE (engine));
-
-	HTML_CLUE (flow)->halign = alignment;
-
-	flow->style = style;
-	html_clueflow_set_indentation (flow, engine, indentation);
-
-	relayout_and_draw (HTML_OBJECT (flow), engine);
-}
-
-void
-html_clueflow_get_properties (HTMLClueFlow *flow,
-			      HTMLClueFlowStyle *style_return,
-			      guint8 *indentation_return,
-			      HTMLHAlignType *alignment_return)
-{
-	g_return_if_fail (flow != NULL);
-
-	if (style_return != NULL)
-		*style_return = flow->style;
-	if (indentation_return != NULL)
-		// FIXME levels
-		*indentation_return = flow->levels->len;
-	if (alignment_return != NULL)
-		*alignment_return = HTML_CLUE (flow)->halign;
-}
-#endif
 /* spell checking */
 
 #include "htmlinterval.h"

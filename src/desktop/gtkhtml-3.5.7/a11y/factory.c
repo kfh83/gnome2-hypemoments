@@ -26,8 +26,10 @@ gtk_html_a11y_factory_create_accessible (GObject *obj)
 }
 
 static void
-gtk_html_a11y_factory_class_init (AtkObjectFactoryClass *klass)
+gtk_html_a11y_factory_class_init (gpointer g_class, gpointer class_data)
 {
+	AtkObjectFactoryClass *klass = ATK_OBJECT_FACTORY_CLASS (g_class);
+
 	klass->create_accessible   = gtk_html_a11y_factory_create_accessible;
 	klass->get_accessible_type = gtk_html_a11y_factory_get_accessible_type;
 }
@@ -35,16 +37,17 @@ gtk_html_a11y_factory_class_init (AtkObjectFactoryClass *klass)
 static GType
 gtk_html_a11y_factory_get_type (void)
 {
-	static GType t = 0;
+	static gsize t = 0;
 
-	if (!t) {
+	if (g_once_init_enter (&t)) {
 		static const GTypeInfo tinfo = {
 			sizeof (AtkObjectFactoryClass),
-			NULL, NULL, (GClassInitFunc) gtk_html_a11y_factory_class_init,
+			NULL, NULL, gtk_html_a11y_factory_class_init,
 			NULL, NULL, sizeof (AtkObjectFactory), 0, NULL, NULL
 		};
 
-		t = g_type_register_static (ATK_TYPE_OBJECT_FACTORY, "GtkHTMLA11YNFactory", &tinfo, 0);
+		GType type = g_type_register_static (ATK_TYPE_OBJECT_FACTORY, "GtkHTMLA11YNFactory", &tinfo, 0);
+		g_once_init_leave (&t, type);
 	}
 	return t;
 }

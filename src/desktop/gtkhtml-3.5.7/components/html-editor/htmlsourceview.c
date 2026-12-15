@@ -70,7 +70,6 @@ html_source_view_load (HTMLSourceView *view)
 	CORBA_Object pstream;
 	const char *text;
 	char *html;
-	size_t len;
 
 	CORBA_exception_init (&ev);
 
@@ -81,7 +80,6 @@ html_source_view_load (HTMLSourceView *view)
 	bonobo_stream_client_write (BONOBO_OBJREF (smem), "", 1, &ev);
 
         text = bonobo_stream_mem_get_buffer (BONOBO_STREAM_MEM (smem));
-	len  = bonobo_stream_mem_get_size (BONOBO_STREAM_MEM (smem));
 
 	if (!view->priv->as_html) {
 		html = e_text_to_html_full (text, E_TEXT_TO_HTML_PRE | E_TEXT_TO_HTML_CONVERT_SPACES, 0);
@@ -164,8 +162,9 @@ html_source_view_new (void)
 }
 
 static void
-html_source_view_init (HTMLSourceView *view)
+html_source_view_init (GTypeInstance *instance, gpointer g_class)
 {
+	HTMLSourceView *view = HTML_SOURCE_VIEW (instance);
 	GtkWidget *html;
 	GtkWidget *scroll;
 
@@ -218,8 +217,9 @@ html_source_view_destroy (GtkObject *object)
 }
 
 static void
-html_source_view_class_init (HTMLSourceViewClass *klass)
+html_source_view_class_init (gpointer g_class, gpointer class_data)
 {
+	HTMLSourceViewClass *klass = HTML_SOURCE_VIEW_CLASS (g_class);
 	GtkObjectClass *object_class;
 
 	object_class = (GtkObjectClass *) klass;
@@ -238,24 +238,26 @@ html_source_view_class_init (HTMLSourceViewClass *klass)
 }
 
 GtkType
-html_source_view_get_type ()
+html_source_view_get_type (void)
 {
-	static GType view_type = 0;
+	static gsize view_type = 0;
 	
-	if (!view_type) {
-		GTypeInfo view_info = {
+	if (g_once_init_enter (&view_type)) {
+		static const GTypeInfo view_info = {
 			sizeof (HTMLSourceViewClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) html_source_view_class_init,
+			html_source_view_class_init,
 			NULL,
 			NULL,
 			sizeof (HTMLSourceView),
 			1,
-			(GInstanceInitFunc) html_source_view_init,
+			html_source_view_init,
+			NULL,
 		};
 
-		view_type = g_type_register_static (GTK_TYPE_VBOX, "HTMLView", &view_info, 0);
+		GType gtype = g_type_register_static (GTK_TYPE_VBOX, "HTMLView", &view_info, 0);
+		g_once_init_leave (&view_type, gtype);
 	}
 	
 	return view_type;

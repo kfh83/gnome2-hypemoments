@@ -189,7 +189,7 @@ gtk_html_edit_properties_dialog_close (GtkHTMLEditPropertiesDialog *d)
 static gint
 find_type (PageData *d, gpointer data)
 {
-	return (d->type == GPOINTER_TO_INT (data)) ? 0 : 1;
+	return (d->type == (GtkHTMLEditPropertyType) GPOINTER_TO_INT (data)) ? 0 : 1;
 }
 
 void

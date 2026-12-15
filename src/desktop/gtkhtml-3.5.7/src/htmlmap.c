@@ -29,7 +29,7 @@
 void
 html_map_destroy (HTMLMap *map)
 {
-	gint i;
+	guint i;
 
 	for (i = 0; i < map->shapes->len; i++)
 		html_shape_destroy (g_ptr_array_index (map->shapes, i));
@@ -52,7 +52,7 @@ html_map_add_shape (HTMLMap *map, HTMLShape *shape)
 char *
 html_map_calc_point (HTMLMap *map, gint x, gint y)
 {
-	int i;
+	guint i;
 
 	for (i = 0; i < map->shapes->len; i++) {
 		HTMLShape *shape;

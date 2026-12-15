@@ -58,7 +58,10 @@ html_point_cursor_object_eq (HTMLPoint *p, HTMLPoint *c)
 inline void
 html_point_next_cursor (HTMLPoint *p)
 {
-	p->object = html_object_next_cursor (p->object, &p->offset);
+	gint offset = p->offset;
+
+	p->object = html_object_next_cursor (p->object, &offset);
+	p->offset = offset;
 }
 
 HTMLInterval *
@@ -320,12 +323,6 @@ html_object_children_max (HTMLObject *a, HTMLObject *b)
 		if (o == b)
 			return b;
 	return a;
-}
-
-static inline HTMLObject *
-html_object_children_min (HTMLObject *a, HTMLObject *b)
-{
-	return a == html_object_children_max (b, a) ? b : a;
 }
 
 HTMLPoint *

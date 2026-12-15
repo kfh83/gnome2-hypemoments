@@ -116,7 +116,7 @@ draw_shade_line (HTMLPainter *painter,
 }
 
 static void
-html_plain_painter_init (GObject *object)
+html_plain_painter_init (GTypeInstance *instance, gpointer g_class)
 {
 }
 
@@ -132,7 +132,7 @@ get_page_width (HTMLPainter *painter, HTMLEngine *e)
 {
 	return MIN (72 * MAX (html_painter_get_space_width (painter, GTK_HTML_FONT_STYLE_SIZE_3 | GTK_HTML_FONT_STYLE_FIXED, NULL),
 			      html_painter_get_e_width (painter, GTK_HTML_FONT_STYLE_SIZE_3 | GTK_HTML_FONT_STYLE_FIXED, NULL)),
-		    html_engine_get_view_width (e)) + (html_engine_get_left_border (e) + html_engine_get_right_border (e));
+		    (guint) html_engine_get_view_width (e)) + (html_engine_get_left_border (e) + html_engine_get_right_border (e));
 }
 
 static guint
@@ -142,8 +142,9 @@ get_page_height (HTMLPainter *painter, HTMLEngine *e)
 }
 
 static void
-html_plain_painter_class_init (GObjectClass *object_class)
+html_plain_painter_class_init (gpointer g_class, gpointer class_data)
 {
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 	HTMLPainterClass *painter_class;
 
 	painter_class = HTML_PAINTER_CLASS (object_class);
@@ -162,22 +163,24 @@ html_plain_painter_class_init (GObjectClass *object_class)
 GType
 html_plain_painter_get_type (void)
 {
-	static GType html_plain_painter_type = 0;
+	static gsize html_plain_painter_type = 0;
 
-	if (html_plain_painter_type == 0) {
+	if (g_once_init_enter (&html_plain_painter_type)) {
 		static const GTypeInfo html_plain_painter_info = {
 			sizeof (HTMLPlainPainterClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) html_plain_painter_class_init,
+			html_plain_painter_class_init,
 			NULL,
 			NULL,
 			sizeof (HTMLPlainPainter),
 			1,
-			(GInstanceInitFunc) html_plain_painter_init,
+			html_plain_painter_init,
+			NULL,
 		};
-		html_plain_painter_type = g_type_register_static (HTML_TYPE_GDK_PAINTER, "HTMLPlainPainter",
-								  &html_plain_painter_info, 0);
+		GType gtype = g_type_register_static (HTML_TYPE_GDK_PAINTER, "HTMLPlainPainter",
+						      &html_plain_painter_info, 0);
+		g_once_init_leave (&html_plain_painter_type, gtype);
 	}
 
 	return html_plain_painter_type;

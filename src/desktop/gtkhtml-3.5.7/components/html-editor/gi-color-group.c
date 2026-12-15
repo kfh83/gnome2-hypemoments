@@ -45,8 +45,9 @@ static GQuark color_group_signals [LAST_SIGNAL] = { 0 };
 static void color_group_finalize (GObject *obj);
 
 static void
-color_group_class_init (ColorGroupClass *klass)
+color_group_class_init (gpointer g_class, gpointer class_data)
 {
+	ColorGroupClass *klass = COLOR_GROUP_CLASS (g_class);
 	GObjectClass *object_class;
 
 	object_class = (GObjectClass*) klass;
@@ -66,8 +67,9 @@ color_group_class_init (ColorGroupClass *klass)
 }
 
 static void
-color_group_init (ColorGroup *cg)
+color_group_init (GTypeInstance *instance, gpointer g_class)
 {
+	ColorGroup *cg = COLOR_GROUP (instance);
 	cg->name = NULL;
 	cg->history = NULL;
 	cg->history_size = 0;

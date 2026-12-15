@@ -384,7 +384,7 @@ draw_focus  (HTMLPainter *painter, GdkRectangle *box)
 {
 	HTMLGdkPainter *p;
 	GdkGCValues values;
-	gchar dash [2];
+	gint8 dash [2];
 	HTMLEngine *e;
 
 	if (painter->widget && GTK_IS_HTML (painter->widget))
@@ -1024,41 +1024,7 @@ html_image_factory_types (GtkHTMLStream *stream,
 {
 	static char**image_content_types = NULL;
 	
-#if 0
-	/* this code should work in gtk+-2.2 but it is untested */
-	if (image_content_types == NULL) {
-		GSList *formats;
-		GSList *cur;
-		GSList *types = NULL;
-		gint i;
-
-		formats = gdk_pixbuf_get_formats ();
-		
-		for (cur = formats; cur; cur = cur->next) {
-			GdkPixbufFormat *format = cur->data;
-			char **mime;
-
-			mime = gdk_pixbuf_formats_get_mime_types ();
-			for (i = 0; mime && mime[i]; i++)
-				g_slist_prepend (types, g_strdup (mime[i]));
-
-		}
-		g_slist_free (formats);
-
-		if (types) {
-			image_content_types = g_new0 (char *, g_slist_length (types) + 1);
-			
-			for (cur = types, i = 0; cur; cur = cur->next, i++) {
-				image_content_types[i] = cur->data;
-			}
-			g_slist_free (types);
-		} else {
-			image_content_types = fallback_image_content_types;
-		}
-	}
-#else 
 	image_content_types = fallback_image_content_types;
-#endif
 
 	return image_content_types;
 }
@@ -1146,7 +1112,7 @@ html_image_factory_write_pixbuf (GtkHTMLStream *stream,
 	HTMLImagePointer *p = user_data;
 
 	/* FIXME ! Check return value */
-	gdk_pixbuf_loader_write (p->loader, buffer, size, NULL);
+	gdk_pixbuf_loader_write (p->loader, (const guchar *) buffer, size, NULL);
 }
 
 static void
@@ -1292,7 +1258,7 @@ html_image_factory_free (HTMLImageFactory *factory)
 	g_hash_table_destroy (factory->loaded_images);
 
 	if (factory->missing)
-		gdk_pixbuf_unref (factory->missing);
+		g_object_unref (factory->missing);
 
 	g_free (factory);
 }
@@ -1464,14 +1430,6 @@ html_image_factory_register (HTMLImageFactory *factory, HTMLImage *i, const char
 
 	return ip;
 }
-
-#if 0
-HTMLEngine *
-html_image_factory_get_engine (HTMLImageFactory *factory)
-{
-	return factory->engine;
-}
-#endif
 
 void
 html_image_factory_unregister (HTMLImageFactory *factory, HTMLImagePointer *pointer, HTMLImage *i)

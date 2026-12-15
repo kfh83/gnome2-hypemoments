@@ -25,7 +25,6 @@
 #include <atk/atkcomponent.h>
 #include <atk/atktext.h>
 #include <glib/gi18n.h>
-#include <glib/gmacros.h>
 
 #include "gtkhtml.h"
 #include "htmlengine.h"
@@ -42,10 +41,10 @@
 #include "html.h"
 #include "text.h"
 
-static void html_a11y_text_class_init    (HTMLA11YTextClass *klass);
-static void html_a11y_text_init          (HTMLA11YText *a11y_text);
-static void atk_component_interface_init (AtkComponentIface *iface);
-static void atk_text_interface_init      (AtkTextIface *iface);
+static void html_a11y_text_class_init    (gpointer g_class, gpointer class_data);
+static void html_a11y_text_init          (GTypeInstance *instance, gpointer g_class);
+static void atk_component_interface_init (gpointer g_iface, gpointer iface_data);
+static void atk_text_interface_init      (gpointer g_iface, gpointer iface_data);
 
 static void html_a11y_text_get_extents   (AtkComponent *component,
 					  gint *x, gint *y, gint *width, gint *height, AtkCoordType coord_type);
@@ -75,7 +74,7 @@ static gint html_a11y_text_get_offset_at_point (AtkText *text, gint x, gint y,
 					AtkCoordType coords);
 
 /* Editable text interface. */
-static void 	atk_editable_text_interface_init      (AtkEditableTextIface *iface);
+static void 	atk_editable_text_interface_init      (gpointer g_iface, gpointer iface_data);
 static void	html_a11y_text_set_text_contents	(AtkEditableText      *text,
 							 const gchar          *string);
 static void	html_a11y_text_insert_text	(AtkEditableText      *text,
@@ -104,7 +103,7 @@ get_n_actions (AtkAction *action)
         return 1;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 action_get_name (AtkAction *action, gint      i)
 {
         if (i == 0)
@@ -125,8 +124,10 @@ do_action (AtkAction * action, gint i)
 }
 
 static void
-atk_action_interface_init (AtkActionIface *iface)
+atk_action_interface_init (gpointer g_iface, gpointer iface_data)
 {
+        AtkActionIface *iface = g_iface;
+
         g_return_if_fail (iface != NULL);
 
         iface->do_action = do_action;
@@ -138,61 +139,63 @@ atk_action_interface_init (AtkActionIface *iface)
 GType
 html_a11y_text_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo tinfo = {
 			sizeof (HTMLA11YTextClass),
 			NULL,                                                      /* base init */
 			NULL,                                                      /* base finalize */
-			(GClassInitFunc) html_a11y_text_class_init,                /* class init */
+			html_a11y_text_class_init,                                 /* class init */
 			NULL,                                                      /* class finalize */
 			NULL,                                                      /* class data */
 			sizeof (HTMLA11YText),                                     /* instance size */
 			0,                                                         /* nb preallocs */
-			(GInstanceInitFunc) html_a11y_text_init,                   /* instance init */
+			html_a11y_text_init,                                       /* instance init */
 			NULL                                                       /* value table */
 		};
 
 		static const GInterfaceInfo atk_component_info = {
-			(GInterfaceInitFunc) atk_component_interface_init,
-			(GInterfaceFinalizeFunc) NULL,
+			atk_component_interface_init,
+			NULL,
 			NULL
 		};
 
 		static const GInterfaceInfo atk_text_info = {
-			(GInterfaceInitFunc) atk_text_interface_init,
-			(GInterfaceFinalizeFunc) NULL,
+			atk_text_interface_init,
+			NULL,
 			NULL
 		};
 
 		static const GInterfaceInfo atk_editable_text_info =
 		{
-			(GInterfaceInitFunc) atk_editable_text_interface_init,
-			(GInterfaceFinalizeFunc) NULL,
+			atk_editable_text_interface_init,
+			NULL,
 			NULL
 		};
 
 		static const GInterfaceInfo atk_action_info = {
-			(GInterfaceInitFunc) atk_action_interface_init,
-			(GInterfaceFinalizeFunc) NULL,
+			atk_action_interface_init,
+			NULL,
 			NULL
 		};
 
-
-		type = g_type_register_static (G_TYPE_HTML_A11Y, "HTMLA11YText", &tinfo, 0);
-		g_type_add_interface_static (type, ATK_TYPE_COMPONENT, &atk_component_info);
-		g_type_add_interface_static (type, ATK_TYPE_TEXT, &atk_text_info);
-		g_type_add_interface_static (type, ATK_TYPE_EDITABLE_TEXT, &atk_editable_text_info);
-		g_type_add_interface_static (type, ATK_TYPE_ACTION, &atk_action_info);
+		GType gtype = g_type_register_static (G_TYPE_HTML_A11Y, "HTMLA11YText", &tinfo, 0);
+		g_type_add_interface_static (gtype, ATK_TYPE_COMPONENT, &atk_component_info);
+		g_type_add_interface_static (gtype, ATK_TYPE_TEXT, &atk_text_info);
+		g_type_add_interface_static (gtype, ATK_TYPE_EDITABLE_TEXT, &atk_editable_text_info);
+		g_type_add_interface_static (gtype, ATK_TYPE_ACTION, &atk_action_info);
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;
 }
 
 static void 
-atk_component_interface_init (AtkComponentIface *iface)
+atk_component_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkComponentIface *iface = g_iface;
+
 	g_return_if_fail (iface != NULL);
 
 	iface->get_extents = html_a11y_text_get_extents;
@@ -201,8 +204,10 @@ atk_component_interface_init (AtkComponentIface *iface)
 }
 
 static void
-atk_text_interface_init (AtkTextIface *iface)
+atk_text_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkTextIface *iface = g_iface;
+
 	g_return_if_fail (iface != NULL);
 
 	iface->get_text = html_a11y_text_get_text;
@@ -250,12 +255,12 @@ html_a11y_text_initialize (AtkObject *obj, gpointer data)
 }
 
 static void
-html_a11y_text_class_init (HTMLA11YTextClass *klass)
+html_a11y_text_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
-	AtkObjectClass *atk_class = ATK_OBJECT_CLASS (klass);
+	GObjectClass *gobject_class = G_OBJECT_CLASS (g_class);
+	AtkObjectClass *atk_class = ATK_OBJECT_CLASS (g_class);
 
-	parent_class = g_type_class_peek_parent (klass);
+	parent_class = g_type_class_peek_parent (g_class);
 
 	atk_class->initialize = html_a11y_text_initialize;
 	atk_class->ref_state_set = html_a11y_text_ref_state_set;
@@ -263,7 +268,7 @@ html_a11y_text_class_init (HTMLA11YTextClass *klass)
 }
 
 static void
-html_a11y_text_init (HTMLA11YText *a11y_text)
+html_a11y_text_init (GTypeInstance *instance, gpointer g_class)
 {
 }
 
@@ -403,8 +408,8 @@ html_a11y_text_get_text (AtkText *text, gint start_offset, gint end_offset)
 
 	g_return_val_if_fail (start_offset <= end_offset, NULL);
 	g_return_val_if_fail (start_offset >= 0, NULL);
-	g_return_val_if_fail (start_offset <= to->text_len, NULL);
-	g_return_val_if_fail (end_offset <= to->text_len, NULL);
+	g_return_val_if_fail ((guint) start_offset <= to->text_len, NULL);
+	g_return_val_if_fail ((guint) end_offset <= to->text_len, NULL);
 
 	str = html_text_get_text (to, start_offset);
 
@@ -553,7 +558,7 @@ html_a11y_text_get_character_at_offset (AtkText *text, gint offset)
 {
 	HTMLText *to = HTML_TEXT (HTML_A11Y_HTML (text));
 
-	g_return_val_if_fail (to && offset <= to->text_len, 0);
+	g_return_val_if_fail (to && offset >= 0 && (guint) offset <= to->text_len, 0);
 
 	return html_text_get_char (to, offset);
 }
@@ -710,7 +715,7 @@ html_a11y_text_get_offset_at_point (AtkText *text, gint x, gint y,
 	GtkHTMLA11Y *top_a11y;
 	HTMLEngine *top_e;
 	HTMLObject *obj, *return_obj;
-	gint offset = -1;
+	guint offset = 0;
 	gint html_x, html_y, html_height, html_width;
 	gint text_x, text_y, text_height, text_width;
 
@@ -781,8 +786,10 @@ html_a11y_text_get_character_extents (AtkText *text, gint offset,
 }
  
 static void
-atk_editable_text_interface_init (AtkEditableTextIface *iface)
+atk_editable_text_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkEditableTextIface *iface = g_iface;
+
 	g_return_if_fail (iface != NULL);
 
 	iface->set_text_contents = html_a11y_text_set_text_contents;
