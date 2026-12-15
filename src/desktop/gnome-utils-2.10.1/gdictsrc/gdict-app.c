@@ -18,6 +18,7 @@
 
 #include <gtk/gtk.h>
 #include <glib/gi18n.h>
+#include <libgnome/gnome-help.h>
 #include <libgnomeui/gnome-entry.h>
 #include "dict.h"
 #include "gdict-app.h"
@@ -36,9 +37,10 @@
 #define GDICT_DEFAULT_WIDTH  450
 #define GDICT_DEFAULT_HEIGHT 330
 
-static GObjectClass *parent_class;
 gboolean  gail_loaded = FALSE;
 GSList *gdict_windows = NULL;
+
+G_DEFINE_TYPE (GDictWindow, gdict_window, GTK_TYPE_WINDOW)
 
 enum
 {
@@ -56,7 +58,7 @@ enum
 gint
 gdict_init_context (GDictWindow *gdict) 
 {
-  g_return_if_fail (GDICT_IS_WINDOW (gdict));
+  g_return_val_if_fail (GDICT_IS_WINDOW (gdict), -1);
 
   if (gdict->context) 
     dict_context_destroy (gdict->context);
@@ -177,7 +179,6 @@ void
 gdict_lookup_web (GDictWindow *gdict, gchar *text)
 {
   gchar *command = NULL;
-  int status;
   GError *error = NULL;
   GSList *sitelist;
   GDictWebSearchSite *site;
@@ -210,6 +211,7 @@ gdict_lookup_web (GDictWindow *gdict, gchar *text)
     command = g_strdup_printf(browser_command, uri_list);
 
   g_spawn_command_line_async (command, &error);
+  g_clear_error (&error);
   
   g_free (browser_command);
   g_free (command);
@@ -257,7 +259,7 @@ gdict_lookup_button_drag_cb (GtkWidget *widget, GdkDragContext *context, gint x,
   gchar *text;
   GDictWindow *gdict = data;
 
-  text = gtk_selection_data_get_text (sd);
+  text = (gchar *) gtk_selection_data_get_text (sd);
 
   if (text) {
     gtk_entry_set_text (GTK_ENTRY (gdict->word_entry), text);
@@ -292,17 +294,16 @@ gdict_print_cb (GtkAction *action, GtkWindow *window)
 {
   GDictWindow *gdict = GDICT_WINDOW (window);
   static GtkWidget *print_dialog=NULL;
-  int result;
 
   gdict->print_job = gnome_print_job_new (NULL);
   
   if (print_dialog == NULL) {
     print_dialog = gnome_print_dialog_new ((GnomePrintJob *) gdict->print_job,
-                   _("Print Word Definition"), 0);
+                   (const guchar *) _("Print Word Definition"), 0);
     g_signal_connect (G_OBJECT (print_dialog), "response",
           G_CALLBACK (gdict_print_dialog_cb), gdict);
   }
-  result = gtk_dialog_run (GTK_DIALOG(print_dialog));
+  gtk_dialog_run (GTK_DIALOG(print_dialog));
 
 }
 
@@ -340,16 +341,6 @@ paste_cb (GtkAction *action, GtkWidget *widget)
 {
   GDictWindow *gdict = GDICT_WINDOW (widget);
   g_signal_emit_by_name (G_OBJECT (gdict->word_entry), "paste_clipboard");
-}
-
-static void
-clear_cb (GtkAction *action, GtkWidget *widget)
-{
-  GDictWindow *gdict = GDICT_WINDOW (widget);
-  gdict_defbox_clear (gdict->defbox);
-
-  if (gdict->edit_actions)
-    gtk_action_group_set_sensitive (gdict->edit_actions, FALSE);
 }
 
 static void
@@ -545,7 +536,7 @@ gdict_view_spellings_cb (GtkAction *action, GtkWidget *widget)
   }
 }
 
-static void
+static gboolean
 gdict_window_close (GtkWidget *widget, GdkEvent *event, gpointer data)
 {
   GDictWindow *gdict = data;
@@ -555,11 +546,12 @@ gdict_window_close (GtkWidget *widget, GdkEvent *event, gpointer data)
     gdict_windows = g_slist_remove (gdict_windows, GTK_WINDOW(gdict));    
     dict_context_destroy (gdict->context); /* FIXME */
     gdict_web_search_remove_all (gdict);
-    g_slist_free (gdict->web_search_sites);
     gtk_widget_destroy (GTK_WIDGET(gdict));        
     if (gdict_windows == NULL) 
       gtk_main_quit ();
   }
+
+  return TRUE;
 }
 
 GtkWidget *
@@ -623,10 +615,10 @@ static const gchar *search_type_ui =
 static GtkActionEntry menu_entries[] = {
 
   /* Top */
-  { "DictionaryMenu", NULL, N_("_Dictionary") },
-  { "EditMenu", NULL, "_Edit" },
-  { "ViewMenu", NULL, "_View" },
-  { "HelpMenu", NULL, "_Help" },
+  { "DictionaryMenu", NULL, N_("_Dictionary"), NULL, NULL, NULL },
+  { "EditMenu", NULL, "_Edit", NULL, NULL, NULL },
+  { "ViewMenu", NULL, "_View", NULL, NULL, NULL },
+  { "HelpMenu", NULL, "_Help", NULL, NULL, NULL },
 
   /* Dictionary menu */
   { "LookUp", GTK_STOCK_FIND, N_("_Look Up Word"), "<control>L",
@@ -653,7 +645,7 @@ static GtkActionEntry menu_entries[] = {
 
 
 static GtkRadioActionEntry search_type_entries[] = {
-  { "SearchTypeMenu", NULL, "Search Type"},
+  { "SearchTypeMenu", NULL, "Search Type", NULL, NULL, 0 },
   { "RegularSearch", NULL, N_("On a Dictionary Server"), NULL,
     NULL, 1},
   { "WebSearch", NULL, N_("On a Web Site"), NULL,
@@ -675,10 +667,10 @@ static GtkActionEntry edit_entries[] = {
 /* a seperate group for toggle entries */
 static GtkToggleActionEntry toggle_entries[] = {
   { "ViewSpellings", GTK_STOCK_SPELL_CHECK, N_("_Spellings"), "<control>S",
-    N_("View alternate spellings"), G_CALLBACK (gdict_view_spellings_cb) }
+    N_("View alternate spellings"), G_CALLBACK (gdict_view_spellings_cb), FALSE }
 };
 
-GtkWidget *
+static void
 gdict_window_init (GDictWindow *gdict)
 {
   GtkWidget *menubar;
@@ -689,7 +681,6 @@ gdict_window_init (GDictWindow *gdict)
   GtkWidget *scrolled;
   GDictSpeller *speller;
   GtkWidget *window, *main_area;
-  GtkTooltips *tooltips;
   GtkToolItem *menu_button;
   GtkUIManager *ui;
   GtkWidget *menu;
@@ -702,8 +693,6 @@ gdict_window_init (GDictWindow *gdict)
     { "text/plain", 0, 0 },
     { "STRING",     0, 0 }
   };
-
-  tooltips = gtk_tooltips_new ();
 
   window = GTK_WIDGET (gdict);
 
@@ -738,9 +727,10 @@ gdict_window_init (GDictWindow *gdict)
   if (!gtk_ui_manager_add_ui_from_string (ui, ui_info, -1, &error)) {
     g_message ("building menus failed: %s", error->message);
     g_error_free (error);
-    return NULL;
+    return;
   }
   gtk_ui_manager_add_ui_from_string (ui, search_type_ui, -1, &error);
+  g_clear_error (&error);
 
   container = gtk_vbox_new (FALSE, 0);
   gtk_container_add (GTK_CONTAINER (window), container);
@@ -833,14 +823,12 @@ gdict_window_init (GDictWindow *gdict)
 
   gtk_widget_show_all (container);
   gtk_widget_hide (GTK_WIDGET(speller));
-  return GTK_WIDGET(gdict);
 }
 
 static void
 gdict_window_finalize (GObject *object)
 {
-  GDictWindow *window = (GDictWindow *) object;
-  parent_class->finalize (object);
+  G_OBJECT_CLASS (gdict_window_parent_class)->finalize (object);
 }
 
 static void
@@ -849,29 +837,4 @@ gdict_window_class_init (GDictWindowClass *klass)
   GObjectClass *object_class = (GObjectClass *) klass;
 
   object_class->finalize = gdict_window_finalize;
-  parent_class = g_type_class_peek_parent (klass);
-}
-
-GType
-gdict_window_get_type (void)
-{
-  static GType object_type = 0;
-  
-  if (!object_type) {
-    static const GTypeInfo object_info = {
-      sizeof (GDictWindowClass),
-      NULL,   /* base_init */
-      NULL,   /* base_finalize */
-      (GClassInitFunc) gdict_window_class_init,
-      NULL,   /* class_finalize */
-      NULL,   /* class_data */
-      sizeof (GDictWindow),
-      0,              /* n_preallocs */
-      (GInstanceInitFunc) gdict_window_init
-    };
-
-    object_type = g_type_register_static (GTK_TYPE_WINDOW, "GDictWindow", &object_info, 0);
-  }
-
-  return object_type;
 }

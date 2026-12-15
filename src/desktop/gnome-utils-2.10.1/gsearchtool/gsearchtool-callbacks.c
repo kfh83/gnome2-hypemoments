@@ -82,12 +82,13 @@ die_cb (GnomeClient * client,
 	quit_application ((GSearchCommandDetails *) data);
 }
 
-void
+gboolean
 quit_cb (GtkWidget * widget,
          GdkEvent * event,
 	 gpointer data)
 {
 	quit_application ((GSearchCommandDetails *) data);
+	return FALSE;
 }
 
 void
@@ -164,7 +165,7 @@ click_help_cb (GtkWidget * widget,
 		                                 GTK_BUTTONS_OK,
 		                                 _("Could not open help document."));
 		gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-		                                          error->message);
+		                                          "%s", error->message);
 
 		gtk_window_set_title (GTK_WINDOW (dialog), "");
 		gtk_container_set_border_width (GTK_CONTAINER (dialog), 5);
@@ -194,7 +195,8 @@ click_expander_cb (GObject * object,
 		                               GDK_HINT_MIN_SIZE);
 	}
 	else {
-		GdkGeometry default_geometry = {MINIMUM_WINDOW_WIDTH, MINIMUM_WINDOW_HEIGHT};
+		GdkGeometry default_geometry = { .min_width = MINIMUM_WINDOW_WIDTH,
+		                                 .min_height = MINIMUM_WINDOW_HEIGHT };
 
 		gtk_widget_hide (gsearch->available_options_vbox);
 		gtk_window_set_geometry_hints (GTK_WINDOW (gsearch->window),
@@ -311,9 +313,9 @@ display_dialog_file_open_limit (GtkWidget * window,
 	                                 GTK_DIALOG_DESTROY_WITH_PARENT,
 	                                 GTK_MESSAGE_QUESTION,
 	                                 GTK_BUTTONS_CANCEL,
-	                                 primary);
+	                                 "%s", primary);
 	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-	                                          secondary);
+	                                          "%s", secondary);
 
 	gtk_window_set_title (GTK_WINDOW (dialog), "");
 	gtk_container_set_border_width (GTK_CONTAINER (dialog), 5);
@@ -348,9 +350,9 @@ display_dialog_could_not_open_file (GtkWidget * window,
 	                                 GTK_DIALOG_DESTROY_WITH_PARENT,
 	                                 GTK_MESSAGE_ERROR,
 	                                 GTK_BUTTONS_OK,
-	                                 primary);
+	                                 "%s", primary);
 	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-	                                          message);
+	                                          "%s", message);
 
 	gtk_window_set_title (GTK_WINDOW (dialog), "");
 	gtk_container_set_border_width (GTK_CONTAINER (dialog), 5);
@@ -377,7 +379,7 @@ display_dialog_could_not_open_folder (GtkWidget * window,
 	                                 GTK_DIALOG_DESTROY_WITH_PARENT,
 	                                 GTK_MESSAGE_ERROR,
 	                                 GTK_BUTTONS_OK,
-	                                 primary);
+	                                 "%s", primary);
 	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
 	                                          _("The nautilus file manager is not running."));
 
@@ -499,9 +501,9 @@ display_dialog_folder_open_limit (GtkWidget * window,
 	                                 GTK_DIALOG_DESTROY_WITH_PARENT,
 	                                 GTK_MESSAGE_QUESTION,
 	                                 GTK_BUTTONS_CANCEL,
-	                                 primary);
+	                                 "%s", primary);
 	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-	                                          secondary);
+	                                          "%s", secondary);
 
 	gtk_window_set_title (GTK_WINDOW (dialog), "");
 	gtk_container_set_border_width (GTK_CONTAINER (dialog), 5);
@@ -592,9 +594,9 @@ display_dialog_could_not_move_to_trash (GtkWidget * window,
 	                                 GTK_DIALOG_DESTROY_WITH_PARENT,
 	                                 GTK_MESSAGE_ERROR,
 	                                 GTK_BUTTONS_OK,
-	                                 primary);
+	                                 "%s", primary);
 	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-	                                          message);
+	                                          "%s", message);
 
 	gtk_window_set_title (GTK_WINDOW (dialog), "");
 	gtk_container_set_border_width (GTK_CONTAINER (dialog), 5);
@@ -613,12 +615,15 @@ display_dialog_delete_permanently (GtkWidget * window,
 {
 	GtkWidget * dialog;
 	GtkWidget * button;
+	gchar * basename;
 	gchar * primary;
 	gchar * secondary;
 	gint response;
 			
+	basename = g_path_get_basename (file);
 	primary = g_strdup_printf (_("Do you want to delete \"%s\" permanently?"),
-	                           g_path_get_basename (file));
+	                           basename);
+	g_free (basename);
 
 	secondary = g_strdup_printf (_("Trash is unavailable.  Could not move \"%s\" to the trash."),
 	                             file);
@@ -627,9 +632,9 @@ display_dialog_delete_permanently (GtkWidget * window,
 	                                 GTK_DIALOG_DESTROY_WITH_PARENT,
 	                                 GTK_MESSAGE_QUESTION,
 	                                 GTK_BUTTONS_CANCEL,
-	                                 primary);
+	                                 "%s", primary);
 	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-	                                          secondary);
+	                                          "%s", secondary);
 
 	gtk_window_set_title (GTK_WINDOW (dialog), "");
 	gtk_container_set_border_width (GTK_CONTAINER (dialog), 5);
@@ -665,9 +670,9 @@ display_dialog_could_not_delete (GtkWidget * window,
 	                                 GTK_DIALOG_DESTROY_WITH_PARENT,
 	                                 GTK_MESSAGE_ERROR,
 	                                 GTK_BUTTONS_OK,
-	                                 primary);
+	                                 "%s", primary);
 	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-	                                          message);
+	                                          "%s", message);
 
 	gtk_window_set_title (GTK_WINDOW (dialog), "");
 	gtk_container_set_border_width (GTK_CONTAINER (dialog), 5);
@@ -913,8 +918,8 @@ file_button_release_event_cb (GtkWidget * widget,
 				}
 				gtk_tree_selection_select_path (gtk_tree_view_get_selection (GTK_TREE_VIEW(gsearch->search_results_tree_view)), path);
 			}
+			gtk_tree_path_free (path);
 		}
-		gtk_tree_path_free (path);
 	}
 
 	if (gtk_tree_selection_count_selected_rows (GTK_TREE_SELECTION (gsearch->search_results_selection)) == 0) {
@@ -1065,7 +1070,7 @@ drag_file_cb  (GtkWidget * widget,
 			gtk_selection_data_set (selection_data,
 			                        selection_data->target,
 			                        8,
-			                        uri_list,
+			                        (const guchar *) uri_list,
 			                        strlen (uri_list));
 			g_free (tmp_uri);
 		}
@@ -1140,7 +1145,7 @@ drag_data_animation_cb (GtkWidget * widget,
 	if (gnome_desktop_item_save (ditem, NULL, FALSE, NULL)) {
 		gtk_selection_data_set (selection_data,
 					selection_data->target, 8,
-					uri, strlen (uri));
+					(const guchar *) uri, strlen (uri));
 	}
 	gnome_desktop_item_unref (ditem);
 
@@ -1192,9 +1197,9 @@ display_dialog_could_not_save_no_name (GtkWidget * window)
 	                                 GTK_DIALOG_DESTROY_WITH_PARENT,
 	                                 GTK_MESSAGE_ERROR,
 	                                 GTK_BUTTONS_OK,
-	                                 primary);
+	                                 "%s", primary);
 	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-	                                          secondary);
+	                                          "%s", secondary);
 
 	gtk_window_set_title (GTK_WINDOW (dialog), "");
 	gtk_container_set_border_width (GTK_CONTAINER (dialog), 5);
@@ -1214,19 +1219,25 @@ display_dialog_could_not_save_to (GtkWidget * window,
                                   const gchar * message)
 {
 	GtkWidget * dialog;
+	gchar * basename;
+	gchar * dirname;
 	gchar * primary;
 
+	basename = g_path_get_basename (file);
+	dirname = g_path_get_dirname (file);
 	primary = g_strdup_printf (_("Could not save \"%s\" document to \"%s\"."),
-	                           g_path_get_basename (file),
-	                           g_path_get_dirname (file));
+	                           basename,
+	                           dirname);
+	g_free (basename);
+	g_free (dirname);
 
 	dialog = gtk_message_dialog_new (GTK_WINDOW (window),
 	                                 GTK_DIALOG_DESTROY_WITH_PARENT,
 	                                 GTK_MESSAGE_ERROR,
 	                                 GTK_BUTTONS_OK,
-	                                 primary);
+	                                 "%s", primary);
 	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-	                                          message);
+	                                          "%s", message);
 
 	gtk_window_set_title (GTK_WINDOW (dialog), "");
 	gtk_container_set_border_width (GTK_CONTAINER (dialog), 5);
@@ -1245,13 +1256,16 @@ display_dialog_could_not_save_exists (GtkWidget * window,
 {
 	GtkWidget * dialog;
 	GtkWidget * button;
+	gchar * basename;
 	gchar * primary;
 	gchar * secondary;
 	gint response;
 
+	basename = g_path_get_basename (file);
 	primary = g_strdup_printf (_("The document \"%s\" already exists.  "
 	                             "Would you like to replace it?"), 
-	                           g_path_get_basename (file));
+	                           basename);
+	g_free (basename);
 
 	secondary = g_strdup (_("If you replace an existing file, "
 	                        "its contents will be overwritten."));
@@ -1260,9 +1274,9 @@ display_dialog_could_not_save_exists (GtkWidget * window,
 	                                 GTK_DIALOG_DESTROY_WITH_PARENT,
 	                                 GTK_MESSAGE_QUESTION,
 	                                 GTK_BUTTONS_CANCEL,
-	                                 primary);
+	                                 "%s", primary);
 	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-	                                          secondary);
+	                                          "%s", secondary);
 
 	gtk_window_set_title (GTK_WINDOW (dialog), "");
 	gtk_container_set_border_width (GTK_CONTAINER (dialog), 5);
@@ -1405,7 +1419,7 @@ key_press_cb (GtkWidget * widget,
 			click_stop_cb (widget, data);
 		}
 		else if (gsearch->command_details->is_command_timeout_enabled == FALSE) {
-			quit_cb (widget, (GdkEvent *) NULL, data);
+			quit_cb (widget, (GdkEvent *) NULL, gsearch->command_details);
 		}
 	}
 	else if (event->keyval == GDK_F10) {

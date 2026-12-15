@@ -19,6 +19,11 @@
  */
 
 #include "config.h"
+#include <signal.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
 #include <sys/wait.h>
 #include <gtk/gtk.h>
 #include <glib/gi18n.h>
@@ -46,8 +51,10 @@ read_stdinput (gpointer data,
 
 	gdk_threads_enter ();
 
-	if (condition != GDK_INPUT_READ)
+	if (condition != GDK_INPUT_READ) {
+		gdk_threads_leave ();
 		return;
+	}
 
 	while ((size = read(source,curbuf,MIN (BUFSIZE-1, BUFSIZE-pos-1)))>0) {
 		int  i;
@@ -71,6 +78,7 @@ read_stdinput (gpointer data,
 				break;
 			case 'E':
 				show_error_dialog = TRUE;
+				g_free (error_label);
 				error_label = g_strdup (buf+1);
 				dialog_type = GTK_MESSAGE_ERROR;
 				break;
@@ -105,11 +113,11 @@ read_stdinput (gpointer data,
 
 	/* zero length read means child exitted */
 	if (size == 0) {
-		int status;
+		int status = 0;
 		int rc;
 		GtkWidget *error_dialog;
 
-		wait4 (floppy->pid, &status, WNOHANG, NULL);
+		waitpid (floppy->pid, &status, 0);
 		rc = WEXITSTATUS (status);
 
 		/* destroy input handler */
@@ -134,7 +142,7 @@ read_stdinput (gpointer data,
 		error_dialog = gtk_message_dialog_new ((GtkWindow *)progress_dialog, GTK_DIALOG_MODAL,
 						       dialog_type,
 						       GTK_BUTTONS_OK,
-						       error_label);
+						       "%s", error_label);
 
 		gtk_dialog_set_has_separator (GTK_DIALOG(error_dialog), FALSE);
 		gtk_container_set_border_width (GTK_CONTAINER (error_dialog), 5);

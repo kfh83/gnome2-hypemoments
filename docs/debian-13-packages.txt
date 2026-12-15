@@ -1,57 +1,88 @@
-# Toolchain
-clang
-lld
-llvm
-meson
-ninja-build
-pkgconf
 
-# Generators used by the builds. libIDL runs gcc as its preprocessor.
+# Accessibility modules that programs load
+avahi-daemon
+# Base libraries
 bison
-flex
-gcc
-intltool
-gettext
-gperf
-libxml-parser-perl
-python3
-
-# Documentation
+ca-certificates
+clang
+dbus-daemon
+docbook2x
 docbook-xml
 docbook-xsl
-docbook2x
-libxml2-utils
-xsltproc
-
-# xml2po, which translates manuals
-python3-libxml2
-
-# Base libraries
+# Documentation
+# Event sounds through PulseAudio or PipeWire
+flex
+# Fonts and images
+gcc
+# Generators used by the builds. libIDL runs gcc as its preprocessor.
+gettext
+gnome-keyring
+# GNOME libraries
+gperf
+gstreamer1.0-plugins-bad
+gstreamer1.0-plugins-base
+gstreamer1.0-plugins-good
+gtk2-engines-pixbuf
+hicolor-icon-theme
+intltool
+iproute2
+# Lets ScrollKeeper read SGML manuals
+libart-2.0-dev
+libasound2-dev
+libatk-adaptor
+libatspi2.0-dev
+libaudiofile-dev
+libavahi-client-dev
+libavahi-glib-dev
 libbz2-dev
+libcanberra-dev
+libcanberra-pulse
+libcdparanoia-dev
+libclang-rt-19-dev
+libcups2-dev
 libdb-dev
+libdbus-1-dev
+libdbus-glib-1-dev
+libexif-dev
+libext2fs-dev
 libffi-dev
+libfontconfig-dev
+libfreetype-dev
+libgail-common
+libgail-dev
+libgdk-pixbuf-xlib-2.0-dev
+libglib2.0-dev
+libgnomecanvas2-dev
 libgnutls28-dev
+libgstreamer1.0-dev
+libgtk2.0-dev
+libgtop2-dev
+libice-dev
+libidl-dev
+libjpeg-dev
+libjson-glib-dev
 libkrb5-dev
 libldap-dev
 libnspr4-dev
 libnss3-dev
+libpam0g-dev
 libpcre2-dev
+libpng-dev
 libpopt-dev
 libpspell-dev
-libssl-dev
-uuid-dev
-zlib1g-dev
-
-# Fonts and images
-libfontconfig-dev
-libfreetype-dev
-libjpeg-dev
-libpng-dev
-libtiff-dev
-
-# X11
-libice-dev
+libpulse-dev
+librsvg2-common
+librsvg2-dev
+libsecret-1-dev
+libsmbclient-dev
 libsm-dev
+libspa-0.2-modules
+libssl-dev
+libstartup-notification0-dev
+libsystemd-dev
+libtiff-dev
+libudisks2-dev
+libvte-dev
 libx11-dev
 libxau-dev
 libxcomposite-dev
@@ -64,94 +95,46 @@ libxft-dev
 libxi-dev
 libxinerama-dev
 libxkbfile-dev
+libxklavier-dev
+libxml2-dev
+libxml2-utils
+libxml-parser-perl
 libxmu-dev
 libxrandr-dev
 libxrender-dev
 libxres-dev
+libxslt1-dev
 libxss-dev
 libxt-dev
 libxtst-dev
-
-# System services
-ca-certificates
-libasound2-dev
-libavahi-client-dev
-libcdparanoia-dev
-libcups2-dev
-libdbus-1-dev
-libpam0g-dev
-libpulse-dev
-libsmbclient-dev
-libsystemd-dev
-libudisks2-dev
-openssh-client
-
-# GNOME libraries
-libart-2.0-dev
-libatspi2.0-dev
-libaudiofile-dev
-libavahi-glib-dev
-libcanberra-dev
-libdbus-glib-1-dev
-libexif-dev
-libgail-dev
-libgdk-pixbuf-xlib-2.0-dev
-libglib2.0-dev
-libgnomecanvas2-dev
-libgstreamer1.0-dev
-libgtk2.0-dev
-libgtop2-dev
-libidl-dev
-libjson-glib-dev
-librsvg2-dev
-libsecret-1-dev
-libstartup-notification0-dev
-libvte-dev
-libxklavier-dev
-libxml2-dev
-libxslt1-dev
-
-# Event sounds through PulseAudio or PipeWire
-libcanberra-pulse
-
-# [!] Sound previews in Nautilus
-gstreamer1.0-plugins-base
-gstreamer1.0-plugins-good
-
-# Services that gnome-vfs uses when they run
-avahi-daemon
-udisks2
-
-# Services that the applets use when they run
-polkitd
-upower
-
-# The index of the hicolor icon theme, where programs install their icons
-hicolor-icon-theme
-
+lld
+llvm
 # Loads the SVG images of modern icon themes
-librsvg2-common
-
-# The engine of the themes Smokey-Blue and Grand-Canyon
-gtk2-engines-pixbuf
-
-# Lets ScrollKeeper read SGML manuals
+meson
+ninja-build
 opensp
-
-# Accessibility modules that programs load
-libatk-adaptor
-libgail-common
-
-# Password service
-gnome-keyring
-
-# Tests
-dbus-daemon
-gstreamer1.0-plugins-bad
-iproute2
-libclang-rt-19-dev
-libspa-0.2-modules
+openssh-client
 openssh-sftp-server
 openssl
+# Password service
 pipewire-bin
+pkgconf
+polkitd
+python3
+python3-libxml2
+# Services that gnome-vfs uses when they run
+# Services that the applets use when they run
+# [!] Sound previews in Nautilus
+# System services
+# Tests
+# The engine of the themes Smokey-Blue and Grand-Canyon
+# The index of the hicolor icon theme, where programs install their icons
+# Toolchain
+udisks2
+upower
+uuid-dev
+# X11
+# xml2po, which translates manuals
+xsltproc
 xvfb
+zlib1g-dev

@@ -29,7 +29,6 @@ static void close_calendar (GtkWidget * widget, int arg, gpointer client_data);
 static DateMark* find_prev_mark (CalendarData*);
 static DateMark* find_next_mark (CalendarData*);
 static DateMark* get_mark_from_month (CalendarData *data, gint month, gint year);
-static DateMark *get_mark_from_date (CalendarData *, gint, gint, gint);
 static void calendar_month_changed (GtkWidget *widget, LogviewWindow *window);
 
 /* ----------------------------------------------------------------------
@@ -118,15 +117,17 @@ read_marked_dates (CalendarData *data, LogviewWindow *window)
 {
   GtkCalendar *calendar;
   DateMark *mark;
-  gint day, month, year;
+  guint uday, umonth, uyear;
+  gint month, year;
 
   g_return_if_fail (data);
   calendar = GTK_CALENDAR (window->calendar);
   g_return_if_fail (calendar);
 
   gtk_calendar_clear_marks (calendar);
-  gtk_calendar_get_date (calendar, &year, &month, &day);
-  year -= 1900;
+  gtk_calendar_get_date (calendar, &uyear, &umonth, &uday);
+  month = (gint) umonth;
+  year = (gint) uyear - 1900;
 
   /* find the current month and year (if there is one)  */
   mark = data->curmonthmark;
@@ -184,7 +185,8 @@ calendar_month_changed (GtkWidget *widget, LogviewWindow *window)
   GtkCalendar *calendar;
   CalendarData *data;
   DateMark *mark;
-  gint day, month, year;
+  guint uday, umonth, uyear;
+  gint month, year;
 
   calendar = GTK_CALENDAR (window->calendar);
   g_return_if_fail (calendar);
@@ -193,11 +195,12 @@ calendar_month_changed (GtkWidget *widget, LogviewWindow *window)
   g_return_if_fail (data);
 
   /* Get current date */
-  gtk_calendar_get_date (calendar, &year, &month, &day);
+  gtk_calendar_get_date (calendar, &uyear, &umonth, &uday);
   /* This is Y2K compatible but internally we keep track of years
      starting from 1900. This is because of Unix and not because 
      I like it!! */
-  year -= 1900;
+  month = (gint) umonth;
+  year = (gint) uyear - 1900;
   mark = get_mark_from_month (data, month, year);
   if (mark)
     data->curmonthmark = mark;
@@ -214,7 +217,7 @@ void
 calendar_day_selected (GtkWidget *widget, LogviewWindow *window)
 {
   /* find the selected day in the current logfile */
-  gint day, month, year;
+  guint day, month, year;
   GtkTreePath *path;
 
   gtk_calendar_get_date (GTK_CALENDAR (window->calendar), &year, &month, &day);
@@ -254,30 +257,6 @@ close_calendar (GtkWidget *widget, int arg, gpointer data)
    window->calendar_visible = FALSE;
 }
 
-
-/* ----------------------------------------------------------------------
-   NAME:        get_mark_from_month
-   DESCRIPTION: Move curmonthmark to current month if there is a log 
-                entry that month.
-   ---------------------------------------------------------------------- */
-
-static DateMark *
-get_mark_from_date (CalendarData *data, gint day, gint month, gint year)
-{
-  DateMark *mark;
-
-  g_return_val_if_fail (data, NULL);
-  mark = get_mark_from_month (data, month, year);
-  
-  while (mark)
-    {
-      if (mark->fulldate.tm_mday == day)
-	return mark;
-      mark = mark->next;
-    }
-
-  return mark;
-}
 
 /* ----------------------------------------------------------------------
    NAME:        get_mark_from_month

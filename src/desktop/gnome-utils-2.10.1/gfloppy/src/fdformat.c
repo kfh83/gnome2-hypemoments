@@ -7,6 +7,9 @@
 #include <glib/gi18n.h>
 #include <fcntl.h>
 #include <errno.h>
+#include <string.h>
+#include <unistd.h>
+#include <sys/ioctl.h>
 
 #ifdef HAVE_LINUX_FD_H
 #include <linux/fd.h>
@@ -36,7 +39,7 @@ static int
 format_disk (GFloppy *floppy, gint ctrl)
 {
 	struct format_descr descr;
-	int track;
+	unsigned int track;
 	char *msg;
 
 	fd_print (floppy, MSG_MESSAGE, _("Formatting the disk..."));
@@ -50,7 +53,7 @@ format_disk (GFloppy *floppy, gint ctrl)
 		descr.track = track;
 		descr.head = 0;
 		if (ioctl(ctrl,FDFMTTRK,(long) &descr) < 0) {
-			msg = g_strdup_printf (_("Error formatting track #%d"),track);
+			msg = g_strdup_printf (_("Error formatting track #%d"), (int) track);
 			fd_print (floppy, MSG_ERROR, msg);
 			g_free (msg);
 			return -1;
@@ -63,7 +66,7 @@ format_disk (GFloppy *floppy, gint ctrl)
 		if (param.head == 2) {
 			descr.head = 1;
 			if (ioctl(ctrl,FDFMTTRK,(long) &descr) < 0) {
-				msg = g_strdup_printf (_("Error formatting track #%d"),track);
+				msg = g_strdup_printf (_("Error formatting track #%d"), (int) track);
 				fd_print (floppy, MSG_ERROR, msg);
 				g_free (msg);
 
@@ -85,7 +88,8 @@ static gint
 verify_disk (GFloppy *floppy)
 {
 	unsigned char *data;
-	int fd, cyl_size, cyl, count;
+	int fd, cyl_size, count;
+	unsigned int cyl;
 	char *msg;
 
 	cyl_size = param.sect*param.head*512;
@@ -114,6 +118,7 @@ verify_disk (GFloppy *floppy)
 
 		fd_print (floppy, MSG_ERROR, msg);
 		g_free (msg);
+		g_free (data);
 
 		return -1;
 	}
@@ -131,26 +136,30 @@ verify_disk (GFloppy *floppy)
 		if (read_bytes != cyl_size) {
 			if(read_bytes < 0)
 				msg =  g_strdup_printf(_("Read Error:\nProblem reading cylinder %d, expected %d, read %d"),
-						       cyl, cyl_size, read_bytes);
+						       (int) cyl, cyl_size, read_bytes);
 			else
 				msg = g_strdup_printf (_("Problem reading cylinder %d, expected %d, read %d"),
-						       cyl, cyl_size, read_bytes);
+						       (int) cyl, cyl_size, read_bytes);
 
 			fd_print (floppy, MSG_ERROR, msg);
 			g_free (msg);
+			close (fd);
+			g_free (data);
 
 			return -1;
 		}
 
 		for (count = 0; count < cyl_size; count++)
 			if (data[count] != FD_FILL_BYTE) {
-				msg = g_strdup_printf (_("Bad data in cyl %d.  Continuing... "),cyl);
+				msg = g_strdup_printf (_("Bad data in cyl %d.  Continuing... "), (int) cyl);
 				fd_print (floppy, MSG_MESSAGE, msg);
 				g_free (msg);
 
 				break;
 			}
 	}
+
+	g_free (data);
 
 	if (close(fd) < 0) {
 		msg = g_strdup_printf (_("Error closing device %s"), floppy->device);
@@ -205,6 +214,7 @@ fdformat_disk (GFloppy *floppy)
 	
 	if (ioctl(ctrl,FDGETPRM,(long) &param) < 0) {
 		fd_print (floppy, MSG_ERROR, _("Could not determine current floppy geometry."));
+		close (ctrl);
 
 		return -1;
 	}

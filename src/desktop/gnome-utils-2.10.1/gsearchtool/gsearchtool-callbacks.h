@@ -36,7 +36,7 @@ extern "C" {
 void
 die_cb (GnomeClient * client,
         gpointer data);
-void
+gboolean
 quit_cb (GtkWidget * widget,
          GdkEvent * event,
          gpointer data);

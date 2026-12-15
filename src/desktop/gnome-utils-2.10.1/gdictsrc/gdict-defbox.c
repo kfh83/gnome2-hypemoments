@@ -16,6 +16,8 @@
 #  include <config.h>
 #endif
 
+#include <ctype.h>
+#include <math.h>
 #include <glib/gi18n.h>
 #include "gdict-defbox.h"
 #include "gdict-app.h"
@@ -35,10 +37,9 @@ enum {
 #define RIGHT_MARGIN 72.
 #define TOP_MARGIN 72.
 
-static gint gdict_defbox_signals[LAST_SIGNAL] = { 0, 0, 0, 0 };
+static gint gdict_defbox_signals[LAST_SIGNAL] = { 0 };
 
-static void gdict_defbox_init (GDictDefbox *defbox);
-static void gdict_defbox_class_init (GDictDefboxClass *class);
+G_DEFINE_TYPE (GDictDefbox, gdict_defbox, GTK_TYPE_TEXT_VIEW)
 
 static void gdict_defbox_error_cb  (dict_command_t *command, DictStatusCode code, 
                                     gchar *message, gpointer data);
@@ -72,7 +73,6 @@ gdict_defbox_lookup_start_cb (GtkWidget *widget, gpointer data)
 {
   GDictWindow *gdict = data;
   static GdkCursor *busy_cursor = NULL;
-  GtkWidget *window_widget = gtk_widget_get_toplevel(GTK_WIDGET(gdict));
 
   if (busy_cursor == NULL)
     busy_cursor = gdk_cursor_new (GDK_WATCH);
@@ -88,7 +88,6 @@ gdict_defbox_lookup_done_cb (GtkWidget *widget, gpointer data)
 {
   gchar *word, *title;
   GDictWindow *gdict = data;
-  GtkAction *action;
 
   word = gtk_editable_get_chars (GTK_EDITABLE (gdict->word_entry), 0, -1);
   title = g_strconcat (word, " - ", _("Dictionary"), NULL);
@@ -152,7 +151,6 @@ static void
 gdict_defbox_set_cursor_if_appropriate (GDictWindow *gdict, GtkWidget *defbox, gint x, gint y)
 {
   GSList *tags = NULL, *tagp = NULL;
-  GtkTextBuffer *buffer;
   GtkTextIter iter;
   static gboolean hovering_over_link = FALSE;
   static GdkCursor *hand_cursor = NULL;
@@ -163,8 +161,6 @@ gdict_defbox_set_cursor_if_appropriate (GDictWindow *gdict, GtkWidget *defbox, g
     hand_cursor = gdk_cursor_new (GDK_HAND2);
   if (regular_cursor == NULL)
     regular_cursor = gdk_cursor_new (GDK_XTERM);
-
-  buffer = gtk_text_view_get_buffer (GTK_TEXT_VIEW (defbox));
 
   gtk_text_view_get_iter_at_location (GTK_TEXT_VIEW (defbox), &iter, x, y);
 
@@ -260,32 +256,6 @@ gdict_defbox_visibility_notify_event (GtkWidget *defbox,
   gdict_defbox_set_cursor_if_appropriate (gdict, defbox, bx, by);
 
   return FALSE;
-}
-
-GType 
-gdict_defbox_get_type (void)
-{
-    static GType gdict_defbox_type = 0;
-    
-    if (!gdict_defbox_type) {
-        static const GTypeInfo gdict_defbox_info = {
-            sizeof (GDictDefboxClass),
-            NULL,
-            NULL,
-            (GClassInitFunc) gdict_defbox_class_init,
-            NULL,
-            NULL,
-	    sizeof (GDictDefbox),
-	    0,
-            (GInstanceInitFunc) gdict_defbox_init
-        };
-        
-        gdict_defbox_type = 
-            g_type_register_static (GTK_TYPE_TEXT_VIEW, "GDictDefboxClass", &gdict_defbox_info, 0);
-
-    }
-    
-    return gdict_defbox_type;
 }
 
 static void 
@@ -404,7 +374,7 @@ gdict_defbox_lookup (GDictDefbox *defbox, gchar *text)
     g_return_val_if_fail (GDICT_IS_DEFBOX (defbox), -1);
     g_return_val_if_fail (text != NULL, -1);
     
-    while (isspace (*text)) text++;
+    while (isspace ((guchar) *text)) text++;
     
     if (*text == '\0')
         return 0;
@@ -539,7 +509,7 @@ gdict_defbox_print_preview (GDictDefbox *defbox)
 {
 	GtkWidget *preview;
 	GDictWindow *gdict = defbox->gdict;
-	preview = gnome_print_job_preview_new (gdict->print_job, _("Definition preview"));
+	preview = gnome_print_job_preview_new (gdict->print_job, (const guchar *) _("Definition preview"));
 	gtk_window_present (GTK_WINDOW(preview));
 }
 
@@ -555,7 +525,7 @@ gdict_defbox_prepare_print (GDictDefbox *defbox)
     GnomePrintContext *pc;
     GList *node;
     dict_res_t *res;
-    int nb_node = 0, i=0, width, height, row_size;
+    int nb_node = 0, i=0, row_size;
     int nb_lines, nb_pages, nb_lines_per_page, line_to_print, x, y;
     double page_width, page_height;
     gchar **node_definition;
@@ -589,9 +559,9 @@ gdict_defbox_prepare_print (GDictDefbox *defbox)
     desc = pango_font_description_from_string ("Times 10");
     pango_layout_set_font_description (layout, desc);
     pango_font_description_free (desc);
+    gnome_print_job_get_page_size (gdict->print_job, &page_width, &page_height);
     pango_layout_set_width (layout, (page_width - LEFT_MARGIN - RIGHT_MARGIN) * PANGO_SCALE);
 
-    gnome_print_job_get_page_size (gdict->print_job, &page_width, &page_height);
     nb_lines_per_page = ((page_height - TOP_MARGIN*2.)/row_size);
     nb_pages = ceil ((float) nb_lines / (float) nb_lines_per_page);
 
@@ -602,7 +572,7 @@ gdict_defbox_prepare_print (GDictDefbox *defbox)
       gchar *page_name;
 
       page_name = g_strdup_printf("%d", i+1);
-      gnome_print_beginpage (pc, page_name);
+      gnome_print_beginpage (pc, (const guchar *) page_name);
       g_free (page_name);
       
       y = page_height - TOP_MARGIN;
@@ -618,6 +588,10 @@ gdict_defbox_prepare_print (GDictDefbox *defbox)
       if (line_to_print >= nb_lines)
         break;
     }
+    g_object_unref (layout);
+    g_strfreev (textlines);
+    g_free (text);
+    g_free (node_definition);
     g_object_unref (G_OBJECT (pc));
     gnome_print_job_close (gdict->print_job);
 }
@@ -646,7 +620,7 @@ is_xref (gchar *str, int len)
 {
     gint i;
     for (i = 0;  i < len;  i++)
-        if (!isupper(str[i]) && !ispunct(str[i]))
+        if (!isupper((guchar) str[i]) && !ispunct((guchar) str[i]))
             return FALSE;
     return TRUE;
 }
@@ -665,7 +639,7 @@ is_number (gchar *str, int len)
         return FALSE;
         
     for (i = 0;  i < len - 1;  i++)
-        if (!isdigit(str[i]))
+        if (!isdigit((guchar) str[i]))
             return FALSE;
 
     return TRUE;
@@ -791,10 +765,6 @@ gdict_defbox_add (GDictDefbox *defbox, gchar *def)
         if (len > 0) {
             insert_text_with_tags (buffer, &iter, p, len, bold, italic, underline);
         }
-#if 0
-        if (len > 0)
-            gtk_text_insert (GTK_TEXT (defbox),  font, color, NULL, p, len);
-#endif
         p += len;
 
         /* ... handle special characters ... */

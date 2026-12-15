@@ -69,7 +69,7 @@ create_zoom_view (LogviewWindow *window)
    if (window->zoom_dialog == NULL) {
 	GtkWidget *zoom_dialog;
    	zoom_dialog  = gtk_dialog_new_with_buttons (_("Entry Detail"), 
-					       	    GTK_WINDOW_TOPLEVEL, 
+					       	    GTK_WINDOW (window), 
 					            GTK_DIALOG_DESTROY_WITH_PARENT,
 					            GTK_STOCK_CLOSE, GTK_RESPONSE_CLOSE, 
 					            NULL);
@@ -105,10 +105,9 @@ repaint_zoom (LogviewWindow *window)
    LogLine *line;
    struct tm date = {0};
    char buffer[1024];
-   GtkWidget *zoom_dialog = window->zoom_dialog;
    gchar *date_string, *description=NULL, *label_text;
 
-   g_return_if_fail (window->curlog);
+   g_return_val_if_fail (window->curlog, FALSE);
    
    if (window->zoom_label == NULL) {
 	   window->zoom_label = gtk_label_new (NULL);
@@ -147,7 +146,7 @@ repaint_zoom (LogviewWindow *window)
 	   if (find_tag_in_db (line, descript_db))
 		   description = LocaleToUTF8 (line->description->description);
    if (description == NULL)
-	   description = g_strdup_printf("");
+	   description = g_strdup ("");
    
    label_text = g_strdup_printf ("<b>Date</b> : %s\n"
 				 "<b>Process</b> : %s\n"

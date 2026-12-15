@@ -25,6 +25,7 @@
 #include "logrtns.h"
 #include "log_repaint.h"
 #include "misc.h"
+#include "zoom.h"
 
 /*
  * -------------------
@@ -220,16 +221,20 @@ handle_selection_changed_cb (GtkTreeSelection *selection, gpointer data)
 		    int row = 0;
 		    selected_path = i->data;
 		    iterate_thru_children (GTK_TREE_VIEW (window->view), model, root_tree, selected_path, &row, 0);		    
+		    gtk_tree_path_free (root_tree);
 		    if (selected_last == -1 || row > selected_last)
 			    selected_last = row;
 		    if (selected_first == -1 || row < selected_first)
 			    selected_first = row;
 	    }
 	    window->curlog->current_line_no = selected_last;
+	    if (window->curlog->current_path)
+		    gtk_tree_path_free (window->curlog->current_path);
 	    window->curlog->current_path = gtk_tree_path_copy (selected_path);
 	    window->curlog->selected_line_first = selected_first;
 	    window->curlog->selected_line_last = selected_last;
-	    g_list_foreach (selected_paths, (GFunc) gtk_tree_path_free, NULL);
+	    for (i = selected_paths; i != NULL; i = g_list_next (i))
+		    gtk_tree_path_free (i->data);
 	    g_list_free (selected_paths);
     }
 }
@@ -272,7 +277,6 @@ UpdateStatusArea (LogviewWindow *window)
    struct tm *tdm;
    char status_text[255];
    char *utf8;
-   char *buffer;
    char *statusbar_text;
    /* Translators: Date only format, %x should well do really */
    const char *time_fmt = _("%x"); /* an evil way to avoid warning */

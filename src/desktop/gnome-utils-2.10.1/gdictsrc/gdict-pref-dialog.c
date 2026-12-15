@@ -18,6 +18,7 @@
 #include <glib/gi18n.h>
 #include <gtk/gtk.h>
 #include <gconf/gconf-client.h>
+#include <libgnomeui/gnome-help.h>
 
 #include "gdict-pref-dialog.h"
 #include "gdict-app.h"
@@ -25,8 +26,6 @@
 #include "gdict-speller.h"
 #include "gdict-web-search.h"
 
-static void gdict_pref_dialog_class_init (GDictPrefDialogClass *class);
-static void gdict_pref_dialog_init (GDictPrefDialog *pref_dialog);
 static void gdict_pref_dialog_finalize (GObject *object);
 
 static void pref_dialog_add_db      (GDictPrefDialog *pref_dialog, 
@@ -69,41 +68,12 @@ enum {
 
 static gint gdict_pref_dialog_signals[LAST_SIGNAL] = { 0 };
 
-static GtkDialogClass *parent_class = NULL;
-
 GtkWidget *error_label1 = NULL;
 GtkWidget *error_label2 = NULL;
 GtkWidget *alignment1 = NULL;
 GtkWidget *alignment2 = NULL;
 
-GType
-gdict_pref_dialog_get_type (void)
-{
-  static GType gdict_pref_dialog_type = 0;
-    
-  g_type_init ();
-    
-  if (!gdict_pref_dialog_type) {
-    static const GTypeInfo gdict_pref_dialog_info = {
-      sizeof (GDictPrefDialogClass),
-      (GBaseInitFunc) NULL,
-      (GBaseFinalizeFunc) NULL,
-      (GClassInitFunc) gdict_pref_dialog_class_init,
-      NULL,
-      NULL,
-      sizeof (GDictPrefDialog),
-      0,
-      (GInstanceInitFunc) gdict_pref_dialog_init,
-    };
-        
-    gdict_pref_dialog_type = g_type_register_static (GTK_TYPE_DIALOG, 
-                                                     "GDictPrefDialog", 
-                                                     &gdict_pref_dialog_info,
-                                                     0);
-  }
-    
-  return gdict_pref_dialog_type;
-}
+G_DEFINE_TYPE (GDictPrefDialog, gdict_pref_dialog, GTK_TYPE_DIALOG)
 
 static void 
 gdict_pref_dialog_class_init (GDictPrefDialogClass *class) 
@@ -111,7 +81,6 @@ gdict_pref_dialog_class_init (GDictPrefDialogClass *class)
   GObjectClass *object_class;
     
   object_class = G_OBJECT_CLASS (class);
-  parent_class = g_type_class_peek_parent (class);
 
   gdict_pref_dialog_signals[SOCKET_ERROR_SIGNAL] =
     g_signal_new ("socket_error",
@@ -127,17 +96,17 @@ gdict_pref_dialog_class_init (GDictPrefDialogClass *class)
   object_class->finalize = gdict_pref_dialog_finalize;
 }
 
-static web_site_edited (GtkCellRendererText *cell,
-                        gchar *path_str, gchar *new_text,
-                        gpointer data)
+static void
+web_site_edited (GtkCellRendererText *cell,
+                 gchar *path_str, gchar *new_text,
+                 gpointer data)
 {
 	GDictPrefDialog *pref_dialog = data;
-	GDictWindow *gdict = pref_dialog->gdict;
 	GtkTreeModel *model;
 	GtkTreePath *path = gtk_tree_path_new_from_string (path_str);
 	GtkTreeIter iter;
 	GDictWebSearchSite *site;
-	gint column = (gint) g_object_get_data (G_OBJECT (cell), "column");
+	gint column = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (cell), "column"));
 	
 	model = gtk_tree_view_get_model (GTK_TREE_VIEW (pref_dialog->view));
 	gtk_tree_model_get_iter (model, &iter, path);
@@ -151,15 +120,15 @@ static web_site_edited (GtkCellRendererText *cell,
 		site->url = g_strdup_printf ("%s", new_text);
 	}
 	gtk_list_store_set (GTK_LIST_STORE (model), &iter, column, new_text, -1);
-	
+	gtk_tree_path_free (path);
 }
 
-static web_site_toggled (GtkCellRendererToggle *cell,
-                         gchar                 *path_str,
-                         gpointer               data)
+static void
+web_site_toggled (GtkCellRendererToggle *cell,
+                  gchar                 *path_str,
+                  gpointer               data)
 {
 	GDictPrefDialog *pref_dialog = data;
-	GDictWindow *gdict = pref_dialog->gdict;
 	GtkTreePath *path = gtk_tree_path_new_from_string (path_str);
 	GtkTreeModel *model;
 	GtkTreeIter iter;
@@ -175,16 +144,17 @@ static web_site_toggled (GtkCellRendererToggle *cell,
 
 	gtk_cell_renderer_toggle_set_active (cell, toggle_item);
 	gtk_list_store_set (GTK_LIST_STORE (model), &iter, ENABLED, toggle_item, -1);
+	gtk_tree_path_free (path);
 }
 
-static web_site_add (GtkButton *widget, gpointer data)
+static void
+web_site_add (GtkButton *widget, gpointer data)
 {
 	GDictWebSearchSite *site;
 	GDictPrefDialog *pref_dialog = data;
 	GDictWindow *gdict = pref_dialog->gdict;
 	GtkTreeModel *model;
 	GtkTreeIter iter;
-	GtkTreeSelection *selection;
 	GtkTreePath *path;
 	GtkTreeViewColumn *column;
 
@@ -205,7 +175,8 @@ static web_site_add (GtkButton *widget, gpointer data)
 	gtk_tree_path_free (path);
 }
 
-static web_site_remove (GtkButton *widget, gpointer data)
+static void
+web_site_remove (GtkButton *widget, gpointer data)
 {
 	GDictPrefDialog *pref_dialog = data;
 	GDictWindow *gdict = pref_dialog->gdict;
@@ -222,7 +193,8 @@ static web_site_remove (GtkButton *widget, gpointer data)
 	gtk_list_store_remove (GTK_LIST_STORE (model), &iter);
 }
 
-static web_site_selected (GtkTreeSelection *selection, gpointer data)
+static void
+web_site_selected (GtkTreeSelection *selection, gpointer data)
 {
 	GDictPrefDialog *pref_dialog = data;
 	if (gtk_tree_selection_count_selected_rows (selection) > 0) 
@@ -372,7 +344,7 @@ create_websites_panel (GDictPrefDialog *pref_dialog)
 	for (i=1; column_titles[i]; i++) {
 		renderer = gtk_cell_renderer_text_new ();
 		g_object_set (G_OBJECT (renderer), "editable", TRUE, NULL);
-		g_object_set_data (G_OBJECT (renderer), "column", (gint *) i);
+		g_object_set_data (G_OBJECT (renderer), "column", GINT_TO_POINTER (i));
 		g_signal_connect (renderer, "edited", G_CALLBACK (web_site_edited), pref_dialog);
 		column = gtk_tree_view_column_new_with_attributes (_(column_titles[i]),
                                                        renderer,
@@ -502,7 +474,7 @@ gdict_pref_dialog_finalize (GObject *object)
   dict_command_destroy (pref_dialog->get_db_cmd);
   dict_command_destroy (pref_dialog->get_strat_cmd);
 
-  G_OBJECT_CLASS (parent_class)->finalize (object);
+  G_OBJECT_CLASS (gdict_pref_dialog_parent_class)->finalize (object);
 }
 
 GtkWidget *
@@ -540,7 +512,8 @@ pref_set_db_cb (GtkWidget *widget, gpointer data)
 
   pref_dialog = GDICT_PREF_DIALOG (data);
   gdict = pref_dialog->gdict;
-  gdict->pref->database = g_object_get_data (G_OBJECT (widget), "db_name");
+  g_free (gdict->pref->database);
+  gdict->pref->database = g_strdup (g_object_get_data (G_OBJECT (widget), "db_name"));
 
   gdict_set_gconf_string (gdict, "database", gdict->pref->database);
   if (gdict->speller_visible)
@@ -560,7 +533,8 @@ pref_set_strat_cb (GtkWidget *widget, gpointer data)
     
   pref_dialog = GDICT_PREF_DIALOG (data);
   gdict = pref_dialog->gdict;
-  gdict->pref->dfl_strat = g_object_get_data (G_OBJECT (widget), "strat_name");
+  g_free (gdict->pref->dfl_strat);
+  gdict->pref->dfl_strat = g_strdup (g_object_get_data (G_OBJECT (widget), "strat_name"));
 
   gdict_set_gconf_string (gdict, "strategy", gdict->pref->dfl_strat);
   if (gdict->speller_visible)
@@ -780,7 +754,6 @@ pref_status_cb (dict_command_t *command, DictStatusCode code,
                 int num_found, gpointer data)
 {
   GDictPrefDialog *pref_dialog;
-  GtkWidget *alignment;
   GtkOptionMenu *option_menu = NULL;
   GtkMenu *use_menu = NULL;
   gint row = 0;

@@ -17,9 +17,11 @@
  * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <string.h>
 #include <gtk/gtk.h>
 #include <glib/gi18n.h>
 #include "logview.h"
+#include "logview-findbar.h"
 
 typedef enum {
     LOGVIEW_FIND_PREV = 1,
@@ -42,9 +44,8 @@ logview_tree_model_search_iter_foreach (GtkTreeModel *model, GtkTreePath *path,
 {
 	SearchIter *st = data;
 	gchar *found[3] = {NULL, NULL, NULL};
-	int i;
 	gchar *utf8;
-	gchar *fields[3] = {NULL, NULL, NULL}, *hostname, *process, *message;
+	gchar *fields[3] = {NULL, NULL, NULL};
 	GtkTreePath *search_path = gtk_tree_model_get_path (model, iter);
 
 	if (st->forward) {
@@ -151,7 +152,7 @@ logview_findbar_find (LogviewWindow *window, char *pattern, gboolean forward, gb
 	GtkTreePath *path;
 
 	if (strlen(pattern) < 3 || !window->curlog)
-		return;
+		return FALSE;
 
 	model = gtk_tree_view_get_model (GTK_TREE_VIEW(window->view));
 	path = logview_tree_model_find_match (model, pattern,

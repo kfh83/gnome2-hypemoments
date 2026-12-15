@@ -68,15 +68,17 @@ gdict_web_search_remove_all (GDictWindow *gdict)
 		site = site_list->data;
 		g_free (site->name);
 		g_free (site->url);
+		g_free (site);
 	}
 	g_slist_free (gdict->web_search_sites);
+	gdict->web_search_sites = NULL;
 }
 
 GSList *
 gdict_web_search_default_sites (void)
 {
 	GSList *sites = NULL;
-	int i;
+	gsize i;
 	GDictWebSearchSite *site;
 	
 	for (i=0; i<G_N_ELEMENTS (default_sites); i++) {

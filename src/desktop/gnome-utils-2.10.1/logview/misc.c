@@ -19,21 +19,23 @@
     ---------------------------------------------------------------------- */
 
 #include <gtk/gtkmessagedialog.h>
+#include "misc.h"
 
 static gboolean queue_err_messages = FALSE;
 static GList *msg_queue_main = NULL, *msg_queue_sec = NULL;
 
 static void
-MakeErrorDialog (GtkWidget *window, const char *main, char *secondary)
+MakeErrorDialog (GtkWidget *window, const char *main, const char *secondary)
 {
 	GtkWidget *dialog;
-	dialog = gtk_message_dialog_new_with_markup (GTK_WINDOW (window),
-						     GTK_DIALOG_MODAL,
-						     GTK_MESSAGE_ERROR,
-						     GTK_BUTTONS_OK,
-						     "<span weight=\"bold\" size=\"larger\">%s</span>\n\n%s",
-						     main,
-						     secondary);
+	dialog = gtk_message_dialog_new (GTK_WINDOW (window),
+					 GTK_DIALOG_MODAL,
+					 GTK_MESSAGE_ERROR,
+					 GTK_BUTTONS_OK,
+					 "%s", main);
+	if (secondary != NULL && *secondary != '\0')
+		gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
+							  "%s", secondary);
 	gtk_window_set_title (GTK_WINDOW (dialog), "");
 	gtk_dialog_run (GTK_DIALOG (dialog));
 	gtk_widget_destroy (dialog);
@@ -46,7 +48,7 @@ MakeErrorDialog (GtkWidget *window, const char *main, char *secondary)
    ---------------------------------------------------------------------- */
 
 void
-ShowErrMessage (GtkWidget *window, char *main, char *secondary)
+ShowErrMessage (GtkWidget *window, const char *main, const char *secondary)
 {
 	if (queue_err_messages) {
 		msg_queue_main = g_list_append (msg_queue_main, g_strdup (main));
@@ -76,13 +78,16 @@ ShowQueuedErrMessages (void)
 			li->data = NULL;
 			li_sec->data = NULL;
 
-			g_string_append (gs, msg);
-			g_string_append (gs_sec, sec);
-
-			if (li->next != NULL) {
-				g_string_append (gs, "\n");
-				g_string_append (gs_sec, "\n");
+			if (msg != NULL)
+				g_string_append (gs, msg);
+			if (sec != NULL && *sec != '\0') {
+				if (gs_sec->len > 0)
+					g_string_append (gs_sec, "\n");
+				g_string_append (gs_sec, sec);
 			}
+
+			if (li->next != NULL && msg != NULL)
+				g_string_append (gs, "\n");
 
 			g_free (msg);
 			g_free (sec);
@@ -93,7 +98,7 @@ ShowQueuedErrMessages (void)
 		msg_queue_main = NULL;
 		msg_queue_sec = NULL;
 
-		MakeErrorDialog (NULL, gs->str, gs_sec->str);
+		MakeErrorDialog (NULL, gs->str, gs_sec->len > 0 ? gs_sec->str : NULL);
 
 		g_string_free (gs, TRUE);
 		g_string_free (gs_sec, TRUE);

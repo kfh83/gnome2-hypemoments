@@ -55,7 +55,7 @@
 #define GNOME_SEARCH_TOOL_REFRESH_DURATION  50000
 #define LEFT_LABEL_SPACING "     "
 
-static GObjectClass * parent_class;
+G_DEFINE_TYPE (GSearchWindow, gsearch_window, GTK_TYPE_WINDOW)
 
 typedef enum {
 	SEARCH_CONSTRAINT_TYPE_BOOLEAN,
@@ -173,7 +173,7 @@ static GOptionEntry GSearchGOptionEntries[] = {
 	{ "hidden", 0, 0, G_OPTION_ARG_NONE, &GSearchGOptionArguments.hidden, NULL, NULL },
 	{ "follow", 0, 0, G_OPTION_ARG_NONE, &GSearchGOptionArguments.follow, NULL, NULL },
 	{ "allmounts", 0, 0, G_OPTION_ARG_NONE, &GSearchGOptionArguments.allmounts, NULL, NULL },
-	{ NULL }
+	{ NULL, 0, 0, 0, NULL, NULL, NULL }
 };
 
 static GtkActionEntry GSearchUiEntries[] = {
@@ -370,7 +370,7 @@ display_dialog_character_set_conversion_error (GtkWidget * window,
 					 string);
 
 	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-	                                          (error == NULL) ? " " : error->message);
+	                                          "%s", (error == NULL) ? " " : error->message);
 
 	gtk_window_set_title (GTK_WINDOW (dialog), "");
 	gtk_container_set_border_width (GTK_CONTAINER (dialog), 5);
@@ -1310,7 +1310,7 @@ handle_search_command_stdout_io (GIOChannel * ioc,
 		GdkRectangle prior_rect;
 		GdkRectangle after_rect;
 		gulong duration;
-		gint look_in_folder_string_length;
+		gsize look_in_folder_string_length;
 		
 		string = g_string_new (NULL);
 		look_in_folder_string_length = strlen (gsearch->command_details->look_in_folder_string);
@@ -1703,7 +1703,7 @@ spawn_search_command (GSearchWindow * gsearch,
 		                                 GTK_BUTTONS_OK,
 		                                 _("Error parsing the search command."));
 		gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-		                                          (error == NULL) ? " " : error->message);
+		                                          "%s", (error == NULL) ? " " : error->message);
 
 		gtk_window_set_title (GTK_WINDOW (dialog), "");
 		gtk_container_set_border_width (GTK_CONTAINER (dialog), 5);
@@ -1711,7 +1711,7 @@ spawn_search_command (GSearchWindow * gsearch,
 
 		gtk_dialog_run (GTK_DIALOG (dialog));
 		gtk_widget_destroy (dialog);
-		g_error_free (error);
+		g_clear_error (&error);
 		g_strfreev (argv);
 		
 		/* Free the gchar fields of search_command structure. */
@@ -1736,7 +1736,7 @@ spawn_search_command (GSearchWindow * gsearch,
 		                                 GTK_BUTTONS_OK,
 		                                 _("Error running the search command."));
 		gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-		                                          (error == NULL) ? " " : error->message);  
+		                                          "%s", (error == NULL) ? " " : error->message);
 
 		gtk_window_set_title (GTK_WINDOW (dialog), "");
 		gtk_container_set_border_width (GTK_CONTAINER (dialog), 5);
@@ -1744,7 +1744,7 @@ spawn_search_command (GSearchWindow * gsearch,
 
 		gtk_dialog_run (GTK_DIALOG (dialog));
 		gtk_widget_destroy (dialog);
-		g_error_free (error);
+		g_clear_error (&error);
 		g_strfreev (argv);
 		
 		/* Free the gchar fields of search_command structure. */
@@ -1760,8 +1760,8 @@ spawn_search_command (GSearchWindow * gsearch,
 		
 		gsearch->command_details->command_status = RUNNING; 
 		gsearch->is_search_results_single_click_to_activate = FALSE;
-		gsearch->search_results_pixbuf_hash_table = g_hash_table_new (g_str_hash, g_str_equal);
-		gsearch->search_results_filename_hash_table = g_hash_table_new (g_str_hash, g_str_equal);
+		gsearch->search_results_pixbuf_hash_table = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, g_object_unref);
+		gsearch->search_results_filename_hash_table = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
 	
 		/* Get value of nautilus date_format key */
 		gsearch->search_results_date_format_string = gsearchtool_gconf_get_string ("/apps/nautilus/preferences/date_format");
@@ -1769,7 +1769,7 @@ spawn_search_command (GSearchWindow * gsearch,
 		/* Get value of nautilus click behaivor (single or double click to activate items) */
 		click_to_activate_pref = gsearchtool_gconf_get_string ("/apps/nautilus/preferences/click_policy");
 		
-		if (strncmp (click_to_activate_pref, "single", 6) == 0) { 
+		if (click_to_activate_pref != NULL && strncmp (click_to_activate_pref, "single", 6) == 0) { 
 			/* Format name column for single click to activate items */
 			gsearch->is_search_results_single_click_to_activate = TRUE;		
 			g_object_set (gsearch->search_results_name_cell_renderer,
@@ -2277,11 +2277,10 @@ static void
 gsearchtool_init_stock_icons (void)
 {
 	GtkIconFactory * factory;
-	GtkIconSize gsearchtool_icon_size;
 
-	gsearchtool_icon_size = gtk_icon_size_register ("panel-menu",
-							GNOME_SEARCH_TOOL_DEFAULT_ICON_SIZE,
-							GNOME_SEARCH_TOOL_DEFAULT_ICON_SIZE);
+	gtk_icon_size_register ("panel-menu",
+				GNOME_SEARCH_TOOL_DEFAULT_ICON_SIZE,
+				GNOME_SEARCH_TOOL_DEFAULT_ICON_SIZE);
 
 	factory = gtk_icon_factory_new ();
 	gtk_icon_factory_add_default (factory);
@@ -2544,8 +2543,8 @@ gsearchtool_ui_manager (GSearchWindow * gsearch)
 	                                                                          "/PopupMenu/SaveResultsAs");
 }
 
-static GtkWidget *
-gsearch_app_create (GSearchWindow * gsearch)
+static void
+gsearch_window_init (GSearchWindow * gsearch)
 {
 	GtkTargetEntry drag_types[] = {{ "text/uri-list", 0, 0 }};
 	gchar * locale_string;
@@ -2732,14 +2731,12 @@ gsearch_app_create (GSearchWindow * gsearch)
 		GTK_WIDGET (gnome_entry_gtk_entry (GNOME_ENTRY (gsearch->name_contains_entry)))); 
  
 	gtk_window_set_default (GTK_WINDOW (gsearch->window), gsearch->find_button);
-	
-	return gsearch->window;
 }
 
 static void
 gsearch_window_finalize (GObject * object)
 {
-        parent_class->finalize (object);
+        G_OBJECT_CLASS (gsearch_window_parent_class)->finalize (object);
 }
 
 static void
@@ -2748,29 +2745,6 @@ gsearch_window_class_init (GSearchWindowClass * klass)
 	GObjectClass * object_class = (GObjectClass *) klass;
 
 	object_class->finalize = gsearch_window_finalize;
-	parent_class = g_type_class_peek_parent (klass);
-}
-
-GType
-gsearch_window_get_type (void)
-{
-	static GType object_type = 0;
-
-	if (!object_type) {
-		static const GTypeInfo object_info = {
-			sizeof (GSearchWindowClass),
-			NULL,
-			NULL,
-			(GClassInitFunc) gsearch_window_class_init,
-			NULL,
-			NULL,
-			sizeof (GSearchWindow),
-			0,
-			(GInstanceInitFunc) gsearch_app_create
-		};
-		object_type = g_type_register_static (GTK_TYPE_WINDOW, "GSearchWindow", &object_info, 0);
-	}
-	return object_type;
 }
 
 int
@@ -2779,7 +2753,6 @@ main (int argc,
 {
 	GSearchWindow * gsearch;
 	GOptionContext * context;
-	GnomeProgram * program;
 	GnomeClient * client;
 	GtkWidget * window;
 
@@ -2794,12 +2767,12 @@ main (int argc,
 	g_option_context_parse (context, &argc, &argv, NULL);
 	g_option_context_free (context);
 
-	program = gnome_program_init ("gnome-search-tool", 
-	                              VERSION,
-	                              LIBGNOMEUI_MODULE,
-	                              argc, argv,
-	                              GNOME_PARAM_APP_DATADIR, DATADIR,
-	                              NULL);
+	gnome_program_init ("gnome-search-tool", 
+	                    VERSION,
+	                    LIBGNOMEUI_MODULE,
+	                    argc, argv,
+	                    GNOME_PARAM_APP_DATADIR, DATADIR,
+	                    NULL);
 
 	g_set_application_name (_("Search for Files"));
 	gtk_window_set_default_icon_name (GNOME_SEARCH_TOOL_ICON);

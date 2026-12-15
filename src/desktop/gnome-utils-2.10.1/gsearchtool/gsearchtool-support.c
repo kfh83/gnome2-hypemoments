@@ -126,10 +126,10 @@ gsearchtool_gconf_get_list (const gchar * key)
 	GError * error = NULL;
 	GSList * result;
 
-	g_return_val_if_fail (key != NULL, FALSE);
+	g_return_val_if_fail (key != NULL, NULL);
 	
 	client = gsearchtool_gconf_client_get_global ();
-	g_return_val_if_fail (client != NULL, FALSE);
+	g_return_val_if_fail (client != NULL, NULL);
 	
 	result = gconf_client_get_list (client, key, GCONF_VALUE_STRING, &error);
 	
@@ -367,11 +367,15 @@ compare_regex (const gchar * regex,
 		return TRUE;
 	}
 	
-	regcomp (&regexec_pattern, regex, REG_NOSUB);
+	if (regcomp (&regexec_pattern, regex, REG_NOSUB) != 0) {
+		return FALSE;
+	}
 	
 	if (regexec (&regexec_pattern, string, 0, 0, 0) != REG_NOMATCH) {
+		regfree (&regexec_pattern);
 		return TRUE;
 	}
+	regfree (&regexec_pattern);
 	return FALSE;
 }
 
@@ -504,7 +508,7 @@ get_readable_date (const gchar * format_string,
 			       file_time->tm_year + 1900);
 	
 	today = g_date_new ();
-	g_date_set_time (today, time (NULL));
+	g_date_set_time_t (today, time (NULL));
 
 	file_date_age = g_date_get_julian (today) - g_date_get_julian (file_date);
 	 
@@ -702,7 +706,7 @@ get_file_type_for_mime_type (const gchar * file,
 			}
 		}
 		
-		if (g_file_test (absolute_symlink, G_FILE_TEST_EXISTS) != TRUE) {
+		if (absolute_symlink == NULL || g_file_test (absolute_symlink, G_FILE_TEST_EXISTS) != TRUE) {
                        if ((g_ascii_strcasecmp (mime, "x-special/socket") != 0) &&
                            (g_ascii_strcasecmp (mime, "x-special/fifo") != 0)) {
 				gnome_vfs_file_info_unref (file_info);
@@ -750,12 +754,19 @@ get_file_pixbuf_for_mime_type (GHashTable * hash,
 					       NULL, mime, 0, NULL);
 	}
 	
+	if (icon_name == NULL) {
+		icon_name = g_strdup (ICON_THEME_REGULAR_ICON);
+	}
+
 	pixbuf = (GdkPixbuf *) g_hash_table_lookup (hash, icon_name);
 	
 	if (pixbuf == NULL) {
 		pixbuf = gtk_icon_theme_load_icon (gtk_icon_theme_get_default (), icon_name, 
 		                                   ICON_SIZE, 0, NULL);
-		g_hash_table_insert (hash, &icon_name, pixbuf);
+		if (pixbuf != NULL) {
+			g_hash_table_insert (hash, icon_name, pixbuf);
+			icon_name = NULL;
+		}
 	}
 						  
 	g_free (icon_name);
@@ -850,7 +861,7 @@ open_file_with_application (GtkWidget * window,
 			uri = gnome_vfs_get_uri_from_local_path (file);
 			uris = g_list_append (uris, uri);
 			
-			if (!g_file_test (desktop_file, G_FILE_TEST_EXISTS)) {
+			if (desktop_file == NULL || !g_file_test (desktop_file, G_FILE_TEST_EXISTS)) {
 				result = (gnome_vfs_mime_application_launch (application, uris) == GNOME_VFS_OK);
 			}
 			else {
@@ -870,7 +881,9 @@ open_file_with_application (GtkWidget * window,
 						g_error_free (error);
 					}
 				}
-				gnome_desktop_item_unref (ditem);
+				if (ditem != NULL) {
+					gnome_desktop_item_unref (ditem);
+				}
 			}
 			gnome_vfs_mime_application_free (application);
 			g_list_free (uris);
@@ -878,6 +891,9 @@ open_file_with_application (GtkWidget * window,
 
 			return result;
 		}
+	}
+	else if (application) {
+		gnome_vfs_mime_application_free (application);
 	}
 	return FALSE;
 }

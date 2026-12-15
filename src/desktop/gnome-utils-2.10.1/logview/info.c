@@ -86,7 +86,6 @@ LogInfo (GtkAction *action, GtkWidget *callback_data)
 static void
 RepaintLogInfo (LogviewWindow *window, GtkWidget *label)
 {
-   char *utf8;
    gchar *info_string, *size, *modified, *start_date, *last_date, *num_lines, *tmp, *size_tmp;
    
    if (!window->curlog)

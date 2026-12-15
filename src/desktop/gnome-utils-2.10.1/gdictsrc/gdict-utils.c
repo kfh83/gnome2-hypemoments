@@ -10,6 +10,7 @@
 
 
 #include <gtk/gtk.h>
+#include "gdict-utils.h"
 
 GtkWidget *
 gdict_label_new_with_stock_image (const gchar* text, const gchar* stock_id, GtkWidget* parent)
@@ -132,4 +133,5 @@ gdict_add_atk_relation (GtkWidget *obj1, GtkWidget *obj2, AtkRelationType rel_ty
 	atk_relation_set_add (relation_set, relation);
 
 	g_object_unref (G_OBJECT (relation));
+	g_object_unref (G_OBJECT (relation_set));
 }

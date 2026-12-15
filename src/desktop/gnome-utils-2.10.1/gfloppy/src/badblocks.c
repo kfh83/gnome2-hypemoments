@@ -29,6 +29,8 @@
 #include <fcntl.h>
 #include <signal.h>
 #include <stdio.h>
+#include <unistd.h>
+#include <sys/ioctl.h>
 
 #ifdef HAVE_LINUX_FD_H
 #include <linux/fd.h>
@@ -58,29 +60,14 @@ print_status (void)
 	g_free (msg);
 }
 
-static void
-alarm_intr (int alnum)
-{
-	signal (SIGALRM, alarm_intr);
-	alarm(1);
-
-	if (!num_blocks)
-		return;
-
-	print_status ();
-}
-
-/*
- * Perform a test of a block; return the number of blocks readable/writeable.
- */
 static long do_test (int dev, char * buffer, int try, unsigned long block_size,
 		     unsigned long current_block)
 {
 	long got;
+	ext2_loff_t offset = (ext2_loff_t) current_block * (ext2_loff_t) block_size;
 
 	/* Seek to the correct loc. */
-	if (ext2fs_llseek (dev, (ext2_loff_t) current_block * block_size,
-			   SEEK_SET) != (ext2_loff_t) current_block * block_size)
+	if (ext2fs_llseek (dev, offset, SEEK_SET) != offset)
 		fd_print (internal_floppy, MSG_MESSAGE, _("Internal Error: Unable to seek to the correct location."));
 
 	/* Try the read */
@@ -150,7 +137,7 @@ test_ro (int dev, unsigned long blocks_count,
 			currently_testing++;
 
 			/* We don't cast to a gpointer due to alignement purposes */
-			p = malloc (sizeof (unsigned long));
+			p = g_malloc (sizeof (unsigned long));
 			*p = currently_testing;
 
 			internal_floppy->badblocks_list = g_list_append (internal_floppy->badblocks_list, (gpointer) p);
@@ -169,73 +156,6 @@ test_ro (int dev, unsigned long blocks_count,
 
 	return g_list_length (internal_floppy->badblocks_list);
 }
-
-#if 0
-static void test_rw (GFloppy *floppy, int dev,
-		     unsigned long blocks_count,
-		     unsigned long block_size,
-		     unsigned long from_count)
-{
-	int i;
-	char * buffer;
-	unsigned char pattern[] = {0xaa, 0x55, 0xff, 0x00};
-
-	buffer = malloc (2 * block_size);
-	if (!buffer)
-	{
-		com_err (program_name, ENOMEM, "while allocating buffers");
-		exit (1);
-	}
-
-	flush_bufs (dev, 0);
-
-	for (i = 0; i < sizeof (pattern); i++) {
-		memset (buffer, pattern[i], block_size);
-		num_blocks = blocks_count;
-		currently_testing = from_count;
-		for (;
-		     currently_testing < blocks_count;
-		     currently_testing++)
-		{
-			if (ext2fs_llseek (dev, (ext2_loff_t) currently_testing *
-					   block_size, SEEK_SET) !=
-			    (ext2_loff_t) currently_testing * block_size)
-				com_err (program_name, errno,
-					 "during seek on block %d",
-					 currently_testing);
-			write (dev, buffer, block_size);
-		}
-		num_blocks = 0;
-		alarm (0);
-
-		flush_bufs (dev, 1);
-
-		num_blocks = blocks_count;
-		currently_testing = from_count;
-
-		for (;
-		     currently_testing < blocks_count;
-		     currently_testing++)
-		{
-			if (ext2fs_llseek (dev, (ext2_loff_t) currently_testing *
-					   block_size, SEEK_SET) !=
-			    (ext2_loff_t) currently_testing * block_size)
-				com_err (program_name, errno,
-					 "during seek on block %d",
-					 currently_testing);
-
-			if (read (dev, buffer + block_size, block_size) < block_size)
-				fprintf (out, "%ld\n", currently_testing);
-			else if (memcmp (buffer, buffer + block_size, block_size))
-				fprintf (out, "%ld\n", currently_testing);
-		}
-		num_blocks = 0;
-		alarm (0);
-
-		flush_bufs (dev, 0);
-	}
-}
-#endif
 
 gint
 check_badblocks (GFloppy *floppy)
@@ -267,14 +187,6 @@ check_badblocks (GFloppy *floppy)
 		return -1;
 	}
 
-
-#if 0
-	/* We don't even want to think about rw anymore */
-	if (w_flag)
-		test_rw (floppy, dev, blocks_count, block_size, from_count);
-	else
-		test_ro (floppy, dev, blocks_count, block_size, from_count);
-#endif
 
 	internal_floppy->badblocks_list = NULL;
 	test_ro (dev, blocks_count, block_size, from_count);

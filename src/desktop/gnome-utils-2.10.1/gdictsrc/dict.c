@@ -90,12 +90,12 @@ void dict_res_destroy (dict_res_t *res)
 
 static int dict_write (dict_context_t *context, GString *str) 
 {
-    int res;
+    GIOStatus res;
     gsize amt;
 
-    res = g_io_channel_write(context->channel, str->str, str->len, &amt);
+    res = g_io_channel_write_chars (context->channel, str->str, str->len, &amt, NULL);
 
-    if (res != G_IO_ERROR_NONE)
+    if (res != G_IO_STATUS_NORMAL)
 	return -1;
     else
 	return 0;
@@ -138,9 +138,9 @@ dict_command_done (dict_command_t *command)
 static int 
 cycle_buffer (dict_context_t *context) 
 {
-    gsize amt_read;
-    int res;
-    GIOChannelError chanerr;
+    gsize amt_read = 0;
+    GIOStatus res;
+    GError *err = NULL;
 
     if (!context->channel)
 	return -1;
@@ -152,19 +152,21 @@ cycle_buffer (dict_context_t *context)
         context->write_ptr -= context->read_ptr - context->read_buf;
         context->read_ptr = context->read_buf;
         
-        res = g_io_channel_read (context->channel, context->write_ptr,
-                                 context->read_buf + READ_BUF_LEN 
-				 - context->write_ptr, 
-                                 &amt_read);
+        res = g_io_channel_read_chars (context->channel, context->write_ptr,
+                                       context->read_buf + READ_BUF_LEN 
+				       - context->write_ptr, 
+                                       &amt_read, &err);
         
-        if (res == G_IO_ERROR_AGAIN)
+        if (res == G_IO_STATUS_AGAIN)
 	    context->read_cycle_done = TRUE;
-	else if (res == G_IO_ERROR_UNKNOWN) {
-		chanerr = g_io_channel_error_from_errno(errno);
-		if (chanerr == G_IO_CHANNEL_ERROR_PIPE || G_IO_CHANNEL_ERROR_FAILED)
-			context->channel = NULL;
+	else if (res == G_IO_STATUS_ERROR) {
+		if (err != NULL &&
+		    (err->code == G_IO_CHANNEL_ERROR_PIPE ||
+		     err->code == G_IO_CHANNEL_ERROR_FAILED))
+			dict_disconnect (context);
+		g_clear_error (&err);
 		return -1;
-        } else if (res != G_IO_ERROR_NONE)
+        } else if (res != G_IO_STATUS_NORMAL)
 	    return -1;
 
         context->write_ptr += amt_read;
@@ -819,6 +821,8 @@ int dict_connect (dict_context_t *context)
 	return -1;
     
     context->channel = g_io_channel_unix_new (sock_fd);
+    g_io_channel_set_encoding (context->channel, NULL, NULL);
+    g_io_channel_set_buffered (context->channel, FALSE);
     context->source_id = 
 	g_io_add_watch (context->channel, G_IO_IN | G_IO_ERR, 
 			dict_data_notify, context);
@@ -842,7 +846,7 @@ void dict_disconnect (dict_context_t *context)
     }
 
     if (context->channel != NULL) {
-	    g_io_channel_close (context->channel);
+	    g_io_channel_shutdown (context->channel, FALSE, NULL);
 	    g_io_channel_unref (context->channel);
 	    context->channel = NULL;
     }
@@ -924,8 +928,8 @@ dict_command_t *dict_match_command_new (char *db, char *strategy,
     if (!strategy) strategy = ".";
     
     command->cmd_string = g_string_new (NULL);
-    g_string_sprintf (command->cmd_string, "MATCH %s %s \"%s\"\r\n", 
-                      db, strategy, word);
+    g_string_printf (command->cmd_string, "MATCH %s %s \"%s\"\r\n", 
+                     db, strategy, word);
     
     command->cmd = C_MATCH;
     command->state = S_GROUND;
@@ -955,7 +959,7 @@ dict_command_t *dict_define_command_new (char *db, char *word)
     if (!db) db = "!";
     
     command->cmd_string = g_string_new (NULL);
-    g_string_sprintf(command->cmd_string, "DEFINE %s \"%s\"\r\n", db, word);
+    g_string_printf(command->cmd_string, "DEFINE %s \"%s\"\r\n", db, word);
     
     command->cmd = C_DEFINE;
     command->state = S_GROUND;

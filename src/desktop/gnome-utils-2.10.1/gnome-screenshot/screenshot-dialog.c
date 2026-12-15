@@ -42,7 +42,6 @@ on_preview_expose_event (GtkWidget      *drawing_area,
 {
   ScreenshotDialog *dialog = data;
   GdkPixbuf *pixbuf = NULL;
-  gboolean free_pixbuf = FALSE;
 
   /* Stolen from GtkImage.  I really should just make the drawing area an
    * image some day */
@@ -62,7 +61,6 @@ on_preview_expose_event (GtkWidget      *drawing_area,
 				      (GtkIconSize) -1,
 				      drawing_area,
 				      "gtk-image");
-      free_pixbuf = TRUE;
       gtk_icon_source_free (source);
     }
   else
@@ -142,7 +140,7 @@ drag_data_get (GtkWidget          *widget,
 				  screenshot_save_get_filename ());
 	gtk_selection_data_set (selection_data,
 				selection_data->target,
-				8, string, strlen (string)+1);
+				8, (const guchar *) string, strlen (string)+1);
 	g_free (string);
 }
 

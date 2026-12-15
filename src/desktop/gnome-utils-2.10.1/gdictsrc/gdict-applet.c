@@ -16,6 +16,7 @@
 
 #include <gtk/gtk.h>
 #include <glib/gi18n.h>
+#include <libgnome/gnome-help.h>
 #include <panel-applet.h>
 
 #include "gdict-app.h"
@@ -23,6 +24,7 @@
 #include "gdict-applet.h"
 #include "gdict-pref.h"
 #include "gdict-pref-dialog.h"
+#include "gdict-utils.h"
 
 static const gchar *tooltip_str = N_("Lookup words in an online dictionary");
 
@@ -41,8 +43,10 @@ entry_activate_cb (GtkEntry *entry, gpointer data)
   gtk_window_move (GTK_WINDOW (gdict), gdict->x, gdict->y);
   gtk_window_present (GTK_WINDOW (gdict));
     
-  if (text==NULL || *text == 0)
+  if (text==NULL || *text == 0) {
+    g_free (text);
     return;
+  }
 
   gtk_editable_delete_text (GTK_EDITABLE (entry), 0, -1);
   if (gdict->search_type == SEARCH_TYPE_REGULAR)
@@ -71,7 +75,6 @@ static gboolean
 image_clicked (GtkWidget *w, GdkEventButton *event, gpointer data)
 {
   GDictApplet *applet = data;
-  BonoboUIComponent *component;
 
   if (event->button == 3 || event->button ==2) {
     gtk_propagate_event (GTK_WIDGET(applet->applet_widget), (GdkEvent *) event);
@@ -86,6 +89,7 @@ image_clicked (GtkWidget *w, GdkEventButton *event, gpointer data)
     }
     else
       entry_activate_cb (GTK_ENTRY(applet->entry_widget), applet);
+    g_free (text);
   } else
     entry_activate_cb (GTK_ENTRY(applet->entry_widget), applet);
 
@@ -99,14 +103,14 @@ lookup_button_drag_cb (GtkWidget *widget, GdkDragContext *context, gint x, gint 
   GDictApplet *applet = data;
   gchar *text;
   
-  text = gtk_selection_data_get_text (sd);
+  text = (gchar *) gtk_selection_data_get_text (sd);
   
   if (text && *text) {
     gtk_entry_set_text (GTK_ENTRY (applet->entry_widget), text);
     gtk_window_set_focus_on_map (GTK_WINDOW (applet->gdict), TRUE);
     entry_activate_cb (GTK_ENTRY (applet->entry_widget), applet);
-    g_free (text);
   }
+  g_free (text);
 }
 
 static void
@@ -250,8 +254,10 @@ text_received (GtkClipboard *clipboard, const gchar *text, gpointer data)
   lookup_text = g_strdup_printf ("%s", text);
   g_strstrip (lookup_text);
   
-  if (*lookup_text == 0)
+  if (*lookup_text == 0) {
+    g_free (lookup_text);
     return;
+  }
 
   gtk_entry_set_text (GTK_ENTRY (applet->entry_widget), text);
   entry_activate_cb (GTK_ENTRY (applet->entry_widget), applet);
@@ -353,8 +359,6 @@ gdict_applet_new (PanelApplet *parent_applet)
   GDictApplet *applet;
   GDictWindow *gdict;
   GtkWidget *window;
-  BonoboUIComponent *component;
-  GtkIconInfo *icon_info;
 
   applet = g_new0 (GDictApplet, 1);
 
@@ -397,8 +401,6 @@ gdict_applet_new (PanelApplet *parent_applet)
 
   /* server will be contacted when an action is performed */
   gdict->context = NULL;
-  
-  component = panel_applet_get_popup_component (PANEL_APPLET(applet->applet_widget));
   
   g_signal_connect (G_OBJECT (applet->applet_widget), "size_allocate",
         G_CALLBACK (size_allocate_cb), applet);

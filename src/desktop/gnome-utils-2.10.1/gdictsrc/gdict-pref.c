@@ -151,6 +151,7 @@ gdict_is_gconf_key_writable (GDictWindow *gdict, gchar *key)
     full_key = g_strdup_printf (GCONF_PATH, key);
 
   is_writable = gconf_client_key_is_writable (gdict_get_gconf_client (), full_key, NULL);
+  g_free (full_key);
   return is_writable;
 }
 
@@ -168,7 +169,10 @@ database_changed_cb (GConfClient *client, guint id, GConfEntry *entry, gpointer 
 {
   GDictWindow *gdict = data;
   GConfValue *value = gconf_entry_get_value (entry);
- 
+
+  if (!value || value->type != GCONF_VALUE_STRING)
+    return;
+
   g_free (gdict->pref->database);   
   gdict->pref->database = g_strdup (gconf_value_get_string (value));
 }
@@ -178,7 +182,10 @@ strat_changed_cb (GConfClient *client, guint id, GConfEntry *entry, gpointer dat
 {
   GDictWindow *gdict = data;
   GConfValue *value = gconf_entry_get_value (entry);
-    
+
+  if (!value || value->type != GCONF_VALUE_STRING)
+    return;
+
   g_free (gdict->pref->dfl_strat);   
   gdict->pref->dfl_strat = g_strdup (gconf_value_get_string (value));
 }
@@ -188,7 +195,10 @@ smart_changed_cb (GConfClient *client, guint id, GConfEntry *entry, gpointer dat
 {
   GDictWindow *gdict = data;
   GConfValue *value = gconf_entry_get_value (entry);
-    
+
+  if (!value || value->type != GCONF_VALUE_BOOL)
+    return;
+
   gdict->pref->smart = gconf_value_get_bool (value);
 }
 
@@ -222,8 +232,6 @@ gdict_window_store_position (GDictWindow *gdict)
 static void 
 gdict_pref_load (GDictWindow *gdict, GDictPref *pref)
 {
-  GError *error = NULL;
-
   gconf_client_add_dir(gdict_get_gconf_client (), "/apps/gnome-dictionary", GCONF_CLIENT_PRELOAD_NONE, NULL);
     
   if (pref->server != NULL)
@@ -250,9 +258,9 @@ gdict_pref_load (GDictWindow *gdict, GDictPref *pref)
   if (!pref->port)
     pref->port = 2628;
   if (!pref->database)
-    pref->database = "!";
+    pref->database = g_strdup ("!");
   if (!pref->dfl_strat)
-    pref->dfl_strat = "lev";
+    pref->dfl_strat = g_strdup ("lev");
 }
 
 GDictPref *

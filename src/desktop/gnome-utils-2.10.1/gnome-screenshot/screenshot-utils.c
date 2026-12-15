@@ -161,7 +161,7 @@ get_utf8_property (Window  xwindow,
       return NULL;
     }
 
-  if (!g_utf8_validate (val, nitems, NULL))
+  if (!g_utf8_validate ((const gchar *) val, nitems, NULL))
     {
       g_warning ("Property %s contained invalid UTF-8\n",
 		 gdk_x11_get_xatom_name (atom));
@@ -169,7 +169,7 @@ get_utf8_property (Window  xwindow,
       return NULL;
     }
   
-  retval = g_strndup (val, nitems);
+  retval = g_strndup ((const gchar *) val, nitems);
   
   XFree (val);
   
@@ -274,7 +274,7 @@ static Window
 find_toplevel_window (Window xid)
 {
   Window root, parent, *children;
-  int nchildren;
+  unsigned int nchildren;
 
   do
     {
@@ -284,6 +284,9 @@ find_toplevel_window (Window xid)
 	  g_warning ("Couldn't find window manager window");
 	  return None;
 	}
+
+      if (children != NULL)
+	XFree (children);
 
       if (root == parent)
 	return xid;
@@ -363,22 +366,22 @@ look_for_hint_helper (Window    xid,
   Atom actual_type;
   int actual_format;
   gulong nitems, bytes_after;
-  gulong *prop;
+  gulong *prop = NULL;
   Window root, parent, *children, window;
-  int nchildren, i;
+  unsigned int nchildren, i;
 
   if (XGetWindowProperty (GDK_DISPLAY (), xid, property, 0, 1,
 			  False, AnyPropertyType, &actual_type,
 			  &actual_format, &nitems, &bytes_after,
 			  (gpointer) &prop) == Success
-      && prop != NULL && actual_format == 32 && prop[0] == NormalState)
+      && prop != NULL)
     {
-      if (prop != NULL)
-	{
-	  XFree (prop);
-	}
+      gboolean found = (actual_format == 32 && nitems > 0 && prop[0] == NormalState);
 
-      return xid;
+      XFree (prop);
+
+      if (found)
+	return xid;
     }
 
   if (depth < MAXIMUM_WM_REPARENTING_DEPTH)

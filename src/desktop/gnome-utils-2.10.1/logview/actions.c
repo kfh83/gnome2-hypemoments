@@ -22,6 +22,7 @@
 #include <glib/gi18n.h>
 #include "actions.h"
 #include "logview.h"
+#include "misc.h"
 #include <string.h>
 #include <regex.h>
 
@@ -273,7 +274,7 @@ read_actions_db (char *filename, GList **db)
       g_snprintf (buffer, sizeof (buffer),
 		  _("Cannot open action data base <%s>! Open failed."), 
 		  filename);
-      ShowErrMessage (buffer);
+      ShowErrMessage (NULL, buffer, NULL);
       return(-1);
     }
 
@@ -306,7 +307,7 @@ read_actions_db (char *filename, GList **db)
       tok = strtok (c1, DELIM);
       if (tok == NULL)
 	{
-	  ShowErrMessage (_("Error parsing actions data base"));
+	  ShowErrMessage (NULL, _("Error parsing actions data base"), NULL);
 	  free_actions_db (db);
 	  return (-1);
 	}
@@ -319,7 +320,7 @@ read_actions_db (char *filename, GList **db)
 	item->log_name = g_strdup (tok);
       else
 	{
-	  ShowErrMessage (_("Error parsing actions data base"));
+	  ShowErrMessage (NULL, _("Error parsing actions data base"), NULL);
 	  free_actions_db (db);
 	  return (-1);
 	}
@@ -330,7 +331,7 @@ read_actions_db (char *filename, GList **db)
 	item->process = g_strdup (tok);
       else
 	{
-	  ShowErrMessage (_("Error parsing actions data base"));
+	  ShowErrMessage (NULL, _("Error parsing actions data base"), NULL);
 	  free_actions_db (db);
 	  return (-1);
 	}
@@ -341,7 +342,7 @@ read_actions_db (char *filename, GList **db)
 	item->message = g_strdup (tok);
       else
 	{
-	  ShowErrMessage (_("Error parsing actions data base"));
+	  ShowErrMessage (NULL, _("Error parsing actions data base"), NULL);
 	  free_actions_db (db);
 	  return (-1);
 	}
@@ -352,7 +353,7 @@ read_actions_db (char *filename, GList **db)
 	item->description = g_strdup (tok);
       else
 	{
-	  ShowErrMessage (_("Error parsing actions data base"));
+	  ShowErrMessage (NULL, _("Error parsing actions data base"), NULL);
 	  free_actions_db (db);
 	  return (-1);
 	}
@@ -363,7 +364,7 @@ read_actions_db (char *filename, GList **db)
 	item->action = g_strdup (tok);
       else
 	{
-	  ShowErrMessage (_("Error parsing actions data base"));
+	  ShowErrMessage (NULL, _("Error parsing actions data base"), NULL);
 	  free_actions_db (db);
 	  return (-1);
 	}
@@ -397,7 +398,7 @@ write_actions_db (char *filename, GList *db)
   fp = fopen (filename, "w");
   if (fp == NULL)
     {
-      ShowErrMessage (_("Can't write to actions database!"));
+      ShowErrMessage (NULL, _("Can't write to actions database!"), NULL);
       return FALSE;
     }
   
@@ -457,7 +458,6 @@ exec_action_in_db (Log *log, LogLine *line, GList *db)
   regex_t preg;
   regmatch_t matches[MAX_NUM_MATCHES];
   int doesnt_match;
-  pid_t pid;
 
   /* Search for daemon in our list */
   for (item = db; item != NULL; item = item->next)
@@ -496,7 +496,7 @@ exec_action_in_db (Log *log, LogLine *line, GList *db)
         gchar *err_msg;
 
         err_msg = g_strdup_printf (_("Error while executing specified action: %s"), error->message);
-        ShowErrMessage (err_msg);
+        ShowErrMessage (NULL, err_msg, NULL);
 
         g_free (err_msg);
         g_error_free(error);
@@ -518,7 +518,7 @@ add_actions_entry_cb (GtkWidget *widget, gpointer data)
 
   action = g_new (Action, 1);
   
-  g_snprintf (action->tag, sizeof (action->tag), _("<empty>"));
+  g_snprintf (action->tag, sizeof (action->tag), "%s", _("<empty>"));
   action->log_name = g_strdup (_("log name regexp"));
   action->process = g_strdup (_("process regexp"));
   action->message = g_strdup (_("message regexp"));

@@ -22,6 +22,10 @@
 
 #include <glib/gi18n.h>
 #include <fcntl.h>
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+#include <sys/ioctl.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
 
@@ -167,37 +171,6 @@ make_mke2fs_cmd_args (GFloppy     *floppy,
 
 	return args;
 
-#if 0
-	char *retval = NULL;
-	char *bad_block_flag;
-
-	if (floppy->quick_format)
-		bad_block_flag = "";
-	else
-		bad_block_flag = "-c ";
-
-	switch (floppy->size) {
-	case 0:
-		/* 1.44 m */
-		retval = g_strconcat (floppy->mke2fs_cmd, " -b 2880 ", bad_block_flag, floppy->device, NULL);
-		break;
-	case 1:
-		/* 1.2 m */
-		retval = g_strconcat (floppy->mke2fs_cmd, " -b 2160 ", bad_block_flag, floppy->device, NULL);
-		break;
-	case 2:
-		/* 720 k */
-		retval = g_strconcat (floppy->mke2fs_cmd, " -b 1440 ", bad_block_flag, floppy->device, NULL);
-		break;
-	case 3:
-		/* 360 k */
-		retval = g_strconcat (floppy->mke2fs_cmd, " -b 720 ", bad_block_flag, floppy->device, NULL);
-		break;
-	default:
-		g_assert_not_reached ();
-	}
-	return retval;
-#endif
 }
 
 static gboolean
@@ -205,7 +178,7 @@ write_badblocks_file (GFloppy *floppy,
 		      char  **bb_filename)
 {
 	GIOChannel *ioc;
-	GIOStatus status;
+	GIOStatus status = G_IO_STATUS_NORMAL;
 	GList *l;
 	int fd;
 
@@ -222,11 +195,12 @@ write_badblocks_file (GFloppy *floppy,
 		char *buf = g_strdup_printf ("%lu\n", *((unsigned long *) l->data));
 		status = g_io_channel_write_chars (ioc, buf, strlen (buf), NULL, NULL);
 		g_free (buf);
+		if (status != G_IO_STATUS_NORMAL)
+			break;
 	}
 
 	g_io_channel_shutdown (ioc, TRUE, NULL);
 	g_io_channel_unref (ioc);
-	close (fd);
 
 	if (status != G_IO_STATUS_NORMAL) {
 		unlink (*bb_filename);
@@ -250,8 +224,8 @@ badblocks_check_cleanup (GFloppy *floppy,
 	unlink (bb_filename);
 	g_free (bb_filename);
 
-	g_list_foreach (floppy->badblocks_list, (GFunc) g_free, NULL);
-	g_list_free (floppy->badblocks_list);
+	g_list_free_full (floppy->badblocks_list, g_free);
+	floppy->badblocks_list = NULL;
 }
 
 
@@ -336,7 +310,7 @@ execute_fs_creation_cmd (GFloppy           *floppy,
 		if ((type != CMD_MKE2FS || has_real_err_output) &&
 		     strlen (err_output) > 0) {
 			msg = g_strdup_printf (_("The filesystem creation utility (%s) reported the following errors:\n\n%s (%d)"),
-					       (char *)args->pdata[0], err_output, strlen (err_output)); // FIXME:
+					       (char *)args->pdata[0], err_output, (int) strlen (err_output)); // FIXME:
 			fd_print (floppy, MSG_ERROR, msg);
 			g_free (msg);
 
@@ -585,7 +559,7 @@ test_floppy_device (char *device)
 
 	ioctl (fd, FDRESET, NULL);
 	if (ioctl (fd, FDGETDRVTYP, name) == 0) {
-		if (name && strcmp(name,"(null)")) {
+		if (name[0] != '\0' && strcmp (name, "(null)") != 0) {
 			if (ioctl(fd, FDPOLLDRVSTAT, &ds) == 0 && ds.track >= 0)
 				retval = GFLOPPY_DEVICE_OK;
 			else

@@ -19,9 +19,12 @@
     ---------------------------------------------------------------------- */
 
 
+#include <ctype.h>
+#include <string.h>
 #include <gtk/gtkwidget.h>
 #include <gtk/gtkwindow.h>
 #include <gconf/gconf-client.h>
+#include "logrtns.h"
 #include "userprefs.h"
 #include <sys/stat.h>
 
@@ -43,7 +46,7 @@ char * parse_syslog(gchar * syslog_file) {
 	}
 	cline = cbuf;
 	while (fgets(cline, sizeof(cbuf) - (cline - cbuf), cf) != NULL) {
-		for (p = cline; isspace(*p); ++p);
+		for (p = cline; isspace((unsigned char) *p); ++p);
 		if (*p == '\0' || *p == '#')
 			continue;
 		for (;*p && !strchr("\t ", *p); ++p);
@@ -56,9 +59,11 @@ char * parse_syslog(gchar * syslog_file) {
 			/* remove trailing newline */
 			if (logfile[strlen(logfile)-1] == '\n')
 				logfile[strlen(logfile)-1] = '\0';
+			fclose (cf);
 			return logfile;
 		}
 	}
+	fclose (cf);
 	return logfile; 
 }
 

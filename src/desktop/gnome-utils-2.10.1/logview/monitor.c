@@ -22,6 +22,7 @@
 #include <gtk/gtk.h>
 #include "logview.h"
 #include "logrtns.h"
+#include "misc.h"
 #include "monitor.h"
 #include <libgnomevfs/gnome-vfs-ops.h>
 
@@ -91,7 +92,7 @@ mon_update_display (LogviewWindow *window)
 	   bold = TRUE;
    }
 
-   if (buffer_lines[0] != NULL) {
+   if (buffer_lines != NULL && buffer_lines[0] != NULL) {
 	   LogLine *line;
 	   int i;
 
@@ -142,17 +143,23 @@ mon_update_display (LogviewWindow *window)
 static void
 mon_format_line (char *buffer, int bufsize, LogLine *line)
 {
+    char *process, *message;
+
     if (line == NULL)
         return;
 
-    g_snprintf (buffer, bufsize, "%s/%s  %s:%s:%s %s %s", 
-		LocaleToUTF8 (g_strdup_printf ("%2d", line->date)),
-                LocaleToUTF8 (g_strdup_printf ("%2d", line->month+1)),
-		LocaleToUTF8 (g_strdup_printf ("%2d", line->hour)),
-                LocaleToUTF8 (g_strdup_printf ("%02d", line->min)), 
-                LocaleToUTF8 (g_strdup_printf ("%02d", line->sec)),
-		LocaleToUTF8 (line->process),
-                LocaleToUTF8 (line->message));
+    process = LocaleToUTF8 (line->process);
+    message = LocaleToUTF8 (line->message);
+    g_snprintf (buffer, bufsize, "%2d/%2d  %2d:%02d:%02d %s %s",
+		line->date,
+		line->month + 1,
+		line->hour,
+		line->min,
+		line->sec,
+		process,
+		message);
+    g_free (process);
+    g_free (message);
 }
 
 /* ----------------------------------------------------------------------

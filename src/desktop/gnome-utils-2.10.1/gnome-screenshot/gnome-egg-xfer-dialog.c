@@ -29,7 +29,6 @@
 #include <config.h>
 #include <string.h>
 #include "gnome-egg-xfer-dialog.h"
-#include "gnome-egg-xfer-dialog-icons.h"
 
 #include <gtk/gtkhbox.h>
 #include <gtk/gtklabel.h>
@@ -217,11 +216,7 @@ eel_gtk_label_make_bold (GtkLabel *label)
 static gint64
 eel_get_system_time (void)
 {
-	GTimeVal current_time;
-
-	g_get_current_time (&current_time);
-
-	return (gint64)current_time.tv_usec + (gint64)current_time.tv_sec * G_GINT64_CONSTANT (1000000);
+	return g_get_real_time ();
 }
 
 
@@ -430,8 +425,8 @@ gnome_egg_xfer_dialog_class_init (GnomeEggXferDialogClass *klass)
 	dialog_class->close = close_callback;
 
 	/* Load the jar pixbufs */
-	empty_jar_pixbuf = gdk_pixbuf_new_from_inline (-1, progress_jar_empty_icon, FALSE, NULL);
-	full_jar_pixbuf = gdk_pixbuf_new_from_inline (-1, progress_jar_full_icon, FALSE, NULL);
+	empty_jar_pixbuf = gdk_pixbuf_new_from_resource ("/org/gnome/screenshot/progress-jar-empty.png", NULL);
+	full_jar_pixbuf = gdk_pixbuf_new_from_resource ("/org/gnome/screenshot/progress-jar-full.png", NULL);
 	
 }
 

@@ -22,12 +22,16 @@
 #  include <config.h>
 #endif
 
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include <unistd.h>
 #include <fcntl.h>
 #include <gtk/gtk.h>
 #include <glib/gi18n.h>
 #include <gconf/gconf-client.h>
 #include <libgnome/gnome-help.h>
+#include <libgnomeui/gnome-help.h>
 #include <libgnomeui/gnome-ui-init.h>
 #include <glade/glade.h>
 
@@ -71,7 +75,7 @@ static void
 show_error_dialog (GtkWidget *parent, gchar *main, gchar *secondary)
 {
 	GtkWidget *dialog;
-	GtkDialogFlags flags;
+	GtkDialogFlags flags = 0;
 	
 	if (parent != NULL)
 		flags = GTK_DIALOG_MODAL;
@@ -300,7 +304,6 @@ init_devices (gpointer ctx)
 
 		if (ok_devices_present == 0) {
 			GtkWidget *toplevel;
-			GtkWidget *dialog;
 
 			/* FIXME: Let's assume that there's only a problem with /dev/fd0 */
 			switch (floppies[0].status) {
@@ -528,11 +531,10 @@ main (int argc, char *argv[])
 	GtkSizeGroup *size_group;
 	GSList *l;
 	gchar *label_text;
-        gint base_size;
 
 
 	/* This is for the libhal context, should we need it */
-	gpointer ctx;
+	gpointer ctx = NULL;
 
 	struct poptOption gfloppy_opts[] = {
 		{"device", '\0', POPT_ARG_STRING, NULL, 0, NULL, NULL},

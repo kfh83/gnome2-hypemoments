@@ -104,10 +104,10 @@ handle_transfer_ok (const GnomeVFSXferProgressInfo *progress_info,
       return 1;
     case GNOME_VFS_XFER_PHASE_READYTOGO:
       gnome_egg_xfer_dialog_set_operation_string
-	(transfer_info->progress_dialog,
+	(GNOME_EGG_XFER_DIALOG (transfer_info->progress_dialog),
 	 transfer_info->action_label);
       gnome_egg_xfer_dialog_set_total
-	(transfer_info->progress_dialog,
+	(GNOME_EGG_XFER_DIALOG (transfer_info->progress_dialog),
 	 progress_info->files_total,
 	 progress_info->bytes_total);
       return 1;
@@ -269,7 +269,8 @@ screenshot_xfer_uri (GnomeVFSURI *source_uri,
 				 GNOME_VFS_PRIORITY_DEFAULT,
 				 screenshot_async_xfer_progress, transfer_info,
 				 NULL, NULL);
-  gtk_main ();
+  if (result == GNOME_VFS_OK)
+    gtk_main ();
   remove_timeout (transfer_info);
   g_list_free (source_uri_list);
   g_list_free (target_uri_list);
@@ -277,6 +278,8 @@ screenshot_xfer_uri (GnomeVFSURI *source_uri,
   if (transfer_info->delete_target)
     ;/* try to delete the target, iff it started writing */
 
-  return GNOME_VFS_OK;
+  g_free (transfer_info);
+
+  return result;
 }
 

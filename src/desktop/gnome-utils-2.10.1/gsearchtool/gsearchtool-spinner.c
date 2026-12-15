@@ -40,8 +40,6 @@
 
 #define spinner_DEFAULT_TIMEOUT 200  /* Milliseconds Per Frame */
 
-#define GSEARCH_SPINNER_GET_PRIVATE(obj) (G_TYPE_INSTANCE_GET_PRIVATE((obj), GSEARCH_TYPE_SPINNER, GSearchSpinnerDetails))
-
 struct _GSearchSpinnerDetails {
 	GList        * image_list;
 	GdkPixbuf    * quiescent_pixbuf;
@@ -56,43 +54,15 @@ struct _GSearchSpinnerDetails {
 	gboolean       small_mode;
 };
 
-static void gsearch_spinner_class_init (GSearchSpinnerClass * class);
-static void gsearch_spinner_init (GSearchSpinner * spinner);
+typedef struct _GSearchSpinnerDetails GSearchSpinnerPrivate;
+
+G_DEFINE_TYPE_WITH_PRIVATE (GSearchSpinner, gsearch_spinner, GTK_TYPE_EVENT_BOX)
+
 static void gsearch_spinner_load_images (GSearchSpinner * spinner);
 static void gsearch_spinner_unload_images (GSearchSpinner * spinner);
 static void gsearch_spinner_remove_update_callback (GSearchSpinner * spinner);
 static void gsearch_spinner_theme_changed (GtkIconTheme * icon_theme,
                                            GSearchSpinner * spinner);
-
-static GObjectClass * parent_class = NULL;
-
-GType
-gsearch_spinner_get_type (void)
-{
-        static GType type = 0;
-
-        if (type == 0)
-        {
-                static const GTypeInfo our_info =
-                {
-                        sizeof (GSearchSpinnerClass),
-                        NULL, /* base_init */
-                        NULL, /* base_finalize */
-                        (GClassInitFunc) gsearch_spinner_class_init,
-                        NULL,
-                        NULL, /* class_data */
-                        sizeof (GSearchSpinner),
-                        0, /* n_preallocs */
-                        (GInstanceInitFunc) gsearch_spinner_init
-                };
-
-                type = g_type_register_static (GTK_TYPE_EVENT_BOX,
-                                               "GSearchSpinner",
-                                               &our_info, 0);
-        }
-
-        return type;
-}
 
 /*
  * gsearch_spinner_new:
@@ -172,7 +142,7 @@ gsearch_spinner_init (GSearchSpinner * spinner)
 			       | GDK_BUTTON_PRESS_MASK | GDK_BUTTON_RELEASE_MASK
 			       | GDK_ENTER_NOTIFY_MASK | GDK_LEAVE_NOTIFY_MASK);
 
-	spinner->details = GSEARCH_SPINNER_GET_PRIVATE (spinner);
+	spinner->details = gsearch_spinner_get_instance_private (spinner);
 
 	spinner->details->delay = spinner_DEFAULT_TIMEOUT;
 	/* FIXME: icon theme is per-screen, not global */
@@ -466,6 +436,15 @@ gsearch_spinner_load_images (GSearchSpinner * spinner)
 	g_return_if_fail (icon != NULL);
 
 	icon_pixbuf = gdk_pixbuf_new_from_file (icon, NULL);
+	if (icon_pixbuf == NULL || size <= 0)
+	{
+		gtk_icon_info_free (icon_info);
+		if (icon_pixbuf != NULL)
+		{
+			g_object_unref (icon_pixbuf);
+		}
+		return;
+	}
 	grid_width = gdk_pixbuf_get_width (icon_pixbuf);
 	grid_height = gdk_pixbuf_get_height (icon_pixbuf);
 
@@ -506,9 +485,11 @@ gsearch_spinner_load_images (GSearchSpinner * spinner)
 	g_return_if_fail (icon != NULL);
 
 	icon_pixbuf = gdk_pixbuf_new_from_file (icon, NULL);
-	spinner->details->quiescent_pixbuf = scale_to_real_size (spinner, icon_pixbuf);
-
-	g_object_unref (icon_pixbuf);
+	if (icon_pixbuf != NULL)
+	{
+		spinner->details->quiescent_pixbuf = scale_to_real_size (spinner, icon_pixbuf);
+		g_object_unref (icon_pixbuf);
+	}
 	gtk_icon_info_free (icon_info);
 }
 
@@ -555,7 +536,7 @@ gsearch_spinner_finalize (GObject * object)
 	gsearch_spinner_remove_update_callback (spinner);
 	gsearch_spinner_unload_images (spinner);
 
-	G_OBJECT_CLASS (parent_class)->finalize (object);
+	G_OBJECT_CLASS (gsearch_spinner_parent_class)->finalize (object);
 }
 
 static void
@@ -567,12 +548,8 @@ gsearch_spinner_class_init (GSearchSpinnerClass * class)
 	object_class = G_OBJECT_CLASS (class);
 	widget_class = GTK_WIDGET_CLASS (class);
 
-	parent_class = g_type_class_peek_parent (class);
-
 	object_class->finalize = gsearch_spinner_finalize;
 
 	widget_class->expose_event = gsearch_spinner_expose;
 	widget_class->size_request = gsearch_spinner_size_request;
-
-	g_type_class_add_private (object_class, sizeof (GSearchSpinnerDetails));
 }

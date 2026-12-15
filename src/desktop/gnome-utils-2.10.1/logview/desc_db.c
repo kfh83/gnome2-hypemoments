@@ -20,10 +20,12 @@
 
 #include <gtk/gtk.h>
 #include <glib/gi18n.h>
+#include <stdlib.h>
 #include <string.h>
 #include <regex.h>
 #include "logview.h"
 #include "desc_db.h"
+#include "misc.h"
 
 #define MAX_NUM_MATCHES     10
 #define DELIM               ":"
@@ -41,7 +43,6 @@ typedef struct
 } DescriptionEntry;
 
 static void free_database (GList **db);
-static void print_db (GList *db);
 
 /* ----------------------------------------------------------------------
    NAME:        read_regexp_db
@@ -65,7 +66,7 @@ read_regexp_db (char *filename, GList **db)
       g_snprintf (buffer, sizeof (buffer),
 		  _("Cannot open regexp data base <%s>! Open failed."), 
 		  filename);
-     ShowErrMessage (buffer);
+     ShowErrMessage (NULL, buffer, NULL);
      return(-1);
     }
 
@@ -97,7 +98,7 @@ read_regexp_db (char *filename, GList **db)
       item = malloc (sizeof (Description));
       if (item == NULL)
 	{
-	  ShowErrMessage ("Error parsing regexp data base. Out of memory.");
+	  ShowErrMessage (NULL, "Error parsing regexp data base. Out of memory.", NULL);
 	  exit (-1);
 	}
       memset (item, 0, sizeof (Description));
@@ -107,7 +108,7 @@ read_regexp_db (char *filename, GList **db)
       tok = strtok (c1, DELIM);
       if (tok == NULL)
 	{
-	  ShowErrMessage ("Error parsing regexp data base");
+	  ShowErrMessage (NULL, "Error parsing regexp data base", NULL);
 	  free_database (db);
 	  return (-1);
 	}
@@ -121,8 +122,7 @@ read_regexp_db (char *filename, GList **db)
 	  process_item = malloc (sizeof (ProcessDB));
 	  if (process_item == NULL)
 	    {
-	      ShowErrMessage ("Error parsing regexp data base. \
-                               Out of memory!");
+	      ShowErrMessage (NULL, "Error parsing regexp data base. Out of memory!", NULL);
 	      exit (-1);
 	    }
 	  process_item->matching = NULL;
@@ -134,7 +134,7 @@ read_regexp_db (char *filename, GList **db)
       tok = strtok (NULL, DELIM);
       if (tok == NULL)
 	{
-	  ShowErrMessage ("Error parsing regexp data base");
+	  ShowErrMessage (NULL, "Error parsing regexp data base", NULL);
 	  free_database (db);
 	  return (-1);
 	}
@@ -175,7 +175,7 @@ read_descript_db (char *filename, GList **db)
       g_snprintf (buffer, sizeof (buffer),
 		  _("Cannot open description data base <%s>! Open failed."), 
 		  filename);
-      ShowErrMessage (buffer);
+      ShowErrMessage (NULL, buffer, NULL);
       return(-1);
     }
 
@@ -203,20 +203,20 @@ read_descript_db (char *filename, GList **db)
 	continue; /* Nothing to do here */
 
       /* Alloc memory for item */
-      item = malloc (sizeof (Description));
+      item = malloc (sizeof (DescriptionEntry));
       if (item == NULL)
 	{
-	  ShowErrMessage ("Error parsing description data base. Out of memory.");
+	  ShowErrMessage (NULL, "Error parsing description data base. Out of memory.", NULL);
 	  exit (-1);
 	}
-      memset (item, 0, sizeof (Description));
+      memset (item, 0, sizeof (DescriptionEntry));
       
 
       /* Read TAG */
       tok = strtok (c1, DELIM);
       if (tok == NULL)
 	{
-	  ShowErrMessage ("Error parsing description data base");
+	  ShowErrMessage (NULL, "Error parsing description data base", NULL);
 	  free_database (db);
 	  return (-1);
 	}
@@ -229,7 +229,7 @@ read_descript_db (char *filename, GList **db)
 	item->text = g_strdup (tok);
       else
 	{
-	  ShowErrMessage ("Error parsing description data base");
+	  ShowErrMessage (NULL, "Error parsing description data base", NULL);
 	  return (-1);
 	}
       

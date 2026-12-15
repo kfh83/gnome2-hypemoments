@@ -33,6 +33,7 @@
 #include <string.h>
 #include "logview.h"
 #include "logrtns.h"
+#include "misc.h"
 #include <libgnomevfs/gnome-vfs-mime-utils.h>
 
 /*
@@ -85,7 +86,7 @@ get_month (const char *str)
 	static char **locales = NULL;
 
 	for (i = 0; i < 12; i++) {
-		if (g_strncasecmp (str, C_monthname[i], 3) == 0) {
+		if (g_ascii_strncasecmp (str, C_monthname[i], 3) == 0) {
 			return i;
 		}
 	}
@@ -195,7 +196,6 @@ OpenLogFile (char *filename)
    char **buffer_lines;
    char *display_name=NULL;
    int i;
-   GError *error;
    GnomeVFSResult result;
    int size;
    
@@ -278,7 +278,7 @@ file_exist (char *filename, gboolean show_error)
 					 "change the permissions on the file."), filename);
 			   break;
 		   case GNOME_VFS_ERROR_TOO_BIG:
-			   g_snprintf (buff, sizeof (buff), _("%s is too big."));
+			   g_snprintf (buff, sizeof (buff), _("%s is too big."), filename);
 			   break;
 		   default:
 			   g_snprintf (buff, sizeof (buff),
@@ -348,27 +348,32 @@ isLogFile (char *filename, gboolean show_error)
 gchar **ReadLastPage (Log *log)
 {
 	GnomeVFSResult result;
-	gchar *buffer;
-	int size;
+	gchar *buffer = NULL;
+	int size = 0;
 
 	g_return_val_if_fail (log, NULL);
 
 	result = gnome_vfs_read_entire_file (log->name, &size, &buffer);
 	
-	if (size > 0 && buffer != NULL) {
+	if (result == GNOME_VFS_OK && size > 0 && buffer != NULL) {
 		gchar **buffer_lines;
 		result = gnome_vfs_open (&(log->mon_file_handle), log->name, GNOME_VFS_OPEN_READ);
+		if (result != GNOME_VFS_OK) {
+			g_free (buffer);
+			return NULL;
+		}
 		log->mon_offset = size;
 		buffer_lines = g_strsplit (buffer, "\n", -1);
 		g_free (buffer);
 		return buffer_lines;
 	}
+	g_free (buffer);
 	return NULL;
 }
 
 gchar **ReadNewLines (Log *log)
 {
-	GnomeVFSFileSize bytes_read;
+	GnomeVFSFileSize bytes_read = 0;
 	GnomeVFSFileInfo info;
 	GnomeVFSResult result;
 	gchar *buffer;
@@ -377,19 +382,28 @@ gchar **ReadNewLines (Log *log)
 	g_return_val_if_fail (log->mon_file_handle, NULL);
 	
 	result = gnome_vfs_get_file_info_from_handle (log->mon_file_handle, &info, GNOME_VFS_FILE_INFO_DEFAULT);
-	buffer = g_malloc (info.size - log->mon_offset);
+	if (result != GNOME_VFS_OK || info.size <= (GnomeVFSFileSize) log->mon_offset)
+		return NULL;
+
+	buffer = g_malloc (info.size - log->mon_offset + 1);
 
 	result = gnome_vfs_seek (log->mon_file_handle, GNOME_VFS_SEEK_START, log->mon_offset);
-	result = gnome_vfs_read (log->mon_file_handle, buffer, info.size - log->mon_offset, &bytes_read);
+	if (result == GNOME_VFS_OK)
+		result = gnome_vfs_read (log->mon_file_handle, buffer, info.size - log->mon_offset, &bytes_read);
 	
 	if (result == GNOME_VFS_OK && bytes_read > 0) {
 		gchar **buffer_lines;
+		GnomeVFSFileSize cur_pos;
+		buffer[bytes_read] = '\0';
 		log->mon_offset = info.size;
-		result = gnome_vfs_tell (log->mon_file_handle, &(log->mon_offset));
+		if (gnome_vfs_tell (log->mon_file_handle, &cur_pos) == GNOME_VFS_OK)
+			log->mon_offset = cur_pos;
 		buffer_lines = g_strsplit (buffer, "\n", -1);
 		g_free (buffer);
 		return buffer_lines;
 	}
+	g_free (buffer);
+	return NULL;
 }
 
 /* ----------------------------------------------------------------------
@@ -549,15 +563,13 @@ ParseLine (char *buff, LogLine * line)
 static void
 ReadLogStats (Log *log, gchar **buffer_lines)
 {
-   gchar *buffer;
    int offsetyear, lastyear, thisyear;
    int nl, i;
    time_t curdate, newdate, correction;
    DateMark *curmark;
-   struct stat filestat;
    struct tm *tmptm, footm;
    GnomeVFSResult result;
-   GnomeVFSFileInfo info;
+   GnomeVFSFileInfo info = { 0 };
 
    /* Clear struct.      */
    log->lstats.startdate = 0;
@@ -567,8 +579,10 @@ ReadLogStats (Log *log, gchar **buffer_lines)
    log->lstats.size = 0;
 
    result = gnome_vfs_get_file_info (log->name, &info, GNOME_VFS_FILE_INFO_DEFAULT);
-   log->lstats.mtime = info.mtime;
-   log->lstats.size = info.size;
+   if (result == GNOME_VFS_OK) {
+	   log->lstats.mtime = info.mtime;
+	   log->lstats.size = info.size;
+   }
 
    /* Make sure we have at least a starting date. */
    nl = 0;
@@ -820,7 +834,7 @@ WasModified (Log *log)
 	result = gnome_vfs_get_file_info (log->name, 
 					  &(info),
 					  GNOME_VFS_FILE_INFO_DEFAULT);
-	if (info.mtime != log->lstats.mtime) {
+	if (result == GNOME_VFS_OK && info.mtime != log->lstats.mtime) {
 		log->lstats.mtime = info.mtime;
 		return TRUE;
 	} else

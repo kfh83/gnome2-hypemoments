@@ -23,10 +23,13 @@
 #include <libgnomevfs/gnome-vfs.h>
 #include <libgnomeui/gnome-ui-init.h>
 #include <libgnomeui/gnome-client.h>
+#include <libgnomeui/gnome-help.h>
 #include <gtk/gtk.h>
 #include <glib/gi18n.h>
 #include <glib/goption.h>
 #include "logview.h"
+#include "actions.h"
+#include "calendar.h"
 #include "log_repaint.h"
 #include "logrtns.h"
 #include "info.h"
@@ -39,10 +42,11 @@
 #include "userprefs.h"
 #include "configdata.h"
 
-static GObjectClass *parent_class;
 static GSList *logview_windows = NULL;
 static GConfClient *client = NULL;
 static UserPrefsStruct *user_prefs;
+
+G_DEFINE_TYPE (LogviewWindow, logview_window, GTK_TYPE_WINDOW)
 
 #define APP_NAME _("System Log Viewer")
 
@@ -53,7 +57,6 @@ static UserPrefsStruct *user_prefs;
  */
 
 void destroy (GObject *object, gpointer data);
-static void CreateMainWin (LogviewWindow *window_new);
 static void LoadLogMenu (GtkAction *action, GtkWidget *parent_window);
 static void CloseLogMenu (GtkAction *action, GtkWidget *callback_data);
 static void FileSelectResponse (GtkWidget * chooser, gint response, gpointer data);
@@ -73,7 +76,6 @@ static void logview_select_all (GtkAction *action, GtkWidget *callback_data);
 static int logview_count_logs (void);
 gboolean window_size_changed_cb (GtkWidget *widget, GdkEventConfigure *event, 
 				 gpointer data);
-GType logview_window_get_type (void);
 
 /*
  *    ,-------.
@@ -115,11 +117,11 @@ static GtkActionEntry entries[] = {
 
 static GtkToggleActionEntry toggle_entries[] = {
 	{ "MonitorLogs", NULL, N_("_Monitor"), "<control>M", N_("Monitor Current Log"),
-	  G_CALLBACK (toggle_monitor) },
+	  G_CALLBACK (toggle_monitor), FALSE },
 	{"ShowCalendar", NULL,  N_("Ca_lendar"), "<control>L", N_("Show Calendar Log"), 
-	 G_CALLBACK (toggle_calendar) },
+	 G_CALLBACK (toggle_calendar), FALSE },
 	{"ShowDetails", NULL,  N_("_Entry Detail"), "<control>E", N_("Show Entry Detail"), 
-	 G_CALLBACK (toggle_zoom) },
+	 G_CALLBACK (toggle_zoom), FALSE },
 };
 
 static const char *ui_description = 
@@ -166,7 +168,7 @@ gchar *file_to_open;
 
 GOptionContext *context;
 GOptionEntry options[] = {
-	{ NULL }
+	{ NULL, 0, 0, 0, NULL, NULL, NULL }
 };
 
 /* ----------------------------------------------------------------------
@@ -198,31 +200,31 @@ save_session (GnomeClient *gnome_client, gint phase,
               gpointer client_data)
 {
    gchar **argv;
-   gint numlogs, i=0;
+   gint numlogs, i = 1;
    GSList *list;
 
    numlogs = logview_count_logs ();
 
-   argv = g_malloc0 (sizeof (gchar *) * numlogs+1);
-   argv[0] = g_get_prgname();
+   argv = g_new0 (gchar *, numlogs + 2);
+   argv[0] = g_strdup (g_get_prgname ());
 
    for (list = logview_windows; list != NULL; list = g_slist_next (list)) {
 	   LogviewWindow *w = list->data;
 	   if (w->curlog) {
-		   argv[i++] = g_strdup_printf ("%s", w->curlog->name);
+		   argv[i++] = g_strdup (w->curlog->name);
 	   }
    }
    
-   gnome_client_set_clone_command (gnome_client, numlogs+1, argv);
-   gnome_client_set_restart_command (gnome_client, numlogs+1, argv);
+   gnome_client_set_clone_command (gnome_client, i, argv);
+   gnome_client_set_restart_command (gnome_client, i, argv);
 
-   g_free (argv);
+   g_strfreev (argv);
 
    return TRUE;
 
 }
 
-static gint
+static void
 die (GnomeClient *gnome_client, gpointer client_data)
 {
     gtk_main_quit ();
@@ -269,8 +271,7 @@ int
 main (int argc, char *argv[])
 {
    GnomeClient *gnome_client;
-   GError *error;
-   GnomeProgram *program;
+   GError *error = NULL;
    int i;
 
    bindtextdomain(GETTEXT_PACKAGE, GNOMELOCALEDIR);
@@ -280,9 +281,9 @@ main (int argc, char *argv[])
    QueueErrMessages (TRUE);
 
    /*  Initialize gnome & gtk */
-   program = gnome_program_init ("gnome-system-log",VERSION, LIBGNOMEUI_MODULE, argc, argv,
-				 GNOME_PARAM_APP_DATADIR, DATADIR, 
-				 NULL);
+   gnome_program_init ("gnome-system-log",VERSION, LIBGNOMEUI_MODULE, argc, argv,
+		       GNOME_PARAM_APP_DATADIR, DATADIR, 
+		       NULL);
 
    gconf_init (argc, argv, NULL);
    client = gconf_client_get_default ();
@@ -294,7 +295,10 @@ main (int argc, char *argv[])
    user_prefs = prefs_load (client);
    
    context = logview_init_options ();
-   g_option_context_parse (context, &argc, &argv, &error);
+   if (!g_option_context_parse (context, &argc, &argv, &error) && error != NULL) {
+	   g_error_free (error);
+	   error = NULL;
+   }
 
    /* Open a new window for each log passed as a parameter */
    /* If no log was passed as parameter, open regular logs */
@@ -371,7 +375,7 @@ logview_create_window ()
    ---------------------------------------------------------------------- */
 
 static void
-CreateMainWin (LogviewWindow *window)
+logview_window_init (LogviewWindow *window)
 {
    GtkWidget *vbox;
    GtkTreeStore *tree_store;
@@ -787,18 +791,21 @@ logview_copy (GtkAction *action, GtkWidget *callback_data)
 	gchar *text, **lines;
 
 	if (window->curlog->selected_line_first > -1 && window->curlog->selected_line_last > -1) {
+		gchar *utf8_text;
 		nline = window->curlog->selected_line_last - window->curlog->selected_line_first + 1;
 		lines = g_new0(gchar *, (nline + 1));
-		for (i=0; i<=nline; i++) {
+		for (i=0; i<nline; i++) {
 			if (window->curlog->selected_line_first + i < window->curlog->total_lines) {
 				line = (window->curlog->lines)[window->curlog->selected_line_first + i];
-				if (line && line->hostname && line->process && line->message)
+				if (line != NULL)
 					lines[i] = g_strdup_printf ("%s %s %s", line->hostname, line->process, line->message);
 			}
 		}
 		lines[nline] = NULL;
 		text = g_strjoinv ("\n", lines);
-		gtk_clipboard_set_text (window->clipboard, LocaleToUTF8(text), -1);
+		utf8_text = LocaleToUTF8 (text);
+		gtk_clipboard_set_text (window->clipboard, utf8_text, -1);
+		g_free (utf8_text);
 		g_free (text);
 		g_strfreev (lines);
 	}
@@ -884,7 +891,7 @@ logview_set_window_title (LogviewWindow *window)
 	gchar *window_title;
 	gchar *logname;
 
-	if ((window->curlog != NULL) && (window->curlog->name != NULL)) {
+	if ((window->curlog != NULL) && (window->curlog->name[0] != '\0')) {
 		if (window->curlog->display_name != NULL)
 			logname = window->curlog->display_name;
 		else
@@ -898,7 +905,7 @@ logview_set_window_title (LogviewWindow *window)
 			window_title = g_strdup_printf ("%s - %s", logname, APP_NAME);
 	}
 	else
-		window_title = g_strdup_printf (APP_NAME);
+		window_title = g_strdup (APP_NAME);
 	gtk_window_set_title (GTK_WINDOW (window), window_title);
 	g_free (window_title);
 }
@@ -909,7 +916,7 @@ logview_window_finalize (GObject *object)
         LogviewWindow *window = (LogviewWindow *) object;
 
 	g_object_unref (window->ui_manager);
-        parent_class->finalize (object);
+        G_OBJECT_CLASS (logview_window_parent_class)->finalize (object);
 }
 
 static void
@@ -918,32 +925,6 @@ logview_window_class_init (LogviewWindowClass *klass)
 	GObjectClass *object_class = (GObjectClass *) klass;
 
 	object_class->finalize = logview_window_finalize;
-
-	parent_class = g_type_class_peek_parent (klass);
-}
-
-GType
-logview_window_get_type (void)
-{
-	static GType object_type = 0;
-	
-	if (!object_type) {
-		static const GTypeInfo object_info = {
-			sizeof (LogviewWindowClass),
-			NULL,		/* base_init */
-			NULL,		/* base_finalize */
-			(GClassInitFunc) logview_window_class_init,
-			NULL,		/* class_finalize */
-			NULL,		/* class_data */
-			sizeof (LogviewWindow),
-			0,              /* n_preallocs */
-			(GInstanceInitFunc) CreateMainWin
-		};
-
-		object_type = g_type_register_static (GTK_TYPE_WINDOW, "LogviewWindow", &object_info, 0);
-	}
-
-	return object_type;
 }
 
 gboolean 

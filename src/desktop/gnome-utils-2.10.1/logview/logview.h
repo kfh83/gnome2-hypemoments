@@ -23,6 +23,7 @@
 #define __LOGVIEW_H__
 
 #include <time.h>
+#include <gtk/gtk.h>
 #include <libgnomevfs/gnome-vfs.h>
 
 #define MAX_WIDTH                240
@@ -172,6 +173,7 @@ struct _LogviewWindowClass {
 	GtkWindowClass parent_class;
 };
 
+GType logview_window_get_type (void);
 void logview_set_window_title (LogviewWindow *window);
 
 #endif /* __LOGVIEW_H__ */

@@ -16,6 +16,7 @@
 #  include <config.h>
 #endif
 
+#include <ctype.h>
 #include <gtk/gtk.h>
 #include <glib/gi18n.h>
 
@@ -34,35 +35,9 @@ enum {
 
 #define GDICT_SPELL_RESPONSE 100
 
-static gint signals[LAST_SIGNAL] = { 0, 0, 0 };
+static gint signals[LAST_SIGNAL] = { 0 };
 
-static GtkVBoxClass *parent_class;
-
-static void gdict_speller_init (GDictSpeller *speller);
-static void gdict_speller_class_init (GDictSpellerClass *class);
-
-GType
-gdict_speller_get_type (void)
-{
-	static GType type = 0;
-
-	if (!type) {
-		static const GTypeInfo info = {
-			sizeof (GDictSpellerClass),
-			NULL, NULL,
-			(GClassInitFunc) gdict_speller_class_init,
-			NULL, NULL,
-			sizeof (GDictSpeller),
-			0,
-			(GInstanceInitFunc) gdict_speller_init
-		};
-
-		type = g_type_register_static (GTK_TYPE_VBOX,
-					       "GDictSpeller", &info, 0);
-	}
-
-	return type;
-}
+G_DEFINE_TYPE (GDictSpeller, gdict_speller, GTK_TYPE_VBOX)
 
 static void
 gdict_speller_row_selected_cb (GtkTreeSelection *selection, GDictSpeller *speller)
@@ -162,7 +137,7 @@ gdict_speller_finalize (GObject *object)
 	g_free (speller->database);
 	dict_command_destroy (speller->spell_cmd);
 
-	G_OBJECT_CLASS (parent_class)->finalize (object);
+	G_OBJECT_CLASS (gdict_speller_parent_class)->finalize (object);
 }
 
 static void 
@@ -210,7 +185,6 @@ gdict_speller_class_init (GDictSpellerClass *class)
 			      1,
 			      G_TYPE_STRING);
 
-	parent_class = g_type_class_peek_parent (class);
 	class->word_lookup_done = NULL;
 	class->word_not_found = NULL;
 	
@@ -361,29 +335,6 @@ gdict_speller_word_status_cb (dict_command_t *command,
                 	       signals[WORD_NOT_FOUND_SIGNAL], 0);
 }
 
-/* speller_set_strat_cb
- *
- * Sets the current search strategy to the one indicated
- */
-static void
-gdict_speller_set_strat_cb (GtkWidget *widget, GDictSpeller *speller)
-{
-	gchar *text;
-	gchar *strat;
-	GDictWindow *gdict = speller->gdict;
-
-	g_return_if_fail (GDICT_IS_SPELLER (speller));
-
-	strat = g_object_get_data (G_OBJECT (widget), "strat_name");
-	speller->strat = strat;
-
-	text = gtk_editable_get_chars (GTK_EDITABLE (gdict->word_entry), 0, -1);
-	gtk_editable_select_region (GTK_EDITABLE (gdict->word_entry), 0,
-				    strlen (text));
-	gdict_speller_lookup (speller->gdict, speller, text);
-    	g_free (text);
-}
-
 /* gdict_speller_clear
  *
  * Clears the text in a speller and eliminates the current command structure
@@ -463,7 +414,7 @@ gdict_speller_lookup (GDictWindow *gdict, GDictSpeller *speller, gchar *text)
 		speller->context = gdict->context;
 	}
 
-	while (isspace (*text))
+	while (isspace ((guchar) *text))
 		text++;
 
 	if (*text == '\0')

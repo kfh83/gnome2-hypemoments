@@ -59,6 +59,7 @@ create_shadow (GdkPixbuf *src)
 {
   int x, y, i, j;
   int width, height;
+  int src_width, src_height;
   GdkPixbuf *dest;
   static ConvFilter *filter = NULL;
   int src_rowstride, dest_rowstride;
@@ -69,8 +70,10 @@ create_shadow (GdkPixbuf *src)
   if (!filter)
     filter = create_blur_filter (BLUR_RADIUS);
   
-  width = gdk_pixbuf_get_width (src) + BLUR_RADIUS * 2 + SHADOW_OFFSET;
-  height = gdk_pixbuf_get_height (src) + BLUR_RADIUS * 2 + SHADOW_OFFSET;
+  src_width = gdk_pixbuf_get_width (src);
+  src_height = gdk_pixbuf_get_height (src);
+  width = src_width + BLUR_RADIUS * 2 + SHADOW_OFFSET;
+  height = src_height + BLUR_RADIUS * 2 + SHADOW_OFFSET;
 
   dest = gdk_pixbuf_new (gdk_pixbuf_get_colorspace (src),
 			 gdk_pixbuf_get_has_alpha (src),
@@ -89,7 +92,7 @@ create_shadow (GdkPixbuf *src)
     {
       for (x = 0; x < width; x++)
 	{
-	  int sumr = 0, sumg = 0, sumb = 0, suma = 0;
+	  int suma = 0;
 
 	  for (i = 0; i < filter->size; i++)
 	    {
@@ -100,27 +103,14 @@ create_shadow (GdkPixbuf *src)
 		  src_y = -(BLUR_RADIUS + SHADOW_OFFSET) + y - (filter->size >> 1) + i;
 		  src_x = -(BLUR_RADIUS + SHADOW_OFFSET) + x - (filter->size >> 1) + j;
 
-		  if (src_y < 0 || src_y > gdk_pixbuf_get_height (src) ||
-		      src_x < 0 || src_x > gdk_pixbuf_get_width (src))
+		  if (src_y < 0 || src_y >= src_height ||
+		      src_x < 0 || src_x >= src_width)
 		    continue;
 
-		  sumr += src_pixels [src_y * src_rowstride +
-				      src_x * src_bpp + 0] *
-		    filter->data [i * filter->size + j];
-		  sumg += src_pixels [src_y * src_rowstride +
-				      src_x * src_bpp + 1] * 
-		    filter->data [i * filter->size + j];
-
-		  sumb += src_pixels [src_y * src_rowstride +
-				      src_x * src_bpp + 2] * 
-		    filter->data [i * filter->size + j];
-		  
 		  if (src_bpp == 4)
 		    suma += src_pixels [src_y * src_rowstride +
 					src_x * src_bpp + 3] *
 		    filter->data [i * filter->size + j];
-
-		    
 		}
 	    }
 

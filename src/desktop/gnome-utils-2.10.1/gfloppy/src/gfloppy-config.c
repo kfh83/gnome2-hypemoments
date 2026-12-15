@@ -53,7 +53,7 @@ gfloppy_config_load (GFloppyConfig *config,
 	g_return_if_fail (client != NULL);
 
 	/* We'll default the value when analyzing it, after loading the config */
-	config->default_fs = g_strdup (gconf_client_get_string (client, "/apps/gfloppy/default_fs", &error));
+	config->default_fs = gconf_client_get_string (client, "/apps/gfloppy/default_fs", &error);
 	check_gconf_error (&error);
 
         /* Check to make sure that it's a valid string */

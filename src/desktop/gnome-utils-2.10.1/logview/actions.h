@@ -30,5 +30,7 @@ typedef struct
   char *action;
 } Action;
 
+int read_actions_db (char *filename, GList **db);
+
 #endif /* __LOG_ACTIONS_H__ */
 
