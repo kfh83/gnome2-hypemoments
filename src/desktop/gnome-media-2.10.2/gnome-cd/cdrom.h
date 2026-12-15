@@ -8,7 +8,7 @@
 #ifndef __CDROM_H__
 #define __CDROM_H__
 
-#include <glib/gerror.h>
+#include <glib.h>
 #include <glib-object.h>
 
 G_BEGIN_DECLS
@@ -172,7 +172,7 @@ struct _GnomeCDRomClass {
 
 GQuark gnome_cdrom_error_quark (void);
 
-GType gnome_cdrom_get_type (void) G_GNUC_CONST;
+GType gnome_cdrom_get_type (void);
 gboolean gnome_cdrom_eject (GnomeCDRom *cdrom,
 			    GError **error);
 gboolean gnome_cdrom_next (GnomeCDRom *cdrom,

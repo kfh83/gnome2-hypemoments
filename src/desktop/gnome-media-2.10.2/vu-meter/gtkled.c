@@ -22,16 +22,12 @@
 #include <config.h>
 #endif
 
-#include <libgnome/gnome-macros.h>
-
 #include "gtkled.h"
 
 #define	LED_WIDTH	(10)
 #define	LED_HEIGHT	(5)
 #define	BOTTOM_SPACE	(2)
 
-static void gtk_led_class_init (GtkLedClass *klass);
-static void gtk_led_instance_init (GtkLed *led);
 static void gtk_led_finalize (GObject *object);
 static void gtk_led_size_request (GtkWidget *widget,
 				  GtkRequisition *requisition);
@@ -39,60 +35,52 @@ static gint gtk_led_expose (GtkWidget *widget,
 			    GdkEventExpose *event);
 static void gtk_led_realize (GtkWidget *widget);
 
-
 enum {
 	LED_COLOR_ON,
 	LED_COLOR_OFF
 };
 
-GNOME_CLASS_BOILERPLATE (GtkLed, gtk_led,
-			 GtkMisc, GTK_TYPE_MISC);
+G_DEFINE_TYPE (GtkLed, gtk_led, GTK_TYPE_MISC)
 
-void
-gtk_led_class_init (GtkLedClass *class)
+static void
+gtk_led_class_init (GtkLedClass *klass)
 {
 	GObjectClass *object_class;
 	GtkWidgetClass *widget_class;
-	
-	object_class = (GObjectClass*) class;
-	widget_class = (GtkWidgetClass*) class;
-	
+
+	object_class = G_OBJECT_CLASS (klass);
+	widget_class = GTK_WIDGET_CLASS (klass);
+
 	object_class->finalize = gtk_led_finalize;
-	
+
 	widget_class->size_request = gtk_led_size_request;
 	widget_class->expose_event = gtk_led_expose;
 	widget_class->realize = gtk_led_realize;
 }
 
-void
-gtk_led_instance_init (GtkLed *led)
+static void
+gtk_led_init (GtkLed *led)
 {
-	GtkMisc *misc;
-	
-	misc = GTK_MISC (led);
-	
 	GTK_WIDGET_SET_FLAGS (led, GTK_NO_WINDOW);
-	
-	led->is_on             = FALSE;
-	led->gc                = NULL;
+
+	gdk_color_parse ("#00F100", &(led->fg[LED_COLOR_ON]));
+	gdk_color_parse ("#008C00", &(led->fg[LED_COLOR_OFF]));
+
+	led->is_on = FALSE;
+	led->gc    = NULL;
 }
 
-GtkWidget*
+GtkWidget *
 gtk_led_new (void)
 {
-	GtkLed *led;
-	
-	led = gtk_type_new (gtk_led_get_type ());
-	
-	return GTK_WIDGET (led);
+	return GTK_WIDGET (g_object_new (GTK_LED_TYPE, NULL));
 }
 
 void
 gtk_led_set_colors (GtkLed *led, GdkColor *active, GdkColor *inactive)
 {
-
 	g_return_if_fail (GTK_IS_LED (led));
-	
+
 	led->fg[LED_COLOR_ON] = *(active);
 	led->fg[LED_COLOR_OFF] = *(inactive);
 }
@@ -103,7 +91,7 @@ gtk_led_set_state (GtkLed	*led,
 		   gboolean	on_off)
 {
 	g_return_if_fail (GTK_IS_LED (led));
-	
+
 	gtk_widget_set_state (GTK_WIDGET (led), widget_state);
 	gtk_led_switch (led, on_off);
 }
@@ -113,16 +101,16 @@ gtk_led_switch (GtkLed	     *led,
 		gboolean     on_off)
 {
 	g_return_if_fail (GTK_IS_LED (led));
-	
+
 	led->is_on = on_off != FALSE;
-	gtk_widget_draw (GTK_WIDGET (led), NULL);
+	gtk_widget_queue_draw (GTK_WIDGET (led));
 }
 
 gboolean
-gtk_led_is_on (GtkLed  *led)
+gtk_led_is_on (GtkLed *led)
 {
 	g_return_val_if_fail (GTK_IS_LED (led), FALSE);
-	
+
 	return led->is_on;
 }
 
@@ -130,17 +118,22 @@ static void
 gtk_led_finalize (GObject *object)
 {
 	GtkLed *led;
-	
+
 	g_return_if_fail (GTK_IS_LED (object));
-	
+
 	led = GTK_LED (object);
-	
+
+	if (led->gc != NULL) {
+		g_object_unref (led->gc);
+		led->gc = NULL;
+	}
+
 	if (GTK_WIDGET (object)->parent &&
 	    GTK_WIDGET_MAPPED (object)) {
 		gtk_widget_unmap (GTK_WIDGET (object));
 	}
 
-	G_OBJECT_CLASS (parent_class)->finalize (object);
+	G_OBJECT_CLASS (gtk_led_parent_class)->finalize (object);
 }
 
 static void
@@ -148,45 +141,37 @@ gtk_led_size_request (GtkWidget	     *widget,
 		      GtkRequisition *requisition)
 {
 	GtkLed *led;
-	
+
 	g_return_if_fail (GTK_IS_LED (widget));
 	g_return_if_fail (requisition != NULL);
-	
+
 	led = GTK_LED (widget);
-	
+
 	requisition->width = LED_WIDTH + led->misc.xpad * 2;
 	requisition->height = LED_HEIGHT + led->misc.ypad * 2 + BOTTOM_SPACE;
 }
 
-static void 
+static void
 gtk_led_realize (GtkWidget *widget)
 {
 	GtkLed       *led;
 	GdkColormap  *cmap;
-	
+
 	g_return_if_fail (GTK_IS_LED (widget));
-	
+
 	GTK_WIDGET_SET_FLAGS (widget, GTK_REALIZED);
 
 	led = GTK_LED (widget);
 
 	widget->window = gtk_widget_get_parent_window (widget);
-	gdk_window_ref (widget->window);
+	g_object_ref (widget->window);
 	widget->style = gtk_style_attach (widget->style, widget->window);
 	if (!led->gc) {
 		cmap = gtk_widget_get_colormap (widget);
-		
-		if (!(&(led->fg[LED_COLOR_ON]))) {
-			gdk_color_parse ("#00F100", &(led->fg[LED_COLOR_ON]));
-		}
 
-		gdk_color_alloc (cmap, &(led->fg[LED_COLOR_ON]));
+		gdk_colormap_alloc_color (cmap, &(led->fg[LED_COLOR_ON]), FALSE, TRUE);
+		gdk_colormap_alloc_color (cmap, &(led->fg[LED_COLOR_OFF]), FALSE, TRUE);
 
-		if (!(&(led->fg[LED_COLOR_OFF]))) {
-			gdk_color_parse ("#008C00", &(led->fg[LED_COLOR_OFF]));
-		}
-
-		gdk_color_alloc (cmap, &(led->fg[LED_COLOR_OFF]));
 		led->gc = gdk_gc_new (widget->window);
 		gdk_gc_copy (led->gc, widget->style->white_gc);
 	}
@@ -199,37 +184,38 @@ gtk_led_expose (GtkWidget      *widget,
 	GtkLed   *led;
 	GtkMisc  *misc;
 	GdkColor *win_bg;
-	
+
 	g_return_val_if_fail (GTK_IS_LED (widget), FALSE);
 	g_return_val_if_fail (event != NULL, FALSE);
-	
+
 	led = GTK_LED (widget);
 	misc = GTK_MISC (widget);
-	
+
 	if (GTK_WIDGET_DRAWABLE (widget)) {
 		if ((widget->allocation.width >= widget->requisition.width) &&
 		    (widget->allocation.height >= widget->requisition.height)) {
-			guint x, y;
-			win_bg = (led->is_on) ? &(led->fg[LED_COLOR_ON]) : 
+			gint x, y;
+			win_bg = (led->is_on) ? &(led->fg[LED_COLOR_ON]) :
 				&(led->fg[LED_COLOR_OFF]);
 
 			gdk_gc_set_foreground (led->gc, win_bg);
-			x = widget->allocation.x + misc->xpad +
-				(widget->allocation.width - 
-				 widget->requisition.width) *  
-				misc->xalign + 0.5;
+			x = (gint) (widget->allocation.x + misc->xpad +
+				    (widget->allocation.width -
+				     widget->requisition.width) *
+				    misc->xalign + 0.5);
 
-			y = widget->allocation.y + misc->ypad + LED_HEIGHT +
-				(widget->allocation.height - 
-				 widget->requisition.height) * 
-				misc->xalign + 0.5 - BOTTOM_SPACE;
-			
-			gtk_draw_shadow (widget->style, widget->window,
-					 GTK_STATE_NORMAL, GTK_SHADOW_IN,
-					 x, y,
-					 LED_WIDTH,
-					 LED_HEIGHT);
-			
+			y = (gint) (widget->allocation.y + misc->ypad + LED_HEIGHT +
+				    (widget->allocation.height -
+				     widget->requisition.height) *
+				    misc->xalign + 0.5 - BOTTOM_SPACE);
+
+			gtk_paint_shadow (widget->style, widget->window,
+					  GTK_STATE_NORMAL, GTK_SHADOW_IN,
+					  &event->area, widget, "led",
+					  x, y,
+					  LED_WIDTH,
+					  LED_HEIGHT);
+
 			gdk_draw_rectangle (widget->window,
 					    led->gc,
 					    TRUE,
@@ -238,8 +224,7 @@ gtk_led_expose (GtkWidget      *widget,
 					    LED_HEIGHT - 2);
 		}
 	}
-	
+
 	return TRUE;
 }
 /* EOF */
-

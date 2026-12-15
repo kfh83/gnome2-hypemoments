@@ -29,7 +29,7 @@
 
 #include "cddb-disclosure.h"
 
-static GtkCheckButtonClass *parent_class = NULL;
+G_DEFINE_TYPE (CDDBDisclosure, cddb_disclosure, GTK_TYPE_CHECK_BUTTON)
 
 struct _CDDBDisclosurePrivate {
 	GtkWidget *container;
@@ -63,7 +63,7 @@ finalize (GObject *object)
 	g_free (disclosure->priv);
 	disclosure->priv = NULL;
 
-	G_OBJECT_CLASS (parent_class)->finalize (object);
+	G_OBJECT_CLASS (cddb_disclosure_parent_class)->finalize (object);
 }
 
 static void
@@ -72,7 +72,6 @@ get_x_y (CDDBDisclosure *disclosure,
 	 int *y,
 	 GtkStateType *state_type)
 {
-	GtkCheckButton *check_button;
 	int indicator_size = 0;
 	int focus_width;
 	int focus_pad;
@@ -83,8 +82,6 @@ get_x_y (CDDBDisclosure *disclosure,
 
 	if (GTK_WIDGET_VISIBLE (disclosure) &&
 	    GTK_WIDGET_MAPPED (disclosure)) {
-		check_button = GTK_CHECK_BUTTON (disclosure);
-
 		gtk_widget_style_get (widget,
 				      "interior_focus", &interior_focus,
 				      "focus-line-width", &focus_width,
@@ -217,7 +214,7 @@ draw_indicator (GtkCheckButton *check,
 }
 
 static void
-class_init (CDDBDisclosureClass *klass)
+cddb_disclosure_class_init (CDDBDisclosureClass *klass)
 {
 	GObjectClass *object_class;
 	GtkWidgetClass *widget_class;
@@ -234,8 +231,6 @@ class_init (CDDBDisclosureClass *klass)
 
 	object_class->finalize = finalize;
 
-	parent_class = g_type_class_peek_parent (klass);
-
 	gtk_widget_class_install_style_property (widget_class,
 						 g_param_spec_int ("expander_size",
 								   _("Expander Size"),
@@ -245,28 +240,10 @@ class_init (CDDBDisclosureClass *klass)
 }
 
 static void
-init (CDDBDisclosure *disclosure)
+cddb_disclosure_init (CDDBDisclosure *disclosure)
 {
 	disclosure->priv = g_new0 (CDDBDisclosurePrivate, 1);
 	disclosure->priv->expander_size = 10;
-}
-
-GType
-cddb_disclosure_get_type (void)
-{
-	static GType type = 0;
-
-	if (type == 0) {
-		GTypeInfo info = {
-			sizeof (CDDBDisclosureClass),
-			NULL, NULL, (GClassInitFunc) class_init, NULL, NULL,
-			sizeof (CDDBDisclosure), 0, (GInstanceInitFunc) init
-		};
-
-		type = g_type_register_static (GTK_TYPE_CHECK_BUTTON, "CDDBDisclosure", &info, 0);
-	}
-
-	return type;
 }
 
 GtkWidget *

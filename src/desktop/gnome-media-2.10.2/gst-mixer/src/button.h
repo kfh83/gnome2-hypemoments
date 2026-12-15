@@ -23,7 +23,8 @@
 #define __GVC_BUTTON_H__
 
 #include <glib.h>
-#include <gtk/gtkbutton.h>
+#include <gtk/gtk.h>
+#include <libgnomeui/gnome-appbar.h>
 
 G_BEGIN_DECLS
 
@@ -63,10 +64,10 @@ typedef struct _GnomeVolumeControlButtonClass {
 } GnomeVolumeControlButtonClass;
 
 GType		gnome_volume_control_button_get_type	(void);
-GtkWidget *	gnome_volume_control_button_new		(gchar   *active_icon,
-							 gchar   *inactive_icon,
+GtkWidget *	gnome_volume_control_button_new		(const gchar *active_icon,
+							 const gchar *inactive_icon,
 							 GnomeAppBar *appbar,
-							 gchar   *status_msg);
+							 const gchar *status_msg);
 gboolean	gnome_volume_control_button_get_active	(GnomeVolumeControlButton *button);
 void		gnome_volume_control_button_set_active	(GnomeVolumeControlButton *button,
 							 gboolean active);

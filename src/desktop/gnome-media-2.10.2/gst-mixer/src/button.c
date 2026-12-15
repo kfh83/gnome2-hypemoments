@@ -23,14 +23,13 @@
 #include "config.h"
 #endif
 
+#include <string.h>
 #include <gnome.h>
 #include <gtk/gtk.h>
 
 #include "stock.h"
 #include "button.h"
 
-static void	gnome_volume_control_button_class_init	(GnomeVolumeControlButtonClass *klass);
-static void	gnome_volume_control_button_init	(GnomeVolumeControlButton *button);
 static void	gnome_volume_control_button_dispose	(GObject   *object);
 
 static void	gnome_volume_control_button_clicked	(GtkButton *button);
@@ -40,35 +39,7 @@ static gboolean	gnome_volume_control_button_mouseover	(GtkWidget *widget,
 static gboolean	gnome_volume_control_button_mouseout	(GtkWidget *widget,
 							 GdkEventCrossing *event);
 
-static GtkButtonClass *parent_class = NULL;
-
-GType
-gnome_volume_control_button_get_type (void)
-{
-  static GType gnome_volume_control_button_type = 0;
-
-  if (!gnome_volume_control_button_type) {
-    static const GTypeInfo gnome_volume_control_button_info = {
-      sizeof (GnomeVolumeControlButtonClass),
-      NULL,
-      NULL,
-      (GClassInitFunc) gnome_volume_control_button_class_init,
-      NULL,
-      NULL,
-      sizeof (GnomeVolumeControlButton),
-      0,
-      (GInstanceInitFunc) gnome_volume_control_button_init,
-      NULL
-    };
-
-    gnome_volume_control_button_type =
-	g_type_register_static (GTK_TYPE_BUTTON, 
-				"GnomeVolumeControlButton",
-				&gnome_volume_control_button_info, 0);
-  }
-
-  return gnome_volume_control_button_type;
-}
+G_DEFINE_TYPE (GnomeVolumeControlButton, gnome_volume_control_button, GTK_TYPE_BUTTON)
 
 static void
 gnome_volume_control_button_class_init (GnomeVolumeControlButtonClass *klass)
@@ -76,8 +47,6 @@ gnome_volume_control_button_class_init (GnomeVolumeControlButtonClass *klass)
   GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
   GtkButtonClass *gtkbutton_class = GTK_BUTTON_CLASS (klass);
   GtkWidgetClass *gtkwidget_class = GTK_WIDGET_CLASS (klass);
-
-  parent_class = g_type_class_ref (GTK_TYPE_BUTTON);
 
   gobject_class->dispose = gnome_volume_control_button_dispose;
   gtkbutton_class->clicked = gnome_volume_control_button_clicked;
@@ -102,27 +71,26 @@ gnome_volume_control_button_dispose (GObject *object)
 {
   GnomeVolumeControlButton *button = GNOME_VOLUME_CONTROL_BUTTON (object);
 
-  if (button->status_msg) {
-    g_free (button->status_msg);
-    button->status_msg = NULL;
-  }
+  g_clear_pointer (&button->active_icon, g_free);
+  g_clear_pointer (&button->inactive_icon, g_free);
+  g_clear_pointer (&button->status_msg, g_free);
 
-  G_OBJECT_CLASS (parent_class)->dispose (object);
+  G_OBJECT_CLASS (gnome_volume_control_button_parent_class)->dispose (object);
 }
 
 GtkWidget *
-gnome_volume_control_button_new (gchar *active_icon,
-				 gchar *inactive_icon,
+gnome_volume_control_button_new (const gchar *active_icon,
+				 const gchar *inactive_icon,
 				 GnomeAppBar *appbar,
-				 gchar *status_msg)
+				 const gchar *status_msg)
 {
   GnomeVolumeControlButton *button;
   GtkWidget *image;
 
   button = g_object_new (GNOME_VOLUME_CONTROL_TYPE_BUTTON, NULL);
   gtk_button_set_relief (GTK_BUTTON (button), GTK_RELIEF_NONE);
-  button->active_icon = active_icon;
-  button->inactive_icon = inactive_icon;
+  button->active_icon = g_strdup (active_icon);
+  button->inactive_icon = g_strdup (inactive_icon);
 
   image = gtk_image_new ();
   gtk_container_add (GTK_CONTAINER (button), image);
@@ -157,6 +125,9 @@ gnome_volume_control_button_clicked (GtkButton *_button)
 
   button->active = !button->active;
 
+  if (!button->active_icon || !button->inactive_icon)
+    return;
+
   if (strstr (button->active_icon, ".png")) {
     gchar *filename;
 
@@ -170,7 +141,10 @@ gnome_volume_control_button_clicked (GtkButton *_button)
 
     if (filename) {
       GdkPixbuf *pixbuf = gdk_pixbuf_new_from_file (filename, NULL);
-      gtk_image_set_from_pixbuf (button->image, pixbuf);
+      if (pixbuf) {
+        gtk_image_set_from_pixbuf (button->image, pixbuf);
+        g_object_unref (pixbuf);
+      }
       g_free (filename);
     }
   } else {
@@ -194,9 +168,10 @@ gnome_volume_control_button_mouseover (GtkWidget *widget,
 {
   GnomeVolumeControlButton *button = GNOME_VOLUME_CONTROL_BUTTON (widget);
 
-  gnome_appbar_push (button->appbar, button->status_msg);
+  if (button->appbar && button->status_msg)
+    gnome_appbar_push (button->appbar, button->status_msg);
 
-  return GTK_WIDGET_CLASS (parent_class)->enter_notify_event (widget, event);
+  return GTK_WIDGET_CLASS (gnome_volume_control_button_parent_class)->enter_notify_event (widget, event);
 }
 
 static gboolean
@@ -205,7 +180,8 @@ gnome_volume_control_button_mouseout (GtkWidget *widget,
 {
   GnomeVolumeControlButton *button = GNOME_VOLUME_CONTROL_BUTTON (widget);
 
-  gnome_appbar_pop (button->appbar);
+  if (button->appbar)
+    gnome_appbar_pop (button->appbar);
 
-  return GTK_WIDGET_CLASS (parent_class)->leave_notify_event (widget, event);
+  return GTK_WIDGET_CLASS (gnome_volume_control_button_parent_class)->leave_notify_event (widget, event);
 }

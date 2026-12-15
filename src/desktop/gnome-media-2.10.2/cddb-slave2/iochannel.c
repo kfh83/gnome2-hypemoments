@@ -52,6 +52,8 @@ gnet_io_channel_writen (GIOChannel    *channel,
   guint nleft;
   gsize nwritten;
   gchar* ptr;
+  GIOStatus status;
+  GError *gerr = NULL;
   GIOError error = G_IO_ERROR_NONE;
 
   ptr = buf;
@@ -59,17 +61,43 @@ gnet_io_channel_writen (GIOChannel    *channel,
 
   while (nleft > 0)
     {
-      if ((error = g_io_channel_write(channel, ptr, nleft, &nwritten))
-	  != G_IO_ERROR_NONE)
+      nwritten = 0;
+      status = g_io_channel_write_chars (channel, ptr, nleft, &nwritten, &gerr);
+      if (status != G_IO_STATUS_NORMAL)
 	{
-	  if (error == G_IO_ERROR_AGAIN)
-	    nwritten = 0;
+	  if (status == G_IO_STATUS_AGAIN)
+	    {
+	      g_clear_error (&gerr);
+	    }
 	  else
-	    break;
+	    {
+	      if (gerr && gerr->domain == G_IO_CHANNEL_ERROR &&
+		  gerr->code == G_IO_CHANNEL_ERROR_INVAL)
+		error = G_IO_ERROR_INVAL;
+	      else
+		error = G_IO_ERROR_UNKNOWN;
+	      g_clear_error (&gerr);
+	      break;
+	    }
 	}
 
       nleft -= nwritten;
       ptr += nwritten;
+    }
+
+  if (error == G_IO_ERROR_NONE)
+    {
+      while ((status = g_io_channel_flush (channel, &gerr)) == G_IO_STATUS_AGAIN)
+	g_clear_error (&gerr);
+      if (status != G_IO_STATUS_NORMAL)
+	{
+	  if (gerr && gerr->domain == G_IO_CHANNEL_ERROR &&
+	      gerr->code == G_IO_CHANNEL_ERROR_INVAL)
+	    error = G_IO_ERROR_INVAL;
+	  else
+	    error = G_IO_ERROR_UNKNOWN;
+	}
+      g_clear_error (&gerr);
     }
 
   *bytes_written = (len - nleft);
@@ -109,6 +137,8 @@ gnet_io_channel_readn (GIOChannel    *channel,
   guint nleft;
   gsize nread;
   gchar* ptr;
+  GIOStatus status;
+  GError *gerr = NULL;
   GIOError error = G_IO_ERROR_NONE;
 
   ptr = buf;
@@ -116,13 +146,29 @@ gnet_io_channel_readn (GIOChannel    *channel,
 
   while (nleft > 0)
     {
-      if ((error = g_io_channel_read(channel, ptr, nleft, &nread))
-	  !=  G_IO_ERROR_NONE)
+      nread = 0;
+      status = g_io_channel_read_chars (channel, ptr, nleft, &nread, &gerr);
+      if (status != G_IO_STATUS_NORMAL)
 	{
-	  if (error == G_IO_ERROR_AGAIN)
-	    nread = 0;
+	  if (status == G_IO_STATUS_AGAIN)
+	    {
+	      g_clear_error (&gerr);
+	    }
+	  else if (status == G_IO_STATUS_EOF)
+	    {
+	      g_clear_error (&gerr);
+	      break;
+	    }
 	  else
-	    break;
+	    {
+	      if (gerr && gerr->domain == G_IO_CHANNEL_ERROR &&
+		  gerr->code == G_IO_CHANNEL_ERROR_INVAL)
+		error = G_IO_ERROR_INVAL;
+	      else
+		error = G_IO_ERROR_UNKNOWN;
+	      g_clear_error (&gerr);
+	      break;
+	    }
 	}
       else if (nread == 0)
 	break;

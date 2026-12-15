@@ -90,32 +90,31 @@ gnet_socks_get_server(void)
 	{
 	  gchar* hostname;
 	  gint port = GNET_SOCKS_PORT;
-	  int i;
+	  gsize i;
 	  GInetAddr* addr;
 
 #ifdef ENABLE_IPV6
-	  char *loc;
+	  const char *loc;
 	  char *ep;
 	  int cnt = 0;
 
-	  for (i = 0; i < strlen (var) ; i++)
+	  for (i = 0; var[i] != '\0'; i++)
 	    if (var[i] == ':')
 	      cnt++; 
 
 	  if (cnt == 1)
 	    {
 	      loc = strrchr (var, ':');
-	      *loc = '\0';
-	      hostname = g_strndup (var, i);
-	      port = strtoul (&var[i+1], &ep, 10);
+	      hostname = g_strndup (var, (gsize) (loc - var));
+	      port = (gint) strtoul (loc + 1, &ep, 10);
 	    }
 	  else
 	    {
-	      if (cnt != 0 && ((loc = strrchr ((var), ']')) != NULL))
+	      if (cnt != 0 && var[0] == '[' && ((loc = strrchr (var, ']')) != NULL))
 		{
-		  *loc = '\0';
-		  hostname = g_strdup (++var);
-		  port = strtoul (&var[i+1], &ep, 10);
+		  hostname = g_strndup (var + 1, (gsize) (loc - var - 1));
+		  if (loc[1] == ':')
+		    port = (gint) strtoul (loc + 2, &ep, 10);
 		}
 	      else
 		{
@@ -142,6 +141,7 @@ gnet_socks_get_server(void)
 #endif
 
 	  addr = gnet_inetaddr_new (hostname, port);
+	  g_free (hostname);
 
 	  G_LOCK (socks);
 	  if (!socks_server)

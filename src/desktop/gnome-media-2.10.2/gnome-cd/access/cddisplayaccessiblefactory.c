@@ -22,38 +22,15 @@
 #include "cddisplayaccessible.h"
 #include "../display.h"
 
-static void cddisplay_accessible_factory_class_init(CDDisplayAccessibleFactoryClass        *klass);
-
 static AtkObject* cddisplay_accessible_factory_create_accessible (GObject *obj);
 
 static GType cddisplay_accessible_factory_get_accessible_type (void);
 
-GType
-cddisplay_accessible_factory_get_type (void)
+G_DEFINE_TYPE (CDDisplayAccessibleFactory, cddisplay_accessible_factory, ATK_TYPE_OBJECT_FACTORY)
+
+static void
+cddisplay_accessible_factory_init (CDDisplayAccessibleFactory *factory)
 {
-	static GType type = 0;
-
-	if (!type) 
-	{
-		static const GTypeInfo tinfo =
-		{
-			sizeof (CDDisplayAccessibleFactoryClass),
-			(GBaseInitFunc) NULL, /* base init */
-			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) cddisplay_accessible_factory_class_init, /* class init */
-			(GClassFinalizeFunc) NULL, /* class finalize */
-			NULL, /* class data */
-			sizeof (CDDisplayAccessibleFactory), /* instance size */
-			0, /* nb preallocs */
-			(GInstanceInitFunc) NULL, /* instance init */
-			NULL /* value table */
-		};
-
-		type = g_type_register_static (ATK_TYPE_OBJECT_FACTORY, 
-					       "CDDisplayAccessibleFactory",
-					       &tinfo, 0);
-	}
-	return type;
 }
 
 static void 

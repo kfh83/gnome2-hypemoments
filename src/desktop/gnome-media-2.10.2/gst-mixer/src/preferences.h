@@ -23,9 +23,10 @@
 #define __GVC_PREFERENCES_H__
 
 #include <glib.h>
-#include <gtk/gtkdialog.h>
+#include <gtk/gtk.h>
 #include <gconf/gconf-client.h>
-#include <gst/mixer/mixer.h>
+
+#include "pulse-mixer.h"
 
 G_BEGIN_DECLS
 
@@ -45,8 +46,9 @@ G_BEGIN_DECLS
 typedef struct _GnomeVolumeControlPreferences {
   GtkDialog parent;
 
-  /* current element that we're working on */
-  GstMixer *mixer;
+  /* current mixer that we're working on */
+  PulseMixer *mixer;
+  gulong tracks_changed_id;
 
   /* gconf client inherited from our parent */
   GConfClient *client;
@@ -59,18 +61,17 @@ typedef struct _GnomeVolumeControlPreferencesClass {
   GtkDialogClass klass;
 } GnomeVolumeControlPreferencesClass;
 
-GType	gnome_volume_control_preferences_get_type (void);
-GtkWidget *gnome_volume_control_preferences_new	(GstElement  *element,
-						 GConfClient *client);
-void	gnome_volume_control_preferences_change	(GnomeVolumeControlPreferences *prefs,
-						 GstElement  *element);
+GType		gnome_volume_control_preferences_get_type	(void);
+GtkWidget *	gnome_volume_control_preferences_new		(PulseMixer  *mixer,
+								 GConfClient *client);
+void		gnome_volume_control_preferences_change		(GnomeVolumeControlPreferences *prefs,
+								 PulseMixer  *mixer);
 
 /*
- * GConf thingy. Escapes spaces and such.
+ * GConf helper. Escapes non-alphanumeric characters.
  */
-gchar *	get_gconf_key	(GstMixer *mixer,
-			 gchar    *track_label);
-
+gchar *		get_gconf_key	(PulseMixer  *mixer,
+				 const gchar *track_id);
 
 G_END_DECLS
 

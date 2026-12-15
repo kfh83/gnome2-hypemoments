@@ -90,7 +90,8 @@ do_device_changed (GnomeCDPreferences *prefs,
 		}
 		
 		cd_selection_stop (prefs->gcd->cd_selection);
-		prefs->gcd->last_status->cd = GNOME_CDROM_STATUS_NOTHING;
+		if (prefs->gcd->last_status != NULL)
+			prefs->gcd->last_status->cd = GNOME_CDROM_STATUS_NOTHING;
 		prefs->gcd->cd_selection = cd_selection_start (prefs->device);
 	}
 }
@@ -104,6 +105,9 @@ device_changed (GConfClient *_client,
 	GnomeCDPreferences *prefs = user_data;
 	GConfValue *value = gconf_entry_get_value (entry);
 
+	if (value == NULL || value->type != GCONF_VALUE_STRING)
+		return;
+
 	do_device_changed (prefs, gconf_value_get_string (value));
 }
 
@@ -115,6 +119,9 @@ on_start_changed (GConfClient *_client,
 {
 	GnomeCDPreferences *prefs = user_data;
 	GConfValue *value = gconf_entry_get_value (entry);
+
+	if (value == NULL || value->type != GCONF_VALUE_BOOL)
+		return;
 
 	prefs->start_play = gconf_value_get_bool (value);
 	/* This doesn't take effect till next start,
@@ -129,6 +136,9 @@ on_stop_changed (GConfClient *_client,
 {
 	GnomeCDPreferences *prefs = user_data;
 	GConfValue *value = gconf_entry_get_value (entry);
+
+	if (value == NULL || value->type != GCONF_VALUE_BOOL)
+		return;
 
 	prefs->stop_eject = gconf_value_get_bool (value);
 	/* This doesn't take effect till we quit... */
@@ -166,6 +176,9 @@ theme_changed (GConfClient *_client,
 	GnomeCDPreferences *prefs = user_data;
 	GConfValue *value = gconf_entry_get_value (entry);
 
+	if (value == NULL || value->type != GCONF_VALUE_STRING)
+		return;
+
 	do_theme_changed (prefs, gconf_value_get_string (value));
 }
 
@@ -179,6 +192,7 @@ restore_preferences (GnomeCDPreferences *prefs)
 			      GCONF_CLIENT_PRELOAD_NONE, &error);
 	if (error != NULL) {
 		g_warning ("Error: %s", error->message);
+		g_error_free (error);
 		error = NULL;
 	}
 	
@@ -194,6 +208,8 @@ restore_preferences (GnomeCDPreferences *prefs)
 						    prefs, NULL, &error);
 	if (error != NULL) {
 		g_warning ("Error: %s", error->message);
+		g_error_free (error);
+		error = NULL;
 	}
 						    
 	prefs->start_play = gconf_client_get_bool (client,
@@ -320,7 +336,8 @@ static void
 prefs_destroy_cb (GtkDialog *dialog,
 		  PropertyDialog *pd)
 {
-	gconf_client_notify_remove (client, pd->device_id);
+	if (pd->device_id != 0)
+		gconf_client_notify_remove (client, pd->device_id);
 	gconf_client_notify_remove (client, pd->start_id);
 	gconf_client_notify_remove (client, pd->stop_id); 
 	gconf_client_notify_remove (client, pd->theme_id);
@@ -345,7 +362,8 @@ device_changed_cb (NautilusBurnDriveSelection *bcs,
 	gconf_client_set_string (client, "/apps/gnome-cd/device", device_path, NULL);
 
 	dummy = gnome_cdrom_new (device_path, GNOME_CDROM_UPDATE_NEVER, NULL);
-	g_object_unref (dummy);
+	if (dummy != NULL)
+		g_object_unref (dummy);
 }
 
 static void
@@ -364,6 +382,9 @@ change_play_widget (GConfClient *_client,
 {
 	PropertyDialog *pd = user_data;
 	GConfValue *value = gconf_entry_get_value (entry);
+
+	if (value == NULL || value->type != GCONF_VALUE_BOOL)
+		return;
 
 	g_signal_handlers_block_matched (G_OBJECT (pd->start_play), G_SIGNAL_MATCH_FUNC,
 					 0, 0, NULL, G_CALLBACK (start_play_toggled_cb), pd);
@@ -389,6 +410,9 @@ change_stop_widget (GConfClient *_client,
 {
 	PropertyDialog *pd = user_data;
 	GConfValue *value = gconf_entry_get_value (entry);
+
+	if (value == NULL || value->type != GCONF_VALUE_BOOL)
+		return;
 
 	g_signal_handlers_block_matched (G_OBJECT (pd->stop_open), G_SIGNAL_MATCH_FUNC,
 					 0, 0, NULL, G_CALLBACK (stop_open_toggled_cb), pd);
@@ -426,8 +450,12 @@ change_theme_selection_widget (GConfClient *client,
 	GtkTreeSelection *selection;
 	GtkTreeIter iter;
 
+	if (value == NULL || value->type != GCONF_VALUE_STRING)
+		return;
+
 	model = gtk_tree_view_get_model (GTK_TREE_VIEW (pd->theme_list));
-	gtk_tree_model_get_iter_root (model, &iter);
+	if (!gtk_tree_model_get_iter_root (model, &iter))
+		return;
 	selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (pd->theme_list));
 	
 	do {
@@ -489,50 +517,6 @@ create_theme_model (PropertyDialog *pd,
 	closedir (dir);
 	
 	return GTK_TREE_MODEL (store);
-}
-
-static void
-add_relation (AtkRelationSet *set,
-	      AtkRelationType type,
-	      AtkObject *target)
-{
-	AtkRelation *relation;
-
-	relation = atk_relation_set_get_relation_by_type (set, type);
-
-	if (relation != NULL) {
-		GPtrArray *array = atk_relation_get_target (relation);
-
-		g_ptr_array_remove (array, target);
-		g_ptr_array_add (array, target);
-	} else {
-		/* Relation hasn't been created yet */
-		relation = atk_relation_new (&target, 1, type);
-
-		atk_relation_set_add (set, relation);
-		g_object_unref (relation);
-	}
-}
-
-static void
-add_paired_relations (GtkWidget *target1,
-		      AtkRelationType target1_type,
-		      GtkWidget *target2,
-		      AtkRelationType target2_type)
-{
-	AtkObject *atk_target1;
-	AtkObject *atk_target2;
-	AtkRelationSet *set1;
-	AtkRelationSet *set2;
-
-	atk_target1 = gtk_widget_get_accessible (target1);
-	atk_target2 = gtk_widget_get_accessible (target2);
-
-	set1 = atk_object_ref_relation_set (atk_target1);
-	add_relation (set1, target1_type, atk_target2);
-
-	set2 = atk_object_ref_relation_set (atk_target2);
-	add_relation (set2, target2_type, atk_target1);
 }
 
 static void

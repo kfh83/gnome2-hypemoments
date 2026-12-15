@@ -23,6 +23,7 @@
 #include "config.h"
 #endif
 
+#include <string.h>
 #include <gtk/gtk.h>
 #include <gnome.h>
 
@@ -30,8 +31,6 @@
 #include "preferences.h"
 #include "window.h"
 
-static void	gnome_volume_control_window_class_init	(GnomeVolumeControlWindowClass *klass);
-static void	gnome_volume_control_window_init	(GnomeVolumeControlWindow *win);
 static void	gnome_volume_control_window_dispose	(GObject *object);
 
 static void	cb_change			(GtkWidget       *widget,
@@ -48,50 +47,12 @@ static void	cb_gconf			(GConfClient     *client,
 						 GConfEntry      *entry,
 						 gpointer         data);
 
-#if 0
-static void	cb_error			(GstElement      *element,
-						 GstElement      *source,
-						 GError          *error,
-						 gchar           *debug,
-						 gpointer         data);
-#endif
-
-static GnomeAppClass *parent_class = NULL;
-
-GType
-gnome_volume_control_window_get_type (void)
-{
-  static GType gnome_volume_control_window_type = 0;
-
-  if (!gnome_volume_control_window_type) {
-    static const GTypeInfo gnome_volume_control_window_info = {
-      sizeof (GnomeVolumeControlWindowClass),
-      NULL,
-      NULL,
-      (GClassInitFunc) gnome_volume_control_window_class_init,
-      NULL,
-      NULL,
-      sizeof (GnomeVolumeControlWindow),
-      0,
-      (GInstanceInitFunc) gnome_volume_control_window_init,
-      NULL
-    };
-
-    gnome_volume_control_window_type =
-	g_type_register_static (GNOME_TYPE_APP, 
-				"GnomeVolumeControlWindow",
-				&gnome_volume_control_window_info, 0);
-  }
-
-  return gnome_volume_control_window_type;
-}
+G_DEFINE_TYPE (GnomeVolumeControlWindow, gnome_volume_control_window, GNOME_TYPE_APP)
 
 static void
 gnome_volume_control_window_class_init (GnomeVolumeControlWindowClass *klass)
 {
   GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
-
-  parent_class = g_type_class_ref (GNOME_TYPE_APP);
 
   gobject_class->dispose = gnome_volume_control_window_dispose;
 }
@@ -139,13 +100,14 @@ gnome_volume_control_window_init (GnomeVolumeControlWindow *win)
   win->element_menu = NULL;
   win->el = NULL;
   win->client = gconf_client_get_default ();
+  win->gconf_notify_id = 0;
   win->prefs = NULL;
 
   /* init */
   gnome_app_construct (GNOME_APP (win),
 		       "gnome-volume-control", _("Volume Control"));
 
-  /* reasonable (...) default size */
+  /* reasonable default size */
   gtk_widget_set_size_request (GTK_WIDGET (win), 500, -1);
 }
 
@@ -153,19 +115,20 @@ GtkWidget *
 gnome_volume_control_window_new (GList *elements)
 {
   GConfValue *value;
-  const gchar *active_el_str = NULL, *cur_el_str, *cur_de_str;
-  GstElement *active_element;
+  const gchar *active_el_str = NULL;
+  const gchar *cur_el_str;
+  PulseMixer *active_element;
   GList *item;
   GnomeVolumeControlWindow *win;
   GtkWidget *el, *bar;
   GnomeApp *app;
   GnomeUIInfo templ = GNOMEUIINFO_RADIOITEM (NULL, NULL, cb_change, NULL);
-  gint count = 0, i;
+  gint count = 0;
   gchar *title;
 
   /* default element to first */
   g_return_val_if_fail (elements != NULL, NULL);
-  active_element = elements->data;
+  active_element = PULSE_MIXER (elements->data);
 
   /* window */
   win = g_object_new (GNOME_VOLUME_CONTROL_TYPE_WINDOW, NULL);
@@ -175,12 +138,17 @@ gnome_volume_control_window_new (GList *elements)
   /* menus, and the available elements in a submenu */
   win->element_menu = g_new (GnomeUIInfo, g_list_length (elements) + 1);
   for (count = 0, item = elements; item != NULL; item = item->next, count++) {
-    cur_el_str = g_object_get_data (item->data, "gnome-volume-control-name");
-    cur_de_str = g_strdup_printf (_("Change device to %s"), cur_el_str);
-    cur_el_str = g_strdup_printf ("_%d: %s", count, cur_el_str);
+    gchar *menu_label, *menu_hint;
+
+    cur_el_str = g_object_get_data (G_OBJECT (item->data),
+				    "gnome-volume-control-name");
+    if (!cur_el_str)
+      cur_el_str = _("PulseAudio Mixer");
+    menu_hint = g_strdup_printf (_("Change device to %s"), cur_el_str);
+    menu_label = g_strdup_printf ("_%d: %s", count, cur_el_str);
     win->element_menu[count] = templ;
-    win->element_menu[count].label = cur_el_str;
-    win->element_menu[count].hint = cur_de_str;
+    win->element_menu[count].label = menu_label;
+    win->element_menu[count].hint = menu_hint;
   }
   memset (&win->element_menu[count], 0, sizeof (GnomeUIInfo));
   win->element_menu[count].type = GNOME_APP_UI_ENDOFINFO;
@@ -195,43 +163,49 @@ gnome_volume_control_window_new (GList *elements)
   /* gconf */
   gconf_client_add_dir (win->client, GNOME_VOLUME_CONTROL_KEY_DIR,
 			GCONF_CLIENT_PRELOAD_RECURSIVE, NULL);
-  gconf_client_notify_add (win->client, GNOME_VOLUME_CONTROL_KEY_DIR,
-			   cb_gconf, win, NULL, NULL);
+  win->gconf_notify_id = gconf_client_notify_add (win->client,
+						  GNOME_VOLUME_CONTROL_KEY_DIR,
+						  cb_gconf, win, NULL, NULL);
 
   /* get active element, if any (otherwise we use the default) */
-  if ((value = gconf_client_get (win->client,
-				 GNOME_VOLUME_CONTROL_KEY_ACTIVE_ELEMENT,
-				 NULL)) != NULL &&
-      value->type == GCONF_VALUE_STRING) {
-    active_el_str = gconf_value_get_string (value);
+  count = 0;
+  value = gconf_client_get (win->client,
+			    GNOME_VOLUME_CONTROL_KEY_ACTIVE_ELEMENT,
+			    NULL);
+  if (value != NULL) {
+    if (value->type == GCONF_VALUE_STRING) {
+      active_el_str = gconf_value_get_string (value);
 
-    for (count = 0, item = elements; item != NULL;
-	 item = item->next, count++) {
-      cur_el_str = g_object_get_data (item->data, "gnome-volume-control-name");
-      if (!strcmp (active_el_str, cur_el_str)) {
-        active_element = item->data;
-        break;
+      if (active_el_str != NULL) {
+        for (count = 0, item = elements; item != NULL;
+	     item = item->next, count++) {
+          cur_el_str = g_object_get_data (G_OBJECT (item->data),
+					  "gnome-volume-control-name");
+          if (cur_el_str != NULL && strcmp (active_el_str, cur_el_str) == 0) {
+            active_element = PULSE_MIXER (item->data);
+            break;
+          }
+        }
+        if (!item)
+          count = 0;
       }
     }
-    if (!item)
-      count = 0;
-  } else {
-    count = 0;
+    gconf_value_free (value);
   }
 
   /* window title and menu selection */
+  cur_el_str = g_object_get_data (G_OBJECT (active_element),
+				  "gnome-volume-control-name");
   title = g_strdup_printf (_("Volume Control: %s"),
-			   g_object_get_data (G_OBJECT (active_element),
-					      "gnome-volume-control-name"));
+			   cur_el_str ? cur_el_str : _("PulseAudio Mixer"));
   gtk_window_set_title (GTK_WINDOW (win), title);
   g_free (title);
-  if (count) {
+  if (count > 0) {
     GTK_CHECK_MENU_ITEM (win->element_menu[0].widget)->active = FALSE;
     GTK_CHECK_MENU_ITEM (win->element_menu[count].widget)->active = TRUE;
   }
 
   /* add content for this element */
-  gst_element_set_state (active_element, GST_STATE_READY);
   el = gnome_volume_control_element_new (active_element,
 					 win->client,
 					 GNOME_APPBAR (GNOME_APP (win)->statusbar));
@@ -239,13 +213,6 @@ gnome_volume_control_window_new (GList *elements)
   gtk_container_set_border_width (GTK_CONTAINER (el), 6);
   gnome_app_set_contents (GNOME_APP (win), el);
   gtk_widget_show (el);
-
-  /* FIXME:
-   * - set error handler (cb_error) after device activation:
-   *     g_signal_connect (element, "error", G_CALLBACK (cb_error), win);.
-   * - on device change: reset error handler, change menu (in case this
-   *     was done outside the UI).
-   */
 
   return GTK_WIDGET (win);
 }
@@ -260,38 +227,31 @@ gnome_volume_control_window_dispose (GObject *object)
     win->prefs = NULL;
   }
 
+  if (win->client && win->gconf_notify_id != 0) {
+    gconf_client_notify_remove (win->client, win->gconf_notify_id);
+    win->gconf_notify_id = 0;
+  }
+
   /* clean up */
   if (win->elements) {
-    const GList *item;
-
-    for (item = win->elements; item != NULL; item = item->next) {
-      GstElement *element = GST_ELEMENT (item->data);
-
-      gst_element_set_state (element, GST_STATE_NULL);
-      g_free (g_object_get_data (G_OBJECT (element),
-				 "gnome-volume-control-name"));
-      gst_object_unref (GST_OBJECT (element));
-    }
-    g_list_free (win->elements);
+    g_list_free_full (win->elements, g_object_unref);
     win->elements = NULL;
   }
 
-  if (win->client) {
-    g_object_unref (win->client);
-    win->client = NULL;
-  }
+  g_clear_object (&win->client);
 
   if (win->element_menu) {
     gint i;
 
-    for (i = 0; win->element_menu[i].widget != NULL; i++) {
-      g_free ((void *) win->element_menu[i].hint);
+    for (i = 0; win->element_menu[i].type != GNOME_APP_UI_ENDOFINFO; i++) {
+      g_free ((gchar *) win->element_menu[i].label);
+      g_free ((gchar *) win->element_menu[i].hint);
     }
     g_free (win->element_menu);
     win->element_menu = NULL;
   }
 
-  G_OBJECT_CLASS (parent_class)->dispose (object);
+  G_OBJECT_CLASS (gnome_volume_control_window_parent_class)->dispose (object);
 }
 
 /*
@@ -305,17 +265,24 @@ cb_change (GtkWidget *widget,
   GnomeVolumeControlWindow *win = GNOME_VOLUME_CONTROL_WINDOW (data);
   gint i;
 
-  if (!GTK_CHECK_MENU_ITEM (widget)->active)
+  if (!GTK_CHECK_MENU_ITEM (widget)->active || !win->element_menu)
     return;
 
-  for (i = 0; win->element_menu[i].widget != NULL; i++) {
+  for (i = 0; win->element_menu[i].type != GNOME_APP_UI_ENDOFINFO; i++) {
     if (win->element_menu[i].widget == widget) {
       GConfValue *value;
       const gchar *label = win->element_menu[i].label;
 
+      if (!label)
+        break;
+
       /* skip mnemonic */
-      while (*label != ':') label++; label++;
-      while (*label == ' ') label++;
+      while (*label != '\0' && *label != ':')
+        label++;
+      if (*label == ':')
+        label++;
+      while (*label == ' ')
+        label++;
 
       value = gconf_value_new (GCONF_VALUE_STRING);
       gconf_value_set_string (value, label);
@@ -349,8 +316,11 @@ cb_preferences (GtkWidget *widget,
 {
   GnomeVolumeControlWindow *win = GNOME_VOLUME_CONTROL_WINDOW (data);
 
+  if (!win->el || !win->el->mixer)
+    return;
+
   if (!win->prefs) {
-    win->prefs = gnome_volume_control_preferences_new (GST_ELEMENT (win->el->mixer),
+    win->prefs = gnome_volume_control_preferences_new (win->el->mixer,
 						       win->client);
     g_signal_connect (win->prefs, "destroy",
 		      G_CALLBACK (cb_preferences_destroy), win);
@@ -369,18 +339,18 @@ cb_about (GtkWidget *widget,
 			     "Leif Johnson <leif@ambient.2y.net>",
 			     NULL };
   const gchar *documentors[] = { "Sun Microsystems",
-				 NULL};
+				 NULL };
   /* Translators comment: put your own name here to appear in the
    * about dialog. */
   const gchar *translators = _("translator-credits");
 
-  if (!strcmp (translators, "translator-credits"))
+  if (strcmp (translators, "translator-credits") == 0)
     translators = NULL;
 
   about = gnome_about_new (_("Volume Control"),
 			   VERSION,
 			   "(c) 2003-2004 Ronald Bultje",
-			   _("A GNOME/GStreamer-based volume control application"),
+			   _("A GNOME/PulseAudio-based volume control application"),
 			   authors, documentors, translators,
 			   NULL);
 
@@ -398,29 +368,33 @@ cb_gconf (GConfClient *client,
 	  gpointer     data)
 {
   GnomeVolumeControlWindow *win = GNOME_VOLUME_CONTROL_WINDOW (data);
+  const gchar *entry_key;
   GConfValue *value;
   const gchar *el, *cur_el_str;
 
-  if (!strcmp (gconf_entry_get_key (entry),
-	       GNOME_VOLUME_CONTROL_KEY_ACTIVE_ELEMENT) &&
+  if (!entry)
+    return;
+
+  entry_key = gconf_entry_get_key (entry);
+  if (entry_key != NULL &&
+      strcmp (entry_key, GNOME_VOLUME_CONTROL_KEY_ACTIVE_ELEMENT) == 0 &&
       (value = gconf_entry_get_value (entry)) != NULL &&
-      (value->type == GCONF_VALUE_STRING) &&
+      value->type == GCONF_VALUE_STRING &&
       (el = gconf_value_get_string (value)) != NULL) {
     GList *item;
 
     for (item = win->elements; item != NULL; item = item->next) {
-      cur_el_str = g_object_get_data (item->data, "gnome-volume-control-name");
-      if (!strcmp (cur_el_str, el)) {
-        GstElement *old_element = GST_ELEMENT (win->el->mixer);
+      cur_el_str = g_object_get_data (G_OBJECT (item->data),
+				      "gnome-volume-control-name");
+      if (cur_el_str != NULL && strcmp (cur_el_str, el) == 0) {
+        PulseMixer *mixer = PULSE_MIXER (item->data);
         gchar *title;
 
         /* change element */
-        gst_element_set_state (item->data, GST_STATE_READY);
-        gnome_volume_control_element_change (win->el, item->data);
+        gnome_volume_control_element_change (win->el, mixer);
         if (win->prefs)
           gnome_volume_control_preferences_change (
-		GNOME_VOLUME_CONTROL_PREFERENCES (win->prefs), item->data);
-        gst_element_set_state (old_element, GST_STATE_NULL);
+		GNOME_VOLUME_CONTROL_PREFERENCES (win->prefs), mixer);
 
         /* change window title */
         title = g_strdup_printf (_("Volume Control: %s"), cur_el_str);
@@ -432,28 +406,3 @@ cb_gconf (GConfClient *client,
     }
   }
 }
-
-/*
- * Signal handlers.
- */
-
-#if 0
-static void
-cb_error (GstElement *element,
-	  GstElement *source,
-	  GError     *error,
-	  gchar      *debug,
-	  gpointer    data)
-{
-  GnomeVolumeControlWindow *win = GNOME_VOLUME_CONTROL_WINDOW (data);
-  GtkWidget *dialog;
-
-  dialog = gtk_message_dialog_new (GTK_WINDOW (win),
-                                   GTK_DIALOG_DESTROY_WITH_PARENT,
-                                   GTK_MESSAGE_ERROR, GTK_BUTTONS_CLOSE,
-                                   error->message);
-  gtk_widget_show (dialog);
-  gtk_dialog_run (GTK_DIALOG (dialog));
-  gtk_widget_destroy (dialog);
-}
-#endif

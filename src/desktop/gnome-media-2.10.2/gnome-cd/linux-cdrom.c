@@ -22,7 +22,7 @@
 
 #include <linux/cdrom.h>
 
-static GnomeCDRomClass *parent_class = NULL;
+G_DEFINE_TYPE (LinuxCDRom, linux_cdrom, GNOME_CDROM_TYPE)
 
 typedef struct _LinuxCDRomTrackInfo {
 	char *name;
@@ -76,9 +76,11 @@ linux_cdrom_finalize (GObject *object)
 {
 	LinuxCDRom *cdrom = (LinuxCDRom *) object;
 
+	g_free (cdrom->priv->tochdr);
+	g_free (cdrom->priv->track_info);
 	g_free (cdrom->priv);
 
-	G_OBJECT_CLASS (parent_class)->finalize (object);
+	G_OBJECT_CLASS (linux_cdrom_parent_class)->finalize (object);
 }
 
 static int
@@ -131,7 +133,7 @@ linux_cdrom_close (LinuxCDRom *lcd)
 static void
 linux_cdrom_invalidate (LinuxCDRom *lcd)
 {
-	if (lcd->priv->track_info == NULL) {
+	if (lcd->priv->track_info != NULL) {
 		g_free (lcd->priv->track_info);
 		lcd->priv->track_info = NULL;
 	}
@@ -167,12 +169,13 @@ linux_cdrom_update_cd (GnomeCDRom *cdrom)
 	LinuxCDRomPrivate *priv;
 	struct cdrom_tocentry tocentry;
 	int i, j;
-	GError *error;
+	GError *error = NULL;
 
 	priv = lcd->priv;
 
 	if (linux_cdrom_open (lcd, &error) == FALSE) {
 		g_message ("Error opening CD");
+		g_clear_error (&error);
 		return;
 	}
 
@@ -208,8 +211,7 @@ linux_cdrom_update_cd (GnomeCDRom *cdrom)
 	if (ioctl (cdrom->fd, CDROMREADTOCENTRY, &tocentry) < 0) {
 		g_warning ("Error getting leadout");
 		linux_cdrom_invalidate (lcd);
-		g_free (priv->track_info);
-		priv->track_info = NULL;
+		linux_cdrom_close (lcd);
 		return;
 	}
 	ASSIGN_MSF (priv->track_info[priv->number_tracks].address, tocentry.cdte_addr.msf);
@@ -633,16 +635,6 @@ linux_cdrom_stop (GnomeCDRom *cdrom,
 		return FALSE;
 	}
 
-#if 0
-	if (status->audio == GNOME_CDROM_AUDIO_PAUSE) {
-		if (linux_cdrom_pause (cdrom, error) == FALSE) {
-			linux_cdrom_close (lcd);
-			g_free (status);
-			return FALSE;
-		}
-	}
-#endif
-
 	if (ioctl (cdrom->fd, CDROMSTOP, 0) < 0) {
 		if (error) {
 			*error = g_error_new (GNOME_CDROM_ERROR,
@@ -657,6 +649,7 @@ linux_cdrom_stop (GnomeCDRom *cdrom,
 	}
 
 	linux_cdrom_close (lcd);
+	g_free (status);
 	return TRUE;
 }
 
@@ -862,10 +855,17 @@ linux_cdrom_get_status (GnomeCDRom *cdrom,
 
 		default:
 			if (ioctl (cdrom->fd, CDROMREADTOCHDR, priv->tochdr) < 0) {
-				g_print ("Error reading CD header");
-				linux_cdrom_close (lcd);
+				if (error) {
+					*error = g_error_new (GNOME_CDROM_ERROR,
+							      GNOME_CDROM_ERROR_SYSTEM_ERROR,
+							      "(linux_cdrom_get_status): CDROMREADTOCHDR ioctl failed %s",
+							      g_strerror (errno));
+				}
 
-				return;
+				linux_cdrom_close (lcd);
+				g_free (realstatus);
+				*status = NULL;
+				return FALSE;
 			}
 			realstatus->cd = GNOME_CDROM_STATUS_DATA_CD;
 
@@ -944,9 +944,8 @@ linux_cdrom_get_status (GnomeCDRom *cdrom,
 		ASSIGN_MSF (realstatus->relative, subchnl.cdsc_reladdr.msf);
 		ASSIGN_MSF (realstatus->absolute, subchnl.cdsc_absaddr.msf);
 		realstatus->track = subchnl.cdsc_trk;
-		if(priv && realstatus->track>0 && 
-		   realstatus->track<=priv->number_tracks){
-			// track_info may not be initialized
+		if (priv && priv->track_info && realstatus->track > 0 &&
+		    realstatus->track <= priv->number_tracks) {
 			ASSIGN_MSF (realstatus->length, priv->track_info[realstatus->track-1].length);
 		}
 		break;
@@ -956,9 +955,8 @@ linux_cdrom_get_status (GnomeCDRom *cdrom,
 		ASSIGN_MSF (realstatus->relative, subchnl.cdsc_reladdr.msf);
 		ASSIGN_MSF (realstatus->absolute, subchnl.cdsc_absaddr.msf);
 		realstatus->track = subchnl.cdsc_trk;
-		if(priv && realstatus->track>0 && 
-		   realstatus->track<=priv->number_tracks){
-			// track_info may not be initialized
+		if (priv && priv->track_info && realstatus->track > 0 &&
+		    realstatus->track <= priv->number_tracks) {
 			ASSIGN_MSF (realstatus->length, priv->track_info[realstatus->track-1].length);
 		}
 		break;
@@ -968,9 +966,8 @@ linux_cdrom_get_status (GnomeCDRom *cdrom,
 		ASSIGN_MSF (realstatus->relative, subchnl.cdsc_reladdr.msf);
 		ASSIGN_MSF (realstatus->absolute, subchnl.cdsc_absaddr.msf);
 		realstatus->track = subchnl.cdsc_trk;
-		if(priv && realstatus->track>0 && 
-		   realstatus->track<=priv->number_tracks){
-			// track_info may not be initialized
+		if (priv && priv->track_info && realstatus->track > 0 &&
+		    realstatus->track <= priv->number_tracks) {
 			ASSIGN_MSF (realstatus->length, priv->track_info[realstatus->track-1].length);
 		}
 		break;
@@ -1022,11 +1019,9 @@ linux_cdrom_set_volume (GnomeCDRom *cdrom,
 			GError **error)
 {
 	LinuxCDRom *lcd;
-	LinuxCDRomPrivate *priv;
 	struct cdrom_volctrl vol;
 
 	lcd = LINUX_CDROM (cdrom);
-	priv = lcd->priv;
 
 	if (linux_cdrom_open (lcd, error) == FALSE) {
 		return FALSE;
@@ -1098,6 +1093,7 @@ linux_cdrom_get_cddb_data (GnomeCDRom *cdrom,
 
 	if (priv->track_info == NULL) {
 		*data = NULL;
+		linux_cdrom_close (lcd);
 		return TRUE;
 	}
 	
@@ -1115,7 +1111,7 @@ linux_cdrom_get_cddb_data (GnomeCDRom *cdrom,
 	(*data)->discid = ((n % 0xff) << 24 | t << 8 | (priv->track1));
 	(*data)->ntrks = priv->track1;
 	(*data)->nsecs = (priv->track_info[priv->track1].address.minute * 60) + priv->track_info[priv->track1].address.second;
-	(*data)->offsets = g_new0 (unsigned int, priv->track1 + 1);
+	(*data)->offsets = g_new0 (int, priv->track1 + 1);
 
 	for (i = priv->track0 - 1; i < priv->track1; i++) {
 		(*data)->offsets[i] = msf_to_frames (&priv->track_info[i].address);
@@ -1152,8 +1148,6 @@ linux_cdrom_class_init (LinuxCDRomClass *klass)
 	
 	/* For CDDB */
   	cdrom_class->get_cddb_data = linux_cdrom_get_cddb_data;
-
-	parent_class = g_type_class_peek_parent (klass);
 }
 
 static void
@@ -1165,24 +1159,6 @@ linux_cdrom_init (LinuxCDRom *cdrom)
 }
 	
 /* API */
-GType
-linux_cdrom_get_type (void)
-{
-	static GType type = 0;
-
-	if (type == 0) {
-		GTypeInfo info = {
-			sizeof (LinuxCDRomClass),
-			NULL, NULL, (GClassInitFunc) linux_cdrom_class_init, NULL, NULL,
-			sizeof (LinuxCDRom), 0, (GInstanceInitFunc) linux_cdrom_init,
-		};
-
-		type = g_type_register_static (GNOME_CDROM_TYPE, "LinuxCDRom", &info, 0);
-	}
-
-	return type;
-}
-
 GnomeCDRom *
 gnome_cdrom_new (const char      *cdrom_device,
 		 GnomeCDRomUpdate update,

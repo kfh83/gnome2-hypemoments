@@ -290,26 +290,6 @@ gnet_gethostbyaddr(const char* addr, size_t length, int type)
 {
   gchar* rv = NULL;
 
-#ifdef ENABLE_IPV6
-  if (gnet_have_ipv6 ())
-    {
-      struct addrinfo hints, *result;
-      char *name;
-
-      result = NULL;
-      memset (&hints, 0, sizeof (hints));
-      hints.ai_socktype = SOCK_STREAM;
-      hints.ai_flags = AI_CANONNAME;
-
-      if (!getaddrinfo (addr, NULL, &hints, &result))
-	{
-	  if (result->ai_canonname)
-	    name = g_strdup (result->ai_canonname);
-
-	  freeaddrinfo (result);
-	}
-    }
-#endif
 #ifdef HAVE_GETHOSTBYNAME_R_GLIBC
   {
     struct hostent result_buf, *result;
@@ -773,7 +753,7 @@ gnet_inetaddr_new_async_cb (GIOChannel* iochannel,
   if (condition & G_IO_IN)
     {
       int rv;
-      char* buf;
+      guchar* buf;
       int length;
 
       buf = &state->buffer[state->len];
@@ -1203,7 +1183,7 @@ gnet_inetaddr_get_name_async_cb (GIOChannel* iochannel,
   if (condition & G_IO_IN)
     {
       int rv;
-      char* buf;
+      guchar* buf;
       int length;
 
       buf = &state->buffer[state->len];
@@ -1219,7 +1199,7 @@ gnet_inetaddr_get_name_async_cb (GIOChannel* iochannel,
 
 	  /* Copy the name */
 	  name = g_new(gchar, state->buffer[0] + 1);
-	  strncpy(name, &state->buffer[1], state->buffer[0]);
+	  memcpy(name, &state->buffer[1], state->buffer[0]);
 	  name[state->buffer[0]] = '\0';
 	  state->ia->name = g_strdup(name);
 
@@ -1296,9 +1276,9 @@ gnet_inetaddr_get_canonical_name(const GInetAddr* ia)
 #ifdef ENABLE_IPV6
   if (GNET_INETADDR_FAMILY (ia) == AF_INET6)
     {
-      guchar buffer6[INET6_ADDRSTRLEN];
+      char buffer6[INET6_ADDRSTRLEN];
 
-      if (inet_ntop (AF_INET6, &((GNET_SOCKADDR_IN6 (ia->sa)).sin6_addr), buffer6, sizeof (buffer6)))
+      if (!inet_ntop (AF_INET6, &((GNET_SOCKADDR_IN6 (ia->sa)).sin6_addr), buffer6, sizeof (buffer6)))
 	return NULL;
 
       return g_strdup (buffer6);

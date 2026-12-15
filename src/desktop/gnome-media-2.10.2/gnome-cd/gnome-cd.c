@@ -372,13 +372,13 @@ make_popup_menu (GnomeCD *gcd, GdkEventButton *event)
                                popup_menu_detach);
 	
 	for (i = 0; menuitems[i].name != NULL; i++) {
-		GtkWidget *item, *image;
+		GtkWidget *item, *image = NULL;
 	    gchar *icon_name;
 
 		item = gtk_image_menu_item_new_with_mnemonic (_(menuitems[i].name));
 	        
 		/* If status is play, display the pause icon else display the play icon */
-        if (status->audio == GNOME_CDROM_AUDIO_PLAY && i == 2) {
+        if (status != NULL && status->audio == GNOME_CDROM_AUDIO_PLAY && i == 2) {
             icon_name = GNOME_CD_PAUSE;
 		} else {
           icon_name = menuitems[i].icon;
@@ -409,7 +409,7 @@ make_popup_menu (GnomeCD *gcd, GdkEventButton *event)
 			gtk_image_menu_item_set_image (GTK_IMAGE_MENU_ITEM(item), image);
 		}
 
-		if (status->cd == GNOME_CDROM_STATUS_OK) {
+		if (status != NULL && status->cd == GNOME_CDROM_STATUS_OK) {
             /* Previous menuitem is sensitive when it is  not the first track and
                we're playing */
             if (i == 0) {
@@ -433,7 +433,7 @@ make_popup_menu (GnomeCD *gcd, GdkEventButton *event)
 		/* Disable the first four menu items when no disc is inserted
 		 * Update as per the buttons on the main window
 		 */
-		if (status->cd == GNOME_CDROM_STATUS_NO_DISC && i < 4) {
+		if (status != NULL && status->cd == GNOME_CDROM_STATUS_NO_DISC && i < 4) {
 	       	gtk_widget_set_sensitive (item, FALSE);
         }
 
@@ -500,8 +500,10 @@ tray_object_destroyed (GnomeCD *gcd)
 	   Need a mechanism to re-create the eggtrayicon
 	   when the tray applet is re-added.
 	*/
-	g_free (gcd->tray_tips);
-	gcd->tray_tips = NULL;
+	if (gcd->tray_tips != NULL) {
+		g_object_unref (gcd->tray_tips);
+		gcd->tray_tips = NULL;
+	}
 }
 
 static GnomeCD *
@@ -513,7 +515,6 @@ init_player (const char *device_override)
 	GtkWidget *top_hbox, *button_hbox, *option_hbox;
 	GtkWidget *button;
 	GdkPixbuf *pixbuf;
-	GtkWidget *box;
 	GError *error = NULL;
 	GError *detailed_error = NULL;
 
@@ -815,6 +816,7 @@ tray_icon_create (GnomeCD *gcd)
 	atk_object_set_name (gtk_widget_get_accessible (box), _("CD Player"));
 	gtk_container_add (GTK_CONTAINER (box), gcd->tray_icon);
 	gcd->tray_tips = gtk_tooltips_new ();
+	g_object_ref_sink (gcd->tray_tips);
 	gtk_tooltips_set_tip (GTK_TOOLTIPS(gcd->tray_tips), box, _("CD Player"), NULL);
 	g_signal_connect (G_OBJECT (box), "popup_menu",
 	            G_CALLBACK (popup_menu_cb), gcd);
@@ -907,7 +909,7 @@ main (int argc, char *argv[])
 		  N_("Only start if there isn't already a CD player application running"), NULL },
 		{ "play",   '\0', POPT_ARG_NONE, &cd_option_play, 0,
 		  N_("Play the CD on startup"), NULL },
-		{ NULL, '\0', 0, NULL, 0 },
+		{ NULL, '\0', 0, NULL, 0, NULL, NULL },
 	};
 
 	GnomeCD *gcd;

@@ -31,7 +31,7 @@
 
 #include "pangoaccessiblefactory.h"
 
-static void cddisplay_accessible_class_init(CDDisplayAccessibleClass *klass);
+static void cddisplay_accessible_class_init(gpointer klass, gpointer class_data);
 static gint cddisplay_accessible_get_n_children   (AtkObject       *obj);
 static AtkObject* cddisplay_accessible_ref_child  (AtkObject *obj, gint i);
 
@@ -48,17 +48,17 @@ AtkObject *pango_accessible[CD_DISPLAY_END];
 GType
 cddisplay_accessible_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type)
+	if (g_once_init_enter (&type))
 	{
-		static GTypeInfo tinfo =
+		GTypeInfo tinfo =
 		{
 			sizeof (CDDisplayAccessibleClass),
-			(GBaseInitFunc) NULL, /* base init */
-			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) cddisplay_accessible_class_init, /* class init */
-			(GClassFinalizeFunc) NULL, /* class finalize */
+			NULL, /* base init */
+			NULL, /* base finalize */
+			cddisplay_accessible_class_init, /* class init */
+			NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (CDDisplayAccessible), /* instance size */
 			0, /* nb preallocs */
@@ -74,6 +74,7 @@ cddisplay_accessible_get_type (void)
 		GType derived_type;
 		GTypeQuery query;
 		GType derived_atk_type;
+		GType g_type;
 
 		derived_type = g_type_parent (CD_DISPLAY_TYPE);
 		factory = atk_registry_get_factory (atk_get_default_registry(),
@@ -83,15 +84,16 @@ cddisplay_accessible_get_type (void)
 		tinfo.class_size = query.class_size;
 		tinfo.instance_size = query.instance_size;
 
-		type = g_type_register_static(derived_atk_type,
-					      "CDDisplayAccessible", &tinfo, 0);
+		g_type = g_type_register_static (derived_atk_type,
+						 "CDDisplayAccessible", &tinfo, 0);
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
 }
 
 static void
-cddisplay_accessible_class_init (CDDisplayAccessibleClass *klass)
+cddisplay_accessible_class_init (gpointer klass, gpointer class_data)
 {
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
 

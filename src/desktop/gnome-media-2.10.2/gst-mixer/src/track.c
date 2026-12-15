@@ -23,6 +23,7 @@
 #include "config.h"
 #endif
 
+#include <string.h>
 #include <gnome.h>
 
 #include "button.h"
@@ -31,8 +32,8 @@
 #include "volume.h"
 
 static const struct {
-  gchar *label,
-	*pixmap;
+  const gchar *label;
+  const gchar *pixmap;
 } pix[] = {
   { "cd",         GTK_STOCK_CDROM                       },
   { "line",       GNOME_STOCK_LINE_IN                   },
@@ -55,23 +56,28 @@ static const struct {
 
 static void
 cb_mute_toggled (GnomeVolumeControlButton *button,
-		 gpointer         data)
+		 gpointer                  data)
 {
   GnomeVolumeControlTrack *ctrl = data;
 
-  gst_mixer_set_mute (ctrl->mixer, ctrl->track,
-		      !gnome_volume_control_button_get_active (button));
-  gnome_volume_control_volume_sync (GNOME_VOLUME_CONTROL_VOLUME (ctrl->sliderbox));
+  if (ctrl->locked)
+    return;
+
+  pulse_mixer_set_mute (ctrl->mixer, ctrl->track,
+			!gnome_volume_control_button_get_active (button));
 }
 
 static void
 cb_record_toggled (GnomeVolumeControlButton *button,
-		   gpointer         data)
+		   gpointer                  data)
 {
   GnomeVolumeControlTrack *ctrl = data;
 
-  gst_mixer_set_record (ctrl->mixer, ctrl->track,
-		        gnome_volume_control_button_get_active (button));
+  if (ctrl->locked)
+    return;
+
+  pulse_mixer_set_record (ctrl->mixer, ctrl->track,
+			  gnome_volume_control_button_get_active (button));
 }
 
 static void
@@ -80,8 +86,11 @@ cb_toggle_changed (GtkToggleButton *button,
 {
   GnomeVolumeControlTrack *ctrl = data;
 
-  gst_mixer_set_mute (ctrl->mixer, ctrl->track,
-		      !gtk_toggle_button_get_active (button));
+  if (ctrl->locked)
+    return;
+
+  pulse_mixer_set_mute (ctrl->mixer, ctrl->track,
+			!gtk_toggle_button_get_active (button));
 }
 
 static void
@@ -91,36 +100,38 @@ cb_option_changed (GtkComboBox *box,
   GnomeVolumeControlTrack *ctrl = data;
   GtkTreeIter iter;
   GtkTreeModel *model;
-  gchar *opt;
+  gchar *opt = NULL;
+
+  if (ctrl->locked)
+    return;
 
   if (gtk_combo_box_get_active_iter (box, &iter)) {
     model = gtk_combo_box_get_model (box);
     gtk_tree_model_get (model, &iter, 0, &opt, -1);
-    gst_mixer_set_option (ctrl->mixer, GST_MIXER_OPTIONS (ctrl->track), opt);
+    if (opt) {
+      pulse_mixer_set_option (ctrl->mixer, PULSE_MIXER_OPTIONS (ctrl->track), opt);
+      g_free (opt);
+    }
   }
 }
 
 /*
- * Timeout to check for changes in mixer outside ourselves.
+ * Live update callback from PulseMixer.
  */
 
-static gboolean
-cb_check (gpointer data)
+static void
+cb_mixer_changed (PulseMixer *mixer,
+		  gpointer    data)
 {
   GnomeVolumeControlTrack *trkw = data;
-  gboolean mute = GST_MIXER_TRACK_HAS_FLAG (trkw->track,
-				GST_MIXER_TRACK_MUTE) ? TRUE : FALSE,
-           record = GST_MIXER_TRACK_HAS_FLAG (trkw->track,
-				GST_MIXER_TRACK_RECORD) ? TRUE : FALSE;
-  gboolean vol_is_zero = FALSE, slider_is_zero = FALSE;
+  gboolean mute = PULSE_MIXER_TRACK_HAS_FLAG (trkw->track,
+					      PULSE_MIXER_TRACK_MUTE);
+  gboolean record = PULSE_MIXER_TRACK_HAS_FLAG (trkw->track,
+						PULSE_MIXER_TRACK_RECORD);
 
-  if (trkw->sliderbox) {
-    gnome_volume_control_volume_ask (
-      GNOME_VOLUME_CONTROL_VOLUME (trkw->sliderbox),
-      &vol_is_zero, &slider_is_zero);
-  }
-  if (!slider_is_zero && vol_is_zero)
-    mute = TRUE;
+  if (trkw->locked)
+    return;
+  trkw->locked = TRUE;
 
   if (trkw->mute) {
     if (gnome_volume_control_button_get_active (trkw->mute) == mute) {
@@ -135,20 +146,12 @@ cb_check (gpointer data)
   }
 
   if (trkw->toggle) {
-    if (gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (trkw->toggle)) ==
-            mute) {
+    if (gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (trkw->toggle)) == mute) {
       gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (trkw->toggle), !mute);
     }
   }
 
-  /* FIXME:
-   * - options.
-   * - we cannot check flags! We need a _get_*() function in the
-   *     mixer interface, because flags don't change if other
-   *     apps change device state.
-   */
-
-  return (trkw->mute || trkw->record);
+  trkw->locked = FALSE;
 }
 
 /*
@@ -156,53 +159,59 @@ cb_check (gpointer data)
  */
 
 static GnomeVolumeControlTrack *
-gnome_volume_control_track_add_title (GtkTable *table,
-				      gint      tab_pos,
-				      GtkOrientation or,
-				      GstMixer *mixer,
-				      GstMixerTrack *track,
-				      GtkWidget *l_sep,
-				      GtkWidget *r_sep)
+gnome_volume_control_track_add_title (GtkTable        *table,
+				      gint             tab_pos,
+				      GtkOrientation   orientation,
+				      PulseMixer      *mixer,
+				      PulseMixerTrack *track,
+				      GtkWidget       *l_sep,
+				      GtkWidget       *r_sep)
 {
   GnomeVolumeControlTrack *ctrl;
-  gchar *str = NULL;
+  const gchar *icon_stock = NULL;
+  const gchar *track_label = track->label ? track->label : "";
   gboolean found = FALSE;
   gint i;
 
   /* start */
   ctrl = g_new0 (GnomeVolumeControlTrack, 1);
-  ctrl->mixer = mixer;
-  g_object_ref (G_OBJECT (track));
-  ctrl->track = track;
+  ctrl->mixer = g_object_ref (mixer);
+  ctrl->track = g_object_ref (track);
   ctrl->left_separator = l_sep;
   ctrl->right_separator = r_sep;
   ctrl->visible = TRUE;
   ctrl->table = table;
   ctrl->pos = tab_pos;
-  ctrl->id = g_timeout_add (100, cb_check, ctrl);
+  ctrl->changed_id = g_signal_connect (mixer, "changed",
+				       G_CALLBACK (cb_mixer_changed), ctrl);
 
   /* image (optional) */
   for (i = 0; !found && pix[i].label != NULL; i++) {
-    /* we dup the string to make the comparison case-insensitive */
-    gchar *label_l = g_strdup (track->label);
+    gchar *label_l = g_strdup (track_label);
     gint pos;
 
-    /* make case insensitive */
     for (pos = 0; label_l[pos] != '\0'; pos++)
       label_l[pos] = g_ascii_tolower (label_l[pos]);
 
     if (g_strrstr (label_l, pix[i].label) != NULL) {
-      str = pix[i].pixmap;
+      icon_stock = pix[i].pixmap;
       found = TRUE;
     }
 
     g_free (label_l);
   }
 
-  if (str != NULL) {
-    if ((ctrl->image = gtk_image_new_from_stock (str, GTK_ICON_SIZE_MENU)) != NULL) {
+  if (icon_stock == NULL) {
+    if (PULSE_MIXER_TRACK_HAS_FLAG (track, PULSE_MIXER_TRACK_INPUT))
+      icon_stock = GNOME_STOCK_MIC;
+    else if (PULSE_MIXER_TRACK_HAS_FLAG (track, PULSE_MIXER_TRACK_OUTPUT))
+      icon_stock = GNOME_STOCK_VOLUME;
+  }
+
+  if (icon_stock != NULL) {
+    if ((ctrl->image = gtk_image_new_from_stock (icon_stock, GTK_ICON_SIZE_MENU)) != NULL) {
       gtk_misc_set_alignment (GTK_MISC (ctrl->image), 0.5, 0.5);
-      if (or == GTK_ORIENTATION_VERTICAL) {
+      if (orientation == GTK_ORIENTATION_VERTICAL) {
         gtk_table_attach (GTK_TABLE (table), ctrl->image,
 			  tab_pos, tab_pos + 1, 0, 1,
 			  GTK_EXPAND, 0, 0, 0);
@@ -216,16 +225,15 @@ gnome_volume_control_track_add_title (GtkTable *table,
   }
 
   /* text label */
-  if (or == GTK_ORIENTATION_HORIZONTAL)
-    str = g_strdup_printf (_("%s:"), track->label);
-  else
-    str = track->label;
-  ctrl->label = gtk_label_new (str);
-  if (or == GTK_ORIENTATION_HORIZONTAL) {
+  if (orientation == GTK_ORIENTATION_HORIZONTAL) {
+    gchar *str = g_strdup_printf (_("%s:"), track_label);
+    ctrl->label = gtk_label_new (str);
     g_free (str);
     gtk_misc_set_alignment (GTK_MISC (ctrl->label), 0.0, 0.5);
+  } else {
+    ctrl->label = gtk_label_new (track_label);
   }
-  if (or == GTK_ORIENTATION_VERTICAL) {
+  if (orientation == GTK_ORIENTATION_VERTICAL) {
     gtk_table_attach (table, ctrl->label,
 		      tab_pos, tab_pos + 1, 1, 2,
 		      GTK_EXPAND, 0, 0, 0);
@@ -263,9 +271,11 @@ gnome_volume_control_track_put_switch (GtkTable *table,
 					    appbar, msg);
   ctrl->mute = GNOME_VOLUME_CONTROL_BUTTON (button);
   g_free (msg);
+  ctrl->locked = TRUE;
   gnome_volume_control_button_set_active (GNOME_VOLUME_CONTROL_BUTTON (button),
-					  !GST_MIXER_TRACK_HAS_FLAG (ctrl->track,
-					       GST_MIXER_TRACK_MUTE));
+					  !PULSE_MIXER_TRACK_HAS_FLAG (ctrl->track,
+					       PULSE_MIXER_TRACK_MUTE));
+  ctrl->locked = FALSE;
   g_signal_connect (G_OBJECT (button), "clicked",
 		    G_CALLBACK (cb_mute_toggled), ctrl);
 
@@ -285,20 +295,15 @@ gnome_volume_control_track_put_switch (GtkTable *table,
 }
 
 GnomeVolumeControlTrack *
-gnome_volume_control_track_add_playback	(GtkTable *table,
-					 gint      tab_pos,
-					 GstMixer *mixer,
-					 GstMixerTrack *track,
-					 GtkWidget *l_sep,
-					 GtkWidget *r_sep,
-					 GnomeAppBar *appbar)
+gnome_volume_control_track_add_playback (GtkTable        *table,
+					 gint             tab_pos,
+					 PulseMixer      *mixer,
+					 PulseMixerTrack *track,
+					 GtkWidget       *l_sep,
+					 GtkWidget       *r_sep,
+					 GnomeAppBar     *appbar)
 {
   GnomeVolumeControlTrack *ctrl;
-  GtkWidget *slider;
-  gint i, *volumes;
-  GtkObject *adj;
-  AtkObject *accessible;
-  gchar *accessible_name;
 
   /* image, title */
   ctrl = gnome_volume_control_track_add_title (table, tab_pos,
@@ -326,13 +331,13 @@ gnome_volume_control_track_add_playback	(GtkTable *table,
 }
 
 GnomeVolumeControlTrack *
-gnome_volume_control_track_add_capture (GtkTable *table,
-					gint      tab_pos,
-					GstMixer *mixer,
-					GstMixerTrack *track,
-					GtkWidget *l_sep,
-					GtkWidget *r_sep,
-					GnomeAppBar *appbar)
+gnome_volume_control_track_add_capture (GtkTable        *table,
+					gint             tab_pos,
+					PulseMixer      *mixer,
+					PulseMixerTrack *track,
+					GtkWidget       *l_sep,
+					GtkWidget       *r_sep,
+					GnomeAppBar     *appbar)
 {
   GnomeVolumeControlTrack *ctrl;
   GtkWidget *button;
@@ -346,21 +351,18 @@ gnome_volume_control_track_add_capture (GtkTable *table,
     return ctrl;
   }
 
-  /* FIXME:
-   * - there's something fishy about this button, it
-   *     is always FALSE.
-   */
-
-  /* only the record button here */
+  /* record button */
   msg = g_strdup_printf (_("Toggle audio capture from %s"), ctrl->track->label);
   button = gnome_volume_control_button_new (GNOME_VOLUME_CONTROL_STOCK_RECORD,
 					    GNOME_VOLUME_CONTROL_STOCK_NORECORD,
 					    appbar, msg);
   ctrl->record = GNOME_VOLUME_CONTROL_BUTTON (button);
   g_free (msg);
+  ctrl->locked = TRUE;
   gnome_volume_control_button_set_active (GNOME_VOLUME_CONTROL_BUTTON (button),
-					  GST_MIXER_TRACK_HAS_FLAG (track,
-					      GST_MIXER_TRACK_RECORD));
+					  PULSE_MIXER_TRACK_HAS_FLAG (track,
+					      PULSE_MIXER_TRACK_RECORD));
+  ctrl->locked = FALSE;
   g_signal_connect (G_OBJECT (button), "clicked",
 		    G_CALLBACK (cb_record_toggled), ctrl);
 
@@ -382,13 +384,13 @@ gnome_volume_control_track_add_capture (GtkTable *table,
 }
 
 GnomeVolumeControlTrack *
-gnome_volume_control_track_add_switch (GtkTable *table,
-				       gint      tab_pos,
-				       GstMixer *mixer,
-				       GstMixerTrack *track,
-				       GtkWidget *l_sep,
-				       GtkWidget *r_sep,
-				       GnomeAppBar *appbar)
+gnome_volume_control_track_add_switch (GtkTable        *table,
+				       gint             tab_pos,
+				       PulseMixer      *mixer,
+				       PulseMixerTrack *track,
+				       GtkWidget       *l_sep,
+				       GtkWidget       *r_sep,
+				       GnomeAppBar     *appbar)
 {
   GnomeVolumeControlTrack *ctrl;
 
@@ -398,31 +400,31 @@ gnome_volume_control_track_add_switch (GtkTable *table,
 					       mixer, track, l_sep, r_sep);
   ctrl->toggle = gtk_check_button_new ();
   gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (ctrl->toggle),
-				!GST_MIXER_TRACK_HAS_FLAG (ctrl->track,
-					GST_MIXER_TRACK_MUTE));
+				!PULSE_MIXER_TRACK_HAS_FLAG (ctrl->track,
+					PULSE_MIXER_TRACK_MUTE));
 
   /* attach'n'show */
   gtk_table_attach (GTK_TABLE (table), ctrl->toggle,
-                    2, 3, tab_pos, tab_pos + 1,
-                    GTK_EXPAND | GTK_FILL, GTK_EXPAND, 0, 0);
+		    2, 3, tab_pos, tab_pos + 1,
+		    GTK_EXPAND | GTK_FILL, GTK_EXPAND, 0, 0);
   g_signal_connect (ctrl->toggle, "toggled",
 		    G_CALLBACK (cb_toggle_changed), ctrl);
   gtk_widget_show (ctrl->toggle);
-                                                                                
-  return ctrl;  
+
+  return ctrl;
 }
 
 GnomeVolumeControlTrack *
-gnome_volume_control_track_add_option (GtkTable *table,
-				       gint      tab_pos,
-				       GstMixer *mixer,
-				       GstMixerTrack *track,
-				       GtkWidget *l_sep,
-				       GtkWidget *r_sep,
-				       GnomeAppBar *appbar)
+gnome_volume_control_track_add_option (GtkTable        *table,
+				       gint             tab_pos,
+				       PulseMixer      *mixer,
+				       PulseMixerTrack *track,
+				       GtkWidget       *l_sep,
+				       GtkWidget       *r_sep,
+				       GnomeAppBar     *appbar)
 {
   GnomeVolumeControlTrack *ctrl;
-  GstMixerOptions *options = GST_MIXER_OPTIONS (track);
+  PulseMixerOptions *options = PULSE_MIXER_OPTIONS (track);
   const GList *opt;
   AtkObject *accessible;
   gchar *accessible_name;
@@ -434,11 +436,11 @@ gnome_volume_control_track_add_option (GtkTable *table,
 					       mixer, track, l_sep, r_sep);
 
   /* optionmenu */
-  active_opt = gst_mixer_get_option (mixer, GST_MIXER_OPTIONS (track));
+  active_opt = pulse_mixer_get_option (mixer, options);
   ctrl->options = gtk_combo_box_new_text ();
   for (opt = options->values; opt != NULL; opt = opt->next, i++) {
     gtk_combo_box_append_text (GTK_COMBO_BOX (ctrl->options), opt->data);
-    if (!strcmp (active_opt, opt->data)) {
+    if (active_opt != NULL && strcmp (active_opt, opt->data) == 0) {
       gtk_combo_box_set_active (GTK_COMBO_BOX (ctrl->options), i);
     }
   }
@@ -467,10 +469,16 @@ gnome_volume_control_track_add_option (GtkTable *table,
 void
 gnome_volume_control_track_free (GnomeVolumeControlTrack *track)
 {
-  if (track->id != 0)
-    g_source_remove (track->id);
+  if (!track)
+    return;
 
-  g_object_unref (G_OBJECT (track->track));
+  if (track->mixer && track->changed_id != 0) {
+    g_signal_handler_disconnect (track->mixer, track->changed_id);
+    track->changed_id = 0;
+  }
+
+  g_clear_object (&track->track);
+  g_clear_object (&track->mixer);
 
   g_free (track);
 }
@@ -497,6 +505,8 @@ gnome_volume_control_track_show (GnomeVolumeControlTrack *track,
   func (track->buttonbox);
   func (track->toggle);
   func (track->options);
+
+#undef func
 
   track->visible = visible;
 

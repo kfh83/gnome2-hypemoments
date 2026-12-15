@@ -10,7 +10,7 @@
 #include <config.h>
 #endif
 
-#include <glib/gerror.h>
+#include <glib.h>
 #include <gtk/gtkmain.h>
 #include <gtk/gtkrange.h>
 #include <gtk/gtkbutton.h>
@@ -130,7 +130,7 @@ play_cb (GtkButton *button,
 		}
 		
 		if (gnome_cdrom_play (gcd->cdrom, 1, &msf, end_track, endmsf, &error) == FALSE) {
-			g_warning ("%s: %s", G_GNUC_FUNCTION, error->message);
+			g_warning ("%s: %s", G_STRFUNC, error->message);
 			g_error_free (error);
 
 			g_free (status);
@@ -608,8 +608,6 @@ status_ok (GnomeCD *gcd,
 						      end_track, &msf, &error) == FALSE) {
 					gcd_warning ("%s", error);
 					g_error_free (error);
-					
-					g_free (status);
 					return;
 				}
 			}
@@ -881,7 +879,7 @@ about_cb (GtkWidget *widget,
 					 _("A CD player for GNOME"),
 					authors, NULL, NULL, pixbuf);
 		if (pixbuf != NULL)
-			gdk_pixbuf_unref (pixbuf);
+			g_object_unref (pixbuf);
 		
 		g_signal_connect (G_OBJECT (about), "destroy",
 				  G_CALLBACK (gtk_widget_destroyed), &about);
@@ -1014,9 +1012,6 @@ tray_icon_expose (GtkWidget* widget, GdkEventExpose *event)
 gboolean
 tray_icon_destroyed (GtkWidget *widget, GnomeCD *gcd)
 {
-	GdkPixbuf *pixbuf;
-	GtkWidget *box;
-
 	if (!GTK_WIDGET_VISIBLE (gcd->window)) {
 		gtk_widget_show (gcd->window);
 	}

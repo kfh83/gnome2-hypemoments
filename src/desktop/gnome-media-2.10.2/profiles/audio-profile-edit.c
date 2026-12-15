@@ -38,13 +38,6 @@ struct _GMAudioProfileEditPrivate
   GtkWidget *content;
 };
 
-#if 0
-static GObject*
-gm_audio_profile_edit_constructor (GType type,
-                                   guint n_construct_properties,
-                                   GObjectConstructParam *construct_properties);
-#endif
-
 static void	gm_audio_profile_edit_init		(GMAudioProfileEdit *edit);
 static void	gm_audio_profile_edit_class_init	(GMAudioProfileEditClass *klass);
 static void	gm_audio_profile_edit_finalize		(GObject *object);
@@ -67,37 +60,7 @@ static void	on_profile_changed			(GMAudioProfile *profile,
 							 const GMAudioSettingMask *mask,
 							 GMAudioProfileEdit *dialog);
 
-static gpointer parent_class;
-
-GType
-gm_audio_profile_edit_get_type (void)
-{
-  static GType object_type = 0;
-
-  g_type_init ();
-
-  if (!object_type)
-  {
-    static const GTypeInfo object_info =
-    {
-      sizeof (GMAudioProfileEditClass),
-      (GBaseInitFunc) NULL,
-      (GBaseFinalizeFunc) NULL,
-      (GClassInitFunc) gm_audio_profile_edit_class_init,
-      NULL,           /* class_finalize */
-      NULL,           /* class_data */
-      sizeof (GMAudioProfileEdit),
-      0,              /* n_preallocs */
-      (GInstanceInitFunc) gm_audio_profile_edit_init,
-    };
-
-    object_type = g_type_register_static (GTK_TYPE_DIALOG,
-                                          "GMAudioProfileEdit",
-                                          &object_info, 0);
-  }
-
-return object_type;
-}
+G_DEFINE_TYPE (GMAudioProfileEdit, gm_audio_profile_edit, GTK_TYPE_DIALOG)
 
 /* ui callbacks */
 
@@ -113,23 +76,8 @@ gm_audio_profile_edit_class_init (GMAudioProfileEditClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
-  parent_class = g_type_class_peek_parent (klass);
-
-  /* FIXME: this code tries to override the constructor so it doesn't
-     actually create the gtkdialog yet ! */
-//  object_class->constructor = gm_audio_profile_edit_constructor;
   object_class->finalize = gm_audio_profile_edit_finalize;
 }
-
-#if 0
-static GObject*
-gm_audio_profile_edit_constructor (GType                  type,
-                              guint                  n_construct_properties,
-                              GObjectConstructParam *construct_properties)
-{
-  return NULL;
-}
-#endif
 
 static void
 gm_audio_profile_edit_finalize (GObject *object)
@@ -140,7 +88,7 @@ gm_audio_profile_edit_finalize (GObject *object)
 
   g_free (dialog->priv);
 
-  G_OBJECT_CLASS (parent_class)->finalize (object);
+  G_OBJECT_CLASS (gm_audio_profile_edit_parent_class)->finalize (object);
 }
 
 /* ui callbacks */

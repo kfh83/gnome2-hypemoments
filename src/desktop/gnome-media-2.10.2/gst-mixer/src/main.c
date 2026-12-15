@@ -1,7 +1,7 @@
 /* GNOME Volume Control
  * Copyright (C) 2003-2004 Ronald Bultje <rbultje@ronald.bitfreak.net>
  *
- * main.c: intialization, window setup
+ * main.c: initialization, window setup
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Library General Public
@@ -23,135 +23,40 @@
 #include "config.h"
 #endif
 
-#include <getopt.h>
 #include <glib.h>
 #include <gnome.h>
-#include <gst/gst.h>
-#include <gst/mixer/mixer.h>
-#include <gst/propertyprobe/propertyprobe.h>
 
+#include "pulse-mixer.h"
 #include "stock.h"
 #include "window.h"
 
 /*
- * Probe for mixer elements. Set up GList * with elements,
- * where each element has a GObject data node set of the
- * name "gnome-volume-control-name" with the value being
- * the human-readable name of the element.
- *
- * All elements in the returned GList * are in state
- * GST_STATE_NULL.
+ * Create the PulseAudio mixer collection. Each PulseMixer has a GObject data
+ * node "gnome-volume-control-name" holding its human-readable name.
  */
 
 static GList *
 create_mixer_collection (void)
 {
-  const GList *elements;
-  GList *collection = NULL;
-  gint num = 0;
+  PulseMixer *mixer;
 
-  /* go through all elements of a certain class and check whether
-   * they implement a mixer. If so, add it to the list. */
-  elements = gst_registry_pool_feature_list (GST_TYPE_ELEMENT_FACTORY);
-  for ( ; elements != NULL; elements = elements->next) {
-    GstElementFactory *factory = GST_ELEMENT_FACTORY (elements->data);
-    gchar *title = NULL, *name;
-    const gchar *klass;
-    GstElement *element = NULL;
-    const GParamSpec *devspec;
-    GstPropertyProbe *probe;
-    GValueArray *array = NULL;
-    gint n;
+  mixer = pulse_mixer_new ();
+  if (!mixer)
+    return NULL;
 
-    /* check category */
-    klass = gst_element_factory_get_klass (factory);
-    if (strcmp (klass, "Generic/Audio"))
-      goto next;
+  g_object_set_data_full (G_OBJECT (mixer), "gnome-volume-control-name",
+			  g_strdup (_("PulseAudio Mixer")), g_free);
 
-    /* FIXME:
-     * - maybe we want to rename the element to its actual name
-     *     if we've found that?
-     */
-#define _label N_("Unknown Volume Control %d")
-
-    /* create element */
-    title = g_strdup_printf (gettext("Unknown Volume Control %d"), num);
-    element = gst_element_factory_create (factory, title);
-    if (!element)
-      goto next;
-
-    if (!GST_IS_PROPERTY_PROBE (element))
-      goto next;
-
-    probe = GST_PROPERTY_PROBE (element);
-    if (!(devspec = gst_property_probe_get_property (probe, "device")))
-      goto next;
-    if (!(array = gst_property_probe_probe_and_get_values (probe, devspec)))
-      goto next;
-
-    /* set all devices and test for mixer */
-    for (n = 0; n < array->n_values; n++) {
-      GValue *device = g_value_array_get_nth (array, n);
-
-      /* set this device */
-      g_object_set_property (G_OBJECT (element), "device", device);
-      if (gst_element_set_state (element,
-				 GST_STATE_READY) == GST_STATE_FAILURE)
-        continue;
-
-      /* is this device a mixer? */
-      if (!GST_IS_MIXER (element)) {
-        gst_element_set_state (element, GST_STATE_NULL);
-        continue;
-      }
-
-      /* any tracks? */
-      if (!gst_mixer_list_tracks (GST_MIXER (element))) {
-        gst_element_set_state (element, GST_STATE_NULL);
-        continue;
-      }
-
-      /* fetch name */
-      if (g_object_class_find_property (G_OBJECT_GET_CLASS (G_OBJECT (element)),
-					"device-name")) {
-        gchar *devname;
-        g_object_get (element, "device-name", &devname, NULL);
-        name = g_strdup_printf ("%s (%s)", devname,
-				gst_element_factory_get_longname (factory));
-      } else {
-        name = g_strdup_printf ("%s (%s)", title,
-				gst_element_factory_get_longname (factory));
-      }
-      g_object_set_data (G_OBJECT (element), "gnome-volume-control-name",
-			 name);
-
-      /* add to list */
-      gst_element_set_state (element, GST_STATE_NULL);
-      collection = g_list_append (collection, element);
-      num++;
-
-      /* and recreate this object, since we give it to the mixer */
-      title = g_strdup_printf (gettext("Unknown Volume Control %d"), num);
-      element = gst_element_factory_create (factory, title);
-    }
-
-next:
-    if (element)
-      gst_object_unref (GST_OBJECT (element));
-    if (array)
-      g_value_array_free (array);
-    g_free (title);
-  }
-
-  return collection;
+  return g_list_append (NULL, mixer);
 }
 
 static void
 register_stock_icons (void)
 {
   GtkIconFactory *icon_factory;
-  struct {
-    gchar *filename, *stock_id;
+  static const struct {
+    const gchar *filename;
+    const gchar *stock_id;
   } list[] = {
     { "3dsound.png",      GNOME_VOLUME_CONTROL_STOCK_3DSOUND     },
     { "headphones.png",   GNOME_VOLUME_CONTROL_STOCK_HEADPHONES  },
@@ -177,12 +82,18 @@ register_stock_icons (void)
 
     if (filename) {
       GdkPixbuf *pixbuf = gdk_pixbuf_new_from_file (filename, NULL);
-      GtkIconSet *icon_set = gtk_icon_set_new_from_pixbuf (pixbuf);
+      if (pixbuf) {
+        GtkIconSet *icon_set = gtk_icon_set_new_from_pixbuf (pixbuf);
 
-      gtk_icon_factory_add (icon_factory, list[num].stock_id, icon_set);
+        gtk_icon_factory_add (icon_factory, list[num].stock_id, icon_set);
+        gtk_icon_set_unref (icon_set);
+        g_object_unref (pixbuf);
+      }
       g_free (filename);
     }
   }
+
+  g_object_unref (icon_factory);
 }
 
 static void
@@ -198,10 +109,6 @@ main (gint   argc,
 {
   gchar *appfile;
   GtkWidget *win;
-  struct poptOption options[] = {
-    { NULL, '\0', POPT_ARG_INCLUDE_TABLE, NULL, 0, "GStreamer", NULL },
-    POPT_TABLEEND
-  };
   GList *elements;
 
   /* i18n */
@@ -209,31 +116,10 @@ main (gint   argc,
   bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
   textdomain (GETTEXT_PACKAGE);
 
-  /* init gstreamer */
-  options[0].arg = (void *) gst_init_get_popt_table ();
-
   /* init gtk/gnome */
   gnome_program_init ("gnome-volume-control", VERSION,
 		      LIBGNOMEUI_MODULE, argc, argv,
-		      GNOME_PARAM_POPT_TABLE, options,
 		      GNOME_PARAM_APP_DATADIR, DATA_DIR, NULL);
-
-   if (!gst_scheduler_factory_get_default_name ()) {
-		GtkWidget *dialog;
-
-		dialog = gtk_message_dialog_new (NULL,
-						 0,
-						 GTK_MESSAGE_ERROR,
-						 GTK_BUTTONS_CLOSE,
-						 _("Registry is not present or it is corrupted, please update it by running gst-register"));
-
-		gtk_dialog_run (GTK_DIALOG (dialog));
-		gtk_widget_destroy (dialog);
-
-		exit (1);
-	}
-
-		
 
   /* init ourselves */
   register_stock_icons ();

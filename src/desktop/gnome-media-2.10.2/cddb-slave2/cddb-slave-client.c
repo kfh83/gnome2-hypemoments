@@ -24,8 +24,7 @@
 
 #define CDDB_SLAVE_IID "OAFIID:GNOME_Media_CDDBSlave2"
 
-#define PARENT_TYPE G_TYPE_OBJECT
-static GObjectClass *parent_class = NULL;
+G_DEFINE_TYPE (CDDBSlaveClient, cddb_slave_client, G_TYPE_OBJECT)
 
 struct _CDDBSlaveClientPrivate {
 	GNOME_Media_CDDBSlave2 objref;
@@ -49,44 +48,22 @@ finalize (GObject *object)
 	g_free (client->priv);
 	client->priv = NULL;
 
-	G_OBJECT_CLASS (parent_class)->finalize (object);
+	G_OBJECT_CLASS (cddb_slave_client_parent_class)->finalize (object);
 }
 
 static void
-class_init (CDDBSlaveClientClass *klass)
+cddb_slave_client_class_init (CDDBSlaveClientClass *klass)
 {
 	GObjectClass *object_class;
 
 	object_class = G_OBJECT_CLASS (klass);
 	object_class->finalize = finalize;
-
-	parent_class = g_type_class_peek_parent (klass);
 }
 
 static void
-init (CDDBSlaveClient *client)
+cddb_slave_client_init (CDDBSlaveClient *client)
 {
 	client->priv = g_new (CDDBSlaveClientPrivate, 1);
-}
-
-/* Standard functions */
-GType
-cddb_slave_client_get_type (void)
-{
-	static GType client_type = 0;
-
-	if (!client_type) {
-		GTypeInfo client_info = {
-			sizeof (CDDBSlaveClientClass),
-			NULL, NULL, (GClassInitFunc) class_init, NULL, NULL,
-			sizeof (CDDBSlaveClient), 0,
-			(GInstanceInitFunc) init,
-		};
-
-		client_type = g_type_register_static (PARENT_TYPE, "CDDBSlaveClient", &client_info, 0);
-	}
-
-	return client_type;
 }
 
 /*** Public API ***/
@@ -506,7 +483,7 @@ cddb_slave_client_get_tracks (CDDBSlaveClient *client,
 	CORBA_Environment ev;
 	GNOME_Media_CDDBSlave2_TrackList *list;
 	CDDBSlaveClientTrackInfo **ret;
-	int i;
+	CORBA_unsigned_long i;
 
 	g_return_val_if_fail (IS_CDDB_SLAVE_CLIENT (client), NULL);
 	g_return_val_if_fail (discid != NULL, NULL);

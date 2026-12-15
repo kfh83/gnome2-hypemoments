@@ -23,9 +23,9 @@
 #include "config.h"
 #endif
 
+#include <string.h>
 #include <gnome.h>
 #include <gtk/gtk.h>
-#include <gst/mixer/mixer.h>
 
 #include "element.h"
 #include "preferences.h"
@@ -39,53 +39,24 @@ enum {
   NUM_COLS
 };
 
-static void	gnome_volume_control_preferences_class_init	(GnomeVolumeControlPreferencesClass *klass);
-static void	gnome_volume_control_preferences_init	(GnomeVolumeControlPreferences *prefs);
-static void	gnome_volume_control_preferences_dispose (GObject *object);
-static void	gnome_volume_control_preferences_response (GtkDialog *dialog,
-							   gint       response_id);
+static void	gnome_volume_control_preferences_dispose	(GObject   *object);
+static void	gnome_volume_control_preferences_response	(GtkDialog *dialog,
+								 gint       response_id);
 
 static void	cb_toggle		(GtkCellRendererToggle *cell,
 					 gchar                 *path_str,
 					 gpointer               data);
+static void	cb_tracks_changed	(PulseMixer            *mixer,
+					 gpointer               data);
+static void	populate_tracks		(GnomeVolumeControlPreferences *prefs);
 
-static GtkNotebookClass *parent_class = NULL;
-
-GType
-gnome_volume_control_preferences_get_type (void)
-{
-  static GType gnome_volume_control_preferences_type = 0;
-
-  if (!gnome_volume_control_preferences_type) {
-    static const GTypeInfo gnome_volume_control_preferences_info = {
-      sizeof (GnomeVolumeControlPreferencesClass),
-      NULL,
-      NULL,
-      (GClassInitFunc) gnome_volume_control_preferences_class_init,
-      NULL,
-      NULL,
-      sizeof (GnomeVolumeControlPreferences),
-      0,
-      (GInstanceInitFunc) gnome_volume_control_preferences_init,
-      NULL
-    };
-
-    gnome_volume_control_preferences_type =
-	g_type_register_static (GTK_TYPE_DIALOG, 
-				"GnomeVolumeControlPreferences",
-				&gnome_volume_control_preferences_info, 0);
-  }
-
-  return gnome_volume_control_preferences_type;
-}
+G_DEFINE_TYPE (GnomeVolumeControlPreferences, gnome_volume_control_preferences, GTK_TYPE_DIALOG)
 
 static void
 gnome_volume_control_preferences_class_init (GnomeVolumeControlPreferencesClass *klass)
 {
   GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
-  GtkDialogClass *gtkdialog_class = (GtkDialogClass *) klass;
-
-  parent_class = g_type_class_ref (GTK_TYPE_DIALOG);
+  GtkDialogClass *gtkdialog_class = GTK_DIALOG_CLASS (klass);
 
   gobject_class->dispose = gnome_volume_control_preferences_dispose;
   gtkdialog_class->response = gnome_volume_control_preferences_response;
@@ -102,15 +73,15 @@ gnome_volume_control_preferences_init (GnomeVolumeControlPreferences *prefs)
 
   prefs->client = NULL;
   prefs->mixer = NULL;
+  prefs->tracks_changed_id = 0;
 
   /* make window look cute */
   gtk_window_set_title (GTK_WINDOW (prefs), _("Volume Control Preferences"));
   gtk_dialog_set_has_separator (GTK_DIALOG (prefs), FALSE);
   gtk_container_set_border_width (GTK_CONTAINER (prefs), 5);
-  gtk_box_set_spacing (GTK_BOX (GTK_DIALOG(prefs)->vbox), 2);
+  gtk_box_set_spacing (GTK_BOX (GTK_DIALOG (prefs)->vbox), 2);
   gtk_dialog_add_buttons (GTK_DIALOG (prefs),
 			  GTK_STOCK_CLOSE, GTK_RESPONSE_CLOSE,
-			  /* help goes here (future) */
 			  NULL);
 
   /* add a treeview for all the properties */
@@ -123,10 +94,11 @@ gnome_volume_control_preferences_init (GnomeVolumeControlPreferences *prefs)
   gtk_widget_show (label);
 
   store = gtk_list_store_new (NUM_COLS, G_TYPE_BOOLEAN,
-			      G_TYPE_STRING, G_TYPE_POINTER);
+			      G_TYPE_STRING, G_TYPE_OBJECT);
   prefs->treeview = gtk_tree_view_new_with_model (GTK_TREE_MODEL (store));
+  g_object_unref (store);
   gtk_tree_view_set_headers_visible (GTK_TREE_VIEW (prefs->treeview), FALSE);
-  gtk_label_set_mnemonic_widget (GTK_LABEL(label), GTK_WIDGET (prefs->treeview));
+  gtk_label_set_mnemonic_widget (GTK_LABEL (label), GTK_WIDGET (prefs->treeview));
 
   /* viewport for lots of tracks */
   view = gtk_scrolled_window_new (NULL, NULL);
@@ -134,7 +106,7 @@ gnome_volume_control_preferences_init (GnomeVolumeControlPreferences *prefs)
 				  GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
   gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (view),
 				       GTK_SHADOW_IN);
-  gtk_widget_set_usize (view, -1, 150);
+  gtk_widget_set_size_request (view, -1, 150);
 
   gtk_container_add (GTK_CONTAINER (view), prefs->treeview);
   gtk_box_pack_start (GTK_BOX (box), view, TRUE, TRUE, 0);
@@ -170,22 +142,17 @@ gnome_volume_control_preferences_init (GnomeVolumeControlPreferences *prefs)
 }
 
 GtkWidget *
-gnome_volume_control_preferences_new (GstElement  *element,
+gnome_volume_control_preferences_new (PulseMixer  *mixer,
 				      GConfClient *client)
 {
   GnomeVolumeControlPreferences *prefs;
 
-  g_return_val_if_fail (GST_IS_MIXER (element), NULL);
+  g_return_val_if_fail (PULSE_IS_MIXER (mixer), NULL);
 
-  /* element */
   prefs = g_object_new (GNOME_VOLUME_CONTROL_TYPE_PREFERENCES, NULL);
-  prefs->client = g_object_ref (G_OBJECT (client));
+  prefs->client = g_object_ref (client);
 
-  gnome_volume_control_preferences_change (prefs, element);
-
-  /* FIXME:
-   * - update preferences dialog if user touches gconf directly.
-   */
+  gnome_volume_control_preferences_change (prefs, mixer);
 
   return GTK_WIDGET (prefs);
 }
@@ -195,17 +162,15 @@ gnome_volume_control_preferences_dispose (GObject *object)
 {
   GnomeVolumeControlPreferences *prefs = GNOME_VOLUME_CONTROL_PREFERENCES (object);
 
-  if (prefs->client) {
-    g_object_unref (G_OBJECT (prefs->client));
-    prefs->client = NULL;
+  if (prefs->mixer && prefs->tracks_changed_id != 0) {
+    g_signal_handler_disconnect (prefs->mixer, prefs->tracks_changed_id);
+    prefs->tracks_changed_id = 0;
   }
 
-  if (prefs->mixer) {
-    gst_object_unref (GST_OBJECT (prefs->mixer));
-    prefs->mixer = NULL;
-  }
+  g_clear_object (&prefs->client);
+  g_clear_object (&prefs->mixer);
 
-  G_OBJECT_CLASS (parent_class)->dispose (object);
+  G_OBJECT_CLASS (gnome_volume_control_preferences_parent_class)->dispose (object);
 }
 
 static void
@@ -221,8 +186,8 @@ gnome_volume_control_preferences_response (GtkDialog *dialog,
       break;
   }
 
-  if (((GtkDialogClass *) parent_class)->response)
-    ((GtkDialogClass *) parent_class)->response (dialog, response_id);
+  if (GTK_DIALOG_CLASS (gnome_volume_control_preferences_parent_class)->response)
+    GTK_DIALOG_CLASS (gnome_volume_control_preferences_parent_class)->response (dialog, response_id);
 }
 
 /*
@@ -230,80 +195,145 @@ gnome_volume_control_preferences_response (GtkDialog *dialog,
  */
 
 gchar *
-get_gconf_key (GstMixer *mixer,
-	       gchar    *track_label)
+get_gconf_key (PulseMixer  *mixer,
+	       const gchar *track_id)
 {
-  gchar *res;
   const gchar *dev = g_object_get_data (G_OBJECT (mixer),
 					"gnome-volume-control-name");
-  gint i, pos;
+  GString *str;
+  gsize dev_start, track_start;
+  gsize i;
 
-  pos = strlen (GNOME_VOLUME_CONTROL_KEY_DIR) + 1;
-  res = g_new (gchar, pos + strlen (dev) + 1 + strlen (track_label) + 1);
-  strcpy (res, GNOME_VOLUME_CONTROL_KEY_DIR "/");
+  if (!dev || dev[0] == '\0')
+    dev = "PulseAudio";
 
+  str = g_string_new (GNOME_VOLUME_CONTROL_KEY_DIR "/");
+  dev_start = str->len;
   for (i = 0; dev[i] != '\0'; i++) {
     if (g_ascii_isalnum (dev[i]))
-      res[pos++] = dev[i];
+      g_string_append_c (str, dev[i]);
   }
-  res[pos] = '/';
-  for (i = 0; track_label[i] != '\0'; i++) {
-    if (g_ascii_isalnum (track_label[i]))
-      res[pos++] = track_label[i];
-  }
-  res[pos] = '\0';
+  if (str->len == dev_start)
+    g_string_append (str, "default");
 
-  return res;
+  g_string_append_c (str, '/');
+
+  if (track_id && track_id[0] != '\0') {
+    track_start = str->len;
+    for (i = 0; track_id[i] != '\0'; i++) {
+      if (g_ascii_isalnum (track_id[i]))
+        g_string_append_c (str, track_id[i]);
+    }
+    if (str->len == track_start)
+      g_string_append (str, "track");
+  }
+
+  return g_string_free (str, FALSE);
 }
 
-/*
- * Change the element. Basically recreates this object internally.
- */
-
-void
-gnome_volume_control_preferences_change (GnomeVolumeControlPreferences *prefs,
-					 GstElement *element)
+static gboolean
+has_duplicate_label (const GList *tracks, PulseMixerTrack *target)
 {
-  GstMixer *mixer;
+  const GList *item;
+
+  for (item = tracks; item != NULL; item = item->next) {
+    PulseMixerTrack *other = PULSE_MIXER_TRACK (item->data);
+
+    if (other != target && g_strcmp0 (other->label, target->label) == 0)
+      return TRUE;
+  }
+
+  return FALSE;
+}
+
+static void
+populate_tracks (GnomeVolumeControlPreferences *prefs)
+{
   GtkTreeIter iter;
   GtkListStore *store;
+  const GList *tracks;
   const GList *item;
   gvc_whitelist list[] = whitelist_init_list;
 
-  g_return_if_fail (GST_IS_MIXER (element));
-  mixer = GST_MIXER (element);
+  if (!prefs->treeview)
+    return;
 
   store = GTK_LIST_STORE (gtk_tree_view_get_model (GTK_TREE_VIEW (prefs->treeview)));
+  gtk_list_store_clear (store);
 
-  /* remove old */
-  while (gtk_tree_model_get_iter_first (GTK_TREE_MODEL (store), &iter)) {
-    gtk_list_store_remove (store, &iter);
-  }
+  if (!prefs->mixer)
+    return;
 
-  /* take/put reference */
-  gst_object_replace ((GstObject **) &prefs->mixer, GST_OBJECT (element));
-
-  /* add all tracks */
-  for (item = gst_mixer_list_tracks (mixer);
-       item != NULL; item = item->next) {
-    GstMixerTrack *track = item->data;
-    gchar *key = get_gconf_key (mixer, track->label);
+  tracks = pulse_mixer_list_tracks (prefs->mixer);
+  for (item = tracks; item != NULL; item = item->next) {
+    PulseMixerTrack *track = PULSE_MIXER_TRACK (item->data);
+    const gchar *key_id = (track->name && track->name[0] != '\0') ? track->name : track->label;
+    gchar *key = get_gconf_key (prefs->mixer, key_id);
     GConfValue *value;
     gboolean active = gnome_volume_control_element_whitelist (track, list);
+    gchar *display_label;
 
-    if ((value = gconf_client_get (prefs->client, key, NULL)) != NULL &&
-        value->type == GCONF_VALUE_BOOL) {
-      active = gconf_value_get_bool (value);
+    value = gconf_client_get (prefs->client, key, NULL);
+    if (value != NULL) {
+      if (value->type == GCONF_VALUE_BOOL)
+        active = gconf_value_get_bool (value);
+      gconf_value_free (value);
     }
     g_free (key);
+
+    if (has_duplicate_label (tracks, track)) {
+      const gchar *kind = (track->flags & PULSE_MIXER_TRACK_INPUT)
+                          ? _("Capture") : _("Playback");
+      display_label = g_strdup_printf ("%s (%s)",
+				       track->label ? track->label : "",
+				       kind);
+    } else {
+      display_label = g_strdup (track->label ? track->label : "");
+    }
 
     gtk_list_store_append (store, &iter);
     gtk_list_store_set (store, &iter,
 			COL_ACTIVE, active,
-			COL_LABEL, track->label,
+			COL_LABEL, display_label,
 			COL_TRACK, track,
 			-1);
+    g_free (display_label);
   }
+}
+
+static void
+cb_tracks_changed (PulseMixer *mixer,
+		   gpointer    data)
+{
+  GnomeVolumeControlPreferences *prefs = GNOME_VOLUME_CONTROL_PREFERENCES (data);
+
+  populate_tracks (prefs);
+}
+
+/*
+ * Change the mixer element. Basically recreates this object internally.
+ */
+
+void
+gnome_volume_control_preferences_change (GnomeVolumeControlPreferences *prefs,
+					 PulseMixer                    *mixer)
+{
+  g_return_if_fail (GNOME_VOLUME_CONTROL_IS_PREFERENCES (prefs));
+  g_return_if_fail (PULSE_IS_MIXER (mixer));
+
+  if (prefs->mixer && prefs->tracks_changed_id != 0) {
+    g_signal_handler_disconnect (prefs->mixer, prefs->tracks_changed_id);
+    prefs->tracks_changed_id = 0;
+  }
+
+  g_object_ref (mixer);
+  g_clear_object (&prefs->mixer);
+  prefs->mixer = mixer;
+
+  prefs->tracks_changed_id = g_signal_connect (prefs->mixer, "tracks-changed",
+					       G_CALLBACK (cb_tracks_changed), prefs);
+
+  populate_tracks (prefs);
 }
 
 /*
@@ -322,24 +352,32 @@ cb_toggle (GtkCellRendererToggle *cell,
   gboolean active;
   GConfValue *value;
   gchar *key;
-  GstMixerTrack *track;
+  PulseMixerTrack *track = NULL;
 
-  gtk_tree_model_get_iter (model, &iter, path);
+  if (!gtk_tree_model_get_iter (model, &iter, path)) {
+    gtk_tree_path_free (path);
+    return;
+  }
+  gtk_tree_path_free (path);
+
   gtk_tree_model_get (model, &iter,
 		      COL_ACTIVE, &active,
 		      COL_TRACK, &track,
 		      -1);
+  if (!track)
+    return;
 
   active = !active;
   gtk_list_store_set (GTK_LIST_STORE (model), &iter,
 		      COL_ACTIVE, active,
 		      -1);
-  gtk_tree_path_free (path);
 
-  key = get_gconf_key (prefs->mixer, track->label);
+  key = get_gconf_key (prefs->mixer,
+		       (track->name && track->name[0] != '\0') ? track->name : track->label);
   value = gconf_value_new (GCONF_VALUE_BOOL);
   gconf_value_set_bool (value, active);
   gconf_client_set (prefs->client, key, value, NULL);
   gconf_value_free (value);
   g_free (key);
+  g_object_unref (track);
 }

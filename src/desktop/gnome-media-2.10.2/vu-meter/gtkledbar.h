@@ -31,7 +31,7 @@ G_BEGIN_DECLS
 
 #define LED_BAR_TYPE (led_bar_get_type ())
 #define LEDBAR(obj)          G_TYPE_CHECK_INSTANCE_CAST ((obj), LED_BAR_TYPE, LedBar)
-#define LEDBAR_CLASS(klass)  G_TYPE_CHECK_CLASS_CAST ((klass), LED_BAR_TYPE (), LedBarClass)
+#define LEDBAR_CLASS(klass)  G_TYPE_CHECK_CLASS_CAST ((klass), LED_BAR_TYPE, LedBarClass)
 #define IS_LEDBAR(obj)       G_TYPE_CHECK_INSTANCE_TYPE ((obj), LED_BAR_TYPE)
 
 #define MAX_SEGMENTS         20

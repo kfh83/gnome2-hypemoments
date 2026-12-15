@@ -22,39 +22,15 @@
 #include "pangoaccessible.h"
 #include "pangoaccessiblefactory.h"
 
-static void pango_accessible_factory_class_init (PangoAccessibleFactoryClass  *klass);
-
 static AtkObject* pango_accessible_factory_create_accessible ( GObject     *obj);
 
 static GType pango_accessible_factory_get_accessible_type (void);
 
-GType
-pango_accessible_factory_get_type ()
+G_DEFINE_TYPE (PangoAccessibleFactory, pango_accessible_factory, ATK_TYPE_OBJECT_FACTORY)
+
+static void
+pango_accessible_factory_init (PangoAccessibleFactory *factory)
 {
-	static GType type = 0;
-
-	if (!type) 
-	{
-		static const GTypeInfo tinfo =
-		{
-			sizeof (PangoAccessibleFactoryClass),
-			(GBaseInitFunc) NULL, /* base init */
-			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) pango_accessible_factory_class_init, /* class init */
-			(GClassFinalizeFunc) NULL, /* class finalize */
-			NULL, /* class data */
-			sizeof (PangoAccessibleFactory), /* instance size */
-			0, /* nb preallocs */
-			(GInstanceInitFunc) NULL, /* instance init */
-			NULL /* value table */
-		};
-
-		type = g_type_register_static (ATK_TYPE_OBJECT_FACTORY, 
-					       "PangoAccessibleFactory" ,
-					       &tinfo, 0);
-	}
-
-	return type;
 }
 
 static void 
@@ -69,7 +45,7 @@ pango_accessible_factory_class_init (PangoAccessibleFactoryClass *klass)
 }
 
 AtkObjectFactory*
-pango_accessible_factory_new ()
+pango_accessible_factory_new (void)
 {
 	GObject *factory;
 

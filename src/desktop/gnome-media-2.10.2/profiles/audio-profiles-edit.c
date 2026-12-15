@@ -67,37 +67,7 @@ enum
 };
 
 
-static gpointer parent_class;
-
-GType
-gm_audio_profiles_edit_get_type (void)
-{
-  static GType object_type = 0;
-
-  g_type_init ();
-
-  if (!object_type)
-  {
-    static const GTypeInfo object_info =
-    {
-      sizeof (GMAudioProfilesEditClass),
-      (GBaseInitFunc) NULL,
-      (GBaseFinalizeFunc) NULL,
-      (GClassInitFunc) gm_audio_profiles_edit_class_init,
-      NULL,           /* class_finalize */
-      NULL,           /* class_data */
-      sizeof (GMAudioProfilesEdit),
-      0,              /* n_preallocs */
-      (GInstanceInitFunc) gm_audio_profiles_edit_init,
-    };
-
-    object_type = g_type_register_static (GTK_TYPE_DIALOG,
-                                          "GMAudioProfilesEdit",
-                                          &object_info, 0);
-  }
-
-  return object_type;
-}
+G_DEFINE_TYPE (GMAudioProfilesEdit, gm_audio_profiles_edit, GTK_TYPE_DIALOG)
 
 
 /* register custom edit stock icon */
@@ -187,8 +157,7 @@ free_profiles_list (gpointer data)
 {
   GList *profiles = data;
 
-  g_list_foreach (profiles, (GFunc) g_object_unref, NULL);
-  g_list_free (profiles);
+  g_list_free_full (profiles, g_object_unref);
 }
 
 /* refill profile treeview
@@ -392,8 +361,7 @@ edit_button_clicked (GtkWidget   *button,
      */
   }
 
-  g_list_foreach (profiles, (GFunc) g_object_unref, NULL);
-  g_list_free (profiles);
+  g_list_free_full (profiles, g_object_unref);
 }
 
 /* ui callback for confirmation from delete_button_clicked */
@@ -549,24 +517,6 @@ on_gm_audio_profiles_edit_destroy (GtkWidget *dialog, gpointer *user_data)
   /* FIXME: set stuff to NULL here */
 }
 
-#if 0
-/* GConf notification callback for profile_list */
-static void
-gm_audio_profiles_list_notify (GConfClient *client,
-                          guint        cnxn_id,
-                          GConfEntry  *entry,
-                          gpointer    user_data)
-{
-  GMAudioProfilesEdit *dialog;
-
-  dialog = (GMAudioProfilesEdit *) user_data;
-  GMP_DEBUG("profile_list changed, notified from gconf, redrawing\n");
-  /* refill the profile tree view */
-
-  refill_profile_treeview (dialog->priv->manage_profiles_list);
-}
-#endif
-
 /* create a dialog widget from scratch */
 static void
 gm_audio_profiles_edit_init (GMAudioProfilesEdit *dialog)
@@ -579,7 +529,6 @@ gm_audio_profiles_edit_init (GMAudioProfilesEdit *dialog)
   GtkWidget *spacer;
   GtkRequisition req;
   GtkSizeGroup *size_group;
-  GtkTreeSelection *selection;
 
   dialog->priv = g_new0 (GMAudioProfilesEditPrivate, 1);
   /*
@@ -738,23 +687,13 @@ gm_audio_profiles_edit_init (GMAudioProfilesEdit *dialog)
                                MIN (req.height + 190, 400));
 
   gtk_widget_grab_focus (dialog->priv->manage_profiles_list);
-  g_object_unref (G_OBJECT (size_group));       /* Monitor selection for sensitivity */
-  selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (dialog->priv->manage_profiles_list));
-  /* FIXME: callback for changed
-  selection_changed_callback (selection, app);
-  g_signal_connect (G_OBJECT (selection), "changed",
-                    G_CALLBACK (selection_changed_callback),
-                    app);
-  */
-
+  g_object_unref (G_OBJECT (size_group));
 }
 
 static void
 gm_audio_profiles_edit_class_init (GMAudioProfilesEditClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
-
-  parent_class = g_type_class_peek_parent (klass);
 
   object_class->finalize = gm_audio_profiles_edit_finalize;
 }
@@ -768,7 +707,7 @@ gm_audio_profiles_edit_finalize (GObject *object)
 
   g_free (dialog->priv);
 
-  G_OBJECT_CLASS (parent_class)->finalize (object);
+  G_OBJECT_CLASS (gm_audio_profiles_edit_parent_class)->finalize (object);
 }
 
 GtkWidget*

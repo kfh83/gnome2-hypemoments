@@ -23,8 +23,10 @@
 #define __GVC_VOLUME_H__
 
 #include <glib.h>
-#include <gtk/gtkfixed.h>
-#include <gst/mixer/mixer.h>
+#include <gtk/gtk.h>
+#include <libgnomeui/gnome-appbar.h>
+
+#include "pulse-mixer.h"
 
 G_BEGIN_DECLS
 
@@ -45,26 +47,24 @@ typedef struct _GnomeVolumeControlVolume {
   GtkFixed parent;
 
   /* track + mixer */
-  GstMixer *mixer;
-  GstMixerTrack *track;
+  PulseMixer *mixer;
+  PulseMixerTrack *track;
 
   /* padding */
   gint padding;
 
-  /* childs */
+  /* children */
   GList *scales;
-  GtkWidget *button, *image;
+  GtkWidget *button;
 
-  /* this will be set to true if the user changes volumes
-   * in the mixer as a response to a user query. It prevents
-   * infinite loops. */
+  /* prevents feedback loops when syncing UI <-> backend */
   gboolean locked;
 
   /* status bar */
   GnomeAppBar *appbar;
 
-  /* signal ID */
-  guint id;
+  /* mixer signal handler ID */
+  gulong changed_id;
 } GnomeVolumeControlVolume;
 
 typedef struct _GnomeVolumeControlVolumeClass {
@@ -72,14 +72,14 @@ typedef struct _GnomeVolumeControlVolumeClass {
 } GnomeVolumeControlVolumeClass;
 
 GType		gnome_volume_control_volume_get_type	(void);
-GtkWidget *	gnome_volume_control_volume_new	(GstMixer *mixer,
-						 GstMixerTrack *track,
-						 gint      padding,
-						 GnomeAppBar *appbar);
-void		gnome_volume_control_volume_sync (GnomeVolumeControlVolume *volume);
-void		gnome_volume_control_volume_ask (GnomeVolumeControlVolume *volume,
-						 gboolean * real_zero,
-						 gboolean * slider_zero);
+GtkWidget *	gnome_volume_control_volume_new		(PulseMixer      *mixer,
+							 PulseMixerTrack *track,
+							 gint             padding,
+							 GnomeAppBar     *appbar);
+void		gnome_volume_control_volume_sync	(GnomeVolumeControlVolume *volume);
+void		gnome_volume_control_volume_ask		(GnomeVolumeControlVolume *volume,
+							 gboolean *real_zero,
+							 gboolean *slider_zero);
 
 G_END_DECLS
 

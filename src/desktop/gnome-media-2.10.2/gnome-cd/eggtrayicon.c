@@ -49,11 +49,6 @@ enum {
   PROP_ORIENTATION
 };
          
-static GtkPlugClass *parent_class = NULL;
-
-static void egg_tray_icon_init (EggTrayIcon *icon);
-static void egg_tray_icon_class_init (EggTrayIconClass *klass);
-
 static void egg_tray_icon_get_property (GObject    *object,
 					guint       prop_id,
 					GValue     *value,
@@ -64,31 +59,7 @@ static void egg_tray_icon_unrealize (GtkWidget *widget);
 
 static void egg_tray_icon_update_manager_window (EggTrayIcon *icon);
 
-GType
-egg_tray_icon_get_type (void)
-{
-  static GType our_type = 0;
-
-  if (our_type == 0)
-    {
-      static const GTypeInfo our_info =
-      {
-	sizeof (EggTrayIconClass),
-	(GBaseInitFunc) NULL,
-	(GBaseFinalizeFunc) NULL,
-	(GClassInitFunc) egg_tray_icon_class_init,
-	NULL, /* class_finalize */
-	NULL, /* class_data */
-	sizeof (EggTrayIcon),
-	0,    /* n_preallocs */
-	(GInstanceInitFunc) egg_tray_icon_init
-      };
-
-      our_type = g_type_register_static (GTK_TYPE_PLUG, "EggTrayIcon", &our_info, 0);
-    }
-
-  return our_type;
-}
+G_DEFINE_TYPE (EggTrayIcon, egg_tray_icon, GTK_TYPE_PLUG)
 
 static void
 egg_tray_icon_init (EggTrayIcon *icon)
@@ -104,8 +75,6 @@ egg_tray_icon_class_init (EggTrayIconClass *klass)
 {
   GObjectClass *gobject_class = (GObjectClass *)klass;
   GtkWidgetClass *widget_class = (GtkWidgetClass *)klass;
-
-  parent_class = g_type_class_peek_parent (klass);
 
   gobject_class->get_property = egg_tray_icon_get_property;
 
@@ -201,7 +170,7 @@ egg_tray_icon_manager_filter (GdkXEvent *xevent, GdkEvent *event, gpointer user_
 
   if (xev->xany.type == ClientMessage &&
       xev->xclient.message_type == icon->manager_atom &&
-      xev->xclient.data.l[1] == icon->selection_atom)
+      (Atom) xev->xclient.data.l[1] == icon->selection_atom)
     {
       egg_tray_icon_update_manager_window (icon);
     }
@@ -241,8 +210,8 @@ egg_tray_icon_unrealize (GtkWidget *widget)
 
   gdk_window_remove_filter (root_window, egg_tray_icon_manager_filter, icon);
 
-  if (GTK_WIDGET_CLASS (parent_class)->unrealize)
-    (* GTK_WIDGET_CLASS (parent_class)->unrealize) (widget);
+  if (GTK_WIDGET_CLASS (egg_tray_icon_parent_class)->unrealize)
+    (* GTK_WIDGET_CLASS (egg_tray_icon_parent_class)->unrealize) (widget);
 }
 
 static void
@@ -340,8 +309,8 @@ egg_tray_icon_realize (GtkWidget *widget)
   char buffer[256];
   GdkWindow *root_window;
 
-  if (GTK_WIDGET_CLASS (parent_class)->realize)
-    GTK_WIDGET_CLASS (parent_class)->realize (widget);
+  if (GTK_WIDGET_CLASS (egg_tray_icon_parent_class)->realize)
+    GTK_WIDGET_CLASS (egg_tray_icon_parent_class)->realize (widget);
 
   screen = gtk_widget_get_screen (widget);
   display = gdk_screen_get_display (screen);

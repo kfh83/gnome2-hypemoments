@@ -55,6 +55,7 @@ libglib2.0-dev
 libgnomecanvas2-dev
 libgnutls28-dev
 libgstreamer1.0-dev
+libgstreamer-plugins-base1.0-dev
 libgtk2.0-dev
 libgtop2-dev
 libice-dev
@@ -107,6 +108,7 @@ libxslt1-dev
 libxss-dev
 libxt-dev
 libxtst-dev
+libxxf86vm-dev
 lld
 llvm
 # Loads the SVG images of modern icon themes

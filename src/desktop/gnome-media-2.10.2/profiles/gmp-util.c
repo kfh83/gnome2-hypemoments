@@ -107,7 +107,8 @@ gmp_util_show_error_dialog (GtkWindow *transient_parent,
                                      GTK_DIALOG_DESTROY_WITH_PARENT,
                                      GTK_MESSAGE_ERROR,
                                      GTK_BUTTONS_CLOSE,
-                                     message);
+                                     "%s",
+                                     message ? message : "");
 
     g_signal_connect (G_OBJECT (dialog), "response",
                       G_CALLBACK (gtk_widget_destroy), NULL);
@@ -124,11 +125,17 @@ gmp_util_show_error_dialog (GtkWindow *transient_parent,
   }
   else
   {
-    g_return_if_fail (GTK_IS_MESSAGE_DIALOG (*weak_ptr));
+    if (!GTK_IS_MESSAGE_DIALOG (*weak_ptr))
+      {
+        g_free (message);
+        g_return_if_fail (GTK_IS_MESSAGE_DIALOG (*weak_ptr));
+      }
 
     gtk_label_set_text (GTK_LABEL (GTK_MESSAGE_DIALOG (*weak_ptr)->label),
-                        message);
+                        message ? message : "");
 
     gtk_window_present (GTK_WINDOW (*weak_ptr));
   }
+
+  g_free (message);
 }

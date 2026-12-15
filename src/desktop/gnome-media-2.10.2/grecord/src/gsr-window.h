@@ -15,8 +15,8 @@
  * Library General Public License for more details.
  *
  * You should have received a copy of the GNU Library General Public
- * License along with this library; if not, write to the
- * Free Software Foundation, Inc., 59 Temple Place - Suite 330,
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 59 Temple Place - Suite 330,
  * Boston, MA 02111-1307, USA.
  *
  * 4th Februrary 2005: Christian Schaller: changed license to LGPL with
@@ -34,7 +34,7 @@
 #define GSR_WINDOW(obj) (G_TYPE_CHECK_INSTANCE_CAST ((obj), GSR_WINDOW_TYPE, GSRWindow))
 #define GSR_WINDOW_CLASS(klass) (G_TYPE_CHECK_CLASS_CAST ((klass), GSR_WINDOW_TYPE, GSRWindowClass))
 #define IS_GSR_WINDOW(obj) (G_TYPE_CHECK_INSTANCE_TYPE ((obj), GSR_WINDOW_TYPE))
-#define IS_GSR_WINDOW_CLASS(klasS) (G_TYPE_CHECK_CLASS_TYPE ((klass), GSRy_WINDOW_TYPE))
+#define IS_GSR_WINDOW_CLASS(klass) (G_TYPE_CHECK_CLASS_TYPE ((klass), GSR_WINDOW_TYPE))
 
 typedef struct _GSRWindow GSRWindow;
 typedef struct _GSRWindowClass GSRWindowClass;
@@ -50,6 +50,8 @@ struct _GSRWindowClass {
         BonoboWindowClass parent_class;
 };
 
-GType gsr_window_get_type (void);
+GType      gsr_window_get_type (void);
+GtkWidget *gsr_window_new      (const char *filename);
+void       gsr_window_close    (GSRWindow  *window);
 
 #endif

@@ -264,7 +264,7 @@ void gnet_tcp_socket_connect_inetaddr_cb(GInetAddr* inetaddr,
 					 gpointer data);
 
 void gnet_tcp_socket_connect_tcp_cb(GTcpSocket* socket,
-				    GTcpSocketConnectAsyncStatus status,
+				    GTcpSocketNewAsyncStatus status,
 				    gpointer data);
 
 typedef struct _GTcpSocketConnectState

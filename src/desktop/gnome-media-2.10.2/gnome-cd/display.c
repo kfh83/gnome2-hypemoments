@@ -19,7 +19,7 @@
 #define X_OFFSET 2
 #define Y_OFFSET 2
 
-static GtkDrawingAreaClass *parent_class = NULL;
+G_DEFINE_TYPE (CDDisplay, cd_display, GTK_TYPE_DRAWING_AREA)
 
 #define LEFT 0
 #define RIGHT 1
@@ -165,7 +165,7 @@ size_allocate (GtkWidget *drawing_area,
 
 	/* Resize and position pixbufs */
 	cd_display_resize_images (disp, allocation);
-	GTK_WIDGET_CLASS (parent_class)->size_allocate (drawing_area, allocation);
+	GTK_WIDGET_CLASS (cd_display_parent_class)->size_allocate (drawing_area, allocation);
 }
 
 static void
@@ -179,7 +179,7 @@ size_request (GtkWidget *widget,
 	disp = CD_DISPLAY (widget);
 	priv = disp->priv;
 
-	GTK_WIDGET_CLASS (parent_class)->size_request (widget, requisition);
+	GTK_WIDGET_CLASS (cd_display_parent_class)->size_request (widget, requisition);
 	
 	for (i = 0; i < CD_DISPLAY_END; i++) {
 		PangoRectangle rect;
@@ -450,35 +450,16 @@ finalize (GObject *object)
 
 	disp->priv = NULL;
 
-	G_OBJECT_CLASS (parent_class)->finalize (object);
+	G_OBJECT_CLASS (cd_display_parent_class)->finalize (object);
 }
 
 static void
 realize (GtkWidget *widget)
 {
-	CDDisplay *disp;
-
-	disp = CD_DISPLAY (widget);
-#if 0
-	GdkColormap *cmap;
-
-	cmap = gtk_widget_get_colormap (widget);
-	disp->priv->red.red = 65535;
-	disp->priv->red.green = 0;
-	disp->priv->red.blue = 0;
-	disp->priv->red.pixel = 0;
-	gdk_color_alloc (cmap, &disp->priv->red);
-
-	disp->priv->blue.red = 0;
-	disp->priv->blue.green = 0;
-	disp->priv->blue.blue = 65535;
-	disp->priv->blue.pixel = 0;
-	gdk_color_alloc (cmap, &disp->priv->blue);
-#endif
 	gtk_widget_add_events (widget, GDK_BUTTON_PRESS_MASK |
 			       GDK_KEY_PRESS_MASK);
 
-	GTK_WIDGET_CLASS (parent_class)->realize (widget);
+	GTK_WIDGET_CLASS (cd_display_parent_class)->realize (widget);
 }
 
 static int
@@ -517,10 +498,10 @@ button_press_event (GtkWidget *widget,
 				  GNOME_CDROM_LOOP : GNOME_CDROM_PLAY_ONCE);
 		g_signal_emit (G_OBJECT (widget), display_signals[LOOPMODE_CHANGED],
 			       0, priv->loopmode);
-		gtk_widget_queue_draw_area (widget, priv->track->rect.x,
-					    priv->track->rect.y,
-					    priv->track->rect.width,
-					    priv->track->rect.height);
+		gtk_widget_queue_draw_area (widget, priv->once->rect.x,
+					    priv->once->rect.y,
+					    priv->once->rect.width,
+					    priv->once->rect.height);
 		return TRUE;
 	}
 
@@ -528,7 +509,7 @@ button_press_event (GtkWidget *widget,
 }
 		     
 static void
-class_init (CDDisplayClass *klass)
+cd_display_class_init (CDDisplayClass *klass)
 {
 	GObjectClass *object_class;
 	GtkWidgetClass *widget_class;
@@ -561,8 +542,6 @@ class_init (CDDisplayClass *klass)
 							  g_cclosure_marshal_VOID__INT,
 							  G_TYPE_NONE,
 							  1, G_TYPE_INT);
-	
-	parent_class = g_type_class_peek_parent (klass);
 }
 
 static CDImage *
@@ -605,7 +584,7 @@ cd_image_new (const char *filename,
 }
 
 static void
-init (CDDisplay *disp)
+cd_display_init (CDDisplay *disp)
 {
 	int i;
 	CDDisplayPrivate *priv;
@@ -646,24 +625,6 @@ init (CDDisplay *disp)
 	priv->cd = cd_image_new ("gnome-cd/disc.png", 16, 0);
 	priv->loop = cd_image_new ("gnome-cd/repeat.png", 36, 0);
 	priv->once = cd_image_new ("gnome-cd/once.png", 36, 0);
-}
-
-GType
-cd_display_get_type (void)
-{
-	static GType type = 0;
-
-	if (type == 0) {
-		GTypeInfo info = {
-			sizeof (CDDisplayClass), NULL, NULL,
-			(GClassInitFunc) class_init, NULL, NULL,
-			sizeof (CDDisplay), 0, (GInstanceInitFunc) init,
-		};
-
-		type = g_type_register_static (GTK_TYPE_DRAWING_AREA, "CDDisplay", &info, 0);
-	}
-
-	return type;
 }
 
 CDDisplay *
@@ -816,29 +777,30 @@ cd_display_parse_theme (CDDisplay *disp,
 
 			location = xmlGetProp (cur, (const xmlChar *) "location");
 			if (location != NULL) {
-				char *file, *full;
+				xmlChar *file;
+				char *full;
 
 				file = xmlNodeListGetString (doc, cur->xmlChildrenNode, 1);
-				full = make_fullname (cd_theme->name, file);
+				full = make_fullname (cd_theme->name, (const char *) file);
 				xmlFree (file);
 				
-				if (xmlStrcmp (location, "top-left") == 0) {
+				if (xmlStrcmp (location, (const xmlChar *) "top-left") == 0) {
 					theme->corners[TOPLEFT] = cd_image_new (full, 0, 0);
-				} else if (xmlStrcmp (location, "top-right") == 0) {
+				} else if (xmlStrcmp (location, (const xmlChar *) "top-right") == 0) {
 					theme->corners[TOPRIGHT] = cd_image_new (full, 48, 0);
-				} else if (xmlStrcmp (location, "bottom-right") == 0) {
+				} else if (xmlStrcmp (location, (const xmlChar *) "bottom-right") == 0) {
 					theme->corners[BOTTOMRIGHT] = cd_image_new (full, 48, 32);
-				} else if (xmlStrcmp (location, "bottom-left") == 0) {
+				} else if (xmlStrcmp (location, (const xmlChar *) "bottom-left") == 0) {
 					theme->corners[BOTTOMLEFT] = cd_image_new (full, 0, 32);
-				} else if (xmlStrcmp (location, "left") == 0) {
+				} else if (xmlStrcmp (location, (const xmlChar *) "left") == 0) {
 					theme->straights[LEFT] = cd_image_new (full, 0, 16);
-				} else if (xmlStrcmp (location, "right") == 0) {
+				} else if (xmlStrcmp (location, (const xmlChar *) "right") == 0) {
 					theme->straights[RIGHT] = cd_image_new (full, 48, 16);
-				} else if (xmlStrcmp (location, "top") == 0) {
+				} else if (xmlStrcmp (location, (const xmlChar *) "top") == 0) {
 					theme->straights[TOP] = cd_image_new (full, 16, 0);
-				} else if (xmlStrcmp (location, "bottom") == 0) {
+				} else if (xmlStrcmp (location, (const xmlChar *) "bottom") == 0) {
 					theme->straights[BOTTOM] = cd_image_new (full, 16, 32);
-				} else if (xmlStrcmp (location, "middle") == 0) {
+				} else if (xmlStrcmp (location, (const xmlChar *) "middle") == 0) {
 					theme->middle = cd_image_new (full, 16, 16);
 				} else {
 					/** Hmmmmm */

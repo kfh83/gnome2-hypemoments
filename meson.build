@@ -74,6 +74,7 @@ foreach component : [
 	'ggv',
 	'gnome-utils',
 	'gpdf',
+	'gnome-media',
 ]
 	subproject(component)
 endforeach

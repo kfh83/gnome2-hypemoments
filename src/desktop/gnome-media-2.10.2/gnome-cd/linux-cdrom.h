@@ -8,7 +8,7 @@
 #ifndef __LINUX_CDROM_H__
 #define __LINUX_CDROM_H__
 
-#include <glib/gerror.h>
+#include <glib.h>
 #include <glib-object.h>
 
 #include "cdrom.h"
@@ -17,7 +17,7 @@ G_BEGIN_DECLS
 #define LINUX_CDROM_TYPE (linux_cdrom_get_type ())
 #define LINUX_CDROM(obj) (G_TYPE_CHECK_INSTANCE_CAST ((obj), LINUX_CDROM_TYPE, LinuxCDRom))
 #define LINUX_CDROM_CLASS(klass) (G_TYPE_CHECK_CLASS_CAST ((klass), LINUX_CDROM_TYPE, LinuxCDRomClass))
-#define IS_LINUX_CDROM(obj) (GTK_TYPE_CHECK_INSTANCE_TYPE ((obj), LINUX_CDROM_TYPE))
+#define IS_LINUX_CDROM(obj) (G_TYPE_CHECK_INSTANCE_TYPE ((obj), LINUX_CDROM_TYPE))
 #define IS_LINUX_CDROM_CLASS(klass) (G_TYPE_CHECK_CLASS_TYPE ((klass), LINUX_CDROM_TYPE))
 #define LINUX_CDROM_GET_CLASS(obj) (G_TYPE_INSTANCE_GET_CLASS ((obj), LINUX_CDROM_TYPE, LinuxCDRomClass))
 
@@ -35,7 +35,7 @@ struct _LinuxCDRomClass {
 	GnomeCDRomClass klass;
 };
 
-GType linux_cdrom_get_type (void) G_GNUC_CONST;
+GType linux_cdrom_get_type (void);
 
 G_END_DECLS
 

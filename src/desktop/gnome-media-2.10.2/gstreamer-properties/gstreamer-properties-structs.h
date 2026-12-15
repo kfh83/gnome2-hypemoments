@@ -76,4 +76,7 @@ GSTPPipelineEditor;
 extern GSTPPipelineEditor pipeline_editors[];
 extern gint pipeline_editors_count;
 
+gchar *gstp_gconf_get_string (const gchar *key);
+void   gstp_gconf_set_string (const gchar *key, const gchar *value);
+
 #endif

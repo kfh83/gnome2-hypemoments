@@ -14,11 +14,11 @@
  * Library General Public License for more details.
  *
  * You should have received a copy of the GNU Library General Public
- * License along with this library; if not, write to the
- * Free Software Foundation, Inc., 59 Temple Place - Suite 330,
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 59 Temple Place - Suite 330,
  * Boston, MA 02111-1307, USA.
  *
- * 4th Februrary 2005: Christian Schaller: changed license to LGPL with 
+ * 4th Februrary 2005: Christian Schaller: changed license to LGPL with
  * permission of Iain Holmes, Ronald Bultje, Leontine Binchy (SUN), Johan Dahlin *  and Joe Marcus Clarke
  *
  */
@@ -31,13 +31,10 @@
 #include <gnome.h>
 
 #include <gst/gst.h>
+#include <profiles/gnome-media-profiles.h>
 
 #include "gnome-recorder.h"
 
-extern void gsr_window_close (GSRWindow *window);
-extern GtkWidget * gsr_window_new (const char *filename);
-extern void gnome_media_profiles_init (GConfClient *conf);
- 
 static GList *windows = NULL;
 
 static void
@@ -52,7 +49,7 @@ window_destroyed (GtkWidget *window,
 }
 
 void
-gsr_quit (void) 
+gsr_quit (void)
 {
 	GList *p;
 
@@ -91,10 +88,11 @@ gsr_open_window (const char *filename)
 		 * there is no active sound sample. Any newly
 		 * recorded samples will be saved to disk with this
 		 * name as default value. */
-		name = g_strdup_printf (ngettext("Untitled",
-						 "Untitled-%d",
-						 sample_count),
-						 sample_count);
+		if (sample_count == 1) {
+			name = g_strdup (_("Untitled"));
+		} else {
+			name = g_strdup_printf (_("Untitled-%d"), sample_count);
+		}
 		sample_count++;
 	} else {
 		name = g_strdup (filename);
@@ -122,12 +120,12 @@ static void
 init_stock_icons (void)
 {
 	GtkIconFactory *factory;
-	int i;
+	gsize i;
 
 	factory = gtk_icon_factory_new ();
 	gtk_icon_factory_add_default (factory);
 
-	for (i = 0; i < (int) G_N_ELEMENTS (stock_items); i++) {
+	for (i = 0; i < G_N_ELEMENTS (stock_items); i++) {
 		GtkIconSet *icon_set;
 		GdkPixbuf *pixbuf;
 		char *filename, *fullname;
@@ -139,8 +137,14 @@ init_stock_icons (void)
 						      filename, TRUE, NULL);
 		g_free (filename);
 
+		if (fullname == NULL)
+			continue;
+
 		pixbuf = gdk_pixbuf_new_from_file (fullname, NULL);
 		g_free (fullname);
+
+		if (pixbuf == NULL)
+			continue;
 
 		icon_set = gtk_icon_set_new_from_pixbuf (pixbuf);
 		gtk_icon_factory_add (factory, stock_items[i], icon_set);
@@ -160,11 +164,10 @@ main (int argc,
 	GnomeProgram *program;
 	GtkIconInfo *icon_info;
 	poptContext pctx;
-	GValue value = {0, };
+	GValue value = G_VALUE_INIT;
 	char **args = NULL;
 
 	static struct poptOption gsr_options[] = {
-		{ NULL, '\0', POPT_ARG_INCLUDE_TABLE, NULL, 0, "GStreamer", NULL },
 		{ NULL, 'p', POPT_ARG_NONE, NULL, 1, N_("Dummy option"), NULL },
 		POPT_TABLEEND
 	};
@@ -174,8 +177,8 @@ main (int argc,
 	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 	textdomain (GETTEXT_PACKAGE);
 
-	/* init gstreamer */
-	gsr_options[0].arg = (void *) gst_init_get_popt_table ();
+	/* Init GStreamer */
+	gst_init (&argc, &argv);
 
 	/* Init GNOME */
 	program = gnome_program_init ("gnome-sound-recorder", VERSION,
@@ -186,20 +189,6 @@ main (int argc,
 				      "GNOME Sound Recorder",
 				      GNOME_PARAM_APP_DATADIR, DATADIR,
 				      NULL);
-	if (!gst_scheduler_factory_get_default_name ()) {
-		GtkWidget *dialog;
-
-		dialog = gtk_message_dialog_new (NULL,
-						 0,
-						 GTK_MESSAGE_ERROR,
-						 GTK_BUTTONS_CLOSE,
-						 _("Registry is not present or it is corrupted, please update it by running gst-register"));
-
-		gtk_dialog_run (GTK_DIALOG (dialog));
-		gtk_widget_destroy (dialog);
-
-		exit (1);
-	}
 
 	conf = gconf_client_get_default ();
 
@@ -210,12 +199,12 @@ main (int argc,
 		gtk_icon_info_free (icon_info);
 	}
 
-
 	/* Init the icons */
 	init_stock_icons ();
 
-        /* init gnome-media-profiles */
-        gnome_media_profiles_init (conf);
+	/* Init gnome-media-profiles */
+	gnome_media_profiles_init (conf);
+	g_object_unref (conf);
 
 	/* Get the args */
 	g_value_init (&value, G_TYPE_POINTER);
@@ -241,4 +230,3 @@ main (int argc,
 
 	return 0;
 }
-

@@ -262,10 +262,9 @@ static void
 do_goodbye (PropertyDialog *pd)
 {
 	guint bytes_writen;
-	GIOError status;
 
-	status = gnet_io_channel_writen (pd->iochannel, "quit\n",
-					 5, &bytes_writen);
+	gnet_io_channel_writen (pd->iochannel, "quit\n",
+				5, &bytes_writen);
 	pd->mode = CONNECTION_MODE_NEED_GOODBYE;
 }
 
@@ -377,10 +376,9 @@ static void
 do_sites (PropertyDialog *pd)
 {
 	guint bytes_writen;
-	GIOError status;
 
-	status = gnet_io_channel_writen (pd->iochannel, "sites\n",
-					 6, &bytes_writen);
+	gnet_io_channel_writen (pd->iochannel, "sites\n",
+				6, &bytes_writen);
 	pd->mode = CONNECTION_MODE_NEED_SITES_RESPONSE;
 }
 
@@ -427,13 +425,13 @@ do_hello (PropertyDialog *pd)
 {
 	char *hello;
 	guint bytes_writen;
-	GIOError status;
 
 	/* Use the gconf values */
 	hello = g_strdup_printf ("cddb hello %s %s CDDBSlave2 %s\n", "johnsmith",
 				 "198.172.174.22", VERSION);
-	status = gnet_io_channel_writen (pd->iochannel, hello,
-					 strlen (hello), &bytes_writen);
+	gnet_io_channel_writen (pd->iochannel, hello,
+				strlen (hello), &bytes_writen);
+	g_free (hello);
 
 	pd->mode = CONNECTION_MODE_NEED_HELLO_RESPONSE;
 }
@@ -506,14 +504,14 @@ read_from_server (GIOChannel *iochannel,
 	}
 
 	if (condition & (G_IO_IN | G_IO_PRI)) {
-		GIOError error;
+		GIOStatus status;
 		char *buffer;
 		gsize bytes_read;
 
 		/* Read the data into our buffer */
-		error = g_io_channel_read_line (iochannel, &buffer,
-						&bytes_read, NULL, NULL);
-		while (error == G_IO_STATUS_NORMAL) {
+		status = g_io_channel_read_line (iochannel, &buffer,
+						 &bytes_read, NULL, NULL);
+		while (status == G_IO_STATUS_NORMAL) {
 			gboolean more = FALSE;
 
 			switch (pd->mode) {
@@ -542,8 +540,8 @@ read_from_server (GIOChannel *iochannel,
 			g_free (buffer);
 
 			if (more == TRUE) {
-				error = g_io_channel_read_line (iochannel, &buffer,
-								&bytes_read, NULL, NULL);
+				status = g_io_channel_read_line (iochannel, &buffer,
+								 &bytes_read, NULL, NULL);
 			} else {
 				break;
 			}

@@ -28,7 +28,7 @@
 /* how frequently we poke at the cdrom (ms) */
 #define CDROM_POLL_TIMEOUT 1000
 
-static GObjectClass *parent_class = NULL;
+G_DEFINE_TYPE (GnomeCDRom, gnome_cdrom, G_TYPE_OBJECT)
 
 enum {
 	STATUS_CHANGED,
@@ -66,7 +66,7 @@ cdrom_finalize (GObject *object)
 	g_free (cdrom->priv->device);
 	g_free (cdrom->priv);
 
-	G_OBJECT_CLASS (parent_class)->finalize (object);
+	G_OBJECT_CLASS (gnome_cdrom_parent_class)->finalize (object);
 }
 
 static void
@@ -76,12 +76,12 @@ cdrom_dispose (GObject *object)
 
 	if (cdrom->priv->update_id > 0) {
 		g_source_remove (cdrom->priv->update_id);
-		cdrom->priv->update_id = -1;
+		cdrom->priv->update_id = 0;
 	}
 
 	gnome_cdrom_close_dev (cdrom, TRUE);
 
-	G_OBJECT_CLASS (parent_class)->dispose (object);
+	G_OBJECT_CLASS (gnome_cdrom_parent_class)->dispose (object);
 }
 
 static gboolean
@@ -92,7 +92,7 @@ cdrom_eject (GnomeCDRom *cdrom,
 		*error = g_error_new (GNOME_CDROM_ERROR,
 				      GNOME_CDROM_ERROR_NOT_IMPLEMENTED,
 				      "%s has not been implemented in %s",
-				      G_GNUC_FUNCTION, 
+				      G_STRFUNC, 
 				      G_OBJECT_TYPE_NAME (cdrom));
 	}
 
@@ -107,7 +107,7 @@ cdrom_next (GnomeCDRom *cdrom,
 		*error = g_error_new (GNOME_CDROM_ERROR,
 				      GNOME_CDROM_ERROR_NOT_IMPLEMENTED,
 				      "%s has not been implemented in %s",
-				      G_GNUC_FUNCTION,
+				      G_STRFUNC,
 				      G_OBJECT_TYPE_NAME (cdrom));
 	}
 
@@ -123,7 +123,7 @@ cdrom_ffwd (GnomeCDRom *cdrom,
 		*error = g_error_new (GNOME_CDROM_ERROR,
 				      GNOME_CDROM_ERROR_NOT_IMPLEMENTED,
 				      "%s has not been implemented in %s",
-				      G_GNUC_FUNCTION,
+				      G_STRFUNC,
 				      G_OBJECT_TYPE_NAME (cdrom));
 	}
 
@@ -142,7 +142,7 @@ cdrom_play (GnomeCDRom *cdrom,
 		*error = g_error_new (GNOME_CDROM_ERROR,
 				      GNOME_CDROM_ERROR_NOT_IMPLEMENTED,
 				      "%s has not been implemented in %s",
-				      G_GNUC_FUNCTION,
+				      G_STRFUNC,
 				      G_OBJECT_TYPE_NAME (cdrom));
 	}
 
@@ -157,7 +157,7 @@ cdrom_pause (GnomeCDRom *cdrom,
 		*error = g_error_new (GNOME_CDROM_ERROR,
 				      GNOME_CDROM_ERROR_NOT_IMPLEMENTED,
 				      "%s has not been implemented in %s",
-				      G_GNUC_FUNCTION,
+				      G_STRFUNC,
 				      G_OBJECT_TYPE_NAME (cdrom));
 	}
 
@@ -172,7 +172,7 @@ cdrom_stop (GnomeCDRom *cdrom,
 		*error = g_error_new (GNOME_CDROM_ERROR,
 				      GNOME_CDROM_ERROR_NOT_IMPLEMENTED,
 				      "%s has not been implemented in %s",
-				      G_GNUC_FUNCTION, 
+				      G_STRFUNC, 
 				      G_OBJECT_TYPE_NAME (cdrom));
 	}
 
@@ -187,7 +187,7 @@ cdrom_rewind (GnomeCDRom *cdrom,
 		*error = g_error_new (GNOME_CDROM_ERROR,
 				      GNOME_CDROM_ERROR_NOT_IMPLEMENTED,
 				      "%s has not been implemented in %s",
-				      G_GNUC_FUNCTION,
+				      G_STRFUNC,
 				      G_OBJECT_TYPE_NAME (cdrom));
 	}
 
@@ -202,7 +202,7 @@ cdrom_back (GnomeCDRom *cdrom,
 		*error = g_error_new (GNOME_CDROM_ERROR,
 				      GNOME_CDROM_ERROR_NOT_IMPLEMENTED,
 				      "%s has not been implemented in %s",
-				      G_GNUC_FUNCTION,
+				      G_STRFUNC,
 				      G_OBJECT_TYPE_NAME (cdrom));
 	}
 
@@ -218,7 +218,7 @@ cdrom_get_status (GnomeCDRom *cdrom,
 		*error = g_error_new (GNOME_CDROM_ERROR,
 				      GNOME_CDROM_ERROR_NOT_IMPLEMENTED,
 				      "%s has not been implemented in %s",
-				      G_GNUC_FUNCTION,
+				      G_STRFUNC,
 				      G_OBJECT_TYPE_NAME (cdrom));
 	}
 
@@ -234,7 +234,7 @@ cdrom_close_tray (GnomeCDRom *cdrom,
 		*error = g_error_new (GNOME_CDROM_ERROR,
 				      GNOME_CDROM_ERROR_NOT_IMPLEMENTED,
 				      "%s has not been implemented in %s",
-				      G_GNUC_FUNCTION,
+				      G_STRFUNC,
 				      G_OBJECT_TYPE_NAME (cdrom));
 	}
 
@@ -250,7 +250,7 @@ cdrom_get_cddb_data (GnomeCDRom *cdrom,
 		*error = g_error_new (GNOME_CDROM_ERROR,
 				      GNOME_CDROM_ERROR_NOT_IMPLEMENTED,
 				      "%s has not been implemented in %s",
-				      G_GNUC_FUNCTION,
+				      G_STRFUNC,
 				      G_OBJECT_TYPE_NAME (cdrom));
 	}
 
@@ -266,7 +266,7 @@ cdrom_set_volume (GnomeCDRom *cdrom,
 		*error = g_error_new (GNOME_CDROM_ERROR,
 				      GNOME_CDROM_ERROR_NOT_IMPLEMENTED,
 				      "%s has not been implemented in %s",
-				      G_GNUC_FUNCTION,
+				      G_STRFUNC,
 				      G_OBJECT_TYPE_NAME (cdrom));
 	}
 
@@ -282,7 +282,7 @@ cdrom_is_cdrom_device (GnomeCDRom *cdrom,
 		*error = g_error_new (GNOME_CDROM_ERROR,
 				      GNOME_CDROM_ERROR_NOT_IMPLEMENTED,
 				      "%s has not been implemented in %s",
-				      G_GNUC_FUNCTION,
+				      G_STRFUNC,
 				      G_OBJECT_TYPE_NAME (cdrom));
 	}
 
@@ -294,7 +294,6 @@ cdrom_set_device (GnomeCDRom *cdrom,
 		  const char *device,
 		  GError    **error)
 {
-	/*GnomeCDRomStatus *status;*/
 	GnomeCDRomPrivate *priv;
 
 	g_return_val_if_fail (cdrom != NULL, FALSE);
@@ -308,18 +307,6 @@ cdrom_set_device (GnomeCDRom *cdrom,
 	
 	g_free (priv->device);
 	priv->device = g_strdup (device);
-#if 0
-	// stop CD playback upon startup
-	if (gnome_cdrom_get_status (cdrom, &status, NULL) == TRUE) {
-		if (status->audio == GNOME_CDROM_AUDIO_PLAY) {
-			if (gnome_cdrom_stop (cdrom, error) == FALSE) {
-				g_free (status);
-				return FALSE;
-			}
-		}
-		g_free (status);
-	}
-#endif
 
 	switch (cdrom->lifetime) {
 		case  GNOME_CDROM_DEVICE_STATIC :
@@ -408,7 +395,7 @@ cdrom_update_cd (GnomeCDRom *cdrom)
 }
 
 static void
-cdrom_class_init (GnomeCDRomClass *klass)
+gnome_cdrom_class_init (GnomeCDRomClass *klass)
 {
 	GObjectClass *object_class;
 
@@ -446,11 +433,10 @@ cdrom_class_init (GnomeCDRomClass *klass)
 							    g_cclosure_marshal_VOID__POINTER,
 							    G_TYPE_NONE,
 							    1, G_TYPE_POINTER);
-	parent_class = g_type_class_peek_parent (klass);
 }
 
 static void
-cdrom_init (GnomeCDRom *cdrom)
+gnome_cdrom_init (GnomeCDRom *cdrom)
 {
 	cdrom->priv = g_new0 (GnomeCDRomPrivate, 1);
 	cdrom->playmode = GNOME_CDROM_WHOLE_CD;
@@ -459,23 +445,6 @@ cdrom_init (GnomeCDRom *cdrom)
 }
 
 /* API */
-GType
-gnome_cdrom_get_type (void)
-{
-	static GType type = 0;
-
-	if (type == 0) {
-		GTypeInfo info = {
-			sizeof (GnomeCDRomClass),
-			NULL, NULL, (GClassInitFunc) cdrom_class_init, NULL, NULL,
-			sizeof (GnomeCDRom), 0, (GInstanceInitFunc) cdrom_init,
-		};
-
-		type = g_type_register_static (G_TYPE_OBJECT, "GnomeCDRom", &info, 0);
-	}
-
-	return type;
-}
 
 gboolean
 gnome_cdrom_eject (GnomeCDRom *cdrom,
@@ -811,6 +780,7 @@ timeout_update_cd (gpointer data)
 				gnome_cdrom_status_changed (
 					GNOME_CDROM (cdrom), priv->recent_status);
 
+			g_free (status);
 		} else {
 			if (priv->recent_status->cd != GNOME_CDROM_STATUS_OK &&
 			    status->cd == GNOME_CDROM_STATUS_OK)

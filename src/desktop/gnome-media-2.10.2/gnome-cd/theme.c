@@ -50,7 +50,7 @@ theme_load (GnomeCD *gcd,
 		
 		g_print ("Not a dir %s\n", theme_path);
 		g_free (theme_path);
-		theme_name = g_strdup ("lcd");
+		theme_name = "lcd";
 		theme_path = g_build_filename (THEME_DIR, theme_name, NULL);
 	}
 	
@@ -88,7 +88,7 @@ theme_load (GnomeCD *gcd,
 		xmlFreeDoc (xml);
 		return NULL;
 	}
-	if (xmlStrcmp (ptr->name, "gnome-cd")) {
+	if (xmlStrcmp (ptr->name, (const xmlChar *) "gnome-cd")) {
 		g_print ("Not gnome-cd: %s\n", ptr->name);
 		g_free (theme_path);
 		xmlFreeDoc (xml);
@@ -108,6 +108,8 @@ theme_load (GnomeCD *gcd,
 
 	if (ptr == NULL) {
 		g_print ("Empty theme\n");
+		theme_free (theme);
+		xmlFreeDoc (xml);
 		return NULL;
 	}
 
@@ -119,6 +121,7 @@ theme_load (GnomeCD *gcd,
 		ptr = ptr->next;
 	}
 	
+	xmlFreeDoc (xml);
 	return theme;
 }
 

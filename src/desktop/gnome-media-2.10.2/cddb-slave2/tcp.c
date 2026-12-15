@@ -86,7 +86,7 @@ gnet_tcp_socket_connect_inetaddr_cb (GInetAddr* inetaddr,
 
       state->inetaddr_id = NULL;
       state->tcp_id = gnet_tcp_socket_new_async(inetaddr,
-						(GTcpSocketNewAsyncFunc)gnet_tcp_socket_connect_tcp_cb,
+						gnet_tcp_socket_connect_tcp_cb,
 						state);
       /* Note that this call may delete the state. */
     }
@@ -100,7 +100,7 @@ gnet_tcp_socket_connect_inetaddr_cb (GInetAddr* inetaddr,
 
 void
 gnet_tcp_socket_connect_tcp_cb(GTcpSocket* socket,
-			       GTcpSocketConnectAsyncStatus status,
+			       GTcpSocketNewAsyncStatus status,
 			       gpointer data)
 {
   GTcpSocketConnectState* state = (GTcpSocketConnectState*) data;
@@ -345,7 +345,8 @@ gnet_tcp_socket_new_async_cb (GIOChannel* iochannel,
 			      gpointer data)
 {
   GTcpSocketAsyncState* state = (GTcpSocketAsyncState*) data;
-  gint error, len;
+  gint error;
+  socklen_t len;
 
   /* Remove the watch now in case we don't return immediately */
   g_source_remove (state->connect_watch);
@@ -504,7 +505,10 @@ gnet_tcp_socket_get_iochannel(GTcpSocket* socket)
   g_return_val_if_fail (socket != NULL, NULL);
 
   if (socket->iochannel == NULL)
-    socket->iochannel = GNET_SOCKET_IOCHANNEL_NEW(socket->sockfd);
+    {
+      socket->iochannel = GNET_SOCKET_IOCHANNEL_NEW(socket->sockfd);
+      g_io_channel_set_encoding (socket->iochannel, NULL, NULL);
+    }
 
   g_io_channel_ref (socket->iochannel);
 

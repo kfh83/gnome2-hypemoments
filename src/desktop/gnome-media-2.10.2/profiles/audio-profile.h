@@ -61,7 +61,7 @@ struct _GMAudioProfileClass
 };
 
 
-GType gm_audio_profile_get_type (void) G_GNUC_CONST;
+GType gm_audio_profile_get_type (void);
 
 const char*     gm_audio_profile_get_id	        (GMAudioProfile *profile);
 const char*     gm_audio_profile_get_name	(GMAudioProfile *profile);

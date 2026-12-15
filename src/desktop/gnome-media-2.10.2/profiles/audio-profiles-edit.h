@@ -53,7 +53,7 @@ struct _GMAudioProfilesEditClass
 
 };
 
-GType gm_audio_profiles_edit_get_type (void) G_GNUC_CONST;
+GType gm_audio_profiles_edit_get_type (void);
 
 GtkWidget*		gm_audio_profiles_edit_new	(GConfClient *conf,
                                                  GtkWindow *transient_parent);

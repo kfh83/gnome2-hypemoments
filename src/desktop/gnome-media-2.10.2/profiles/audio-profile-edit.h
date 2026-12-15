@@ -53,7 +53,7 @@ struct _GMAudioProfileEditClass
 
 };
 
-GType gm_audio_profile_edit_get_type (void) G_GNUC_CONST;
+GType gm_audio_profile_edit_get_type (void);
 
 /* create a new Profile Edit Dialog */
 GtkWidget* gm_audio_profile_edit_new (GConfClient *conf, const char *name);

@@ -55,44 +55,13 @@ static void emit_changed (GMAudioProfile           *profile,
                           const GMAudioSettingMask *mask);
 
 
-static gpointer parent_class;
 static guint signals[LAST_SIGNAL] = { 0 };
-
-
-static gpointer parent_class;
 
 /*
  * GObject stuff
  */
 
-GType
-gm_audio_profile_get_type (void)
-{
-  static GType object_type = 0;
-
-  g_type_init ();
-
-  if (!object_type)
-    {
-      static const GTypeInfo object_info =
-      {
-        sizeof (GMAudioProfileClass),
-        (GBaseInitFunc) NULL,
-        (GBaseFinalizeFunc) NULL,
-        (GClassInitFunc) gm_audio_profile_class_init,
-        NULL,           /* class_finalize */
-        NULL,           /* class_data */
-        sizeof (GMAudioProfile),
-        0,              /* n_preallocs */
-        (GInstanceInitFunc) gm_audio_profile_init,
-      };
-      object_type = g_type_register_static (G_TYPE_OBJECT,
-                                            "GMAudioProfile",
-                                            &object_info, 0);
-    }
-
-  return object_type;
-}
+G_DEFINE_TYPE (GMAudioProfile, gm_audio_profile, G_TYPE_OBJECT)
 
 static void
 gm_audio_profile_init (GMAudioProfile *profile)
@@ -110,8 +79,6 @@ static void
 gm_audio_profile_class_init (GMAudioProfileClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
-
-  parent_class = g_type_class_peek_parent (klass);
 
   object_class->finalize = gm_audio_profile_finalize;
 
@@ -151,7 +118,7 @@ gm_audio_profile_finalize (GObject *object)
 
   g_free (profile->priv->name);
 
-  G_OBJECT_CLASS (parent_class)->finalize (object);
+  G_OBJECT_CLASS (gm_audio_profile_parent_class)->finalize (object);
 }
 
 /*
@@ -193,8 +160,6 @@ gm_audio_profile_sync_list (gboolean use_this_list,
   GList *tmp_list;
   GSList *tmp_slist;
   GError *err;
-  gboolean need_new_default;
-  GMAudioProfile *fallback;
 
   GMP_DEBUG("sync_list: start\n");
   if (use_this_list)
@@ -259,10 +224,7 @@ gm_audio_profile_sync_list (gboolean use_this_list,
 
   g_slist_free (updated);
 
-  fallback = NULL;
-
-    /* Forget no-longer-existing profiles */
-  need_new_default = FALSE;
+  /* Forget no-longer-existing profiles */
   tmp_list = known;
   while (tmp_list != NULL)
     {
@@ -590,6 +552,8 @@ profile_change_notify (GConfClient *client,
   GMP_DEBUG("profile_change_notify: start in profile with name %s\n",
            profile->priv->name);
 
+  memset (&mask, '\0', sizeof (mask));
+
   val = gconf_entry_get_value (entry);
 
   key = find_key (gconf_entry_get_key (entry));
@@ -682,8 +646,7 @@ gm_audio_profile_list_notify (GConfClient *client,
 
   gm_audio_profile_sync_list (TRUE, string_list);
 
-  g_slist_foreach (string_list, (GFunc) g_free, NULL);
-  g_slist_free (string_list);
+  g_slist_free_full (string_list, g_free);
 }
 
 
@@ -1066,8 +1029,7 @@ gm_audio_profile_create (const char  *name,
 
   if (id_list)
   {
-    g_slist_foreach (id_list, (GFunc) g_free, NULL);
-    g_slist_free (id_list);
+    g_slist_free_full (id_list, g_free);
   }
 
   /* FIXME
@@ -1153,8 +1115,7 @@ gm_audio_profile_delete_list (GConfClient *conf,
                          id_list,
                          &err);
 
-  g_slist_foreach (id_list, (GFunc) g_free, NULL);
-  g_slist_free (id_list);
+  g_slist_free_full (id_list, g_free);
 
   if (err && error) *error = err;
 }

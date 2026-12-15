@@ -31,8 +31,6 @@
 #include "pangoaccessible.h"
 #include "../gnome-cd.h"
 
-static void pango_accessible_class_init       (PangoAccessibleClass *klass);
-
 static gint pango_accessible_get_n_children   (AtkObject       *obj);
 static gint pango_accessible_get_index_in_parent   (AtkObject       *obj);
 static AtkStateSet* pango_accessible_ref_state_set (AtkObject       *obj);
@@ -100,54 +98,15 @@ static void pango_accessible_get_extents (AtkComponent *component,
 					  gint *x, gint *y, gint *width,
 					  gint *height, AtkCoordType coords);
 
-static gpointer parent_class = NULL;
 extern AtkObject *pango_accessible[];
 
-GType
-pango_accessible_get_type (void)
+G_DEFINE_TYPE_WITH_CODE (PangoAccessible, pango_accessible, ATK_TYPE_OBJECT,
+			 G_IMPLEMENT_INTERFACE (ATK_TYPE_TEXT, atk_text_interface_init)
+			 G_IMPLEMENT_INTERFACE (ATK_TYPE_COMPONENT, atk_component_interface_init))
+
+static void
+pango_accessible_init (PangoAccessible *self)
 {
-	static GType type = 0;
-
-	if (!type)
-	{
-		static const GTypeInfo tinfo =
-		{
-			sizeof (PangoAccessibleClass), /* class size */
-			(GBaseInitFunc) NULL, /* base init */
-			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) pango_accessible_class_init, /* class init */
-			(GClassFinalizeFunc) NULL, /* class finalize */
-			NULL, /* class data */
-			sizeof (PangoAccessible), /* instance size */
-			0, /* nb preallocs */
-			(GInstanceInitFunc)NULL, /* instance init */
-			NULL /* value table */
-		};
-
-		static const GInterfaceInfo atk_text_info =
-		{
-			(GInterfaceInitFunc) atk_text_interface_init,
-			(GInterfaceFinalizeFunc) NULL,
-			NULL
-		};
-
-		static const GInterfaceInfo atk_component_info =
-		{
-			(GInterfaceInitFunc) atk_component_interface_init,
-			(GInterfaceFinalizeFunc) NULL,
-			NULL
-		};
-
-		type = g_type_register_static (ATK_TYPE_OBJECT,
-                                   	       "PangoAccessible", &tinfo, 0);
-		g_type_add_interface_static(type, ATK_TYPE_TEXT,
-					    &atk_text_info);
-		g_type_add_interface_static(type, ATK_TYPE_COMPONENT,
-					    &atk_component_info);
-
-	}
-
-	return type;
 }
 
 static void
@@ -157,7 +116,6 @@ pango_accessible_class_init (PangoAccessibleClass *klass)
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
 
 	g_return_if_fail(class != NULL);
-	parent_class = g_type_class_peek_parent (klass);
 
 	gobject_class->finalize = pango_accessible_finalize;
 
@@ -190,7 +148,7 @@ pango_accessible_ref_state_set (AtkObject *obj)
 	AtkStateSet *state_set, *parent_state_set;
 	AtkObject *parent;	
 
-	state_set = ATK_OBJECT_CLASS (parent_class)->ref_state_set (obj);
+	state_set = ATK_OBJECT_CLASS (pango_accessible_parent_class)->ref_state_set (obj);
 	parent = atk_object_get_parent (obj);
 	g_return_val_if_fail (ATK_IS_OBJECT (parent), state_set);
 	parent_state_set = atk_object_ref_state_set (parent);
@@ -254,7 +212,7 @@ pango_accessible_finalize (GObject *object)
 
 	g_object_unref (cp->textutil);
 
-	G_OBJECT_CLASS (parent_class)->finalize (object);
+	G_OBJECT_CLASS (pango_accessible_parent_class)->finalize (object);
 }
 
 static gchar*
@@ -638,6 +596,7 @@ pango_accessible_contains (AtkComponent   *component,
 	gint lx, ly, width, height;
 
 	playout = PANGO_ACCESSIBLE(component)->playout;
+	g_return_val_if_fail (playout != NULL, FALSE);
 
 	pango_accessible_get_extents(component, &lx, &ly, &width, &height,
 				     coords);

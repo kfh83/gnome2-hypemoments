@@ -23,17 +23,15 @@
 #include "config.h"
 #endif
 
+#include <math.h>
 #include <gnome.h>
 #include <gdk/gdkx.h>
 #include <gtk/gtk.h>
-#include <gst/mixer/mixer.h>
 
 #include "button.h"
 #include "stock.h"
 #include "volume.h"
 
-static void	gnome_volume_control_volume_class_init	(GnomeVolumeControlVolumeClass *klass);
-static void	gnome_volume_control_volume_init	(GnomeVolumeControlVolume *el);
 static void	gnome_volume_control_volume_dispose	(GObject   *object);
 
 static void	gnome_volume_control_volume_size_req	(GtkWidget *widget,
@@ -45,48 +43,18 @@ static gboolean	gnome_volume_control_volume_expose	(GtkWidget *widget,
 
 static void	cb_volume_changed			(GtkAdjustment *adj,
 							 gpointer   data);
-static void	cb_lock_toggled				(GtkToggleButton *button,
+static void	cb_lock_toggled				(GnomeVolumeControlButton *button,
 							 gpointer   data);
+static void	cb_mixer_changed			(PulseMixer *mixer,
+							 gpointer    data);
 
-static gboolean	cb_check				(gpointer   data);
-
-static GtkFixedClass *parent_class = NULL;
-
-GType
-gnome_volume_control_volume_get_type (void)
-{
-  static GType gnome_volume_control_volume_type = 0;
-
-  if (!gnome_volume_control_volume_type) {
-    static const GTypeInfo gnome_volume_control_volume_info = {
-      sizeof (GnomeVolumeControlVolumeClass),
-      NULL,
-      NULL,
-      (GClassInitFunc) gnome_volume_control_volume_class_init,
-      NULL,
-      NULL,
-      sizeof (GnomeVolumeControlVolume),
-      0,
-      (GInstanceInitFunc) gnome_volume_control_volume_init,
-      NULL
-    };
-
-    gnome_volume_control_volume_type =
-	g_type_register_static (GTK_TYPE_FIXED, 
-				"GnomeVolumeControlVolume",
-				&gnome_volume_control_volume_info, 0);
-  }
-
-  return gnome_volume_control_volume_type;
-}
+G_DEFINE_TYPE (GnomeVolumeControlVolume, gnome_volume_control_volume, GTK_TYPE_FIXED)
 
 static void
 gnome_volume_control_volume_class_init (GnomeVolumeControlVolumeClass *klass)
 {
   GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *gtkwidget_class = GTK_WIDGET_CLASS (klass);
-
-  parent_class = g_type_class_ref (GTK_TYPE_FIXED);
 
   gobject_class->dispose = gnome_volume_control_volume_dispose;
   gtkwidget_class->size_allocate = gnome_volume_control_volume_size_alloc;
@@ -106,7 +74,7 @@ gnome_volume_control_volume_init (GnomeVolumeControlVolume *vol)
   vol->button = NULL;
   vol->locked = FALSE;
   vol->appbar = NULL;
-  vol->id = 0;
+  vol->changed_id = 0;
 }
 
 static gboolean
@@ -115,19 +83,19 @@ cb_mouseover (GtkScale *scale,
 	      gpointer data)
 {
   GnomeVolumeControlVolume *vol = data;
-  gchar *msg, *chan;
+  gchar *msg;
+  const gchar *chan;
   GList *items;
   gint n = 0;
+
+  if (!vol->appbar || !vol->track)
+    return FALSE;
 
   for (items = vol->scales; items != NULL; items = items->next, n++)
     if (items->data == scale)
       break;
-  g_assert (items != NULL);
+  g_return_val_if_fail (items != NULL, FALSE);
 
-  /* somewhat dirty hack that will suffice for now. 1 chan
-   * means mono, two means stereo (left/right) and > 2 means
-   * alsa, where channel order is front, rear, center, lfe,
-   * side. */
   if (vol->track->num_channels == 1) {
     chan = _("mono");
   } else if (vol->track->num_channels == 2) {
@@ -150,8 +118,6 @@ cb_mouseover (GtkScale *scale,
     }
   }
 
-  /* Here, we can actually tell people that this
-   * is a slider that will change channel X. */
   msg = g_strdup_printf (_("Volume of %s channel on %s"),
       chan, vol->track->label);
   gnome_appbar_push (vol->appbar, msg);
@@ -167,7 +133,8 @@ cb_mouseout (GtkScale *scale,
 {
   GnomeVolumeControlVolume *vol = data;
 
-  gnome_appbar_pop (vol->appbar);
+  if (vol->appbar)
+    gnome_appbar_pop (vol->appbar);
 
   return FALSE;
 }
@@ -208,7 +175,7 @@ get_scale (GnomeVolumeControlVolume *vol,
 						vol->track->label);
       accessible_name = g_strdup_printf (_("Track %s, channel %d"),
 					 vol->track->label, num_chan + 1);
-      atk_object_set_description (accessible, accessible_desc); 
+      atk_object_set_description (accessible, accessible_desc);
       g_free (accessible_desc);
     }
     atk_object_set_name (accessible, accessible_name);
@@ -220,16 +187,17 @@ get_scale (GnomeVolumeControlVolume *vol,
 
 static void
 get_button (GnomeVolumeControlVolume *vol,
-	    gint *volumes)
+	    const gint *volumes)
 {
   AtkObject *accessible;
   gchar *accessible_name, *msg;
   gint n;
 
-  msg = g_strdup_printf (("Lock channels for %s together"), vol->track->label);
+  msg = g_strdup_printf (_("Lock channels for %s together"), vol->track->label);
   vol->button = gnome_volume_control_button_new ("chain.png",
 						 "chain-broken.png",
 						 vol->appbar, msg);
+  g_object_ref_sink (vol->button);
   g_free (msg);
   g_signal_connect (vol->button, "clicked",
 		    G_CALLBACK (cb_lock_toggled), vol);
@@ -238,8 +206,10 @@ get_button (GnomeVolumeControlVolume *vol,
     if (volumes[n] != volumes[0])
       break;
   }
+  vol->locked = TRUE;
   gnome_volume_control_button_set_active (GNOME_VOLUME_CONTROL_BUTTON (vol->button),
 					  n == vol->track->num_channels);
+  vol->locked = FALSE;
 
   /* a11y */
   accessible = gtk_widget_get_accessible (vol->button);
@@ -252,26 +222,29 @@ get_button (GnomeVolumeControlVolume *vol,
 }
 
 GtkWidget *
-gnome_volume_control_volume_new (GstMixer *mixer,
-				 GstMixerTrack *track,
-				 gint      padding,
-				 GnomeAppBar *appbar)
+gnome_volume_control_volume_new (PulseMixer      *mixer,
+				 PulseMixerTrack *track,
+				 gint             padding,
+				 GnomeAppBar     *appbar)
 {
   GnomeVolumeControlVolume *vol;
   gint *volumes, n;
 
+  g_return_val_if_fail (PULSE_IS_MIXER (mixer), NULL);
+  g_return_val_if_fail (PULSE_IS_MIXER_TRACK (track), NULL);
+  g_return_val_if_fail (track->num_channels > 0, NULL);
+
   /* volume */
   vol = g_object_new (GNOME_VOLUME_CONTROL_TYPE_VOLUME, NULL);
-  gst_object_ref (GST_OBJECT (mixer));
-  vol->mixer = mixer;
-  vol->track = g_object_ref (G_OBJECT (track));
+  vol->mixer = g_object_ref (mixer);
+  vol->track = g_object_ref (track);
   vol->appbar = appbar;
   if (padding >= 0)
     vol->padding = padding;
 
   /* sliders */
   volumes = g_new0 (gint, track->num_channels);
-  gst_mixer_get_volume (mixer, track, volumes);
+  pulse_mixer_get_volume (mixer, track, volumes);
   for (n = 0; n < track->num_channels; n++) {
     GtkWidget *slider;
 
@@ -291,8 +264,9 @@ gnome_volume_control_volume_new (GstMixer *mixer,
 
   g_free (volumes);
 
-  /* GStreamer signals */
-  vol->id = g_timeout_add (100, cb_check, vol);
+  /* live updates from PulseAudio */
+  vol->changed_id = g_signal_connect (mixer, "changed",
+				      G_CALLBACK (cb_mixer_changed), vol);
 
   return GTK_WIDGET (vol);
 }
@@ -302,27 +276,21 @@ gnome_volume_control_volume_dispose (GObject *object)
 {
   GnomeVolumeControlVolume *vol = GNOME_VOLUME_CONTROL_VOLUME (object);
 
-  if (vol->id != 0) {
-    g_source_remove (vol->id);
-    vol->id = 0;
+  if (vol->mixer && vol->changed_id != 0) {
+    g_signal_handler_disconnect (vol->mixer, vol->changed_id);
+    vol->changed_id = 0;
   }
 
-  if (vol->track) {
-    g_object_unref (G_OBJECT (vol->track));
-    vol->track = NULL;
-  }
-
-  if (vol->mixer) {
-    gst_object_unref (GST_OBJECT (vol->mixer));
-    vol->mixer = NULL;
-  }
+  g_clear_object (&vol->button);
+  g_clear_object (&vol->track);
+  g_clear_object (&vol->mixer);
 
   if (vol->scales) {
     g_list_free (vol->scales);
     vol->scales = NULL;
   }
 
-  G_OBJECT_CLASS (parent_class)->dispose (object);
+  G_OBJECT_CLASS (gnome_volume_control_volume_parent_class)->dispose (object);
 }
 
 /*
@@ -335,7 +303,12 @@ gnome_volume_control_volume_size_req (GtkWidget *widget,
 {
   GnomeVolumeControlVolume *vol = GNOME_VOLUME_CONTROL_VOLUME (widget);
   GtkRequisition but_req, scale_req;
-  gint w,h;
+
+  if (!vol->button || !vol->scales || !vol->track) {
+    req->width = 0;
+    req->height = 0;
+    return;
+  }
 
   /* request size of kids */
   GTK_WIDGET_GET_CLASS (vol->button)->size_request (vol->button, &but_req);
@@ -347,7 +320,7 @@ gnome_volume_control_volume_size_req (GtkWidget *widget,
   /* calculate our own size from that */
   req->width = scale_req.width * vol->track->num_channels +
       vol->padding * (vol->track->num_channels - 1);
-  req->height = scale_req.height + but_req.height /*+ vol->padding*/;
+  req->height = scale_req.height + but_req.height;
 }
 
 static void
@@ -357,8 +330,13 @@ gnome_volume_control_volume_size_alloc (GtkWidget *widget,
   GnomeVolumeControlVolume *vol = GNOME_VOLUME_CONTROL_VOLUME (widget);
   GtkRequisition but_req, scale_req;
   GtkAllocation but_all, scale_all;
-  gint x_offset, but_deco_y_offset, but_x_offset, but_deco_width, n = 0;
+  gint x_offset, but_deco_width, n = 0;
   GList *scales;
+
+  if (!vol->button || !vol->scales || !vol->track) {
+    GTK_WIDGET_CLASS (gnome_volume_control_volume_parent_class)->size_allocate (widget, alloc);
+    return;
+  }
 
   /* loop? */
   if (alloc->x == widget->allocation.x &&
@@ -398,7 +376,7 @@ gnome_volume_control_volume_size_alloc (GtkWidget *widget,
   }
 
   /* parent will resize window */
-  GTK_WIDGET_CLASS (parent_class)->size_allocate (widget, alloc);
+  GTK_WIDGET_CLASS (gnome_volume_control_volume_parent_class)->size_allocate (widget, alloc);
 }
 
 static gboolean
@@ -412,7 +390,7 @@ gnome_volume_control_volume_expose (GtkWidget *widget,
 			 widget->allocation.width,
 			 widget->allocation.height);
 
-  if (vol->track->num_channels > 1) {
+  if (vol->track && vol->track->num_channels > 1 && vol->button && vol->scales) {
     gint x_offset, y_offset, height, width;
     GtkRequisition scale_req, but_req;
     GdkPoint points[3];
@@ -451,11 +429,11 @@ gnome_volume_control_volume_expose (GtkWidget *widget,
   }
 
   /* take care of redrawing the kids */
-  return GTK_WIDGET_CLASS (parent_class)->expose_event (widget, expose);
+  return GTK_WIDGET_CLASS (gnome_volume_control_volume_parent_class)->expose_event (widget, expose);
 }
 
 /*
- * Signals handlers.
+ * Signal handlers.
  */
 
 static void
@@ -466,7 +444,7 @@ cb_volume_changed (GtkAdjustment *_adj,
   gint *volumes, i = 0;
   GList *scales;
 
-  if (vol->locked)
+  if (vol->locked || !vol->mixer || !vol->track)
     return;
   vol->locked = TRUE;
   volumes = g_new (gint, vol->track->num_channels);
@@ -477,13 +455,13 @@ cb_volume_changed (GtkAdjustment *_adj,
     if (gnome_volume_control_button_get_active (
             GNOME_VOLUME_CONTROL_BUTTON (vol->button))) {
       gtk_adjustment_set_value (adj, gtk_adjustment_get_value (_adj));
-      volumes[i++] = lrint (gtk_adjustment_get_value (_adj));
+      volumes[i++] = (gint) lrint (gtk_adjustment_get_value (_adj));
     } else {
-      volumes[i++] = lrint (gtk_adjustment_get_value (adj));
+      volumes[i++] = (gint) lrint (gtk_adjustment_get_value (adj));
     }
   }
 
-  gst_mixer_set_volume (vol->mixer, vol->track, volumes);
+  pulse_mixer_set_volume (vol->mixer, vol->track, volumes);
 
   g_free (volumes);
   vol->locked = FALSE;
@@ -494,26 +472,31 @@ cb_volume_changed (GtkAdjustment *_adj,
  */
 
 void
-gnome_volume_control_volume_sync (GnomeVolumeControlVolume * vol)
+gnome_volume_control_volume_sync (GnomeVolumeControlVolume *vol)
 {
-  cb_volume_changed (gtk_range_get_adjustment (vol->scales->data), vol);
+  if (vol && vol->scales != NULL)
+    cb_volume_changed (gtk_range_get_adjustment (vol->scales->data), vol);
 }
 
 static void
-cb_lock_toggled (GtkToggleButton *button,
-		 gpointer         data)
+cb_lock_toggled (GnomeVolumeControlButton *button,
+		 gpointer                  data)
 {
   GnomeVolumeControlVolume *vol = data;
+
+  if (vol->locked)
+    return;
 
   if (gnome_volume_control_button_get_active (
           GNOME_VOLUME_CONTROL_BUTTON (vol->button))) {
     /* get the mean value, and set it on the first adjustment.
      * the cb_volume_changed () callback will take care of the
      * rest. */
-    gint volume = 0, num = 0;
+    gdouble volume = 0.0;
+    gint num = 0;
     GList *scales;
 
-    for (scales = vol->scales ; scales != NULL; scales = scales->next) {
+    for (scales = vol->scales; scales != NULL; scales = scales->next) {
       GtkAdjustment *adj = gtk_range_get_adjustment (scales->data);
 
       num++;
@@ -521,7 +504,7 @@ cb_lock_toggled (GtkToggleButton *button,
     }
 
     /* safety check */
-    if (vol->scales != NULL) {
+    if (vol->scales != NULL && num > 0) {
       gtk_adjustment_set_value (gtk_range_get_adjustment (vol->scales->data),
 				volume / num);
     }
@@ -533,25 +516,27 @@ cb_lock_toggled (GtkToggleButton *button,
  */
 
 void
-gnome_volume_control_volume_ask (GnomeVolumeControlVolume * vol,
-    gboolean *real_zero, gboolean *slider_zero)
+gnome_volume_control_volume_ask (GnomeVolumeControlVolume *vol,
+				 gboolean *real_zero,
+				 gboolean *slider_zero)
 {
   GList *scales;
   gint *volumes, n, tot = 0;
 
+  g_return_if_fail (vol != NULL && vol->mixer != NULL && vol->track != NULL);
+
   volumes = g_new (gint, vol->track->num_channels);
-  gst_mixer_get_volume (vol->mixer, vol->track, volumes);
+  pulse_mixer_get_volume (vol->mixer, vol->track, volumes);
   for (n = 0; n < vol->track->num_channels; n++)
     tot += volumes[n];
   g_free (volumes);
   *real_zero = (tot == 0);
 
   *slider_zero = TRUE;
-  for (n = 0, scales = vol->scales;
-       scales != NULL; scales = scales->next, n++) {
+  for (scales = vol->scales; scales != NULL; scales = scales->next) {
     GtkAdjustment *adj = gtk_range_get_adjustment (scales->data);
-                                                                                
-    if (lrint (gtk_adjustment_get_value (adj)) != 0) {
+
+    if ((gint) lrint (gtk_adjustment_get_value (adj)) != 0) {
       *slider_zero = FALSE;
       break;
     }
@@ -559,43 +544,35 @@ gnome_volume_control_volume_ask (GnomeVolumeControlVolume * vol,
 }
 
 /*
- * Timeout to check for volume changes.
+ * Live update callback from PulseMixer.
  */
 
-static gboolean
-cb_check (gpointer data)
+static void
+cb_mixer_changed (PulseMixer *mixer,
+		  gpointer    data)
 {
-  GnomeVolumeControlVolume *vol = data;
+  GnomeVolumeControlVolume *vol = GNOME_VOLUME_CONTROL_VOLUME (data);
   gint *volumes, n;
-  gboolean real_zero, slider_zero;
   GList *scales;
 
-  /* don't do callbacks */
-  if (vol->locked)
-    return TRUE;
+  if (vol->locked || !vol->mixer || !vol->track || !vol->scales)
+    return;
   vol->locked = TRUE;
 
   volumes = g_new (gint, vol->track->num_channels);
-  gst_mixer_get_volume (vol->mixer, vol->track, volumes);
-  gnome_volume_control_volume_ask (vol, &real_zero, &slider_zero);
-  if (real_zero || GST_MIXER_TRACK_HAS_FLAG (vol->track,
-					     GST_MIXER_TRACK_MUTE)) {
-    g_free (volumes);
-    vol->locked = FALSE;
-    return TRUE;
-  }
+  pulse_mixer_get_volume (vol->mixer, vol->track, volumes);
 
-  /* did we change? */
   for (n = 0, scales = vol->scales;
-       scales != NULL; scales = scales->next, n++) {
+       scales != NULL && n < vol->track->num_channels;
+       scales = scales->next, n++) {
     GtkAdjustment *adj = gtk_range_get_adjustment (scales->data);
 
-    if ((gint) gtk_adjustment_get_value (adj) != volumes[n]) {
+    if ((gint) lrint (gtk_adjustment_get_value (adj)) != volumes[n]) {
       gtk_range_set_value (scales->data, volumes[n]);
     }
 
-    /* should we release lock? */
-    if (volumes[n] != volumes[0]) {
+    /* release lock if channels diverged externally */
+    if (volumes[n] != volumes[0] && vol->button) {
       gnome_volume_control_button_set_active (
           GNOME_VOLUME_CONTROL_BUTTON (vol->button), FALSE);
     }
@@ -603,6 +580,4 @@ cb_check (gpointer data)
 
   g_free (volumes);
   vol->locked = FALSE;
-
-  return TRUE;
 }

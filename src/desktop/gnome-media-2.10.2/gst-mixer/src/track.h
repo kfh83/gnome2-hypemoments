@@ -25,10 +25,9 @@
 #include <glib.h>
 #include <gtk/gtk.h>
 #include <gconf/gconf-client.h>
-#include <gst/gst.h>
-#include <gst/mixer/mixer.h>
 
 #include "button.h"
+#include "pulse-mixer.h"
 
 G_BEGIN_DECLS
 
@@ -37,9 +36,9 @@ typedef struct _GnomeVolumeControlTrack {
   GtkTable *table;
   gint pos;
 
-  /* gstreamer object pointers */
-  GstMixer *mixer;
-  GstMixerTrack *track;
+  /* PulseAudio mixer object pointers */
+  PulseMixer *mixer;
+  PulseMixerTrack *track;
 
   /* widgets associated with this track */
   GtkWidget *label,
@@ -51,9 +50,6 @@ typedef struct _GnomeVolumeControlTrack {
 
   GnomeVolumeControlButton *mute, *record;
 
-  /* list of slider adjustments */
-  GList *sliders;
-
   /* separator left/right (or top/bottom) of the actual widget */
   GtkWidget *left_separator,
 	    *right_separator;
@@ -61,44 +57,47 @@ typedef struct _GnomeVolumeControlTrack {
   /* whether we're currently "visible" */
   gboolean visible;
 
-  /* signal IDs */
-  guint id;
+  /* guard against signal feedback loops */
+  gboolean locked;
+
+  /* mixer signal handler ID */
+  gulong changed_id;
 } GnomeVolumeControlTrack;
 
 GnomeVolumeControlTrack *
-	gnome_volume_control_track_add_playback	(GtkTable *table,
-						 gint      tab_pos,
-						 GstMixer *mixer,
-						 GstMixerTrack *track,
-						 GtkWidget *l_sep,
-						 GtkWidget *r_sep,
-						 GnomeAppBar *appbar);
+	gnome_volume_control_track_add_playback	(GtkTable        *table,
+						 gint             tab_pos,
+						 PulseMixer      *mixer,
+						 PulseMixerTrack *track,
+						 GtkWidget       *l_sep,
+						 GtkWidget       *r_sep,
+						 GnomeAppBar     *appbar);
 GnomeVolumeControlTrack *
-	gnome_volume_control_track_add_capture	(GtkTable *table,
-						 gint      tab_pos,
-						 GstMixer *mixer,
-						 GstMixerTrack *track,
-						 GtkWidget *l_sep,
-						 GtkWidget *r_sep,
-						 GnomeAppBar *appbar);
+	gnome_volume_control_track_add_capture	(GtkTable        *table,
+						 gint             tab_pos,
+						 PulseMixer      *mixer,
+						 PulseMixerTrack *track,
+						 GtkWidget       *l_sep,
+						 GtkWidget       *r_sep,
+						 GnomeAppBar     *appbar);
 
 GnomeVolumeControlTrack *
-	gnome_volume_control_track_add_switch	(GtkTable *table,
-						 gint      tab_pos,
-						 GstMixer *mixer,
-						 GstMixerTrack *track,
-						 GtkWidget *l_sep,
-						 GtkWidget *r_sep,
-						 GnomeAppBar *appbar);
+	gnome_volume_control_track_add_switch	(GtkTable        *table,
+						 gint             tab_pos,
+						 PulseMixer      *mixer,
+						 PulseMixerTrack *track,
+						 GtkWidget       *l_sep,
+						 GtkWidget       *r_sep,
+						 GnomeAppBar     *appbar);
 
 GnomeVolumeControlTrack *
-	gnome_volume_control_track_add_option	(GtkTable *table,
-						 gint      tab_pos,
-						 GstMixer *mixer,
-						 GstMixerTrack *track,
-						 GtkWidget *l_sep,
-						 GtkWidget *r_sep,
-						 GnomeAppBar *appbar);
+	gnome_volume_control_track_add_option	(GtkTable        *table,
+						 gint             tab_pos,
+						 PulseMixer      *mixer,
+						 PulseMixerTrack *track,
+						 GtkWidget       *l_sep,
+						 GtkWidget       *r_sep,
+						 GnomeAppBar     *appbar);
 
 void	gnome_volume_control_track_free		(GnomeVolumeControlTrack *track);
 

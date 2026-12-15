@@ -23,10 +23,11 @@
 #define __GVC_ELEMENT_H__
 
 #include <glib.h>
-#include <gtk/gtknotebook.h>
+#include <gtk/gtk.h>
 #include <libgnomeui/gnome-appbar.h>
 #include <gconf/gconf-client.h>
-#include <gst/mixer/mixer.h>
+
+#include "pulse-mixer.h"
 
 G_BEGIN_DECLS
 
@@ -46,14 +47,19 @@ G_BEGIN_DECLS
 typedef struct _GnomeVolumeControlElement {
   GtkNotebook parent;
 
-  /* current element that we're working on */
-  GstMixer *mixer;
+  /* current mixer that we're working on */
+  PulseMixer *mixer;
 
   /* gconf client inherited from our parent */
   GConfClient *client;
+  guint gconf_notify_id;
 
   /* status bar */
   GnomeAppBar *appbar;
+
+  /* track widgets owned by this element */
+  GList *tracks;
+  gulong tracks_changed_id;
 } GnomeVolumeControlElement;
 
 typedef struct _GnomeVolumeControlElementClass {
@@ -61,24 +67,19 @@ typedef struct _GnomeVolumeControlElementClass {
 } GnomeVolumeControlElementClass;
 
 GType		gnome_volume_control_element_get_type	(void);
-GtkWidget *	gnome_volume_control_element_new	(GstElement  *element,
+GtkWidget *	gnome_volume_control_element_new	(PulseMixer  *mixer,
 							 GConfClient *client,
 							 GnomeAppBar *appbar);
 void		gnome_volume_control_element_change	(GnomeVolumeControlElement *el,
-							 GstElement  *element);
-
-/*
- * Yes this is a hack.
- */
+							 PulseMixer  *mixer);
 
 typedef struct {
-  gchar *label;
+  const gchar *label;
   gboolean done;
 } gvc_whitelist;
 
 /* Translator comment: the names below are a whitelist for which volume
- * controls to show by default. Make sure that those match the translations
- * of GStreamer-plugins' ALSA/OSS plugins. */
+ * controls to show by default. */
 #define whitelist_init_list { \
     { N_("cd"), FALSE }, \
     { N_("line"), FALSE }, \
@@ -91,8 +92,8 @@ typedef struct {
     { NULL, FALSE } \
   }
 
-gboolean	gnome_volume_control_element_whitelist	(GstMixerTrack *track,
-							 gvc_whitelist *list);
+gboolean	gnome_volume_control_element_whitelist	(PulseMixerTrack *track,
+							 gvc_whitelist   *list);
 
 G_END_DECLS
 

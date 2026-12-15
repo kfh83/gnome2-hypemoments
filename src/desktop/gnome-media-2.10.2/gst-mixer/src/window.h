@@ -25,7 +25,8 @@
 #include <glib.h>
 #include <gconf/gconf-client.h>
 #include <libgnome/libgnome.h>
-#include <gst/gst.h>
+#include <libgnomeui/gnome-app.h>
+#include <libgnomeui/gnome-app-helper.h>
 
 #include "element.h"
 
@@ -47,11 +48,12 @@ G_BEGIN_DECLS
 typedef struct _GnomeVolumeControlWindow {
   GnomeApp parent;
 
-  /* element list */
+  /* mixer list */
   GList *elements;
 
   /* gconf client */
   GConfClient *client;
+  guint gconf_notify_id;
 
   /* contents */
   GnomeVolumeControlElement *el;

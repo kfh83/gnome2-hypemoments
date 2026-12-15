@@ -23,60 +23,31 @@
 #include "config.h"
 #endif
 
+#include <string.h>
 #include <gnome.h>
 #include <gtk/gtk.h>
-#include <gst/mixer/mixer.h>
 
 #include "element.h"
 #include "keys.h"
 #include "preferences.h"
 #include "track.h"
 
-static void	gnome_volume_control_element_class_init	(GnomeVolumeControlElementClass *klass);
-static void	gnome_volume_control_element_init	(GnomeVolumeControlElement *el);
 static void	gnome_volume_control_element_dispose	(GObject *object);
 
 static void	cb_gconf			(GConfClient     *client,
 						 guint            connection_id,
 						 GConfEntry      *entry,
 						 gpointer         data);
+static void	cb_tracks_changed		(PulseMixer      *mixer,
+						 gpointer         data);
+static void	rebuild_pages			(GnomeVolumeControlElement *el);
 
-static GtkNotebookClass *parent_class = NULL;
-
-GType
-gnome_volume_control_element_get_type (void)
-{
-  static GType gnome_volume_control_element_type = 0;
-
-  if (!gnome_volume_control_element_type) {
-    static const GTypeInfo gnome_volume_control_element_info = {
-      sizeof (GnomeVolumeControlElementClass),
-      NULL,
-      NULL,
-      (GClassInitFunc) gnome_volume_control_element_class_init,
-      NULL,
-      NULL,
-      sizeof (GnomeVolumeControlElement),
-      0,
-      (GInstanceInitFunc) gnome_volume_control_element_init,
-      NULL
-    };
-
-    gnome_volume_control_element_type =
-	g_type_register_static (GTK_TYPE_NOTEBOOK, 
-				"GnomeVolumeControlElement",
-				&gnome_volume_control_element_info, 0);
-  }
-
-  return gnome_volume_control_element_type;
-}
+G_DEFINE_TYPE (GnomeVolumeControlElement, gnome_volume_control_element, GTK_TYPE_NOTEBOOK)
 
 static void
 gnome_volume_control_element_class_init (GnomeVolumeControlElementClass *klass)
 {
   GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
-
-  parent_class = g_type_class_ref (GTK_TYPE_NOTEBOOK);
 
   gobject_class->dispose = gnome_volume_control_element_dispose;
 }
@@ -85,32 +56,45 @@ static void
 gnome_volume_control_element_init (GnomeVolumeControlElement *el)
 {
   el->client = NULL;
+  el->gconf_notify_id = 0;
   el->mixer = NULL;
   el->appbar = NULL;
+  el->tracks = NULL;
+  el->tracks_changed_id = 0;
 }
 
 GtkWidget *
-gnome_volume_control_element_new (GstElement  *element,
+gnome_volume_control_element_new (PulseMixer  *mixer,
 				  GConfClient *client,
 				  GnomeAppBar *appbar)
 {
   GnomeVolumeControlElement *el;
 
-  g_return_val_if_fail (GST_IS_MIXER (element), NULL);
+  g_return_val_if_fail (PULSE_IS_MIXER (mixer), NULL);
 
   /* element */
   el = g_object_new (GNOME_VOLUME_CONTROL_TYPE_ELEMENT, NULL);
-  el->client = g_object_ref (G_OBJECT (client));
+  el->client = g_object_ref (client);
   el->appbar = appbar;
 
   gconf_client_add_dir (el->client, GNOME_VOLUME_CONTROL_KEY_DIR,
 			GCONF_CLIENT_PRELOAD_RECURSIVE, NULL);
-  gconf_client_notify_add (el->client, GNOME_VOLUME_CONTROL_KEY_DIR,
-			   cb_gconf, el, NULL, NULL);
+  el->gconf_notify_id = gconf_client_notify_add (el->client,
+						 GNOME_VOLUME_CONTROL_KEY_DIR,
+						 cb_gconf, el, NULL, NULL);
 
-  gnome_volume_control_element_change (el, element);
+  gnome_volume_control_element_change (el, mixer);
 
   return GTK_WIDGET (el);
+}
+
+static void
+clear_tracks (GnomeVolumeControlElement *el)
+{
+  if (el->tracks) {
+    g_list_free_full (el->tracks, (GDestroyNotify) gnome_volume_control_track_free);
+    el->tracks = NULL;
+  }
 }
 
 static void
@@ -118,49 +102,63 @@ gnome_volume_control_element_dispose (GObject *object)
 {
   GnomeVolumeControlElement *el = GNOME_VOLUME_CONTROL_ELEMENT (object);
 
-  if (el->client) {
-    g_object_unref (G_OBJECT (el->client));
-    el->client = NULL;
+  if (el->client && el->gconf_notify_id != 0) {
+    gconf_client_notify_remove (el->client, el->gconf_notify_id);
+    el->gconf_notify_id = 0;
   }
 
-  if (el->mixer) {
-    gst_object_unref (GST_OBJECT (el->mixer));
-    el->mixer = NULL;
+  if (el->mixer && el->tracks_changed_id != 0) {
+    g_signal_handler_disconnect (el->mixer, el->tracks_changed_id);
+    el->tracks_changed_id = 0;
   }
 
-  G_OBJECT_CLASS (parent_class)->dispose (object);
+  clear_tracks (el);
+
+  g_clear_object (&el->client);
+  g_clear_object (&el->mixer);
+
+  G_OBJECT_CLASS (gnome_volume_control_element_parent_class)->dispose (object);
 }
 
 /*
  * Checks if we want to show the track by default ("whitelist").
+ * PulseAudio sinks and sources represent real audio devices rather than
+ * dozens of low-level hardware controls, so they are shown by default
+ * unless explicitly hidden via GConf.
  */
 
 gboolean
-gnome_volume_control_element_whitelist (GstMixerTrack *track,
-					gvc_whitelist *list)
+gnome_volume_control_element_whitelist (PulseMixerTrack *track,
+					gvc_whitelist   *list)
 {
-  gint i, pos;
-  gboolean found = FALSE;
+  g_return_val_if_fail (PULSE_IS_MIXER_TRACK (track), FALSE);
 
-  for (i = 0; !found && list[i].label != NULL; i++) {
-    gchar *label_l;
+  if (track->flags & (PULSE_MIXER_TRACK_OUTPUT | PULSE_MIXER_TRACK_INPUT))
+    return TRUE;
 
-    if (list[i].done)
-      continue;
+  if (list && track->label) {
+    gint i, pos;
 
-    /* make case insensitive */
-    label_l = g_strdup (track->label);
-    for (pos = 0; label_l[pos] != '\0'; pos++)
-      label_l[pos] = g_ascii_tolower (label_l[pos]);
+    for (i = 0; list[i].label != NULL; i++) {
+      gchar *label_l;
 
-    if (g_strrstr (label_l, list[i].label) != NULL) {
-      found = TRUE;
-      list[i].done = TRUE;
+      if (list[i].done)
+        continue;
+
+      label_l = g_strdup (track->label);
+      for (pos = 0; label_l[pos] != '\0'; pos++)
+        label_l[pos] = g_ascii_tolower (label_l[pos]);
+
+      if (g_strrstr (label_l, list[i].label) != NULL) {
+        list[i].done = TRUE;
+        g_free (label_l);
+        return TRUE;
+      }
+      g_free (label_l);
     }
-    g_free (label_l);
   }
 
-  return found;
+  return FALSE;
 }
 
 /*
@@ -168,13 +166,13 @@ gnome_volume_control_element_whitelist (GstMixerTrack *track,
  */
 
 static gint
-get_page_num (GstMixerTrack *track)
+get_page_num (PulseMixerTrack *track)
 {
-  if (GST_IS_MIXER_OPTIONS (track))
+  if (PULSE_IS_MIXER_OPTIONS (track))
     return 3;
   else if (track->num_channels == 0)
     return 2;
-  else if (track->flags & GST_MIXER_TRACK_INPUT)
+  else if (track->flags & PULSE_MIXER_TRACK_INPUT)
     return 1;
   else
     return 0;
@@ -183,85 +181,101 @@ get_page_num (GstMixerTrack *track)
 static void
 update_tab_visibility (GnomeVolumeControlElement *el, gint page)
 {
-  const GList *item;
+  GList *item;
   gboolean visible = FALSE;
   GtkWidget *t;
 
-  for (item = gst_mixer_list_tracks (el->mixer);
-       item != NULL; item = item->next) {
-    GstMixerTrack *track = item->data;
-    GnomeVolumeControlTrack *trkw =
-        g_object_get_data (G_OBJECT (track), "gnome-volume-control-trkw"); 
+  for (item = el->tracks; item != NULL; item = item->next) {
+    GnomeVolumeControlTrack *trkw = item->data;
 
-    if (get_page_num (track) == page && trkw->visible) {
+    if (get_page_num (trkw->track) == page && trkw->visible) {
       visible = TRUE;
       break;
     }
   }
 
   t = gtk_notebook_get_nth_page (GTK_NOTEBOOK (el), page);
-  if (visible)
-    gtk_widget_show (t);
-  else
-    gtk_widget_hide (t);
+  if (t != NULL) {
+    if (visible)
+      gtk_widget_show (t);
+    else
+      gtk_widget_hide (t);
+  }
 }
 
-/*
- * Change the element. Basically recreates this object internally.
- */
+static const gchar *
+get_track_key_id (PulseMixerTrack *track)
+{
+  if (track->name && track->name[0] != '\0')
+    return track->name;
+  return track->label ? track->label : "";
+}
 
-void
-gnome_volume_control_element_change (GnomeVolumeControlElement *el,
-				     GstElement *element)
+static void
+rebuild_pages (GnomeVolumeControlElement *el)
 {
   struct {
-    gchar *label;
-    GtkWidget *page, *old_sep, *new_sep;
+    const gchar *label;
+    GtkWidget *page;
     gboolean use;
+    gboolean has_visible;
     gint pos, height, width;
-    GnomeVolumeControlTrack * (* get_track_widget) (GtkTable      *table,
-						    gint           tab_pos,
-						    GstMixer      *mixer,
-						    GstMixerTrack *track,
-						    GtkWidget     *left_sep,
-						    GtkWidget     *right_sep,
-						    GnomeAppBar   *appbar);
+    GnomeVolumeControlTrack * (* get_track_widget) (GtkTable        *table,
+						    gint             tab_pos,
+						    PulseMixer      *mixer,
+						    PulseMixerTrack *track,
+						    GtkWidget       *left_sep,
+						    GtkWidget       *right_sep,
+						    GnomeAppBar     *appbar);
   } content[4] = {
-    { _("Playback"), NULL, NULL, NULL, FALSE, 0, 5, 1,
+    { _("Playback"), NULL, FALSE, FALSE, 0, 5, 1,
       gnome_volume_control_track_add_playback },
-    { _("Capture"),  NULL, NULL, NULL, FALSE, 0, 5, 1,
+    { _("Capture"),  NULL, FALSE, FALSE, 0, 5, 1,
       gnome_volume_control_track_add_capture },
-    { _("Switches"), NULL, NULL, NULL, FALSE, 0, 1, 3,
+    { _("Switches"), NULL, FALSE, FALSE, 0, 1, 3,
       gnome_volume_control_track_add_switch },
-    { _("Options"),  NULL, NULL, NULL, FALSE, 0, 1, 3,
+    { _("Options"),  NULL, FALSE, FALSE, 0, 1, 3,
       gnome_volume_control_track_add_option }
   };
   gvc_whitelist list[] = whitelist_init_list;
-  gint i;
+  const GList *tracks;
   const GList *item;
-  GstMixer *mixer;
+  gint i;
 
-  g_return_if_fail (GST_IS_MIXER (element));
-  mixer = GST_MIXER (element);
-
-  /* remove old pages */
+  /* clear old tracks and notebook pages */
+  clear_tracks (el);
   while (gtk_notebook_get_n_pages (GTK_NOTEBOOK (el)) > 0) {
     gtk_notebook_remove_page (GTK_NOTEBOOK (el), 0);
   }
 
-  /* take/put reference */
-  if (el->mixer) {
-    for (item = gst_mixer_list_tracks (el->mixer);
-	 item != NULL; item = item->next) {
-      GstMixerTrack *track = item->data;
-      GnomeVolumeControlTrack *trkw;
+  if (!el->mixer)
+    return;
 
-      trkw = g_object_get_data (G_OBJECT (track),
-				"gnome-volume-control-trkw");
-      gnome_volume_control_track_free (trkw);
+  tracks = pulse_mixer_list_tracks (el->mixer);
+  if (tracks == NULL) {
+    GtkWidget *align, *msg_label;
+    const gchar *msg;
+
+    if (!pulse_mixer_is_connected (el->mixer)) {
+      msg = _("Unable to connect to PulseAudio sound server.\n"
+	      "Waiting for sound server to become available...");
+    } else {
+      msg = _("No volume control devices found.");
     }
+
+    gtk_notebook_set_show_tabs (GTK_NOTEBOOK (el), FALSE);
+    align = gtk_alignment_new (0.5, 0.5, 0.0, 0.0);
+    gtk_container_set_border_width (GTK_CONTAINER (align), 18);
+    msg_label = gtk_label_new (msg);
+    gtk_label_set_justify (GTK_LABEL (msg_label), GTK_JUSTIFY_CENTER);
+    gtk_container_add (GTK_CONTAINER (align), msg_label);
+    gtk_widget_show (msg_label);
+    gtk_widget_show (align);
+    gtk_notebook_append_page (GTK_NOTEBOOK (el), align, NULL);
+    return;
   }
-  gst_object_replace ((GstObject **) &el->mixer, GST_OBJECT (element));
+
+  gtk_notebook_set_show_tabs (GTK_NOTEBOOK (el), TRUE);
 
   /* content pages */
   for (i = 0; i < 4; i++) {
@@ -272,80 +286,67 @@ gnome_volume_control_element_change (GnomeVolumeControlElement *el,
     gtk_table_set_col_spacings (GTK_TABLE (content[i].page), 6);
   }
 
-  /* show */
-  for (item = gst_mixer_list_tracks (el->mixer);
-       item != NULL; item = item->next) {
-    GstMixerTrack *track = item->data;
-    GtkWidget *trackw;
+  /* add tracks */
+  for (item = tracks; item != NULL; item = item->next) {
+    PulseMixerTrack *track = PULSE_MIXER_TRACK (item->data);
     GnomeVolumeControlTrack *trkw;
+    GtkWidget *sep = NULL;
     gchar *key;
-    const GConfValue *value;
+    GConfValue *value;
     gboolean active;
 
     i = get_page_num (track);
 
-    /* FIXME:
-     * - do not create separator if there is no more track
-     *     _of this type_. We currently destroy it at the
-     *     end, so it's not critical, but not nice either.
-     */
-    if (i == 3) {
-      content[i].new_sep = gtk_hseparator_new ();
-    } else if (i < 2) {
-      content[i].new_sep = gtk_vseparator_new ();
-    } else {
-      content[i].new_sep = NULL;
-    }
-
     /* visible? */
     active = gnome_volume_control_element_whitelist (track, list);
-    key = get_gconf_key (el->mixer, track->label);
-    if ((value = gconf_client_get (el->client, key, NULL)) != NULL &&
-        value->type == GCONF_VALUE_BOOL) {
-      active = gconf_value_get_bool (value);
+    key = get_gconf_key (el->mixer, get_track_key_id (track));
+    value = gconf_client_get (el->client, key, NULL);
+    if (value != NULL) {
+      if (value->type == GCONF_VALUE_BOOL)
+        active = gconf_value_get_bool (value);
+      gconf_value_free (value);
     }
     g_free (key);
 
-    /* Show left separator if we're not the first track */
-    if (active && content[i].use && content[i].old_sep)
-      gtk_widget_show (content[i].old_sep);
+    /* separator before every track after the first on this page */
+    if (content[i].use) {
+      if (i == 3)
+        sep = gtk_hseparator_new ();
+      else if (i < 2)
+        sep = gtk_vseparator_new ();
+
+      if (sep != NULL) {
+        if (i >= 2) {
+          gtk_table_attach (GTK_TABLE (content[i].page), sep,
+			    0, 3, content[i].pos, content[i].pos + 1,
+			    GTK_EXPAND | GTK_FILL, 0, 0, 0);
+        } else {
+          gtk_table_attach (GTK_TABLE (content[i].page), sep,
+			    content[i].pos, content[i].pos + 1, 0, 6,
+			    0, GTK_EXPAND | GTK_FILL, 0, 0);
+        }
+        if (active && content[i].has_visible)
+          gtk_widget_show (sep);
+        content[i].pos++;
+      }
+    }
 
     /* widget */
     trkw = content[i].get_track_widget (GTK_TABLE (content[i].page),
 					content[i].pos++, el->mixer, track,
-					content[i].old_sep, content[i].new_sep,
-					el->appbar);
+					sep, NULL, el->appbar);
     gnome_volume_control_track_show (trkw, active);
+    el->tracks = g_list_append (el->tracks, trkw);
 
-    g_object_set_data (G_OBJECT (track),
-		       "gnome-volume-control-trkw", trkw);
-
-    /* separator */
-    if (item->next != NULL && content[i].new_sep) {
-      if (i >= 2) {
-        gtk_table_attach (GTK_TABLE (content[i].page), content[i].new_sep,
-			  0, 3, content[i].pos, content[i].pos + 1,
-			  GTK_EXPAND | GTK_FILL, 0, 0, 0);
-      } else {
-        gtk_table_attach (GTK_TABLE (content[i].page), content[i].new_sep,
-			  content[i].pos, content[i].pos + 1, 0, 6,
-			  0, GTK_EXPAND | GTK_FILL, 0, 0);
-      }
-      content[i].pos++;
-    }
-
-    content[i].old_sep = content[i].new_sep;
     content[i].use = TRUE;
+    if (active)
+      content[i].has_visible = TRUE;
   }
 
-  /* show */
+  /* build notebook pages */
   for (i = 0; i < 4; i++) {
     GtkWidget *label, *view, *viewport;
     GtkAdjustment *hadjustment, *vadjustment;
-
-    /* don't show last separator */
-    if (content[i].new_sep)
-      gtk_widget_destroy (content[i].new_sep);
 
     /* viewport for lots of tracks */
     view = gtk_scrolled_window_new (NULL, NULL);
@@ -380,6 +381,41 @@ gnome_volume_control_element_change (GnomeVolumeControlElement *el,
   }
 }
 
+static void
+cb_tracks_changed (PulseMixer *mixer,
+		   gpointer    data)
+{
+  GnomeVolumeControlElement *el = GNOME_VOLUME_CONTROL_ELEMENT (data);
+
+  rebuild_pages (el);
+}
+
+/*
+ * Change the mixer element. Basically recreates this object internally.
+ */
+
+void
+gnome_volume_control_element_change (GnomeVolumeControlElement *el,
+				     PulseMixer                *mixer)
+{
+  g_return_if_fail (GNOME_VOLUME_CONTROL_IS_ELEMENT (el));
+  g_return_if_fail (PULSE_IS_MIXER (mixer));
+
+  if (el->mixer && el->tracks_changed_id != 0) {
+    g_signal_handler_disconnect (el->mixer, el->tracks_changed_id);
+    el->tracks_changed_id = 0;
+  }
+
+  g_object_ref (mixer);
+  g_clear_object (&el->mixer);
+  el->mixer = mixer;
+
+  el->tracks_changed_id = g_signal_connect (el->mixer, "tracks-changed",
+					    G_CALLBACK (cb_tracks_changed), el);
+
+  rebuild_pages (el);
+}
+
 /*
  * GConf callback.
  */
@@ -391,55 +427,75 @@ cb_gconf (GConfClient *client,
 	  gpointer     data)
 {
   GnomeVolumeControlElement *el = GNOME_VOLUME_CONTROL_ELEMENT (data);
-  gchar *keybase = get_gconf_key (el->mixer, "");
+  const gchar *entry_key;
+  gchar *keybase;
 
-  if (!strncmp (gconf_entry_get_key (entry),
-		keybase, strlen (keybase))) {
-    const GList *item;
+  if (!el->mixer || !el->tracks || !entry)
+    return;
 
-    for (item = gst_mixer_list_tracks (el->mixer);
-	 item != NULL; item = item->next) {
-      GstMixerTrack *track = item->data;
-      GnomeVolumeControlTrack *trkw =
-	g_object_get_data (G_OBJECT (track), "gnome-volume-control-trkw");
-      gchar *key = get_gconf_key (el->mixer, track->label);
+  entry_key = gconf_entry_get_key (entry);
+  if (!entry_key)
+    return;
 
-      if (!strcmp (gconf_entry_get_key (entry), key)) {
+  keybase = get_gconf_key (el->mixer, "");
+
+  if (strncmp (entry_key, keybase, strlen (keybase)) == 0) {
+    GList *item;
+
+    for (item = el->tracks; item != NULL; item = item->next) {
+      GnomeVolumeControlTrack *trkw = item->data;
+      PulseMixerTrack *track = trkw->track;
+      gchar *key = get_gconf_key (el->mixer, get_track_key_id (track));
+
+      if (strcmp (entry_key, key) == 0) {
         GConfValue *value = gconf_entry_get_value (entry);
+        gboolean have_active = FALSE;
+        gboolean active = TRUE;
 
-        if (value->type == GCONF_VALUE_BOOL) {
-          gboolean active = gconf_value_get_bool (value),
-		   first[4] = { TRUE, TRUE, TRUE, TRUE };
-          gint n, page = get_page_num (track);
+        if (value == NULL) {
+          /* Key was unset: revert to default visibility. */
+          gvc_whitelist list[] = whitelist_init_list;
+          active = gnome_volume_control_element_whitelist (track, list);
+          have_active = TRUE;
+        } else if (value->type == GCONF_VALUE_BOOL) {
+          active = gconf_value_get_bool (value);
+          have_active = TRUE;
+        }
+
+        if (have_active) {
+          gboolean first[4] = { TRUE, TRUE, TRUE, TRUE };
+          gint page = get_page_num (track);
+          GList *sep_item;
 
           gnome_volume_control_track_show (trkw, active);
 
-          /* separators */
-          for (item = gst_mixer_list_tracks (el->mixer);
-	       item != NULL; item = item->next) {
-            GstMixerTrack *track = item->data;
-            GnomeVolumeControlTrack *trkw =
-	      g_object_get_data (G_OBJECT (track), "gnome-volume-control-trkw");
+          /* update separators */
+          for (sep_item = el->tracks; sep_item != NULL; sep_item = sep_item->next) {
+            GnomeVolumeControlTrack *sep_trkw = sep_item->data;
+            gint n = get_page_num (sep_trkw->track);
 
-            n = get_page_num (track);
-            if (trkw->visible && !first[n]) {
-              if (trkw->left_separator)
-                gtk_widget_show (trkw->left_separator);
+            if (sep_trkw->visible && !first[n]) {
+              if (sep_trkw->left_separator)
+                gtk_widget_show (sep_trkw->left_separator);
             } else {
-              if (trkw->left_separator)
-                gtk_widget_hide (trkw->left_separator);
+              if (sep_trkw->left_separator)
+                gtk_widget_hide (sep_trkw->left_separator);
             }
 
-            if (trkw->visible && first[n])
+            if (sep_trkw->visible && first[n])
               first[n] = FALSE;
           }
+
           update_tab_visibility (el, page);
-          break;
         }
+
+        g_free (key);
+        break;
       }
 
       g_free (key);
     }
   }
+
   g_free (keybase);
 }
