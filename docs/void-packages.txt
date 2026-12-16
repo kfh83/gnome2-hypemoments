@@ -117,9 +117,16 @@ libXt-devel
 libXtst-devel
 libXxf86vm-devel
 libxkbfile-devel
+mesa-dri
+setxkbmap
+xauth
+xmodmap
+xorg-minimal
 xorg-server-xvfb
+xrdb
 
 # Runtime services
+alsa-pipewire
 avahi
 ca-certificates
 dbus
@@ -136,5 +143,7 @@ openssh
 openssl
 pipewire
 polkit
+shared-mime-info
 udisks2
 upower
+wireplumber

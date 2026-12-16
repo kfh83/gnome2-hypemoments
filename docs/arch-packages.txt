@@ -71,6 +71,7 @@ libidl2
 libjpeg-turbo
 libldap
 libpng
+libpulse
 librsvg
 libsecret
 libtiff
@@ -82,7 +83,6 @@ openssl
 pam
 pcre2
 popt
-pulseaudio
 smbclient
 startup-notification
 systemd-libs
@@ -113,7 +113,14 @@ libxss
 libxt
 libxtst
 libxxf86vm
+mesa
+xf86-input-libinput
+xorg-server
 xorg-server-xvfb
+xorg-setxkbmap
+xorg-xauth
+xorg-xmodmap
+xorg-xrdb
 
 # Runtime services
 ca-certificates
@@ -122,5 +129,10 @@ gnome-keyring
 iproute2
 openssh
 pipewire
+pipewire-alsa
+pipewire-pulse
 polkit
+shared-mime-info
+ttf-dejavu
 upower
+wireplumber

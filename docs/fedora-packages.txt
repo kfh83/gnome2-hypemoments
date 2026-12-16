@@ -114,12 +114,23 @@ libXt-devel
 libXtst-devel
 libXxf86vm-devel
 libxkbfile-devel
+mesa-dri-drivers
+setxkbmap
+xmodmap
+xorg-x11-drv-libinput
+xorg-x11-server-Xorg
 xorg-x11-server-Xvfb
+xorg-x11-xauth
+xrdb
 
 # Runtime services
 avahi
 ca-certificates
 dbus-daemon
+dbus-x11
+dejavu-sans-fonts
+dejavu-sans-mono-fonts
+dejavu-serif-fonts
 desktop-file-utils
 gnome-keyring
 gstreamer1-plugins-bad-free
@@ -129,6 +140,10 @@ iproute
 openssh-clients
 openssl
 pipewire
+pipewire-alsa
+pipewire-pulseaudio
 polkit
+shared-mime-info
 udisks2
 upower
+wireplumber

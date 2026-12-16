@@ -119,6 +119,10 @@ libxss-dev
 libxt-dev
 libxtst-dev
 libxxf86vm-dev
+x11-xkb-utils
+x11-xserver-utils
+xauth
+xserver-xorg
 xvfb
 
 # Runtime services and engines
@@ -128,6 +132,7 @@ dbus-daemon
 dbus-x11
 desktop-file-utils
 elogind
+fonts-dejavu-core
 gnome-keyring
 gstreamer1.0-plugins-bad
 gstreamer1.0-plugins-base
@@ -137,7 +142,11 @@ iproute2
 openssh-client
 openssh-sftp-server
 openssl
+pipewire-alsa
 pipewire-bin
+pipewire-pulse
 polkitd
+shared-mime-info
 udisks2
 upower
+wireplumber
