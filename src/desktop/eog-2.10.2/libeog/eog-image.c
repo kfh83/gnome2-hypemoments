@@ -332,6 +332,8 @@ eog_image_dispose (GObject *object)
 		g_list_free (priv->undo_stack);
 		priv->undo_stack = NULL;
 	}
+
+	GNOME_CALL_PARENT (G_OBJECT_CLASS, dispose, (object));
 }
 
 static void
@@ -352,6 +354,8 @@ eog_image_finalize (GObject *object)
 		g_message ("active image objects: %i", n_active_images);
 	}
 #endif
+
+	GNOME_CALL_PARENT (G_OBJECT_CLASS, finalize, (object));
 }
 
 static void

@@ -42,6 +42,8 @@ eog_info_view_dispose (GObject *object)
 		g_object_unref (priv->image);
 		priv->image = NULL;
 	}
+
+	GNOME_CALL_PARENT (G_OBJECT_CLASS, dispose, (object));
 }
 
 static void
@@ -54,6 +56,8 @@ eog_info_view_finalize (GObject *object)
 	g_free (view->priv);
 
 	view->priv = NULL;
+
+	GNOME_CALL_PARENT (G_OBJECT_CLASS, finalize, (object));
 }
 
 static void

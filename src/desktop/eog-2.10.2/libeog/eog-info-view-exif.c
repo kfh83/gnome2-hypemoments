@@ -170,6 +170,8 @@ eog_info_view_exif_finalize (GObject *object)
 	
 	g_free (instance->priv);
 	instance->priv = NULL;
+
+	GNOME_CALL_PARENT (G_OBJECT_CLASS, finalize, (object));
 }
 
 static void
@@ -190,6 +192,8 @@ eog_info_view_exif_dispose (GObject *object)
 		g_hash_table_destroy (priv->id_path_hash);
 		priv->id_path_hash = NULL;
 	}
+
+	GNOME_CALL_PARENT (G_OBJECT_CLASS, dispose, (object));
 }
 
 static void

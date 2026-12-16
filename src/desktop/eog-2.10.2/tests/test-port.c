@@ -8,6 +8,7 @@
 #include "eog-transform.h"
 #include "eog-uri-converter.h"
 #include "eog-scroll-view.h"
+#include "eog-canvas-pixbuf.h"
 
 int
 main (int argc, char **argv)
@@ -93,6 +94,18 @@ main (int argc, char **argv)
 	eog_image_list_add_files (list, uris);
 	g_list_free (uris);
 	g_object_unref (list);
+
+	/* Verify EogCanvasPixbuf chains up dispose/finalize so GnomeCanvasGroup destruction terminates */
+	{
+		GtkWidget *canvas = gnome_canvas_new ();
+		GnomeCanvasGroup *root = gnome_canvas_root (GNOME_CANVAS (canvas));
+		GnomeCanvasItem *item = gnome_canvas_item_new (root, EOG_TYPE_CANVAS_PIXBUF, NULL);
+		g_assert (item != NULL);
+		g_object_ref_sink (canvas);
+		gtk_widget_destroy (canvas);
+		g_assert (root->item_list == NULL);
+		g_object_unref (canvas);
+	}
 
 	g_free (png_uri);
 	g_free (png_path);

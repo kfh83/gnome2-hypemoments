@@ -50,6 +50,11 @@ static void eog_uri_converter_get_property (GObject    *object,
 					    GParamSpec *pspec);
 
 
+GNOME_CLASS_BOILERPLATE (EogURIConverter,
+			 eog_uri_converter,
+			 GObject,
+			 G_TYPE_OBJECT);
+
 static void
 eog_uri_converter_finalize (GObject *object)
 {
@@ -57,6 +62,8 @@ eog_uri_converter_finalize (GObject *object)
 	
 	g_free (instance->priv);
 	instance->priv = NULL;
+
+	GNOME_CALL_PARENT (G_OBJECT_CLASS, finalize, (object));
 }
 
 static void
@@ -98,6 +105,8 @@ eog_uri_converter_dispose (GObject *object)
 		g_free (priv->counter_str);
 		priv->counter_str = NULL;
 	}
+
+	GNOME_CALL_PARENT (G_OBJECT_CLASS, dispose, (object));
 }
 
 static void
@@ -181,11 +190,6 @@ eog_uc_error_quark (void)
 	
 	return q;
 }
-
-GNOME_CLASS_BOILERPLATE (EogURIConverter,
-			 eog_uri_converter,
-			 GObject,
-			 G_TYPE_OBJECT);
 
 static void 
 update_counter_format_str (EogURIConverter *conv)

@@ -37,6 +37,11 @@ struct _EogMetadataReaderPrivate {
 	int      bytes_read;	
 };
 
+GNOME_CLASS_BOILERPLATE (EogMetadataReader,
+			 eog_metadata_reader,
+			 GObject,
+			 G_TYPE_OBJECT);
+
 static void
 eog_metadata_reader_finalize (GObject *object)
 {
@@ -44,6 +49,8 @@ eog_metadata_reader_finalize (GObject *object)
 	
 	g_free (instance->priv);
 	instance->priv = NULL;
+
+	GNOME_CALL_PARENT (G_OBJECT_CLASS, finalize, (object));
 }
 
 static void
@@ -60,6 +67,8 @@ eog_metadata_reader_dispose (GObject *object)
 		g_free (emr->priv->iptc_chunk);
 		emr->priv->iptc_chunk = NULL;
 	}
+
+	GNOME_CALL_PARENT (G_OBJECT_CLASS, dispose, (object));
 }
 
 static void
@@ -84,12 +93,6 @@ eog_metadata_reader_class_init (EogMetadataReaderClass *klass)
 	object_class->finalize = eog_metadata_reader_finalize;
 	object_class->dispose = eog_metadata_reader_dispose;
 }
-
-
-GNOME_CLASS_BOILERPLATE (EogMetadataReader,
-			 eog_metadata_reader,
-			 GObject,
-			 G_TYPE_OBJECT);
 
 EogMetadataReader*
 eog_metadata_reader_new (EogMetadataFileType type)

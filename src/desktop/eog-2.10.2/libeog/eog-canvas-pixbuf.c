@@ -258,30 +258,14 @@ eog_canvas_pixbuf_point (GnomeCanvasItem *item, double x, double y, int cx, int 
 }
 
 static void
-eog_canvas_pixbuf_finalize (GObject *object)
-{
-}
-
-static void
-eog_canvas_pixbuf_dispose (GObject *object)
-{
-}
-
-static void
 eog_canvas_pixbuf_instance_init (EogCanvasPixbuf *obj)
 {
 }
 
-
-
 static void 
 eog_canvas_pixbuf_class_init (EogCanvasPixbufClass *klass)
 {
-	GObjectClass *object_class = (GObjectClass*) klass;
 	GnomeCanvasItemClass *item_klass = (GnomeCanvasItemClass*) klass;
-
-	object_class->finalize = eog_canvas_pixbuf_finalize;
-	object_class->dispose = eog_canvas_pixbuf_dispose;
 
 	item_klass->point = eog_canvas_pixbuf_point;
 }

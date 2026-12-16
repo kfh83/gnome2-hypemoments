@@ -13,12 +13,19 @@ struct _EogTransformPrivate {
 	double affine[6];
 };
 
+GNOME_CLASS_BOILERPLATE (EogTransform,
+			 eog_transform,
+			 GObject,
+			 G_TYPE_OBJECT);
+
 static void
 eog_transform_finalize (GObject *object)
 {
 	EogTransform *trans = EOG_TRANSFORM (object);
 	
 	g_free (trans->priv);
+
+	GNOME_CALL_PARENT (G_OBJECT_CLASS, finalize, (object));
 }
 
 static void
@@ -38,12 +45,6 @@ eog_transform_class_init (EogTransformClass *klass)
 
 	object_class->finalize = eog_transform_finalize;
 }
-
-
-GNOME_CLASS_BOILERPLATE (EogTransform,
-			 eog_transform,
-			 GObject,
-			 G_TYPE_OBJECT);
 
 
 GdkPixbuf*    

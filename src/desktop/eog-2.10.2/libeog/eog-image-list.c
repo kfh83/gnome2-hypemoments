@@ -93,6 +93,11 @@ eog_iter_is_valid_private (EogImageList *list, EogIter *iter)
 /* ====================================================== */
 /*               Eog Image List                           */
 
+GNOME_CLASS_BOILERPLATE (EogImageList,
+			 eog_image_list,
+			 GObject,
+			 G_TYPE_OBJECT);
+
 static void
 eog_image_list_finalize (GObject *object)
 {
@@ -102,6 +107,8 @@ eog_image_list_finalize (GObject *object)
 		g_free (instance->priv);
 		instance->priv = NULL;
 	}
+
+	GNOME_CALL_PARENT (G_OBJECT_CLASS, finalize, (object));
 }
 
 static void
@@ -130,6 +137,8 @@ eog_image_list_dispose (GObject *object)
 		gnome_vfs_uri_unref (priv->base_uri);
 		priv->base_uri = NULL;
 	}
+
+	GNOME_CALL_PARENT (G_OBJECT_CLASS, dispose, (object));
 }
 
 static void
@@ -190,12 +199,6 @@ eog_image_list_class_init (EogImageListClass *klass)
 			      1,
 			      G_TYPE_INT);
 }
-
-
-GNOME_CLASS_BOILERPLATE (EogImageList,
-			 eog_image_list,
-			 GObject,
-			 G_TYPE_OBJECT);
 
 
 /* ================== Private EogImageList functions  ===================*/
