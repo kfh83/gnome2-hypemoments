@@ -551,12 +551,13 @@ gst_on_partition_list_button_press (GtkTreeView *treeview, GdkEventButton *event
 void
 gst_disks_storage_get_device_speed_cb (GstDirectiveEntry *entry)
 {
-	GtkWidget *speed_label;
+	GtkWidget *speed_label, *device_label;
 	xmlDoc *xml;
 	xmlNodePtr root;
-	gchar *device, *media;
+	gchar *device = NULL, *media;
 	gchar *buf = NULL;
-	gchar *speed;
+	gchar *widget_name;
+	const gchar *shown_device;
 	GstDisksStorage *storage;
 
 	storage = (GstDisksStorage *) entry->data;
@@ -568,38 +569,38 @@ gst_disks_storage_get_device_speed_cb (GstDirectiveEntry *entry)
 	} else
 		return;
 
-	speed = g_strdup_printf ("%s_speed_label", media);
-	speed_label = gst_dialog_get_widget (tool->main_dialog, speed);
-	g_free (speed);
+	widget_name = g_strdup_printf ("%s_speed_label", media);
+	speed_label = gst_dialog_get_widget (tool->main_dialog, widget_name);
+	g_free (widget_name);
 
-	g_object_set (G_OBJECT (storage), "speed", _("Getting ..."), NULL);
-	gtk_label_set_text (GTK_LABEL (speed_label), _("Getting ..."));
+	widget_name = g_strdup_printf ("%s_device_label", media);
+	device_label = gst_dialog_get_widget (tool->main_dialog, widget_name);
+	g_free (widget_name);
 
 	g_object_get (G_OBJECT (storage), "device", &device, NULL);
 	xml = gst_tool_run_get_directive (entry->tool, entry->report_sign,
 					  entry->directive, device, NULL);
 
-	if (!xml) {
-		g_object_set (G_OBJECT (storage), "speed", _("Not Available"), NULL);
-		gtk_label_set_text (GTK_LABEL (speed_label), _("Not Available"));
-		return;
+	if (xml) {
+		root = gst_xml_doc_get_root (xml);
+		if (root) {
+			buf = gst_xml_get_child_content (root, "speed");
+		}
+		gst_xml_doc_destroy (xml);
 	}
 
-	root = gst_xml_doc_get_root (xml);
-	if (root) {
-		buf = gst_xml_get_child_content (root, "speed");
+	if (!buf) {
+		buf = g_strdup (_("Not Available"));
 	}
-	gst_xml_doc_destroy (xml);
 
-	if (buf) {
-		g_object_set (G_OBJECT (storage), "speed", buf, NULL);
+	g_object_set (G_OBJECT (storage), "speed", buf, NULL);
+	shown_device = device_label ? gtk_label_get_text (GTK_LABEL (device_label)) : NULL;
+	if (speed_label && (!shown_device || g_strcmp0 (shown_device, device) == 0)) {
 		gtk_label_set_text (GTK_LABEL (speed_label), buf);
-		g_free (buf);
-	} else {
-		g_object_set (G_OBJECT (storage), "speed", _("Not Available"), NULL);
-		gtk_label_set_text (GTK_LABEL (speed_label), _("Not Available"));
 	}
 
+	g_free (buf);
+	g_free (device);
 	g_free (media);
 }
 

@@ -1795,44 +1795,65 @@ sub get_dev_speed
 {
    my ($device) = @_;
 
-   use IO::Handle;
-   use Time::HiRes qw( setitimer getitimer ITIMER_REAL );
+   return undef if (!$device || !-b $device);
 
-   sysopen (HANDLE, $device, O_RDONLY|O_NONBLOCK);
+   use Time::HiRes qw( time );
 
-   IO::Handle::sync (HANDLE);
-   sleep (3);
-   flush STDOUT;
+   my $bytes = 0;
+   my $elapsed = 0.0;
 
-   setitimer (ITIMER_REAL, (1000.0, 1000.0));
-
-   $max_iterations = 1024;
-   $iterations = 0;
-   ($e11, $e12) = getitimer (ITIMER_REAL);
-
-   do {
-      ++$iterations;
-      if (($rc = sysread (HANDLE, $buf, (2 * 1024 * 1024))) != (2 * 1024 * 1024)) {
-	 return;
+   my $dd = &gst_file_locate_tool ("dd");
+   if ($dd)
+   {
+      my $out = `LC_ALL=C $dd if=\Q$device\E of=/dev/null bs=1M count=32 iflag=direct 2>&1`;
+      if ($? == 0 && $out =~ /([0-9]+)\s+bytes?.*copied,\s*([0-9.]+)\s*s/)
+      {
+         $bytes = $1;
+         $elapsed = $2;
       }
-      for ($i = 0; $i < (2 * 1024 * 1024); $i += 512) {
-	 $buf[$i] &= 1;
+   }
+
+   if ($bytes <= 0 || $elapsed <= 0.0)
+   {
+      use Fcntl qw( O_RDONLY O_NONBLOCK );
+      if (!sysopen (HANDLE, $device, O_RDONLY | O_NONBLOCK))
+      {
+         return undef;
       }
-      ($e21, $e22) = getitimer (ITIMER_REAL);
-      $elapsed = ($e11 - $e21) + (($e12 - $e22) / 1000000.0);
-   } while ($elapsed < 3.0 and $iterations < $max_iterations);
 
-   close HANDLE;
+      my $start = time ();
+      my $buf;
+      my $chunk = 1024 * 1024;
+      my $iterations = 0;
 
-   $total = ($iterations * 2) / $elapsed;
+      while ($iterations < 32)
+      {
+         my $rc = sysread (HANDLE, $buf, $chunk);
+         last if (!defined $rc || $rc <= 0);
+         $bytes += $rc;
+         $iterations++;
+         $elapsed = time () - $start;
+         last if ($elapsed >= 0.5);
+      }
+      close HANDLE;
+      $elapsed = time () - $start if ($elapsed <= 0.0);
+   }
 
-   if ($total > 1.0) { # more than 1MiB/s 
-      $total =~ s/^([0-9]+\.[0-9][0-9]).+/$1/;
-      return "$total MiB/sec";
-   } else {
-      $total *= 1024;
-      $total =~ s/^([0-9]+\.[0-9][0-9]).+/$1/;
-      return "$total KiB/sec";
+   return undef if ($bytes <= 0 || $elapsed <= 0.0);
+
+   my $mib_per_sec = ($bytes / (1024.0 * 1024.0)) / $elapsed;
+
+   if ($mib_per_sec >= 1024.0)
+   {
+      return sprintf ("%.2f GiB/sec", $mib_per_sec / 1024.0);
+   }
+   elsif ($mib_per_sec >= 1.0)
+   {
+      return sprintf ("%.2f MiB/sec", $mib_per_sec);
+   }
+   else
+   {
+      return sprintf ("%.2f KiB/sec", $mib_per_sec * 1024.0);
    }
 }
 

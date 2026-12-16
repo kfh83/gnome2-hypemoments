@@ -579,8 +579,21 @@ gst_disks_gui_setup_format_dialog (GstDisksPartition *part)
 void
 gst_disks_gui_set_device_speed (GstDisksStorage *storage)
 {
-	/*gst_tool_queue_directive (tool, gst_disks_storage_get_device_speed_cb,
-	  (gpointer) storage, NULL, NULL, "dev_speed");*/
+	const gchar *label_name = NULL;
+
+	if (GST_IS_DISKS_STORAGE_DISK (storage))
+		label_name = "disk_speed_label";
+	else if (GST_IS_DISKS_STORAGE_CDROM (storage))
+		label_name = "cdrom_speed_label";
+	else
+		return;
+
+	g_object_set (G_OBJECT (storage), "speed", _("Getting ..."), NULL);
+	gtk_label_set_text (
+		GTK_LABEL (gst_dialog_get_widget (tool->main_dialog, label_name)),
+		_("Getting ..."));
+	gst_tool_queue_directive (tool, gst_disks_storage_get_device_speed_cb,
+				  (gpointer) storage, NULL, NULL, "dev_speed");
 }
 
 
@@ -764,12 +777,12 @@ gst_disks_gui_setup_disk_properties (GstDisksStorageDisk *disk)
 		GTK_LABEL (gst_dialog_get_widget (tool->main_dialog, "disk_device_label")),
 		device);
 	
-	if (speed == NULL) {
+	if (speed == NULL && present) {
 		gst_disks_gui_set_device_speed (GST_DISKS_STORAGE (disk));
 	} else {
 		gtk_label_set_text (
 			GTK_LABEL (gst_dialog_get_widget (tool->main_dialog, "disk_speed_label")),
-			speed);
+			speed ? speed : _("Not Available"));
 	}
 
 	gst_disks_gui_storage_list_reload (NULL, GST_DISKS_TOOL (tool)->storages);
