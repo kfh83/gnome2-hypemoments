@@ -55,6 +55,14 @@ test_programs += {'configuration': executable('test-configuration',
 	dependencies: vfs_dep,
 )}
 
+test_fs_type = executable('test-filesystem-type',
+	'test-filesystem-type.c',
+	'../libgnomevfs/gnome-vfs-filesystem-type.c',
+	include_directories: include_directories('../libgnomevfs'),
+	dependencies: vfs_dep,
+)
+test('filesystem-type', test_fs_type)
+
 # These come from the components below, and they are missing when an installed copy of those is used.
 run_bonobo = find_program('bonobo-run-test', required: false)
 run_gconf = find_program('run-with-gconfd', required: false)
