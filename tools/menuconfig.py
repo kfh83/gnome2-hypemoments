@@ -523,6 +523,13 @@ COMPONENTS: Tuple[Component, ...] = (
         ("GConf", "gnome-desktop", "gnome-vfs", "libglade", "libgnome", "libgnomeui", "nautilus", "nautilus-cd-burner", "scrollkeeper"),
     ),
     Component(
+        "rhythmbox",
+        "Rhythmbox Music Player",
+        "media",
+        "Music library organizer, internet radio, and audio player using GStreamer 1.0.",
+        ("GConf", "ORBit2", "gnome-vfs", "libbonobo", "libbonoboui", "libglade", "libgnome", "libgnomeui", "scrollkeeper"),
+    ),
+    Component(
         "gnome-games",
         "GNOME Games",
         "media",

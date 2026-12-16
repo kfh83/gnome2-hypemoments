@@ -79,6 +79,7 @@ all_components = [
 	'gpdf',
 	'gnome-media',
 	'totem',
+	'rhythmbox',
 	'gnome-games',
 	'evolution-webcal',
 	'gnome-volume-manager',

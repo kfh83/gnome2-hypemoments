@@ -1,0 +1,1347 @@
+/*
+ *  arch-tag: Implementation of RhythmDB query result GtkTreeModel
+ *
+ *  Copyright (C) 2003 Colin Walters <walters@gnome.org>
+ *
+ *  This program is free software; you can redistribute it and/or modify
+ *  it under the terms of the GNU General Public License as published by
+ *  the Free Software Foundation; either version 2 of the License, or
+ *  (at your option) any later version.
+ *
+ *  This program is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program; if not, write to the Free Software
+ *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
+ *
+ */
+
+#include <config.h>
+#include <unistd.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+
+#include <gtk/gtktreednd.h>
+
+#include "rhythmdb-query-model.h"
+#include "rb-debug.h"
+#include "rb-thread-helpers.h"
+#include "gsequence.h"
+#include "rb-tree-dnd.h"
+#include "rb-marshal.h"
+
+static void rhythmdb_query_model_class_init (gpointer g_class, gpointer class_data);
+static void rhythmdb_query_model_tree_model_init (gpointer g_iface, gpointer iface_data);
+static void rhythmdb_query_model_drag_source_init (gpointer g_iface, gpointer iface_data);
+static void rhythmdb_query_model_drag_dest_init (gpointer g_iface, gpointer iface_data);
+static void rhythmdb_query_model_init (GTypeInstance *instance, gpointer g_class);
+static GObject *rhythmdb_query_model_constructor (GType type, guint n_construct_properties,
+						  GObjectConstructParam *construct_properties);
+static void rhythmdb_query_model_finalize (GObject *object);
+static void rhythmdb_query_model_set_property (GObject *object,
+					       guint prop_id,
+					       const GValue *value,
+					       GParamSpec *pspec);
+static void rhythmdb_query_model_get_property (GObject *object,
+					       guint prop_id,
+					       GValue *value,
+					       GParamSpec *pspec);
+static void rhythmdb_query_model_do_insert (RhythmDBQueryModel *model,
+					    RhythmDBEntry *entry);
+static void rhythmdb_query_model_do_delete (RhythmDBQueryModel *model,
+					    RhythmDBEntry *entry);
+static void rhythmdb_query_model_entry_added_cb (RhythmDB *db, RhythmDBEntry *entry,
+						 RhythmDBQueryModel *model);
+static void rhythmdb_query_model_entry_changed_cb (RhythmDB *db, RhythmDBEntry *entry,
+						   RhythmDBPropType prop, const GValue *old,
+						   const GValue *new, RhythmDBQueryModel *model);
+static void rhythmdb_query_model_entry_deleted_cb (RhythmDB *db, RhythmDBEntry *entry,
+						   RhythmDBQueryModel *model);
+
+static gboolean rhythmdb_query_model_drag_data_get (RbTreeDragSource *dragsource,
+							  GList *paths,
+							  GtkSelectionData *selection_data);
+static gboolean rhythmdb_query_model_drag_data_delete (RbTreeDragSource *dragsource,
+							     GList *paths);
+static gboolean rhythmdb_query_model_row_draggable (RbTreeDragSource *dragsource,
+							  GList *paths);
+static gboolean rhythmdb_query_model_drag_data_received (RbTreeDragDest *drag_dest,
+							 GtkTreePath *dest,
+							 GtkTreeViewDropPosition pos,
+							 GtkSelectionData  *selection_data);
+static gboolean rhythmdb_query_model_row_drop_possible (RbTreeDragDest *drag_dest,
+							GtkTreePath *dest,
+							GtkTreeViewDropPosition pos,
+							GtkSelectionData  *selection_data);
+static gboolean rhythmdb_query_model_row_drop_position (RbTreeDragDest   *drag_dest,
+							GtkTreePath       *dest_path,
+							GList *targets,
+							GtkTreeViewDropPosition *pos);
+
+static GtkTreeModelFlags rhythmdb_query_model_get_flags (GtkTreeModel *model);
+static gint rhythmdb_query_model_get_n_columns (GtkTreeModel *tree_model);
+static GType rhythmdb_query_model_get_column_type (GtkTreeModel *tree_model, int index);
+static gboolean rhythmdb_query_model_get_iter (GtkTreeModel *tree_model, GtkTreeIter *iter,
+					       GtkTreePath  *path);
+static GtkTreePath * rhythmdb_query_model_get_path (GtkTreeModel *tree_model,
+						    GtkTreeIter  *iter);
+static void rhythmdb_query_model_get_value (GtkTreeModel *tree_model, GtkTreeIter *iter,
+					    gint column, GValue *value);
+static gboolean rhythmdb_query_model_iter_next (GtkTreeModel  *tree_model,
+						GtkTreeIter   *iter);
+static gboolean rhythmdb_query_model_iter_children (GtkTreeModel *tree_model,
+						    GtkTreeIter  *iter,
+						    GtkTreeIter  *parent);
+static gboolean rhythmdb_query_model_iter_has_child (GtkTreeModel *tree_model,
+						     GtkTreeIter  *iter);
+static gint rhythmdb_query_model_iter_n_children (GtkTreeModel *tree_model,
+						  GtkTreeIter  *iter);
+static gboolean rhythmdb_query_model_iter_nth_child (GtkTreeModel *tree_model,
+						     GtkTreeIter *iter, GtkTreeIter *parent,
+						     gint n);
+static gboolean rhythmdb_query_model_iter_parent (GtkTreeModel *tree_model,
+						  GtkTreeIter  *iter,
+						  GtkTreeIter  *child);
+
+static gboolean idle_poll_model (RhythmDBQueryModel *model);
+
+static const GtkTargetEntry rhythmdb_query_model_drag_types[] = { { "text/uri-list", 0, 0 },};
+
+static GtkTargetList *rhythmdb_query_model_drag_target_list = NULL;
+
+struct RhythmDBQueryModelUpdate
+{
+	enum {
+		RHYTHMDB_QUERY_MODEL_UPDATE_ROWS_INSERTED,
+		RHYTHMDB_QUERY_MODEL_UPDATE_ROW_CHANGED,
+		RHYTHMDB_QUERY_MODEL_UPDATE_ROW_DELETED,
+		RHYTHMDB_QUERY_MODEL_UPDATE_QUERY_COMPLETE,
+	} type;
+	RhythmDBEntry *entry;
+	GPtrArray *entries;
+
+	/* Only used for _ROW_CHANGED */
+	RhythmDBPropType prop;
+	GValue old;
+	GValue new;
+};
+
+struct RhythmDBQueryModelPrivate
+{
+	RhythmDB *db;
+
+	GCompareDataFunc sort_func;
+	gpointer sort_user_data;
+
+	GPtrArray *query;
+
+	gint stamp;
+
+	GnomeVFSFileSize max_size;
+	guint max_count;
+
+	gboolean cancelled;
+	
+	gboolean connected;
+
+	guint model_poll_id;
+
+	glong total_duration;
+	GnomeVFSFileSize total_size;
+
+	RBSequence *entries;
+	GHashTable *reverse_map;
+
+	GAsyncQueue *query_complete;
+
+	/* row_inserted/row_changed/row_deleted */
+	GAsyncQueue *pending_updates;
+
+	gboolean reorder_drag_and_drop;
+};
+
+enum
+{
+	PROP_0,
+	PROP_RHYTHMDB,
+	PROP_QUERY,
+	PROP_SORT_FUNC,
+	PROP_SORT_DATA,
+	PROP_MAX_SIZE,
+	PROP_MAX_COUNT,
+};
+
+enum
+{
+	COMPLETE,
+	ENTRY_PROP_CHANGED,
+	LAST_SIGNAL
+};
+
+static guint rhythmdb_query_model_signals[LAST_SIGNAL] = { 0 };
+
+static GObjectClass *parent_class = NULL;
+
+GType
+rhythmdb_query_model_get_type (void)
+{
+	static GType rhythmdb_query_model_type = 0;
+
+	if (rhythmdb_query_model_type == 0)
+	{
+		static const GTypeInfo our_info =
+		{
+			sizeof (RhythmDBQueryModelClass),
+			NULL,
+			NULL,
+			rhythmdb_query_model_class_init,
+			NULL,
+			NULL,
+			sizeof (RhythmDBQueryModel),
+			0,
+			rhythmdb_query_model_init,
+			NULL
+		};
+
+		static const GInterfaceInfo tree_model_info =
+		{
+			rhythmdb_query_model_tree_model_init,
+			NULL,
+			NULL
+		};
+
+		static const GInterfaceInfo drag_source_info = {
+			rhythmdb_query_model_drag_source_init,
+			NULL,
+			NULL
+		};
+
+		static const GInterfaceInfo drag_dest_info = {
+			rhythmdb_query_model_drag_dest_init,
+			NULL,
+			NULL
+		};
+
+		rhythmdb_query_model_type = g_type_register_static (G_TYPE_OBJECT,
+								    "RhythmDBQueryModel",
+								    &our_info, 0);
+
+		g_type_add_interface_static (rhythmdb_query_model_type,
+					     GTK_TYPE_TREE_MODEL,
+					     &tree_model_info);
+
+		g_type_add_interface_static (rhythmdb_query_model_type,
+					     RB_TYPE_TREE_DRAG_SOURCE,
+					     &drag_source_info);
+
+		g_type_add_interface_static (rhythmdb_query_model_type,
+					     RB_TYPE_TREE_DRAG_DEST,
+					     &drag_dest_info);
+	}
+
+	return rhythmdb_query_model_type;
+}
+
+static void
+rhythmdb_query_model_class_init (gpointer g_class, gpointer class_data)
+{
+	RhythmDBQueryModelClass *klass = g_class;
+	GObjectClass *object_class = G_OBJECT_CLASS (klass);
+
+	parent_class = g_type_class_peek_parent (klass);
+
+	if (!rhythmdb_query_model_drag_target_list)
+		rhythmdb_query_model_drag_target_list
+			= gtk_target_list_new (rhythmdb_query_model_drag_types,
+					       G_N_ELEMENTS (rhythmdb_query_model_drag_types));
+
+	object_class->set_property = rhythmdb_query_model_set_property;
+	object_class->get_property = rhythmdb_query_model_get_property;
+
+	object_class->finalize = rhythmdb_query_model_finalize;
+	object_class->constructor = rhythmdb_query_model_constructor;
+
+	g_object_class_install_property (object_class,
+					 PROP_RHYTHMDB,
+					 g_param_spec_object ("db",
+							      "RhythmDB",
+							      "RhythmDB object",
+							      RHYTHMDB_TYPE,
+							      G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY));
+
+	g_object_class_install_property (object_class,
+					 PROP_QUERY,
+					 g_param_spec_pointer ("query",
+							      "Query",
+							      "RhythmDBQuery",
+							      G_PARAM_READWRITE));
+
+	g_object_class_install_property (object_class,
+					 PROP_SORT_FUNC,
+					 g_param_spec_pointer ("sort-func",
+							      "SortFunc",
+							      "Sort function",
+							       G_PARAM_READWRITE));
+
+	g_object_class_install_property (object_class,
+					 PROP_SORT_DATA,
+					 g_param_spec_pointer ("sort-data",
+							      "SortData",
+							      "Sort user data",
+							       G_PARAM_READWRITE));
+
+	g_object_class_install_property (object_class,
+					 PROP_MAX_SIZE,
+					 g_param_spec_int ("max-size",
+							   "maxsize",
+							   "maximum size (MB)",
+							   0, G_MAXINT, 0,
+							   G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY));
+
+	g_object_class_install_property (object_class,
+					 PROP_MAX_COUNT,
+					 g_param_spec_int ("max-count",
+							   "maxcount",
+							   "maximum count (songs)",
+							   0, G_MAXINT, 0,
+							   G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY));
+
+	rhythmdb_query_model_signals[ENTRY_PROP_CHANGED] =
+		g_signal_new ("entry-prop-changed",
+			      RHYTHMDB_TYPE_QUERY_MODEL,
+			      G_SIGNAL_RUN_LAST,
+			      G_STRUCT_OFFSET (RhythmDBQueryModelClass, entry_prop_changed),
+			      NULL, NULL,
+			      rb_marshal_VOID__POINTER_INT_POINTER_POINTER,
+			      G_TYPE_NONE, 4, G_TYPE_POINTER,
+			      G_TYPE_INT, G_TYPE_POINTER, G_TYPE_POINTER);
+	rhythmdb_query_model_signals[COMPLETE] =
+		g_signal_new ("complete",
+			      RHYTHMDB_TYPE_QUERY_MODEL,
+			      G_SIGNAL_RUN_LAST,
+			      G_STRUCT_OFFSET (RhythmDBQueryModelClass, complete),
+			      NULL, NULL,
+			      g_cclosure_marshal_VOID__VOID,
+			      G_TYPE_NONE, 0);
+}
+
+static void
+rhythmdb_query_model_tree_model_init (gpointer g_iface, gpointer iface_data)
+{
+	GtkTreeModelIface *iface = g_iface;
+
+	iface->get_flags = rhythmdb_query_model_get_flags;
+	iface->get_n_columns = rhythmdb_query_model_get_n_columns;
+	iface->get_column_type = rhythmdb_query_model_get_column_type;
+	iface->get_iter = rhythmdb_query_model_get_iter;
+	iface->get_path = rhythmdb_query_model_get_path;
+	iface->get_value = rhythmdb_query_model_get_value;
+	iface->iter_next = rhythmdb_query_model_iter_next;
+	iface->iter_children = rhythmdb_query_model_iter_children;
+	iface->iter_has_child = rhythmdb_query_model_iter_has_child;
+	iface->iter_n_children = rhythmdb_query_model_iter_n_children;
+	iface->iter_nth_child = rhythmdb_query_model_iter_nth_child;
+	iface->iter_parent = rhythmdb_query_model_iter_parent;
+}
+
+static void
+rhythmdb_query_model_drag_source_init (gpointer g_iface, gpointer iface_data)
+{
+	RbTreeDragSourceIface *iface = g_iface;
+
+	iface->row_draggable = rhythmdb_query_model_row_draggable;
+	iface->drag_data_delete = rhythmdb_query_model_drag_data_delete;
+	iface->drag_data_get = rhythmdb_query_model_drag_data_get;
+}
+
+static void
+rhythmdb_query_model_drag_dest_init (gpointer g_iface, gpointer iface_data)
+{
+	RbTreeDragDestIface *iface = g_iface;
+
+	iface->drag_data_received = rhythmdb_query_model_drag_data_received;
+	iface->row_drop_possible = rhythmdb_query_model_row_drop_possible;
+	iface->row_drop_position = rhythmdb_query_model_row_drop_position;
+}
+
+static void
+rhythmdb_query_model_set_property (GObject *object,
+				   guint prop_id,
+				   const GValue *value,
+				   GParamSpec *pspec)
+{
+	RhythmDBQueryModel *model = RHYTHMDB_QUERY_MODEL (object);
+
+	switch (prop_id)
+	{
+	case PROP_RHYTHMDB:
+	{
+		model->priv->db = g_value_get_object (value);
+		break;
+	}
+	case PROP_QUERY:
+		model->priv->query = rhythmdb_query_copy (g_value_get_pointer (value));
+		break;
+	case PROP_SORT_FUNC:
+		model->priv->sort_func = g_value_get_pointer (value);
+		break;
+	case PROP_SORT_DATA:
+		model->priv->sort_user_data = g_value_get_pointer (value);
+		break;
+	case PROP_MAX_SIZE:
+		model->priv->max_size = g_value_get_int (value) * 1024 * 1024;
+		break;
+	case PROP_MAX_COUNT:
+		model->priv->max_count = g_value_get_int (value);
+		break;
+	default:
+		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+		break;
+	}
+}
+
+static void
+rhythmdb_query_model_get_property (GObject *object,
+				   guint prop_id,
+				   GValue *value,
+				   GParamSpec *pspec)
+{
+	RhythmDBQueryModel *model = RHYTHMDB_QUERY_MODEL (object);
+
+	switch (prop_id)
+	{
+	case PROP_RHYTHMDB:
+		g_value_set_object (value, model->priv->db);
+		break;
+	case PROP_QUERY:
+		g_value_set_pointer (value, model->priv->query);
+		break;
+	case PROP_SORT_FUNC:
+		g_value_set_pointer (value, model->priv->sort_func);
+		break;
+	case PROP_SORT_DATA:
+		g_value_set_pointer (value, model->priv->sort_user_data);
+		break;
+	case PROP_MAX_SIZE:
+		g_value_set_int (value, model->priv->max_size / (1024 * 1024));
+		break;
+	case PROP_MAX_COUNT:
+		g_value_set_int (value, model->priv->max_count);
+		break;
+	default:
+		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+		break;
+	}
+}
+
+static void
+rhythmdb_query_model_init (GTypeInstance *instance, gpointer g_class)
+{
+	RhythmDBQueryModel *model = (RhythmDBQueryModel *) instance;
+
+	model->priv = g_new0 (RhythmDBQueryModelPrivate, 1);
+
+	model->priv->stamp = g_random_int ();
+
+	model->priv->entries = rb_sequence_new (NULL);
+	model->priv->reverse_map = g_hash_table_new (g_direct_hash, g_direct_equal);
+
+	model->priv->query_complete = g_async_queue_new ();
+	model->priv->pending_updates = g_async_queue_new ();
+
+	model->priv->reorder_drag_and_drop = FALSE;
+
+	model->priv->model_poll_id = g_idle_add ((GSourceFunc) idle_poll_model, model);
+
+}
+
+static GObject *
+rhythmdb_query_model_constructor (GType type, guint n_construct_properties,
+				  GObjectConstructParam *construct_properties)
+{
+	RhythmDBQueryModel *model;
+	RhythmDBQueryModelClass *klass;
+	GObjectClass *parent_class;  
+
+	klass = RHYTHMDB_QUERY_MODEL_CLASS (g_type_class_peek (RHYTHMDB_TYPE_QUERY_MODEL));
+
+	parent_class = G_OBJECT_CLASS (g_type_class_peek_parent (klass));
+	model = RHYTHMDB_QUERY_MODEL (parent_class->constructor (type, n_construct_properties,
+								 construct_properties));
+	g_signal_connect_object (G_OBJECT (model->priv->db),
+				 "entry_added",
+				 G_CALLBACK (rhythmdb_query_model_entry_added_cb),
+				 model, 0);
+	g_signal_connect_object (G_OBJECT (model->priv->db),
+				 "entry_restored",
+				 G_CALLBACK (rhythmdb_query_model_entry_added_cb),
+				 model, 0);
+	g_signal_connect_object (G_OBJECT (model->priv->db),
+				 "entry_changed",
+				 G_CALLBACK (rhythmdb_query_model_entry_changed_cb),
+				 model, 0);
+	g_signal_connect_object (G_OBJECT (model->priv->db),
+				 "entry_deleted",
+				 G_CALLBACK (rhythmdb_query_model_entry_deleted_cb),
+				 model, 0);
+
+	return G_OBJECT (model);
+}
+
+static void
+rhythmdb_query_model_free_pending_update (RhythmDBQueryModel *model,
+					  struct RhythmDBQueryModelUpdate *update)
+{
+	switch (update->type) {
+	case RHYTHMDB_QUERY_MODEL_UPDATE_ROWS_INSERTED:
+	{
+		guint i;
+		for (i = 0; i < update->entries->len; i++)
+			rhythmdb_entry_unref (model->priv->db,
+					      g_ptr_array_index (update->entries, i));
+		g_ptr_array_free (update->entries, TRUE);
+		break;
+	}
+	case RHYTHMDB_QUERY_MODEL_UPDATE_ROW_CHANGED:
+		rhythmdb_entry_unref (model->priv->db, update->entry);
+		g_value_unset (&update->old);
+		g_value_unset (&update->new);
+		break;
+	case RHYTHMDB_QUERY_MODEL_UPDATE_ROW_DELETED:
+		rhythmdb_entry_unref (model->priv->db, update->entry);
+		break;
+	case RHYTHMDB_QUERY_MODEL_UPDATE_QUERY_COMPLETE:
+		break;
+	}
+
+	g_free (update);
+}
+
+static void
+rhythmdb_query_model_finalize (GObject *object)
+{
+	RhythmDBQueryModel *model;
+	struct RhythmDBQueryModelUpdate *update;
+
+	g_return_if_fail (object != NULL);
+	g_return_if_fail (RHYTHMDB_IS_QUERY_MODEL (object));
+
+	model = RHYTHMDB_QUERY_MODEL (object);
+
+	g_return_if_fail (model->priv != NULL);
+
+	rb_debug ("finalizing query model");
+
+	g_source_remove (model->priv->model_poll_id);
+
+	g_hash_table_destroy (model->priv->reverse_map);
+	rb_sequence_free (model->priv->entries);
+
+	if (model->priv->query)
+		rhythmdb_query_free (model->priv->query);
+
+	while ((update = g_async_queue_try_pop (model->priv->pending_updates)) != NULL)
+		rhythmdb_query_model_free_pending_update (model, update);
+
+	g_async_queue_unref (model->priv->query_complete);
+	g_async_queue_unref (model->priv->pending_updates);
+
+	g_free (model->priv);
+
+	G_OBJECT_CLASS (parent_class)->finalize (object);
+}
+
+RhythmDBQueryModel *
+rhythmdb_query_model_new (RhythmDB *db, GPtrArray *query,
+			  GCompareDataFunc sort_func,
+			  gpointer user_data)
+{
+	RhythmDBQueryModel *model = g_object_new (RHYTHMDB_TYPE_QUERY_MODEL,
+						  "db", db, "query", query,
+						  "sort-func", sort_func,
+						  "sort-data", user_data, NULL);
+
+	g_return_val_if_fail (model->priv != NULL, NULL);
+
+	return model;
+}
+
+RhythmDBQueryModel *
+rhythmdb_query_model_new_empty (RhythmDB *db)
+{
+	return g_object_new (RHYTHMDB_TYPE_QUERY_MODEL,
+			     "db", db, NULL);
+}
+
+void
+rhythmdb_query_model_cancel (RhythmDBQueryModel *model)
+{
+	rb_debug ("cancelling query");
+	g_async_queue_push (model->priv->query_complete, GINT_TO_POINTER (1));
+}
+
+void
+rhythmdb_query_model_signal_complete (RhythmDBQueryModel *model)
+{
+	struct RhythmDBQueryModelUpdate *update;
+
+	update = g_new0 (struct RhythmDBQueryModelUpdate, 1);
+	update->type = RHYTHMDB_QUERY_MODEL_UPDATE_QUERY_COMPLETE;
+
+	g_async_queue_push (model->priv->pending_updates, update);
+}
+
+void
+rhythmdb_query_model_set_connected (RhythmDBQueryModel *model, gboolean connected)
+{
+	model->priv->connected = connected;
+}
+
+void
+rhythmdb_query_model_finish_complete (RhythmDBQueryModel *model)
+{
+	if (!rb_thread_helpers_in_main_thread ())
+		g_async_queue_pop (model->priv->query_complete);
+}
+
+gboolean
+rhythmdb_query_model_has_pending_changes (RhythmDBQueryModel *model)
+{
+	return g_async_queue_length (model->priv->pending_updates) > 0;
+}
+
+/* Threading: should be entered via database thread, with db lock held
+ */
+static void
+rhythmdb_query_model_entry_added_cb (RhythmDB *db, RhythmDBEntry *entry,
+				     RhythmDBQueryModel *model)
+{
+	if (G_LIKELY (model->priv->query)) {
+		if (model->priv->max_count > 0
+		    && g_hash_table_size (model->priv->reverse_map) >= model->priv->max_count)
+			return;
+		/* Check size later */
+		
+		if (rhythmdb_evaluate_query (db, model->priv->query, entry)) {
+			rhythmdb_query_model_add_entry (model, entry);
+		}
+	}
+}
+
+static void
+rhythmdb_query_model_entry_changed_cb (RhythmDB *db, RhythmDBEntry *entry,
+				       RhythmDBPropType prop, const GValue *old,
+				       const GValue *new, RhythmDBQueryModel *model)
+{
+	if (!model->priv->connected) {
+		return;
+	}
+
+	if (g_hash_table_lookup (model->priv->reverse_map, entry) != NULL) {
+		struct RhythmDBQueryModelUpdate *update;
+
+		if (model->priv->query &&
+		    !rhythmdb_evaluate_query (db, model->priv->query, entry)) {
+			rhythmdb_query_model_remove_entry (model, entry);
+			return;
+		}
+
+		rb_debug ("queueing entry change");
+
+		update = g_new0 (struct RhythmDBQueryModelUpdate, 1);
+		update->type = RHYTHMDB_QUERY_MODEL_UPDATE_ROW_CHANGED;
+		update->entry = entry;
+		update->prop = prop;
+		g_value_init (&update->old, G_VALUE_TYPE (old));
+		g_value_copy (old, &update->old);
+		g_value_init (&update->new, G_VALUE_TYPE (new));
+		g_value_copy (new, &update->new);
+	
+		/* Called with a locked database */
+		rhythmdb_entry_ref_unlocked (model->priv->db, entry);
+
+		g_async_queue_push (model->priv->pending_updates, update);
+	} else {
+		/* the changed entry may now satisfy the query so we test it */
+		rhythmdb_query_model_entry_added_cb (db, entry, model);
+	}
+}
+
+static void
+rhythmdb_query_model_entry_deleted_cb (RhythmDB *db, RhythmDBEntry *entry,
+				       RhythmDBQueryModel *model)
+{
+	rhythmdb_query_model_remove_entry (model, entry);
+}
+
+/* Threading: Called from the database context, holding a db write lock
+ */
+void
+rhythmdb_query_model_add_entries (RhythmDBQueryModel *model, GPtrArray *entries)
+{
+	struct RhythmDBQueryModelUpdate *update;
+	guint i;
+
+	if (model->priv->max_count > 0
+	    && g_hash_table_size (model->priv->reverse_map) >= model->priv->max_count) {
+		g_ptr_array_free (entries, TRUE);
+		return;
+	}
+	/* Check size later */
+
+	update = g_new (struct RhythmDBQueryModelUpdate, 1);
+	update->type = RHYTHMDB_QUERY_MODEL_UPDATE_ROWS_INSERTED;
+	update->entries = entries;
+
+	/* Called with a locked database */
+	for (i = 0; i < update->entries->len; i++)
+		rhythmdb_entry_ref_unlocked (model->priv->db,
+					     g_ptr_array_index (update->entries, i));
+
+	g_async_queue_push (model->priv->pending_updates, update);
+}
+
+void
+rhythmdb_query_model_add_entry (RhythmDBQueryModel *model, RhythmDBEntry *entry)
+{
+	GPtrArray *entries = g_ptr_array_new ();
+
+	g_ptr_array_add (entries, entry);
+	rhythmdb_query_model_add_entries (model, entries);
+}
+
+
+/* Threading: Called from the database context, holding a db write lock
+ */
+void
+rhythmdb_query_model_remove_entry (RhythmDBQueryModel *model, RhythmDBEntry *entry)
+{
+	struct RhythmDBQueryModelUpdate *update;
+	
+	update = g_new (struct RhythmDBQueryModelUpdate, 1);
+	update->type = RHYTHMDB_QUERY_MODEL_UPDATE_ROW_DELETED;
+	update->entry = entry;
+	
+	/* Called with a locked database */
+	rhythmdb_entry_ref_unlocked (model->priv->db, entry);
+	
+	g_async_queue_push (model->priv->pending_updates, update);
+}
+
+GnomeVFSFileSize
+rhythmdb_query_model_get_size (RhythmDBQueryModel *model)
+{
+	return model->priv->total_size;
+}
+
+long
+rhythmdb_query_model_get_duration (RhythmDBQueryModel *model)
+{
+	return model->priv->total_duration;
+}
+
+static void
+rhythmdb_query_model_do_insert (RhythmDBQueryModel *model,
+				RhythmDBEntry *entry)
+{
+	RBSequencePtr ptr;
+	guint64 size;
+	long duration;
+	GtkTreePath *path;
+	GtkTreeIter iter;
+
+	/* we check again if the entry already exists in the hash table */
+	if (g_hash_table_lookup (model->priv->reverse_map, entry) != NULL)
+		return;
+
+	if (model->priv->max_count > 0
+	    && g_hash_table_size (model->priv->reverse_map) >= model->priv->max_count)
+		return;
+
+	rhythmdb_read_lock (model->priv->db);
+	size = rhythmdb_entry_get_uint64 (model->priv->db, entry,
+					  RHYTHMDB_PROP_FILE_SIZE);
+	duration = rhythmdb_entry_get_long (model->priv->db,
+					    entry, RHYTHMDB_PROP_DURATION);
+	rhythmdb_read_unlock (model->priv->db);
+
+	if (model->priv->max_size > 0
+	    && (model->priv->total_size + size >= model->priv->max_size))
+		return;
+
+	rhythmdb_entry_ref (model->priv->db, entry);
+
+	if (model->priv->sort_func) {
+		rhythmdb_read_lock (model->priv->db);
+		ptr = rb_sequence_insert_sorted (model->priv->entries, entry,
+						model->priv->sort_func,
+						model->priv->sort_user_data);
+		rhythmdb_read_unlock (model->priv->db);
+	} else {
+		ptr = rb_sequence_get_end_ptr (model->priv->entries);
+		rb_sequence_insert (ptr, entry);
+		ptr = rb_sequence_ptr_prev (ptr);
+	}
+
+	g_hash_table_insert (model->priv->reverse_map, entry, ptr);
+
+	model->priv->total_duration += duration;
+	model->priv->total_size += size;
+	
+	iter.stamp = model->priv->stamp;
+	iter.user_data = ptr;
+	path = rhythmdb_query_model_get_path (GTK_TREE_MODEL (model),
+					      &iter);
+	gtk_tree_model_row_inserted (GTK_TREE_MODEL (model),
+				     path, &iter);
+	gtk_tree_path_free (path);
+}
+
+static void
+rhythmdb_query_model_do_delete (RhythmDBQueryModel *model,
+				RhythmDBEntry *entry)
+{
+	GtkTreePath *path;
+	RBSequencePtr ptr;
+	int index;
+
+	ptr = g_hash_table_lookup (model->priv->reverse_map, entry);
+
+	if (ptr == NULL)
+		return;
+
+	index = rb_sequence_ptr_get_position (ptr);
+	
+	path = gtk_tree_path_new ();
+	gtk_tree_path_append_index (path, index);
+	rb_debug ("emitting row deleted");
+	gtk_tree_model_row_deleted (GTK_TREE_MODEL (model), path);
+	gtk_tree_path_free (path);
+	
+	rhythmdb_read_lock (model->priv->db);
+	model->priv->total_duration -= rhythmdb_entry_get_long (model->priv->db, entry,
+								RHYTHMDB_PROP_DURATION);
+	model->priv->total_size -= rhythmdb_entry_get_uint64 (model->priv->db, entry,
+							      RHYTHMDB_PROP_FILE_SIZE);
+	rhythmdb_read_unlock (model->priv->db);
+
+	rb_sequence_remove (ptr);
+	g_hash_table_remove (model->priv->reverse_map, entry);
+	
+	rhythmdb_entry_unref (model->priv->db, entry);
+}
+
+static gboolean
+idle_poll_model (RhythmDBQueryModel *model)
+{
+	gboolean did_sync;
+	gint64 timeout = g_get_monotonic_time () + (gint64) (G_USEC_PER_SEC * 0.75);
+
+	GDK_THREADS_ENTER ();
+
+	did_sync = rhythmdb_query_model_poll (model, timeout);
+
+	if (did_sync)
+		model->priv->model_poll_id =
+			g_idle_add_full (G_PRIORITY_LOW, (GSourceFunc) idle_poll_model, model, NULL);
+	else
+		model->priv->model_poll_id =
+			g_timeout_add (300, (GSourceFunc) idle_poll_model, model);
+
+	GDK_THREADS_LEAVE ();
+
+	return FALSE;
+}
+	
+/* Threading: main thread only, should hold GDK lock
+ */
+gboolean
+rhythmdb_query_model_poll (RhythmDBQueryModel *model, gint64 timeout_us)
+{
+	GList *processed = NULL, *tem;
+	struct RhythmDBQueryModelUpdate *update;
+	guint count = 0;
+
+	if (G_UNLIKELY (model->priv->cancelled))
+		return FALSE;
+
+	while ((update = g_async_queue_try_pop (model->priv->pending_updates)) != NULL) {
+		GtkTreePath *path;
+		GtkTreeIter iter;
+		RBSequencePtr ptr;
+
+		if (update == NULL)
+			break;
+
+		iter.stamp = model->priv->stamp;
+
+		switch (update->type) {
+		case RHYTHMDB_QUERY_MODEL_UPDATE_ROWS_INSERTED:
+		{
+			guint i;
+			rb_debug ("inserting %d rows", update->entries->len);
+			for (i = 0; i < update->entries->len; i++)
+				rhythmdb_query_model_do_insert (model, g_ptr_array_index (update->entries, i));
+			break;
+		}
+		case RHYTHMDB_QUERY_MODEL_UPDATE_ROW_CHANGED:
+		{
+			ptr = g_hash_table_lookup (model->priv->reverse_map,
+						   update->entry);
+
+			if (ptr == NULL)
+				break;
+
+			g_signal_emit (G_OBJECT (model),
+				       rhythmdb_query_model_signals[ENTRY_PROP_CHANGED], 0,
+				       update->entry, update->prop, &update->old, &update->new);
+
+			iter.user_data = ptr;
+			path = rhythmdb_query_model_get_path (GTK_TREE_MODEL (model),
+							      &iter);
+			rb_debug ("emitting row changed");
+			gtk_tree_model_row_changed (GTK_TREE_MODEL (model),
+						    path, &iter);
+			gtk_tree_path_free (path);
+			break;
+		}
+		case RHYTHMDB_QUERY_MODEL_UPDATE_ROW_DELETED:
+		{
+			rhythmdb_query_model_do_delete (model, update->entry);
+			break;
+		}
+		case RHYTHMDB_QUERY_MODEL_UPDATE_QUERY_COMPLETE:
+		{
+			g_signal_emit (G_OBJECT (model), rhythmdb_query_model_signals[COMPLETE], 0);
+			g_async_queue_push (model->priv->query_complete, GINT_TO_POINTER (1));
+			break;
+		}
+		}
+
+		processed = g_list_prepend (processed, update);
+
+		count++;
+		if (timeout_us > 0 && count / 8 > 0) {
+			/* Do this here at the bottom, so we do at least one update. */
+			if (timeout_us < g_get_monotonic_time ())
+				break;
+		}
+	}
+	
+	for (tem = processed; tem; tem = tem->next)
+		rhythmdb_query_model_free_pending_update (model, tem->data);
+		
+	g_list_free (processed);
+	return processed != NULL;
+}
+
+gboolean
+rhythmdb_query_model_entry_to_iter (RhythmDBQueryModel *model, RhythmDBEntry *entry,
+				    GtkTreeIter *iter)
+{
+	RBSequencePtr ptr;
+
+	ptr = g_hash_table_lookup (model->priv->reverse_map, entry);
+
+	if (G_UNLIKELY (ptr == NULL)) {
+		/* Invalidate iterator so future uses break quickly. */
+		iter->stamp = !(model->priv->stamp);
+		return FALSE;
+	}
+
+	iter->stamp = model->priv->stamp;
+	iter->user_data = ptr;
+	return TRUE;
+}
+
+static gboolean
+rhythmdb_query_model_row_draggable (RbTreeDragSource *dragsource,
+					  GList *paths)
+{
+	return TRUE;
+}
+
+static gboolean
+rhythmdb_query_model_drag_data_delete (RbTreeDragSource *dragsource, GList *paths)
+{
+	RhythmDBQueryModel *model = RHYTHMDB_QUERY_MODEL (dragsource);
+	GtkTreeModel *treemodel = GTK_TREE_MODEL (model);
+
+	/* we don't delete if it is a reorder drag and drop because the deletion already
+	   occured in rhythmdb_query_model_drag_data_received */
+	if (model->priv->sort_func == NULL && !model->priv->reorder_drag_and_drop) {
+
+		RhythmDBEntry *entry;
+		GtkTreeIter iter;
+		GtkTreePath *path;
+
+		for (; paths; paths = paths->next) {
+
+			path = gtk_tree_row_reference_get_path (paths->data);
+
+			if (path) {
+				if (rhythmdb_query_model_get_iter (treemodel, &iter, path)) {
+					entry = rb_sequence_ptr_get_data (iter.user_data);
+					rhythmdb_query_model_remove_entry (model, entry);
+				}
+				gtk_tree_path_free (path);
+			}
+		}
+	}
+
+	model->priv->reorder_drag_and_drop = FALSE;
+	return TRUE;
+
+}
+
+static gboolean
+rhythmdb_query_model_drag_data_get (RbTreeDragSource *dragsource,
+					  GList *paths,
+					  GtkSelectionData *selection_data)
+{
+	RhythmDBQueryModel *model = RHYTHMDB_QUERY_MODEL (dragsource);
+	guint target;
+
+	rb_debug ("getting drag data");
+
+	if (gtk_target_list_find (rhythmdb_query_model_drag_target_list,
+				  selection_data->target, &target)) {
+		RhythmDBEntry *entry;
+		GList *tem;
+		GString *data;
+
+		data = g_string_new ("");
+
+		for (tem = paths; tem; tem = tem->next) {
+			GtkTreeIter iter;
+			GtkTreePath *path;
+			const char *location;
+
+			path = gtk_tree_row_reference_get_path (tem->data);
+
+			gtk_tree_model_get_iter (GTK_TREE_MODEL (model), &iter, path);
+
+			entry = rb_sequence_ptr_get_data (iter.user_data);
+
+			rhythmdb_read_lock (model->priv->db);
+
+			location = rhythmdb_entry_get_string (model->priv->db, entry, RHYTHMDB_PROP_LOCATION);
+			g_string_append (data, location);
+
+			rhythmdb_read_unlock (model->priv->db);
+
+			if (tem->next)
+				g_string_append (data, "\r\n");
+		}
+
+		gtk_selection_data_set (selection_data,
+					selection_data->target,
+					8, (const guchar *) data->str,
+					strlen (data->str));
+
+		g_string_free (data, TRUE);
+
+		return TRUE;
+	}
+
+	return FALSE;
+}
+
+static gboolean
+rhythmdb_query_model_drag_data_received (RbTreeDragDest *drag_dest,
+					 GtkTreePath *dest,
+					 GtkTreeViewDropPosition pos,
+					 GtkSelectionData  *selection_data)
+{
+	RhythmDBQueryModel *model = RHYTHMDB_QUERY_MODEL (drag_dest);
+	GtkTreePath *path;
+
+	rb_debug ("drag received");
+
+	if (model->priv->sort_func != NULL)
+		return FALSE;
+
+	if (selection_data->format == 8 && selection_data->length >= 0) {
+		GtkTreeIter iter;
+		RBSequencePtr ptr;
+		char **strv;
+		RhythmDBEntry *entry;
+		int i = 0;
+
+		strv = g_strsplit ((const gchar *) selection_data->data, "\r\n", -1);
+
+		if (dest == NULL || !rhythmdb_query_model_get_iter (GTK_TREE_MODEL (model), &iter, dest))
+			ptr = rb_sequence_get_end_ptr (model->priv->entries);
+		else
+			ptr = iter.user_data;
+
+		if (pos == GTK_TREE_VIEW_DROP_AFTER)
+			ptr = rb_sequence_ptr_next (ptr);
+
+		for (; strv[i]; i++) {
+			RBSequencePtr tem_ptr;
+			GtkTreeIter tem_iter;
+			GtkTreePath *tem_path;
+
+			rhythmdb_read_lock (model->priv->db);
+
+			entry = rhythmdb_entry_lookup_by_location (model->priv->db,
+								   strv[i]);
+			rhythmdb_read_unlock (model->priv->db);
+
+			if (entry == NULL)
+				rhythmdb_add_uri_async (model->priv->db, strv[i]);
+			else {
+				RBSequencePtr old_ptr = g_hash_table_lookup (model->priv->reverse_map,
+									    entry);
+
+				/* the entry already exists it is either a reorder drag and drop
+				   (or a drag and drop from another application), so we delete
+				   the existing one before adding it again. */
+				if (old_ptr) {
+
+					model->priv->reorder_drag_and_drop = TRUE;
+
+					/* trying to drag drop an entry on itself ! */
+					if (old_ptr == ptr)
+						continue;
+
+					path = gtk_tree_path_new ();
+					gtk_tree_path_append_index (path,
+								    rb_sequence_ptr_get_position (old_ptr));
+
+					rb_debug ("emitting row deleted");
+					gtk_tree_model_row_deleted (GTK_TREE_MODEL (model),
+								    path);
+					gtk_tree_path_free (path);
+					rb_sequence_remove (old_ptr);
+					g_hash_table_remove (model->priv->reverse_map, entry);
+
+				} else {
+
+					model->priv->reorder_drag_and_drop = FALSE;
+				}
+
+				rb_sequence_insert (ptr, entry);
+
+				tem_ptr = rb_sequence_ptr_prev (ptr);
+
+				tem_iter.stamp = model->priv->stamp;
+				tem_iter.user_data = tem_ptr;
+				g_hash_table_insert (model->priv->reverse_map,
+						     entry, tem_ptr);
+
+				tem_path = rhythmdb_query_model_get_path (GTK_TREE_MODEL (model),
+									  &tem_iter);
+
+				rb_debug ("emitting row inserted from dnd");
+				gtk_tree_model_row_inserted (GTK_TREE_MODEL (model),
+							     tem_path, &tem_iter);
+				gtk_tree_path_free (tem_path);
+			}
+		}
+
+		g_strfreev (strv);
+		return TRUE;
+	}
+	return FALSE;
+}
+
+static gboolean
+rhythmdb_query_model_row_drop_possible (RbTreeDragDest *drag_dest,
+					GtkTreePath *dest,
+					GtkTreeViewDropPosition pos,
+					GtkSelectionData  *selection_data)
+{
+	RhythmDBQueryModel *model = RHYTHMDB_QUERY_MODEL (drag_dest);
+	return model->priv->sort_func == NULL;
+}
+
+static gboolean
+rhythmdb_query_model_row_drop_position (RbTreeDragDest   *drag_dest,
+					GtkTreePath       *dest_path,
+					GList *targets,
+					GtkTreeViewDropPosition *pos)
+{
+	return TRUE;
+}
+
+static GtkTreeModelFlags
+rhythmdb_query_model_get_flags (GtkTreeModel *model)
+{
+	return GTK_TREE_MODEL_ITERS_PERSIST | GTK_TREE_MODEL_LIST_ONLY;
+}
+
+static gint
+rhythmdb_query_model_get_n_columns (GtkTreeModel *tree_model)
+{
+	return 2;
+}
+
+static GType
+rhythmdb_query_model_get_column_type (GtkTreeModel *tree_model, int index)
+{
+	switch (index)
+	{
+	case 0:
+		return G_TYPE_POINTER;
+	case 1:
+		return G_TYPE_INT;
+	default:
+		g_assert_not_reached ();
+		return G_TYPE_INVALID;
+	}
+}
+
+static gboolean
+rhythmdb_query_model_get_iter (GtkTreeModel *tree_model, GtkTreeIter *iter,
+			       GtkTreePath *path)
+{
+	RhythmDBQueryModel *model = RHYTHMDB_QUERY_MODEL (tree_model);
+	gint index;
+	RhythmDBEntry *ret;
+
+	index = gtk_tree_path_get_indices (path)[0];
+
+	if (index < 0 || index >= rb_sequence_get_length (model->priv->entries))
+		return FALSE;
+
+	ret = rb_sequence_get_ptr_at_pos (model->priv->entries, index);
+	g_assert (ret);
+
+	iter->stamp = model->priv->stamp;
+	iter->user_data = ret;
+
+	return TRUE;
+}
+
+static GtkTreePath *
+rhythmdb_query_model_get_path (GtkTreeModel *tree_model,
+			       GtkTreeIter  *iter)
+{
+	RhythmDBQueryModel *model = RHYTHMDB_QUERY_MODEL (tree_model);
+	GtkTreePath *path;
+
+	g_return_val_if_fail (iter->stamp == model->priv->stamp, NULL);
+
+	if (rb_sequence_ptr_is_end (iter->user_data))
+		return NULL;
+
+	path = gtk_tree_path_new ();
+	gtk_tree_path_append_index (path, rb_sequence_ptr_get_position (iter->user_data));
+	return path;
+}
+
+static void
+rhythmdb_query_model_get_value (GtkTreeModel *tree_model, GtkTreeIter *iter,
+				gint column, GValue *value)
+{
+	RhythmDBQueryModel *model = RHYTHMDB_QUERY_MODEL (tree_model);
+	RhythmDBEntry *entry;
+
+	g_return_if_fail (!rb_sequence_ptr_is_end (iter->user_data));
+	g_return_if_fail (model->priv->stamp == iter->stamp);
+
+	entry = rb_sequence_ptr_get_data (iter->user_data);
+
+	switch (column)
+	{
+	case 0:
+		g_value_init (value, G_TYPE_POINTER);
+		g_value_set_pointer (value, entry);
+		break;
+	case 1:
+		g_value_init (value, G_TYPE_INT);
+		g_value_set_int (value, rb_sequence_ptr_get_position (iter->user_data)+1);
+		break;
+	default:
+		g_assert_not_reached ();
+	}
+}
+
+static gboolean
+rhythmdb_query_model_iter_next (GtkTreeModel  *tree_model,
+				GtkTreeIter   *iter)
+{
+	RhythmDBQueryModel *model = RHYTHMDB_QUERY_MODEL (tree_model);
+
+	g_return_val_if_fail (iter->stamp == model->priv->stamp, FALSE);
+
+	iter->user_data = rb_sequence_ptr_next (iter->user_data);
+
+	return !rb_sequence_ptr_is_end (iter->user_data);
+}
+
+static gboolean
+rhythmdb_query_model_iter_children (GtkTreeModel *tree_model,
+				    GtkTreeIter  *iter,
+				    GtkTreeIter  *parent)
+{
+	RhythmDBQueryModel *model = RHYTHMDB_QUERY_MODEL (tree_model);
+
+	if (parent != NULL)
+		return FALSE;
+
+	if (rb_sequence_get_length (model->priv->entries) == 0)
+		return FALSE;
+
+	iter->stamp = model->priv->stamp;
+	iter->user_data = rb_sequence_get_begin_ptr (model->priv->entries);
+
+	return TRUE;
+}
+
+static gboolean
+rhythmdb_query_model_iter_has_child (GtkTreeModel *tree_model,
+				     GtkTreeIter  *iter)
+{
+	return FALSE;
+}
+
+static gint
+rhythmdb_query_model_iter_n_children (GtkTreeModel *tree_model,
+				      GtkTreeIter  *iter)
+{
+	RhythmDBQueryModel *model = RHYTHMDB_QUERY_MODEL (tree_model);
+
+	if (iter == NULL)
+		return rb_sequence_get_length (model->priv->entries);
+
+	g_return_val_if_fail (model->priv->stamp == iter->stamp, -1);
+
+	return 0;
+}
+
+static gboolean
+rhythmdb_query_model_iter_nth_child (GtkTreeModel *tree_model,
+				     GtkTreeIter *iter, GtkTreeIter *parent,
+				     gint n)
+{
+	RhythmDBQueryModel *model = RHYTHMDB_QUERY_MODEL (tree_model);
+	RBSequencePtr child;
+
+	if (parent)
+		return FALSE;
+
+	child = rb_sequence_get_ptr_at_pos (model->priv->entries, n);
+
+	if (rb_sequence_ptr_is_end (child))
+		return FALSE;
+
+	iter->stamp = model->priv->stamp;
+	iter->user_data = child;
+
+	return TRUE;
+}
+
+static gboolean
+rhythmdb_query_model_iter_parent (GtkTreeModel *tree_model,
+				  GtkTreeIter  *iter,
+				  GtkTreeIter  *child)
+{
+	return FALSE;
+}

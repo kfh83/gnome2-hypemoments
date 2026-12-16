@@ -1,0 +1,626 @@
+Overview of Changes in Rhythmbox 0.8.8
+======================================
+
+* Flip playing icon in RTL locale [Colin Walters]
+* Don't include x-directory/normal in MimeType [Colin Walters]
+* Save playlists after first start even if nothing's loaded [Colin Walters]
+* Don't include nautilus menu item by default [Colin Walters]
+
+Updated Translations
+
+ja (Takeshi AIHANA)
+
+Overview of Changes in Rhythmbox 0.8.7
+======================================
+
+* Fix periodic crasher in shuffle code [Colin Walters]
+* Make documentation valid DocBook [John Fleck]
+* Compile fix for ipod source [Grzegorz Golawski]
+* Save order of playlists [Colin Walters]
+* Enable support for typeahead in property views [Colin Walters]
+
+Updated Translations
+
+ko (Changwoo Ryu)
+tr (Baris Cicek)
+fi (Ilkka Tuohela)
+
+Overview of Changes in Rhythmbox 0.8.6
+======================================
+
+* Updated documentation [Jens Schittenhelm]
+* Japanese help translation [SATOH Satoru]
+* Fix .pc file to use correct path variables [bugzilla@c0decafe.net]
+* Add MimeType to .desktop file [Colin Walters]
+* More extensive Bonobo interface [eskil heyn olsen]
+* Read disc number tags from ipod [Christophe Fergeau]
+
+New Translations
+
+he (Shoshannah Forbes, Gil Osher)
+eu (Iñaki Larrañaga)
+nb (Kjartan Maraas)
+
+Updated Translations
+
+en_CA (Adam Weinberger)
+nl (Vincent van Adrighem)
+ko (Changwoo Ryu)
+fi (Tommi Vainikainen)
+tr (Baris Cicek)
+
+Overview of Changes in Rhythmbox 0.8.5
+======================================
+
+* Metadata loading via Xine [Bastien Nocera]
+* Don't crash on duplicate database entries [Colin Walters]
+* Fix random crasher when using commandline args [Colin Walters]
+* Fix small display, sourcelist, and browser keybindings to
+  not conflict with HIG [Colin Walters]
+* Actually include sk translation
+
+New Translations
+
+is (Gunnar Steinn Magnússon)
+sk (Ivan Noris)
+
+Updated translations
+
+az (Metin Amiroff)
+bg (Peter Slavov)
+el (Nikos Charonitakis)
+fi (Ilkka Tuohela)
+fr (Christophe Fergeau)
+it (Luca Ferretti)
+
+Overview of Changes in Rhythmbox 0.8.4
+======================================
+
+* Many memory leak during playback fixes [Colin Walters]
+* Fix initial sorting [Colin Walters]
+* Make size-limited automatic playlists work [Colin Walters]
+* Make editing automatic playlists with size/count limits work [Colin Walters]
+* Fix seeking on short tracks [Juergen Kreileder]
+* Sync play/forward/back buttons after play order change [Colin Walters]
+* Make supported media type tests dynamic, add audio/x-m4a if faad plugin is available [Colin Walters]
+* Play even 0-rated songs sometimes in weighted random mode [Nils Philippsen]
+
+New translations
+
+sk (Ivan Noris)
+
+Updated translations
+
+et (Priit Laes)
+ca (Jordi Mallach)
+no (Kjartan Maraas)
+de (Christian Neumair)
+pt (Duarte Loreto)
+sv (Christian Rose)
+
+Overview of Changes in Rhythmbox 0.8.3
+======================================
+
+* Revert change to use authentication callbacks, it broke too much [Colin Walters]
+* Don't crash on gnome-panel restart [Bastien Nocera]
+* Plug a memory leak [Colin Walters]
+
+Updated translations
+
+et (Priit Laes)
+nl (Tino Meinen)
+
+Overview of Changes in Rhythmbox 0.8.2
+======================================
+
+* Fixed Rhythmbox GUI when using an RTL locale [Christophe Fergeau]
+* Require GStreamer 0.8.1 [Colin Walters]
+* Fix issue with previous button in playlists [Colin Walters]
+* Allow playback of untagged mp3s [Benjamin Otte]
+* Don't crash on passing directory on cmdline [Colin Walters]
+* Convert more filenames to UTF-8 [Colin Walters]
+* Show errors during initial import too [Colin Walters]
+* Set up GnomeVFS authentication callbacks [Colin Walters]
+* Avoid ReplayGain setup delay [Juergen Kreileder]
+* Add DOCTYPE to docs [Mariano Suárez-Alvarez]
+* Prevent crash when the GConf schema wasn't properly installed [Colin Walters]
+* Make auto rating work much better [Jacques Fortier]
+* Squash a major memory leak with size-limited automatic playlists [Colin Walters]
+* Don't spew (harmless) warnings in small-mode playback [Colin Walters]
+
+Updated translations
+
+ru (Russian team)
+
+Overview of Changes in Rhythmbox 0.8.1
+======================================
+
+* Really fix playlist saving [Colin Walters]
+* Include completely untagged files too [Christophe Fergeau]
+* Fix .applications file to handle any gnome-vfs location [Christophe Fergeau]
+* Fix iPod compilation on big-endian machines [Christophe Fergeau]
+* Find iradio-initial.pls correctly [Colin Walters]
+* Fix a prototype [Ben Liblit]
+* Make saving playlists dialog work with GTK+2.4 [Colin Walters]
+* Squash a few small memleaks [Benjamin Otte]
+
+Updated translations
+
+es (Francisco Javier F. Serrador)
+pl (Artur Flinta)
+ja (Takeshi AIHANA)
+
+Overview of Changes in Rhythmbox 0.8.0
+======================================
+
+* Fix playlist saving [Colin Walters]
+* Memory leak fixes [Benjamin Otte]
+* Ignore .Trash directories [Jonathan Blandford]
+* Add audio/x-mod to known music types [Colin Walters]
+* Several drag and drop fixes [Colin Walters]
+* Fix usage of GtkFileSelection [Colin Walters]
+* Revert back to using "Music Player" as Name [Colin Walters]
+* Add code to guard against some GConf errors [Colin Walters]
+* Display error on missing help files [Colin Walters]
+* Some station properties dialog UI tweaks [Colin Walters]
+* Remove quality column for now, it doesn't work [Colin Walters]
+* Require GStreamer 0.8 [Colin Walters]
+* Handle invalid UTF-8 when parsing playlists [Colin Walters]
+* Fixes to bonobo interface [Colin Walters]
+* Quote names with spaces for allmusic.com URIs [Colin Walters]
+* Disable GTK+ sounds just for Rhythmbox [Miguel Coca]
+* Better error message on missing plugin [Colin Walters]
+* Fix GConf schema default for selected source [Colin Walters]
+* A really major crasher bug fixed [Colin Walters]
+* Allow player to release audio sink when GStreamer supports it [Benjamin Otte]
+* Fix several crashers in multiple selection dialog [Colin Walters]
+
+New translations:
+
+en_CA (Adam Weinberger)
+en_GB (David Lodge)
+pa (Punjab Linux Technology)
+
+Updated translations:
+
+id (Mohammad DAMT)
+lt (Žygimantas Beručka)
+cs (Miloslav Trmac)
+ca (Jordi Mallach)
+pt_BR (Raphael Higino)
+es (Francisco Javier F. Serrador)
+nl (Vincent van Adrighem)
+sv (Christian Rose)
+pl (Artur Flinta)
+da (Ole Laursen)
+pt (Duarte Loreto)
+no (Kjartan Maraas)
+sr (Danilo Šegan)
+hr (Andras Timar)
+
+
+Overview of Changes in Rhythmbox 0.7.2
+======================================
+
+* Many crasher bugfixes [Ben Liblit, Colin Walters]
+* Initial work on saving database and playlists while running [David Dollar] 
+* Fix mime type detection [Colin Walters]
+* Fix import of non-UTF8 filenames [Colin Walters]
+* Actually respect Cancel in import dialog [Colin Walters]
+* Several fixes for GTK+ 2.4 file dialogs [Colin Walters]
+* Display buffering progress for Xine backend [David Dollar]
+* iPod fixes [Christophe Fergeau]
+* Remove deprecated casting usage [Christophe Fergeau]
+* New --shuffle argument [James Willcox]
+* Use automake 1.8 if available [Christian Schaller, Colin Walters]
+* Fix for GTK+ 2.4 detection [Christophe Fergeau]
+* Nicer iPod icon [Jakub Steiner]
+* Actually distribute README.iPod [Colin Walters]
+* Xine player fixes [David Dollar] 
+* Add MonkeysAudio to known music MIME types [Jérémy SIMON]
+* Canonicalize filenames into URLS when loading playlists [Colin Walters]
+* Fix race condition in database load [Colin Walters]
+* Remove some unused functions [Bastien Nocera]
+
+Updated translations:
+
+el (Kostas Papadimas)
+hu (Andras Timar)
+hr (Robert Sedak)
+tr (Enver Altin)
+ga (Alastair McKinstry)
+ja (Takeshi AIHANA)
+nl (Vincent van Adrighem)
+da (Morten Brix Pedersen)
+lt (Žygimantas Beručka)
+
+Overview of Changes in Rhythmbox 0.7.1
+======================================
+
+* Initial iPod support (see README.iPod) [Christophe Fergeau]
+* Ignore files with unknown MIME types [Colin Walters]
+* Support for Rating criteria in automatic playlists [Colin Walters]
+* Disc number tags [Christophe Fergeau]
+* Per-song automatic rating is now configurable [Michael Terry]
+* Improved multiselection dialog [Colin Walters]
+* Fix GStreamer configure checks [Christophe Fergeau, Colin Walters]
+* Use weighted random algorithm when using Shuffle+Repeat [Jeffrey Yasskin]
+* Remove Bonobo statusbar for now [Colin Walters]
+* Disable "Browse by..." context menu if browser isn't enabled [Colin Walters]
+* Some state saving: search text, selected source [Colin Walters]
+* Use GtkFileChooser in startup druid too [Christophe Fergeau, Colin Walters]
+* Add audioconvert in pipeline [Colin Walters]
+* Don't do prelighting on ratings (avoids theme color issues) [Colin Walters]
+* Actually save library if it didn't exist before [Christophe Fergeau]
+* Use GAtomic if available [Christophe Fergeau]
+* Improved Xing header parsing [Christophe Fergeau]
+* Improved duration reading using GStreamer [Christophe Fergeau]
+* Fix flac configury [foser@gentoo.org]
+* Don't set sink to NULL to avoid pausing issue [Colin Walters]
+* Fix occasional deadlock on startup [Colin Walters]
+* Other various bugfixes
+
+New translations:
+
+bg (Peter Slavov)
+uk (Yuriy Syrota)
+
+Updated translations:
+
+hu (Andras Timar)
+hr (Robert Sedak)
+ja (Takeshi AIHANA)
+lt (Žygimantas Beručka)
+cs (Miloslav Trmac)
+no (Kjartan Maraas)
+es (Francisco Javier F. Serrador)
+zh_TW (Abel Cheung)
+be (Ales Nyakhaychyk)
+sr, sr@Latn (Danilo Šegan)
+fi (Ilkka Tuohela)
+ca (Jordi Mallach)
+kr (Changwoo Ryu)
+nl (Kees van den Broek)
+et (Priit Laes)
+sv (Christian Rose)
+el (Kostas Papadimas)
+it (Luca Ferretti)
+pl (Artur Flinta)
+
+Overview of Changes in Rhythmbox 0.7.0: "My, your music looks tasty..."
+======================================
+
+* Support for GStreamer-based metadata [Colin Walters]
+* Initial tag editing work [Colin Walters]
+* Adaptive ratings [Michael Terry]
+* ReplayGain support [Jeremy SIMON]
+* Create automatic playlists via drag and drop from browsers [Jonatan Magnusson]
+* Editing of automatic playlists [Colin Walters]
+* Song info dialog cleanups [Colin Walters]
+* Implement "Browse this genre/artist/album" context menu [Colin Walters]
+* Allow reordering playlists via DND [Colin Walters]
+* Automatically scroll view while dragging [Yann Rouillard]
+* Fix sorting by genre [Colin Walters]
+* Pause support for multimedia keys [Crispin Flowerday]
+* Lots of playback order fixes and speedups [Jeffrey Yasskin]
+* .m3u parsing fixes [Colin Walters]
+* Some MacOS X work [Jeffrey Yasskin]
+* Fix time display with partial days [James Kahn]
+* Use new GtkFileChooser if available [Sriram Ramkrishna]
+* Internet radio buffering progress now uses bottom progress bar [Colin Walters]
+* Correctly remember state for Import Folder dialog [Colin Walters]
+* Lots more error checking for playback [Colin Walters]
+* Update INTERNALS documentation [Colin Walters]
+* New "equals" criteria for automatic playlists [Colin Walters]
+* New default iradio station list [Colin Walters, Jeffrey Yasskin, Joseph Wilhelm]
+* Default CFLAGS warning bits stolen from gnome-keyring [Colin Walters]
+* Configuration/build fixes [Juilo M. Merino Vidal]
+* More C89 fixes [Scott Wheeler]
+* General code cleanup [Colin Walters, Christophe Fergeau, Jeffrey Yasskin]
+* Misc bugfixes [Colin Walters, Christophe Fergeau, Jefferey Yasskin]
+
+New translations in Rhythmbox 0.7.0:
+
+lt (Žygimantas Beručka)
+mn (Sanlig Badral)
+ga (Paul Duffy)
+ar (Arafat Medini)
+
+Updated translations in Rhythmbox 0.7.0:
+
+fi (Ilkka Tuohela)
+cs (Miloslav Trmac)
+de (Christian Neumair)
+az (Mətin Əmirov)
+no (Kjartan Maraas)
+ko (Young-Ho Cha, Changwoo Ryu)
+es (Francisco Javier F. Serrador)
+pl (GNOME PL Team)
+sr, sr@Latn (Danilo Šegan)
+nl (Kees van den Broek)
+el (Kostas Papadimas)
+pt (Duarte Loreto)
+ja (Takeshi AIHANA)
+cy (Telsa Gwynne)
+
+Overview of Changes in Rhythmbox 0.6.5
+======================================
+
+* Work with session management [Matt Hughes]
+* Improved dashboard support [Lee Willis]
+* Fix length calculation for some VBR MP3s [Christophe Fergeau]
+* Jump to songs added via commandline [Colin Walters]
+* Avoid segfaults with some commandline bits [Colin Walters]
+* Fix volume popup near bottom of screen [Johnathan Taylor]
+* Update Bonobo interface for play order work [Colin Walters]
+* Avoid some unlikely but possible use of freed strings [Colin Walters]
+* Fix compilation with G_DISABLE_ASSERT [Colin Walters]
+* Correctly encode URIs when upgrading from 0.5.x [Colin Walters]
+* Fix changing sorting with active genre/artist filtering [Colin Walters]
+
+Overview of Changes in Rhythmbox 0.6.4
+======================================
+
+* Add audio/x-flac as a known MIME type for FLAC [Colin Walters]
+* Dashboard is disabled by default due to compilation problems on some machines [Colin Walters]
+* Remove applicable filtering when genre/artist/album filter is hidden in the prefs [Colin Walters]
+* Don't crash when using --print-playing with internet radio [Colin Walters]
+* Update GStreamer player to handle changes in GStreamer 0.7 [Colin Walters]
+* Don't send ourselves SIGINT on a g_warning if not in debug mode [Colin Walters]
+* Make file chooser dialog resizable [Colin Walters]
+* Don't try to use multimedia keys if we only have XSun [Colin Walters]
+
+Overview of Changes in Rhythmbox 0.6.3
+======================================
+
+* Dashboard integration [Lee Willis]
+* Fix crash with Xine backend [Bastien Nocera]
+* Don't require pkgconfig file for id3tag [Colin Walters]
+* Don't crash on trying to play directories [Colin Walters]
+* GCC-2.95 compile fixes [Kaj-Michael Lang]
+
+Overview of Changes in Rhythmbox 0.6.2
+======================================
+
+* Use better algorithms for Shuffle and Repeat [Jeffrey Yasskin]
+* Playlist fixes; make .m3u work [Colin Walters, Bastien Nocera]
+* Make Xine backend use less memory [Bastien Nocera]
+* Fix length parsing from variable-bitrate MP3s [Bastien Nocera]
+* Don't crash adding a station with a duplicate location [Colin Walters]
+* Fix race condition in library searching [Colin Walters]
+* Actually implement Quality column [Colin Walters]
+* Fix usage of G_PARAM_CONSTRUCT_ONLY [Jan Arne Petersen]
+* Change default Korean legacy charset to UHC [Cha Young-Ho]
+* Check libid3tag version [Bastien Nocera]
+* Work around scrollkeeper XML parsing bug [Jordi Mallach]
+* Distcheck fixes [Colin Walters]
+
+Overview of Changes in Rhythmbox 0.6.1
+======================================
+
+* Drag and drop onto source list can create playlists [Yann Rouillard]
+* Avoid crashes when metadata changes on disk [Colin Walters]
+* Xine backend fixes [Bastien Nocera]
+* Load playlists directly for internet radio [Bastien Nocera, Colin Walters]
+* Major rework of mp3 metadata reading [Bastien Nocera]
+* Handle mp3-in-wav files [Bastien Nocera]
+* Support for MP4 metadata [Bastien Nocera]
+* Don't crash on multiply added songs [Colin Walters]
+* Try legacy charsets for ID3V1 tags [Colin Walters]
+* Make editing playlist names nicer [Bastien Nocera]
+* Fix tray icon window restoration [Bastien Nocera]
+* Play from stopped state plays selected song [Jeffrey Yasskin]
+* Don't unnecessarily reset filters/search on jump to playing song [Colin Walters]
+* Don't crash when an iradio search is active and switching sources [Colin Walters]
+* Don't crash on jump to playing song [Colin Walters]
+* Translator comments [Jordi Mallach]
+* Fix bonobo reference counting [Gustavo J. A. M. Carneiro, Colin Walters]
+* Scroll wheel over tray icon controls volume [Jon Kinred]
+* Ensure Properties is disabled if there's no selected song [Colin Walters]
+* GCC 2.95 build fixes [Scott Wheeler, Danilo Segan]
+
+Overview of Changes in Rhythmbox 0.6.0
+======================================
+
+* Speed and incremental display of queries [Colin Walters]
+* Major source code refactoring and cleanup [Colin Walters]
+* Improved menu layout [Luca Ferretti, Colin Walters]
+* Shiny new icons [Jakub Steiner]
+* Use Name=Rhythmbox,GenericName=Music Player in .desktop [Colin Walters]
+* Numerous HIG spacing and usability fixes [Christian Neumair]
+* Playlists are now user-orderable [Colin Walters]
+* Automatic playlists [Colin Walters]
+* Allow selecting multiple genres/artists/albums [Colin Walters]
+* Direct editing of playlist names [Colin Walters]
+* Major Bonobo interface improvements [Christophe Fergeau, Rached Ben Mustapha]
+* Keep a playback history [Jeffrey Yasskin]
+* Major DND work [Yann Rouillard]
+* Use GnomeHRef for links [Mark Humphreys]
+* Tooltips, tooltips, tooltips everywhere! [Colin Walters]
+* Display time remaining in tray icon tooltip [Colin Walters]
+* Pass "make distcheck" [Colin Walters]
+* Squash various circular dependencies in the build system [Colin Walters]
+* Various other misc. bugfixes [Colin Walters, Yann Rouillard, Christophe Fergeau,
+                                Sean Harshbarger, Jeffrey Yasskin]
+
+Overview of Changes in Rhythmbox 0.5.4
+======================================
+
+* Updated documentation [Mark Humphreys]
+* Allow quitting even when Rhythmbox is busy [Colin Walters]
+* Handle long artist/album names in song display box [desrt]
+* Use Ogg Vorbis for internet radio if compiled without MP3 support [Colin Walters]
+* More default internet radio stations [Nadav Rotem]
+* Many more Bonobo methods [Rached Ben Mustapha]
+* Display time remaining in tray icon tooltip [Colin Walters]
+* Hardcode use of mad/vorbisfile/flacdec, until spider works [Colin Walters]
+* Don't distribute built CORBA files [Colin Walters]
+* Better explanations in druid [Colin Walters, Luca Ferretti]
+
+Overview of Changes in Rhythmbox 0.5.3
+======================================
+
+* Don't save the library periodically [Colin Walters]
+* Don't scroll the song view after double-clicking [James Willcox]
+* New small display option [desrt]
+* Restore tray icon to previous behavior [desrt]
+* Correctly sync statusbar visibility on startup [desrt]
+* UI improvments to playlist dialog and bugfixes [Yann Rouillard]
+* Context menu for the Library source [Paolo Borelli]
+* Make double-clicking on a source play it [Paolo Borelli]
+* Don't require xine-lib CVS [Bastien Nocera]
+
+Overview of Changes in Rhythmbox 0.5.2
+======================================
+
+* Help documentation is back [Mark Humphreys]
+* Tooltips on buttons [Colin Walters]
+* Don't lose completely on invalid UTF-8 in mp3 files [Colin Walters]
+* Better status feedback when loading the library [Colin Walters]
+* Volume slider behaves more nicely [Yann Rouillard]
+* More fixes to multimedia keys [Jan Arne Petersen]
+* Fix spelling of "Digitially Imported" [Paul M Edwards]
+* Ability to rename playlists [Sriram Ramkrishna,Colin Walters]
+* Tray icon usability fixes [Colin Walters, Christian Neumair]
+* Don't crash when deleting a playing song from another source [Colin Walters]
+* Release audio device on pause [Benjamin Otte (GStreamer) Bastien Nocera (xine)]
+* Only error out if GNOME sounds are enabled, and esdsink is used [Colin Walters]
+* Various cleanups [Colin Walters]
+
+Overview of Changes in Rhythmbox 0.5.1
+======================================
+
+* Fix multimedia keybinding so we don't grab other keys [Jan Arne Petersen]
+
+Overview of Changes in Rhythmbox 0.5.0
+======================================
+
+* Merge with netRhythmbox [Colin Walters]
+* Revamped UI [Jorn Baayen, Colin Walters]
+* Monkey Media is merged into the Rhythmbox tree [Colin Walters]
+* Internet Radio support [Colin Walters]
+* Xine backend support [Jorn Baayen, Bastien Nocera]
+* Make MP3/Vorbis/FLAC support individually optional [Colin Walters, Bastien Nocera]
+* Initial Sound Juicer integration [Bob Smith]
+* Refactored node system (improved stability) [Colin Walters, Jorn Baayen]
+* Refactored source system [Colin Walters]
+* Ability to save playlists in .pls format [Colin Walters]
+* Startup druid [Colin Walters]
+* Dialog HIGification [Christian Neumair]
+* Context menu for Nautilus [Mark Humphreys, Yann Rouillard]
+* Song load failure dialog [Colin Walters]
+* Slightly improved RTL locale support [Colin Walters]
+* Save the library/playlists periodically [Colin Walters]
+* Work around broken id3v2 tags [Christophe Fergeau, Colin Walters]
+* Read FLAC metadata [Joshua Haberman]
+* INTERNALS documentation [Colin Walters]
+* Work around GtkTreeModelSort bug [Yann Rouillard]
+* Work around GtkTreeView bug [Kristian Rietveld, Colin Walters]
+* Initial multimedia keys support [Jan Arne Petersen]
+* New --print-playing and --print-playing-path cmdline args [Colin Walters]
+* Some playlist support [Colin Walters]
+* Display watch cursor during long operations [Colin Walters]
+* Updated .spec file [William Jon McCann]
+* Many many bugs fixed [Colin Walters, Jorn Baayen, Yann Rouillard, Kristian Rietveld,
+                        Bastien Nocera, James Kahn, Benjamin Otte, Sean Harshbarger,
+			Christian Neumair, Carlos Perelló Marín, Christophe Fergeau,
+			Mason Kidd, Jan Arne Petersen, Douglas McMorris, and many
+			other people helped out, thank you all!]
+
+Overview of Changes in Rhythmbox 0.4.1
+======================================
+
+* New cool graphics [Jakub 'jimmac' Steiner]
+* Genre browsing [Marco Pesenti Gritti]
+* Context menu on songs view [Marco Pesenti Gritti]
+* Prelight stars in the rating columns [Xan Lopez]
+* Bugfixes  [Jorn Baayen, Olivier Martin, Marco Pesenti Gritti, Colin Walters, Christian Schaller]
+
+Overview of Changes in Rhythmbox 0.4
+====================================
+
+* Speeeed! [Jorn Baayen, Kristian Rietveld]
+* Lots of bugfixes [Jorn Baayen, Olivier Martin, Jan Arne Petersen, Xan Lopez, Marco Pesenti Gritti]
+* UI improvements [Jorn Baayen, Olivier Martin]
+* Improved song information dialog [Olivier Martin, Jorn Baayen]
+* Editable toolbar [Marco Pesenti Gritti]
+* Preferences window and visibility options [Jorn Baayen]
+* Library rewrite [Jorn Baayen, Olivier Martin, Kristian Rietveld]
+* Full DND Support (directories, files, songs in groups) [Olivier Martin, Jorn Baayen]
+* Support for searching is back [Olivier Martin, Jorn Baayen]
+* LIRC support [James Willcox]
+* Tray icon [Jorn Baayen]
+* Manual [Mark Finlay, Mark Humphreys, Luca Ferretti]
+* Translation updates
+* Rating songs support [Olivier Martin]
+* Columns visibility editing [Olivier Martin]
+* Play statistics [Mark Humphreys]
+
+Many translation, including:
+* Swedish [Christian Rose]
+* Italian [Luca Ferretti]
+* Korean [Changwoo Ryu]
+* Spanish [Xan Lopez]
+* Japanese [Norihiro UMEDA]
+* German [Christian Neumair, Christian Meyer]
+* Czech [Michal Bukovjan]
+* Norwegian (bokmål) [Kjartan Maraas]
+* Vietnamese [Pablo Saratxaga]
+* French [Christophe Merlet]
+* Russian [Nail Abdrahmanov]
+* Turkish [Fatih Demir]
+
+Overview of Changes in Rhythmbox 0.3
+====================================
+
+* Total rewrite [Jorn Baayen]
+* Danish translation [Kenneth Christiansen]
+* Swedish translation [Christian Rose]
+* Norwegian translation [Kjartan Maraas]
+* Italian translation [Luca Ferretti]
+* German translation [Christian Meyer]
+* French translation [Christophe Marlet]
+* Internationalization fixes [Kenneth Christiansen]
+* Volume slider controlling the system volume [Jeroen Zwartepoorte]
+* Ability to run uninstalled [Thomas Vander Stichele]
+* Song information dialog [Olivier Martin, Jorn Baayen]
+* Bugfixes [Jorn Baayen, Olivier Martin, Dennis Smit]
+
+Other contributors: Marco Pesenti Gritti
+
+Note that searching with the new library has not been implemented yet,
+and that the library is still rather buggy. Please don't file bugs on these.
+This is just an intermediate release to work with the new gstreamer.
+
+Also note that monitoring of the library directories has been disabled
+for this release due to instability problems.
+
+Overview of Changes in Rhythmbox 0.2.1
+======================================
+
+* Build fixes [Bastien Nocera]
+
+Overview of Changes in Rhythmbox 0.2
+====================================
+
+* Bugfixes [Seth Nickell, Jorn Baayen]
+* LCD widget [Jorn Baayen]
+* UI improvements [Seth Nickell]
+* Playlist columns configurable [Jorn Baayen]
+* Speed improvements [Seth Nickell, Jorn Baayen]
+* Searching [Seth Nickell, Jorn Baayen]
+* Smart Sorting of playlists [Jorn Baayen]
+* Shuffle/repeat [Jorn Baayen]
+* Splashscreen [Jakub Steiner, Olivier Martin]
+* Icons registered with the Gtk stock system [Jorn Baayen]
+* Statusbar [Jorn Baayen]
+* Proper support for "Various Artist" albums [Jorn Baayen]
+* Threaded song addition [Seth Nickell]
+* CORBA interface [Jorn Baayen]
+
+..and much more!
+
+Overview of Changes in Rhythmbox 0.1
+====================================
+
+* First release! [Jorn Baayen, Marco Pesenti Gritti, Bastien Nocera]

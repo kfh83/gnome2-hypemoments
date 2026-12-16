@@ -1,0 +1,2197 @@
+# #-#-#-#-#  vi.po (rhythmbox VERSION)  #-#-#-#-#
+# arch-tag: Rhythmbox Vietnamese translation
+# Copyright (C) 2002 Free Software Foundation, Inc.
+# pclouds <pclouds@vnlinux.org>, 2002-2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: rhythmbox VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-10-05 13:54-0400\n"
+"PO-Revision-Date: 2004-07-12 04:01+0700\n"
+"Last-Translator: pclouds <pclouds@vnlinux.org>\n"
+"Language-Team: GnomeVI <gnomevi-list@lists.sourceforge.net>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"#-#-#-#-#  vi.po (Monkey-media for Gnome v-2.1.x)  #-#-#-#-#\n"
+"#-#-#-#-#  vi.po (rhythmbox VERSION)  #-#-#-#-#\n"
+
+#: component/Rhythmbox_Nautilus_Context_Menu.server.in.in.h:1
+msgid "Add to Music Library"
+msgstr "Thêm vào Thư viện Âm nhạc"
+
+#: component/Rhythmbox_Nautilus_Context_Menu.server.in.in.h:2
+msgid "Nautilus context menu extension for Rhythmbox"
+msgstr "Phần mở rộng menu ngữ cảnh Nautilus cho Rhythmbox"
+
+#: component/Rhythmbox_Nautilus_Context_Menu.server.in.in.h:3
+msgid "Rhythmbox Nautilus Context Menu Item"
+msgstr ""
+
+#: data/GNOME_Rhythmbox.server.in.h:1
+msgid "Rhythmbox shell"
+msgstr "Rhythmbox shell"
+
+#: data/GNOME_Rhythmbox.server.in.h:2
+msgid "Rhythmbox shell factory"
+msgstr "Rhythmbox shell factory"
+
+#: data/glade/create-playlist.glade.h:1 data/glade/druid.glade.h:1
+#: data/glade/song-info.glade.h:1 data/glade/song-info-multiple.glade.h:1
+#: data/glade/station-new.glade.h:1 data/glade/station-properties.glade.h:1
+#: data/glade/uri.glade.h:1
+msgid "*"
+msgstr "*"
+
+#: data/glade/create-playlist.glade.h:2
+msgid "Add if any criteria are matched"
+msgstr "Thêm nếu thoả bất kỳ tiêu chuẩn nào"
+
+#: data/glade/create-playlist.glade.h:3
+msgid "Create automatically updating playlist where:"
+msgstr "Tạo playlist tự động cập nhật nơi:"
+
+#: data/glade/create-playlist.glade.h:4
+msgid "GB"
+msgstr "GB"
+
+#: data/glade/create-playlist.glade.h:5
+msgid "MB"
+msgstr "MB"
+
+#: data/glade/create-playlist.glade.h:6
+msgid "_Limit to: "
+msgstr "_Giới hạn: "
+
+#: data/glade/create-playlist.glade.h:7
+msgid "songs"
+msgstr "bài hát"
+
+#: data/glade/druid.glade.h:2
+msgid ""
+"Rhythmbox manages all of your music in a central music \"library\", so you "
+"can easily view, search, and organize it.\n"
+"In order to use this feature, you need to tell Rhythmbox where to find your "
+"music.  You may choose to skip this step; instead, you can add music to your "
+"library at any point later.\n"
+"Please choose one of the options below:"
+msgstr ""
+"Rhythmbox quản lý mọi bài nhạc của bạn trong một thư viện âm nhạc trung tâm "
+"\"Thư viện\", để bạn có thể dễ dàng xem, tìm, tổ chức nó.\n"
+"Để dùng tính năng này, bạn cần cho Rhythmbox biết nơi lưu các bài nhạc của "
+"bạn. Bạn có thể chọn bỏ qua bước này; bạn có thể thêm nhạc vào thư viện sau "
+"đó.\n"
+"Vui lòng chọn một trong những tuỳ chọn sau:"
+
+#: data/glade/druid.glade.h:5
+msgid "_Browse..."
+msgstr "_Duyệt..."
+
+#: data/glade/druid.glade.h:6
+msgid "_Enter location manually:"
+msgstr "_Nhập địa chỉ bằng tay:"
+
+#: data/glade/druid.glade.h:7
+msgid "_Path:"
+msgstr "Đường _dẫn:"
+
+#: data/glade/druid.glade.h:8
+msgid "_Skip this step"
+msgstr "_Bỏ qua bước này:"
+
+#: data/glade/general-prefs.glade.h:1 widgets/rb-entry-view.c:1224
+msgid "A_lbum"
+msgstr "A_lbum"
+
+#: data/glade/general-prefs.glade.h:2
+msgid "Track _number"
+msgstr "Số _track"
+
+#: data/glade/general-prefs.glade.h:3
+msgid "Visible Columns"
+msgstr "Cột hiển thị"
+
+#: data/glade/general-prefs.glade.h:4
+msgid "_Artist"
+msgstr "Nghệ _sĩ"
+
+#: data/glade/general-prefs.glade.h:5
+msgid "_Duration"
+msgstr "_Thời lượng"
+
+#: data/glade/general-prefs.glade.h:6
+msgid "_Genre"
+msgstr "_Loại"
+
+#: data/glade/general-prefs.glade.h:7
+msgid "_Last played"
+msgstr "Chơi lần _cuối"
+
+#: data/glade/general-prefs.glade.h:8
+msgid "_Play count"
+msgstr "Số _lần chơi"
+
+#: data/glade/general-prefs.glade.h:9 widgets/rb-entry-view.c:1175
+msgid "_Rating"
+msgstr "_Bình chọn"
+
+#: data/glade/library-prefs.glade.h:1
+msgid "Artists and albums"
+msgstr "Nghệ sĩ và album"
+
+#: data/glade/library-prefs.glade.h:2
+#, fuzzy
+msgid "Browser Views"
+msgstr "<b>Khung xem Trình duyệt</b>"
+
+#: data/glade/library-prefs.glade.h:3
+msgid "Genres and artists"
+msgstr "Loại và nghệ sĩ"
+
+#: data/glade/library-prefs.glade.h:4
+msgid "Genres, artists and albums"
+msgstr "Loại, nghệ sĩ và album"
+
+#: data/glade/load-failure.glade.h:1
+msgid "The following files couldn't be loaded:"
+msgstr "Những tập tin sau không thể được nạp:"
+
+#: data/glade/song-info.glade.h:2 data/glade/song-info-multiple.glade.h:2
+msgid "Automatically rate:"
+msgstr ""
+
+#: data/glade/song-info.glade.h:3
+msgid "Basic"
+msgstr "Cơ bản"
+
+#: data/glade/song-info.glade.h:4 data/glade/station-properties.glade.h:2
+msgid "Bitrate:"
+msgstr ""
+
+#: data/glade/song-info.glade.h:5
+msgid "Details"
+msgstr "Chi tiết"
+
+#: data/glade/song-info.glade.h:6
+msgid "Duration:"
+msgstr "Thời lượng:"
+
+#: data/glade/song-info.glade.h:7
+msgid "File name:"
+msgstr "Tên tập tin:"
+
+#: data/glade/song-info.glade.h:8
+msgid "Last played:"
+msgstr "Chơi lần cuối:"
+
+#: data/glade/song-info.glade.h:9
+#, fuzzy
+msgid "Location:"
+msgstr "Đị_a chỉ:"
+
+#: data/glade/song-info.glade.h:10
+msgid "Play count:"
+msgstr "Số lần chơi:"
+
+#: data/glade/song-info.glade.h:11 data/glade/song-info-multiple.glade.h:3
+msgid "_Album:"
+msgstr "_Album:"
+
+#: data/glade/song-info.glade.h:12 data/glade/song-info-multiple.glade.h:4
+msgid "_Artist:"
+msgstr "Nghệ _sĩ:"
+
+#: data/glade/song-info.glade.h:13 data/glade/song-info-multiple.glade.h:5
+#: data/glade/station-new.glade.h:2 data/glade/station-properties.glade.h:6
+#, fuzzy
+msgid "_Genre:"
+msgstr "Thể _loại: "
+
+#: data/glade/song-info.glade.h:14 data/glade/song-info-multiple.glade.h:6
+#: data/glade/station-properties.glade.h:8
+#, fuzzy
+msgid "_Rating:"
+msgstr "Đánh _giá: "
+
+#: data/glade/song-info.glade.h:15 data/glade/station-new.glade.h:4
+#: data/glade/station-properties.glade.h:9
+#, fuzzy
+msgid "_Title:"
+msgstr "_Tựa đề: "
+
+#: data/glade/song-info.glade.h:16
+msgid "_Track number:"
+msgstr "Số _track:"
+
+#: data/glade/station-new.glade.h:3
+msgid "_Location:"
+msgstr "Đị_a chỉ:"
+
+#: data/glade/station-properties.glade.h:3
+msgid "L_ocation:"
+msgstr "Đị_a chỉ:"
+
+#: data/glade/station-properties.glade.h:4
+#, fuzzy
+msgid "Play Count:"
+msgstr "Số lần chơi: "
+
+#: data/glade/station-properties.glade.h:5
+msgid "Wed, Jan 01, 1970 00:00:00 -0500"
+msgstr "Wed, Jan 01, 1970 00:00:00 -0500"
+
+#: data/glade/station-properties.glade.h:7
+msgid "_Last Played:"
+msgstr "Chơi lần _cuối:"
+
+#: data/glade/uri.glade.h:2
+msgid "Enter the _location (URI) of the file you would like to add:"
+msgstr "Nhập địa chỉ (_URI) của tập tin cần thêm:"
+
+#: data/glade/uri.glade.h:3
+msgid "Open from URI"
+msgstr "Mở từ URI"
+
+#: data/rhythmbox.desktop.in.h:1 shell/rb-shell.c:1385 shell/rb-shell.c:2056
+msgid "Music Player"
+msgstr "Bộ chơi nhạc"
+
+#: data/rhythmbox.desktop.in.h:2
+msgid "Play and organize your music collection"
+msgstr "Chơi nhạc và tổ chức các tập nhạc"
+
+#: data/ui/rhythmbox-audiocd-view.xml.in.h:1 data/ui/rhythmbox-ui.xml.h:21
+msgid "Deselect all songs"
+msgstr "Bỏ chọn mọi bài nhạc"
+
+#: data/ui/rhythmbox-audiocd-view.xml.in.h:2
+msgid "Eject Audio-CD"
+msgstr "Đẩy CD Audio"
+
+#: data/ui/rhythmbox-audiocd-view.xml.in.h:3 data/ui/rhythmbox-ui.xml.h:41
+msgid "Scroll the view to the currently playing song"
+msgstr "Cuộn khung xem tới bài đang chơi"
+
+#: data/ui/rhythmbox-audiocd-view.xml.in.h:4 data/ui/rhythmbox-ui.xml.h:42
+msgid "Select _All"
+msgstr "Chọn _Tất cả"
+
+#: data/ui/rhythmbox-audiocd-view.xml.in.h:5 data/ui/rhythmbox-ui.xml.h:43
+msgid "Select all songs"
+msgstr "Chọn _mọi bài nhạc"
+
+#: data/ui/rhythmbox-audiocd-view.xml.in.h:6 data/ui/rhythmbox-ui.xml.h:62
+msgid "_Edit"
+msgstr "_Hiệu chỉnh"
+
+#: data/ui/rhythmbox-audiocd-view.xml.in.h:7
+msgid "_Eject Audio-CD..."
+msgstr "Đẩ_y CD-Audio..."
+
+#: data/ui/rhythmbox-audiocd-view.xml.in.h:8 data/ui/rhythmbox-ui.xml.h:65
+msgid "_Jump to Playing Song"
+msgstr "_Nhảy tới bài đang chơi"
+
+#: data/ui/rhythmbox-audiocd-view.xml.in.h:9 data/ui/rhythmbox-ui.xml.h:79
+msgid "_View"
+msgstr "_Xem"
+
+#: data/ui/rhythmbox-ui.xml.h:1
+msgid "Add Lo_cation..."
+msgstr "Thêm Đị_a chỉ..."
+
+#: data/ui/rhythmbox-ui.xml.h:2
+msgid "Browse this album"
+msgstr ""
+
+#: data/ui/rhythmbox-ui.xml.h:3
+msgid "Browse this artist"
+msgstr ""
+
+#: data/ui/rhythmbox-ui.xml.h:4
+msgid "Browse this genre"
+msgstr ""
+
+#: data/ui/rhythmbox-ui.xml.h:5
+#, fuzzy
+msgid "Change the visibility of the browser"
+msgstr "Hiện/Ẩn trình duyệt thể loại"
+
+#: data/ui/rhythmbox-ui.xml.h:6
+msgid "Change the visibility of the main window"
+msgstr "Bật/tắt hiển thị cửa sổ chính"
+
+#: data/ui/rhythmbox-ui.xml.h:7
+msgid "Change the visibility of the source list"
+msgstr "Hiện/Ẩn danh sách nguồn"
+
+#: data/ui/rhythmbox-ui.xml.h:8
+msgid "Change the visibility of the statusbar"
+msgstr "Bật/tắt hiển thị thanh trạng thái"
+
+#: data/ui/rhythmbox-ui.xml.h:9
+#, fuzzy
+msgid "Change this automatic playlist"
+msgstr "Tạo Playlist Tự động"
+
+#: data/ui/rhythmbox-ui.xml.h:10
+msgid "Choose a location (URI) to be added to the library"
+msgstr "Chọn địa chỉ (URI) cần thêm vào thư viện"
+
+#: data/ui/rhythmbox-ui.xml.h:11
+msgid "Choose a playlist to be loaded"
+msgstr "Chọn playlist được nạp"
+
+#: data/ui/rhythmbox-ui.xml.h:12
+msgid "Choose files or a directory to be added to the library"
+msgstr "Chọn tập tin hoặc thư mục được thêm vào thư viện"
+
+#: data/ui/rhythmbox-ui.xml.h:13
+msgid "Copy selection"
+msgstr "Sao chép vùng chọn"
+
+#: data/ui/rhythmbox-ui.xml.h:14
+msgid "Create a new Internet Radio station"
+msgstr "Tạo Trạm Radio Internet mới"
+
+#: data/ui/rhythmbox-ui.xml.h:15
+msgid "Create a new automatically updating playlist"
+msgstr "Tạo Playlist cập nhật tự động mới"
+
+#: data/ui/rhythmbox-ui.xml.h:16
+msgid "Create a new playlist"
+msgstr "Lập lại playlist mới"
+
+#: data/ui/rhythmbox-ui.xml.h:17
+msgid "Cu_t"
+msgstr "Cắ_t"
+
+#: data/ui/rhythmbox-ui.xml.h:18
+msgid "Cut selection"
+msgstr "Cắt vùng chọn"
+
+#: data/ui/rhythmbox-ui.xml.h:19
+msgid "D_eselect All"
+msgstr "_Bỏ chọn tất cả"
+
+#: data/ui/rhythmbox-ui.xml.h:20
+msgid "Delete selection"
+msgstr "Xóa vùng chọn"
+
+#: data/ui/rhythmbox-ui.xml.h:22
+msgid "Display music player help"
+msgstr "Hiện trợ giúp bộ chơi nhạc"
+
+#: data/ui/rhythmbox-ui.xml.h:23
+msgid "Edit music player preferences"
+msgstr "Chỉnh Thông số bộ chơi nhạc"
+
+#: data/ui/rhythmbox-ui.xml.h:24
+msgid "Extract and import songs from a CD"
+msgstr "Xuất và nhập nhạc từ CD"
+
+#: data/ui/rhythmbox-ui.xml.h:25
+msgid "Import Lo_cation..."
+msgstr "_Nhập địa chỉ..."
+
+#: data/ui/rhythmbox-ui.xml.h:26
+msgid "Import _Audio CD..."
+msgstr "Nhập _Audio CD..."
+
+#: data/ui/rhythmbox-ui.xml.h:27
+msgid "Make the main window smaller"
+msgstr "Thu nhỏ cửa sổ"
+
+#: data/ui/rhythmbox-ui.xml.h:28
+msgid "New _Automatic Playlist..."
+msgstr "Playlist _tự động mới..."
+
+#: data/ui/rhythmbox-ui.xml.h:29
+msgid "New _Internet Radio Station"
+msgstr "Trạm Radio _Internet mới"
+
+#: data/ui/rhythmbox-ui.xml.h:30
+#, fuzzy
+msgid "P_laylist"
+msgstr "_Playlist mới..."
+
+#: data/ui/rhythmbox-ui.xml.h:31
+msgid "P_revious"
+msgstr "T_rước"
+
+#: data/ui/rhythmbox-ui.xml.h:32
+msgid "Paste selection"
+msgstr "Dán vùng chọn"
+
+#: data/ui/rhythmbox-ui.xml.h:33
+msgid "Pause playing"
+msgstr "Tạm dừng chơi"
+
+#: data/ui/rhythmbox-ui.xml.h:34 shell/rb-statusbar.c:238
+msgid "Play first song again after all songs are played"
+msgstr "Chơi bài đầu tiên lần nữa sau khi chơi mọi bài"
+
+#: data/ui/rhythmbox-ui.xml.h:35 shell/rb-statusbar.c:233
+msgid "Play songs in a random order"
+msgstr "Chơi nhạc theo thứ tự ngẫu nhiên"
+
+#: data/ui/rhythmbox-ui.xml.h:36
+msgid "Prefere_nces"
+msgstr "_Tuỳ thích"
+
+#: data/ui/rhythmbox-ui.xml.h:37
+#, fuzzy
+msgid "Quit the music player"
+msgstr "Đóng bộ chơi nhạc"
+
+#: data/ui/rhythmbox-ui.xml.h:38
+msgid "Repea_t"
+msgstr "_Lặp"
+
+#: data/ui/rhythmbox-ui.xml.h:39
+#, fuzzy
+msgid "S_tatusbar"
+msgstr "Thanh t_rạng thái"
+
+#: data/ui/rhythmbox-ui.xml.h:40
+msgid "Save a playlist to a file"
+msgstr "Lưu playlist vào tập tin"
+
+#: data/ui/rhythmbox-ui.xml.h:44
+msgid "Set the browser to view only this album"
+msgstr ""
+
+#: data/ui/rhythmbox-ui.xml.h:45
+msgid "Set the browser to view only this artist"
+msgstr ""
+
+#: data/ui/rhythmbox-ui.xml.h:46
+msgid "Set the browser to view only this genre"
+msgstr ""
+
+#: data/ui/rhythmbox-ui.xml.h:47
+msgid "Show information about the music player"
+msgstr "Hiện thông tin về bộ chơi nhạc"
+
+#: data/ui/rhythmbox-ui.xml.h:48
+msgid "Show information on the selected song"
+msgstr "Hiện thông tin về bản nhạc được chọn"
+
+#: data/ui/rhythmbox-ui.xml.h:49
+msgid "Source _List"
+msgstr "_Danh sách nguồn"
+
+#: data/ui/rhythmbox-ui.xml.h:50 shell/rb-shell-player.c:1578
+msgid "Start playing"
+msgstr "Bắt đầu chơi"
+
+#: data/ui/rhythmbox-ui.xml.h:51
+#, fuzzy
+msgid "Start playing the next song"
+msgstr "Bắt đầu chơi những bài được chọn"
+
+#: data/ui/rhythmbox-ui.xml.h:52
+#, fuzzy
+msgid "Start playing the previous song"
+msgstr "Chơi bài trước đó"
+
+#: data/ui/rhythmbox-ui.xml.h:53
+msgid "Stop playing"
+msgstr "Ngừng chơi"
+
+#: data/ui/rhythmbox-ui.xml.h:54
+msgid "_About"
+msgstr "_Giới thiệu"
+
+#: data/ui/rhythmbox-ui.xml.h:55
+msgid "_Add to Library..."
+msgstr "_Thêm vào thư viện..."
+
+#: data/ui/rhythmbox-ui.xml.h:56
+msgid "_Browser"
+msgstr "_Bộ duyệt"
+
+#: data/ui/rhythmbox-ui.xml.h:57
+msgid "_Contents"
+msgstr "_Nội dung"
+
+#: data/ui/rhythmbox-ui.xml.h:58
+msgid "_Control"
+msgstr "Điều _khiển"
+
+#: data/ui/rhythmbox-ui.xml.h:59
+msgid "_Copy"
+msgstr "_Chép"
+
+#: data/ui/rhythmbox-ui.xml.h:60
+msgid "_Cut"
+msgstr "_Cắt"
+
+#: data/ui/rhythmbox-ui.xml.h:61
+msgid "_Delete"
+msgstr "_Xóa"
+
+#: data/ui/rhythmbox-ui.xml.h:63
+msgid "_Help"
+msgstr "Trợ _giúp"
+
+#: data/ui/rhythmbox-ui.xml.h:64
+#, fuzzy
+msgid "_Import Folder..."
+msgstr "_Nhập thư mục..."
+
+#: data/ui/rhythmbox-ui.xml.h:66
+msgid "_Load from file..."
+msgstr "_Nạp từ tập tin..."
+
+#: data/ui/rhythmbox-ui.xml.h:67
+msgid "_Music"
+msgstr "_Nhạc"
+
+#: data/ui/rhythmbox-ui.xml.h:68
+msgid "_New Playlist..."
+msgstr "_Playlist mới..."
+
+#: data/ui/rhythmbox-ui.xml.h:69
+msgid "_Next"
+msgstr "_Kế"
+
+#: data/ui/rhythmbox-ui.xml.h:70
+msgid "_Paste"
+msgstr "_Dán"
+
+#: data/ui/rhythmbox-ui.xml.h:71 shell/rb-shell-player.c:1579
+msgid "_Play"
+msgstr "_Chơi"
+
+#: data/ui/rhythmbox-ui.xml.h:72
+msgid "_Properties"
+msgstr "_Thuộc tính"
+
+#: data/ui/rhythmbox-ui.xml.h:73
+msgid "_Quit"
+msgstr "T_hoát"
+
+#: data/ui/rhythmbox-ui.xml.h:74
+msgid "_Remove"
+msgstr "_Loại bỏ"
+
+#: data/ui/rhythmbox-ui.xml.h:75
+msgid "_Save to file..."
+msgstr "_Lưu vào tập tin..."
+
+#: data/ui/rhythmbox-ui.xml.h:76
+msgid "_Show Window"
+msgstr "_Hiện cửa sổ"
+
+#: data/ui/rhythmbox-ui.xml.h:77 shell/rb-statusbar.c:230
+msgid "_Shuffle"
+msgstr "_Xáo trộn"
+
+#: data/ui/rhythmbox-ui.xml.h:78
+msgid "_Small Display"
+msgstr "_Hiển thị nhỏ"
+
+#: iradio/rb-new-station-dialog.c:144
+msgid "New Internet Radio Station"
+msgstr "Trạm Radio Internet mới"
+
+#: iradio/rb-new-station-dialog.c:182
+#: iradio/rb-station-properties-dialog.c:460
+#: metadata/monkey-media/monkey-media-stream-info.c:404
+#: metadata/monkey-media/monkey-media-stream-info.c:420
+#: metadata/monkey-media/monkey-media-stream-info.c:667
+#: rhythmdb/rhythmdb.c:767 sources/rb-ipod-source.c:175
+#: sources/rb-iradio-source.c:266 sources/rb-iradio-source.c:267
+#: sources/rb-iradio-source.c:268 sources/rb-playlist-source.c:394
+#: widgets/rb-entry-view.c:957 widgets/rb-entry-view.c:984
+#: widgets/rb-song-info.c:774 widgets/rb-song-info.c:801
+msgid "Unknown"
+msgstr "Không rõ"
+
+#: iradio/rb-new-station-dialog.c:309 rhythmdb/rhythmdb-property-model.c:372
+msgid "All"
+msgstr "Tất cả"
+
+#: iradio/rb-station-properties-dialog.c:173 widgets/rb-song-info.c:751
+#, c-format
+msgid "%s Properties"
+msgstr "Thuộc tính %s"
+
+#: iradio/rb-station-properties-dialog.c:358
+#, c-format
+msgid "Properties for %s"
+msgstr "Thuộc tính cho %s"
+
+#: lib/disclosure-widget.c:300
+msgid "Expander Size"
+msgstr ""
+
+#: lib/disclosure-widget.c:301
+msgid "Size of the expander arrow"
+msgstr ""
+
+#: lib/eel-gconf-extensions.c:67
+#, c-format
+msgid ""
+"GConf error:\n"
+"  %s"
+msgstr ""
+"Lỗi GConf:\n"
+"  %s"
+
+#: lib/eggtrayicon.c:120
+msgid "Orientation"
+msgstr "Hướng"
+
+#: lib/eggtrayicon.c:121
+msgid "The orientation of the tray."
+msgstr "Hướng của khay."
+
+#: lib/rb-file-helpers.c:77
+#, c-format
+msgid "Failed to find %s"
+msgstr "Không tìm được %s"
+
+#: lib/rb-file-helpers.c:102
+#, c-format
+msgid "%s exists, please move it out of the way."
+msgstr "%s đã có rồi, vui lòng chuyển nó ra."
+
+#: lib/rb-file-helpers.c:105
+#, c-format
+msgid "Failed to create directory %s."
+msgstr "Lỗi tạo thư mục %s."
+
+#: lib/rb-playlist.c:217
+#, c-format
+msgid "Couldn't write playlist: %s"
+msgstr "Không thể ghi playlist: %s"
+
+#: lib/rb-playlist.c:250
+#, fuzzy, c-format
+msgid "Couldn't open playlist: %s"
+msgstr "Không thể ghi playlist: %s"
+
+#: metadata/monkey-media/monkey-media-stream-info.c:310
+#, fuzzy, c-format
+msgid "Unsupported MIME type %s"
+msgstr "Kiểu MIME không hỗ trợ"
+
+#: metadata/monkey-media/monkey-media-stream-info.c:315
+msgid "Unknown file type"
+msgstr "Loại tập tin lạ"
+
+#: metadata/monkey-media/monkey-media-stream-info.c:386
+#, c-format
+msgid "Track %.2d"
+msgstr "Rãnh %.2d"
+
+#: metadata/monkey-media/monkey-media-stream-info.c:751
+#: metadata/monkey-media/monkey-media-stream-info.c:816
+msgid "No TRM ID for this song"
+msgstr "Không có TRM ID cho bài này"
+
+#: metadata/monkey-media/monkey-media-stream-info.c:767
+#: metadata/monkey-media/monkey-media-stream-info.c:831
+msgid "No information for this song found"
+msgstr "Không thấy thông tin về bài này"
+
+#: metadata/monkey-media/stream-info-impl/audiocd-stream-info-impl.c:166
+msgid "Invalid track number"
+msgstr "Số rãnh không hợp lệ"
+
+#: metadata/monkey-media/stream-info-impl/audiocd-stream-info-impl.c:270
+msgid "Audio CD track"
+msgstr "Rãnh Audio CD"
+
+#: metadata/monkey-media/stream-info-impl/flac-stream-info-impl.c:197
+#: metadata/monkey-media/stream-info-impl/flac-stream-info-impl.c:266
+#: metadata/monkey-media/stream-info-impl/mp3-stream-info-impl.c:172
+#: metadata/monkey-media/stream-info-impl/vorbis-stream-info-impl.c:167
+msgid "Failed to open file for reading"
+msgstr "Không mở được tập tin để đọc"
+
+#: metadata/monkey-media/stream-info-impl/flac-stream-info-impl.c:249
+msgid "Error decoding FLAC file"
+msgstr "Lỗi giải mã tập tin FLAC"
+
+#: metadata/monkey-media/stream-info-impl/flac-stream-info-impl.c:759
+msgid "FLAC"
+msgstr "FLAC"
+
+#: metadata/monkey-media/stream-info-impl/mp3-stream-info-impl.c:183
+msgid "Failed to gather information about the file"
+msgstr "Lỗi thu thập thông tin về tập tin"
+
+#: metadata/monkey-media/stream-info-impl/mp3-stream-info-impl.c:588
+#, c-format
+msgid "MPEG %d Layer III"
+msgstr "MPEG %d Layer III"
+
+#: metadata/monkey-media/stream-info-impl/mp3-stream-info-impl.c:590
+msgid "MPEG 2.5 Layer III"
+msgstr "MPEG 2.5 Layer III"
+
+#: metadata/monkey-media/stream-info-impl/mp4-stream-info-impl.c:163
+msgid "Failed to recognise filetype"
+msgstr "Lỗi xác định loại tập tin"
+
+#: metadata/monkey-media/stream-info-impl/mp4-stream-info-impl.c:201
+msgid "Failed to find an audio track"
+msgstr "Lỗi tìm audio track"
+
+#: metadata/monkey-media/stream-info-impl/mp4-stream-info-impl.c:438
+msgid "MPEG-4 audio (MPEG-4 AAC)"
+msgstr "Nhạc MPEG-4 (MPEG-4 AAC)"
+
+#: metadata/monkey-media/stream-info-impl/vorbis-stream-info-impl.c:180
+msgid "Failed to seek file"
+msgstr "Không tìm kiếm được tập tin"
+
+#: metadata/monkey-media/stream-info-impl/vorbis-stream-info-impl.c:194
+msgid "Failed to open file as Ogg Vorbis"
+msgstr "Không mở được tập tin theo Ogg Vorbis"
+
+#: metadata/monkey-media/stream-info-impl/vorbis-stream-info-impl.c:546
+msgid "Ogg Vorbis"
+msgstr "Ogg Vorbis"
+
+#: metadata/rb-metadata-gst.c:340
+#, c-format
+msgid "There is no plugin installed to handle a %s file."
+msgstr ""
+
+#: metadata/rb-metadata-gst.c:575 metadata/rb-metadata-gst.c:696
+#: player/rb-player-gst.c:580
+#, c-format
+msgid "Failed to create %s element; check your installation"
+msgstr "Lỗi tạo phần tử %s; hãy kiểm tra lại bản cài đặt"
+
+#: metadata/rb-metadata-mm.c:219
+msgid "Operation not supported"
+msgstr ""
+
+#: player/rb-player-gst.c:426 player/rb-player-gst.c:638
+#: player/rb-player-gst.c:648
+#, fuzzy
+msgid "Could not start pipeline playing"
+msgstr "Lỗi phân tích playlist"
+
+#: player/rb-player-gst.c:546
+msgid "Could not create audio output element; check your settings"
+msgstr "Lỗi tạo phần tử đầu vào âm thanh; hãy kiểm tra lại bản cài đặt"
+
+#: player/rb-player-gst.c:603
+msgid "Couldn't initialize scheduler.  Did you run gst-register?"
+msgstr ""
+
+#: player/rb-player-gst.c:675
+#, fuzzy
+msgid "Could not pause playback"
+msgstr "Lỗi phân tích playlist"
+
+#: player/rb-player-gst.c:685
+msgid "Could not close output sink"
+msgstr ""
+
+#: player/rb-player-gst.c:731
+msgid "No AudioCD support; check your settings"
+msgstr "Không hỗ trợ AudioCD; hãy kiểm tra lại bản cài đặt"
+
+#: player/rb-player-gst.c:790
+#, fuzzy
+msgid "Failed to close audio output sink"
+msgstr "Lỗi tìm audio track"
+
+#: player/rb-player-xine.c:354
+msgid "Failed to set up an audio driver; check your installation"
+msgstr "Lỗi thiết lập trình điều khiển âm thanh; hãy kiểm tra lại bản cài đặt"
+
+#: player/rb-player-xine.c:454
+#, c-format
+msgid "No input plugin available for %s; check your installation."
+msgstr "Hiện không có input plugin cho %s; hãy kiểm tra việc cài đặt."
+
+#: player/rb-player-xine.c:463
+#, c-format
+msgid "No demux plugin available for %s; check your installation."
+msgstr "Hiện không có demux plugin cho %s; hãy kiểm tra việc cài đặt."
+
+#: player/rb-player-xine.c:472
+#, c-format
+msgid "Demuxing for %s failed; check your installation."
+msgstr "Demuxing cho %s lỗi; hãy kiểm tra việc cài đặt."
+
+#: player/rb-player-xine.c:480
+msgid "Internal error; check your installation."
+msgstr "Lỗi nội bộ, hãy kiểm tra việc cài đặt."
+
+#: player/rb-player-xine.c:488
+#, c-format
+msgid "Audio of %s not handled; check your installation."
+msgstr "Audio của %s không được xử lý; hãy kiểm tra việc cài đặt."
+
+#: rhythmdb/rhythmdb.c:845
+#, fuzzy
+msgid "<invalid filename>"
+msgstr "Chế độ sai"
+
+#: rhythmdb/rhythmdb.c:1468 widgets/rb-entry-view.c:923
+#: widgets/rb-song-info.c:954
+msgid "Never"
+msgstr "Không bao giờ"
+
+#: rhythmdb/rhythmdb.c:1470
+msgid "%Y-%m-%d %H:%M"
+msgstr "%d-%m-%Y %H:%M"
+
+#: rhythmdb/rhythmdb.c:2197
+msgid "Loading songs..."
+msgstr "Đang nạp nhạc..."
+
+#: rhythmdb/rhythmdb.c:2199
+msgid "Refreshing songs..."
+msgstr "Đang cập nhật nhạc..."
+
+#: rhythmdb/rhythmdb.c:2216
+#, c-format
+msgid "%d song"
+msgid_plural "%d songs"
+msgstr[0] "%d bài nhạc"
+msgstr[1] "%d bài nhạc"
+
+#: rhythmdb/rhythmdb.c:2223
+#, c-format
+msgid "%ld minute"
+msgid_plural "%ld minutes"
+msgstr[0] "%ld phút"
+msgstr[1] "%ld phút"
+
+#: rhythmdb/rhythmdb.c:2224 rhythmdb/rhythmdb.c:2234
+#, c-format
+msgid "%ld hour"
+msgid_plural "%ld hours"
+msgstr[0] "%ld giờ"
+msgstr[1] "%ld giờ"
+
+#: rhythmdb/rhythmdb.c:2225
+#, fuzzy, c-format
+msgid "%ld day"
+msgid_plural "%ld days"
+msgstr[0] "%.1f ngày"
+msgstr[1] "%.1f ngày"
+
+#. Translators: the format is "X days, X hours and X minutes"
+#: rhythmdb/rhythmdb.c:2229
+#, fuzzy, c-format
+msgid "%s, %s and %s"
+msgstr "%s, %s"
+
+#. Translators: the format is "X hours and X minutes"
+#: rhythmdb/rhythmdb.c:2237
+#, fuzzy, c-format
+msgid "%s and %s"
+msgstr "%s - %s"
+
+#: shell/main.c:96
+msgid "Print the playing song and exit"
+msgstr "Hiện bài nhạc đang chơi rồi thoát"
+
+#: shell/main.c:97
+msgid "Print the playing song URI and exit"
+msgstr "Hiện URI bài nhạc đang chơi rồi thoát"
+
+#: shell/main.c:99
+msgid "Print the playing song length in seconds and exit"
+msgstr "Hiện thời lượng bài nhạc đang chơi tính theo giây rồi thoát"
+
+#: shell/main.c:100
+msgid "Print the current elapsed time of playing song and exit"
+msgstr "Hiện khoảng thời gian bài nhạc đã chơi rồi thoát"
+
+#: shell/main.c:101
+msgid "Seek to the specified time in playing song if possible and exit"
+msgstr ""
+"Nhảy tới thời điểm xác định trong bài nhạc đang chơi nếu có thể rồi thoát"
+
+#: shell/main.c:103
+msgid "Toggle play/pause mode"
+msgstr "Bật tắt chế độ chơi/tạm dừng"
+
+#: shell/main.c:104
+#, fuzzy
+msgid "Focus the running player"
+msgstr "Đóng bộ chơi nhạc"
+
+#: shell/main.c:105
+msgid "Jump to previous song"
+msgstr "Về bài trước đó"
+
+#: shell/main.c:106
+msgid "Jump to next song"
+msgstr "Tới bài kế tiếp"
+
+#: shell/main.c:107
+msgid "Turn up volume"
+msgstr ""
+
+#: shell/main.c:108
+msgid "Turn down volume"
+msgstr ""
+
+#: shell/main.c:109
+msgid "Toggle muting"
+msgstr ""
+
+#: shell/main.c:110
+msgid "Increase rating"
+msgstr ""
+
+#: shell/main.c:111
+msgid "Decrease rating"
+msgstr ""
+
+#: shell/main.c:113
+msgid "Toggle shuffling"
+msgstr ""
+
+#: shell/main.c:115
+msgid "Enable debugging code"
+msgstr "Bật mã debug"
+
+#: shell/main.c:116
+#, fuzzy
+msgid "Do not update the library"
+msgstr "Không đăng ký shell"
+
+#: shell/main.c:117
+msgid "Do not register the shell"
+msgstr "Không đăng ký shell"
+
+#: shell/main.c:118
+msgid "Don't save any data permanently (implies --no-registration)"
+msgstr "Không lưu bất kỳ dữ liệu nào bền vững (ngầm định --no-registration)"
+
+#: shell/main.c:119
+msgid "Path for database file to use"
+msgstr ""
+
+#: shell/main.c:120
+msgid "Quit Rhythmbox"
+msgstr "Thoát khỏi RhythmBox"
+
+#: shell/main.c:143 widgets/rb-druid.c:218
+msgid "Rhythmbox"
+msgstr "Rhythmbox"
+
+#: shell/main.c:255 shell/main.c:264
+#, c-format
+msgid "An exception occured '%s'"
+msgstr "Xảy ra lỗi ngoại lệ '%s'"
+
+#: shell/main.c:328
+#, fuzzy, c-format
+msgid ""
+"Failed to activate the shell:\n"
+"%s"
+msgstr "Lỗi đăng ký shell: %s\n"
+
+#: shell/rb-play-order.c:228
+#, fuzzy
+msgid "Linear"
+msgstr "Thư viện"
+
+#: shell/rb-play-order.c:229
+msgid "Linear looping"
+msgstr ""
+
+#: shell/rb-play-order.c:230
+msgid "Shuffle"
+msgstr "Xáo trộn"
+
+#: shell/rb-play-order.c:231
+msgid "Random with equal weights"
+msgstr ""
+
+#: shell/rb-play-order.c:232
+msgid "Random by time since last play"
+msgstr ""
+
+#: shell/rb-play-order.c:233
+msgid "Random by rating"
+msgstr ""
+
+#: shell/rb-play-order.c:234
+msgid "Random by time since last play and rating"
+msgstr ""
+
+#: shell/rb-playlist-manager.c:476 shell/rb-shell-player.c:871
+msgid "Couldn't parse playlist"
+msgstr "Lỗi phân tích playlist"
+
+#: shell/rb-playlist-manager.c:795
+msgid "Load playlist"
+msgstr "Nạp playlist"
+
+#: shell/rb-playlist-manager.c:836
+msgid "Save playlist"
+msgstr "Lưu playlist"
+
+#: shell/rb-shell-player.c:445
+#, c-format
+msgid "Failed to create the player: %s"
+msgstr "Lỗi tạo bộ chơi nhạc: %s"
+
+#: shell/rb-shell-player.c:513
+#, fuzzy
+msgid "Play previous song"
+msgstr "Chơi bài trước đó"
+
+#: shell/rb-shell-player.c:542
+#, fuzzy
+msgid "Play next song"
+msgstr "Chơi bài kế tiếp"
+
+#: shell/rb-shell-player.c:562
+msgid "Change the music volume"
+msgstr "Thay đổi âm lượng"
+
+#: shell/rb-shell-player.c:844
+#, c-format
+msgid "Opening %s..."
+msgstr "Đang mở %s..."
+
+#: shell/rb-shell-player.c:1570
+msgid "Pause playback"
+msgstr "Tạm dừng chơi"
+
+#: shell/rb-shell-player.c:1571
+msgid "_Pause"
+msgstr "_Tạm dừng"
+
+#: shell/rb-shell-player.c:1586
+#, fuzzy
+msgid "Stop playback"
+msgstr "Bắt đầu chơi"
+
+#: shell/rb-shell-player.c:1587
+msgid "_Stop"
+msgstr "_Dừng"
+
+#: shell/rb-shell-player.c:1915
+msgid "Unexpected end of stream!"
+msgstr "Hết bất ngờ!"
+
+#: shell/rb-shell-preferences.c:177
+msgid "Music Player Preferences"
+msgstr "Thông số bộ chơi nhạc"
+
+#: shell/rb-shell-preferences.c:225
+msgid "General"
+msgstr "Chung"
+
+#: shell/rb-shell.c:869
+#, c-format
+msgid "Unable to parse URI \"%s\"\n"
+msgstr "Không thể phân tích URI \"%s\"\n"
+
+#: shell/rb-shell.c:1119
+msgid "Whether the main window is visible"
+msgstr "Hiển thị cửa sổ chính hay không"
+
+#: shell/rb-shell.c:1124
+msgid "Whether shuffle is enabled"
+msgstr "Cho phép trộn bài hay không"
+
+#: shell/rb-shell.c:1129
+#, fuzzy
+msgid "Whether repeat is enabled"
+msgstr "Cho phép trộn bài hay không"
+
+#: shell/rb-shell.c:1134
+msgid "Properties for the current song"
+msgstr "Thuộc tính cho bài nhạc hiện thời"
+
+#: shell/rb-shell.c:1656
+#, fuzzy, c-format
+msgid ""
+"Failed to register the shell: %s\n"
+"This probably means that you installed Rhythmbox in a different prefix than "
+"bonobo-activation; this warning is harmless, but IPC will not work."
+msgstr ""
+"Lỗi đăng ký Rhythmbox với bonobo activation:\n"
+"Có lẽ do bạn cài đặt Rhythmbox với prefix khác\n"
+"prefix của bonobo-activation; cảnh báo này không\n"
+"gây hại gì, nhưng IPC sẽ không hoạt động.\n"
+
+#: shell/rb-shell.c:2031 shell/rb-tray-icon.c:227 widgets/rb-header.c:581
+msgid "Not playing"
+msgstr "Không chơi"
+
+#. Translators: the first %s is substituted by the song name, the second one is the elapsed and total time
+#: shell/rb-shell.c:2034
+#, fuzzy, c-format
+msgid ""
+"%s\n"
+"Paused, %s"
+msgstr ""
+"%s\n"
+"Tạm ngừng"
+
+#. Translators: the first %s is substituted by the song name, the second one is the elapsed and total time
+#: shell/rb-shell.c:2038
+#, fuzzy, c-format
+msgid ""
+"%s\n"
+"%s"
+msgstr "%s, %s"
+
+#. Translators: %s is the song name
+#: shell/rb-shell.c:2072
+#, c-format
+msgid "%s (Paused)"
+msgstr "%s (tạm ngừng)"
+
+#: shell/rb-shell.c:2140
+msgid "translator_credits"
+msgstr "Nguyễn Thái Ngọc Duy"
+
+#: shell/rb-shell.c:2149
+msgid "Maintainers:"
+msgstr "Người quản lý:"
+
+#: shell/rb-shell.c:2152
+msgid "Former Maintainers:"
+msgstr "Người quản lý trước đây:"
+
+#: shell/rb-shell.c:2155
+msgid "Contributors:"
+msgstr "Người đóng góp:"
+
+#: shell/rb-shell.c:2157
+msgid "Music management and playback software for GNOME."
+msgstr "Phần mềm quản lý và chơi nhạc cho GNOME."
+
+#: shell/rb-shell.c:2338
+msgid "Choose Files or Directory"
+msgstr "Chọn thư mục hoặc tập tin"
+
+#: shell/rb-shell.c:2384
+msgid "To extract CDs you must install the Sound Juicer package."
+msgstr "Để trích CD bạn phải cài đặt gói Sound Juicer."
+
+#: shell/rb-shell.c:2391
+#, c-format
+msgid "Couldn't run sound-juicer: %s"
+msgstr "Không thể chạy sound-juicer: %s"
+
+#: shell/rb-source-header.c:183
+msgid "Filter music display by genre, artist, album, or title"
+msgstr "Lọc hiển thị nhạc theo loại, nghệ sĩ, album, hoặc tựa đề"
+
+#: shell/rb-source-header.c:190
+msgid "Show _Browser"
+msgstr "_Hiện Bộ duyệt"
+
+#: shell/rb-source-header.c:191
+msgid "Hide _Browser"
+msgstr "Ẩ_n Bộ duyệt"
+
+#: shell/rb-statusbar.c:235
+#, fuzzy
+msgid "_Repeat"
+msgstr "_Lặp"
+
+#: shell/rb-statusbar.c:442
+msgid "Buffering..."
+msgstr ""
+
+#: sources/itunesdb.c:447
+msgid "Master-PL"
+msgstr ""
+
+#: sources/itunesdb.c:449
+#, fuzzy
+msgid "Playlist"
+msgstr "Lưu playlist"
+
+#: sources/itunesdb.c:801
+#, fuzzy, c-format
+msgid "Error reading \"%s\".\n"
+msgstr "Lỗi đọc tên tập tin: %s"
+
+#: sources/itunesdb.c:809
+#, c-format
+msgid "\"%s\" is not a valid iPod database.\n"
+msgstr ""
+
+#: sources/itunesdb.c:1049 sources/itunesdb.c:1704
+#, fuzzy, c-format
+msgid "Could not open \"%s\" file for reading.\n"
+msgstr "Không mở được tập tin để đọc"
+
+#: sources/itunesdb.c:1556 sources/itunesdb.c:1711
+#, fuzzy, c-format
+msgid "Could not open \"%s\" file for writing.\n"
+msgstr "Không mở được tập tin để đọc"
+
+#. an error occured
+#: sources/itunesdb.c:1568
+#, c-format
+msgid "Error renaming '%s' to '%s' (%s).\n"
+msgstr ""
+
+#. error -- not end of file!
+#: sources/itunesdb.c:1724
+#, fuzzy, c-format
+msgid "Error reading file \"%s\".\n"
+msgstr "Lỗi đọc tên tập tin: %s"
+
+#: sources/itunesdb.c:1736
+#, fuzzy, c-format
+msgid "Error writing PC file \"%s\".\n"
+msgstr "Lỗi đọc tên tập tin: %s"
+
+#: sources/rb-ipod-source.c:117
+msgid "iPod"
+msgstr ""
+
+#: sources/rb-iradio-source.c:340 sources/rb-library-source.c:513
+#: widgets/rb-query-creator.c:56
+msgid "Genre"
+msgstr "Loại"
+
+#: sources/rb-iradio-source.c:421
+#, fuzzy
+msgid "Radio"
+msgstr "iradio"
+
+#: sources/rb-iradio-source.c:590
+#, fuzzy, c-format
+msgid "%d station"
+msgid_plural "%d stations"
+msgstr[0] "%d bài nhạc"
+msgstr[1] "%d bài nhạc"
+
+#: sources/rb-library-source.c:527 widgets/rb-query-creator.c:54
+msgid "Artist"
+msgstr "Nghệ sĩ"
+
+#: sources/rb-library-source.c:541 widgets/rb-query-creator.c:55
+msgid "Album"
+msgstr "Album"
+
+#: sources/rb-library-source.c:649
+msgid "Library"
+msgstr "Thư viện"
+
+#: sources/rb-library-source.c:1192
+msgid "Add Location"
+msgstr "Thêm Địa chỉ"
+
+#: sources/rb-playlist-source.c:271 widgets/rb-entry-view.c:1193
+msgid "Tra_ck"
+msgstr "Tra_ck"
+
+#: sources/rb-source.c:528
+msgid "No properties available."
+msgstr "Không có thuộc tính."
+
+#: sources/rb-source.c:611
+msgid "This source does not support drag and drop."
+msgstr "Nguồn không hỗ trợ kéo thả."
+
+#: sources/rb-sourcelist.c:195
+msgid "_Source"
+msgstr "_Nguồn"
+
+#: widgets/rb-cell-renderer-pixbuf.c:109
+msgid "Pixbuf Object"
+msgstr "Đối tượng Pixbuf"
+
+#: widgets/rb-cell-renderer-pixbuf.c:110
+msgid "The pixbuf to render."
+msgstr "Pixbuf để vẽ."
+
+#: widgets/rb-druid.c:239
+msgid "Welcome to Rhythmbox"
+msgstr "Chào mừng Sử dụng RhythmBox"
+
+#: widgets/rb-druid.c:243
+msgid ""
+"Rhythmbox is the GNOME music player that lets you do everything: play your "
+"music files, listen to Internet Radio, import music from CDs, and much "
+"more.\n"
+"\n"
+"This assistant will help you get started by asking you some simple questions."
+msgstr ""
+"Rhythmbox là Bộ chơi nhạc GNOME, cho phép bạn làm mọi thứ: chơi nhạc, nghe "
+"Radio Internet, nhập nhạc từ CD, và còn nhiều nữa.\n"
+"\n"
+"Phần này sẽ giúp bạn bắt đầu bằng cách hỏi bạn vài câu hỏi đơn giản."
+
+#: widgets/rb-druid.c:249
+msgid "Music library setup"
+msgstr "Thiết lập Thư viện Âm nhạc"
+
+#: widgets/rb-druid.c:258
+msgid "Finish"
+msgstr "Hoàn tất"
+
+#: widgets/rb-druid.c:260
+#, fuzzy
+msgid ""
+"You are now ready to start Rhythmbox.\n"
+"\n"
+"Remember that you may add music to the library using \"Music\" then \"Import "
+"Folder\", or by importing it from CDs."
+msgstr ""
+"Bạn đã sẵn sàng khởi động Rhythmbox.\n"
+"\n"
+"Hãy nhớ rằng bạn có thể thêm nhạc vào thư viện dùng \"Tổ chức\" và sau đó "
+"\"Thêm vào thư viện\", hoặc nhập từ CD."
+
+#: widgets/rb-druid.c:318
+#, c-format
+msgid "Error reading filename: %s"
+msgstr "Lỗi đọc tên tập tin: %s"
+
+#: widgets/rb-druid.c:333
+msgid "Choose a directory"
+msgstr "Chọn thư mục"
+
+#: widgets/rb-entry-view.c:959 widgets/rb-header.c:873
+#, fuzzy, c-format
+msgid "%d:%02d"
+msgstr "- %d:%02d"
+
+#: widgets/rb-entry-view.c:986
+#, fuzzy
+msgid "Very Low"
+msgstr "Rất thấp"
+
+#: widgets/rb-entry-view.c:988
+msgid "Low"
+msgstr "Thấp"
+
+#: widgets/rb-entry-view.c:990
+msgid "Regular"
+msgstr "Thường"
+
+#: widgets/rb-entry-view.c:992
+msgid "High"
+msgstr "Cao"
+
+#: widgets/rb-entry-view.c:994
+#, fuzzy
+msgid "Very High"
+msgstr "Rất cao"
+
+#: widgets/rb-entry-view.c:996
+msgid "Perfect"
+msgstr ""
+
+#: widgets/rb-entry-view.c:1202
+msgid "_Title"
+msgstr "_Tựa đề"
+
+#: widgets/rb-entry-view.c:1213
+msgid "Art_ist"
+msgstr "Nghệ _sĩ"
+
+#: widgets/rb-entry-view.c:1235
+msgid "Ge_nre"
+msgstr "_Loại"
+
+#: widgets/rb-entry-view.c:1245
+msgid "Ti_me"
+msgstr "Thời _lượng"
+
+#: widgets/rb-entry-view.c:1254
+msgid "_Quality"
+msgstr "_Chất lượng"
+
+#: widgets/rb-entry-view.c:1264
+msgid "_Play Count"
+msgstr "Số _lần chơi"
+
+#: widgets/rb-entry-view.c:1273
+msgid "L_ast Played"
+msgstr "_Chơi lần cuối"
+
+#: widgets/rb-entry-view.c:1418
+#, fuzzy
+msgid "Now Playing"
+msgstr "Không chơi"
+
+#: widgets/rb-header.c:278
+msgid "Listening to "
+msgstr "Đang lắng nghe "
+
+#: widgets/rb-header.c:541
+msgid "Get information on this album from the web"
+msgstr "Lấy thông tin về album này từ web"
+
+#: widgets/rb-header.c:560
+#, fuzzy
+msgid "Get information on this artist from the web"
+msgstr "Lấy thông tin về nghệ sĩ này từ web"
+
+#: widgets/rb-header.c:588
+msgid "Get information on this station from the web"
+msgstr "Lấy thông tin về trạm này từ web"
+
+#: widgets/rb-header.c:862
+#, c-format
+msgid "%d:%02d of %d:%02d"
+msgstr "%d:%02d trên %d:%02d"
+
+#: widgets/rb-header.c:870
+#, fuzzy, c-format
+msgid "%d:%02d of %d:%02d remaining"
+msgstr "%d:%02d trên %d:%02d"
+
+#: widgets/rb-load-failure-dialog.c:119
+msgid "Error loading files into library"
+msgstr "Lỗi nạp tập tin vào thư viện"
+
+#: widgets/rb-load-failure-dialog.c:136
+msgid "_Error"
+msgstr "_Lỗi"
+
+#: widgets/rb-load-failure-dialog.c:144
+msgid "_File"
+msgstr "_Tập tin"
+
+#: widgets/rb-query-creator.c:53
+msgid "Title"
+msgstr "Tựa đề"
+
+#: widgets/rb-query-creator.c:57
+#, fuzzy
+msgid "Rating"
+msgstr "_Bình chọn"
+
+#: widgets/rb-query-creator.c:62
+msgid "contains"
+msgstr "chứa"
+
+#: widgets/rb-query-creator.c:63
+msgid "does not contain"
+msgstr "không chứa"
+
+#: widgets/rb-query-creator.c:64 widgets/rb-query-creator.c:69
+#, fuzzy
+msgid "equals"
+msgstr "Chi tiết"
+
+#: widgets/rb-query-creator.c:70
+msgid "greater than"
+msgstr ""
+
+#: widgets/rb-query-creator.c:71
+msgid "less than"
+msgstr ""
+
+#: widgets/rb-query-creator.c:243
+msgid "Create Automatic Playlist"
+msgstr "Tạo Playlist Tự động"
+
+#. this string can only be so long, or there wont be a search entry :)
+#: widgets/rb-search-entry.c:118
+#, fuzzy
+msgid "_Search:"
+msgstr "_Tìm bài hát:"
+
+#: widgets/rb-song-display-box.c:113
+#, fuzzy
+msgid "from"
+msgstr "Từ "
+
+#: widgets/rb-song-display-box.c:115
+#, fuzzy
+msgid "by"
+msgstr "bởi "
+
+#: widgets/rb-song-info.c:267
+msgid "Song Properties"
+msgstr "Thuộc tính bài hát"
+
+#: widgets/rb-song-info.c:359
+#, fuzzy
+msgid "Multiple Song Properties"
+msgstr "Thuộc tính bài hát"
+
+#: widgets/rb-song-info.c:799
+#, fuzzy, c-format
+msgid "%d kbps"
+msgstr "%d kbps "
+
+#: widgets/rb-song-info.c:862
+msgid "on the desktop"
+msgstr "trên desktop"
+
+#. Translators - The + and - refer to increasing and decreasing the volume.
+#. ** I don't know if there are sensible alternatives in other languages
+#: widgets/rb-volume.c:235
+msgid "+"
+msgstr "+"
+
+#: widgets/rb-volume.c:236
+msgid "-"
+msgstr "-"
+
+#~ msgid ""
+#~ "%s does not point to a valid CDRom device. This may be caused by:\n"
+#~ "a) CD support is not compiled into Linux\n"
+#~ "b) You do not have the correct permissions to access the CD drive\n"
+#~ "c) %s is not the CD drive.\n"
+#~ msgstr ""
+#~ "%s có vẻ như không chỉ tới thiết bị CDRom hợp lệ. Điều này có thể vì:\n"
+#~ "a) Hỗ trợ CD không được biên dịch sang Linux\n"
+#~ "b) Bạn không có quyền truy cập CD drive\n"
+#~ "c) %s không phải là CD drive.\n"
+
+#~ msgid "You do not seem to have permission to access %s."
+#~ msgstr "Có lẽ bạn không có quyền truy cập %s."
+
+#~ msgid ""
+#~ "%s does not appear to point to a valid CD device. This may be because:\n"
+#~ "a) CD support is not compiled into Linux\n"
+#~ "b) You do not have the correct permissions to access the CD drive\n"
+#~ "c) %s is not the CD drive.\n"
+#~ msgstr ""
+#~ "%s có vẻ như không chỉ tới thiết bị CD hợp lệ. Điều này có thể vì:\n"
+#~ "a) Hỗ trợ CD không được biên dịch sang Linux\n"
+#~ "b) Bạn không có quyền truy cập CD drive\n"
+#~ "c) %s không phải là CD drive.\n"
+
+#~ msgid "Error reading CD header: %s"
+#~ msgstr "Lỗi khi đọc CD header: %s"
+
+#~ msgid "Error getting leadout: %s"
+#~ msgstr "Lỗi khi lấy leadout: %s"
+
+#~ msgid "Failed to create gnomevfssrc input element; check your installation"
+#~ msgstr ""
+#~ "Không tạo được phần tử đầu vào gnomevfssrc, hãy kiểm tra cài đặt của bạn"
+
+#~ msgid "Failed to create typefind element; check your installation"
+#~ msgstr "Lỗi tạo phần tử typefind; hãy kiểm tra lại bản cài đặt"
+
+#~ msgid "Failed to create volume element; check your installation"
+#~ msgstr "Lỗi tạo phần tử âm lượng; hãy kiểm tra lại bản cài đặt"
+
+#~ msgid "Failed to find a decoder plugin for %s; check your installation"
+#~ msgstr "Không tìm được decoder plugin cho %s; hãy kiểm tra việc cài đặt"
+
+#~ msgid "Mime type %s not handled; check your installation"
+#~ msgstr "Mime type %s không được xử lý; hãy kiểm tra việc cài đặt"
+
+#~ msgid "GStreamer options:"
+#~ msgstr "Tùy chọn GStreamer:"
+
+#~ msgid "Please remove %s"
+#~ msgstr "Hãy gỡ bỏ %s"
+
+#~ msgid "Failed to create directory %s"
+#~ msgstr "Không tạo được thư mục %s"
+
+#~ msgid "    "
+#~ msgstr "    "
+
+#~ msgid "<span weight=\"bold\">Appearance</span>"
+#~ msgstr "<span weight=\"bold\">_Diện mạo</span>"
+
+#~ msgid "<span weight=\"bold\">Visible Columns</span>"
+#~ msgstr "<span weight=\"bold\">_Cột hiển thị</span>"
+
+#~ msgid "Preferences"
+#~ msgstr "Thông số"
+
+#~ msgid "Show _toolbar as:"
+#~ msgstr "Hiện thanh _công cụ là:"
+
+#~ msgid "Text _below icons"
+#~ msgstr "Chữ _dưới hình"
+
+#~ msgid "Text b_eside icons"
+#~ msgstr "Chữ _cạnh hình"
+
+#~ msgid "_Desktop default"
+#~ msgstr "Mặc định desk_top"
+
+#~ msgid "_Icons"
+#~ msgstr "_Hình"
+
+#~ msgid "_Text"
+#~ msgstr "_Chữ"
+
+#~ msgid "   "
+#~ msgstr "   "
+
+#~ msgid "<span weight=\"bold\">Duration: </span>"
+#~ msgstr "<span weight=\"bold\">Thời lượng: </span>"
+
+#~ msgid "<span weight=\"bold\">Encoding:</span>"
+#~ msgstr "<span weight=\"bold\">Mã hóa:</span>"
+
+#~ msgid "<span weight=\"bold\">Last played: </span>"
+#~ msgstr "<span weight=\"bold\">Lần chơi cuối:</span>"
+
+#~ msgid "<span weight=\"bold\">Location: </span>"
+#~ msgstr "<span weight=\"bold\">Vị trí: </span>"
+
+#~ msgid "<span weight=\"bold\">Name:</span>"
+#~ msgstr "<span weight=\"bold\">Tên:</span>"
+
+#~ msgid "<span weight=\"bold\">Play count: </span>"
+#~ msgstr "<span weight=\"bold\">Số lần chơi: </span>"
+
+#~ msgid "<span weight=\"bold\">Quality:</span>"
+#~ msgstr "<span weight=\"bold\">Chất lượng:</span>"
+
+#~ msgid "<span weight=\"bold\">_Album:</span>"
+#~ msgstr "<span weight=\"bold\">_Album:</span>"
+
+#~ msgid "<span weight=\"bold\">_Artist:</span>"
+#~ msgstr "<span weight=\"bold\">_Nghệ sĩ:</span>"
+
+#~ msgid "<span weight=\"bold\">_Comments:</span>"
+#~ msgstr "<span weight=\"bold\">_Ghi chú:</span>"
+
+#~ msgid "<span weight=\"bold\">_Date:</span>"
+#~ msgstr "<span weight=\"bold\">_Ngày:</span>"
+
+#~ msgid "<span weight=\"bold\">_Genre:</span>"
+#~ msgstr "<span weight=\"bold\">_Loại:</span>"
+
+#~ msgid "<span weight=\"bold\">_Rating:</span>"
+#~ msgstr "<span weight=\"bold\">_Bình chọn:</span>"
+
+#~ msgid "<span weight=\"bold\">_Title:</span>"
+#~ msgstr "<span weight=\"bold\">_Tựa đề:</span>"
+
+#~ msgid "<span weight=\"bold\">_Track number:</span>"
+#~ msgstr "<span weight=\"bold\">_Số track:</span>"
+
+#~ msgid "_of"
+#~ msgstr "_của"
+
+#~ msgid "Genre: "
+#~ msgstr "Loại: "
+
+#~ msgid "Location: "
+#~ msgstr "Địa chỉ: "
+
+#~ msgid "Title: "
+#~ msgstr "Tựa đề: "
+
+#~ msgid "42"
+#~ msgstr "42"
+
+#~ msgid "_Add: "
+#~ msgstr "_Thêm: "
+
+#~ msgid "_Locations"
+#~ msgstr "_Vị trí"
+
+#~ msgid "blah Properties"
+#~ msgstr "Thuộc tính blah"
+
+#~ msgid "_Album"
+#~ msgstr "_Album"
+
+#~ msgid "A_rtist"
+#~ msgstr "_Nghệ sĩ"
+
+#~ msgid "Scroll the view to the currently playing station"
+#~ msgstr "Cuộn khung xem tới trạm đang chơi"
+
+#~ msgid "Show information on the selected station"
+#~ msgstr "Hiện thông tin về trạm được chọn"
+
+#~ msgid "_Jump to Playing Station"
+#~ msgstr "_Nhảy tới trạm đang chơi"
+
+#~ msgid "_New Internet Radio Station"
+#~ msgstr "_Trạm Radio Internet mới"
+
+#~ msgid "Change the visibility of the artist and album browser"
+#~ msgstr "Bật/tắt hiển thị bộ duyệt album và nghệ sĩ"
+
+#~ msgid "_Close"
+#~ msgstr "Đón_g"
+
+#~ msgid "_Organize"
+#~ msgstr "_Tổ chức"
+
+#~ msgid "Failed to parse %s\n"
+#~ msgstr "Lỗi phân tích %s\n"
+
+#~ msgid "(Unknown)"
+#~ msgstr "(Không biết)"
+
+#~ msgid "Failed to open %s: %s"
+#~ msgstr "Lỗi mở %s: %s"
+
+#~ msgid "Failed to read %s: %s"
+#~ msgstr "Lỗi đọc %s: %s"
+
+#~ msgid "Failed to parse %s: %s"
+#~ msgstr "Lỗi phân tích %s: %s"
+
+#~ msgid "No locations specified!"
+#~ msgstr "Chưa xác định vị trí!"
+
+#~ msgid "No location is selected."
+#~ msgstr "Chưa chọn vị trí."
+
+#~ msgid "No location specified."
+#~ msgstr "Chưa xác định vị trí."
+
+#~ msgid "Location is not a valid URL."
+#~ msgstr "Vị trí không phải là URL hợp lệ."
+
+#~ msgid "THE ,DJ "
+#~ msgstr "THE ,DJ "
+
+#~ msgid "Unable to parse %s: %s\n"
+#~ msgstr "Lỗi phân tích %s: %s\n"
+
+#~ msgid ""
+#~ "There was an error going to %s:\n"
+#~ "%s"
+#~ msgstr ""
+#~ "Lỗi đi tới %s:\n"
+#~ "%s"
+
+#~ msgid "Failed to parse %s as NodeView layout file"
+#~ msgstr "Lỗi phân tích %s như tập tin bố trí NodeView"
+
+#~ msgid "_Next Song"
+#~ msgstr "Bài _kế"
+
+#~ msgid " (Mono)"
+#~ msgstr " (Mono)"
+
+#~ msgid " (Stereo)"
+#~ msgstr " (Stereo)"
+
+#~ msgid " (%d channels)"
+#~ msgstr " (%d kênh)"
+
+#~ msgid "Click to mute"
+#~ msgstr "Nhấn để câm"
+
+#~ msgid "Click to unmute"
+#~ msgstr "Nhấn để bỏ câm"
+
+#~ msgid "Today at %-H:%M"
+#~ msgstr "Hôm nay lúc %-H:%M"
+
+#~ msgid "Yesterday at %-H:%M"
+#~ msgstr "Hôm qua lúc %-H:%M"
+
+#~ msgid "%A, %B %-d %Y at %-H:%M"
+#~ msgstr "%A, %-d %B %Y lúc %-H:%M"
+
+#~ msgid ""
+#~ "Well well well...\n"
+#~ "\n"
+#~ "Gentoo eh? You'll run into problems. We know. Don't bug us.\n"
+#~ "\n"
+#~ "Have a nice day."
+#~ msgstr ""
+#~ "Chà chà chà...\n"
+#~ "\n"
+#~ "Gentoo hả? Bạn sẽ gặp vấn đề. Chúng tôi biết. Đừng báo lỗi này cho chúng "
+#~ "tôi.\n"
+#~ "\n"
+#~ "Chúc một ngày tốt lành."
+
+#~ msgid "Do not register with bonobo activation"
+#~ msgstr "Không đăng ký với Bonobo Activation"
+
+#~ msgid "MonkeyMedia options:"
+#~ msgstr "Tùy chọn MonkeyMedia:"
+
+#~ msgid "Failed to activate Rhythmbox"
+#~ msgstr "Lỗi kích hoạt Rhythmbox"
+
+#~ msgid "Drag to go to a particular moment in the song"
+#~ msgstr "Kéo tới đoạn đặc biệt trong bài hát"
+
+#~ msgid "Repeat the play list"
+#~ msgstr "Lặp danh sách"
+
+#~ msgid "Shuffle the play list"
+#~ msgstr "Trộn danh sách"
+
+#~ msgid "To play, add music to the play list"
+#~ msgstr "Để chơi, hãy thêm nhạc vào danh sách chơi"
+
+#~ msgid ""
+#~ "Failed to create player, exiting. Error was:\n"
+#~ "%s"
+#~ msgstr ""
+#~ "Lỗi tạo bộ chơi, thoát. Lỗi là:\n"
+#~ "%s"
+
+#~ msgid "%s - Unknown"
+#~ msgstr "%s - Không biết"
+
+#~ msgid ""
+#~ "Failed to create stream, error was:\n"
+#~ "%s"
+#~ msgstr ""
+#~ "Lỗi tạo luồng. Lỗi là:\n"
+#~ "%s"
+
+#~ msgid "Failed to parse %s as playlist"
+#~ msgstr "Lỗi phân tích playlist %s"
+
+#~ msgid "%ld:%.2ld"
+#~ msgstr "%ld:%.2ld"
+
+#~ msgid "Total %ld:%.2ld (%ld:%.2ld remaining)"
+#~ msgstr "Tổng cộng %ld:%.2ld (còn lại %ld:%.2ld)"
+
+#~ msgid "Copyright  2002, 2003 Jorn Baayen. All rights reserved."
+#~ msgstr "Copyright  2002, 2003 Jorn Baayen. All rights reserved."
+
+#~ msgid "music audiocd"
+#~ msgstr "nhạc cd audio"
+
+#~ msgid "Audio-CD"
+#~ msgstr "Audio-CD"
+
+#~ msgid ""
+#~ "Failed to create stream for %s, error was:\n"
+#~ "%s"
+#~ msgstr ""
+#~ "Lỗi tạo luồng cho %s:\n"
+#~ "%s"
+
+#~ msgid "Failed to parse %s as disc info file"
+#~ msgstr "Lỗi phân tích %s như tập tin thông tin đĩa"
+
+#~ msgid "%d songs, %d:%02d:%02d total time"
+#~ msgstr "%d bài, %d:%02d:%02d tổng thời gian"
+
+#~ msgid ""
+#~ "Internet\n"
+#~ "Radio"
+#~ msgstr ""
+#~ "Radio\n"
+#~ "Internet"
+
+#~ msgid "_Play Album"
+#~ msgstr "_Chơi Album"
+
+#~ msgid "Start playing this album"
+#~ msgstr "Bắt đầu chơi album này"
+
+#~ msgid "Play _Song"
+#~ msgstr "Chơi _bài hát"
+
+#~ msgid "Failed to create %s element"
+#~ msgstr "Không tạo được phần tử %s"
+
+#~ msgid "Failed to create queue element"
+#~ msgstr "Không tạo được phần tử theo hàng"
+
+#~ msgid "Failed to create adder element"
+#~ msgstr "Không tạo được phần tử trình thêm"
+
+#~ msgid "Failed to create tee element"
+#~ msgstr "Không tạo được phần tử khởi đầu"
+
+#~ msgid "Failed to create cdparanoia element"
+#~ msgstr "Không tạo được phần tử cdparanoia"
+
+#~ msgid "Failed to create gnomevfssink element"
+#~ msgstr "Không tạo được phần tử gnomevfssink"
+
+#~ msgid "Failed to create colorspace element"
+#~ msgstr "Không tạo được phần tử không gian màu"
+
+#~ msgid "<span weight=\"bold\">View Settings</span>"
+#~ msgstr "<span weight=\"bold\">Xem thiết lập</span>"
+
+#~ msgid "Show _statusbar"
+#~ msgstr "Hiện thanh t_rạng thái"
+
+#~ msgid "Show s_idebar"
+#~ msgstr "Hiện thanh _bên"
+
+#~ msgid "_Show Toolbar As:"
+#~ msgstr "_Hiện thanh công cụ như:"
+
+#~ msgid "<span weight=\"bold\">Bit Rate:</span>"
+#~ msgstr "<span weight=\"bold\">Tốc độ bit:</span>"
+
+#~ msgid "<span weight=\"bold\">Channels:</span>"
+#~ msgstr "<span weight=\"bold\">Kênh:</span>"
+
+#~ msgid "<span weight=\"bold\">Size: </span>"
+#~ msgstr "<span weight=\"bold\">Kích thước: </span>"
+
+#~ msgid "Additional"
+#~ msgstr "Bổ sung"
+
+#~ msgid "Delete the currently selected music group"
+#~ msgstr "Xóa nhóm nhạc được chọn hiện thời"
+
+#~ msgid "Rename the currently selected music group"
+#~ msgstr "Đổi tên nhóm nhạc hiện được chọn"
+
+#~ msgid "_Delete Group"
+#~ msgstr "_Xóa nhóm"
+
+#~ msgid "_Rename Group..."
+#~ msgstr "Đổi _tên nhóm..."
+
+#~ msgid "Oh neej!!"
+#~ msgstr "Oh neej!!"
+
+#~ msgid "Change the visibility of the toolbar"
+#~ msgstr "Bật/tắt hiển thị thanh công cụ"
+
+#~ msgid "Create a new music group"
+#~ msgstr "Tạo nhóm nhạc mới"
+
+#~ msgid "Next"
+#~ msgstr "Kế"
+
+#~ msgid "Play"
+#~ msgstr "Chơi"
+
+#~ msgid "Previous"
+#~ msgstr "Trước"
+
+#~ msgid "R_epeat"
+#~ msgstr "_Lặp"
+
+#~ msgid "R_estart"
+#~ msgstr "_Chơi lại"
+
+#~ msgid "Restart song from the beginning"
+#~ msgstr "Chơi lại bài nhạc từ đầu"
+
+#~ msgid "S_idebar"
+#~ msgstr "Thanh _bên"
+
+#~ msgid "Toggle random playing order"
+#~ msgstr "Bật tắt chơi ngẫu nhiên"
+
+#~ msgid "Toggle repeat mode"
+#~ msgstr "Bật tắt chế độ lặp"
+
+#~ msgid "_New Group..."
+#~ msgstr "Nhóm mớ_i..."
+
+#~ msgid "_Toolbar"
+#~ msgstr "Thanh _công cụ"
+
+#~ msgid ""
+#~ "Elapsed time of the song. Click on it to display remaining and total time"
+#~ msgstr ""
+#~ "Thời lượng đã qua của bài hát. Nhấn vào để hiển thị thời lượng tổng cộng "
+#~ "và thời lượng còn lại."
+
+#~ msgid ""
+#~ "Remaining time of the song. Click on it to display total and elapsed time"
+#~ msgstr ""
+#~ "Thời lượng còn lại của bài hát. Nhấn vào để hiển thị thời lượng tổng cộng "
+#~ "và thời lượng đã qua"
+
+#~ msgid ""
+#~ "Total time of the song. Click on it to display elapsed and remaining time"
+#~ msgstr ""
+#~ "Thời lượng của bài hát. Nhấn vào để xem thời lượng đã qua và còn lại"
+
+#~ msgid "Total: %d:%02d"
+#~ msgstr "Tổng cộng: %d:%02d"
+
+#~ msgid "/_Open"
+#~ msgstr "/_Mở"
+
+#~ msgid "/_Rename..."
+#~ msgstr "/Đổi _tên..."
+
+#~ msgid "/_Delete"
+#~ msgstr "/_Xóa"
+
+#~ msgid "/Rename..."
+#~ msgstr "/Đổi tên..."
+
+#~ msgid "/Delete"
+#~ msgstr "/Xóa"
+
+#~ msgid "Please enter a new name for this %s."
+#~ msgstr "Vui lòng nhập tên mới cho %s."
+
+#~ msgid "Rename"
+#~ msgstr "Đổi tên"
+
+#~ msgid "Failed to parse %s as sidebar layout file"
+#~ msgstr "Lỗi phân tích %s như tập tin bố trí thanh bên"
+
+#~ msgid "Mixer channel"
+#~ msgstr "Kênh trộn"
+
+#~ msgid "The mixer channel of which the volume is controlled."
+#~ msgstr "Kênh trộn mà âm lượng được điều khiển."
+
+#~ msgid "Couldn't open mixer device %s\n"
+#~ msgstr "Không thể mở thiết bị mixer: %s\n"
+
+#~ msgid ""
+#~ "warning: this version of gmix was compiled with a different version of\n"
+#~ "soundcard.h.\n"
+#~ msgstr ""
+#~ "cảnh báo: phiên bản gmix được biên dịch với phiên bản soundcard.h khác.\n"
+
+#~ msgid "Querying available channels of mixer device %s failed\n"
+#~ msgstr "Lỗi truy vấn kênh hiện có cửa thiết bị trộn %s\n"
+
+#~ msgid "Mixer device %s has neither volume nor PCM channels.\n"
+#~ msgstr "Thiết bị trộn %s hoặc không có âm lượng, hoặc không có kênh PCM.\n"
+
+#~ msgid "Invalid channel number"
+#~ msgstr "Số kênh không hợp lệ"
+
+#~ msgid "Pause"
+#~ msgstr "Tạm ngừng"
+
+#~ msgid "Stop"
+#~ msgstr "Ngừng"
+
+#~ msgid "Create"
+#~ msgstr "Tạo"
+
+#~ msgid "Please enter a name for the new music group."
+#~ msgstr "Vui lòng nhập tên cho nhóm nhạc mới."
+
+#~ msgid "Untitled"
+#~ msgstr "Không tựa"
+
+#~ msgid "Add the _selected songs to the new group"
+#~ msgstr "Thêm bài nhạc được _chọn vào nhóm mới"
+
+#~ msgid "music group"
+#~ msgstr "nhóm nhạc"
+
+#~ msgid "Unnamed"
+#~ msgstr "Không tên"
+
+#~ msgid "library"
+#~ msgstr "thư viện"
+
+#~ msgid "<b>Also Look for Music in These Folders</b>"
+#~ msgstr "<b>Ngoài ra tìm nhạc trong những thư mục này</b>"
+
+#~ msgid "<b>Choose a folder to add</b>"
+#~ msgstr "<b>Chọn thư mục cần thêm</b>"
+
+#~ msgid "<b>Music Base Folder</b>"
+#~ msgstr "<b>Thư mục nhạc cơ sở</b>"
+
+#~ msgid "<b>Searching /data/music...</b>"
+#~ msgstr "<b>Đang tìm /data/music...</b>"
+
+#~ msgid "Choose Folder"
+#~ msgstr "Chọn thư mục"
+
+#~ msgid "Include Audio CD contents in library as long as disc is present"
+#~ msgstr ""
+#~ "Bao gồm nội dung Audio CD trong thư viện chừng nào đĩa còn hiện diện"
+
+#~ msgid "Searching for Music Folders"
+#~ msgstr "Đang tìm thư mục nhạc"
+
+#~ msgid "#"
+#~ msgstr "#"
+
+#~ msgid "Select _None"
+#~ msgstr "_Bỏ chọn"
+
+#~ msgid "Go to the next track"
+#~ msgstr "Đi tới track kế"
+
+#~ msgid "Go to the previous track"
+#~ msgstr "Đi tới track trước"
+
+#~ msgid "P_revious Song"
+#~ msgstr "Bài _trước"
+
+#~ msgid "Specify where Rhythmbox should look for music"
+#~ msgstr "Xác định nơi RhythmBox nên tìm nhạc"
+
+#~ msgid "_About Rhythmbox"
+#~ msgstr "_Giới thiệu RhythmBox"
+
+#~ msgid "_Music Folders..."
+#~ msgstr "Thư mục _nhạc..."
+
+#~ msgid "Go to %s"
+#~ msgstr "Đi tới %s"
+
+#~ msgid "Folder"
+#~ msgstr "Thư mục"
+
+#~ msgid "Choose a folder"
+#~ msgstr "Chọn thư mục"
+
+#~ msgid "Choose a file to add"
+#~ msgstr "Chọn tập tin cần thêm"
+
+#~ msgid "Enter a name"
+#~ msgstr "Nhập tên"
+
+#~ msgid "I could not initialize Bonobo"
+#~ msgstr "Không thể khởi động Bonobo"
+
+#~ msgid "Loading..."
+#~ msgstr "Đang nạp..."
+
+#~ msgid "Encoding:"
+#~ msgstr "Mã hoá:"
+
+#~ msgid "Quality:"
+#~ msgstr "Chất lượng:"
+
+#~ msgid "_Comments:"
+#~ msgstr "_Ghi chú:"
+
+#~ msgid "_Date:"
+#~ msgstr "_Ngày:"
+
+#~ msgid "Lossless"
+#~ msgstr "Bảo toàn"
+
+#~ msgid "Failed to create cdparanoia input element; check your installation"
+#~ msgstr "Lỗi tạo phần tử đầu vào cdparanoia; hãy kiểm tra lại bản cài đặt"
+
+#~ msgid "Failed to create %s input element; check your installation"
+#~ msgstr "Lỗi tạo phần tử đầu vào %s; hãy kiểm tra lại bản cài đặt"
+
+#~ msgid "Failed to create queue element; check your installation"
+#~ msgstr "Lỗi tạo phần tử hàng đợi; hãy kiểm tra lại bản cài đặt"
+
+#~ msgid ""
+#~ "Rhythmbox does not currently work if GNOME sound events are are enabled "
+#~ "and esdsink is in use."
+#~ msgstr ""
+#~ "Rhythmbox không hoạt động nếu bật sự kiện âm thanh GNOME và đang dùng "
+#~ "esdsink."
+
+#~ msgid "Go to previous song"
+#~ msgstr "Về bài trước đó"
+
+#~ msgid "Go to next song"
+#~ msgstr "Tới bài kế tiếp"

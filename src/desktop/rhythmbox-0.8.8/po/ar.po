@@ -1,0 +1,1647 @@
+# arch-tag: translation of rhythmbox.po to Arabic
+# Arabic translation of PACKAGE.
+# Copyright (C) 2003 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Arafat Medini <lumina@silverpen.de>, 2003.
+# Ossama Khayat <okhayat@yahoo.com>, 2003.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: rhythmbox\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-10-05 13:54-0400\n"
+"PO-Revision-Date: 2003-12-19 03:46+0300\n"
+"Last-Translator: Ossama Khayat <okhayat@yahoo.com>\n"
+"Language-Team: Arabic <support@arabeyes.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;X-Generator: KBabel 1.0.2\n"
+
+#: component/Rhythmbox_Nautilus_Context_Menu.server.in.in.h:1
+msgid "Add to Music Library"
+msgstr "إضافة للمكتبة الموسيقية"
+
+#: component/Rhythmbox_Nautilus_Context_Menu.server.in.in.h:2
+msgid "Nautilus context menu extension for Rhythmbox"
+msgstr "امتداد قائمة ناوتيلس السياقية لرذمبكس"
+
+#: component/Rhythmbox_Nautilus_Context_Menu.server.in.in.h:3
+msgid "Rhythmbox Nautilus Context Menu Item"
+msgstr "عنصر رذمبكس لقائمة ناوتيلس السياقية"
+
+#: data/GNOME_Rhythmbox.server.in.h:1
+msgid "Rhythmbox shell"
+msgstr "هيكل رذمبوكس"
+
+#: data/GNOME_Rhythmbox.server.in.h:2
+msgid "Rhythmbox shell factory"
+msgstr "مصنع هيكل رذمبوكس"
+
+#: data/glade/create-playlist.glade.h:1 data/glade/druid.glade.h:1
+#: data/glade/song-info.glade.h:1 data/glade/song-info-multiple.glade.h:1
+#: data/glade/station-new.glade.h:1 data/glade/station-properties.glade.h:1
+#: data/glade/uri.glade.h:1
+msgid "*"
+msgstr "*"
+
+#: data/glade/create-playlist.glade.h:2
+msgid "Add if any criteria are matched"
+msgstr "إضافة إذا قوبل أي معيار"
+
+#: data/glade/create-playlist.glade.h:3
+msgid "Create automatically updating playlist where:"
+msgstr "إنشاء قائمة معزوفات تجدد نفسها آليا و التي يكون فيها:"
+
+#: data/glade/create-playlist.glade.h:4
+msgid "GB"
+msgstr "غب"
+
+#: data/glade/create-playlist.glade.h:5
+msgid "MB"
+msgstr "مب"
+
+#: data/glade/create-playlist.glade.h:6
+msgid "_Limit to: "
+msgstr "_تحديد إلى:"
+
+#: data/glade/create-playlist.glade.h:7
+msgid "songs"
+msgstr "أغاني"
+
+#: data/glade/druid.glade.h:2
+msgid ""
+"Rhythmbox manages all of your music in a central music \"library\", so you "
+"can easily view, search, and organize it.\n"
+"In order to use this feature, you need to tell Rhythmbox where to find your "
+"music.  You may choose to skip this step; instead, you can add music to your "
+"library at any point later.\n"
+"Please choose one of the options below:"
+msgstr ""
+"يدير رذمبوكس جميع موسيقاك في \"مكتبة\" مركزية، مما يمكن من مراجعتهاو البحث "
+"عنها و تنظيمها بسهولة.\n"
+"حتى تتمكن من استعمال هذه  يجب عليك ادلال رذمبوكس على موقع موسيقاك. يمكنكتخطي "
+"هذه الخطوة، و اضافة موسيقى لمكتبتك في وقت لاحق.\n"
+"رجاء اختر أحد الخيارات الموجودة في الأسفل:"
+
+#: data/glade/druid.glade.h:5
+msgid "_Browse..."
+msgstr "ت_صفح..."
+
+#: data/glade/druid.glade.h:6
+msgid "_Enter location manually:"
+msgstr "ا_دخال الموقع شخصيا:"
+
+#: data/glade/druid.glade.h:7
+msgid "_Path:"
+msgstr "ال_مسار:"
+
+#: data/glade/druid.glade.h:8
+msgid "_Skip this step"
+msgstr "تخ_طي هذه الخطوة"
+
+#: data/glade/general-prefs.glade.h:1 widgets/rb-entry-view.c:1224
+msgid "A_lbum"
+msgstr "أ_لبوم"
+
+#: data/glade/general-prefs.glade.h:2
+msgid "Track _number"
+msgstr "_رقم المقطوعة"
+
+#: data/glade/general-prefs.glade.h:3
+msgid "Visible Columns"
+msgstr "الجداول المرئية"
+
+#: data/glade/general-prefs.glade.h:4
+msgid "_Artist"
+msgstr "ال_فنان"
+
+#: data/glade/general-prefs.glade.h:5
+msgid "_Duration"
+msgstr "ال_مدة"
+
+#: data/glade/general-prefs.glade.h:6
+msgid "_Genre"
+msgstr "ال_جنس"
+
+#: data/glade/general-prefs.glade.h:7
+msgid "_Last played"
+msgstr "ال_معزوف أخير"
+
+#: data/glade/general-prefs.glade.h:8
+msgid "_Play count"
+msgstr "_عزف العد"
+
+#: data/glade/general-prefs.glade.h:9 widgets/rb-entry-view.c:1175
+msgid "_Rating"
+msgstr "ال_ترتيب"
+
+#: data/glade/library-prefs.glade.h:1
+msgid "Artists and albums"
+msgstr "فنانين و ألبومات"
+
+#: data/glade/library-prefs.glade.h:2
+msgid "Browser Views"
+msgstr "معارض المتصفح"
+
+#: data/glade/library-prefs.glade.h:3
+msgid "Genres and artists"
+msgstr "أجناس و فنانين"
+
+#: data/glade/library-prefs.glade.h:4
+msgid "Genres, artists and albums"
+msgstr "أجناس و فنانين و ألبومات"
+
+#: data/glade/load-failure.glade.h:1
+msgid "The following files couldn't be loaded:"
+msgstr "لم يمكن تحميل الملفات التالية:"
+
+#: data/glade/song-info.glade.h:2 data/glade/song-info-multiple.glade.h:2
+msgid "Automatically rate:"
+msgstr ""
+
+#: data/glade/song-info.glade.h:3
+msgid "Basic"
+msgstr "بسيط"
+
+#: data/glade/song-info.glade.h:4 data/glade/station-properties.glade.h:2
+msgid "Bitrate:"
+msgstr ""
+
+#: data/glade/song-info.glade.h:5
+msgid "Details"
+msgstr "تفاصيل"
+
+#: data/glade/song-info.glade.h:6
+msgid "Duration:"
+msgstr "المدة:"
+
+#: data/glade/song-info.glade.h:7
+msgid "File name:"
+msgstr "اسم الملف:"
+
+#: data/glade/song-info.glade.h:8
+msgid "Last played:"
+msgstr "المعزوف أخيرا:"
+
+#: data/glade/song-info.glade.h:9
+msgid "Location:"
+msgstr "الموقع:"
+
+#: data/glade/song-info.glade.h:10
+msgid "Play count:"
+msgstr "عزف العد:"
+
+#: data/glade/song-info.glade.h:11 data/glade/song-info-multiple.glade.h:3
+msgid "_Album:"
+msgstr "_ألبوم:"
+
+#: data/glade/song-info.glade.h:12 data/glade/song-info-multiple.glade.h:4
+msgid "_Artist:"
+msgstr "ال_فنان:"
+
+#: data/glade/song-info.glade.h:13 data/glade/song-info-multiple.glade.h:5
+#: data/glade/station-new.glade.h:2 data/glade/station-properties.glade.h:6
+msgid "_Genre:"
+msgstr "ال_جنس:"
+
+#: data/glade/song-info.glade.h:14 data/glade/song-info-multiple.glade.h:6
+#: data/glade/station-properties.glade.h:8
+msgid "_Rating:"
+msgstr "_ترتيب:"
+
+#: data/glade/song-info.glade.h:15 data/glade/station-new.glade.h:4
+#: data/glade/station-properties.glade.h:9
+msgid "_Title:"
+msgstr "الع_نوان:"
+
+#: data/glade/song-info.glade.h:16
+msgid "_Track number:"
+msgstr "رقم الم_قطوعة:"
+
+#: data/glade/station-new.glade.h:3
+msgid "_Location:"
+msgstr "ال_موقع:"
+
+#: data/glade/station-properties.glade.h:3
+msgid "L_ocation:"
+msgstr "المو_قع:"
+
+#: data/glade/station-properties.glade.h:4
+msgid "Play Count:"
+msgstr "عزف العد:"
+
+#: data/glade/station-properties.glade.h:5
+msgid "Wed, Jan 01, 1970 00:00:00 -0500"
+msgstr "الإربعاء، ربيع الثاني، 1408·00:00:00·-0500"
+
+#: data/glade/station-properties.glade.h:7
+msgid "_Last Played:"
+msgstr "المعزوف _أخيرا:"
+
+#: data/glade/uri.glade.h:2
+msgid "Enter the _location (URI) of the file you would like to add:"
+msgstr "ادخل _موقع الملف (URI) الذي تريد اضافته:"
+
+#: data/glade/uri.glade.h:3
+msgid "Open from URI"
+msgstr "فتح من الـ URI"
+
+#: data/rhythmbox.desktop.in.h:1 shell/rb-shell.c:1385 shell/rb-shell.c:2056
+msgid "Music Player"
+msgstr "عازف الموسيقى"
+
+#: data/rhythmbox.desktop.in.h:2
+msgid "Play and organize your music collection"
+msgstr "عزف و تنظيم مجموعتك الموسيقية"
+
+#: data/ui/rhythmbox-audiocd-view.xml.in.h:1 data/ui/rhythmbox-ui.xml.h:21
+msgid "Deselect all songs"
+msgstr "إلغاء اختيار جميع المعزوفات"
+
+#: data/ui/rhythmbox-audiocd-view.xml.in.h:2
+msgid "Eject Audio-CD"
+msgstr "طرد القرص الموسيقي"
+
+#: data/ui/rhythmbox-audiocd-view.xml.in.h:3 data/ui/rhythmbox-ui.xml.h:41
+msgid "Scroll the view to the currently playing song"
+msgstr "مرّر العرض إلى الأغنية التي تعرض حالياً"
+
+#: data/ui/rhythmbox-audiocd-view.xml.in.h:4 data/ui/rhythmbox-ui.xml.h:42
+msgid "Select _All"
+msgstr "إنتقاء ال_كل"
+
+#: data/ui/rhythmbox-audiocd-view.xml.in.h:5 data/ui/rhythmbox-ui.xml.h:43
+msgid "Select all songs"
+msgstr "إنتقاء جميع الأغاني"
+
+#: data/ui/rhythmbox-audiocd-view.xml.in.h:6 data/ui/rhythmbox-ui.xml.h:62
+msgid "_Edit"
+msgstr "_تحرير"
+
+#: data/ui/rhythmbox-audiocd-view.xml.in.h:7
+msgid "_Eject Audio-CD..."
+msgstr "_...طرد القرص الموسيقي"
+
+#: data/ui/rhythmbox-audiocd-view.xml.in.h:8 data/ui/rhythmbox-ui.xml.h:65
+msgid "_Jump to Playing Song"
+msgstr "_قفز إلى الأغنية المعزوفة"
+
+#: data/ui/rhythmbox-audiocd-view.xml.in.h:9 data/ui/rhythmbox-ui.xml.h:79
+msgid "_View"
+msgstr "_منظر"
+
+#: data/ui/rhythmbox-ui.xml.h:1
+msgid "Add Lo_cation..."
+msgstr "إضافة الم_وقع..."
+
+#: data/ui/rhythmbox-ui.xml.h:2
+#, fuzzy
+msgid "Browse this album"
+msgstr "معارض المتصفح"
+
+#: data/ui/rhythmbox-ui.xml.h:3
+msgid "Browse this artist"
+msgstr ""
+
+#: data/ui/rhythmbox-ui.xml.h:4
+#, fuzzy
+msgid "Browse this genre"
+msgstr "معارض المتصفح"
+
+#: data/ui/rhythmbox-ui.xml.h:5
+msgid "Change the visibility of the browser"
+msgstr "تغيير مظهر المتصفح"
+
+#: data/ui/rhythmbox-ui.xml.h:6
+msgid "Change the visibility of the main window"
+msgstr "تغيير·مظهر·النافذة الرئيسية"
+
+#: data/ui/rhythmbox-ui.xml.h:7
+msgid "Change the visibility of the source list"
+msgstr "تغيير مظهر القائمة المصدرية"
+
+#: data/ui/rhythmbox-ui.xml.h:8
+msgid "Change the visibility of the statusbar"
+msgstr "تغيير مظهر عمود الحالة"
+
+#: data/ui/rhythmbox-ui.xml.h:9
+#, fuzzy
+msgid "Change this automatic playlist"
+msgstr "إنشاء قائمة معزوفات آلية"
+
+#: data/ui/rhythmbox-ui.xml.h:10
+msgid "Choose a location (URI) to be added to the library"
+msgstr "اختيار موقع (URI) للإضافة للمكتبة"
+
+#: data/ui/rhythmbox-ui.xml.h:11
+msgid "Choose a playlist to be loaded"
+msgstr "اختيار قائمة معزوفات لالتحميل"
+
+#: data/ui/rhythmbox-ui.xml.h:12
+msgid "Choose files or a directory to be added to the library"
+msgstr "اختيار ملفات أو دليل لإضافتها للمكتبة"
+
+#: data/ui/rhythmbox-ui.xml.h:13
+msgid "Copy selection"
+msgstr "نسخ المنتقى"
+
+#: data/ui/rhythmbox-ui.xml.h:14
+msgid "Create a new Internet Radio station"
+msgstr "إنشاء محطة راديو جديدة"
+
+#: data/ui/rhythmbox-ui.xml.h:15
+msgid "Create a new automatically updating playlist"
+msgstr "إنشاء قائمة معزوفات جديدة تتحدث آليا"
+
+#: data/ui/rhythmbox-ui.xml.h:16
+msgid "Create a new playlist"
+msgstr "إنشاء قائمة معزوفات جديدة"
+
+#: data/ui/rhythmbox-ui.xml.h:17
+msgid "Cu_t"
+msgstr "_قص"
+
+#: data/ui/rhythmbox-ui.xml.h:18
+msgid "Cut selection"
+msgstr "_قص المنتقى"
+
+#: data/ui/rhythmbox-ui.xml.h:19
+msgid "D_eselect All"
+msgstr "إلغاء اخ_تيار الكل"
+
+#: data/ui/rhythmbox-ui.xml.h:20
+msgid "Delete selection"
+msgstr "إلغاء إنتقاء المنتقى"
+
+#: data/ui/rhythmbox-ui.xml.h:22
+msgid "Display music player help"
+msgstr "عرض مساعدة عازف الموسيقى"
+
+#: data/ui/rhythmbox-ui.xml.h:23
+msgid "Edit music player preferences"
+msgstr "تحرير تفضيلات عازف الموسيقى"
+
+#: data/ui/rhythmbox-ui.xml.h:24
+msgid "Extract and import songs from a CD"
+msgstr "استخراج ثم استيراد الأغاني من قرص مدمج"
+
+#: data/ui/rhythmbox-ui.xml.h:25
+msgid "Import Lo_cation..."
+msgstr "استيراد الم_وقع..."
+
+#: data/ui/rhythmbox-ui.xml.h:26
+msgid "Import _Audio CD..."
+msgstr "استيراد قرص _سمعي..."
+
+#: data/ui/rhythmbox-ui.xml.h:27
+msgid "Make the main window smaller"
+msgstr "تصغير النافذة الرئيسية"
+
+#: data/ui/rhythmbox-ui.xml.h:28
+msgid "New _Automatic Playlist..."
+msgstr "قائمة معزوفات آل_ية جديدة..."
+
+#: data/ui/rhythmbox-ui.xml.h:29
+msgid "New _Internet Radio Station"
+msgstr "محطة راديو ا_نترنت جديدة"
+
+#: data/ui/rhythmbox-ui.xml.h:30
+#, fuzzy
+msgid "P_laylist"
+msgstr "فائمة المعزوفات"
+
+#: data/ui/rhythmbox-ui.xml.h:31
+msgid "P_revious"
+msgstr "ال_سابق"
+
+#: data/ui/rhythmbox-ui.xml.h:32
+msgid "Paste selection"
+msgstr "لصق المنتقى"
+
+#: data/ui/rhythmbox-ui.xml.h:33
+msgid "Pause playing"
+msgstr "ايقاف مؤقت للعزف"
+
+#: data/ui/rhythmbox-ui.xml.h:34 shell/rb-statusbar.c:238
+msgid "Play first song again after all songs are played"
+msgstr "اعادة عزف الأغنية الأولى بعد عزف جميع المقطوعات"
+
+#: data/ui/rhythmbox-ui.xml.h:35 shell/rb-statusbar.c:233
+msgid "Play songs in a random order"
+msgstr "عزف الأغاني بترتيب عشوائي"
+
+#: data/ui/rhythmbox-ui.xml.h:36
+msgid "Prefere_nces"
+msgstr "تف_ضيلات"
+
+#: data/ui/rhythmbox-ui.xml.h:37
+msgid "Quit the music player"
+msgstr "إنهاء عازف الموسيقى"
+
+#: data/ui/rhythmbox-ui.xml.h:38
+msgid "Repea_t"
+msgstr "إعا_دة"
+
+#: data/ui/rhythmbox-ui.xml.h:39
+msgid "S_tatusbar"
+msgstr "عمود ال_حالة"
+
+#: data/ui/rhythmbox-ui.xml.h:40
+msgid "Save a playlist to a file"
+msgstr "حفظ قائمة معزوفات في ملف"
+
+#: data/ui/rhythmbox-ui.xml.h:44
+msgid "Set the browser to view only this album"
+msgstr ""
+
+#: data/ui/rhythmbox-ui.xml.h:45
+msgid "Set the browser to view only this artist"
+msgstr ""
+
+#: data/ui/rhythmbox-ui.xml.h:46
+msgid "Set the browser to view only this genre"
+msgstr ""
+
+#: data/ui/rhythmbox-ui.xml.h:47
+msgid "Show information about the music player"
+msgstr "إظهار معلومات عن عازف الموسيقى"
+
+#: data/ui/rhythmbox-ui.xml.h:48
+msgid "Show information on the selected song"
+msgstr "إظهار معلومات عن المعزوفة المنتقات"
+
+#: data/ui/rhythmbox-ui.xml.h:49
+msgid "Source _List"
+msgstr "_قائمة المصادر"
+
+#: data/ui/rhythmbox-ui.xml.h:50 shell/rb-shell-player.c:1578
+msgid "Start playing"
+msgstr "بدأ العزف"
+
+#: data/ui/rhythmbox-ui.xml.h:51
+msgid "Start playing the next song"
+msgstr "بدأ عزف الأغنية التالية"
+
+#: data/ui/rhythmbox-ui.xml.h:52
+msgid "Start playing the previous song"
+msgstr "بدأ·عزف·الأغنية·السابقة"
+
+#: data/ui/rhythmbox-ui.xml.h:53
+msgid "Stop playing"
+msgstr "ايقاف العزف"
+
+#: data/ui/rhythmbox-ui.xml.h:54
+msgid "_About"
+msgstr "_حول"
+
+#: data/ui/rhythmbox-ui.xml.h:55
+msgid "_Add to Library..."
+msgstr "ا_ضافة للمكتبة..."
+
+#: data/ui/rhythmbox-ui.xml.h:56
+msgid "_Browser"
+msgstr "_متصفح"
+
+#: data/ui/rhythmbox-ui.xml.h:57
+msgid "_Contents"
+msgstr "م_حتويات"
+
+#: data/ui/rhythmbox-ui.xml.h:58
+msgid "_Control"
+msgstr "متح_كم"
+
+#: data/ui/rhythmbox-ui.xml.h:59
+msgid "_Copy"
+msgstr "_نسخ"
+
+#: data/ui/rhythmbox-ui.xml.h:60
+msgid "_Cut"
+msgstr "_قص"
+
+#: data/ui/rhythmbox-ui.xml.h:61
+msgid "_Delete"
+msgstr "_فسخ"
+
+#: data/ui/rhythmbox-ui.xml.h:63
+msgid "_Help"
+msgstr "مسا_عدة"
+
+#: data/ui/rhythmbox-ui.xml.h:64
+#, fuzzy
+msgid "_Import Folder..."
+msgstr "ا_ستيراد دليل..."
+
+#: data/ui/rhythmbox-ui.xml.h:66
+msgid "_Load from file..."
+msgstr "ت_حميل من الملف..."
+
+#: data/ui/rhythmbox-ui.xml.h:67
+msgid "_Music"
+msgstr "م_وسيقى"
+
+#: data/ui/rhythmbox-ui.xml.h:68
+msgid "_New Playlist..."
+msgstr "قائمة معزوفات _جديدة..."
+
+#: data/ui/rhythmbox-ui.xml.h:69
+msgid "_Next"
+msgstr "ال_تالي"
+
+#: data/ui/rhythmbox-ui.xml.h:70
+msgid "_Paste"
+msgstr "_لصق"
+
+#: data/ui/rhythmbox-ui.xml.h:71 shell/rb-shell-player.c:1579
+msgid "_Play"
+msgstr "_عزف"
+
+#: data/ui/rhythmbox-ui.xml.h:72
+msgid "_Properties"
+msgstr "_خاصيات"
+
+#: data/ui/rhythmbox-ui.xml.h:73
+msgid "_Quit"
+msgstr "إ_نهاء"
+
+#: data/ui/rhythmbox-ui.xml.h:74
+msgid "_Remove"
+msgstr "_حذف"
+
+#: data/ui/rhythmbox-ui.xml.h:75
+msgid "_Save to file..."
+msgstr "_حفظ للملف..."
+
+#: data/ui/rhythmbox-ui.xml.h:76
+msgid "_Show Window"
+msgstr "إ_ظهار النافذة"
+
+#: data/ui/rhythmbox-ui.xml.h:77 shell/rb-statusbar.c:230
+msgid "_Shuffle"
+msgstr "_خلط"
+
+#: data/ui/rhythmbox-ui.xml.h:78
+msgid "_Small Display"
+msgstr "شاشة _صغيرة"
+
+#: iradio/rb-new-station-dialog.c:144
+msgid "New Internet Radio Station"
+msgstr "محطة راديو انترنت جديدة"
+
+#: iradio/rb-new-station-dialog.c:182
+#: iradio/rb-station-properties-dialog.c:460
+#: metadata/monkey-media/monkey-media-stream-info.c:404
+#: metadata/monkey-media/monkey-media-stream-info.c:420
+#: metadata/monkey-media/monkey-media-stream-info.c:667
+#: rhythmdb/rhythmdb.c:767 sources/rb-ipod-source.c:175
+#: sources/rb-iradio-source.c:266 sources/rb-iradio-source.c:267
+#: sources/rb-iradio-source.c:268 sources/rb-playlist-source.c:394
+#: widgets/rb-entry-view.c:957 widgets/rb-entry-view.c:984
+#: widgets/rb-song-info.c:774 widgets/rb-song-info.c:801
+msgid "Unknown"
+msgstr "مجهول"
+
+#: iradio/rb-new-station-dialog.c:309 rhythmdb/rhythmdb-property-model.c:372
+msgid "All"
+msgstr "الكل"
+
+#: iradio/rb-station-properties-dialog.c:173 widgets/rb-song-info.c:751
+#, c-format
+msgid "%s Properties"
+msgstr "خصائص %s"
+
+#: iradio/rb-station-properties-dialog.c:358
+#, c-format
+msgid "Properties for %s"
+msgstr "خصائص %s"
+
+#: lib/disclosure-widget.c:300
+msgid "Expander Size"
+msgstr "موسع الحجم"
+
+#: lib/disclosure-widget.c:301
+msgid "Size of the expander arrow"
+msgstr "حجم السهم الموسع"
+
+#: lib/eel-gconf-extensions.c:67
+#, c-format
+msgid ""
+"GConf error:\n"
+"  %s"
+msgstr ""
+"خطأ GConf:\n"
+"  %s"
+
+#: lib/eggtrayicon.c:120
+msgid "Orientation"
+msgstr "الاتجاه"
+
+#: lib/eggtrayicon.c:121
+msgid "The orientation of the tray."
+msgstr "اتجاه الحاوي."
+
+#: lib/rb-file-helpers.c:77
+#, c-format
+msgid "Failed to find %s"
+msgstr "فشل في ايجاد %s"
+
+#: lib/rb-file-helpers.c:102
+#, c-format
+msgid "%s exists, please move it out of the way."
+msgstr "%s خرج، رجاء نحه جانبا."
+
+#: lib/rb-file-helpers.c:105
+#, c-format
+msgid "Failed to create directory %s."
+msgstr "فشل انشاء الدليل %s."
+
+#: lib/rb-playlist.c:217
+#, c-format
+msgid "Couldn't write playlist: %s"
+msgstr "لا يمكن كتابة قائمة المعزوفات: %s"
+
+#: lib/rb-playlist.c:250
+#, c-format
+msgid "Couldn't open playlist: %s"
+msgstr "لا يمكن فتح قائمة المعزوفات: %s"
+
+#: metadata/monkey-media/monkey-media-stream-info.c:310
+#, c-format
+msgid "Unsupported MIME type %s"
+msgstr "نوع MIME %s غير مدعوم"
+
+#: metadata/monkey-media/monkey-media-stream-info.c:315
+msgid "Unknown file type"
+msgstr "نوع ملف مجهول"
+
+#: metadata/monkey-media/monkey-media-stream-info.c:386
+#, c-format
+msgid "Track %.2d"
+msgstr "القطعة %.2d"
+
+#: metadata/monkey-media/monkey-media-stream-info.c:751
+#: metadata/monkey-media/monkey-media-stream-info.c:816
+msgid "No TRM ID for this song"
+msgstr "لا TRM·ID لهذه الأغنية"
+
+#: metadata/monkey-media/monkey-media-stream-info.c:767
+#: metadata/monkey-media/monkey-media-stream-info.c:831
+msgid "No information for this song found"
+msgstr "لم توجد معلومات عن هذه الاغنية"
+
+#: metadata/monkey-media/stream-info-impl/audiocd-stream-info-impl.c:166
+msgid "Invalid track number"
+msgstr "رقم مقطوعة غير سليم"
+
+#: metadata/monkey-media/stream-info-impl/audiocd-stream-info-impl.c:270
+msgid "Audio CD track"
+msgstr "مقطوعة القرص السمعي"
+
+#: metadata/monkey-media/stream-info-impl/flac-stream-info-impl.c:197
+#: metadata/monkey-media/stream-info-impl/flac-stream-info-impl.c:266
+#: metadata/monkey-media/stream-info-impl/mp3-stream-info-impl.c:172
+#: metadata/monkey-media/stream-info-impl/vorbis-stream-info-impl.c:167
+msgid "Failed to open file for reading"
+msgstr "فشل فتح الملف للقراءة"
+
+#: metadata/monkey-media/stream-info-impl/flac-stream-info-impl.c:249
+msgid "Error decoding FLAC file"
+msgstr "خطأ ترجمة ملف FLAC"
+
+#: metadata/monkey-media/stream-info-impl/flac-stream-info-impl.c:759
+msgid "FLAC"
+msgstr "FLAC"
+
+#: metadata/monkey-media/stream-info-impl/mp3-stream-info-impl.c:183
+msgid "Failed to gather information about the file"
+msgstr "فشل تجميع معلومات عن الملف"
+
+#: metadata/monkey-media/stream-info-impl/mp3-stream-info-impl.c:588
+#, c-format
+msgid "MPEG %d Layer III"
+msgstr "MPEG·%d الطبقة III"
+
+#: metadata/monkey-media/stream-info-impl/mp3-stream-info-impl.c:590
+msgid "MPEG 2.5 Layer III"
+msgstr "MPEG·2.5 الطبقة III"
+
+#: metadata/monkey-media/stream-info-impl/mp4-stream-info-impl.c:163
+#, fuzzy
+msgid "Failed to recognise filetype"
+msgstr "فشل البحث عن الملف"
+
+#: metadata/monkey-media/stream-info-impl/mp4-stream-info-impl.c:201
+#, fuzzy
+msgid "Failed to find an audio track"
+msgstr "فشل في ايجاد %s"
+
+#: metadata/monkey-media/stream-info-impl/mp4-stream-info-impl.c:438
+msgid "MPEG-4 audio (MPEG-4 AAC)"
+msgstr ""
+
+#: metadata/monkey-media/stream-info-impl/vorbis-stream-info-impl.c:180
+msgid "Failed to seek file"
+msgstr "فشل البحث عن الملف"
+
+#: metadata/monkey-media/stream-info-impl/vorbis-stream-info-impl.c:194
+msgid "Failed to open file as Ogg Vorbis"
+msgstr "فشل فتح الملف كـ Ogg·Vorbis"
+
+#: metadata/monkey-media/stream-info-impl/vorbis-stream-info-impl.c:546
+msgid "Ogg Vorbis"
+msgstr "Ogg·Vorbis"
+
+#: metadata/rb-metadata-gst.c:340
+#, c-format
+msgid "There is no plugin installed to handle a %s file."
+msgstr ""
+
+#: metadata/rb-metadata-gst.c:575 metadata/rb-metadata-gst.c:696
+#: player/rb-player-gst.c:580
+#, c-format
+msgid "Failed to create %s element; check your installation"
+msgstr "فشل·إنشاء·الجزء·%s،·تأكد·من·تثبيتك"
+
+#: metadata/rb-metadata-mm.c:219
+msgid "Operation not supported"
+msgstr ""
+
+#: player/rb-player-gst.c:426 player/rb-player-gst.c:638
+#: player/rb-player-gst.c:648
+#, fuzzy
+msgid "Could not start pipeline playing"
+msgstr "لا يمكن اعراب قائمة المعزوفات"
+
+#: player/rb-player-gst.c:546
+msgid "Could not create audio output element; check your settings"
+msgstr "فشل·إنشاء·جزء·الإخراج الصوتي،·تأكد·من·تعييناتك"
+
+#: player/rb-player-gst.c:603
+msgid "Couldn't initialize scheduler.  Did you run gst-register?"
+msgstr ""
+
+#: player/rb-player-gst.c:675
+#, fuzzy
+msgid "Could not pause playback"
+msgstr "لا يمكن اعراب قائمة المعزوفات"
+
+#: player/rb-player-gst.c:685
+msgid "Could not close output sink"
+msgstr ""
+
+#: player/rb-player-gst.c:731
+msgid "No AudioCD support; check your settings"
+msgstr "لا دعم للأقراص السمعية، تأكد من تعييناتك"
+
+#: player/rb-player-gst.c:790
+msgid "Failed to close audio output sink"
+msgstr ""
+
+#: player/rb-player-xine.c:354
+msgid "Failed to set up an audio driver; check your installation"
+msgstr "فشل إعداد برنامج مُعرف الصوت؛ تأكد من تثبيتك."
+
+#: player/rb-player-xine.c:454
+#, c-format
+msgid "No input plugin available for %s; check your installation."
+msgstr "لا يوجد ملحق لـ %s، تأكد من تثبيت البرنامج."
+
+#: player/rb-player-xine.c:463
+#, c-format
+msgid "No demux plugin available for %s; check your installation."
+msgstr "لا ملحق لإزالة الإشارة المضاعفة متوفر لـ%s؛ تأكد من تثبيتك."
+
+#: player/rb-player-xine.c:472
+#, c-format
+msgid "Demuxing for %s failed; check your installation."
+msgstr "أخفقت إزالة الإشارات المضاعفة لـ%s؛ تأكد من تثبيتك."
+
+#: player/rb-player-xine.c:480
+msgid "Internal error; check your installation."
+msgstr "خطأ داخلي، تأكد من تثبيتك."
+
+#: player/rb-player-xine.c:488
+#, c-format
+msgid "Audio of %s not handled; check your installation."
+msgstr "لا يمكن عرض صوت %s؛ رجاء تأكد من تثبيتك."
+
+#: rhythmdb/rhythmdb.c:845
+msgid "<invalid filename>"
+msgstr ""
+
+#: rhythmdb/rhythmdb.c:1468 widgets/rb-entry-view.c:923
+#: widgets/rb-song-info.c:954
+msgid "Never"
+msgstr "أبدا"
+
+#: rhythmdb/rhythmdb.c:1470
+msgid "%Y-%m-%d %H:%M"
+msgstr "%Y-%m-%d·%H:%M"
+
+#: rhythmdb/rhythmdb.c:2197
+msgid "Loading songs..."
+msgstr "جاري تحميل الأغاني..."
+
+#: rhythmdb/rhythmdb.c:2199
+msgid "Refreshing songs..."
+msgstr "إنعاش الأغاني..."
+
+#: rhythmdb/rhythmdb.c:2216
+#, fuzzy, c-format
+msgid "%d song"
+msgid_plural "%d songs"
+msgstr[0] "%d أغنية"
+msgstr[1] "%d أغنية"
+
+#: rhythmdb/rhythmdb.c:2223
+#, fuzzy, c-format
+msgid "%ld minute"
+msgid_plural "%ld minutes"
+msgstr[0] "%ld دقائق"
+msgstr[1] "%ld دقائق"
+
+#: rhythmdb/rhythmdb.c:2224 rhythmdb/rhythmdb.c:2234
+#, fuzzy, c-format
+msgid "%ld hour"
+msgid_plural "%ld hours"
+msgstr[0] "%ld ساعات"
+msgstr[1] "%ld ساعات"
+
+#: rhythmdb/rhythmdb.c:2225
+#, fuzzy, c-format
+msgid "%ld day"
+msgid_plural "%ld days"
+msgstr[0] "%.1f نهار"
+msgstr[1] "%.1f نهار"
+
+#. Translators: the format is "X days, X hours and X minutes"
+#: rhythmdb/rhythmdb.c:2229
+#, fuzzy, c-format
+msgid "%s, %s and %s"
+msgstr "%s و %s"
+
+#. Translators: the format is "X hours and X minutes"
+#: rhythmdb/rhythmdb.c:2237
+#, c-format
+msgid "%s and %s"
+msgstr "%s و %s"
+
+#: shell/main.c:96
+msgid "Print the playing song and exit"
+msgstr "كتابة·الأغنية·المعزوفة·ثم·الخروج"
+
+#: shell/main.c:97
+msgid "Print the playing song URI and exit"
+msgstr "كتابة موقع الأغنية المعزوفة ثم الخروج"
+
+#: shell/main.c:99
+msgid "Print the playing song length in seconds and exit"
+msgstr "كتابة·طول·الأغنية·المعزوفة بالثواني·ثم·الخروج"
+
+#: shell/main.c:100
+msgid "Print the current elapsed time of playing song and exit"
+msgstr "كتابة وقت استغراق عزف الأغنية ثم الخروج"
+
+#: shell/main.c:101
+msgid "Seek to the specified time in playing song if possible and exit"
+msgstr "بحث عن الوقت المحدد في أغنية معزوفة اذا أمكن ذلك ثم الخروج"
+
+#: shell/main.c:103
+msgid "Toggle play/pause mode"
+msgstr "تحويل بين نمط العزف/الايقاف المؤقت"
+
+#: shell/main.c:104
+#, fuzzy
+msgid "Focus the running player"
+msgstr "إنهاء عازف الموسيقى"
+
+#: shell/main.c:105
+msgid "Jump to previous song"
+msgstr "قفز للأغنية السابقة"
+
+#: shell/main.c:106
+msgid "Jump to next song"
+msgstr "قفز للأغنية التالية"
+
+#: shell/main.c:107
+msgid "Turn up volume"
+msgstr ""
+
+#: shell/main.c:108
+msgid "Turn down volume"
+msgstr ""
+
+#: shell/main.c:109
+msgid "Toggle muting"
+msgstr ""
+
+#: shell/main.c:110
+msgid "Increase rating"
+msgstr ""
+
+#: shell/main.c:111
+msgid "Decrease rating"
+msgstr ""
+
+#: shell/main.c:113
+msgid "Toggle shuffling"
+msgstr ""
+
+#: shell/main.c:115
+msgid "Enable debugging code"
+msgstr "تفعيل تشفير التنقيح"
+
+#: shell/main.c:116
+#, fuzzy
+msgid "Do not update the library"
+msgstr "لا تسجل الهيكل"
+
+#: shell/main.c:117
+msgid "Do not register the shell"
+msgstr "لا تسجل الهيكل"
+
+#: shell/main.c:118
+msgid "Don't save any data permanently (implies --no-registration)"
+msgstr "حفظ البيانات بشكل غير دائم (يتطلب --no-registration("
+
+#: shell/main.c:119
+msgid "Path for database file to use"
+msgstr ""
+
+#: shell/main.c:120
+msgid "Quit Rhythmbox"
+msgstr "إنهاء رذمبكس"
+
+#: shell/main.c:143 widgets/rb-druid.c:218
+msgid "Rhythmbox"
+msgstr "رذمبوكس"
+
+#: shell/main.c:255 shell/main.c:264
+#, c-format
+msgid "An exception occured '%s'"
+msgstr "حدث استثناء '%s'"
+
+#: shell/main.c:328
+#, c-format
+msgid ""
+"Failed to activate the shell:\n"
+"%s"
+msgstr ""
+"فشل تشغيل هيكل:\n"
+"%s"
+
+#: shell/rb-play-order.c:228
+#, fuzzy
+msgid "Linear"
+msgstr "مكتبة"
+
+#: shell/rb-play-order.c:229
+msgid "Linear looping"
+msgstr ""
+
+#: shell/rb-play-order.c:230
+#, fuzzy
+msgid "Shuffle"
+msgstr "_خلط"
+
+#: shell/rb-play-order.c:231
+msgid "Random with equal weights"
+msgstr ""
+
+#: shell/rb-play-order.c:232
+msgid "Random by time since last play"
+msgstr ""
+
+#: shell/rb-play-order.c:233
+msgid "Random by rating"
+msgstr ""
+
+#: shell/rb-play-order.c:234
+msgid "Random by time since last play and rating"
+msgstr ""
+
+#: shell/rb-playlist-manager.c:476 shell/rb-shell-player.c:871
+msgid "Couldn't parse playlist"
+msgstr "لا يمكن اعراب قائمة المعزوفات"
+
+#: shell/rb-playlist-manager.c:795
+msgid "Load playlist"
+msgstr "تحميل قائمة المعزوفات"
+
+#: shell/rb-playlist-manager.c:836
+msgid "Save playlist"
+msgstr "حفظ قائمة المعزوفات"
+
+#: shell/rb-shell-player.c:445
+#, c-format
+msgid "Failed to create the player: %s"
+msgstr "فشل إنشاء العازف: %s"
+
+#: shell/rb-shell-player.c:513
+#, fuzzy
+msgid "Play previous song"
+msgstr "تنقل للأغنية السابقة"
+
+#: shell/rb-shell-player.c:542
+#, fuzzy
+msgid "Play next song"
+msgstr "تنقل للأغنية التالية"
+
+#: shell/rb-shell-player.c:562
+msgid "Change the music volume"
+msgstr "تغيير حدة الصوت"
+
+#: shell/rb-shell-player.c:844
+#, c-format
+msgid "Opening %s..."
+msgstr "جاري فتح %s..."
+
+#: shell/rb-shell-player.c:1570
+msgid "Pause playback"
+msgstr "ايقاف مؤقت للعزف"
+
+#: shell/rb-shell-player.c:1571
+msgid "_Pause"
+msgstr "ايقاف م_ؤقت"
+
+#: shell/rb-shell-player.c:1586
+msgid "Stop playback"
+msgstr "ايقاف العزف"
+
+#: shell/rb-shell-player.c:1587
+msgid "_Stop"
+msgstr "ا_يقاف"
+
+#: shell/rb-shell-player.c:1915
+msgid "Unexpected end of stream!"
+msgstr "نهاية إرسال غير متوقعة!"
+
+#: shell/rb-shell-preferences.c:177
+msgid "Music Player Preferences"
+msgstr "تفضيلات عازف الموسيقى"
+
+#: shell/rb-shell-preferences.c:225
+msgid "General"
+msgstr "عام"
+
+#: shell/rb-shell.c:869
+#, c-format
+msgid "Unable to parse URI \"%s\"\n"
+msgstr "لا يمكن اعراب الموقع (URI) \"%s\"\n"
+
+#: shell/rb-shell.c:1119
+msgid "Whether the main window is visible"
+msgstr "ما إذا كانت النافذة الرئيسية مرئية"
+
+#: shell/rb-shell.c:1124
+msgid "Whether shuffle is enabled"
+msgstr ""
+
+#: shell/rb-shell.c:1129
+msgid "Whether repeat is enabled"
+msgstr ""
+
+#: shell/rb-shell.c:1134
+msgid "Properties for the current song"
+msgstr "خصائص الأغنية الحالية"
+
+#: shell/rb-shell.c:1656
+#, c-format
+msgid ""
+"Failed to register the shell: %s\n"
+"This probably means that you installed Rhythmbox in a different prefix than "
+"bonobo-activation; this warning is harmless, but IPC will not work."
+msgstr ""
+"فشل تسجيل الهيكل: %s\n"
+"ربما يعني هذا أنك ثبتت رذمبوكس في موقع آخر غير bonobo-activation،هذا التنبيه "
+"غير مؤذي، ولكن IPC لن يعمل."
+
+#: shell/rb-shell.c:2031 shell/rb-tray-icon.c:227 widgets/rb-header.c:581
+msgid "Not playing"
+msgstr "غير عازف"
+
+#. Translators: the first %s is substituted by the song name, the second one is the elapsed and total time
+#: shell/rb-shell.c:2034
+#, c-format
+msgid ""
+"%s\n"
+"Paused, %s"
+msgstr ""
+"%s\n"
+"اوقف مؤقتا، %s"
+
+#. Translators: the first %s is substituted by the song name, the second one is the elapsed and total time
+#: shell/rb-shell.c:2038
+#, c-format
+msgid ""
+"%s\n"
+"%s"
+msgstr ""
+"%s\n"
+"%s"
+
+#. Translators: %s is the song name
+#: shell/rb-shell.c:2072
+#, c-format
+msgid "%s (Paused)"
+msgstr "%s (اوقف مؤقتا)"
+
+#: shell/rb-shell.c:2140
+msgid "translator_credits"
+msgstr ""
+"مجموعة عربآيز (http://www.arabeyes.org)عرفات المديني، تونس (lumina@silverpen."
+"de)"
+
+#: shell/rb-shell.c:2149
+msgid "Maintainers:"
+msgstr "المشرفين:"
+
+#: shell/rb-shell.c:2152
+msgid "Former Maintainers:"
+msgstr "المشرفين الأولين:"
+
+#: shell/rb-shell.c:2155
+msgid "Contributors:"
+msgstr "المساهمون:"
+
+#: shell/rb-shell.c:2157
+#, fuzzy
+msgid "Music management and playback software for GNOME."
+msgstr ""
+"برنامج إدارة و عزف موسيقى لحنوم.\n"
+"الخلفية السمعية: %s\n"
+"التهييئات السمعية: %s\n"
+
+#: shell/rb-shell.c:2338
+msgid "Choose Files or Directory"
+msgstr "اختيار ملفات أو دليل"
+
+#: shell/rb-shell.c:2384
+msgid "To extract CDs you must install the Sound Juicer package."
+msgstr "يجب تثبيت برنامج صاوند دجوسر لاستخراج الموسيقى من ألاقراص المدمجة."
+
+#: shell/rb-shell.c:2391
+#, c-format
+msgid "Couldn't run sound-juicer: %s"
+msgstr "لا يمكن تشغيل صاوند دجوسر: %s"
+
+#: shell/rb-source-header.c:183
+msgid "Filter music display by genre, artist, album, or title"
+msgstr "تصفية الموسيقى باعتبار الجنس أو الفنان أو الألبوم أو العنوان"
+
+#: shell/rb-source-header.c:190
+msgid "Show _Browser"
+msgstr "إظهار المت_صفح"
+
+#: shell/rb-source-header.c:191
+msgid "Hide _Browser"
+msgstr "اخفاء المت_صفح"
+
+#: shell/rb-statusbar.c:235
+msgid "_Repeat"
+msgstr "ا_عادة"
+
+#: shell/rb-statusbar.c:442
+msgid "Buffering..."
+msgstr ""
+
+#: sources/itunesdb.c:447
+msgid "Master-PL"
+msgstr ""
+
+#: sources/itunesdb.c:449
+msgid "Playlist"
+msgstr "فائمة المعزوفات"
+
+#: sources/itunesdb.c:801
+#, fuzzy, c-format
+msgid "Error reading \"%s\".\n"
+msgstr "خطأ قراءة اسم الملف: %s"
+
+#: sources/itunesdb.c:809
+#, c-format
+msgid "\"%s\" is not a valid iPod database.\n"
+msgstr ""
+
+#: sources/itunesdb.c:1049 sources/itunesdb.c:1704
+#, fuzzy, c-format
+msgid "Could not open \"%s\" file for reading.\n"
+msgstr "فشل فتح الملف للقراءة"
+
+#: sources/itunesdb.c:1556 sources/itunesdb.c:1711
+#, fuzzy, c-format
+msgid "Could not open \"%s\" file for writing.\n"
+msgstr "فشل فتح الملف للقراءة"
+
+#. an error occured
+#: sources/itunesdb.c:1568
+#, c-format
+msgid "Error renaming '%s' to '%s' (%s).\n"
+msgstr ""
+
+#. error -- not end of file!
+#: sources/itunesdb.c:1724
+#, fuzzy, c-format
+msgid "Error reading file \"%s\".\n"
+msgstr "خطأ قراءة اسم الملف: %s"
+
+#: sources/itunesdb.c:1736
+#, fuzzy, c-format
+msgid "Error writing PC file \"%s\".\n"
+msgstr "خطأ قراءة اسم الملف: %s"
+
+#: sources/rb-ipod-source.c:117
+msgid "iPod"
+msgstr ""
+
+#: sources/rb-iradio-source.c:340 sources/rb-library-source.c:513
+#: widgets/rb-query-creator.c:56
+msgid "Genre"
+msgstr "الجنس"
+
+#: sources/rb-iradio-source.c:421
+msgid "Radio"
+msgstr "راديو"
+
+#: sources/rb-iradio-source.c:590
+#, c-format
+msgid "%d station"
+msgid_plural "%d stations"
+msgstr[0] "%d محطة"
+
+#: sources/rb-library-source.c:527 widgets/rb-query-creator.c:54
+msgid "Artist"
+msgstr "فنان"
+
+#: sources/rb-library-source.c:541 widgets/rb-query-creator.c:55
+msgid "Album"
+msgstr "ألبوم"
+
+#: sources/rb-library-source.c:649
+msgid "Library"
+msgstr "مكتبة"
+
+#: sources/rb-library-source.c:1192
+msgid "Add Location"
+msgstr "اضافة موقع"
+
+#: sources/rb-playlist-source.c:271 widgets/rb-entry-view.c:1193
+msgid "Tra_ck"
+msgstr "ال_مقطوعة"
+
+#: sources/rb-source.c:528
+msgid "No properties available."
+msgstr "لا خصائص موجودة."
+
+#: sources/rb-source.c:611
+msgid "This source does not support drag and drop."
+msgstr "هذا المصدر لا يدعم السحب والإفلات."
+
+#: sources/rb-sourcelist.c:195
+msgid "_Source"
+msgstr "ال_مصدر"
+
+#: widgets/rb-cell-renderer-pixbuf.c:109
+msgid "Pixbuf Object"
+msgstr "جسم Pixbuf"
+
+#: widgets/rb-cell-renderer-pixbuf.c:110
+msgid "The pixbuf to render."
+msgstr "pixbuf للإعراب."
+
+#: widgets/rb-druid.c:239
+msgid "Welcome to Rhythmbox"
+msgstr "مرحبا بك في رذمبوكس"
+
+#: widgets/rb-druid.c:243
+msgid ""
+"Rhythmbox is the GNOME music player that lets you do everything: play your "
+"music files, listen to Internet Radio, import music from CDs, and much "
+"more.\n"
+"\n"
+"This assistant will help you get started by asking you some simple questions."
+msgstr ""
+"رذمبكس عازف جنوم الذي يمكنك من القيام بكل شيئ: عزف ملفاتك الموسيقية، "
+"الاستماع لراديو الانترنت، استيراد الموسيقى من الأقراص المدمجة و العديد "
+"العديد.\n"
+"\n"
+"سيساعدك هذا المساعد بسؤلك بعض الأسئلة البسيطة."
+
+#: widgets/rb-druid.c:249
+msgid "Music library setup"
+msgstr "تعيين مكتبة الموسيقى"
+
+#: widgets/rb-druid.c:258
+msgid "Finish"
+msgstr "انهاء"
+
+#: widgets/rb-druid.c:260
+#, fuzzy
+msgid ""
+"You are now ready to start Rhythmbox.\n"
+"\n"
+"Remember that you may add music to the library using \"Music\" then \"Import "
+"Folder\", or by importing it from CDs."
+msgstr ""
+"إنك الآن جاهز لتشغيل رذمبكس.\n"
+"\n"
+"\"تذكر أنه يمكنك إضافة الموسيقى للمكتبة باستعمال \"تنظيم\" ثم \"إضافة للمكتبة"
+"\"، أوباستيرادها من الأقراص المدمجة."
+
+#: widgets/rb-druid.c:318
+#, c-format
+msgid "Error reading filename: %s"
+msgstr "خطأ قراءة اسم الملف: %s"
+
+#: widgets/rb-druid.c:333
+msgid "Choose a directory"
+msgstr "اختيار دليل"
+
+#: widgets/rb-entry-view.c:959 widgets/rb-header.c:873
+#, c-format
+msgid "%d:%02d"
+msgstr "%d:%02d"
+
+#: widgets/rb-entry-view.c:986
+#, fuzzy
+msgid "Very Low"
+msgstr "منخفض جدا"
+
+#: widgets/rb-entry-view.c:988
+msgid "Low"
+msgstr "منخفض"
+
+#: widgets/rb-entry-view.c:990
+msgid "Regular"
+msgstr "نظامي"
+
+#: widgets/rb-entry-view.c:992
+msgid "High"
+msgstr "عال"
+
+#: widgets/rb-entry-view.c:994
+#, fuzzy
+msgid "Very High"
+msgstr "عال جدا"
+
+#: widgets/rb-entry-view.c:996
+msgid "Perfect"
+msgstr ""
+
+#: widgets/rb-entry-view.c:1202
+msgid "_Title"
+msgstr "ال_عنوان"
+
+#: widgets/rb-entry-view.c:1213
+msgid "Art_ist"
+msgstr "الف_نان"
+
+#: widgets/rb-entry-view.c:1235
+msgid "Ge_nre"
+msgstr "ال_جنس"
+
+#: widgets/rb-entry-view.c:1245
+msgid "Ti_me"
+msgstr "ال_وقت"
+
+#: widgets/rb-entry-view.c:1254
+msgid "_Quality"
+msgstr "ال_جودة"
+
+#: widgets/rb-entry-view.c:1264
+msgid "_Play Count"
+msgstr "_عزف العد"
+
+#: widgets/rb-entry-view.c:1273
+msgid "L_ast Played"
+msgstr "المعزوف أ_خيرا"
+
+#: widgets/rb-entry-view.c:1418
+msgid "Now Playing"
+msgstr "جاري عزف"
+
+#: widgets/rb-header.c:278
+msgid "Listening to "
+msgstr "بصدد الاستماع لـ"
+
+#: widgets/rb-header.c:541
+msgid "Get information on this album from the web"
+msgstr "تلقي·معلومات·عن·هذا·الألبوم·من·الواب"
+
+#: widgets/rb-header.c:560
+msgid "Get information on this artist from the web"
+msgstr "تلقي·معلومات·عن·هذا الفنان·من·الواب"
+
+#: widgets/rb-header.c:588
+msgid "Get information on this station from the web"
+msgstr "تلقي معلومات عن هذه المحطة من الواب"
+
+#: widgets/rb-header.c:862
+#, c-format
+msgid "%d:%02d of %d:%02d"
+msgstr "%d:%02d·of·%d:%02d"
+
+#: widgets/rb-header.c:870
+#, c-format
+msgid "%d:%02d of %d:%02d remaining"
+msgstr "%d:%02d·of·%d:%02d متبق"
+
+#: widgets/rb-load-failure-dialog.c:119
+msgid "Error loading files into library"
+msgstr "خطأ تحميل ملفات للمكتبة"
+
+#: widgets/rb-load-failure-dialog.c:136
+msgid "_Error"
+msgstr "_خطأ"
+
+#: widgets/rb-load-failure-dialog.c:144
+msgid "_File"
+msgstr "ال_ملف"
+
+#: widgets/rb-query-creator.c:53
+msgid "Title"
+msgstr "عنوان"
+
+#: widgets/rb-query-creator.c:57
+#, fuzzy
+msgid "Rating"
+msgstr "ال_ترتيب"
+
+#: widgets/rb-query-creator.c:62
+msgid "contains"
+msgstr "يحوي"
+
+#: widgets/rb-query-creator.c:63
+msgid "does not contain"
+msgstr "لا يحوي"
+
+#: widgets/rb-query-creator.c:64 widgets/rb-query-creator.c:69
+#, fuzzy
+msgid "equals"
+msgstr "تفاصيل"
+
+#: widgets/rb-query-creator.c:70
+msgid "greater than"
+msgstr ""
+
+#: widgets/rb-query-creator.c:71
+msgid "less than"
+msgstr ""
+
+#: widgets/rb-query-creator.c:243
+msgid "Create Automatic Playlist"
+msgstr "إنشاء قائمة معزوفات آلية"
+
+#. this string can only be so long, or there wont be a search entry :)
+#: widgets/rb-search-entry.c:118
+msgid "_Search:"
+msgstr "_بحث:"
+
+#: widgets/rb-song-display-box.c:113
+msgid "from"
+msgstr "من"
+
+#: widgets/rb-song-display-box.c:115
+msgid "by"
+msgstr "عن"
+
+#: widgets/rb-song-info.c:267
+msgid "Song Properties"
+msgstr "خصائص الأغنية"
+
+#: widgets/rb-song-info.c:359
+#, fuzzy
+msgid "Multiple Song Properties"
+msgstr "خصائص الأغنية"
+
+#: widgets/rb-song-info.c:799
+#, c-format
+msgid "%d kbps"
+msgstr "%d كب/ث"
+
+#: widgets/rb-song-info.c:862
+msgid "on the desktop"
+msgstr "على سطح المكتب"
+
+#. Translators - The + and - refer to increasing and decreasing the volume.
+#. ** I don't know if there are sensible alternatives in other languages
+#: widgets/rb-volume.c:235
+msgid "+"
+msgstr "+"
+
+#: widgets/rb-volume.c:236
+msgid "-"
+msgstr "-"
+
+#~ msgid "I could not initialize Bonobo"
+#~ msgstr "لا يمكن تشغيل بونوبو"
+
+#~ msgid "Could not create an instance of the sample echo component"
+#~ msgstr "لا يمكن إنشاء حالة مثالية لمكون صدى العينة"
+
+#~ msgid "Loading..."
+#~ msgstr "جاري التحميل..."
+
+#~ msgid "Encoding:"
+#~ msgstr "التشفير:"
+
+#~ msgid "Quality:"
+#~ msgstr "الجودة:"
+
+#~ msgid "_Comments:"
+#~ msgstr "الت_عاليق:"
+
+#~ msgid "_Date:"
+#~ msgstr "ال_تاريخ:"
+
+#~ msgid "_of:"
+#~ msgstr "_من:"
+
+#~ msgid "_Album"
+#~ msgstr "_ألبوم"
+
+#~ msgid "Toggle random playing order"
+#~ msgstr "تحويل عشوائي لترتيب العزف"
+
+#~ msgid "Toggle repeat mode"
+#~ msgstr "تحويل نمط الإعادة"
+
+#~ msgid ""
+#~ "%s does not point to a valid CDRom device. This may be caused by:\n"
+#~ "a) CD support is not compiled into Linux\n"
+#~ "b) You do not have the correct permissions to access the CD drive\n"
+#~ "c) %s is not the CD drive.\n"
+#~ msgstr ""
+#~ "%s لا يؤشر لجهاز أقرص مدمجة صحيح. ربما كان ذلك بسبب:\n"
+#~ "أ) دعم الأقراص المدمجة غير مجمع في لنكس\n"
+#~ "ب) لا تملك التصاريح الكافية لبلوغ سواقة الأقراص المدمجة\n"
+#~ "ج) %s ليس سواقة أقراص مدمجة.\n"
+
+#~ msgid "You do not seem to have permission to access %s."
+#~ msgstr "يظهر أنك لا تملك التصاريح الكافية لبلوغ %s."
+
+#~ msgid ""
+#~ "%s does not appear to point to a valid CD device. This may be because:\n"
+#~ "a) CD support is not compiled into Linux\n"
+#~ "b) You do not have the correct permissions to access the CD drive\n"
+#~ "c) %s is not the CD drive.\n"
+#~ msgstr ""
+#~ "%s·لا·يؤشر·لجهاز·أقراص·مدمجة·صحيح.·ربما·كان·ذلك·بسبب:\n"
+#~ "أ)·دعم·الأقراص·المدمجة·غير·مجمع·في·لنكس\n"
+#~ "ب)·لا·تملك·التصاريح·الكافية·لبلوغ·سواقة·الأقراص·المدمجة\n"
+#~ "ج)·%s·ليس·سواقة·أقراص·مدمجة.\n"
+
+#~ msgid "Error reading CD header: %s"
+#~ msgstr "خطأ عند قراءة ترويسة القرص المدمج: %s"
+
+#~ msgid "Error getting leadout: %s"
+#~ msgstr "فشل إحضار التالي: %s"
+
+#~ msgid "Lossless"
+#~ msgstr "بدون خسارة"
+
+#~ msgid "Failed to create gnomevfssrc input element; check your installation"
+#~ msgstr "فشل إنشاء عنصر ادخال gnomevfssrc، تأكد من تثبيتك"
+
+#~ msgid "Failed to create cdparanoia input element; check your installation"
+#~ msgstr "فشل·إنشاء·عنصر·ادخال·cdparanoia،·تأكد·من·تثبيتك"
+
+#~ msgid "Failed to create spider element; check your installation"
+#~ msgstr "فشل إنشاء الجزء العنكبوتي، تأكد من تثبيتك"
+
+#~ msgid "Failed to create volume element; check your installation"
+#~ msgstr "فشل·إنشاء·جزء·حدة الصوت،·تأكد·من·تثبيتك"
+
+#~ msgid "Failed to create %s input element; check your installation"
+#~ msgstr "فشل·إنشاء·جزء·الادخال %s ،·تأكد·من·تثبيتك"
+
+#~ msgid "Failed to create queue element; check your installation"
+#~ msgstr "أخفق إنشاء عنصر الصّف؛ تأكد من تثبيت البرنامج"
+
+#~ msgid "GStreamer options:"
+#~ msgstr "خيارات GStreamer:"
+
+#~ msgid "Please remove %s"
+#~ msgstr "رجاء احذف %s"
+
+#~ msgid "Failed to create directory %s"
+#~ msgstr "فشل إنشاء الدليل %s"
+
+#~ msgid "MonkeyMedia options:"
+#~ msgstr "خيارات منكيميديا:"
+
+#~ msgid ""
+#~ "Rhythmbox does not currently work if GNOME sound events are are enabled "
+#~ "and esdsink is in use."
+#~ msgstr ""
+#~ "رذمبكس لا يعمل حالياً إذا كانت أصوات أحداث جينوم ممكنة وesdsink قيد "
+#~ "الاستخدام."
+
+#~ msgid " (Mono)"
+#~ msgstr " (مونو)"
+
+#~ msgid " (Stereo)"
+#~ msgstr "(ستيريو)"
+
+#~ msgid " (%d channel)"
+#~ msgstr " (%d·قنات)"
