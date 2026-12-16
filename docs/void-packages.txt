@@ -132,6 +132,7 @@ ca-certificates
 dbus
 dbus-x11
 dejavu-fonts-ttf
+ttf-bitstream-vera
 desktop-file-utils
 elogind
 gnome-keyring

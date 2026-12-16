@@ -134,6 +134,7 @@ dbus-x11
 desktop-file-utils
 elogind
 fonts-dejavu-core
+ttf-bitstream-vera
 gnome-keyring
 gstreamer1.0-plugins-bad
 gstreamer1.0-plugins-base

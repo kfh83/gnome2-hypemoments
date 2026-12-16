@@ -16,6 +16,7 @@ docbook-xsl
 flex
 # Fonts and images
 fonts-dejavu-core
+ttf-bitstream-vera
 gcc
 # Generators used by the builds. libIDL runs gcc as its preprocessor.
 gettext

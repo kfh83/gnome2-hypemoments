@@ -128,6 +128,9 @@ avahi
 ca-certificates
 dbus-daemon
 dbus-x11
+bitstream-vera-sans-fonts
+bitstream-vera-sans-mono-fonts
+bitstream-vera-serif-fonts
 dejavu-sans-fonts
 dejavu-sans-mono-fonts
 dejavu-serif-fonts
