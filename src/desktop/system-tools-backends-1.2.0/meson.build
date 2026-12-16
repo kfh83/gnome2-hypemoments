@@ -114,8 +114,11 @@ meson.override_dependency('system-tools-backends', stb_dep)
 
 subdir('po')
 
-test('perl-syntax',
-	perl,
-	args: ['-c', meson.current_build_dir() / 'xml.pl'],
-	suite: 'system-tools-backends',
-)
+foreach f : backends
+	test('perl-syntax-' + f,
+		perl,
+		args: ['-c', meson.current_source_dir() / (f + '.in')],
+		workdir: meson.current_source_dir(),
+		suite: 'system-tools-backends',
+	)
+endforeach

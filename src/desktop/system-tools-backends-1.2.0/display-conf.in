@@ -46,7 +46,7 @@ BEGIN {
 
 use File::Copy;
 use IO::File;
-use POSIX qw(tmpnam);
+use File::Temp qw(tempfile);
 
 # --- Tool information --- #
 
@@ -182,9 +182,8 @@ sub test
   my $testX_cmd = "$SCRIPTSDIR/testX";
   my $real_file = &distro_file ();
 
-  my $tmp_file;
-  do { $tmp_file = tmpnam () }
-  until my $fh = IO::File->new ($tmp_file, O_RDWR|O_CREAT|O_EXCL);
+  my ($fh, $tmp_file) = tempfile ();
+  close ($fh);
 
   copy ($real_file, $tmp_file);
 

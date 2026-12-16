@@ -122,7 +122,18 @@ sub check_debian
   chomp ($ver = <DEBIAN>);
   close DEBIAN;
 
-  $ver = $vermap{$ver} if exists $vermap{$ver};
+  if (exists $vermap{$ver})
+  {
+    $ver = $vermap{$ver};
+  }
+  elsif ($ver =~ /^(\d+)(?:\.\d+)?$/ && $1 >= 4)
+  {
+    $ver = "sarge";
+  }
+  elsif ($ver =~ /\/sid$/)
+  {
+    $ver = "sarge";
+  }
   
   return "debian-$ver";
 }

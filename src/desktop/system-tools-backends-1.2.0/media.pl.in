@@ -43,44 +43,44 @@ sub gst_media_get_ide_device_from_proc
   my ($path) = "/proc/ide/$_[0]/$_[1]";
   my (%device);
 
-  %device->{"device"}   = $_[1];
-  %device->{"type"}     = "ide";
-  %device->{"media"}    = &gst_parse_line_first ("$path/media");
-  %device->{"model"}    = &gst_parse_line_first ("$path/model");
-  %device->{"cache"}    = &gst_parse_line_first ("$path/cache");
-  %device->{"capacity"} = &gst_parse_line_first ("$path/capacity");
-  %device->{"driver"}   = (split ' ', &gst_parse_line_first ("$path/driver")) [0];
+  $device{"device"}   = $_[1];
+  $device{"type"}     = "ide";
+  $device{"media"}    = &gst_parse_line_first ("$path/media");
+  $device{"model"}    = &gst_parse_line_first ("$path/model");
+  $device{"cache"}    = &gst_parse_line_first ("$path/cache");
+  $device{"capacity"} = &gst_parse_line_first ("$path/capacity");
+  $device{"driver"}   = (split ' ', &gst_parse_line_first ("$path/driver")) [0];
 
   # TODO: We need a detailed list of media types that can occur, and what
   # special handling they need. Currently recognized are: disk, cdrom.
   #
   # Currently, everything that's not a disk is removable.
 
-  if (%device->{"media"} eq "disk")
+  if ($device{"media"} eq "disk")
   {
-    %device->{"is_removable"} = 0;
+    $device{"is_removable"} = 0;
 
     # Disk devices can't be mounted and don't have file systems. Their
     # partitions can and do, however.
 
     # TODO: Partition information gathered in a sub-hash.
   }
-  else  # (%device->{"media"} eq "cdrom")
+  else  # ($device{"media"} eq "cdrom")
   {
-    %device->{"is_removable"} = 1;
+    $device{"is_removable"} = 1;
 
-    %device->{"point_listed"} = &gst_parse_split_first_str ("/etc/fstab", "/dev/$_[1]", "[ \t]+");
-    %device->{"point_actual"} = &gst_parse_split_first_str ("/etc/mtab", "/dev/$_[1]", "[ \t]+");
-    %device->{"fs_listed"}    = (&gst_parse_split_all ("/etc/fstab", "/dev/$_[1]", "[ \t]+")) -> [1];
-    %device->{"fs_actual"}    = (&gst_parse_split_all ("/etc/mtab", "/dev/$_[1]", "[ \t]+")) -> [1];
+    $device{"point_listed"} = &gst_parse_split_first_str ("/etc/fstab", "/dev/$_[1]", "[ \t]+");
+    $device{"point_actual"} = &gst_parse_split_first_str ("/etc/mtab", "/dev/$_[1]", "[ \t]+");
+    $device{"fs_listed"}    = (&gst_parse_split_all ("/etc/fstab", "/dev/$_[1]", "[ \t]+")) -> [1];
+    $device{"fs_actual"}    = (&gst_parse_split_all ("/etc/mtab", "/dev/$_[1]", "[ \t]+")) -> [1];
 
-    if (%device->{"point_actual"})
+    if ($device{"point_actual"})
     {
-      %device->{"is_mounted"} = 1;
+      $device{"is_mounted"} = 1;
     }
     else
     {
-      %device->{"is_mounted"} = 0;
+      $device{"is_mounted"} = 0;
     }
   }
 

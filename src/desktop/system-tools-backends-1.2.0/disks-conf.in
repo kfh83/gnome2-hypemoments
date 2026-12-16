@@ -195,34 +195,34 @@ sub update_partition
 
         my %partition;
 
-        # if ($options =~ /noauto/) { %partition->{mounted} = 0; }
-        if (`df | grep \"$device \"` eq "") { %partition->{mounted} = 0; }
+        # if ($options =~ /noauto/) { $partition{mounted} = 0; }
+        if (`df | grep \"$device \"` eq "") { $partition{mounted} = 0; }
         else                      
         { 
-            %partition->{mounted} = 1;
+            $partition{mounted} = 1;
             $block_size = $cf_disks[$i]->{block_size};
             $free_space = 0;
             $free_space = `df --block-size=$block_size $device | grep $device | awk  '/\\/dev/ {print \$4}'`;
-            %partition->{free} = $free_space if $free_space;
-            %partition->{point} = `mount | grep $device | awk '{print \$3}'`;
-            %partition->{type} =  `mount | grep $device | awk '{print \$5}'`;
+            $partition{free} = $free_space if $free_space;
+            $partition{point} = `mount | grep $device | awk '{print \$3}'`;
+            $partition{type} =  `mount | grep $device | awk '{print \$5}'`;
         }
 
-        %partition->{device} = $device;
+        $partition{device} = $device;
         # we use better the mount info, no fstab info - KaL
-        if (%partition->{mounted} == 0) {
-            %partition->{point} = $point;
-            %partition->{type} = $fs;
+        if ($partition{mounted} == 0) {
+            $partition{point} = $point;
+            $partition{type} = $fs;
         }
-        %partition->{listed} = $listed;
-        if ($bootable) { %partition->{bootable} = 1; }
-        if ($detected) { %partition->{detected} = 1; }
-        if ($check) { %partition->{check} = 1; }
-        %partition->{size} = $size;
-        %partition->{label} = $label;
+        $partition{listed} = $listed;
+        if ($bootable) { $partition{bootable} = 1; }
+        if ($detected) { $partition{detected} = 1; }
+        if ($check) { $partition{check} = 1; }
+        $partition{size} = $size;
+        $partition{label} = $label;
 	if ($start < $end) {
-	   %partition->{start} = $start;
-	   %partition->{end} = $end;
+	   $partition{start} = $start;
+	   $partition{end} = $end;
 	}
 
         $bleh = $cf_disks[$i]->{partitions};
@@ -239,28 +239,28 @@ sub update_partition
 
     my (%disk, %partition);
 
-    if ($options =~ /noauto/) { %partition->{mounted} = 0; }
-    else                      { %partition->{mounted} = 1; }
+    if ($options =~ /noauto/) { $partition{mounted} = 0; }
+    else                      { $partition{mounted} = 1; }
 
-    %partition->{device} = $device;
-    %partition->{device} = $alias;
-    %partition->{point} = $point;
-    %partition->{type} = $fs;
-    %partition->{listed} = $listed;
-    #if ($bootable) { %partition->{bootable} = 1; }
-    #if ($detected) { %partition->{detected} = 1; }
-    #if ($check) { %partition->{check} = 1; }
-    %partition->{size} = $size;
-    %partition->{label} = $label;
+    $partition{device} = $device;
+    $partition{device} = $alias;
+    $partition{point} = $point;
+    $partition{type} = $fs;
+    $partition{listed} = $listed;
+    #if ($bootable) { $partition{bootable} = 1; }
+    #if ($detected) { $partition{detected} = 1; }
+    #if ($check) { $partition{check} = 1; }
+    $partition{size} = $size;
+    $partition{label} = $label;
     if ($start < $end) {
-       %partition->{start} = $start;
-       %partition->{end} = $end;
+       $partition{start} = $start;
+       $partition{end} = $end;
     }
 
-    %disk->{device} = $disk;
-    %disk->{partitions} = [];
+    $disk{device} = $disk;
+    $disk{partitions} = [];
 
-    $bleh = %disk->{partitions};
+    $bleh = $disk{partitions};
     push(@$bleh, \%partition);
     push(@cf_disks, \%disk);
   }
@@ -396,9 +396,9 @@ sub update_disk_data
 
     my (%disk);
 
-    %disk->{device} = $disk;
-    %disk->{$data} = $value;
-    %disk->{partitions} = [];
+    $disk{device} = $disk;
+    $disk{$data} = $value;
+    $disk{partitions} = [];
 
     push(@cf_disks, \%disk);
   }
@@ -628,7 +628,7 @@ sub write_fstab
       # Indicate that parameters for this partition have been stored.
       
       my $partition = &get_partition($disk, $device, $label);
-      %$partition->{stored} = 1;
+      $partition->{stored} = 1;
     }
     
     # Unknown or unlisted-by-request partitions are not written.
@@ -650,16 +650,16 @@ sub write_fstab
         
         # Write record.
 
-        print OUTFILE %$part->{device} . " ";
-        if (%$part->{point} eq "") { print OUTFILE "none "; }
-        else { print OUTFILE %$part->{point} . " "; }
+        print OUTFILE $part->{device} . " ";
+        if ($part->{point} eq "") { print OUTFILE "none "; }
+        else { print OUTFILE $part->{point} . " "; }
 
-        if (%$part->{type} eq "") { print OUTFILE "auto "; }
-        else                     { print OUTFILE %$part->{type} . " "; }
+        if ($part->{type} eq "") { print OUTFILE "auto "; }
+        else                     { print OUTFILE $part->{type} . " "; }
 
         # Options printing.
 
-        if (!%$part->{mounted}) { print OUTFILE "noauto "; }
+        if (!$part->{mounted}) { print OUTFILE "noauto "; }
         else { print OUTFILE "defaults "; }
 
         # No dumping by default.
@@ -668,9 +668,9 @@ sub write_fstab
       
         # Fsck onboot priority.
 
-        if (%$part->{check} == 1)
+        if ($part->{check} == 1)
         {
-          if (%$part->{point} eq "/") { print OUTFILE "1\n"; }
+          if ($part->{point} eq "/") { print OUTFILE "1\n"; }
           else { print OUTFILE "2\n"; }
         }
         else { print OUTFILE "0\n"; }
@@ -737,7 +737,7 @@ sub scan_scsi_bus
 {
    my $device = shift;
 
-   if (! `cat /proc/scsi/scsi | grep "Host"`) {
+   if (! `cat /proc/scsi/scsi 2>/dev/null | grep "Host"`) {
       return;
    }
    
@@ -768,15 +768,15 @@ sub scan_scsi_bus
 	    my @scsi_info = unpack ("II", $info);
             my (%scsi_data);
   
-            %scsi_data->{'device'} = $dev;
-            %scsi_data->{'id'} = $scsi_info[0] & 0xff;
-	    %scsi_data->{'lun'} = ($scsi_info[0] >> 8) & 0xff;
-	    %scsi_data->{'channel'} = ($scsi_info[0] >> 16) & 0xff;
-	    %scsi_data->{'host'} = (($scsi_info[0] >> 24) & 0xff);
+            $scsi_data{'device'} = $dev;
+            $scsi_data{'id'} = $scsi_info[0] & 0xff;
+	    $scsi_data{'lun'} = ($scsi_info[0] >> 8) & 0xff;
+	    $scsi_data{'channel'} = ($scsi_info[0] >> 16) & 0xff;
+	    $scsi_data{'host'} = (($scsi_info[0] >> 24) & 0xff);
 
 	    if (ioctl(RD, $SCSI_IOCTL_GET_BUS_NUMBER, $arg)) {
 	       my @args = unpack ("CCCCCC", $arg);
-	       %scsi_data->{'host'} = $args[0];
+	       $scsi_data{'host'} = $args[0];
 	    }
 
             push (@scsi, \%scsi_data);
@@ -991,16 +991,16 @@ sub xml_parse_disk
   my $tree = $_[0];
   shift @$tree;  # Skip attributes.
 
-  %disk->{partitions} = [];  # Init partition list.
+  $disk{partitions} = [];  # Init partition list.
 
   while (@$tree)
   {
-    if ($$tree[0] eq "device") { %disk->{device} = &gst_xml_get_word($$tree[1]); }
-    elsif ($$tree[0] eq "size") { %disk->{size} = &gst_xml_get_word($$tree[1]); }
+    if ($$tree[0] eq "device") { $disk{device} = &gst_xml_get_word($$tree[1]); }
+    elsif ($$tree[0] eq "size") { $disk{size} = &gst_xml_get_word($$tree[1]); }
     elsif ($$tree[0] eq "partition")
     {
       my %partition = &xml_parse_partition($$tree[1]);
-      $bleh = %disk->{partitions};
+      $bleh = $disk{partitions};
       push(@$bleh, \%partition);
     }
     
@@ -1020,16 +1020,16 @@ sub xml_parse_partition
 
   while (@$tree)
   {
-    if ($$tree[0] eq "device") { %partition->{device} = &gst_xml_get_word($$tree[1]); }
-    elsif ($$tree[0] eq "type") { %partition->{type} = &gst_xml_get_word($$tree[1]); }
-    elsif ($$tree[0] eq "point") { %partition->{point} = &gst_xml_get_word($$tree[1]); }
-    elsif ($$tree[0] eq "label") { %partition->{label} = &gst_xml_get_word($$tree[1]); }
-    elsif ($$tree[0] eq "size") { %partition->{size} = &gst_xml_get_word($$tree[1]); }
-    elsif ($$tree[0] eq "bootable") { %partition->{bootable} = &xml_parse_state($$tree[1]); }
-    elsif ($$tree[0] eq "integritycheck") { %partition->{check} = &xml_parse_state($$tree[1]); }
-    elsif ($$tree[0] eq "mounted") { %partition->{mounted} = &xml_parse_state($$tree[1]); }
-    elsif ($$tree[0] eq "listed") { %partition->{listed} = &xml_parse_state($$tree[1]); }
-    elsif ($$tree[0] eq "detected") { %partition->{detected} = &xml_parse_state($$tree[1]); }
+    if ($$tree[0] eq "device") { $partition{device} = &gst_xml_get_word($$tree[1]); }
+    elsif ($$tree[0] eq "type") { $partition{type} = &gst_xml_get_word($$tree[1]); }
+    elsif ($$tree[0] eq "point") { $partition{point} = &gst_xml_get_word($$tree[1]); }
+    elsif ($$tree[0] eq "label") { $partition{label} = &gst_xml_get_word($$tree[1]); }
+    elsif ($$tree[0] eq "size") { $partition{size} = &gst_xml_get_word($$tree[1]); }
+    elsif ($$tree[0] eq "bootable") { $partition{bootable} = &xml_parse_state($$tree[1]); }
+    elsif ($$tree[0] eq "integritycheck") { $partition{check} = &xml_parse_state($$tree[1]); }
+    elsif ($$tree[0] eq "mounted") { $partition{mounted} = &xml_parse_state($$tree[1]); }
+    elsif ($$tree[0] eq "listed") { $partition{listed} = &xml_parse_state($$tree[1]); }
+    elsif ($$tree[0] eq "detected") { $partition{detected} = &xml_parse_state($$tree[1]); }
     
     shift @$tree; shift @$tree;
   }
@@ -1073,29 +1073,29 @@ sub xml_print_common
 {
    my ($disk) = @_;
 
-   &gst_xml_print_line ("<device>" . %$disk->{device} . "</device>\n");
-   if (%$disk->{alias}) { &gst_xml_print_line ("<alias>" . %$disk->{alias} . "</alias>\n"); }
-   if (%$disk->{size}) {
+   &gst_xml_print_line ("<device>" . $disk->{device} . "</device>\n");
+   if ($disk->{alias}) { &gst_xml_print_line ("<alias>" . $disk->{alias} . "</alias>\n"); }
+   if ($disk->{size}) {
       # The frontend wants KB
-      &gst_xml_print_line ("<size>" . %$disk->{size}*(%$disk->{block_size}/1024) . "</size>\n");
+      &gst_xml_print_line ("<size>" . $disk->{size}*($disk->{block_size}/1024) . "</size>\n");
    }
-   if (%$disk->{media}) { &gst_xml_print_line ("<media>" . %$disk->{media} . "</media>\n"); }
-   if (%$disk->{model}) { &gst_xml_print_line ("<model>" . %$disk->{model} . "</model>\n"); }
-   &gst_xml_print_state_tag ("present", %$disk->{present}); 
-   if (%$disk->{type})  { &gst_xml_print_line ("<type>" .  %$disk->{type} . "</type>\n"); }
-   if (%$disk->{point}) { &gst_xml_print_line ("<point>" . %$disk->{point} . "</point>\n"); }
+   if ($disk->{media}) { &gst_xml_print_line ("<media>" . $disk->{media} . "</media>\n"); }
+   if ($disk->{model}) { &gst_xml_print_line ("<model>" . $disk->{model} . "</model>\n"); }
+   &gst_xml_print_state_tag ("present", $disk->{present}); 
+   if ($disk->{type})  { &gst_xml_print_line ("<type>" .  $disk->{type} . "</type>\n"); }
+   if ($disk->{point}) { &gst_xml_print_line ("<point>" . $disk->{point} . "</point>\n"); }
 }
 
 sub xml_print_cdrom
 {
    my ($disk) = @_;
 
-   &gst_xml_print_state_tag ("play-audio",   %$disk->{"play-audio"});
-   &gst_xml_print_state_tag ("write-cdr",    %$disk->{"write-cdr"});
-   &gst_xml_print_state_tag ("write-cdrw",   %$disk->{"write-cdrw"});
-   &gst_xml_print_state_tag ("read-dvd",     %$disk->{"read-dvd"});
-   &gst_xml_print_state_tag ("write-dvdr",   %$disk->{"write-dvdr"});
-   &gst_xml_print_state_tag ("write-dvdram", %$disk->{"write-dvdram"});
+   &gst_xml_print_state_tag ("play-audio",   $disk->{"play-audio"});
+   &gst_xml_print_state_tag ("write-cdr",    $disk->{"write-cdr"});
+   &gst_xml_print_state_tag ("write-cdrw",   $disk->{"write-cdrw"});
+   &gst_xml_print_state_tag ("read-dvd",     $disk->{"read-dvd"});
+   &gst_xml_print_state_tag ("write-dvdr",   $disk->{"write-dvdr"});
+   &gst_xml_print_state_tag ("write-dvdram", $disk->{"write-dvdram"});
 }
 
 sub xml_print_partitions
@@ -1110,29 +1110,29 @@ sub xml_print_partitions
       &gst_xml_print_line ("<partition>\n");
       &gst_xml_enter ();
 
-      &gst_xml_print_line ("<device>" . %$partition->{device} . "</device>\n");
-      if (%$partition->{alias}) { &gst_xml_print_line ("<alias>" . %$partition->{alias} . "</alias>\n"); }
-      if (%$partition->{type})  { &gst_xml_print_line ("<type>" .  %$partition->{type} .  "</type>\n"); }
-      if (%$partition->{point}) { &gst_xml_print_line ("<point>" . %$partition->{point} . "</point>\n"); }
-      if (%$partition->{label}) { &gst_xml_print_line ("<label>" . %$partition->{label} . "</label>\n"); }
-      if (%$partition->{size}) {
+      &gst_xml_print_line ("<device>" . $partition->{device} . "</device>\n");
+      if ($partition->{alias}) { &gst_xml_print_line ("<alias>" . $partition->{alias} . "</alias>\n"); }
+      if ($partition->{type})  { &gst_xml_print_line ("<type>" .  $partition->{type} .  "</type>\n"); }
+      if ($partition->{point}) { &gst_xml_print_line ("<point>" . $partition->{point} . "</point>\n"); }
+      if ($partition->{label}) { &gst_xml_print_line ("<label>" . $partition->{label} . "</label>\n"); }
+      if ($partition->{size}) {
 	 # The frontend wants KB 
-	 &gst_xml_print_line ("<size>" . %$partition->{size}*(%$disk->{block_size}/1024) . "</size>\n");
+	 &gst_xml_print_line ("<size>" . $partition->{size}*($disk->{block_size}/1024) . "</size>\n");
       }
 
-      if (%$partition->{start}) { &gst_xml_print_line ("<start>" . %$partition->{start} . "</start>\n"); }
-      if (%$partition->{end}) { &gst_xml_print_line ("<end>" . %$partition->{end} . "</end>\n"); }
+      if ($partition->{start}) { &gst_xml_print_line ("<start>" . $partition->{start} . "</start>\n"); }
+      if ($partition->{end}) { &gst_xml_print_line ("<end>" . $partition->{end} . "</end>\n"); }
 
-      #&gst_xml_print_state_tag ("bootable", %$partition->{bootable});
-      #&gst_xml_print_state_tag ("integritycheck", %$partition->{check});
+      #&gst_xml_print_state_tag ("bootable", $partition->{bootable});
+      #&gst_xml_print_state_tag ("integritycheck", $partition->{check});
 	
-      &gst_xml_print_state_tag ("mounted", %$partition->{mounted});
-      if (%$partition->{free}) {
+      &gst_xml_print_state_tag ("mounted", $partition->{mounted});
+      if ($partition->{free}) {
 	 # The frontend wants KB
-         &gst_xml_print_line ("<free>" . %$partition->{free}*(%$disk->{block_size}/1024) . "</free>\n");
+         &gst_xml_print_line ("<free>" . $partition->{free}*($disk->{block_size}/1024) . "</free>\n");
       }        
-      &gst_xml_print_state_tag ("listed", %$partition->{listed});
-      #&gst_xml_print_state_tag ("detected", %$partition->{detected});
+      &gst_xml_print_state_tag ("listed", $partition->{listed});
+      #&gst_xml_print_state_tag ("detected", $partition->{detected});
 
       &gst_xml_leave ();
       &gst_xml_print_line ("</partition>\n");
@@ -1164,12 +1164,12 @@ sub xml_print
 
       &xml_print_common ($disk);
       
-      if (%$disk->{media} =~ /cdrom/) { 
+      if ($disk->{media} =~ /cdrom/) { 
 	 &xml_print_cdrom ($disk);
       }
-      if (%$disk->{dma}) { &gst_xml_print_state_tag ("dma", %$disk->{dma}); }
+      if ($disk->{dma}) { &gst_xml_print_state_tag ("dma", $disk->{dma}); }
       
-      my $partitions = %$disk->{partitions};
+      my $partitions = $disk->{partitions};
 
       &xml_print_partitions ($disk, $partitions);
       
@@ -1526,20 +1526,20 @@ sub cdrom_disc_info
    $cdrom = &get_cdrom_disc_info ($device, $alias);
    &gst_report_end ();
    &gst_xml_print_begin ("disc_info");
-   &gst_xml_print_state_tag ("empty", %$cdrom->{'empty'});
-   if (%$cdrom->{'empty'} == 0) {
-      &gst_xml_print_line ("<type-content>" . %$cdrom->{'cdtype'}  . "</type-content>\n");
+   &gst_xml_print_state_tag ("empty", $cdrom->{'empty'});
+   if ($cdrom->{'empty'} == 0) {
+      &gst_xml_print_line ("<type-content>" . $cdrom->{'cdtype'}  . "</type-content>\n");
       
-      if (%$cdrom->{'cdtype'} eq "audio" || %$cdrom->{'cdtype'} eq "mixed") {
-	 &gst_xml_print_line ("<audio-tracks>" . %$cdrom->{'atracks'} . "</audio-tracks>\n");
-	 &gst_xml_print_line ("<duration>" . %$cdrom->{'duration'} . "</duration>\n");
-	 &gst_xml_print_line ("<data-tracks>" . %$cdrom->{'dtracks'} . "</data-tracks>\n");
+      if ($cdrom->{'cdtype'} eq "audio" || $cdrom->{'cdtype'} eq "mixed") {
+	 &gst_xml_print_line ("<audio-tracks>" . $cdrom->{'atracks'} . "</audio-tracks>\n");
+	 &gst_xml_print_line ("<duration>" . $cdrom->{'duration'} . "</duration>\n");
+	 &gst_xml_print_line ("<data-tracks>" . $cdrom->{'dtracks'} . "</data-tracks>\n");
       }
 
-      if (%$cdrom->{'cdtype'} eq "data" || %$cdrom->{'cdtype'} eq "mixed") {
-	 &gst_xml_print_state_tag ("mounted", %$cdrom->{'mounted'});
-	 if (%$cdrom->{'point'}) { &gst_xml_print_line ("<point>" . %$cdrom->{'point'} . "</point>\n"); }
-	 if (%$cdrom->{'size'}) { &gst_xml_print_line ("<size>" . %$cdrom->{'size'} . "</size>\n"); }
+      if ($cdrom->{'cdtype'} eq "data" || $cdrom->{'cdtype'} eq "mixed") {
+	 &gst_xml_print_state_tag ("mounted", $cdrom->{'mounted'});
+	 if ($cdrom->{'point'}) { &gst_xml_print_line ("<point>" . $cdrom->{'point'} . "</point>\n"); }
+	 if ($cdrom->{'size'}) { &gst_xml_print_line ("<size>" . $cdrom->{'size'} . "</size>\n"); }
       }
    }
       
@@ -1592,7 +1592,7 @@ sub disk_info
    
    if ($disk) {
       &xml_print_common ($disk);
-      my $partitions = %$disk->{partitions};
+      my $partitions = $disk->{partitions};
       if ($partitions) {
 	 &xml_print_partitions ($disk, $partitions);
       }

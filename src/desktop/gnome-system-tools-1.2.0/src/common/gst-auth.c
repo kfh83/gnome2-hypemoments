@@ -81,7 +81,15 @@ gst_auth_wait_child (GstTool *tool)
 	pid = waitpid (tool->backend_pid, &status, WNOHANG);
 
 	if (pid > 0) {
-		if ((WIFEXITED (status)) && (WEXITSTATUS (status)) && (WEXITSTATUS(status) < 255)) {
+		if ((WIFEXITED (status)) && (WEXITSTATUS (status) == 126 || WEXITSTATUS (status) == 127)) {
+			if (tool->remote_config)
+				auth_command = "ssh";
+			else
+				auth_command = "su";
+
+			primary_text   = g_strdup_printf (_("Could not run \"%s\""), auth_command);
+			secondary_text = g_strdup (_("Check that you have permissions to run this command"));
+		} else if ((WIFEXITED (status)) && (WEXITSTATUS (status) == 1)) {
 			if (tool->remote_config) {
 				/* the proccess was running ssh */
 				primary_text   = g_strdup (_("The tool could not connect to the computer"));
@@ -93,14 +101,6 @@ gst_auth_wait_child (GstTool *tool)
 				secondary_text = g_strdup (_("Check that you typed it correctly "
 							     "and that you haven't activated the \"caps lock\" key"));
 			}
-		} else if ((WIFEXITED (status)) && (WEXITSTATUS (status)) && (WEXITSTATUS (status) == 255)) {
-			if (tool->remote_config)
-				auth_command = "ssh";
-			else
-				auth_command = "su";
-
-			primary_text   = g_strdup_printf (_("Could not run \"%s\""), auth_command);
-			secondary_text = g_strdup (_("Check that you have permissions to run this command"));
 		} else {
 			primary_text   = g_strdup (_("An unexpected error has ocurred"));
 			secondary_text = NULL;
@@ -145,7 +145,7 @@ gst_auth_run_term (GstTool *tool, gchar *args[])
 		close (p[0]);
 
 		execv (args[0], args);
-		exit (255);
+		_exit (127);
 	} else {
 #ifndef __FreeBSD__
 		/* Linux's su works ok with echo disabling */

@@ -496,15 +496,15 @@ sub get_fdisk
         next if scalar @line == 1;
 
 	# device file
-	%parts->{'device'} = $line[0];
+	$parts{'device'} = $line[0];
         $device = $line[0]; shift @line;
         ($disk) = ($device =~ /([a-zA-Z\/]+)/);
         if ($line[0] eq "\*") {
           # NOTE: Currently unused.
-	  %parts->{'bootable'} = 1;
+	  $parts{'bootable'} = 1;
           $bootable = 1; shift @line;
         }
-        else { %parts->{'bootable'} = 0; $bootable = 0; }
+        else { $parts{'bootable'} = 0; $bootable = 0; }
 	
 	# first cylinder of the partition
 	($start) = ($line[0] =~ /^([0-9]+)/);
@@ -519,26 +519,26 @@ sub get_fdisk
 	   shift @line;
 	   #print "start $line[0]\n";
 	   ($start) = ($line[0] =~ /^([0-9]+)/);
-	   %parts->{'start'} = $start;
+	   $parts{'start'} = $start;
 	   $end = $start + $length - 1;
-	   %parts->{'end'} = $end;
-	   %parts->{'size'} = $length;
-	   %parts->{'type'} = "";
+	   $parts{'end'} = $end;
+	   $parts{'size'} = $length;
+	   $parts{'type'} = "";
 	   push (@fdisk_hash, \%parts);
 	   # go to next device
 	   next;
 	}
-	%parts->{'start'} = $start;
+	$parts{'start'} = $start;
 	shift @line;
 
 	# last cylinder of the partition
 	($end) = ($line[0] =~ /^([0-9]+)/);
-	%parts->{'end'} = $end;
+	$parts{'end'} = $end;
 	shift @line;
 
 	# size of partition in blocks
 	($size) = ($line[0] =~ /([0-9]+)/);
-	%parts->{'size'} = $size;
+	$parts{'size'} = $size;
         shift @line;
 
 	# FIXME: add new popular ones, such as reiser and xfs and add
@@ -553,8 +553,8 @@ sub get_fdisk
 	else  { $type = ""; }
 
 	# fs type
-	#%parts->{'type'} = $type;
-	%parts->{'type'} = &get_fs_type ($device);
+	#$parts{'type'} = $type;
+	$parts{'type'} = &get_fs_type ($device);
 	push (@fdisk_hash, \%parts);
       }
     }

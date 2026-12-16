@@ -35,7 +35,7 @@ require "$SCRIPTSDIR/xml.pl$DOTIN";
 use Text::ParseWords;
 use File::Copy;
 use IO::File;
-use POSIX qw(tmpnam);
+use File::Temp qw(tempfile);
 use strict;
 
 my $x_version;
@@ -2017,9 +2017,8 @@ sub x_probe_save
   return unless $orig_file;
   return unless $config;
 
-  my $cfg_fname;
-  do { $cfg_fname = tmpnam () }
-  until my $fh = IO::File->new ($cfg_fname, O_RDWR|O_CREAT|O_EXCL);
+  my ($fh, $cfg_fname) = tempfile ();
+  close ($fh);
 
   copy ($orig_file, $cfg_fname);
   my $orig_cfg = &x_parse ($cfg_fname);
@@ -2039,10 +2038,9 @@ sub x_probe_scan
 
   my $command = $x_version->{'command'};
   &gst_debug_print_line ("$command :9 -xf86config $cfg_file -probeonly $depth_cmd -screen GstTestScreen 2>&1 |");
-  open (FD, "$command :9 -xf86config $cfg_file -probeonly $depth_cmd -screen GstTestScreen 2>&1 |");
-  if (FD) {
-    my @content = (<FD>);
-    close (FD);
+  if (open (my $fd, "$command :9 -xf86config $cfg_file -probeonly $depth_cmd -screen GstTestScreen 2>&1 |")) {
+    my @content = (<$fd>);
+    close ($fd);
     my @list = grep (/^\(\*\*\) \w+\(0\): Mode \"/, @content);
     return \@list if scalar @list;
   }
