@@ -75,6 +75,7 @@ ab_schema = custom_target('apps_evolution_addressbook.schemas',
 )
 meson.add_install_script(
 	install_schemas, gconftool,
-	sysconfdir / 'gconf/gconf.xml.defaults',
+	sysconfdir,
 	schemadir / ('apps_evolution_addressbook-' + base_version + '.schemas'),
+	skip_if_destdir: true,
 )

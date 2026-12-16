@@ -29,6 +29,7 @@ install_data('libgnomegames.schemas', install_dir: sysconfdir / 'gconf/schemas')
 meson.add_install_script(
 	install_schemas,
 	gconftool,
-	sysconfdir / 'gconf/gconf.xml.defaults',
+	sysconfdir,
 	sysconfdir / 'gconf/schemas/libgnomegames.schemas',
+	skip_if_destdir: true,
 )

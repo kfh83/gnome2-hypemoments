@@ -40,8 +40,9 @@ custom_target(
 meson.add_install_script(
 	install_schemas,
 	gconftool,
-	sysconfdir / 'gconf/gconf.xml.defaults',
+	sysconfdir,
 	sysconfdir / 'gconf/schemas/gnome-search-tool.schemas',
+	skip_if_destdir: true,
 )
 
 foreach language : ['C', 'es', 'fr', 'it', 'ja', 'ko', 'sv', 'uk', 'zh_CN', 'zh_HK', 'zh_TW']

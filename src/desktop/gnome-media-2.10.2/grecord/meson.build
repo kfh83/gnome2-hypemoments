@@ -54,8 +54,9 @@ configure_file(
 meson.add_install_script(
 	install_schemas,
 	gconftool,
-	sysconfdir / 'gconf/gconf.xml.defaults',
+	sysconfdir,
 	sysconfdir / 'gconf/schemas/gnome-sound-recorder.schemas',
+	skip_if_destdir: true,
 )
 
 foreach language : ['C', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'sv', 'zh_CN', 'zh_TW']

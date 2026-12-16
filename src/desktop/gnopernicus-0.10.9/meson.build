@@ -340,8 +340,9 @@ foreach s : ['brlmonitor.schemas', 'gnopernicus.schemas', 'remote.schemas']
 	meson.add_install_script(
 		install_schemas,
 		gconftool,
-		sysconfdir / 'gconf/gconf.xml.defaults',
+		sysconfdir,
 		sysconfdir / 'gconf/schemas' / s,
+		skip_if_destdir: true,
 	)
 endforeach
 

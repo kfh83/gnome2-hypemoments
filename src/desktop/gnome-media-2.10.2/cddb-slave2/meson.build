@@ -116,8 +116,9 @@ configure_file(
 meson.add_install_script(
 	install_schemas,
 	gconftool,
-	sysconfdir / 'gconf/gconf.xml.defaults',
+	sysconfdir,
 	sysconfdir / 'gconf/schemas/CDDB-Slave2.schemas',
+	skip_if_destdir: true,
 )
 
 server_conf = configuration_data()

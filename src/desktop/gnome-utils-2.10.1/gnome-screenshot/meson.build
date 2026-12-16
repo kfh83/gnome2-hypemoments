@@ -48,6 +48,7 @@ custom_target(
 meson.add_install_script(
 	install_schemas,
 	gconftool,
-	sysconfdir / 'gconf/gconf.xml.defaults',
+	sysconfdir,
 	sysconfdir / 'gconf/schemas/gnome-screenshot.schemas',
+	skip_if_destdir: true,
 )

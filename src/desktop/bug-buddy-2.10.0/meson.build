@@ -86,8 +86,9 @@ schemas_file = configure_file(
 meson.add_install_script(
 	find_program('install-schemas'),
 	find_program('gconftool-2'),
-	sysconfdir / 'gconf/gconf.xml.defaults',
+	sysconfdir,
 	sysconfdir / 'gconf/schemas/bug-buddy.schemas',
+	skip_if_destdir: true,
 )
 
 subdir('src')

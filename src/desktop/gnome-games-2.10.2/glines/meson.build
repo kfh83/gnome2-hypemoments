@@ -33,8 +33,9 @@ configure_file(
 meson.add_install_script(
 	install_schemas,
 	gconftool,
-	sysconfdir / 'gconf/gconf.xml.defaults',
+	sysconfdir,
 	sysconfdir / 'gconf/schemas/glines.schemas',
+	skip_if_destdir: true,
 )
 
 manual_dir = datadir / 'gnome/help/glines/C'

@@ -126,8 +126,9 @@ schema = custom_target('gnome-system-tools.schemas',
 meson.add_install_script(
 	install_schemas,
 	gconftool,
-	sysconfdir / 'gconf/gconf.xml.defaults',
+	sysconfdir,
 	schemadir / 'gnome-system-tools.schemas',
+	skip_if_destdir: true,
 )
 
 pkgconfig.generate(

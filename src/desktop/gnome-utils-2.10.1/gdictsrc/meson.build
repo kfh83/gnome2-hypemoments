@@ -90,8 +90,9 @@ custom_target(
 meson.add_install_script(
 	install_schemas,
 	gconftool,
-	sysconfdir / 'gconf/gconf.xml.defaults',
+	sysconfdir,
 	sysconfdir / 'gconf/schemas/gdict.schemas',
+	skip_if_destdir: true,
 )
 
 foreach language : ['C', 'ja', 'uk']

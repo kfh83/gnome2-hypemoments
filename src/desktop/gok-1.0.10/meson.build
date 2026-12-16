@@ -202,8 +202,9 @@ custom_target('gok-schemas',
 meson.add_install_script(
 	install_schemas,
 	gconftool,
-	sysconfdir / 'gconf/gconf.xml.defaults',
+	sysconfdir,
 	sysconfdir / 'gconf/schemas/gok.schemas',
+	skip_if_destdir: true,
 )
 
 pkgconfig.generate(

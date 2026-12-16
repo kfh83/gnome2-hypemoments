@@ -90,7 +90,8 @@ foreach schema : ['totem.schemas', 'totem-video-thumbnail.schemas', 'totem-handl
 	meson.add_install_script(
 		install_schemas,
 		gconftool,
-		sysconfdir / 'gconf/gconf.xml.defaults',
+		sysconfdir,
 		sysconfdir / 'gconf/schemas' / schema,
+		skip_if_destdir: true,
 	)
 endforeach

@@ -160,6 +160,7 @@ shell_schema = custom_target('apps_evolution_shell.schemas',
 )
 meson.add_install_script(
 	install_schemas, gconftool,
-	sysconfdir / 'gconf/gconf.xml.defaults',
+	sysconfdir,
 	schemadir / ('apps_evolution_shell-' + base_version + '.schemas'),
+	skip_if_destdir: true,
 )

@@ -77,6 +77,7 @@ custom_target(
 meson.add_install_script(
 	find_program('install-schemas'),
 	find_program('gconftool-2'),
-	sysconfdir / 'gconf/gconf.xml.defaults',
+	sysconfdir,
 	sysconfdir / 'gconf/schemas/netstatus.schemas',
+	skip_if_destdir: true,
 )

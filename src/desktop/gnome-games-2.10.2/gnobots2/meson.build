@@ -70,8 +70,9 @@ configure_file(
 meson.add_install_script(
 	install_schemas,
 	gconftool,
-	sysconfdir / 'gconf/gconf.xml.defaults',
+	sysconfdir,
 	sysconfdir / 'gconf/schemas/gnobots2.schemas',
+	skip_if_destdir: true,
 )
 
 foreach lang : ['C', 'da', 'es', 'it']

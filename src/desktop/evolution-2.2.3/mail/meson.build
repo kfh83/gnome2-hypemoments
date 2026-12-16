@@ -174,6 +174,7 @@ mail_schema = custom_target('evolution-mail.schemas',
 )
 meson.add_install_script(
 	install_schemas, gconftool,
-	sysconfdir / 'gconf/gconf.xml.defaults',
+	sysconfdir,
 	schemadir / ('evolution-mail-' + base_version + '.schemas'),
+	skip_if_destdir: true,
 )

@@ -74,8 +74,9 @@ configure_file(
 meson.add_install_script(
 	install_schemas,
 	gconftool,
-	sysconfdir / 'gconf/gconf.xml.defaults',
+	sysconfdir,
 	sysconfdir / 'gconf/schemas/gnibbles.schemas',
+	skip_if_destdir: true,
 )
 
 manual_dir = datadir / 'gnome/help/gnibbles/C'
