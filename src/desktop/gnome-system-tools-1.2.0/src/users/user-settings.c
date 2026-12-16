@@ -180,8 +180,9 @@ user_set_profile (xmlNodePtr profile)
 void
 user_new_prepare (ug_data *ud)
 {
+#ifdef HAVE_LIBCRACK
 	GtkWidget *button;
-	gchar *buf;
+#endif
 	GtkWidget *widget = gst_dialog_get_widget (tool->main_dialog, "user_settings_dialog");
 
 	gtk_window_set_title (GTK_WINDOW (widget), _("User Account Editor"));
@@ -211,7 +212,6 @@ user_settings_dialog_close (void)
 	GtkTreeModel *model;
 	ug_data *ud;
 	gint i;
-	GList *list;
 	char *text_boxes[] = { 
 		"user_settings_name",
 		"user_settings_comment",
@@ -255,7 +255,7 @@ is_user_root (xmlNodePtr node)
 {
 	gchar *login;
 	
-	if (strcmp (node->name, "userdb") == 0) {
+	if (strcmp ((const char*) node->name, "userdb") == 0) {
 		/* node is set to userdb node, this means that the user is new, thus cannot be root */
 		return FALSE;
 	} else {
@@ -293,7 +293,7 @@ is_login_valid (xmlNodePtr node, const gchar *login)
 #else
 	else if (strlen (login) > sizeof (ut.ut_user)) {
 		primary_text   = g_strdup (_("The user name is too long"));
-		secondary_text = g_strdup_printf (_("The user name should have less than %i characters for being valid"), sizeof (ut.ut_user));
+		secondary_text = g_strdup_printf (_("The user name should have less than %i characters for being valid"), (int) sizeof (ut.ut_user));
 	}
 #endif
 
@@ -334,7 +334,7 @@ is_comment_valid (gchar *name, gchar *location, gchar *wphone, gchar *hphone)
 	gchar *comment = g_strjoin (" ", name, location, wphone, hphone, NULL);
 	gchar *primary_text   = NULL;
 	gchar *secondary_text = NULL;
-	gint i;
+	gsize i;
 	
 	for (i = 0; i < strlen (comment); i++) {
 		if (iscntrl (comment[i]) || comment[i] == ',' || comment[i] == '=' || comment[i] == ':') {
@@ -384,7 +384,6 @@ is_home_valid (xmlNodePtr node, gchar *home)
 {
 	gchar *primary_text   = NULL;
 	gchar *secondary_text = NULL;
-	struct stat s;
 	
 	if (!home || (strlen (home) < 1)) {
 		primary_text   = g_strdup (N_("Home directory should not be empty"));
@@ -512,7 +511,7 @@ is_password_valid (const gchar *passwd1, const gchar *passwd2)
 static gchar*
 group_check (xmlNodePtr node, const gchar *groupname)
 {
-	gchar *buf, *gid;
+	gchar *gid;
 	xmlNodePtr groupdb = get_corresp_field (node);
 	xmlNodePtr group;
 	
@@ -531,7 +530,6 @@ user_update (ug_data *ud)
 {
 	UserAccountData *data;
 	gboolean change_password = FALSE;
-	GList *list;
 	
 	data = g_new0 (UserAccountData, 1);
 	

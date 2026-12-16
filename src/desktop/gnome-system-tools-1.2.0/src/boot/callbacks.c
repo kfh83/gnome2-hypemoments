@@ -129,9 +129,10 @@ on_boot_settings_clicked (GtkButton *button, gpointer data)
 
 	selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (boot_table));
 
-	if (gtk_tree_selection_get_selected (selection, &model, &iter)) {
-		gtk_tree_model_get (model, &iter, BOOT_LIST_COL_POINTER, &node, -1);
-	}
+	if (!gtk_tree_selection_get_selected (selection, &model, &iter))
+		return;
+
+	gtk_tree_model_get (model, &iter, BOOT_LIST_COL_POINTER, &node, -1);
 
 	if (gst_tool_get_access (tool)) {
 		image  = boot_image_get_by_node (node);
@@ -420,9 +421,10 @@ on_boot_delete_clicked (GtkButton *button, gpointer data)
 
 	selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (boot_table));
 	
-	if (gtk_tree_selection_get_selected (selection, &model, &iter)) {
-		gtk_tree_model_get (model, &iter, BOOT_LIST_COL_POINTER, &node, -1);
-	}
+	if (!gtk_tree_selection_get_selected (selection, &model, &iter))
+		return;
+
+	gtk_tree_model_get (model, &iter, BOOT_LIST_COL_POINTER, &node, -1);
 	
 	label = gst_xml_get_child_content (node, "label");
 

@@ -43,7 +43,7 @@ GtkWidget *groups_table;
 GroupsTableConfig groups_table_config [] = {
 	{ N_("Group"),	TRUE,	TRUE},
 	{ N_("GID"),	TRUE,	FALSE},
-	{NULL}
+	{ NULL,		FALSE,	FALSE}
 };
 
 static void

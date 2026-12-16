@@ -21,9 +21,9 @@
 #include "gst-network-tool.h"
 #include "location.h"
 #include "ifaces-list.h"
+#include "transfer.h"
 #include "gst.h"
 
-#define GST_LOCATION_GET_PRIVATE(obj) (G_TYPE_INSTANCE_GET_PRIVATE ((obj), GST_TYPE_LOCATION, GstLocationPrivate))
 #define COMPARE_TAGS(VAL1, VAL2) (((VAL1 != NULL) && (VAL2 != NULL) && (strcmp (VAL1, VAL2) != 0)) || \
 				  ((VAL1 == NULL) && (VAL2 != NULL) && (strlen (VAL2) > 0)) || \
 				  ((VAL1 != NULL) && (VAL2 == NULL) && (strlen (VAL1) > 0)))
@@ -55,8 +55,6 @@ enum {
   LOCATION_ACTION_DELETE
 };
 
-static void gst_location_class_init (GstLocationClass *class);
-static void gst_location_init       (GstLocation      *location);
 static void gst_location_finalize   (GObject          *object);
 
 static xmlNodePtr copy_current_to_profile         (const gchar *name);
@@ -66,7 +64,7 @@ static void replace_row_reference (GtkTreeRowReference**, GtkTreeModel*, GtkTree
 static void get_row_iter          (GtkTreeIter*, GtkTreeModel*, GtkTreeRowReference*);
 static void on_combo_changed      (GstLocation*, gpointer);
 
-static gpointer parent_class;
+G_DEFINE_TYPE_WITH_PRIVATE (GstLocation, gst_location, GTK_TYPE_COMBO_BOX)
 
 const gchar *general_tags[] = {
   "hostname", "domain", "smbdesc", "smbuse", "winsserver",
@@ -81,43 +79,14 @@ const gchar *interface_tags[] = {
 };
 
 
-GType
-gst_location_get_type (void)
-{
-  static GType type = 0;
-
-  if (!type)
-    {
-      static const GTypeInfo location_info = {
-	sizeof (GstLocationClass),
-	NULL,		/* base_init */
-	NULL,		/* base_finalize */
-	(GClassInitFunc) gst_location_class_init,
-	NULL,		/* class_finalize */
-	NULL,		/* class_data */
-	sizeof (GstLocation),
-	0,		/* n_preallocs */
-	(GInstanceInitFunc) gst_location_init,
-      };
-
-      type = g_type_register_static (GTK_TYPE_COMBO_BOX, "GstLocation",
-				     &location_info, 0);
-    }
-
-  return type;
-}
-
 static void
 gst_location_class_init (GstLocationClass *class)
 {
   GObjectClass *object_class;
 
   object_class = G_OBJECT_CLASS (class);
-  parent_class = g_type_class_peek_parent (class);
 
   object_class->finalize = gst_location_finalize;
-
-  g_type_class_add_private (object_class, sizeof (GstLocationPrivate));
 }
 
 static void
@@ -129,8 +98,8 @@ location_options_fill (GtkTreeModel *model, GstLocationPrivate *priv)
   gtk_list_store_set (GTK_LIST_STORE (model),
 		      &iter,
 		      LOCATION_COL_TEXT, NULL,
-		      LOCATION_COL_ACTION, NULL,
-		      LOCATION_COL_SENSITIVE, NULL,
+		      LOCATION_COL_ACTION, LOCATION_ACTION_NONE,
+		      LOCATION_COL_SENSITIVE, FALSE,
 		      LOCATION_COL_DATA, NULL,
 		      -1);
   replace_row_reference (&priv->anchor, model, &iter);
@@ -288,7 +257,7 @@ check_delete_button_sensitivity (GstLocation *location)
 
   selected = gtk_combo_box_get_active (GTK_COMBO_BOX (location));
   model    = gtk_combo_box_get_model (GTK_COMBO_BOX (location));
-  priv     = GST_LOCATION_GET_PRIVATE (location);
+  priv     = gst_location_get_instance_private (location);
 
   get_row_iter (&iter, model, priv->delete_anchor);
 
@@ -307,7 +276,7 @@ add_location (GstLocation *location)
   gint          response;
   xmlNodePtr    profile;
 
-  priv   = GST_LOCATION_GET_PRIVATE (location);
+  priv   = gst_location_get_instance_private (location);
   dialog = gst_dialog_get_widget (tool->main_dialog, "location_dialog");
   entry  = gst_dialog_get_widget (tool->main_dialog, "location_entry");
   model  = gtk_combo_box_get_model (GTK_COMBO_BOX (location));
@@ -352,7 +321,7 @@ delete_location (GstLocation *location)
   gint          response;
   xmlNodePtr    profile;
 
-  priv  = GST_LOCATION_GET_PRIVATE (location);
+  priv  = gst_location_get_instance_private (location);
   model = gtk_combo_box_get_model (GTK_COMBO_BOX (location));
   get_row_iter (&iter, model, priv->last_selected);
 
@@ -421,7 +390,7 @@ change_location (GstLocation *location)
   xmlNodePtr    profile;
   gchar        *name;
 
-  priv  = GST_LOCATION_GET_PRIVATE (location);
+  priv  = gst_location_get_instance_private (location);
   model = gtk_combo_box_get_model (GTK_COMBO_BOX (location));
 
   if (gtk_combo_box_get_active_iter (GTK_COMBO_BOX (location), &iter))
@@ -473,13 +442,12 @@ gst_location_init (GstLocation *location)
 {
   GstLocationPrivate *priv;
   GtkTreeModel       *model;
-  GtkTreeIter         iter;
 
   g_return_if_fail (GST_IS_LOCATION (location));
 
   location_add_columns (GTK_COMBO_BOX (location));
 
-  priv = GST_LOCATION_GET_PRIVATE (location);
+  priv = gst_location_get_instance_private (location);
   model = location_model_create ();
 
   priv->nitems = 0;
@@ -503,14 +471,14 @@ gst_location_finalize (GObject *object)
   GstLocationPrivate *priv;
 
   location = GST_LOCATION (object);
-  priv = GST_LOCATION_GET_PRIVATE (location);
+  priv = gst_location_get_instance_private (location);
 
   gtk_tree_row_reference_free (priv->anchor);
   gtk_tree_row_reference_free (priv->delete_anchor);
   gtk_tree_row_reference_free (priv->last_selected);
   
-  if (G_OBJECT_CLASS (parent_class)->finalize)
-    (* G_OBJECT_CLASS (parent_class)->finalize) (object);
+  if (G_OBJECT_CLASS (gst_location_parent_class)->finalize)
+    (* G_OBJECT_CLASS (gst_location_parent_class)->finalize) (object);
 }
 
 GstLocation*
@@ -531,7 +499,7 @@ gst_location_combo_add_location (GstLocation *location, xmlNodePtr profile)
   GtkTreeModel       *model;
 
   g_signal_handlers_block_by_func (G_OBJECT (location), on_combo_changed, NULL);
-  priv = GST_LOCATION_GET_PRIVATE (location);
+  priv = gst_location_get_instance_private (location);
   model = gtk_combo_box_get_model (GTK_COMBO_BOX (location));
   name = gst_xml_get_child_content (profile, "name");
 
@@ -608,7 +576,7 @@ compare_list (xmlNodePtr current, xmlNodePtr profile, gchar *tag)
 static gboolean
 compare_statichosts (xmlNodePtr current, xmlNodePtr profile)
 {
-  xmlNodePtr  node1, node2, alias_node1, alias_node2;
+  xmlNodePtr  node1, node2;
   gchar      *ip1, *ip2;
   gboolean    value = TRUE;
 
@@ -638,7 +606,7 @@ compare_statichosts (xmlNodePtr current, xmlNodePtr profile)
 static gboolean
 compare_general_data (xmlNodePtr current, xmlNodePtr profile)
 {
-  compare_tag_list (current, profile, general_tags);
+  return compare_tag_list (current, profile, general_tags);
 }
 
 static gboolean
@@ -730,7 +698,7 @@ copy_list (xmlNodePtr source, xmlNodePtr dest, const gchar *tag)
 static void
 copy_statichosts (xmlNodePtr source, xmlNodePtr dest)
 {
-  xmlNodePtr  node, new_statichost, alias, new_alias;
+  xmlNodePtr  node, new_statichost;
   gchar      *value;
 
   for (node = gst_xml_element_find_first (source, "statichost");

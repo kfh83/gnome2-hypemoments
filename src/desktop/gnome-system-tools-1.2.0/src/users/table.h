@@ -33,6 +33,7 @@ GtkWidget*              popup_menu_create               (GtkWidget*);
 /* User and group tables manipulation functions */
 void			create_tables			(void);
 void			populate_all_tables		(void);
+void			tables_update_content		(void);
 xmlNodePtr		get_selected_row_node		(gint);
 
 #endif /* __TABLE_H */

@@ -326,7 +326,7 @@ report_progress_do (GstTool *tool)
 {
 	GstReportLine *rline;
 	gchar *buffer;
-	gint i = 0;
+	gsize i = 0;
 
 	if (tool->input_block)
 		return;
@@ -462,7 +462,6 @@ gst_tool_fill_platform_tree (GstTool *tool)
 	GstPlatform *platform;
 	GtkTreeModel *model;
 	GtkTreeIter iter;
-	gchar *label = NULL;
 
 	gst_tool_create_distro_images ();
 
@@ -631,25 +630,6 @@ gst_tool_kill_backend (GstTool *tool, gpointer data)
 	gst_tool_queue_directive (tool, gst_tool_kill_backend_cb, NULL, NULL, NULL, "end");
 }
 
-static gboolean
-gst_tool_end_of_request (GString *string)
-{
-	gchar *str, *eorpos;
-	gint len, i;
-
-	str = string->str;
-	len = strlen (str);
-
-	eorpos = g_strrstr (str, GST_TOOL_EOR);
-
-	if (eorpos == NULL)
-		return FALSE;
-
-	g_string_truncate (string, strlen (str) - strlen (eorpos));
-
-	return TRUE;
-}
-
 static xmlDoc *
 gst_tool_read_xml_from_backend (GstTool *tool)
 {
@@ -668,7 +648,7 @@ gst_tool_read_xml_from_backend (GstTool *tool)
 	g_free (buffer);
 
 	if (tool->xml_document->str[0] == '<')
-		xml = xmlParseDoc (tool->xml_document->str);
+		xml = xmlParseDoc (BAD_CAST tool->xml_document->str);
 
 	g_string_free (tool->xml_document, TRUE);
 	tool->xml_document = NULL;
@@ -750,7 +730,6 @@ static void
 gst_tool_send_directive (GstTool *tool, const gchar *directive, va_list ap)
 {
 	GString *directive_line;
-	gchar *buffer;
 
 	g_return_if_fail (tool->backend_pid >= 0);
 
@@ -809,8 +788,6 @@ gst_tool_run_set_directive_va (GstTool *tool, xmlDoc *xml,
 			       const gchar *report_sign, const gchar *directive, va_list ap)
 {
 	xmlDoc *xml_out;
-	int n;
-	gchar buf;
 
 	g_return_val_if_fail (tool != NULL, NULL);
 	g_return_val_if_fail (GST_IS_TOOL (tool), NULL);
@@ -1074,8 +1051,9 @@ gst_tool_finalize (GObject *object)
 }
 
 static void
-gst_tool_class_init (GstToolClass *class)
-{	
+gst_tool_class_init (gpointer g_class, gpointer class_data)
+{
+	GstToolClass *class = g_class;	
 	GObjectClass *gobject_class;
 
 	gobject_class = G_OBJECT_CLASS (class);
@@ -1202,7 +1180,6 @@ gst_tool_create_remote_hosts_list (GtkTreeView *list, GstTool *tool)
 {
 	GtkTreeModel *model = GTK_TREE_MODEL (gtk_tree_store_new (1, G_TYPE_STRING));
 	GtkCellRenderer *renderer;
-	GtkTreeViewColumn *column;
 	GtkTreeSelection *select;
 
 	g_return_if_fail (list != NULL);
@@ -1228,8 +1205,9 @@ gst_tool_create_remote_hosts_list (GtkTreeView *list, GstTool *tool)
 }
 
 static void
-gst_tool_type_init (GstTool *tool)
+gst_tool_type_init (GTypeInstance *instance, gpointer g_class)
 {
+	GstTool *tool = GST_TOOL (instance);
 	GdkPixbuf *pixbuf;
 	GladeXML  *xml;
 
@@ -1249,7 +1227,7 @@ gst_tool_type_init (GstTool *tool)
 
 	pixbuf = gtk_icon_theme_load_icon (tool->icon_theme, "gnome-system-config", 48, 0, NULL);
 	gtk_image_set_from_pixbuf (GTK_IMAGE (tool->report_pixmap), pixbuf);
-	gdk_pixbuf_unref (pixbuf);
+	g_object_unref (pixbuf);
 
 	/* load the platforms list */
 	xml = gst_tool_load_glade_common (tool, "platform_dialog");
@@ -1269,22 +1247,24 @@ gst_tool_type_init (GstTool *tool)
 GtkType
 gst_tool_get_type (void)
 {
-	static GType gsttool_type = 0;
+	static gsize gsttool_type = 0;
 
-	if (gsttool_type == 0) {
-		GTypeInfo gsttool_info = {
+	if (g_once_init_enter (&gsttool_type)) {
+		static const GTypeInfo gsttool_info = {
 			sizeof (GstToolClass),
 			NULL, /* base_init */
 			NULL, /* base finalize */
-			(GClassInitFunc) gst_tool_class_init,
+			gst_tool_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (GstTool),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) gst_tool_type_init
+			gst_tool_type_init,
+			NULL
 		};
 		
-		gsttool_type = g_type_register_static (G_TYPE_OBJECT, "GstTool", &gsttool_info, 0);
+		GType type = g_type_register_static (G_TYPE_OBJECT, "GstTool", &gsttool_info, 0);
+		g_once_init_leave (&gsttool_type, type);
 	}
 
 	return gsttool_type;
@@ -1492,97 +1472,9 @@ gst_tool_reset_report_hooks (GstTool *tool)
 		((GstReportHook *) list->data)->invoked = FALSE;
 }
 
-static void
-try_show_usage_warning (void)
-{
-	gchar *key, *version_key;
-	gboolean value;
-	gchar *version;
-	GConfClient *client;
-	GError *error = NULL;
-	gchar *title         = g_strdup_printf (_("Welcome to the %s prerelease of the GNOME System Tools"), VERSION);
-	gchar *warning_title = g_strdup_printf ("<span weight=\"bold\" size=\"larger\">%s</span>", title);
-	gchar *warning       = _("This is still a work in progress, and so it may have serious bugs. "
-				 "Due to the nature of these tools, bugs may render your computer "
-				 "<span weight=\"bold\">practically useless</span>, costing time, effort and sanity points. "
-				 "You have been warned. Thank you for trying out this prerelease of "
-				 "the GNOME System Tools!");
-
-	client = gconf_client_get_default ();
-
-	version_key = g_strjoin ("/", GST_GCONF_ROOT, "global", "last_version", NULL);
-	key = g_strjoin ("/", GST_GCONF_ROOT, "global", "show_warning", NULL);
-
-
-	value = gconf_client_get_bool (client, key, &error);
-	version = gconf_client_get_string (client, version_key, &error);
-
-	if ((value == TRUE) || version && (strcmp (version, VERSION) != 0))
-	{
-		GtkWidget *dialog, *label, *title_label, *image, *hbox, *vbox;
-		GtkWidget *checkbox;
-		gboolean dont_ask_again;
-		
-		dialog = gtk_dialog_new_with_buttons (_("Warning"),
-						      NULL,
-						      GTK_DIALOG_DESTROY_WITH_PARENT | GTK_DIALOG_NO_SEPARATOR,
-						      GTK_STOCK_OK, GTK_RESPONSE_OK,
-						      NULL);
-		gtk_dialog_set_default_response (GTK_DIALOG (dialog), GTK_RESPONSE_OK);
-
-		title_label = gtk_label_new (warning_title);
-		gtk_label_set_line_wrap (GTK_LABEL (title_label), TRUE);
-		gtk_label_set_use_markup (GTK_LABEL (title_label), TRUE);
-		gtk_misc_set_alignment (GTK_MISC (title_label), 0, 0);
-		
-		label = gtk_label_new (warning);
-		gtk_label_set_line_wrap (GTK_LABEL (label), TRUE);
-		gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
-		gtk_misc_set_alignment (GTK_MISC (title_label), 0, 0);
-		
-		image = gtk_image_new_from_stock (GTK_STOCK_DIALOG_WARNING, GTK_ICON_SIZE_DIALOG);
-		gtk_misc_set_alignment (GTK_MISC (image), 0, 0);
-		
-		checkbox = gtk_check_button_new_with_label (_("Don't show me this again"));
-
-		hbox = gtk_hbox_new (FALSE, 12);
-		vbox = gtk_vbox_new (FALSE, 12);
-
-		gtk_container_set_border_width (GTK_CONTAINER (hbox), 12);
-
-		gtk_box_pack_start (GTK_BOX (vbox), title_label, FALSE, FALSE, 0);
-		gtk_box_pack_start (GTK_BOX (vbox), label, TRUE, TRUE, 0);
-		gtk_box_pack_start (GTK_BOX (vbox), checkbox, FALSE, FALSE, 0);
-
-		gtk_box_pack_start (GTK_BOX (hbox), image, FALSE, FALSE, 0);
-		gtk_box_pack_start (GTK_BOX (hbox), vbox, FALSE, FALSE, 0);
-
-		gtk_box_pack_start (GTK_BOX (GTK_DIALOG (dialog)->vbox), hbox, TRUE, TRUE, 0);
-
-		gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
-		
-		gtk_widget_show_all (dialog);
-		
-		if (gtk_dialog_run (GTK_DIALOG (dialog)) == GTK_RESPONSE_OK) {
-			if (gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (checkbox)) == TRUE) {
-				gconf_client_set_bool (client, key, FALSE, &error);
-				gconf_client_set_string (client, version_key, VERSION, &error);
-			}
-		}
-		
-		gtk_widget_hide (dialog);
-		gtk_widget_destroy (dialog);
-	}
-
-	g_free (warning_title);
-	g_free (title);
-	g_free (key);
-}
-
 void
 gst_init (const gchar *app_name, int argc, char *argv [], GOptionEntry *entries)
 {
-	GnomeProgram   *program;
 	GOptionContext *context;
 
 	bindtextdomain (GETTEXT_PACKAGE, GNOMELOCALEDIR);
@@ -1596,13 +1488,12 @@ gst_init (const gchar *app_name, int argc, char *argv [], GOptionEntry *entries)
 		g_option_context_parse (context, &argc, &argv, NULL);
 	}
 
- 	program = gnome_program_init (app_name, VERSION,
-				      LIBGNOMEUI_MODULE, argc, argv,
-				      GNOME_PARAM_APP_DATADIR, DATADIR,
-				      GNOME_PARAM_HUMAN_READABLE_NAME,
-				      _("GNOME System Tools"),
-				      NULL);
-	/* try_show_usage_warning (); */
+ 	gnome_program_init (app_name, VERSION,
+			    LIBGNOMEUI_MODULE, argc, argv,
+			    GNOME_PARAM_APP_DATADIR, DATADIR,
+			    GNOME_PARAM_HUMAN_READABLE_NAME,
+			    _("GNOME System Tools"),
+			    NULL);
 }
 
 static gboolean
@@ -1653,7 +1544,7 @@ poll_backend (GstTool *tool)
 	struct pollfd fd;
 
 	fd.fd = tool->read_fd;
-	fd.events = POLLIN || POLLPRI;
+	fd.events = POLLIN | POLLPRI;
 
 	while (poll (&fd, 1, 100) <= 0) {
 		while (gtk_events_pending ())
@@ -1710,9 +1601,8 @@ gst_tool_write_xml_to_backend (GstTool *tool, xmlDoc *doc)
 void
 gst_tool_write_to_backend (GstTool *tool, gchar *string)
 {
-	gint nread = 0;
+	gsize nread = 0;
 	int ret;
-	gchar *p;
 
 	do {
 		ret = fputc (string [nread], tool->write_stream);
@@ -1747,7 +1637,7 @@ gst_tool_show_help (GstTool *tool, gchar *section)
 						 GTK_BUTTONS_CLOSE,
 						 _("Could not display help"));
 		gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-							  error->message);
+							  "%s", error->message);
 		gtk_dialog_run (GTK_DIALOG (dialog));
 		gtk_widget_destroy (dialog);
 		g_error_free (error);

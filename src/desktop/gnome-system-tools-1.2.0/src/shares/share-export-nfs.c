@@ -31,8 +31,8 @@ struct _GstShareNFSPrivate {
 	GSList *acl;
 };
 
-static void gst_share_nfs_class_init    (GstShareNFSClass *klass);
-static void gst_share_nfs_init          (GstShareNFS      *share);
+static void gst_share_nfs_class_init    (gpointer g_class, gpointer class_data);
+static void gst_share_nfs_init          (GTypeInstance *instance, gpointer g_class);
 static void gst_share_nfs_finalize      (GObject          *object);
 static void gst_share_nfs_get_xml       (GstShare         *share,
 					 xmlNodePtr        parent);
@@ -42,31 +42,34 @@ static gpointer parent_class;
 GType
 gst_share_nfs_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo share_nfs_info = {
 			sizeof (GstShareNFSClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) gst_share_nfs_class_init,
+			gst_share_nfs_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (GstShareNFS),
 			0,		/* n_preallocs */
-			(GInstanceInitFunc) gst_share_nfs_init,
+			gst_share_nfs_init,
+			NULL
 		};
 
-		type = g_type_register_static (GST_TYPE_SHARE, "GstShareNFS",
-					       &share_nfs_info, 0);
+		GType gtype = g_type_register_static (GST_TYPE_SHARE, "GstShareNFS",
+						      &share_nfs_info, 0);
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;
 }
 
 static void
-gst_share_nfs_class_init (GstShareNFSClass *class)
+gst_share_nfs_class_init (gpointer g_class, gpointer class_data)
 {
+	GstShareNFSClass *class = g_class;
 	GObjectClass  *object_class = G_OBJECT_CLASS (class);
 	GstShareClass *share_class  = GST_SHARE_CLASS (class);
 
@@ -80,8 +83,9 @@ gst_share_nfs_class_init (GstShareNFSClass *class)
 }
 
 static void
-gst_share_nfs_init (GstShareNFS *share)
+gst_share_nfs_init (GTypeInstance *instance, gpointer g_class)
 {
+	GstShareNFS *share = GST_SHARE_NFS (instance);
 	g_return_if_fail (GST_IS_SHARE_NFS (share));
 
 	share->_priv = g_new0 (GstShareNFSPrivate, 1);

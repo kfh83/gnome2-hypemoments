@@ -16,7 +16,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307, USA.
  *
- * Authors: Alvaro Peña Gonzalez <apg@esware.com>
+ * Authors: Alvaro PeÃ±a Gonzalez <apg@esware.com>
  *          Carlos Garcia Campos <elkalmail@yahoo.es>
  */
 
@@ -79,8 +79,8 @@ static GstPartitionTypeFsInfo partition_type_fs_info[] = {
 	{ "none",     "Unformatted",                NULL },
 };
 
-static void partition_init       (GstDisksPartition      *storage);
-static void partition_class_init (GstDisksPartitionClass *klass);
+static void partition_init       (GTypeInstance *instance, gpointer g_class);
+static void partition_class_init (gpointer       g_class,  gpointer class_data);
 static void partition_finalize   (GObject                       *object);
 
 static void partition_set_property (GObject  *object, guint prop_id,
@@ -89,7 +89,7 @@ static void partition_get_property (GObject  *object, guint prop_id,
 				    GValue *value, GParamSpec *spec);
 
 static void partition_mount          (GstDisksMountable *mountable);
-static void partition_mountable_init (GstDisksMountableIface *iface);
+static void partition_mountable_init (gpointer g_iface, gpointer iface_data);
 
 static GObjectClass *parent_class = NULL;
 
@@ -98,8 +98,8 @@ static GObjectClass *parent_class = NULL;
 static GType
 gst_partition_typefs_get_type (void)
 {
-	static GType partition_typefs_type = 0;
-	static GEnumValue partition_typefs[] = {
+	static gsize partition_typefs_type = 0;
+	static const GEnumValue partition_typefs[] = {
 		{ PARTITION_TYPE_EXT2,     "0", NULL },
 		{ PARTITION_TYPE_EXT3,     "1", NULL },
 		{ PARTITION_TYPE_REISERFS, "2", NULL },
@@ -111,9 +111,11 @@ gst_partition_typefs_get_type (void)
 		{ PARTITION_TYPE_FREE,     "8", NULL },
 		{ PARTITION_TYPE_UNKNOWN,  "9", NULL },
 		{ PARTITION_TYPE_NONE,    "10", NULL },
+		{ 0, NULL, NULL }
 	};
-	if (!partition_typefs_type) {
-		partition_typefs_type = g_enum_register_static ("GstPartitionTypeFs", partition_typefs);
+	if (g_once_init_enter (&partition_typefs_type)) {
+		GType g_define_type_id = g_enum_register_static ("GstPartitionTypeFs", partition_typefs);
+		g_once_init_leave (&partition_typefs_type, g_define_type_id);
 	}
 	return partition_typefs_type;
 }
@@ -122,45 +124,51 @@ gst_partition_typefs_get_type (void)
 GType
 gst_disks_partition_get_type (void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (GstDisksPartitionClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) partition_class_init,
+			NULL,
+			NULL,
+			partition_class_init,
 			NULL,
 			NULL,
 			sizeof (GstDisksPartition),
 			0,
-			(GInstanceInitFunc) partition_init
+			partition_init,
+			NULL
 		};
 		static const GInterfaceInfo mountable_info = {
-			(GInterfaceInitFunc) partition_mountable_init, 
+			partition_mountable_init,
 			NULL,
 			NULL
 		};
-		type = g_type_register_static (PARENT_TYPE, "GstDisksPartition",
-					       &info, 0);
-		g_type_add_interface_static (type,
+		GType g_define_type_id = g_type_register_static (PARENT_TYPE, "GstDisksPartition",
+								 &info, 0);
+		g_type_add_interface_static (g_define_type_id,
 					     GST_TYPE_DISKS_MOUNTABLE,
 					     &mountable_info);
-	   }
-	   return type;
+		g_once_init_leave (&type, g_define_type_id);
+	}
+	return type;
 }
 
 static void
-partition_mountable_init (GstDisksMountableIface *iface)
+partition_mountable_init (gpointer g_iface, gpointer iface_data)
 {
+	GstDisksMountableIface *iface = g_iface;
+
 	iface->mount = partition_mount;
 }
 
 static void
-partition_init (GstDisksPartition *part)
+partition_init (GTypeInstance *instance, gpointer g_class)
 {
+	GstDisksPartition *part = GST_DISKS_PARTITION (instance);
+
 	g_return_if_fail (GST_IS_DISKS_PARTITION (part));
-	
+
 	part->priv = g_new0 (GstDisksPartitionPriv, 1);
 	part->priv->name = g_strdup (_("Unknown"));
 	part->priv->size = 0;
@@ -168,11 +176,11 @@ partition_init (GstDisksPartition *part)
 }
 
 static void
-partition_class_init (GstDisksPartitionClass *klass)
+partition_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *object_class = G_OBJECT_CLASS (klass);
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 
-	parent_class = g_type_class_peek_parent (klass);
+	parent_class = g_type_class_peek_parent (g_class);
 
 	object_class->set_property = partition_set_property;
 	object_class->get_property = partition_get_property;

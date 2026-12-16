@@ -129,15 +129,14 @@ static GstDialogSignal signals[] = {
 	{ "ntp_add_server",          "clicked",         G_CALLBACK (gst_dialog_modify_cb) },
 	{ "time_zone_help_button",   "clicked",         G_CALLBACK (on_timezone_help_button_clicked) },
 	{ "time_server_help_button", "clicked",         G_CALLBACK (on_time_server_help_button_clicked) },
-	{ NULL }
+	{ NULL, NULL, NULL }
 };
 
 static void
 gst_time_populate_ntp_list (GstTimeTool *time_tool)
 {
 	GstTool *tool = GST_TOOL (time_tool);
-	GtkWidget *ntp_list, *item;
-	GList *list_add = 0;
+	GtkWidget *ntp_list;
 	GtkListStore *store;
 	GtkCellRenderer *cell;
 	GtkTreeViewColumn *column;
@@ -181,7 +180,6 @@ gst_time_init_timezone (GstTimeTool *time_tool)
 	GstTool *tool = GST_TOOL (time_tool);
 	GtkWidget *w;
 	GPtrArray *locs;
-	GList *combo_locs = NULL;
 	int i;
 
 	tzmap = e_tz_map_new (time_tool);
@@ -209,6 +207,7 @@ gst_time_update_date (GstTimeTool *tool, gint add)
 		{ 0, 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 }
 	};
 	GtkWidget *calendar;
+	guint u_day, u_month, u_year;
 	gint day, month, year;
 	gint days_in_month;
 	gboolean leap_year;
@@ -216,7 +215,10 @@ gst_time_update_date (GstTimeTool *tool, gint add)
 	calendar = gst_dialog_get_widget (GST_TOOL (tool)->main_dialog,
 					  "calendar");
 	gtk_calendar_get_date (GTK_CALENDAR (calendar),
-			       &year, &month, &day);
+			       &u_year, &u_month, &u_day);
+	year = (gint) u_year;
+	month = (gint) u_month;
+	day = (gint) u_day;
 
 	/* Taken from gtk_calendar which was taken from lib_date */
 	leap_year = is_leap_year (year);
@@ -446,8 +448,8 @@ ntp_use_toggled (GtkWidget *w, GstDialog *dialog)
 	gboolean active, configured, ntp_installed;
 
 	active = gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (w));
-	configured = (gboolean) g_object_get_data (G_OBJECT (dialog->tool), "tool_configured");
-	ntp_installed = (gboolean) g_object_get_data (G_OBJECT (dialog->tool), "ntpinstalled");
+	configured = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (dialog->tool), "tool_configured"));
+	ntp_installed = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (dialog->tool), "ntpinstalled"));
 	
 	if (configured && !ntp_installed && active) {
 		GtkWidget *message;
@@ -474,10 +476,15 @@ ntp_use_toggled (GtkWidget *w, GstDialog *dialog)
 	gtk_widget_set_sensitive (gst_dialog_get_widget (dialog, "timeserver_button"), active);
 }
 
-GST_TOOL_MAKE_TYPE(time,Time)
+G_DEFINE_TYPE (GstTimeTool, gst_time_tool, GST_TYPE_TOOL)
 
 static void
-gst_time_tool_type_init (GstTimeTool *tool)
+gst_time_tool_class_init (GstTimeToolClass *klass)
+{
+}
+
+static void
+gst_time_tool_init (GstTimeTool *tool)
 {
 	tool->running = FALSE;
 	tool->ticking = FALSE;
@@ -486,7 +493,7 @@ gst_time_tool_type_init (GstTimeTool *tool)
 static GstTool *
 gst_time_tool_new (void)
 {
-	return GST_TOOL (g_type_create_instance (GST_TYPE_TIME_TOOL));
+	return GST_TOOL (g_object_new (GST_TYPE_TIME_TOOL, NULL));
 }
 
 static void
@@ -494,25 +501,6 @@ gst_time_calendar_change_cb (GtkCalendar *calendar, gpointer data)
 {
 	GstTimeTool *tool = (GstTimeTool *)data;
 
-	gst_time_clock_stop (tool);
-	gst_dialog_modify (GST_TOOL (tool)->main_dialog);
-}
-
-static void 
-gst_time_key_press_event_cb (GtkWidget *widget, GdkEventKey *event, GstTimeTool *tool)
-{
-	if (tool->ticking)
-		return;
-
-	if ((event->keyval == GDK_Return) ||
-	    (event->keyval == GDK_Up) ||
-	    (event->keyval == GDK_Down) ||
-	    (event->keyval == GDK_Page_Up) ||
-	    (event->keyval == GDK_Page_Down))
-		g_signal_stop_emission_by_name (GTK_OBJECT (widget),
-					        "key_press_event");
-
-	
 	gst_time_clock_stop (tool);
 	gst_dialog_modify (GST_TOOL (tool)->main_dialog);
 }
@@ -546,9 +534,9 @@ gst_time_filter (GtkEntry *entry, const gchar *new_text,
 	new_val = atoi (new_val_string);
 
 	/* Stop this insert text event if : */
-	if ((!isdigit(*new_text)) ||
+	if ((!isdigit ((guchar) *new_text)) ||
 	    (strlen (new_val_string) > 2) ||
-	    (new_val >= GPOINTER_TO_INT (max))) {
+	    (new_val >= max)) {
 		gdk_beep ();
 		g_signal_stop_emission_by_name (GTK_OBJECT (entry), "insert_text");
 		return;
@@ -653,9 +641,6 @@ gst_time_spin_button_create (GstTimeTool *tool, gchar *label)
 	g_signal_connect (G_OBJECT (spin), "insert_text",
 			  G_CALLBACK (gst_time_filter),
 			  tool);
-	/* g_signal_connect (G_OBJECT (spin), "key_press_event",
-			  G_CALLBACK (gst_time_key_press_event_cb),
-			  tool);*/
 	g_signal_connect_after (G_OBJECT (spin), "focus_in_event",
 			        G_CALLBACK (gst_time_focus_in),
 			        tool);
@@ -676,7 +661,7 @@ gst_time_load_widgets (GstTimeTool *tool)
 	tool->seconds = gst_time_spin_button_create (tool, "seconds");
 	tool->minutes = gst_time_spin_button_create (tool, "minutes");
 	tool->hours   = gst_time_spin_button_create (tool, "hours");
-	tool->map_hover_label = gst_dialog_get_widget (GST_TOOL (tool)->main_dialog, "location_label");
+	tool->map_hover_label = gst_dialog_get_widget (dialog, "location_label");
 }
 
 void
@@ -685,10 +670,10 @@ gst_time_clock_stop (GstTimeTool *tool)
 	if (!tool->running || tool->ticking)
 		return;
 
-	g_return_if_fail (tool->timeout != -1);
+	g_return_if_fail (tool->timeout != 0);
 	
 	gtk_timeout_remove (tool->timeout);
-	tool->timeout = -1;
+	tool->timeout = 0;
 	tool->running = FALSE;
 }
 
@@ -708,16 +693,15 @@ void
 gst_time_set_full (GstTimeTool *time_tool, struct tm *tm)
 {
 	GtkWidget *calendar_widget;
-	gint day, month, year;
+	guint day, month, year;
 
 	calendar_widget = gst_dialog_get_widget (GST_TOOL (time_tool)->main_dialog, "calendar");
 	
 	gtk_calendar_get_date (GTK_CALENDAR (calendar_widget), &year, &month, &day);
-	year -= 1900;
 
-	if ( (tm->tm_year != year) || (tm->tm_mon != month))
+	if ( (tm->tm_year != (gint) year - 1900) || (tm->tm_mon != (gint) month))
 		gtk_calendar_select_month (GTK_CALENDAR (calendar_widget), tm->tm_mon, tm->tm_year + 1900);
-	if (tm->tm_mday != day)
+	if (tm->tm_mday != (gint) day)
 		gtk_calendar_select_day   (GTK_CALENDAR (calendar_widget), tm->tm_mday);
 
 	time_tool->hrs = tm->tm_hour;

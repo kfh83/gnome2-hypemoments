@@ -35,10 +35,10 @@ extern GstTool *tool;
 
 char *vga_table[][4] =
 {
-	   "769", "771", "773", "775",
-	   "784", "787", "790", "793",
-	   "785", "788", "791", "794",
-	   "786", "789", "792", "795"
+	{ "769", "771", "773", "775" },
+	{ "784", "787", "790", "793" },
+	{ "785", "788", "791", "794" },
+	{ "786", "789", "792", "795" }
 };
 
 void
@@ -335,12 +335,12 @@ append_gui_scsi_setup (BootAppendGui *gui, gchar *scsi)
 static gchar *
 str_strip_spaces (const gchar *append)
 {
-	   gint i,j;
+	   gsize i, j, len = strlen (append);
 	   gchar *str;
 	   
-	   str = (gchar *) malloc ((strlen (append) + 1) * sizeof (gchar));
+	   str = (gchar *) malloc ((len + 1) * sizeof (gchar));
 	   str[0] = append[0];
-	   for (i=1,j=1;i<strlen (append);i++)
+	   for (i = 1, j = 1; i < len; i++)
 	   {
 			 if (append[i] != ' ')
 			 {

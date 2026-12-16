@@ -76,8 +76,6 @@ table_popup_menu_create (GtkTreeView *treeview)
 static void
 add_columns (GtkTreeView *treeview)
 {
-	gint i, *col;
-	gchar *label;
 	GtkCellRenderer *renderer;
 	GtkTreeViewColumn *column;
 

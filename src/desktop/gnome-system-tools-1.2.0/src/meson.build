@@ -1,0 +1,12 @@
+desktop_conf = configuration_data()
+desktop_conf.set('pixmapsdir', pixmapsdir)
+desktop_conf.set('VERSION', meson.project_version())
+
+subdir('common')
+subdir('boot')
+subdir('disks')
+subdir('network')
+subdir('services')
+subdir('shares')
+subdir('time')
+subdir('users')

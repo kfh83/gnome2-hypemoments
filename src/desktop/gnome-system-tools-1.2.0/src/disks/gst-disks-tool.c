@@ -30,8 +30,8 @@
 
 #define PARENT_TYPE GST_TYPE_TOOL
 
-static void disks_tool_init                    (GstDisksTool      *tool);
-static void disks_tool_class_init              (GstDisksToolClass *klass);
+static void disks_tool_init                    (GTypeInstance *instance, gpointer g_class);
+static void disks_tool_class_init              (gpointer       g_class,  gpointer class_data);
 static void disks_tool_finalize                (GObject           *object);
 
 static GObjectClass *parent_class = NULL;
@@ -39,29 +39,33 @@ static GObjectClass *parent_class = NULL;
 GType
 gst_disks_tool_get_type (void)
 {
-	   static GType type = 0;
+	   static gsize type = 0;
 
-	   if (!type) {
+	   if (g_once_init_enter (&type)) {
 			 static const GTypeInfo info = {
 				    sizeof (GstDisksToolClass),
-				    (GBaseInitFunc) NULL,
-				    (GBaseFinalizeFunc) NULL,
-				    (GClassInitFunc) disks_tool_class_init,
+				    NULL,
+				    NULL,
+				    disks_tool_class_init,
 				    NULL,
 				    NULL,
 				    sizeof (GstDisksTool),
 				    0,
-				    (GInstanceInitFunc) disks_tool_init
+				    disks_tool_init,
+				    NULL
 			 };
-			 type = g_type_register_static (PARENT_TYPE, "GstDisksTool",
+			 GType g_define_type_id = g_type_register_static (PARENT_TYPE, "GstDisksTool",
 									  &info, 0);
+			 g_once_init_leave (&type, g_define_type_id);
 	   }
 	   return type;
 }
 
 static void
-disks_tool_init (GstDisksTool *tool)
+disks_tool_init (GTypeInstance *instance, gpointer g_class)
 {
+	   GstDisksTool *tool = GST_DISKS_TOOL (instance);
+
 	   g_return_if_fail (GST_IS_DISKS_TOOL (tool));
 
 	   tool->storages = NULL;
@@ -69,11 +73,11 @@ disks_tool_init (GstDisksTool *tool)
 }
 
 static void
-disks_tool_class_init (GstDisksToolClass *klass)
+disks_tool_class_init (gpointer g_class, gpointer class_data)
 {
-	   GObjectClass         *object_class  = G_OBJECT_CLASS (klass);
+	   GObjectClass         *object_class  = G_OBJECT_CLASS (g_class);
 
-	   parent_class = g_type_class_peek_parent (klass);
+	   parent_class = g_type_class_peek_parent (g_class);
 
 	   object_class->finalize = disks_tool_finalize;
 }

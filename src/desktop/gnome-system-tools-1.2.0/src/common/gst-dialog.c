@@ -180,8 +180,9 @@ gst_dialog_modify_cb (GtkWidget *w, gpointer data)
 }
 
 static void
-gst_dialog_class_init (GstDialogClass *class)
+gst_dialog_class_init (gpointer g_class, gpointer class_data)
 {
+	GstDialogClass *class = g_class;
 	GObjectClass *gobject_class;
 
 	gobject_class = G_OBJECT_CLASS (class);
@@ -199,7 +200,7 @@ gst_dialog_class_init (GstDialogClass *class)
 }
 
 static void
-gst_dialog_init (GstDialog *dialog)
+gst_dialog_init (GTypeInstance *instance, gpointer g_class)
 {
 	/* nothing to do here
 	 * exciting stuff happens in _construct
@@ -209,22 +210,24 @@ gst_dialog_init (GstDialog *dialog)
 GtkType
 gst_dialog_get_type (void)
 {
-	static GType gstdialog_type = 0;
+	static gsize gstdialog_type = 0;
 
-	if (!gstdialog_type) {
+	if (g_once_init_enter (&gstdialog_type)) {
 		static const GTypeInfo gstdialog_info = {
 			sizeof (GstDialogClass),
 			NULL, /* base_init */
 			NULL, /* base finalize */
-			(GClassInitFunc) gst_dialog_class_init,
+			gst_dialog_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (GstDialog),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) gst_dialog_init
+			gst_dialog_init,
+			NULL
 		};
 
-		gstdialog_type = g_type_register_static (GNOME_TYPE_APP, "GstDialog", &gstdialog_info, 0);
+		GType type = g_type_register_static (GNOME_TYPE_APP, "GstDialog", &gstdialog_info, 0);
+		g_once_init_leave (&gstdialog_type, type);
 	}
 
 	return gstdialog_type;
@@ -260,11 +263,10 @@ gst_dialog_run_apply_hooks (GstDialog *xd)
 void
 gst_dialog_set_widget_policies (GstDialog *xd, const GstWidgetPolicy *xwp)
 {
-	GstWidget *xw;
 	int i;
 
 	for (i = 0; xwp [i].widget; i++) {
-		xw = gst_widget_new (xd, xwp [i]);
+		gst_widget_new (xd, xwp [i]);
 	}
 }
 

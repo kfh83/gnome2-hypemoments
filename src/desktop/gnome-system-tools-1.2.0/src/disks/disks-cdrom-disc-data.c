@@ -40,8 +40,8 @@ struct _GstCdromDiscDataPriv
 	gboolean mounted;
 };
 
-static void cdrom_disc_data_init                    (GstCdromDiscData      *disc);
-static void cdrom_disc_data_class_init              (GstCdromDiscDataClass *klass);
+static void cdrom_disc_data_init                    (GTypeInstance *instance, gpointer g_class);
+static void cdrom_disc_data_class_init              (gpointer       g_class,  gpointer class_data);
 static void cdrom_disc_data_finalize                (GObject                   *object);
 
 static void cdrom_disc_data_set_property (GObject *object, guint prop_id,
@@ -50,7 +50,7 @@ static void cdrom_disc_data_get_property (GObject *object, guint prop_id,
 					  GValue *value, GParamSpec *spec);
 
 static void cdrom_disc_data_mount          (GstDisksMountable *mountable);
-static void cdrom_disc_data_mountable_init (GstDisksMountableIface *iface);
+static void cdrom_disc_data_mountable_init (gpointer g_iface, gpointer iface_data);
 
 static void cdrom_disc_data_setup_gui (GstCdromDisc *disc);
 
@@ -66,45 +66,51 @@ enum {
 GType
 gst_cdrom_disc_data_get_type (void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (GstCdromDiscDataClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) cdrom_disc_data_class_init,
+			NULL,
+			NULL,
+			cdrom_disc_data_class_init,
 			NULL,
 			NULL,
 			sizeof (GstCdromDiscData),
 			0,
-			(GInstanceInitFunc) cdrom_disc_data_init
+			cdrom_disc_data_init,
+			NULL
 		};
 		static const GInterfaceInfo mountable_info = {
-			(GInterfaceInitFunc) cdrom_disc_data_mountable_init,
+			cdrom_disc_data_mountable_init,
 			NULL,
 			NULL
 		};
-		type = g_type_register_static (PARENT_TYPE, "GstCdromDiscData",
-					       &info, 0);
-		g_type_add_interface_static (type,
+		GType g_define_type_id = g_type_register_static (PARENT_TYPE, "GstCdromDiscData",
+								 &info, 0);
+		g_type_add_interface_static (g_define_type_id,
 					     GST_TYPE_DISKS_MOUNTABLE,
 					     &mountable_info);
+		g_once_init_leave (&type, g_define_type_id);
 	}
 	return type;
 }
 
 static void
-cdrom_disc_data_mountable_init (GstDisksMountableIface *iface)
+cdrom_disc_data_mountable_init (gpointer g_iface, gpointer iface_data)
 {
+	GstDisksMountableIface *iface = g_iface;
+
 	iface->mount = cdrom_disc_data_mount;
 }
 
 static void
-cdrom_disc_data_init (GstCdromDiscData *disc)
+cdrom_disc_data_init (GTypeInstance *instance, gpointer g_class)
 {
+	GstCdromDiscData *disc = GST_CDROM_DISC_DATA (instance);
+
 	g_return_if_fail (GST_IS_CDROM_DISC_DATA (disc));
-	
+
 	disc->priv = g_new0 (GstCdromDiscDataPriv, 1);
 	disc->priv->size = 0;
 	disc->priv->mount_point = NULL;
@@ -112,12 +118,12 @@ cdrom_disc_data_init (GstCdromDiscData *disc)
 }
 
 static void
-cdrom_disc_data_class_init (GstCdromDiscDataClass *klass)
+cdrom_disc_data_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass         *object_class  = G_OBJECT_CLASS (klass);
-	GstCdromDiscClass    *cdrom_disc_class = GST_CDROM_DISC_CLASS (klass);
-	
-	parent_class = g_type_class_peek_parent (klass);
+	GObjectClass         *object_class  = G_OBJECT_CLASS (g_class);
+	GstCdromDiscClass    *cdrom_disc_class = GST_CDROM_DISC_CLASS (g_class);
+
+	parent_class = g_type_class_peek_parent (g_class);
 	
 	object_class->set_property = cdrom_disc_data_set_property;
 	object_class->get_property = cdrom_disc_data_get_property;

@@ -67,7 +67,8 @@ typedef struct _BootAppendEditor
 
 
 BootAppendGui   *boot_append_gui_new      (BootSettingsGui *settings, GtkWidget *parent);
-void             boot_append_gui_setup (BootAppendGui *gui, BootSettingsGui *settings);
+void             boot_append_gui_setup    (BootAppendGui *gui, BootSettingsGui *settings);
+gboolean         boot_append_gui_save     (BootAppendGui *gui, gchar **append_string);
 
 /* callbacks */
 void            on_boot_append_browse_clicked    (GtkButton *button, gpointer data);

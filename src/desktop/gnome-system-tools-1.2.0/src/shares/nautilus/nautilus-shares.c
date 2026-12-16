@@ -107,7 +107,6 @@ get_file_items (NautilusMenuProvider *provider,
   gboolean one_item, is_local, is_dir;
   NautilusFileInfo *info;
   NautilusMenuItem *menu_item;
-  GList            *items = NULL;
 
   one_item = (files && !files->next);
 
@@ -139,8 +138,9 @@ get_file_items (NautilusMenuProvider *provider,
 }
 
 static void
-menu_provider_iface_init (NautilusMenuProviderIface *iface)
+menu_provider_iface_init (gpointer g_iface, gpointer iface_data)
 {
+  NautilusMenuProviderIface *iface = g_iface;
   iface->get_file_items = get_file_items;
 }
 
@@ -158,19 +158,20 @@ nautilus_shares_register_type (GTypeModule *module)
       static const GTypeInfo info =
 	{
 	  sizeof (NautilusSharesClass),
-	  (GBaseInitFunc) NULL,
-	  (GBaseFinalizeFunc) NULL,
-	  (GClassInitFunc) NULL,
+	  NULL,
+	  NULL,
+	  NULL,
 	  NULL,
 	  NULL,
 	  sizeof (NautilusShares),
 	  0,
-	  (GInstanceInitFunc) NULL,
+	  NULL,
+	  NULL
 	};
 
       static const GInterfaceInfo iface_info =
 	{
-	  (GInterfaceInitFunc) menu_provider_iface_init,
+	  menu_provider_iface_init,
 	  NULL,
 	  NULL
 	};

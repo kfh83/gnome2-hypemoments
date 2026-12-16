@@ -1,0 +1,10 @@
+shared_module('nautilus-gst-shares',
+	'nautilus-shares.c',
+	'gst-shares-module.c',
+	include_directories: [top_inc],
+	c_args: gst_c_args,
+	dependencies: [nautilus_ext_dep, glib_dep, gtk_dep, libgnomeui_dep],
+	install: true,
+	install_dir: libdir / 'nautilus/extensions-1.0',
+	install_rpath: install_rpath,
+)

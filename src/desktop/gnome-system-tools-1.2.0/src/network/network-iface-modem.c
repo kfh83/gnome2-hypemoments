@@ -29,8 +29,6 @@ struct _GstIfaceModemPriv
   gint dial_type;
 };
 
-static void gst_iface_modem_class_init (GstIfaceModemClass *class);
-static void gst_iface_modem_init       (GstIfaceModem      *iface);
 static void gst_iface_modem_finalize   (GObject            *object);
 
 static const gchar*     gst_iface_modem_get_iface_type (GstIface *iface);
@@ -54,24 +52,26 @@ enum {
   PROP_DIAL_TYPE,
 };
 
-static gpointer parent_class;
+G_DEFINE_TYPE (GstIfaceModem, gst_iface_modem, GST_TYPE_IFACE_ISDN)
 
 GType
 gst_modem_volume_get_type (void)
 {
-  static GType etype = 0;
+  static gsize etype = 0;
 
-  if (!etype)
+  if (g_once_init_enter (&etype))
     {
       static const GEnumValue values[] =
         {
           { GST_MODEM_VOLUME_SILENT, "GST_MODEM_VOLUME_SILENT", "silent" },
           { GST_MODEM_VOLUME_LOW,    "GST_MODEM_VOLUME_LOW",    "low" },
           { GST_MODEM_VOLUME_MEDIUM, "GST_MODEM_VOLUME_MEDIUM", "medium" },
-          { GST_MODEM_VOLUME_LOUD,   "GST_MODEM_VOLUME_LOUD",   "loud" }
+          { GST_MODEM_VOLUME_LOUD,   "GST_MODEM_VOLUME_LOUD",   "loud" },
+          { 0, NULL, NULL }
         };
 
-      etype = g_enum_register_static ("GstModemVolume", values);
+      GType type = g_enum_register_static ("GstModemVolume", values);
+      g_once_init_leave (&etype, type);
     }
 
   return etype;
@@ -80,47 +80,22 @@ gst_modem_volume_get_type (void)
 GType
 gst_dial_type_get_type (void)
 {
-  static GType etype = 0;
+  static gsize etype = 0;
 
-  if (!etype)
+  if (g_once_init_enter (&etype))
     {
       static const GEnumValue values[] =
         {
 	  { GST_DIAL_TYPE_TONES,  "GST_DIAL_TYPE_TONES",  "tones" },
-	  { GST_DIAL_TYPE_PULSES, "GST_DIAL_TYPE_PULSES", "pulses" }
+	  { GST_DIAL_TYPE_PULSES, "GST_DIAL_TYPE_PULSES", "pulses" },
+	  { 0, NULL, NULL }
         };
 
-      etype = g_enum_register_static ("GstDialType", values);
+      GType type = g_enum_register_static ("GstDialType", values);
+      g_once_init_leave (&etype, type);
     }
 
   return etype;
-}
-
-GType
-gst_iface_modem_get_type (void)
-{
-  static GType type = 0;
-
-  if (!type)
-    {
-      static const GTypeInfo iface_modem_info =
-        {
-          sizeof (GstIfaceModemClass),
-          NULL,		/* base_init */
-          NULL,		/* base_finalize */
-          (GClassInitFunc) gst_iface_modem_class_init,
-          NULL,		/* class_finalize */
-          NULL,		/* class_data */
-          sizeof (GstIfaceModem),
-          0,		/* n_preallocs */
-          (GInstanceInitFunc) gst_iface_modem_init,
-        };
-
-      type = g_type_register_static (GST_TYPE_IFACE_ISDN, "GstIfaceModem",
-                                     &iface_modem_info, 0);
-    }
-
-  return type;
 }
 
 static void
@@ -128,8 +103,6 @@ gst_iface_modem_class_init (GstIfaceModemClass *class)
 {
   GObjectClass  *object_class = G_OBJECT_CLASS (class);
   GstIfaceClass *iface_class  = GST_IFACE_CLASS (class);
-
-  parent_class = g_type_class_peek_parent (class);
 
   object_class->set_property = gst_iface_modem_set_property;
   object_class->get_property = gst_iface_modem_get_property;
@@ -186,8 +159,8 @@ gst_iface_modem_finalize (GObject *object)
       g_free (iface->_priv);
     }
 
-  if (G_OBJECT_CLASS (parent_class)->finalize)
-    (* G_OBJECT_CLASS (parent_class)->finalize) (object);
+  if (G_OBJECT_CLASS (gst_iface_modem_parent_class)->finalize)
+    (* G_OBJECT_CLASS (gst_iface_modem_parent_class)->finalize) (object);
 }
 
 static void
@@ -280,7 +253,7 @@ gst_iface_modem_impl_get_xml (GstIface *iface, xmlNodePtr node)
       g_free (str);
     }
   
-  GST_IFACE_CLASS (parent_class)->get_xml (iface, node);
+  GST_IFACE_CLASS (gst_iface_modem_parent_class)->get_xml (iface, node);
 }
 
 void
@@ -293,7 +266,7 @@ gst_iface_modem_set_config_from_xml (GstIfaceModem *iface,
   gchar      *str;
 
   /* config the parent class data */
-  gst_iface_isdn_set_config_from_xml (GST_IFACE (iface), node);
+  gst_iface_isdn_set_config_from_xml (GST_IFACE_ISDN (iface), node);
 
   configuration = gst_xml_element_find_first (node, "configuration");
   if (!configuration)
@@ -306,7 +279,7 @@ gst_iface_modem_set_config_from_xml (GstIfaceModem *iface,
   g_free (str);
 
   str = gst_xml_get_child_content (configuration, "dial_command");
-  if (str && (g_strcasecmp (str, "atdt") == 0))
+  if (str && (g_ascii_strcasecmp (str, "atdt") == 0))
     dial_type = GST_DIAL_TYPE_TONES;
   else
     dial_type = GST_DIAL_TYPE_PULSES;

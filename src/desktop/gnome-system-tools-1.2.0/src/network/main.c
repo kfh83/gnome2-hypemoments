@@ -76,7 +76,7 @@ static GstDialogSignal signals[] = {
   { "connection_password",          "changed", G_CALLBACK (on_dialog_changed) },
   { "connection_default_gw",        "toggled", G_CALLBACK (on_dialog_changed) },
   { "connection_persist",           "toggled", G_CALLBACK (on_dialog_changed) },
-  { NULL }
+  { NULL, NULL, NULL }
 };
 
 static void
@@ -154,7 +154,7 @@ main (int argc, gchar *argv[])
   GOptionEntry entries[] = {
     { "configure",      'c', 0, G_OPTION_ARG_STRING, &interface, N_("Configure a network interface"), N_("INTERFACE") },
     { "configure-type", 't', 0, G_OPTION_ARG_STRING, &type,      N_("Configure the first network interface with a specific type"), N_("TYPE") },
-    { NULL }
+    { NULL, 0, 0, 0, NULL, NULL, NULL }
   };
 
   gst_init ("network-admin", argc, argv, entries);

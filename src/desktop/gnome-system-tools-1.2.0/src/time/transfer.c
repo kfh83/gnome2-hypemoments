@@ -142,11 +142,10 @@ transfer_timezone_gui_to_xml (GstTool *tool, xmlNodePtr root)
 
 static gboolean server_entry_found;
 
-static void
+static gboolean
 server_list_cb (GtkTreeModel *model, GtkTreePath *path, GtkTreeIter *iter,
 		gpointer data)
 {
-	char *text;
 	GValue value = {0, };    /* Initialized the variable --AleX */
 
 	gtk_tree_model_get_value (model, iter, 1, &value);
@@ -155,21 +154,23 @@ server_list_cb (GtkTreeModel *model, GtkTreePath *path, GtkTreeIter *iter,
 		gtk_list_store_set (GTK_LIST_STORE (model), iter, 0, TRUE, -1);
 		server_entry_found = TRUE;
 	}
+
+	g_value_unset (&value);
+
+	return FALSE;
 }
 
 static void
 transfer_servers_xml_to_gui (GstTool *tool, xmlNodePtr root)
 {
-	GtkWidget *ntp_list, *item;
+	GtkWidget *ntp_list;
 	GtkListStore *store;
 	GtkTreeIter iter;
-	GtkTreeSelection *selection;
 	xmlNodePtr node;
 	char *s;
 	
 	ntp_list = gst_dialog_get_widget (tool->main_dialog, "ntp_list2");
 	store = GTK_LIST_STORE (gtk_tree_view_get_model (GTK_TREE_VIEW (ntp_list)));
-	selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (ntp_list));
 	
 	node = gst_xml_element_find_first (root, "sync");
 	if (!node) return;
@@ -181,7 +182,7 @@ transfer_servers_xml_to_gui (GstTool *tool, xmlNodePtr root)
 		s = gst_xml_element_get_content (node);
 		
 		server_entry_found = FALSE;
-		gtk_tree_model_foreach (GTK_TREE_MODEL (store), (GtkTreeModelForeachFunc) server_list_cb, s);
+		gtk_tree_model_foreach (GTK_TREE_MODEL (store), server_list_cb, s);
 		
 		if (!server_entry_found) {
 			gtk_list_store_append (store, &iter);
@@ -233,13 +234,13 @@ transfer_misc_xml_to_tool (GstTool *tool, xmlNodePtr root)
 	node = gst_xml_element_find_first (root, "ntpinstalled");
 
 	if (node) {
-		g_object_set_data (G_OBJECT (tool), "tool_configured", (gpointer) TRUE);
+		g_object_set_data (G_OBJECT (tool), "tool_configured", GINT_TO_POINTER (TRUE));
 		str = gst_xml_element_get_content (node);
 		res = (*str == '1')? TRUE: FALSE;
 		g_free (str);
 	}
 
-	g_object_set_data (G_OBJECT (tool), "ntpinstalled", (gpointer) res);
+	g_object_set_data (G_OBJECT (tool), "ntpinstalled", GINT_TO_POINTER (res));
 }
 
 void

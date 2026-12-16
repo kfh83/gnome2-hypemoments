@@ -34,8 +34,8 @@ struct _GstShareSMBPrivate {
 	GstShareSMBFlags flags;
 };
 
-static void gst_share_smb_class_init   (GstShareSMBClass *klass);
-static void gst_share_smb_init         (GstShareSMB *share);
+static void gst_share_smb_class_init   (gpointer g_class, gpointer class_data);
+static void gst_share_smb_init         (GTypeInstance *instance, gpointer g_class);
 static void gst_share_smb_finalize     (GObject *object);
 
 static void gst_share_smb_set_property (GObject      *object,
@@ -82,31 +82,34 @@ gst_share_smb_flags_get_type (void)
 GType
 gst_share_smb_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo share_smb_info = {
 			sizeof (GstShareSMBClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) gst_share_smb_class_init,
+			gst_share_smb_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (GstShareSMB),
 			0,		/* n_preallocs */
-			(GInstanceInitFunc) gst_share_smb_init,
+			gst_share_smb_init,
+			NULL
 		};
 
-		type = g_type_register_static (GST_TYPE_SHARE, "GstShareSMB",
-					       &share_smb_info, 0);
+		GType gtype = g_type_register_static (GST_TYPE_SHARE, "GstShareSMB",
+						      &share_smb_info, 0);
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;
 }
 
 static void
-gst_share_smb_class_init (GstShareSMBClass *class)
+gst_share_smb_class_init (gpointer g_class, gpointer class_data)
 {
+	GstShareSMBClass *class = g_class;
 	GObjectClass  *object_class = G_OBJECT_CLASS (class);
 	GstShareClass *share_class  = GST_SHARE_CLASS (class);
 
@@ -143,8 +146,9 @@ gst_share_smb_class_init (GstShareSMBClass *class)
 }
 
 static void
-gst_share_smb_init (GstShareSMB *share)
+gst_share_smb_init (GTypeInstance *instance, gpointer g_class)
 {
+	GstShareSMB *share = GST_SHARE_SMB (instance);
 	g_return_if_fail (GST_IS_SHARE_SMB (share));
 
 	share->_priv = g_new0 (GstShareSMBPrivate, 1);

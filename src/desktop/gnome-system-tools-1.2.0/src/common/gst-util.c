@@ -138,13 +138,18 @@ gst_util_nice_path_dup (gchar *path)
 gchar *
 gst_util_strcasestr (const gchar *haystack, const gchar *needle)
 {
-	gchar *haystack_low, *needle_low;
+	gchar *haystack_low, *needle_low, *match;
+	const gchar *result = NULL;
 
-	haystack_low = g_strdup (haystack);
-	needle_low   = g_strdup (needle);
+	haystack_low = g_ascii_strdown (haystack, -1);
+	needle_low   = g_ascii_strdown (needle, -1);
 
-	g_strdown (haystack_low);
-	g_strdown (needle_low);
+	match = strstr (haystack_low, needle_low);
+	if (match)
+		result = haystack + (match - haystack_low);
 
-	return strstr (haystack_low, needle_low);
+	g_free (haystack_low);
+	g_free (needle_low);
+
+	return (gchar *) result;
 }

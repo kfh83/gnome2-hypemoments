@@ -29,23 +29,25 @@ static void mountable_base_init (gpointer g_class);
 GType
 gst_disks_mountable_get_type (void)
 {
-	   static GType type = 0;
+	   static gsize type = 0;
 
-	   if (!type) {
+	   if (g_once_init_enter (&type)) {
 			 static const GTypeInfo info = {
 				    sizeof (GstDisksMountableIface),
-				    (GBaseInitFunc) mountable_base_init,
-				    (GBaseFinalizeFunc) NULL,
-				    (GClassInitFunc) NULL,
+				    mountable_base_init,
+				    NULL,
+				    NULL,
 				    NULL,
 				    NULL,
 				    0,
 				    0,
-				    (GInstanceInitFunc) NULL
+				    NULL,
+				    NULL
 			 };
-			 type = g_type_register_static (G_TYPE_INTERFACE, "GstDisksMountable",
+			 GType g_define_type_id = g_type_register_static (G_TYPE_INTERFACE, "GstDisksMountable",
 									  &info, 0);
-			 g_type_interface_add_prerequisite (type, G_TYPE_OBJECT);
+			 g_type_interface_add_prerequisite (g_define_type_id, G_TYPE_OBJECT);
+			 g_once_init_leave (&type, g_define_type_id);
 	   }
 	   return type;
 }

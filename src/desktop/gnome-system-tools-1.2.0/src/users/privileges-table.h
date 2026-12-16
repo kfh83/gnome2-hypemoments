@@ -31,6 +31,7 @@ void     populate_privileges_table         (GtkWidget*, gchar*);
 void     populate_privileges_table_from_profile (GtkWidget*, xmlNodePtr);
 
 GList*   user_privileges_get_list          (GList*);
+void     profile_groups_save_data          (xmlNodePtr);
 
 
 #endif /* __PRIVILEGES_TABLE_H */

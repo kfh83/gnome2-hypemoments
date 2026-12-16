@@ -38,8 +38,6 @@ enum {
 
 static gint sb_signals [LAST_SIGNAL] = { 0, };
 
-static GtkHBoxClass *parent_class = NULL;
-
 /* The arguments we take */
 enum {
 	ARG_0,
@@ -104,7 +102,6 @@ clear_button_clicked_cb (GtkWidget *widget,
 static void
 set_option(SearchBar *sb, SearchBarItem *items)
 {
-	GtkWidget       *menu;
 	GtkTreeModel    *model;
 	GtkTreeIter      iter;
 	GtkCellRenderer *renderer;
@@ -123,6 +120,8 @@ set_option(SearchBar *sb, SearchBarItem *items)
 					       renderer,
 					       "text", 0);
 		gtk_box_pack_start(GTK_BOX(sb), sb->option, FALSE, FALSE, 0);
+	} else {
+		model = gtk_combo_box_get_model (GTK_COMBO_BOX (sb->option));
 	}
 
 	for (i = 0; items[i].id != -1; i++) {
@@ -156,46 +155,6 @@ add_entry (SearchBar *sb)
 	gtk_box_pack_start(GTK_BOX(sb), sb->entry, TRUE, TRUE, 0);
 	gtk_size_group_add_widget (GTK_SIZE_GROUP (sb->size_group), sb->entry);
 }
-
-/*
-static void
-add_search_button (SearchBar *sb)
-{
-	GtkWidget *search_button_label, *search_button_image,
-	*search_button_hbox, *search_button_hbox_align;
-
-	/* default i18nized stock button would certainly conflict with other
-	buttons so we create our own*/
-/*	sb->search_button = gtk_button_new ();
-
-	search_button_hbox_align = gtk_alignment_new (0.50, 0.50, 1.0, 1.0);
-	gtk_container_add (GTK_CONTAINER (GTK_BUTTON (sb->search_button)),
-	GTK_WIDGET (GTK_ALIGNMENT (search_button_hbox_align)));
-
-	search_button_hbox = gtk_hbox_new (FALSE, 2);
-	gtk_container_add (GTK_CONTAINER (GTK_ALIGNMENT	(
-	search_button_hbox_align)), GTK_WIDGET (GTK_HBOX (
-	search_button_hbox)));
-
-	search_button_image = gtk_image_new_from_stock (GTK_STOCK_FIND,
-						        GTK_ICON_SIZE_BUTTON);
-	gtk_box_pack_start (GTK_BOX (GTK_HBOX (search_button_hbox)),
-			    GTK_WIDGET (GTK_IMAGE (search_button_image)),
-			    FALSE, FALSE, 0);
-
-	search_button_label = gtk_label_new_with_mnemonic (_("_Search"));
-	gtk_box_pack_start (GTK_BOX (GTK_HBOX (search_button_hbox)),
-			    GTK_WIDGET (GTK_LABEL (search_button_label)),
-			    FALSE, FALSE, 0);
-
-	g_signal_connect (G_OBJECT (sb->search_button), "clicked",
-			  G_CALLBACK (entry_activated_cb), sb);
-	gtk_widget_show_all (sb->search_button);
-	gtk_widget_set_sensitive (sb->search_button, FALSE);
-	gtk_box_pack_start (GTK_BOX (sb), sb->search_button, FALSE, FALSE, 0);
-	gtk_size_group_add_widget (GTK_SIZE_GROUP (sb->size_group), sb->search_button);
-}
-*/
 
 static void
 add_clear_button (SearchBar *sb)
@@ -244,7 +203,7 @@ find_id (GtkWidget *menu)
 	model = gtk_combo_box_get_model (GTK_COMBO_BOX (menu));
 
 	if (gtk_combo_box_get_active_iter (GTK_COMBO_BOX (menu), &iter))
-		gtk_tree_model_get (model, &iter, 1, &iter, -1);
+		gtk_tree_model_get (model, &iter, 1, &id, -1);
 
 	return id;
 }
@@ -299,20 +258,12 @@ impl_set_property (GObject *object, guint prop_id, const GValue *value, GParamSp
 }
 
 static void
-impl_destroy (GtkObject *object)
+class_init (gpointer g_class, gpointer class_data)
 {
-	if (GTK_OBJECT_CLASS(parent_class)->destroy)
-		GTK_OBJECT_CLASS(parent_class)->destroy (object);
-}
-
-static void
-class_init (SearchBarClass *klass)
-{
+	SearchBarClass *klass = SEARCH_BAR_CLASS (g_class);
 	GObjectClass *g_object_class;
 
 	g_object_class = G_OBJECT_CLASS(klass);
-
-	parent_class = gtk_type_class (gtk_hbox_get_type ());
 
 	g_object_class->set_property = impl_set_property;
 	g_object_class->get_property = impl_get_property;
@@ -349,8 +300,10 @@ class_init (SearchBarClass *klass)
 }
 
 static void
-init (SearchBar *sb)
+init (GTypeInstance *instance, gpointer g_class)
 {
+	SearchBar *sb = SEARCH_BAR (instance);
+
 	sb->option        = NULL;
 	sb->entry         = NULL;
 	sb->clear_button  = NULL;
@@ -407,22 +360,24 @@ search_bar_new (SearchBarItem *option_items)
 GtkType
 search_bar_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (SearchBarClass),
 			NULL, /* base_init */
 			NULL, /* base finalize */
-			(GClassInitFunc) class_init,
+			class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (SearchBar),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) NULL
+			init,
+			NULL
 		};
-		
-		type = g_type_register_static (gtk_hbox_get_type (), "SearchBar", &info, 0);
+
+		GType g_define_type_id = g_type_register_static (gtk_hbox_get_type (), "SearchBar", &info, 0);
+		g_once_init_leave (&type, g_define_type_id);
 	}
 
 	return type;

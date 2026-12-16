@@ -36,8 +36,8 @@ struct _GstCdromDiscAudioPriv
 	   gchar *duration;
 };
 
-static void cdrom_disc_audio_init                    (GstCdromDiscAudio      *disc);
-static void cdrom_disc_audio_class_init              (GstCdromDiscAudioClass *klass);
+static void cdrom_disc_audio_init                    (GTypeInstance *instance, gpointer g_class);
+static void cdrom_disc_audio_class_init              (gpointer       g_class,  gpointer class_data);
 static void cdrom_disc_audio_finalize                (GObject                   *object);
 
 static void cdrom_disc_audio_set_property (GObject *object, guint prop_id,
@@ -58,29 +58,33 @@ enum {
 GType
 gst_cdrom_disc_audio_get_type (void)
 {
-	   static GType type = 0;
+	   static gsize type = 0;
 
-	   if (!type) {
+	   if (g_once_init_enter (&type)) {
 			 static const GTypeInfo info = {
 				    sizeof (GstCdromDiscAudioClass),
-				    (GBaseInitFunc) NULL,
-				    (GBaseFinalizeFunc) NULL,
-				    (GClassInitFunc) cdrom_disc_audio_class_init,
+				    NULL,
+				    NULL,
+				    cdrom_disc_audio_class_init,
 				    NULL,
 				    NULL,
 				    sizeof (GstCdromDiscAudio),
 				    0,
-				    (GInstanceInitFunc) cdrom_disc_audio_init
+				    cdrom_disc_audio_init,
+				    NULL
 			 };
-			 type = g_type_register_static (PARENT_TYPE, "GstCdromDiscAudio",
+			 GType g_define_type_id = g_type_register_static (PARENT_TYPE, "GstCdromDiscAudio",
 									  &info, 0);
+			 g_once_init_leave (&type, g_define_type_id);
 	   }
 	   return type;
 }
 
 static void
-cdrom_disc_audio_init (GstCdromDiscAudio *disc)
+cdrom_disc_audio_init (GTypeInstance *instance, gpointer g_class)
 {
+	   GstCdromDiscAudio *disc = GST_CDROM_DISC_AUDIO (instance);
+
 	   g_return_if_fail (GST_IS_CDROM_DISC_AUDIO (disc));
 
 	   disc->priv = g_new0 (GstCdromDiscAudioPriv, 1);
@@ -89,12 +93,12 @@ cdrom_disc_audio_init (GstCdromDiscAudio *disc)
 }
 
 static void
-cdrom_disc_audio_class_init (GstCdromDiscAudioClass *klass)
+cdrom_disc_audio_class_init (gpointer g_class, gpointer class_data)
 {
-	   GObjectClass         *object_class  = G_OBJECT_CLASS (klass);
-	   GstCdromDiscClass    *cdrom_disc_class = GST_CDROM_DISC_CLASS (klass);
+	   GObjectClass         *object_class  = G_OBJECT_CLASS (g_class);
+	   GstCdromDiscClass    *cdrom_disc_class = GST_CDROM_DISC_CLASS (g_class);
 
-	   parent_class = g_type_class_peek_parent (klass);
+	   parent_class = g_type_class_peek_parent (g_class);
 
 	   object_class->set_property = cdrom_disc_audio_set_property;
 	   object_class->get_property = cdrom_disc_audio_get_property;

@@ -83,6 +83,7 @@ gchar       *gst_iface_get_desc (GstIface *iface);
 const gchar *gst_iface_get_iface_type (GstIface *iface);
 
 gboolean     gst_iface_is_configured (GstIface*);
+void         gst_iface_set_configured (GstIface*, gboolean);
 gboolean     gst_iface_has_gateway (GstIface*);
 
 

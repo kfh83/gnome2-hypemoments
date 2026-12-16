@@ -41,6 +41,7 @@
 #include "groups-table.h"
 #include "profile-settings.h"
 #include "profiles-table.h"
+#include "privileges-table.h"
 #include "search-bar/search-bar.h"
 
 extern GstTool *tool;
@@ -171,7 +172,6 @@ void
 on_user_new_clicked (GtkButton *button, gpointer user_data)
 {
 	ug_data *ud;
-	GtkWidget *notebook = gst_dialog_get_widget (tool->main_dialog, "user_settings_notebook");
 
 	g_return_if_fail (gst_tool_get_access (tool));
 	ud = g_new (ug_data, 1);
@@ -187,7 +187,6 @@ void
 on_user_settings_clicked (GtkButton *button, gpointer user_data)
 {
 	ug_data *ud;
-	GtkWidget *notebook = gst_dialog_get_widget (tool->main_dialog, "user_settings_notebook");
 
 	ud = g_new (ug_data, 1);
 
@@ -626,7 +625,6 @@ on_profile_settings_clicked (GtkButton *button, gpointer data)
 	GtkWidget *profiles_table = gst_dialog_get_widget (tool->main_dialog, "profiles_table");
 	GtkWidget *privileges = gst_dialog_get_widget (tool->main_dialog, "profile_privileges");
 	GtkTreeModel *model = gtk_tree_view_get_model (GTK_TREE_VIEW (profiles_table));
-	GtkTreeSelection *selection;
 	GtkTreeIter iter;
 	GtkTreePath *path;
 	xmlNodePtr node;
@@ -731,7 +729,6 @@ on_add_remove_button_clicked (GtkButton *button, gpointer data)
 void
 on_list_select_row (GtkTreeSelection *selection, gpointer data)
 {
-	GtkTreePath *path;
 	GtkTreeView *list;
 	GtkWidget *widget;
 	gchar *button;
@@ -762,7 +759,7 @@ on_list_drag_data_get (GtkTreeView *treeview,
 	
 	gtk_selection_data_set (selection,
 				gdk_atom_intern ("x/selection-data", FALSE),
-				8, group, strlen (group) + 1);
+				8, (const guchar *) group, strlen (group) + 1);
 }
 
 void

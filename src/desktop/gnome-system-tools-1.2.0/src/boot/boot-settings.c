@@ -96,14 +96,6 @@ on_type_entry_change (GtkWidget *w, gpointer data)
 	}	
 }
 
-static void
-gui_grab_focus (GtkWidget *w, gpointer data)
-{
-	GtkWidget *widget = GTK_WIDGET (data);
-
-	gtk_widget_grab_focus (widget);
-}
-
 BootSettingsGui *
 boot_settings_gui_new (BootImage *image, GtkWidget *parent)
 {
@@ -180,10 +172,10 @@ setup_gui (BootSettingsGui *gui, GtkWidget *parent)
 	}
 }
 
-static gint *
+static gint
 compare (gconstpointer a, gconstpointer b)
 {
-	return (GINT_TO_POINTER(strcmp (a,b)));
+	return strcmp (a, b);
 }
 
 void
@@ -197,7 +189,6 @@ boot_settings_fill_type_list (BootSettingsGui *gui)
 	xmlNodePtr  part;
 	xmlNodePtr  node;
 
-	gchar *dev;
 	gchar *type;
 
 	combo = gui->type;
@@ -210,12 +201,12 @@ boot_settings_fill_type_list (BootSettingsGui *gui)
 	for (node = gst_xml_element_find_first (part, "partition");
 	     node; node = gst_xml_element_find_next (node, "partition"))
 	{
-		dev = gst_xml_get_child_content (node, "dev");
 		type = type_to_label (label_to_type (gst_xml_get_child_content (node, "type")));
-		if ((g_list_find_custom (list, type, (GCompareFunc)compare) == NULL)
-		    && (label_to_type (type) != TYPE_LINSWAP))
+		if ((g_list_find_custom (list, type, compare) == NULL)
+		    && (label_to_type (type) != TYPE_LINSWAP)) {
 			gtk_combo_box_append_text (GTK_COMBO_BOX (combo), type);
 			list = g_list_append (list, type);
+		}
 	}
 
 	g_list_free (list);
@@ -269,8 +260,6 @@ void
 boot_settings_gui_setup (BootSettingsGui *gui, GtkWidget *top)
 {
 	BootImage *image = gui->image;
-	GList *type_list;
-	gchar *error;
 
 	if (image->type == TYPE_LINUX)
 	{
@@ -279,7 +268,7 @@ boot_settings_gui_setup (BootSettingsGui *gui, GtkWidget *top)
 		if (image->root)
 			gst_ui_entry_set_text (GTK_ENTRY (GTK_BIN (gui->root)->child), image->root);
 
-		if (error = boot_image_valid_initrd (image))
+		if (boot_image_valid_initrd (image) != NULL)
 			gtk_file_chooser_set_current_folder (GTK_FILE_CHOOSER (gui->initrd_widget), "/boot");
 		else
 			gtk_file_chooser_set_filename (GTK_FILE_CHOOSER (gui->initrd_widget), image->initrd);
@@ -294,7 +283,7 @@ boot_settings_gui_setup (BootSettingsGui *gui, GtkWidget *top)
 		if (image->root)
 			gst_ui_entry_set_text (GTK_ENTRY (GTK_BIN (gui->root)->child), image->root);
 
-		if (error = boot_image_valid_module (image))
+		if (boot_image_valid_module (image) != NULL)
 			gtk_file_chooser_set_current_folder (GTK_FILE_CHOOSER (gui->initrd_widget), "/boot");
 		else
 			gtk_file_chooser_set_filename (GTK_FILE_CHOOSER (gui->initrd_widget), image->module);
@@ -315,7 +304,7 @@ boot_settings_gui_setup (BootSettingsGui *gui, GtkWidget *top)
 	
 	gst_ui_entry_set_text (gui->name, image->label);
 
-	if (error = boot_image_valid_root (image) || !image->image)
+	if (boot_image_valid_root (image) != NULL || !image->image)
 		gtk_file_chooser_set_current_folder (GTK_FILE_CHOOSER (gui->image_widget), "/boot");
 	else
 		gtk_file_chooser_set_filename (GTK_FILE_CHOOSER (gui->image_widget), image->image);
@@ -429,7 +418,7 @@ boot_settings_gui_error (GtkWindow *parent, gchar *error)
 				    GTK_MESSAGE_ERROR,
 				    GTK_BUTTONS_CLOSE,
 				    _("Error modifying boot image"));
-	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (d), error);
+	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (d), "%s", error);
 
 	gtk_dialog_run (GTK_DIALOG (d));
 	gtk_widget_destroy (d);

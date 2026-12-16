@@ -34,14 +34,6 @@
 void
 transfer_xml_to_gui (GstTool *tool, gpointer data)
 {
-	xmlNodePtr root;
-
-	root = gst_xml_doc_get_root (tool->config);
-
-	/* Profiles */
-//	profile_table_init ();
-//	profile_table_from_xml (root);
-
 	/* Populate tables */
 	populate_all_tables ();
 }

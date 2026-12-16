@@ -389,8 +389,7 @@ void
 smb_settings_save (void)
 {
 	GtkWidget  *widget;
-	gchar      *text;
-	gboolean   *active;
+	const gchar *text;
 	xmlNodePtr  root;
 
 	root = gst_xml_doc_get_root (tool->config);

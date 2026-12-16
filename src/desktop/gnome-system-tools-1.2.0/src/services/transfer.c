@@ -37,7 +37,7 @@ transfer_populate_menu (GstTool *tool, xmlNodePtr root)
 	GstWidget    *menu;
 	GtkTreeModel *model;
 	GtkTreeIter   iter;
-	gchar        *name, *desc, *first_runlevel;
+	gchar        *name, *desc;
 	gboolean      is_default, has_default;
 	gint          n_items, n_option;
 
@@ -56,10 +56,6 @@ transfer_populate_menu (GstTool *tool, xmlNodePtr root)
 		name = gst_xml_get_child_content (runlevel, "number");
 		desc = gst_xml_get_child_content (runlevel, "description");
 		is_default = gst_xml_element_get_boolean (runlevel, "default");
-
-		/* we save the first runlevel, just if there is no default runlevel */
-		if (n_items == 0)
-			first_runlevel = name;
 
 		gtk_list_store_append (GTK_LIST_STORE (model), &iter);
 		gtk_list_store_set (GTK_LIST_STORE (model),

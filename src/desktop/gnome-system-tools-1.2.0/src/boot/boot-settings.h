@@ -18,7 +18,7 @@ typedef struct {
 
 	/* Image frame */
 	GtkWidget *image_frame;
-	GtkEntry  *image_widget;
+	GtkWidget *image_widget;
 	GtkWidget *root;
 	GtkWidget *initrd_label;
 	GtkWidget *initrd_widget;

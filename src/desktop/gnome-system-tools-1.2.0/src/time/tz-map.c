@@ -111,7 +111,7 @@ e_tz_map_get_location_by_name (ETzMap *tzmap, gchar *name)
 	TzLocation *tz_loc = NULL;
 	TzDB *tz_db;
 	GPtrArray *locs;
-	int i;
+	guint i;
 
 	tz_db = e_tz_map_get_tz_db (tzmap);
 	locs = tz_get_locations (tz_db);
@@ -164,7 +164,7 @@ e_tz_map_set_tz_from_name (ETzMap *tzmap, gchar *name)
 	TzDB *tz_db;
 	GPtrArray *locs;
 	double l_longitude = 0.0, l_latitude = 0.0;
-	int i;
+	guint i;
 
 	tz_db = e_tz_map_get_tz_db (tzmap);
 	locs = tz_get_locations (tz_db);
@@ -237,7 +237,7 @@ e_tz_map_location_from_point (ETzMap *tzmap, EMapPoint *point)
 	GPtrArray *locs;
 	double p_longitude, p_latitude;
 	double l_longitude, l_latitude;
-	int i;
+	guint i;
 
 	tz_db = e_tz_map_get_tz_db (tzmap);
 	locs = tz_get_locations (tz_db);
@@ -352,8 +352,6 @@ button_pressed (GtkWidget *w, GdkEventButton *event, gpointer data)
 	        e_map_zoom_out (tzmap->map);
 	else
 	{
-		GtkWidget  *location_combo;
-		GtkWidget  *location_entry;
 		TzLocation *tz_location;
 		gchar      *entry_text, *entry_text_new;
 
@@ -366,7 +364,6 @@ button_pressed (GtkWidget *w, GdkEventButton *event, gpointer data)
 						    TZ_MAP_POINT_NORMAL_RGBA);
 		tzmap->point_selected = tzmap->point_hover;
 
-		location_combo = gst_dialog_get_widget (tzmap->tool->main_dialog, "location_combo");
 		tz_location    = e_tz_map_location_from_point (tzmap, tzmap->point_selected);
 
 		entry_text     = e_tz_map_get_selected_tz_name (tzmap);

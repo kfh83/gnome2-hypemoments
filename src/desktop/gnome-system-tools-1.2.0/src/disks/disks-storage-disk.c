@@ -16,7 +16,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307, USA.
  *
- * Authors: Alvaro Peña Gonzalez <apg@esware.com>
+ * Authors: Alvaro PeÃ±a Gonzalez <apg@esware.com>
  *          Carlos Garcia Campos <elkalmail@yahoo.es>
  */
 
@@ -43,8 +43,8 @@ struct _GstDisksStorageDiskPriv
 	/*gboolean use_dma;*/
 };
 
-static void storage_disk_init       (GstDisksStorageDisk      *storage);
-static void storage_disk_class_init (GstDisksStorageDiskClass *klass);
+static void storage_disk_init       (GTypeInstance *instance, gpointer g_class);
+static void storage_disk_class_init (gpointer       g_class,  gpointer class_data);
 static void storage_disk_finalize   (GObject                  *object);
 
 static void storage_set_property (GObject  *object, guint prop_id,
@@ -59,29 +59,33 @@ static GObjectClass *parent_class = NULL;
 GType
 gst_disks_storage_disk_get_type (void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (GstDisksStorageDiskClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) storage_disk_class_init,
+			NULL,
+			NULL,
+			storage_disk_class_init,
 			NULL,
 			NULL,
 			sizeof (GstDisksStorageDisk),
 			0,
-			(GInstanceInitFunc) storage_disk_init
+			storage_disk_init,
+			NULL
 		};
-		type = g_type_register_static (PARENT_TYPE, "GstDisksStorageDisk",
-					       &info, 0);
-	   }
-	   return type;
+		GType g_define_type_id = g_type_register_static (PARENT_TYPE, "GstDisksStorageDisk",
+								 &info, 0);
+		g_once_init_leave (&type, g_define_type_id);
+	}
+	return type;
 }
 
 static void
-storage_disk_init (GstDisksStorageDisk *storage)
+storage_disk_init (GTypeInstance *instance, gpointer g_class)
 {
+	GstDisksStorageDisk *storage = GST_DISKS_STORAGE_DISK (instance);
+
 	g_return_if_fail (GST_IS_DISKS_STORAGE_DISK (storage));
 	
 	storage->priv = g_new0 (GstDisksStorageDiskPriv, 1);
@@ -95,12 +99,12 @@ storage_disk_init (GstDisksStorageDisk *storage)
 }
 
 static void
-storage_disk_class_init (GstDisksStorageDiskClass *klass)
+storage_disk_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass         *object_class  = G_OBJECT_CLASS (klass);
-	GstDisksStorageClass *storage_class = GST_DISKS_STORAGE_CLASS (klass);
+	GObjectClass         *object_class  = G_OBJECT_CLASS (g_class);
+	GstDisksStorageClass *storage_class = GST_DISKS_STORAGE_CLASS (g_class);
 
-	parent_class = g_type_class_peek_parent (klass);
+	parent_class = g_type_class_peek_parent (g_class);
 
 	object_class->set_property = storage_set_property;
 	object_class->get_property = storage_get_property;

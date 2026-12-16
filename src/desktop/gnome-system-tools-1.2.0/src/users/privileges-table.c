@@ -54,7 +54,6 @@ create_privileges_table (GtkWidget *list)
 	GtkTreeModel      *model;
 	GtkCellRenderer   *renderer;
 	GtkTreeViewColumn *column;
-	GtkTreeIter        iter;
 
 	model = GTK_TREE_MODEL (gtk_list_store_new (3, G_TYPE_BOOLEAN, G_TYPE_STRING, G_TYPE_STRING));
 
@@ -154,7 +153,7 @@ is_group_in_profile (xmlNodePtr profile, gchar *groupname)
 	gchar      *buf;
 	gboolean    val = FALSE;
 
-	g_return_if_fail (groupname != NULL);
+	g_return_val_if_fail (groupname != NULL, FALSE);
 	root = gst_xml_element_find_first (profile, "groups");
 
 	if (!root)
@@ -181,7 +180,7 @@ populate_privileges_table_from_profile (GtkWidget *list, xmlNodePtr profile)
 	xmlNodePtr    root = get_root_node (NODE_GROUP);
 	xmlNodePtr    group;
 	GtkTreeIter   iter;
-	gchar        *groupname, *desc, *buf;
+	gchar        *groupname, *desc;
 	gboolean      val;
 
 	gtk_list_store_clear (GTK_LIST_STORE (model));

@@ -30,6 +30,7 @@
 #include "user_group.h"
 #include "table.h"
 #include "user-group-xml.h"
+#include "privileges-table.h"
 #include "profile-settings.h"
 
 extern GstTool *tool;
@@ -49,7 +50,7 @@ ProfileWidget profile_widgets [] = {
 	{ "profile_settings_mingid",      "gmin",         },
 	{ "profile_settings_maxuid",      "umax",         },
 	{ "profile_settings_maxgid",      "gmax",         },
-	{ NULL }
+	{ NULL,                           NULL            }
 };
 
 void

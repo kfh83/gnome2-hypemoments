@@ -18,7 +18,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307, USA.
  *
- * Authors: Alvaro Peña Gonzalez <apg@esware.com>
+ * Authors: Alvaro PeÃ±a Gonzalez <apg@esware.com>
  *          Carlos Garcia Campos <elkalmail@yahoo.es>
  */
 
@@ -383,7 +383,7 @@ gst_disks_gui_setup_format_filesys_combo (GtkWidget *combo, GstPartitionTypeFs t
 					    1, &current,
 					    -1);
 
-			if (current == type) {
+			if (current == (gint) type) {
 				gtk_combo_box_set_active (GTK_COMBO_BOX (combo), i);
 				found = TRUE;
 			}
@@ -1019,7 +1019,7 @@ gst_disks_gui_setup_cdrom_disc_data (GstCdromDiscData *disc_data)
 	GtkWidget *point_entry;
 	GtkWidget *size_progress;
 	GtkWidget *mount_button, *status_label;
-	GtkWidget *change_mp_button, *browse_button;
+	GtkWidget *browse_button;
 	GtkWidget *tab_cdrom_label;
 	GtkWidget *data_cd_info, *audio_cd_info, *dvd_info;
 	gulong size;
@@ -1034,7 +1034,6 @@ gst_disks_gui_setup_cdrom_disc_data (GstCdromDiscData *disc_data)
 	mount_button = gst_dialog_get_widget (tool->main_dialog, "cd_mount_button");
 	status_label = gst_dialog_get_widget (tool->main_dialog, "cd_status_label");
 	browse_button = gst_dialog_get_widget (tool->main_dialog, "cd_browse_button");
-	change_mp_button = gst_dialog_get_widget (tool->main_dialog, "cd_change_mp_button");
 	tab_cdrom_label = gst_dialog_get_widget (tool->main_dialog, "tab_cdrom_label");
 	data_cd_info = gst_dialog_get_widget (tool->main_dialog, "data_cd_info");
 	audio_cd_info = gst_dialog_get_widget (tool->main_dialog, "audio_cd_info");

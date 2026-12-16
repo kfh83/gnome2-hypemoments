@@ -30,8 +30,8 @@
 
 #define PARENT_TYPE G_TYPE_OBJECT
 
-static void cdrom_disc_init       (GstCdromDisc      *disc);
-static void cdrom_disc_class_init (GstCdromDiscClass *klass);
+static void cdrom_disc_init       (GTypeInstance *instance, gpointer g_class);
+static void cdrom_disc_class_init (gpointer       g_class,  gpointer class_data);
 static void cdrom_disc_finalize   (GObject           *object);
 
 static GObjectClass *parent_class = NULL;
@@ -39,41 +39,45 @@ static GObjectClass *parent_class = NULL;
 GType
 gst_cdrom_disc_get_type (void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (GstCdromDiscClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) cdrom_disc_class_init,
+			NULL,
+			NULL,
+			cdrom_disc_class_init,
 			NULL,
 			NULL,
 			sizeof (GstCdromDisc),
 			0,
-			(GInstanceInitFunc) cdrom_disc_init
+			cdrom_disc_init,
+			NULL
 		};
-		type = g_type_register_static (PARENT_TYPE, "GstCdromDisc",
-					       &info, G_TYPE_FLAG_ABSTRACT);
+		GType g_define_type_id = g_type_register_static (PARENT_TYPE, "GstCdromDisc",
+								 &info, G_TYPE_FLAG_ABSTRACT);
+		g_once_init_leave (&type, g_define_type_id);
 	}
 	return type;
 }
 
 static void
-cdrom_disc_init (GstCdromDisc *disc)
+cdrom_disc_init (GTypeInstance *instance, gpointer g_class)
 {
+	GstCdromDisc *disc = GST_CDROM_DISC (instance);
+
 	g_return_if_fail (GST_IS_CDROM_DISC (disc));
 
 	disc->cdrom = NULL;
 }
 
 static void
-cdrom_disc_class_init (GstCdromDiscClass *klass)
+cdrom_disc_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *object_class = G_OBJECT_CLASS (klass);
-	
-	parent_class = g_type_class_peek_parent (klass);
-	
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
+
+	parent_class = g_type_class_peek_parent (g_class);
+
 	object_class->finalize = cdrom_disc_finalize;
 }
 

@@ -31,46 +31,6 @@
 #include <gtk/gtksignal.h>
 #include <gdk-pixbuf/gdk-pixbuf.h>
 
-static gchar *
-container_get_label_string (GtkWidget *container)
-{
-	GList *children;
-	gchar *buf = NULL;
-	GtkWidget *child;
-	
-	children = gtk_container_get_children (GTK_CONTAINER (container));
-	if (!children)
-		return NULL;
-
-	child = children->data;
-
-	if (GTK_IS_LABEL (child))
-		gtk_label_get (GTK_LABEL (child), &buf);
-	
-	return buf;
-}
-
-
-static GtkWidget *
-get_list_item_by_name (GList *list, const gchar *label)
-{
-	GList *items;
-	GtkWidget *listitem;
-	gchar *buf;
-	
-	g_return_val_if_fail (list != NULL, NULL);
-
-	for (items = list; items; items = items->next)
-	{
-		listitem = items->data;
-		buf = container_get_label_string (listitem);
-		if (buf && !strcmp (buf, label))
-		    return listitem;
-	}
-
-	return NULL;
-}
-
 static GtkWidget *
 gst_ui_image_widget_create_canvas (gchar *filename)
 {
@@ -99,7 +59,7 @@ gst_ui_image_widget_create_canvas (gchar *filename)
 			       NULL);
 	gtk_widget_set_usize (canvas, width, height);
 
-	gdk_pixbuf_unref (pixbuf);
+	g_object_unref (pixbuf);
 	gtk_widget_show (canvas);
 	g_free (filename_dup);
 

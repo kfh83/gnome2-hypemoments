@@ -1,6 +1,6 @@
 [Desktop Entry]
-_Name=Users and Groups
-_Comment=Add or remove users and groups
+Name=Users and Groups
+Comment=Add or remove users and groups
 Exec=users-admin
 Icon=@pixmapsdir@/users.png
 Terminal=false

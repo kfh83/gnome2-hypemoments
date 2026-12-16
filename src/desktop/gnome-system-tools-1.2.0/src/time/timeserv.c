@@ -17,7 +17,6 @@ on_ntp_addserver (GtkButton *button, GstDialog *dialog)
 {
 	GtkEditable *ntp_entry;
 	GtkTreeView *ntp_list;
-	GtkWidget *item;
 	GtkListStore *store;
 	GtkTreeIter iter;
 	gchar *text;

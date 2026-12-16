@@ -48,12 +48,10 @@
 #endif
 
 #include "gst-auth.h"
+#include "gst-platform.h"
 #include "gst-tool.h"
 
 #define GST_AUTH_RESPONSE_NP 1
-
-static int root;			/* if we are root, no password is
-					   required */
 
 static void
 gst_auth_display_error_message (GstTool *tool, gchar *primary_text, gchar *secondary_text)
@@ -64,9 +62,10 @@ gst_auth_display_error_message (GstTool *tool, gchar *primary_text, gchar *secon
 					       GTK_DIALOG_MODAL,
 					       GTK_MESSAGE_ERROR,
 					       GTK_BUTTONS_CLOSE,
-					       primary_text);
-	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (error_dialog),
-						  secondary_text);
+					       "%s", primary_text);
+	if (secondary_text)
+		gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (error_dialog),
+							  "%s", secondary_text);
 	gtk_dialog_run (GTK_DIALOG (error_dialog));
 	gtk_widget_destroy (error_dialog);
 }
@@ -121,7 +120,6 @@ gst_auth_wait_child (GstTool *tool)
 static void
 gst_auth_run_term (GstTool *tool, gchar *args[])
 {
-	struct termios t;
 	int p[2];
 
 	pipe (p);
@@ -263,17 +261,6 @@ gst_auth_get_password (gchar **password)
 	}
 }
 
-/* this is done because we need to synchronize with the backend */
-static void
-gst_auth_read_output (GstTool *tool)
-{
-	gchar *b;
-
-	/* read the synchrony CR after sending the password */
-	b = gst_tool_read_from_backend (tool, "\n", NULL);
-	g_free (b);
-}
-
 /* it does authentication, first of all it runs su (just to ensure that it's completely run
  * when password is sent), then asks for password and sends it to su (if you want to run it
  * with root privileges)
@@ -283,7 +270,6 @@ gst_auth_do_authentication (GstTool *tool, gchar *args[])
 {
 	gchar *password;
 	gint result;
-	struct termios t;
 
 	gst_auth_run_term (tool, args);
 	result = gst_auth_get_auth_required (tool);
@@ -344,7 +330,7 @@ gst_auth_do_ssh_authentication (GstTool *tool, gchar *host)
 
 	if (tool->current_platform) {
 		g_string_append (command, " --platform ");
-		g_string_append (command, (gchar *)gst_platform_get_key (tool->current_platform));
+		g_string_append (command, gst_platform_get_key (tool->current_platform));
 	}
 
 	/* these are the ssh args */
@@ -372,7 +358,7 @@ gst_auth_do_su_authentication (GstTool *tool)
 
 	if (tool->current_platform) {
 		g_string_append (command, " --platform ");
-		g_string_append (command, (gchar *)gst_platform_get_key (tool->current_platform));
+		g_string_append (command, gst_platform_get_key (tool->current_platform));
 	}
 
 	/* these are the su args */

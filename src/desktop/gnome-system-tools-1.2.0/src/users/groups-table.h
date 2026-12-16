@@ -51,6 +51,6 @@ struct GroupTreeItem_
 
 void	create_groups_table		(void);
 void	populate_groups_table		(void);
-void	group_table_update_content	(void);
+void	groups_table_update_content	(void);
 
 #endif /* _GROUPS_TABLE_H */

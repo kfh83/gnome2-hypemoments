@@ -22,6 +22,7 @@
 #include "gst-network-tool.h"
 #include "network-iface.h"
 #include "ifaces-list.h"
+#include "hosts.h"
 #include "callbacks.h"
 
 extern GstTool *tool;

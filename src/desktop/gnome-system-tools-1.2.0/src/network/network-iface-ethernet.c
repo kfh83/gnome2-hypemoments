@@ -36,8 +36,6 @@ struct _GstIfaceEthernetPriv
   GstBootProto bootproto;
 };
 
-static void gst_iface_ethernet_class_init (GstIfaceEthernetClass *class);
-static void gst_iface_ethernet_init       (GstIfaceEthernet      *iface);
 static void gst_iface_ethernet_finalize   (GObject               *object);
 
 static const GdkPixbuf* gst_iface_ethernet_get_pixbuf     (GstIface *iface);
@@ -66,53 +64,28 @@ enum {
   PROP_BOOTPROTO
 };
 
-static gpointer parent_class;
+G_DEFINE_TYPE (GstIfaceEthernet, gst_iface_ethernet, GST_TYPE_IFACE)
 
 GType
 gst_bootproto_get_type (void)
 {
-  static GType etype = 0;
+  static gsize etype = 0;
 
-  if (!etype)
+  if (g_once_init_enter (&etype))
     {
       static const GEnumValue values[] =
 	{
 	  { GST_BOOTPROTO_NONE, "GST_BOOTPROTO_NONE", "none" },
 	  { GST_BOOTPROTO_STATIC, "GST_BOOTPROTO_STATIC", "static" },
 	  { GST_BOOTPROTO_DHCP, "GST_BOOTPROTO_DHCP", "dhcp" },
+	  { 0, NULL, NULL }
 	};
 
-      etype = g_enum_register_static ("GstBootProto", values);
+      GType type = g_enum_register_static ("GstBootProto", values);
+      g_once_init_leave (&etype, type);
     }
 
   return etype;
-}
-
-GType
-gst_iface_ethernet_get_type (void)
-{
-  static GType type = 0;
-
-  if (!type)
-    {
-      static const GTypeInfo iface_ethernet_info =
-	{
-	  sizeof (GstIfaceEthernetClass),
-	  NULL,		/* base_init */
-	  NULL,		/* base_finalize */
-	  (GClassInitFunc) gst_iface_ethernet_class_init,
-	  NULL,		/* class_finalize */
-	  NULL,		/* class_data */
-	  sizeof (GstIfaceEthernet),
-	  0,		/* n_preallocs */
-	  (GInstanceInitFunc) gst_iface_ethernet_init,
-	};
-
-      type = g_type_register_static (GST_TYPE_IFACE, "GstIfaceEthernet",
-				     &iface_ethernet_info, 0);
-    }
-
-  return type;
 }
 
 static void
@@ -120,8 +93,6 @@ gst_iface_ethernet_class_init (GstIfaceEthernetClass *class)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (class);
   GstIfaceClass *iface_class = GST_IFACE_CLASS (class);
-
-  parent_class = g_type_class_peek_parent (class);
 
   object_class->set_property = gst_iface_ethernet_set_property;
   object_class->get_property = gst_iface_ethernet_get_property;
@@ -201,7 +172,7 @@ gst_iface_ethernet_finalize (GObject *object)
 
   if (iface->_priv)
     {
-      gdk_pixbuf_unref (iface->_priv->pixbuf);
+      g_object_unref (iface->_priv->pixbuf);
       g_free (iface->_priv->address);
       g_free (iface->_priv->netmask);
       g_free (iface->_priv->gateway);
@@ -212,8 +183,8 @@ gst_iface_ethernet_finalize (GObject *object)
       iface->_priv = NULL;
     }
 
-  if (G_OBJECT_CLASS (parent_class)->finalize)
-    (* G_OBJECT_CLASS (parent_class)->finalize) (object);
+  if (G_OBJECT_CLASS (gst_iface_ethernet_parent_class)->finalize)
+    (* G_OBJECT_CLASS (gst_iface_ethernet_parent_class)->finalize) (object);
 }
 
 static void
@@ -245,7 +216,7 @@ gst_iface_ethernet_set_property (GObject      *object,
       iface->_priv->network = g_value_dup_string (value);
       break;
     case PROP_BROADCAST:
-      g_free (iface->_priv->network);
+      g_free (iface->_priv->broadcast);
       iface->_priv->broadcast = g_value_dup_string (value);
       break;
     case PROP_BOOTPROTO:
@@ -342,7 +313,7 @@ gst_iface_ethernet_impl_get_xml (GstIface *iface, xmlNodePtr node)
         }
     }
 
-  GST_IFACE_CLASS (parent_class)->get_xml (iface, node);
+  GST_IFACE_CLASS (gst_iface_ethernet_parent_class)->get_xml (iface, node);
 }
 
 void

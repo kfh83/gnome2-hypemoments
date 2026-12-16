@@ -1,6 +1,6 @@
 [Desktop Entry]
-_Name=Disks
-_Comment=Configure the system disks
+Name=Disks
+Comment=Configure the system disks
 Exec=disks-admin
 Icon=@pixmapsdir@/disks.png
 Terminal=false

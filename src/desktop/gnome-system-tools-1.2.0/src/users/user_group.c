@@ -47,10 +47,6 @@
 extern GstTool *tool;
 GList *groups_list = NULL;
 
-/* Static prototypes */
-static GList *group_fill_members_list (xmlNodePtr node);
-static void group_fill_all_users_list (xmlNodePtr node, GList *exclude);
-
 /* Global functions */
 
 void
@@ -179,9 +175,9 @@ show_error_message (gchar *parent_window, gchar *primary_text, gchar *secondary_
 					 GTK_DIALOG_MODAL,
 					 GTK_MESSAGE_ERROR,
 					 GTK_BUTTONS_CLOSE,
-					 primary_text);
+					 "%s", primary_text);
 	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-						  secondary_text);
+						  "%s", secondary_text);
 	gtk_dialog_run (GTK_DIALOG (dialog));
 	gtk_widget_destroy (dialog);
 }
@@ -223,7 +219,7 @@ get_db_node (xmlNodePtr node)
 {
 	while (node)
 	{
-		if (strstr (node->name, "db"))
+		if (strstr ((const char*) node->name, "db"))
 			return node;
 
 		node = node->parent;
@@ -282,7 +278,7 @@ check_node_visibility (xmlNodePtr node)
 	db_node = get_db_node (node);
 	get_min_max (db_node, &min, &max);
 
-	if (!strcmp (db_node->name, "userdb"))
+	if (!strcmp ((const char*) db_node->name, "userdb"))
 	{
 		if (!user_filter (node))
 			return FALSE;
@@ -290,7 +286,7 @@ check_node_visibility (xmlNodePtr node)
 		field = g_strdup ("uid");
 	}
 
-	else if (!strcmp (db_node->name, "groupdb"))
+	else if (!strcmp ((const char*) db_node->name, "groupdb"))
 		field = g_strdup ("gid");
 
 	else
@@ -367,7 +363,7 @@ get_min_max (xmlNodePtr db_node, gint *min, gint *max)
 	
 	g_return_val_if_fail (db_node != NULL, FALSE);
 
-	if (!strcmp (db_node->name, "userdb"))
+	if (!strcmp ((const char*) db_node->name, "userdb"))
 	{
 		*min = umin;
 		*max = umax;
@@ -375,7 +371,7 @@ get_min_max (xmlNodePtr db_node, gint *min, gint *max)
 		return TRUE;
 	}
 
-	if (!strcmp (db_node->name, "groupdb"))
+	if (!strcmp ((const char*) db_node->name, "groupdb"))
 	{
 		*min = gmin;
 		*max = gmax;
@@ -404,16 +400,16 @@ get_corresp_field (xmlNodePtr node)
 	root = gst_xml_doc_get_root (tool->config);
 	node = get_db_node (node);
 
-	if (!strcmp (node->name, "userdb"))
+	if (!strcmp ((const char*) node->name, "userdb"))
 		return gst_xml_element_find_first (root, "groupdb");
 
-	if (!strcmp (node->name, "groupdb"))
+	if (!strcmp ((const char*) node->name, "groupdb"))
 		return gst_xml_element_find_first (root, "userdb");
 
-	if (!strcmp (node->name, "nis_groupdb"))
+	if (!strcmp ((const char*) node->name, "nis_groupdb"))
 		return gst_xml_element_find_first (root, "nis_userdb");
 
-	if (!strcmp (node->name, "nis_userdb"))
+	if (!strcmp ((const char*) node->name, "nis_userdb"))
 		return gst_xml_element_find_first (root, "nis_groupdb");
 
 	return NULL;
@@ -423,7 +419,8 @@ xmlNodePtr
 get_node_by_data (xmlNodePtr dbnode, const gchar *field, const gchar *fdata)
 {
 	xmlNodePtr node;
-	gchar *buf, *key;
+	gchar *buf;
+	const gchar *key;
 
 	g_return_val_if_fail (dbnode != NULL, NULL);
 	g_return_val_if_fail (field != NULL, NULL);
@@ -431,10 +428,12 @@ get_node_by_data (xmlNodePtr dbnode, const gchar *field, const gchar *fdata)
 	if (!fdata)
 		return NULL;
 	
-	if (strcmp (dbnode->name, "userdb") == 0)
-		key = g_strdup ("user");
-	else if (strcmp (dbnode->name, "groupdb") == 0)
-		key = g_strdup ("group");
+	if (strcmp ((const char*) dbnode->name, "userdb") == 0)
+		key = "user";
+	else if (strcmp ((const char*) dbnode->name, "groupdb") == 0)
+		key = "group";
+	else
+		return NULL;
 	
 	for (node = gst_xml_element_find_first (dbnode, key); node != NULL; node = gst_xml_element_find_next (node, key))
 	{
@@ -517,12 +516,12 @@ find_new_id (xmlNodePtr parent, xmlNodePtr profile)
 		gmax = 60000;
 	}
 
-	if (!strcmp (parent->name, "userdb")) {
+	if (!strcmp ((const char*) parent->name, "userdb")) {
 		key = g_strdup ("user");
 		field = g_strdup ("uid");
 		min = umin;
 		max = umax;
-	} else if (!strcmp (parent->name, "groupdb")) {
+	} else if (!strcmp ((const char*) parent->name, "groupdb")) {
 		key = g_strdup ("group");
 		field = g_strdup ("gid");
 		min = gmin;
@@ -559,17 +558,20 @@ gchar *
 find_new_key (xmlNodePtr parent)
 {
 	/* TODO: Possibily mix together find_new_id and find_new_key. */
-	gchar *buf, *key;
+	gchar *buf;
+	const gchar *key;
 	gint id;
 	gint ret = -1;
 	xmlNodePtr n0;
 
 	g_return_val_if_fail (parent != NULL, NULL);
 	
-	if (strcmp (parent->name, "userdb") == 0)
-		key = g_strdup ("user");
-	else if (strcmp (parent->name, "groupdb") == 0)
-		key = g_strdup ("group");
+	if (strcmp ((const char*) parent->name, "userdb") == 0)
+		key = "user";
+	else if (strcmp ((const char*) parent->name, "groupdb") == 0)
+		key = "group";
+	else
+		return NULL;
 	
 	for (n0 = gst_xml_element_find_first (parent, key); n0 != NULL; n0 = gst_xml_element_find_next (n0, key))
 	{
@@ -589,84 +591,6 @@ find_new_key (xmlNodePtr parent)
 }
 
 /* User related */
-
-#if 0
-/* Not used at the moment, if'ed out to get rid of complier warning. */
-static void
-group_update_users (xmlNodePtr node, gchar *old_name, gchar *new_name)
-{
-	xmlNodePtr dbnode, gnode;
-	gchar *buf;
-
-	g_return_if_fail (node != NULL);
-	g_return_if_fail (old_name != NULL);
-	g_return_if_fail (new_name != NULL);
-
-	if (!strcmp (old_name, new_name))
-		return;
-	
-	dbnode = get_db_node (node);
-	dbnode = get_corresp_field (dbnode);
-
-	for (dbnode = gst_xml_element_find_first (dbnode, "group");
-		dbnode;
-		dbnode = dbnode->next)
-	{
-		gnode = gst_xml_element_find_first (dbnode, "users");
-
-		if (!gnode)
-			continue;
-
-		for (gnode = gnode->childs; gnode; gnode = gnode->next)
-		{
-			buf = gst_xml_element_get_content (gnode);
-
-			if (!buf)
-				continue;
-
-			if (!strcmp (buf, old_name))
-				gst_xml_element_set_content (gnode, new_name);
-
-			g_free (buf);
-		}
-	}
-}
-#endif
-
-#if 0
-/* Not used at the moment, if'ed out to get rid of complier warning. */
-static GList *
-get_group_mainusers (xmlNodePtr group_node)
-{
-	xmlNodePtr user_node, node;
-	gchar *gid, *buf;
-	GList *userlist = NULL;
-	
-	g_return_val_if_fail (group_node != NULL, NULL);
-
-	user_node = get_corresp_field (group_node);
-	gid = gst_xml_get_child_content (group_node, "gid");
-	
-	for (node = gst_xml_element_find_first (user_node, "user");
-	     node;
-	     node = gst_xml_element_find_next (node, "user"))
-	{
-
-		buf = gst_xml_get_child_content (node, "gid");
-		if (!buf)
-			continue;
-
-		if (!strcmp (buf, gid))
-			userlist = g_list_prepend (userlist,
-						   gst_xml_get_child_content (node, "login"));
-
-		g_free (buf);
-	}
-
-	g_free (gid);
-	return userlist;
-}
-#endif
 
 static gchar *user_search_string;
 

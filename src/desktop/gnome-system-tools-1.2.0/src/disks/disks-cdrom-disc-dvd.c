@@ -34,8 +34,8 @@ struct _GstCdromDiscDvdPriv
 {
 };
 
-static void cdrom_disc_dvd_init                    (GstCdromDiscDvd      *disc);
-static void cdrom_disc_dvd_class_init              (GstCdromDiscDvdClass *klass);
+static void cdrom_disc_dvd_init                    (GTypeInstance *instance, gpointer g_class);
+static void cdrom_disc_dvd_class_init              (gpointer       g_class,  gpointer class_data);
 static void cdrom_disc_dvd_finalize                (GObject              *object);
 
 /*static void cdrom_disc_dvd_set_property (GObject *object, guint prop_id,
@@ -56,41 +56,45 @@ static GObjectClass *parent_class = NULL;
 GType
 gst_cdrom_disc_dvd_get_type (void)
 {
-	   static GType type = 0;
+	   static gsize type = 0;
 
-	   if (!type) {
+	   if (g_once_init_enter (&type)) {
 			 static const GTypeInfo info = {
 				    sizeof (GstCdromDiscDvdClass),
-				    (GBaseInitFunc) NULL,
-				    (GBaseFinalizeFunc) NULL,
-				    (GClassInitFunc) cdrom_disc_dvd_class_init,
+				    NULL,
+				    NULL,
+				    cdrom_disc_dvd_class_init,
 				    NULL,
 				    NULL,
 				    sizeof (GstCdromDiscDvd),
 				    0,
-				    (GInstanceInitFunc) cdrom_disc_dvd_init
+				    cdrom_disc_dvd_init,
+				    NULL
 			 };
-			 type = g_type_register_static (PARENT_TYPE, "GstCdromDiscDvd",
+			 GType g_define_type_id = g_type_register_static (PARENT_TYPE, "GstCdromDiscDvd",
 									  &info, 0);
+			 g_once_init_leave (&type, g_define_type_id);
 	   }
 	   return type;
 }
 
 static void
-cdrom_disc_dvd_init (GstCdromDiscDvd *disc)
+cdrom_disc_dvd_init (GTypeInstance *instance, gpointer g_class)
 {
+	   GstCdromDiscDvd *disc = GST_CDROM_DISC_DVD (instance);
+
 	   g_return_if_fail (GST_IS_CDROM_DISC_DVD (disc));
 
 	   disc->priv = g_new0 (GstCdromDiscDvdPriv, 1);
 }
 
 static void
-cdrom_disc_dvd_class_init (GstCdromDiscDvdClass *klass)
+cdrom_disc_dvd_class_init (gpointer g_class, gpointer class_data)
 {
-	   GObjectClass         *object_class  = G_OBJECT_CLASS (klass);
-	   GstCdromDiscClass    *cdrom_disc_class = GST_CDROM_DISC_CLASS (klass);
+	   GObjectClass         *object_class  = G_OBJECT_CLASS (g_class);
+	   GstCdromDiscClass    *cdrom_disc_class = GST_CDROM_DISC_CLASS (g_class);
 
-	   parent_class = g_type_class_peek_parent (klass);
+	   parent_class = g_type_class_peek_parent (g_class);
 
 	   /*object_class->set_property = cdrom_disc_dvd_set_property;
 		object_class->get_property = cdrom_disc_dvd_get_property;*/

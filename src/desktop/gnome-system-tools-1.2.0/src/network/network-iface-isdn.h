@@ -51,9 +51,10 @@ struct _GstIfaceIsdnClass
   GstIfaceClass parent_class;
 };
 
-GType gst_iface_isdn_get_type ();
+GType gst_iface_isdn_get_type (void);
 
 GstIfaceIsdn* gst_iface_isdn_new_from_xml (xmlNodePtr);
+void gst_iface_isdn_set_config_from_xml (GstIfaceIsdn *, xmlNodePtr);
   
 #ifdef cplusplus
 }

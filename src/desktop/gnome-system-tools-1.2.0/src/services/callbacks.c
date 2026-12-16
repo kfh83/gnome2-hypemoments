@@ -151,9 +151,7 @@ void
 on_services_table_select_row (GtkTreeSelection *selection, gpointer data)
 {
 	GtkTreeModel *model;
-	GtkTreePath *path;
 	GtkTreeIter iter;
-	xmlNodePtr service;
 
 	if (gtk_tree_selection_get_selected (selection, &model, &iter))
 		callbacks_set_buttons_sensitive (TRUE);

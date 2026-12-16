@@ -37,8 +37,6 @@ struct _GstIfacePriv
   gchar    *file;
 };
 
-static void gst_iface_class_init (GstIfaceClass *class);
-static void gst_iface_init       (GstIface      *iface);
 static void gst_iface_finalize   (GObject       *object);
 
 static void gst_iface_impl_get_xml (GstIface   *iface,
@@ -63,40 +61,12 @@ enum {
   PROP_HWADDR
 };
 
-static gpointer parent_class;
-
-GType
-gst_iface_get_type (void)
-{
-  static GType type = 0;
-
-  if (!type)
-    {
-      static const GTypeInfo iface_info = {
-	sizeof (GstIfaceClass),
-	NULL,		/* base_init */
-	NULL,		/* base_finalize */
-	(GClassInitFunc) gst_iface_class_init,
-	NULL,		/* class_finalize */
-	NULL,		/* class_data */
-	sizeof (GstIface),
-	0,		/* n_preallocs */
-	(GInstanceInitFunc) gst_iface_init,
-      };
-
-      type = g_type_register_static (G_TYPE_OBJECT, "GstIface",
-				     &iface_info, 0);
-    }
-
-  return type;
-}
+G_DEFINE_TYPE (GstIface, gst_iface, G_TYPE_OBJECT)
 
 static void
 gst_iface_class_init (GstIfaceClass *class)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (class);
-
-  parent_class = g_type_class_peek_parent (class);
 
   object_class->set_property = gst_iface_set_property;
   object_class->get_property = gst_iface_get_property;
@@ -175,8 +145,8 @@ gst_iface_finalize (GObject *object)
       iface->_priv = NULL;
     }
 
-  if (G_OBJECT_CLASS (parent_class)->finalize)
-    (* G_OBJECT_CLASS (parent_class)->finalize) (object);
+  if (G_OBJECT_CLASS (gst_iface_parent_class)->finalize)
+    (* G_OBJECT_CLASS (gst_iface_parent_class)->finalize) (object);
 }
 
 static void

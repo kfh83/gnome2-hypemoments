@@ -32,7 +32,7 @@
 
 extern GstTool *tool;
 
-static void boot_druid_class_init (BootDruidClass *class);
+static void boot_druid_class_init (gpointer g_class, gpointer class_data);
 static void boot_druid_finalize   (GObject *obj);
 
 static GtkWindowClass *parent_class;
@@ -40,30 +40,33 @@ static GtkWindowClass *parent_class;
 GtkType
 boot_druid_get_type (void)
 {
-	static GtkType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo type_info = {
 			sizeof (BootDruidClass),
 			NULL, /* base_init */
 			NULL, /* base finalize */
-			(GClassInitFunc) boot_druid_class_init,
+			boot_druid_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (BootDruid),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) NULL
+			NULL,
+			NULL
 		};
 		
-		type = g_type_register_static (gtk_window_get_type (), "BootDruid", &type_info, 0);
+		GType gtype = g_type_register_static (gtk_window_get_type (), "BootDruid", &type_info, 0);
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;
 }
 
 static void
-boot_druid_class_init (BootDruidClass *class)
+boot_druid_class_init (gpointer g_class, gpointer class_data)
 {
+	BootDruidClass *class = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (class);
 
 	parent_class = gtk_type_class (gtk_window_get_type ());
@@ -110,7 +113,7 @@ druid_show_error (BootDruid *druid, gchar *text)
 				    GTK_MESSAGE_ERROR,
 				    GTK_BUTTONS_CLOSE,
 				    _("Error creating boot image"));
-	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (d), text);
+	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (d), "%s", text);
 
 	gtk_dialog_run (GTK_DIALOG (d));
 	gtk_widget_destroy (d);
@@ -255,7 +258,7 @@ other_next (GnomeDruidPage *page, GnomeDruid *druid, gpointer data)
 static void
 image_check (BootDruid *druid)
 {
-	const gchar *buf = gtk_file_chooser_get_filename (GTK_FILE_CHOOSER (druid->gui->image_widget));
+	gchar *buf = gtk_file_chooser_get_filename (GTK_FILE_CHOOSER (druid->gui->image_widget));
 	const gchar *buf2 = gtk_entry_get_text (GTK_ENTRY (GTK_BIN (druid->gui->root)->child));
 	gboolean enabled = (buf && buf2 && (strlen (buf) > 0) && (strlen (buf2) > 0)) ? TRUE : FALSE;
 	
@@ -423,7 +426,7 @@ static struct {
 	  G_CALLBACK (druid_finish_prepare),
 	  G_CALLBACK (druid_finish_back),
 	  G_CALLBACK (druid_finish) },
-	NULL
+	{ NULL, NULL, NULL, NULL, NULL }
 };
 
 static gboolean

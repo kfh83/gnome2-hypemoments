@@ -162,31 +162,13 @@ gint
 tz_location_set_locally (TzLocation *loc)
 {
 	gchar *str;
-	time_t curtime;
-	struct tm *curzone;
-	gboolean is_dst = FALSE;
 	gint correction = 0;
 
 	g_return_val_if_fail (loc != NULL, 0);
 	g_return_val_if_fail (loc->zone != NULL, 0);
-	
-	curtime = time (NULL);
-	curzone = localtime (&curtime);
-	is_dst = curzone->tm_isdst;
 
 	str = g_strdup_printf ("TZ=%s", loc->zone);
 	putenv (str);
-#if 0
-	curtime = time (NULL);
-	curzone = localtime (&curtime);
-
-	if (!is_dst && curzone->tm_isdst) {
-		correction = (60 * 60);
-	}
-	else if (is_dst && !curzone->tm_isdst) {
-		correction = 0;
-	}
-#endif
 
 	return correction;
 }
@@ -204,10 +186,7 @@ tz_info_from_location (TzLocation *loc)
 	
 	str = g_strdup_printf ("TZ=%s", loc->zone);
 	putenv (str);
-	
-#if 0
-	tzset ();
-#endif
+
 	tzinfo = g_new0 (TzInfo, 1);
 
 	curtime = time (NULL);
@@ -273,25 +252,6 @@ convert_pos (gchar *pos, int digits)
 	if (t1 >= 0.0) return t1 + t2/pow (10.0, strlen(fraction));
 	else return t1 - t2/pow (10.0, strlen(fraction));
 }
-
-
-#if 0
-
-/* Currently not working */
-static void
-free_tzdata (TzLocation *tz)
-{
-	
-	if (tz->country)
-	  g_free(tz->country);
-	if (tz->zone)
-	  g_free(tz->zone);
-	if (tz->comment)
-	  g_free(tz->comment);
-	
-	g_free(tz);
-}
-#endif
 
 
 static int

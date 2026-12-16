@@ -196,7 +196,7 @@ boot_value_type (xmlNodePtr node)
 
 	n = gst_xml_element_find_first (node, "type");
 	if (n) {
-		gchar *buf;
+		gchar *buf = NULL;
 		
 		buf = gst_xml_element_get_content (n);
 		type =  label_to_type (buf);
@@ -219,7 +219,7 @@ gchar *
 boot_value_type_char (xmlNodePtr node, gboolean bare)
 {
 	GstBootImageType type;
-	gchar *buf, *label;
+	gchar *buf;
 
 	type = boot_value_type (node);
 	buf = type_to_label (type);
@@ -285,7 +285,7 @@ boot_value_root (xmlNodePtr node)
 gchar *
 boot_value_append (xmlNodePtr node)
 {
-	gchar *buf;
+	gchar *buf = NULL;
 	gchar ** str_array;
 	
 	g_return_val_if_fail (node != NULL, NULL);
@@ -304,7 +304,7 @@ boot_value_append (xmlNodePtr node)
 gchar *
 boot_value_initrd (xmlNodePtr node)
 {
-	gchar *buf;
+	gchar *buf = NULL;
 	
 	g_return_val_if_fail (node != NULL, NULL);
 
@@ -319,7 +319,7 @@ boot_value_initrd (xmlNodePtr node)
 gchar *
 boot_value_module (xmlNodePtr node)
 {
-	gchar *buf;
+	gchar *buf = NULL;
 
 	g_return_val_if_fail (node != NULL, NULL);
 
@@ -331,7 +331,7 @@ boot_value_module (xmlNodePtr node)
 gchar *
 boot_value_password (xmlNodePtr node)
 {
-	gchar *buf;
+	gchar *buf = NULL;
 	
 	g_return_val_if_fail (node != NULL, NULL);
 	
@@ -498,7 +498,7 @@ boot_value_set_append (xmlNodePtr node, const gchar *val)
 void
 boot_value_set_type (xmlNodePtr node, GstBootImageType type)
 {
-	gchar *buf;
+	gchar *buf = NULL;
 	xmlNodePtr n0;
 	
 	g_return_if_fail (node != NULL);
@@ -577,7 +577,6 @@ boot_table_get_new_key (xmlNodePtr root)
 xmlNodePtr
 boot_table_add (void)
 {
-	gint row;
 	gchar *newkey;
 	xmlNodePtr root, node;
 

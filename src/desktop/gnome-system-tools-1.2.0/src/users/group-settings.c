@@ -43,7 +43,6 @@ create_users_gtk_trees (void)
 	GtkWidget *group_settings_all = gst_dialog_get_widget (tool->main_dialog, "group_settings_all");
 	GtkWidget *group_settings_members = gst_dialog_get_widget (tool->main_dialog, "group_settings_members");
 	GtkWidget *add_button, *remove_button;
-	GtkTreeSelection *selection;
 	GtkSizeGroup *sizegroup = gtk_size_group_new (GTK_SIZE_GROUP_BOTH);
 	GtkTargetEntry target = { "user", GTK_TARGET_SAME_APP, 1 };
 	
@@ -75,7 +74,6 @@ void
 group_new_prepare (ug_data *gd)
 {
 	GtkWidget *group_settings_all = gst_dialog_get_widget (tool->main_dialog, "group_settings_all");
-	GtkWidget *group_settings_members = gst_dialog_get_widget (tool->main_dialog, "group_settings_members");
 	GtkWidget *widget;
 	gchar     *buf;
 	GList *group_settings_all_list = NULL;
@@ -139,7 +137,7 @@ is_group_root (xmlNodePtr node)
 {
 	gchar *group;
 
-	if (strcmp (node->name, "groupdb") == 0) {
+	if (strcmp ((const char*) node->name, "groupdb") == 0) {
 		/* node is set to userdb node, this means that the user is new, thus cannot be root */
 		return FALSE;
 	} else {

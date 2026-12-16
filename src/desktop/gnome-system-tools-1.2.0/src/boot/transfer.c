@@ -131,7 +131,6 @@ static gchar*
 transfer_check_preferred_bootloader (xmlNodePtr bootloaders)
 {
 	GConfClient *client = gconf_client_get_default ();
-	xmlNodePtr root = gst_xml_doc_get_root (tool->config);
 	xmlNodePtr node;
 	gchar *exec = NULL;
 	gchar *key, *preferred_bootloader, *name;

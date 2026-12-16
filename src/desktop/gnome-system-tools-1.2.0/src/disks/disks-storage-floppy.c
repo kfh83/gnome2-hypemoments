@@ -16,7 +16,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307, USA.
  *
- * Authors: Alvaro Peña Gonzalez <apg@esware.com>
+ * Authors: Alvaro PeÃ±a Gonzalez <apg@esware.com>
  *          Carlos Garcia Campos <elkalmail@yahoo.es>
  */
 
@@ -32,8 +32,8 @@
 
 #define PARENT_TYPE GST_TYPE_DISKS_STORAGE
 
-static void storage_floppy_init       (GstDisksStorageFloppy      *storage);
-static void storage_floppy_class_init (GstDisksStorageFloppyClass *klass);
+static void storage_floppy_init       (GTypeInstance *instance, gpointer g_class);
+static void storage_floppy_class_init (gpointer       g_class,  gpointer class_data);
 static void storage_floppy_finalize   (GObject                    *object);
 
 /*static GtkWidget*  storage_floppy_get_properties_widget   (GstDisksStorage *storage);*/
@@ -43,31 +43,35 @@ static GObjectClass *parent_class = NULL;
 GType
 gst_disks_storage_floppy_get_type (void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (GstDisksStorageFloppyClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) storage_floppy_class_init,
+			NULL,
+			NULL,
+			storage_floppy_class_init,
 			NULL,
 			NULL,
 			sizeof (GstDisksStorageFloppy),
 			0,
-			(GInstanceInitFunc) storage_floppy_init
+			storage_floppy_init,
+			NULL
 		};
-		type = g_type_register_static (PARENT_TYPE, "GstDisksStorageFloppy",
-					       &info, 0);
-	   }
-	   return type;
+		GType g_define_type_id = g_type_register_static (PARENT_TYPE, "GstDisksStorageFloppy",
+								 &info, 0);
+		g_once_init_leave (&type, g_define_type_id);
+	}
+	return type;
 }
 
 static void
-storage_floppy_init (GstDisksStorageFloppy *storage)
+storage_floppy_init (GTypeInstance *instance, gpointer g_class)
 {
+	GstDisksStorageFloppy *storage = GST_DISKS_STORAGE_FLOPPY (instance);
+
 	g_return_if_fail (GST_IS_DISKS_STORAGE_FLOPPY (storage));
-	
+
 	g_object_set (G_OBJECT (storage),
 		      "name", _("Floppy"),
 		      "icon_name", "gnome-dev-floppy",
@@ -75,12 +79,12 @@ storage_floppy_init (GstDisksStorageFloppy *storage)
 }
 
 static void
-storage_floppy_class_init (GstDisksStorageFloppyClass *klass)
+storage_floppy_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass *object_class = G_OBJECT_CLASS (klass);
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 
-	parent_class = g_type_class_peek_parent (klass);
-	
+	parent_class = g_type_class_peek_parent (g_class);
+
 	object_class->finalize = storage_floppy_finalize;
 }
 

@@ -62,7 +62,7 @@ GType gst_bootproto_get_type (void);
 GType gst_iface_ethernet_get_type (void);
 
 GstIfaceEthernet* gst_iface_ethernet_new_from_xml (xmlNodePtr);
-void get_iface_ethernet_set_config_from_xml (GstIfaceEthernet *, xmlNodePtr);
+void gst_iface_ethernet_set_config_from_xml (GstIfaceEthernet *, xmlNodePtr);
 
 #ifdef __cplusplus
 }

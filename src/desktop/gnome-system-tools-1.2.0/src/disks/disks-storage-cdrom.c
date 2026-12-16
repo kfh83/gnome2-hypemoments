@@ -16,7 +16,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307, USA.
  *
- * Authors: Alvaro Peña Gonzalez <apg@esware.com>
+ * Authors: Alvaro PeÃ±a Gonzalez <apg@esware.com>
  *          Carlos Garcia Campos <elkalmail@yahoo.es>
  */
 
@@ -51,8 +51,8 @@ struct _GstDisksStorageCdromPriv
 	gboolean write_dvdram;
 };
 
-static void storage_cdrom_init                    (GstDisksStorageCdrom      *storage);
-static void storage_cdrom_class_init              (GstDisksStorageCdromClass *klass);
+static void storage_cdrom_init                    (GTypeInstance *instance, gpointer g_class);
+static void storage_cdrom_class_init              (gpointer       g_class,  gpointer class_data);
 static void storage_cdrom_finalize                (GObject                   *object);
 
 static void storage_cdrom_set_property (GObject *object, guint prop_id,
@@ -80,29 +80,33 @@ enum {
 GType
 gst_disks_storage_cdrom_get_type (void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (GstDisksStorageCdromClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) storage_cdrom_class_init,
+			NULL,
+			NULL,
+			storage_cdrom_class_init,
 			NULL,
 			NULL,
 			sizeof (GstDisksStorageCdrom),
 			0,
-			(GInstanceInitFunc) storage_cdrom_init
+			storage_cdrom_init,
+			NULL
 		};
-		type = g_type_register_static (PARENT_TYPE, "GstDisksStorageCdrom",
-					       &info, 0);
-	   }
-	   return type;
+		GType g_define_type_id = g_type_register_static (PARENT_TYPE, "GstDisksStorageCdrom",
+								 &info, 0);
+		g_once_init_leave (&type, g_define_type_id);
+	}
+	return type;
 }
 
 static void
-storage_cdrom_init (GstDisksStorageCdrom *storage)
+storage_cdrom_init (GTypeInstance *instance, gpointer g_class)
 {
+	GstDisksStorageCdrom *storage = GST_DISKS_STORAGE_CDROM (instance);
+
 	g_return_if_fail (GST_IS_DISKS_STORAGE_CDROM (storage));
 	
 	storage->priv = g_new0 (GstDisksStorageCdromPriv, 1);
@@ -114,12 +118,12 @@ storage_cdrom_init (GstDisksStorageCdrom *storage)
 }
 
 static void
-storage_cdrom_class_init (GstDisksStorageCdromClass *klass)
+storage_cdrom_class_init (gpointer g_class, gpointer class_data)
 {
-	GObjectClass         *object_class  = G_OBJECT_CLASS (klass);
-	GstDisksStorageClass *storage_class = GST_DISKS_STORAGE_CLASS (klass);
+	GObjectClass         *object_class  = G_OBJECT_CLASS (g_class);
+	GstDisksStorageClass *storage_class = GST_DISKS_STORAGE_CLASS (g_class);
 
-	parent_class = g_type_class_peek_parent (klass);
+	parent_class = g_type_class_peek_parent (g_class);
 
 	object_class->set_property = storage_cdrom_set_property;
 	object_class->get_property = storage_cdrom_get_property;

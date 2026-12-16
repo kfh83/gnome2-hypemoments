@@ -42,7 +42,7 @@ static GstDialogSignal signals [] = {
 	{ "dialog_service_priority", "value-changed", G_CALLBACK (on_service_priority_changed)  },
 	{ "sequence_ordering",       "clicked",       G_CALLBACK (on_sequence_ordering_changed) },
 	{ "runlevels_menu",          "changed",       G_CALLBACK (on_runlevel_changed)          },
-	{ NULL }
+	{ NULL, NULL, NULL }
 };
 
 static GstWidgetPolicy policies [] = {
@@ -50,7 +50,7 @@ static GstWidgetPolicy policies [] = {
 	{ "settings_button",        GST_WIDGET_MODE_HIDDEN,      GST_WIDGET_MODE_SENSITIVE, TRUE,  FALSE },
 	{ "runlevels_menu",         GST_WIDGET_MODE_HIDDEN,      GST_WIDGET_MODE_SENSITIVE, TRUE,  TRUE  },
 	{ "sequence_ordering",      GST_WIDGET_MODE_HIDDEN,      GST_WIDGET_MODE_HIDDEN,    TRUE,  TRUE  },
-	{NULL}
+	{ NULL, 0, 0, FALSE, FALSE }
 };
 
 int 

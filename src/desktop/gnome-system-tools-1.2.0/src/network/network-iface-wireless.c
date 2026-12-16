@@ -31,14 +31,11 @@ struct _GstIfaceWirelessPriv
   gchar     *wep_key;
 };
 
-static void gst_iface_wireless_class_init (GstIfaceWirelessClass *class);
-static void gst_iface_wireless_init       (GstIfaceWireless      *iface);
 static void gst_iface_wireless_finalize   (GObject *object);
 
 static const GdkPixbuf* gst_iface_wireless_get_pixbuf     (GstIface *iface);
 static const gchar*     gst_iface_wireless_get_iface_type (GstIface *iface);
 static const gchar*     gst_iface_wireless_get_desc       (GstIface *iface);
-static void             gst_iface_wireless_get_xml        (GstIface *iface, xmlNodePtr root);
 static void             gst_iface_wireless_impl_get_xml   (GstIface *iface,
                                                            xmlNodePtr node);
 
@@ -57,43 +54,13 @@ enum {
   PROP_WEP_KEY
 };
 
-static gpointer parent_class;
-
-GType
-gst_iface_wireless_get_type (void)
-{
-  static GType type = 0;
-
-  if (!type)
-    {
-      static const GTypeInfo iface_wireless_info =
-        {
-	  sizeof (GstIfaceWirelessClass),
-	  NULL,		/* base_init */
-	  NULL,		/* base_finalize */
-	  (GClassInitFunc) gst_iface_wireless_class_init,
-	  NULL,		/* class_finalize */
-	  NULL,		/* class_data */
-	  sizeof (GstIfaceWireless),
-	  0,		/* n_preallocs */
-	  (GInstanceInitFunc) gst_iface_wireless_init,
-	};
-
-      type = g_type_register_static (GST_TYPE_IFACE_ETHERNET,
-				     "GstIfaceWireless",
-				     &iface_wireless_info, 0);
-    }
-
-  return type;
-}
+G_DEFINE_TYPE (GstIfaceWireless, gst_iface_wireless, GST_TYPE_IFACE_ETHERNET)
 
 static void
 gst_iface_wireless_class_init (GstIfaceWirelessClass *class)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (class);
   GstIfaceClass *iface_class = GST_IFACE_CLASS (class);
-
-  parent_class = g_type_class_peek_parent (class);
 
   object_class->set_property = gst_iface_wireless_set_property;
   object_class->get_property = gst_iface_wireless_get_property;
@@ -140,7 +107,7 @@ gst_iface_wireless_finalize (GObject *object)
 
   if (iface->_priv)
     {
-      gdk_pixbuf_unref (iface->_priv->pixbuf);
+      g_object_unref (iface->_priv->pixbuf);
       g_free (iface->_priv->essid);
       g_free (iface->_priv->wep_key);
 
@@ -148,8 +115,8 @@ gst_iface_wireless_finalize (GObject *object)
       iface->_priv = NULL;
     }
 
-  if (G_OBJECT_CLASS (parent_class)->finalize)
-    (* G_OBJECT_CLASS (parent_class)->finalize) (object);
+  if (G_OBJECT_CLASS (gst_iface_wireless_parent_class)->finalize)
+    (* G_OBJECT_CLASS (gst_iface_wireless_parent_class)->finalize) (object);
 }
 
 static void
@@ -233,7 +200,7 @@ gst_iface_wireless_impl_get_xml (GstIface *iface, xmlNodePtr node)
       gst_xml_set_child_content (configuration, "key",   iface_wireless->_priv->wep_key);
     }
 
-  GST_IFACE_CLASS (parent_class)->get_xml (iface, node);
+  GST_IFACE_CLASS (gst_iface_wireless_parent_class)->get_xml (iface, node);
 }
 
 void

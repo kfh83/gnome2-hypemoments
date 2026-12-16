@@ -36,8 +36,6 @@ struct _GstIfaceIsdnPriv
   gboolean noauth;
 };
 
-static void gst_iface_isdn_class_init (GstIfaceIsdnClass *class);
-static void gst_iface_isdn_init       (GstIfaceIsdn      *iface);
 static void gst_iface_isdn_finalize   (GObject           *object);
 
 static const GdkPixbuf* gst_iface_isdn_get_pixbuf     (GstIface *iface);
@@ -68,42 +66,13 @@ enum {
   PROP_NOAUTH
 };
 
-static gpointer parent_class;
-
-GType
-gst_iface_isdn_get_type (void)
-{
-  static GType type = 0;
-
-  if (!type)
-    {
-      static const GTypeInfo iface_isdn_info =
-        {
-          sizeof (GstIfaceIsdnClass),
-          NULL,		/* base_init */
-          NULL,		/* base_finalize */
-          (GClassInitFunc) gst_iface_isdn_class_init,
-          NULL,		/* class_finalize */
-          NULL,		/* class_data */
-          sizeof (GstIfaceIsdn),
-          0,		/* n_preallocs */
-          (GInstanceInitFunc) gst_iface_isdn_init,
-        };
-
-      type = g_type_register_static (GST_TYPE_IFACE, "GstIfaceIsdn",
-                                     &iface_isdn_info, 0);
-    }
-
-  return type;
-}
+G_DEFINE_TYPE (GstIfaceIsdn, gst_iface_isdn, GST_TYPE_IFACE)
 
 static void
 gst_iface_isdn_class_init (GstIfaceIsdnClass *class)
 {
   GObjectClass  *object_class = G_OBJECT_CLASS (class);
   GstIfaceClass *iface_class  = GST_IFACE_CLASS (class);
-
-  parent_class = g_type_class_peek_parent (class);
 
   object_class->set_property = gst_iface_isdn_set_property;
   object_class->get_property = gst_iface_isdn_get_property;
@@ -197,7 +166,7 @@ gst_iface_isdn_finalize (GObject *object)
 
   if (iface->_priv)
     {
-      gdk_pixbuf_unref (iface->_priv->pixbuf);
+      g_object_unref (iface->_priv->pixbuf);
       g_free (iface->_priv->login);
       g_free (iface->_priv->password);
       g_free (iface->_priv->phone_number);
@@ -207,8 +176,8 @@ gst_iface_isdn_finalize (GObject *object)
       g_free (iface->_priv);
     }
 
-  if (G_OBJECT_CLASS (parent_class)->finalize)
-    (* G_OBJECT_CLASS (parent_class)->finalize) (object);
+  if (G_OBJECT_CLASS (gst_iface_isdn_parent_class)->finalize)
+    (* G_OBJECT_CLASS (gst_iface_isdn_parent_class)->finalize) (object);
 }
 
 static void
@@ -240,6 +209,7 @@ gst_iface_isdn_set_property (GObject      *object,
       iface->_priv->dial_prefix = g_value_dup_string (value);
       break;
     case PROP_SECTION:
+      g_free (iface->_priv->section);
       iface->_priv->section = g_value_dup_string (value);
       break;
     case PROP_DEFAULT_GW:
@@ -322,7 +292,6 @@ gst_iface_isdn_impl_get_xml (GstIface *iface, xmlNodePtr node)
 {
   xmlNodePtr    configuration;
   GstIfaceIsdn *iface_isdn;
-  gchar        *str;
 
   g_return_if_fail (GST_IS_IFACE_ISDN (iface));
   iface_isdn = GST_IFACE_ISDN (iface);
@@ -348,7 +317,7 @@ gst_iface_isdn_impl_get_xml (GstIface *iface, xmlNodePtr node)
       gst_xml_element_set_boolean (configuration, "noauth",  iface_isdn->_priv->noauth);
     }
   
-  GST_IFACE_CLASS (parent_class)->get_xml (iface, node);
+  GST_IFACE_CLASS (gst_iface_isdn_parent_class)->get_xml (iface, node);
 }
 
 void

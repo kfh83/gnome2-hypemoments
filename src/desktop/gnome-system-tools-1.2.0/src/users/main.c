@@ -37,6 +37,7 @@
 
 #include "transfer.h"
 #include "table.h"
+#include "user_group.h"
 #include "callbacks.h"
 #include "search-bar/search-bar.h"
 #include "gst.h"
@@ -92,7 +93,7 @@ static GstDialogSignal signals[] = {
 	{ "group_new",				"clicked",		G_CALLBACK (on_group_new_clicked) },
 	{ "group_settings",			"clicked",		G_CALLBACK (on_group_settings_clicked) },
 	{ "group_delete",			"clicked",       	G_CALLBACK (on_group_delete_clicked) },
-	{ NULL }};
+	{ NULL, NULL, NULL }};
 
 static const GstWidgetPolicy policies[] = {
 	/* Name                     Basic                        Advanced                   Root   User */
@@ -108,7 +109,7 @@ static const GstWidgetPolicy policies[] = {
 	{ "profile_delete",         GST_WIDGET_MODE_SENSITIVE,   GST_WIDGET_MODE_SENSITIVE, TRUE,  FALSE },
 	{ "profile_settings",       GST_WIDGET_MODE_SENSITIVE,   GST_WIDGET_MODE_SENSITIVE, TRUE,  FALSE },
 	{ "showall",                GST_WIDGET_MODE_HIDDEN,      GST_WIDGET_MODE_SENSITIVE, FALSE, TRUE  },
-	{ NULL }
+	{ NULL,                     0,                           0,                         FALSE, FALSE }
 };
 
 enum {

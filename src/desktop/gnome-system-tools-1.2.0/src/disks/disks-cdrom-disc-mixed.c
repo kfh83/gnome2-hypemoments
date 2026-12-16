@@ -38,8 +38,8 @@ struct _GstCdromDiscMixedPriv
 	   GstCdromDiscAudio *audio;
 };
 
-static void cdrom_disc_mixed_init                    (GstCdromDiscMixed      *disc);
-static void cdrom_disc_mixed_class_init              (GstCdromDiscMixedClass *klass);
+static void cdrom_disc_mixed_init                    (GTypeInstance *instance, gpointer g_class);
+static void cdrom_disc_mixed_class_init              (gpointer       g_class,  gpointer class_data);
 static void cdrom_disc_mixed_finalize                (GObject                *object);
 
 static void cdrom_disc_mixed_set_property (GObject *object, guint prop_id,
@@ -60,29 +60,33 @@ enum {
 GType
 gst_cdrom_disc_mixed_get_type (void)
 {
-	   static GType type = 0;
+	   static gsize type = 0;
 
-	   if (!type) {
+	   if (g_once_init_enter (&type)) {
 			 static const GTypeInfo info = {
 				    sizeof (GstCdromDiscMixedClass),
-				    (GBaseInitFunc) NULL,
-				    (GBaseFinalizeFunc) NULL,
-				    (GClassInitFunc) cdrom_disc_mixed_class_init,
+				    NULL,
+				    NULL,
+				    cdrom_disc_mixed_class_init,
 				    NULL,
 				    NULL,
 				    sizeof (GstCdromDiscMixed),
 				    0,
-				    (GInstanceInitFunc) cdrom_disc_mixed_init
+				    cdrom_disc_mixed_init,
+				    NULL
 			 };
-			 type = g_type_register_static (PARENT_TYPE, "GstCdromDiscMixed",
+			 GType g_define_type_id = g_type_register_static (PARENT_TYPE, "GstCdromDiscMixed",
 									  &info, 0);
+			 g_once_init_leave (&type, g_define_type_id);
 	   }
 	   return type;
 }
 
 static void
-cdrom_disc_mixed_init (GstCdromDiscMixed *disc)
+cdrom_disc_mixed_init (GTypeInstance *instance, gpointer g_class)
 {
+	   GstCdromDiscMixed *disc = GST_CDROM_DISC_MIXED (instance);
+
 	   g_return_if_fail (GST_IS_CDROM_DISC_MIXED (disc));
 
 	   disc->priv = g_new0 (GstCdromDiscMixedPriv, 1);
@@ -91,12 +95,12 @@ cdrom_disc_mixed_init (GstCdromDiscMixed *disc)
 }
 
 static void
-cdrom_disc_mixed_class_init (GstCdromDiscMixedClass *klass)
+cdrom_disc_mixed_class_init (gpointer g_class, gpointer class_data)
 {
-	   GObjectClass         *object_class  = G_OBJECT_CLASS (klass);
-	   GstCdromDiscClass    *cdrom_disc_class = GST_CDROM_DISC_CLASS (klass);
+	   GObjectClass         *object_class  = G_OBJECT_CLASS (g_class);
+	   GstCdromDiscClass    *cdrom_disc_class = GST_CDROM_DISC_CLASS (g_class);
 
-	   parent_class = g_type_class_peek_parent (klass);
+	   parent_class = g_type_class_peek_parent (g_class);
 
 	   object_class->set_property = cdrom_disc_mixed_set_property;
 	   object_class->get_property = cdrom_disc_mixed_get_property;

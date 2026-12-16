@@ -29,8 +29,8 @@ struct _GstSharePrivate {
 	gchar *path;
 };
 
-static void gst_share_class_init   (GstShareClass *klass);
-static void gst_share_init         (GstShare *share);
+static void gst_share_class_init   (gpointer g_class, gpointer class_data);
+static void gst_share_init         (GTypeInstance *instance, gpointer g_class);
 static void gst_share_finalize     (GObject *object);
 
 static void gst_share_set_property (GObject      *object,
@@ -52,31 +52,34 @@ static gpointer parent_class;
 GType
 gst_share_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo share_info = {
 			sizeof (GstShareClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) gst_share_class_init,
+			gst_share_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (GstShare),
 			0,		/* n_preallocs */
-			(GInstanceInitFunc) gst_share_init,
+			gst_share_init,
+			NULL
 		};
 
-		type = g_type_register_static (G_TYPE_OBJECT, "GstShare",
-					       &share_info, 0);
+		GType gtype = g_type_register_static (G_TYPE_OBJECT, "GstShare",
+						      &share_info, 0);
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;
 }
 
 static void
-gst_share_class_init (GstShareClass *class)
+gst_share_class_init (gpointer g_class, gpointer class_data)
 {
+	GstShareClass *class = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (class);
 
 	parent_class = g_type_class_peek_parent (class);
@@ -95,8 +98,9 @@ gst_share_class_init (GstShareClass *class)
 }
 
 static void
-gst_share_init (GstShare *share)
+gst_share_init (GTypeInstance *instance, gpointer g_class)
 {
+	GstShare *share = GST_SHARE (instance);
 	g_return_if_fail (GST_IS_SHARE (share));
 
 	share->_priv = g_new0 (GstSharePrivate, 1);

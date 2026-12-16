@@ -37,7 +37,7 @@ ProfilesTableConfig profiles_table_config [] = {
 	   /*Column name,          Adv_state_show,	Basic_state_show*/
 	   { N_("Profile"),        TRUE,             TRUE },
 	   { N_("Comment"),        TRUE,             TRUE },
-	   {NULL}
+	   { NULL,                 FALSE,            FALSE }
 };
 
 extern GstTool *tool;

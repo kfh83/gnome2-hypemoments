@@ -1,6 +1,6 @@
 [Desktop Entry]
-_Name=Time and Date
-_Comment=Change system time, date, and timezone
+Name=Time and Date
+Comment=Change system time, date, and timezone
 Exec=time-admin
 Icon=@pixmapsdir@/time.png
 Terminal=false

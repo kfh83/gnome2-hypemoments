@@ -26,38 +26,9 @@
 #include "hosts.h"
 #include "location.h"
 
-static void gst_network_tool_class_init (GstNetworkToolClass *class);
-static void gst_network_tool_init       (GstNetworkTool      *tool);
 static void gst_network_tool_finalize   (GObject             *object);
 
-static gpointer parent_class;
-
-GType
-gst_network_tool_get_type (void)
-{
-  static GType type = 0;
-
-  if (!type)
-    {
-      static const GTypeInfo tool_info =
-        {
-	  sizeof (GstNetworkToolClass),
-	  NULL,		/* base_init */
-	  NULL,		/* base_finalize */
-	  (GClassInitFunc) gst_network_tool_class_init,
-	  NULL,		/* class_finalize */
-	  NULL,		/* class_data */
-	  sizeof (GstNetworkTool),
-	  0,		/* n_preallocs */
-	  (GInstanceInitFunc) gst_network_tool_init,
-	};
-
-      type = g_type_register_static (GST_TYPE_TOOL, "GstNetworkTool",
-				     &tool_info, 0);
-    }
-
-  return type;
-}
+G_DEFINE_TYPE (GstNetworkTool, gst_network_tool, GST_TYPE_TOOL)
 
 static void
 gst_network_tool_init (GstNetworkTool *tool)
@@ -82,8 +53,6 @@ gst_network_tool_class_init (GstNetworkToolClass *class)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (class);
 
-  parent_class = g_type_class_peek_parent (class);
-
   object_class->finalize = gst_network_tool_finalize;
 }
 
@@ -102,8 +71,8 @@ gst_network_tool_finalize (GObject *object)
   g_object_unref (tool->gateways_model);
   g_free (tool->dialog);
 
-  if (G_OBJECT_CLASS (parent_class)->finalize)
-    (* G_OBJECT_CLASS (parent_class)->finalize) (object);
+  if (G_OBJECT_CLASS (gst_network_tool_parent_class)->finalize)
+    (* G_OBJECT_CLASS (gst_network_tool_parent_class)->finalize) (object);
 }
 
 GstTool*

@@ -61,8 +61,7 @@ transfer_address_list_to_xml (xmlNodePtr root, gchar *tag, GstAddressList *al)
       l = l->next;
     }
 
-  g_slist_foreach (list, (GFunc) g_free, NULL);
-  g_slist_free (list);
+  g_slist_free_full (list, g_free);
 }
 
 static void
@@ -70,7 +69,7 @@ transfer_string_to_gui (xmlNodePtr root, gchar *tag, GtkEntry *entry)
 {
   gchar *text;
 
-  if (text = gst_xml_get_child_content (root, tag))
+  if ((text = gst_xml_get_child_content (root, tag)) != NULL)
     {
       gtk_entry_set_text (entry, text);
       g_free (text);
@@ -88,7 +87,7 @@ transfer_gateway_to_combo (xmlNodePtr root)
 {
   gchar *text;
 
-  if (text = gst_xml_get_child_content (root, "gatewaydev"))
+  if ((text = gst_xml_get_child_content (root, "gatewaydev")) != NULL)
     {
       gateways_combo_select (text);
       g_free (text);

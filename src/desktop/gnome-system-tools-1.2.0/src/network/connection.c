@@ -82,7 +82,6 @@ ethernet_dialog_prepare (GstConnectionDialog *dialog)
 {
   gchar        *address, *netmask, *gateway;
   GstBootProto  bootproto;
-  gboolean      enabled;
 
   g_object_get (G_OBJECT (dialog->iface),
 		"iface-address",   &address,
@@ -568,7 +567,7 @@ connection_check_netmask (GtkWidget *address_widget, GtkWidget *netmask_widget)
   address = (gchar *) gtk_entry_get_text (GTK_ENTRY (address_widget));
   netmask = (gchar *) gtk_entry_get_text (GTK_ENTRY (netmask_widget));
 
-  if ((sscanf (address, "%d.", &ip1) == 1) && (strlen (netmask) == 0))
+  if ((sscanf (address, "%u.", &ip1) == 1) && (strlen (netmask) == 0))
     {
       if (ip1 < 127)
         gtk_entry_set_text (GTK_ENTRY (netmask_widget), "255.0.0.0");

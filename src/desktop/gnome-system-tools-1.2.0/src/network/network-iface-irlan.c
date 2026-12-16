@@ -27,51 +27,19 @@ struct _GstIfaceIrlanPriv {
   GdkPixbuf *pixbuf;
 };
 
-static void gst_iface_irlan_class_init (GstIfaceIrlanClass *class);
-static void gst_iface_irlan_init       (GstIfaceIrlan      *iface);
 static void gst_iface_irlan_finalize   (GObject *object);
 
 static const GdkPixbuf* gst_iface_irlan_get_pixbuf     (GstIface *iface);
 static const gchar*     gst_iface_irlan_get_iface_type (GstIface *iface);
 static const gchar*     gst_iface_irlan_get_desc       (GstIface *iface);
 
-static gpointer parent_class;
-
-GType
-gst_iface_irlan_get_type (void)
-{
-  static GType type = 0;
-
-  if (!type)
-    {
-      static const GTypeInfo iface_irlan_info =
-        {
-	  sizeof (GstIfaceIrlanClass),
-	  NULL,		/* base_init */
-	  NULL,		/* base_finalize */
-	  (GClassInitFunc) gst_iface_irlan_class_init,
-	  NULL,		/* class_finalize */
-	  NULL,		/* class_data */
-	  sizeof (GstIfaceIrlan),
-	  0,		/* n_preallocs */
-	  (GInstanceInitFunc) gst_iface_irlan_init,
-	};
-
-      type = g_type_register_static (GST_TYPE_IFACE_ETHERNET,
-				     "GstIfaceIrlan",
-				     &iface_irlan_info, 0);
-    }
-
-  return type;
-}
+G_DEFINE_TYPE (GstIfaceIrlan, gst_iface_irlan, GST_TYPE_IFACE_ETHERNET)
 
 static void
 gst_iface_irlan_class_init (GstIfaceIrlanClass *class)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (class);
   GstIfaceClass *iface_class = GST_IFACE_CLASS (class);
-
-  parent_class = g_type_class_peek_parent (class);
 
   object_class->finalize        = gst_iface_irlan_finalize;
   iface_class->get_iface_pixbuf = gst_iface_irlan_get_pixbuf;
@@ -97,14 +65,14 @@ gst_iface_irlan_finalize (GObject *object)
 
   if (iface->_priv)
     {
-      gdk_pixbuf_unref (iface->_priv->pixbuf);
+      g_object_unref (iface->_priv->pixbuf);
 
       g_free (iface->_priv);
       iface->_priv = NULL;
     }
   
-  if (G_OBJECT_CLASS (parent_class)->finalize)
-    (* G_OBJECT_CLASS (parent_class)->finalize) (object);
+  if (G_OBJECT_CLASS (gst_iface_irlan_parent_class)->finalize)
+    (* G_OBJECT_CLASS (gst_iface_irlan_parent_class)->finalize) (object);
 }
 
 static const GdkPixbuf*

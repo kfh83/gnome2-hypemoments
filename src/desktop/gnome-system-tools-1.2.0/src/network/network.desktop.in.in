@@ -1,6 +1,6 @@
 [Desktop Entry]
-_Name=Networking
-_Comment=Configure network devices and connections
+Name=Networking
+Comment=Configure network devices and connections
 Exec=network-admin
 Icon=@pixmapsdir@/network.png
 Terminal=false

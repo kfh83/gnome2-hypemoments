@@ -21,6 +21,9 @@
  * Authors: Carlos Garnacho Parro <garnacho@tuxerver.net>.
  */
 
+#ifndef __PROFILE_SETTINGS_H
+#define __PROFILE_SETTINGS_H
+
 typedef struct {
 	gchar *name;
 	gchar *xml_tag;
@@ -29,5 +32,8 @@ typedef struct {
 
 void       profile_settings_clear_dialog  (void);
 void       profile_settings_save_data     (xmlNodePtr);
+void       profile_settings_set_data      (xmlNodePtr);
 gchar*     profile_settings_check         (void);
 gboolean   profile_delete                 (xmlNodePtr);
+
+#endif /* __PROFILE_SETTINGS_H */

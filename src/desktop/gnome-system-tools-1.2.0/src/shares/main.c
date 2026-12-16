@@ -50,7 +50,7 @@ static GstDialogSignal signals [] = {
 	/* NFS add hosts dialog */
 	{ "share_nfs_host_type",      "changed",      G_CALLBACK (on_share_nfs_host_type_changed) },
 	/* SMB settings dialog */
-	{ NULL }
+	{ NULL, NULL, NULL }
 };
 
 void
@@ -84,7 +84,7 @@ main (int argc, char *argv[])
 
 	GOptionEntry entries[] = {
 		{ "add-share", 'a', 0, G_OPTION_ARG_STRING, &path, N_("Add a shared path, modifies it if it already exists"), N_("PATH") },
-		{ NULL }
+		{ NULL, 0, 0, 0, NULL, NULL, NULL }
 	};
 	
 	gst_init ("shares-admin", argc, argv, entries);

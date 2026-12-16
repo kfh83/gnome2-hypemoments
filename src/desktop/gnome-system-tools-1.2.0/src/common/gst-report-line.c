@@ -149,7 +149,7 @@ gst_report_line_parse_string (gchar *string)
 		case ':':
 			if (*(s + 1) == ':') {
 				str = g_string_new ("");
-				g_list_append (list, str);
+				list = g_list_append (list, str);
 				s++;
 				break;
 			}

@@ -48,8 +48,8 @@ gst_xml_doc_create (const gchar *root_name)
 	xmlDocPtr  doc;
 	xmlNodePtr root;
 
-	doc = xmlNewDoc ("1.0");
-	root = xmlNewNode (NULL, root_name);
+	doc = xmlNewDoc (BAD_CAST "1.0");
+	root = xmlNewNode (NULL, BAD_CAST root_name);
 	root = xmlDocSetRootElement (doc, root);
 
 	return doc;
@@ -84,7 +84,7 @@ gst_xml_element_find_first (xmlNodePtr parent, const gchar *name)
 
 	for (node = parent->children; node;)
 	{
-		if (node->name && !strcmp (name, node->name)) break;
+		if (node->name && !strcmp (name, (const char*) node->name)) break;
 		node = node->next;
 	}
 
@@ -101,7 +101,7 @@ gst_xml_element_find_next (xmlNodePtr sibling, const gchar *name)
 	g_return_val_if_fail (name != NULL, NULL);
 
 	for (node = sibling->next; node; node = node->next)
-		if (node->name && !strcmp (name, node->name))
+		if (node->name && !strcmp (name, (const char*) node->name))
 			break;
 
 	return (node);
@@ -118,7 +118,7 @@ gst_xml_element_find_nth (xmlNodePtr parent, const gchar *name, int n)
 
 	for (node = parent->children; node;)
 	{
-		if (!strcmp (name, node->name))
+		if (!strcmp (name, (const char*) node->name))
 		{
 			if (i == n)
 				break;
@@ -136,7 +136,7 @@ gst_xml_element_add (xmlNodePtr parent, const gchar *name)
 {
 	g_return_val_if_fail (parent != NULL, NULL);
 
-	return (xmlNewChild (parent, NULL, name, NULL));
+	return (xmlNewChild (parent, NULL, BAD_CAST name, NULL));
 }
 
 
@@ -160,7 +160,7 @@ gst_xml_element_get_content (xmlNodePtr node)
 	{
 		if (n0->type == XML_TEXT_NODE)
 		{
-			text = xmlNodeGetContent (n0);
+			text = (char*) xmlNodeGetContent (n0);
 			break;
 		}
 	}
@@ -205,7 +205,7 @@ gst_xml_element_set_content (xmlNodePtr node, const gchar *text)
 {
 	g_return_if_fail (node != NULL);
 	
-	xmlNodeSetContent (node, text);
+	xmlNodeSetContent (node, BAD_CAST text);
 }
 
 
@@ -233,9 +233,9 @@ gst_xml_element_get_attribute (xmlNodePtr node, const gchar *attr)
 	
 	for (a0 = node->properties; a0; a0 = a0->next)
 	{
-		if (a0->name && !strcmp (a0->name, attr))
+		if (a0->name && !strcmp ((const char*) a0->name, attr))
 		{
-			text = xmlNodeGetContent (a0->children);
+			text = (char*) xmlNodeGetContent (a0->children);
 			break;
 		}
 	}
@@ -255,7 +255,7 @@ gst_xml_element_set_attribute (xmlNodePtr node, const gchar *attr, const gchar *
 {
 	g_return_if_fail (node != NULL);
 	
-	xmlSetProp (node, attr, value);
+	xmlSetProp (node, BAD_CAST attr, BAD_CAST value);
 }
 
 

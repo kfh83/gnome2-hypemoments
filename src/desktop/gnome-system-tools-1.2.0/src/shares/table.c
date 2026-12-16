@@ -210,7 +210,7 @@ table_modify_share_at_iter (GtkTreeIter *iter, GstShare *share)
 	g_object_unref (share);
 
 	if (pixbuf)
-		gdk_pixbuf_unref (pixbuf);
+		g_object_unref (pixbuf);
 }
 
 GstShare*

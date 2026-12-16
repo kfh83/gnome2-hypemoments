@@ -85,6 +85,7 @@ foreach component : [
 	'dasher',
 	'gok',
 	'gnopernicus',
+	'gnome-system-tools',
 ]
 	subproject(component)
 endforeach

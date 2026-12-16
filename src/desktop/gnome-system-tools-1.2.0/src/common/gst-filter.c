@@ -54,7 +54,7 @@ get_address_section_value (const gchar *text, gint start, gint len)
 GstAddressRet
 gst_filter_check_ip_address (const gchar *text)
 {
-  gint      i, len, numsep, section_val, nsegments;
+  gint      i, len, numsep, section_val;
   gboolean  has_double_colon, segment_has_alpha;
   IpVersion ver;
   gchar     c;
@@ -65,7 +65,6 @@ gst_filter_check_ip_address (const gchar *text)
   ver = IP_UNK;
   len = 0;
   numsep = 0;
-  nsegments = 0;
   has_double_colon = FALSE;
   segment_has_alpha = FALSE;
 

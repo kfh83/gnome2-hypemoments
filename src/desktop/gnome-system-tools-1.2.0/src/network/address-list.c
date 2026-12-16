@@ -25,6 +25,7 @@
 #include <glib/gi18n.h>
 #include <gtk/gtk.h>
 #include "address-list.h"
+#include "gst-dialog.h"
 #include "gst-tool.h"
 #include "gst-filter.h"
 #include "callbacks.h"
@@ -39,8 +40,6 @@ struct _GstAddressListPrivate {
   guint              type;
 };
 
-static void gst_address_list_class_init (GstAddressListClass *class);
-static void gst_address_list_init       (GstAddressList      *list);
 static void gst_address_list_finalize   (GObject             *object);
 
 static void gst_address_list_set_property (GObject      *object,
@@ -87,53 +86,27 @@ enum {
   PROP_DELETE_BUTTON
 };
 
-static gpointer parent_class;
+G_DEFINE_TYPE (GstAddressList, gst_address_list, G_TYPE_OBJECT)
 
 GType
 gst_address_type_get_type (void)
 {
-  static GType etype = 0;
+  static gsize etype = 0;
 
-  if (!etype)
+  if (g_once_init_enter (&etype))
     {
-      static GEnumValue values[] =
+      static const GEnumValue values[] =
         {
 	  { GST_ADDRESS_TYPE_IP,     "GST_ADDRESS_TYPE_IP",     "IP" },
-	  { GST_ADDRESS_TYPE_DOMAIN, "GST_ADDRESS_TYPE_DOMAIN", "domain" }
+	  { GST_ADDRESS_TYPE_DOMAIN, "GST_ADDRESS_TYPE_DOMAIN", "domain" },
+	  { 0, NULL, NULL }
 	};
 
-      etype = g_enum_register_static ("GstAddressType", values);
+      GType type = g_enum_register_static ("GstAddressType", values);
+      g_once_init_leave (&etype, type);
     }
 
   return etype;
-}
-
-GType
-gst_address_list_get_type (void)
-{
-  static GType type = 0;
-
-  if (!type)
-    {
-      static const GTypeInfo type_info =
-        {
-	  sizeof (GstAddressListClass),
-	  NULL,		/* base_init */
-	  NULL,		/* base_finalize */
-	  (GClassInitFunc) gst_address_list_class_init,
-	  NULL,		/* class_finalize */
-	  NULL,		/* class_data */
-	  sizeof (GstAddressList),
-	  0,		/* n_preallocs */
-	  (GInstanceInitFunc) gst_address_list_init,
-
-	};
-
-      type = g_type_register_static (G_TYPE_OBJECT, "GstAddressList",
-				     &type_info, 0);
-    }
-
-  return type;
 }
 
 static void
@@ -142,7 +115,6 @@ gst_address_list_class_init (GstAddressListClass *class)
   GObjectClass *object_class;
 
   object_class = G_OBJECT_CLASS (class);
-  parent_class = g_type_class_peek_parent (class);
 
   object_class->set_property = gst_address_list_set_property;
   object_class->get_property = gst_address_list_get_property;
@@ -211,8 +183,8 @@ gst_address_list_finalize (GObject *object)
       list->_priv = NULL;
     }
 
-  if (G_OBJECT_CLASS (parent_class)->finalize)
-    (* G_OBJECT_CLASS (parent_class)->finalize) (object);
+  if (G_OBJECT_CLASS (gst_address_list_parent_class)->finalize)
+    (* G_OBJECT_CLASS (gst_address_list_parent_class)->finalize) (object);
 }
 
 static void
@@ -317,7 +289,8 @@ on_drag_data_get (GtkTreeView      *treeview,
     {
       gtk_tree_model_get (model, &iter, 0, &ip_address, -1);
       gtk_selection_data_set (data, gdk_atom_intern ("x/dns-data", FALSE),
-			      8, ip_address, strlen (ip_address) + 1);
+			      8, (const guchar *) ip_address, strlen (ip_address) + 1);
+      g_free (ip_address);
     }
 }
 
@@ -567,7 +540,7 @@ gst_address_list_get_list (GstAddressList *list)
   gboolean      valid;
   gchar        *address;
 
-  g_return_if_fail (list != NULL);
+  g_return_val_if_fail (list != NULL, NULL);
 
   model = gtk_tree_view_get_model (list->_priv->list);
   valid = gtk_tree_model_get_iter_first (model, &iter);

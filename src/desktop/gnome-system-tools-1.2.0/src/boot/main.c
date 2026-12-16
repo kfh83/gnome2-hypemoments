@@ -50,7 +50,7 @@ connect_signals (GstTool *tool)
 		{ "boot_settings",    "clicked", G_CALLBACK (on_boot_settings_clicked) },
 		{ "boot_add",         "clicked", G_CALLBACK (on_boot_add_clicked) },
 		{ "boot_timeout",     "changed", G_CALLBACK (gst_dialog_modify_cb) },
-		{ NULL }
+		{ NULL, NULL, NULL }
 	};
 
 	gst_dialog_connect_signals (tool->main_dialog, signals);

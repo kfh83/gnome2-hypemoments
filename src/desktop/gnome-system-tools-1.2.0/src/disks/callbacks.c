@@ -17,7 +17,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307, USA.
  *
- * Authors: Alvaro Peña Gonzalez <apg@esware.com>
+ * Authors: Alvaro PeÃ±a Gonzalez <apg@esware.com>
  *          Carlos Garcia Campos <elkalmail@yahoo.es>
  */
 
@@ -287,7 +287,6 @@ gst_on_format_button_clicked (GtkWidget *button, gpointer gdata)
 	   GtkWidget              *progress, *cancel_button, *format_button;
 	   GtkWidget              *filesys_combo, *mpoint_combo, *entry;
 	   GstDisksPartition      *part;
-	   GstPartitionTypeFsInfo *table;
 	   GstPartitionTypeFs      type;
 	   static gint timeout_id = 0;
 	   gchar *fs_type, *device, *bar_text;
@@ -384,7 +383,6 @@ gst_on_format_button_clicked (GtkWidget *button, gpointer gdata)
 
 						  gtk_widget_destroy (msgdialog);
 						  
-						  table = gst_disks_partition_get_type_fs_info_table ();
 						  type = gst_disks_partition_get_typefs_from_hr_name (fs_type);
 						  
 						  progress = gst_dialog_get_widget (tool->main_dialog, "fmt_progress");

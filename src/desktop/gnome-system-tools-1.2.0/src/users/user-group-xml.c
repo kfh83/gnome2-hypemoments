@@ -31,6 +31,7 @@
 
 #include "user_group.h"
 #include "table.h"
+#include "passwd.h"
 
 extern GstTool *tool;
 
@@ -431,32 +432,28 @@ user_add_extra_groups (GList *groups_list, const gchar *username)
 	xmlNodePtr node, users, user_node;
 	gchar *groupname;
 	GList *list;
-	gboolean found;
 	
 	if (!groups_list)
 		return;
 	
 	for (node = gst_xml_element_find_first (groupdb, "group"); node != NULL; node = gst_xml_element_find_next (node, "group")) {
 		groupname = gst_xml_get_child_content (node, "name");
-		list = groups_list;
-		found = FALSE;
-	
+		if (!groupname)
+			continue;
+
 		/* is the group in the list? */
-		while (list && !found) {
-			if (strcmp (groupname, list->data) == 0) 
-				found = TRUE;
-			list = list->next;
-		}
-		
-		if (found) {
+		list = g_list_find_custom (groups_list, groupname, my_strcmp);
+		if (list) {
 			users = gst_xml_element_find_first (node, "users");
 			user_node = gst_xml_element_add (users, "user");
 			gst_xml_element_set_content (user_node, (gchar *) username);
-			g_list_remove (groups_list, groupname);
+			g_free (list->data);
+			groups_list = g_list_delete_link (groups_list, list);
 		}
+		g_free (groupname);
 	}
 	
-	g_list_free (groups_list);
+	g_list_free_full (groups_list, g_free);
 }
 
 void
@@ -533,10 +530,12 @@ node_exists (xmlNodePtr node, const gchar *name, const gchar *val)
 	else
 		self = TRUE;
 	
-	if (strcmp (parent->name, "userdb") == 0)
+	if (strcmp ((const char*) parent->name, "userdb") == 0)
 		key = g_strdup ("user");
-	else if (strcmp (parent->name, "groupdb") == 0)
+	else if (strcmp ((const char*) parent->name, "groupdb") == 0)
 		key = g_strdup ("group");
+	else
+		return FALSE;
 	
 	for (n0 = gst_xml_element_find_first (parent, key); n0 != NULL; n0 = gst_xml_element_find_next (n0, key))
 	{
@@ -551,12 +550,14 @@ node_exists (xmlNodePtr node, const gchar *name, const gchar *val)
 		if (!strcmp (val, buf))
 		{
 			g_free (buf);  /* Woohoo! found! */
+			g_free (key);
 			return TRUE;
 		}
 
 		g_free (buf);
 	}
 
+	g_free (key);
 	return FALSE;
 }
 
@@ -593,7 +594,7 @@ get_list_from_node (gchar *field, gint table)
 	if (!n)
 		return NULL;
 	
-	if (strcmp (n->name, "userdb") == 0) {
+	if (strcmp ((const char*) n->name, "userdb") == 0) {
 		key = g_strdup ("user");
 	} else {
 		key = g_strdup ("group");
