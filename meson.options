@@ -80,6 +80,7 @@ option('components',
 		'evolution',
 		'ximian-connector',
 		'epiphany',
+		'epiphany-extensions',
 	],
 	description: 'Components to build, or [\'all\'] for the full desktop (managed by ./configure)',
 )

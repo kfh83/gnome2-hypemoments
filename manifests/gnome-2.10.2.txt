@@ -5,6 +5,7 @@ a58ec285fb908dddde468794def6538ef2930a1e273d0b24d11a627ddbe02ee9 desktop https:/
 8b01ef585826b606190cc2c2ce836216c456940aeefac0d0aadd093716d94557 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/eel-2.10.1.tar.bz2
 377d89271ce578b5d7178864b5768ca3f25c8ad148c7d57b7e24b557e1d71325 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/eog-2.10.2.tar.bz2
 7b3f570b92c9a3284b8b235c4e67c1d4f0e6ee349d8f674918f3db7eb163f257 desktop https://download.gnome.org/sources/epiphany/1.6/epiphany-1.6.5.tar.bz2
+037bdc25300548c267a5951af6c58d76af005c11ad649bb7d55338b132a59055 desktop https://download.gnome.org/sources/epiphany-extensions/1.6/epiphany-extensions-1.6.5.tar.bz2
 38287ae4675d1cffa099441e6be8345200c91e4bf9bbabdbc8287a5c99eb173d desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/evolution-2.2.3.tar.bz2
 cb58bd01b0950667d6a370b1e262c265b9e6e93851ad5dc6c6b013e4b3b2c67a desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/evolution-data-server-1.2.3.tar.bz2
 bb8c20548d8b17289ed4483a26cd884164a7e46bd8c0831ede16edfb2845fcc1 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/evolution-webcal-2.2.1.tar.bz2

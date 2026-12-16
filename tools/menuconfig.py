@@ -656,6 +656,13 @@ COMPONENTS: Tuple[Component, ...] = (
         "GNOME 2.10 Gecko web browser built on Mozilla 1.7.13.",
         ("GConf", "ORBit2", "gnome-desktop", "gnome-vfs", "libbonobo", "libglade", "libgnome", "libgnomeui", "mozilla", "scrollkeeper"),
     ),
+    Component(
+        "epiphany-extensions",
+        "Epiphany Extensions",
+        "web",
+        "Official extension pack for Epiphany 1.6 (actions, adblock, gestures, page-info, sidebar, smart-bookmarks, tab-groups, and more).",
+        ("epiphany", "mozilla"),
+    ),
 )
 
 COMPONENT_MAP: Dict[str, Component] = {c.name: c for c in COMPONENTS}

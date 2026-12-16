@@ -94,6 +94,7 @@ all_components = [
 	'evolution',
 	'ximian-connector',
 	'epiphany',
+	'epiphany-extensions',
 ]
 
 requested_components = get_option('components')

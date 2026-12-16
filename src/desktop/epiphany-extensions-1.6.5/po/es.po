@@ -1,0 +1,969 @@
+# traducción de es.po al Spanish
+# translation of es.po to Spanish
+# This file is distributed under the same license as the epiphany package.
+# Copyright (C) 2003 The Free Software Foundation.
+# Francisco Javier F. Serrador <serrador@cvs.gnome.org>, 2004, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: es\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-27 15:42+0200\n"
+"PO-Revision-Date: 2005-03-27 15:34+0200\n"
+"Last-Translator: Francisco Javier F. Serrador <serrador@cvs.gnome.org>\n"
+"Language-Team: Spanish <traductores@es.gnome.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms:  nplurals=2; plural=(n != 1);\n"
+"X-Generator: KBabel 1.9.1\n"
+
+#: ../extensions/actions/action-properties.glade.h:1
+msgid "<span weight=\"bold\">Applies to</span>"
+msgstr "<span weight=\"bold\">Se aplica a</span>"
+
+#: ../extensions/actions/action-properties.glade.h:2
+msgid "<span weight=\"bold\">General</span>"
+msgstr "<span weight=\"bold\">General</span>"
+
+#: ../extensions/actions/action-properties.glade.h:3
+msgid ""
+"If this option is enabled, the action will be included in the popup menu of "
+"images."
+msgstr ""
+"Si se activa esta opción, la acción se incluirá en el menú emergente de "
+"imágenes."
+
+#: ../extensions/actions/action-properties.glade.h:4
+msgid ""
+"If this option is enabled, the action will be included in the popup menu of "
+"links and pages."
+msgstr ""
+"Si se activa esta opción, la acción se incluirá en el menú emergente de "
+"enlaces y páginas."
+
+#: ../extensions/actions/action-properties.glade.h:5
+msgid "The action description."
+msgstr "La descripción de la acción."
+
+#: ../extensions/actions/action-properties.glade.h:6
+msgid ""
+"The action name. If a character is preceded by an underscore, that character "
+"will be used as the access key for the menu item."
+msgstr ""
+"El nombre de la acción. Si se precede un carácter de un guión bajo, ese "
+"carácter se usará para la combinación de teclas para el elemento del menú."
+
+#: ../extensions/actions/action-properties.glade.h:7
+msgid ""
+"The command to execute when the action is activated. The URL of the link, "
+"image or page will be appended to the command."
+msgstr ""
+"El comando que se va a ejecutar cuando se active la acción. La URL del "
+"enlace, imagen o página será agregada al comando."
+
+#: ../extensions/actions/action-properties.glade.h:8
+msgid "_Command:"
+msgstr "_Comando:"
+
+#: ../extensions/actions/action-properties.glade.h:9
+msgid "_Description:"
+msgstr "_Descripción:"
+
+#: ../extensions/actions/action-properties.glade.h:10
+msgid "_Images"
+msgstr "_Imágenes"
+
+#: ../extensions/actions/action-properties.glade.h:11
+msgid "_Name:"
+msgstr "_Nombre:"
+
+#: ../extensions/actions/action-properties.glade.h:12
+msgid "_Pages"
+msgstr "_Páginas"
+
+#: ../extensions/actions/actions-editor.glade.h:1
+#: ../extensions/actions/actions.xml.in.in.h:1
+msgid "Actions"
+msgstr "Acciones"
+
+#: ../extensions/actions/actions.xml.in.in.h:2
+msgid "Execute arbitrary commands from the context menu"
+msgstr "Ejecute comandos arbitrarios desde el menú contextual"
+
+#: ../extensions/actions/ephy-actions-extension.c:97
+msgid "_Actions"
+msgstr "_Acciones"
+
+#: ../extensions/actions/ephy-actions-extension.c:98
+msgid "Customize actions"
+msgstr "Personalizar acciones"
+
+#: ../extensions/actions/ephy-actions-extension.c:409
+msgid "Could not run command"
+msgstr "No se pudo ejecutar el comando"
+
+#: ../extensions/actions/ephy-actions-extension.c:412
+msgid "Could not Run Command"
+msgstr "No se pudo ejecutar el comando"
+
+#: ../extensions/actions/ephy-actions-extension-editor-dialog.c:490
+msgid "No action selected."
+msgstr "No se ha seleccionado ninguna acción."
+
+#: ../extensions/actions/ephy-actions-extension-editor-dialog.c:500
+#, c-format
+msgid "%i action selected."
+msgid_plural "%i actions selected."
+msgstr[0] "Se ha seleccionado %i acción."
+msgstr[1] "Se han seleccionado %i acciones."
+
+#: ../extensions/actions/ephy-actions-extension-properties-dialog.c:312
+msgid "Add Action"
+msgstr "Añadir acción"
+
+#: ../extensions/actions/ephy-actions-extension-properties-dialog.c:421
+#, c-format
+msgid "%s Properties"
+msgstr "Propiedades de %s"
+
+#: ../extensions/actions/ephy-actions-extension-properties-dialog.c:426
+msgid "Action Properties"
+msgstr "Propiedades de acción"
+
+#: ../extensions/bookmarks-tray/bookmarks-tray.xml.in.in.h:1
+msgid "Add a bookmarks menu to the panel's notification area"
+msgstr "Añade un menú de marcadores al área de notificación del panel"
+
+#: ../extensions/bookmarks-tray/bookmarks-tray.xml.in.in.h:2
+msgid "Bookmarks Tray"
+msgstr "Bandeja de marcadores"
+
+#: ../extensions/bookmarks-tray/ephy-bookmarks-tray-extension.c:431
+msgid "_Edit Bookmarks"
+msgstr "_Editar marcadores"
+
+#: ../extensions/bookmarks-tray/ephy-bookmarks-tray-extension.c:432
+msgid "Open the bookmarks window"
+msgstr "Abrir la ventana de marcadores"
+
+#: ../extensions/bookmarks-tray/ephy-bookmarks-tray-extension.c:438
+msgid "Open in _Current Tab"
+msgstr "Abrir en la solapa _actual"
+
+#: ../extensions/bookmarks-tray/ephy-bookmarks-tray-extension.c:439
+msgid "Open bookmarks in the current tab of the active window"
+msgstr "Abre los marcadores en la solapa actual de la ventana activa"
+
+#: ../extensions/bookmarks-tray/ephy-bookmarks-tray-extension.c:441
+msgid "Open in New _Tab"
+msgstr "Abrir en una  _solapa nueva"
+
+#: ../extensions/bookmarks-tray/ephy-bookmarks-tray-extension.c:442
+msgid "Open bookmarks in a new tab of the active window"
+msgstr "Abre los marcadores en una solapa nueva de la ventana activa"
+
+#: ../extensions/bookmarks-tray/ephy-bookmarks-tray-extension.c:444
+msgid "Open in New _Window"
+msgstr "Abrir en una _ventana nueva"
+
+#: ../extensions/bookmarks-tray/ephy-bookmarks-tray-extension.c:445
+msgid "Open bookmarks in new a window"
+msgstr "Abre los marcadores en una ventana nueva"
+
+#: ../extensions/bookmarks-tray/ephy-bookmarks-tray-extension.c:531
+msgid "Bookmarks"
+msgstr "Marcadores"
+
+#: ../extensions/certificates/certificates.xml.in.in.h:1
+msgid "Certificates"
+msgstr "Certificados"
+
+#: ../extensions/certificates/certificates.xml.in.in.h:2
+msgid "View the page certificate and manage the certificates"
+msgstr "Vea el certificado de página y gestione los certificados"
+
+#. stock icon
+#: ../extensions/certificates/ephy-certificates-extension.c:275
+msgid "Manage _Certificates"
+msgstr "Administrar _certificados"
+
+#. shortcut key
+#: ../extensions/certificates/ephy-certificates-extension.c:277
+msgid "Manage your certificates"
+msgstr "Administra sus certificados"
+
+#. stock icon
+#: ../extensions/certificates/ephy-certificates-extension.c:285
+msgid "Server _Certificate"
+msgstr "_Certificado del servidor"
+
+#. shortcut key
+#: ../extensions/certificates/ephy-certificates-extension.c:287
+msgid "Display the web server's certificate"
+msgstr "Mostrar el certificado del servidor web"
+
+#: ../extensions/dashboard/dashboard.xml.in.in.h:1
+msgid "Dashboard"
+msgstr "Pizarra"
+
+#: ../extensions/dashboard/dashboard.xml.in.in.h:2
+msgid "Send browsing information to Dashboard"
+msgstr "Enviar información de navegación a la Dashboard"
+
+#: ../extensions/error-viewer/ephy-error-viewer-extension.c:97
+msgid "Check _HTML"
+msgstr "Comprobar _HTML"
+
+#. shortcut key
+#: ../extensions/error-viewer/ephy-error-viewer-extension.c:99
+msgid "Display HTML errors in the Error Viewer dialog"
+msgstr "Mostrar los errores HTML en el diálogo del visor de errores"
+
+#: ../extensions/error-viewer/ephy-error-viewer-extension.c:104
+msgid "Check _Links"
+msgstr "Comprobar _enlaces"
+
+#. shortcut key
+#: ../extensions/error-viewer/ephy-error-viewer-extension.c:106
+msgid "Display invalid hyperlinks in the Error Viewer dialog"
+msgstr "Mostrar los hiperenlaces inválidos en el diálogo del visor de errores"
+
+#: ../extensions/error-viewer/ephy-error-viewer-extension.c:110
+msgid "_Error Viewer"
+msgstr "_Visor de errores"
+
+#. shortcut key
+#: ../extensions/error-viewer/ephy-error-viewer-extension.c:112
+msgid "Display web page errors"
+msgstr "Mostrar los errores de la página web"
+
+#: ../extensions/error-viewer/error-viewer.glade.h:1
+msgid "Cl_ear"
+msgstr "_Limpiar"
+
+#: ../extensions/error-viewer/error-viewer.glade.h:2
+msgid "Error Viewer"
+msgstr "Visor de errores"
+
+#: ../extensions/error-viewer/error-viewer.xml.in.in.h:1
+msgid "Error viewer"
+msgstr "Visor de errores"
+
+#: ../extensions/error-viewer/error-viewer.xml.in.in.h:2
+msgid "View error in web pages, validate web pages and check links"
+msgstr ""
+"Vea los errores en las páginas web, valida páginas web y comprueba enlaces"
+
+#. Don't bother looking for source lines -- they're not there
+#: ../extensions/error-viewer/mozilla/ErrorViewerConsoleListener.cpp:87
+#, c-format
+msgid ""
+"Error:\n"
+"%s"
+msgstr ""
+"Error:\n"
+"%s"
+
+#: ../extensions/error-viewer/mozilla/ErrorViewerConsoleListener.cpp:112
+#, c-format
+msgid ""
+"Javascript error in %s on line %d:\n"
+"%s"
+msgstr ""
+"Error de JavaScript en %s, en la línea %d:\n"
+"%s"
+
+#: ../extensions/error-viewer/mozilla/ErrorViewerURICheckerObserver.cpp:62
+#, c-format
+msgid "Found %d invalid link"
+msgid_plural "Found %d invalid links"
+msgstr[0] "Se encontró %d enlace inválido"
+msgstr[1] "Se encontraron %d enlaces inválidos"
+
+#: ../extensions/error-viewer/mozilla/ErrorViewerURICheckerObserver.cpp:119
+#, c-format
+msgid ""
+"Link error in %s:\n"
+"%s is unavailable."
+msgstr ""
+"Error de enlace en %s:\n"
+"%s no está disponible."
+
+#: ../extensions/error-viewer/mozilla/ErrorViewerURICheckerObserver.cpp:200
+#, c-format
+msgid "Checking %d Link on %s"
+msgid_plural "Checking %d Links on %s"
+msgstr[0] "Comprobando %d enlace en %s"
+msgstr[1] "Comprobando %d enlaces en %s"
+
+#: ../extensions/error-viewer/opensp/validate.cpp:167
+#, c-format
+msgid ""
+"HTML error in %s on line %s:\n"
+"%s"
+msgstr ""
+"Error HTML en %s, en la línea %s:\n"
+"%s"
+
+#: ../extensions/error-viewer/sgml-validator.c:165
+#, c-format
+msgid "Found %d error"
+msgid_plural "Found %d errors"
+msgstr[0] "Se encontró %d error"
+msgstr[1] "Se encontraron %d errores"
+
+#: ../extensions/error-viewer/sgml-validator.c:169
+#, c-format
+msgid "HTML Validation of %s complete"
+msgstr "La validación HTML de %s está terminada"
+
+#: ../extensions/error-viewer/sgml-validator.c:227
+#, c-format
+msgid ""
+"HTML error in %s:\n"
+"%s"
+msgstr ""
+"Error HTML en %s:\n"
+"%s"
+
+#: ../extensions/error-viewer/sgml-validator.c:229
+#: ../extensions/error-viewer/sgml-validator.c:245
+msgid ""
+"Doctype is \"XHTML\" but content type is \"text/html\".  Use \"application/"
+"xhtml+xml\" instead."
+msgstr ""
+"Doctype es XHTML pero el tipo de contenido es text/html. Use application/"
+"xhtml+xml en su lugar."
+
+#: ../extensions/error-viewer/sgml-validator.c:243
+#, c-format
+msgid ""
+"HTML warning in %s:\n"
+"%s"
+msgstr ""
+"Error HTML en %s:\n"
+"%s"
+
+#: ../extensions/error-viewer/sgml-validator.c:360
+#, c-format
+msgid "HTML error in %s:"
+msgstr "Error HTML en %s:"
+
+#: ../extensions/error-viewer/sgml-validator.c:368
+msgid "Invalid character encoding"
+msgstr "Codificación de caracteres inválida"
+
+#: ../extensions/error-viewer/sgml-validator.c:373
+msgid "Unknown error while converting to UTF-8"
+msgstr "Error desconocido al convertir a UTF-8"
+
+#: ../extensions/error-viewer/sgml-validator.c:435
+#, c-format
+msgid ""
+"HTML error in %s:\n"
+"No valid doctype specified."
+msgstr ""
+"Error HTML en %s:\n"
+"No se especificó un tipo de documento válido."
+
+#: ../extensions/extensions-manager-ui/ephy-extensions-manager-ui-extension.c:65
+msgid "_Extensions"
+msgstr "_Extensiones"
+
+#: ../extensions/extensions-manager-ui/ephy-extensions-manager-ui-extension.c:67
+msgid "Load and unload extensions"
+msgstr "Cargar y descargar extensiones"
+
+#: ../extensions/extensions-manager-ui/extensions-manager-ui.c:357
+msgid "Enabled"
+msgstr "Activada"
+
+#: ../extensions/extensions-manager-ui/extensions-manager-ui.c:364
+msgid "Description"
+msgstr "Descripción"
+
+#: ../extensions/extensions-manager-ui/extensions-manager-ui.glade.h:1
+msgid "<b>Loaded Extensions</b>"
+msgstr "<b>Extensiones cargadas</b>"
+
+#: ../extensions/extensions-manager-ui/extensions-manager-ui.glade.h:2
+msgid "Extensions"
+msgstr "Extensiones"
+
+#: ../extensions/extensions-manager-ui/extensions-manager-ui.xml.in.in.h:1
+msgid "Activate and deactivate extensions"
+msgstr "Activar y desactivar extensiones"
+
+#: ../extensions/extensions-manager-ui/extensions-manager-ui.xml.in.in.h:2
+msgid "Extensions Manager"
+msgstr "Administrador de extensiones"
+
+#: ../extensions/find/eggfindbar.c:132
+msgid "Search string"
+msgstr "Cadena de búsqueda"
+
+#: ../extensions/find/eggfindbar.c:133
+msgid "The name of the string to be found"
+msgstr "El nombre de la cadena que se quiere encontrar"
+
+#: ../extensions/find/eggfindbar.c:146
+msgid "Case sensitive"
+msgstr "Sensible a capitalización"
+
+#: ../extensions/find/eggfindbar.c:147
+msgid "TRUE for a case sensitive search"
+msgstr "TRUE para una búsqueda sensible a capitalización"
+
+#: ../extensions/find/eggfindbar.c:154
+msgid "Highlight color"
+msgstr "Color de resaltado"
+
+#: ../extensions/find/eggfindbar.c:155
+msgid "Color of highlight for all matches"
+msgstr "Color de resaltado para todas las coincidencias"
+
+#: ../extensions/find/eggfindbar.c:161
+msgid "Current color"
+msgstr "Color actual"
+
+#: ../extensions/find/eggfindbar.c:162
+msgid "Color of highlight for the current match"
+msgstr "Color de resaltado para la coincidencia actual"
+
+#: ../extensions/find/eggfindbar.c:286
+msgid "F_ind:"
+msgstr "_Buscar:"
+
+#: ../extensions/find/eggfindbar.c:306
+msgid "_Previous"
+msgstr "_Anterior"
+
+#: ../extensions/find/eggfindbar.c:308
+msgid "_Next"
+msgstr "_Siguiente"
+
+#: ../extensions/find/eggfindbar.c:321
+msgid "C_ase Sensitive"
+msgstr "Sensible a _capitalización"
+
+#: ../extensions/find/find.xml.in.in.h:1
+msgid "Find"
+msgstr "Buscar"
+
+#: ../extensions/find/find.xml.in.in.h:2
+msgid "Replace the find dialog with a find toolbar"
+msgstr "Reemplaza el diálogo de buqueda con una barra de búsqueda"
+
+#: ../extensions/gestures/gestures.xml.in.in.h:1
+msgid "Gestures"
+msgstr "Gestos"
+
+#: ../extensions/gestures/gestures.xml.in.in.h:2
+msgid "Perform actions with mouse gestures"
+msgstr "Realice acciones con gestos del ratón"
+
+#. How to describe this? It makes Epiphany "Just Work"
+#: ../extensions/net-monitor/net-monitor.xml.in.in.h:2
+msgid "Automatically handle network online/offline status (EXPERIMENTAL!)"
+msgstr ""
+"Manipula automáticamente el estado conectado/desconectado (Experimental)"
+
+#: ../extensions/net-monitor/net-monitor.xml.in.in.h:3
+msgid "Network Connection Monitor"
+msgstr "Monitor de conexión de red"
+
+#: ../extensions/page-info/ephy-page-info-extension.c:65
+msgid "_Page Info"
+msgstr "_Información de la página"
+
+#: ../extensions/page-info/ephy-page-info-extension.c:67
+msgid "Display page information in a dialog"
+msgstr "Muestra la información de la página en un diálogo"
+
+#: ../extensions/page-info/page-info-dialog.c:673
+msgid "Unknown type"
+msgstr "Tipo desconocido"
+
+#: ../extensions/page-info/page-info-dialog.c:678
+msgid "Full standards compliance"
+msgstr "Cumple con todos los estándares"
+
+#: ../extensions/page-info/page-info-dialog.c:681
+msgid "Almost standards compliance"
+msgstr "Cumple con la mayoría de los estándares"
+
+#: ../extensions/page-info/page-info-dialog.c:684
+msgid "Compatibility"
+msgstr "Compatibilidad"
+
+#: ../extensions/page-info/page-info-dialog.c:688
+msgid "Undetermined"
+msgstr "Indeterminada"
+
+#: ../extensions/page-info/page-info-dialog.c:697
+msgid "Not cached"
+msgstr "No cacheado"
+
+#: ../extensions/page-info/page-info-dialog.c:700
+msgid "Disk cache"
+msgstr "Caché de disco"
+
+#: ../extensions/page-info/page-info-dialog.c:703
+msgid "Memory cache"
+msgstr "Caché de memoria"
+
+#: ../extensions/page-info/page-info-dialog.c:706
+msgid "Unknown cache"
+msgstr "Caché desconocido"
+
+#: ../extensions/page-info/page-info-dialog.c:722
+#: ../extensions/page-info/page-info-dialog.c:833
+msgid "Unknown"
+msgstr "Desconocido "
+
+#: ../extensions/page-info/page-info-dialog.c:727
+msgid "No referrer"
+msgstr "Sin referrer"
+
+#: ../extensions/page-info/page-info-dialog.c:741
+#: ../extensions/page-info/page-info-dialog.c:757
+msgid "Not specified"
+msgstr "Sin especificar"
+
+#: ../extensions/page-info/page-info-dialog.c:818
+msgid "Image"
+msgstr "Imagen"
+
+#: ../extensions/page-info/page-info-dialog.c:821
+msgid "Embed"
+msgstr "Embeber"
+
+#: ../extensions/page-info/page-info-dialog.c:824
+msgid "Object"
+msgstr "Objeto"
+
+#: ../extensions/page-info/page-info-dialog.c:827
+msgid "Applet"
+msgstr "Miniaplicación"
+
+#: ../extensions/page-info/page-info-dialog.c:830
+msgid "Icon"
+msgstr "Icono"
+
+#: ../extensions/page-info/page-info-dialog.c:958
+msgid "Save Medium As..."
+msgstr "Guardar soporte como..."
+
+#: ../extensions/page-info/page-info-dialog.c:975
+msgid "Select a directory"
+msgstr "Seleccione un directorio"
+
+#: ../extensions/page-info/page-info-dialog.c:1055
+msgid "_Open"
+msgstr "_Abrir"
+
+#: ../extensions/page-info/page-info-dialog.c:1061
+#: ../extensions/page-info/page-info-dialog.c:1413
+msgid "_Copy Link Address"
+msgstr "_Copiar dirección del enlace"
+
+#: ../extensions/page-info/page-info-dialog.c:1067
+msgid "_Use as Background"
+msgstr "_Usar como fondo"
+
+#: ../extensions/page-info/page-info-dialog.c:1073
+msgid "_Save As..."
+msgstr "Guardar _como..."
+
+#: ../extensions/page-info/page-info-dialog.c:1250
+#: ../extensions/page-info/page-info-dialog.c:1485
+msgid "URL"
+msgstr "URL"
+
+#: ../extensions/page-info/page-info-dialog.c:1262
+msgid "Type"
+msgstr "Tipo"
+
+#: ../extensions/page-info/page-info-dialog.c:1274
+msgid "Alt Text"
+msgstr "Texto Alt"
+
+#: ../extensions/page-info/page-info-dialog.c:1286
+#: ../extensions/page-info/page-info-dialog.c:1497
+msgid "Title"
+msgstr "Título"
+
+#: ../extensions/page-info/page-info-dialog.c:1298
+msgid "Width"
+msgstr "Anchura"
+
+#: ../extensions/page-info/page-info-dialog.c:1310
+msgid "Height"
+msgstr "Altura"
+
+#: ../extensions/page-info/page-info-dialog.c:1509
+msgid "Relation"
+msgstr "Relación"
+
+#: ../extensions/page-info/page-info-dialog.c:1621
+#: ../extensions/page-info/page-info-dialog.c:1758
+msgid "Name"
+msgstr "Nombre"
+
+#: ../extensions/page-info/page-info-dialog.c:1633
+msgid "Method"
+msgstr "Método"
+
+#: ../extensions/page-info/page-info-dialog.c:1645
+msgid "Action"
+msgstr "Acción"
+
+#: ../extensions/page-info/page-info-dialog.c:1724
+msgid "_Copy"
+msgstr "_Copiar"
+
+#: ../extensions/page-info/page-info-dialog.c:1770
+msgid "Content"
+msgstr "Contenido"
+
+#: ../extensions/page-info/page-info-dialog.c:1869
+msgid "Page Metadata"
+msgstr "Metadatos de la página"
+
+#: ../extensions/page-info/page-info.glade.h:1
+msgid "<b>Dublin Core Metadata</b>"
+msgstr "<b>Dublin Core Metadata</b>"
+
+#: ../extensions/page-info/page-info.glade.h:2
+msgid "<b>Forms In Page</b>"
+msgstr "<b>Formularios en la página</b>"
+
+#: ../extensions/page-info/page-info.glade.h:3
+msgid "<b>Links In Page</b>"
+msgstr "<b>Enlaces en la página</b>"
+
+#: ../extensions/page-info/page-info.glade.h:4
+msgid "<b>Media In Page</b>"
+msgstr "<b>Soportes en la página</b>"
+
+#: ../extensions/page-info/page-info.glade.h:5
+msgid "<b>Medium View</b>"
+msgstr "<b>Vista de soportes</b>"
+
+#: ../extensions/page-info/page-info.glade.h:6
+msgid "<b>Other Metadata</b>"
+msgstr "<b>Otros metadatos</b>"
+
+#: ../extensions/page-info/page-info.glade.h:7
+msgid "<b>Rendering</b>"
+msgstr "<b>Renderizado</b>"
+
+#: ../extensions/page-info/page-info.glade.h:8
+msgid "<b>Source File</b>"
+msgstr "<b>Archivo fuente</b>"
+
+#: ../extensions/page-info/page-info.glade.h:9
+msgid "<b>Web Page</b>"
+msgstr "<b>Página web</b>"
+
+#: ../extensions/page-info/page-info.glade.h:10
+msgid "DYNAMIC"
+msgstr "DINÁMICO"
+
+#: ../extensions/page-info/page-info.glade.h:11
+msgid "Date:"
+msgstr "Fecha:"
+
+#: ../extensions/page-info/page-info.glade.h:12
+msgid "Description:"
+msgstr "Descripción:"
+
+#: ../extensions/page-info/page-info.glade.h:13
+msgid "Encoding:"
+msgstr "Codificación:"
+
+#: ../extensions/page-info/page-info.glade.h:14
+msgid "Expires:"
+msgstr "Caducidad:"
+
+#: ../extensions/page-info/page-info.glade.h:15
+msgid "Format:"
+msgstr "Formato:"
+
+#: ../extensions/page-info/page-info.glade.h:16
+msgid "Forms"
+msgstr "Formularios"
+
+#: ../extensions/page-info/page-info.glade.h:17
+msgid "General"
+msgstr "General"
+
+#: ../extensions/page-info/page-info.glade.h:18
+msgid "Links"
+msgstr "Enlaces"
+
+#: ../extensions/page-info/page-info.glade.h:19
+msgid "Location:"
+msgstr "Lugar:"
+
+#: ../extensions/page-info/page-info.glade.h:20
+msgid "MIME type:"
+msgstr "Tipo MIME:"
+
+#: ../extensions/page-info/page-info.glade.h:21
+msgid "Media"
+msgstr "Soporte"
+
+#: ../extensions/page-info/page-info.glade.h:22
+msgid "Metadata"
+msgstr "Metadatos"
+
+#: ../extensions/page-info/page-info.glade.h:23
+msgid "Mode:"
+msgstr "Modo:"
+
+#: ../extensions/page-info/page-info.glade.h:24
+msgid "Modified:"
+msgstr "Modificado:"
+
+#: ../extensions/page-info/page-info.glade.h:25
+msgid "Page Properties"
+msgstr "Propiedades de la página"
+
+#: ../extensions/page-info/page-info.glade.h:26
+msgid "Referrer:"
+msgstr "Referrer:"
+
+#: ../extensions/page-info/page-info.glade.h:27
+msgid "Size:"
+msgstr "Tamaño:"
+
+#: ../extensions/page-info/page-info.glade.h:28
+msgid "Source:"
+msgstr "Origen:"
+
+#: ../extensions/page-info/page-info.glade.h:29
+msgid "Title:"
+msgstr "Título:"
+
+#: ../extensions/page-info/page-info.glade.h:30
+msgid "Type:"
+msgstr "Tipo:"
+
+#: ../extensions/page-info/page-info.glade.h:31
+msgid "_Save Media As..."
+msgstr "_Guardar soporte como..."
+
+#: ../extensions/page-info/page-info.xml.in.in.h:1
+msgid "Display information about and links and media from the current page"
+msgstr ""
+"Muestra información acerca de los enlaces y los medios desde la página actual"
+
+#: ../extensions/page-info/page-info.xml.in.in.h:2
+msgid "Page Info"
+msgstr "Info de la página"
+
+#: ../extensions/sample-mozilla/sample-mozilla.xml.in.in.h:1
+msgid "A sample extension with mozilla backend"
+msgstr "Una extensión de ejemplo con el backend de Mozilla"
+
+#: ../extensions/sample-mozilla/sample-mozilla.xml.in.in.h:2
+msgid "Sample (Mozilla)"
+msgstr "Ejemplo (Mozilla)"
+
+#: ../extensions/sample/sample.xml.in.in.h:1
+msgid "A sample extension"
+msgstr "Una extensión de ejemplo"
+
+#: ../extensions/sample/sample.xml.in.in.h:2
+msgid "Sample"
+msgstr "Ejemplo"
+
+#: ../extensions/select-stylesheet/ephy-css-menu.c:145
+msgid "Render the page without using a style"
+msgstr "Renderizar la página sin usar un estilo"
+
+#: ../extensions/select-stylesheet/ephy-css-menu.c:148
+msgid "Render the page using the default style"
+msgstr "Renderizar la página usando el estilo predeterminado"
+
+#: ../extensions/select-stylesheet/ephy-css-menu.c:151
+#, c-format
+msgid "Render the page using the \"%s\" style"
+msgstr "Renderizar la página usando el estilo «%s»"
+
+#: ../extensions/select-stylesheet/ephy-css-menu.c:309
+msgid "St_yle"
+msgstr "E_stilo"
+
+#: ../extensions/select-stylesheet/ephy-css-menu.c:310
+msgid "Select a different style for this page"
+msgstr "Seleccionar un estilo diferente para esta página"
+
+#: ../extensions/select-stylesheet/mozilla/mozilla-helpers.cpp:227
+msgid "Default"
+msgstr "Predeterminado"
+
+#: ../extensions/select-stylesheet/mozilla/mozilla-helpers.cpp:238
+msgid "None"
+msgstr "Ninguno"
+
+#: ../extensions/select-stylesheet/select-stylesheet.xml.in.in.h:1
+msgid "Select Stylesheet"
+msgstr "Seleccione la hoja de estilo"
+
+#: ../extensions/select-stylesheet/select-stylesheet.xml.in.in.h:2
+msgid "Select between different stylesheets offered by the web page"
+msgstr ""
+"Seleccionar entre direrentes hojas de estilo ofrecidas por la página web"
+
+#: ../extensions/sidebar/ephy-sidebar.c:176
+msgid "No Sidebars installed"
+msgstr "No hay ninguna barra lateral instalada"
+
+#: ../extensions/sidebar/ephy-sidebar-extension.c:104
+msgid "_Sidebar"
+msgstr "Barra _lateral"
+
+#: ../extensions/sidebar/ephy-sidebar-extension.c:105
+msgid "Show or hide the sidebar"
+msgstr "Mostrar u ocultar la barra lateral"
+
+#: ../extensions/sidebar/ephy-sidebar-extension.c:407
+#, c-format
+msgid "Add \"%s\" to the Sidebar?"
+msgstr "¿Desea añadir «%s» a la barra lateral?"
+
+#: ../extensions/sidebar/ephy-sidebar-extension.c:411
+#, c-format
+msgid "The source to the new sidebar page is %s."
+msgstr "El fuente de la página nueva de la barra lateral es %s."
+
+#: ../extensions/sidebar/ephy-sidebar-extension.c:413
+msgid "Add Sidebar"
+msgstr "Añadir barra lateral"
+
+#: ../extensions/sidebar/ephy-sidebar-extension.c:417
+msgid "_Add Sidebar"
+msgstr "_Añadir barra lateral"
+
+#: ../extensions/sidebar/sidebar.xml.in.in.h:1
+msgid "Adds a sidebar to windows"
+msgstr "Añada una barra lateral a las ventanas"
+
+#: ../extensions/sidebar/sidebar.xml.in.in.h:2
+msgid "Sidebar"
+msgstr "Barra lateral"
+
+#: ../extensions/smart-bookmarks/smart-bookmarks-extension.c:578
+msgid "_Look Up"
+msgstr "_Buscar"
+
+#: ../extensions/smart-bookmarks/smart-bookmarks-extension.c:585
+msgid "_GNOME Dictionary"
+msgstr "Diccionario de _Gnome"
+
+#: ../extensions/smart-bookmarks/smart-bookmarks.xml.in.in.h:1
+msgid "Look up the selected text with a smart bookmark"
+msgstr "Busca el texto seleccionado con un marcador inteligente"
+
+#: ../extensions/smart-bookmarks/smart-bookmarks.xml.in.in.h:2
+msgid "Smart Bookmarks"
+msgstr "Marcadores inteligentes"
+
+#: ../extensions/tab-groups/tab-groups.xml.in.in.h:1
+msgid "Groups newly opened tabs"
+msgstr "Agrupa las solapas nuevas abiertas"
+
+#: ../extensions/tab-groups/tab-groups.xml.in.in.h:2
+msgid "Tab Groups"
+msgstr "Grupos de solapas"
+
+#: ../extensions/tabsmenu/ephy-tab-move-menu.c:190
+#, c-format
+msgid "Window '%s' (%d tab)"
+msgid_plural "Window '%s' (%d tabs)"
+msgstr[0] "Ventana «%s»  (%d solapa)"
+msgstr[1] "Ventana «%s» (%d solapas)"
+
+#: ../extensions/tabsmenu/ephy-tab-move-menu.c:302
+msgid "Move Tab To Window"
+msgstr "Mover solapa a la ventana"
+
+#: ../extensions/tabsmenu/ephy-tab-move-menu.c:303
+msgid "Move the current tab to a different window"
+msgstr "Mueve la solapa actual a una ventana diferente"
+
+#: ../extensions/tabsmenu/tabsmenu.xml.in.in.h:1
+msgid "Move tabs between windows"
+msgstr "Mover solapas entre las ventanas"
+
+#: ../extensions/tabsmenu/tabsmenu.xml.in.in.h:2
+msgid "Tabsmenu"
+msgstr "Menú de solapas"
+
+#: ../extensions/tab-states/tab-states.xml.in.in.h:1
+msgid "Indicates new content in background tabs"
+msgstr "Indica el contenido nuevo en solapas en segundo plano"
+
+#: ../extensions/tab-states/tab-states.xml.in.in.h:2
+msgid "Tab States"
+msgstr "Estado de solapas"
+
+#~ msgid "Loo_k-Up Preferences"
+#~ msgstr "_Buscar preferencias"
+
+#~ msgid "Look up your selection"
+#~ msgstr "Buscar en su selección"
+
+#~ msgid "Add GNOME Dictionary to the menu"
+#~ msgstr "Añadir el diccionario de Gnome al menú"
+
+#~ msgid "Look Up Preferences"
+#~ msgstr "Buscar preferencias"
+
+#~ msgid "Open search results in a new tab"
+#~ msgstr "Abrir resultados de búsqueda en una solapa nueva"
+
+#~ msgid "_Copy Image Address"
+#~ msgstr "_Copiar dirección de la imagen"
+
+#~ msgid "*"
+#~ msgstr "*"
+
+#~ msgid "<b>Images In Page</b>"
+#~ msgstr "<b>Imágenes en la página</b>"
+
+#~ msgid "Certificate Manager"
+#~ msgstr "Administrador de certificados"
+
+#~ msgid "Popup _Windows"
+#~ msgstr "_Ventanas emergentes"
+
+#~ msgid "Show or hide unrequested popup windows from this site"
+#~ msgstr ""
+#~ "Mostrar u ocultar las ventanas emergentes no  solicitadas de este sitio"
+
+#~ msgid "%d popup window blocked"
+#~ msgid_plural "%d popup windows blocked"
+#~ msgstr[0] "%d emergente bloqueado"
+#~ msgstr[1] "%d emergentes bloqueados"
+
+#~ msgid "Blo_ck Popups from this Site"
+#~ msgstr "_Bloquear emergentes de este sitio"
+
+#~ msgid "Block or unblock popup windows"
+#~ msgstr "Bloquea o desbloquea ventanas emergentes"
+
+#~ msgid "_Validate"
+#~ msgstr "_Validar"
+
+#~ msgid ""
+#~ "HTML warning in %s:\n"
+#~ "Doctype is XHTML but content type is text/html.  Use application/xhtml"
+#~ "+xml instead."
+#~ msgstr ""
+#~ "Aviso HTML en %s\n"
+#~ "Doctype es XHTML pero el tipo de contenido es text/html.  Use application/"
+#~ "xhtml+xml en su lugar."
