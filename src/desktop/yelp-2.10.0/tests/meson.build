@@ -34,6 +34,7 @@ unit_env.set('LANGUAGE', '')
 test_io = executable('test-io', 'test-io.c',
 	c_args: yelp_c_args,
 	dependencies: libyelp_dep,
+	build_rpath: mozilla_build_home,
 )
 test('io', test_io,
 	env: unit_env,
@@ -43,6 +44,7 @@ test('io', test_io,
 test_uris = executable('test-uris', 'test-uris.c',
 	c_args: yelp_c_args,
 	dependencies: libyelp_dep,
+	build_rpath: mozilla_build_home,
 )
 test('uris', test_uris,
 	env: unit_env,
@@ -53,6 +55,7 @@ test('uris', test_uris,
 test_parsers = executable('test-parsers', 'test-parsers.c',
 	c_args: yelp_c_args,
 	dependencies: libyelp_dep,
+	build_rpath: mozilla_build_home,
 )
 test('parsers', test_parsers,
 	env: unit_env,
@@ -79,6 +82,7 @@ foreach name : ['html', 'pagers', 'window']
 	prog = executable('test-' + name, 'test-' + name + '.c',
 		c_args: yelp_c_args,
 		dependencies: libyelp_dep,
+		build_rpath: mozilla_build_home,
 	)
 	test(name, with_display,
 		args: [run_gconf.full_path(), gconfd.full_path(), gconftool.full_path(), prog.full_path()],

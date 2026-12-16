@@ -45,6 +45,10 @@ struct _YelpHtml {
 struct _YelpHtmlClass {
 	GObjectClass  parent_class;
 
+	guint         font_handler;
+	guint         color_handler;
+	guint         a11y_handler;
+
 	/* Signals */
 	void (*uri_selected)        (YelpHtml    *view,
 				     gchar       *uri,

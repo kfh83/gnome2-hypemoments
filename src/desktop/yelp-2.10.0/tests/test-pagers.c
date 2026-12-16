@@ -4,9 +4,8 @@
 #include <glib.h>
 #include <glib/gstdio.h>
 #include <gtk/gtk.h>
+#include <gtkmozembed.h>
 #include <libgnomevfs/gnome-vfs.h>
-#include <libgtkhtml/gtkhtml.h>
-#include <libgtkhtml/view/htmlview.h>
 #include <string.h>
 
 #include "yelp-db-pager.h"
@@ -111,24 +110,23 @@ render_page_in_html (const YelpPage *page)
 {
 	GtkWidget *win = gtk_window_new (GTK_WINDOW_TOPLEVEL);
 	YelpHtml *html = yelp_html_new ();
-	GtkWidget *sw = yelp_html_get_widget (html);
-	HtmlView *view = HTML_VIEW (gtk_bin_get_child (GTK_BIN (sw)));
+	GtkWidget *embed = yelp_html_get_widget (html);
+
+	g_assert_true (GTK_IS_MOZ_EMBED (embed));
 
 	gtk_window_set_default_size (GTK_WINDOW (win), 400, 300);
-	gtk_container_add (GTK_CONTAINER (win), sw);
+	gtk_container_add (GTK_CONTAINER (win), embed);
 	gtk_widget_show_all (win);
 
 	yelp_html_open_stream (html, "application/xhtml+xml");
 	yelp_html_write (html, page->contents, -1);
 	yelp_html_close (html);
 
-	for (int i = 0; i < 20; i++) {
+	for (int i = 0; i < 50; i++) {
 		while (g_main_context_iteration (NULL, FALSE))
 			;
 		g_usleep (2000);
 	}
-
-	g_assert_nonnull (view->root);
 
 	gtk_widget_destroy (win);
 	g_object_unref (html);
@@ -472,6 +470,8 @@ int
 main (int argc, char **argv)
 {
 	g_autoptr (GError) error = NULL;
+	const gchar *moz_home;
+	g_autofree gchar *profile_dir = NULL;
 	int rc;
 
 	g_test_init (&argc, &argv, NULL);
@@ -482,6 +482,12 @@ main (int argc, char **argv)
 
 	temp_dir = g_dir_make_tmp ("yelp-pagers-test-XXXXXX", &error);
 	g_assert_no_error (error);
+
+	moz_home = g_getenv ("MOZILLA_FIVE_HOME");
+	gtk_moz_embed_set_comp_path ((char *) (moz_home ? moz_home : MOZILLA_HOME));
+	profile_dir = g_build_filename (temp_dir, "mozilla-profile", NULL);
+	g_assert_cmpint (g_mkdir_with_parents (profile_dir, 0700), ==, 0);
+	gtk_moz_embed_set_profile_path (profile_dir, "yelp-pagers");
 
 	g_test_add_func ("/yelp/pagers/docbook-and-null-frag", test_db_pager_and_null_frag);
 	g_test_add_func ("/yelp/pagers/docbook-errors", test_db_pager_invalid_xml_and_missing_title_xsl);

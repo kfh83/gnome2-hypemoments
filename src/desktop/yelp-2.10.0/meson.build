@@ -1,12 +1,13 @@
-project('yelp', 'c',
+project('yelp', 'c', 'cpp',
 	version: '2.10.0',
 	meson_version: '>= 1.6.0',
-	default_options: ['buildtype=debugoptimized', 'c_std=gnu17', 'warning_level=2', 'werror=true'],
+	default_options: ['buildtype=debugoptimized', 'c_std=gnu17', 'cpp_std=gnu++98', 'warning_level=2', 'werror=true'],
 )
 
 i18n = import('i18n')
 gnome = import('gnome')
 cc = meson.get_compiler('c')
+cxx = meson.get_compiler('cpp')
 tools_dir = meson.project_source_root() / '../../../tools'
 
 gettext_package = 'yelp'
@@ -21,8 +22,14 @@ sysconfdir = prefix / get_option('sysconfdir')
 pkgdatadir = datadir / 'yelp'
 schemadir = sysconfdir / 'gconf/schemas'
 serverdir = libdir / 'bonobo/servers'
-# Installed files in a private prefix name the folder of their libraries, which the dynamic linker doesn't search.
-install_rpath = prefix in ['/usr', '/usr/local'] ? '' : libdir
+mozilla_xpcom_dep = dependency('mozilla-xpcom')
+mozilla_gtkmozembed_dep = dependency('mozilla-gtkmozembed')
+mozilla_include_root = mozilla_gtkmozembed_dep.get_variable('build_includedir', default_value: mozilla_gtkmozembed_dep.get_variable('includedir'))
+mozilla_home = mozilla_gtkmozembed_dep.get_variable('libdir')
+mozilla_build_home = mozilla_gtkmozembed_dep.get_variable('build_libdir', default_value: mozilla_home)
+
+# Installed files name Mozilla's private library folder, and the prefix libdir when outside /usr or /usr/local.
+install_rpath = prefix in ['/usr', '/usr/local'] ? mozilla_home : mozilla_home + ':' + libdir
 
 add_project_arguments(
 	cc.get_supported_arguments('-Wmissing-declarations', '-Wmissing-prototypes', '-Wno-unused-parameter'),
@@ -30,13 +37,20 @@ add_project_arguments(
 	'-DHAVE_CONFIG_H',
 	language: 'c',
 )
+add_project_arguments(
+	cxx.get_supported_arguments('-Wno-unused-parameter'),
+	'-fno-rtti',
+	'-fno-strict-aliasing',
+	'-fshort-wchar',
+	'-DHAVE_CONFIG_H',
+	language: 'cpp',
+)
 
 gdu_dep = dependency('gnome-doc-utils', version: '>= 0.1.1')
 vfs_dep = dependency('gnome-vfs-2.0', version: '>= 1.1')
 bonobo_dep = dependency('libbonobo-2.0', version: '>= 1.108.0')
 bonobo_act_dep = dependency('bonobo-activation-2.0')
 gtk_dep = dependency('gtk+-2.0', version: '>= 2.24', include_type: 'system')
-gtkhtml_dep = dependency('libgtkhtml-2.0', version: '>= 2.6.0')
 popt_dep = dependency('popt')
 zlib_dep = dependency('zlib')
 bzip2_dep = dependency('bzip2', required: false)
@@ -54,7 +68,8 @@ yelp_deps = [
 	dependency('libglade-2.0', version: '>= 2.0.0'),
 	dependency('libgnome-2.0', version: '>= 2.0.2'),
 	dependency('libgnomeui-2.0', version: '>= 1.103.0'),
-	gtkhtml_dep,
+	mozilla_gtkmozembed_dep,
+	mozilla_xpcom_dep,
 	dependency('libxml-2.0', version: '>= 2.6.5', include_type: 'system'),
 	dependency('libxslt', version: '>= 1.1.4', include_type: 'system'),
 	dependency('libexslt', version: '>= 0.8.1', include_type: 'system'),
@@ -113,6 +128,7 @@ endif
 
 test_env = {
 	'LC_ALL': 'C.UTF-8',
+	'MOZILLA_FIVE_HOME': mozilla_build_home,
 	'GNOME_VFS_MODULE_PATH': vfs_dep.get_variable('modules', default_value: ''),
 	'GNOME_VFS_MODULE_CONFIG_PATH': vfs_dep.get_variable('module_config', default_value: ''),
 }

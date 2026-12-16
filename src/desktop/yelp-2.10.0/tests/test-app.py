@@ -40,7 +40,7 @@ def main() -> int:
 			text=True,
 		)
 
-		# Give yelp time to initialize Bonobo, GConf, GtkHtml2, and open the window.
+		# Give yelp time to initialize Bonobo, GConf, Gecko, and open the window.
 		time.sleep(2.0)
 
 		if proc.poll() is not None:

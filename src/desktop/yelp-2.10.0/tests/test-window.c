@@ -4,6 +4,7 @@
 #include <glib.h>
 #include <glib/gstdio.h>
 #include <gtk/gtk.h>
+#include <gtkmozembed.h>
 #include <libgnome/gnome-program.h>
 #include <libgnomeui/gnome-ui-init.h>
 #include <libgnomevfs/gnome-vfs.h>
@@ -283,6 +284,8 @@ main (int argc, char **argv)
 {
 	g_autoptr (GError) error = NULL;
 	GnomeProgram *program;
+	const gchar *moz_home;
+	g_autofree gchar *profile_dir = NULL;
 	int rc;
 
 	g_test_init (&argc, &argv, NULL);
@@ -297,6 +300,12 @@ main (int argc, char **argv)
 
 	temp_dir = g_dir_make_tmp ("yelp-window-test-XXXXXX", &error);
 	g_assert_no_error (error);
+
+	moz_home = g_getenv ("MOZILLA_FIVE_HOME");
+	gtk_moz_embed_set_comp_path ((char *) (moz_home ? moz_home : MOZILLA_HOME));
+	profile_dir = g_build_filename (temp_dir, "mozilla-profile", NULL);
+	g_assert_cmpint (g_mkdir_with_parents (profile_dir, 0700), ==, 0);
+	gtk_moz_embed_set_profile_path (profile_dir, "yelp-window");
 
 	g_test_add_func ("/yelp/window/empty-destroy", test_empty_window_destroy);
 	g_test_add_func ("/yelp/window/navigation-history-find", test_navigation_history_and_find);
