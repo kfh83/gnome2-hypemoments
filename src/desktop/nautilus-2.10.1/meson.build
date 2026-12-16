@@ -38,6 +38,7 @@ add_project_arguments(
 
 glib_dep = [
 	dependency('glib-2.0', version: '>= 2.68'),
+	dependency('gio-2.0'),
 	dependency('gobject-2.0'),
 	dependency('gmodule-2.0'),
 	dependency('gthread-2.0'),
@@ -140,6 +141,13 @@ foreach desktop : [
 		install_dir: datadir / 'applications',
 	)
 endforeach
+
+configure_file(
+	input: 'org.freedesktop.FileManager1.service.in',
+	output: 'org.freedesktop.FileManager1.service',
+	configuration: {'BINDIR': bindir},
+	install_dir: datadir / 'dbus-1/services',
+)
 
 # The settings go where the panel's do. A package that installs into a staging folder has to load these files on the
 # user's system itself.

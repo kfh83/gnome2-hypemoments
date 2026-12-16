@@ -1,13 +1,13 @@
 [Desktop Entry]
 Encoding=UTF-8
 Name=Open Folder
-TryExec=nautilus 
+TryExec=nautilus
 Exec=nautilus %U
 NoDisplay=true
 Terminal=false
 StartupNotify=true
 Type=Application
-MimeType=x-directory/gnome-default-handler
+MimeType=inode/directory;x-directory/gnome-default-handler;
 X-GNOME-Bugzilla-Bugzilla=GNOME
 X-GNOME-Bugzilla-Product=nautilus
 X-GNOME-Bugzilla-Component=general

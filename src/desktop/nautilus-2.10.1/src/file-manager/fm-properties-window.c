@@ -3336,7 +3336,9 @@ create_properties_window (StartupData *startup_data)
 
 	gtk_window_set_wmclass (GTK_WINDOW (window), "file_properties", "Nautilus");
 	gtk_window_set_screen (GTK_WINDOW (window),
-			       gtk_widget_get_screen (startup_data->parent_widget));
+			       startup_data->parent_widget != NULL
+				       ? gtk_widget_get_screen (startup_data->parent_widget)
+				       : gdk_screen_get_default ());
 
 	/* Set initial window title */
 	update_properties_window_title (window);
@@ -3546,7 +3548,7 @@ remove_pending (StartupData *startup_data,
 		eel_timed_wait_stop 
 			(cancel_create_properties_window_callback, startup_data);
 	}
-	if (cancel_destroy_handler) {
+	if (cancel_destroy_handler && startup_data->parent_widget != NULL) {
 		g_signal_handlers_disconnect_by_func (startup_data->parent_widget,
 						      G_CALLBACK (parent_widget_destroyed_callback),
 						      startup_data);
@@ -3600,7 +3602,7 @@ fm_properties_window_present (GList *original_files,
 	char *pending_key;
 
 	g_return_if_fail (original_files != NULL);
-	g_return_if_fail (GTK_IS_WIDGET (parent_widget));
+	g_return_if_fail (parent_widget == NULL || GTK_IS_WIDGET (parent_widget));
 
 	/* Create the hash tables first time through. */
 	if (windows == NULL) {
@@ -3617,7 +3619,9 @@ fm_properties_window_present (GList *original_files,
 	existing_window = get_existing_window (original_files);
 	if (existing_window != NULL) {
 		gtk_window_set_screen (existing_window,
-				       gtk_widget_get_screen (parent_widget));
+				       parent_widget != NULL
+					       ? gtk_widget_get_screen (parent_widget)
+					       : gdk_screen_get_default ());
 		gtk_window_present (existing_window);
 		return;
 	}
@@ -3645,10 +3649,13 @@ fm_properties_window_present (GList *original_files,
 	 */
 	
 	g_hash_table_insert (pending_lists, startup_data->pending_key, startup_data->pending_key);
-	g_signal_connect (parent_widget, "destroy",
-			  G_CALLBACK (parent_widget_destroyed_callback), startup_data);
-
-	parent_window = gtk_widget_get_ancestor (parent_widget, GTK_TYPE_WINDOW);
+	if (parent_widget != NULL) {
+		g_signal_connect (parent_widget, "destroy",
+				  G_CALLBACK (parent_widget_destroyed_callback), startup_data);
+		parent_window = gtk_widget_get_ancestor (parent_widget, GTK_TYPE_WINDOW);
+	} else {
+		parent_window = NULL;
+	}
 
 	eel_timed_wait_start
 		(cancel_create_properties_window_callback,

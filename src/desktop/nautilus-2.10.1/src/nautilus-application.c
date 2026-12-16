@@ -44,6 +44,7 @@
 #include <fcntl.h>
 #include "nautilus-desktop-window.h"
 #include "nautilus-first-time-druid.h"
+#include "nautilus-freedesktop-dbus.h"
 #include "nautilus-main.h"
 #include "nautilus-spatial-window.h"
 #include "nautilus-navigation-window.h"
@@ -205,6 +206,8 @@ nautilus_application_destroy (BonoboObject *object)
 	NautilusApplication *application;
 
 	application = NAUTILUS_APPLICATION (object);
+
+	nautilus_freedesktop_dbus_unregister ();
 
 	nautilus_bookmarks_exiting ();
 	
@@ -368,6 +371,9 @@ finish_startup (NautilusApplication *application)
 
 	/* Initialize the desktop link monitor singleton */
 	nautilus_desktop_link_monitor_get ();
+
+	/* Expose org.freedesktop.FileManager1 for modern applications. */
+	nautilus_freedesktop_dbus_register (application);
 }
 
 static void
@@ -1081,7 +1087,7 @@ nautilus_application_present_spatial_window_with_selection (NautilusApplication 
 						  startup_id);
 
 			gtk_window_present (GTK_WINDOW (existing_window));
-			if (new_selection) {
+			if (new_selection && existing_window->content_view != NULL) {
 				nautilus_view_set_selection (existing_window->content_view, new_selection);
 			}
 			return existing_window;
