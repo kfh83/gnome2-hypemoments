@@ -363,8 +363,9 @@ _vte_terminal_set_default_attributes(VteTerminal *terminal)
 	screen = terminal->pvt->screen;
 
 	screen->defaults = basic_cell.cell;
-	screen->color_defaults = screen->defaults;
-	screen->fill_defaults = screen->defaults;
+	screen->defaults.attr.hyperlink_idx = terminal->pvt->current_hyperlink_idx;
+	screen->color_defaults = basic_cell.cell;
+	screen->fill_defaults = basic_cell.cell;
 }
 
 /* Cause certain cells to be repainted. */
@@ -2456,6 +2457,10 @@ _vte_terminal_set_pointer_visible(VteTerminal *terminal, gboolean visible)
 					"Setting mousing cursor.\n");
 			gdk_window_set_cursor (window, terminal->pvt->mouse_mousing_cursor);
 		} else
+		if (terminal->pvt->hover_hyperlink_idx != 0 &&
+		    terminal->pvt->hyperlink_cursor != NULL) {
+			gdk_window_set_cursor (window, terminal->pvt->hyperlink_cursor);
+		} else
 		if ( (guint)terminal->pvt->match_tag < terminal->pvt->match_regexes->len) {
 			regex = &g_array_index(terminal->pvt->match_regexes,
 					       struct vte_match_regex,
@@ -3251,9 +3256,57 @@ _vte_terminal_insert_char(VteTerminal *terminal, gunichar c,
 		columns = _vte_iso2022_unichar_width(terminal->pvt->iso2022, c);
 	}
 
+	/* Emoji grapheme cluster handling:
+	 *  - Fitzpatrick skin tone modifiers (U+1F3FB..U+1F3FF) combine onto previous emoji.
+	 *  - Characters immediately following a cell ending in ZWJ (U+200D) join that cluster.
+	 *  - Regional Indicator pairs (U+1F1E6..U+1F1FF) join into a single 2-column flag cell. */
+	col = screen->cursor_current.col;
+	if (G_UNLIKELY (c >= 0x1F3FB && c <= 0x1F3FF)) {
+		columns = 0;
+	} else if (G_UNLIKELY (c >= 0x80 && columns > 0 && col > 0)) {
+		VteRowData *prev_row = _vte_terminal_find_row_data_writable (terminal, screen->cursor_current.row);
+		if (prev_row != NULL) {
+			long pcol = col - 1;
+			VteCell *pcell = _vte_row_data_get_writable (prev_row, pcol);
+			while (pcell != NULL && pcell->attr.fragment && pcol > 0)
+				pcell = _vte_row_data_get_writable (prev_row, --pcol);
+			if (pcell != NULL && pcell->c != 0) {
+				if (_vte_unistr_get_last (pcell->c) == 0x200D) {
+					columns = 0;
+				} else if (c >= 0x1F1E6 && c <= 0x1F1FF &&
+					   _vte_unistr_strlen (pcell->c) == 1 &&
+					   pcell->c >= 0x1F1E6 && pcell->c <= 0x1F1FF) {
+					vteunistr combined = _vte_unistr_append_unichar (pcell->c, c);
+					pcell->c = combined;
+					if (pcell->attr.columns == 1 && col < terminal->column_count) {
+						VteCell frag;
+						pcell->attr.columns = 2;
+						frag = *pcell;
+						frag.attr.fragment = 1;
+						frag.attr.columns = 1;
+						if (insert) {
+							_vte_row_data_insert (prev_row, col, &frag);
+						} else {
+							_vte_row_data_fill (prev_row, &basic_cell.cell, col + 1);
+							*_vte_row_data_get_writable (prev_row, col) = frag;
+						}
+						screen->cursor_current.col = col + 1;
+						_vte_invalidate_cells (terminal, pcol, 2, screen->cursor_current.row, 1);
+					} else {
+						for (i = 1; i < (int) pcell->attr.columns; i++) {
+							VteCell *fc = _vte_row_data_get_writable (prev_row, pcol + i);
+							if (fc != NULL)
+								fc->c = combined;
+						}
+						_vte_invalidate_cells (terminal, pcol, pcell->attr.columns, screen->cursor_current.row, 1);
+					}
+					goto done;
+				}
+			}
+		}
+	}
 
 	/* If we're autowrapping here, do it. */
-	col = screen->cursor_current.col;
 	if (G_UNLIKELY (columns && col + columns > terminal->column_count)) {
 		if (terminal->pvt->flags.am) {
 			_vte_debug_print(VTE_DEBUG_ADJ,
@@ -4075,6 +4128,108 @@ vte_gunichar_slice_to_utf8 (const gunichar *buf, gsize len, gsize *out_len)
 	return g_string_free (s, FALSE);
 }
 
+typedef struct {
+	char *id;
+	char *uri;
+} VteHyperlinkEntry;
+
+static void
+vte_hyperlink_entry_free (gpointer data)
+{
+	VteHyperlinkEntry *e = data;
+	if (e == NULL)
+		return;
+	g_free (e->id);
+	g_free (e->uri);
+	g_slice_free (VteHyperlinkEntry, e);
+}
+
+static const char *
+vte_terminal_hyperlink_get_uri (VteTerminal *terminal, guint32 idx)
+{
+	VteHyperlinkEntry *e;
+	if (idx == 0 || terminal->pvt->hyperlinks == NULL)
+		return NULL;
+	if (idx > terminal->pvt->hyperlinks->len)
+		return NULL;
+	e = g_ptr_array_index (terminal->pvt->hyperlinks, idx - 1);
+	return e ? e->uri : NULL;
+}
+
+static void
+vte_terminal_handle_osc8 (VteTerminal *terminal, const char *payload, gsize len)
+{
+	const char *semi;
+	char *id = NULL;
+	char *uri = NULL;
+	guint i;
+	VteHyperlinkEntry *entry;
+
+	/* payload is after "8;": "<params>;<uri>" */
+	semi = memchr (payload, ';', len);
+	if (semi == NULL) {
+		terminal->pvt->current_hyperlink_idx = 0;
+		terminal->pvt->screen->defaults.attr.hyperlink_idx = 0;
+		return;
+	}
+
+	{
+		gsize uri_len = (gsize) ((payload + len) - (semi + 1));
+		if (uri_len == 0 || uri_len > 2048) {
+			terminal->pvt->current_hyperlink_idx = 0;
+			terminal->pvt->screen->defaults.attr.hyperlink_idx = 0;
+			return;
+		}
+		uri = g_strndup (semi + 1, uri_len);
+	}
+
+	/* Parse optional id=<value> from colon-separated params. */
+	if (semi > payload) {
+		char *params = g_strndup (payload, (gsize) (semi - payload));
+		char **parts = g_strsplit (params, ":", -1);
+		for (i = 0; parts[i] != NULL; i++) {
+			if (g_str_has_prefix (parts[i], "id=") && parts[i][3] != '\0') {
+				g_free (id);
+				id = g_strdup (parts[i] + 3);
+			}
+		}
+		g_strfreev (parts);
+		g_free (params);
+	}
+
+	if (terminal->pvt->hyperlinks == NULL) {
+		terminal->pvt->hyperlinks = g_ptr_array_new_with_free_func (vte_hyperlink_entry_free);
+	}
+
+	/* Reuse existing entry if both URI and explicit id match (or recent identical URI). */
+	for (i = terminal->pvt->hyperlinks->len; i > 0; i--) {
+		VteHyperlinkEntry *cand = g_ptr_array_index (terminal->pvt->hyperlinks, i - 1);
+		if (cand != NULL && strcmp (cand->uri, uri) == 0 &&
+		    ((id != NULL && cand->id != NULL && strcmp (cand->id, id) == 0) ||
+		     (id == NULL && cand->id == NULL))) {
+			terminal->pvt->current_hyperlink_idx = i;
+			terminal->pvt->screen->defaults.attr.hyperlink_idx = i;
+			g_free (id);
+			g_free (uri);
+			return;
+		}
+		if (id == NULL && terminal->pvt->hyperlinks->len - i > 64)
+			break;
+	}
+
+	/* Cap hyperlink table size to avoid unbounded growth. */
+	if (terminal->pvt->hyperlinks->len >= 4096) {
+		g_ptr_array_set_size (terminal->pvt->hyperlinks, 0);
+	}
+
+	entry = g_slice_new0 (VteHyperlinkEntry);
+	entry->id = id;
+	entry->uri = uri;
+	g_ptr_array_add (terminal->pvt->hyperlinks, entry);
+	terminal->pvt->current_hyperlink_idx = terminal->pvt->hyperlinks->len;
+	terminal->pvt->screen->defaults.attr.hyperlink_idx = terminal->pvt->current_hyperlink_idx;
+}
+
 static void
 vte_terminal_handle_osc52 (VteTerminal *terminal, const char *payload, gsize len)
 {
@@ -4264,6 +4419,14 @@ vte_terminal_try_extended_sequence (VteTerminal    *terminal,
 
 		final_ch = buf[i] & ~VTE_ISO2022_ENCODED_WIDTH_MASK;
 		if (final_ch >= 0x40 && final_ch <= 0x7e) {
+			/* XTVERSION: CSI > [0] q -> DCS > | vte-gnome2 0.28.2 ST */
+			if (final_ch == 'q' && i == inter_start &&
+			    inter_start > param_start &&
+			    (buf[param_start] & ~VTE_ISO2022_ENCODED_WIDTH_MASK) == '>') {
+				static const char xtv[] = "\033P>|vte-gnome2 " VERSION "\033\\";
+				vte_terminal_feed_child_binary (terminal, xtv, sizeof (xtv) - 1);
+				return i + 1;
+			}
 			/* DECSCUSR: CSI [Ps] SP q */
 			if (final_ch == 'q' && (i - inter_start) == 1 &&
 			    (buf[inter_start] & ~VTE_ISO2022_ENCODED_WIDTH_MASK) == ' ') {
@@ -4345,12 +4508,14 @@ vte_terminal_try_extended_sequence (VteTerminal    *terminal,
 			char *payload = vte_gunichar_slice_to_utf8 (buf + body_start,
 								    (gsize) (body_end - body_start),
 								    &utf8_len);
-			if (utf8_len > 3 && strncmp (payload, "52;", 3) == 0) {
+			if (utf8_len >= 2 && strncmp (payload, "8;", 2) == 0) {
+				vte_terminal_handle_osc8 (terminal, payload + 2, utf8_len - 2);
+			} else if (utf8_len > 3 && strncmp (payload, "52;", 3) == 0) {
 				vte_terminal_handle_osc52 (terminal, payload + 3, utf8_len - 3);
 			} else if (utf8_len > 5 && strncmp (payload, "1337;", 5) == 0) {
 				_vte_image_handle_iterm2 (terminal, payload + 5, utf8_len - 5);
 			}
-			/* OSC 8 and any other unknown OSCs are swallowed cleanly. */
+			/* Any other unknown OSCs are swallowed cleanly. */
 			g_free (payload);
 		}
 		return consumed;
@@ -6460,6 +6625,11 @@ vte_terminal_match_hilite_clear(VteTerminal *terminal)
 		g_free (terminal->pvt->match);
 		terminal->pvt->match = NULL;
 	}
+	if (terminal->pvt->hover_hyperlink_idx != 0) {
+		terminal->pvt->hover_hyperlink_idx = 0;
+		gtk_widget_set_tooltip_text (&terminal->widget, NULL);
+		_vte_invalidate_all (terminal);
+	}
 }
 
 static gboolean
@@ -6514,6 +6684,11 @@ vte_terminal_match_hilite_hide(VteTerminal *terminal)
 				terminal->pvt->match_end.row,
 				FALSE);
 		terminal->pvt->show_match = FALSE;
+	}
+	if (terminal->pvt->hover_hyperlink_idx != 0) {
+		terminal->pvt->hover_hyperlink_idx = 0;
+		gtk_widget_set_tooltip_text (&terminal->widget, NULL);
+		_vte_invalidate_all (terminal);
 	}
 }
 
@@ -6611,6 +6786,49 @@ vte_terminal_match_hilite_update(VteTerminal *terminal, long x, long y)
 				terminal->pvt->match_end.row);
 	}
 }
+static void
+vte_terminal_hyperlink_hover_update (VteTerminal *terminal, long x, long y)
+{
+	glong col, row;
+	const VteCell *cell;
+	guint32 new_idx = 0;
+
+	if (terminal->char_width > 0 && terminal->char_height > 0) {
+		col = x / terminal->char_width;
+		row = y / terminal->char_height + terminal->pvt->screen->scroll_delta;
+		cell = vte_terminal_find_charcell (terminal, col, row);
+		if (cell != NULL && cell->attr.hyperlink_idx != 0 &&
+		    vte_terminal_hyperlink_get_uri (terminal, cell->attr.hyperlink_idx) != NULL) {
+			new_idx = (guint32) cell->attr.hyperlink_idx;
+		}
+	}
+
+	if (new_idx != terminal->pvt->hover_hyperlink_idx) {
+		const char *uri = vte_terminal_hyperlink_get_uri (terminal, new_idx);
+		terminal->pvt->hover_hyperlink_idx = new_idx;
+		gtk_widget_set_tooltip_text (&terminal->widget, uri);
+		_vte_invalidate_all (terminal);
+	}
+}
+
+char *
+vte_terminal_hyperlink_check_at (VteTerminal *terminal, glong column, glong row)
+{
+	const VteCell *cell;
+	const char *uri;
+
+	g_return_val_if_fail (VTE_IS_TERMINAL (terminal), NULL);
+
+	cell = vte_terminal_find_charcell (terminal,
+					   column,
+					   row + terminal->pvt->screen->scroll_delta);
+	if (cell == NULL || cell->attr.hyperlink_idx == 0)
+		return NULL;
+
+	uri = vte_terminal_hyperlink_get_uri (terminal, (guint32) cell->attr.hyperlink_idx);
+	return uri != NULL ? g_strdup (uri) : NULL;
+}
+
 /* Update the hilited text if the pointer has moved to a new character cell. */
 static void
 vte_terminal_match_hilite(VteTerminal *terminal, long x, long y)
@@ -6636,6 +6854,8 @@ vte_terminal_match_hilite(VteTerminal *terminal, long x, long y)
 		terminal->pvt->show_match = terminal->pvt->match != NULL;
 		return;
 	}
+
+	vte_terminal_hyperlink_hover_update (terminal, x, y);
 
 	if (cursor_inside_match (terminal, x, y)) {
 		terminal->pvt->show_match = terminal->pvt->match != NULL;
@@ -9194,6 +9414,10 @@ vte_terminal_unrealize(GtkWidget *widget)
 	terminal->pvt->mouse_mousing_cursor = NULL;
 	gdk_cursor_unref(terminal->pvt->mouse_inviso_cursor);
 	terminal->pvt->mouse_inviso_cursor = NULL;
+	if (terminal->pvt->hyperlink_cursor != NULL) {
+		gdk_cursor_unref(terminal->pvt->hyperlink_cursor);
+		terminal->pvt->hyperlink_cursor = NULL;
+	}
 
 	vte_terminal_match_hilite_clear(terminal);
 
@@ -9356,6 +9580,10 @@ vte_terminal_finalize(GObject *object)
 	if (terminal->pvt->image_store != NULL) {
 		_vte_image_store_free (terminal->pvt->image_store);
 		terminal->pvt->image_store = NULL;
+	}
+	if (terminal->pvt->hyperlinks != NULL) {
+		g_ptr_array_unref (terminal->pvt->hyperlinks);
+		terminal->pvt->hyperlinks = NULL;
 	}
 
 	/* Free the draw structure. */
@@ -9551,6 +9779,8 @@ vte_terminal_realize(GtkWidget *widget)
 		vte_terminal_cursor_new(terminal, VTE_DEFAULT_CURSOR);
 	terminal->pvt->mouse_mousing_cursor =
 		vte_terminal_cursor_new(terminal, VTE_MOUSING_CURSOR);
+	terminal->pvt->hyperlink_cursor =
+		vte_terminal_cursor_new(terminal, GDK_HAND2);
 
 	/* Create a GDK window for the widget. */
 	attributes.window_type = GDK_WINDOW_CHILD;
@@ -10648,14 +10878,16 @@ vte_terminal_draw_cells(VteTerminal *terminal,
 			guint fore, guint back, gboolean clear,
 			gboolean draw_default_bg,
 			gboolean bold, gboolean italic, guint underline,
+			guint underline_color, gboolean overline,
 			gboolean strikethrough, gboolean hilite, gboolean boxed,
 			gint column_width, gint row_height)
 {
 	int i, x, y;
 	gint columns = 0;
-	PangoColor fg_color, bg_color;
+	PangoColor fg_color, bg_color, ul_color;
 	PangoColor *fg = &fg_color;
 	PangoColor *bg = &bg_color;
+	PangoColor *ul = &fg_color;
 
 	g_assert(n > 0);
 	_VTE_DEBUG_IF(VTE_DEBUG_CELLS) {
@@ -10675,6 +10907,10 @@ vte_terminal_draw_cells(VteTerminal *terminal,
 	bold = bold && terminal->pvt->allow_bold;
 	vte_terminal_resolve_color (terminal, fore, fg);
 	vte_terminal_resolve_color (terminal, back, bg);
+	if (underline_color != VTE_DEF_FG) {
+		vte_terminal_resolve_color (terminal, underline_color, &ul_color);
+		ul = &ul_color;
+	}
 
 	i = 0;
 	do {
@@ -10706,7 +10942,7 @@ vte_terminal_draw_cells(VteTerminal *terminal,
 	}
 
 	/* Draw whatever SFX are required. */
-	if (underline | strikethrough | hilite | boxed) {
+	if (underline | overline | strikethrough | hilite | boxed) {
 		i = 0;
 		do {
 			x = items[i].x;
@@ -10716,18 +10952,18 @@ vte_terminal_draw_cells(VteTerminal *terminal,
 			}
 			if (underline == 1) {
 				vte_terminal_draw_line(terminal,
-						fg,
+						ul,
 						x,
 						y + terminal->pvt->underline_position,
 						x + (columns * column_width) - 1,
 						y + terminal->pvt->underline_position + terminal->pvt->line_thickness - 1);
 			} else if (underline == 2) {
 				int ul_y = y + terminal->pvt->underline_position;
-				vte_terminal_draw_line(terminal, fg,
+				vte_terminal_draw_line(terminal, ul,
 						x, ul_y,
 						x + (columns * column_width) - 1,
 						ul_y + terminal->pvt->line_thickness - 1);
-				vte_terminal_draw_line(terminal, fg,
+				vte_terminal_draw_line(terminal, ul,
 						x, MIN(y + row_height - 1, ul_y + terminal->pvt->line_thickness + 1),
 						x + (columns * column_width) - 1,
 						MIN(y + row_height - 1, ul_y + 2 * terminal->pvt->line_thickness));
@@ -10737,7 +10973,29 @@ vte_terminal_draw_cells(VteTerminal *terminal,
 						y + terminal->pvt->inner_border.top + terminal->pvt->underline_position,
 						columns * column_width,
 						MAX(2, row_height - terminal->pvt->underline_position),
-						fg, VTE_DRAW_OPAQUE);
+						ul, VTE_DRAW_OPAQUE);
+			} else if (underline == 4) {
+				_vte_draw_dotted_underline(terminal->pvt->draw,
+						x + terminal->pvt->inner_border.left,
+						y + terminal->pvt->inner_border.top + terminal->pvt->underline_position,
+						columns * column_width,
+						(gint) MAX(1, terminal->pvt->line_thickness),
+						ul, VTE_DRAW_OPAQUE);
+			} else if (underline == 5) {
+				_vte_draw_dashed_underline(terminal->pvt->draw,
+						x + terminal->pvt->inner_border.left,
+						y + terminal->pvt->inner_border.top + terminal->pvt->underline_position,
+						columns * column_width,
+						(gint) MAX(1, terminal->pvt->line_thickness),
+						ul, VTE_DRAW_OPAQUE);
+			}
+			if (overline) {
+				vte_terminal_draw_line(terminal,
+						fg,
+						x,
+						y,
+						x + (columns * column_width) - 1,
+						y + terminal->pvt->line_thickness - 1);
 			}
 			if (strikethrough) {
 				vte_terminal_draw_line(terminal,
@@ -11024,6 +11282,8 @@ vte_terminal_draw_cells_with_attributes(VteTerminal *terminal,
 					cells[j].attr.bold,
 					cells[j].attr.standout,
 					cells[j].attr.underline,
+					cells[j].attr.underline_color,
+					cells[j].attr.overline,
 					cells[j].attr.strikethrough,
 					FALSE, FALSE, column_width, height);
 		j += g_unichar_to_utf8(items[i].c, scratch_buf);
@@ -11046,8 +11306,8 @@ vte_terminal_draw_rows(VteTerminal *terminal,
 	struct _vte_draw_text_request items[4*VTE_DRAW_MAX_LENGTH];
 	gint i, j, row, rows, x, y, end_column;
 	guint fore, nfore, back, nback;
-	guint underline, nunderline;
-	gboolean bold, nbold, italic, nitalic, hilite, nhilite,
+	guint underline, nunderline, underline_color, nunderline_color;
+	gboolean bold, nbold, italic, nitalic, overline, noverline, hilite, nhilite,
 		 selected, nselected, strikethrough, nstrikethrough;
 	guint item_count;
 	const VteCell *cell;
@@ -11181,7 +11441,10 @@ vte_terminal_draw_rows(VteTerminal *terminal,
 			while (cell->c == 0 || cell->attr.invisible ||
 					(cell->c == ' ' &&
 					 !cell->attr.underline &&
-					 !cell->attr.strikethrough) ||
+					 !cell->attr.overline &&
+					 !cell->attr.strikethrough &&
+					 !(terminal->pvt->hover_hyperlink_idx != 0 &&
+					   cell->attr.hyperlink_idx == terminal->pvt->hover_hyperlink_idx)) ||
 					cell->attr.fragment) {
 				if (++i >= end_column) {
 					goto fg_skip_row;
@@ -11195,18 +11458,20 @@ vte_terminal_draw_rows(VteTerminal *terminal,
 			selected = vte_cell_is_selected(terminal, i, row, NULL);
 			vte_terminal_determine_colors(terminal, cell, selected, &fore, &back);
 			underline = cell->attr.underline;
+			underline_color = cell->attr.underline_color;
+			overline = cell->attr.overline;
 			strikethrough = cell->attr.strikethrough;
 			bold = cell->attr.bold;
 			italic = cell->attr.standout;
-			if (terminal->pvt->show_match) {
+			hilite = (terminal->pvt->hover_hyperlink_idx != 0 &&
+				  cell->attr.hyperlink_idx == terminal->pvt->hover_hyperlink_idx);
+			if (!hilite && terminal->pvt->show_match) {
 				hilite = vte_cell_is_between(i, row,
 						terminal->pvt->match_start.col,
 						terminal->pvt->match_start.row,
 						terminal->pvt->match_end.col,
 						terminal->pvt->match_end.row,
 						TRUE);
-			} else {
-				hilite = FALSE;
 			}
 
 			items[0].c = cell->c;
@@ -11252,7 +11517,7 @@ vte_terminal_draw_rows(VteTerminal *terminal,
 						/* only break the run if we
 						 * are drawing attributes
 						 */
-						if (underline || strikethrough || hilite) {
+						if (underline || overline || strikethrough || hilite) {
 							break;
 						} else {
 							j++;
@@ -11297,13 +11562,22 @@ vte_terminal_draw_rows(VteTerminal *terminal,
 					if (nunderline != underline) {
 						break;
 					}
+					nunderline_color = cell->attr.underline_color;
+					if (nunderline_color != underline_color) {
+						break;
+					}
+					noverline = cell->attr.overline;
+					if (noverline != overline) {
+						break;
+					}
 					nstrikethrough = cell->attr.strikethrough;
 					if (nstrikethrough != strikethrough) {
 						break;
 					}
 					/* Break up matched/not-matched text. */
-					nhilite = FALSE;
-					if (terminal->pvt->show_match) {
+					nhilite = (terminal->pvt->hover_hyperlink_idx != 0 &&
+						   cell->attr.hyperlink_idx == terminal->pvt->hover_hyperlink_idx);
+					if (!nhilite && terminal->pvt->show_match) {
 						nhilite = vte_cell_is_between(j, row,
 								terminal->pvt->match_start.col,
 								terminal->pvt->match_start.row,
@@ -11357,6 +11631,7 @@ fg_draw:
 					item_count,
 					fore, back, FALSE, FALSE,
 					bold, italic, underline,
+					underline_color, overline,
 					strikethrough, hilite, FALSE,
 					column_width, row_height);
 			item_count = 1;
@@ -11591,6 +11866,8 @@ vte_terminal_paint_cursor(VteTerminal *terminal)
 								cell->attr.bold,
 								cell->attr.standout,
 								cell->attr.underline,
+								cell->attr.underline_color,
+								cell->attr.overline,
 								cell->attr.strikethrough,
 								hilite,
 								FALSE,
@@ -11685,6 +11962,8 @@ vte_terminal_paint_im_preedit_string(VteTerminal *terminal)
 						FALSE,
 						FALSE,
 						0,
+						VTE_DEF_FG,
+						FALSE,
 						FALSE,
 						FALSE,
 						TRUE,
@@ -14550,6 +14829,8 @@ vte_terminal_reset(VteTerminal *terminal,
 	/* vte_terminal_set_default_colors(terminal); */
 	/* Reset the default attributes.  Reset the alternate attribute because
 	 * it's not a real attribute, but we need to treat it as one here. */
+	pvt->current_hyperlink_idx = 0;
+	pvt->hover_hyperlink_idx = 0;
 	pvt->screen = &pvt->alternate_screen;
 	_vte_terminal_set_default_attributes(terminal);
 	pvt->screen = &pvt->normal_screen;

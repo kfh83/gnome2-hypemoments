@@ -149,6 +149,15 @@ _vte_unistr_get_base (vteunistr s)
 	return (gunichar) s;
 }
 
+gunichar
+_vte_unistr_get_last (vteunistr s)
+{
+	g_return_val_if_fail (s < unistr_next, s);
+	if (G_UNLIKELY (s >= VTE_UNISTR_START))
+		return DECOMP_FROM_UNISTR (s).suffix;
+	return (gunichar) s;
+}
+
 void
 _vte_unistr_append_to_string (vteunistr s, GString *gs)
 {

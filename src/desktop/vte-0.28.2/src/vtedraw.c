@@ -29,6 +29,12 @@
 #include "vte-private.h"
 
 #include <pango/pangocairo.h>
+#ifdef HAVE_FONTCONFIG
+#include <fontconfig/fontconfig.h>
+#endif
+#ifdef HAVE_PANGOFT2
+#include <pango/pangofc-fontmap.h>
+#endif
 
 
 /* Overview:
@@ -655,6 +661,32 @@ font_info_create_for_screen (GdkScreen                  *screen,
 					     desc, antialias, language, fontconfig_timestamp);
 }
 
+static void
+vte_draw_ensure_symbols_font (void)
+{
+#ifdef HAVE_FONTCONFIG
+	static gsize loaded = 0;
+	if (g_once_init_enter (&loaded)) {
+		const char *font_dir = g_getenv ("VTE_FONT_DIR");
+		char *font_path;
+		if (font_dir == NULL || font_dir[0] == '\0')
+			font_dir = VTE_FONTDIR;
+		font_path = g_build_filename (font_dir, "SymbolsNerdFontMono-Regular.ttf", NULL);
+		if (g_file_test (font_path, G_FILE_TEST_IS_REGULAR)) {
+			if (FcConfigAppFontAddFile (NULL, (const FcChar8 *) font_path)) {
+#ifdef HAVE_PANGOFT2
+				PangoFontMap *fm = pango_cairo_font_map_get_default ();
+				if (PANGO_IS_FC_FONT_MAP (fm))
+					pango_fc_font_map_config_changed (PANGO_FC_FONT_MAP (fm));
+#endif
+			}
+		}
+		g_free (font_path);
+		g_once_init_leave (&loaded, 1);
+	}
+#endif
+}
+
 static struct font_info *
 font_info_create_for_widget (GtkWidget                  *widget,
 			     const PangoFontDescription *desc,
@@ -662,6 +694,22 @@ font_info_create_for_widget (GtkWidget                  *widget,
 {
 	GdkScreen *screen = gtk_widget_get_screen (widget);
 	PangoLanguage *language = pango_context_get_language (gtk_widget_get_pango_context (widget));
+	struct font_info *info;
+
+	vte_draw_ensure_symbols_font ();
+
+	if (desc != NULL) {
+		const char *fam = pango_font_description_get_family (desc);
+		if (fam != NULL && strstr (fam, "Symbols Nerd Font") == NULL) {
+			PangoFontDescription *copy = pango_font_description_copy (desc);
+			char *combined = g_strconcat (fam, ", Symbols Nerd Font Mono", NULL);
+			pango_font_description_set_family (copy, combined);
+			g_free (combined);
+			info = font_info_create_for_screen (screen, copy, antialias, language);
+			pango_font_description_free (copy);
+			return info;
+		}
+	}
 
 	return font_info_create_for_screen (screen, desc, antialias, language);
 }
@@ -1264,6 +1312,52 @@ _vte_draw_curly_underline (struct _vte_draw *draw,
 		cur_x = next_x;
 		dir = -dir;
 	}
+	cairo_stroke (draw->cr);
+	cairo_restore (draw->cr);
+}
+
+void
+_vte_draw_dotted_underline (struct _vte_draw *draw,
+			    gint x, gint y, gint width, gint thickness,
+			    const PangoColor *color, guchar alpha)
+{
+	double dashes[2] = { MAX (1.0, (double) thickness), MAX (2.0, (double) thickness * 2.0) };
+	double lw = MAX (1.0, (double) thickness);
+
+	g_return_if_fail (draw->started);
+	if (width <= 0)
+		return;
+
+	cairo_save (draw->cr);
+	cairo_set_operator (draw->cr, CAIRO_OPERATOR_OVER);
+	set_source_color_alpha (draw->cr, color, alpha);
+	cairo_set_line_width (draw->cr, lw);
+	cairo_set_dash (draw->cr, dashes, 2, 0.0);
+	cairo_move_to (draw->cr, x, y + lw * 0.5);
+	cairo_line_to (draw->cr, x + width, y + lw * 0.5);
+	cairo_stroke (draw->cr);
+	cairo_restore (draw->cr);
+}
+
+void
+_vte_draw_dashed_underline (struct _vte_draw *draw,
+			    gint x, gint y, gint width, gint thickness,
+			    const PangoColor *color, guchar alpha)
+{
+	double dashes[2] = { MAX (4.0, (double) thickness * 4.0), MAX (3.0, (double) thickness * 3.0) };
+	double lw = MAX (1.0, (double) thickness);
+
+	g_return_if_fail (draw->started);
+	if (width <= 0)
+		return;
+
+	cairo_save (draw->cr);
+	cairo_set_operator (draw->cr, CAIRO_OPERATOR_OVER);
+	set_source_color_alpha (draw->cr, color, alpha);
+	cairo_set_line_width (draw->cr, lw);
+	cairo_set_dash (draw->cr, dashes, 2, 0.0);
+	cairo_move_to (draw->cr, x, y + lw * 0.5);
+	cairo_line_to (draw->cr, x + width, y + lw * 0.5);
 	cairo_stroke (draw->cr);
 	cairo_restore (draw->cr);
 }

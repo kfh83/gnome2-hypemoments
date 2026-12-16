@@ -308,6 +308,11 @@ struct _VteTerminalPrivate {
 	gboolean synchronized_output;    /* DEC mode 2026 */
 	guint sync_output_timeout_tag;
 	VteImageStore *image_store;
+
+	/* OSC 8 explicit hyperlinks. */
+	GPtrArray *hyperlinks;           /* 0-based -> index = idx - 1; elements are VteHyperlinkEntry* */
+	guint32 current_hyperlink_idx;   /* 0 = none */
+	guint32 hover_hyperlink_idx;     /* 0 = none */
 	guint mouse_last_button;
 	long mouse_last_x, mouse_last_y;
 	gboolean mouse_autohide;
@@ -348,7 +353,8 @@ struct _VteTerminalPrivate {
 	gboolean mouse_cursor_visible;
 	GdkCursor *mouse_default_cursor,
 		  *mouse_mousing_cursor,
-		  *mouse_inviso_cursor;
+		  *mouse_inviso_cursor,
+		  *hyperlink_cursor;
 
 	/* Input method support. */
 	GtkIMContext *im_context;

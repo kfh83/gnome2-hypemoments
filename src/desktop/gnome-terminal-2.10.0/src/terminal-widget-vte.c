@@ -225,6 +225,15 @@ terminal_widget_check_match (GtkWidget *widget,
                              int       *flavor)
 {
   VteData *data = g_object_get_data (G_OBJECT (widget), "terminal-widget-data");
+  char *hyperlink;
+
+  hyperlink = vte_terminal_hyperlink_check_at (VTE_TERMINAL (widget), column, row);
+  if (hyperlink != NULL)
+    {
+      if (flavor)
+        *flavor = 0; /* FLAVOR_AS_IS */
+      return hyperlink;
+    }
 
   return check_match (widget, data->url_tags, column, row, flavor);
 }

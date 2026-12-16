@@ -245,6 +245,12 @@ test_decscusr_and_da1 (void)
 	feed_and_pump (term, "\033[c", -1);
 	g_assert_cmpstr (replies->str, ==, "\033[?62;4;9;22c");
 
+	/* XTVERSION (CSI > q) must reply DCS > | vte-gnome2 ... ST */
+	g_string_truncate (replies, 0);
+	feed_and_pump (term, "\033[>q", -1);
+	g_assert_true (g_str_has_prefix (replies->str, "\033P>|vte-gnome2 "));
+	g_assert_true (g_str_has_suffix (replies->str, "\033\\"));
+
 	g_string_free (replies, TRUE);
 	gtk_widget_destroy (win);
 	pump_events ();
@@ -276,6 +282,15 @@ test_unicode_fe0f_and_emoji (void)
 	feed_and_pump (term, "\xf0\x9f\x9a\x80", -1);
 	vte_terminal_get_cursor_position (VTE_TERMINAL (term), &col, &row);
 	g_assert_cmpint (col, ==, 4);
+
+	/* terminal-test.sh emoji row: |👍|👍🏽|🇬🇧|👨‍👩‍👧| must match |..|..|..|..| (13 cols) */
+	feed_and_pump (term,
+		"\r\n|\xf0\x9f\x91\x8d|\xf0\x9f\x91\x8d\xf0\x9f\x8f\xbd"
+		"|\xf0\x9f\x87\xac\xf0\x9f\x87\xa7"
+		"|\xf0\x9f\x91\xa8\xe2\x80\x8d\xf0\x9f\x91\xa9\xe2\x80\x8d\xf0\x9f\x91\xa7|",
+		-1);
+	vte_terminal_get_cursor_position (VTE_TERMINAL (term), &col, &row);
+	g_assert_cmpint (col, ==, 13);
 
 	gtk_widget_destroy (win);
 	pump_events ();
@@ -367,6 +382,72 @@ test_focus_reporting_1004 (void)
 	pump_events ();
 }
 
+static void
+test_osc8_hyperlinks_and_underline_styles (void)
+{
+	GtkWidget *win = NULL;
+	GtkWidget *term = create_terminal (&win);
+	char *uri;
+
+	/* OSC 8 hyperlink with SGR reset inside (SGR 0 must NOT end the link) */
+	feed_and_pump (term,
+		"X"
+		"\033]8;;https://terminal.ninja/tools/terminal-test/\033\\"
+		"\033[32mthe \033[0mmatrix"
+		"\033]8;;\033\\"
+		"Y\r\n"
+		"\033[53moverline\033[55m "
+		"\033[4:4m\033[58:2::255:0:0mdotted\033[0m "
+		"\033[4:5m\033[58;2;0;255;0mdashed\033[0m",
+		-1);
+
+	/* Col 0 ('X') is not a link */
+	uri = vte_terminal_hyperlink_check_at (VTE_TERMINAL (term), 0, 0);
+	g_assert_null (uri);
+
+	/* Col 1 ('t') and col 6 ('m', after SGR 0) both have the link URI */
+	uri = vte_terminal_hyperlink_check_at (VTE_TERMINAL (term), 1, 0);
+	g_assert_cmpstr (uri, ==, "https://terminal.ninja/tools/terminal-test/");
+	g_free (uri);
+
+	uri = vte_terminal_hyperlink_check_at (VTE_TERMINAL (term), 6, 0);
+	g_assert_cmpstr (uri, ==, "https://terminal.ninja/tools/terminal-test/");
+	g_free (uri);
+
+	/* Col 11 ('Y') is after closing OSC 8 -> not a link */
+	uri = vte_terminal_hyperlink_check_at (VTE_TERMINAL (term), 11, 0);
+	g_assert_null (uri);
+
+	gtk_widget_destroy (win);
+	pump_events ();
+}
+
+static void
+test_nerd_font_glyphs (void)
+{
+	GtkWidget *win = NULL;
+	GtkWidget *term = create_terminal (&win);
+	PangoContext *ctx;
+	PangoLayout *layout;
+	PangoFontDescription *desc;
+	const char *icons = "\xee\x82\xa0\xee\x82\xb0\xef\x82\x9b\xee\x9c\xbc\xee\x9e\xa8\xef\x85\xb9";
+
+	/* Realizing the VteTerminal loads SymbolsNerdFontMono-Regular.ttf */
+	feed_and_pump (term, icons, -1);
+
+	ctx = gtk_widget_get_pango_context (term);
+	layout = pango_layout_new (ctx);
+	desc = pango_font_description_from_string ("Monospace, Symbols Nerd Font Mono 10");
+	pango_layout_set_font_description (layout, desc);
+	pango_layout_set_text (layout, icons, -1);
+	g_assert_cmpint (pango_layout_get_unknown_glyphs_count (layout), ==, 0);
+
+	pango_font_description_free (desc);
+	g_object_unref (layout);
+	gtk_widget_destroy (win);
+	pump_events ();
+}
+
 int
 main (int argc, char **argv)
 {
@@ -380,6 +461,8 @@ main (int argc, char **argv)
 	g_test_add_func ("/vte/unicode-fe0f-emoji", test_unicode_fe0f_and_emoji);
 	g_test_add_func ("/vte/images", test_images_sixel_kitty_iterm2);
 	g_test_add_func ("/vte/focus-1004", test_focus_reporting_1004);
+	g_test_add_func ("/vte/osc8-hyperlinks", test_osc8_hyperlinks_and_underline_styles);
+	g_test_add_func ("/vte/nerd-font-glyphs", test_nerd_font_glyphs);
 
 	return g_test_run ();
 }

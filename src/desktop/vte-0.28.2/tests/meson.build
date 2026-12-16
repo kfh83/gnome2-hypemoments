@@ -8,6 +8,7 @@ test('modern', with_display,
 	env: {
 		'LC_ALL': 'C.UTF-8',
 		'VTE_TERMCAP_DIR': join_paths(meson.project_build_root(), 'termcaps'),
+		'VTE_FONT_DIR': join_paths(meson.project_source_root(), 'fonts'),
 	},
 	timeout: 30,
 )

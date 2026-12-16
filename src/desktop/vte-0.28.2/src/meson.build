@@ -113,10 +113,17 @@ vte_c_args = [
 	'-DLIBEXECDIR="@0@"'.format(libexecdir),
 	'-DLOCALEDIR="@0@"'.format(localedir),
 	'-DTERMCAPDIR="@0@"'.format(termcapdir),
+	'-DVTE_FONTDIR="@0@"'.format(fontdir),
 	'-DVTE_COMPILATION',
 ]
 
 vte_deps = [glib_dep, gtk_dep, pango_dep, cairo_dep, x11_dep, m_dep]
+if fontconfig_dep.found()
+	vte_deps += fontconfig_dep
+endif
+if pangoft2_dep.found()
+	vte_deps += pangoft2_dep
+endif
 if curses_dep.found()
 	vte_deps += curses_dep
 endif

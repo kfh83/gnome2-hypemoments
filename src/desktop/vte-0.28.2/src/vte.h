@@ -494,6 +494,7 @@ glong vte_terminal_get_char_width(VteTerminal *terminal);
 glong vte_terminal_get_char_height(VteTerminal *terminal);
 glong vte_terminal_get_row_count(VteTerminal *terminal);
 guint vte_terminal_get_image_count(VteTerminal *terminal);
+char *vte_terminal_hyperlink_check_at(VteTerminal *terminal, glong column, glong row);
 glong vte_terminal_get_column_count(VteTerminal *terminal);
 const char *vte_terminal_get_window_title(VteTerminal *terminal);
 const char *vte_terminal_get_icon_title(VteTerminal *terminal);

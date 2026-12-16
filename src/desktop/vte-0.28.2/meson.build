@@ -20,6 +20,7 @@ libexecdir = prefix / get_option('libexecdir')
 localedir = prefix / get_option('localedir')
 install_rpath = prefix in ['/usr', '/usr/local'] ? '' : libdir
 termcapdir = datadir / 'vte-gnome2/termcap'
+fontdir = datadir / 'vte-gnome2/fonts'
 
 add_project_arguments(
 	cc.get_supported_arguments(
@@ -39,6 +40,8 @@ glib_dep = [
 ]
 gtk_dep = dependency('gtk+-2.0', version: '>= 2.24', include_type: 'system')
 pango_dep = dependency('pango', version: '>= 1.22', include_type: 'system')
+pangoft2_dep = dependency('pangoft2', version: '>= 1.22', include_type: 'system', required: false)
+fontconfig_dep = dependency('fontconfig', include_type: 'system', required: false)
 cairo_dep = dependency('cairo', include_type: 'system')
 x11_dep = dependency('x11')
 m_dep = cc.find_library('m', required: false)
@@ -69,6 +72,12 @@ config.set_quoted('VTE_DEFAULT_EMULATION', 'xterm-256color')
 config.set('GDK_MULTIHEAD_SAFE', 1)
 config.set('_GNU_SOURCE', 1)
 config.set('STDC_HEADERS', 1)
+if fontconfig_dep.found()
+	config.set('HAVE_FONTCONFIG', 1)
+endif
+if pangoft2_dep.found()
+	config.set('HAVE_PANGOFT2', 1)
+endif
 
 foreach hdr : [
 	'sys/select.h',
@@ -136,5 +145,6 @@ with_display = find_program('with-display', 'with_display.py', dirs: tools_dir)
 
 subdir('src')
 subdir('termcaps')
+subdir('fonts')
 subdir('po')
 subdir('tests')

@@ -117,6 +117,12 @@ void _vte_draw_draw_rectangle(struct _vte_draw *draw,
 void _vte_draw_curly_underline(struct _vte_draw *draw,
 			       gint x, gint y, gint width, gint height,
 			       const PangoColor *color, guchar alpha);
+void _vte_draw_dotted_underline(struct _vte_draw *draw,
+				gint x, gint y, gint width, gint thickness,
+				const PangoColor *color, guchar alpha);
+void _vte_draw_dashed_underline(struct _vte_draw *draw,
+				gint x, gint y, gint width, gint thickness,
+				const PangoColor *color, guchar alpha);
 void _vte_draw_surface(struct _vte_draw *draw,
 		       cairo_surface_t *surface,
 		       gint x, gint y, gint width, gint height);

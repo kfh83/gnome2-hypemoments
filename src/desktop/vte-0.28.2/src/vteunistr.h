@@ -60,6 +60,9 @@ _vte_unistr_append_unichar (vteunistr s, gunichar c);
 gunichar
 _vte_unistr_get_base (vteunistr s);
 
+gunichar
+_vte_unistr_get_last (vteunistr s);
+
 /**
  * _vte_unistr_append_to_string:
  * @s: a #vteunistr

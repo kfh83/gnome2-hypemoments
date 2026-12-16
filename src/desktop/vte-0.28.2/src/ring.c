@@ -67,7 +67,7 @@ _vte_ring_init (VteRing *ring, gulong max_rows)
 	ring->row_stream = _vte_file_stream_new ();
 
 	ring->last_attr.text_offset = 0;
-	ring->last_attr.attr.i = basic_cell.i.attr;
+	ring->last_attr.attr.s = basic_cell.cell.attr;
 	ring->utf8_buffer = g_string_sized_new (128);
 
 	_vte_row_data_init (&ring->cached_row);
@@ -144,7 +144,8 @@ _vte_ring_freeze_row (VteRing *ring, gulong position, const VteRowData *row)
 		attr.s = cell->attr;
 		if (G_LIKELY (!attr.s.fragment)) {
 
-			if (ring->last_attr.attr.i != attr.i) {
+			if (ring->last_attr.attr.w.lo != attr.w.lo ||
+			    ring->last_attr.attr.w.hi != attr.w.hi) {
 				ring->last_attr.text_offset = record.text_offset + buffer->len;
 				_vte_stream_append (ring->attr_stream, (const char *) &ring->last_attr, sizeof (ring->last_attr));
 				if (!buffer->len)
@@ -254,7 +255,7 @@ _vte_ring_thaw_row (VteRing *ring, gulong position, VteRowData *row, gboolean do
 		if (records[0].text_offset < ring->last_attr.text_offset)
 			if (!_vte_stream_read (ring->attr_stream, records[0].attr_offset, (char *) &ring->last_attr, sizeof (ring->last_attr))) {
 				ring->last_attr.text_offset = 0;
-				ring->last_attr.attr.i = basic_cell.i.attr;
+				ring->last_attr.attr.s = basic_cell.cell.attr;
 			}
 		_vte_stream_truncate (ring->row_stream, position * sizeof (record));
 		_vte_stream_truncate (ring->attr_stream, records[0].attr_offset);
@@ -272,7 +273,7 @@ _vte_ring_reset_streams (VteRing *ring, gulong position)
 	_vte_stream_reset (ring->attr_stream, 0);
 
 	ring->last_attr.text_offset = 0;
-	ring->last_attr.attr.i = basic_cell.i.attr;
+	ring->last_attr.attr.s = basic_cell.cell.attr;
 
 	ring->last_page = position;
 }

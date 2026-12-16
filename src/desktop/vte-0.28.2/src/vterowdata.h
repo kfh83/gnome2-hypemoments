@@ -64,22 +64,31 @@ typedef struct _VteCellAttr {
 	guint64 back: 25;	/* Palette index or VTE_COLOR_ENCODE_RGB() */
 
 	guint64 standout: 1;	/* Italic (SGR 3) */
-	guint64 underline: 2;	/* 0=none, 1=single, 2=double, 3=curly */
+	guint64 underline: 3;	/* 0=none, 1=single, 2=double, 3=curly, 4=dotted, 5=dashed */
 	guint64 strikethrough: 1;
 
 	guint64 reverse: 1;
 	guint64 blink: 1;
 	guint64 half: 1;
 
-	guint64 invisible: 1;
+	/* 64 bits exact in first word */
 
-	/* 64 bits exact */
+	guint64 invisible: 1;
+	guint64 overline: 1;		/* SGR 53/55 */
+	guint64 underline_color: 25;	/* VTE_DEF_FG = use cell fg, else palette or RGB */
+	guint64 hyperlink_idx: 24;	/* 0 = none, 1..N = OSC 8 hyperlink index */
+	guint64 unused: 13;
+
+	/* 64 bits exact in second word */
 } VteCellAttr;
-G_STATIC_ASSERT (sizeof (VteCellAttr) == 8);
+G_STATIC_ASSERT (sizeof (VteCellAttr) == 16);
 
 typedef union _VteIntCellAttr {
 	VteCellAttr s;
-	guint64 i;
+	struct {
+		guint64 lo;
+		guint64 hi;
+	} w;
 } VteIntCellAttr;
 G_STATIC_ASSERT (sizeof (VteCellAttr) == sizeof (VteIntCellAttr));
 
@@ -91,13 +100,14 @@ typedef struct _VteCell {
 	vteunistr c;
 	VteCellAttr attr;
 } VteCell;
-G_STATIC_ASSERT (sizeof (VteCell) == 16);
+G_STATIC_ASSERT (sizeof (VteCell) == 24);
 
 typedef union _VteIntCell {
 	VteCell cell;
 	struct {
 		guint32 c;
-		guint64 attr;
+		guint64 attr_lo;
+		guint64 attr_hi;
 	} i;
 } VteIntCell;
 G_STATIC_ASSERT (sizeof (VteCell) == sizeof (VteIntCell));
@@ -120,7 +130,11 @@ static const VteIntCell basic_cell = {
 			0, /* blink */
 			0, /* half */
 
-			0  /* invisible */
+			0, /* invisible */
+			0, /* overline */
+			VTE_DEF_FG, /* underline_color */
+			0, /* hyperlink_idx */
+			0  /* unused */
 		}
 	}
 };

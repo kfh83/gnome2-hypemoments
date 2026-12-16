@@ -2391,18 +2391,17 @@ vte_sequence_handler_character_attributes (VteTerminal *terminal, GValueArray *p
 					long style = g_value_get_long (g_value_array_get_nth (sub, 1));
 					if (style <= 0)
 						terminal->pvt->screen->defaults.attr.underline = 0;
-					else if (style == 2)
-						terminal->pvt->screen->defaults.attr.underline = 2;
-					else if (style == 3)
-						terminal->pvt->screen->defaults.attr.underline = 3;
+					else if (style >= 1 && style <= 5)
+						terminal->pvt->screen->defaults.attr.underline = (guint64) style;
 					else
 						terminal->pvt->screen->defaults.attr.underline = 1;
 				} else if (head == 38 && vte_parse_sgr_extended_color_subparams (sub, &color)) {
 					terminal->pvt->screen->defaults.attr.fore = color;
 				} else if (head == 48 && vte_parse_sgr_extended_color_subparams (sub, &color)) {
 					terminal->pvt->screen->defaults.attr.back = color;
+				} else if (head == 58 && vte_parse_sgr_extended_color_subparams (sub, &color)) {
+					terminal->pvt->screen->defaults.attr.underline_color = color;
 				}
-				/* 58:... underline color is cleanly consumed above. */
 			}
 			continue;
 		}
@@ -2511,16 +2510,25 @@ vte_sequence_handler_character_attributes (VteTerminal *terminal, GValueArray *p
 			/* default background */
 			terminal->pvt->screen->defaults.attr.back = VTE_DEF_BG;
 			break;
+		case 53: /* Overline on. */
+			terminal->pvt->screen->defaults.attr.overline = 1;
+			break;
+		case 55: /* Overline off. */
+			terminal->pvt->screen->defaults.attr.overline = 0;
+			break;
 		case 58:
 		{
-			/* Underline color: consume sub-arguments cleanly. */
+			/* Underline color (256-color or 24-bit RGB). */
 			gboolean ok = FALSE;
 			guint color = 0;
 			i += vte_parse_sgr_extended_color_semicolon (params, i, &ok, &color);
+			if (ok)
+				terminal->pvt->screen->defaults.attr.underline_color = color;
 			break;
 		}
 		case 59:
-			/* Default underline color. */
+			/* Default underline color (inherit foreground). */
+			terminal->pvt->screen->defaults.attr.underline_color = VTE_DEF_FG;
 			break;
 		case 90:
 		case 91:
