@@ -537,6 +537,13 @@ COMPONENTS: Tuple[Component, ...] = (
         ("GConf", "ORBit2", "gnome-vfs", "libbonobo", "libbonoboui", "libglade", "libgnome", "libgnomeui", "scrollkeeper"),
     ),
     Component(
+        "sound-juicer",
+        "Sound Juicer CD Ripper",
+        "media",
+        "Audio CD extractor using GStreamer 1.0 and GNOME audio profiles.",
+        ("GConf", "gnome-media", "gnome-vfs", "libglade", "libgnome", "libgnomeui", "nautilus-cd-burner", "scrollkeeper"),
+    ),
+    Component(
         "gnome-games",
         "GNOME Games",
         "media",

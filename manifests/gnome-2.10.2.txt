@@ -57,6 +57,7 @@ bd5992ab97ae7da9dafce67a58513580831bb1f8ab61e00daed8c12cd7d7dc3f desktop https:/
 fea8cee1199927b53ad39b9f0c30d1e31dccc3246eb0425cbad1b013892a51b7 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/nautilus-cd-burner-2.10.2.tar.bz2
 7faf1c10aaa198a1acacd3eb12979a2ea0730a0aa98d28f3c673a7f78b8dbda1 desktop https://download.gnome.org/sources/rhythmbox/0.8/rhythmbox-0.8.8.tar.bz2
 ece1987169d136aa148dc02f1e4784cbe5d1a21cf6725039547f1417e4ebc122 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/scrollkeeper-0.3.14.tar.bz2
+420e6d45383d55ce8d3abb25e0cbcaf51269989a262ec30dc42d0e187f0260c5 desktop https://download.gnome.org/sources/sound-juicer/2.10/sound-juicer-2.10.1.tar.bz2
 bd341e9c03a8d35f8f6cc1fde179cdb363f7007259604824fdf7fb5b40c0477a desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/system-tools-backends-1.2.0.tar.bz2
 c11afe6b73e7a8ec7fd73610b8fbeac290653e4bea9c5af1625ddd40034c8981 desktop https://download.gnome.org/sources/totem/1.0/totem-1.0.5.tar.bz2
 c27c0c95f0a40b727ea5a5405ebf1595ce2731fc18f8f6d033de08b618759e71 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/vino-2.10.0.tar.bz2

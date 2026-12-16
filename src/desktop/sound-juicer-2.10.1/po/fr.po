@@ -1,0 +1,927 @@
+# French translation of sound-juicer.
+# Copyright (C) 2003-2004 Free Software Foundation, Inc.
+# This file is distributed under the same license as the sound-juicer package.
+#
+# maintainer: Jean-Michel Ardantz <jmardantz@ifrance.com>, 2003.
+# Yann Laviolette <yann_laviolette@gnome.org>, 2003.
+# Christophe Merlet (RedFox) <redfox@redfoxcenter.org>, 2003-2004.
+# Christophe Fergeau  <teuf@gnome.org>, 2004
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: sound-juicer 2.9.91\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-19 21:43+0100\n"
+"PO-Revision-Date: 2005-02-19 21:20+0100\n"
+"Last-Translator: Christophe Fergeau <teuf@gnome.org>\n"
+"Language-Team: GNOME French Team <gnomefr@traduc.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data/sound-juicer.desktop.in.h:1
+msgid "Extract music from your CDs"
+msgstr "Extrait la musique de vos CDs audio"
+
+#: data/sound-juicer.desktop.in.h:2
+msgid "Sound Juicer CD Ripper"
+msgstr "Extracteur de CDs audio Sound Juicer"
+
+#: data/sound-juicer.glade.h:1
+msgid "<b>Album Progress</b>"
+msgstr "<b>Progression de l'album</b>"
+
+#: data/sound-juicer.glade.h:2
+msgid "<b>Artist:</b>"
+msgstr "<b>Artiste :</b>"
+
+#: data/sound-juicer.glade.h:3
+msgid "<b>Device</b>"
+msgstr "<b>Périphérique</b>"
+
+#: data/sound-juicer.glade.h:4
+msgid "<b>Duration:</b>"
+msgstr "<b>Durée :</b>"
+
+#: data/sound-juicer.glade.h:5
+msgid "<b>Format</b>"
+msgstr "<b>Format</b>"
+
+#: data/sound-juicer.glade.h:6
+msgid "<b>Genre:</b>"
+msgstr "<b>Genre :</b>"
+
+#: data/sound-juicer.glade.h:7
+msgid "<b>Music Folder</b>"
+msgstr "<b>Dossier de musique</b>"
+
+#: data/sound-juicer.glade.h:8
+msgid "<b>Title:</b>"
+msgstr "<b>Titre :</b>"
+
+#: data/sound-juicer.glade.h:9
+msgid "<b>Track Names</b>"
+msgstr "<b>Nom des pistes</b>"
+
+#: data/sound-juicer.glade.h:10
+msgid "<b>Track Progress</b>"
+msgstr "<b>Progression de la piste</b>"
+
+#: data/sound-juicer.glade.h:11
+msgid "<i>path_example_label</i>"
+msgstr "<i>path_example_label</i>"
+
+#: data/sound-juicer.glade.h:12
+msgid "CD _drive:"
+msgstr "_Lecteur CD :"
+
+#: data/sound-juicer.glade.h:13
+msgid "E_ject"
+msgstr "É_jecter"
+
+#: data/sound-juicer.glade.h:14
+msgid "E_xtract"
+msgstr "E_xtraire"
+
+#: data/sound-juicer.glade.h:15
+msgid "Estimated time left:"
+msgstr "Temps restant estimé :"
+
+#: data/sound-juicer.glade.h:16
+msgid "Example Path:"
+msgstr "Exemple de chemin :"
+
+#: data/sound-juicer.glade.h:17
+msgid "File _name:"
+msgstr "_Nom du fichier :"
+
+#: data/sound-juicer.glade.h:18
+msgid "Folder hie_rarchy:"
+msgstr "A_rborescence des dossiers :"
+
+#: data/sound-juicer.glade.h:19
+msgid "Multiple Albums Found"
+msgstr "Plusieurs albums trouvés"
+
+#: data/sound-juicer.glade.h:20
+msgid "O_utput:"
+msgstr "_Sortie :"
+
+#: data/sound-juicer.glade.h:21
+msgid "Preferences"
+msgstr "Préférences"
+
+#: data/sound-juicer.glade.h:22
+msgid "Progress"
+msgstr "Progression"
+
+#: data/sound-juicer.glade.h:23
+msgid "Select A Folder"
+msgstr "Sélectionnez un dossier"
+
+#: data/sound-juicer.glade.h:24 src/sj-about.c:52 src/sj-extractor.c:444
+#: src/sj-main.c:936
+msgid "Sound Juicer"
+msgstr "Sound Juicer"
+
+#: data/sound-juicer.glade.h:25
+msgid ""
+"This CD could be more than one album. Please select which album it is below "
+"and press <i>Continue</i>."
+msgstr ""
+"Ce CD audio contient plus d'un album. Veuillez sélectionner l'album ci-"
+"dessous et presser le bouton <i>Continuer</i>."
+
+#: data/sound-juicer.glade.h:26
+msgid "Unknown"
+msgstr "Inconnu"
+
+#: data/sound-juicer.glade.h:27
+msgid "_CD"
+msgstr "_CD Audio"
+
+#: data/sound-juicer.glade.h:28
+msgid "_Contents"
+msgstr "_Sommaire"
+
+#: data/sound-juicer.glade.h:29 src/sj-main.c:147
+msgid "_Continue"
+msgstr "_Continuer"
+
+#: data/sound-juicer.glade.h:30
+msgid "_Deselect All"
+msgstr "_Désélectionner tout"
+
+#: data/sound-juicer.glade.h:31
+msgid "_Edit"
+msgstr "_Édition"
+
+#: data/sound-juicer.glade.h:32
+msgid "_Eject when finished"
+msgstr "É_jecter à la fin"
+
+#: data/sound-juicer.glade.h:33
+msgid "_Extract"
+msgstr "E_xtraire"
+
+#: data/sound-juicer.glade.h:34
+msgid "_Folder:"
+msgstr "_Dossier :"
+
+#: data/sound-juicer.glade.h:35
+msgid "_Help"
+msgstr "_Aide"
+
+#: data/sound-juicer.glade.h:36
+msgid "_Re-read"
+msgstr "_Relire"
+
+#: data/sound-juicer.glade.h:37
+msgid "_Select All"
+msgstr "_Sélectionner tout"
+
+#: data/sound-juicer.glade.h:38
+msgid "_Strip special characters"
+msgstr "Enlever les caractères _spéciaux"
+
+#: data/sound-juicer.glade.h:39
+msgid "label"
+msgstr "étiquette"
+
+#: data/sound-juicer.schemas.in.h:2
+#, no-c-format
+msgid ""
+"%at -- album title %aT -- album title (lowercase) %aa -- album artist %aA -- "
+"album artist (lowercase) %tt -- track title %tT -- track title (lowercase) %"
+"ta -- track artist %tA -- track artist (lowercase)"
+msgstr ""
+"%at -- titre de l'album %aT -- titre de l'album (minuscule) %aa -- artiste "
+"de l'album %aA -- artiste de l'album (minuscule) %tt -- titre de la piste %"
+"tT -- titre de la piste (minuscule) %ta -- artiste de la piste %tA -- "
+"artiste de la piste (minuscule)"
+
+#: data/sound-juicer.schemas.in.h:3
+msgid "Audio Profile to encode with"
+msgstr "Profil audio pour encoder"
+
+#: data/sound-juicer.schemas.in.h:5
+#, no-c-format
+msgid ""
+"Do not specify an extension. %at -- album title %aT -- album title "
+"(lowercase) %aa -- album artist %aA -- album artist (lowercase) %tn -- track "
+"number (i.e 8) %tN -- track number, zero padded (i.e 08) %tt -- track title %"
+"tT -- track title (lowercase) %ta -- track artist %tA -- track artist "
+"(lowercase)"
+msgstr ""
+"Ne spécifiez pas d'extensions. %at -- titre de l'album %aT -- titre de "
+"l'album (minuscule) %aa -- artiste de l'album %aA -- artiste de l'album "
+"(minuscule) %tn -- numéro de la piste (ex : 8) %tN -- numéro de la piste, "
+"précédé par des zéros (ex : 08) %tt -- titre de la piste %tT -- titre de la "
+"piste (minuscule) %ta -- artiste de la piste %tA -- artiste de la piste "
+"(minuscule)"
+
+#: data/sound-juicer.schemas.in.h:6
+msgid ""
+"If enabled, special characters such as space, wildcards and backslashes will "
+"be removed from the output filename."
+msgstr ""
+"Si l'option est sélectionnée, les caractères spéciaux tels que les espaces, "
+"les caractères * ? \\ seront supprimés du nom du fichier de destination."
+
+#: data/sound-juicer.schemas.in.h:7
+msgid "If specified, this value will override the default MusicBrainz server."
+msgstr ""
+"Si cette valeur est définie, elle sera utilisée à la place du serveur "
+"MusicBrainz par défaut."
+
+#: data/sound-juicer.schemas.in.h:8
+msgid "If to strip special characters from filenames"
+msgstr "Enlever les caractères spéciaux des noms de fichiers"
+
+#: data/sound-juicer.schemas.in.h:9
+msgid ""
+"Paranoia mode, 3 settings: 0 (no paranoia), 4 (cdda2wav-style overlap "
+"checking) and 255 (full paranoia)"
+msgstr ""
+"Mode de cdparanoia, 3 possibilités: 0 (aucun test), 4 (test de recouvrement "
+"de type cdda2wav) et 255 (test complet)"
+
+#: data/sound-juicer.schemas.in.h:10
+msgid "The GNOME Audio Profile to encode the audio with."
+msgstr "Le profil audio GNOME avec lequel sera codé le fichier son"
+
+#: data/sound-juicer.schemas.in.h:11
+msgid "The MusicBrainz server to use"
+msgstr "Serveur MusicBrainz à utiliser"
+
+#: data/sound-juicer.schemas.in.h:12
+msgid "The directory structure for the files"
+msgstr "La structure de dossiers pour les fichiers"
+
+#: data/sound-juicer.schemas.in.h:13
+msgid "The name pattern for files"
+msgstr "Le modèle de nom pour les fichiers"
+
+#: data/sound-juicer.schemas.in.h:14
+msgid "The paranoia mode to use"
+msgstr "Le mode de CDParanoia à utiliser"
+
+#: data/sound-juicer.schemas.in.h:15
+msgid "Whether to eject the CD when finished extracting."
+msgstr "Indique si il faut éjecter le CD à la fin de l'extraction."
+
+#: src/sj-about.c:53
+msgid "An Audio CD Extractor"
+msgstr "Un extracteur de CDs audio"
+
+#.
+#. * Note to translators: put here your name and email so it will show
+#. * up in the "about" box
+#.
+#: src/sj-about.c:62
+msgid "translator-credits"
+msgstr ""
+"Mainteneur :\n"
+"Jean-Michel Ardantz <jmardantz@ifrance.com>\n"
+"\n"
+"Contributeurs :\n"
+"Yann Laviolette <yann_laviolette@gnome.org>\n"
+"Christophe Merlet (RedFox) <redfox@redfoxcenter.org>"
+
+#: src/sj-extracting.c:199
+#, c-format
+msgid ""
+"A file called '%s' exists, size %lu kB.\n"
+"Do you want to skip this track or overwrite it?"
+msgstr ""
+"Un fichier nommé « %s » de %lu ko existe déjà.\n"
+"Voulez-vous ignorer cette piste ou écraser le fichier ?"
+
+#: src/sj-extracting.c:202
+msgid "_Skip"
+msgstr "_Ignorer"
+
+#: src/sj-extracting.c:203
+msgid "_Overwrite"
+msgstr "É_craser"
+
+#. Display a nice dialog
+#: src/sj-extracting.c:258 src/sj-extracting.c:295 src/sj-extracting.c:511
+#, c-format
+msgid ""
+"Sound Juicer could not extract this CD.\n"
+"Reason: %s"
+msgstr ""
+"Sound Juicer ne peut extraire les pistes de ce CD.\n"
+"Raison : %s"
+
+#: src/sj-extracting.c:285
+#, c-format
+msgid "Extracting '%s'"
+msgstr "Extraction de « %s »"
+
+#: src/sj-extracting.c:347
+#, c-format
+msgid "%d:%02d (at %0.1fx)"
+msgstr "%d:%02d (à %0.1fx)"
+
+#: src/sj-extracting.c:349
+msgid "Unknown (at 0.0x)"
+msgstr "Inconnu (à 0.0x)"
+
+#. TODO: need to have a better message here
+#: src/sj-extracting.c:454
+msgid "The tracks have been copied successfully."
+msgstr "Les pistes ont été extraites avec succès."
+
+#: src/sj-extracting.c:459
+msgid "_Eject"
+msgstr "É_jecter"
+
+#: src/sj-extractor.c:125
+msgid "GNOME Audio Profile"
+msgstr "Profil audio GNOME"
+
+#: src/sj-extractor.c:125
+msgid "The GNOME Audio Profile used for encoding audio"
+msgstr "Le profil audio GNOME utilisé pour coder le fichier son"
+
+#: src/sj-extractor.c:270
+msgid "Could not create GStreamer cdparanoia reader"
+msgstr "Impossible de créer le lecteur cdparanoia GStreamer"
+
+#: src/sj-extractor.c:289
+#, c-format
+msgid "Could not create GStreamer encoder (%s)"
+msgstr "Impossible de créer le codeur GStreamer (%s)"
+
+#: src/sj-extractor.c:300
+msgid "Could not create GStreamer file output"
+msgstr "Impossible de créer le fichier de sortie GStreamer"
+
+#: src/sj-extractor.c:330
+msgid "Could not get current track position"
+msgstr "Impossible d'obtenir la position de la piste en cours"
+
+#: src/sj-extractor.c:363
+msgid ""
+"Extractor object is not valid. This is bad, check your console for errors."
+msgstr ""
+"L'objet d'extraction n'est pas valide. Relancez l'application en mode "
+"console et vérifiez les erreurs."
+
+#: src/sj-extractor.c:471
+msgid "Could not seek to track"
+msgstr "Impossible de se positionner sur la piste"
+
+#: src/sj-extractor.c:476
+msgid "Could not get track start position"
+msgstr "Impossible d'obtenir le début de la piste"
+
+#: src/sj-extractor.c:513
+msgid "The plugin necessary for CD access was not found"
+msgstr "Le module nécessaire à l'accès au CD n'a pas été trouvé"
+
+#: src/sj-extractor.c:521
+msgid "The plugin necessary for file access was not found"
+msgstr "Le module nécessaire à l'accès au fichier n'a pas été trouvé"
+
+#: src/sj-genres.c:37
+msgid "Blues"
+msgstr "Blues"
+
+#: src/sj-genres.c:39
+msgid "Classic Rock"
+msgstr "Rock classic"
+
+#: src/sj-genres.c:41
+msgid "Country"
+msgstr "Country"
+
+#: src/sj-genres.c:43
+msgid "Dance"
+msgstr "Dance"
+
+#: src/sj-genres.c:45
+msgid "Disco"
+msgstr "Disco"
+
+#: src/sj-genres.c:47
+msgid "Funk"
+msgstr "Funk"
+
+#: src/sj-genres.c:49
+msgid "Grunge"
+msgstr "Grunge"
+
+#: src/sj-genres.c:51
+msgid "Hip-Hop"
+msgstr "Hip-Hop"
+
+#: src/sj-genres.c:53
+msgid "Jazz"
+msgstr "Jazz"
+
+#: src/sj-genres.c:55
+msgid "Metal"
+msgstr "Metal"
+
+#: src/sj-genres.c:57
+msgid "New Age"
+msgstr "New Age"
+
+#: src/sj-genres.c:59
+msgid "Oldies"
+msgstr "Oldies"
+
+#: src/sj-genres.c:61
+msgid "Other"
+msgstr "Autre"
+
+#: src/sj-genres.c:63
+msgid "Pop"
+msgstr "Pop"
+
+#: src/sj-genres.c:65
+msgid "R&B"
+msgstr "R&B"
+
+#: src/sj-genres.c:67
+msgid "Rap"
+msgstr "Rap"
+
+#: src/sj-genres.c:69
+msgid "Reggae"
+msgstr "Reggae"
+
+#: src/sj-genres.c:71
+msgid "Rock"
+msgstr "Rock"
+
+#: src/sj-genres.c:73
+msgid "Techno"
+msgstr "Techno"
+
+#: src/sj-genres.c:75
+msgid "Industrial"
+msgstr "Industriel"
+
+#: src/sj-genres.c:77
+msgid "Alternative"
+msgstr "Alternatif"
+
+#: src/sj-genres.c:79
+msgid "Ska"
+msgstr "Ska"
+
+#: src/sj-genres.c:81
+msgid "Death Metal"
+msgstr "Death Metal"
+
+#: src/sj-genres.c:83
+msgid "Pranks"
+msgstr "Pranks"
+
+#: src/sj-genres.c:85
+msgid "Soundtrack"
+msgstr "Bande originale"
+
+#: src/sj-genres.c:87
+msgid "Euro-Techno"
+msgstr "Euro-Techno"
+
+#: src/sj-genres.c:89
+msgid "Ambient"
+msgstr "Ambient"
+
+#: src/sj-genres.c:91
+msgid "Trip-Hop"
+msgstr "Trip-Hop"
+
+#: src/sj-genres.c:93
+msgid "Vocal"
+msgstr "Vocal"
+
+#: src/sj-genres.c:95
+msgid "Jazz+Funk"
+msgstr "Jazz+Funk"
+
+#: src/sj-genres.c:97
+msgid "Fusion"
+msgstr "Fusion"
+
+#: src/sj-genres.c:99
+msgid "Trance"
+msgstr "Trance"
+
+#: src/sj-genres.c:101
+msgid "Classical"
+msgstr "Classique"
+
+#: src/sj-genres.c:103
+msgid "Instrumental"
+msgstr "Instrumental"
+
+#: src/sj-genres.c:105
+msgid "Acid"
+msgstr "Acid"
+
+#: src/sj-genres.c:107
+msgid "House"
+msgstr "House"
+
+#: src/sj-genres.c:109
+msgid "Game"
+msgstr "Jeu"
+
+#: src/sj-genres.c:111
+msgid "Sound Clip"
+msgstr "Échantillon sonore"
+
+#: src/sj-genres.c:113
+msgid "Gospel"
+msgstr "Gospel"
+
+#: src/sj-genres.c:115
+msgid "Noise"
+msgstr "Noise"
+
+#: src/sj-genres.c:117
+msgid "AlternRock"
+msgstr "Rock alternatif"
+
+#: src/sj-genres.c:119
+msgid "Bass"
+msgstr "Bass"
+
+#: src/sj-genres.c:121
+msgid "Soul"
+msgstr "Soul"
+
+#: src/sj-genres.c:123
+msgid "Punk"
+msgstr "Punk"
+
+#: src/sj-genres.c:125
+msgid "Space"
+msgstr "Space"
+
+#: src/sj-genres.c:127
+msgid "Meditative"
+msgstr "Meditative"
+
+#: src/sj-genres.c:129
+msgid "Instrumental Pop"
+msgstr "Pop intrumentale"
+
+#: src/sj-genres.c:131
+msgid "Instrumental Rock"
+msgstr "Rock instrumental"
+
+#: src/sj-genres.c:133
+msgid "Ethnic"
+msgstr "Ethnique"
+
+#: src/sj-genres.c:135
+msgid "Gothic"
+msgstr "Gothique"
+
+#: src/sj-genres.c:137
+msgid "Darkwave"
+msgstr "Darkwave"
+
+#: src/sj-genres.c:139
+msgid "Techno-Industrial"
+msgstr "Techni-Industrial"
+
+#: src/sj-genres.c:141
+msgid "Electronic"
+msgstr "Électro"
+
+#: src/sj-genres.c:143
+msgid "Pop-Folk"
+msgstr "Pop-Folk"
+
+#: src/sj-genres.c:145
+msgid "Eurodance"
+msgstr "Eurodance"
+
+#: src/sj-genres.c:147
+msgid "Dream"
+msgstr "Dream"
+
+#: src/sj-genres.c:149
+msgid "Southern Rock"
+msgstr "Rock sudiste"
+
+#: src/sj-genres.c:151
+msgid "Comedy"
+msgstr "Comédie"
+
+#: src/sj-genres.c:153
+msgid "Cult"
+msgstr "Culte"
+
+#: src/sj-genres.c:155
+msgid "Gangsta"
+msgstr "Gangsta"
+
+#: src/sj-genres.c:157
+msgid "Top 40"
+msgstr "Top 50"
+
+#: src/sj-genres.c:159
+msgid "Christian Rap"
+msgstr "Christian Rap"
+
+#: src/sj-genres.c:161
+msgid "Pop/Funk"
+msgstr "Pop/Funk"
+
+#: src/sj-genres.c:163
+msgid "Jungle"
+msgstr "Jungle"
+
+#: src/sj-genres.c:165
+msgid "Native American"
+msgstr "Native American"
+
+#: src/sj-genres.c:167
+msgid "Cabaret"
+msgstr "Cabaret"
+
+#: src/sj-genres.c:169
+msgid "New Wave"
+msgstr "New Wave"
+
+#: src/sj-genres.c:171
+msgid "Psychadelic"
+msgstr "Psychédélique"
+
+#: src/sj-genres.c:173
+msgid "Rave"
+msgstr "Rave"
+
+#: src/sj-genres.c:175
+msgid "Showtunes"
+msgstr "Showtunes"
+
+#: src/sj-genres.c:177
+msgid "Trailer"
+msgstr "Bande annonce"
+
+#: src/sj-genres.c:179
+msgid "Lo-Fi"
+msgstr "Lo-Fi"
+
+#: src/sj-genres.c:181
+msgid "Tribal"
+msgstr "Tribal"
+
+#: src/sj-genres.c:183
+msgid "Acid Punk"
+msgstr "Acid Punk"
+
+#: src/sj-genres.c:185
+msgid "Acid Jazz"
+msgstr "Acid Jazz"
+
+#: src/sj-genres.c:187
+msgid "Polka"
+msgstr "Polka"
+
+#: src/sj-genres.c:189
+msgid "Retro"
+msgstr "Rétro"
+
+#: src/sj-genres.c:191
+msgid "Musical"
+msgstr "Musique"
+
+#: src/sj-genres.c:193
+msgid "Rock & Roll"
+msgstr "Rock & Roll"
+
+#: src/sj-genres.c:195
+msgid "Hard Rock"
+msgstr "Hard Rock"
+
+#: src/sj-genres.c:197
+msgid "[unknown genre]"
+msgstr "[genre inconnu]"
+
+#: src/sj-main.c:92
+msgid "Could not start Sound Juicer"
+msgstr "Impossible de démarrer Sound Juicer"
+
+#: src/sj-main.c:93 src/sj-main.c:469 src/sj-main.c:544 src/sj-main.c:603
+#: src/sj-util.c:110 src/sj-util.c:130
+msgid "Reason"
+msgstr "Raison"
+
+#: src/sj-main.c:95
+msgid "Please consult the documentation for assistance."
+msgstr "Veuillez consulter la documentation pour plus d'aide."
+
+#: src/sj-main.c:145
+msgid "You are currently extracting a CD. Do you want to quit now or continue?"
+msgstr ""
+"Vous êtes actuellement en train d'extraire un CD audio. Voulez-vous quitter "
+"maintenant ou continuer ?"
+
+#: src/sj-main.c:208 src/sj-main.c:279
+msgid "(unknown)"
+msgstr "(inconnu)"
+
+#: src/sj-main.c:321 src/sj-main.c:1030
+msgid "Title"
+msgstr "Titre"
+
+#: src/sj-main.c:327 src/sj-main.c:1039
+msgid "Artist"
+msgstr "Artiste"
+
+#: src/sj-main.c:467 src/sj-main.c:542 src/sj-main.c:601
+msgid "Could not read the CD"
+msgstr "Impossible de lire le CD"
+
+#: src/sj-main.c:468 src/sj-main.c:543
+msgid "Sound Juicer could not read the track listing on this CD."
+msgstr "Sound Juicer ne peut lire les pistes de ce CD."
+
+#. Set statusbar message
+#: src/sj-main.c:527
+msgid "Retrieving track listing...please wait."
+msgstr "Récupération de la liste des pistes... veuillez patienter."
+
+#: src/sj-main.c:582
+msgid "No CD-ROM drives found"
+msgstr "Aucun lecteur CD-ROM trouvé"
+
+#: src/sj-main.c:583
+msgid "Sound Juicer could not find any CD-ROM drives to read."
+msgstr "Sound Juicer n'a pas pu trouver de lecteur CD-ROM à lire."
+
+#: src/sj-main.c:595
+#, c-format
+msgid "Sound Juicer could not access the CD-ROM device '%s'"
+msgstr "Sound Juicer n'a pas pu accéder au lecteur CD-ROM « %s »"
+
+#: src/sj-main.c:640
+msgid ""
+"The currently selected audio profile is not available on your installation."
+msgstr "L'encodeur sélectionné n'est pas disponible sur votre système."
+
+#: src/sj-main.c:642
+msgid "_Change Profile"
+msgstr "_Changer profil"
+
+#: src/sj-main.c:804
+#, c-format
+msgid "Unknown column %d was edited"
+msgstr "La colonne inconnue %d a été éditée"
+
+#: src/sj-main.c:867 src/sj-prefs.c:141
+#, c-format
+msgid ""
+"Could not display help for Sound Juicer\n"
+"%s"
+msgstr ""
+"Impossible d'afficher l'aide de Sound Juicer\n"
+"%s"
+
+#: src/sj-main.c:955
+msgid "Could not create GConf client.\n"
+msgstr "Impossible de créer le client GConf.\n"
+
+#: src/sj-main.c:1011
+msgid "Extract"
+msgstr "Extraire"
+
+#: src/sj-main.c:1019
+msgid "Track"
+msgstr "Piste"
+
+#: src/sj-main.c:1050
+msgid "Duration"
+msgstr "Durée"
+
+#: src/sj-metadata-musicbrainz.c:90
+msgid "Cannot create MusicBrainz client"
+msgstr "Impossible de créer le client MusicBrainz"
+
+#: src/sj-metadata-musicbrainz.c:195 src/sj-metadata-musicbrainz.c:317
+#, c-format
+msgid "Cannot read CD: %s"
+msgstr "Impossible de lire le CD : %s"
+
+#: src/sj-metadata-musicbrainz.c:202 src/sj-metadata-musicbrainz.c:363
+msgid "Unknown Artist"
+msgstr "Artiste inconnu"
+
+#: src/sj-metadata-musicbrainz.c:203 src/sj-metadata-musicbrainz.c:351
+msgid "Unknown Title"
+msgstr "Titre inconnu"
+
+#: src/sj-metadata-musicbrainz.c:208
+#, c-format
+msgid "Track %d"
+msgstr "Piste %d"
+
+#: src/sj-metadata-musicbrainz.c:237
+msgid ""
+"MusicBrainz metadata object is not valid. This is bad, check your console "
+"for errors."
+msgstr ""
+"L'objet metadata MusicBrainz n'est pas valide. Relancez l'application en "
+"mode console et vérifiez les erreurs."
+
+#: src/sj-metadata-musicbrainz.c:311
+#, c-format
+msgid "Device '%s' does not contain a media"
+msgstr "Le périphérique « %s » ne contient pas de média"
+
+#: src/sj-metadata-musicbrainz.c:314
+#, c-format
+msgid ""
+"Device '%s' could not be opened. Check the access permissions on the device."
+msgstr ""
+"Le périphérique « %s » n'a pas pu être ouvert. Vérifiez ses droits d'accès."
+
+#: src/sj-metadata-musicbrainz.c:327
+#, c-format
+msgid "This CD could not be queried: %s\n"
+msgstr "Ce CD audio ne peut être interrogé : %s\n"
+
+#: src/sj-metadata-musicbrainz.c:335
+msgid "This CD was not found.\n"
+msgstr "Ce CD audio n'a pas été trouvé.\n"
+
+#: src/sj-metadata-musicbrainz.c:358
+msgid "Various"
+msgstr "Divers"
+
+#: src/sj-metadata-musicbrainz.c:372
+msgid "Incomplete metadata for this CD.\n"
+msgstr "Métadonnée incomplète pour ce CD.\n"
+
+#: src/sj-metadata-musicbrainz.c:442
+msgid "Could not create CD lookup thread"
+msgstr "Impossible de créer le thread de lecture CD"
+
+#: src/sj-prefs.c:52
+msgid "Album Artist, Album Title"
+msgstr "Artiste de l'album, Titre de l'album"
+
+#: src/sj-prefs.c:53
+msgid "Track Artist, Album Title"
+msgstr "Artiste de la piste, Titre de l'album"
+
+#: src/sj-prefs.c:54 src/sj-prefs.c:280
+msgid "Album Title"
+msgstr "Titre de l'album"
+
+#: src/sj-prefs.c:55 src/sj-prefs.c:281
+msgid "Album Artist"
+msgstr "Artiste de l'album"
+
+#: src/sj-prefs.c:56
+msgid "Album Artist - Album Title"
+msgstr "Artiste de l'album - Titre de l'album"
+
+#: src/sj-prefs.c:57
+msgid "[none]"
+msgstr "[aucun]"
+
+#: src/sj-prefs.c:62
+msgid "Number - Title"
+msgstr "Numéro - Titre"
+
+#: src/sj-prefs.c:63 src/sj-prefs.c:288
+msgid "Track Title"
+msgstr "Titre de la piste"
+
+#: src/sj-prefs.c:64
+msgid "Track Artist - Track Title"
+msgstr "Artiste de la piste - Titre de la piste"
+
+#: src/sj-prefs.c:65
+msgid "Number. Track Artist - Track Title"
+msgstr "Numéro. Artiste de la piste - Titre de la piste"
+
+#: src/sj-prefs.c:66
+msgid "Number-Track Artist-Track Title (lowercase)"
+msgstr "Numéro-Artiste de la piste-Titre de la piste (minuscule)"
+
+#: src/sj-prefs.c:289
+msgid "Track Artist"
+msgstr "Artiste de la piste"
+
+#: src/sj-util.c:65
+#, c-format
+msgid "Could not create directory %s: %s"
+msgstr "Impossible de créer le dossier %s : %s"
+
+#: src/sj-util.c:109 src/sj-util.c:129
+msgid "Could not eject the CD"
+msgstr "Impossible d'éjecter le CD audio"

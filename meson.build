@@ -81,6 +81,7 @@ all_components = [
 	'gnome-media',
 	'totem',
 	'rhythmbox',
+	'sound-juicer',
 	'gnome-games',
 	'evolution-webcal',
 	'gnome-volume-manager',
