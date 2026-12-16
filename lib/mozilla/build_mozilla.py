@@ -219,6 +219,14 @@ def patch_tree(src: pathlib.Path) -> None:
     if old in s:
         p.write_text(s.replace(old, new))
 
+    # 11. Fix out-of-bounds read in EmbedPrivate::SetProfilePath (strlen(aDir) -> strlen(aName))
+    p = src / "embedding/browser/gtk/src/EmbedPrivate.cpp"
+    s = p.read_text()
+    old = "sProfileName = (char *)nsMemory::Clone(aName, strlen(aDir) + 1);"
+    new = "sProfileName = (char *)nsMemory::Clone(aName, strlen(aName) + 1);"
+    if old in s:
+        p.write_text(s.replace(old, new))
+
     for pc in ["build/unix/mozilla-xpcom.pc.in", "build/unix/mozilla-js.pc.in"]:
         p = src / pc
         s = p.read_text()
@@ -289,6 +297,12 @@ def main() -> None:
         )
 
     subprocess.check_call(["gmake", "-j4"], cwd=obj_dir, env=env)
+
+    dist_bin = obj_dir / "dist/bin"
+    reg_env = env.copy()
+    reg_env["LD_LIBRARY_PATH"] = str(dist_bin)
+    reg_env["MOZILLA_FIVE_HOME"] = str(dist_bin)
+    subprocess.check_call([str(dist_bin / "regxpcom")], cwd=dist_bin, env=reg_env)
 
     stamp_file.write_text("/* Generated after mozilla-1.7.13 build completes. */\n#define HAVE_MOZILLA_1_7_13 1\n")
 

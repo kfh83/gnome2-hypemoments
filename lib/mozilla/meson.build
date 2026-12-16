@@ -44,6 +44,7 @@ meson.add_install_script(
 	python3,
 	files('install_mozilla.py'),
 	obj_dir,
+	libdir / ('mozilla-' + moz_ver),
 )
 
 mozilla_xpcom_dep = declare_dependency(

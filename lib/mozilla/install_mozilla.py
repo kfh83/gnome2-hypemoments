@@ -6,9 +6,20 @@ import subprocess
 import sys
 
 obj_dir = pathlib.Path(sys.argv[1])
+moz_libdir = sys.argv[2]
 env = os.environ.copy()
 destdir = env.get("DESTDIR", "")
 cmd = ["gmake", "install"]
 if destdir:
     cmd.append(f"DESTDIR={destdir}")
 subprocess.check_call(cmd, cwd=obj_dir, env=env)
+
+installed_dir = pathlib.Path(destdir + moz_libdir) if destdir else pathlib.Path(moz_libdir)
+regxpcom = installed_dir / "regxpcom"
+if regxpcom.exists():
+    reg_env = env.copy()
+    reg_env["LD_LIBRARY_PATH"] = str(installed_dir)
+    reg_env["MOZILLA_FIVE_HOME"] = str(installed_dir)
+    reg_env.pop("ASAN_OPTIONS", None)
+    reg_env.pop("UBSAN_OPTIONS", None)
+    subprocess.check_call([str(regxpcom)], cwd=installed_dir, env=reg_env)
