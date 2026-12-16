@@ -377,6 +377,76 @@ def patch_tree(src: pathlib.Path) -> None:
     if old in s:
         p.write_text(s.replace(old, new))
 
+    # 13. Cancel and clear XUL menu open/close timers before OpenMenu() to avoid
+    # NULL dereference when OpenMenu() re-entrantly clears mOpenTimer/mCloseTimer.
+    p = src / "layout/xul/base/src/nsMenuFrame.cpp"
+    s = p.read_text()
+    old = (
+        "  if (aTimer == mOpenTimer.get()) {\n"
+        "    if (!mMenuOpen && mMenuParent) {\n"
+        "      nsAutoString active;\n"
+        "      mContent->GetAttr(kNameSpaceID_None, nsXULAtoms::menuactive, active);\n"
+        "      if (active.Equals(NS_LITERAL_STRING(\"true\"))) {\n"
+        "        // We're still the active menu. Make sure all submenus/timers are closed\n"
+        "        // before opening this one\n"
+        "        mMenuParent->KillPendingTimers();\n"
+        "        OpenMenu(PR_TRUE);\n"
+        "      }\n"
+        "    }\n"
+        "    mOpenTimer->Cancel();\n"
+        "    mOpenTimer = nsnull;\n"
+        "  }"
+    )
+    new = (
+        "  if (aTimer == mOpenTimer.get()) {\n"
+        "    mOpenTimer->Cancel();\n"
+        "    mOpenTimer = nsnull;\n"
+        "    if (!mMenuOpen && mMenuParent) {\n"
+        "      nsAutoString active;\n"
+        "      mContent->GetAttr(kNameSpaceID_None, nsXULAtoms::menuactive, active);\n"
+        "      if (active.Equals(NS_LITERAL_STRING(\"true\"))) {\n"
+        "        // We're still the active menu. Make sure all submenus/timers are closed\n"
+        "        // before opening this one\n"
+        "        mMenuParent->KillPendingTimers();\n"
+        "        OpenMenu(PR_TRUE);\n"
+        "      }\n"
+        "    }\n"
+        "  }"
+    )
+    if old in s:
+        p.write_text(s.replace(old, new))
+
+    p = src / "layout/xul/base/src/nsMenuPopupFrame.cpp"
+    s = p.read_text()
+    old = (
+        "  if (mCloseTimer && mTimerMenu) {\n"
+        "    PRBool menuOpen = PR_FALSE;\n"
+        "    mTimerMenu->MenuIsOpen(menuOpen);\n"
+        "    if (menuOpen) {\n"
+        "      mTimerMenu->OpenMenu(PR_FALSE);\n"
+        "    }\n"
+        "    mCloseTimer->Cancel();\n"
+        "    mCloseTimer = nsnull;\n"
+        "    mTimerMenu = nsnull;\n"
+        "  }"
+    )
+    new = (
+        "  if (mCloseTimer && mTimerMenu) {\n"
+        "    nsCOMPtr<nsITimer> closeTimer(mCloseTimer);\n"
+        "    nsIMenuFrame* timerMenu = mTimerMenu;\n"
+        "    mCloseTimer = nsnull;\n"
+        "    mTimerMenu = nsnull;\n"
+        "    closeTimer->Cancel();\n"
+        "    PRBool menuOpen = PR_FALSE;\n"
+        "    timerMenu->MenuIsOpen(menuOpen);\n"
+        "    if (menuOpen) {\n"
+        "      timerMenu->OpenMenu(PR_FALSE);\n"
+        "    }\n"
+        "  }"
+    )
+    if old in s:
+        p.write_text(s.replace(old, new))
+
     for pc in ["build/unix/mozilla-xpcom.pc.in", "build/unix/mozilla-js.pc.in"]:
         p = src / pc
         s = p.read_text()
