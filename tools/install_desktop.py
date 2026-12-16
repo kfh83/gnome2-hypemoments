@@ -63,6 +63,11 @@ def resolve_path(prefix: Path, raw: str) -> Path:
     return p if p.is_absolute() else prefix / p
 
 
+def find_admin_tool(name: str) -> str | None:
+    search_path = os.environ.get("PATH", "") + ":/usr/sbin:/sbin:/usr/local/sbin"
+    return shutil.which(name, path=search_path)
+
+
 def run_cmd(cmd: list[str], dry_run: bool) -> None:
     print("  $ " + shlex.join(cmd))
     if not dry_run:
@@ -127,7 +132,7 @@ def configure_dynamic_linker(
         conf_file = root / "etc/ld.so.conf.d/gnome-2.10.conf"
         write_text_file(conf_file, f"{libdir}\n", dry_run)
         if root == Path("/"):
-            ldconfig = shutil.which("ldconfig") or "/sbin/ldconfig"
+            ldconfig = find_admin_tool("ldconfig") or "/sbin/ldconfig"
             run_cmd([ldconfig], dry_run)
 
 
@@ -178,16 +183,22 @@ def ensure_gdm_user(localstatedir: Path, dry_run: bool) -> None:
         nologin = "/bin/false"
 
     if not has_group:
-        if shutil.which("groupadd"):
-            run_cmd(["groupadd", "--system", "gdm"], dry_run)
-        elif shutil.which("addgroup"):
-            run_cmd(["addgroup", "-S", "gdm"], dry_run)
+        groupadd = find_admin_tool("groupadd")
+        addgroup = find_admin_tool("addgroup")
+        if groupadd:
+            run_cmd([groupadd, "--system", "gdm"], dry_run)
+        elif addgroup:
+            run_cmd([addgroup, "-S", "gdm"], dry_run)
+        elif not dry_run:
+            raise RuntimeError("Neither groupadd nor addgroup was found; install shadow or busybox.")
 
     if not has_user:
-        if shutil.which("useradd"):
+        useradd = find_admin_tool("useradd")
+        adduser = find_admin_tool("adduser")
+        if useradd:
             run_cmd(
                 [
-                    "useradd",
+                    useradd,
                     "--system",
                     "--gid",
                     "gdm",
@@ -201,10 +212,10 @@ def ensure_gdm_user(localstatedir: Path, dry_run: bool) -> None:
                 ],
                 dry_run,
             )
-        elif shutil.which("adduser"):
+        elif adduser:
             run_cmd(
                 [
-                    "adduser",
+                    adduser,
                     "-S",
                     "-D",
                     "-H",
@@ -218,6 +229,8 @@ def ensure_gdm_user(localstatedir: Path, dry_run: bool) -> None:
                 ],
                 dry_run,
             )
+        elif not dry_run:
+            raise RuntimeError("Neither useradd nor adduser was found; install shadow or busybox.")
 
     authdir = localstatedir / "gdm"
     logdir = localstatedir / "log/gdm"
@@ -252,15 +265,18 @@ def install_gdm_service(
         if src != dst:
             copy_file(src, dst, dry_run, mode=0o644)
         if root == Path("/"):
-            run_cmd(["systemctl", "daemon-reload"], dry_run)
-            run_cmd(["systemctl", "enable", "-f", "gdm.service"], dry_run)
+            systemctl = find_admin_tool("systemctl") or "systemctl"
+            if Path("/run/systemd/system").is_dir():
+                run_cmd([systemctl, "daemon-reload"], dry_run)
+            run_cmd([systemctl, "enable", "-f", "gdm.service"], dry_run)
     elif init_system == "sysvinit":
         src = sysconfdir / "init.d/gdm"
         dst = root / "etc/init.d/gdm"
         if src != dst:
             copy_file(src, dst, dry_run, mode=0o755)
-        if root == Path("/") and shutil.which("update-rc.d"):
-            run_cmd(["update-rc.d", "gdm", "defaults"], dry_run)
+        update_rc = find_admin_tool("update-rc.d")
+        if root == Path("/") and update_rc:
+            run_cmd([update_rc, "gdm", "defaults"], dry_run)
     elif init_system == "runit":
         src_dir = sysconfdir / "sv/gdm"
         dst_dir = root / "etc/sv/gdm"
@@ -269,9 +285,11 @@ def install_gdm_service(
                 src = src_dir / name
                 if dry_run or src.exists():
                     copy_file(src, dst_dir / name, dry_run, mode=0o755)
-        # Void uses /var/service; Devuan runit uses /etc/service.
+        # Void uses /var/service (or /etc/runit/runsvdir/default in chroots); Devuan runit uses /etc/service.
         if (root / "var/service").is_dir():
             service_link = root / "var/service/gdm"
+        elif (root / "etc/runit/runsvdir/default").is_dir():
+            service_link = root / "etc/runit/runsvdir/default/gdm"
         else:
             service_link = root / "etc/service/gdm"
         ensure_symlink(dst_dir, service_link, dry_run)
@@ -280,8 +298,9 @@ def install_gdm_service(
         dst = root / "etc/init.d/gdm"
         if src != dst:
             copy_file(src, dst, dry_run, mode=0o755)
-        if root == Path("/") and shutil.which("rc-update"):
-            run_cmd(["rc-update", "add", "gdm", "default"], dry_run)
+        rc_update = find_admin_tool("rc-update")
+        if root == Path("/") and rc_update:
+            run_cmd([rc_update, "add", "gdm", "default"], dry_run)
     elif init_system == "none":
         print("  init_system is 'none'; skipping service installation.")
     else:

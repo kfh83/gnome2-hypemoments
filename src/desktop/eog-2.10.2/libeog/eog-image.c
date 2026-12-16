@@ -809,7 +809,9 @@ real_image_load (gpointer data)
 		}
 	}
 
-	gdk_pixbuf_loader_close (loader, NULL);	
+	if (!gdk_pixbuf_loader_close (loader, (failed || error != NULL) ? NULL : &error)) {
+		failed = TRUE;
+	}
 	
 	g_free (buffer);
 	gnome_vfs_close (handle);
@@ -848,41 +850,47 @@ real_image_load (gpointer data)
 		
 		if (image == NULL) {
 			image = gdk_pixbuf_loader_get_pixbuf (loader);
-			g_object_ref (image);
+			if (image != NULL)
+				g_object_ref (image);
 		}
-		g_assert (image != NULL);
-		
-		if (trans != NULL) {
-			transformed = eog_transform_apply (trans, image, transform_progress_hook_async, img);
+		if (image == NULL) {
+			g_mutex_lock (priv->status_mutex);
+			priv->error_message = g_strdup (_("Image loading failed"));
+			priv->status = EOG_IMAGE_STATUS_FAILED;
+			g_mutex_unlock (priv->status_mutex);
+		} else {
+			if (trans != NULL) {
+				transformed = eog_transform_apply (trans, image, transform_progress_hook_async, img);
 
-			g_object_unref (image);
-			image = transformed;
-		}
+				g_object_unref (image);
+				image = transformed;
+			}
 
-		g_mutex_lock (priv->status_mutex);
-		priv->progress = 1.0;
-		priv->image = image;
-		priv->width = gdk_pixbuf_get_width (priv->image);
-		priv->height = gdk_pixbuf_get_height (priv->image);
-		format = gdk_pixbuf_loader_get_format (loader);
-		if (format != NULL) {
-			priv->file_type = g_strdup (gdk_pixbuf_format_get_name (format));
-		}
-			
-		if (md_reader != NULL) {
+			g_mutex_lock (priv->status_mutex);
+			priv->progress = 1.0;
+			priv->image = image;
+			priv->width = gdk_pixbuf_get_width (priv->image);
+			priv->height = gdk_pixbuf_get_height (priv->image);
+			format = gdk_pixbuf_loader_get_format (loader);
+			if (format != NULL) {
+				priv->file_type = g_strdup (gdk_pixbuf_format_get_name (format));
+			}
+				
+			if (md_reader != NULL) {
 #if HAVE_EXIF	
-			priv->exif = eog_metadata_reader_get_exif_data (md_reader);
-			priv->exif_chunk = NULL;
-			priv->exif_chunk_len = 0;
-			update_exif_data (img);
+				priv->exif = eog_metadata_reader_get_exif_data (md_reader);
+				priv->exif_chunk = NULL;
+				priv->exif_chunk_len = 0;
+				update_exif_data (img);
 #else
-			eog_metadata_reader_get_exif_chunk (md_reader, &priv->exif_chunk, &priv->exif_chunk_len);
+				eog_metadata_reader_get_exif_chunk (md_reader, &priv->exif_chunk, &priv->exif_chunk_len);
 #endif
-		}
-		eog_image_cache_add (img);
+			}
+			eog_image_cache_add (img);
 
-		priv->status = EOG_IMAGE_STATUS_LOADED;
-		g_mutex_unlock (priv->status_mutex);
+			priv->status = EOG_IMAGE_STATUS_LOADED;
+			g_mutex_unlock (priv->status_mutex);
+		}
 		
 	}
 

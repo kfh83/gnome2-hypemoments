@@ -69,6 +69,22 @@ main (int argc, char **argv)
 		g_free (missing_path);
 	}
 
+	/* Verify loading a truncated PNG fails cleanly instead of asserting on NULL pixbuf */
+	{
+		static const guint8 truncated_png[] = { 0x89, 'P', 'N', 'G', '\r', '\n', 0x1a, '\n', 0, 0, 0, 13, 'I', 'H', 'D', 'R' };
+		char *bad_path = g_build_filename (folder, "truncated.png", NULL);
+		char *bad_uri;
+		EogImage *bad;
+		g_assert (g_file_set_contents (bad_path, (const char *) truncated_png, sizeof (truncated_png), &error));
+		g_assert_no_error (error);
+		bad_uri = gnome_vfs_get_uri_from_local_path (bad_path);
+		bad = eog_image_new (bad_uri);
+		g_assert (!eog_image_load_sync (bad, EOG_IMAGE_LOAD_COMPLETE));
+		g_object_unref (bad);
+		g_free (bad_uri);
+		g_free (bad_path);
+	}
+
 	/* Verify EogURIConverter counter-n-digits property getter */
 	{
 		GnomeVFSURI *base = gnome_vfs_uri_new (png_uri);
