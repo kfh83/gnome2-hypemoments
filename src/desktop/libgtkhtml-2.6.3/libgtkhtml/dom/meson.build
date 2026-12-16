@@ -1,6 +1,0 @@
-install_headers('dom-types.h', subdir: headers_dir / 'dom')
-subdir('core')
-subdir('html')
-subdir('events')
-subdir('views')
-subdir('traversal')

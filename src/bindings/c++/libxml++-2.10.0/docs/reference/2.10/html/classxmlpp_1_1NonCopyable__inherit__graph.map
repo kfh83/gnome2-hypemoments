@@ -1,8 +1,0 @@
-base referer
-rect $classxmlpp_1_1Document.html 225,5 343,23
-rect $classxmlpp_1_1Node.html 240,47 328,66
-rect $classxmlpp_1_1OutputBuffer.html 220,90 348,109
-rect $classxmlpp_1_1Parser.html 236,133 332,151
-rect $classxmlpp_1_1ParserInputBuffer.html 205,175 363,194
-rect $classxmlpp_1_1TextReader.html 221,218 347,237
-rect $classxmlpp_1_1Validator.html 229,261 339,279

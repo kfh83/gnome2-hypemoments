@@ -1,6 +1,0 @@
-base referer
-rect libstdc++.tag.xml$classstd_1_1exception.html 17,26 111,45
-rect $classxmlpp_1_1exception.html 160,26 272,45
-rect $classxmlpp_1_1internal__error.html 323,5 456,24
-rect $classxmlpp_1_1parse__error.html 327,48 452,66
-rect $classxmlpp_1_1validity__error.html 505,48 639,66

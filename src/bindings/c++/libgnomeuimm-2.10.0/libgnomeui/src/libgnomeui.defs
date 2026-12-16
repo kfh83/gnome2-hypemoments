@@ -1,3 +1,0 @@
-(include libgnomeui_methods.defs)
-(include libgnomeui_signals.defs)
-(include libgnomeui_enums.defs)

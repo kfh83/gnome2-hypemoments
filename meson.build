@@ -44,7 +44,6 @@ foreach component : [
 	'nautilus',
 	'metacity',
 	'gnome-doc-utils',
-	'libgtkhtml',
 	'mozilla',
 	'yelp',
 	'control-center',

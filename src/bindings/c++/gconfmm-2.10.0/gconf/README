@@ -1,6 +1,0 @@
-Base directory for GConfmm - the C++ wrapper for GConf
-
-Here is the layout
-
-  src - sources used to generate wrappers
-  gconfmm - built and manually written sources

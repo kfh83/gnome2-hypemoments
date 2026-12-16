@@ -1,8 +1,0 @@
-This version of gtkmm is aimed at Gtk+ 2.5/2.6
-See CHANGES for a comparison with gtkmm 2.4
-
-Required Libraries
-------------------
-
-* Of course, you will need gtk+ 2 and its dependencies.
-* glibmm (which requires libsigc++ 2.0)

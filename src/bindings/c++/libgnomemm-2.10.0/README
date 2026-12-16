@@ -1,3 +1,0 @@
-libgnomemm provides C++ wrappers for libgnome, for use with gtkmm.
-
-This is mostly just Gnome::Main.
