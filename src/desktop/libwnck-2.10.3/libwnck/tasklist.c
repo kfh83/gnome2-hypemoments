@@ -62,7 +62,8 @@ typedef struct _WnckTaskClass   WnckTaskClass;
 #define DEFAULT_WIDTH 1
 #define DEFAULT_HEIGHT 48
 
-#define MAX_WIDTH_CHARS 250
+#define TASKLIST_TEXT_MAX_WIDTH 25
+#define TASKLIST_BUTTON_PADDING 4
 
 #define POINT_IN_RECT(xcoord, ycoord, rect) \
  ((xcoord) >= (rect).x &&                   \
@@ -785,6 +786,31 @@ wnck_task_get_highest_scored (GList     *ungrouped_class_groups,
   return g_list_remove (ungrouped_class_groups, best_task);
 }
 
+static int
+wnck_tasklist_get_button_size (GtkWidget *widget)
+{
+  PangoContext *context;
+  PangoFontMetrics *metrics;
+  int char_width;
+  int text_width;
+  int xthickness;
+
+  context = gtk_widget_get_pango_context (widget);
+  if (context == NULL || widget->style == NULL || widget->style->font_desc == NULL)
+    return 200;
+
+  metrics = pango_context_get_metrics (context,
+                                       widget->style->font_desc,
+                                       pango_context_get_language (context));
+  char_width = pango_font_metrics_get_approximate_char_width (metrics);
+  pango_font_metrics_unref (metrics);
+
+  text_width = PANGO_PIXELS (char_width * TASKLIST_TEXT_MAX_WIDTH);
+  xthickness = widget->style->xthickness;
+
+  return text_width + MINI_ICON_SIZE + 2 * TASKLIST_BUTTON_PADDING + 2 * 2 + 2 * xthickness + 10;
+}
+
 static void
 wnck_tasklist_size_request  (GtkWidget      *widget,
                              GtkRequisition *requisition)
@@ -794,7 +820,7 @@ wnck_tasklist_size_request  (GtkWidget      *widget,
   GtkAllocation  fake_allocation;
   int max_height = 1;
   int max_width = 1;
-  /* int u_width, u_height; */
+  int u_width, u_height;
   GList *l;
   GArray *array;
   GList *ungrouped_class_groups;
@@ -857,35 +883,18 @@ wnck_tasklist_size_request  (GtkWidget      *widget,
       l = l->next;
     }
   
+  max_width = wnck_tasklist_get_button_size (widget);
   tasklist->priv->max_button_width = max_width;
   tasklist->priv->max_button_height = max_height;
 
-
-  /* this snippet of code seems to want to allocate at least
-   * four buttons' worth of height for the widget.  I think this isn't
-   * necessary any more now that we have the minimum_size option, so
-   * I'm commenting this out - thomasvs */
-  /*
   gtk_widget_get_size_request (widget, &u_width, &u_height);
 
-  if (u_height != -1)
-    {
-      requisition->height = u_height;
-    }
-  else if (u_width != -1)
-    {
-      requisition->width = u_width;
-      requisition->height = 4 * max_height;
-    }
-  
-  requisition->width = MAX(requisition->width, tasklist->priv->minimum_width);
-  requisition->height = MAX(requisition->height, tasklist->priv->minimum_height);
-  */
   requisition->width = tasklist->priv->minimum_width;
   requisition->height = tasklist->priv->minimum_height;
-  
-  fake_allocation.width = requisition->width;
-  fake_allocation.height = requisition->height;
+
+  fake_allocation.width = (u_width != -1) ? u_width : requisition->width;
+  fake_allocation.height = (u_height != -1) ? u_height
+                         : (widget->allocation.height > 1 ? widget->allocation.height : requisition->height);
 
   array = g_array_new (FALSE, FALSE, sizeof (int));
 
@@ -1096,7 +1105,6 @@ wnck_tasklist_size_allocate (GtkWidget      *widget,
   i = 0;
   total_width = tasklist->priv->max_button_width * n_cols;
   total_width = MIN (total_width, allocation->width);
-  total_width = allocation->width;
   while (l != NULL)
     {
       WnckTask *task = WNCK_TASK (l->data);
@@ -2562,7 +2570,7 @@ wnck_task_create_widgets (WnckTask *task)
   gtk_misc_set_alignment (GTK_MISC (task->label), 0.0, 0.5);
   gtk_label_set_ellipsize (GTK_LABEL (task->label),
                           PANGO_ELLIPSIZE_END);
-  gtk_label_set_max_width_chars (GTK_LABEL (task->label), MAX_WIDTH_CHARS);
+  gtk_label_set_max_width_chars (GTK_LABEL (task->label), TASKLIST_TEXT_MAX_WIDTH);
 
   if (wnck_task_get_demands_attention (task))
     make_gtk_label_bold ((GTK_LABEL (task->label)));

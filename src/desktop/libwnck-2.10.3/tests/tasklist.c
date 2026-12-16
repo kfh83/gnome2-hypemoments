@@ -139,6 +139,44 @@ test_menus(void)
 	g_assert_cmpuint(toplevel_count(), ==, without_menu);
 }
 
+/* Buttons on a single-row panel keep a bounded, consistent width instead of
+ * ballooning to 250 chars or miscalculating 2 rows from DEFAULT_HEIGHT=48. */
+static void
+test_button_sizing(void)
+{
+	const char *long_title =
+		"Very Long Browser Window Title That Used To Stretch Task Buttons Across The Entire Panel Width";
+	desktop_add_window("A", "ShortApp");
+	desktop_add_window(long_title, "LongApp");
+
+	toplevel = gtk_window_new(GTK_WINDOW_POPUP);
+	gtk_window_set_default_size(GTK_WINDOW(toplevel), 1000, 24);
+	tasklist = wnck_tasklist_new(screen);
+	wnck_tasklist_set_grouping(WNCK_TASKLIST(tasklist), WNCK_TASKLIST_NEVER_GROUP);
+	gtk_widget_set_size_request(tasklist, -1, 24);
+	gtk_container_add(GTK_CONTAINER(toplevel), tasklist);
+	gtk_widget_show_all(toplevel);
+	desktop_settle();
+
+	GtkWidget *btn_short = find_button("A");
+	GtkWidget *btn_long = find_button(long_title);
+	g_assert_nonnull(btn_short);
+	g_assert_nonnull(btn_long);
+
+	/* Both buttons must have the same reasonable width (not stretched to 500px each). */
+	g_assert_cmpint(btn_short->allocation.width, ==, btn_long->allocation.width);
+	g_assert_cmpint(btn_short->allocation.width, >=, 120);
+	g_assert_cmpint(btn_short->allocation.width, <=, 300);
+
+	/* Size hints for 2 windows on a 24px single-row panel must ask for 2 columns, not 1. */
+	int len = 0;
+	const int *hints = wnck_tasklist_get_size_hint_list(WNCK_TASKLIST(tasklist), &len);
+	g_assert_cmpint(len, >=, 2);
+	g_assert_cmpint(hints[0], ==, btn_short->allocation.width * 2);
+
+	hide_tasklist();
+}
+
 int
 main(int argc, char **argv)
 {
@@ -148,5 +186,6 @@ main(int argc, char **argv)
 	g_test_add_func("/tasklist/shaded", test_shaded);
 	g_test_add_func("/tasklist/group-button", test_group_button);
 	g_test_add_func("/tasklist/menus", test_menus);
+	g_test_add_func("/tasklist/button-sizing", test_button_sizing);
 	return g_test_run();
 }

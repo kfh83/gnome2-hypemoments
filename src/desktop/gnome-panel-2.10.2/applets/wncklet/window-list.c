@@ -528,8 +528,7 @@ applet_size_request (GtkWidget      *widget,
 	 * where min(i) > max (i+1)
 	 * convert it to clipped values
 	 */
-	maximum_size = tasklist->maximum_size - minimum_size;
-	g_assert (maximum_size >= 0);
+	maximum_size = MAX (0, tasklist->maximum_size - minimum_size);
 
 	for (i = 0; i < len; i += 2) {
 		if (size_hints[i + 1] <= maximum_size) {
@@ -542,9 +541,12 @@ applet_size_request (GtkWidget      *widget,
 			new_len += 2;
 		}
 	}
-        panel_applet_set_size_hints (PANEL_APPLET (tasklist->applet),
-		                     new_size_hints, 
-				     new_len, child_req.width - 1);
+	{
+		int base_size = MAX (0, child_req.width - minimum_size);
+		panel_applet_set_size_hints (PANEL_APPLET (tasklist->applet),
+					     new_size_hints,
+					     new_len, base_size);
+	}
 	g_free (new_size_hints);
 }
 
