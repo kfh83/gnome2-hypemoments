@@ -543,7 +543,7 @@ sro_terminate (GObject *gobj)
     	Accessible_unref (obj->acc);
     if (obj->children)
     {
-	int i;
+	guint i;
 	for (i = 0; i < obj->children->len; i++)
 	{
 	    Accessible *child;
@@ -794,7 +794,7 @@ sro_get_acc_at_index (const SRObject *obj, const gint index)
 	acc = obj->acc;
     else
     {
-	if (obj->children && 0 <= index && index < obj->children->len)
+	if (obj->children && 0 <= index && (guint) index < obj->children->len)
 	    acc = g_array_index (obj->children, Accessible *, index);
 	else
 	    acc = Accessible_getChildAtIndex (obj->acc, index);
@@ -1959,7 +1959,7 @@ sro_default_get_description (const SRObject *obj,
     
     if (tmp && tmp[0])
     {
-	if ((name && name[0]) && g_strcasecmp (name, tmp) == 0)
+	if ((name && name[0]) && g_ascii_strcasecmp (name, tmp) == 0)
 	    return FALSE;
         description_ = SR_strdup (tmp);
     }
@@ -2245,7 +2245,7 @@ get_role_from_acc (Accessible *acc,
 	case SPI_ROLE_TABLE_CELL:
 	    if (type == SR_OBJ_TYPE_VISUAL)
 	    {
-		int i;
+		gsize i;
 		AccessibleRole role_acc;
 		role_acc = Accessible_getRole (acc);
 		for (i = 0; i <= G_N_ELEMENTS (acc_sr_role); i++) 
@@ -2320,7 +2320,7 @@ get_role_from_acc (Accessible *acc,
 	    break;
 	default:
 	    {
-	        int i;
+	        gsize i;
 		AccessibleRole role_acc;
 		role_acc = Accessible_getRole (acc);
 		for (i = 0; i <= G_N_ELEMENTS (acc_sr_role); i++) 
@@ -2653,7 +2653,7 @@ get_sro_children (SRObject *obj)
 		    if (child)
 		    {
 		        GArray *tmp;
-			int j;
+			guint j;
 		
 			tmp = g_array_sized_new (FALSE, FALSE, sizeof (Accessible*), 1);
 			get_acc_child_with_role_from_acc (child, &tmp, SPI_ROLE_PUSH_BUTTON, -1, FALSE);
@@ -4348,7 +4348,7 @@ sro_get_text_with_flows_relation (Accessible *acc)
     GArray *lines;
     FLWLine *fl;
     
-    gint k;
+    guint k;
     long int current_x, current_y, current_width, current_height;
     SRLong offset, start, end;
     
@@ -4389,7 +4389,7 @@ sro_get_text_with_flows_relation (Accessible *acc)
 		    AccessibleComponent *comp = NULL;
 		    AccessibleText *acc_text = NULL;
 		    long int x, y, width, height;
-		    gint j;
+		    guint j;
 		    
 		    acc = AccessibleRelation_getTarget (crt, i);
 		    if (acc)
@@ -4523,7 +4523,7 @@ sra_get_color (gchar *color)
 {
     gchar *tmp;
     long r = 0, g = 0, b = 0;
-    int i;
+    gsize i;
     
     srl_return_val_if_fail (color, NULL);
     r = atol (color);
@@ -4712,9 +4712,9 @@ get_text_attributes_from_range (AccessibleText *text,
     
     *attr = (SRTextAttribute *) g_malloc ((g_slist_length (list) + 1) * sizeof (SRTextAttribute));
     
-    for (i = 0; i < g_slist_length (list); i++)
+    for (guint ui = 0; ui < g_slist_length (list); ui++)
     {
-	(*attr)[i] = (gchar *) g_slist_nth_data (list, i);
+	(*attr)[ui] = (gchar *) g_slist_nth_data (list, ui);
     }
     (*attr)[g_slist_length (list)] = NULL;
     g_slist_free (list);
@@ -4932,7 +4932,6 @@ sro_text_get_text_location_from_point (SRObject *obj,
     SRLong offset, start, end;
     long int x, y, width, height;
     AccessibleCoordType acc_type_coord;
-    AccessibleTextBoundaryType acc_type_text;
         
     srl_return_val_if_fail (obj && point && location, FALSE);
     srl_return_val_if_fail (sro_is_text (obj, index), FALSE);
@@ -4951,7 +4950,6 @@ sro_text_get_text_location_from_point (SRObject *obj,
 	return FALSE;
     
     acc_type_coord = sr_2_acc_coord (type_coord);
-    acc_type_text = sr_2_acc_tb (type_text);
     offset = AccessibleText_getOffsetAtPoint (acc_text,
 		    point->x, point->y, acc_type_coord);
 
@@ -5015,28 +5013,42 @@ sr_object_instance_init (SRObject *object)
   sro_init (object);	
 }
 
+static void
+sr_object_class_init_cb (gpointer g_class, gpointer class_data)
+{
+  sr_object_class_init ((SRObjectClass *) g_class);
+}
+
+static void
+sr_object_instance_init_cb (GTypeInstance *instance, gpointer g_class)
+{
+  sr_object_instance_init ((SRObject *) instance);
+}
+
 GType
 sro_get_type   (void)
 {
-  static GType type = 0;
+  static gsize type_id = 0;
 
-  if (!type)
+  if (g_once_init_enter (&type_id))
     {
       static const GTypeInfo typeInfo =
       {
         sizeof (SRObjectClass),
         (GBaseInitFunc) NULL,
         (GBaseFinalizeFunc) NULL,
-        (GClassInitFunc) sr_object_class_init,
+        sr_object_class_init_cb,
         (GClassFinalizeFunc) NULL,
         NULL,
         sizeof (SRObject),
         0,
-        (GInstanceInitFunc) sr_object_instance_init,
-      } ;
-      type = g_type_register_static (G_TYPE_OBJECT, "SRObject", &typeInfo, 0) ;
+        sr_object_instance_init_cb,
+        NULL
+      };
+      GType type = g_type_register_static (G_TYPE_OBJECT, "SRObject", &typeInfo, 0);
+      g_once_init_leave (&type_id, type);
     }
-  return type;
+  return type_id;
 }
 
 
@@ -5541,7 +5553,7 @@ sro_get_objs_for_relation (SRObject *obj,
     AccessibleRelation **acc_relation;
     GSList *list;
     Accessible *acc;
-    int i;
+    guint i;
     if (targets)
 	*targets = NULL;
     
@@ -6230,7 +6242,7 @@ sro_get_sro (SRObject *obj1,
 	case SR_NAV_STATUSBAR:
 	    {
 		Accessible *main_widget;
-		GArray *status;
+		GArray *status = NULL;
 		
 		main_widget = get_main_widget_from_acc (obj1->acc);
 		if (main_widget)
@@ -6239,14 +6251,14 @@ sro_get_sro (SRObject *obj1,
 		    get_statusbar_from_main_widget (main_widget, &status);
 		    Accessible_unref (main_widget);
 		}
-		if (status->len != 0)
+		if (status && status->len != 0)
 		{
 		    *obj2 = sro_new ();
 		    (*obj2)->acc = get_statusbar_parent (status);
 		    (*obj2)->role = SR_ROLE_STATUS_BAR;
 		    (*obj2)->children = status;
 		}
-		else
+		else if (status)
 		{
 		    g_array_free (status, TRUE);
 		}
@@ -6289,7 +6301,7 @@ sro_set_name (SRObject *obj,
 static gboolean
 add_role (GArray *array, gchar *role)
 {
-    gint i;
+    guint i;
     SRRoleCnt *role_cnt;
     srl_return_val_if_fail (array, FALSE);
     
@@ -6334,7 +6346,7 @@ acc_has_stop_role (Accessible *acc)
 	    SR_ROLE_LIST,
 	    SR_ROLE_RADIO_BUTTON,
 	};
-    gint i;
+    gsize i;
     SRObjectRoles role;
     
     srl_return_val_if_fail (acc, FALSE);
@@ -6367,9 +6379,6 @@ sro_get_surroundings_from_acc (Accessible *acc,
 	    child = Accessible_getChildAtIndex (acc, i);
 	    if (child)
 	    {
-	        SRObjectRoles role;
-		role = get_role_from_acc (child, SR_OBJ_TYPE_VISUAL);
-		
 		if (acc_has_stop_role (child))
 	        {
 		    gchar *tmp;
@@ -6497,204 +6506,6 @@ sro_get_window_hierarchy (SRObject *obj,
 
 
 
-#define SR_RECT_IN		1
-#define SR_RECT_OUT		2
-#define SR_RECT_INTERSECT	3
-#define SR_RECT_UNDEF		4
-
-
-static gint
-rect_rect_position (SRRectangle *rect1,
-		     SRRectangle *rect2)
-{
-    gint cnt1_x, cnt1_y, cnt2_x, cnt2_y;
-    srl_return_val_if_fail (rect1 && rect2, SR_RECT_UNDEF);
-    
-    cnt1_x = cnt1_y = cnt2_x = cnt2_y = 0;
-    if (rect2->x <= rect1->x && rect1->x <= rect2->x + rect2->width)
-	cnt1_x++;
-    
-    if (rect2->x <= rect1->x + rect1->width && rect1->x + rect1->width <= rect2->x + rect2->width)
-	cnt1_x++;
-
-    if (rect2->y <= rect1->y && rect1->y <= rect2->y + rect2->height)
-	cnt1_y++;
-    
-    if (rect2->y <= rect1->y + rect1->height && rect1->y + rect1->height <= rect2->y + rect2->height)
-	cnt1_y++;
-    
-    if (rect1->x <= rect2->x && rect2->x <= rect1->x + rect1->width)
-        cnt2_x++;
-
-    if (rect1->x <= rect2->x + rect2->width && rect2->x + rect2->width <= rect1->x + rect1->width)
-	cnt2_x++;
-
-    if (rect1->y <= rect2->y && rect2->y <= rect1->y + rect1->height)
-	cnt2_y++;
-    
-    if (rect1->y <= rect2->y + rect2->height && rect2->y + rect2->height <= rect1->y + rect1->height)
-	cnt2_y++;
-
-    if (cnt1_x == 2 && cnt1_y == 2)
-	return SR_RECT_IN;
-    if (cnt1_x && cnt1_y)
-	return SR_RECT_INTERSECT;
-    if (cnt2_x && cnt2_y)
-	return SR_RECT_INTERSECT;
-    return SR_RECT_OUT;
-}
-
-static gboolean
-get_sros_in_rectangle_from_acc (Accessible *acc, 
-			       SRRectangle *area,
-			       GArray **array,
-			       gboolean intersect)
-{
-    SRLong cnt, i;
-    gboolean recurse_down = TRUE;
-
-    srl_return_val_if_fail (acc && area && array && *array, FALSE);
-    
-    cnt = Accessible_getChildCount (acc);
-    /* fprintf (stderr, "5408: child-count %d", cnt); */
-    for (i = 0; i < cnt; i++)
-    {
-        Accessible *child;
-        child = Accessible_getChildAtIndex (acc, i);
-        if (child)
-	{
-	    if (Accessible_isComponent (child))
-	    {
-		AccessibleStateSet *states;
-		states = Accessible_getStateSet (child);
-		if (states &&
-		    AccessibleStateSet_contains (states, SPI_STATE_VISIBLE)    &&
-		    !AccessibleStateSet_contains (states, SPI_STATE_ICONIFIED) &&
-		    !AccessibleStateSet_contains (states, SPI_STATE_HORIZONTAL) &&		    
-		    !AccessibleStateSet_contains (states, SPI_STATE_VERTICAL))
-		{
-		    AccessibleComponent *comp;
-		    comp = Accessible_getComponent (child);
-		    if (comp)
-		    {
-			long int x, y, width, height;
-			gint rez;
-			SRRectangle rect;
-			SRObject *sro;
-		
-			AccessibleComponent_getExtents (comp , 
-							&x, 
-							&y, 
-							&width, 
-							&height, 
-							SPI_COORD_TYPE_SCREEN);
-/*
-			fprintf (stderr, "\n%s %d : MDIZOrder %d",__FILE__,__LINE__,
-				AccessibleComponent_getMDIZOrder (comp));						
-*/			rect.x = x;
-			rect.y = y;
-			rect.width = width;
-			rect.height = height;
-			rez = rect_rect_position (&rect, area);
-			if ((rez == SR_RECT_IN) ||
-			    (rez == SR_RECT_INTERSECT && intersect))
-			    if (sro_get_from_accessible (child, &sro, SR_OBJ_TYPE_VISUAL))
-				g_array_append_val (*array, sro);
-			
-			AccessibleComponent_unref (comp);
-		    }
-		}
-		if (states) 
-		{
-		    recurse_down = 
-		      !AccessibleStateSet_contains (states, 
-						    SPI_STATE_MANAGES_DESCENDANTS);
-		    AccessibleStateSet_unref (states);
-		}
-	    }
-	    if (recurse_down) 
-	        get_sros_in_rectangle_from_acc (child, area, array, intersect);
-	    Accessible_unref (child);
-	}
-    }
-    return TRUE;
-}
-
-static gboolean
-get_sros_in_rectangle_from_app (Accessible *app, 
-			       SRRectangle *area,
-			       GArray **array,
-			       gboolean intersect)
-{
-    srl_return_val_if_fail (app && area && array && *array, FALSE);
-    
-    if (!Accessible_isApplication (app))
-	return FALSE;
-
-    get_sros_in_rectangle_from_acc (app, area, array, intersect);
-
-    return TRUE;
-}
-
-static gboolean
-get_sros_in_rectangle_from_desktop (Accessible *desktop, 
-			       SRRectangle *area,
-			       GArray **array,
-			       gboolean intersect)
-{
-    SRLong cnt, i;
-    srl_return_val_if_fail (desktop && area && array && *array, FALSE);
-    
-    cnt = Accessible_getChildCount (desktop);
-    for (i = 0; i < cnt; i++)
-    {
-        Accessible *child;
-        child = Accessible_getChildAtIndex (desktop, i);
-        if (child)
-	{
-	    if (Accessible_isApplication (child))
-		get_sros_in_rectangle_from_app (child, area, array, intersect);
-	    else
-		get_sros_in_rectangle_from_desktop (child, area, array, intersect);
-	    Accessible_unref (child);
-	}
-    }
-    return TRUE;
-}
-
-/* UNUSED ??? */
-#ifdef NEVER
-gboolean
-sro_get_sros_from_rectangle (SRRectangle *area,
-			    GArray **array,
-			    gboolean intersect)
-{
-    gint desktop_cnt, i;
-    if (array)
-	*array = NULL;
-    srl_return_val_if_fail (area && array, FALSE);
-
-    *array = g_array_new (TRUE, TRUE, sizeof (SRObject *));
-    if (!(*array))
-	return FALSE;
-
-    desktop_cnt = SPI_getDesktopCount ();
-
-    for (i = 0; i < desktop_cnt; i++)
-    {
-	Accessible *desktop;
-	desktop = SPI_getDesktop (i);
-	if (desktop)
-	{
-	    get_sros_in_rectangle_from_desktop (desktop, area, array, intersect);
-	    Accessible_unref (desktop);
-	}
-    }
-    return TRUE;
-}
-#endif
-
-
 typedef gboolean (*SRLMatchFunction) (Accessible *acc, gpointer data);
 typedef gboolean (*SRLTraverseChildOfFunction) (Accessible *acc, gpointer data);
 
@@ -6790,7 +6601,7 @@ srl_traverse_application (Accessible *app,
 {
     gboolean rv = FALSE;
     Accessible *desktop;
-    guint32 cnt, i, start, end, step;
+    gint32 cnt, i, start, end, step;
 
     srl_assert (app && ret && match_func && trav_func && 
 			Accessible_isApplication (app));
@@ -7323,7 +7134,6 @@ sro_get_next_text (SRObject *obj,
 {
     Accessible *ret;
     SRLTextFind tf;
-    static Accessible *last = NULL;
     static SRLong index = 0;
     gint flags;
     
@@ -7379,7 +7189,6 @@ sro_get_next_text (SRObject *obj,
 
     if (ret)
     {
-	last = ret;
 	index = tf.start;
 	sro_get_from_accessible (ret, next, SR_OBJ_TYPE_PROCESSED);
 	Accessible_unref (ret);
@@ -7449,7 +7258,6 @@ sro_get_next_attributes (SRObject *obj,
 {
     Accessible *ret;
     SRLTextFind tf;
-    static Accessible *last = NULL;
     static SRLong index = 0;
     gint flags;
     gchar *tmp;
@@ -7515,7 +7323,6 @@ sro_get_next_attributes (SRObject *obj,
 
     if (ret)
     {
-	last = ret;
 	index = tf.start;
 	sro_get_from_accessible (ret, next, SR_OBJ_TYPE_PROCESSED);
 	Accessible_unref (ret);

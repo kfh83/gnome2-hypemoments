@@ -257,7 +257,7 @@ struct poptOption poptopt[] =
 	 "DEVICE NAME"
 	},
 	{
-	 NULL, 0,     0, NULL, 0
+	 NULL, 0,     0, NULL, 0, NULL, NULL
 	}
     };
 
@@ -537,7 +537,7 @@ gn_check_accessibility_key (void)
         
     if (error)
     {
-	sru_warning (_(error->message));
+	sru_warning ("%s", _(error->message));
 	g_error_free (error);
 	return TRUE;
     }

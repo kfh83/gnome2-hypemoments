@@ -83,7 +83,7 @@ srcore_gconf_client_init (void)
 	
     if (error != NULL)
     {
-	sru_warning (_(error->message));
+	sru_warning ("%s", _(error->message));
 	g_error_free (error);
 	error = NULL;
 	return FALSE;

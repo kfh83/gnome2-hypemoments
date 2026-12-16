@@ -1,7 +1,7 @@
 [Desktop Entry]
 Encoding=UTF-8
-_Name=Screen Reader and Magnifier
-_Comment=Assistive Technologies for Blind and Visually Impaired
+Name=Screen Reader and Magnifier
+Comment=Assistive Technologies for Blind and Visually Impaired
 Exec=gnopernicus
 Icon=gnopernicus.png
 Terminal=false

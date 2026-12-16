@@ -332,7 +332,7 @@ lng_create_model (void)
 {
     GtkListStore *store;
     GtkTreeIter iter;
-    gint i;
+    gsize i;
       
     store = gtk_list_store_new (LANGUAGE_NO_COLUMN, 
 				G_TYPE_STRING,

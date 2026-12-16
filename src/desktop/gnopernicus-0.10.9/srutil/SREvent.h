@@ -106,7 +106,7 @@ typedef struct _SREvent
  * Screen Reader Event's methods
  *
  */
-SREvent *sre_new		();
+SREvent *sre_new		(void);
 guint32 sre_add_reference	(SREvent *event);
 guint32 sre_release_reference	(SREvent *event);
 gboolean sre_get_type		(const SREvent *event, SREventType *type);
@@ -145,7 +145,7 @@ typedef void (*SROnConfigChanged)
  * For more information see #sru_entry_loop.
  * 
 **/
-void sru_exit_loop ();
+void sru_exit_loop (void);
 
 /**
  * sru_entry_loop:
@@ -154,7 +154,7 @@ void sru_exit_loop ();
  * This function does not return control. To exit call #sru_exit_loop
  * from within an event handler.
 **/
-void sru_entry_loop ();
+void sru_entry_loop (void);
 
 /**
  * sru_init:
@@ -163,7 +163,7 @@ void sru_entry_loop ();
  * Returns: 0 on success, otherwisw an integer error code.
  * 
 **/
-int sru_init ();
+int sru_init (void);
 
 /**
  * sru_terminate:
@@ -171,6 +171,6 @@ int sru_init ();
  * Function called when at-spi is not anymore used.
  * Returns: 0 if there were no leaks, otherwise non zero.
 **/
-int sru_terminate ();
+int sru_terminate (void);
 
 #endif

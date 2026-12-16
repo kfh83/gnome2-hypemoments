@@ -121,7 +121,7 @@ gn_load_help (const gchar *section)
 	
     if (error != NULL)
     {
-	sru_warning (error->message);
+	sru_warning ("%s", error->message);
 	g_error_free (error);
     }
 }

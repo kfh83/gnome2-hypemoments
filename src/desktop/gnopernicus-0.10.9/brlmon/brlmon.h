@@ -24,6 +24,6 @@
 
 #include	"brlmonxml.h"
 
-void brlmon_refresh_display ();
+void brlmon_refresh_display (gboolean change_mode);
 
 #endif

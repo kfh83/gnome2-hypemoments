@@ -2009,7 +2009,7 @@ has_parent_stop_role (SRObject *obj)
 	    "menu-bar", 
 	    "tool-bar",
 	};
-    gint i;
+    gsize i;
     gchar *role;
     gboolean rv = FALSE;
     
@@ -2087,7 +2087,7 @@ has_child_stop_role (SRObject *obj)
 	    "separator",
 	};
 
-    gint i;
+    gsize i;
     gchar *role;
     gboolean rv = FALSE;
     
@@ -2358,7 +2358,7 @@ src_overview ()
 {
     GArray *array;
     gchar *message, *tmp, *message1, *message2, *message3, *message4, *message5, *message6;
-    gint i;
+    guint i;
     gchar *role;
 
     if (!src_use_speech)
@@ -3357,7 +3357,7 @@ static GHashTable *src_key_cmds_hash  		= NULL;
 static gboolean
 src_cmd_function_hash_init ()
 {
-    gint i;
+    gsize i;
     sru_assert (src_cmd_function_hash == NULL);
     src_cmd_function_hash = g_hash_table_new (g_str_hash , g_str_equal);
     for (i = 0; i < G_N_ELEMENTS (src_cmd_function); i++)
@@ -3570,8 +3570,6 @@ src_key_cmds_mapped_add_from_list (gchar *entry, GSList *keys)
 	GSList *functions, *crt2;
 	gchar **mapped;
 	
-	gboolean defa;
-	
 	if (!crt->data || !((gchar*)crt->data)[0])
 	{
 	    sru_warning (_("\"%s\" entry has invalid value at position %d."),
@@ -3580,7 +3578,7 @@ src_key_cmds_mapped_add_from_list (gchar *entry, GSList *keys)
 	}
 	
 	path = g_strconcat ((gchar*)crt->data, "/key_list", NULL);
-	defa = srconf_get_data_with_default (path, CFGT_LIST, &functions, NULL,
+	srconf_get_data_with_default (path, CFGT_LIST, &functions, NULL,
 					SRC_KEY_SECTION);
 	g_free (path);
 	
@@ -3730,7 +3728,7 @@ src_ctrl_flat_get_sro_at_index (gint index)
     line = screen_review_get_line (crt_line, &y1, &y2);
     if (!line)
 	return NULL;
-    if (index < 0 || index >= line->srw_acc_line->len)
+    if (index < 0 || (guint)index >= line->srw_acc_line->len)
 	return NULL;
     cell = g_array_index (line->srw_acc_line, SRWAccCell *, index);
     if (!cell)

@@ -357,7 +357,7 @@ brl_ser_sig_alarm (gint sig)
 {
     gint n, i;
     guchar data[256];
-    n = brl_ser_read_data (&data[0], 256);
+    n = brl_ser_read_data ((gchar *)&data[0], 256);
 	
     /* printf ("brl_ser_sig_alarm\n"); */
 	
@@ -375,8 +375,11 @@ brl_ser_sig_alarm (gint sig)
 gint 
 brl_ser_start_timer (glong interval)
 {
-    struct sigaction sa = {{brl_ser_sig_alarm}};
+    struct sigaction sa;
     struct itimerval iv = {{0, 10000}, {0, 10000}}; /* default 10 ms periodic */
+
+    memset (&sa, 0, sizeof (sa));
+    sa.sa_handler = brl_ser_sig_alarm;
 
     if (interval)
     {
@@ -394,7 +397,7 @@ brl_ser_start_timer (glong interval)
 
 
 gint 
-brl_ser_stop_timer (glong interval)
+brl_ser_stop_timer (void)
 {
     struct itimerval iv = {{0, 0}, {0, 0}}; /* default 10 ms periodic	 */
 	
@@ -423,7 +426,7 @@ brl_ser_glib_cb (GIOChannel   *source,
 	return FALSE;
 	
     /* !!! TBR !!! - read until no more data available */
-    n = brl_ser_read_data (&data[0], 256);	/* !!! TBR !!! g_io_channel_read ??? */
+    n = brl_ser_read_data ((gchar *)&data[0], 256);	/* !!! TBR !!! g_io_channel_read ??? */
 	
     for (i = 0; i < n; ++i)
     {

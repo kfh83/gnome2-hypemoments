@@ -144,7 +144,7 @@ dotstr_to_bits (gchar* dotstr)
     guint8 dot_to_bit [] = {0x00, 0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80};
 	
     n = strlen (dotstr);	
-    if (n > 3 && g_strncasecmp(dotstr, "dot", 3) == 0)
+    if (n > 3 && g_ascii_strncasecmp(dotstr, "dot", 3) == 0)
     {
 	/* DOTxxx format */
 	for (i = 3; i < n; ++i)
@@ -240,9 +240,9 @@ void
 brl_disp_set_clear_mode (BRLDisp *brl_disp,
                          gchar   *clear)
 {
-    if ((g_strcasecmp (clear, "true") == 0) ||
-	(g_strcasecmp (clear, "on") == 0) ||
-	(g_strcasecmp(clear, "1") == 0))
+    if ((g_ascii_strcasecmp (clear, "true") == 0) ||
+	(g_ascii_strcasecmp (clear, "on") == 0) ||
+	(g_ascii_strcasecmp(clear, "1") == 0))
     {
 	brl_disp->clear_display = TRUE;
     }
@@ -270,19 +270,19 @@ void
 brl_disp_set_cursor_style (BRLDisp *brl_disp, 
 			   gchar* style)
 {			
-    if (g_strcasecmp(style, "underline") == 0)
+    if (g_ascii_strcasecmp(style, "underline") == 0)
     {
 	brl_disp->cursor_style = BRL_CS_UNDERLINE;			
 	brl_disp->cursor_mask = 0xC0;
     	brl_disp->cursor_pattern = 0xC0;
     }
-    else if (g_strcasecmp(style, "block") == 0)
+    else if (g_ascii_strcasecmp(style, "block") == 0)
     {
 	brl_disp->cursor_style = BRL_CS_BLOCK;			
 	brl_disp->cursor_mask = 0xFF;
 	brl_disp->cursor_pattern = 0xFF;
     }
-    else if (g_strcasecmp(style, "user") == 0)
+    else if (g_ascii_strcasecmp(style, "user") == 0)
     {
 	brl_disp->cursor_style = BRL_CS_USER_DEFINED;			
     }
@@ -340,7 +340,7 @@ brl_out_new ()
 void 
 brl_out_free (BRLOut *brl_out)
 {
-    gint i;
+    guint i;
     BRLDisp*	brl_disp;
 
     for (i = 0; i < brl_out->displays->len ; ++i)
@@ -398,9 +398,9 @@ void
 brl_out_set_clear_mode (BRLOut *brl_out,
 			gchar  *clear)
 {			
-    if ((g_strcasecmp(clear, "true") == 0) ||
-	(g_strcasecmp(clear, "on") == 0) ||
-	(g_strcasecmp(clear, "1") == 0))
+    if ((g_ascii_strcasecmp(clear, "true") == 0) ||
+	(g_ascii_strcasecmp(clear, "on") == 0) ||
+	(g_ascii_strcasecmp(clear, "1") == 0))
     {
 	brl_out->clear_all_cells = TRUE;
     }
@@ -413,7 +413,8 @@ brl_out_set_clear_mode (BRLOut *brl_out,
 void 
 brl_out_to_driver (BRLOut *brl_out)
 {	
-    gint    i, n;
+    guint   i;
+    gint    n;
     BRLDisp *brl_disp;
     gshort  did = 0;	
     	
@@ -443,11 +444,14 @@ brl_out_to_driver (BRLOut *brl_out)
 		brl_disp->cursor_position < 1024) /* to avoid ill values eating too much mem ... */
 	    {
 		/* the display has a potentially visible cursor */
-		if (brl_disp->cursor_position >= brl_disp->dots->len )
+		if ((guint)brl_disp->cursor_position >= brl_disp->dots->len )
 		{
 		    /* cursor outside the current dots, pad with spaces */
-		    n = brl_disp->cursor_position - brl_disp->dots->len + 1;					
-		    brl_disp_add_dots (brl_disp, g_malloc0(n), n);
+		    guint8 *pad;
+		    n = brl_disp->cursor_position - brl_disp->dots->len + 1;
+		    pad = g_malloc0 (n);
+		    brl_disp_add_dots (brl_disp, pad, n);
+		    g_free (pad);
 		}
 				
 		/* now we are sure that the cursor is in range */
@@ -494,7 +498,7 @@ brl_start_element (void            *ctx,
     switch (brl_curr_state)
     {
 	case BPS_IDLE:
-	    if (g_strcasecmp ((gchar*)name, "BRLOUT") == 0)
+	    if (g_ascii_strcasecmp ((gchar*)name, "BRLOUT") == 0)
 	    {
 		/* create a new BrlOut object */
 		tbrl_out = brl_out_new();				
@@ -506,7 +510,7 @@ brl_start_element (void            *ctx,
 			{
 			    /* fprintf (stderr, "attr_val: %s\n", *attrs); */
 											
-			    if (g_strcasecmp ((gchar*)*attrs, "language") == 0)
+			    if (g_ascii_strcasecmp ((gchar*)*attrs, "language") == 0)
 			    {
 				++attrs;						
 							
@@ -518,7 +522,7 @@ brl_start_element (void            *ctx,
 				g_free (attr_val);
 							
 			    }
-			    else if (g_strcasecmp ((gchar*)*attrs, "bstyle") == 0)
+			    else if (g_ascii_strcasecmp ((gchar*)*attrs, "bstyle") == 0)
 			    {
 				++attrs;
 							
@@ -529,7 +533,7 @@ brl_start_element (void            *ctx,
 							
 				g_free (attr_val);
 			    }					
-			    else if (g_strcasecmp ((gchar*)*attrs, "clear") == 0)
+			    else if (g_ascii_strcasecmp ((gchar*)*attrs, "clear") == 0)
 			    {
 				++attrs;
 							
@@ -555,7 +559,7 @@ brl_start_element (void            *ctx,
 	break;
 		
 	case BPS_BRL_OUT:		
-	    if (g_strcasecmp ((gchar*)name, "BRLDISP") == 0)
+	    if (g_ascii_strcasecmp ((gchar*)name, "BRLDISP") == 0)
 	    {
 		/* create a new BrlDisp object */
 		tbrl_disp = brl_disp_new();
@@ -566,7 +570,7 @@ brl_start_element (void            *ctx,
 		    while (*attrs)
 		    {
 			/* fprintf (stderr, "attr_val: %s\n", *attrs); */
-			if (g_strcasecmp ((gchar*)*attrs, "id") == 0)
+			if (g_ascii_strcasecmp ((gchar*)*attrs, "id") == 0)
 			{
 			    ++attrs;						
 			    				
@@ -577,7 +581,7 @@ brl_start_element (void            *ctx,
 							
 			    g_free (attr_val);
 			}
-			else if (g_strcasecmp ((gchar*)*attrs, "role") == 0)
+			else if (g_ascii_strcasecmp ((gchar*)*attrs, "role") == 0)
 			{
 			    ++attrs;
 							
@@ -588,7 +592,7 @@ brl_start_element (void            *ctx,
 							
 			    g_free (attr_val);
 			}
-			else if (g_strcasecmp ((gchar*)*attrs, "dno") == 0)
+			else if (g_ascii_strcasecmp ((gchar*)*attrs, "dno") == 0)
 			{
 			    ++attrs;
 							
@@ -599,7 +603,7 @@ brl_start_element (void            *ctx,
 							
 			    g_free (attr_val);
 			}					
-			else if (g_strcasecmp ((gchar*)*attrs, "clear") == 0)
+			else if (g_ascii_strcasecmp ((gchar*)*attrs, "clear") == 0)
 			{
 			    ++attrs;
 							
@@ -610,7 +614,7 @@ brl_start_element (void            *ctx,
 							
 			    g_free (attr_val);
 			}
-			else if (g_strcasecmp ((gchar*)*attrs, "start") == 0)
+			else if (g_ascii_strcasecmp ((gchar*)*attrs, "start") == 0)
 			{
 			    ++attrs;
 							
@@ -621,7 +625,7 @@ brl_start_element (void            *ctx,
 							
 			    g_free (attr_val);
 			}
-			else if (g_strcasecmp ((gchar*)*attrs, "offset") == 0)
+			else if (g_ascii_strcasecmp ((gchar*)*attrs, "offset") == 0)
 			{
 			    	++attrs;
 							
@@ -632,7 +636,7 @@ brl_start_element (void            *ctx,
 							
 				g_free (attr_val);
 			}
-			else if (g_strcasecmp ((gchar*)*attrs, "cstyle") == 0)
+			else if (g_ascii_strcasecmp ((gchar*)*attrs, "cstyle") == 0)
 			{
 			    ++attrs;
 							
@@ -643,7 +647,7 @@ brl_start_element (void            *ctx,
 							
 			    g_free (attr_val);
 			}
-			else if (g_strcasecmp ((gchar*)*attrs, "cursor") == 0)
+			else if (g_ascii_strcasecmp ((gchar*)*attrs, "cursor") == 0)
 			{
 			    ++attrs;
 							
@@ -668,11 +672,11 @@ brl_start_element (void            *ctx,
 	break;
 		
 	case BPS_BRL_DISP:	
-	    if (g_strcasecmp ((gchar*)name, "DOTS") == 0)
+	    if (g_ascii_strcasecmp ((gchar*)name, "DOTS") == 0)
 	    {
 		brl_curr_state = BPS_DOTS;
 	    }
-	    if (g_strcasecmp ((gchar*)name, "TEXT") == 0)
+	    if (g_ascii_strcasecmp ((gchar*)name, "TEXT") == 0)
 	    {							
 		/* reset display attributes */
 		tbrl_disp->attribute = 0;
@@ -686,7 +690,7 @@ brl_start_element (void            *ctx,
 		    while (*attrs)
 		    {
 			/* fprintf (stderr, "attr_val: %s\n", *attrs); */
-			if (g_strcasecmp ((gchar*)*attrs, "language") == 0)
+			if (g_ascii_strcasecmp ((gchar*)*attrs, "language") == 0)
 			{
 			    ++attrs;						
 			    				
@@ -697,7 +701,7 @@ brl_start_element (void            *ctx,
 							
 			    g_free (attr_val);
 			}
-			else if (g_strcasecmp ((gchar*)*attrs, "attr") == 0)
+			else if (g_ascii_strcasecmp ((gchar*)*attrs, "attr") == 0)
 			{
 			    ++attrs;
 							
@@ -720,7 +724,7 @@ brl_start_element (void            *ctx,
 		brl_curr_state = BPS_TEXT;
 	    }
 	    /* SCROLL tag allows to scroll with display left/right*/
-	    if (g_strcasecmp ((gchar*)name, "SCROLL") == 0)
+	    if (g_ascii_strcasecmp ((gchar*)name, "SCROLL") == 0)
 	    {
 		/* SCROLL attributes*/
 		if (attrs)
@@ -728,14 +732,14 @@ brl_start_element (void            *ctx,
 		    while (*attrs)
 		    {
 			/* fprintf (stderr, "\n attr_val; %s", *attrs); */
-			if (g_strcasecmp ((gchar*)*attrs, "mode") == 0)
+			if (g_ascii_strcasecmp ((gchar*)*attrs, "mode") == 0)
 			{
 			    ++attrs;
 			    gint16 new_offset = 0;
 			    gshort sign = 1;
 					
 			    attr_val = g_strdup ((gchar*)*attrs);
-			    tattr_val = g_strdup (attr_val);
+			    tattr_val = attr_val;
 			    		
 			    /* scroll left or right? */
 			    if (tattr_val[0] == '-')
@@ -802,7 +806,7 @@ brl_end_element (void           *ctx,
 	break;
 		
 	case BPS_BRL_OUT:	
-	    if (g_strcasecmp ((gchar*)name, "BRLOUT") == 0)
+	    if (g_ascii_strcasecmp ((gchar*)name, "BRLOUT") == 0)
 	    {
 		/* output packet done, make the driver calls */
 		brl_out_to_driver (tbrl_out);
@@ -814,7 +818,7 @@ brl_end_element (void           *ctx,
 	break;
 			
 	case BPS_BRL_DISP:	
-	    if (g_strcasecmp ((gchar*)name, "BRLDISP") == 0)
+	    if (g_ascii_strcasecmp ((gchar*)name, "BRLDISP") == 0)
 	    {							
 		/* finished with the current BrlDisp, add it to the BrlOut.Displays */
 		brl_out_add_display (tbrl_out, tbrl_disp); 
@@ -826,21 +830,21 @@ brl_end_element (void           *ctx,
 	break;
 		
 	case BPS_DOTS:
-	    if (g_strcasecmp ((gchar*)name, "DOTS") == 0)
+	    if (g_ascii_strcasecmp ((gchar*)name, "DOTS") == 0)
 	    {
 		brl_curr_state = BPS_BRL_DISP;
 	    }
 	break;
 		
 	case BPS_TEXT:
-	    if (g_strcasecmp ((gchar*)name, "TEXT") == 0)
+	    if (g_ascii_strcasecmp ((gchar*)name, "TEXT") == 0)
 	    {
 		brl_curr_state = BPS_BRL_DISP;
 	    }
 	break;
 
 	case BPS_SCROLL:
-	    if (g_strcasecmp ((gchar*)name, "SCROLL") == 0)
+	    if (g_ascii_strcasecmp ((gchar*)name, "SCROLL") == 0)
 	    {
 		brl_curr_state = BPS_BRL_DISP;
 	    }
@@ -890,7 +894,7 @@ brl_characters (void          *ctx,
 	    gchar  *str_utf = NULL;
 	    gchar  *str_crt = NULL;
 	    glong  str_len;
-	    str_utf = g_strndup (ch, len);
+	    str_utf = g_strndup ((const gchar*)ch, len);
 	    str_len = g_utf8_strlen (str_utf, -1);
 	    /* convert text to braille dots */
 	    dotbuff = malloc (str_len);			
@@ -933,7 +937,7 @@ brl_characters (void          *ctx,
 	    brl_disp_add_dots (tbrl_disp, dotbuff, str_len );
 			
 	    free (dotbuff);
-	    free (str_utf);	
+	    g_free (str_utf);	
 	break;
 	}
 	case BPS_BRL_OUT:

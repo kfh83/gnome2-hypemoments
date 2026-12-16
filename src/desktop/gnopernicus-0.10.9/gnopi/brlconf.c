@@ -90,7 +90,7 @@ brlconf_gconf_client_init (void)
     if (error != NULL)
     {
         sru_warning ("Failed to add notify.");
-	sru_warning (error->message);
+	sru_warning ("%s", error->message);
         g_error_free (error);
         error = NULL;
         return FALSE;
@@ -668,8 +668,6 @@ brlconf_changes_cb			(GConfClient	*client,
 					GConfEntry	*entry,
 					gpointer	user_data)
 {    
-    gchar *key = NULL;
-    
     if (!entry || 
 	!entry->value)
 	return;
@@ -683,29 +681,4 @@ brlconf_changes_cb			(GConfClient	*client,
     	case GCONF_VALUE_BOOL:   sru_debug ("spconf:spconf_changes_cb:Entry value:%i",gconf_value_get_bool(entry->value));break;
 	default:break;
     }
-
-    key = (gchar*) gconf_entry_get_key (entry);
-#if 0
-    if (strcmp (key, CONFIG_PATH BRAILLE_KEY_PATH BRAILLE_TRANSLATION) == 0)
-    {
-        if (entry->value->type == GCONF_VALUE_STRING)
-        {
-	    if (!strcmp (braille_setting->translation_table, 
-		gconf_value_get_string(entry->value)))
-		return;
-		
-	    g_free (braille_setting->translation_table);	
-	    braille_setting->translation_table = g_strdup ((gchar*) gconf_value_get_string (entry->value));
-        }
-    }
-    else
-	if (strcmp (key, BRAILLE_KEY_PATH BRAILLE_PORT_NO) == 0)
-	{
-	    if (entry->value->type == GCONF_VALUE_INT)
-	    {
-		braille_setting->port_no = gconf_value_get_int (entry->value);
-		brlui_braille_device_value_add_to_widgets (braille_setting);
-	    }
-	}
-#endif
 }

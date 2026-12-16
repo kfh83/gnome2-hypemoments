@@ -307,7 +307,7 @@ src_speech_get_voice_parameters (gchar *voice,
 				 gchar **pitch)
 {
     SRCVoice *voice_ = NULL;
-    gint i;    
+    guint i;    
 
     sru_assert (src_speech_initialized);
     sru_assert (voice && src_voice_params);
@@ -348,7 +348,7 @@ src_speech_set_voice_parameters (gchar *voice,
 				 gchar *pitch)
 {
     SRCVoice *voice_ = NULL;
-    gint i;
+    guint i;
     
     sru_assert (src_speech_initialized);
     sru_assert (voice);
@@ -1048,7 +1048,7 @@ src_speech_set_translate_for (gchar *set)
 
     for (i = 0; set[i]; i++)
     {
-	gint j;
+	gsize j;
 	for (j = 0; j < G_N_ELEMENTS (src_speech_dictionary); j++)
 	{
 	    if (src_speech_dictionary[j].character == set[i])
@@ -1065,7 +1065,7 @@ src_speech_set_translate_for (gchar *set)
 static gboolean
 src_speech_set_punctuation_type (SRCSpeechPunctuationType type)
 {
-    gint i;
+    gsize i;
     sru_assert (src_speech_initialized);
 
     for (i = 0; i < G_N_ELEMENTS (src_speech_dictionary); i++)
@@ -1195,7 +1195,7 @@ src_speech_send_from_queue ()
     last_out = srcs_outs->data;
     srcs_outs = g_slist_remove_link (srcs_outs, srcs_outs);
     sru_assert (src_speech_idle);
-    output = g_strdup_printf ("<SRSOUT markers=\"out-started:out-ended\" id=\"%xp\">%s</SRSOUT>", (unsigned int)last_out->chunk, last_out->chunk);
+    output = g_strdup_printf ("<SRSOUT markers=\"out-started:out-ended\" id=\"%p\">%s</SRSOUT>", (void *)last_out->chunk, last_out->chunk);
     src_speech_idle = FALSE;
     rv = src_speech_send (output);
     g_free (output);
@@ -1225,7 +1225,7 @@ src_speech_send_chunk (gchar *chunk,
 		
     out = srcs_out_new ();
     out->chunk = g_strdup (chunk);
-    out->ido = g_strdup_printf ("%xp",(unsigned int) out->chunk);
+    out->ido = g_strdup_printf ("%p", (gpointer) out->chunk);
     out->priority = priority;
     out->preempt = preempt;
 	
@@ -1692,7 +1692,7 @@ src_dictionary_process_string (gchar *str)
 static gint
 src_speech_get_index_for_symbol (gchar c)
 {
-    gint i;
+    gsize i;
     
     sru_assert (src_speech_initialized);
     
@@ -1714,7 +1714,7 @@ src_speech_translate_symbol (gint index)
     gchar *rv = NULL;
 
     sru_assert (src_speech_initialized);
-    sru_assert (index >= 0 && index < G_N_ELEMENTS (src_speech_dictionary));
+    sru_assert (index >= 0 && (gsize)index < G_N_ELEMENTS (src_speech_dictionary));
 
     if (src_speech_dictionary[index].translate)
     {
@@ -1756,7 +1756,7 @@ src_speech_count_symbol (gchar *start,
     count [0] = '\0';
     cnt = crt- start;
     if (cnt > 1)
-	sprintf (count, " %d ", crt - start);
+	sprintf (count, " %d ", cnt);
     if (cnt == 1 && src_speech_is_separator (start[0]))
 	rv = g_strndup (start, 1);
     else
@@ -2244,10 +2244,10 @@ srs_driver_terminate (SRSDriver *driver)
 static void
 srs_drivers_terminate (GPtrArray *drivers)
 {
-    gint i;
+    guint i;
 
     sru_assert (drivers);
-    for (i = 0; i < drivers->len - 1; i++)
+    for (i = 0; i + 1 < drivers->len; i++)
 	srs_driver_terminate (g_ptr_array_index (drivers, i));
     g_ptr_array_free (drivers, TRUE);
 }
@@ -2313,7 +2313,8 @@ srs_slist_free (GSList *list, FreeType func)
 gboolean
 src_speech_process_drivers (GPtrArray *drivers)
 {
-    gint i, j, voice_cnt = 0;
+    guint i;
+    gint j, voice_cnt = 0;
     GSList *drivers_ = NULL;
     GPtrArray *driver_names;
     GPtrArray *voice_names;

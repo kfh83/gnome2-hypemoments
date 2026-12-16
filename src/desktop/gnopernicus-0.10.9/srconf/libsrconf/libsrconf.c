@@ -282,14 +282,14 @@ sr_config_changed_callback (guint cnxn_id,
     sru_assert (evnt);
     
     evnt->type = SR_EVENT_CONFIG_CHANGED;
-    SRstruct->module = srconf_notify_directories[(gint)user_data].module;
+    SRstruct->module = srconf_notify_directories[GPOINTER_TO_INT (user_data)].module;
     if (strlen (gconf_entry_get_key (entry)) >
 	strlen (gconf_root_dir_path) +
-	strlen (srconf_notify_directories[(guint)user_data].notify_path))
+	strlen (srconf_notify_directories[GPOINTER_TO_UINT (user_data)].notify_path))
     {    
 	SRstruct->key = g_strdup (gconf_entry_get_key (entry) +
 			    	  strlen (gconf_root_dir_path) +
-			          strlen (srconf_notify_directories[(guint)user_data].notify_path) + 1);
+			          strlen (srconf_notify_directories[GPOINTER_TO_UINT (user_data)].notify_path) + 1);
     }
     else
 	SRstruct->key = g_path_get_basename (gconf_entry_get_key(entry));
@@ -416,7 +416,7 @@ srconf_init (SRConfCB srconfcb,
 	if (error != NULL)
 	{
 	    sru_warning(_("Failed to add directory."));
-	    sru_warning(_(error->message));
+	    sru_warning("%s", error->message);
 	    g_error_free(error);
 	    error = NULL;
 	}
@@ -424,12 +424,12 @@ srconf_init (SRConfCB srconfcb,
 	for( i=0; i < NUM_OF_CONFIGURABLES; i++ )
 	{
     	    path = g_strdup_printf ("%s%s", gconf_root_dir_path, srconf_notify_directories[i].notify_path);
-    	    srconf_notify_directories[i].cnx_id = gconf_client_notify_add (gconf_client, path, sr_config_client_changed_callback, (gpointer)(i), NULL, &error);
+    	    srconf_notify_directories[i].cnx_id = gconf_client_notify_add (gconf_client, path, sr_config_client_changed_callback, GINT_TO_POINTER (i), NULL, &error);
 	
 	    if (error != NULL)
 	    {
 		sru_warning (_("Failed to add notify."));
-		sru_warning (_(error->message));
+		sru_warning ("%s", error->message);
 		g_error_free (error);
 		error = NULL;
 	    }
@@ -460,12 +460,11 @@ srconf_init (SRConfCB srconfcb,
 	for( i=0; i < NUM_OF_CONFIGURABLES; i++ )
 	{
     	    path = g_strdup_printf ("%s%s", gconf_root_dir_path, srconf_notify_directories[i].notify_path);
-    	    srconf_notify_directories[i].cnx_id = gconf_engine_notify_add (gconf_engine, path, sr_config_engine_changed_callback, (gpointer)(i),  &error);
+    	    srconf_notify_directories[i].cnx_id = gconf_engine_notify_add (gconf_engine, path, sr_config_engine_changed_callback, GINT_TO_POINTER (i),  &error);
 	
 	    if (error != NULL)
 	    {
 		sru_warning(_("Failed to add notify: %s"), error->message);
-		sru_warning(_(error->message));
 		g_error_free (error);
 		error = NULL;
 	    }	
@@ -519,7 +518,7 @@ srconf_terminate()
     if (error != NULL)
     {
 	sru_warning (_("Failed to remove directory."));
-	sru_warning (_(error->message));
+	sru_warning ("%s", error->message);
 	g_error_free (error);
 	error = NULL;
     }
@@ -646,7 +645,7 @@ srconf_get_config_data_with_default(const gchar *key, SRConfigTypesEnum conftype
 			*((gboolean*)data) = *((gboolean*)default_data);
 			break;
 		    case CFGT_FLOAT:
-			*((gfloat*)data) = *((gfloat*)default_data);
+			*((gdouble*)data) = *((gdouble*)default_data);
 			break;
 		    case CFGT_LIST:
 			*((GSList**)data) = (GSList*)default_data; 
@@ -776,7 +775,7 @@ srconf_get_data_with_default(const gchar *key, SRConfigTypesEnum conftype, gpoin
 			*((gboolean*)data) = *((gboolean*)default_data);
 			break;
 		    case CFGT_FLOAT:
-			*((gfloat*)data) = *((gfloat*)default_data);
+			*((gdouble*)data) = *((gdouble*)default_data);
 			break;
 		    case CFGT_LIST:
 			*((GSList**)data) = (GSList*)default_data; 
@@ -863,7 +862,7 @@ srconf_set_config_data(const gchar *key, SRConfigTypesEnum conftype, const gpoin
     if (error != NULL)
     {
         sru_warning (_("Failed to set configdata."));
-        sru_warning (_(error->message));
+        sru_warning ("%s", error->message);
         g_error_free (error);
         error = NULL;
         ret = FALSE;
@@ -937,7 +936,7 @@ srconf_set_data(const gchar *key, SRConfigTypesEnum conftype, const gpointer dat
     if (error != NULL)
     {
         sru_warning (_("Failed set data."));
-        sru_warning (_(error->message));
+        sru_warning ("%s", error->message);
         g_error_free(error);
         error = NULL;
         ret = FALSE;

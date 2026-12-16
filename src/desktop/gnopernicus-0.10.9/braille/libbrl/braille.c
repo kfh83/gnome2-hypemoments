@@ -85,7 +85,7 @@ brl_init()
     i = sizeof (supported_devices) / sizeof (BRLDevInfo);
     SET_BRAILLE_CONFIG_DATA (BRAILLE_DEVICE_COUNT, CFGT_INT, &i);
 
-    for (i = 0; i < sizeof (supported_devices) / sizeof(BRLDevInfo); ++i)
+    for (i = 0; i < (gint) (sizeof (supported_devices) / sizeof (BRLDevInfo)); ++i)
     {
 	brldev_key = g_strdup_printf ("brldev_%d_ID", i);
 	SET_BRAILLE_CONFIG_DATA (brldev_key, CFGT_STRING, supported_devices[i].device_id);

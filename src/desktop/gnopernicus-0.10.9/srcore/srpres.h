@@ -26,7 +26,7 @@
 #include "glib.h"
 
 gboolean src_presentation_init 	    (gchar *fname);
-gboolean src_presentation_terminate ();
+gboolean src_presentation_terminate (void);
 
 gchar* src_presentation_sro_get_pres_for_speech    (SRObject *obj, const gchar *reason);
 gchar* src_presentation_sro_get_pres_for_magnifier (SRObject *obj, const gchar *reason);
@@ -34,6 +34,6 @@ gchar* src_presentation_sro_get_pres_for_braille   (SRObject *obj, const gchar *
 gchar* src_presentation_sro_get_pres_for_device    (SRObject *obj, const gchar *reason,
 						     const gchar *device);
 
-G_CONST_RETURN gchar* src_pres_get_role_name_for_speech (const gchar *role);
+const gchar* src_pres_get_role_name_for_speech (const gchar *role);
 
 #endif /* _SRPRES_H_ */

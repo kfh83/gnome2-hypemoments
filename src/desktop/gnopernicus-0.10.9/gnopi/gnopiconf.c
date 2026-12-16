@@ -59,7 +59,7 @@ gnopiconf_client_add_dir (const gchar *path)
 
     if (error != NULL)
     {
-	sru_warning (_(error->message));
+	sru_warning ("%s", _(error->message));
 	g_error_free (error);
 	error = NULL;
 	return FALSE;
@@ -125,7 +125,7 @@ gnopiconf_value_change (const gchar *key,
     gconf_value_free (value);
     if (error != NULL)
     {
-	sru_warning (_(error->message));
+	sru_warning ("%s", _(error->message));
 	g_error_free (error);
 	error = NULL;
     }
@@ -171,7 +171,7 @@ gnopiconf_set_int (gint val,
 
     if (error != NULL)
     {
-	sru_warning (_(error->message));
+	sru_warning ("%s", _(error->message));
 	g_error_free (error);
 	error = NULL;
     }
@@ -200,7 +200,7 @@ gnopiconf_set_double (gdouble val,
 
     if (error != NULL)
     {
-	sru_warning (_(error->message));
+	sru_warning ("%s", _(error->message));
 	g_error_free (error);
 	error = NULL;
     }
@@ -258,7 +258,7 @@ gnopiconf_set_string (const gchar *val,
 
     if (error != NULL)
     {
-	sru_warning (_(error->message));
+	sru_warning ("%s", _(error->message));
 	g_error_free (error);
 	error = NULL;
     }
@@ -298,7 +298,7 @@ gnopiconf_set_bool (gboolean val,
 
     if (error != NULL)
     {
-	sru_warning (_(error->message));
+	sru_warning ("%s", _(error->message));
 	g_error_free (error);
 	error = NULL;
     }
@@ -337,7 +337,7 @@ gnopiconf_get_int_with_default (const gchar *key,
     sru_return_val_if_fail (gnopernicus_client != NULL, default_value );
     if (!gconf_valid_key (key, &key_error))
     {
-	sru_error (key_error);
+	sru_error ("%s", key_error);
 	g_free (key_error);
 	return FALSE;
     }    
@@ -365,7 +365,7 @@ gnopiconf_get_int_with_default (const gchar *key,
     {
 	if (error != NULL)
 	{
-	    sru_warning (_(error->message));
+	    sru_warning ("%s", _(error->message));
 	    g_error_free (error);
 	    error = NULL;
 	}
@@ -391,7 +391,7 @@ gnopiconf_get_double_with_default (const gchar *key,
     sru_return_val_if_fail (gnopernicus_client != NULL, default_value );
     if (!gconf_valid_key (key, &key_error))
     {
-	sru_error (key_error);
+	sru_error ("%s", key_error);
 	g_free (key_error);
 	return FALSE;
     }    
@@ -419,7 +419,7 @@ gnopiconf_get_double_with_default (const gchar *key,
     {
 	if (error != NULL)
 	{
-	    sru_warning (_(error->message));
+	    sru_warning ("%s", _(error->message));
 	    g_error_free (error);
 	    error = NULL;
 	}
@@ -476,7 +476,7 @@ gnopiconf_get_string_with_default (const gchar *key,
     sru_return_val_if_fail (gnopernicus_client != NULL, g_strdup (default_value) );
     if (!gconf_valid_key (key, &key_error))
     {
-	sru_error (key_error);
+	sru_error ("%s", key_error);
 	g_free (key_error);
 	return FALSE;
     }    
@@ -487,7 +487,7 @@ gnopiconf_get_string_with_default (const gchar *key,
     {    
 	if (error != NULL)
 	{
-	    sru_warning (_(error->message));
+	    sru_warning ("%s", _(error->message));
 	    g_error_free (error);
 	    error = NULL;
 	}
@@ -501,7 +501,7 @@ gnopiconf_get_string_with_default (const gchar *key,
     {
 	if (error != NULL)
 	{
-	    sru_warning(_(error->message));
+	    sru_warning ("%s", _(error->message));
 	    g_error_free (error);
 	    error = NULL;
 		
@@ -542,7 +542,7 @@ gnopiconf_get_bool_with_default (const gchar* key,
     sru_return_val_if_fail (gnopernicus_client != NULL, default_value );
     if (!gconf_valid_key (key, &key_error))
     {
-	sru_error (key_error);
+	sru_error ("%s", key_error);
 	g_free (key_error);
 	return FALSE;
     }    
@@ -569,7 +569,7 @@ gnopiconf_get_bool_with_default (const gchar* key,
     {
 	if (error != NULL)
 	{
-	    sru_warning (_(error->message));
+	    sru_warning ("%s", _(error->message));
 	    g_error_free (error);
 	    error = NULL;
 	}
@@ -616,7 +616,7 @@ gnopiconf_get_bool (const gchar* key,
     
     if (!gconf_valid_key (key, &key_error))
     {
-	sru_error (key_error);
+	sru_error ("%s", key_error);
 	g_free (key_error);
 	return FALSE;
     }    
@@ -657,7 +657,7 @@ gnopiconf_set_list (GSList *list,
 
     if (error != NULL)
     {
-	sru_warning (_(error->message));
+	sru_warning ("%s", _(error->message));
 	g_error_free (error);
 	error = NULL;
     }
@@ -684,7 +684,7 @@ gnopiconf_get_list_from_gconf_list (GSList *list,
 		retlist = g_slist_append (retlist, g_strdup((gchar*)gconf_value_get_string (value)));
 		break;
 	    case GCONF_VALUE_INT:
-		retlist = g_slist_append (retlist, (gint*)gconf_value_get_int (value));
+		retlist = g_slist_append (retlist, GINT_TO_POINTER (gconf_value_get_int (value)));
 		break;
 	    case GCONF_VALUE_BOOL:
 	    case GCONF_VALUE_FLOAT:
@@ -709,7 +709,7 @@ gnopiconf_get_list_with_default (const gchar* key,
     sru_return_val_if_fail (gnopernicus_client != NULL, default_list );
     if (!gconf_valid_key (key, &key_error))
     {
-	sru_error (key_error);
+	sru_error ("%s", key_error);
 	g_free (key_error);
 	return FALSE;
     }    
@@ -742,7 +742,7 @@ gnopiconf_get_list_with_default (const gchar* key,
     {
 	if (error != NULL)
 	{
-	    sru_warning (_(error->message));
+	    sru_warning ("%s", _(error->message));
 	    g_error_free (error);
 	    error = NULL;
 	}
@@ -763,7 +763,7 @@ gnopiconf_unset_key (const gchar *key)
     
     if (!gconf_valid_key (key, &key_error))
     {
-	sru_error (key_error);
+	sru_error ("%s", key_error);
 	g_free (key_error);
 	return FALSE;
     }    
@@ -779,7 +779,7 @@ gnopiconf_unset_key (const gchar *key)
         
 	if (error != NULL)
 	{
-	    sru_warning(_(error->message));
+	    sru_warning ("%s", _(error->message));
 	    g_error_free(error);
 	    error = NULL;
 	}
@@ -803,7 +803,7 @@ gnopiconf_remove_dir (gchar *dir)
     
     if (err)
     {
-	sru_warning(_(err->message));
+	sru_warning ("%s", _(err->message));
 	g_error_free (err);
 	return FALSE;
     }
@@ -826,7 +826,7 @@ gnopiconf_get_all_entries (const gchar *path)
     
     if (error)
     {
-        sru_warning (_(error->message));
+        sru_warning ("%s", _(error->message));
         g_error_free (error);
         error = NULL;
 	return NULL;

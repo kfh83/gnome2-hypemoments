@@ -158,7 +158,7 @@ static GNOME_Speech_VoiceInfoList*
 srs_gs_wrap_get_all_voices_from_driver (GNOME_Speech_SynthesisDriver driver)
 {
     GNOME_Speech_VoiceInfoList *voices;
-    gint i;
+    CORBA_unsigned_long i;
     
     sru_assert (driver);
     
@@ -197,7 +197,7 @@ static SRSGSWrapDriver* srs_gs_wrap_driver_new ();
 static GPtrArray*
 srs_gs_wrap_get_drivers_from_servers (Bonobo_ServerInfoList *servers)
 {
-    gint	i;
+    CORBA_unsigned_long	i;
     GPtrArray 	*drivers;
     
     drivers = g_ptr_array_new ();
@@ -309,7 +309,7 @@ srs_gs_wrap_init (SRSGSWrapCallback callback, SRSResetCallback reset_callback)
 void
 srs_gs_wrap_terminate ()
 {
-    gint i;
+    guint i;
 
     sru_assert (srs_gs_wrap_drivers);
     for (i = 0; i < srs_gs_wrap_drivers->len; i++)
@@ -323,7 +323,7 @@ gchar**
 srs_gs_wrap_get_drivers ()
 {
     GPtrArray *drvs;
-    gint i;
+    guint i;
     
     sru_assert (srs_gs_wrap_drivers && srs_gs_wrap_drivers->len > 0);
     
@@ -342,7 +342,7 @@ srs_gs_wrap_get_drivers ()
 static SRSGSWrapDriver*
 srs_gs_wrap_get_driver (gchar *driver)
 {
-    gint i;
+    guint i;
 
     sru_assert (srs_gs_wrap_drivers && srs_gs_wrap_drivers->len > 0);
     sru_assert (driver);
@@ -361,7 +361,7 @@ static gint
 srs_gs_wrap_get_voice_index (SRSGSWrapDriver *driver,
 			     gchar *voice)
 {
-    gint i;
+    CORBA_unsigned_long i;
 
     sru_assert (driver && voice && driver->voices);
 
@@ -369,7 +369,7 @@ srs_gs_wrap_get_voice_index (SRSGSWrapDriver *driver,
     {
 	sru_assert (driver->voices->_buffer[i].name);
 	if (strcmp (driver->voices->_buffer[i].name, voice) == 0)
-	    return i;
+	    return (gint) i;
     }
     return -1;
 }
@@ -378,7 +378,7 @@ gchar**
 srs_gs_wrap_get_driver_voices (gchar *driver)
 {
     GPtrArray *vcs;
-    gint i;
+    CORBA_unsigned_long i;
     SRSGSWrapDriver *drv;
 
     sru_assert (srs_gs_wrap_drivers && srs_gs_wrap_drivers->len > 0);
@@ -428,7 +428,7 @@ srs_gs_wrap_speaker_new (gchar *driver,
     drv = srs_gs_wrap_get_driver (driver);
     sru_assert (drv);
     i = srs_gs_wrap_get_voice_index (drv, voice);
-    sru_assert (0 <= i && i < drv->voices->_length);
+    sru_assert (0 <= i && (CORBA_unsigned_long) i < drv->voices->_length);
 
     sp = GNOME_Speech_SynthesisDriver_createSpeaker (drv->driver,
 				&drv->voices->_buffer[i], srs_gs_wrap_get_ev ());
@@ -464,7 +464,7 @@ srs_gs_wrap_speaker_set_parameter (SRSGSWrapSpeaker speaker,
 {
     GNOME_Speech_ParameterList *parameters;
     GNOME_Speech_Parameter *parameter;
-    gint i;
+    CORBA_unsigned_long i;
 
     sru_assert (speaker && name);
 

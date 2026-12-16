@@ -176,7 +176,7 @@ srs_out_new (void)
 void
 srs_out_terminate (SRSOut *out)
 {
-    gint i;
+    guint i;
 
     sru_assert (out);
 
@@ -322,7 +322,7 @@ static struct
 static gint
 srs_sp_letter_get_index_for_spell (gunichar letter)
 {
-    gint i;
+    gsize i;
     gunichar letterl;
 
     sru_assert (g_unichar_validate (letter));
@@ -330,7 +330,7 @@ srs_sp_letter_get_index_for_spell (gunichar letter)
     letterl = g_unichar_tolower (letter);
     for (i = 0; i < G_N_ELEMENTS (srs_sp_spell_table); i++)
 	if (letterl == srs_sp_spell_table[i].ch)
-	    return i;
+	    return (gint) i;
 
     return -1;
 }
@@ -390,13 +390,13 @@ srs_speak_text_out (SRSTextOut *tout)
 gboolean
 srs_sp_speak_out (SRSOut *out)
 {
-    gint i;
+    guint i;
 
     sru_assert (out && out->texts && out->texts->len);
 #ifdef SRS_NO_MARKERS_SUPPORTED
     if (srs_no_markers_present && srs_crt_out)
     {
-	g_slist_append (srs_unspoken_outs, srs_crt_out);
+	srs_unspoken_outs = g_slist_append (srs_unspoken_outs, srs_crt_out);
 	srs_crt_out = NULL;
     }
 #endif

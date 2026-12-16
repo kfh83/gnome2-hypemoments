@@ -112,8 +112,36 @@ srcp_get_lang (void)
     return src_pres_lang;
 }
 
+static gchar *
+srcp_xml_get_prop (xmlNode *node, const gchar *name)
+{
+    xmlChar *prop;
+    gchar *rv;
+
+    prop = xmlGetProp (node, (const xmlChar *) name);
+    if (!prop)
+	return NULL;
+    rv = g_strdup ((const gchar *) prop);
+    xmlFree (prop);
+    return rv;
+}
+
+static gchar *
+srcp_xml_node_get_content (xmlNode *node)
+{
+    xmlChar *content;
+    gchar *rv;
+
+    content = xmlNodeGetContent (node);
+    if (!content)
+	return NULL;
+    rv = g_strdup ((const gchar *) content);
+    xmlFree (content);
+    return rv;
+}
+
 static SRCPresentationItem*
-src_presentation_item_new ()
+src_presentation_item_new (void)
 {
     SRCPresentationItem *item;
     
@@ -231,7 +259,7 @@ src_presentation_get_item_type (const gchar *item)
 	    {SRC_PRESENTATION_ROW_HEADER,       "row_header"},
 	    {SRC_PRESENTATION_CELL,             "cell"}
 	};
-    gint i;
+    gsize i;
 
     sru_assert (item);
     
@@ -254,15 +282,15 @@ src_presentation_get_presentation_item_from_literal (xmlNode *node,
 {
     SRCPresentationItem *item;
 
-    sru_assert (xmlStrcmp (node->name, "literal") == 0);
+    sru_assert (xmlStrcmp (node->name, (const xmlChar *) "literal") == 0);
     
     item = src_presentation_item_new ();
     if (!item)
         return NULL;
 
     item->type  = SRC_PRESENTATION_INFO_TYPE_TEXT;
-    item->voice = g_strdup (xmlGetProp (node, "voice"));
-    item->data1 = g_strdup (xmlNodeGetContent (node));
+    item->voice = srcp_xml_get_prop (node, "voice");
+    item->data1 = srcp_xml_node_get_content (node);
     return item;
 }
 
@@ -273,14 +301,14 @@ src_presentation_get_presentation_item_from_dots (xmlNode *node,
 {
     SRCPresentationItem *item;
 
-    sru_assert (xmlStrcmp (node->name, "brdots") == 0);
+    sru_assert (xmlStrcmp (node->name, (const xmlChar *) "brdots") == 0);
     
     item = src_presentation_item_new ();
     if (!item)
         return NULL;
      
     item->type  = SRC_PRESENTATION_INFO_TYPE_SPECIAL;
-    item->data1 = g_strdup (xmlGetProp (node, "dots"));
+    item->data1 = srcp_xml_get_prop (node, "dots");
 
     return item;
 }
@@ -294,7 +322,7 @@ src_presentation_get_literal_node_lang (xmlNode *start,
 
     sru_assert (start && lang);
 
-    for (crt = start; crt && xmlStrcmp (crt->name, "literal") == 0; crt= crt->next)
+    for (crt = start; crt && xmlStrcmp (crt->name, (const xmlChar *) "literal") == 0; crt= crt->next)
     {
 	xmlChar *nlang = xmlNodeGetLang (crt);
 	if (nlang && xmlStrcmp (lang, nlang) == 0) /* perfect match */
@@ -321,7 +349,7 @@ src_presentation_get_from_true_false (xmlNode *node)
     if (node && node->xmlChildrenNode)
 	crt = src_presentation_get_literal_node_lang (node->xmlChildrenNode, (xmlChar*)srcp_get_lang ());
     if (crt)
-	return xmlNodeGetContent ((xmlNode*)crt);
+	return srcp_xml_node_get_content ((xmlNode*)crt);
     return NULL;
 }
 
@@ -332,7 +360,7 @@ src_presentation_get_presentation_item_from_conditional_ (xmlNode *node,
     xmlNode *crt;
     SRCPresentationItem *item;
     
-    sru_assert (xmlStrcmp (node->name, "conditional") == 0);
+    sru_assert (xmlStrcmp (node->name, (const xmlChar *) "conditional") == 0);
     
     item = src_presentation_item_new ();
     if (!item)
@@ -341,12 +369,12 @@ src_presentation_get_presentation_item_from_conditional_ (xmlNode *node,
     item->type  = SRC_PRESENTATION_INFO_TYPE_COND;
     for (crt = node->xmlChildrenNode; crt; crt= crt->next)
     {
-	if (xmlStrcmp (crt->name, "true") == 0)
+	if (xmlStrcmp (crt->name, (const xmlChar *) "true") == 0)
 	    item->data1 = src_presentation_get_from_true_false (crt);
-	else if (xmlStrcmp (crt->name, "false") == 0)
+	else if (xmlStrcmp (crt->name, (const xmlChar *) "false") == 0)
 	    item->data2 = src_presentation_get_from_true_false (crt);
     }
-    item->voice = g_strdup (xmlGetProp (node, "voice"));
+    item->voice = srcp_xml_get_prop (node, "voice");
 
     return item;
 }
@@ -356,10 +384,13 @@ src_presentation_get_presentation_item_from_conditional (xmlNode *node,
 						   const gchar *device)
 {
     SRCPresentationItem *item;
+    gchar *cond;
     
     item = src_presentation_get_presentation_item_from_conditional_ (node, device);
     item->type  = SRC_PRESENTATION_INFO_TYPE_COND;
-    item->info = src_presentation_get_item_type (xmlGetProp (node, "condition"));
+    cond = srcp_xml_get_prop (node, "condition");
+    item->info = src_presentation_get_item_type (cond);
+    g_free (cond);
 
     return item;
 }
@@ -374,12 +405,13 @@ src_presentation_get_presentation_item_from_conditional1 (xmlNode *node,
     
     item = src_presentation_get_presentation_item_from_conditional_ (node, device);
     item->type  = SRC_PRESENTATION_INFO_TYPE_COND1;
-    cond = xmlGetProp (node, "condition");
+    cond = srcp_xml_get_prop (node, "condition");
     end = strstr (cond, "=1");
     sru_assert (end);
     condo = g_strndup (cond, end - cond);
     item->info = src_presentation_get_item_type (condo);
     g_free (condo);
+    g_free (cond);
     
     return item;
 }
@@ -389,8 +421,9 @@ src_presentation_get_presentation_item_from_attribute (xmlNode *node,
 						   const gchar *device)
 {
     SRCPresentationItem *item;
+    gchar *content;
 
-    sru_assert (xmlStrcmp (node->name, "attribute") == 0);
+    sru_assert (xmlStrcmp (node->name, (const xmlChar *) "attribute") == 0);
     
     item = src_presentation_item_new ();
     if (!item)
@@ -398,8 +431,10 @@ src_presentation_get_presentation_item_from_attribute (xmlNode *node,
 
     item->type  = SRC_PRESENTATION_INFO_TYPE_INFO;
     
-    item->info = src_presentation_get_item_type (xmlNodeGetContent (node));
-    item->voice = g_strdup (xmlGetProp (node, "voice"));
+    content = srcp_xml_node_get_content (node);
+    item->info = src_presentation_get_item_type (content);
+    g_free (content);
+    item->voice = srcp_xml_get_prop (node, "voice");
 
     return item;
 }
@@ -411,7 +446,7 @@ src_presentation_get_presentation_item_from_paranthesis (xmlNode *node,
     gchar *info;
     SRCPresentationItem *item;
 
-    sru_assert (xmlStrcmp (node->name, "attribute") == 0);
+    sru_assert (xmlStrcmp (node->name, (const xmlChar *) "attribute") == 0);
     
     item = src_presentation_item_new ();
     if (!item)
@@ -419,10 +454,10 @@ src_presentation_get_presentation_item_from_paranthesis (xmlNode *node,
 
     item->type  = SRC_PRESENTATION_INFO_TYPE_PARANTHESIS;
     
-    info = g_strdup (xmlNodeGetContent (node));
+    info = srcp_xml_node_get_content (node);
     info[strlen (info) - 1] = '\0';
     item->info = src_presentation_get_item_type (info + 1);
-    item->voice = g_strdup (xmlGetProp (node, "voice"));
+    item->voice = srcp_xml_get_prop (node, "voice");
     g_free (info);
 
     return item;
@@ -442,7 +477,7 @@ src_presentation_get_presentation_item_from_children (xmlNode *node,
     SRCPresentationItem *item;
     SRCPresentationItem **item1;
 
-    sru_assert (xmlStrcmp (node->name, "children") == 0);
+    sru_assert (xmlStrcmp (node->name, (const xmlChar *) "children") == 0);
 
     item = src_presentation_item_new ();
     if (!item)
@@ -453,7 +488,7 @@ src_presentation_get_presentation_item_from_children (xmlNode *node,
     src_presentation_get_presentation_items_from_node (node, device, &item1);
     
     item->data1 = item1;
-    item->data2 = g_strdup (xmlGetProp (node, "sep"));
+    item->data2 = srcp_xml_get_prop (node, "sep");
 
     return item;
 }
@@ -474,36 +509,38 @@ src_presentation_get_presentation_items_from_node (xmlNode *node,
     {
 	SRCPresentationItem *item = NULL;
 	xmlNode *ant;
-	if (xmlStrcmp (crt->name, "literal") == 0)
+	if (xmlStrcmp (crt->name, (const xmlChar *) "literal") == 0)
 	{
 	    const xmlNode *literal = src_presentation_get_literal_node_lang (crt, (xmlChar*)srcp_get_lang ());
 	    if (literal)
 		item = src_presentation_get_presentation_item_from_literal ((xmlNode*)literal, device);
-	    for (ant = crt ; ant && xmlStrcmp (ant->name, "literal") == 0; ant = ant->next)
+	    for (ant = crt ; ant && xmlStrcmp (ant->name, (const xmlChar *) "literal") == 0; ant = ant->next)
 		crt = ant;
 	}
-	else if (xmlStrcmp (crt->name, "brdots") == 0)
+	else if (xmlStrcmp (crt->name, (const xmlChar *) "brdots") == 0)
 	    item = src_presentation_get_presentation_item_from_dots (crt, device);
-	else if (xmlStrcmp (crt->name, "conditional") == 0)
+	else if (xmlStrcmp (crt->name, (const xmlChar *) "conditional") == 0)
 	{
 	    gchar *cond, *e1;
-	    cond = xmlGetProp (crt, "condition");
+	    cond = srcp_xml_get_prop (crt, "condition");
 	    e1 = strstr (cond, "=1");
+	    g_free (cond);
 	    if (e1)
 		item = src_presentation_get_presentation_item_from_conditional1 (crt, device);
 	    else
 		item = src_presentation_get_presentation_item_from_conditional (crt, device);
 	}
-	else if (xmlStrcmp (crt->name, "attribute") == 0)
+	else if (xmlStrcmp (crt->name, (const xmlChar *) "attribute") == 0)
 	{
 	    gchar *attr;
-	    attr = xmlNodeGetContent (crt);
+	    attr = srcp_xml_node_get_content (crt);
 	    if (attr[0] == '(')
 		item = src_presentation_get_presentation_item_from_paranthesis (crt, device);
 	    else
 		item = src_presentation_get_presentation_item_from_attribute (crt, device);
+	    g_free (attr);
 	}
-	else if (xmlStrcmp (crt->name, "children") == 0)
+	else if (xmlStrcmp (crt->name, (const xmlChar *) "children") == 0)
 	    item = src_presentation_get_presentation_item_from_children (crt, device);
 	else 
 	    sru_warning ("unknown \"%s\" tag", crt->name);
@@ -612,36 +649,39 @@ srcp_load_pres_for_presentation_for_mag (xmlNode *node,
     xmlNode *crt, *crt2, *crt3;
 
     sru_assert (node && device && hash);
-    srl_assert (xmlStrcmp (node->name, "presentation") == 0);
+    srl_assert (xmlStrcmp (node->name, (const xmlChar *) "presentation") == 0);
 
     for (crt = node->xmlChildrenNode; crt; crt = crt->next)
     {
-	if (xmlStrcmp (crt->name, "role") == 0)
+	if (xmlStrcmp (crt->name, (const xmlChar *) "role") == 0)
 	{
-	    gchar *role = xmlGetProp (crt, "name");
+	    gchar *role = srcp_xml_get_prop (crt, "name");
 	    for (crt2 = crt->xmlChildrenNode; crt2; crt2 = crt2->next)
 	    {
-		if (xmlStrcmp (crt2->name, "event") == 0)
+		if (xmlStrcmp (crt2->name, (const xmlChar *) "event") == 0)
 		{
-		    gchar *event = xmlGetProp (crt2, "name");
+		    gchar *event = srcp_xml_get_prop (crt2, "name");
 		    for (crt3 = crt2->xmlChildrenNode; crt3; crt3 = crt3->next)
 		    {
-			if (xmlStrcmp (crt3->name, "bounds") == 0)
+			if (xmlStrcmp (crt3->name, (const xmlChar *) "bounds") == 0)
 			{
-			    gchar *bounds = xmlGetProp (crt3, "type");
+			    gchar *bounds = srcp_xml_get_prop (crt3, "type");
 			    gchar *key = g_strconcat (role, "_", event, NULL);
 			    SRCPresentationBoundsType btype = SRC_PRESENTATION_BOUNDS_TYPE_OBJECT;
-			    if (xmlStrcmp (bounds, "text:char") == 0)
+			    if (g_strcmp0 (bounds, "text:char") == 0)
 				btype = SRC_PRESENTATION_BOUNDS_TYPE_TEXT_CHAR;
-			    else if (xmlStrcmp (bounds, "object") == 0)
+			    else if (g_strcmp0 (bounds, "object") == 0)
 				btype = SRC_PRESENTATION_BOUNDS_TYPE_OBJECT;
 			    else
 				sru_warning ("unknown \"%s\" bouds type", bounds);
+			    g_free (bounds);
 			    g_hash_table_insert (hash, key, GINT_TO_POINTER (btype));
 			}
 		    }
+		    g_free (event);
 		}
 	    }
+	    g_free (role);
 	}
     }
 
@@ -658,30 +698,32 @@ srcp_load_pres_for_presentation (xmlNode *node,
     xmlNode *crt;
     
     srl_assert (node && device && hash);
-    srl_assert (xmlStrcmp (node->name, "presentation") == 0);
+    srl_assert (xmlStrcmp (node->name, (const xmlChar *) "presentation") == 0);
 
     for (crt = node->xmlChildrenNode; crt; crt = crt->next)
     {
-	if (xmlStrcmp (crt->name, "role") == 0)
+	if (xmlStrcmp (crt->name, (const xmlChar *) "role") == 0)
 	{
 	    gchar *role;
 	    xmlNode *crt2;
-	    srl_assert (xmlStrcmp (crt->name, "role") == 0);
-	    role = xmlGetProp (crt, "name");
+	    srl_assert (xmlStrcmp (crt->name, (const xmlChar *) "role") == 0);
+	    role = srcp_xml_get_prop (crt, "name");
 	    for (crt2 = crt->xmlChildrenNode; crt2; crt2 = crt2->next)
 	    {
 		gchar *event;
 		gchar *key;
 		SRCPresentationItem  **pres;
 
-		srl_assert (xmlStrcmp (crt2->name, "event") == 0);
-		event = xmlGetProp (crt2, "name");
+		srl_assert (xmlStrcmp (crt2->name, (const xmlChar *) "event") == 0);
+		event = srcp_xml_get_prop (crt2, "name");
 		src_presentation_get_presentation_items_from_node (crt2,
 		    		device, &pres); 
 		/* sru_assert (pres); */
 		key = g_strconcat (role, "_", event, NULL);
+		g_free (event);
 		g_hash_table_insert (hash, key, pres);
 	    }
+	    g_free (role);
 	}
     }
 
@@ -703,14 +745,15 @@ srcp_load_pres_from_root_node (xmlNode *rootnode)
 	    xmlChar *name = xmlGetProp (crt, (const xmlChar *) "name");
 	    if (name)
 	    {
-		if (xmlStrcmp (name, "braille") == 0)
+		if (xmlStrcmp (name, (const xmlChar *) "braille") == 0)
 		    srcp_load_pres_for_presentation (crt->xmlChildrenNode, "braille", src_presentation_chunks_braille);
-		else if (xmlStrcmp (name, "speech") == 0)
+		else if (xmlStrcmp (name, (const xmlChar *) "speech") == 0)
 		    srcp_load_pres_for_presentation (crt->xmlChildrenNode, "speech", src_presentation_chunks_speech);
-		else if (xmlStrcmp (name, "magnifier") == 0)
+		else if (xmlStrcmp (name, (const xmlChar *) "magnifier") == 0)
 		    srcp_load_pres_for_presentation_for_mag (crt->xmlChildrenNode, "magnifier", src_presentation_chunks_magnifier);
 		else
 		    sru_warning ("Unknown \"%s\" device", name);
+		xmlFree (name);
 	    }
 	}
     }
@@ -887,13 +930,13 @@ static struct
 static gint
 src_presentation_get_role_index (const gchar *role)
 {
-    gint i;
+    gsize i;
 
     sru_assert (role);
 
     for (i = 0; i < G_N_ELEMENTS (src_presentation_role_pres); i++)
 	if (strcmp (src_presentation_role_pres[i].role, role) == 0)
-	    return i;
+	    return (gint) i;
     
     return 0;
 }
@@ -901,7 +944,7 @@ src_presentation_get_role_index (const gchar *role)
 
 
 
-static G_CONST_RETURN gchar* 
+static const gchar* 
 src_presentation_get_role_name_for_braille (const gchar *role)
 {
     gint index;
@@ -915,7 +958,7 @@ src_presentation_get_role_name_for_braille (const gchar *role)
 	return role;
 }
 
-static G_CONST_RETURN gchar* 
+static const gchar* 
 src_presentation_get_role_name_for_speech (const gchar *role)
 {
     gint index;
@@ -931,7 +974,7 @@ src_presentation_get_role_name_for_speech (const gchar *role)
 }
 
 
-G_CONST_RETURN gchar* 
+const gchar* 
 src_presentation_get_role_name_for_device (const gchar *role,
 					   const gchar *device)
 {
@@ -1001,7 +1044,7 @@ src_presentation_get_info_from_sro (SRObject *obj,
 		
 		if (tmp)
 		{
-		    G_CONST_RETURN gchar *tmp2;
+		    const gchar *tmp2;
 		    
 		    tmp2 = src_presentation_get_role_name_for_device (tmp, device);
 		    if (tmp2)
@@ -1110,10 +1153,10 @@ src_presentation_get_info_from_sro (SRObject *obj,
 		
 		if (last_offset == crt_offset)
 		    last_offset = last_offset2;
-		if (abs (crt_offset - last_offset) == 1 &&
+		if (labs (crt_offset - last_offset) == 1 &&
 		    sro_text_is_same_line (obj, last_offset, SR_INDEX_CONTAINER))
 		    type = SR_TEXT_BOUNDARY_CHAR;
-		else if (abs (crt_offset - last_offset) == 1 &&
+		else if (labs (crt_offset - last_offset) == 1 &&
 		         !sro_text_is_same_line (obj, last_offset, SR_INDEX_CONTAINER))
 		    type = SR_TEXT_BOUNDARY_LINE;    
 		else if (sro_text_is_same_line (obj, last_offset, SR_INDEX_CONTAINER) ||
@@ -1561,7 +1604,7 @@ src_presentation_sro_get_pres_for_device (SRObject *obj,
 }
 
 
-G_CONST_RETURN gchar* 
+const gchar* 
 src_pres_get_role_name_for_speech (const gchar *role)
 {
     gint index;

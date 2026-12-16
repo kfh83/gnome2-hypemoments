@@ -61,7 +61,7 @@ static GPtrArray 	*srs_all_drivers= NULL;
 static GPtrArray 	*srs_all_voices = NULL;
 
 static SRSMarker*
-srs_marker_new ()
+srs_marker_new (void)
 {
     return g_new0 (SRSMarker, 1);
 }
@@ -114,7 +114,7 @@ srs_set_attrs_for_driver (SRSDriver *driver,
 	++attrs;
 	val = *attrs;
 	++attrs;
-	if (g_strcasecmp (attr, "name") == 0)
+	if (g_ascii_strcasecmp (attr, "name") == 0)
 	     driver->name = g_strdup (val);
 	else
 	    sru_assert_not_reached ();
@@ -139,11 +139,11 @@ srs_set_attrs_for_voicecreated (gchar **attrs)
 	++attrs;
 	val = *attrs;
 	++attrs;
-	if (g_strcasecmp (attr, "name") == 0)
+	if (g_ascii_strcasecmp (attr, "name") == 0)
 	     name = val;
 #ifdef SRS_NO_MARKERS_SUPPORTED
-	else if (g_strcasecmp (attr, "callback") == 0)
-	    has_callback = g_strcasecmp (val, "yes") == 0;
+	else if (g_ascii_strcasecmp (attr, "callback") == 0)
+	    has_callback = g_ascii_strcasecmp (val, "yes") == 0;
 #endif
 	else
 	    sru_assert_not_reached ();
@@ -172,7 +172,7 @@ srs_set_attrs_for_voice (gchar **attrs)
 	++attrs;
 	val = *attrs;
 	++attrs;
-	if (g_strcasecmp (attr, "name") == 0)
+	if (g_ascii_strcasecmp (attr, "name") == 0)
 	    g_ptr_array_add (srs_all_voices, g_strdup (val));
 	else
 	    sru_assert_not_reached ();
@@ -196,26 +196,26 @@ srs_set_attrs_for_marker (SRSMarker *marker,
 	++attrs;
 	val = *attrs;
 	++attrs;
-	if (g_strcasecmp (attr, "type") == 0)
+	if (g_ascii_strcasecmp (attr, "type") == 0)
 	{
-	    if (g_strcasecmp (val, "out-started") == 0)
+	    if (g_ascii_strcasecmp (val, "out-started") == 0)
 		marker->type = SRS_MARKER_OUTPUT_STARTED;
-	    else if (g_strcasecmp (val, "out-ended") == 0)
+	    else if (g_ascii_strcasecmp (val, "out-ended") == 0)
 		marker->type = SRS_MARKER_OUTPUT_ENDED;
-	    else if (g_strcasecmp (val, "text-started") == 0)
+	    else if (g_ascii_strcasecmp (val, "text-started") == 0)
 		marker->type = SRS_MARKER_TEXT_STARTED;
-	    else if (g_strcasecmp (val, "text-ended") == 0)
+	    else if (g_ascii_strcasecmp (val, "text-ended") == 0)
 		marker->type = SRS_MARKER_TEXT_ENDED;
-	    else if (g_strcasecmp (val, "text-progress") == 0)
+	    else if (g_ascii_strcasecmp (val, "text-progress") == 0)
 		marker->type = SRS_MARKER_TEXT_PROGRESS;
 	    else
 		sru_assert_not_reached ();
 	}
-	else if (g_strcasecmp (attr, "idt") == 0)   
+	else if (g_ascii_strcasecmp (attr, "idt") == 0)   
 	    marker->idt = g_strdup (val);
-	else if (g_strcasecmp (attr, "ido") == 0)   
+	else if (g_ascii_strcasecmp (attr, "ido") == 0)   
 	    marker->ido = g_strdup (val);
-	else if (g_strcasecmp (attr, "offset") == 0)   
+	else if (g_ascii_strcasecmp (attr, "offset") == 0)   
 	    marker->offset = atoi (val);
     	else
 	    sru_assert_not_reached ();
@@ -234,7 +234,7 @@ srs_startElement (void *ctx,
 	switch (srs_crt_state)
 	{
 	    case SRS_IDLE:
-		if (g_strcasecmp (name, "SRSIN") == 0)
+		if (g_ascii_strcasecmp (name, "SRSIN") == 0)
 		{
 		    sru_assert (srs_all_drivers == NULL);
 		    srs_crt_state = SRS_IN;
@@ -243,7 +243,7 @@ srs_startElement (void *ctx,
 		    sru_assert_not_reached ();
 		break;
 	    case SRS_IN:
-		if (g_strcasecmp (name, "MARKER") == 0)
+		if (g_ascii_strcasecmp (name, "MARKER") == 0)
 		{
 		    SRSMarker *marker = srs_marker_new ();
 		    if (attrs)
@@ -252,7 +252,7 @@ srs_startElement (void *ctx,
 		    srs_marker_terminate (marker);
 		    srs_crt_state = SRS_MARKER;
 		}
-		else if (g_strcasecmp (name, "DRIVER") == 0)
+		else if (g_ascii_strcasecmp (name, "DRIVER") == 0)
 		{
 		    sru_assert (srs_crt_driver == NULL);
 		    sru_assert (srs_all_voices == NULL);
@@ -264,7 +264,7 @@ srs_startElement (void *ctx,
 		    	srs_set_attrs_for_driver (srs_crt_driver, attrs);
 		    srs_crt_state = SRS_DRIVER;
 		}
-		else if (g_strcasecmp (name, "VOICECREATED") == 0)
+		else if (g_ascii_strcasecmp (name, "VOICECREATED") == 0)
 		{
 		    if (attrs)
 		    	srs_set_attrs_for_voicecreated (attrs);
@@ -274,7 +274,7 @@ srs_startElement (void *ctx,
 		    sru_assert_not_reached ();					
 		break;
 	    case SRS_DRIVER:
-		if (g_strcasecmp (name, "VOICE") == 0)
+		if (g_ascii_strcasecmp (name, "VOICE") == 0)
 		{
 		    if (attrs)
 			srs_set_attrs_for_voice (attrs);
@@ -302,7 +302,7 @@ srs_endElement (void *ctx,
 	case SRS_IDLE:
 	    break;
 	case SRS_IN:
-	    if (g_strcasecmp (name, "SRSIN") == 0)
+	    if (g_ascii_strcasecmp (name, "SRSIN") == 0)
 	    {
 		if (srs_all_drivers)
 		{
@@ -313,7 +313,7 @@ srs_endElement (void *ctx,
 	    }
 	    break;
 	case SRS_DRIVER:
-	    if (g_strcasecmp (name, "DRIVER") == 0)
+	    if (g_ascii_strcasecmp (name, "DRIVER") == 0)
 	    {
 		sru_assert (srs_all_drivers);
 		sru_assert (srs_crt_driver);
@@ -327,19 +327,19 @@ srs_endElement (void *ctx,
 	    }			
 	    break;
 	case SRS_MARKER:
-	    if (g_strcasecmp (name, "MARKER") == 0)
+	    if (g_ascii_strcasecmp (name, "MARKER") == 0)
 	    {
 		srs_crt_state = SRS_IN;
 	    }			
 	    break;
 	case SRS_DRIVER_VOICE:
-	    if (g_strcasecmp(name, "VOICE") == 0)
+	    if (g_ascii_strcasecmp(name, "VOICE") == 0)
 	    {
 		srs_crt_state = SRS_DRIVER;
 	    }
 	    break;
 	case SRS_VOICECREATED:
-	    if (g_strcasecmp (name, "VOICECREATED") == 0)
+	    if (g_ascii_strcasecmp (name, "VOICECREATED") == 0)
 		srs_crt_state = SRS_IN;
 	    break;
 	default:
@@ -389,14 +389,14 @@ srcs_in_parse_input (gchar* buffer,
 		     gint len)
 {
     sru_assert (buffer);
-    sru_assert (len == strlen (buffer));
+    sru_assert (len >= 0 && (gsize) len == strlen (buffer));
 
     /* fprintf (stderr, "\n%s", buffer); */
     xmlSAXParseMemory (srs_ctx, buffer, len, 0); 
 }
 
 gboolean
-srcs_in_init ()
+srcs_in_init (void)
 {
     xmlInitParser ();	
     
@@ -418,7 +418,7 @@ srcs_in_init ()
 }
 
 void 
-srcs_in_terminate ()
+srcs_in_terminate (void)
 {
     sru_assert (srs_ctx);
     sru_assert (srs_all_drivers == NULL);

@@ -73,9 +73,9 @@ srs_set_attrs_for_out (SRSOut *out,
 	++attrs;
 	val = *attrs;
 	++attrs;
-	if (g_strcasecmp (attr, "id") == 0)
+	if (g_ascii_strcasecmp (attr, "id") == 0)
 	    out->id = g_strdup (val);
-	else if (g_strcasecmp (attr, "markers") == 0)
+	else if (g_ascii_strcasecmp (attr, "markers") == 0)
 	{
 	    gchar **vals = g_strsplit (val, ":", -1);
 	    gint i;
@@ -116,15 +116,15 @@ srs_set_attrs_for_text_out (SRSTextOut *tout,
 	++attrs;
 	val = (gchar*)*attrs;
 	++attrs;
-	if (g_strcasecmp (attr, "voice") == 0)
+	if (g_ascii_strcasecmp (attr, "voice") == 0)
 	    tout->voice = g_strdup (val);
-	else if (g_strcasecmp (attr, "id") == 0)
+	else if (g_ascii_strcasecmp (attr, "id") == 0)
 	    tout->id = g_strdup (val);
-	else if (g_strcasecmp (attr, "spelling") == 0)
+	else if (g_ascii_strcasecmp (attr, "spelling") == 0)
 	{
-	    if (g_strcasecmp (val, "military") == 0)
+	    if (g_ascii_strcasecmp (val, "military") == 0)
 		tout->spelling = SRS_SPELLING_MILITARY;
-	    else if (g_strcasecmp (val, "char") == 0)
+	    else if (g_ascii_strcasecmp (val, "char") == 0)
 		tout->spelling = SRS_SPELLING_CHAR;
 	    else
 		sru_assert_not_reached ();
@@ -149,17 +149,17 @@ srs_set_attrs_for_voice (SRSVoiceInfo *voice,
 	++attrs;
 	val = *attrs;
 	++attrs;
-	if (g_strcasecmp (attr, "ID") == 0)
+	if (g_ascii_strcasecmp (attr, "ID") == 0)
 	    voice->id = g_strdup (val);
-	else if (g_strcasecmp (attr, "TTSEngine") == 0)
+	else if (g_ascii_strcasecmp (attr, "TTSEngine") == 0)
 	    voice->driver = g_strdup (val);
-	else if (g_strcasecmp (attr, "TTSVoice") == 0)
+	else if (g_ascii_strcasecmp (attr, "TTSVoice") == 0)
 	    voice->voice = g_strdup (val);
-	else if (g_strcasecmp (attr, "rate") == 0)
+	else if (g_ascii_strcasecmp (attr, "rate") == 0)
 	    voice->rate = srs_get_new_int_val (srs_crt_voice->rate, val);
-	else if (g_strcasecmp (attr, "pitch") == 0)
+	else if (g_ascii_strcasecmp (attr, "pitch") == 0)
 	    voice->pitch = srs_get_new_int_val (srs_crt_voice->pitch, val);
-	else if (g_strcasecmp(attr, "volume") == 0)
+	else if (g_ascii_strcasecmp(attr, "volume") == 0)
 	    voice->volume = srs_get_new_int_val (srs_crt_voice->volume, val);
 	else
 	    sru_assert_not_reached ();
@@ -179,7 +179,7 @@ srs_startElement (void           *ctx,
     switch (srs_crt_state)
     {
 	case SRS_PS_IDLE:
-	    if (g_strcasecmp (name, "SRSOUT") == 0)
+	    if (g_ascii_strcasecmp (name, "SRSOUT") == 0)
 	    {
 		sru_assert (srs_crt_out == NULL);
 		srs_crt_state = SRS_PS_OUT;
@@ -189,13 +189,13 @@ srs_startElement (void           *ctx,
 	    }
 	    break;
 	case SRS_PS_OUT:
-	    if (g_strcasecmp (name, "SHUTUP") == 0)
+	    if (g_ascii_strcasecmp (name, "SHUTUP") == 0)
 	    	srs_crt_state = SRS_PS_SHUT_UP;
-	    else if (g_strcasecmp (name, "PAUSE") == 0)
+	    else if (g_ascii_strcasecmp (name, "PAUSE") == 0)
     		srs_crt_state = SRS_PS_PAUSE;
-            else if (g_strcasecmp (name, "RESUME") == 0)
+            else if (g_ascii_strcasecmp (name, "RESUME") == 0)
     		srs_crt_state = SRS_PS_RESUME;
-	    else if (g_strcasecmp (name, "TEXT") == 0)
+	    else if (g_ascii_strcasecmp (name, "TEXT") == 0)
 	    {
 		sru_assert (srs_crt_text_out == NULL);
 		srs_crt_state = SRS_PS_TEXT;
@@ -203,7 +203,7 @@ srs_startElement (void           *ctx,
 		if (attrs)
 		    srs_set_attrs_for_text_out (srs_crt_text_out, attrs);
 	    }
-	    else if (g_strcasecmp(name, "VOICE") == 0)
+	    else if (g_ascii_strcasecmp(name, "VOICE") == 0)
 	    {
 		sru_assert (srs_crt_voice == NULL);
 		srs_crt_state = SRS_PS_VOICE;
@@ -273,7 +273,7 @@ srs_endElement (void 		*ctx,
     switch (srs_crt_state)
     {
 	case SRS_PS_OUT:
-	    if (g_strcasecmp (name, "SRSOUT") == 0)
+	    if (g_ascii_strcasecmp (name, "SRSOUT") == 0)
 	    {
 		if (srs_crt_out->texts->len)
 		    srs_sp_speak_out (srs_crt_out);
@@ -286,7 +286,7 @@ srs_endElement (void 		*ctx,
 		sru_assert_not_reached ();
 	    break;
 	case SRS_PS_SHUT_UP:
-	    if (g_strcasecmp (name, "SHUTUP") == 0)
+	    if (g_ascii_strcasecmp (name, "SHUTUP") == 0)
 	    {
 		srs_sp_shutup ();
 		srs_crt_state = SRS_PS_OUT;
@@ -295,7 +295,7 @@ srs_endElement (void 		*ctx,
 		sru_assert_not_reached ();
 	    break;
 	case SRS_PS_PAUSE:
-    	    if (g_strcasecmp (name, "PAUSE") == 0)
+    	    if (g_ascii_strcasecmp (name, "PAUSE") == 0)
     	    {
     		srs_sp_pause();
     		srs_crt_state = SRS_PS_OUT;
@@ -304,7 +304,7 @@ srs_endElement (void 		*ctx,
 		sru_assert_not_reached ();
 	    break;
 	case SRS_PS_RESUME:
-    	    if (g_strcasecmp (name, "RESUME") == 0)
+    	    if (g_ascii_strcasecmp (name, "RESUME") == 0)
     	    {
     		srs_sp_resume();
     		srs_crt_state = SRS_PS_OUT;
@@ -313,7 +313,7 @@ srs_endElement (void 		*ctx,
 		sru_assert_not_reached ();
 	    break;		
 	case SRS_PS_TEXT:
-	    if (g_strcasecmp (name, "TEXT") == 0)
+	    if (g_ascii_strcasecmp (name, "TEXT") == 0)
 	    {				
 		srs_out_add_text_out (srs_crt_out, srs_crt_text_out);
 		srs_crt_text_out = NULL;
@@ -323,7 +323,7 @@ srs_endElement (void 		*ctx,
 		sru_assert_not_reached ();
 	    break;
 	case SRS_PS_VOICE:
-	    if (g_strcasecmp (name, "VOICE") == 0)
+	    if (g_ascii_strcasecmp (name, "VOICE") == 0)
 	    {
 		if (srs_voice_update_from_info (srs_crt_voice))
 		{

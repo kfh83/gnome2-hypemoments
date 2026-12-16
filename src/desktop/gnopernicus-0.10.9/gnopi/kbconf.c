@@ -33,20 +33,6 @@
 
 extern Keyboard *keyboard_setting;
 
-#if 0
-/**
- * Notify handler						
-**/
-void		kbconf_changes_cb		(GConfClient	*client,
-						guint		cnxn_id,
-						GConfEntry	*entry,
-						gpointer	user_data);
-#endif
-/**
- *
-**/
-static guint kbconf_notify_id;
-
 /**
  *
  * Keyboard setting client listener				
@@ -64,24 +50,8 @@ extern GConfClient *gnopernicus_client;
 gboolean
 kbconf_gconf_client_init (void)
 {
-/*    GError *error = NULL;*/
-	 
     sru_return_val_if_fail (gnopiconf_client_add_dir (CONFIG_PATH KEYBOARD_PATH), FALSE);
 
-#if 0
-    kbconf_notify_id = gconf_client_notify_add (gnopernicus_client, 
-						CONFIG_PATH KEYBOARD_PATH,
-    						kbconf_changes_cb, 
-						NULL, NULL, &error);
-	    
-    if (error != NULL)
-    {
-	sru_warning (_("Failed to add notify."));
-	g_error_free (error);
-	error = NULL;
-	return FALSE;
-    }
-#endif
     return TRUE;
 }
 
@@ -188,8 +158,6 @@ kbconf_terminate (Keyboard *keyboard)
 {
     kbconf_setting_free (keyboard);
     
-    gconf_client_notify_remove (gnopernicus_client, kbconf_notify_id);
-    	
     if (gconf_client_dir_exists (gnopernicus_client, CONFIG_PATH KEYBOARD_PATH, NULL))
 	gconf_client_remove_dir (gnopernicus_client, CONFIG_PATH KEYBOARD_PATH, NULL);
 }
@@ -236,34 +204,3 @@ kbconf_simulate_click_get (void)
 {
     return srcore_simulate_click_get ();
 }
-/**
- *
- * Keyboard settings callback function
- * <client> - gconf client
- * <cnxn_id> - notify id
- * <entry> - entry structure
- * <user_data> - not used
- *
-**/
-#if 0
-void
-kbconf_changes_cb	(GConfClient	*client,
-			guint		cnxn_id,
-			GConfEntry	*entry,
-			gpointer	user_data)
-{
-	gchar *key = NULL;
-	key = (gchar*) gconf_entry_get_key(entry);
-	
-	sru_debug ("Entry key:%s\n",gconf_entry_get_key(entry));
-	sru_debug ("Entry value type:%i\n",entry->value->type);
-	switch(entry->value->type)
-	{
-    	    case GCONF_VALUE_INT:    sru_debug ("Entry value:%i\n",gconf_value_get_int(entry->value));break;
-    	    case GCONF_VALUE_FLOAT:  sru_debug ("Entry value:%f\n",gconf_value_get_float(entry->value));break;
-    	    case GCONF_VALUE_STRING: sru_debug ("Entry value:%s\n",gconf_value_get_string(entry->value));break;
-    	    case GCONF_VALUE_BOOL:   sru_debug ("Entry value:%i\n",gconf_value_get_bool(entry->value));break;
-	    default:break;
-	}
-}
-#endif

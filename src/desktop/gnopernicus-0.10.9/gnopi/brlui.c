@@ -340,10 +340,6 @@ static void
 brlui_braille_device_combo_changed (GtkWidget *entry,
 				    gpointer  user_data)
 {
-#if 0 /* remove when it need to select the tty number */
-    gchar   *port_text = NULL;
-    gdouble min_val, max_val;
-#endif 
     gboolean 	sensitivity;
     sru_return_if_fail (braille_setting);    
     
@@ -354,26 +350,6 @@ brlui_braille_device_combo_changed (GtkWidget *entry,
 	
     gtk_widget_set_sensitive (GTK_WIDGET (lb_port), sensitivity);
     gtk_widget_set_sensitive (GTK_WIDGET (cb_port), sensitivity);
-    
-#if 0    /* remove when it need to select the tty number */
-    if (!strcmp (BRLTTY, gtk_entry_get_text (GTK_ENTRY (entry))))
-    {
-	min_val   = (gdouble)MIN_TTY_CONSOL_NO;
-	max_val   = (gdouble)MAX_TTY_CONSOL_NO;
-	/*To translators: X = X Window System server */
-	port_text = _("X display's _terminal number:");
-    }
-    else
-    {
-    	min_val   = (gdouble)MIN_SERIAL_PORT_NO;
-	max_val   = (gdouble)MAX_SERIAL_PORT_NO;
-    	port_text = _("_Port:");
-    }
-
-    gtk_spin_button_set_range (GTK_SPIN_BUTTON (sp_port), min_val, max_val);
-    gtk_label_set_text (GTK_LABEL (lb_port), port_text);
-    gtk_label_set_use_underline (GTK_LABEL (lb_port), TRUE);
-#endif
 }
 
 static void
@@ -602,12 +578,15 @@ brlui_search_equal_func (GtkTreeModel  *model,
 			 gpointer	search_data)
 {
     gchar *list_key = NULL;
+    gboolean retval;
     
     gtk_tree_model_get (model, 	iter,
     			column, &list_key,
                     	-1);
 
-    return g_strcasecmp (key, list_key) > 0; 
+    retval = list_key ? (g_ascii_strcasecmp (key, list_key) > 0) : TRUE;
+    g_free (list_key);
+    return retval;
 }
 
 
@@ -787,7 +766,7 @@ brlui_load_braille_style (Braille *braille_setting)
 gboolean 
 brlui_braille_style_value_add_to_widgets (Braille *braille_setting)
 {
-    gint iter;
+    gsize iter;
     sru_return_val_if_fail (braille_setting, FALSE);
     
     if (!w_braille_style)
@@ -807,7 +786,7 @@ brlui_braille_style_value_add_to_widgets (Braille *braille_setting)
 static void 
 brlui_cursor_setting_changeing (Braille *braille_setting)
 {
-    gint i;
+    gsize i;
     for (i = 0 ; i < G_N_ELEMENTS (cursor_style) ; i++)
     {
 	if (gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (rb_cursor_settings[i])))
@@ -881,7 +860,7 @@ brlui_load_cursor_settings (Braille *braille_setting)
 gboolean 
 brlui_cursor_setting_value_add_to_widgets (Braille *braille_setting)
 {
-    gint i;
+    gsize i;
     
     sru_return_val_if_fail (braille_setting, FALSE);
     
@@ -904,7 +883,7 @@ brlui_cursor_setting_value_add_to_widgets (Braille *braille_setting)
 void 
 brlui_attribute_setting_changeing (Braille *braille_setting)
 {
-    gint i;
+    gsize i;
     
     for (i = 0;i < G_N_ELEMENTS (attribute_value) ;i++)
     {
@@ -1114,7 +1093,7 @@ brlui_load_braille_fill_char (Braille *braille_setting)
 gboolean 
 brlui_status_cell_value_add_to_widgets (Braille *braille_setting)
 {
-    gint i;
+    gsize i;
     sru_return_val_if_fail (braille_setting, FALSE);
     sru_return_val_if_fail (braille_setting->status_cell, FALSE);
     
@@ -1140,7 +1119,7 @@ brlui_status_cell_value_add_to_widgets (Braille *braille_setting)
 void 
 brlui_status_cell_changeing (Braille *braille_setting)
 {
-    gint i;
+    gsize i;
     
     sru_return_if_fail (braille_setting);
     

@@ -23,8 +23,8 @@
 #define _BRLMONXMLAPI_
 
 
-gint brlmon_xml_init 		();
-void brlmon_xml_terminate 	();
+gint brlmon_xml_init 		(void);
+void brlmon_xml_terminate 	(void);
 void brlmon_xml_output 		(gchar* buffer, gint len);
 
 #endif

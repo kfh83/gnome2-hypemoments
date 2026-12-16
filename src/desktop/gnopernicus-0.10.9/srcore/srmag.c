@@ -354,7 +354,7 @@ src_magnifier_start_panning (SRObject *obj)
 }
 
 gboolean
-src_magnifier_stop_panning ()
+src_magnifier_stop_panning (void)
 {
     src_magnifier_panning (NULL);
     return TRUE;
@@ -1765,8 +1765,10 @@ src_magnifier_set_zoom_factor_lock_on_off ()
     src_magnifier_set_zoom_factor_lock (!magnifier->zoom_factor_lock);
     
     if (magnifier->zoom_factor_lock)
+    {
+	src_magnifier_set_zoom_factor_y (magnifier->zoom_factor_x);
 	src_magnifier_set_zoom_factor_x (magnifier->zoom_factor_x);
-	src_magnifier_set_zoom_factor_x (magnifier->zoom_factor_x);
+    }
 
     return TRUE;
 }
@@ -1884,7 +1886,7 @@ src_magnifier_set_panning_on_off (gboolean _panning)
 	panning = _panning;
 	
 	if (!panning)
-	    src_magnifier_stop_panning (0);
+	    src_magnifier_stop_panning ();
 	
 	return TRUE;
     }

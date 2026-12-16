@@ -57,7 +57,7 @@ brlmon_startElement (void *ctx, const xmlChar* name, const xmlChar ** attrs)
 	{
 		case MON_IDLE:
 		    {								
-			if (g_strcasecmp((gchar*)name, "BRLOUT") == 0)
+			if (g_ascii_strcasecmp((gchar*)name, "BRLOUT") == 0)
 			{	
 				/* BRLOUT ATTRIBUTES */
 				if (attrs)
@@ -66,15 +66,15 @@ brlmon_startElement (void *ctx, const xmlChar* name, const xmlChar ** attrs)
 					{
 						/*fprintf (stderr, "attr_val: %s\n", *attrs); */
 											
-						if (g_strcasecmp((gchar*)*attrs, "language") == 0)
+						if (g_ascii_strcasecmp((gchar*)*attrs, "language") == 0)
 						{
 							++attrs;						
 						}
-						else if (g_strcasecmp((gchar*)*attrs, "bstyle") == 0)
+						else if (g_ascii_strcasecmp((gchar*)*attrs, "bstyle") == 0)
 						{
 							++attrs;
 						}					
-						else if (g_strcasecmp((gchar*)*attrs, "clear") == 0)
+						else if (g_ascii_strcasecmp((gchar*)*attrs, "clear") == 0)
 						{
 							++attrs;
 						}
@@ -95,7 +95,7 @@ brlmon_startElement (void *ctx, const xmlChar* name, const xmlChar ** attrs)
 		
 		case MON_BRL_OUT:
 			
-			if (g_strcasecmp((gchar*)name, "BRLDISP") == 0)
+			if (g_ascii_strcasecmp((gchar*)name, "BRLDISP") == 0)
 			{								
 				/* BRLDISP ATTRIBUTES */
 				display_role = ROLE_OTHER;
@@ -104,11 +104,11 @@ brlmon_startElement (void *ctx, const xmlChar* name, const xmlChar ** attrs)
 					while (*attrs)
 					{
 						/*fprintf (stderr, "attr_val: %s\n", *attrs); */
-						if (g_strcasecmp((gchar*)*attrs, "id") == 0)
+						if (g_ascii_strcasecmp((gchar*)*attrs, "id") == 0)
 						{
 							++attrs;						
 						}
-						else if (g_strcasecmp((gchar*)*attrs, "role") == 0)
+						else if (g_ascii_strcasecmp((gchar*)*attrs, "role") == 0)
 						{
 							++attrs;
 														
@@ -123,27 +123,27 @@ brlmon_startElement (void *ctx, const xmlChar* name, const xmlChar ** attrs)
 							g_free (attr_val);
 							attr_val = NULL;
 						}
-						else if (g_strcasecmp((gchar*)*attrs, "dno") == 0)
+						else if (g_ascii_strcasecmp((gchar*)*attrs, "dno") == 0)
 						{
 							++attrs;
 						}					
-						else if (g_strcasecmp((gchar*)*attrs, "clear") == 0)
+						else if (g_ascii_strcasecmp((gchar*)*attrs, "clear") == 0)
 						{
 							++attrs;
 						}
-						else if (g_strcasecmp((gchar*)*attrs, "start") == 0)
+						else if (g_ascii_strcasecmp((gchar*)*attrs, "start") == 0)
 						{
 							++attrs;
 						}
-						else if (g_strcasecmp((gchar*)*attrs, "offset") == 0)
+						else if (g_ascii_strcasecmp((gchar*)*attrs, "offset") == 0)
 						{
 							++attrs;
 						}
-						else if (g_strcasecmp((gchar*)*attrs, "cstyle") == 0)
+						else if (g_ascii_strcasecmp((gchar*)*attrs, "cstyle") == 0)
 						{
 							++attrs;
 						}
-						else if (g_strcasecmp((gchar*)*attrs, "cursor") == 0)
+						else if (g_ascii_strcasecmp((gchar*)*attrs, "cursor") == 0)
 						{
 							
 							
@@ -175,12 +175,12 @@ brlmon_startElement (void *ctx, const xmlChar* name, const xmlChar ** attrs)
 		
 		case MON_BRL_DISP:
 		
-			if (g_strcasecmp((gchar*)name, "DOTS") == 0)
+			if (g_ascii_strcasecmp((gchar*)name, "DOTS") == 0)
 			{
 				mon_curr_state = MON_DOTS;
 			}
 			
-			if (g_strcasecmp((gchar*)name, "TEXT") == 0)
+			if (g_ascii_strcasecmp((gchar*)name, "TEXT") == 0)
 			{
 				/* TEXT ATTRIBUTES */
 				brlmon_set_typedot(DOTNONE);
@@ -189,11 +189,11 @@ brlmon_startElement (void *ctx, const xmlChar* name, const xmlChar ** attrs)
 					while (*attrs)
 					{
 						/*fprintf (stderr, "attr_val: %s\n", *attrs); */
-						if (g_strcasecmp((gchar*)*attrs, "language") == 0)
+						if (g_ascii_strcasecmp((gchar*)*attrs, "language") == 0)
 						{
 							++attrs;						
 						}
-						else if (g_strcasecmp((gchar*)*attrs, "attr") == 0)
+						else if (g_ascii_strcasecmp((gchar*)*attrs, "attr") == 0)
 						{
 						
 							++attrs;
@@ -250,7 +250,7 @@ brlmon_endElement (void *ctx, const xmlChar* name)
 		
 		case MON_BRL_OUT:
 		
-			if (g_strcasecmp((gchar*)name, "BRLOUT") == 0)
+			if (g_ascii_strcasecmp((gchar*)name, "BRLOUT") == 0)
 			{
 				mon_curr_state = MON_IDLE;
 			}
@@ -260,7 +260,7 @@ brlmon_endElement (void *ctx, const xmlChar* name)
 		
 		case MON_BRL_DISP:
 		
-			if (g_strcasecmp((gchar*)name, "BRLDISP") == 0)
+			if (g_ascii_strcasecmp((gchar*)name, "BRLDISP") == 0)
 			{
 				mon_curr_state = MON_BRL_OUT;
 			}			
@@ -268,14 +268,14 @@ brlmon_endElement (void *ctx, const xmlChar* name)
 		break;
 		
 		case MON_DOTS:
-			if (g_strcasecmp((gchar*)name, "DOTS") == 0)
+			if (g_ascii_strcasecmp((gchar*)name, "DOTS") == 0)
 			{
 				mon_curr_state = MON_BRL_DISP;
 			}
 		break;
 		
 		case MON_TEXT:
-			if (g_strcasecmp((gchar*)name, "TEXT") == 0)
+			if (g_ascii_strcasecmp((gchar*)name, "TEXT") == 0)
 			{
 				mon_curr_state = MON_BRL_DISP;
 			}
@@ -370,7 +370,7 @@ brlmon_xml_output (gchar* buffer, gint len)
 
 
 gint 
-brlmon_xml_init ()
+brlmon_xml_init (void)
 {
     xmlInitParser ();	
 
@@ -390,7 +390,7 @@ brlmon_xml_init ()
 }
 
 void 
-brlmon_xml_terminate ()
+brlmon_xml_terminate (void)
 {
     if (mon_ctx) 
     {

@@ -60,7 +60,7 @@ typedef struct
 typedef void (*BRLInCallback) (BRLInEvent* brl_in_event);
 
 gint  brl_in_xml_init      (BRLInCallback callback_proc);	
-void brl_in_xml_terminate  ();
+void brl_in_xml_terminate  (void);
 void brl_in_xml_parse      (gchar         *buffer, 
 			   gint           len);
 

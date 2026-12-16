@@ -93,7 +93,7 @@ spconf_gconf_client_init (void)
     if (error != NULL)
     {
         sru_warning (_("Failed to add notify."));
-	sru_warning (_(error->message));
+	sru_warning ("%s", _(error->message));
         g_error_free (error);
         error = NULL;
         return FALSE;
@@ -1128,7 +1128,7 @@ spconf_gnopernicus_speakers_load (GnopernicusSpeakerListType *gs_list,
 		
     if (!tmp_list)
     {
-	gint iter;
+	gsize iter;
 	for (iter = 0 ; iter < G_N_ELEMENTS(speakers); iter++)
 	    gs_list = g_slist_append (gs_list, g_strdup (speakers[iter].gnopernicus_speaker));
 
@@ -1491,7 +1491,7 @@ SpeakerSettingsListType *
 spconf_speaker_settings_list_load_default (void)
 {
     SpeakerSettingsListType   *speakers_settings = NULL;
-    gint iter;
+    gsize iter;
     
     for (iter = 0 ; iter < G_N_ELEMENTS (speakers); iter++)
     {
@@ -1668,7 +1668,7 @@ spconf_set_default_voices (gboolean force)
     GnopernicusSpeakerListType *list = NULL;
     GnopernicusSpeakerListType *gs = NULL;
     GConfValueType type;
-    gint iter;
+    gsize iter;
     
     gs = spconf_gnopernicus_speakers_free (gs);
 

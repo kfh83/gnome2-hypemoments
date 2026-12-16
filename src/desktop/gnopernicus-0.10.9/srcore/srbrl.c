@@ -109,7 +109,7 @@ udp_sock_glib_cb(GIOChannel *source,
 {	
     BRLInEvent event;
     BrlPackage package;
-    gint clilen;
+    socklen_t clilen;
     gint n;
 
 /*    if (!remotesockstate) return FALSE; */

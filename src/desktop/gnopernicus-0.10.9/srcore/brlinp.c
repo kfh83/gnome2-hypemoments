@@ -58,25 +58,22 @@ brl_in_start_element (void          *ctx,
 		      const xmlChar *name, 
 		      const xmlChar **attrs)
 {	
-    gchar* attr_val;
-    gchar* tattr_val;
-		
     switch (brl_in_curr_state)
     {
 	case BIPS_IDLE:			
-	    if (g_strcasecmp ((gchar*)name, "BRLIN") == 0)
+	    if (g_ascii_strcasecmp ((gchar*)name, "BRLIN") == 0)
 	    {				
 		brl_in_curr_state = BIPS_BRL_IN;
 	    }
 	break;
 		
 	case BIPS_BRL_IN:		
-	    if (g_strcasecmp ((gchar*)name, "KEY") == 0)
+	    if (g_ascii_strcasecmp ((gchar*)name, "KEY") == 0)
 	    {
 		brl_in_event.event_data.key_codes=NULL;
 		brl_in_curr_state = BIPS_KEY;
 	    }
-	    else if (g_strcasecmp ((gchar*)name, "SENSOR") == 0)
+	    else if (g_ascii_strcasecmp ((gchar*)name, "SENSOR") == 0)
 	    {
 		brl_in_event.event_data.sensor_codes=NULL;
 		if (attrs)
@@ -85,32 +82,17 @@ brl_in_start_element (void          *ctx,
 		    {
 			/* fprintf (stderr, "attr_val: %s\n", *attrs); */
 											
-			if (g_strcasecmp ((gchar*)*attrs, "bank") == 0)
+			if (g_ascii_strcasecmp ((gchar*)*attrs, "bank") == 0)
 			{
 			    ++attrs;						
-							
-			    attr_val = g_strdup ((gchar*)*attrs);
-			    tattr_val = g_strstrip (attr_val);
-							
-			    g_free (attr_val);
 			}
-			else if (g_strcasecmp ((gchar*)*attrs, "display") == 0)
+			else if (g_ascii_strcasecmp ((gchar*)*attrs, "display") == 0)
 			{
 			    ++attrs;
-			    				
-			    attr_val = g_strdup((gchar*)*attrs);
-			    tattr_val = g_strstrip (attr_val);
-										
-			    g_free (attr_val);
 			}					
-			else if (g_strcasecmp ((gchar*)*attrs, "technology") == 0)
+			else if (g_ascii_strcasecmp ((gchar*)*attrs, "technology") == 0)
 			{
 			    ++attrs;
-							
-			    attr_val = g_strdup ((gchar*)*attrs);
-			    tattr_val = g_strstrip (attr_val);
-											
-			    g_free (attr_val);
 			}
 			else
 			{						
@@ -123,7 +105,7 @@ brl_in_start_element (void          *ctx,
 		}		
 		brl_in_curr_state = BIPS_SENSOR;
 	    }
-	    else if (g_strcasecmp ((gchar*)name, "SWITCH") == 0)
+	    else if (g_ascii_strcasecmp ((gchar*)name, "SWITCH") == 0)
 	    {
 		brl_in_event.event_data.switch_codes=NULL;
 		brl_in_curr_state = BIPS_SWITCH;				
@@ -167,6 +149,7 @@ brl_in_characters (void          *ctx,
 	case BIPS_IDLE:		
 	case BIPS_BRL_IN:
 	case BIPS_UNKNOWN:
+	    g_free (tch);
 	break;	
     }
 	
@@ -183,14 +166,14 @@ brl_in_end_element (void           *ctx,
 	break;
 		
 	case BIPS_BRL_IN:
-	    if (g_strcasecmp ((gchar*)name, "BRLIN") == 0)
+	    if (g_ascii_strcasecmp ((gchar*)name, "BRLIN") == 0)
 	    {
 		brl_in_curr_state = BIPS_IDLE;
 	    }
 	break;
 	
 	case BIPS_KEY:
-	    if (g_strcasecmp ((gchar*)name, "KEY") == 0)
+	    if (g_ascii_strcasecmp ((gchar*)name, "KEY") == 0)
 	    {
 		/* fire event */
 		brl_in_event.event_type = BIET_KEY;				
@@ -202,7 +185,7 @@ brl_in_end_element (void           *ctx,
 	break;
 		
 	case BIPS_SENSOR:
-	    if (g_strcasecmp ((gchar*)name, "SENSOR") == 0)
+	    if (g_ascii_strcasecmp ((gchar*)name, "SENSOR") == 0)
 	    {
 		/* fire event */
 		brl_in_event.event_type = BIET_SENSOR;
@@ -214,7 +197,7 @@ brl_in_end_element (void           *ctx,
 	break;
 		
 	case BIPS_SWITCH:	
-	    if (g_strcasecmp ((gchar*)name, "SWITCH") == 0)
+	    if (g_ascii_strcasecmp ((gchar*)name, "SWITCH") == 0)
 	    {
 		/* fire event */
 		brl_in_event.event_type = BIET_SWITCH;
@@ -303,7 +286,7 @@ brl_in_xml_init (BRLInCallback callback_proc)
 }
 
 void
-brl_in_xml_terminate ()
+brl_in_xml_terminate (void)
 {
     if (brl_in_initialized)
     {

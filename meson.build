@@ -84,6 +84,7 @@ foreach component : [
 	'gnome-mag',
 	'dasher',
 	'gok',
+	'gnopernicus',
 ]
 	subproject(component)
 endforeach

@@ -72,17 +72,17 @@ mag_startElement (void           *ctx,
 	switch (current_state)
 	{
     		case MPS_IDLE:
-			if (g_strcasecmp (name, "MAGOUT") == 0)
+			if (g_ascii_strcasecmp ((const char*) name, "MAGOUT") == 0)
 			{
 				if (attrs)
 				{	
 					while (*attrs)
 					{
-						if (g_strcasecmp (*attrs, "clear") == 0)
+						if (g_ascii_strcasecmp ((const char*) *attrs, "clear") == 0)
 						{
 							++attrs;				
 							
-							attr_val  = g_strdup (*attrs);
+							attr_val  = g_strdup ((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val); /* trim the attr value*/
 
 							clear = mag_zoomers_clear (tattr_val);
@@ -91,11 +91,11 @@ mag_startElement (void           *ctx,
 							attr_val = NULL;
 						}
 						
-						else if (g_strcasecmp(*attrs, "CursorName") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "CursorName") == 0)
 						{
 							++attrs;
 							
-							attr_val  = g_strdup (*attrs);
+							attr_val  = g_strdup ((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);	
 
 							mag_zoomers_set_cursor (tattr_val, NULL, NULL);
@@ -103,11 +103,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;						
 						}						
-						else if (g_strcasecmp(*attrs, "CursorSize") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "CursorSize") == 0)
 						{
 							++attrs;
 							
-							attr_val  = g_strdup (*attrs);
+							attr_val  = g_strdup ((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);	
 
 							mag_zoomers_set_cursor (NULL, tattr_val, NULL);
@@ -115,11 +115,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;						
 						}						
-						else if (g_strcasecmp(*attrs, "CursorZoomFactor") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "CursorZoomFactor") == 0)
 						{
 							++attrs;
 							
-							attr_val  = g_strdup (*attrs);
+							attr_val  = g_strdup ((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);	
 
 							mag_zoomers_set_cursor (NULL, NULL, tattr_val);
@@ -127,11 +127,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;						
 						}						
-						else if (g_strcasecmp(*attrs, "CursorScale") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "CursorScale") == 0)
 						{
 							++attrs;
 							
-							attr_val  = g_strdup (*attrs);
+							attr_val  = g_strdup ((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);	
 
 							mag_zoomers_set_cursor_scale_on_off (tattr_val);
@@ -139,11 +139,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;						
 						}						
-						else if (g_strcasecmp(*attrs, "CursorColor") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "CursorColor") == 0)
 						{
 							++attrs;
 							
-							attr_val  = g_strdup (*attrs);
+							attr_val  = g_strdup ((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);	
 
 							mag_zoomers_set_cursor_color (tattr_val);
@@ -151,11 +151,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;						
 						}						
-						else if (g_strcasecmp(*attrs, "cursor") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "cursor") == 0)
 						{
 							++attrs;
 							
-							attr_val  = g_strdup (*attrs);
+							attr_val  = g_strdup ((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);	
 
 							mag_zoomers_set_cursor_on_off (tattr_val);
@@ -163,11 +163,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;						
 						}						
-						else if (g_strcasecmp(*attrs, "crosswire") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "crosswire") == 0)
 						{
 							++attrs;
 
-							attr_val  = g_strdup(*attrs);
+							attr_val  = g_strdup((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomers_set_crosswire_on_off (tattr_val);
@@ -175,11 +175,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;												
 						}						
-						else if (g_strcasecmp(*attrs, "CrosswireSize") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "CrosswireSize") == 0)
 						{
 							++attrs;
 
-							attr_val  = g_strdup(*attrs);
+							attr_val  = g_strdup((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomers_set_crosswire_size (tattr_val);
@@ -187,11 +187,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;												
 						}						
-						else if (g_strcasecmp(*attrs, "CrosswireColor") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "CrosswireColor") == 0)
 						{
 							++attrs;
 
-							attr_val  = g_strdup(*attrs);
+							attr_val  = g_strdup((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomers_set_crosswire_color (tattr_val);
@@ -199,11 +199,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;												
 						}						
-						else if (g_strcasecmp(*attrs, "CrosswireClip") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "CrosswireClip") == 0)
 						{
 							++attrs;
 
-							attr_val  = g_strdup(*attrs);
+							attr_val  = g_strdup((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomers_set_crosswire_clip (tattr_val);
@@ -229,7 +229,7 @@ mag_startElement (void           *ctx,
 			break;
 			
 		case MPS_OUT:
-			if (g_strcasecmp (name, "ZOOMER") == 0)
+			if (g_ascii_strcasecmp ((const char*) name, "ZOOMER") == 0)
 			{					
 				/* create a new MAG_ZOOMER object*/
 				current_mag_zoomer = mag_zoomer_new();				
@@ -255,11 +255,11 @@ mag_startElement (void           *ctx,
 					invert="false"> 
 					</ZOOMER>
 					*/
-						if (g_strcasecmp (*attrs, "ID") == 0)
+						if (g_ascii_strcasecmp ((const char*) *attrs, "ID") == 0)
 						{
 							++attrs;				
 							
-							attr_val  = g_strdup (*attrs);
+							attr_val  = g_strdup ((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val); /* trim the attr value*/
 
 							mag_zoomer_set_id (current_mag_zoomer, tattr_val);							
@@ -270,11 +270,11 @@ mag_startElement (void           *ctx,
 		
 						}
 						
-						else if (g_strcasecmp(*attrs, "visible") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "visible") == 0)
 						{
 							++attrs;
 							
-							attr_val  = g_strdup (*attrs);
+							attr_val  = g_strdup ((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);	
 
 							mag_zoomer_set_params_visible (current_mag_zoomer, tattr_val);
@@ -283,11 +283,11 @@ mag_startElement (void           *ctx,
 							attr_val = NULL;						
 						}						
 						
-						else if (g_strcasecmp(*attrs, "ROILeft") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "ROILeft") == 0)
 						{
 							++attrs;
 							
-							attr_val  = g_strdup (*attrs);
+							attr_val  = g_strdup ((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomer_set_ROI_left (current_mag_zoomer, tattr_val);
@@ -295,11 +295,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;						
 						}						
-						else if (g_strcasecmp(*attrs, "ROITop") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "ROITop") == 0)
 						{
 							++attrs;
 							
-							attr_val  = g_strdup (*attrs);
+							attr_val  = g_strdup ((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomer_set_ROI_top (current_mag_zoomer, tattr_val);
@@ -307,11 +307,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;						
 						}
-						else if (g_strcasecmp(*attrs, "ROIWidth") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "ROIWidth") == 0)
 						{
 							++attrs;
 							
-							attr_val  = g_strdup (*attrs);
+							attr_val  = g_strdup ((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomer_set_ROI_width (current_mag_zoomer, tattr_val);
@@ -319,11 +319,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;						
 						}
-						else if (g_strcasecmp(*attrs, "ROIHeight") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "ROIHeight") == 0)
 						{
 							++attrs;
 							
-							attr_val  = g_strdup (*attrs);
+							attr_val  = g_strdup ((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomer_set_ROI_height (current_mag_zoomer, tattr_val);
@@ -331,11 +331,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;						
 						}						
-						else if (g_strcasecmp(*attrs, "ZPLeft") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "ZPLeft") == 0)
 						{
 							++attrs;
 							
-							attr_val  = g_strdup (*attrs);
+							attr_val  = g_strdup ((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomer_set_ZP_extents_left (current_mag_zoomer, tattr_val);
@@ -343,11 +343,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;						
 						}						
-						else if (g_strcasecmp(*attrs, "ZPTop") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "ZPTop") == 0)
 						{
 							++attrs;
 							
-							attr_val  = g_strdup (*attrs);
+							attr_val  = g_strdup ((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomer_set_ZP_extents_top (current_mag_zoomer, tattr_val);
@@ -355,11 +355,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;						
 						}						
-						else if (g_strcasecmp(*attrs, "ZPWidth") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "ZPWidth") == 0)
 						{
 							++attrs;
 							
-							attr_val  = g_strdup (*attrs);
+							attr_val  = g_strdup ((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomer_set_ZP_extents_width (current_mag_zoomer, tattr_val);
@@ -367,11 +367,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;						
 						}						
-						else if (g_strcasecmp(*attrs, "ZPHeight") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "ZPHeight") == 0)
 						{
 							++attrs;
 							
-							attr_val  = g_strdup (*attrs);
+							attr_val  = g_strdup ((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomer_set_ZP_extents_height (current_mag_zoomer, tattr_val);
@@ -379,11 +379,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;						
 						}						
-						else if (g_strcasecmp(*attrs, "BorderWidth") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "BorderWidth") == 0)
 						{
 							++attrs;
 							
-							attr_val  = g_strdup (*attrs);
+							attr_val  = g_strdup ((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomer_set_ZP_border_width (current_mag_zoomer, tattr_val);
@@ -391,11 +391,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;						
 						}						
-						else if (g_strcasecmp(*attrs, "BorderColor") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "BorderColor") == 0)
 						{
 							++attrs;
 							
-							attr_val  = g_strdup (*attrs);
+							attr_val  = g_strdup ((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomer_set_ZP_border_color (current_mag_zoomer, tattr_val);
@@ -404,11 +404,11 @@ mag_startElement (void           *ctx,
 							attr_val = NULL;						
 						}						
 						
-						else if (g_strcasecmp(*attrs, "ZoomFactorX") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "ZoomFactorX") == 0)
 						{
 							++attrs;
 							
-							attr_val  = g_strdup (*attrs);
+							attr_val  = g_strdup ((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomer_set_params_zoom_factor (current_mag_zoomer, tattr_val, NULL);
@@ -417,11 +417,11 @@ mag_startElement (void           *ctx,
 							attr_val = NULL;												
 						}						
 						
-						else if (g_strcasecmp(*attrs, "ZoomFactorY") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "ZoomFactorY") == 0)
 						{
 							++attrs;
 							
-							attr_val  = g_strdup (*attrs);
+							attr_val  = g_strdup ((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomer_set_params_zoom_factor (current_mag_zoomer, NULL, tattr_val);
@@ -430,11 +430,11 @@ mag_startElement (void           *ctx,
 							attr_val = NULL;												
 						}						
 
-						else if (g_strcasecmp (*attrs, "smoothing") == 0)
+						else if (g_ascii_strcasecmp ((const char*) *attrs, "smoothing") == 0)
 						{
 							++attrs;
 							
-							attr_val  = g_strdup (*attrs);
+							attr_val  = g_strdup ((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomer_set_params_smoothing_alg (current_mag_zoomer, tattr_val);
@@ -443,11 +443,11 @@ mag_startElement (void           *ctx,
 							attr_val = NULL;												
 						}						
 						
-						else if (g_strcasecmp(*attrs, "invert") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "invert") == 0)
 						{
 							++attrs;
 
-							attr_val  = g_strdup(*attrs);
+							attr_val  = g_strdup((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomer_set_params_invert (current_mag_zoomer, tattr_val);
@@ -455,11 +455,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;												
 						}						
-						else if (g_strcasecmp(*attrs, "contrast") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "contrast") == 0)
 						{
 							++attrs;
 
-							attr_val  = g_strdup(*attrs);
+							attr_val  = g_strdup((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomer_set_params_contrast (current_mag_zoomer, tattr_val);
@@ -467,11 +467,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;												
 						}						
-						else if (g_strcasecmp(*attrs, "AlignmentX") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "AlignmentX") == 0)
 						{
 							++attrs;
 
-							attr_val  = g_strdup(*attrs);
+							attr_val  = g_strdup((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomer_set_params_alignment (current_mag_zoomer, tattr_val, NULL);
@@ -479,11 +479,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;												
 						}						
-						else if (g_strcasecmp(*attrs, "AlignmentY") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "AlignmentY") == 0)
 						{
 							++attrs;
 
-							attr_val  = g_strdup(*attrs);
+							attr_val  = g_strdup((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomer_set_params_alignment (current_mag_zoomer, NULL, tattr_val);
@@ -491,11 +491,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;												
 						}						
-						else if (g_strcasecmp(*attrs, "tracking") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "tracking") == 0)
 						{
 							++attrs;
 
-							attr_val  = g_strdup(*attrs);
+							attr_val  = g_strdup((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomer_set_params_tracking (current_mag_zoomer, tattr_val);
@@ -503,11 +503,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;												
 						}						
-						else if (g_strcasecmp(*attrs, "MouseTracking") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "MouseTracking") == 0)
 						{
 							++attrs;
 
-							attr_val  = g_strdup(*attrs);
+							attr_val  = g_strdup((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomer_set_params_mouse_tracking (current_mag_zoomer, tattr_val);
@@ -515,11 +515,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;												
 						}						
-						else if (g_strcasecmp(*attrs, "source") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "source") == 0)
 						{
 							++attrs;
 
-							attr_val  = g_strdup(*attrs);
+							attr_val  = g_strdup((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomer_set_source (current_mag_zoomer, tattr_val);
@@ -527,11 +527,11 @@ mag_startElement (void           *ctx,
 							g_free (attr_val);
 							attr_val = NULL;												
 						}
-						else if (g_strcasecmp(*attrs, "target") == 0)
+						else if (g_ascii_strcasecmp((const char*) *attrs, "target") == 0)
 						{
 							++attrs;
 
-							attr_val  = g_strdup(*attrs);
+							attr_val  = g_strdup((const gchar *)*attrs);
 							tattr_val = g_strstrip (attr_val);
 
 							mag_zoomer_set_target (current_mag_zoomer, tattr_val);
@@ -583,14 +583,14 @@ mag_endElement (void          *ctx,
 		
 		case MPS_IDLE:break;
 		case MPS_OUT:	
-			if (g_strcasecmp(name, "MAGOUT") == 0)
+			if (g_ascii_strcasecmp((const char*) name, "MAGOUT") == 0)
 			{
 			    current_state = MPS_IDLE;
 			}
 		break;
 		
 		case MPS_ZOOMER: 
-			if (g_strcasecmp(name, "ZOOMER") == 0)
+			if (g_ascii_strcasecmp((const char*) name, "ZOOMER") == 0)
 			{
 				/* give the MAG_ZOOMER to mag */
 				mag_add_zoomer (current_mag_zoomer);
@@ -623,7 +623,7 @@ mag_characters (void          *ctx,
 {
 	gchar*		tch;
 	/* make out own copy */
-	tch = g_strndup(ch, len);
+	tch = g_strndup((const char*) ch, len);
 
 	switch (current_state)
 	{

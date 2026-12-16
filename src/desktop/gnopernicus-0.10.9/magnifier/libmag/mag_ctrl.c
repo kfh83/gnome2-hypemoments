@@ -494,7 +494,7 @@ magnifier_set_roi (GNOME_Magnifier_Magnifier 	magnifier,
 	if (regions != CORBA_OBJECT_NIL      &&
 	    check_return_value (&ev, __LINE__) &&
 	    regions->_length 	&& 
-	    (zoom_region + 1 <= regions->_length) )
+	    (zoom_region >= 0 && (CORBA_unsigned_long) (zoom_region + 1) <= regions->_length) )
 	{
 	    if (regions->_buffer[zoom_region])
     	    {
@@ -527,7 +527,7 @@ void magnifier_get_viewport (GNOME_Magnifier_Magnifier	magnifier,
 	if (regions != CORBA_OBJECT_NIL  	&& 
 	    check_return_value (&ev, __LINE__) &&
 	    regions->_length 	&& 
-	    (zoom_region + 1 <= regions->_length) )
+	    (zoom_region >= 0 && (CORBA_unsigned_long) (zoom_region + 1) <= regions->_length) )
 	{
 	    if (regions->_buffer[zoom_region])
     	    {
@@ -594,7 +594,7 @@ magnifier_set_is_managed  (GNOME_Magnifier_Magnifier	magnifier,
 	if (regions != CORBA_OBJECT_NIL &&
 	    check_return_value (&ev, __LINE__) && 
 	    regions->_length 	&& 
-	    (zoom_region + 1 <= regions->_length) )
+	    (zoom_region >= 0 && (CORBA_unsigned_long) (zoom_region + 1) <= regions->_length) )
 	{
     	    if ( (CORBA_Object *)(regions->_buffer)[zoom_region])
     	    {
@@ -632,7 +632,7 @@ magnifier_set_invert (GNOME_Magnifier_Magnifier	magnifier,
 	if (regions != CORBA_OBJECT_NIL && 
 	    check_return_value (&ev, __LINE__) &&
 	    regions->_length 	&& 
-	    (zoom_region + 1 <= regions->_length) )
+	    (zoom_region >= 0 && (CORBA_unsigned_long) (zoom_region + 1) <= regions->_length) )
 	{		  
     	    if ( (regions->_buffer)[zoom_region] != CORBA_OBJECT_NIL)
     	    {
@@ -670,7 +670,7 @@ magnifier_set_smoothing_type (GNOME_Magnifier_Magnifier 	magnifier,
 	if (regions != CORBA_OBJECT_NIL && 
 	    check_return_value (&ev, __LINE__) &&
 	    regions->_length 	&& 
-	    (zoom_region + 1 <= regions->_length) )
+	    (zoom_region >= 0 && (CORBA_unsigned_long) (zoom_region + 1) <= regions->_length) )
 	{		  
     	    if ( ( (CORBA_Object *) (regions->_buffer) )[zoom_region] != CORBA_OBJECT_NIL)
     	    {
@@ -711,7 +711,7 @@ magnifier_set_contrast (GNOME_Magnifier_Magnifier 	magnifier,
 	if (regions != CORBA_OBJECT_NIL && 
 	    check_return_value (&ev, __LINE__) &&
 	    regions->_length 	&& 
-	    (zoom_region + 1 <= regions->_length) )
+	    (zoom_region >= 0 && (CORBA_unsigned_long) (zoom_region + 1) <= regions->_length) )
 	{		  
     	    if ( ( (CORBA_Object *) (regions->_buffer) )[zoom_region] != CORBA_OBJECT_NIL)
     	    {
@@ -751,7 +751,7 @@ magnifier_set_border (GNOME_Magnifier_Magnifier 	magnifier,
 	if (regions != CORBA_OBJECT_NIL && 
 	    check_return_value (&ev, __LINE__) &&
 	    regions->_length 	&& 
-	    (zoom_region + 1 <= regions->_length) )
+	    (zoom_region >= 0 && (CORBA_unsigned_long) (zoom_region + 1) <= regions->_length) )
 	{
     	    if ( ( (CORBA_Object *) (regions->_buffer) )[zoom_region] != CORBA_OBJECT_NIL)
     	    {
@@ -802,7 +802,7 @@ magnifier_set_alignment (GNOME_Magnifier_Magnifier	magnifier,
 	if (regions != CORBA_OBJECT_NIL && 
 	    check_return_value (&ev, __LINE__) &&
 	    regions->_length 	&& 
-	    (zoom_region + 1 <= regions->_length) )
+	    (zoom_region >= 0 && (CORBA_unsigned_long) (zoom_region + 1) <= regions->_length) )
 	{		  
 	    if ( ( (CORBA_Object *) (regions->_buffer) )[zoom_region] != CORBA_OBJECT_NIL)
     	    {
@@ -852,7 +852,7 @@ magnifier_resize_region (GNOME_Magnifier_Magnifier	magnifier,
 	if (check_return_value (&ev, __LINE__) &&
 	    regions != CORBA_OBJECT_NIL && 
 	    regions->_length 	               && 
-	    (zoom_region + 1 <= regions->_length) )
+	    (zoom_region >= 0 && (CORBA_unsigned_long) (zoom_region + 1) <= regions->_length) )
 	{		  
     	    if (regions->_buffer[zoom_region] != CORBA_OBJECT_NIL)
     	    {
@@ -942,7 +942,7 @@ magnifier_set_magnification (GNOME_Magnifier_Magnifier	magnifier,
 	if (check_return_value (&ev, __LINE__) &&
 	    regions != CORBA_OBJECT_NIL && 
 	    regions->_length 	               && 
-	    (zoom_region + 1  <= regions->_length) )
+	    (zoom_region >= 0 && (CORBA_unsigned_long) (zoom_region + 1) <= regions->_length) )
 	{		   
     	    if (regions->_buffer[zoom_region])
     	    {

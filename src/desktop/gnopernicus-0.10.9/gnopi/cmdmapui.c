@@ -324,7 +324,7 @@ cmdui_get_modifier_from_text (const gchar *str)
 gchar*
 cmdui_get_text_from_code (const gchar *str)
 {
-    gint iter;
+    gsize iter;
     gchar *delimit;
     gchar *tmp;
     
@@ -374,7 +374,7 @@ cmdui_get_code_from_text (const gchar *str)
     gchar *tmp = NULL;
     gchar *delimit;
     gchar *tmp2;
-    gint iter;
+    gsize iter;
 
     
     sru_return_val_if_fail (str, NULL);
@@ -671,12 +671,15 @@ cmdui_search_equal_func (GtkTreeModel  *model,
 			 gpointer	search_data)
 {
     gchar *list_key = NULL;
+    gboolean retval;
     
     gtk_tree_model_get (model, 	iter,
     			column, &list_key,
                     	-1);
 
-    return g_strcasecmp (key, list_key) > 0; 
+    retval = list_key ? (g_ascii_strcasecmp (key, list_key) > 0) : TRUE;
+    g_free (list_key);
+    return retval;
 }
 
 static void
@@ -686,11 +689,9 @@ cmdui_set_handlers_command_list (GladeXML *xml)
     GtkCellRenderer 	*cell_renderer;
     GtkTreeSelection 	*selection;
     GtkTreeViewColumn 	*column;
-    GtkWidget		*bt_ok;
     
     w_command_list 	= glade_xml_get_widget (xml, "w_add_modify");
     tv_cmd_list		= glade_xml_get_widget (xml, "tv_cmd_list");
-    bt_ok		= glade_xml_get_widget (xml, "okbutton1");
     
     g_signal_connect (w_command_list , "response",
 		      G_CALLBACK (cmdui_response_command_list_event), NULL);
@@ -768,7 +769,7 @@ cmdui_add_item_to_list (GtkTreeView *tree_view,
 static const gchar*
 cmdui_get_key_keystring (const gchar *key)
 {
-    gint iter;
+    gsize iter;
     
     for (iter = 0 ; iter < G_N_ELEMENTS (key_list) ; iter++)
     {
@@ -849,7 +850,7 @@ static void
 cmdui_set_handlers_user_keys (GladeXML *xml)
 {
     GList *g_key_list = NULL;
-    gint iter;
+    gsize iter;
     
     w_user_keys	= glade_xml_get_widget (xml, "w_user_keys");
     cb_key_list	= glade_xml_get_widget (xml, "cb_key_list");
@@ -1309,7 +1310,7 @@ cmdui_selection_changed (GtkTreeSelection *selection,
 			gpointer  user_data)
 {
     gboolean 	sensitive;
-    gint 	mode = (gint)user_data;
+    gint 	mode = GPOINTER_TO_INT (user_data);
     
     sensitive = gtk_tree_selection_get_selected (selection, NULL, NULL);
     
@@ -1529,15 +1530,15 @@ cmdui_main_window_set_handlers (GladeXML *xml,
     selection = gtk_tree_view_get_selection ( GTK_TREE_VIEW (tv_key_pad));
     gtk_tree_selection_set_mode (selection, GTK_SELECTION_SINGLE);
     g_signal_connect (selection, "changed",
-                      G_CALLBACK (cmdui_selection_changed), (gpointer)KEY_PAD);
-    cmdui_selection_changed (selection, (gpointer)KEY_PAD);
+                      G_CALLBACK (cmdui_selection_changed), GINT_TO_POINTER (KEY_PAD));
+    cmdui_selection_changed (selection, GINT_TO_POINTER (KEY_PAD));
 
     
     selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (tv_user_def));
     gtk_tree_selection_set_mode (selection, GTK_SELECTION_SINGLE);    
     g_signal_connect (selection, "changed",
-                      G_CALLBACK (cmdui_selection_changed), (gpointer)USER_DEFINED);
-    cmdui_selection_changed (selection, (gpointer)USER_DEFINED);
+                      G_CALLBACK (cmdui_selection_changed), GINT_TO_POINTER (USER_DEFINED));
+    cmdui_selection_changed (selection, GINT_TO_POINTER (USER_DEFINED));
         
     gtk_tree_sortable_set_sort_column_id (GTK_TREE_SORTABLE (model_key_pad), 
 					    KEYS_COLUMN, 

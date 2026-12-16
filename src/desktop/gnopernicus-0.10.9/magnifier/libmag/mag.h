@@ -23,6 +23,7 @@
 #define _MAG_H
 
 #include <glib.h>
+#include "magxmlapi.h"
 
 #define ZOOM_FACTOR_MAX		16
 #define BORDER_WIDTH_MAX	20
@@ -256,7 +257,7 @@ void	   mag_zoomers_set_crosswire_on_off	(gchar *on_off);
 
 /* __ API _____________________________________________________________________*/
 
-int  mag_initialize ();
-void mag_terminate  ();
+int  mag_initialize (MagEventCB mag_event);
+void mag_terminate  (void);
 
 #endif

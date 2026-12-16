@@ -528,7 +528,7 @@ baum_brl_input_parser (gint new_val)
 	case BIPS_EXP_VERSION_2:
 	    if (check_escape (new_val))
 	    {
-		if (bip_index  < sizeof (bip_buff))
+		if (bip_index < (gshort) sizeof (bip_buff))
 		{
 		    bip_buff[bip_index++] = new_val;
 		    if (bip_index >= 3)
@@ -565,7 +565,7 @@ baum_brl_input_parser (gint new_val)
 	case BIPS_EXP_SPEECH_DATA:		
 	    if (check_escape (new_val))
 	    {		
-		if (bip_index < sizeof (bip_buff))
+		if (bip_index < (gshort) sizeof (bip_buff))
 		{
 		    bip_buff[bip_index++] = new_val;
 		    if (new_val == '\r')
@@ -593,7 +593,7 @@ baum_brl_input_parser (gint new_val)
 	case BIPS_EXP_HOS_DATA:		
 	    if (check_escape (new_val))
 	    {
-		if (bip_index  < sizeof (bip_buff))
+		if (bip_index < (gshort) sizeof (bip_buff))
 		{			
 		    bip_buff[bip_index++] = new_val;
 		    if (bip_index >= baumdd.hos_length)
@@ -622,7 +622,7 @@ baum_brl_input_parser (gint new_val)
 	case BIPS_EXP_VOS_DATA:		
 	    if (check_escape (new_val))
 	    {
-		if (bip_index  < sizeof (bip_buff))
+		if (bip_index < (gshort) sizeof (bip_buff))
 		{							
 		    bip_buff[bip_index++] = new_val;
 	
@@ -663,7 +663,7 @@ baum_brl_input_parser (gint new_val)
 	case BIPS_EXP_HMS_DATA:
 	    if (check_escape (new_val))
 	    {
-		if (bip_index < sizeof (bip_buff))
+		if (bip_index < (gshort) sizeof (bip_buff))
 		{			
 		    bip_buff[bip_index++] = new_val;
 		    if (bip_index >= baumdd.hms_length)

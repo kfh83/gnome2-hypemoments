@@ -350,12 +350,15 @@ spui_dictionary_search_equal_func (GtkTreeModel  *model,
 				    gpointer	search_data)
 {
     gchar *list_key = NULL;
+    gboolean retval;
     
     gtk_tree_model_get (model, 	iter,
     			column, &list_key,
                     	-1);
 
-    return g_strcasecmp (key, list_key) > 0; 
+    retval = list_key ? (g_ascii_strcasecmp (key, list_key) > 0) : TRUE;
+    g_free (list_key);
+    return retval;
 }
 
 

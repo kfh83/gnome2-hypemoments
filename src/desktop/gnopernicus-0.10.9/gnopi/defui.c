@@ -76,6 +76,7 @@ defui_question_message (const gchar *msg)
 	    NULL,
 	    GTK_DIALOG_DESTROY_WITH_PARENT,
 	    GTK_MESSAGE_INFO,GTK_BUTTONS_YES_NO,
+	    "%s",
 	    message);
 
     response = gtk_dialog_run (GTK_DIALOG (dialog));

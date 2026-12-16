@@ -37,7 +37,7 @@
 #define srl_set_initialized() 		srl_initialized = TRUE
 
 #define SRL_STR(X) 	X ? X : ""
-#define SRL_PTR(X)	(unsigned int)X
+#define SRL_PTR(X)	((const void *)(X))
 
 
 #define SRL_EVENT_NAME_FOCUS			"focus:"
@@ -242,7 +242,7 @@ srl_timing_show_data (gchar *id,
 
     s = g_timer_elapsed (timer, &ms);
     res = s *1000000.0 + ms;
-    fprintf (stderr, "\n%s for %xp event takes %.2f microseconds",
+    fprintf (stderr, "\n%s for %p event takes %.2f microseconds",
 		    id, SRL_PTR (data), res);
 }
 
@@ -358,8 +358,8 @@ srl_log_at_spi_event (const AccessibleEvent *event)
     name = Accessible_getName (event->source),
     role = Accessible_getRoleName (event->source);
     toolkit = srl_acc_get_toolkit_name (event->source);
-    fprintf (stderr, "\nAT:%xp----\"%s\" "
-			"for %xp \"%s\" role \"%s\" "
+    fprintf (stderr, "\nAT:%p----\"%s\" "
+			"for %p \"%s\" role \"%s\" "
 			"from \"%s\" with details %ld and %ld", 
 		SRL_PTR (event), event->type, SRL_PTR (event->source), 
 		SRL_STR (name), SRL_STR (role), SRL_STR (toolkit),
@@ -388,8 +388,8 @@ srl_log_gnopernicus_event_user_obj (SRLEvent *event,
     sro_get_name (obj, &name, SR_INDEX_CONTAINER);
     sro_get_role_name (obj, &role, SR_INDEX_CONTAINER);
     sro_get_reason (obj, &type);
-    fprintf (stderr, "\nGN:%xp--\"%s\" "
-			"for %xp \"%s\" role \"%s\" ", 
+    fprintf (stderr, "\nGN:%p--\"%s\" "
+			"for %p \"%s\" role \"%s\" ", 
 		    SRL_PTR (event), SRL_STR (type),
 		    SRL_PTR (obj), SRL_STR (name), SRL_STR (role));
     SR_freeString (name);
@@ -409,12 +409,12 @@ srl_log_gnopernicus_event_user_mouse (SRLEvent *event,
 	return;
 
     sre_get_event_data (ev, (void**)&point);
-    fprintf (stderr, "\nGN:%xp--\"mouse:move\" "
+    fprintf (stderr, "\nGN:%p--\"mouse:move\" "
 			"at %d, %d", SRL_PTR (event), point->x, point->y);
 }
 
-static G_CONST_RETURN Accessible* srle_get_acc (SRLEvent *event);
-static G_CONST_RETURN gchar* 	  srle_get_reason (SRLEvent *event);
+static const Accessible* srle_get_acc (SRLEvent *event);
+static const gchar* 	  srle_get_reason (SRLEvent *event);
 
 static void
 srl_log_important_event (SRLEvent *event)
@@ -431,8 +431,8 @@ srl_log_important_event (SRLEvent *event)
 
     name = Accessible_getName ((Accessible*)srle_get_acc (event)),
     role = Accessible_getRoleName ((Accessible*)srle_get_acc (event));
-    fprintf (stderr, "\nIMP:%xp----\"%s\" "
-			"for %xp \"%s\" role \"%s\" ", 
+    fprintf (stderr, "\nIMP:%p----\"%s\" "
+			"for %p \"%s\" role \"%s\" ", 
 		SRL_PTR (event->acc_ev), srle_get_reason (event),
 		SRL_PTR ((Accessible*)srle_get_acc (event)), 
 		SRL_STR (name), SRL_STR (role));
@@ -451,7 +451,7 @@ srl_log_reentrancy_event (const AccessibleEvent *event)
 	    Accessible_getRole (event->source) == SPI_ROLE_TERMINAL)
 	return;
 
-    fprintf (stderr, "\nQU:%xp will be really added to gnopernicus queue",
+    fprintf (stderr, "\nQU:%p will be really added to gnopernicus queue",
     		SRL_PTR (event));
 }
 
@@ -566,7 +566,7 @@ srle_acc_has_role (SRLEvent *event,
     return role == srle_get_acc_role (event);
 }
 
-static G_CONST_RETURN Accessible*
+static const Accessible*
 srle_get_acc (SRLEvent *event)
 {
     srl_assert (event);
@@ -706,10 +706,10 @@ srle_set_acc (SRLEvent *event)
     return TRUE;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 srle_get_reason (SRLEvent *event)
 {
-    gint i;
+    gsize i;
 
     srl_assert (event);
 
@@ -1160,8 +1160,8 @@ srl_report_event (SRLEvent *event)
 
     srl_log_important_event (event);
     priority = srle_get_priority (event);
-    srl_assert (0 <= priority && priority < SRL_EVENT_PRIORITY_LAST);
-    for (i = 0; i <= priority; i++)
+    srl_assert (priority < SRL_EVENT_PRIORITY_LAST);
+    for (i = 0; i <= (gint) priority; i++)
     {
 	SRLEvent *ev;
 	ev = srl_last_events[i];
@@ -2041,7 +2041,7 @@ gboolean
 srl_init ()
 {
     gboolean rv = TRUE;
-    gint i;
+    gsize i;
     
     srl_assert (srl_check_uninitialized ());
 
@@ -2098,7 +2098,7 @@ gboolean
 srl_terminate ()
 {
     gboolean rv = TRUE;
-    gint i;
+    gsize i;
     
     srl_assert (srl_check_initialized ());
 

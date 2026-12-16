@@ -177,54 +177,6 @@ magui_crosswire_color_invert_off (gboolean val)
     gtk_widget_set_sensitive ( GTK_WIDGET (lb_crosswire_color), val);   
 }
 
-#if 0
-void 
-magui_save_magnifier_setting_value (Magnifier *magnifier_setting)
-{    
-    guint8 r,g,b,a; 
-    
-    sru_return_if_fail (magnifier_setting);
-    
-    magnifier_setting->crosswire = 
-	    gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (ck_crosswire));
-
-    magnifier_setting->crosswire_clip = 
-	    gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (ck_crosswire_clip));
-
-    magnifier_setting->crosswire_size =	    
-	    gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (sp_crosswire_size));
-
-
-    gnome_color_picker_get_i8   (GNOME_COLOR_PICKER (cp_crosswire_color), 
-				    &r, &g, &b, &a);
-				    
-    magnifier_setting->crosswire_color = 0xff - a;
-    magnifier_setting->crosswire_color = (magnifier_setting->crosswire_color << 8) + r;
-    magnifier_setting->crosswire_color = (magnifier_setting->crosswire_color << 8) + g;
-    magnifier_setting->crosswire_color = (magnifier_setting->crosswire_color << 8) + b;
-
-    magnifier_setting->cursor_state = 
-	    gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (ck_cursor_on_off));
-
-    magnifier_setting->cursor_scale = 
-	    gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (ck_cursor_mag));
-	
-    magnifier_setting->cursor_size =	    
-	    gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (sp_cursor_size));
-
-
-    gnome_color_picker_get_i8   (GNOME_COLOR_PICKER (cp_cursor_color), 
-				    &r, &g, &b, &a);
-
-    magnifier_setting->cursor_color = 0xff - a;
-    magnifier_setting->cursor_color = (magnifier_setting->cursor_color << 8) + r;
-    magnifier_setting->cursor_color = (magnifier_setting->cursor_color << 8) + g;
-    magnifier_setting->cursor_color = (magnifier_setting->cursor_color << 8) + b;    
-
-    magconf_save_zoomer_in_schema (DEFAULT_MAGNIFIER_SCHEMA, magnifier_setting);
-}
-#endif
-
 void
 magui_magnification_settings_response (GtkDialog *dialog,
 				       gint       response_id,
@@ -888,118 +840,6 @@ magui_magnifier_setting_value_add_to_widgets (Magnifier *magnifier_setting)
 /**
 		Cursor option UI.
 **/
-#if 0
-void
-magui_magnification_options_save_changed (void)
-{
-    guint8 r,g,b,a; 
-    gchar *tmp;
-    gint iter;
-    	
-    magnifier_setting->border_width = 
-	    gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (sp_border_size));
-	    
-    gnome_color_picker_get_i8   (GNOME_COLOR_PICKER (cp_border_color), 
-				    &r, &g, &b, &a);
-				    
-    magnifier_setting->border_color = 0xff - a;
-    magnifier_setting->border_color = (magnifier_setting->border_color << 8) + r;
-    magnifier_setting->border_color = (magnifier_setting->border_color << 8) + g;
-    magnifier_setting->border_color = (magnifier_setting->border_color << 8) + b;
-
-    (magnifier_setting->zp).left =	    
-	    gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (sp_zp_left));
-
-    (magnifier_setting->zp).top =	    
-	    gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (sp_zp_top));
-
-    (magnifier_setting->zp).height =	    
-	    gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (sp_zp_height));
-
-    (magnifier_setting->zp).width =	    
-	    gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (sp_zp_width));
-	
-    if (magnifier_setting->target) 
-	    g_free (magnifier_setting->target);
-
-    if (magnifier_setting->source) 
-	    g_free (magnifier_setting->source);
-	    
-    magnifier_setting->target = g_strdup (
-				    gtk_entry_get_text ( 
-				    GTK_ENTRY (et_target))
-					);
-    magnifier_setting->source = g_strdup (
-				    gtk_entry_get_text ( 
-				    GTK_ENTRY (et_source))
-				    );
-
-    tmp = (gchar*)gtk_entry_get_text (GTK_ENTRY 
-				     (GTK_COMBO 
-				     (cb_smoothing)->entry
-				     ));
-
-    if (tmp && strcmp (magnifier_setting->smoothing, tmp))
-    {
-	for (iter = 0; iter < G_N_ELEMENTS (magui_smoothing); iter++)
-	{
-	    if (strcmp (magui_smoothing[iter].description, tmp) == 0)
-	    {
-		g_free (magnifier_setting->smoothing);
-		magnifier_setting->smoothing = 
-		    g_strdup (magui_smoothing[iter].key);
-		break;
-	    }
-	}
-    }	 
-
-    tmp = (gchar*)gtk_entry_get_text (GTK_ENTRY 
-				     (GTK_COMBO 
-				     (cb_mouse_tracking)->entry)
-				     );
-				     
-    if (tmp && strcmp (magnifier_setting->mouse_tracking, tmp))
-    {
-	for (iter = 0; iter < G_N_ELEMENTS (magui_mouse_tracking); iter++)
-	{
-	    if (strcmp (magui_mouse_tracking[iter].description, tmp) == 0)
-	    {
-		g_free (magnifier_setting->mouse_tracking);
-		magnifier_setting->mouse_tracking = 
-		    g_strdup (magui_mouse_tracking[iter].description);
-		break;
-	    }
-	}
-    }	 
-    
-    magnifier_setting->panning = 
-	gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (ck_panning));
-	
-    magnifier_setting->zoomfactor_lock = 
-	gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (ck_lock_factor));
-	    
-    magnifier_setting->zoomfactorx	= 
-	gtk_spin_button_get_value (GTK_SPIN_BUTTON (sp_factorx));
-
-    g_message ("zoom factor x = %f", magnifier_setting->zoomfactorx);
-	
-    if (magnifier_setting->zoomfactor_lock)
-    {
-	magnifier_setting->zoomfactory	= magnifier_setting->zoomfactorx;
-    }
-    else
-    {
-	magnifier_setting->zoomfactory	= 
-	    gtk_spin_button_get_value (GTK_SPIN_BUTTON (sp_factory));
-    }
-    
-    magnifier_setting->invert = 
-	    gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (ck_invert));
-
-	
-    magconf_save_zoomer_in_schema (DEFAULT_MAGNIFIER_SCHEMA, magnifier_setting);
-}
-#endif
 
 static gboolean
 magui_check_for_valid_screen (const gchar *new_val)
@@ -1180,7 +1020,7 @@ static void
 magui_set_mouse_tracking_mode ()
 {
     gchar *tmp = NULL;
-    gint iter;
+    gsize iter;
     tmp = (gchar*)gtk_entry_get_text (GTK_ENTRY 
 				     (GTK_COMBO 
 				     (cb_mouse_tracking)->entry)
@@ -1193,7 +1033,8 @@ magui_set_mouse_tracking_mode ()
     {
 	if (strcmp (_(magui_mouse_tracking[iter].description), tmp) == 0)
 	{
-	    if (strcmp (magui_mouse_tracking[iter].key,
+	    if (!magnifier_setting->mouse_tracking ||
+		strcmp (magui_mouse_tracking[iter].key,
 			magnifier_setting->mouse_tracking))
 	    {
 		    g_free (magnifier_setting->mouse_tracking);
@@ -1215,7 +1056,7 @@ static void
 magui_set_smoothing_value ()
 {
     gchar *tmp = NULL;
-    gint iter;
+    gsize iter;
     tmp = (gchar*)gtk_entry_get_text (GTK_ENTRY 
 				     (GTK_COMBO 
 				     (cb_smoothing)->entry
@@ -1227,7 +1068,8 @@ magui_set_smoothing_value ()
 	{
 	    if (strcmp (_(magui_smoothing[iter].description), tmp) == 0)
 	    {	
-		if (magui_smoothing[iter].key != magnifier_setting->smoothing)
+		if (!magnifier_setting->smoothing ||
+		    strcmp (magui_smoothing[iter].key, magnifier_setting->smoothing))
 		{
 		    g_free (magnifier_setting->smoothing);
 		    magnifier_setting->smoothing = 
@@ -1784,7 +1626,7 @@ magui_set_smoothing (Magnifier *magnifier_setting)
 
     if (smoothing)
     {
-	gint iter;
+	gsize iter;
 	for (iter= 0 ; iter < G_N_ELEMENTS (magui_smoothing) ; ++iter)
 	{
 	    if (!strcmp (magui_smoothing[iter].key, smoothing))
@@ -1816,7 +1658,7 @@ magui_set_mouse_tracking (Magnifier *magnifier_setting)
     tracking = magnifier_setting->mouse_tracking ? magnifier_setting->mouse_tracking : DEFAULT_MAGNIFIER_MOUSE_TRACKING;
     if (tracking)
     {
-	gint iter;
+	gsize iter;
 	for (iter= 0 ; iter < G_N_ELEMENTS (magui_mouse_tracking) ; ++iter)
 	{
 	    if (!strcmp (magui_mouse_tracking[iter].key, tracking))

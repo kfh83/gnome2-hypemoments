@@ -340,6 +340,7 @@ brlmon_get_int_with_default (const gchar *key, gint def)
         else
 	{
     	    sru_warning (_("Invalid type of key: %s."), key);
+	    g_clear_error (&error);
 		
 	    if (!brlmon_set_int (ret_val, key))
 	        sru_warning (_("Failed to set int value: %d."), ret_val);
@@ -442,6 +443,7 @@ brlmon_get_bool_with_default (const gchar *key, gboolean def)
         else
 	{
     	    sru_warning (_("Invalid type of key: %s."), key);
+	    g_clear_error (&error);
 		
 	    if (!brlmon_set_bool (ret_val, key))
 	        sru_warning (_("Failed to set boolean value: %d."), ret_val);
@@ -456,7 +458,11 @@ brlmon_get_bool_with_default (const gchar *key, gboolean def)
     else
     {
 	if (error != NULL)
+	{
 	    sru_warning (_("Failed to get value: %s."), key);
+	    g_error_free (error);
+	    error = NULL;
+	}
 	    
 	if (!brlmon_set_bool (def, key))
 	    sru_warning (_("Failed to set boolean value: %d."),def);
@@ -547,11 +553,12 @@ brlmon_get_string_with_default (const gchar *key, gchar *def)
     {
 	if (!brlmon_set_string (def, key))
 	    sru_warning (_("Failed to set string value: %s."), def);
+	g_free (path);
 	return g_strdup (def);
     }
     g_free (path);
 
-    return g_strdup (retval);
+    return retval;
 }
 
 /**
@@ -682,8 +689,12 @@ brlmon_load_colors (void)
     if (gdk_colormap_alloc_colors (gdk_colormap_get_system (), 
 			          brlmon_colors, NO_OF_DOT_TYPES, 
 			          FALSE, TRUE, succes))
+    {
+	g_free (succes);
 	return FALSE;
+    }
 
+    g_free (succes);
     return TRUE;	
 }
 /**
@@ -703,10 +714,13 @@ brlmon_set_color (GtkWidget *widget)
 	  {
 	  case DOT78:
 	    state = GTK_STATE_SELECTED;
+	    break;
 	  case DOT7:
 	    state = GTK_STATE_PRELIGHT;
+	    break;
 	  case DOT8:
 	    state = GTK_STATE_ACTIVE;
+	    break;
 	  default:
 	    state = GTK_STATE_NORMAL;
 	    break;
@@ -1081,7 +1095,7 @@ brlmon_destroy_cell_table (gboolean modify_size,
     
     brlmon_cursor_pos_clean ();	    
     
-    brlmon_refresh_display ();
+    brlmon_refresh_display (change_mode);
 }
 
 
@@ -1521,7 +1535,7 @@ brlmon_update_struts (gint height, GtkWidget *widget)
 {
 	Atom atom_strut = gdk_x11_get_xatom_by_name ("_NET_WM_STRUT");
 	Atom atom_strut_partial = gdk_x11_get_xatom_by_name ("_NET_WM_STRUT_PARTIAL");
-	guint32 struts[12] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+	gulong struts[12] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 	BrlmonWindowPosition position = brlmon_return_panel_position ();
 
 	if (position == BRLMON_PANEL_TOP) /*( brlmon_is_top)*/
@@ -1571,7 +1585,7 @@ brlmon_on_window_realize (GtkWidget       *widget,
 {
     XWMHints wm_hints;
     Atom wm_window_protocols[3];
-    gboolean is_dock = (gboolean) user_data;
+    gboolean is_dock = GPOINTER_TO_INT (user_data);
   
     wm_window_protocols[0] = gdk_x11_get_xatom_by_name ("WM_DELETE_WINDOW");
     wm_window_protocols[1] = gdk_x11_get_xatom_by_name ("_NET_WM_PING");
@@ -1642,7 +1656,7 @@ brlmon_main_create_window (gboolean is_dock)
 				"allow_shrink", TRUE,
 				"border_width", 0,
 				NULL),
-			     "signal::realize", brlmon_on_window_realize, is_dock,
+			     "signal::realize", brlmon_on_window_realize, GINT_TO_POINTER (is_dock),
 			     "signal::destroy", brlmon_on_window_destroy, NULL,
 			     NULL);
 

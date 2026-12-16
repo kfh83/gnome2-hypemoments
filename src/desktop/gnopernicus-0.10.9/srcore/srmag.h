@@ -33,7 +33,7 @@ void src_magnifier_config_get_defaults ();
 void src_magnifier_config_get_settings (); 
 
 gboolean src_magnifier_start_panning (SRObject *obj);
-gboolean src_magnifier_stop_panning ();
+gboolean src_magnifier_stop_panning (void);
 
 
 gboolean src_magnifier_set_cursor_state  	 (gboolean cursor_state);

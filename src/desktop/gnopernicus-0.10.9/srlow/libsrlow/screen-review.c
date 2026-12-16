@@ -203,7 +203,7 @@ typedef GList SRWElements;
 
 #define IS_CLIPPING_CONTAINER(a) ( ( (a) != SPI_ROLE_PAGE_TAB ) && 	\
 				   ( (a) != SPI_ROLE_MENU) 	&&	\
-				   ( (a) != -1) )
+				   ( (int)(a) != -1) )
 #define MAX_PIXELS_PER_COLUMNS	 10000
 #define MIN_PIXELS_PER_COLUMNS	 2
 /*______________________________</MACROS>_____________________________________*/
@@ -475,12 +475,10 @@ srw_acc_cell_new (void)
 void
 srw_acc_cell_free (SRWAccCell *acc_cell)
 {
-    char *string = NULL;
     if (acc_cell)
     {
 	if (acc_cell->ch)
 	{
-	    string = g_strdup (acc_cell->ch);
 	    g_free (acc_cell->ch);
 	    acc_cell->ch = NULL;
 	}
@@ -518,7 +516,7 @@ srw_acc_line_free (SRWAccLine 	*acc_line)
 	return;
     if (acc_line->srw_acc_line)
     {
-	int i;
+	guint i;
 	for (i = 0; i < acc_line->srw_acc_line->len; i++)
 	{
 	    SRWAccCell *acc_cell;
@@ -2170,7 +2168,9 @@ srw_lines_get_n_lines (GList	**lines,
 static void
 srw_lines_free (GList	*lines) 
 {
+#ifdef SRW_CLEAN_UP_DEBUG
     int 		i = 0;
+#endif
     SRWLine 		*line;
     SRWTextChunk	*chunk;
     GList		*lines_aux = lines;
@@ -2181,7 +2181,9 @@ srw_lines_free (GList	*lines)
 #endif
     while (lines)
     {
+#ifdef SRW_CLEAN_UP_DEBUG
 	i++;
+#endif
 	line = (SRWLine *)lines->data;
 #ifdef SRW_CLEAN_UP_DEBUG
 	fprintf (stderr, "\n\n<FREE LINE %d>",i);
@@ -2871,10 +2873,9 @@ screen_review_get_line (int line_number,
 gint
 screen_review_get_focused_line (void)
 {
-    GList	*line		= NULL,
-		*iter		= NULL;
+    GList	*iter		= NULL;
     SRWLine	*line_data	= NULL;
-    gint 	line_number	= 0;
+    guint line_number	= 0;
 
     if (lines)
     {
@@ -2886,7 +2887,6 @@ screen_review_get_focused_line (void)
 	    line_data = (SRWLine *) iter->data;
 	    if (line_data->is_focused)
 	    {
-		line = iter;
 		break;
 	    }
 	    line_number++;

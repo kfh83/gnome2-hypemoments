@@ -359,9 +359,9 @@ mag_zoomer_set_params_invert (MagZoomer *mag_zoomer,
 #ifdef MAG_DEBUG
 	fprintf (stderr, "Invertion becomes %s", invert);
 #endif
-	if ( (g_strcasecmp(invert, "yes")  == 0) ||
-	     (g_strcasecmp(invert, "true") == 0) ||
-	     (g_strcasecmp(invert, "1")    == 0))
+	if ( (g_ascii_strcasecmp(invert, "yes")  == 0) ||
+	     (g_ascii_strcasecmp(invert, "true") == 0) ||
+	     (g_ascii_strcasecmp(invert, "1")    == 0))
 	{
 		mag_zoomer->params.invert = TRUE;
 	}
@@ -393,7 +393,7 @@ void
 mag_zoomer_set_params_tracking (MagZoomer *mag_zoomer, 
 			    	gchar     *tracking)
 {
-	if  (g_strcasecmp(tracking, "focus")  == 0) 
+	if  (g_ascii_strcasecmp(tracking, "focus")  == 0) 
 	{
 	    if (check_for_focus_tracking_none (mag_zoomer))
 		mag_zoomer->params.tracking = MAG_TRACKING_MOUSE;	
@@ -402,7 +402,7 @@ mag_zoomer_set_params_tracking (MagZoomer *mag_zoomer,
 	}
 	else
 	{
-	    if  (g_strcasecmp(tracking, "mouse")  == 0) 
+	    if  (g_ascii_strcasecmp(tracking, "mouse")  == 0) 
 	    {
 		mag_zoomer->params.tracking = MAG_TRACKING_MOUSE;
 		mouse_tracked_roi.left = mag_zoomer->region_of_interest.left;
@@ -412,7 +412,7 @@ mag_zoomer_set_params_tracking (MagZoomer *mag_zoomer,
 	    }
 	    else
 	    {
-		if  (g_strcasecmp(tracking, "panning")  == 0) 
+		if  (g_ascii_strcasecmp(tracking, "panning")  == 0) 
 		{
 		    mag_zoomer->params.tracking = MAG_TRACKING_PANNING;
 		}
@@ -428,19 +428,19 @@ void
 mag_zoomer_set_params_mouse_tracking (MagZoomer *mag_zoomer, 
 			    	      gchar     *mouse_tracking)
 {
-	if  (g_strcasecmp(mouse_tracking, "mouse-push")  == 0) 
+	if  (g_ascii_strcasecmp(mouse_tracking, "mouse-push")  == 0) 
 	{
 	    mag_zoomer->params.mouse_tracking = MAG_MOUSE_TRACKING_PUSH;	
 	}
 	else
 	{
-	    if  (g_strcasecmp(mouse_tracking, "mouse-centered")  == 0) 
+	    if  (g_ascii_strcasecmp(mouse_tracking, "mouse-centered")  == 0) 
 	    {
 		mag_zoomer->params.mouse_tracking = MAG_MOUSE_TRACKING_CENTERED;
 	    }
 	    else
 	    {
-		if  (g_strcasecmp(mouse_tracking, "mouse-proportional")  == 0) 
+		if  (g_ascii_strcasecmp(mouse_tracking, "mouse-proportional")  == 0) 
 		{
 		    mag_zoomer->params.mouse_tracking = MAG_MOUSE_TRACKING_PROPORTIONAL;	
 		}
@@ -459,25 +459,25 @@ mag_zoomer_set_params_alignment (MagZoomer *mag_zoomer,
 {
 	if (alignment_x) 
 	{
-	    if  (g_strcasecmp(alignment_x, "none")  == 0) 
+	    if  (g_ascii_strcasecmp(alignment_x, "none")  == 0) 
 	    {
 		mag_zoomer->params.alignment.x = MAG_ALIGN_NONE;	
 	    }
 	    else
 	    {
-		if  (g_strcasecmp(alignment_x, "centered")  == 0) 
+		if  (g_ascii_strcasecmp(alignment_x, "centered")  == 0) 
 		{
 		    mag_zoomer->params.alignment.x = MAG_ALIGN_CENTER;
 		}
 		else
 		{
-		    if  (g_strcasecmp(alignment_x, "min")  == 0) 
+		    if  (g_ascii_strcasecmp(alignment_x, "min")  == 0) 
 		    {
 	    	        mag_zoomer->params.alignment.x = MAG_ALIGN_MIN;		
 		    }
 		    else
 		    {
-			if  (g_strcasecmp(alignment_x, "max")  == 0) 
+			if  (g_ascii_strcasecmp(alignment_x, "max")  == 0) 
 			{
 	    		    mag_zoomer->params.alignment.x = MAG_ALIGN_MAX;		
 			}
@@ -492,25 +492,25 @@ mag_zoomer_set_params_alignment (MagZoomer *mag_zoomer,
 
 	if (alignment_y) 
 	{
-	    if  (g_strcasecmp(alignment_y, "none")  == 0) 
+	    if  (g_ascii_strcasecmp(alignment_y, "none")  == 0) 
 	    {
 		mag_zoomer->params.alignment.y = MAG_ALIGN_NONE;	
 	    }
 	    else
 	    {
-		if  (g_strcasecmp(alignment_y, "centered")  == 0) 
+		if  (g_ascii_strcasecmp(alignment_y, "centered")  == 0) 
 		{
 		    mag_zoomer->params.alignment.y = MAG_ALIGN_CENTER;
 		}
 		else
 		{
-		    if  (g_strcasecmp(alignment_y, "min")  == 0) 
+		    if  (g_ascii_strcasecmp(alignment_y, "min")  == 0) 
 		    {
 	    	        mag_zoomer->params.alignment.y = MAG_ALIGN_MIN;		
 		    }
 		    else
 		    {
-			if  (g_strcasecmp(alignment_y, "max")  == 0) 
+			if  (g_ascii_strcasecmp(alignment_y, "max")  == 0) 
 			{
 	    		    mag_zoomer->params.alignment.y = MAG_ALIGN_MAX;		
 			}
@@ -529,9 +529,9 @@ mag_zoomer_set_params_visible (MagZoomer *mag_zoomer,
 			       gchar     *visible)
 {
 	
-	if ( (g_strcasecmp(visible, "yes")  == 0) ||
-	     (g_strcasecmp(visible, "true") == 0) ||
-	     (g_strcasecmp(visible, "1")    == 0))
+	if ( (g_ascii_strcasecmp(visible, "yes")  == 0) ||
+	     (g_ascii_strcasecmp(visible, "true") == 0) ||
+	     (g_ascii_strcasecmp(visible, "1")    == 0))
 	{
 		mag_zoomer->params.visible = TRUE;
 	}
@@ -796,9 +796,9 @@ int
 mag_zoomers_clear (gchar *clear)
 {
 	
-	if ( (g_strcasecmp(clear, "yes")  == 0) ||
-	     (g_strcasecmp(clear, "true") == 0) ||
-	     (g_strcasecmp(clear, "1")    == 0))
+	if ( (g_ascii_strcasecmp(clear, "yes")  == 0) ||
+	     (g_ascii_strcasecmp(clear, "true") == 0) ||
+	     (g_ascii_strcasecmp(clear, "1")    == 0))
 	{
 
 /*FIXME
@@ -840,9 +840,9 @@ void
 mag_zoomers_set_crosswire_clip (gchar *clip) 
 {
 
-	if ( (g_strcasecmp(clip, "no")    == 0) ||
-	     (g_strcasecmp(clip, "false") == 0) ||
-	     (g_strcasecmp(clip, "0")     == 0))
+	if ( (g_ascii_strcasecmp(clip, "no")    == 0) ||
+	     (g_ascii_strcasecmp(clip, "false") == 0) ||
+	     (g_ascii_strcasecmp(clip, "0")     == 0))
 	{
 	    crosswire_clip = FALSE;
 	}
@@ -930,9 +930,9 @@ mag_zoomers_set_cursor_color (gchar *color)
 void 
 mag_zoomers_set_cursor_scale_on_off (gchar *cursor_scale_on_off)
 {
-	if ( (g_strcasecmp(cursor_scale_on_off, "no")    == 0) ||
-	     (g_strcasecmp(cursor_scale_on_off, "false") == 0) ||
-	     (g_strcasecmp(cursor_scale_on_off, "0")     == 0))
+	if ( (g_ascii_strcasecmp(cursor_scale_on_off, "no")    == 0) ||
+	     (g_ascii_strcasecmp(cursor_scale_on_off, "false") == 0) ||
+	     (g_ascii_strcasecmp(cursor_scale_on_off, "0")     == 0))
 	{
 	    cursor_scale = TRUE;
 	}
@@ -970,9 +970,9 @@ mag_zoomers_set_cursor_on_off (gchar *cursor_on_off)
 			    __LINE__,
 			    cursor_on_off);
 */			    
-	if ( (g_strcasecmp(cursor_on_off, "no")    == 0) ||
-	     (g_strcasecmp(cursor_on_off, "false") == 0) ||
-	     (g_strcasecmp(cursor_on_off, "0")     == 0))
+	if ( (g_ascii_strcasecmp(cursor_on_off, "no")    == 0) ||
+	     (g_ascii_strcasecmp(cursor_on_off, "false") == 0) ||
+	     (g_ascii_strcasecmp(cursor_on_off, "0")     == 0))
 	{
 	    cursor = FALSE;
 	}
@@ -1014,9 +1014,9 @@ mag_zoomers_set_crosswire_on_off (gchar *crosswire_on_off)
 			    crosswire_on_off,
 			    crosswire_size);
 */			    
-	if ( (g_strcasecmp(crosswire_on_off, "no")    == 0) ||
-	     (g_strcasecmp(crosswire_on_off, "false") == 0) ||
-	     (g_strcasecmp(crosswire_on_off, "0")     == 0))
+	if ( (g_ascii_strcasecmp(crosswire_on_off, "no")    == 0) ||
+	     (g_ascii_strcasecmp(crosswire_on_off, "false") == 0) ||
+	     (g_ascii_strcasecmp(crosswire_on_off, "0")     == 0))
 	{
 	    crosswire = FALSE;
 	}
@@ -1548,7 +1548,7 @@ mag_initialize (MagEventCB mag_event)
 }
 
 void 
-mag_terminate ()
+mag_terminate (void)
 {
 	mag_zoomers_terminate ();/*clear the hash table*/
 

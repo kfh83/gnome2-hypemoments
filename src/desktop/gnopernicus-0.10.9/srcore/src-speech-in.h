@@ -24,8 +24,8 @@
 
 #include <glib.h>
 
-gboolean srcs_in_init        ();
-void     srcs_in_terminate   ();
+gboolean srcs_in_init        (void);
+void     srcs_in_terminate   (void);
 void 	 srcs_in_parse_input (gchar* buffer, gint len);
 
 #endif /* __SRC_SPEECH_IN_H__*/

@@ -107,34 +107,6 @@ static SpeakerSettingsListType  	*sp_speakers_settings_backup	= NULL;
 static SpeakerSettingsListType		*sp_curr_speaker_settings	= NULL;
 static SpeechDriverListType		*sp_speech_driver_list		= NULL;
 
-#if 0
-static void
-spui_debug (GSList *list)
-{
-    GSList *elem = list;
-    fprintf (stderr,"\n\n-----------------------");
-    while (elem)
-    {
-	SpeakerSettings *ss = NULL;
-	ss = (SpeakerSettings*)elem->data;
-	if (ss)
-	{
-	    if (ss->gnopernicus_speaker)
-		fprintf (stderr,"\ngn_speker:%s", ss->gnopernicus_speaker);
-	    if (ss->voice_name)
-		fprintf (stderr,"\nvoice_name:%s", ss->voice_name);
-	    if (ss->driver_name)
-		fprintf (stderr,"\ndriver_name:%s", ss->driver_name);
-	    fprintf (stderr,"\nvolume:%d", ss->volume);
-	    fprintf (stderr,"\nrate:%d", ss->rate);
-	    fprintf (stderr,"\npitch:%d", ss->pitch);
-	}
-	elem = elem->next;
-    }
-    
-}
-#endif
-
 static void
 spui_voice_old_speaker_setting_clean (void)
 {
@@ -1588,12 +1560,10 @@ spui_voice_settings_button_add_clicked (GtkWidget *widget,
 	    				gpointer  user_data)
 {
     GtkTreeModel     	*model;
-    GtkTreeSelection 	*selection;
     const SpeechDriver  *driver;
     const gchar      	*default_voice_name;
 
     model 	  = gtk_tree_view_get_model 	(GTK_TREE_VIEW (spui_speech_voice.tv_voice_table));
-    selection     = gtk_tree_view_get_selection (GTK_TREE_VIEW (spui_speech_voice.tv_voice_table));
 
     if (!GTK_IS_LIST_STORE (model))
 	return FALSE;
@@ -1613,9 +1583,10 @@ spui_voice_settings_button_add_clicked (GtkWidget *widget,
     
     driver = spconf_driver_list_get_default_driver (sp_speech_driver_list, 
 						    DEFAULT_SPEECH_ENGINE_DRIVER);  
-    default_voice_name = spconf_voice_list_get_default_voice (driver->driver_voice_list, 
-						    DEFAULT_SPEECH_ENGINE_VOICE);
     if (driver)
+    {
+	default_voice_name = spconf_voice_list_get_default_voice (driver->driver_voice_list, 
+						    DEFAULT_SPEECH_ENGINE_VOICE);
 	sp_speakers_settings = 
 	    spconf_speaker_settings_list_add (sp_speakers_settings, 
 					      NONE_ELEMENT,
@@ -1624,6 +1595,7 @@ spui_voice_settings_button_add_clicked (GtkWidget *widget,
 					      DEFAULT_SPEECH_VOLUME, 
 					      DEFAULT_SPEECH_PITCH,
 					      DEFAULT_SPEECH_RATE);
+    }
     
     /* find item in lists */				    
     sp_curr_speaker_settings    = g_slist_last (sp_speakers_settings);
@@ -1885,12 +1857,15 @@ spui_voice_settings_search_equal_func (GtkTreeModel  	*model,
 				    gpointer		search_data)
 {
     gchar *list_key = NULL;
+    gboolean retval;
     
     gtk_tree_model_get (model, 	iter,
     			column, &list_key,
                     	-1);
 
-    return g_strcasecmp (key, list_key) > 0; 
+    retval = list_key ? (g_ascii_strcasecmp (key, list_key) > 0) : TRUE;
+    g_free (list_key);
+    return retval;
 }
 
 static void

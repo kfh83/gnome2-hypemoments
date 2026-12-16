@@ -87,7 +87,7 @@ static	gint		brlmon_cmd_port;
  * 
 **/
 static	gint   		brlmon_sockfd;
-static  gint 		brlmon_clilen;
+static  socklen_t	brlmon_clilen;
 static  gint		brlmon_rc;
 
 /**
@@ -170,7 +170,7 @@ struct poptOption poptopt[] =
 	{"column", 	'c', POPT_ARG_INT, &brlmon_column,'c', "Number of column in line on display [column_no >= 1].", "column_no"},
 	{"port", 	'p', POPT_ARG_INT, &brlmon_cmd_port,  'p', "UDP port number [1025 - 30000] ", "port_no"},
 	{"mode", 	'm', POPT_ARG_STRING, &brlmon_cmd_mode,  'm', "Display Mode[normal|braille|dual] ", "modetype"},
-	{NULL, 		0,0, NULL, 0}
+	{NULL, 		0, 0, NULL, 0, NULL, NULL}
     };
 
 
@@ -286,6 +286,7 @@ brlmon_free_values (void)
     g_free (brlmon_oldtext);
     g_free (brlmon_currtext);
     g_free (brlmon_cmd_mode);
+    brlmon_cmd_mode = NULL;
     g_free (brlmon_colors);
 }
 
@@ -305,6 +306,7 @@ brlmon_command_params (void)
     brlmon_modetype = brlmon_get_mode_type_from_string (brlmon_cmd_mode);
     
     g_free (brlmon_cmd_mode);
+    brlmon_cmd_mode = NULL;
 	
     if (brlmon_cmd_port != INIT_PORT && 
 	brlmon_cmd_port > MIN_PORT && 

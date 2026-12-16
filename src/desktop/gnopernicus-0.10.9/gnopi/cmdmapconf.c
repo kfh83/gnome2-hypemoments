@@ -414,15 +414,15 @@ cmdconf_remove_lists_from_gconf (void)
     GConfValueType type;
     GConfChangeSet *change_set;
     GError	   *error = NULL;
-    GSList *list = 
+    GSList *list_head, *list;
+
+    list_head = 
 	gnopiconf_get_list_with_default (CONFIG_PATH CMDMAP_KEY_PAD_LIST_PATH, 
 					NULL, 
 					&type);
     change_set = gconf_change_set_new ();
-    gconf_change_set_ref (change_set);
     
-    
-    while (list)
+    for (list = list_head; list; list = list->next)
     {
 	if (strcmp ((gchar*)list->data, BLANK))
 	{
@@ -433,14 +433,14 @@ cmdconf_remove_lists_from_gconf (void)
 	    gconf_change_set_unset (change_set, path);
 	    g_free (path);
 	}
-	list = list->next;
     }
+    g_slist_free_full (list_head, g_free);
     
-    list = 
+    list_head = 
 	gnopiconf_get_list_with_default (CONFIG_PATH CMDMAP_USER_DEF_LIST_PATH, 
 					NULL, 
 					&type);
-    while (list)
+    for (list = list_head; list; list = list->next)
     {
 	if (strcmp ((gchar*)list->data, BLANK))
 	{
@@ -452,15 +452,14 @@ cmdconf_remove_lists_from_gconf (void)
 	    gconf_change_set_unset (change_set, path);
 	    g_free (path);
 	}
-	
-	list = list->next;
     }
+    g_slist_free_full (list_head, g_free);
     
     gconf_client_commit_change_set (gnopernicus_client, change_set, TRUE, &error);
     if (error)
     {
 	sru_warning (_("Change commit error."));
-	sru_warning (_(error->message));
+	sru_warning ("%s", _(error->message));
 	g_error_free (error);
     }
     
@@ -482,7 +481,6 @@ cmdconf_remove_items_from_gconf_list (GSList *list)
 	return NULL;
     
     change_set = gconf_change_set_new ();
-    gconf_change_set_ref (change_set);
     
     for (elem = list ; elem ; elem = elem->next)
     {
@@ -501,7 +499,7 @@ cmdconf_remove_items_from_gconf_list (GSList *list)
     if (error)
     {
 	sru_warning (_("Change commit error."));
-	sru_warning (_(error->message));
+	sru_warning ("%s", _(error->message));
 	g_error_free (error);
     }
     gconf_change_set_clear (change_set);

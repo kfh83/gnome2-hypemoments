@@ -105,7 +105,7 @@ src_present_real_sro_for_brl_and_brlmon (SRObject *obj, gchar *reason)
     if ((src_use_speech || src_use_magnifier) && srl_is_object_watched (obj))
 	return;
 
-	src_caret_position = -1;
+    src_caret_position = -1;
     src_enable_format_string = FALSE; 
     txt = src_presentation_sro_get_pres_for_device (obj, reason, "braille");
     if (txt)
@@ -1890,21 +1890,21 @@ src_translate_sensor_code (gchar *sensor_code,
     if (sensor_bank)
     {
 	*sensor_index = atoi(&sensor_code[3]);
-	if (g_strcasecmp(sensor_bank, "HMS") == 0)
+	if (g_ascii_strcasecmp(sensor_bank, "HMS") == 0)
 	{
 	    *sensor_type = BST_PS;
 	    rv = TRUE;
 	}
-	else if (g_strcasecmp(sensor_bank, "HOS") == 0)
+	else if (g_ascii_strcasecmp(sensor_bank, "HOS") == 0)
 	{
 	    *sensor_type = BST_HOS;
 	    rv = TRUE;
 	}
-	else if (g_strcasecmp(sensor_bank, "LOS") == 0)
+	else if (g_ascii_strcasecmp(sensor_bank, "LOS") == 0)
 	{
 	    /* fprintf(stderr, "SR: left optical sensor pressed\n"); */
 	}
-	else if (g_strcasecmp(sensor_bank, "ROS") == 0)
+	else if (g_ascii_strcasecmp(sensor_bank, "ROS") == 0)
 	{
 	    /* fprintf(stderr, "SR: right optical sensor pressed\n"); */
 	}
@@ -2726,7 +2726,7 @@ main (gint argc,
 	 "[AUTO, CENTERED, NONE]"
 	},
 	{
-	 NULL, 0,     0, NULL, 0
+	 NULL, 0,     0, NULL, 0, NULL, NULL
 	}
     };
     
@@ -2844,7 +2844,7 @@ src_xml_process_string (gchar *str_)
 		    {'\'',	"&apos;"},
 		    {'\"',	"&quot;"},
 		};
-	    gint j;
+	    gsize j;
 
 	    for (j = 0; j < G_N_ELEMENTS (translate); j++)
 	    {

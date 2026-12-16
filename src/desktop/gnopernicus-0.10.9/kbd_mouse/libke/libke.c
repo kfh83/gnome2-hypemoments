@@ -257,8 +257,8 @@ ke_log_at_spi (const AccessibleKeystroke *key)
     if (!(ke_log_flags & KE_LOG_AT_SPI))
 	return;
 	
-    fprintf (stderr, "\nAT:%xp--key event:sym %ld (%c)\tmods %x\tcode %d\ttime %ld\tkeystring \"%s\"\ttype %d (press = %d, release = %d)",
-	      (unsigned int) key,
+    fprintf (stderr, "\nAT:%p--key event:sym %ld (%c)\tmods %x\tcode %d\ttime %ld\tkeystring \"%s\"\ttype %d (press = %d, release = %d)",
+	      (const void *) key,
 	      (glong) key->keyID, (gchar)key->keyID,
 	      (guint) key->modifiers,
 	      (gint) key->keycode, 
@@ -283,8 +283,8 @@ ke_log_gnopernicus (const SREvent *event)
 
     srhotkey_data = (SRHotkeyData *) event->data;
 	
-    fprintf (stderr, "\nGN:%xp--key event:type:%d, keyID:%ld, modifiers:%d, keystring:%s",
-		     (unsigned int)event,
+    fprintf (stderr, "\nGN:%p--key event:type:%d, keyID:%ld, modifiers:%d, keystring:%s",
+		     (const void *)event,
 		     event->type,
 		     srhotkey_data->keyID,
 		     srhotkey_data->modifiers,
@@ -881,7 +881,7 @@ static gchar*
 ke_translate_key_revers (const gchar *keystring,
 			gboolean shift_modifier)
 {
-    gint i;
+    gsize i;
 
     sru_return_val_if_fail (keystring, NULL);
     
@@ -913,7 +913,7 @@ ke_translate_key_revers (const gchar *keystring,
 gchar*
 ke_translate_key (const gchar *key)
 {
-    gint i;
+    gsize i;
     
     for (i = 0 ; i < G_N_ELEMENTS (key_trans_table) ; i++)
     {
@@ -1479,7 +1479,7 @@ gchar*
 ke_get_keyecho_keysyms (void)
 {
     gchar *rv = NULL;
-    gint i;
+    gsize i;
     Display *disp;
     disp = GDK_DISPLAY ();
 

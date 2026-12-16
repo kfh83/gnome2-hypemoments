@@ -23,7 +23,9 @@
 #include <cspi/spi.h>
 #include "config.h"
 #include "SRMessages.h"
-#include <bonobo.h>
+#ifdef SRU_PARANOIA
+#include <libbonobo.h>
+#endif
 /*
  *
  * Screen Reader Event Object's methods
@@ -63,7 +65,7 @@ sre_terminate (SREvent *event)
 
 
 SREvent* 
-sre_new ()
+sre_new (void)
 {
     SREvent *event = NULL;
     event = (SREvent *) g_malloc (sizeof (SREvent));
@@ -154,7 +156,7 @@ sre_get_event_data (const SREvent *event, gpointer *data)
  *
 **/
 void 
-sru_exit_loop ()
+sru_exit_loop (void)
 {
     SPI_event_quit ();
 }
@@ -167,7 +169,7 @@ sru_exit_loop ()
  * from within an event handler.
 **/
 void 
-sru_entry_loop ()
+sru_entry_loop (void)
 {
     SPI_event_main ();
 }
@@ -180,7 +182,7 @@ sru_entry_loop ()
  *
 **/
 int 
-sru_init ()
+sru_init (void)
 {
     return SPI_init ();
 }
@@ -192,7 +194,7 @@ sru_init ()
  * Returns: 0 if there were no leaks, otherwise non zero.
 **/
 int 
-sru_terminate ()
+sru_terminate (void)
 {
 #ifdef SRU_PARANOIA
     int rv  = 0;

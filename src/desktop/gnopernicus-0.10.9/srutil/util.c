@@ -48,6 +48,7 @@
 #define LINC_RESOLV_UNSET_IPV6
 #endif
 
+#ifndef INET6
 /*
  * True if succeeded in mapping, else false.
  */
@@ -81,6 +82,7 @@ ipv4_addr_from_addr (struct in_addr *dest_addr,
 
 	return TRUE;
 }
+#endif
 
 /*
  * get_sockaddr:

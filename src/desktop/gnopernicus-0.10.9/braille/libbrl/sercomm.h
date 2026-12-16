@@ -42,7 +42,7 @@ gint  brl_ser_set_comm_param (glong  baud_rate,
 gint  brl_ser_close_port     ();
 
 gint  brl_ser_start_timer    (glong interval);
-gint  brl_ser_stop_timer     ();
+gint  brl_ser_stop_timer     (void);
 
 gint  brl_ser_init_glib_poll ();
 gint  brl_ser_exit_glib_poll ();

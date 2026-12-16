@@ -61,7 +61,7 @@ magconf_gconf_client_init (void)
 
     if (error != NULL)
     {
-	sru_warning (_(error->message));
+	sru_warning ("%s", _(error->message));
 	g_error_free (error);
 	error = NULL;
 	return FALSE;
@@ -639,13 +639,14 @@ magconf_changes_cb			(GConfClient	*client,
 					gpointer	user_data)
 {	
 	gchar *key = NULL;
-	key = (gchar*) gconf_entry_get_key (entry);
 
 	sru_return_if_fail (entry);
 	if (!magnifier_setting)
 	    return;
 	if (!entry->value)
 	    return;
+
+	key = (gchar*) gconf_entry_get_key (entry);
 		
 	sru_debug ("magconf_changes_cb:Entry key:%s",gconf_entry_get_key(entry));
 	sru_debug ("magconf_changes_cb:Entry value type:%i",entry->value->type);
