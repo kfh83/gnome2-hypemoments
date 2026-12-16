@@ -41,6 +41,7 @@
 #include <sys/socket.h>
 #include <net/if.h>
 #include <net/if_arp.h>
+#include <ifaddrs.h>
 #include <arpa/inet.h>
 #include <errno.h>
 #include <unistd.h>
@@ -1092,133 +1093,54 @@ netstatus_iface_get_device_details (NetstatusIface  *iface,
   return TRUE;
 }
 
-#if !defined(HAVE_SOCKADDR_SA_LEN)
-#define NETSTATUS_SA_LEN(saddr) (sizeof (struct sockaddr))
-#else
-#define NETSTATUS_SA_LEN(saddr) (MAX ((saddr)->sa_len, sizeof (struct sockaddr)))
-#endif /* HAVE_SOCKADDR_SA_LEN */
-
-/* Taken From R. Stevens Unix Network Programming Vol. 1.
- *
- * SIOCGIFCONF does not return an error on all systems if
- * the buffer is not large enough for all available
- * interfaces. This loop portably ensures that we get the
- * information for all interfaces.
- */
-static struct ifconf *
-get_ifconf (int      fd,
-	    GError **error)
-{
-  struct ifconf  if_conf;
-  struct ifconf *retval;
-  int            len, lastlen;
-
-  lastlen = 0;
-  len = 10 * sizeof (struct ifreq);
-
-  while (TRUE)
-    {
-      if_conf.ifc_len = len;
-      if_conf.ifc_buf = g_malloc0 (len);
-
-      if (ioctl (fd, SIOCGIFCONF, &if_conf) < 0)
-	{
-	  if (errno != EINVAL || lastlen != 0)
-	    {
-	      g_free (if_conf.ifc_buf);
-
-	      if (error)
-		*error = g_error_new (NETSTATUS_ERROR,
-				      NETSTATUS_ERROR_IOCTL_IFCONF,
-				      _("SIOCGIFCONF error: %s"),
-				      g_strerror (errno));
-				      
-	      return NULL;
-	    }
-	}
-      else
-	{
-	  if (if_conf.ifc_len == lastlen)
-	    break;
-	  lastlen = if_conf.ifc_len;
-	}
-
-      g_free (if_conf.ifc_buf);
-      if_conf.ifc_buf = NULL;
-
-      len *= 2;
-    }
-
-  retval = g_new0 (struct ifconf, 1);
-
-  retval->ifc_len = if_conf.ifc_len;
-  retval->ifc_buf = if_conf.ifc_buf;
-
-  return retval;
-}
-
 GList *
 netstatus_list_interface_names (GError **error)
 {
+  struct ifaddrs *ifap = NULL;
+  struct ifaddrs *ifa;
+  GList          *active = NULL;
+  GList          *inactive = NULL;
+  GList          *loopbacks = NULL;
+  GList          *interfaces;
 
-  struct ifconf *if_conf;
-  GList         *interfaces;
-  GList         *loopbacks;
-  char          *p;
-  int            fd;
-  
-  if ((fd = socket (AF_INET, SOCK_DGRAM, 0)) < 0)
+  if (getifaddrs (&ifap) < 0)
     {
       if (error)
 	*error = g_error_new (NETSTATUS_ERROR,
-			      NETSTATUS_ERROR_SOCKET,
-			      _("Unable to open socket: %s"),
+			      NETSTATUS_ERROR_IOCTL_IFCONF,
+			      _("getifaddrs error: %s"),
 			      g_strerror (errno));
       return NULL;
     }
 
-  if ((if_conf = get_ifconf (fd, error)) == NULL)
+  for (ifa = ifap; ifa != NULL; ifa = ifa->ifa_next)
     {
-      close (fd);
-      return NULL;
+      if (!ifa->ifa_name || !ifa->ifa_name[0])
+	continue;
+
+      if (ifa->ifa_flags & IFF_LOOPBACK)
+	loopbacks = netstatus_list_insert_unique (loopbacks,
+						  g_strdup (ifa->ifa_name));
+      else if ((ifa->ifa_flags & (IFF_UP | IFF_RUNNING)) == (IFF_UP | IFF_RUNNING))
+	active = netstatus_list_insert_unique (active,
+					       g_strdup (ifa->ifa_name));
+      else
+	inactive = netstatus_list_insert_unique (inactive,
+						 g_strdup (ifa->ifa_name));
     }
 
-  interfaces = NULL;
-  loopbacks  = NULL;
+  freeifaddrs (ifap);
 
-  for (p = if_conf->ifc_buf; p < if_conf->ifc_buf + if_conf->ifc_len;)
+  /* Avoid duplicating an interface that appeared with differing flags across address families. */
+  while (inactive != NULL)
     {
-      struct ifreq *if_req = (struct ifreq *) p;
-      gboolean      loopback = FALSE;
-
-      p += sizeof (if_req->ifr_name) + NETSTATUS_SA_LEN (&if_req->ifr_addr);
-
-      if (ioctl (fd, SIOCGIFFLAGS, if_req) < 0)
-	{
-	  if (error && !*error)
-	    *error = g_error_new (NETSTATUS_ERROR,
-				  NETSTATUS_ERROR_IOCTL_IFFLAGS,
-				  _("SIOCGIFFLAGS error: %s"),
-				  g_strerror (errno));
-	}
-      else
-	{
-	  loopback = (if_req->ifr_flags & IFF_LOOPBACK);
-	}
-
-      if (!loopback)
-	interfaces = netstatus_list_insert_unique (interfaces,
-						   g_strdup (if_req->ifr_name));
-      else
-	loopbacks  = netstatus_list_insert_unique (loopbacks,
-						   g_strdup (if_req->ifr_name));
+      GList *next = inactive->next;
+      active = netstatus_list_insert_unique (active, inactive->data);
+      g_list_free_1 (inactive);
+      inactive = next;
     }
 
-  interfaces = g_list_concat (interfaces, loopbacks);
-
-  g_free (if_conf->ifc_buf);
-  g_free (if_conf);
-  close (fd);
+  interfaces = g_list_concat (active, loopbacks);
 
   if (!interfaces && error)
     *error = g_error_new (NETSTATUS_ERROR,
