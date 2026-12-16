@@ -85,17 +85,3 @@ gnome-icon-theme-bridge breeze
 ## [!] System libraries
 
 [!] The desktop uses Debian's own GLib, GTK 2, libxml2, libpng and other libraries wherever Debian 13 has them. Only the components Debian lacks are built from `src/`.
-
-## Dependencies Debian 13 does not have
-
-GNOME 2.10 components refer to these libraries, and Debian 13 has no development package for them.
-
-| Library          | Referred to by                                                      |
-|------------------|---------------------------------------------------------------------|
-| [!] HAL          | [!] gnome-utils, gnome-volume-manager and nautilus-cd-burner        |
-| [!] Howl         | [!] gnome-games and gnomemeeting                                    |
-| PWLib, OpenH323  | gnomemeeting                                                        |
-| libcroco         | librsvg                                                             |
-| libmusicbrainz 2 | gst-plugins                                                         |
-| [!] Mozilla Gecko | [!] epiphany, librsvg and totem                                    |
-| Python 2         | pygtk                                                               |

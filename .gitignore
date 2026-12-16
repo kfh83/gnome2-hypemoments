@@ -1,7 +1,9 @@
 /tarballs/
 /build/
+/build-*/
 /src/desktop/mozilla-1.7.13-source/
 /src/deps/
 /.config
 /.config.old
 __pycache__/
+*.py[cod]
