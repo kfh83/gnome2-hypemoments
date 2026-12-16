@@ -194,7 +194,11 @@ install_data('gok.png', install_dir: datadir / 'pixmaps')
 custom_target('gok-schemas',
 	input: 'gok-with-references.schemas.m4',
 	output: 'gok.schemas',
-	command: [sh, '-c', 'm4 "$1" | sed "s|\\$pkgdatadir|$2|g"', '--', '@INPUT@', pkgdatadir],
+	command: [
+		find_program('python3'), '-c',
+		'import subprocess, sys; sys.stdout.write(subprocess.check_output(["m4", sys.argv[1]], text=True).replace("$pkgdatadir", sys.argv[2]))',
+		'@INPUT@', pkgdatadir,
+	],
 	capture: true,
 	install: true,
 	install_dir: sysconfdir / 'gconf/schemas',
