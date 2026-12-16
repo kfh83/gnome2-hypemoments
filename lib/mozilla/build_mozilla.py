@@ -238,7 +238,8 @@ def main() -> None:
     repo_root = pathlib.Path(sys.argv[1])
     obj_dir = pathlib.Path(sys.argv[2])
     prefix = sys.argv[3]
-    stamp_file = pathlib.Path(sys.argv[4])
+    libdir = sys.argv[4]
+    stamp_file = pathlib.Path(sys.argv[5])
 
     src_dir = repo_root / "src/desktop/mozilla-1.7.13-source"
     if not (src_dir / "configure").exists():
@@ -273,6 +274,7 @@ def main() -> None:
             [
                 str(src_dir / "configure"),
                 f"--prefix={prefix}",
+                f"--libdir={libdir}",
                 "--enable-default-toolkit=gtk2",
                 "--enable-xft",
                 "--disable-freetype2",
