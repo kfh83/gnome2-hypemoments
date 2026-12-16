@@ -944,22 +944,67 @@ vte_sequence_handler_ae (VteTerminal *terminal, GValueArray *params)
 	terminal->pvt->screen->alternate_charset = FALSE;
 }
 
+/* Clean up a broken wide-character or smart-tab fragment spanning across col. */
+static void
+vte_row_cleanup_fragments_at (VteRowData *rowdata, glong col)
+{
+	glong len;
+	VteCell *cell;
+
+	if (rowdata == NULL || col < 0)
+		return;
+	len = (glong) _vte_row_data_length (rowdata);
+	if (col >= len)
+		return;
+	cell = _vte_row_data_get_writable (rowdata, col);
+	if (cell == NULL)
+		return;
+
+	if (cell->attr.fragment) {
+		glong start = col;
+		glong i, n;
+		while (start > 0 && cell->attr.fragment) {
+			start--;
+			cell = _vte_row_data_get_writable (rowdata, start);
+		}
+		n = MAX (1, (glong) cell->attr.columns);
+		for (i = 0; i < n && start + i < len; i++) {
+			VteCell *c = _vte_row_data_get_writable (rowdata, start + i);
+			c->c = 0;
+			c->attr.fragment = 0;
+			c->attr.columns = 1;
+		}
+	} else if (cell->attr.columns > 1) {
+		glong i, n = (glong) cell->attr.columns;
+		for (i = 0; i < n && col + i < len; i++) {
+			VteCell *c = _vte_row_data_get_writable (rowdata, col + i);
+			c->c = 0;
+			c->attr.fragment = 0;
+			c->attr.columns = 1;
+		}
+	}
+}
+
 /* Add a line at the current cursor position. */
 static void
 vte_sequence_handler_al (VteTerminal *terminal, GValueArray *params)
 {
 	VteScreen *screen;
-	long start, end, param, i;
+	long start, end, row, param, i;
 	GValue *value;
 
 	/* Find out which part of the screen we're messing with. */
 	screen = terminal->pvt->screen;
-	start = screen->cursor_current.row;
+	row = screen->cursor_current.row;
 	if (screen->scrolling_restricted) {
+		start = screen->insert_delta + screen->scrolling_region.start;
 		end = screen->insert_delta + screen->scrolling_region.end;
 	} else {
+		start = screen->insert_delta;
 		end = screen->insert_delta + terminal->row_count - 1;
 	}
+	if (row < start || row > end)
+		return;
 
 	/* Extract any parameters. */
 	param = 1;
@@ -969,19 +1014,20 @@ vte_sequence_handler_al (VteTerminal *terminal, GValueArray *params)
 			param = g_value_get_long(value);
 		}
 	}
+	param = CLAMP(param, 1, end - row + 1);
 
 	/* Insert the right number of lines. */
 	for (i = 0; i < param; i++) {
 		/* Clear a line off the end of the region and add one to the
 		 * top of the region. */
 		_vte_terminal_ring_remove (terminal, end);
-		_vte_terminal_ring_insert (terminal, start, TRUE);
+		_vte_terminal_ring_insert (terminal, row, TRUE);
 		/* Adjust the scrollbars if necessary. */
 		_vte_terminal_adjust_adjustments(terminal);
 	}
 
 	/* Update the display. */
-	_vte_terminal_scroll_region(terminal, start, end - start + 1, param);
+	_vte_terminal_scroll_region(terminal, row, end - row + 1, param);
 
 	/* We've modified the display.  Make a note of it. */
 	terminal->pvt->text_deleted_flag = TRUE;
@@ -1013,19 +1059,32 @@ vte_sequence_handler_bl (VteTerminal *terminal, GValueArray *params)
 static void
 vte_sequence_handler_bt (VteTerminal *terminal, GValueArray *params)
 {
-	long newcol;
+	long newcol, count = 1, step;
+	GValue *value;
+
+	if ((params != NULL) && (params->n_values > 0)) {
+		value = g_value_array_get_nth(params, 0);
+		if (G_VALUE_HOLDS_LONG(value)) {
+			count = CLAMP(g_value_get_long(value), 1, terminal->column_count);
+		}
+	}
 
 	/* Calculate which column is the previous tab stop. */
 	newcol = terminal->pvt->screen->cursor_current.col;
 
-	if (terminal->pvt->tabstops != NULL) {
-		/* Find the next tabstop. */
-		while (newcol > 0) {
-			newcol--;
-			if (_vte_terminal_get_tabstop(terminal,
-						     newcol % terminal->column_count)) {
-				break;
+	for (step = 0; step < count && newcol > 0; step++) {
+		if (terminal->pvt->tabstops != NULL) {
+			/* Find the previous tabstop. */
+			while (newcol > 0) {
+				newcol--;
+				if (_vte_terminal_get_tabstop(terminal,
+							     newcol % terminal->column_count)) {
+					break;
+				}
 			}
+		} else {
+			newcol = 0;
+			break;
 		}
 	}
 
@@ -1040,17 +1099,22 @@ static void
 vte_sequence_handler_cb (VteTerminal *terminal, GValueArray *params)
 {
 	VteRowData *rowdata;
-	long i;
+	long i, end_col;
 	VteScreen *screen;
 	VteCell *pcell;
 	screen = terminal->pvt->screen;
 
 	/* Get the data for the row which the cursor points to. */
 	rowdata = _vte_terminal_ensure_row(terminal);
+	end_col = MIN(screen->cursor_current.col, terminal->column_count - 1);
+	if (end_col < 0)
+		return;
+	/* Clean up any wide character or smart tab split at the right boundary. */
+	vte_row_cleanup_fragments_at (rowdata, end_col + 1);
 	/* Clear the data up to the current column with the default
 	 * attributes.  If there is no such character cell, we need
 	 * to add one. */
-	for (i = 0; i <= screen->cursor_current.col; i++) {
+	for (i = 0; i <= end_col; i++) {
 		if (i < (glong) _vte_row_data_length (rowdata)) {
 			/* Muck with the cell in this location. */
 			pcell = _vte_row_data_get_writable (rowdata, i);
@@ -1062,7 +1126,7 @@ vte_sequence_handler_cb (VteTerminal *terminal, GValueArray *params)
 	}
 	/* Repaint this row. */
 	_vte_invalidate_cells(terminal,
-			      0, screen->cursor_current.col+1,
+			      0, end_col + 1,
 			      screen->cursor_current.row, 1);
 
 	/* We've modified the display.  Make a note of it. */
@@ -1136,6 +1200,7 @@ vte_sequence_handler_ce (VteTerminal *terminal, GValueArray *params)
 	/* Remove the data at the end of the array until the current column
 	 * is the end of the array. */
 	if ((glong) _vte_row_data_length (rowdata) > screen->cursor_current.col) {
+		vte_row_cleanup_fragments_at (rowdata, screen->cursor_current.col);
 		_vte_row_data_shrink (rowdata, screen->cursor_current.col);
 		/* We've modified the display.  Make a note of it. */
 		terminal->pvt->text_deleted_flag = TRUE;
@@ -1159,21 +1224,20 @@ vte_sequence_handler_ch (VteTerminal *terminal, GValueArray *params)
 {
 	VteScreen *screen;
 	GValue *value;
-	long val;
+	long val = 0;
 
 	screen = terminal->pvt->screen;
-	/* We only care if there's a parameter in there. */
 	if ((params != NULL) && (params->n_values > 0)) {
 		value = g_value_array_get_nth(params, 0);
 		if (G_VALUE_HOLDS_LONG(value)) {
 			val = CLAMP(g_value_get_long(value),
 				    0,
 				    terminal->column_count - 1);
-			/* Move the cursor. */
-			screen->cursor_current.col = val;
-			_vte_terminal_cleanup_tab_fragments_at_cursor (terminal);
 		}
 	}
+	/* Move the cursor. */
+	screen->cursor_current.col = val;
+	_vte_terminal_cleanup_tab_fragments_at_cursor (terminal);
 }
 
 /* Clear the screen and home the cursor. */
@@ -1264,6 +1328,9 @@ vte_sequence_handler_cs (VteTerminal *terminal, GValueArray *params)
 	}
 	if (end <= 0 || end >= rows) {
 		end = rows - 1;
+	}
+	if (start >= end) {
+		return;
 	}
 	/* Set the right values. */
 	screen->scrolling_region.start = start;
@@ -1361,24 +1428,22 @@ vte_sequence_handler_cv (VteTerminal *terminal, GValueArray *params)
 {
 	VteScreen *screen;
 	GValue *value;
-	long val, origin;
+	long val = 0, origin;
 	screen = terminal->pvt->screen;
-	/* We only care if there's a parameter in there. */
+	if (screen->origin_mode &&
+	    screen->scrolling_restricted) {
+		origin = screen->scrolling_region.start;
+	} else {
+		origin = 0;
+	}
 	if ((params != NULL) && (params->n_values > 0)) {
 		value = g_value_array_get_nth(params, 0);
 		if (G_VALUE_HOLDS_LONG(value)) {
-			/* Move the cursor. */
-			if (screen->origin_mode &&
-			    screen->scrolling_restricted) {
-				origin = screen->scrolling_region.start;
-			} else {
-				origin = 0;
-			}
-			val = g_value_get_long(value) + origin;
-			val = CLAMP(val, 0, terminal->row_count - 1);
-			screen->cursor_current.row = screen->insert_delta + val;
+			val = g_value_get_long(value);
 		}
 	}
+	val = CLAMP(val + origin, 0, terminal->row_count - 1);
+	screen->cursor_current.row = screen->insert_delta + val;
 }
 
 /* Delete a character at the current cursor position. */
@@ -1428,17 +1493,21 @@ static void
 vte_sequence_handler_dl (VteTerminal *terminal, GValueArray *params)
 {
 	VteScreen *screen;
-	long start, end, param, i;
+	long start, end, row, param, i;
 	GValue *value;
 
 	/* Find out which part of the screen we're messing with. */
 	screen = terminal->pvt->screen;
-	start = screen->cursor_current.row;
+	row = screen->cursor_current.row;
 	if (screen->scrolling_restricted) {
+		start = screen->insert_delta + screen->scrolling_region.start;
 		end = screen->insert_delta + screen->scrolling_region.end;
 	} else {
+		start = screen->insert_delta;
 		end = screen->insert_delta + terminal->row_count - 1;
 	}
+	if (row < start || row > end)
+		return;
 
 	/* Extract any parameters. */
 	param = 1;
@@ -1448,19 +1517,20 @@ vte_sequence_handler_dl (VteTerminal *terminal, GValueArray *params)
 			param = g_value_get_long(value);
 		}
 	}
+	param = CLAMP(param, 1, end - row + 1);
 
 	/* Delete the right number of lines. */
 	for (i = 0; i < param; i++) {
 		/* Clear a line off the end of the region and add one to the
 		 * top of the region. */
-		_vte_terminal_ring_remove (terminal, start);
+		_vte_terminal_ring_remove (terminal, row);
 		_vte_terminal_ring_insert (terminal, end, TRUE);
 		/* Adjust the scrollbars if necessary. */
 		_vte_terminal_adjust_adjustments(terminal);
 	}
 
 	/* Update the display. */
-	_vte_terminal_scroll_region(terminal, start, end - start + 1, -param);
+	_vte_terminal_scroll_region(terminal, row, end - row + 1, -param);
 
 	/* We've modified the display.  Make a note of it. */
 	terminal->pvt->text_deleted_flag = TRUE;
@@ -1517,42 +1587,44 @@ vte_sequence_handler_ec (VteTerminal *terminal, GValueArray *params)
 	VteRowData *rowdata;
 	GValue *value;
 	VteCell *cell;
-	long col, i, count;
+	long start_col, end_col, col, count;
 
 	screen = terminal->pvt->screen;
 
-	/* If we got a parameter, use it. */
+	/* If we got a parameter, use it (0 defaults to 1 per ECMA-48). */
 	count = 1;
 	if ((params != NULL) && (params->n_values > 0)) {
 		value = g_value_array_get_nth(params, 0);
 		if (G_VALUE_HOLDS_LONG(value)) {
-			count = g_value_get_long(value);
+			count = MAX(g_value_get_long(value), 1);
 		}
 	}
+
+	start_col = MAX(0, screen->cursor_current.col);
+	if (start_col >= terminal->column_count)
+		return;
+	end_col = MIN(start_col + count, terminal->column_count);
+	count = end_col - start_col;
+	if (count <= 0)
+		return;
 
 	/* Clear out the given number of characters. */
 	rowdata = _vte_terminal_ensure_row(terminal);
 	if (_vte_ring_next(screen->row_data) > screen->cursor_current.row) {
 		g_assert(rowdata != NULL);
-		/* Write over the characters.  (If there aren't enough, we'll
-		 * need to create them.) */
-		for (i = 0; i < count; i++) {
-			col = screen->cursor_current.col + i;
-			if (col >= 0) {
-				if (col < (glong) _vte_row_data_length (rowdata)) {
-					/* Replace this cell with the current
-					 * defaults. */
-					cell = _vte_row_data_get_writable (rowdata, col);
-					*cell = screen->color_defaults;
-				} else {
-					/* Add new cells until we have one here. */
-					_vte_row_data_fill (rowdata, &screen->color_defaults, col);
-				}
-			}
+		/* Clean up wide characters or smart tabs split at either edge. */
+		vte_row_cleanup_fragments_at (rowdata, start_col);
+		vte_row_cleanup_fragments_at (rowdata, end_col);
+		/* Ensure the row has cells up through end_col - 1. */
+		_vte_row_data_fill (rowdata, &screen->color_defaults, end_col);
+		for (col = start_col; col < end_col; col++) {
+			cell = _vte_row_data_get_writable (rowdata, col);
+			*cell = screen->color_defaults;
 		}
-		/* Repaint this row. */
+		/* Repaint the erased cells (plus 1 cell on each edge for split wide chars). */
 		_vte_invalidate_cells(terminal,
-				      screen->cursor_current.col, count,
+				      MAX(0, start_col - 1),
+				      MIN(terminal->column_count, end_col + 1) - MAX(0, start_col - 1),
 				      screen->cursor_current.row, 1);
 	}
 
@@ -2590,11 +2662,64 @@ vte_sequence_handler_cursor_character_absolute (VteTerminal *terminal, GValueArr
 	_vte_terminal_cleanup_tab_fragments_at_cursor (terminal);
 }
 
+/* Cursor forward tabulation (CSI Ps I). */
+static void
+vte_sequence_handler_cursor_forward_tabulation (VteTerminal *terminal, GValueArray *params)
+{
+	vte_sequence_handler_multiple_limited (terminal, params, vte_sequence_handler_ta,
+					       terminal->column_count);
+}
+
+/* Repeat preceding graphic character (ECMA-48 REP, CSI Ps b). */
+static void
+vte_sequence_handler_repeat (VteTerminal *terminal, GValueArray *params)
+{
+	GValue *value;
+	long count = 1, i;
+	gunichar c = terminal->pvt->last_graphic_char;
+
+	if (c == 0)
+		return;
+
+	if ((params != NULL) && (params->n_values > 0)) {
+		value = g_value_array_get_nth(params, 0);
+		if (G_VALUE_HOLDS_LONG(value)) {
+			count = g_value_get_long(value);
+		}
+	}
+	count = CLAMP(count, 1, 65535);
+	for (i = 0; i < count; i++) {
+		_vte_terminal_insert_char (terminal, c, FALSE, TRUE);
+	}
+}
+
 /* Move the cursor to the given position, 1-based. */
 static void
 vte_sequence_handler_cursor_position (VteTerminal *terminal, GValueArray *params)
 {
 	vte_sequence_handler_offset(terminal, params, -1, vte_sequence_handler_cm);
+}
+
+/* Move the cursor to row 1 (or origin) and the given 1-based column (CSI ;Ps H / CSI ;Ps f). */
+static void
+vte_sequence_handler_cursor_position_col (VteTerminal *terminal, GValueArray *params)
+{
+	VteScreen *screen = terminal->pvt->screen;
+	GValue *value;
+	long colval = 0, origin = 0;
+
+	if (screen->origin_mode && screen->scrolling_restricted)
+		origin = screen->scrolling_region.start;
+
+	if ((params != NULL) && (params->n_values > 0)) {
+		value = g_value_array_get_nth(params, 0);
+		if (G_VALUE_HOLDS_LONG(value)) {
+			colval = CLAMP(g_value_get_long(value), 1, terminal->column_count) - 1;
+		}
+	}
+	screen->cursor_current.row = origin + screen->insert_delta;
+	screen->cursor_current.col = colval;
+	_vte_terminal_cleanup_tab_fragments_at_cursor (terminal);
 }
 
 /* Request terminal attributes. */
@@ -2917,7 +3042,7 @@ vte_sequence_handler_insert_lines (VteTerminal *terminal, GValueArray *params)
 {
 	GValue *value;
 	VteScreen *screen;
-	long param, end, row;
+	long param, start, end, row;
 	int i;
 	screen = terminal->pvt->screen;
 	/* The default is one. */
@@ -2932,10 +3057,15 @@ vte_sequence_handler_insert_lines (VteTerminal *terminal, GValueArray *params)
 	/* Find the region we're messing with. */
 	row = screen->cursor_current.row;
 	if (screen->scrolling_restricted) {
+		start = screen->insert_delta + screen->scrolling_region.start;
 		end = screen->insert_delta + screen->scrolling_region.end;
 	} else {
+		start = screen->insert_delta;
 		end = screen->insert_delta + terminal->row_count - 1;
 	}
+	if (row < start || row > end)
+		return;
+	param = CLAMP(param, 1, end - row + 1);
 	/* Insert the new lines at the cursor. */
 	for (i = 0; i < param; i++) {
 		/* Clear a line off the end of the region and add one to the
@@ -2957,7 +3087,7 @@ vte_sequence_handler_delete_lines (VteTerminal *terminal, GValueArray *params)
 {
 	GValue *value;
 	VteScreen *screen;
-	long param, end, row;
+	long param, start, end, row;
 	int i;
 
 	screen = terminal->pvt->screen;
@@ -2973,10 +3103,15 @@ vte_sequence_handler_delete_lines (VteTerminal *terminal, GValueArray *params)
 	/* Find the region we're messing with. */
 	row = screen->cursor_current.row;
 	if (screen->scrolling_restricted) {
+		start = screen->insert_delta + screen->scrolling_region.start;
 		end = screen->insert_delta + screen->scrolling_region.end;
 	} else {
+		start = screen->insert_delta;
 		end = screen->insert_delta + terminal->row_count - 1;
 	}
+	if (row < start || row > end)
+		return;
+	param = CLAMP(param, 1, end - row + 1);
 	/* Clear them from below the current cursor. */
 	for (i = 0; i < param; i++) {
 		/* Insert a line at the end of the region and remove one from
@@ -3034,7 +3169,8 @@ vte_sequence_handler_device_status_report (VteTerminal *terminal, GValueArray *p
 					   _VTE_CAP_CSI "%ld;%ldR",
 					   screen->cursor_current.row + 1 -
 					   screen->insert_delta,
-					   screen->cursor_current.col + 1);
+					   MIN(screen->cursor_current.col,
+					       terminal->column_count - 1) + 1);
 				vte_terminal_feed_child(terminal, buf, -1);
 				break;
 			default:
@@ -3066,7 +3202,8 @@ vte_sequence_handler_dec_device_status_report (VteTerminal *terminal, GValueArra
 					   _VTE_CAP_CSI "?%ld;%ldR",
 					   screen->cursor_current.row + 1 -
 					   screen->insert_delta,
-					   screen->cursor_current.col + 1);
+					   MIN(screen->cursor_current.col,
+					       terminal->column_count - 1) + 1);
 				vte_terminal_feed_child(terminal, buf, -1);
 				break;
 			case 15:
@@ -3407,6 +3544,60 @@ vte_sequence_handler_window_manipulation (VteTerminal *terminal, GValueArray *pa
 	}
 }
 
+/* Query or set default foreground / background colors (OSC 10 / OSC 11). */
+static void
+vte_sequence_handler_change_special_color (VteTerminal *terminal,
+					   GValueArray *params,
+					   int          osc_num,
+					   int          palette_idx)
+{
+	gchar *name = NULL;
+	GValue *value;
+	GdkColor color;
+
+	if (params == NULL || params->n_values == 0)
+		return;
+
+	value = g_value_array_get_nth (params, 0);
+	if (G_VALUE_HOLDS_STRING (value))
+		name = g_value_dup_string (value);
+	else if (G_VALUE_HOLDS_POINTER (value))
+		name = vte_ucs4_to_utf8 (terminal, g_value_get_pointer (value));
+
+	if (!name)
+		return;
+
+	if (strcmp (name, "?") == 0) {
+		gchar buf[128];
+		g_snprintf (buf, sizeof (buf),
+			    _VTE_CAP_OSC "%d;rgb:%04x/%04x/%04x" _VTE_CAP_ST,
+			    osc_num,
+			    terminal->pvt->palette[palette_idx].red,
+			    terminal->pvt->palette[palette_idx].green,
+			    terminal->pvt->palette[palette_idx].blue);
+		vte_terminal_feed_child (terminal, buf, -1);
+	} else if (vte_parse_color (name, &color)) {
+		if (palette_idx == VTE_DEF_FG)
+			vte_terminal_set_color_foreground (terminal, &color);
+		else if (palette_idx == VTE_DEF_BG)
+			vte_terminal_set_color_background (terminal, &color);
+	}
+
+	g_free (name);
+}
+
+static void
+vte_sequence_handler_change_foreground_colors (VteTerminal *terminal, GValueArray *params)
+{
+	vte_sequence_handler_change_special_color (terminal, params, 10, VTE_DEF_FG);
+}
+
+static void
+vte_sequence_handler_change_background_colors (VteTerminal *terminal, GValueArray *params)
+{
+	vte_sequence_handler_change_special_color (terminal, params, 11, VTE_DEF_BG);
+}
+
 /* Change the color of the cursor */
 static void
 vte_sequence_handler_change_cursor_color (VteTerminal *terminal, GValueArray *params)
@@ -3485,6 +3676,9 @@ _vte_terminal_handle_sequence(VteTerminal *terminal,
 
 	/* Find the handler for this control sequence. */
 	handler = _vte_sequence_get_handler (match_s);
+
+	if (strcmp (match_s, "repeat") != 0)
+		terminal->pvt->last_graphic_char = 0;
 
 	if (handler != NULL) {
 		/* Let the handler handle it. */

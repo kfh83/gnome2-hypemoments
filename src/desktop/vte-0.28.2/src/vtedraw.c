@@ -168,6 +168,7 @@ struct unistr_info {
 	guchar coverage;
 	guchar has_unknown_chars;
 	guint16 width;
+	guint16 ink_right;
 	union unistr_font_info ufi;
 };
 
@@ -343,6 +344,7 @@ font_info_cache_ascii (struct font_info *info)
 		ufi = &uinfo->ufi;
 
 		uinfo->width = PANGO_PIXELS_CEIL (geometry->width);
+		uinfo->ink_right = uinfo->width;
 		uinfo->has_unknown_chars = FALSE;
 
 		uinfo->coverage = COVERAGE_USE_CAIRO_GLYPH;
@@ -720,7 +722,7 @@ font_info_get_unistr_info (struct font_info *info,
 {
 	struct unistr_info *uinfo;
 	union unistr_font_info *ufi;
-	PangoRectangle logical;
+	PangoRectangle ink, logical;
 	PangoLayoutLine *line;
 
 	uinfo = font_info_find_unistr_info (info, c);
@@ -732,9 +734,10 @@ font_info_get_unistr_info (struct font_info *info,
 	g_string_set_size (info->string, 0);
 	_vte_unistr_append_to_string (c, info->string);
 	pango_layout_set_text (info->layout, info->string->str, -1);
-	pango_layout_get_extents (info->layout, NULL, &logical);
+	pango_layout_get_extents (info->layout, &ink, &logical);
 
 	uinfo->width = PANGO_PIXELS_CEIL (logical.width);
+	uinfo->ink_right = (ink.x + ink.width > 0) ? (guint16) PANGO_PIXELS_CEIL (ink.x + ink.width) : 0;
 
 	line = pango_layout_get_line_readonly (info->layout, 0);
 
@@ -1113,8 +1116,49 @@ _vte_draw_text_internal (struct _vte_draw *draw,
 		vteunistr c = requests[i].c;
 		int x = requests[i].x;
 		int y = requests[i].y + font->ascent;
+		int max_w = MAX (1, requests[i].columns) * font->width;
 		struct unistr_info *uinfo = font_info_get_unistr_info (font, c);
 		union unistr_font_info *ufi = &uinfo->ufi;
+
+		/* Scale oversized non-ASCII fallback / Nerd Font glyphs so they
+		 * stay within their cell budget instead of smearing into neighbors. */
+		if (G_UNLIKELY (c >= 0x80 && uinfo->ink_right > (guint16) (max_w + 1))) {
+			double scale = (double) max_w / (double) uinfo->ink_right;
+			if (n_cr_glyphs) {
+				cairo_set_scaled_font (draw->cr, last_scaled_font);
+				cairo_show_glyphs (draw->cr, cr_glyphs, n_cr_glyphs);
+				n_cr_glyphs = 0;
+			}
+			cairo_save (draw->cr);
+			cairo_translate (draw->cr, x, y);
+			cairo_scale (draw->cr, scale, scale);
+			switch (uinfo->coverage) {
+			case COVERAGE_USE_PANGO_LAYOUT_LINE:
+				cairo_move_to (draw->cr, 0, 0);
+				pango_cairo_show_layout_line (draw->cr,
+							      ufi->using_pango_layout_line.line);
+				break;
+			case COVERAGE_USE_PANGO_GLYPH_STRING:
+				cairo_move_to (draw->cr, 0, 0);
+				pango_cairo_show_glyph_string (draw->cr,
+							       ufi->using_pango_glyph_string.font,
+							       ufi->using_pango_glyph_string.glyph_string);
+				break;
+			case COVERAGE_USE_CAIRO_GLYPH: {
+				cairo_glyph_t g;
+				g.index = ufi->using_cairo_glyph.glyph_index;
+				g.x = 0;
+				g.y = 0;
+				cairo_set_scaled_font (draw->cr, ufi->using_cairo_glyph.scaled_font);
+				cairo_show_glyphs (draw->cr, &g, 1);
+				break;
+			}
+			default:
+				break;
+			}
+			cairo_restore (draw->cr);
+			continue;
+		}
 
 		switch (uinfo->coverage) {
 		default:

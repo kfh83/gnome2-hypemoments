@@ -307,6 +307,7 @@ struct _VteTerminalPrivate {
 	gboolean focus_reporting_mode;   /* DEC mode 1004 */
 	gboolean synchronized_output;    /* DEC mode 2026 */
 	guint sync_output_timeout_tag;
+	gunichar last_graphic_char;      /* For ECMA-48 REP (CSI Ps b) */
 	VteImageStore *image_store;
 
 	/* OSC 8 explicit hyperlinks. */

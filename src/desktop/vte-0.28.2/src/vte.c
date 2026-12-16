@@ -3131,12 +3131,16 @@ _vte_terminal_cleanup_tab_fragments_at_cursor (VteTerminal *terminal)
 		while (cell->attr.fragment && col > 0)
 			cell = _vte_row_data_get_writable (row, --col);
 
+		VteCell blank = *cell;
+		blank.c = 0;
+		blank.attr.columns = 1;
+		blank.attr.fragment = 0;
 		num_columns = cell->attr.columns;
 		for (i = 0; i < num_columns; i++) {
 			cell = _vte_row_data_get_writable (row, col++);
 			if (G_UNLIKELY (!cell))
 			  break;
-			*cell = screen->fill_defaults;
+			*cell = blank;
 		}
 	}
 }
@@ -3433,6 +3437,7 @@ _vte_terminal_insert_char(VteTerminal *terminal, gunichar c,
 		glong col2 = col + columns;
 		VteCell *cell = _vte_row_data_get_writable (row, col2);
 		while (cell != NULL && cell->attr.fragment) {
+			cell->attr.fragment = 0;
 			cell->attr.columns = 1;
 			cell->c = 0;
 			cell = _vte_row_data_get_writable (row, ++col2);
@@ -3472,6 +3477,10 @@ _vte_terminal_insert_char(VteTerminal *terminal, gunichar c,
 		col++;
 	}
 	_vte_row_data_shrink (row, terminal->column_count);
+
+	/* Remember last printable character for ECMA-48 REP (CSI Ps b). */
+	if (c >= 0x20)
+		terminal->pvt->last_graphic_char = c;
 
 	/* Signal that this part of the window needs drawing. */
 	if (G_UNLIKELY (invalidate_now)) {
@@ -4284,6 +4293,72 @@ vte_terminal_handle_osc52 (VteTerminal *terminal, const char *payload, gsize len
 }
 
 static void
+vte_terminal_handle_decrqm (VteTerminal *terminal, int mode)
+{
+	int status = 0; /* 0 = not recognized, 1 = set, 2 = reset */
+	char buf[64];
+
+	switch (mode) {
+	case 1:
+		status = (terminal->pvt->cursor_mode == VTE_KEYMODE_APPLICATION) ? 1 : 2;
+		break;
+	case 4:
+		status = terminal->pvt->smooth_scroll ? 1 : 2;
+		break;
+	case 5:
+		status = terminal->pvt->screen->reverse_mode ? 1 : 2;
+		break;
+	case 6:
+		status = terminal->pvt->screen->origin_mode ? 1 : 2;
+		break;
+	case 7:
+		status = terminal->pvt->flags.am ? 1 : 2;
+		break;
+	case 25:
+		status = terminal->pvt->cursor_visible ? 1 : 2;
+		break;
+	case 47:
+	case 1047:
+	case 1049:
+		status = (terminal->pvt->screen == &terminal->pvt->alternate_screen) ? 1 : 2;
+		break;
+	case 66:
+		status = (terminal->pvt->keypad_mode == VTE_KEYMODE_APPLICATION) ? 1 : 2;
+		break;
+	case 1000:
+		status = (terminal->pvt->mouse_tracking_mode == MOUSE_TRACKING_SEND_XY_ON_BUTTON) ? 1 : 2;
+		break;
+	case 1002:
+		status = (terminal->pvt->mouse_tracking_mode == MOUSE_TRACKING_CELL_MOTION_TRACKING) ? 1 : 2;
+		break;
+	case 1003:
+		status = (terminal->pvt->mouse_tracking_mode == MOUSE_TRACKING_ALL_MOTION_TRACKING) ? 1 : 2;
+		break;
+	case 1004:
+		status = terminal->pvt->focus_reporting_mode ? 1 : 2;
+		break;
+	case 1006:
+		status = terminal->pvt->mouse_sgr_mode ? 1 : 2;
+		break;
+	case 1036:
+		status = terminal->pvt->meta_sends_escape ? 1 : 2;
+		break;
+	case 2004:
+		status = terminal->pvt->screen->bracketed_paste_mode ? 1 : 2;
+		break;
+	case 2026:
+		status = terminal->pvt->synchronized_output ? 1 : 2;
+		break;
+	default:
+		status = 0;
+		break;
+	}
+
+	g_snprintf (buf, sizeof (buf), "\033[?%d;%d$y", mode, status);
+	vte_terminal_feed_child_binary (terminal, buf, strlen (buf));
+}
+
+static void
 vte_terminal_handle_decscusr (VteTerminal *terminal, int style)
 {
 	switch (style) {
@@ -4419,6 +4494,30 @@ vte_terminal_try_extended_sequence (VteTerminal    *terminal,
 
 		final_ch = buf[i] & ~VTE_ISO2022_ENCODED_WIDTH_MASK;
 		if (final_ch >= 0x40 && final_ch <= 0x7e) {
+			terminal->pvt->last_graphic_char = 0;
+			/* DECRQM: CSI ? Ps $ p -> CSI ? Ps ; Pm $ y */
+			if (final_ch == 'p' && (i - inter_start) == 1 &&
+			    (buf[inter_start] & ~VTE_ISO2022_ENCODED_WIDTH_MASK) == '$' &&
+			    inter_start > param_start &&
+			    (buf[param_start] & ~VTE_ISO2022_ENCODED_WIDTH_MASK) == '?') {
+				int mode = 0;
+				glong j;
+				for (j = param_start + 1; j < inter_start; j++) {
+					gunichar d = buf[j] & ~VTE_ISO2022_ENCODED_WIDTH_MASK;
+					if (d >= '0' && d <= '9')
+						mode = mode * 10 + (int) (d - '0');
+				}
+				vte_terminal_handle_decrqm (terminal, mode);
+				return i + 1;
+			}
+			/* DECST8C: CSI ? 5 W -> reset tab stops to every 8 columns */
+			if (final_ch == 'W' && i == inter_start &&
+			    (inter_start - param_start) == 2 &&
+			    (buf[param_start] & ~VTE_ISO2022_ENCODED_WIDTH_MASK) == '?' &&
+			    (buf[param_start + 1] & ~VTE_ISO2022_ENCODED_WIDTH_MASK) == '5') {
+				vte_terminal_set_default_tabstops (terminal);
+				return i + 1;
+			}
 			/* XTVERSION: CSI > [0] q -> DCS > | vte-gnome2 0.28.2 ST */
 			if (final_ch == 'q' && i == inter_start &&
 			    inter_start > param_start &&
@@ -4441,6 +4540,7 @@ vte_terminal_try_extended_sequence (VteTerminal    *terminal,
 			}
 			return i + 1;
 		}
+		terminal->pvt->last_graphic_char = 0;
 		return i + 1;
 	}
 
@@ -4482,6 +4582,8 @@ vte_terminal_try_extended_sequence (VteTerminal    *terminal,
 
 		if (consumed < 0)
 			return (len < max_string_len) ? -1 : len;
+
+		terminal->pvt->last_graphic_char = 0;
 
 		if (kind == 'P') {
 			/* DCS: check for Sixel graphics ('q' parameter terminator). */
@@ -4676,6 +4778,17 @@ skip_chunk:
 			/* Skip over the proper number of unicode chars. */
 			start = (next - wbuf);
 			modified = TRUE;
+
+			/* Refresh screen pointer if the sequence switched between
+			 * normal and alternate screens (e.g. DECSET 47/1047/1049). */
+			if (G_UNLIKELY (screen != terminal->pvt->screen)) {
+				screen = terminal->pvt->screen;
+				delta = screen->scroll_delta;
+				bottom = screen->insert_delta == delta;
+				invalidated_text = FALSE;
+				bbox_bottomright.x = bbox_bottomright.y = -G_MAXINT;
+				bbox_topleft.x = bbox_topleft.y = G_MAXINT;
+			}
 
 			/* if we have moved during the sequence handler, restart the bbox */
 			if (invalidated_text &&
@@ -14831,6 +14944,12 @@ vte_terminal_reset(VteTerminal *terminal,
 	 * it's not a real attribute, but we need to treat it as one here. */
 	pvt->current_hyperlink_idx = 0;
 	pvt->hover_hyperlink_idx = 0;
+	pvt->last_graphic_char = 0;
+	if (pvt->sync_output_timeout_tag != 0) {
+		g_source_remove (pvt->sync_output_timeout_tag);
+		pvt->sync_output_timeout_tag = 0;
+	}
+	pvt->synchronized_output = FALSE;
 	pvt->screen = &pvt->alternate_screen;
 	_vte_terminal_set_default_attributes(terminal);
 	pvt->screen = &pvt->normal_screen;
@@ -15707,13 +15826,16 @@ _vte_terminal_set_synchronized_output (VteTerminal *terminal, gboolean enabled)
 	if (enabled) {
 		if (terminal->pvt->sync_output_timeout_tag == 0) {
 			terminal->pvt->sync_output_timeout_tag =
-				g_timeout_add (200, vte_sync_output_safety_timeout, terminal);
+				gdk_threads_add_timeout (200, vte_sync_output_safety_timeout, terminal);
 		}
 	} else {
 		if (terminal->pvt->sync_output_timeout_tag != 0) {
 			g_source_remove (terminal->pvt->sync_output_timeout_tag);
 			terminal->pvt->sync_output_timeout_tag = 0;
 		}
+		/* Clear invalidated_all so _vte_invalidate_all() never short-circuits
+		 * when updates were held back while synchronized output was active. */
+		terminal->pvt->invalidated_all = FALSE;
 		_vte_invalidate_all (terminal);
 	}
 }

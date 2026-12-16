@@ -448,6 +448,150 @@ test_nerd_font_glyphs (void)
 	pump_events ();
 }
 
+static void
+test_rep_cht_cbt_and_cursor_positioning (void)
+{
+	GtkWidget *win = NULL;
+	GtkWidget *term = create_terminal (&win);
+	glong col = 0, row = 0;
+	char *text;
+	char *trimmed;
+
+	/* REP (CSI Ps b): repeat preceding graphic character */
+	feed_and_pump (term, "A\033[5bB", -1);
+	vte_terminal_get_cursor_position (VTE_TERMINAL (term), &col, &row);
+	g_assert_cmpint (row, ==, 0);
+	g_assert_cmpint (col, ==, 7);
+	text = vte_terminal_get_text_range (VTE_TERMINAL (term), 0, 0, 0, 10, NULL, NULL, NULL);
+	trimmed = g_strchomp (g_strdup (text));
+	g_assert_cmpstr (trimmed, ==, "AAAAAAB");
+	g_free (trimmed);
+	g_free (text);
+
+	/* CHT (CSI Ps I) and CBT (CSI Ps Z) with repeat counts */
+	feed_and_pump (term, "\r\n\033[3IX", -1);
+	vte_terminal_get_cursor_position (VTE_TERMINAL (term), &col, &row);
+	g_assert_cmpint (row, ==, 1);
+	g_assert_cmpint (col, ==, 25);
+
+	/* From col 25, back 2 tab stops -> col 24 (step 1), col 16 (step 2) */
+	feed_and_pump (term, "\033[2ZY", -1);
+	vte_terminal_get_cursor_position (VTE_TERMINAL (term), &col, &row);
+	g_assert_cmpint (row, ==, 1);
+	g_assert_cmpint (col, ==, 17);
+
+	/* DECST8C (CSI ? 5 W): clear all tab stops then reset to every 8 cols */
+	feed_and_pump (term, "\033[3g\033[?5W\r\n\t", -1);
+	vte_terminal_get_cursor_position (VTE_TERMINAL (term), &col, &row);
+	g_assert_cmpint (row, ==, 2);
+	g_assert_cmpint (col, ==, 8);
+
+	/* CUP / HVP with omitted row (CSI ;Ps H / CSI ;Ps f) must move to row 1, col Ps */
+	feed_and_pump (term, "\033[5;5H\033[;12HZ", -1);
+	vte_terminal_get_cursor_position (VTE_TERMINAL (term), &col, &row);
+	g_assert_cmpint (row, ==, 0);
+	g_assert_cmpint (col, ==, 12);
+
+	feed_and_pump (term, "\033[6;6H\033[;20fW", -1);
+	vte_terminal_get_cursor_position (VTE_TERMINAL (term), &col, &row);
+	g_assert_cmpint (row, ==, 0);
+	g_assert_cmpint (col, ==, 20);
+
+	/* Bare VPA (CSI d) and HPA (CSI `) must default to row 1 / col 1 */
+	feed_and_pump (term, "\033[6;9H\033[d", -1);
+	vte_terminal_get_cursor_position (VTE_TERMINAL (term), &col, &row);
+	g_assert_cmpint (row, ==, 0);
+	g_assert_cmpint (col, ==, 8);
+
+	feed_and_pump (term, "\033[`", -1);
+	vte_terminal_get_cursor_position (VTE_TERMINAL (term), &col, &row);
+	g_assert_cmpint (row, ==, 0);
+	g_assert_cmpint (col, ==, 0);
+
+	gtk_widget_destroy (win);
+	pump_events ();
+}
+
+static void
+test_ech_el_and_wide_char_cleanup (void)
+{
+	GtkWidget *win = NULL;
+	GtkWidget *term = create_terminal (&win);
+	GArray *attrs = g_array_new (FALSE, TRUE, sizeof (VteCharAttributes));
+	char *text;
+	int i;
+
+	/* ECH (CSI 5 X) with a 24-bit background must fill ALL 5 erased cells
+	 * including the last cell (off-by-one regression check). Write 'Z' at
+	 * col 8 (1-based) so get_text_range includes all 5 erased cells. */
+	feed_and_pump (term, "AB\033[48;2;200;100;50m\033[5X\033[0m\033[8GZ", -1);
+	text = vte_terminal_get_text_range (VTE_TERMINAL (term), 0, 0, 0, 10, NULL, NULL, attrs);
+	g_assert_nonnull (text);
+	g_assert_cmpuint (attrs->len, >=, 8);
+	for (i = 2; i < 7; i++) {
+		VteCharAttributes a = g_array_index (attrs, VteCharAttributes, i);
+		g_assert_cmpuint (a.back.red,   ==, 0xc8c8);
+		g_assert_cmpuint (a.back.green, ==, 0x6464);
+		g_assert_cmpuint (a.back.blue,  ==, 0x3232);
+	}
+	g_assert_cmpint (text[7], ==, 'Z');
+	g_free (text);
+	g_array_free (attrs, TRUE);
+
+	/* Wide character overwritten at col 0 by a narrow char must cleanly replace it */
+	feed_and_pump (term, "\033[2;1H\xf0\x9f\x9a\x80Z\033[2;1HA", -1);
+	text = vte_terminal_get_text_range (VTE_TERMINAL (term), 1, 0, 1, 5, NULL, NULL, NULL);
+	g_assert_nonnull (text);
+	g_assert_cmpint (text[0], ==, 'A');
+	g_assert_cmpint (text[2], ==, 'Z');
+	g_free (text);
+
+	gtk_widget_destroy (win);
+	pump_events ();
+}
+
+static void
+test_decrqm_osc10_11_and_sync_output (void)
+{
+	GtkWidget *win = NULL;
+	GtkWidget *term = create_terminal (&win);
+	GString *replies = g_string_new (NULL);
+	char *text;
+	char *trimmed;
+
+	g_signal_connect (term, "commit", G_CALLBACK (on_commit_collect), replies);
+
+	/* DECRQM: mode 2026 initially reset (2), mode 2027 unrecognized (0) */
+	feed_and_pump (term, "\033[?2026$p\033[?2027$p", -1);
+	g_assert_nonnull (strstr (replies->str, "\033[?2026;2$y"));
+	g_assert_nonnull (strstr (replies->str, "\033[?2027;0$y"));
+
+	/* Enable 2026, query again (1=set), clear screen inside sync block, then disable 2026 */
+	g_string_truncate (replies, 0);
+	feed_and_pump (term, "\033[?2026h\033[?2026$p\033[2J\033[HSYNC_OK\033[?2026l", -1);
+	g_assert_nonnull (strstr (replies->str, "\033[?2026;1$y"));
+	{
+		glong col = 0, row = 0;
+		vte_terminal_get_cursor_position (VTE_TERMINAL (term), &col, &row);
+		g_assert_cmpint (col, ==, 7);
+		text = vte_terminal_get_text_range (VTE_TERMINAL (term), row, 0, row, 15, NULL, NULL, NULL);
+		trimmed = g_strchomp (g_strdup (text));
+		g_assert_cmpstr (trimmed, ==, "SYNC_OK");
+		g_free (trimmed);
+		g_free (text);
+	}
+
+	/* OSC 10;? and OSC 11;? must reply with rgb:RRRR/GGGG/BBBB */
+	g_string_truncate (replies, 0);
+	feed_and_pump (term, "\033]10;?\007\033]11;?\007", -1);
+	g_assert_nonnull (strstr (replies->str, "\033]10;rgb:"));
+	g_assert_nonnull (strstr (replies->str, "\033]11;rgb:"));
+
+	g_string_free (replies, TRUE);
+	gtk_widget_destroy (win);
+	pump_events ();
+}
+
 int
 main (int argc, char **argv)
 {
@@ -463,6 +607,9 @@ main (int argc, char **argv)
 	g_test_add_func ("/vte/focus-1004", test_focus_reporting_1004);
 	g_test_add_func ("/vte/osc8-hyperlinks", test_osc8_hyperlinks_and_underline_styles);
 	g_test_add_func ("/vte/nerd-font-glyphs", test_nerd_font_glyphs);
+	g_test_add_func ("/vte/rep-cht-cbt-cursor", test_rep_cht_cbt_and_cursor_positioning);
+	g_test_add_func ("/vte/ech-el-wide-cleanup", test_ech_el_and_wide_char_cleanup);
+	g_test_add_func ("/vte/decrqm-osc10-11-sync", test_decrqm_osc10_11_and_sync_output);
 
 	return g_test_run ();
 }
