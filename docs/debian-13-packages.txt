@@ -113,6 +113,7 @@ libxxf86vm-dev
 lld
 llvm
 # Loads the SVG images of modern icon themes
+make
 meson
 ninja-build
 opensp
@@ -134,10 +135,12 @@ python3-libxml2
 # The index of the hicolor icon theme, where programs install their icons
 # Toolchain
 udisks2
+unzip
 upower
 uuid-dev
 # X11
 # xml2po, which translates manuals
 xsltproc
 xvfb
+zip
 zlib1g-dev

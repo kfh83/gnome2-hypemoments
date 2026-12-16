@@ -45,6 +45,7 @@ foreach component : [
 	'metacity',
 	'gnome-doc-utils',
 	'libgtkhtml',
+	'mozilla',
 	'yelp',
 	'control-center',
 	'gnome2-user-docs',
