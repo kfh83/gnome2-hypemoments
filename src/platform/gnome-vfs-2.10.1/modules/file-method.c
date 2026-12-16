@@ -952,7 +952,12 @@ do_is_local (GnomeVFSMethod *method,
 		struct stat statbuf;
 		if (stat (path, &statbuf) == 0) {
 			char *type = filesystem_type (path, path, &statbuf);
-			gboolean is_local = ((strcmp (type, "nfs") != 0) && 
+			gboolean is_local = ((strcmp (type, "nfs") != 0) &&
+					     (strcmp (type, "nfs4") != 0) &&
+					     (strcmp (type, "cifs") != 0) &&
+					     (strcmp (type, "smbfs") != 0) &&
+					     (strcmp (type, "fuse.sshfs") != 0) &&
+					     (strcmp (type, "sshfs") != 0) &&
 					     (strcmp (type, "afs") != 0) &&
 					     (strcmp (type, "ncpfs") != 0));
 			local = GINT_TO_POINTER (is_local ? 1 : -1);

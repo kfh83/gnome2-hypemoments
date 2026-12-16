@@ -748,11 +748,16 @@ sub gst_format_partition
    {
       $options = "$options -f -f"; #-f specified twice, do not ask for confirmation
    } 
-   elsif ($type eq "xfs") 
+   elsif ($type eq "ext2" || $type eq "ext3" || $type eq "ext4")
+   {
+      $options = "$options -F";
+   }
+   elsif ($type eq "xfs" || $type eq "btrfs" || $type eq "f2fs" ||
+          $type eq "bcachefs" || $type eq "ntfs")
    {
       $options = "$options -f";
    } 
-   elsif ($type eq "xfs") 
+   elsif ($type eq "jfs")
    {
       $options = "$options -q";
    }

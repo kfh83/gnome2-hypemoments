@@ -571,12 +571,12 @@ sub gst_filesys_entry_identify
   else
   {
     # We know only the device node. Try to get label too.
-    if ($fs eq "ext2" || ($fs eq "auto" && !($device =~ /fd[0-9]$/)))
+    if ($fs eq "ext2" || $fs eq "ext3" || $fs eq "ext4" || ($fs eq "auto" && !($device =~ /fd[0-9]$/)))
     {
       $label = &gst_filesys_ext2_device_to_label ($device);
     }
     # Network filesystem devices can be separated into remote host and remote path.
-    elsif ($fs eq "nfs")
+    elsif ($fs eq "nfs" || $fs eq "nfs4")
     {
       $device =~ /([^:]+):(.+)/;
       $network_host = $1;
@@ -584,7 +584,7 @@ sub gst_filesys_entry_identify
       $network_path = "/" . $network_path if (!($network_path =~ /^\//));
       $device = "";
     }
-    elsif ($fs eq "smbfs")
+    elsif ($fs eq "smbfs" || $fs eq "cifs")
     {
       $device =~ /[\\\/]*([^\\\/]+)[\\\/]+(.+)/;
       $network_host = $1;
@@ -857,7 +857,8 @@ sub gst_filesys_info_print_device
   elsif (&gst_filesys_info_get_network_host ($info) &&
          &gst_filesys_info_get_network_path ($info))
   {
-    if (&gst_filesys_info_get_fs ($info) eq "smbfs")
+    if (&gst_filesys_info_get_fs ($info) eq "smbfs" ||
+        &gst_filesys_info_get_fs ($info) eq "cifs")
     {
       $device = "//" . &gst_filesys_info_get_network_host ($info)
                      . &gst_filesys_info_get_network_path ($info);

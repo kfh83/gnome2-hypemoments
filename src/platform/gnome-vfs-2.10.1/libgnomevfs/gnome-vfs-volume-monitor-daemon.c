@@ -639,6 +639,7 @@ create_drive_from_mount_point (GnomeVFSVolumeMonitor *volume_monitor,
 	drive->priv->device_type = get_device_type_from_device_and_mount (mount->device_path, mount->mount_path);
 	if ((strcmp (mount->filesystem_type, "iso9660") == 0) ||
 	    (strcmp (mount->filesystem_type, "cd9660") == 0) ||
+	    (strcmp (mount->filesystem_type, "udf") == 0) ||
 	    (strcmp (mount->filesystem_type, "hsfs") == 0)) {
 		if (drive->priv->device_type == GNOME_VFS_DEVICE_TYPE_UNKNOWN) {
 			drive->priv->device_type = GNOME_VFS_DEVICE_TYPE_CDROM;
@@ -648,14 +649,24 @@ create_drive_from_mount_point (GnomeVFSVolumeMonitor *volume_monitor,
 		if (drive->priv->device_type == GNOME_VFS_DEVICE_TYPE_UNKNOWN) {
 			drive->priv->device_type = GNOME_VFS_DEVICE_TYPE_CDROM;
 		}
+	} else if ((strcmp (mount->filesystem_type, "nfs") == 0) ||
+		   (strcmp (mount->filesystem_type, "nfs4") == 0)) {
+		drive->priv->device_type = GNOME_VFS_DEVICE_TYPE_NFS;
+	} else if ((strcmp (mount->filesystem_type, "smbfs") == 0) ||
+		   (strcmp (mount->filesystem_type, "cifs") == 0)) {
+		drive->priv->device_type = GNOME_VFS_DEVICE_TYPE_SMB;
 	} else if ((strcmp (mount->filesystem_type, "hfs") == 0) ||
-		   (strcmp (mount->filesystem_type, "hfsplus") == 0)) {
+		   (strcmp (mount->filesystem_type, "hfsplus") == 0) ||
+		   (strcmp (mount->filesystem_type, "apfs") == 0)) {
 		if (drive->priv->device_type == GNOME_VFS_DEVICE_TYPE_UNKNOWN) {
 			drive->priv->device_type = GNOME_VFS_DEVICE_TYPE_APPLE;
 		}
 	} else if ((strcmp (mount->filesystem_type, "vfat") == 0) ||
 		   (strcmp (mount->filesystem_type, "fat") == 0)	||
+		   (strcmp (mount->filesystem_type, "exfat") == 0) ||
 		   (strcmp (mount->filesystem_type, "ntfs") == 0) ||
+		   (strcmp (mount->filesystem_type, "ntfs-3g") == 0) ||
+		   (strcmp (mount->filesystem_type, "ntfs3") == 0) ||
 		   (strcmp (mount->filesystem_type, "msdos") == 0) ||
 		   (strcmp (mount->filesystem_type, "msdosfs") == 0)) {
 		if (drive->priv->device_type == GNOME_VFS_DEVICE_TYPE_UNKNOWN) {
@@ -834,26 +845,36 @@ create_vol_from_mount (GnomeVFSVolumeMonitor *volume_monitor, GnomeVFSUnixMount 
 	vol->priv->device_type = get_device_type_from_device_and_mount (mount->device_path, mount->mount_path);
 	
 	if ((strcmp (mount->filesystem_type, "iso9660") == 0) ||
-	    (strcmp (mount->filesystem_type, "cd9660") == 0)) {
+	    (strcmp (mount->filesystem_type, "cd9660") == 0) ||
+	    (strcmp (mount->filesystem_type, "udf") == 0)) {
 		if (vol->priv->device_type == GNOME_VFS_DEVICE_TYPE_UNKNOWN) {
 			vol->priv->device_type = GNOME_VFS_DEVICE_TYPE_CDROM;
 		}
-	} else if (strcmp (mount->filesystem_type, "nfs") == 0) {
+	} else if ((strcmp (mount->filesystem_type, "nfs") == 0) ||
+		   (strcmp (mount->filesystem_type, "nfs4") == 0)) {
 		if (strstr (vol->priv->device_path, "(pid") != NULL) {
 			vol->priv->device_type = GNOME_VFS_DEVICE_TYPE_AUTOFS;
 		} else {
 			vol->priv->device_type = GNOME_VFS_DEVICE_TYPE_NFS;
 		}
-	} else if (strcmp (mount->filesystem_type, "autofs") == 0) {
+	} else if ((strcmp (mount->filesystem_type, "smbfs") == 0) ||
+		   (strcmp (mount->filesystem_type, "cifs") == 0)) {
+		vol->priv->device_type = GNOME_VFS_DEVICE_TYPE_SMB;
+	} else if ((strcmp (mount->filesystem_type, "autofs") == 0) ||
+		   (strcmp (mount->filesystem_type, "autofs4") == 0)) {
 		vol->priv->device_type = GNOME_VFS_DEVICE_TYPE_AUTOFS;
 	} else if ((strcmp (mount->filesystem_type, "hfs") == 0)  ||
-		   (strcmp (mount->filesystem_type, "hfsplus") == 0)) {
+		   (strcmp (mount->filesystem_type, "hfsplus") == 0) ||
+		   (strcmp (mount->filesystem_type, "apfs") == 0)) {
 		if (vol->priv->device_type == GNOME_VFS_DEVICE_TYPE_UNKNOWN) {
 			vol->priv->device_type = GNOME_VFS_DEVICE_TYPE_APPLE;
 		}
 	} else if ((strcmp (mount->filesystem_type, "vfat") == 0) ||
 		   (strcmp (mount->filesystem_type, "fat") == 0)	||
+		   (strcmp (mount->filesystem_type, "exfat") == 0) ||
 		   (strcmp (mount->filesystem_type, "ntfs") == 0) ||
+		   (strcmp (mount->filesystem_type, "ntfs-3g") == 0) ||
+		   (strcmp (mount->filesystem_type, "ntfs3") == 0) ||
 		   (strcmp (mount->filesystem_type, "msdos") == 0) ||
 		   (strcmp (mount->filesystem_type, "msdosfs") == 0)) {
 		if (vol->priv->device_type == GNOME_VFS_DEVICE_TYPE_UNKNOWN) {

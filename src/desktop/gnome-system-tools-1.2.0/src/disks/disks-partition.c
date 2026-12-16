@@ -24,6 +24,7 @@
 #  include <config.h>
 #endif
 
+#include <string.h>
 #include <glib/gi18n.h>
 
 #include "disks-mountable.h"
@@ -68,11 +69,17 @@ struct _GstDisksPartitionPriv
 static GstPartitionTypeFsInfo partition_type_fs_info[] = {
 	{ "ext2",     "Extended 2",                 "mkfs.ext2" },
 	{ "ext3",     "Extended 3",                 "mkfs.ext3" },
+	{ "ext4",     "Extended 4",                 "mkfs.ext4" },
+	{ "btrfs",    "Btrfs",                      "mkfs.btrfs" },
+	{ "f2fs",     "F2FS",                       "mkfs.f2fs" },
+	{ "bcachefs", "Bcachefs",                   "mkfs.bcachefs" },
 	{ "reiserfs", "ReiserFS",                   "mkfs.reiserfs" },
 	{ "xfs",      "XFS",                        "mkfs.xfs" },
 	{ "jfs",      "JFS",                        "mkfs.jfs" },
+	{ "zfs",      "ZFS",                        NULL },
 	{ "vfat",     "Windows Virtual FAT (vfat)", "mkfs.vfat" },
-	{ "ntfs",     "Windows NTFS",               NULL },
+	{ "exfat",    "ExFAT",                      "mkfs.exfat" },
+	{ "ntfs",     "Windows NTFS",               "mkfs.ntfs" },
 	{ "swap",     "Memory Swap",                "mkswap" },
 	{ "empty",    "Free Space",                 NULL },
 	{ "auto",     "Unknown",                    NULL },
@@ -102,15 +109,21 @@ gst_partition_typefs_get_type (void)
 	static const GEnumValue partition_typefs[] = {
 		{ PARTITION_TYPE_EXT2,     "0", NULL },
 		{ PARTITION_TYPE_EXT3,     "1", NULL },
-		{ PARTITION_TYPE_REISERFS, "2", NULL },
-		{ PARTITION_TYPE_XFS,      "3", NULL },
-		{ PARTITION_TYPE_JFS,      "4", NULL },
-		{ PARTITION_TYPE_VFAT,     "5", NULL },
-		{ PARTITION_TYPE_NTFS,     "6", NULL },
-		{ PARTITION_TYPE_SWAP,     "7", NULL },
-		{ PARTITION_TYPE_FREE,     "8", NULL },
-		{ PARTITION_TYPE_UNKNOWN,  "9", NULL },
-		{ PARTITION_TYPE_NONE,    "10", NULL },
+		{ PARTITION_TYPE_EXT4,     "2", NULL },
+		{ PARTITION_TYPE_BTRFS,    "3", NULL },
+		{ PARTITION_TYPE_F2FS,     "4", NULL },
+		{ PARTITION_TYPE_BCACHEFS, "5", NULL },
+		{ PARTITION_TYPE_REISERFS, "6", NULL },
+		{ PARTITION_TYPE_XFS,      "7", NULL },
+		{ PARTITION_TYPE_JFS,      "8", NULL },
+		{ PARTITION_TYPE_ZFS,      "9", NULL },
+		{ PARTITION_TYPE_VFAT,     "10", NULL },
+		{ PARTITION_TYPE_EXFAT,    "11", NULL },
+		{ PARTITION_TYPE_NTFS,     "12", NULL },
+		{ PARTITION_TYPE_SWAP,     "13", NULL },
+		{ PARTITION_TYPE_FREE,     "14", NULL },
+		{ PARTITION_TYPE_UNKNOWN,  "15", NULL },
+		{ PARTITION_TYPE_NONE,     "16", NULL },
 		{ 0, NULL, NULL }
 	};
 	if (g_once_init_enter (&partition_typefs_type)) {
@@ -277,13 +290,21 @@ gst_disks_partition_new (void)
 static gchar *
 get_partition_name (const gchar *device)
 {
-	gchar *last;
+	const gchar *slash, *end, *p;
 
-	last = g_strrstr (device, "/") + 4;
-	if (last)
-		return _(g_strdup_printf ("Partition %s", last));
+	if (!device || !*device)
+		return g_strdup (_("Unknown"));
+
+	slash = strrchr (device, '/');
+	p = slash ? slash + 1 : device;
+	end = p + strlen (p);
+	while (end > p && g_ascii_isdigit (end[-1]))
+		end--;
+
+	if (*end != '\0')
+		return g_strdup_printf (_("Partition %s"), end);
 	else
-		return _(g_strdup ("Unknown"));
+		return g_strdup (_("Unknown"));
 }
 		
 
@@ -292,6 +313,7 @@ partition_set_property (GObject  *object, guint prop_id, const GValue *value,
 				GParamSpec *spec)
 {
 	GstDisksPartition *part;
+	gchar *part_name;
 
 	g_return_if_fail (GST_IS_DISKS_PARTITION (object));
 
@@ -305,9 +327,9 @@ partition_set_property (GObject  *object, guint prop_id, const GValue *value,
 	case PROP_DEVICE:
 		if (part->priv->device) g_free (part->priv->device);
 		part->priv->device = g_value_dup_string (value);
-		g_object_set (G_OBJECT (part), "name",
-			      get_partition_name (part->priv->device),
-			      NULL);
+		part_name = get_partition_name (part->priv->device);
+		g_object_set (G_OBJECT (part), "name", part_name, NULL);
+		g_free (part_name);
 		break;
 	case PROP_TYPE:
 		part->priv->type = g_value_get_enum (value);
@@ -470,20 +492,42 @@ gst_disks_partition_get_human_readable_typefs (GstPartitionTypeFs type)
 GstPartitionTypeFs
 gst_disks_partition_get_typefs_from_name (const gchar *name)
 {
+	if (!name)
+		return PARTITION_TYPE_UNKNOWN;
+
 	if (g_ascii_strcasecmp (name, "ext2") == 0)
 		return PARTITION_TYPE_EXT2;
 	else if (g_ascii_strcasecmp (name, "ext3") == 0)
 		return PARTITION_TYPE_EXT3;
+	else if ((g_ascii_strcasecmp (name, "ext4") == 0) ||
+		 (g_ascii_strcasecmp (name, "ext4dev") == 0))
+		return PARTITION_TYPE_EXT4;
+	else if (g_ascii_strcasecmp (name, "btrfs") == 0)
+		return PARTITION_TYPE_BTRFS;
+	else if (g_ascii_strcasecmp (name, "f2fs") == 0)
+		return PARTITION_TYPE_F2FS;
+	else if (g_ascii_strcasecmp (name, "bcachefs") == 0)
+		return PARTITION_TYPE_BCACHEFS;
 	else if (g_ascii_strcasecmp (name, "reiserfs") == 0)
 		return PARTITION_TYPE_REISERFS;
 	else if (g_ascii_strcasecmp (name, "xfs") == 0)
 		return PARTITION_TYPE_XFS;
 	else if (g_ascii_strcasecmp (name, "jfs") == 0)
 		return PARTITION_TYPE_JFS;
+	else if ((g_ascii_strcasecmp (name, "zfs") == 0) ||
+		 (g_ascii_strcasecmp (name, "zfs_member") == 0))
+		return PARTITION_TYPE_ZFS;
 	else if ((g_ascii_strcasecmp (name, "vfat") == 0) ||
-		 (g_ascii_strcasecmp (name, "fat32") == 0))
+		 (g_ascii_strcasecmp (name, "fat") == 0) ||
+		 (g_ascii_strcasecmp (name, "fat16") == 0) ||
+		 (g_ascii_strcasecmp (name, "fat32") == 0) ||
+		 (g_ascii_strcasecmp (name, "msdos") == 0))
 		return PARTITION_TYPE_VFAT;
-	else if (g_ascii_strcasecmp (name, "ntfs") == 0)
+	else if (g_ascii_strcasecmp (name, "exfat") == 0)
+		return PARTITION_TYPE_EXFAT;
+	else if ((g_ascii_strcasecmp (name, "ntfs") == 0) ||
+		 (g_ascii_strcasecmp (name, "ntfs-3g") == 0) ||
+		 (g_ascii_strcasecmp (name, "ntfs3") == 0))
 		return PARTITION_TYPE_NTFS;
 	else if (g_ascii_strcasecmp (name, "swap") == 0)
 		return PARTITION_TYPE_SWAP;
@@ -498,28 +542,17 @@ gst_disks_partition_get_typefs_from_name (const gchar *name)
 GstPartitionTypeFs
 gst_disks_partition_get_typefs_from_hr_name (const gchar *name)
 {
-	if (g_ascii_strcasecmp (name, "Extended 2") == 0)
-		return PARTITION_TYPE_EXT2;
-	else if (g_ascii_strcasecmp (name, "Extended 3") == 0)
-		return PARTITION_TYPE_EXT3;
-	else if (g_ascii_strcasecmp (name, "ReiserFS") == 0)
-		return PARTITION_TYPE_REISERFS;
-	else if (g_ascii_strcasecmp (name, "XFS") == 0)
-		return PARTITION_TYPE_XFS;
-	else if (g_ascii_strcasecmp (name, "JFS") == 0)
-		return PARTITION_TYPE_JFS;
-	else if (g_ascii_strcasecmp (name, "Windows Virtual FAT (vfat)") == 0)
-		return PARTITION_TYPE_VFAT;
-	else if (g_ascii_strcasecmp (name, "Windows NTFS") == 0)
-		return PARTITION_TYPE_NTFS;
-	else if (g_ascii_strcasecmp (name, "Memory Swap") == 0)
-		return PARTITION_TYPE_SWAP;
-	else if (g_ascii_strcasecmp (name, "Free Space") == 0)
-		return PARTITION_TYPE_FREE;
-	else if (g_ascii_strcasecmp (name, "Unformatted") == 0)
-		return PARTITION_TYPE_NONE;
-	else
+	gsize i;
+
+	if (!name)
 		return PARTITION_TYPE_UNKNOWN;
+
+	for (i = 0; i < G_N_ELEMENTS (partition_type_fs_info); i++) {
+		if (g_ascii_strcasecmp (name, partition_type_fs_info[i].fs_hr_name) == 0)
+			return (GstPartitionTypeFs) i;
+	}
+
+	return PARTITION_TYPE_UNKNOWN;
 }
 
 gchar *

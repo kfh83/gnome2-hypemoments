@@ -10,9 +10,12 @@ main (void)
 		"xfs", "jfs", "zfs", "reiserfs", "reiser4",
 		"vfat", "exfat", "ntfs-3g", "ntfs3", "fuseblk",
 		"cifs", "nfs", "nfs4", "tmpfs", "overlay", "hfsplus",
+		"apfs", "virtiofs", "9p", "sshfs", "fuse.sshfs",
 	};
 	static const char *const no_trash_fs[] = {
-		"iso9660", "cd9660", "proc", "procfs", "devfs", "udf", "unknown-fs",
+		"iso9660", "cd9660", "proc", "procfs", "devfs", "udf",
+		"squashfs", "erofs", "sysfs", "devtmpfs", "cgroup2", "efivarfs",
+		"unknown-fs",
 	};
 	gsize i;
 

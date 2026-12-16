@@ -115,6 +115,80 @@ $progress_max = 16;
 #	 }
 #      }
 
+sub device_to_disk
+{
+  my ($device) = @_;
+
+  return "" if (!$device);
+  return $device if ($device =~ /^\/dev\/(fd|scd|sr)[0-9]+$/);
+  return "/dev/$1" if ($device =~ /^\/dev\/(nvme[0-9]+n[0-9]+|mmcblk[0-9]+|loop[0-9]+)p[0-9]+$/);
+  return "/dev/$1" if ($device =~ /^\/dev\/([a-z]+)[0-9]+$/);
+  return $device;
+}
+
+sub is_ignored_fs
+{
+  my ($fs) = @_;
+
+  return 1 if (!$fs);
+  return 1 if ($fs eq "nfs" || $fs eq "nfs4" || $fs eq "smbfs" || $fs eq "cifs" ||
+               $fs eq "proc" || $fs eq "devpts" || $fs eq "sysfs" ||
+               $fs eq "usbdevfs" || $fs eq "usbfs" || $fs eq "tmpfs" ||
+               $fs eq "devtmpfs" || $fs eq "cgroup" || $fs eq "cgroup2" ||
+               $fs eq "efivarfs" || $fs eq "debugfs" || $fs eq "tracefs" ||
+               $fs eq "securityfs" || $fs eq "configfs" || $fs eq "pstore" ||
+               $fs eq "bpf" || $fs eq "hugetlbfs" || $fs eq "mqueue" ||
+               $fs eq "autofs" || $fs eq "autofs4" || $fs eq "rpc_pipefs" ||
+               $fs eq "nfsd" || $fs eq "binfmt_misc" || $fs eq "squashfs" ||
+               $fs eq "overlay" || $fs =~ /^fuse(\.|$)/);
+  return 0;
+}
+
+sub resolve_fstab_spec
+{
+  my ($spec) = @_;
+  my $blkid = &gst_file_locate_tool ("blkid");
+
+  if ($spec =~ /^UUID=(.+)$/i)
+  {
+    my $val = $1;
+    $val =~ s/^["']|["']$//g;
+    if ($blkid)
+    {
+      my $dev = `$blkid -U \Q$val\E 2>/dev/null`;
+      chomp $dev;
+      return ($dev, "") if ($dev ne "");
+    }
+    return ("", "");
+  }
+  elsif ($spec =~ /^PARTUUID=(.+)$/i)
+  {
+    my $val = $1;
+    $val =~ s/^["']|["']$//g;
+    if ($blkid)
+    {
+      my $dev = `$blkid -t PARTUUID=\Q$val\E -o device 2>/dev/null`;
+      chomp $dev;
+      return ($dev, "") if ($dev ne "");
+    }
+    return ("", "");
+  }
+  elsif ($spec =~ /^LABEL=(.+)$/i)
+  {
+    my $val = $1;
+    $val =~ s/^["']|["']$//g;
+    if ($blkid)
+    {
+      my $dev = `$blkid -L \Q$val\E 2>/dev/null`;
+      chomp $dev;
+      return ($dev, $val) if ($dev ne "");
+    }
+    return ("", $val);
+  }
+
+  return ($spec, "");
+}
+
 sub update_partition
 {
   my ($disk, $device, $point, $fs, $options, $check);
@@ -131,7 +205,9 @@ sub update_partition
   if ($label eq "")
   {
     if ($device eq "") { return; }
-    $label = gst_filesys_ext2_device_to_label ($device);
+    if ($fs eq "ext2" || $fs eq "ext3" || $fs eq "ext4") {
+      $label = gst_filesys_ext2_device_to_label ($device);
+    }
   }
 
   for ($i = 0; $cf_disks[$i]; $i++)
@@ -444,23 +520,19 @@ sub read_fstab
     if (&gst_ignore_line($line[0])) { next; }
     ($device, $point, $fs, $options, $dump, $check) = @line;
 
-    if ($device =~ /$LABEL=(.*)/) { 
-       $label = $1; 
-       $device = ""; 
-    } else { 
-       $label = ""; 
+    if (&is_ignored_fs ($fs)) {
+      next;  # We can skip these filesystems for sure.
     }
 
-    # we want to inform the backend about the swap
-    if ($fs eq "nfs" || $fs eq "smbfs" || $fs eq "proc" || $fs eq "devpts" ||
-        $fs eq "sysfs" || $fs eq "usbdevfs" || $fs eq "usbfs") {
-      next;  # We can skip these filesystems for sure.
+    ($device, $label) = &resolve_fstab_spec ($device);
+    if ($device eq "" && $label eq "") {
+      next;
     }
 
     # look for symlinks to manage alias
     my $alias = $device;
     my $link;
-    while ($link = readlink ($alias)) {
+    while ($alias ne "" && ($link = readlink ($alias))) {
        $alias = $link;
     }
 
@@ -477,16 +549,10 @@ sub read_fstab
        $alias = "";
     }
 
-    if ($point eq "none") { $dir = ""; }
-    ($disk) = ($device =~ /([a-zA-Z\/]+)/);
+    if ($point eq "none") { $point = ""; }
+    $disk = &device_to_disk ($device);
 
-    #if ($disk eq "/dev/fd" || ($disk ne "" && $disk eq $device)) {
-       #  next;  # Skip floppies and CD-ROMs.
-       #}
-    if (($disk eq "/dev/fd") || ($disk eq "/dev/scd")) {
-       # fd0, scd0 are not partitions
-       $disk = $device;
-    }
+    if ($disk eq "") { next; }
 
     if (sysopen (HANDLE, $disk, O_RDONLY|O_NONBLOCK)) {
        &update_disk_data ($disk, "present", 1);
@@ -549,15 +615,16 @@ sub write_fstab
     if (&gst_ignore_line($line[0])) { print OUTFILE; next; }
     ($device, $point, $fs, $options, $dump, $check) = @line;
 
-    if ($fs eq "nfs" || $fs eq "smbfs" || $fs eq "proc" || $fs eq "devpts" ||
-        $fs eq "iso9660" || $fs eq "swap" || $device =~ /$\/dev\/fd.*/)
+    if (&is_ignored_fs ($fs) ||
+        $fs eq "iso9660" || $fs eq "swap" || $device =~ /^\/dev\/fd.*/ ||
+        $device =~ /^(UUID|PARTUUID)=/i)
     {
       print OUTFILE; next;  # We can skip these filesystems for sure.
     }
 
     # By now, we know that the "entry" is "interesting". Check if known.
 
-    if ($device =~ /$LABEL=(.*)/)
+    if ($device =~ /^LABEL=(.*)/)
     {
       $label = $1;
       $device = "";
@@ -566,10 +633,10 @@ sub write_fstab
     else
     {
       $label = "";
-      ($disk) = ($device =~ /([a-zA-Z\/]+)/);
+      $disk = &device_to_disk ($device);
     }
 
-    if ($disk eq "/dev/fd") { print OUTFILE; next; }
+    if ($disk =~ /^\/dev\/fd/) { print OUTFILE; next; }
 
     ($ipoint, $itype, $ilisted, $imounted, $ibootable, $icheck, $ilabel) =
       &get_partition_data($disk, $device, $label);
@@ -833,19 +900,128 @@ sub scan_scsi_bus
    close (PROC_SCSI_FILE);
 }
 
+sub scan_lsblk
+{
+   my ($target_dev) = @_;
+   my $lsblk = &gst_file_locate_tool ("lsblk");
+   return 0 if (!$lsblk);
+
+   my $cmd = "LC_ALL=C $lsblk -P -b -o NAME,KNAME,TYPE,SIZE,MODEL,VENDOR,FSTYPE,MOUNTPOINT,LABEL,UUID,PKNAME 2>/dev/null";
+   my @lines = `$cmd`;
+   return 0 if ($? != 0 || !@lines);
+
+   my %known_disks;
+
+   foreach my $line (@lines) {
+      my %fields;
+      while ($line =~ /([A-Z0-9_]+)="((?:\\.|[^"\\])*)"/g) {
+         my ($k, $v) = ($1, $2);
+         $v =~ s/\\x([0-9a-fA-F]{2})/chr(hex($1))/eg;
+         $v =~ s/\\"/"/g;
+         $v =~ s/\\\\/\\/g;
+         $fields{$k} = $v;
+      }
+
+      my $kname = $fields{KNAME} // "";
+      my $type = $fields{TYPE} // "";
+      next if ($kname eq "" || $type eq "");
+
+      my $dev = "/dev/$kname";
+
+      if ($type eq "disk" || $type eq "rom") {
+         next if ($kname =~ /^(loop|ram|zram)/);
+         next if ($target_dev && $dev ne $target_dev);
+
+         my $media = ($type eq "rom") ? "cdrom" : "disk";
+         my $vendor = $fields{VENDOR} // "";
+         my $model  = $fields{MODEL} // "";
+         $vendor =~ s/^\s+|\s+$//g;
+         $model  =~ s/^\s+|\s+$//g;
+
+         my $full_model = "";
+         if ($vendor ne "" && $model ne "") {
+            if ($model =~ /^\Q$vendor\E/i || $vendor eq "ATA") {
+               $full_model = $model;
+            } else {
+               $full_model = "$vendor $model";
+            }
+         } elsif ($model ne "") {
+            $full_model = $model;
+         } elsif ($vendor ne "") {
+            $full_model = $vendor;
+         }
+
+         my $size_bytes = $fields{SIZE} // 0;
+         my $size_kib = int ($size_bytes / 1024);
+
+         &update_disk_data ($dev, "present", 1);
+         &update_disk_data ($dev, "media", $media);
+         &update_disk_data ($dev, "model", $full_model) if ($full_model ne "");
+         &update_disk_data ($dev, "block_size", 1024);
+         &update_disk_data ($dev, "size", $size_kib) if ($size_kib > 0);
+         if ($media eq "cdrom") {
+            &get_cdrom_settings ($dev);
+         }
+         $known_disks{$dev} = 1;
+      }
+      elsif ($type eq "part") {
+         my $pkname = $fields{PKNAME} // "";
+         my $disk = ($pkname ne "") ? "/dev/$pkname" : &device_to_disk ($dev);
+         next if ($disk eq "" || !$known_disks{$disk});
+         next if ($target_dev && $disk ne $target_dev);
+
+         my $fstype = $fields{FSTYPE} // "";
+         my $mp = $fields{MOUNTPOINT} // "";
+         my $label = $fields{LABEL} // "";
+         my $size_bytes = $fields{SIZE} // 0;
+         my $size_kib = int ($size_bytes / 1024);
+
+         my ($mounted, $point, $free_kib) = (0, "", 0);
+         if ($fstype eq "swap") {
+            $mounted = ($mp eq "[SWAP]") ? 1 : 0;
+            $point = "";
+         } else {
+            $mounted = ($mp ne "") ? 1 : 0;
+            $point = $mp;
+            if ($mounted && $point ne "") {
+               my @df_out = `LC_ALL=C df -P --block-size=1024 \Q$point\E 2>/dev/null`;
+               if (@df_out >= 2) {
+                  my @cols = split (/\s+/, $df_out[1]);
+                  $free_kib = $cols[3] if (defined $cols[3] && $cols[3] =~ /^[0-9]+$/);
+               }
+            }
+         }
+
+         my %partition = (
+            device  => $dev,
+            type    => $fstype,
+            point   => $point,
+            size    => $size_kib,
+            mounted => $mounted,
+            listed  => 0,
+            label   => $label,
+         );
+         $partition{free} = $free_kib if ($free_kib > 0);
+
+         for (my $i = 0; $cf_disks[$i]; $i++) {
+            if ($cf_disks[$i]->{device} eq $disk) {
+               push (@{$cf_disks[$i]->{partitions}}, \%partition);
+               last;
+            }
+         }
+      }
+   }
+
+   return 1;
+}
+
 sub scan_floppy
 {
-   #FIXME: I don't like it
-   $floppy = `grep fd /proc/devices | wc -l`;
-   chomp $floopy;
-   if ($floppy == 0) {
-      return;
-   } elsif ($floppy >= 1) {
-      $dev="/dev/fd0";
-      &update_disk_data ($dev, "media", "floppy"); 
-   } elsif (system ("fdisk /dev/fd1 > /dev/null 2>&1")) {
-      $dev="/dev/fd1";
-      &update_disk_data ($dev, "media", "floppy");
+   if (-b "/dev/fd0") {
+      &update_disk_data ("/dev/fd0", "media", "floppy");
+   }
+   if (-b "/dev/fd1") {
+      &update_disk_data ("/dev/fd1", "media", "floppy");
    }
 }
 
@@ -855,13 +1031,19 @@ sub get_fs_type
    my ($cmd, $fd, $fstype, $line);
    my ($filesys);
 
+   my $blkid = &gst_file_locate_tool ("blkid");
+   if ($blkid)
+   {
+      $filesys = `$blkid -o value -s TYPE \Q$device\E 2>/dev/null`;
+      chomp $filesys;
+      return $filesys if ($filesys ne "");
+   }
+
    # if mounted get fs
    if (&gst_partition_is_mounted ($device))
    {
-      #$line = `mount | grep "$device"`;
-      #if ($line ne "") {
-      # already mounted
-      ($filesys) = $line =~ /^$device on .* type (.*) .*$/;
+      $line = `mount | grep "$device "`;
+      ($filesys) = $line =~ /^$device on .* type (\S+)/;
       if ($filesys) 
       {
 	 return $filesys;
@@ -1191,10 +1373,12 @@ sub get
 {
   setlocale (LC_ALL, "en_US");
  
-  &scan_ide_bus ();
-  &scan_scsi_bus ();
+  if (!&scan_lsblk ()) {
+    &scan_ide_bus ();
+    &scan_scsi_bus ();
+    &get_fdisk ();
+  }
   &scan_floppy ();
-  &get_fdisk ();
   &read_fstab;
 
   &gst_report_end ();
@@ -1570,13 +1754,15 @@ sub get_disk_info
 
    @cf_disks = ();
    
-   $cf_disks[0]->{device} = $device;
-   $cf_disks[0]->{media} = "disk";
+   if (!&scan_lsblk ($device)) {
+      $cf_disks[0]->{device} = $device;
+      $cf_disks[0]->{media} = "disk";
 
-   &scan_ide_bus ($device);
-   &scan_scsi_bus ($device);
-   
-   &get_fdisk ($device);
+      &scan_ide_bus ($device);
+      &scan_scsi_bus ($device);
+      
+      &get_fdisk ($device);
+   }
    &read_fstab;
    
    return ($is_present, $cf_disks[0]); 

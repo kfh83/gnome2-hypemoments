@@ -293,10 +293,9 @@ filesystem_type_uncached (char *path, char *relpath, struct stat *statp)
 #endif /* not hpux */
 	{
 	  if (stat (mnt->mnt_dir, &disk_stats) == -1) {
-	    if (errno == EACCES)
-	      continue;
-	    else
+	    if (errno != EACCES)
 	      fstype_internal_error (1, errno, "error in %s: %s", table, mnt->mnt_dir);
+	    continue;
 	  }
 	  dev = disk_stats.st_dev;
 	}

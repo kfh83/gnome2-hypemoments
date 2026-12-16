@@ -215,7 +215,7 @@ sub xml_parse_import
   }
   else
   {
-    &gst_filesys_info_set_fs         ($info, "smbfs");
+    &gst_filesys_info_set_fs         ($info, "cifs");
     &gst_filesys_info_set_option     ($info, "username", ($user eq "")     ? " " : $user);
     &gst_filesys_info_set_option     ($info, "password", ($password eq "") ? " " : $password);
   }
@@ -461,9 +461,9 @@ sub xml_print
       
       $fs = &gst_filesys_info_get_fs ($i);
       
-      if    ($fs eq "nfs")   { &xml_print_import_nfs ($i); }
-      elsif ($fs eq "smbfs") { &xml_print_import_smb ($i); }
-      else                   { next; }
+      if    ($fs eq "nfs" || $fs eq "nfs4")   { &xml_print_import_nfs ($i); }
+      elsif ($fs eq "smbfs" || $fs eq "cifs") { &xml_print_import_smb ($i); }
+      else                                    { next; }
     }
     
     &gst_xml_container_leave ();
@@ -501,7 +501,7 @@ sub remove_shares_from_filesys_table
   {
     my $fs = &gst_filesys_info_get_fs ($info);
 
-    if ($fs eq "smbfs" || $fs eq "nfs")
+    if ($fs eq "smbfs" || $fs eq "cifs" || $fs eq "nfs" || $fs eq "nfs4")
     {
       &gst_filesys_table_remove ($table, $info);
     }
