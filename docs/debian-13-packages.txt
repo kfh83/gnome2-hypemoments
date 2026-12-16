@@ -123,6 +123,7 @@ llvm
 make
 meson
 ninja-build
+notification-daemon
 opensp
 openssh-client
 openssh-sftp-server
@@ -152,6 +153,7 @@ wireplumber
 x11-xkb-utils
 x11-xserver-utils
 xauth
+xscreensaver
 xserver-xorg
 # X11
 # xml2po, which translates manuals

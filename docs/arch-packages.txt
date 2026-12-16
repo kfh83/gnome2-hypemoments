@@ -127,6 +127,7 @@ ca-certificates
 desktop-file-utils
 gnome-keyring
 iproute2
+notification-daemon
 openssh
 pipewire
 pipewire-alsa
@@ -136,3 +137,4 @@ shared-mime-info
 ttf-dejavu
 upower
 wireplumber
+xscreensaver

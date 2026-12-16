@@ -140,6 +140,7 @@ gstreamer1.0-plugins-base
 gstreamer1.0-plugins-good
 gtk2-engines-pixbuf
 iproute2
+notification-daemon
 openssh-client
 openssh-sftp-server
 openssl
@@ -151,3 +152,4 @@ shared-mime-info
 udisks2
 upower
 wireplumber
+xscreensaver

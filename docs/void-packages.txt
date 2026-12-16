@@ -139,6 +139,7 @@ gst-plugins-bad1
 gst-plugins-base1
 gst-plugins-good1
 iproute2
+notification-daemon
 openssh
 openssl
 pipewire
@@ -148,3 +149,4 @@ shared-mime-info
 udisks2
 upower
 wireplumber
+xscreensaver

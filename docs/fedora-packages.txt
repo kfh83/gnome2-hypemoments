@@ -137,6 +137,7 @@ gstreamer1-plugins-bad-free
 gstreamer1-plugins-base
 gstreamer1-plugins-good
 iproute
+notification-daemon
 openssh-clients
 openssl
 pipewire
@@ -148,3 +149,4 @@ shared-mime-info
 udisks2
 upower
 wireplumber
+xscreensaver
