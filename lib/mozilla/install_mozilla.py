@@ -2,11 +2,13 @@
 """Install the built Mozilla 1.7.13 tree into DESTDIR + prefix."""
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 
 obj_dir = pathlib.Path(sys.argv[1])
 moz_libdir = sys.argv[2]
+prefix = sys.argv[3]
 env = os.environ.copy()
 destdir = env.get("DESTDIR", "")
 cmd = ["gmake", "install"]
@@ -15,6 +17,12 @@ if destdir:
 subprocess.check_call(cmd, cwd=obj_dir, env=env)
 
 installed_dir = pathlib.Path(destdir + moz_libdir) if destdir else pathlib.Path(moz_libdir)
+icon_src = installed_dir / "chrome/icons/default/default.xpm"
+if icon_src.exists():
+    pixmaps_dir = pathlib.Path((destdir + prefix) if destdir else prefix) / "share/pixmaps"
+    pixmaps_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(icon_src, pixmaps_dir / "mozilla.xpm")
+
 regxpcom = installed_dir / "regxpcom"
 if regxpcom.exists():
     reg_env = env.copy()

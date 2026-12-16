@@ -1,0 +1,12 @@
+[Desktop Entry]
+Encoding=UTF-8
+Name=Mozilla Web Browser
+GenericName=Web Browser
+Comment=Browse the World Wide Web
+Exec=mozilla %u
+Icon=mozilla
+Terminal=false
+Type=Application
+Categories=Application;Network;WebBrowser;
+StartupNotify=true
+MimeType=text/html;text/xml;application/xhtml+xml;application/vnd.mozilla.xul+xml;text/mml;

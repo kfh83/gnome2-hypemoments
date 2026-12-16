@@ -1,4 +1,4 @@
-project('mozilla', 'c',
+project('mozilla', 'c', 'cpp',
 	version: '1.7.13',
 	meson_version: '>= 1.3.0',
 	default_options: [
@@ -46,6 +46,11 @@ meson.add_install_script(
 	files('install_mozilla.py'),
 	obj_dir,
 	libdir / ('mozilla-' + moz_ver),
+	prefix,
+)
+
+install_data('mozilla.desktop',
+	install_dir: get_option('datadir') / 'applications',
 )
 
 mozilla_xpcom_dep = declare_dependency(
@@ -107,4 +112,18 @@ test('gtkmozembed', with_display,
 	},
 	suite: 'mozilla',
 	timeout: 30,
+)
+
+test_xptcall = executable('test-xptcall',
+	'tests/test-xptcall.cpp',
+	dependencies: [mozilla_xpcom_dep],
+	build_rpath: dist_bin,
+)
+
+test('xptcall', test_xptcall,
+	env: {
+		'LD_LIBRARY_PATH': dist_bin,
+	},
+	suite: 'mozilla',
+	timeout: 15,
 )
