@@ -35,7 +35,7 @@
 #include <unistd.h>
 #include <gtk/gtk.h>
 #include <glib/gi18n.h>
-#include <sys/signal.h>
+#include <signal.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <errno.h>

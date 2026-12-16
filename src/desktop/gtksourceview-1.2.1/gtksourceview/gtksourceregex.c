@@ -29,13 +29,12 @@
 #ifdef NATIVE_GNU_REGEX
 #include <sys/types.h>
 #include <regex.h>
-#else
-#include "gnu-regex/regex.h"
 #endif
 
 #include "gtksourceview-i18n.h"
 #include "gtksourceregex.h"
 
+#ifdef NATIVE_GNU_REGEX
 /* Implementation using GNU Regular Expressions */
 
 struct _GtkSourceRegex 
@@ -188,4 +187,129 @@ gtk_source_regex_match (GtkSourceRegex *regex,
 	return (re_match (&regex->buf, text, length, pos,
 			  &regex->reg) > 0);
 }
+#else
+/* Implementation using GLib GRegex on systems without GNU regex in libc */
+
+struct _GtkSourceRegex
+{
+	GRegex *regex;
+};
+
+GtkSourceRegex *
+gtk_source_regex_compile (const gchar *pattern)
+{
+	GtkSourceRegex *regex;
+	GError *error = NULL;
+
+	g_return_val_if_fail (pattern != NULL, NULL);
+
+	regex = g_new0 (GtkSourceRegex, 1);
+	regex->regex = g_regex_new (pattern, G_REGEX_OPTIMIZE, 0, &error);
+	if (regex->regex == NULL) {
+		g_warning ("Regex failed to compile: %s",
+			   error != NULL ? error->message : "unknown error");
+		g_clear_error (&error);
+		g_free (regex);
+		return NULL;
+	}
+
+	return regex;
+}
+
+void
+gtk_source_regex_destroy (GtkSourceRegex *regex)
+{
+	if (regex == NULL)
+		return;
+
+	g_regex_unref (regex->regex);
+	g_free (regex);
+}
+
+gint
+gtk_source_regex_search (GtkSourceRegex       *regex,
+			 const gchar          *text,
+			 gint                  pos,
+			 gint                  length,
+			 GtkSourceBufferMatch *match,
+			 guint                 options)
+{
+	GRegexMatchFlags mflags = 0;
+	GMatchInfo *match_info = NULL;
+	gint start_pos = 0, end_pos = 0;
+	gboolean found;
+
+	g_return_val_if_fail (regex != NULL, -2);
+	g_return_val_if_fail (text != NULL, -2);
+	g_return_val_if_fail (pos >= 0, -2);
+
+	if (length < 0)
+		length = (gint) strlen (text);
+
+	if (pos > 0)
+		pos = (gint) (g_utf8_offset_to_pointer (text, pos) - text);
+
+	if (options & GTK_SOURCE_REGEX_NOT_BOL)
+		mflags |= G_REGEX_MATCH_NOTBOL;
+	if (options & GTK_SOURCE_REGEX_NOT_EOL)
+		mflags |= G_REGEX_MATCH_NOTEOL;
+
+	found = g_regex_match_full (regex->regex, text, length, pos,
+				    mflags, &match_info, NULL);
+	if (!found || !g_match_info_fetch_pos (match_info, 0, &start_pos, &end_pos)) {
+		g_match_info_free (match_info);
+		return -1;
+	}
+	g_match_info_free (match_info);
+
+	if (match != NULL) {
+		match->startindex = start_pos;
+		match->endindex = end_pos;
+		match->startpos =
+			g_utf8_pointer_to_offset (text, text + start_pos);
+		match->endpos = match->startpos +
+			g_utf8_pointer_to_offset (text + start_pos,
+						  text + end_pos);
+		return match->startpos;
+	}
+
+	return g_utf8_pointer_to_offset (text, text + start_pos);
+}
+
+gboolean
+gtk_source_regex_match (GtkSourceRegex *regex,
+			const gchar    *text,
+			gint            pos,
+			gint            length,
+			guint           options)
+{
+	GRegexMatchFlags mflags = G_REGEX_MATCH_ANCHORED;
+	GMatchInfo *match_info = NULL;
+	gint start_pos = 0, end_pos = 0;
+	gboolean matched = FALSE;
+
+	g_return_val_if_fail (regex != NULL, FALSE);
+	g_return_val_if_fail (text != NULL, FALSE);
+	g_return_val_if_fail (pos >= 0, FALSE);
+
+	if (length < 0)
+		length = (gint) strlen (text);
+
+	if (pos > 0)
+		pos = (gint) (g_utf8_offset_to_pointer (text, pos) - text);
+
+	if (options & GTK_SOURCE_REGEX_NOT_BOL)
+		mflags |= G_REGEX_MATCH_NOTBOL;
+	if (options & GTK_SOURCE_REGEX_NOT_EOL)
+		mflags |= G_REGEX_MATCH_NOTEOL;
+
+	if (g_regex_match_full (regex->regex, text, length, pos,
+				mflags, &match_info, NULL) &&
+	    g_match_info_fetch_pos (match_info, 0, &start_pos, &end_pos))
+		matched = (end_pos > start_pos);
+
+	g_match_info_free (match_info);
+	return matched;
+}
+#endif
 

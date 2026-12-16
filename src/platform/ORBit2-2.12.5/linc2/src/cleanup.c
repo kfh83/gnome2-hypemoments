@@ -103,7 +103,7 @@ open_socket (SocketEntry *se)
 		sizeof (saddr.sun_path) + strlen (saddr.sun_path);
 
 	do {
-		ret = connect (se->fd, &saddr, saddr_len);
+		ret = connect (se->fd, (const struct sockaddr *) &saddr, saddr_len);
 	} while (ret < 0 && errno == EINTR);
 
 	if (ret >= 0)

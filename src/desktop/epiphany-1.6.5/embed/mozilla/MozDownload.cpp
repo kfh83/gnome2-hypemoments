@@ -738,14 +738,14 @@ GetFilePath (const char *filename)
 	expanded = gnome_vfs_expand_initial_tilde (download_dir);
 	if (ephy_ensure_dir_exists (expanded))
 	{
-		path = g_build_filename (expanded, filename, NULL);
+		path = g_build_filename (expanded, filename, (void *) NULL);
 	}
 	g_free (expanded);
 	g_free (download_dir);
 	
 	if (path == NULL)
 	{
-		path = g_build_filename (g_get_home_dir (), filename, NULL);
+		path = g_build_filename (g_get_home_dir (), filename, (void *) NULL);
 	}
 
 	return path;

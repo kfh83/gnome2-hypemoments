@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Configure, patch, and build Mozilla 1.7.13 out-of-tree for Gecko/GtkMozEmbed."""
+import glob
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 
@@ -568,8 +570,13 @@ def main() -> None:
     )
     env["CXXFLAGS"] = (
         "-O2 -fno-delete-null-pointer-checks -fno-strict-aliasing "
-        "-Wno-narrowing -Wno-c++11-narrowing -fpermissive"
+        "-Wno-narrowing -Wno-c++11-narrowing -fpermissive "
+        "-fno-builtin-wcslen -fno-builtin-wmemchr -fno-builtin-wmemcmp "
+        "-fno-builtin-wmemset -fno-builtin-wcscmp -fno-builtin-wcschr"
     )
+    if glob.glob("/lib/ld-musl-*.so.1"):
+        ldflags = env.get("LDFLAGS", "")
+        env["LDFLAGS"] = (ldflags + " -Wl,-z,stack-size=2097152").strip()
     env["ac_cv_cxx_exceptions_flags"] = "-fno-exceptions"
     # Ensure ASan/LSan env vars from sanitizer build runs don't affect build tools like xpidl.
     env.pop("ASAN_OPTIONS", None)
@@ -604,7 +611,8 @@ def main() -> None:
             env=env,
         )
 
-    subprocess.check_call(["gmake", "-j4"], cwd=obj_dir, env=env)
+    make_cmd = shutil.which("gmake") or "make"
+    subprocess.check_call([make_cmd, "-j4"], cwd=obj_dir, env=env)
 
     dist_bin = obj_dir / "dist/bin"
     reg_env = env.copy()

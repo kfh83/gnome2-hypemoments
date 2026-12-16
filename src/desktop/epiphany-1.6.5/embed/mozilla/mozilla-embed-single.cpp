@@ -358,7 +358,7 @@ mozilla_init_plugin_path ()
 				user_path ? ":" : "",
 				MOZILLA_PREFIX "/lib/mozilla/plugins:"
 				MOZILLA_HOME "/plugins",
-				NULL);
+				(void *) NULL);
 
 	g_setenv ("MOZ_PLUGIN_PATH", new_path, TRUE);
 	g_free (new_path);
@@ -397,7 +397,7 @@ mozilla_init_profile (void)
 	char *profile_path;
 	profile_path = g_build_filename (ephy_dot_dir (), 
 					 MOZILLA_PROFILE_DIR, 
-					 NULL);
+					 (void *) NULL);
         gtk_moz_embed_set_profile_path (profile_path, (char *) MOZILLA_PROFILE_NAME);
         g_free (profile_path);
 }
@@ -567,7 +567,7 @@ mozilla_embed_single_init (GTypeInstance *instance, gpointer g_class){
 				  MOZILLA_PROFILE_DIR,
 				  MOZILLA_PROFILE_NAME,
 				  MOZILLA_PROFILE_FILE,
-				  NULL);
+				  (void *) NULL);
 
 	if (!init_services (mes))
 	{

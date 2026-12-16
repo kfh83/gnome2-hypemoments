@@ -34,7 +34,7 @@
 #include "vino-prompt.h"
 #include "vino-util.h"
 #include "vino-enums.h"
-#include <sys/poll.h>
+#include <poll.h>
 
 /* If an authentication attempt failes, delay the next
  * authentication attempt for 5 seconds.

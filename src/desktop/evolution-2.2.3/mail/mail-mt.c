@@ -2,6 +2,7 @@
 #include <config.h>
 #endif
 
+#include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
@@ -41,8 +42,8 @@ static void set_stop(int sensitive);
 static void mail_operation_status(struct _CamelOperation *op, const char *what, int pc, void *data);
 
 #ifdef LOG_LOCKS
-#define MAIL_MT_LOCK(x) (log_locks?fprintf(log, "%ld: lock " # x "\n", pthread_self()):0, pthread_mutex_lock(&x))
-#define MAIL_MT_UNLOCK(x) (log_locks?fprintf(log, "%ld: unlock " # x "\n", pthread_self()): 0, pthread_mutex_unlock(&x))
+#define MAIL_MT_LOCK(x) (log_locks?fprintf(log, "%lu: lock " # x "\n", (unsigned long)(uintptr_t) pthread_self()):0, pthread_mutex_lock(&x))
+#define MAIL_MT_UNLOCK(x) (log_locks?fprintf(log, "%lu: unlock " # x "\n", (unsigned long)(uintptr_t) pthread_self()): 0, pthread_mutex_unlock(&x))
 #else
 #define MAIL_MT_LOCK(x) pthread_mutex_lock(&x)
 #define MAIL_MT_UNLOCK(x) pthread_mutex_unlock(&x)
@@ -98,8 +99,8 @@ void *mail_msg_new(mail_msg_op_t *ops, EMsgPort *reply_port, size_t size)
 					fprintf(log, "Logging async operations\n");
 
 				if (log_locks) {
-					fprintf(log, "Logging lock operations, mail_gui_thread = %ld\n\n", mail_gui_thread);
-					fprintf(log, "%ld: lock mail_msg_lock\n", pthread_self());
+					fprintf(log, "Logging lock operations, mail_gui_thread = %lu\n\n", (unsigned long)(uintptr_t) mail_gui_thread);
+					fprintf(log, "%lu: lock mail_msg_lock\n", (unsigned long)(uintptr_t) pthread_self());
 				}
 			} else {
 				g_warning ("Could not open log file: %s", strerror(errno));
@@ -535,7 +536,7 @@ mail_msg_received(EThread *e, EMsg *msg, void *data)
 
 #ifdef LOG_OPS
 		if (log_ops)
-			fprintf(log, "%p: Received at thread %ld: '%s'\n", m, pthread_self(), text);
+			fprintf(log, "%p: Received at thread %lu: '%s'\n", m, (unsigned long)(uintptr_t) pthread_self(), text);
 #endif
 
 		d(printf("message received at thread\n"));
@@ -546,7 +547,7 @@ mail_msg_received(EThread *e, EMsg *msg, void *data)
 #ifdef LOG_OPS
 	else
 		if (log_ops)
-			fprintf(log, "%p: Received at thread %ld\n", m, pthread_self());
+			fprintf(log, "%p: Received at thread %lu\n", m, (unsigned long)(uintptr_t) pthread_self());
 #endif
 
 	if (m->ops->receive_msg) {
@@ -652,7 +653,7 @@ do_async_event(struct _mail_msg *mm)
 
 	m->thread = pthread_self();
 	m->func(m->o, m->event_data, m->data);
-	m->thread = ~0;
+	m->thread = (pthread_t) (uintptr_t) ~0UL;
 
 	g_mutex_lock(&m->ea->lock);
 	m->ea->tasks = g_slist_remove(m->ea->tasks, m);
@@ -699,7 +700,7 @@ int mail_async_event_emit(MailAsyncEvent *ea, mail_async_event_t type, MailAsync
 	m->data = data;
 	m->ea = ea;
 	m->type = type;
-	m->thread = ~0;
+	m->thread = (pthread_t) (uintptr_t) ~0UL;
 	
 	id = m->msg.seq;
 	g_mutex_lock(&ea->lock);

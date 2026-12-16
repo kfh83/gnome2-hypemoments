@@ -19,6 +19,7 @@
  * USA
  */
 
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
@@ -134,7 +135,7 @@ camel_debug_start(const char *mode)
 {
 	if (camel_debug(mode)) {
 		pthread_mutex_lock(&debug_lock);
-		printf("Thread %lx >\n", pthread_self());
+		printf("Thread %lx >\n", (unsigned long)(uintptr_t) pthread_self());
 		return TRUE;
 	}
 
@@ -150,7 +151,7 @@ camel_debug_start(const char *mode)
 void
 camel_debug_end(void)
 {
-	printf("< %lx >\n", pthread_self());
+	printf("< %lx >\n", (unsigned long)(uintptr_t) pthread_self());
 	pthread_mutex_unlock(&debug_lock);
 }
 

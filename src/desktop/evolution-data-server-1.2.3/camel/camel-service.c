@@ -34,7 +34,7 @@
 #include <pthread.h>
 #include <errno.h>
 
-#include <sys/poll.h>
+#include <poll.h>
 
 #include "libedataserver/e-msgport.h"
 

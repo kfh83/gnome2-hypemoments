@@ -25,7 +25,7 @@
 #include <config.h>
 #endif
 
-#include <sys/poll.h>
+#include <poll.h>
 #include <pthread.h>
 #include <stdio.h>
 #include <errno.h>

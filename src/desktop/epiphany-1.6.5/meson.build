@@ -21,7 +21,17 @@ add_project_arguments(
 	language: 'c',
 )
 add_project_arguments(
-	cxx.get_supported_arguments(['-Wno-unused-parameter', '-fno-rtti', '-fshort-wchar']),
+	cxx.get_supported_arguments([
+		'-Wno-unused-parameter',
+		'-fno-rtti',
+		'-fshort-wchar',
+		'-fno-builtin-wcslen',
+		'-fno-builtin-wmemchr',
+		'-fno-builtin-wmemcmp',
+		'-fno-builtin-wmemset',
+		'-fno-builtin-wcscmp',
+		'-fno-builtin-wcschr',
+	]),
 	'-DHAVE_CONFIG_H',
 	language: 'cpp',
 )

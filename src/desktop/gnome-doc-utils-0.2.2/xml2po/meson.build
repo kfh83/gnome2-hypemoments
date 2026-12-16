@@ -21,7 +21,7 @@ install_data('modes/docbook.py', 'modes/empty.py', 'modes/gs.py', install_dir: m
 custom_target(
 	input: 'xml2po.1.xml',
 	output: 'xml2po.1',
-	command: [find_program('docbook2x-man', 'db2x_docbook2man'), '--to-stdout', '@INPUT@'],
+	command: [find_program('docbook2x-man', 'db2x_docbook2man', 'docbook2man'), '--to-stdout', '@INPUT@'],
 	capture: true,
 	install: true,
 	install_dir: get_option('mandir') / 'man1',

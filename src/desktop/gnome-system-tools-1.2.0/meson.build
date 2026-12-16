@@ -56,7 +56,7 @@ scriptsdir = stb_dep.get_variable(
 	default_value: datadir / 'setup-tool-backends/scripts',
 )
 
-su_prog = find_program('su')
+su_prog = find_program('su', required: false)
 ssh_prog = find_program('ssh', required: false)
 perl_prog = find_program('perl')
 msgfmt = find_program('msgfmt')
@@ -72,7 +72,7 @@ cdata.set_quoted('PACKAGE', meson.project_name())
 cdata.set_quoted('PACKAGE_NAME', meson.project_name())
 cdata.set_quoted('PACKAGE_VERSION', meson.project_version())
 cdata.set_quoted('VERSION', meson.project_version())
-cdata.set_quoted('SU_PATH', su_prog.full_path())
+cdata.set_quoted('SU_PATH', su_prog.found() ? su_prog.full_path() : '/bin/su')
 cdata.set_quoted('SSH_PATH', ssh_prog.found() ? ssh_prog.full_path() : '')
 cdata.set_quoted('SCRIPTS_DIR', scriptsdir)
 cdata.set_quoted('PIXMAPS_DIR', pixmapsdir)

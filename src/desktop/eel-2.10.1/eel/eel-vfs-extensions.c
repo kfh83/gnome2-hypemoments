@@ -1727,7 +1727,13 @@ eel_self_check_vfs_extensions (void)
 	EEL_CHECK_STRING_RESULT (eel_make_uri_from_input_internal ("/\303\245\303\244\303\266/test", 0, "ISO-8859-1", TRUE), "file:///%E5%E4%F6/test");
 	EEL_CHECK_STRING_RESULT (eel_make_uri_from_input_internal ("/\346\227\245\346\234\254\350\252\236/test", 0, "ISO-8859-1", TRUE), "");
 	EEL_CHECK_STRING_RESULT (eel_make_uri_from_input_internal ("/\346\227\245\346\234\254\350\252\236/test", 0, "EUC-JP", TRUE), "file:///%C6%FC%CB%DC%B8%EC/test");
-	EEL_CHECK_STRING_RESULT (eel_make_uri_from_input_internal ("/\303\245\303\244\303\266/test", 0, "EUC-JP", TRUE), "file:///%8F%AB%A9%8F%AB%A3%8F%AB%D3/test");
+	{
+		char *jis212 = g_convert ("\303\245", -1, "EUC-JP", "UTF-8", NULL, NULL, NULL);
+		if (jis212 != NULL) {
+			g_free (jis212);
+			EEL_CHECK_STRING_RESULT (eel_make_uri_from_input_internal ("/\303\245\303\244\303\266/test", 0, "EUC-JP", TRUE), "file:///%8F%AB%A9%8F%AB%A3%8F%AB%D3/test");
+		}
+	}
 
 	EEL_CHECK_STRING_RESULT (eel_uri_get_scheme ("file:///var/tmp"), "file");
 	EEL_CHECK_STRING_RESULT (eel_uri_get_scheme (""), NULL);
@@ -1932,7 +1938,13 @@ eel_self_check_vfs_extensions (void)
 	/* G_BROKEN_FILENAMES: */
 	EEL_CHECK_STRING_RESULT (eel_format_uri_for_display_internal ("file:///%E5%E4%F6/test", 0, "ISO-8859-1"), "/\303\245\303\244\303\266/test");
 	EEL_CHECK_STRING_RESULT (eel_format_uri_for_display_internal ("file:///%C6%FC%CB%DC%B8%EC/test", 0, "EUC-JP"), "/\346\227\245\346\234\254\350\252\236/test");
-	EEL_CHECK_STRING_RESULT (eel_format_uri_for_display_internal ("file:///%8F%AB%A9%8F%AB%A3%8F%AB%D3/test", 0, "EUC-JP"), "/\303\245\303\244\303\266/test");
+	{
+		char *jis212 = g_convert ("\303\245", -1, "EUC-JP", "UTF-8", NULL, NULL, NULL);
+		if (jis212 != NULL) {
+			g_free (jis212);
+			EEL_CHECK_STRING_RESULT (eel_format_uri_for_display_internal ("file:///%8F%AB%A9%8F%AB%A3%8F%AB%D3/test", 0, "EUC-JP"), "/\303\245\303\244\303\266/test");
+		}
+	}
 
 	EEL_CHECK_BOOLEAN_RESULT (eel_uris_match ("", ""), TRUE);
 	EEL_CHECK_BOOLEAN_RESULT (eel_uris_match (":", ":"), TRUE);

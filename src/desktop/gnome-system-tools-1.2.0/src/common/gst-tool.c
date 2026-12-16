@@ -47,7 +47,7 @@
 #include <errno.h>
 
 #include <sys/types.h>
-#include <sys/poll.h>
+#include <poll.h>
 #include <sys/wait.h>
 #include <signal.h>
 
