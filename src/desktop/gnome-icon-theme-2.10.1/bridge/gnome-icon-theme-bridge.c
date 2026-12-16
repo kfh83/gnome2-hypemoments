@@ -168,7 +168,7 @@ write_index (Bridge *bridge, const char *theme, GError **error)
 	g_ptr_array_add (bridge->folders, NULL);
 	directories = g_strjoinv (",", (char **) bridge->folders->pdata);
 	g_key_file_set_string (bridge->index, "Icon Theme", "Name", theme);
-	g_key_file_set_string (bridge->index, "Icon Theme", "Comment", "[!] Icons for GNOME 2 programs");
+	g_key_file_set_string (bridge->index, "Icon Theme", "Comment", "Icons for GNOME 2 programs");
 	g_key_file_set_string (bridge->index, "Icon Theme", "Inherits", inherits);
 	g_key_file_set_string (bridge->index, "Icon Theme", "Directories", directories);
 	g_key_file_set_boolean (bridge->index, "Icon Theme", "Hidden", TRUE);
@@ -243,15 +243,15 @@ main (int argc, char **argv)
 
 	g_option_context_add_main_entries (context, options, NULL);
 	g_option_context_set_summary (context,
-		"[!] Makes the icon theme THEME usable for GNOME 2 programs and prints the name of the theme to choose.\n"
-		"[!] Run it again after THEME changes.");
+		"Makes the icon theme THEME usable for GNOME 2 programs and prints the name of the theme to choose.\n"
+		"Run it again after THEME changes.");
 	if (!g_option_context_parse (context, &argc, &argv, &error)) {
 		g_printerr ("%s\n", error->message);
 		return 2;
 	}
 	if (arguments == NULL || arguments[1] != NULL || *arguments[0] == '\0' || *arguments[0] == '.' ||
 	    strpbrk (arguments[0], "/,") != NULL) {
-		g_printerr ("[!] Give the name of one icon theme, such as breeze.\n");
+		g_printerr ("Give the name of one icon theme, such as breeze.\n");
 		return 2;
 	}
 	if (g_str_equal (arguments[0], "gnome") || g_str_equal (arguments[0], "hicolor") ||

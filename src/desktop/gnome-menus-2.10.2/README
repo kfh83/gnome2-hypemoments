@@ -25,12 +25,12 @@ with the subject "subscribe".
 Installation
 ============
 
-[!] Build and install gnome-menus with Meson:
+Build and install gnome-menus with Meson:
 
 	meson setup build --prefix=/opt/gnome-2.10
 	meson install -C build
 
-[!] With such a prefix, programs find the menus when XDG_CONFIG_DIRS
+With such a prefix, programs find the menus when XDG_CONFIG_DIRS
 contains /opt/gnome-2.10/etc/xdg and XDG_DATA_DIRS contains
 /opt/gnome-2.10/share.
 

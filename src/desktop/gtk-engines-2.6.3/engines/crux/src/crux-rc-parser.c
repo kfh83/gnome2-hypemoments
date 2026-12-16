@@ -222,13 +222,13 @@ read_line_from_file (char *filename)
 static void
 warn_palette_size (GScanner *scanner)
 {
-    g_scanner_warn (scanner, "[!] The palette of the crux engine has %d colors.", EAZEL_ENGINE_PALETTE_SIZE);
+    g_scanner_warn (scanner, "The palette of the crux engine has %d colors.", EAZEL_ENGINE_PALETTE_SIZE);
 }
 
 static void
 warn_palette_hole (GScanner *scanner, int index)
 {
-    g_scanner_warn (scanner, "[!] The palette has no color %d.", index);
+    g_scanner_warn (scanner, "The palette has no color %d.", index);
 }
 
 /* Returns -1 for an unknown symbol. */
@@ -715,7 +715,7 @@ parse_stock_stmt (GScanner *scanner, GtkSettings  *settings, eazel_theme_data *t
 	    stock = stock_index (scanner->value.v_string);
 	    if (stock < 0)
 	    {
-		g_scanner_warn (scanner, "[!] The crux engine has no image %s.", scanner->value.v_string);
+		g_scanner_warn (scanner, "The crux engine has no image %s.", scanner->value.v_string);
 		token = G_TOKEN_STRING;
 		goto out;
 	    }

@@ -231,7 +231,7 @@ get_volume_name (UDisksBlock *block)
 	}
 
 	size = g_format_size (udisks_block_get_size (block));
-	name = g_strdup_printf (_("[!] %s Volume"), size);
+	name = g_strdup_printf (_("%s Volume"), size);
 	g_free (size);
 	return name;
 }
@@ -375,7 +375,7 @@ update_disc_volume (GnomeVFSVolumeMonitor *volume_monitor, GnomeVFSDrive *drive,
 	volume->priv->unix_device = udisks_block_get_device_number (block);
 	volume->priv->activation_uri = uri;
 	volume->priv->display_name = _gnome_vfs_volume_monitor_uniquify_volume_name (
-		volume_monitor, is_audio ? _("Audio CD") : _("[!] Blank Disc"));
+		volume_monitor, is_audio ? _("Audio CD") : _("Blank Disc"));
 	volume->priv->icon = g_strdup (is_audio ? "gnome-dev-cdrom-audio"
 				       : get_volume_icon (udisks_drive, GNOME_VFS_DEVICE_TYPE_CDROM));
 	volume->priv->is_read_only = TRUE;
@@ -593,7 +593,7 @@ _gnome_vfs_udisks2_init (GnomeVFSVolumeMonitorDaemon *volume_monitor_daemon,
 
 	volume_monitor_daemon->udisks_client = udisks_client_new_sync (NULL, &error);
 	if (volume_monitor_daemon->udisks_client == NULL) {
-		g_message (_("[!] Cannot connect to UDisks2, so only mounted volumes and fstab drives are shown: %s"),
+		g_message (_("Cannot connect to UDisks2, so only mounted volumes and fstab drives are shown: %s"),
 			   error->message);
 		g_error_free (error);
 		return;

@@ -1,1 +1,1 @@
-option('sound', type: 'feature', value: 'enabled', description: '[!] Event sounds through libcanberra')
+option('sound', type: 'feature', value: 'enabled', description: 'Event sounds through libcanberra')

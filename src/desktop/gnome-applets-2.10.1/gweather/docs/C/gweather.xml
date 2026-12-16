@@ -236,7 +236,7 @@
        
       <!-- ==== End of Figure ======================================= -->
       <para>
-         [!] The <application>&applet;</application> downloads current weather reports and forecasts for locations in the United States from the U.S. National Weather Service (NWS). Forecasts for other locations come from MET Norway. You can use <application>&applet;</application> to display current weather information and weather forecasts on your computer.
+         The <application>&applet;</application> downloads current weather reports and forecasts for locations in the United States from the U.S. National Weather Service (NWS). Forecasts for other locations come from MET Norway. You can use <application>&applet;</application> to display current weather information and weather forecasts on your computer.
       </para>
       <note id="proxies-note-1">
          <para>
@@ -702,7 +702,7 @@
          <sect2 id="gweather-radar-map">
             <title>Radar Map</title>
             <para>
-               [!] By default, the <guilabel>Radar Map</guilabel> tabbed section is
+               By default, the <guilabel>Radar Map</guilabel> tabbed section is
 	       not displayed in the <guilabel>Forecast</guilabel> dialog.
 	       <application>&applet;</application> downloads the radar maps
 	       of the U.S. National Weather Service. If the radar map is not available,
@@ -712,7 +712,7 @@
 	     <orderedlist>
 		<listitem><para>Go to the <guilabel>Weather Preferences</guilabel> dialog by selecting <guilabel>Preferences</guilabel> in the right-click menu.</para></listitem>
  		<listitem><para>In the <guilabel>General</guilabel> tab, select the <guilabel>Enable radar map</guilabel> option. </para></listitem>
-		<listitem><para>[!] By default, <application>&applet;</application> downloads the radar maps of the U.S. National Weather Service. Select the <guilabel>Use custom address for radar map</guilabel> option to display radar maps from an alternative Internet address. You must type the address in the <guilabel>Address</guilabel> text box.</para></listitem>
+		<listitem><para>By default, <application>&applet;</application> downloads the radar maps of the U.S. National Weather Service. Select the <guilabel>Use custom address for radar map</guilabel> option to display radar maps from an alternative Internet address. You must type the address in the <guilabel>Address</guilabel> text box.</para></listitem>
 	      </orderedlist>
                      </para>
       </sect2>

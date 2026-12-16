@@ -750,7 +750,7 @@ stickynotes_save (void)
 		/* Replaces the file in one step, so that a crash keeps the old notes. */
 		xmlDocDumpFormatMemoryEnc(doc, &contents, &length, "UTF-8", 1);
 		if (!contents || !g_file_set_contents(file, (const gchar *) contents, length, &error)) {
-			g_warning(_("[!] Failed to save the notes in %s: %s"), file,
+			g_warning(_("Failed to save the notes in %s: %s"), file,
 				  error ? error->message : g_strerror (ENOMEM));
 			g_clear_error(&error);
 		}

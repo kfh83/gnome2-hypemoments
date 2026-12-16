@@ -18,8 +18,8 @@ def main():
 			document = pathlib.Path(folder) / f"{language}.xml"
 			document.write_text(DOCUMENT.format(language), encoding="utf-8")
 			result = subprocess.run(["xsltproc", stylesheet, document], cwd=folder, capture_output=True)
-			assert result.returncode == 0, f"[!] db2html failed for {language}: {result.stderr.decode()}"
-			assert quoted in result.stdout.decode(), f"[!] The {language} quote isn't {quoted}."
+			assert result.returncode == 0, f"db2html failed for {language}: {result.stderr.decode()}"
+			assert quoted in result.stdout.decode(), f"The {language} quote isn't {quoted}."
 
 
 if __name__ == "__main__":

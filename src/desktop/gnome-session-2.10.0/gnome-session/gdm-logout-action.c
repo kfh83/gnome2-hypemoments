@@ -272,7 +272,7 @@ gdm_init_protocol_connection (GdmProtocolData *data)
         }
 
         if (!gdm_owns_socket (data->fd)) {
-                g_warning ("[!] Another user owns %s.", GDM_PROTOCOL_SOCKET_PATH);
+                g_warning ("Another user owns %s.", GDM_PROTOCOL_SOCKET_PATH);
 		gdm_shutdown_protocol_connection (data);
                 return FALSE;
         }

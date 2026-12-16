@@ -186,7 +186,7 @@ clist_set_column_widths (GladeXML *xml, GtkWidget *w,
 	int width = strtol (pos, &end, 10);
 
 	if (end == pos) {
-	    g_warning ("[!] invalid column widths `%s'", value);
+	    g_warning ("invalid column widths `%s'", value);
 	    break;
 	}
 	pos = *end == ',' ? end + 1 : end;

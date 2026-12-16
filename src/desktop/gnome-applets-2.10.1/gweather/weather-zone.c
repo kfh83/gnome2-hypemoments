@@ -66,7 +66,7 @@ static void zone_forecast_received (const char *contents, gsize length, const ch
     if (contents)
         info->forecast = formatWeatherMsg (g_strdup (contents));
     else
-        g_warning (_("[!] Failed to get the forecast for %s: %s"), info->location->zone, reason);
+        g_warning (_("Failed to get the forecast for %s: %s"), info->location->zone, reason);
     requests_done_check (info);
 }
 

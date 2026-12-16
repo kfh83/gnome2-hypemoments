@@ -103,7 +103,7 @@ icon_theme_load (const char *name, GPtrArray *icon_folders, GError **error)
 		return NULL;
 	}
 	if (i == icon_folders->len) {
-		g_set_error (error, G_FILE_ERROR, G_FILE_ERROR_NOENT, "[!] No icon theme %s is installed.", name);
+		g_set_error (error, G_FILE_ERROR, G_FILE_ERROR_NOENT, "No icon theme %s is installed.", name);
 		icon_theme_free (theme);
 		return NULL;
 	}

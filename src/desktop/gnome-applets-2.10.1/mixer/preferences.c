@@ -106,7 +106,7 @@ gnome_volume_applet_preferences_init (GnomeVolumeAppletPreferences *prefs)
   box = gtk_vbox_new (FALSE, 6);
   gtk_container_set_border_width (GTK_CONTAINER (box), 5);
 
-  label = gtk_label_new (_("[!] Select the device to control."));
+  label = gtk_label_new (_("Select the device to control."));
   gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
   gtk_box_pack_start (GTK_BOX (box), label, FALSE, FALSE, 0);
   gtk_widget_show (label);
@@ -116,8 +116,8 @@ gnome_volume_applet_preferences_init (GnomeVolumeAppletPreferences *prefs)
   gtk_box_pack_start (GTK_BOX (box), prefs->optionmenu, FALSE, FALSE, 0);
   gtk_widget_show (prefs->optionmenu);
   /* in the order of MixerKind */
-  gtk_combo_box_append_text (GTK_COMBO_BOX (prefs->optionmenu), _("[!] Playback"));
-  gtk_combo_box_append_text (GTK_COMBO_BOX (prefs->optionmenu), _("[!] Recording"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (prefs->optionmenu), _("Playback"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (prefs->optionmenu), _("Recording"));
   g_signal_connect (prefs->optionmenu, "changed",
 		    G_CALLBACK (cb_dev_selected), prefs);
 
@@ -261,7 +261,7 @@ show_devices (GnomeVolumeAppletPreferences *prefs)
   if (!shows_devices (model, item)) {
     gtk_list_store_clear (store);
     gtk_list_store_insert_with_values (store, NULL, -1,
-				       COL_LABEL, _("[!] Default"),
+				       COL_LABEL, _("Default"),
 				       COL_NAME, "",
 				       -1);
     for (; item != NULL; item = item->next) {

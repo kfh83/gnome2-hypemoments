@@ -31,7 +31,7 @@ proxy_ready (GObject *source, GAsyncResult *result, gpointer data)
 	if (proxy)
 		*place = proxy;
 	else if (!g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
-		g_warning ("[!] Could not reach UPower: %s", error->message);
+		g_warning ("Could not reach UPower: %s", error->message);
 }
 
 void

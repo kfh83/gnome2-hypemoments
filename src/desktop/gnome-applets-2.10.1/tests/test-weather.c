@@ -95,9 +95,9 @@ test_metno (void)
 	/* A day is named by the six-hour period nearest to noon. Periods that don't start at 0, 6, 12 or 18 o'clock UTC
 	 * don't count, and a day without periods is left out.
 	 */
-	g_assert_cmpstr (info->forecast, ==, "[!] Forecast from MET Norway\n"
-	                 "\n[!] Monday: Overcast, 3\302\260C to 9\302\260C, 1.7 mm"
-	                 "\n[!] Tuesday: Clear Sky, -4\302\260C to 1\302\260C");
+	g_assert_cmpstr (info->forecast, ==, "Forecast from MET Norway\n"
+	                 "\nMonday: Overcast, 3\302\260C to 9\302\260C, 1.7 mm"
+	                 "\nTuesday: Clear Sky, -4\302\260C to 1\302\260C");
 	weather_info_free (info);
 }
 

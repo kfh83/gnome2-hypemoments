@@ -1,7 +1,7 @@
 GNOME-Applets
 =============
 
-[!] This package contains applets for use with the GNOME panel, so it requires
+This package contains applets for use with the GNOME panel, so it requires
 gnome-panel to be installed. To build all applets additional libraries may be
 needed.
 
@@ -15,20 +15,20 @@ You need at least:
 
     gnome-panel-2.10.0
     gail-1.8.0
-    [!] gtk+-2.24.0
-    [!] glib-2.68.0
-    [!] libgnomeui-2.8.0
+    gtk+-2.24.0
+    glib-2.68.0
+    libgnomeui-2.8.0
     gnome-vfs-2.8.0
     gconf-2.8.0
     scroll-keeper-0.1.4
     libglade-2.4.0
-    [!] libxklavier-5.0
+    libxklavier-5.0
     libwnck-2.10.0
     libgtop-2.10.0
-    [!] json-glib-1.0
-    [!] libpulse
+    json-glib-1.0
+    libpulse
 
-[!] When they run, the applets use UPower, NetworkManager, polkit and a
+When they run, the applets use UPower, NetworkManager, polkit and a
 PulseAudio or PipeWire sound server.
 
 

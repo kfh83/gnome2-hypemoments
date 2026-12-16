@@ -1,9 +1,9 @@
-[!] gnome-keyring gives programs a place to keep passwords and other secrets of the user.
+gnome-keyring gives programs a place to keep passwords and other secrets of the user.
 
-[!] It consists of the library libgnome-keyring. The library stores everything in the password service of the system, which programs reach over D-Bus as org.freedesktop.secrets. GNOME's current keyring provides that service.
+It consists of the library libgnome-keyring. The library stores everything in the password service of the system, which programs reach over D-Bus as org.freedesktop.secrets. GNOME's current keyring provides that service.
 
-[!] The service must support numbered items for a program to read, change or delete a single item. GNOME's keyring does.
+The service must support numbered items for a program to read, change or delete a single item. GNOME's keyring does.
 
-[!] Keyring files written by gnome-keyring 0.4 are not imported by this library.
+Keyring files written by gnome-keyring 0.4 are not imported by this library.
 
-[!] gnome_keyring_item_set_acl, gnome_keyring_item_get_acl and gnome_keyring_set_info are kept so that programs still build. They change nothing, because the service has no access lists and no timeouts that a program can set.
+gnome_keyring_item_set_acl, gnome_keyring_item_get_acl and gnome_keyring_set_info are kept so that programs still build. They change nothing, because the service has no access lists and no timeouts that a program can set.

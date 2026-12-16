@@ -138,7 +138,7 @@ python3-libxml2
 shared-mime-info
 # Services that gnome-vfs uses when they run
 # Services that the applets use when they run
-# [!] Sound previews in Nautilus
+# Sound previews in Nautilus
 # System services
 # Tests
 # The engine of the themes Smokey-Blue and Grand-Canyon

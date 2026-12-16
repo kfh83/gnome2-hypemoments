@@ -140,7 +140,7 @@ add_match (GtkWidget  *widget,
 
   regex = g_regex_new (pattern, G_REGEX_OPTIMIZE, 0, &error);
   if (regex == NULL)
-    g_error ("[!] The pattern \"%s\" is not valid: %s", pattern, error->message);
+    g_error ("The pattern \"%s\" is not valid: %s", pattern, error->message);
 
   tag_data = g_new0 (TagData, 1);
   tag_data->tag = vte_terminal_match_add_gregex (VTE_TERMINAL (widget), regex, 0);

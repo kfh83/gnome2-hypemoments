@@ -139,7 +139,7 @@ pixbuf_from_surface (cairo_surface_t *surface, GError **error)
 	gint32 height = cairo_image_surface_get_height (surface);
 	GdkPixbuf *pixbuf = gdk_pixbuf_new (GDK_COLORSPACE_RGB, TRUE, 8, width, height);
 	if (pixbuf == NULL) {
-		g_set_error_literal (error, RSVG_ERROR, RSVG_ERROR_FAILED, "[!] Not enough memory for the image");
+		g_set_error_literal (error, RSVG_ERROR, RSVG_ERROR_FAILED, "Not enough memory for the image");
 		return NULL;
 	}
 
@@ -183,13 +183,13 @@ render (RsvgHandle *handle, double document_width, double document_height, doubl
 	double surface_width = ceil (width);
 	double surface_height = ceil (height);
 	if (surface_width > G_MAXINT32 || surface_height > G_MAXINT32) {
-		g_set_error_literal (error, RSVG_ERROR, RSVG_ERROR_FAILED, "[!] The image is too large");
+		g_set_error_literal (error, RSVG_ERROR, RSVG_ERROR_FAILED, "The image is too large");
 		return NULL;
 	}
 	cairo_surface_t *surface = cairo_image_surface_create (CAIRO_FORMAT_ARGB32, (gint32) surface_width,
 							       (gint32) surface_height);
 	if (cairo_surface_status (surface) != CAIRO_STATUS_SUCCESS) {
-		g_set_error (error, RSVG_ERROR, RSVG_ERROR_FAILED, "[!] Can't make the image: %s",
+		g_set_error (error, RSVG_ERROR, RSVG_ERROR_FAILED, "Can't make the image: %s",
 			     cairo_status_to_string (cairo_surface_status (surface)));
 		cairo_surface_destroy (surface);
 		return NULL;

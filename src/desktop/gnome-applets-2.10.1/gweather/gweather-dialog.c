@@ -124,7 +124,7 @@ static void link_cb (GtkButton *button, gpointer data)
 
     address = g_strconcat (RADAR_PAGE_ADDRESS, gw_applet->gweather_pref.location->radar, "/standard", NULL);
     if (!gnome_url_show_on_screen (address, gtk_widget_get_screen (GTK_WIDGET (button)), &error)) {
-        g_warning (_("[!] Failed to open %s: %s"), address, error->message);
+        g_warning (_("Failed to open %s: %s"), address, error->message);
         g_error_free (error);
     }
     g_free (address);
@@ -529,9 +529,9 @@ void gweather_dialog_create (GWeatherApplet *gw_applet)
 
       /* The page belongs to the radar station of the location. */
       if (!gw_applet->gweather_pref.use_custom_radar_url && gw_applet->gweather_pref.location->has_radar) {
-          radar_link_btn = gtk_button_new_with_mnemonic (_("[!] _Visit the National Weather Service"));
-          set_access_namedesc (radar_link_btn, _("[!] Visit the National Weather Service"),
-                               _("[!] Click to see the radar map on the website of the National Weather Service"));
+          radar_link_btn = gtk_button_new_with_mnemonic (_("_Visit the National Weather Service"));
+          set_access_namedesc (radar_link_btn, _("Visit the National Weather Service"),
+                               _("Click to see the radar map on the website of the National Weather Service"));
           gtk_widget_set_size_request (radar_link_btn, 450, -1);
           gtk_widget_show (radar_link_btn);
           gtk_container_add (GTK_CONTAINER (radar_link_alignment), radar_link_btn);

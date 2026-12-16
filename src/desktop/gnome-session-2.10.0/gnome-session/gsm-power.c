@@ -44,5 +44,5 @@ gsm_power_request (GsmPowerAction action)
 		if (services[i]->supports (action) && services[i]->request (action))
 			return;
 
-	g_warning ("[!] No service of the system can %s the computer.", action == GSM_POWER_RESTART ? "restart" : "shut down");
+	g_warning ("No service of the system can %s the computer.", action == GSM_POWER_RESTART ? "restart" : "shut down");
 }

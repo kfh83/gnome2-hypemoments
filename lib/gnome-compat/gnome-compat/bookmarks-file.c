@@ -98,7 +98,7 @@ gnome_compat_bookmarks_write (const char *path, GList *bookmarks, GError **error
 	char *folder = g_path_get_dirname (path);
 	if (g_mkdir_with_parents (folder, 0700) != 0) {
 		int saved_errno = errno;
-		g_set_error (error, G_FILE_ERROR, g_file_error_from_errno (saved_errno), "[!] Can't create %s: %s",
+		g_set_error (error, G_FILE_ERROR, g_file_error_from_errno (saved_errno), "Can't create %s: %s",
 			     folder, g_strerror (saved_errno));
 	} else {
 		written = g_file_set_contents (path, contents->str, (gssize) contents->len, error);

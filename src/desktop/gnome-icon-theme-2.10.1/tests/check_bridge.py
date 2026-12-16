@@ -66,7 +66,7 @@ class BridgeTest(IconTest):
 			with self.subTest(arguments=arguments):
 				result = self.run_tool(*arguments)
 				self.assertEqual((result.returncode, result.stdout), (status, ""))
-				self.assertTrue(result.stderr.startswith("[!] "), result.stderr)
+				self.assertTrue(result.stderr.strip(), result.stderr)
 		self.assertFalse(self.user.exists())
 
 

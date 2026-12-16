@@ -68,7 +68,7 @@ read_sgml (const char *input_file, SkOutput output)
 	if (program == NULL)
 		program = g_find_program_in_path ("sgml2xml");
 	if (program == NULL) {
-		sk_message (output, SK_OUTPUT_DEFAULT, "(apply_stylesheets)", _("[!] Cannot read %s: the OpenSP program osx is not installed.\n"), input_file);
+		sk_message (output, SK_OUTPUT_DEFAULT, "(apply_stylesheets)", _("Cannot read %s: the OpenSP program osx is not installed.\n"), input_file);
 		g_free (doctype);
 		return NULL;
 	}
@@ -110,7 +110,7 @@ apply_stylesheet (xmlDocPtr doc, const SkTransform *transform, SkOutput output)
 
 	stylesheet = xsltParseStylesheetFile ((const xmlChar *) transform->stylesheet);
 	if (stylesheet == NULL) {
-		sk_message (output, SK_OUTPUT_DEFAULT, "(apply_stylesheets)", _("[!] Cannot read stylesheet file: %s\n"), transform->stylesheet);
+		sk_message (output, SK_OUTPUT_DEFAULT, "(apply_stylesheets)", _("Cannot read stylesheet file: %s\n"), transform->stylesheet);
 		return FALSE;
 	}
 
@@ -118,7 +118,7 @@ apply_stylesheet (xmlDocPtr doc, const SkTransform *transform, SkOutput output)
 	if (result != NULL)
 		saved = xsltSaveResultToFilename (transform->output, result, stylesheet, 0) >= 0;
 	if (!saved)
-		sk_message (output, SK_OUTPUT_DEFAULT, "(apply_stylesheets)", _("[!] Cannot write output file: %s\n"), transform->output);
+		sk_message (output, SK_OUTPUT_DEFAULT, "(apply_stylesheets)", _("Cannot write output file: %s\n"), transform->output);
 
 	xmlFreeDoc (result);
 	xsltFreeStylesheet (stylesheet);

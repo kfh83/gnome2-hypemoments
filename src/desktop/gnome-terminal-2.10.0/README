@@ -7,7 +7,7 @@ choosing a bugzilla component. ;-)
 Installation
 ===
 
-[!] Build and install gnome-terminal with Meson:
+Build and install gnome-terminal with Meson:
 
   meson setup build --prefix=/opt/gnome-2.10
   meson install -C build

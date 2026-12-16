@@ -68,7 +68,7 @@ def merge(parent, translations):
 		if not child.tag.startswith("_"):
 			continue
 		if len(child) > 0:
-			sys.exit(f"[!] <{child.tag}> holds other elements, so its text can't be translated.")
+			sys.exit(f"<{child.tag}> holds other elements, so its text can't be translated.")
 
 		child.tag = child.tag[1:]
 		child.text = " ".join((child.text or "").split())

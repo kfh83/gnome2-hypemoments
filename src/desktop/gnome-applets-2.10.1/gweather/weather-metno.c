@@ -78,7 +78,7 @@ static const gchar *symbol_text (const gchar *symbol)
 		cond.phenomenon = PHENOMENON_FOG;
 	else if (strcmp (rest, "sleet") == 0) {
 		g_free (name);
-		return _("[!] Sleet");
+		return _("Sleet");
 	}
 	g_free (name);
 
@@ -175,7 +175,7 @@ static gchar *metno_parse (const char *contents, gsize length, TempUnit unit)
 			if (!add_entry (json_read_element (series, (guint) i), days, &count))
 				break;
 
-		text = g_string_new (_("[!] Forecast from MET Norway"));
+		text = g_string_new (_("Forecast from MET Norway"));
 		g_string_append_c (text, '\n');
 	}
 
@@ -193,11 +193,11 @@ static gchar *metno_parse (const char *contents, gsize length, TempUnit unit)
 				/* Translators: the day, the weather, the lowest and highest temperatures and the
 				 * millimeters of rain or snow
 				 */
-				g_string_append_printf (text, _("[!] %s: %s, %s to %s, %.1f mm"), name,
+				g_string_append_printf (text, _("%s: %s, %s to %s, %.1f mm"), name,
 				                        symbol_text (day->symbol), low, high, day->precipitation);
 			else
 				/* Translators: the day, the weather and the lowest and highest temperatures */
-				g_string_append_printf (text, _("[!] %s: %s, %s to %s"), name, symbol_text (day->symbol),
+				g_string_append_printf (text, _("%s: %s, %s to %s"), name, symbol_text (day->symbol),
 				                        low, high);
 			g_free (high);
 			g_free (low);
@@ -218,9 +218,9 @@ static void metno_received (const char *contents, gsize length, const char *reas
 	if (contents) {
 		info->forecast = metno_parse (contents, length, info->applet->gweather_pref.temperature_unit);
 		if (!info->forecast)
-			g_warning (_("[!] The forecast for %s has an unknown form"), info->location->name);
+			g_warning (_("The forecast for %s has an unknown form"), info->location->name);
 	} else {
-		g_warning (_("[!] Failed to get the forecast for %s: %s"), info->location->name, reason);
+		g_warning (_("Failed to get the forecast for %s: %s"), info->location->name, reason);
 	}
 	requests_done_check (info);
 }

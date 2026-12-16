@@ -45,7 +45,7 @@ open_log (void)
 	log = g_fopen (sk_log_file, "a");
 	if (log == NULL) {
 		failed = TRUE;
-		g_printerr ("[!] Cannot write to log file: %s : %s\n", sk_log_file, g_strerror (errno));
+		g_printerr ("Cannot write to log file: %s : %s\n", sk_log_file, g_strerror (errno));
 	}
 
 	return log;

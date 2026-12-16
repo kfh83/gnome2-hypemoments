@@ -28,23 +28,23 @@ Requirements
 
 To compile this package, you must have:
 
- [!] GTK+ 2, version 2.24 or better
- [!] Meson, Ninja and a C compiler
+ GTK+ 2, version 2.24 or better
+ Meson, Ninja and a C compiler
 
 Installation
 ============
 
-[!] Build and install the package with:
+Build and install the package with:
 
  meson setup build --prefix=/opt/gnome-2.10
  ninja -C build
  meson install -C build
 
-[!] GTK+ finds the engines when the GTK_PATH environment variable names the folder gtk-2.0 below the library folder of the prefix. On 64-bit Debian that is:
+GTK+ finds the engines when the GTK_PATH environment variable names the folder gtk-2.0 below the library folder of the prefix. On 64-bit Debian that is:
 
  export GTK_PATH=/opt/gnome-2.10/lib/x86_64-linux-gnu/gtk-2.0
 
-[!] GTK+ looks for themes in ~/.themes. Link a theme from /opt/gnome-2.10/share/themes into that folder to use it.
+GTK+ looks for themes in ~/.themes. Link a theme from /opt/gnome-2.10/share/themes into that folder to use it.
 
 Purpose
 =======

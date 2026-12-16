@@ -124,7 +124,7 @@ main (int argc, char **argv)
 	if (saved)
 		g_print ("%s\n", path);
 	else
-		sk_message (output, SK_OUTPUT_DEFAULT, ORIGIN, _("[!] Cannot write the temporary file %s\n"), path);
+		sk_message (output, SK_OUTPUT_DEFAULT, ORIGIN, _("Cannot write the temporary file %s\n"), path);
 
 	g_free (path);
 	g_free (dir);

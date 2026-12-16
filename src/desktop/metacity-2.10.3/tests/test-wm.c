@@ -54,7 +54,7 @@ wm_start (Wm *wm)
 	while (!wm_check_is_set (wm->display)) {
 		if (g_get_monotonic_time () >= end) {
 			g_autofree char *errors = wm_stop (wm);
-			g_error ("[!] Metacity didn't manage the screen. It wrote:\n%s", errors);
+			g_error ("Metacity didn't manage the screen. It wrote:\n%s", errors);
 		}
 		g_usleep (10000);
 	}
@@ -220,7 +220,7 @@ main (int argc, char **argv)
 	g_test_init (&argc, &argv, NULL);
 	/* The GConf runner gives the test a private, temporary home folder, which install_theme writes into. */
 	if (!g_getenv ("GCONF_DEFAULT_SOURCE_PATH"))
-		g_error ("[!] Run this test with run-with-gconfd.");
+		g_error ("Run this test with run-with-gconfd.");
 	install_theme ();
 
 	g_test_add_func ("/wm/frames-normal-window", test_frames_normal_window);

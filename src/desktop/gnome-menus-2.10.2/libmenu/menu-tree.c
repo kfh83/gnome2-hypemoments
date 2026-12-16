@@ -1163,7 +1163,7 @@ load_merge_file (MenuTree       *tree,
 
   if (g_slist_find_custom (tree->loading, canonical, (GCompareFunc) strcmp) != NULL)
     {
-      g_warning ("[!] Not merging \"%s\", because it is being merged already. The menu files merge each other in a loop.",
+      g_warning ("Not merging \"%s\", because it is being merged already. The menu files merge each other in a loop.",
                  canonical);
       g_free (canonical);
       return FALSE;

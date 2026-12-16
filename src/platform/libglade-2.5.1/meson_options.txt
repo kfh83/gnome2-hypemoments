@@ -1,1 +1,1 @@
-option('trace', type: 'boolean', value: true, description: '[!] Let LIBGLADE_DEBUG turn on messages about parsing and building')
+option('trace', type: 'boolean', value: true, description: 'Let LIBGLADE_DEBUG turn on messages about parsing and building')

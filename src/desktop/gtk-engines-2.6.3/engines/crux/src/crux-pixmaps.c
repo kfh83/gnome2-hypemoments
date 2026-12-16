@@ -331,7 +331,7 @@ load_image (const char *file)
 
     if (pixbuf == NULL)
     {
-	g_warning ("[!] The theme's image can't be loaded: %s", error->message);
+	g_warning ("The theme's image can't be loaded: %s", error->message);
 	g_error_free (error);
     }
     return pixbuf;

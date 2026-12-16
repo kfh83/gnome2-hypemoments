@@ -12,7 +12,7 @@ from support.daemon import daemons
 from support.vfs import VfsTest
 
 # GLib puts a no-break space in a size.
-UNNAMED = "[!] 4.0\u00a0GB Volume"
+UNNAMED = "4.0\u00a0GB Volume"
 CDROM, HARDDRIVE, AUDIO_CD = 4, 3, 1
 
 Drive = collections.namedtuple("Drive", "name device icon uri type visible")

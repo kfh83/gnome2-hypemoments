@@ -104,7 +104,7 @@ sk_uninstall (const char *omf_name, const char *database_dir, SkOutput output)
 	}
 
 	if (g_hash_table_size (ids) > 0 && !sk_docs_write (database_dir, docs))
-		sk_message (output, SK_OUTPUT_DEFAULT, "(uninstall)", _("[!] Cannot write to the database: %s\n"), database_dir);
+		sk_message (output, SK_OUTPUT_DEFAULT, "(uninstall)", _("Cannot write to the database: %s\n"), database_dir);
 
 	g_hash_table_unref (locales);
 	g_hash_table_unref (ids);

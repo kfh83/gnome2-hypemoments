@@ -114,11 +114,11 @@ password, however, there is a convenience function that can be used instead:
 In this example, list is a GList containing GnomeKeyringNetworkPasswordData
 entries.
 
-[!] The search looks through the passwords on every keyring. The library gathers a list of all of the items
+The search looks through the passwords on every keyring. The library gathers a list of all of the items
 (passwords) that match the specified criteria. The returned list can contain
 several matches, for instance {server=foo, user=bar} and {server=foo}.
 
-[!] The items with the fewest attributes besides the ones searched for come
+The items with the fewest attributes besides the ones searched for come
 first.
 
 This is so that you can for instance have two passwords on the same
@@ -126,7 +126,7 @@ machine, but say on different ports, and one is the default port (not
 set). Then just querying for the server will give you the one without
 the additional port.
 
-[!] If a match is in a locked keyring, the user is asked to unlock it. Items in
+If a match is in a locked keyring, the user is asked to unlock it. Items in
 keyrings that stay locked are not returned. Any application of the user can read
 the items of an unlocked keyring.
 

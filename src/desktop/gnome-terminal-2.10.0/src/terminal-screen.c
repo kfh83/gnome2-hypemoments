@@ -1721,7 +1721,7 @@ terminal_screen_get_working_dir (TerminalScreen *screen)
                   g_free (screen->priv->working_dir);
                   screen->priv->working_dir = g_get_current_dir ();
                   if (chdir (cwd) != 0)
-                    g_warning ("[!] Could not return to the folder %s", cwd);
+                    g_warning ("Could not return to the folder %s", cwd);
                 }
               g_free (cwd);
             }

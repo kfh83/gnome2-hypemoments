@@ -170,7 +170,7 @@ get_client_context (void)
 #endif
 			SSL_CTX_set_verify (context, SSL_VERIFY_PEER, NULL);
 			if (SSL_CTX_set_default_verify_paths (context) != 1)
-				g_warning (_("[!] Cannot read the system's list of trusted certificates."));
+				g_warning (_("Cannot read the system's list of trusted certificates."));
 		}
 		g_once_init_leave (&initialized, 1);
 	}
@@ -333,9 +333,9 @@ _gnome_vfs_ssl_create_for_host (GnomeVFSSSL **handle_return,
 				SSL_get_verify_result (ssl->private->ssl));
 
 			if (host != NULL)
-				g_warning (_("[!] The certificate of %s is not trusted: %s"), host, reason);
+				g_warning (_("The certificate of %s is not trusted: %s"), host, reason);
 			else
-				g_warning (_("[!] The server's certificate is not trusted: %s"), reason);
+				g_warning (_("The server's certificate is not trusted: %s"), reason);
 		}
 
 	retry_shutdown:

@@ -38,7 +38,7 @@ call (const char *method, GVariant *arguments, const GVariantType *reply_type)
 					     method, arguments, reply_type,
 					     G_DBUS_CALL_FLAGS_NONE, TIMEOUT, NULL, &error);
 	if (reply == NULL && !g_error_matches (error, G_DBUS_ERROR, G_DBUS_ERROR_SERVICE_UNKNOWN))
-		g_warning ("[!] The login manager failed at %s: %s", method, error->message);
+		g_warning ("The login manager failed at %s: %s", method, error->message);
 
 	return reply;
 }

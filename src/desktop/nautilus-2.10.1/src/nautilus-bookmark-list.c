@@ -486,11 +486,11 @@ import_nautilus_bookmarks (void)
 	if (gnome_compat_bookmarks_write (path, entries, &error)) {
 		imported_path = g_strconcat (old_path, ".imported", NULL);
 		if (g_rename (old_path, imported_path) != 0) {
-			g_warning ("[!] Can't rename %s to %s: %s", old_path, imported_path, g_strerror (errno));
+			g_warning ("Can't rename %s to %s: %s", old_path, imported_path, g_strerror (errno));
 		}
 		g_free (imported_path);
 	} else {
-		g_warning ("[!] Can't bring the bookmarks of %s over to %s: %s", old_path, path, error->message);
+		g_warning ("Can't bring the bookmarks of %s over to %s: %s", old_path, path, error->message);
 		g_error_free (error);
 	}
 	g_list_free_full (entries, (GDestroyNotify) gnome_compat_bookmark_free);
@@ -584,7 +584,7 @@ nautilus_bookmark_list_save_file (NautilusBookmarkList *bookmarks)
 	entries = get_file_entries (bookmarks);
 	error = NULL;
 	if (!gnome_compat_bookmarks_write (bookmarks->file_path, entries, &error)) {
-		g_warning ("[!] Can't save the bookmarks: %s", error->message);
+		g_warning ("Can't save the bookmarks: %s", error->message);
 		g_error_free (error);
 	}
 	g_list_free_full (entries, (GDestroyNotify) gnome_compat_bookmark_free);

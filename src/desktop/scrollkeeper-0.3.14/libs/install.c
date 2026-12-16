@@ -190,13 +190,13 @@ add_to_content_list (const char *path, const xmlNode *resource, const DocEntry *
 			if (section != NULL)
 				add_to_section (section, entry, extended && toc != NULL ? xmlDocGetRootElement (toc) : NULL);
 			else if (!extended)
-				sk_message (output, SK_OUTPUT_VERBOSE, "(install)", _("[!] %s: unknown category: %s\n"), entry->omf_name, (const char *) category);
+				sk_message (output, SK_OUTPUT_VERBOSE, "(install)", _("%s: unknown category: %s\n"), entry->omf_name, (const char *) category);
 			xmlFree (category);
 		}
 
 		saved = xmlSaveFile (path, list) >= 0;
 		if (!saved)
-			sk_message (output, SK_OUTPUT_DEFAULT, "(install)", _("[!] Cannot write content list file: %s\n"), path);
+			sk_message (output, SK_OUTPUT_DEFAULT, "(install)", _("Cannot write content list file: %s\n"), path);
 	}
 
 	xmlFreeDoc (list);
@@ -247,7 +247,7 @@ install_resource (xmlNodePtr resource, const char *omf_name, const char *databas
 	entry.title = title != NULL ? (char *) xmlNodeGetContent (title) : NULL;
 
 	if (locale == NULL) {
-		sk_message (output, SK_OUTPUT_VERBOSE, "(install)", _("[!] %s: cannot be listed under the language: %s\n"), omf_name, language != NULL ? language : "");
+		sk_message (output, SK_OUTPUT_VERBOSE, "(install)", _("%s: cannot be listed under the language: %s\n"), omf_name, language != NULL ? language : "");
 		installed = TRUE;
 		goto done;
 	}
@@ -257,7 +257,7 @@ install_resource (xmlNodePtr resource, const char *omf_name, const char *databas
 
 	entry.id = sk_docs_add (database_dir, omf_name, entry.url, locale);
 	if (entry.id < 0) {
-		sk_message (output, SK_OUTPUT_DEFAULT, "(install)", _("[!] Cannot write to the database: %s\n"), database_dir);
+		sk_message (output, SK_OUTPUT_DEFAULT, "(install)", _("Cannot write to the database: %s\n"), database_dir);
 		goto done;
 	}
 
@@ -266,7 +266,7 @@ install_resource (xmlNodePtr resource, const char *omf_name, const char *databas
 
 	installed = TRUE;
 	if (entry.series_id == NULL) {
-		sk_message (output, SK_OUTPUT_VERBOSE, "(install)", _("[!] %s: not listed, because it has no series id\n"), omf_name);
+		sk_message (output, SK_OUTPUT_VERBOSE, "(install)", _("%s: not listed, because it has no series id\n"), omf_name);
 		goto done;
 	}
 

@@ -17,7 +17,7 @@ static void radar_received (const char *contents, gsize length, const char *reas
 
     info->radar_download = NULL;
     if (!contents) {
-        g_warning (_("[!] Failed to get the radar map: %s"), reason);
+        g_warning (_("Failed to get the radar map: %s"), reason);
         requests_done_check (info);
         return;
     }
@@ -29,7 +29,7 @@ static void radar_received (const char *contents, gsize length, const char *reas
         info->radar = g_object_ref (gdk_pixbuf_loader_get_animation (loader));
         G_GNUC_END_IGNORE_DEPRECATIONS
     } else {
-        g_warning (_("[!] Failed to read the radar map: %s"), error->message);
+        g_warning (_("Failed to read the radar map: %s"), error->message);
         g_error_free (error);
         gdk_pixbuf_loader_close (loader, NULL);
     }

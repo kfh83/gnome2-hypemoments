@@ -51,7 +51,7 @@ write_setting (guint32 cpu, const char *setting, const char *value, GError **err
 		const gint32 reason = errno;
 
 		g_set_error (error, G_IO_ERROR, g_io_error_from_errno (reason),
-		             "[!] Could not open %s: %s", path, g_strerror (reason));
+		             "Could not open %s: %s", path, g_strerror (reason));
 		return FALSE;
 	}
 
@@ -59,7 +59,7 @@ write_setting (guint32 cpu, const char *setting, const char *value, GError **err
 	if (g_output_stream_write (stream, value, strlen (value), NULL, error) >= 0)
 		return TRUE;
 
-	g_prefix_error (error, "[!] Could not write to %s: ", path);
+	g_prefix_error (error, "Could not write to %s: ", path);
 	return FALSE;
 }
 
@@ -84,7 +84,7 @@ cpufreq_set_governor (guint32 cpu, const char *governor, GError **error)
 	governors = g_strsplit (text, " ", -1);
 	if (!g_strv_contains ((const char *const *) governors, governor)) {
 		g_set_error (error, G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
-		             "[!] The processor has no governor named \"%s\". It offers: %s", governor, text);
+		             "The processor has no governor named \"%s\". It offers: %s", governor, text);
 		return FALSE;
 	}
 

@@ -334,7 +334,7 @@ main (int argc, char **argv)
 	gconf_error = NULL;
 	/*GSwitchItInstallGlibLogAppender(  );*/
 	if (GSwitchItGetEngine () == NULL) {
-		g_warning ("[!] The X server doesn't support the keyboard extension XKB");
+		g_warning ("The X server doesn't support the keyboard extension XKB");
 		return 1;
 	}
 	GSwitchItGetRegistry ();

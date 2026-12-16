@@ -451,7 +451,7 @@ static void metar_received (const char *contents, gsize length, const char *reas
     info->metar_download = NULL;
 
     if (contents == NULL) {
-        g_warning (_("[!] Failed to get the weather report for %s: %s"), code, reason);
+        g_warning (_("Failed to get the weather report for %s: %s"), code, reason);
         requests_done_check (info);
         return;
     }

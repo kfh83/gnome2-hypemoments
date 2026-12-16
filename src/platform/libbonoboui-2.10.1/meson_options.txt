@@ -1,2 +1,2 @@
 option('trace', type: 'boolean', value: false,
-	description: '[!] Print what controls, frames and the UI engine do to standard error')
+	description: 'Print what controls, frames and the UI engine do to standard error')

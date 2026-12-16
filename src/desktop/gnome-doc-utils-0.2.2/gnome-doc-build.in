@@ -30,7 +30,7 @@ def run(command, **options):
 	"""Runs a command and returns its output, or ends with its error."""
 	result = subprocess.run(command, stdout=subprocess.PIPE, **options)
 	if result.returncode != 0:
-		sys.exit(f"[!] {command[0]} failed with status {result.returncode}: {' '.join(map(str, command))}")
+		sys.exit(f"{command[0]} failed with status {result.returncode}: {' '.join(map(str, command))}")
 	return result.stdout
 
 
@@ -56,11 +56,11 @@ def public_id(document):
 			if match:
 				return match.group(1)
 			break
-	sys.exit(f"[!] {document} has no public document type, which its OMF file needs.")
+	sys.exit(f"{document} has no public document type, which its OMF file needs.")
 
 
 def main():
-	parser = argparse.ArgumentParser(description="[!] Builds a DocBook manual for installing, as gnome-doc-utils.make does.")
+	parser = argparse.ArgumentParser(description="Builds a DocBook manual for installing, as gnome-doc-utils.make does.")
 	parser.add_argument("--module", required=True)
 	parser.add_argument("--source", required=True, type=pathlib.Path)
 	parser.add_argument("--output", required=True, type=pathlib.Path)

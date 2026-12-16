@@ -22,7 +22,7 @@ def main():
 		with os.fdopen(read_end) as pipe:
 			display = pipe.readline().strip()
 		if not display:
-			sys.exit("[!] Xvfb didn't start. Install xvfb.")
+			sys.exit("Xvfb didn't start. Install xvfb.")
 
 		# The user's theme and GTK modules would change the results, and the programs must not join the user's session.
 		environment = os.environ | {"DISPLAY": f":{display}", "NO_AT_BRIDGE": "1", "GTK2_RC_FILES": ""}

@@ -361,7 +361,7 @@ gnome_trigger_do_command(GnomeTrigger* t,
       execv(t->u.command, argv);
       _exit(127);
     } else
-      g_warning("[!] Couldn't start %s: %s", t->u.command, g_strerror(errno));
+      g_warning("Couldn't start %s: %s", t->u.command, g_strerror(errno));
   }
   
   g_free(argv);

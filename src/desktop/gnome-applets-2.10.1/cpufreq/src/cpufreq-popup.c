@@ -107,7 +107,7 @@ cpufreq_popup_frequency_set (GObject *source, GAsyncResult *result, gpointer gda
 
 	   if (!reply) {
 			 g_dbus_error_strip_remote_error (error);
-			 cpufreq_applet_display_error (_("[!] Could not change the processor's speed"), error->message);
+			 cpufreq_applet_display_error (_("Could not change the processor's speed"), error->message);
 	   }
 }
 
@@ -119,7 +119,7 @@ cpufreq_popup_set_frequency (GtkWidget *widget, gpointer gdata)
 	   g_autoptr (GDBusConnection) bus = g_bus_get_sync (G_BUS_TYPE_SYSTEM, NULL, &error);
 
 	   if (!bus) {
-			 cpufreq_applet_display_error (_("[!] Could not change the processor's speed"), error->message);
+			 cpufreq_applet_display_error (_("Could not change the processor's speed"), error->message);
 			 return;
 	   }
 

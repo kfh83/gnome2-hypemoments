@@ -1,20 +1,20 @@
-[!] ScrollKeeper is a catalog of the manuals on a system. Programs register their manuals with it, and help browsers such as Yelp read the list from it.
+ScrollKeeper is a catalog of the manuals on a system. Programs register their manuals with it, and help browsers such as Yelp read the list from it.
 
-[!] Build and test
+Build and test
 ------------------
-[!] From the top of the GNOME 2.10 tree, build everything as docs/debian-13.md says. To build ScrollKeeper alone, run:
+From the top of the GNOME 2.10 tree, build everything as docs/debian-13.md says. To build ScrollKeeper alone, run:
 
     meson setup build --prefix=/opt/gnome-2.10
     ninja -C build
     meson test -C build
     sudo meson install -C build
 
-[!] Installing registers every manual that is in place. A package built with DESTDIR has to run scrollkeeper-rebuilddb after it is installed.
+Installing registers every manual that is in place. A package built with DESTDIR has to run scrollkeeper-rebuilddb after it is installed.
 
-[!] Build options
+Build options
 -----------------
-[!] -Domfdirs= sets the directories to search for OMF files, separated by colons. It can be changed later in etc/scrollkeeper.conf below the prefix.
+-Domfdirs= sets the directories to search for OMF files, separated by colons. It can be changed later in etc/scrollkeeper.conf below the prefix.
 
-[!] Finding out why a manual is missing
+Finding out why a manual is missing
 ---------------------------------------
-[!] Run "scrollkeeper-update -v", or read var/log/scrollkeeper.log below the prefix.
+Run "scrollkeeper-update -v", or read var/log/scrollkeeper.log below the prefix.

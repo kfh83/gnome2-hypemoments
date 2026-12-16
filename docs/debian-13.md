@@ -12,9 +12,9 @@ Then download, verify and extract the upstream sources. A git checkout already h
 python3 tools/fetch_sources.py
 ```
 
-## [!] Build and test
+## Build and test
 
-[!] Build everything with Clang, then run the tests:
+Build everything with Clang, then run the tests:
 
 ```sh
 meson setup build --native-file meson/clang.ini
@@ -36,14 +36,14 @@ Or configure non-interactively from a preset:
 ./configure --preset desktop --enable epiphany --setup
 ```
 
-[!] Install the desktop into `/usr/local` and let the linker find the new libraries after the install:
+Install the desktop into `/usr/local` and let the linker find the new libraries after the install:
 
 ```sh
 sudo meson install -C build
 sudo ldconfig
 ```
 
-[!] To install into `/opt/gnome-2.10` instead, set the prefix before the build:
+To install into `/opt/gnome-2.10` instead, set the prefix before the build:
 
 ```sh
 meson configure build -Dprefix=/opt/gnome-2.10
@@ -51,37 +51,37 @@ ninja -C build
 sudo meson install -C build
 ```
 
-[!] Programs in `/usr/local/bin` run in place of Debian's programs with the same name.
+Programs in `/usr/local/bin` run in place of Debian's programs with the same name.
 
-[!] The CPU frequency applet changes the processor's speed only in `/usr` or `/usr/local`, because the system bus and polkit look for its service only there.
+The CPU frequency applet changes the processor's speed only in `/usr` or `/usr/local`, because the system bus and polkit look for its service only there.
 
-## [!] Try the panel in a window
+## Try the panel in a window
 
-[!] Xephyr shows a second X display in a window. Install it with:
+Xephyr shows a second X display in a window. Install it with:
 
 ```sh
 sudo apt install xserver-xephyr
 ```
 
-## [!] Log in to the desktop
+## Log in to the desktop
 
-[!] The login screen lists the installed desktop as "GNOME 2.10". Login screens don't look for sessions in `/opt`, so an installation there needs a link:
+The login screen lists the installed desktop as "GNOME 2.10". Login screens don't look for sessions in `/opt`, so an installation there needs a link:
 
 ```sh
 sudo mkdir -p /usr/local/share/xsessions
 sudo ln -s /opt/gnome-2.10/share/xsessions/gnome-2.10.desktop /usr/local/share/xsessions/
 ```
 
-## [!] Modern icon themes
+## Modern icon themes
 
-[!] GNOME 2.10 programs ask for other icon names than modern themes have. Make a modern theme such as Breeze usable for them with this command. It prints the name of the icon theme to choose:
+GNOME 2.10 programs ask for other icon names than modern themes have. Make a modern theme such as Breeze usable for them with this command. It prints the name of the icon theme to choose:
 
 ```sh
 gnome-icon-theme-bridge breeze
 ```
 
-[!] Run it again after an update of the theme.
+Run it again after an update of the theme.
 
-## [!] System libraries
+## System libraries
 
-[!] The desktop uses Debian's own GLib, GTK 2, libxml2, libpng and other libraries wherever Debian 13 has them. Only the components Debian lacks are built from `src/`.
+The desktop uses Debian's own GLib, GTK 2, libxml2, libpng and other libraries wherever Debian 13 has them. Only the components Debian lacks are built from `src/`.

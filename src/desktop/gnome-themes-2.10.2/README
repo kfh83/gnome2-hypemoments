@@ -1,13 +1,13 @@
 Building
 --------
 
-[!] Build and install the themes with Meson:
+Build and install the themes with Meson:
 
  meson setup build --prefix=/opt/gnome-2.10
  ninja -C build
  meson install -C build
 
-[!] The themes Smokey-Blue and Grand-Canyon need the pixmap engine of GTK+ 2.
+The themes Smokey-Blue and Grand-Canyon need the pixmap engine of GTK+ 2.
 
 ==========================================================================
 NOTE: The remainder of this README applies only to the 7 accessibility 
@@ -27,30 +27,30 @@ The 'gnome' theme is in the gnome-icon-theme module, and has to be built and ins
 1. Editing the gtkrc files
 --------------------------
 
-[!] Each accessibility theme has a gtk-2.0/gtkrc.in file. The build replaces the names between @ signs in it: the stock icon parts come from the files common/*.rc, which all the themes share.
+Each accessibility theme has a gtk-2.0/gtkrc.in file. The build replaces the names between @ signs in it: the stock icon parts come from the files common/*.rc, which all the themes share.
 
 
 2. Adding new icons
 -------------------
 
-[!] To add a stock icon to all themes:
+To add a stock icon to all themes:
 
-[!] - Add the line that the themes need to the right common/*.rc file.
-[!] - Add the icon file, with the same name, to every <theme>/pixmaps/ directory.
+- Add the line that the themes need to the right common/*.rc file.
+- Add the icon file, with the same name, to every <theme>/pixmaps/ directory.
 
-[!] To add an icon that is found by its name, put the file into <theme>/icons/48x48/<category>/. The index.theme file of the theme has to name the directory. In the high contrast themes, symlinks.dat gives an icon more names.
+To add an icon that is found by its name, put the file into <theme>/icons/48x48/<category>/. The index.theme file of the theme has to name the directory. In the high contrast themes, symlinks.dat gives an icon more names.
 
 
 3. Changing icon sizes
 ----------------------
 
-[!] The icon sizes and fonts of all the LargePrint themes are in meson.build.
+The icon sizes and fonts of all the LargePrint themes are in meson.build.
 
 
 4.  Changing colours
 --------------------
 
-To change the colours in a particular theme, [!] edit its <themename>/gtk-2.0/gtkrc.in file.
+To change the colours in a particular theme, edit its <themename>/gtk-2.0/gtkrc.in file.
 
 
 5. Switching icon themes

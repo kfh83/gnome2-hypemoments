@@ -93,7 +93,7 @@ class ThemeTest(EngineTest):
 	def test_crux_palette(self):
 		for name, color in (("hole", "<2>"), ("outside", "<9>")):
 			self.add_theme(name, "crux-engine", f"gradient[NORMAL] = {color}\n")
-			self.assertIn("[!]", self.draw(name)[1])
+			self.assertIn("palette", self.draw(name)[1])
 
 	def test_broken_options(self):
 		"""A mistake in a theme leaves a message, and the program keeps running."""

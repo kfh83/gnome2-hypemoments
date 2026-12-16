@@ -196,7 +196,7 @@ manager_ready (GObject *source, GAsyncResult *result, gpointer data)
 
 	if (!manager) {
 		if (!g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
-			g_warning ("[!] Could not reach NetworkManager: %s", error->message);
+			g_warning ("Could not reach NetworkManager: %s", error->message);
 		return;
 	}
 

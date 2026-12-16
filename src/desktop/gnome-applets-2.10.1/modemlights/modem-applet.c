@@ -311,7 +311,7 @@ on_dial_up_failed (DialUp *dial_up, const gchar *reason, ModemApplet *applet)
 
   priv->requested = FALSE;
   update_report_window (applet);
-  show_error (applet, _("[!] Could not change the connection"), reason);
+  show_error (applet, _("Could not change the connection"), reason);
 }
 
 static gboolean

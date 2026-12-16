@@ -85,7 +85,7 @@ authorization_checked (GObject *source, GAsyncResult *result, gpointer data)
 
 	if (reply && !authorized)
 		g_dbus_method_invocation_return_error_literal (call, G_DBUS_ERROR, G_DBUS_ERROR_ACCESS_DENIED,
-		                                               "[!] You aren't allowed to change the processor's speed.");
+		                                               "You aren't allowed to change the processor's speed.");
 	else if (reply && carry_out (call, &error))
 		g_dbus_method_invocation_return_value (call, NULL);
 	else
@@ -129,7 +129,7 @@ bus_acquired (GDBusConnection *connection, const char *name, gpointer data)
 static void
 name_lost (GDBusConnection *connection, const char *name, gpointer data)
 {
-	g_printerr ("[!] Could not own the name %s on the system bus.\n", name);
+	g_printerr ("Could not own the name %s on the system bus.\n", name);
 	failed = TRUE;
 	g_main_loop_quit (loop);
 }
