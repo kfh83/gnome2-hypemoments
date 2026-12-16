@@ -1,4 +1,6 @@
 /tarballs/
 /build/
 /src/desktop/mozilla-1.7.13-source/
+/.config
+/.config.old
 __pycache__/

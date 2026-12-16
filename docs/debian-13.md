@@ -22,6 +22,20 @@ ninja -C build
 meson test -C build
 ```
 
+To select specific components or start from a preset instead of building all 72 subprojects, run the interactive configuration tool:
+
+```sh
+./configure
+```
+
+Or configure non-interactively from a preset:
+
+```sh
+./configure --list-presets
+./configure --preset minimal --prefix /opt/gnome-2.10 --setup
+./configure --preset desktop --enable epiphany --setup
+```
+
 [!] Install the desktop into `/opt/gnome-2.10`:
 
 ```sh

@@ -16,7 +16,7 @@ meson.override_find_program('install-schemas', files('tools/install_schemas.py')
 
 # Each entry under subprojects/ links to a component in src/, or to a library of this project in lib/. A component
 # comes after the ones it uses.
-foreach component : [
+all_components = [
 	'gnome-compat',
 	'ORBit2',
 	'GConf',
@@ -90,5 +90,27 @@ foreach component : [
 	'ximian-connector',
 	'epiphany',
 ]
-	subproject(component)
+
+requested_components = get_option('components')
+if 'all' in requested_components
+	enabled_components = all_components
+else
+	enabled_components = []
+	foreach component : all_components
+		if component in requested_components
+			enabled_components += component
+		endif
+	endforeach
+endif
+
+foreach component : enabled_components
+	if component == 'gnome-panel' and 'evolution-data-server' not in enabled_components
+		subproject(component, default_options: ['eds=disabled'])
+	else
+		subproject(component)
+	endif
 endforeach
+
+summary({
+	'Enabled components': '@0@ / @1@'.format(enabled_components.length(), all_components.length()),
+}, section: 'GNOME 2.10 Configuration')
