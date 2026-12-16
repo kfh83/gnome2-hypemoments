@@ -11,7 +11,8 @@ moz_libdir = sys.argv[2]
 prefix = sys.argv[3]
 env = os.environ.copy()
 destdir = env.get("DESTDIR", "")
-cmd = ["gmake", "install"]
+make_cmd = shutil.which("gmake") or "make"
+cmd = [make_cmd, "install"]
 if destdir:
     cmd.append(f"DESTDIR={destdir}")
 subprocess.check_call(cmd, cwd=obj_dir, env=env)
@@ -24,9 +25,12 @@ if icon_src.exists():
     shutil.copy2(icon_src, pixmaps_dir / "mozilla.xpm")
 
 regxpcom = installed_dir / "regxpcom"
-if regxpcom.exists():
+if not destdir and regxpcom.exists():
     reg_env = env.copy()
-    reg_env["LD_LIBRARY_PATH"] = str(installed_dir)
+    ld_parts = [str(installed_dir), str(pathlib.Path(prefix) / "lib")]
+    if env.get("LD_LIBRARY_PATH"):
+        ld_parts.append(env["LD_LIBRARY_PATH"])
+    reg_env["LD_LIBRARY_PATH"] = ":".join(ld_parts)
     reg_env["MOZILLA_FIVE_HOME"] = str(installed_dir)
     reg_env.pop("ASAN_OPTIONS", None)
     reg_env.pop("UBSAN_OPTIONS", None)
