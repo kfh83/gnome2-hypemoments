@@ -39,6 +39,7 @@ glib_dep = [
 	dependency('glib-2.0', version: '>= 2.68'),
 	dependency('gobject-2.0'),
 ]
+gio_dep = dependency('gio-2.0', version: '>= 2.68')
 gtk_dep = dependency('gtk+-2.0', version: '>= 2.24', include_type: 'system')
 x11_dep = dependency('x11')
 orbit_dep = dependency('ORBit-2.0', version: '>= 2.4.0')

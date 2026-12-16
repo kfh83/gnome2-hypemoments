@@ -35,6 +35,7 @@
 #include "eggtraymanager.h"
 #include "fixedtip.h"
 #include "obox.h"
+#include "sni-manager.h"
 
 #ifndef _
 #define _(x) gettext(x)
@@ -45,6 +46,7 @@
 #endif
 
 static EggTrayManager *tray_manager = NULL;
+static SniManager *sni_manager = NULL;
 static GSList *all_trays = NULL;
 
 typedef struct
@@ -172,6 +174,35 @@ tray_removed (EggTrayManager *manager, GtkWidget *icon, void *data)
 }
 
 static void
+sni_icon_added (SniManager *manager, GtkWidget *icon, gpointer data)
+{
+  SystemTray *tray;
+
+  if (all_trays == NULL)
+    return;
+
+  tray = all_trays->data;
+  gtk_box_pack_end (GTK_BOX (tray->box), icon, FALSE, FALSE, 0);
+}
+
+static void
+sni_icon_removed (SniManager *manager, GtkWidget *icon, gpointer data)
+{
+  GtkWidget *parent = gtk_widget_get_parent (icon);
+  if (parent != NULL)
+    gtk_container_remove (GTK_CONTAINER (parent), icon);
+}
+
+static void
+applet_change_size (PanelApplet *applet,
+                    guint        size,
+                    SystemTray  *tray)
+{
+  if (sni_manager != NULL && size > 0)
+    sni_manager_set_icon_size (sni_manager, CLAMP ((gint) size - 4, 16, 48));
+}
+
+static void
 message_sent (EggTrayManager *manager, GtkWidget *icon, const char *text, glong id, glong timeout,
               void *data)
 {
@@ -240,6 +271,7 @@ applet_change_orientation (PanelApplet       *applet,
   tray->orientation = new_orient;
 
   update_size_and_orientation (tray);
+  applet_change_size (tray->applet, panel_applet_get_size (tray->applet), tray);
 }
 
 static void
@@ -296,6 +328,11 @@ free_tray (SystemTray *tray)
       /* Make sure we drop the manager selection */
       g_object_unref (G_OBJECT (tray_manager));
       tray_manager = NULL;
+      if (sni_manager != NULL)
+        {
+          g_object_unref (sni_manager);
+          sni_manager = NULL;
+        }
       fixed_tip_hide ();
     }
   
@@ -333,6 +370,20 @@ applet_factory (PanelApplet *applet,
                         G_CALLBACK (message_sent), NULL);
       g_signal_connect (tray_manager, "message_cancelled",
                         G_CALLBACK (message_cancelled), NULL);
+    }
+
+  if (sni_manager == NULL)
+    {
+      GDBusConnection *bus = g_bus_get_sync (G_BUS_TYPE_SESSION, NULL, NULL);
+      if (bus != NULL)
+        {
+          sni_manager = sni_manager_new (bus);
+          g_object_unref (bus);
+          g_signal_connect (sni_manager, "icon-added",
+                            G_CALLBACK (sni_icon_added), NULL);
+          g_signal_connect (sni_manager, "icon-removed",
+                            G_CALLBACK (sni_icon_removed), NULL);
+        }
     }
       
   tray = g_new0 (SystemTray, 1);
@@ -376,6 +427,11 @@ applet_factory (PanelApplet *applet,
                     tray);
 
   g_signal_connect (G_OBJECT (tray->applet),
+                    "change_size",
+                    G_CALLBACK (applet_change_size),
+                    tray);
+
+  g_signal_connect (G_OBJECT (tray->applet),
                     "change_background",
                     G_CALLBACK (applet_change_background),
                     tray);
@@ -386,6 +442,7 @@ applet_factory (PanelApplet *applet,
                     tray);
 
   update_size_and_orientation (tray);
+  applet_change_size (tray->applet, panel_applet_get_size (tray->applet), tray);
   
   gtk_container_add (GTK_CONTAINER (tray->applet), tray->frame);
   

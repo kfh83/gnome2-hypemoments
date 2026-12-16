@@ -17,6 +17,15 @@ test('tray', with_display,
 	env: {'NO_AT_BRIDGE': '1'},
 )
 
+test('sni', with_display,
+	args: executable('test-sni', 'test-sni.c', sni_sources,
+		c_args: '-DG_LOG_DOMAIN="notification-area-applet"',
+		include_directories: [root_inc, include_directories('../applets/notification_area')],
+		dependencies: [gtk_dep, gio_dep],
+	),
+	env: {'NO_AT_BRIDGE': '1'},
+)
+
 python = import('python').find_installation()
 run_bonobo = find_program('bonobo-run-test', required: false)
 run_gconf = find_program('run-with-gconfd', required: false)
