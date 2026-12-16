@@ -49,6 +49,7 @@
 #include "gsm-xrandr.h"
 #include "gsm-at-startup.h"
 #include "gsm-remote-desktop.h"
+#include "gsm-polkit.h"
 
 /* Flag indicating autosave - user won't be prompted on logout to 
  * save the session */
@@ -450,6 +451,8 @@ main (int argc, char *argv[])
 
   gsm_remote_desktop_start ();
 
+  gsm_polkit_start ();
+
   if (splashing)
     splash_start ();
 
@@ -459,6 +462,8 @@ main (int argc, char *argv[])
     gsm_assistive_technologies_start ();
 
   gtk_main ();
+
+  gsm_polkit_cleanup ();
 
   gsm_remote_desktop_cleanup ();
 

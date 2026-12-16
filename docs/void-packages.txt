@@ -143,6 +143,7 @@ openssh
 openssl
 pipewire
 polkit
+polkit-devel
 shared-mime-info
 udisks2
 upower

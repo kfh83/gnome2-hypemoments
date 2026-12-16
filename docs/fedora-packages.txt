@@ -143,6 +143,7 @@ pipewire
 pipewire-alsa
 pipewire-pulseaudio
 polkit
+polkit-devel
 shared-mime-info
 udisks2
 upower

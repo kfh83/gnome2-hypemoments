@@ -7,6 +7,7 @@ session_args = [
 	'-DDEFAULTDIR="@0@"'.format(defaultdir),
 	'-DGCONF_SANITY_CHECK="@0@"'.format(libexecdir / 'gconf-sanity-check-2'),
 	'-DGCONFTOOL_CMD="@0@"'.format(bindir / 'gconftool-2'),
+	'-DPOLKIT_AGENT_CMD="@0@"'.format(libexecdir / 'gnome-polkit-agent'),
 	'-DRSH_COMMAND="/usr/bin/rsh"',
 ]
 client_deps = [glib_dep, gtk_dep, x11_dep, ice_dep, sm_dep, gconf_dep, gnome_dep, gnomeui_dep, popt_dep]
@@ -37,6 +38,7 @@ libsession = static_library('session',
 	'gsm-environment.c',
 	'gsm-gsd.c',
 	'gsm-multiscreen.c',
+	'gsm-polkit.c',
 	'gsm-power-logind.c',
 	'gsm-power.c',
 	'gsm-remote-desktop.c',
@@ -64,6 +66,18 @@ gnome_session = executable('gnome-session',
 	install: true,
 	install_rpath: install_rpath,
 )
+
+if polkit_agent_dep.found()
+	executable('gnome-polkit-agent',
+		'gnome-polkit-agent.c',
+		c_args: session_args,
+		include_directories: root_inc,
+		dependencies: [glib_dep, gtk_dep, polkit_agent_dep],
+		install: true,
+		install_dir: libexecdir,
+		install_rpath: install_rpath,
+	)
+endif
 
 session_clients = {}
 foreach name, sources : {

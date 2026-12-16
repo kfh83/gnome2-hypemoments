@@ -144,6 +144,7 @@ pipewire
 pipewire-alsa
 pipewire-pulse
 polkit
+polkit-dev
 shared-mime-info
 udisks2
 upower

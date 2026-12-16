@@ -175,6 +175,7 @@ def check_ldd(prefix: Path, report: CheckReport) -> None:
         prefix / "bin/gconftool-2",
         prefix / "sbin/gdm-binary",
         prefix / "libexec/clock-applet",
+        prefix / "libexec/gnome-polkit-agent",
         prefix / "libexec/gdmlogin",
         prefix / "libexec/gdmgreeter",
     ]

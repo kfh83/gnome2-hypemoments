@@ -76,6 +76,7 @@ libnss3-dev
 libpam0g-dev
 libpcre2-dev
 libpng-dev
+libpolkit-agent-1-dev
 libpopt-dev
 libpspell-dev
 libpulse-dev

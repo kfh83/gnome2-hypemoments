@@ -48,7 +48,11 @@ gconf_dep = dependency('gconf-2.0', version: '>= 2.6.1')
 bonobo_dep = dependency('libbonobo-2.0')
 gnome_dep = dependency('libgnome-2.0', version: '>= 2.2.0')
 gnomeui_dep = dependency('libgnomeui-2.0', version: '>= 2.2.0')
-popt_dep = dependency('popt')
+popt_dep = dependency('popt', required: false)
+if not popt_dep.found()
+	popt_dep = cc.find_library('popt')
+endif
+polkit_agent_dep = dependency('polkit-agent-1', required: false, include_type: 'system')
 wrap_dep = cc.find_library('wrap', has_headers: 'tcpd.h', required: get_option('tcp_wrappers'))
 intltool_merge = find_program('intltool-merge')
 
