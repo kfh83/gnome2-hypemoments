@@ -1,0 +1,26 @@
+#!/bin/sh
+exec 2>&1
+
+if command -v sv >/dev/null 2>&1; then
+  if [ -d /var/service/dbus ] || [ -d /etc/service/dbus ]; then
+    sv check dbus >/dev/null || exit 1
+  fi
+fi
+
+if [ ! -d "@EXPANDED_AUTHDIR@" ]; then
+  mkdir -p "@EXPANDED_AUTHDIR@"
+fi
+
+if [ ! -d "@EXPANDED_LOGDIR@" ]; then
+  mkdir -p "@EXPANDED_LOGDIR@"
+fi
+
+if [ -r /etc/default/locale ]; then
+  . /etc/default/locale
+  export LANG LANGUAGE LC_ALL
+elif [ -r /etc/locale.conf ]; then
+  . /etc/locale.conf
+  export LANG LANGUAGE LC_ALL
+fi
+
+exec "@EXPANDED_SBINDIR@/gdm-binary" --nodaemon

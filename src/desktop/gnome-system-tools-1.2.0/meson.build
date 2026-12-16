@@ -46,8 +46,8 @@ libxml_dep = dependency('libxml-2.0')
 stb_dep = dependency('system-tools-backends', version: '>= 1.1.92')
 nautilus_ext_dep = dependency('libnautilus-extension', version: '>= 2.9.3')
 
-util_dep = cc.find_library('util')
-crypt_dep = cc.find_library('crypt')
+util_dep = cc.find_library('util', required: false)
+crypt_dep = cc.find_library('crypt', required: false)
 m_dep = cc.find_library('m', required: false)
 
 scriptsdir = stb_dep.get_variable(

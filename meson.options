@@ -78,3 +78,17 @@ option('components',
 	],
 	description: 'Components to build, or [\'all\'] for the full desktop (managed by ./configure)',
 )
+
+option('init_system',
+	type: 'combo',
+	choices: ['auto', 'systemd', 'sysvinit', 'runit', 'openrc', 'all', 'none'],
+	value: 'auto',
+	description: 'Init system service files to install for GDM (auto detects the host init)',
+)
+
+option('pam_distro',
+	type: 'combo',
+	choices: ['auto', 'debian', 'redhat', 'arch', 'void', 'alpine', 'generic'],
+	value: 'auto',
+	description: 'PAM configuration style to install for GDM (auto detects /etc/pam.d)',
+)

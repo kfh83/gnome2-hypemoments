@@ -229,12 +229,36 @@ if [ "x$command" = "xdefault" ] ; then
   fi
 fi
 
+# Ensure XDG_RUNTIME_DIR exists on non-systemd/non-elogind setups
+if [ -z "$XDG_RUNTIME_DIR" ]; then
+    uid="`id -u`"
+    if [ -n "$uid" ]; then
+        XDG_RUNTIME_DIR="/tmp/runtime-$uid"
+        if [ ! -d "$XDG_RUNTIME_DIR" ]; then
+            mkdir -p "$XDG_RUNTIME_DIR" 2>/dev/null
+            chmod 0700 "$XDG_RUNTIME_DIR" 2>/dev/null
+        fi
+        export XDG_RUNTIME_DIR
+    fi
+fi
+
 # add ssh-agent if found
 sshagent="`gdmwhich ssh-agent`"
 if [ -n "$sshagent" ] && [ -x "$sshagent" ] && [ -z "$SSH_AUTH_SOCK" ]; then
     command="$sshagent -- $command"
 elif [ -z "$sshagent" ] ; then
     echo "$0: ssh-agent not found!"
+fi
+
+# Start a D-Bus session bus when neither systemd nor xinitrc.d provided one
+if [ -z "$DBUS_SESSION_BUS_ADDRESS" ]; then
+    dbusrun="`gdmwhich dbus-run-session`"
+    dbuslaunch="`gdmwhich dbus-launch`"
+    if [ -n "$dbusrun" ] && [ -x "$dbusrun" ]; then
+        command="$dbusrun -- $command"
+    elif [ -n "$dbuslaunch" ] && [ -x "$dbuslaunch" ]; then
+        command="$dbuslaunch --exit-with-session $command"
+    fi
 fi
 
 echo "$0: Setup done, will execute: $command"

@@ -1,0 +1,14 @@
+#!/sbin/openrc-run
+
+name="gdm"
+description="GNOME Display Manager"
+command="@EXPANDED_SBINDIR@/gdm-binary"
+command_args="--nodaemon"
+command_background=true
+pidfile="/run/gdm.pid"
+
+depend() {
+  need localmount dbus
+  after elogind bootmisc consolefont keymaps
+  provide display-manager
+}

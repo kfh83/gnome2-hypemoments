@@ -70,9 +70,9 @@ if bindir != '/bin' and bindir != '/usr/bin'
   gdm_user_path = bindir + ':' + gdm_user_path
 endif
 
-halt_command = '/bin/systemctl poweroff;/usr/bin/systemctl poweroff;/sbin/poweroff;/usr/sbin/poweroff;/sbin/shutdown -h now;/usr/sbin/shutdown -h now'
-reboot_command = '/bin/systemctl reboot;/usr/bin/systemctl reboot;/sbin/reboot;/usr/sbin/reboot;/sbin/shutdown -r now;/usr/sbin/shutdown -r now'
-suspend_command = '/bin/systemctl suspend;/usr/bin/systemctl suspend'
+halt_command = '/bin/systemctl poweroff;/usr/bin/systemctl poweroff;/bin/loginctl poweroff;/usr/bin/loginctl poweroff;/sbin/poweroff;/usr/sbin/poweroff;/sbin/shutdown -h now;/usr/sbin/shutdown -h now'
+reboot_command = '/bin/systemctl reboot;/usr/bin/systemctl reboot;/bin/loginctl reboot;/usr/bin/loginctl reboot;/sbin/reboot;/usr/sbin/reboot;/sbin/shutdown -r now;/usr/sbin/shutdown -r now'
+suspend_command = '/bin/systemctl suspend;/usr/bin/systemctl suspend;/bin/loginctl suspend;/usr/bin/loginctl suspend;/usr/bin/zzz;/sbin/zzz;/usr/sbin/pm-suspend'
 xsession_shell = '/bin/sh'
 sound_program = '/usr/bin/play'
 

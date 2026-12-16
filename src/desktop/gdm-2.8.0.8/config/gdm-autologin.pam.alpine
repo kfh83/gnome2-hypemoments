@@ -1,0 +1,7 @@
+#%PAM-1.0
+auth       required     pam_env.so
+auth       required     pam_permit.so
+account    include      base-account
+password   include      base-password
+session    include      base-session
+-session   optional     pam_elogind.so

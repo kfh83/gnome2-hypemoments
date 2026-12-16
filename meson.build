@@ -106,6 +106,11 @@ endif
 foreach component : enabled_components
 	if component == 'gnome-panel' and 'evolution-data-server' not in enabled_components
 		subproject(component, default_options: ['eds=disabled'])
+	elif component == 'gdm'
+		subproject(component, default_options: [
+			'init_system=' + get_option('init_system'),
+			'pam_distro=' + get_option('pam_distro'),
+		])
 	else
 		subproject(component)
 	endif
@@ -113,4 +118,6 @@ endforeach
 
 summary({
 	'Enabled components': '@0@ / @1@'.format(enabled_components.length(), all_components.length()),
+	'Init system': get_option('init_system'),
+	'PAM style': get_option('pam_distro'),
 }, section: 'GNOME 2.10 Configuration')

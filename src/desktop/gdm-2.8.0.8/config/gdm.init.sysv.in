@@ -1,0 +1,68 @@
+#!/bin/sh
+### BEGIN INIT INFO
+# Provides:          gdm
+# Required-Start:    $local_fs $remote_fs dbus
+# Required-Stop:     $local_fs $remote_fs
+# Should-Start:      console-screen kbd acpid elogind
+# Should-Stop:       console-screen kbd acpid
+# Default-Start:     2 3 4 5
+# Default-Stop:      0 1 6
+# Short-Description: GNOME Display Manager
+# Description:       Start and stop the GNOME 2.10 Display Manager (GDM).
+### END INIT INFO
+
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+DAEMON="@EXPANDED_SBINDIR@/gdm-binary"
+NAME="gdm"
+PIDFILE="/var/run/gdm.pid"
+
+test -x "$DAEMON" || exit 0
+
+if [ -r /etc/default/locale ]; then
+  . /etc/default/locale
+  export LANG LANGUAGE LC_ALL
+fi
+
+case "$1" in
+  start)
+    echo "Starting GNOME Display Manager: $NAME"
+    if command -v start-stop-daemon >/dev/null 2>&1; then
+      start-stop-daemon --start --quiet --pidfile "$PIDFILE" --exec "$DAEMON" --
+    else
+      "$DAEMON"
+    fi
+    ;;
+  stop)
+    echo "Stopping GNOME Display Manager: $NAME"
+    if command -v start-stop-daemon >/dev/null 2>&1; then
+      start-stop-daemon --stop --quiet --oknodo --pidfile "$PIDFILE" --name gdm-binary --retry 15
+    elif [ -r "$PIDFILE" ]; then
+      kill "$(cat "$PIDFILE")" 2>/dev/null || true
+    fi
+    ;;
+  reload)
+    echo "Reloading GNOME Display Manager: $NAME"
+    if [ -r "$PIDFILE" ]; then
+      kill -HUP "$(cat "$PIDFILE")" 2>/dev/null || true
+    fi
+    ;;
+  restart|force-reload)
+    "$0" stop
+    sleep 1
+    "$0" start
+    ;;
+  status)
+    if [ -r "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then
+      echo "$NAME is running (pid $(cat "$PIDFILE"))"
+      exit 0
+    fi
+    echo "$NAME is not running"
+    exit 3
+    ;;
+  *)
+    echo "Usage: $0 {start|stop|restart|reload|force-reload|status}" >&2
+    exit 2
+    ;;
+esac
+
+exit 0
