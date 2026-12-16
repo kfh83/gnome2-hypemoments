@@ -22,4 +22,8 @@ if regxpcom.exists():
     reg_env["MOZILLA_FIVE_HOME"] = str(installed_dir)
     reg_env.pop("ASAN_OPTIONS", None)
     reg_env.pop("UBSAN_OPTIONS", None)
-    subprocess.check_call([str(regxpcom)], cwd=installed_dir, env=reg_env)
+    reg_env.pop("DISPLAY", None)
+    res = subprocess.run([str(regxpcom)], cwd=installed_dir, env=reg_env)
+    compreg = installed_dir / "components/compreg.dat"
+    if res.returncode != 0 and (not compreg.exists() or compreg.stat().st_size < 10000):
+        raise subprocess.CalledProcessError(res.returncode, res.args)

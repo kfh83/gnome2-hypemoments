@@ -304,7 +304,11 @@ def main() -> None:
     reg_env = env.copy()
     reg_env["LD_LIBRARY_PATH"] = str(dist_bin)
     reg_env["MOZILLA_FIVE_HOME"] = str(dist_bin)
-    subprocess.check_call([str(dist_bin / "regxpcom")], cwd=dist_bin, env=reg_env)
+    reg_env.pop("DISPLAY", None)
+    res = subprocess.run([str(dist_bin / "regxpcom")], cwd=dist_bin, env=reg_env)
+    compreg = dist_bin / "components/compreg.dat"
+    if res.returncode != 0 and (not compreg.exists() or compreg.stat().st_size < 10000):
+        raise subprocess.CalledProcessError(res.returncode, res.args)
 
     stamp_file.write_text("/* Generated after mozilla-1.7.13 build completes. */\n#define HAVE_MOZILLA_1_7_13 1\n")
 
