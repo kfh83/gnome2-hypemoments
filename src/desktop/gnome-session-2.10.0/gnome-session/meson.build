@@ -133,6 +133,7 @@ session_entry = configure_file(
 	install_dir: datadir / 'xsessions',
 )
 install_data('gnome-splash.png', install_dir: datadir / 'pixmaps/splash')
+install_data('fonts.conf', install_dir: sysconfdir / 'xdg/gnome-2.10')
 
 custom_target(
 	input: configure_file(

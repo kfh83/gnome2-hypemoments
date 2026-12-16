@@ -451,12 +451,27 @@ void
 gdm_restoreenv (void)
 {
 	GList *li;
+	const char *fontconfig_file = EXPANDED_SYSCONFDIR "/xdg/gnome-2.10/fonts.conf";
 
 	ve_clearenv ();
 
 	for (li = stored_env; li != NULL; li = li->next) {
 		putenv (g_strdup (li->data));
 	}
+
+	/* Enforce classic 2005 FreeType v35 rendering in GDM's UI. */
+	ve_setenv ("FREETYPE_PROPERTIES",
+		   "truetype:interpreter-version=35 "
+		   "cff:hinting-engine=freetype "
+		   "type1:hinting-engine=freetype "
+		   "t1cid:hinting-engine=freetype "
+		   "cff:no-stem-darkening=1 "
+		   "type1:no-stem-darkening=1 "
+		   "t1cid:no-stem-darkening=1 "
+		   "autofitter:no-stem-darkening=1",
+		   TRUE);
+	if (g_file_test (fontconfig_file, G_FILE_TEST_IS_REGULAR))
+		ve_setenv ("FONTCONFIG_FILE", fontconfig_file, TRUE);
 }
 
 /* Evil function to figure out which display number is free */

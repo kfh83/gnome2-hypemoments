@@ -30,6 +30,7 @@
 #include <netdb.h>
 
 #include <gconf/gconf-client.h>
+#include <libbonobo.h>
 
 #include <libgnome/libgnome.h>
 #include <libgnomeui/libgnomeui.h>
@@ -391,6 +392,14 @@ main (int argc, char *argv[])
      useful if --display was specified on the command line.  */
   ep = g_strconcat ("DISPLAY=", gdk_get_display (), NULL);
   putenv (ep);
+
+  /* Ensure Bonobo-activated applets and factories inherit 2005 font settings. */
+  if (g_getenv ("FREETYPE_PROPERTIES") != NULL)
+    bonobo_activation_set_activation_env_value ("FREETYPE_PROPERTIES",
+                                                g_getenv ("FREETYPE_PROPERTIES"));
+  if (g_getenv ("FONTCONFIG_FILE") != NULL)
+    bonobo_activation_set_activation_env_value ("FONTCONFIG_FILE",
+                                                g_getenv ("FONTCONFIG_FILE"));
 
   ignore (SIGPIPE);
 

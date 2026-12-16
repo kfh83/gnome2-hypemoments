@@ -38,6 +38,13 @@ test_listed (void)
 	check ("XDG_DATA_DIRS", "/test/share//:/usr/share", "/test/share//:/usr/share");
 }
 
+static void
+test_freetype (void)
+{
+	check ("FREETYPE_PROPERTIES", NULL, GSM_FREETYPE_PROPERTIES);
+	check ("FREETYPE_PROPERTIES", "truetype:interpreter-version=40", GSM_FREETYPE_PROPERTIES);
+}
+
 int
 main (int argc, char **argv)
 {
@@ -45,5 +52,6 @@ main (int argc, char **argv)
 	g_test_add_func ("/environment/unset", test_unset);
 	g_test_add_func ("/environment/set", test_set);
 	g_test_add_func ("/environment/listed", test_listed);
+	g_test_add_func ("/environment/freetype", test_freetype);
 	return g_test_run ();
 }

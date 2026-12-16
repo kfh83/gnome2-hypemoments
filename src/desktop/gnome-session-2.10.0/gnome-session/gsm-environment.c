@@ -55,8 +55,16 @@ add_folder (const char *variable, const char *folder, const char *standard)
 void
 gsm_environment_set_up (void)
 {
+	const char *fontconfig_file = SYSCONFDIR "/xdg/gnome-2.10/fonts.conf";
+
 	add_folder ("PATH", BINDIR, "/usr/local/bin:/usr/bin:/bin");
 	add_folder ("XDG_CONFIG_DIRS", SYSCONFDIR "/xdg", "/etc/xdg");
 	add_folder ("XDG_DATA_DIRS", DATADIR, "/usr/local/share:/usr/share");
 	add_folder ("GTK_PATH", LIBDIR "/gtk-2.0", NULL);
+
+	/* Enforce classic 2005 FreeType rendering (TrueType bytecode
+	 * interpreter v35 and no stem darkening). */
+	g_setenv ("FREETYPE_PROPERTIES", GSM_FREETYPE_PROPERTIES, TRUE);
+	if (g_file_test (fontconfig_file, G_FILE_TEST_IS_REGULAR))
+		g_setenv ("FONTCONFIG_FILE", fontconfig_file, TRUE);
 }
