@@ -32,6 +32,7 @@ b53f4c47120c71cc27116e350698a99c48c29baae159f3dd0afebebb954c1b76 desktop https:/
 1740bbabdcccac7b365b73aa06bd5c8f400cfc1f8ec4d922435b38c5b42e1bcc desktop https://download.gnome.org/sources/gnome-speech/0.3/gnome-speech-0.3.10.tar.bz2
 c087d9dea2fde0399fa5dce8b0a936ec53eb146f0b1eab2327e03d517cabd1d6 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/gnome-system-monitor-2.10.1.tar.bz2
 7836cdd341adb4f11e79f2aaa52eb2130f529060ab4f28746f69d1f6e23de445 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/gnome-system-tools-1.2.0.tar.bz2
+86cf0b81aa023fa93ed415653d51c96767f20b2d7334c893caba71e42654b0ae desktop https://download.gnome.org/sources/vte/0.28/vte-0.28.2.tar.xz
 3d31faeedb9bb5d304d7d4f44e0f188df094d5f5776f91aaa90741d0cc7a3a26 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/gnome-terminal-2.10.0.tar.bz2
 b78742d9466d1532b02fb781c6ab45733d08b015b8484539cd2bc8cef6778385 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/gnome-themes-2.10.2.tar.bz2
 4e4adff2a0f5b5270edb2cfe238e10cf68d309712e1e4048ce2d8fdca192a652 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/gnome-utils-2.10.1.tar.bz2

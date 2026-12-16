@@ -1,9 +1,9 @@
 # Verified official repository dependencies for Arch Linux and derivatives (Artix, Manjaro).
 # Install with: python3 tools/install_deps.py --distro arch
 #
-# Arch moved gtk2, libart-lgpl, libgnomecanvas, and vte out of its official repos;
+# Arch moved gtk2, libart-lgpl, and libgnomecanvas out of its official repos;
 # tools/install_deps.py and ./configure --setup bootstrap them automatically into
-# your prefix unless already installed from the AUR.
+# your prefix unless already installed from the AUR. VTE (vte-gnome2) is built in-tree.
 
 # Toolchain and build generators
 bison

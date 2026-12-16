@@ -89,9 +89,9 @@ libspa-0.2-modules
 libssl-dev
 libstartup-notification0-dev
 libsystemd-dev
+libncurses-dev
 libtiff-dev
 libudisks2-dev
-libvte-dev
 libx11-dev
 libxau-dev
 libxcomposite-dev

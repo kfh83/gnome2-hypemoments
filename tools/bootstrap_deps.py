@@ -39,7 +39,8 @@ class FallbackDep:
     used_by: tuple[str, ...] = ()
 
 
-# Ordered by build dependency: libart_lgpl and gtk2 before libgnomecanvas and vte.
+# Ordered by build dependency: libart_lgpl and gtk2 before libgnomecanvas.
+# Note: VTE is built in-tree as subprojects/vte (libvte-gnome2).
 FALLBACK_DEPS: tuple[FallbackDep, ...] = (
     FallbackDep(
         name="libIDL",
@@ -79,21 +80,6 @@ FALLBACK_DEPS: tuple[FallbackDep, ...] = (
             "--disable-gtk-doc",
             "--disable-glade",
         ),
-    ),
-    FallbackDep(
-        name="vte",
-        pc_check="vte >= 0.11.10",
-        manifest="vte-0.28.2.txt",
-        src_dir="vte-0.28.2",
-        configure_args=(
-            "--disable-static",
-            "--disable-gtk-doc",
-            "--disable-introspection",
-            "--disable-python",
-            "--disable-gnome-pty-helper",
-            "--with-gtk=2.0",
-        ),
-        used_by=("gnome-terminal",),
     ),
 )
 
@@ -182,12 +168,7 @@ def needs_sudo_for_prefix(prefix: str | Path) -> bool:
 
 def patch_fallback_source(dep: FallbackDep, src_path: Path) -> None:
     """Apply minimal compatibility fixes to old upstream fallback tarballs."""
-    if dep.name == "vte":
-        # vte 0.28.2 uses legacy _vte_debug_parse / missing termcap fallback on minimal systems
-        # and old GLib g_type_class_add_private warnings (suppressed via CFLAGS).
-        # On musl, vte's pty.c needs <sys/ioctl.h> or standard headers already included;
-        # avoid building broken docs/po if msgfmt/gtk-doc is absent, and fix C99 inline if needed.
-        pass
+    return
 
 
 def build_and_install(
@@ -296,11 +277,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument(
         "--only",
-        help="Comma-separated subset of fallback libraries to consider (libIDL,libart_lgpl,gtk2,libgnomecanvas,vte).",
+        help="Comma-separated subset of fallback libraries to consider (libIDL,libart_lgpl,gtk2,libgnomecanvas).",
     )
     parser.add_argument(
         "--components",
-        help="Comma-separated GNOME 2.10 components being built (skips unused fallbacks such as vte when gnome-terminal is disabled).",
+        help="Comma-separated GNOME 2.10 components being built (skips unused fallbacks when their consumers are disabled).",
     )
     parser.add_argument(
         "-j",

@@ -26,13 +26,10 @@ DISTRO_MANIFESTS: dict[str, Path] = {
 
 DISTRO_NOTES: dict[str, list[str]] = {
     "arch": [
-        "Missing legacy GTK 2 libraries (gtk2, libart_lgpl, libgnomecanvas, vte) are built automatically into your prefix by tools/bootstrap_deps.py unless already installed from the AUR.",
-    ],
-    "void": [
-        "Missing GTK 2 vte (0.28.2) is built automatically into your prefix by tools/bootstrap_deps.py.",
+        "Missing legacy GTK 2 libraries (gtk2, libart_lgpl, libgnomecanvas) are built automatically into your prefix by tools/bootstrap_deps.py unless already installed from the AUR.",
     ],
     "alpine": [
-        "Missing legacy GNOME 2 libraries (libIDL, libgnomecanvas, vte) are built automatically into your prefix by tools/bootstrap_deps.py.",
+        "Missing legacy GNOME 2 libraries (libIDL, libgnomecanvas) are built automatically into your prefix by tools/bootstrap_deps.py.",
     ],
 }
 

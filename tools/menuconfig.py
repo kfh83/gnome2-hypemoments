@@ -229,11 +229,18 @@ COMPONENTS: Tuple[Component, ...] = (
         ("GConf", "gnome-vfs", "libbonobo", "libgnome", "libgnomeui"),
     ),
     Component(
+        "vte",
+        "VTE (vte-gnome2)",
+        "core",
+        "Modernized GTK 2 terminal emulator widget with 24-bit truecolor, Sixel/Kitty/iTerm2 images, OSC 52, and legacy fake transparency.",
+        (),
+    ),
+    Component(
         "gnome-terminal",
         "GNOME Terminal",
         "core",
-        "Tabbed terminal emulator using the system VTE widget and GConf profiles.",
-        ("GConf", "gnome-vfs", "libbonobo", "libbonoboui", "libglade", "libgnomeui", "scrollkeeper"),
+        "Tabbed terminal emulator using the bundled modernized vte-gnome2 widget and GConf profiles.",
+        ("GConf", "gnome-vfs", "libbonobo", "libbonoboui", "libglade", "libgnomeui", "scrollkeeper", "vte"),
     ),
     Component(
         "gnome-applets",

@@ -1,9 +1,9 @@
 # Verified build and runtime dependencies for Alpine Linux (musl, OpenRC).
 # Install with: python3 tools/install_deps.py --distro alpine
 #
-# Note: Alpine does not package libIDL (0.8.14), libgnomecanvas (2.30.3), or
-# GTK 2 vte (0.28.2); tools/install_deps.py and ./configure --setup bootstrap
-# those three libraries into your prefix automatically and select meson/clang-musl.ini.
+# Note: Alpine does not package libIDL (0.8.14) or libgnomecanvas (2.30.3);
+# tools/install_deps.py and ./configure --setup bootstrap those two libraries
+# into your prefix automatically and select meson/clang-musl.ini. VTE is built in-tree.
 
 # Toolchain and build generators
 bison

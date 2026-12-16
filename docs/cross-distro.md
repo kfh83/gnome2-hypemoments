@@ -66,18 +66,18 @@ Pass `--init sysvinit`, `--init runit`, `--init openrc`, or `--init systemd` if 
 
 ### Fedora
 
-[fedora-packages.txt](fedora-packages.txt) includes every required library from Fedora's official repositories, including `gtk2-devel`, `libIDL-devel`, `libart_lgpl-devel`, `libgnomecanvas-devel`, and `vte-devel`. GDM automatically selects its `redhat` PAM stack (`password-auth`).
+[fedora-packages.txt](fedora-packages.txt) includes every required library from Fedora's official repositories, including `gtk2-devel`, `libIDL-devel`, `libart_lgpl-devel`, and `libgnomecanvas-devel`. VTE (`vte-gnome2`) is built in-tree. GDM automatically selects its `redhat` PAM stack (`password-auth`).
 
 ### Arch Linux and Artix
 
-[arch-packages.txt](arch-packages.txt) covers all official repository dependencies. Arch moved `gtk2`, `libart-lgpl`, `libgnomecanvas`, and `vte` out of its official repositories, so `tools/install_deps.py` and `./configure --setup` automatically build them from verified GNOME tarballs into your prefix (or use them from the system if you already installed them from the AUR).
+[arch-packages.txt](arch-packages.txt) covers all official repository dependencies. Arch moved `gtk2`, `libart-lgpl`, and `libgnomecanvas` out of its official repositories, so `tools/install_deps.py` and `./configure --setup` automatically build them from verified GNOME tarballs into your prefix (or use them from the system if you already installed them from the AUR). VTE (`vte-gnome2`) is built in-tree.
 
 On Artix Linux without systemd, pass `--non-systemd` to `tools/install_deps.py` so `systemd-libs` is skipped, and install `elogind` and `libelogind`.
 
 ### Void Linux (glibc and musl)
 
-[void-packages.txt](void-packages.txt) installs all dependencies available in Void's repositories (automatically dropping `glibc-locales` on musl hosts). Void does not package GTK 2 `vte` (`0.28.2`), so `tools/install_deps.py` and `./configure --setup` build `vte` into your prefix automatically. Enable the `dbus` and `elogind` runit services under `/var/service` before starting GDM.
+[void-packages.txt](void-packages.txt) installs all dependencies available in Void's repositories (automatically dropping `glibc-locales` on musl hosts). VTE (`vte-gnome2`) is built in-tree, so Void requires no fallback libraries. Enable the `dbus` and `elogind` runit services under `/var/service` before starting GDM.
 
 ### Alpine Linux (musl and OpenRC)
 
-[alpine-packages.txt](alpine-packages.txt) installs all packages available in Alpine's repositories. Alpine does not package `libIDL` (`0.8.14`), `libgnomecanvas` (`2.30.3`), or GTK 2 `vte` (`0.28.2`), so `tools/install_deps.py` and `./configure --setup` build those three libraries into your prefix automatically using `meson/clang-musl.ini`.
+[alpine-packages.txt](alpine-packages.txt) installs all packages available in Alpine's repositories. Alpine does not package `libIDL` (`0.8.14`) or `libgnomecanvas` (`2.30.3`), so `tools/install_deps.py` and `./configure --setup` build those two libraries into your prefix automatically using `meson/clang-musl.ini`. VTE (`vte-gnome2`) is built in-tree.

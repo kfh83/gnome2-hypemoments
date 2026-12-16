@@ -165,12 +165,10 @@ class TestBootstrapDeps(unittest.TestCase):
             self.assertEqual(folder, "deps")
             self.assertTrue(url.startswith("https://download.gnome.org/sources/"))
 
-    def test_select_deps_skips_vte_when_terminal_disabled(self) -> None:
+    def test_select_deps_excludes_in_tree_vte(self) -> None:
         all_names = [d.name for d in bootstrap_deps.select_deps(components=["all"])]
-        self.assertEqual(all_names, ["libIDL", "libart_lgpl", "gtk2", "libgnomecanvas", "vte"])
-        no_term = [d.name for d in bootstrap_deps.select_deps(components=["ORBit2", "gnome-panel"])]
-        self.assertNotIn("vte", no_term)
-        self.assertIn("libgnomecanvas", no_term)
+        self.assertEqual(all_names, ["libIDL", "libart_lgpl", "gtk2", "libgnomecanvas"])
+        self.assertNotIn("vte", all_names)
 
     def test_pkg_config_env_prepends_prefix(self) -> None:
         env = bootstrap_deps.build_pkg_config_env("/opt/gnome-2.10", {"PKG_CONFIG_PATH": "/usr/lib/pkgconfig"})

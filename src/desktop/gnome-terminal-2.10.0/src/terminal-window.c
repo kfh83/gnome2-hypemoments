@@ -704,28 +704,65 @@ update_zoom_items (TerminalWindow *window)
                             find_larger_zoom_factor (current_zoom, &ignored));
 }
 
+static gboolean
+window_clipboard_targets_have_text (GdkAtom *targets, gint n_targets)
+{
+  gint i;
+  GdkAtom utf8_mime, plain_mime;
+
+  if (targets == NULL || n_targets <= 0)
+    return FALSE;
+
+  if (gtk_targets_include_text (targets, n_targets))
+    return TRUE;
+
+  utf8_mime = gdk_atom_intern_static_string ("text/plain;charset=utf-8");
+  plain_mime = gdk_atom_intern_static_string ("text/plain");
+  for (i = 0; i < n_targets; i++)
+    {
+      if (targets[i] == utf8_mime || targets[i] == plain_mime)
+        return TRUE;
+    }
+  return FALSE;
+}
+
 static void
-update_edit_menu (GtkClipboard *clipboard,
-                  const gchar  *text,
-                  gpointer      user_data)
+update_edit_menu_targets (GtkClipboard *clipboard,
+                          GdkAtom      *targets,
+                          gint          n_targets,
+                          gpointer      user_data)
 {
   TerminalWindow *window = user_data;
 
   /* The window may have been closed while the clipboard was read. */
   if (window->priv->paste_menuitem != NULL)
-    gtk_widget_set_sensitive (window->priv->paste_menuitem, text != NULL);
+    gtk_widget_set_sensitive (window->priv->paste_menuitem,
+                              window_clipboard_targets_have_text (targets, n_targets));
   g_object_unref (window);
+}
+
+static void
+update_paste_sensitivity (TerminalWindow *window)
+{
+  if (window->priv->clipboard != NULL && window->priv->paste_menuitem != NULL)
+    gtk_clipboard_request_targets (window->priv->clipboard,
+                                   update_edit_menu_targets,
+                                   g_object_ref (window));
+}
+
+static void
+clipboard_owner_change_cb (GtkClipboard *clipboard,
+                           GdkEvent     *event,
+                           gpointer      user_data)
+{
+  update_paste_sensitivity (TERMINAL_WINDOW (user_data));
 }
 
 static void
 edit_menu_activate_callback (GtkMenuItem *menuitem,
                              gpointer     user_data)
 {
-  TerminalWindow *window;
-
-  window = (TerminalWindow *) user_data;
-
-  gtk_clipboard_request_text (window->priv->clipboard, update_edit_menu, g_object_ref (window));
+  update_paste_sensitivity (TERMINAL_WINDOW (user_data));
 }
 
 static void
@@ -762,7 +799,9 @@ terminal_window_init (TerminalWindow *window)
   window->priv->using_mnemonics = FALSE;
 
   /* force gtk to construct its GtkClipboard; otherwise our UI is very slow the first time we need it */
-  window->priv->clipboard = gtk_clipboard_get_for_display (gtk_widget_get_display (GTK_WIDGET (window)), GDK_NONE);
+  window->priv->clipboard = gtk_clipboard_get_for_display (gtk_widget_get_display (GTK_WIDGET (window)), GDK_SELECTION_CLIPBOARD);
+  g_signal_connect (window->priv->clipboard, "owner-change",
+                    G_CALLBACK (clipboard_owner_change_cb), window);
 
   error = NULL;
   menus_have_icons = gconf_client_get_bool (client, "/desktop/gnome/interface/menus_have_icons", &error);
@@ -1061,6 +1100,14 @@ terminal_window_destroy (GtkObject *object)
   TerminalWindow *window;
 
   window = TERMINAL_WINDOW (object);
+
+  if (window->priv->clipboard != NULL)
+    {
+      g_signal_handlers_disconnect_by_func (window->priv->clipboard,
+                                            G_CALLBACK (clipboard_owner_change_cb),
+                                            window);
+      window->priv->clipboard = NULL;
+    }
 
   while (window->priv->terms)
     terminal_window_remove_screen (window, window->priv->terms->data);

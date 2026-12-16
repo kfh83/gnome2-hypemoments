@@ -78,6 +78,7 @@ libtiff-devel
 libudisks2-devel
 libuuid-devel
 libxklavier-devel
+ncurses-devel
 nspr-devel
 nss-devel
 openldap-devel
@@ -88,7 +89,6 @@ popt-devel
 pulseaudio-libs-devel
 startup-notification-devel
 systemd-devel
-vte-devel
 zlib-ng-compat-devel
 
 # X11

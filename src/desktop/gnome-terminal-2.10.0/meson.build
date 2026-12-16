@@ -39,7 +39,7 @@ libglade_dep = dependency('libglade-2.0')
 gnomeui_dep = dependency('libgnomeui-2.0')
 vfs_dep = dependency('gnome-vfs-2.0', version: '>= 2.4')
 startup_dep = dependency('libstartup-notification-1.0', version: '>= 0.8')
-vte_dep = dependency('vte', version: '>= 0.11.10', include_type: 'system')
+vte_dep = dependency('vte-gnome2', version: '>= 0.28.2')
 intltool_merge = find_program('intltool-merge')
 
 config = configuration_data()

@@ -950,9 +950,9 @@ get_child_environment (GtkWidget      *term,
         }
     }
 
-  retval[i] = g_strdup ("COLORTERM="EXECUTABLE_NAME);
+  retval[i] = g_strdup ("COLORTERM=truecolor");
   ++i;
-  retval[i] = g_strdup ("TERM=xterm"); /* FIXME configurable later? */
+  retval[i] = g_strdup ("TERM=xterm-256color");
   ++i;
   retval[i] = g_strdup_printf ("WINDOWID=%ld",
                                GDK_WINDOW_XWINDOW (term->window));
@@ -1325,12 +1325,36 @@ typedef struct
   guint time;
 } PopupInfo;
 
+static gboolean
+clipboard_targets_have_text (GdkAtom *targets, gint n_targets)
+{
+  gint i;
+  GdkAtom utf8_mime, plain_mime;
+
+  if (targets == NULL || n_targets <= 0)
+    return FALSE;
+
+  if (gtk_targets_include_text (targets, n_targets))
+    return TRUE;
+
+  utf8_mime = gdk_atom_intern_static_string ("text/plain;charset=utf-8");
+  plain_mime = gdk_atom_intern_static_string ("text/plain");
+  for (i = 0; i < n_targets; i++)
+    {
+      if (targets[i] == utf8_mime || targets[i] == plain_mime)
+        return TRUE;
+    }
+  return FALSE;
+}
+
 static void
-popup_clipboard_request_callback (GtkClipboard *clipboard,
-                                  const char   *text,
+popup_clipboard_targets_callback (GtkClipboard *clipboard,
+                                  GdkAtom      *targets,
+                                  gint          n_targets,
                                   gpointer      user_data)
 {
   PopupInfo *info = user_data;
+  gboolean can_paste = clipboard_targets_have_text (targets, n_targets);
   TerminalScreen *screen;
   GtkWidget *profile_menu;
   GtkWidget *im_menu;
@@ -1411,7 +1435,7 @@ popup_clipboard_request_callback (GtkClipboard *clipboard,
                                      GTK_STOCK_PASTE,
                                      G_CALLBACK (paste_callback),
                                      screen);
-  gtk_widget_set_sensitive (menu_item, text != NULL);
+  gtk_widget_set_sensitive (menu_item, can_paste);
   
   menu_item = gtk_separator_menu_item_new ();
   gtk_widget_show (menu_item);
@@ -1509,8 +1533,8 @@ terminal_screen_do_popup (TerminalScreen *screen,
       info->time = gtk_get_current_event_time ();
     }
 
-  clip = gtk_clipboard_get (GDK_NONE);
-  gtk_clipboard_request_text (clip, popup_clipboard_request_callback, info);
+  clip = gtk_clipboard_get_for_display (gtk_widget_get_display (screen->priv->term), GDK_SELECTION_CLIPBOARD);
+  gtk_clipboard_request_targets (clip, popup_clipboard_targets_callback, info);
 }
 
 static gboolean

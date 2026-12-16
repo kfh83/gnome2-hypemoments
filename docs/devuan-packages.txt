@@ -90,9 +90,9 @@ libsmbclient-dev
 libspa-0.2-modules
 libssl-dev
 libstartup-notification0-dev
+libncurses-dev
 libtiff-dev
 libudisks2-dev
-libvte-dev
 libxklavier-dev
 uuid-dev
 zlib1g-dev

@@ -40,6 +40,7 @@ all_components = [
 	'gnome-menus',
 	'gnome-panel',
 	'gnome-session',
+	'vte',
 	'gnome-terminal',
 	'gnome-applets',
 	'eel',

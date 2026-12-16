@@ -1,8 +1,8 @@
 # Verified build and runtime dependencies for Void Linux (glibc and musl, runit).
 # Install with: python3 tools/install_deps.py --distro void
 #
-# Note: Void does not ship GTK 2 vte (0.28.2); tools/install_deps.py and
-# ./configure --setup bootstrap it into your prefix automatically.
+# Note: VTE (vte-gnome2) is built in-tree as part of this repository, so Void
+# needs no fallback libraries bootstrapped.
 
 # Toolchain and build generators
 bison
