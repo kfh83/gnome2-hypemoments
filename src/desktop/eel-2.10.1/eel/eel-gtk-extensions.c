@@ -122,20 +122,32 @@ eel_gtk_button_set_padding (GtkButton *button, int pad_amount)
 	}
 }
 
+typedef struct {
+	gpointer       data;
+	GDestroyNotify destroy_func;
+} EelClosureDestroyData;
+
 static void
 call_destroy_notify (gpointer notify_data, GClosure *closure)
 {
-	GDestroyNotify destroy = (GDestroyNotify) notify_data;
+	EelClosureDestroyData *destroy_data = notify_data;
 
-	destroy (closure->data);
+	destroy_data->destroy_func (destroy_data->data);
+	g_slice_free (EelClosureDestroyData, destroy_data);
 }
 
-/* Calls destroy_func with the closure's data when the closure goes away. */
+/* Calls destroy_func with the closure's data when the closure goes away.
+ * GLib overwrites closure->data with notify_data while running finalize
+ * notifiers, so we must capture the original user data here instead of
+ * reading closure->data inside call_destroy_notify(). */
 static GClosure *
-closure_with_destroy (GClosure *closure, GDestroyNotify destroy_func)
+closure_with_destroy (GClosure *closure, gpointer data, GDestroyNotify destroy_func)
 {
 	if (destroy_func != NULL) {
-		g_closure_add_finalize_notifier (closure, (gpointer) destroy_func, call_destroy_notify);
+		EelClosureDestroyData *destroy_data = g_slice_new (EelClosureDestroyData);
+		destroy_data->data = data;
+		destroy_data->destroy_func = destroy_func;
+		g_closure_add_finalize_notifier (closure, destroy_data, call_destroy_notify);
 	}
 	return closure;
 }
@@ -161,7 +173,7 @@ eel_gtk_signal_connect_free_data_custom (GtkObject       *object,
 {
 	return g_signal_connect_closure (
 		object, name,
-		closure_with_destroy (g_cclosure_new (func, data, NULL), destroy_func),
+		closure_with_destroy (g_cclosure_new (func, data, NULL), data, destroy_func),
 		FALSE);
 }
 
@@ -716,7 +728,7 @@ eel_gtk_signal_connect_full_while_alive (GtkObject *object,
 		object, name,
 		closure_with_destroy ((object_signal
 				       ? g_cclosure_new_swap
-				       : g_cclosure_new) (func, data, NULL), destroy_func),
+				       : g_cclosure_new) (func, data, NULL), data, destroy_func),
 		after);
 
 	info->disconnect_handler1 = g_signal_connect (G_OBJECT (object),
