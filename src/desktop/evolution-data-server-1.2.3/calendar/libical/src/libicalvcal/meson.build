@@ -1,7 +1,7 @@
 vcc_c = custom_target('vcc',
   input: 'vcc.y',
   output: 'vcc.c',
-  command: [bison, '-o', '@OUTPUT@', '@INPUT@'],
+  command: [bison, '-Wnone', '-o', '@OUTPUT@', '@INPUT@'],
 )
 
 install_headers(

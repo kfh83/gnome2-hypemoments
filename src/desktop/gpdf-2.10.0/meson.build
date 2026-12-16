@@ -1,6 +1,6 @@
 project('gpdf', 'c', 'cpp',
 	version: '2.10.0',
-	meson_version: '>= 1.3.0',
+	meson_version: '>= 1.6.0',
 	default_options: ['buildtype=debugoptimized', 'c_std=gnu17', 'cpp_std=gnu++14', 'warning_level=2', 'werror=true'],
 )
 

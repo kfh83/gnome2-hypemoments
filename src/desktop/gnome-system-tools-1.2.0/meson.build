@@ -4,6 +4,7 @@ project('gnome-system-tools', 'c',
 	default_options: [
 		'c_std=gnu17',
 		'warning_level=2',
+		'werror=true',
 	],
 )
 

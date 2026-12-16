@@ -1,6 +1,6 @@
 project('bug-buddy', 'c',
 	version: '2.10.0',
-	meson_version: '>= 1.3.0',
+	meson_version: '>= 1.6.0',
 	default_options: ['buildtype=debugoptimized', 'c_std=gnu17', 'warning_level=2', 'werror=true'],
 )
 

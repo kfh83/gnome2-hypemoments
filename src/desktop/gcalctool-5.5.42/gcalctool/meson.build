@@ -4,14 +4,14 @@ ce_parser_tab = custom_target(
 	'ce_parser.tab',
 	input: 'ce_parser.y',
 	output: ['ce_parser.tab.c', 'ce_parser.tab.h'],
-	command: [bison, '-d', '-p', 'ce', '-o', '@OUTPUT0@', '@INPUT@'],
+	command: [bison, '-Wnone', '-d', '-p', 'ce', '-o', '@OUTPUT0@', '@INPUT@'],
 )
 
 lr_parser_tab = custom_target(
 	'lr_parser.tab',
 	input: 'lr_parser.y',
 	output: ['lr_parser.tab.c', 'lr_parser.tab.h'],
-	command: [bison, '-d', '-p', 'lr', '-o', '@OUTPUT0@', '@INPUT@'],
+	command: [bison, '-Wnone', '-d', '-p', 'lr', '-o', '@OUTPUT0@', '@INPUT@'],
 )
 
 lex_ce = custom_target(

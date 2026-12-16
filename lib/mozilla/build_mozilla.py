@@ -601,8 +601,24 @@ def main() -> None:
     env.pop("ASAN_OPTIONS", None)
     env.pop("UBSAN_OPTIONS", None)
 
+    log_file = obj_dir / "build.log"
+
+    def run_logged(cmd: list[str], cwd: pathlib.Path, run_env: dict[str, str], check: bool = True) -> int:
+        with log_file.open("a", encoding="utf-8", errors="replace") as log_fp:
+            log_fp.write(f"\n=== Running: {' '.join(cmd)} ===\n")
+            log_fp.flush()
+            proc = subprocess.run(cmd, cwd=cwd, env=run_env, stdout=log_fp, stderr=subprocess.STDOUT)
+        if check and proc.returncode != 0:
+            lines = log_file.read_text(encoding="utf-8", errors="replace").splitlines()
+            tail = "\n".join(lines[-80:])
+            sys.stderr.write(f"Mozilla build step failed (full log: {log_file}):\n{tail}\n")
+            raise subprocess.CalledProcessError(proc.returncode, cmd)
+        return proc.returncode
+
+    log_file.write_text("", encoding="utf-8")
+
     if not (obj_dir / "config/autoconf.mk").exists():
-        subprocess.check_call(
+        run_logged(
             [
                 str(src_dir / "configure"),
                 f"--prefix={prefix}",
@@ -627,21 +643,24 @@ def main() -> None:
                 "--enable-extensions=cookie,wallet,xml-rpc,xmlextras,pref,transformiix,universalchardet,webservices,typeaheadfind,p3p",
             ],
             cwd=obj_dir,
-            env=env,
+            run_env=env,
         )
 
     make_cmd = shutil.which("gmake") or "make"
-    subprocess.check_call([make_cmd, "-j4"], cwd=obj_dir, env=env)
+    run_logged([make_cmd, "-j4"], cwd=obj_dir, run_env=env)
 
     dist_bin = obj_dir / "dist/bin"
     reg_env = env.copy()
     reg_env["LD_LIBRARY_PATH"] = str(dist_bin)
     reg_env["MOZILLA_FIVE_HOME"] = str(dist_bin)
     reg_env.pop("DISPLAY", None)
-    res = subprocess.run([str(dist_bin / "regxpcom")], cwd=dist_bin, env=reg_env)
+    rc = run_logged([str(dist_bin / "regxpcom")], cwd=dist_bin, run_env=reg_env, check=False)
     compreg = dist_bin / "components/compreg.dat"
-    if res.returncode != 0 and (not compreg.exists() or compreg.stat().st_size < 10000):
-        raise subprocess.CalledProcessError(res.returncode, res.args)
+    if rc != 0 and (not compreg.exists() or compreg.stat().st_size < 10000):
+        lines = log_file.read_text(encoding="utf-8", errors="replace").splitlines()
+        tail = "\n".join(lines[-80:])
+        sys.stderr.write(f"regxpcom failed (full log: {log_file}):\n{tail}\n")
+        raise subprocess.CalledProcessError(rc, [str(dist_bin / "regxpcom")])
 
     stamp_file.write_text("/* Generated after mozilla-1.7.13 build completes. */\n#define HAVE_MOZILLA_1_7_13 1\n")
 

@@ -56,11 +56,10 @@ install_data('gnome-stones.mime', install_dir: datadir / 'mime-info')
 install_subdir('graphics', install_dir: datadir / 'pixmaps/gnome-stones', strip_directory: true)
 
 foreach cave : ['default', 'tutorial', 'gnomekoban', 'atari']
-	i18n.merge_file(
+	custom_target('@0@.caves'.format(cave),
 		input: '@0@.caves.in'.format(cave),
 		output: '@0@.caves'.format(cave),
-		type: 'desktop',
-		po_dir: '../po',
+		command: [intltool_merge, '-q', '-d', '-u', meson.project_source_root() / 'po', '@INPUT@', '@OUTPUT@'],
 		install: true,
 		install_dir: datadir / 'gnome-stones',
 	)

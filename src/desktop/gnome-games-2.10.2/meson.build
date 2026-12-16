@@ -1,6 +1,6 @@
 project('gnome-games', 'c', 'cpp',
 	version: '2.10.2',
-	meson_version: '>= 1.3.0',
+	meson_version: '>= 1.6.0',
 	default_options: [
 		'buildtype=debugoptimized',
 		'c_std=gnu17',
@@ -79,6 +79,7 @@ gnome_games_deps = [
 preinstall = find_program('scrollkeeper-preinstall')
 install_schemas = find_program('install-schemas')
 gconftool = find_program('gconftool-2')
+intltool_merge = find_program('intltool-merge')
 
 conf = configuration_data()
 conf.set_quoted('GETTEXT_PACKAGE', gettext_package)
