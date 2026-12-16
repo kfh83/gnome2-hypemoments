@@ -126,6 +126,7 @@ avahi-daemon
 ca-certificates
 dbus-daemon
 dbus-x11
+desktop-file-utils
 elogind
 gnome-keyring
 gstreamer1.0-plugins-bad

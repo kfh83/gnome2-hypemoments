@@ -6,6 +6,7 @@ bison
 ca-certificates
 clang
 dbus-daemon
+desktop-file-utils
 docbook2x
 docbook-xml
 docbook-xsl

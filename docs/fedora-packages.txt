@@ -120,6 +120,7 @@ xorg-x11-server-Xvfb
 avahi
 ca-certificates
 dbus-daemon
+desktop-file-utils
 gnome-keyring
 gstreamer1-plugins-bad-free
 gstreamer1-plugins-base

@@ -143,6 +143,16 @@ def register_xsessions(datadir: Path, dry_run: bool, root: Path = Path("/")) -> 
             ensure_symlink(src, xsession_dst_dir / name, dry_run)
 
 
+def update_desktop_caches(datadir: Path, dry_run: bool, root: Path = Path("/")) -> None:
+    import update_desktop_cache
+
+    update_desktop_cache.update_applications_cache(datadir / "applications", dry_run=dry_run)
+    update_desktop_cache.update_mime_cache(datadir / "mime", dry_run=dry_run)
+    sys_apps = root / "usr/share/applications"
+    if sys_apps != datadir / "applications" and sys_apps.is_dir() and not (sys_apps / "mimeinfo.cache").exists():
+        update_desktop_cache.update_applications_cache(sys_apps, dry_run=dry_run)
+
+
 def ensure_gdm_user(localstatedir: Path, dry_run: bool) -> None:
     try:
         import grp
@@ -348,6 +358,7 @@ def main(argv: list[str] | None = None) -> int:
 
     configure_dynamic_linker(prefix, libdir, musl=musl, dry_run=args.dry_run)
     register_xsessions(datadir, dry_run=args.dry_run)
+    update_desktop_caches(datadir, dry_run=args.dry_run)
 
     if args.enable_gdm:
         ensure_gdm_user(localstatedir, dry_run=args.dry_run)

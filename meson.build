@@ -121,3 +121,9 @@ summary({
 	'Init system': get_option('init_system'),
 	'PAM style': get_option('pam_distro'),
 }, section: 'GNOME 2.10 Configuration')
+
+meson.add_install_script(
+	files('tools/update_desktop_cache.py'),
+	get_option('datadir'),
+	skip_if_destdir: true,
+)

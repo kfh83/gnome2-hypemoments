@@ -11,6 +11,7 @@ from pathlib import Path
 import bootstrap_deps
 import install_deps
 import install_desktop
+import update_desktop_cache
 
 
 class TestInstallDeps(unittest.TestCase):
@@ -176,6 +177,32 @@ class TestBootstrapDeps(unittest.TestCase):
         self.assertEqual(parts[0], "/opt/gnome-2.10/lib/pkgconfig")
         self.assertEqual(parts[1], "/opt/gnome-2.10/lib64/pkgconfig")
         self.assertEqual(parts[-1], "/usr/lib/pkgconfig")
+
+
+class TestUpdateDesktopCache(unittest.TestCase):
+    def test_fallback_generates_mimeinfo_cache(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            apps = Path(tmp) / "applications"
+            apps.mkdir()
+            (apps / "gedit.desktop").write_text(
+                "[Desktop Entry]\nName=Text Editor\nExec=gedit %U\nMimeType=text/plain;\n",
+                encoding="utf-8",
+            )
+            (apps / "eog.desktop").write_text(
+                "[Desktop Entry]\nName=Image Viewer\nExec=eog %U\nMimeType=image/png;image/jpeg;\n",
+                encoding="utf-8",
+            )
+            (apps / "hidden.desktop").write_text(
+                "[Desktop Entry]\nName=Hidden\nHidden=true\nMimeType=text/plain;\n",
+                encoding="utf-8",
+            )
+            cache = update_desktop_cache.write_mimeinfo_cache(apps)
+            text = cache.read_text(encoding="utf-8")
+            self.assertIn("[MIME Cache]\n", text)
+            self.assertIn("text/plain=gedit.desktop;\n", text)
+            self.assertIn("image/png=eog.desktop;\n", text)
+            self.assertIn("image/jpeg=eog.desktop;\n", text)
+            self.assertNotIn("hidden.desktop", text)
 
 
 if __name__ == "__main__":

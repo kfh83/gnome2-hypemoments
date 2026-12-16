@@ -117,6 +117,7 @@ xorg-server-xvfb
 
 # Runtime services
 ca-certificates
+desktop-file-utils
 gnome-keyring
 iproute2
 openssh

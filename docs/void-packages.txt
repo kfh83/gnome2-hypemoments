@@ -125,6 +125,7 @@ ca-certificates
 dbus
 dbus-x11
 dejavu-fonts-ttf
+desktop-file-utils
 elogind
 gnome-keyring
 gst-plugins-bad1

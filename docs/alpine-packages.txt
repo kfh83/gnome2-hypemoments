@@ -121,6 +121,7 @@ avahi
 ca-certificates
 dbus
 dbus-x11
+desktop-file-utils
 elogind
 gnome-keyring
 gst-plugins-bad
