@@ -50,6 +50,7 @@ bd5992ab97ae7da9dafce67a58513580831bb1f8ab61e00daed8c12cd7d7dc3f desktop https:/
 7a3851a85eacc275daeea0685ef8bb6d7245d201a8cb17783cae9fb7a0cf615a desktop https://download.gnome.org/sources/libwnck/2.10/libwnck-2.10.3.tar.bz2
 8d96c38765b5d850f2cb84db73601fa537743833b95339b1a556ba6937845257 desktop https://download.gnome.org/sources/metacity/2.10/metacity-2.10.3.tar.bz2
 3bf0841e8d53ab5014807fc85eef9b16f077453910d2168c5baa747b4ec7201e desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/nautilus-2.10.1.tar.bz2
+58501ae15072427f70b015897bbb3a518614e77561e9ee852b48cd4965556108 desktop https://download.gnome.org/sources/nautilus-open-terminal/0.8/nautilus-open-terminal-0.8.tar.bz2
 fea8cee1199927b53ad39b9f0c30d1e31dccc3246eb0425cbad1b013892a51b7 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/nautilus-cd-burner-2.10.2.tar.bz2
 ece1987169d136aa148dc02f1e4784cbe5d1a21cf6725039547f1417e4ebc122 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/scrollkeeper-0.3.14.tar.bz2
 bd341e9c03a8d35f8f6cc1fde179cdb363f7007259604824fdf7fb5b40c0477a desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/system-tools-backends-1.2.0.tar.bz2

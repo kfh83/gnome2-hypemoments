@@ -264,6 +264,13 @@ COMPONENTS: Tuple[Component, ...] = (
         ("GConf", "ORBit2", "eel", "gnome-compat", "gnome-desktop", "gnome-vfs", "libbonobo", "libglade", "libgnome", "libgnomeui"),
     ),
     Component(
+        "nautilus-open-terminal",
+        "Nautilus Open in Terminal",
+        "core",
+        "Nautilus extension adding 'Open in Terminal' to folder, desktop, and SFTP context menus.",
+        ("GConf", "gnome-desktop", "gnome-vfs", "nautilus"),
+    ),
+    Component(
         "metacity",
         "Metacity Window Manager",
         "core",
@@ -667,6 +674,7 @@ _MINIMAL_DESKTOP: Tuple[str, ...] = (
     "gnome-session",
     "gnome-terminal",
     "nautilus",
+    "nautilus-open-terminal",
     "metacity",
     "control-center",
 )

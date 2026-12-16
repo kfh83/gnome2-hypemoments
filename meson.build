@@ -45,6 +45,7 @@ all_components = [
 	'gnome-applets',
 	'eel',
 	'nautilus',
+	'nautilus-open-terminal',
 	'metacity',
 	'gnome-doc-utils',
 	'mozilla',
