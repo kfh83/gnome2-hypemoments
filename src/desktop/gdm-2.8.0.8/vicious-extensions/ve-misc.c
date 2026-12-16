@@ -304,14 +304,39 @@ ve_strftime (struct tm *the_tm, const char *format)
 {
 	char str[1024];
 	char *loc_format = ve_locale_from_utf8 (format);
+	GString *expanded;
+	const char *p;
 
-	if (strftime (str, sizeof (str)-1, loc_format, the_tm) == 0) {
+	/* Expand GNU %l and %k specifiers so strftime() works on POSIX-only C libraries such as musl. */
+	expanded = g_string_sized_new (strlen (loc_format) + 8);
+	for (p = loc_format; *p != '\0'; p++) {
+		if (*p == '%' && p[1] != '\0') {
+			if (p[1] == '%') {
+				g_string_append_len (expanded, "%%", 2);
+				p++;
+			} else if (p[1] == 'l') {
+				int hour12 = the_tm->tm_hour % 12;
+				g_string_append_printf (expanded, "%2d", hour12 ? hour12 : 12);
+				p++;
+			} else if (p[1] == 'k') {
+				g_string_append_printf (expanded, "%2d", the_tm->tm_hour);
+				p++;
+			} else {
+				g_string_append_c (expanded, *p);
+			}
+		} else {
+			g_string_append_c (expanded, *p);
+		}
+	}
+
+	if (strftime (str, sizeof (str)-1, expanded->str, the_tm) == 0) {
 		/* according to docs, if the string does not fit, the
 		 * contents of str are undefined, thus just use
 		 * ??? */
 		strcpy (str, "???");
 	}
 	str [sizeof (str)-1] = '\0'; /* just for sanity */
+	g_string_free (expanded, TRUE);
 	g_free (loc_format);
 
 	return ve_locale_to_utf8 (str);

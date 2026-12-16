@@ -88,7 +88,8 @@ int main(void) {
 	char buf[16];
 	time_t rawtime = 0;
 	struct tm *tm = gmtime(&rawtime);
-	strftime(buf, sizeof(buf), "%l %k", tm);
+	if (strftime(buf, sizeof(buf), "%l %k", tm) == 0)
+		return 1;
 	return (strstr(buf, "l") || strstr(buf, "k")) ? 1 : 0;
 }
 ''', name: 'strftime %l and %k').returncode() == 0

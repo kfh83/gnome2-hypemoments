@@ -247,6 +247,43 @@ get_itime (time_t current_time)
 	return itime;
 }
 
+/* Expand GNU %l and %k specifiers so strftime() works on POSIX-only C libraries such as musl. */
+static size_t
+clock_strftime (char *buf, size_t maxsize, const char *format, const struct tm *tm)
+{
+	GString *expanded;
+	const char *p;
+	size_t ret;
+
+	if (!format || !tm)
+		return 0;
+
+	expanded = g_string_sized_new (strlen (format) + 8);
+	for (p = format; *p != '\0'; p++) {
+		if (*p == '%' && p[1] != '\0') {
+			if (p[1] == '%') {
+				g_string_append_len (expanded, "%%", 2);
+				p++;
+			} else if (p[1] == 'l') {
+				int hour12 = tm->tm_hour % 12;
+				g_string_append_printf (expanded, "%2d", hour12 ? hour12 : 12);
+				p++;
+			} else if (p[1] == 'k') {
+				g_string_append_printf (expanded, "%2d", tm->tm_hour);
+				p++;
+			} else {
+				g_string_append_c (expanded, *p);
+			}
+		} else {
+			g_string_append_c (expanded, *p);
+		}
+	}
+
+	ret = strftime (buf, maxsize, expanded->str, tm);
+	g_string_free (expanded, TRUE);
+	return ret;
+}
+
 static void
 update_timeformat (ClockData *cd)
 {
@@ -358,11 +395,11 @@ update_clock (ClockData * cd)
 						       NULL, NULL, NULL);
 		if (!timeformat)
 			strcpy (hour, "???");
-		else if (strftime (hour, sizeof (hour), timeformat, tm) <= 0)
+		else if (clock_strftime (hour, sizeof (hour), timeformat, tm) <= 0)
 			strcpy (hour, "???");
 		g_free (timeformat);
 	} else {
-		if (strftime (hour, sizeof (hour), cd->timeformat, tm) <= 0)
+		if (clock_strftime (hour, sizeof (hour), cd->timeformat, tm) <= 0)
 			strcpy (hour, "???");
 	}
 
@@ -376,7 +413,7 @@ update_clock (ClockData * cd)
 	loc = g_locale_from_utf8 (_("%A %B %d"), -1, NULL, NULL, NULL);
 	if (!loc)
 		strcpy (date, "???");
-	else if (strftime (date, sizeof (date), loc, tm) <= 0)
+	else if (clock_strftime (date, sizeof (date), loc, tm) <= 0)
 		strcpy (date, "???");
 	g_free (loc);
 
@@ -588,7 +625,7 @@ format_time (ClockFormat format,
                 time_format = g_locale_from_utf8 (_("%b %d"), -1, NULL, NULL, NULL);
         }
 
-        strftime (result, sizeof (result), time_format, tm);
+        clock_strftime (result, sizeof (result), time_format, tm);
 
         g_free (time_format);
 
@@ -1697,7 +1734,7 @@ copy_time (BonoboUIComponent *uic,
 
 		if (!format)
 			strcpy (string, "???");
-		else if (strftime (string, sizeof (string), format, tm) <= 0)
+		else if (clock_strftime (string, sizeof (string), format, tm) <= 0)
 			strcpy (string, "???");
 		g_free (format);
 	}
@@ -1727,7 +1764,7 @@ copy_date (BonoboUIComponent *uic,
 	loc = g_locale_from_utf8 (_("%A, %B %d %Y"), -1, NULL, NULL, NULL);
 	if (!loc)
 		strcpy (string, "???");
-	else if (strftime (string, sizeof (string), loc, tm) <= 0)
+	else if (clock_strftime (string, sizeof (string), loc, tm) <= 0)
 		strcpy (string, "???");
 	g_free (loc);
 	
