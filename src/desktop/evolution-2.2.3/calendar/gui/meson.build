@@ -140,7 +140,7 @@ cal_schema = custom_target('apps_evolution_calendar.schemas',
 	install_dir: schemadir,
 )
 meson.add_install_script(
-	install_schemas, gconftool,
+	install_schemas, gconftool.full_path(),
 	sysconfdir,
 	schemadir / ('apps_evolution_calendar-' + base_version + '.schemas'),
 	skip_if_destdir: true,

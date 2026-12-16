@@ -125,7 +125,7 @@ schema = custom_target('gnome-system-tools.schemas',
 )
 meson.add_install_script(
 	install_schemas,
-	gconftool,
+	gconftool.full_path(),
 	sysconfdir,
 	schemadir / 'gnome-system-tools.schemas',
 	skip_if_destdir: true,

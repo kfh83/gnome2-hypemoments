@@ -35,7 +35,7 @@ foreach s : ['epiphany', 'epiphany-lockdown']
 	)
 	meson.add_install_script(
 		install_schemas,
-		gconftool,
+		gconftool.full_path(),
 		sysconfdir,
 		schemadir / (s + '.schemas'),
 		skip_if_destdir: true,

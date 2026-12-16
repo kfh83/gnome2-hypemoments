@@ -113,6 +113,6 @@ install_data('gnome-eog.png', install_dir: datadir / 'pixmaps')
 
 meson.add_install_script(
 	find_program('install-schemas', 'install_schemas.py', dirs: tools_dir),
-	gconftool, sysconfdir, schemas,
+	gconftool.full_path(), sysconfdir, schemas,
 	skip_if_destdir: true,
 )

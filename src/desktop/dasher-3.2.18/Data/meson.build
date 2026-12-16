@@ -3,7 +3,7 @@ install_data('dasher.png', install_dir: datadir / 'icons')
 install_data('dasher.schemas', install_dir: sysconfdir / 'gconf/schemas')
 meson.add_install_script(
 	install_schemas,
-	gconftool,
+	gconftool.full_path(),
 	sysconfdir,
 	sysconfdir / 'gconf/schemas/dasher.schemas',
 	skip_if_destdir: true,

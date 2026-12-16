@@ -45,7 +45,11 @@
 #include <time.h>
 #include <unistd.h>
 
+#ifdef HAVE_CDDA_SUBDIR
+#include <cdda/cdda_paranoia.h>
+#else
 #include <cdda_paranoia.h>
+#endif
 
 typedef struct {
 	GnomeVFSURI *uri;

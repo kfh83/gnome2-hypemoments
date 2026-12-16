@@ -74,6 +74,6 @@ install_data('gnome-terminal.applications', install_dir: datadir / 'application-
 
 meson.add_install_script(
 	find_program('install-schemas', 'install_schemas.py', dirs: meson.project_source_root() / '../../../tools'),
-	find_program('gconftool-2'), sysconfdir, schemas,
+	find_program('gconftool-2').full_path(), sysconfdir, schemas,
 	skip_if_destdir: true,
 )

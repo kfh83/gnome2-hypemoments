@@ -89,7 +89,7 @@ custom_target('totem-handlers-schemas',
 foreach schema : ['totem.schemas', 'totem-video-thumbnail.schemas', 'totem-handlers.schemas']
 	meson.add_install_script(
 		install_schemas,
-		gconftool,
+		gconftool.full_path(),
 		sysconfdir,
 		sysconfdir / 'gconf/schemas' / schema,
 		skip_if_destdir: true,

@@ -39,7 +39,7 @@ custom_target(
 
 meson.add_install_script(
 	find_program('install-schemas'),
-	find_program('gconftool-2'),
+	find_program('gconftool-2').full_path(),
 	sysconfdir,
 	sysconfdir / 'gconf/schemas/gnome-system-monitor.schemas',
 	skip_if_destdir: true,

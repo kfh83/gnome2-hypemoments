@@ -205,7 +205,7 @@ custom_target('gok-schemas',
 )
 meson.add_install_script(
 	install_schemas,
-	gconftool,
+	gconftool.full_path(),
 	sysconfdir,
 	sysconfdir / 'gconf/schemas/gok.schemas',
 	skip_if_destdir: true,

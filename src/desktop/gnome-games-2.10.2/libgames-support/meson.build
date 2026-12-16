@@ -28,7 +28,7 @@ install_data('bonded.png', 'paris.svg', install_dir: datadir / 'pixmaps/gnome-ga
 install_data('libgnomegames.schemas', install_dir: sysconfdir / 'gconf/schemas')
 meson.add_install_script(
 	install_schemas,
-	gconftool,
+	gconftool.full_path(),
 	sysconfdir,
 	sysconfdir / 'gconf/schemas/libgnomegames.schemas',
 	skip_if_destdir: true,

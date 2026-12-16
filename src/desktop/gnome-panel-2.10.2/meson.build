@@ -93,7 +93,7 @@ install_subdir('doc/reference/panel-applet/html', install_dir: datadir / 'gtk-do
 # installs into a staging folder has to load these files on the user's system itself.
 meson.add_install_script(
 	find_program('install-schemas', 'install_schemas.py', dirs: meson.project_source_root() / '../../../tools'),
-	find_program('gconftool-2'), sysconfdir, schemas, files('gnome-panel/panel-compatibility.schemas'),
+	find_program('gconftool-2').full_path(), sysconfdir, schemas, files('gnome-panel/panel-compatibility.schemas'),
 	'--entries', panel_default_setup, '/',
 	'--entries', panel_default_setup, '/apps/panel',
 	skip_if_destdir: true,

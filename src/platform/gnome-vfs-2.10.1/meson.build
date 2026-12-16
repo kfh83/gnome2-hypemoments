@@ -54,9 +54,12 @@ resolv_dep = cc.find_library('resolv', required: false)
 openssl_dep = dependency('openssl', version: '>= 1.1.1', required: get_option('openssl'))
 gssapi_dep = dependency('krb5-gssapi', required: get_option('gssapi'))
 smbclient_dep = dependency('smbclient', required: get_option('samba'))
+cdda_in_subdir = cc.has_header('cdda/cdda_interface.h') and not cc.has_header('cdda_interface.h')
+cdda_iface_hdr = cdda_in_subdir ? 'cdda/cdda_interface.h' : 'cdda_interface.h'
+cdda_paranoia_hdr = cdda_in_subdir ? 'cdda/cdda_paranoia.h' : 'cdda_paranoia.h'
 cdda_dep = [
-	cc.find_library('cdda_interface', has_headers: 'cdda_interface.h', required: get_option('cdda')),
-	cc.find_library('cdda_paranoia', has_headers: 'cdda_paranoia.h', required: get_option('cdda')),
+	cc.find_library('cdda_interface', has_headers: cdda_iface_hdr, required: get_option('cdda')),
+	cc.find_library('cdda_paranoia', has_headers: cdda_paranoia_hdr, required: get_option('cdda')),
 ]
 orbit_idl = find_program('orbit-idl-2')
 intltool_merge = find_program('intltool-merge')
@@ -73,6 +76,7 @@ config.set('ENABLE_IPV6', get_option('ipv6') ? 1 : false)
 config.set('HAVE_OPENSSL', openssl_dep.found() ? 1 : false)
 config.set('HAVE_AVAHI', avahi_dep[0].found() and avahi_dep[1].found() ? 1 : false)
 config.set('HAVE_UDISKS2', udisks2_dep.found() ? 1 : false)
+config.set('HAVE_CDDA_SUBDIR', cdda_in_subdir ? 1 : false)
 config.set('HAVE_LIBXML', true)
 config.set('USE_DAV_LOCKS', true)
 config.set('NEON_SSL', true)

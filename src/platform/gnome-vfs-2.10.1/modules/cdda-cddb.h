@@ -28,7 +28,11 @@
 #define size16 short
 #define size32 int
 
+#ifdef HAVE_CDDA_SUBDIR
+#include <cdda/cdda_interface.h>
+#else
 #include <cdda_interface.h>
+#endif
 
 #define CURRENT_CDDBREVISION		2
 #define MAX_TRACKS					100

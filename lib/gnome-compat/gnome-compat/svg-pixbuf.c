@@ -11,7 +11,7 @@
 
 typedef enum {
 	SIZE_NATURAL,
-	SIZE_MAX,
+	SIZE_FIT_MAX,
 	SIZE_ZOOM_MAX,
 } SizeMode;
 
@@ -105,7 +105,7 @@ get_final_size (double document_width, double document_height, const Size *size,
 		*width = document_width;
 		*height = document_height;
 		break;
-	case SIZE_MAX: {
+	case SIZE_FIT_MAX: {
 		double zoom = MIN (size->max_width / document_width, size->max_height / document_height);
 		*width = zoom * document_width;
 		*height = zoom * document_height;
@@ -244,7 +244,7 @@ gnome_compat_svg_load_at_max_size (const char *path, gint32 max_width, gint32 ma
 	g_return_val_if_fail (path != NULL, NULL);
 	g_return_val_if_fail (max_width >= 1 && max_height >= 1, NULL);
 
-	Size size = { .mode = SIZE_MAX, .max_width = max_width, .max_height = max_height };
+	Size size = { .mode = SIZE_FIT_MAX, .max_width = max_width, .max_height = max_height };
 	return load (path, &size, error);
 }
 

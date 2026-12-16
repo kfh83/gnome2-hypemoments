@@ -62,7 +62,7 @@ configure_file(
 )
 meson.add_install_script(
 	install_schemas,
-	gconftool,
+	gconftool.full_path(),
 	sysconfdir,
 	sysconfdir / 'gconf/schemas/evolution-webcal.schemas',
 	skip_if_destdir: true,

@@ -86,6 +86,6 @@ install_data('file-roller.mime', 'file-roller.keys', install_dir: datadir / 'mim
 
 meson.add_install_script(
 	find_program('install-schemas', 'install_schemas.py', dirs: tools_dir),
-	gconftool, sysconfdir, fr_schemas,
+	gconftool.full_path(), sysconfdir, fr_schemas,
 	skip_if_destdir: true,
 )
