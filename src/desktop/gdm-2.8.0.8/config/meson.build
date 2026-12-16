@@ -101,7 +101,7 @@ pam_distro = get_option('pam_distro')
 if pam_distro == 'auto'
   if fs.exists('/etc/pam.d/common-auth')
     pam_distro = 'debian'
-  elif fs.exists('/etc/pam.d/password-auth') or fs.exists('/etc/pam.d/system-auth')
+  elif fs.exists('/etc/pam.d/password-auth')
     pam_distro = 'redhat'
   elif fs.exists('/etc/pam.d/system-login')
     if fs.exists('/etc/void-release') or fs.exists('/usr/bin/xbps-install')
@@ -111,6 +111,8 @@ if pam_distro == 'auto'
     endif
   elif fs.exists('/etc/alpine-release')
     pam_distro = 'alpine'
+  elif fs.exists('/etc/pam.d/system-auth')
+    pam_distro = 'redhat'
   else
     pam_distro = 'generic'
   endif
