@@ -184,6 +184,7 @@ struct _MetaDisplay
   Atom atom_net_desktop_geometry;
   Atom atom_net_desktop_viewport;
   Atom atom_metacity_version;
+  Atom atom_net_wm_fullscreen_monitors;
 
   /* This is the actual window from focus events,
    * not the one we last set
@@ -347,6 +348,12 @@ struct _MetaDisplay
   int render_event_base;
   int render_error_base;
 #endif
+#ifdef HAVE_RANDR
+  int randr_event_base;
+  int randr_error_base;
+  int randr_major_version;
+  int randr_minor_version;
+#endif
 #ifdef HAVE_XSYNC
   unsigned int have_xsync : 1;
 #define META_DISPLAY_HAS_XSYNC(display) ((display)->have_xsync)
@@ -364,6 +371,12 @@ struct _MetaDisplay
 #define META_DISPLAY_HAS_RENDER(display) ((display)->have_render)
 #else
 #define META_DISPLAY_HAS_RENDER(display) FALSE
+#endif
+#ifdef HAVE_RANDR
+  unsigned int have_randr : 1;
+#define META_DISPLAY_HAS_RANDR(display) ((display)->have_randr)
+#else
+#define META_DISPLAY_HAS_RANDR(display) FALSE
 #endif
 };
 

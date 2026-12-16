@@ -342,6 +342,7 @@ constraint_onscreen_applies_func (MetaWindow *window)
 {
   return
     !window->fullscreen &&
+    !meta_window_is_borderless_fullscreen (window) &&
     window->type != META_WINDOW_DESKTOP &&
     window->type != META_WINDOW_DOCK;
 }
@@ -545,6 +546,9 @@ constraint_onscreen_top_func     (MetaWindow           *window,
   int min_dy;
   int topmost_y;
 
+  if (meta_window_rect_is_borderless_fullscreen (window, orig))
+    return;
+
   get_outermost_onscreen_positions (window, info, orig, 0, *y_delta,
                                     NULL, NULL, &topmost_y, NULL);
 
@@ -626,6 +630,9 @@ constraint_onscreen_move_func    (MetaWindow           *window,
   int min_delta;
   int max_delta;
   int leftmost_x, rightmost_x, topmost_y, bottommost_y;
+
+  if (meta_window_rect_is_borderless_fullscreen (window, orig))
+    return;
 
   get_outermost_onscreen_positions (window, info, orig, *x_delta, *y_delta,
                                     &leftmost_x, &rightmost_x,
@@ -1350,21 +1357,25 @@ meta_window_constrain (MetaWindow          *window,
    */
   if (window->fullscreen)
     {
+      MetaRectangle fs_rect;
+
+      meta_window_get_fullscreen_rect (window, info.xinerama, &fs_rect);
+
       current = *new;
       constrain_resize_bottom (window, &info, &current,
-                               (info.xinerama->height - OUTER_HEIGHT (current)),
+                               (fs_rect.height - OUTER_HEIGHT (current)),
                                new);
 
       current = *new;
 
       constrain_resize_right (window, &info, &current,
-                              info.xinerama->width - OUTER_WIDTH (current),
+                              fs_rect.width - OUTER_WIDTH (current),
                               new);
       current = *new;
 
       constrain_move (window, &info, &current,
-                      info.xinerama->x_origin - current.x + info.fgeom.left_width,
-                      info.xinerama->y_origin - current.y + info.fgeom.top_height,
+                      fs_rect.x - current.x + info.fgeom.left_width,
+                      fs_rect.y - current.y + info.fgeom.top_height,
                       new);
     }
   else if (window->maximized)

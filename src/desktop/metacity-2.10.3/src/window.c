@@ -58,6 +58,8 @@ static int destroying_windows_disallowed = 0;
 
 
 static void     update_net_wm_state       (MetaWindow     *window);
+static void     update_net_wm_fullscreen_monitors (MetaWindow *window);
+static void     set_net_wm_fullscreen_monitors    (MetaWindow *window);
 static void     update_mwm_hints          (MetaWindow     *window);
 static void     update_wm_class           (MetaWindow     *window);
 static void     update_transient_for      (MetaWindow     *window);
@@ -482,6 +484,11 @@ meta_window_new_with_attrs (MetaDisplay       *display,
   window->has_shade_func = TRUE;
 
   window->has_fullscreen_func = TRUE;
+  window->has_fullscreen_monitors = FALSE;
+  window->fullscreen_monitors[0] = 0;
+  window->fullscreen_monitors[1] = 0;
+  window->fullscreen_monitors[2] = 0;
+  window->fullscreen_monitors[3] = 0;
 
   window->always_sticky = FALSE;
   
@@ -555,6 +562,7 @@ meta_window_new_with_attrs (MetaDisplay       *display,
   meta_window_reload_properties (window, initial_props, N_INITIAL_PROPS);
 
   update_net_wm_state (window);
+  update_net_wm_fullscreen_monitors (window);
   
   update_mwm_hints (window);
   update_wm_class (window);
@@ -1613,6 +1621,19 @@ intervening_user_event_occurred (MetaWindow *window)
       return TRUE;
     }
 
+  /* Fullscreen and borderless-fullscreen game windows launched through
+   * multi-process wrappers (e.g., Steam -> Proton/Wine) often carry stale
+   * launcher timestamps; let them take focus unless they explicitly
+   * opted out above.
+   */
+  if (window->fullscreen || meta_window_is_borderless_fullscreen (window))
+    {
+      meta_topic (META_DEBUG_STARTUP,
+                  "allowing fullscreen window %s to take focus\n",
+                  window->desc);
+      return FALSE;
+    }
+
   if (!(window->net_wm_user_time_set) && !(window->initial_timestamp_set))
     {
       meta_topic (META_DEBUG_STARTUP,
@@ -2241,13 +2262,23 @@ meta_window_activate (MetaWindow *window,
   if (XSERVER_TIME_IS_BEFORE (timestamp, window->display->last_user_time) &&
       timestamp != 0)
     {
-      meta_topic (META_DEBUG_FOCUS,
-                  "last_user_time (%lu) is more recent; ignoring "
-                  " _NET_ACTIVE_WINDOW message.\n",
-                  window->display->last_user_time);
-      window->wm_state_demands_attention = TRUE;
-      set_net_wm_state (window);
-      return;
+      if (window->fullscreen || meta_window_is_borderless_fullscreen (window))
+        {
+          meta_topic (META_DEBUG_FOCUS,
+                      "allowing fullscreen window %s activation with stale timestamp %lu\n",
+                      window->desc, (unsigned long) timestamp);
+          timestamp = 0;
+        }
+      else
+        {
+          meta_topic (META_DEBUG_FOCUS,
+                      "last_user_time (%lu) is more recent; ignoring "
+                      " _NET_ACTIVE_WINDOW message.\n",
+                      window->display->last_user_time);
+          window->wm_state_demands_attention = TRUE;
+          set_net_wm_state (window);
+          return;
+        }
     }
   
   if (timestamp == 0)
@@ -2872,6 +2903,10 @@ meta_window_move_resize_internal (MetaWindow  *window,
                   newx, newy, window->rect.width, window->rect.height,
                   window->user_rect.x, window->user_rect.y,
                   window->user_rect.width, window->user_rect.height);
+
+      if (!window->decorated && !window->fullscreen &&
+          window->layer != META_LAYER_LAST)
+        meta_window_update_layer (window);
     }
   else
     {
@@ -4473,6 +4508,62 @@ meta_window_client_message (MetaWindow *window,
         }
       return TRUE;
     }
+  else if (event->xclient.message_type ==
+           display->atom_net_wm_fullscreen_monitors)
+    {
+      long top = event->xclient.data.l[0];
+      long bottom = event->xclient.data.l[1];
+      long left = event->xclient.data.l[2];
+      long right = event->xclient.data.l[3];
+      int n_monitors = window->screen->n_xinerama_infos;
+      gboolean valid = FALSE;
+
+      if (top >= 0 && top < n_monitors &&
+          bottom >= 0 && bottom < n_monitors &&
+          left >= 0 && left < n_monitors &&
+          right >= 0 && right < n_monitors)
+        {
+          int x1 = window->screen->xinerama_infos[left].x_origin;
+          int x2 = window->screen->xinerama_infos[right].x_origin +
+                   window->screen->xinerama_infos[right].width;
+          int y1 = window->screen->xinerama_infos[top].y_origin;
+          int y2 = window->screen->xinerama_infos[bottom].y_origin +
+                   window->screen->xinerama_infos[bottom].height;
+
+          if (x2 > x1 && y2 > y1)
+            valid = TRUE;
+        }
+
+      if (valid)
+        {
+          window->has_fullscreen_monitors = TRUE;
+          window->fullscreen_monitors[0] = (int) top;
+          window->fullscreen_monitors[1] = (int) bottom;
+          window->fullscreen_monitors[2] = (int) left;
+          window->fullscreen_monitors[3] = (int) right;
+          meta_topic (META_DEBUG_WINDOW_OPS,
+                      "Setting _NET_WM_FULLSCREEN_MONITORS on %s to %d,%d,%d,%d\n",
+                      window->desc,
+                      window->fullscreen_monitors[0],
+                      window->fullscreen_monitors[1],
+                      window->fullscreen_monitors[2],
+                      window->fullscreen_monitors[3]);
+        }
+      else
+        {
+          window->has_fullscreen_monitors = FALSE;
+          meta_topic (META_DEBUG_WINDOW_OPS,
+                      "Clearing _NET_WM_FULLSCREEN_MONITORS on %s\n",
+                      window->desc);
+        }
+
+      set_net_wm_fullscreen_monitors (window);
+
+      if (window->fullscreen)
+        meta_window_queue_move_resize (window);
+
+      return TRUE;
+    }
   
   return FALSE;
 }
@@ -4905,6 +4996,191 @@ update_net_wm_state (MetaWindow *window)
     }
   
   recalc_window_type (window);
+}
+
+static void
+set_net_wm_fullscreen_monitors (MetaWindow *window)
+{
+  meta_error_trap_push (window->display);
+  if (window->has_fullscreen_monitors)
+    {
+      unsigned long data[4];
+
+      data[0] = (unsigned long) window->fullscreen_monitors[0];
+      data[1] = (unsigned long) window->fullscreen_monitors[1];
+      data[2] = (unsigned long) window->fullscreen_monitors[2];
+      data[3] = (unsigned long) window->fullscreen_monitors[3];
+
+      XChangeProperty (window->display->xdisplay,
+                       window->xwindow,
+                       window->display->atom_net_wm_fullscreen_monitors,
+                       XA_CARDINAL,
+                       32, PropModeReplace, (guchar *) data, 4);
+    }
+  else
+    {
+      XDeleteProperty (window->display->xdisplay,
+                       window->xwindow,
+                       window->display->atom_net_wm_fullscreen_monitors);
+    }
+  meta_error_trap_pop (window->display, FALSE);
+}
+
+static void
+update_net_wm_fullscreen_monitors (MetaWindow *window)
+{
+  gulong *cardinals = NULL;
+  int n_cardinals = 0;
+
+  window->has_fullscreen_monitors = FALSE;
+
+  if (meta_prop_get_cardinal_list (window->display, window->xwindow,
+                                   window->display->atom_net_wm_fullscreen_monitors,
+                                   &cardinals, &n_cardinals))
+    {
+      if (n_cardinals == 4)
+        {
+          gulong n_monitors = (gulong) window->screen->n_xinerama_infos;
+
+          if (cardinals[0] < n_monitors &&
+              cardinals[1] < n_monitors &&
+              cardinals[2] < n_monitors &&
+              cardinals[3] < n_monitors)
+            {
+              int top = (int) cardinals[0];
+              int bottom = (int) cardinals[1];
+              int left = (int) cardinals[2];
+              int right = (int) cardinals[3];
+              int x1 = window->screen->xinerama_infos[left].x_origin;
+              int x2 = window->screen->xinerama_infos[right].x_origin +
+                       window->screen->xinerama_infos[right].width;
+              int y1 = window->screen->xinerama_infos[top].y_origin;
+              int y2 = window->screen->xinerama_infos[bottom].y_origin +
+                       window->screen->xinerama_infos[bottom].height;
+
+              if (x2 > x1 && y2 > y1)
+                {
+                  window->has_fullscreen_monitors = TRUE;
+                  window->fullscreen_monitors[0] = top;
+                  window->fullscreen_monitors[1] = bottom;
+                  window->fullscreen_monitors[2] = left;
+                  window->fullscreen_monitors[3] = right;
+                }
+            }
+        }
+
+      meta_XFree (cardinals);
+    }
+}
+
+void
+meta_window_revalidate_fullscreen_monitors (MetaWindow *window)
+{
+  int n_monitors;
+
+  if (!window->has_fullscreen_monitors)
+    return;
+
+  n_monitors = window->screen->n_xinerama_infos;
+  if (window->fullscreen_monitors[0] < 0 ||
+      window->fullscreen_monitors[0] >= n_monitors ||
+      window->fullscreen_monitors[1] < 0 ||
+      window->fullscreen_monitors[1] >= n_monitors ||
+      window->fullscreen_monitors[2] < 0 ||
+      window->fullscreen_monitors[2] >= n_monitors ||
+      window->fullscreen_monitors[3] < 0 ||
+      window->fullscreen_monitors[3] >= n_monitors)
+    {
+      window->has_fullscreen_monitors = FALSE;
+      set_net_wm_fullscreen_monitors (window);
+      return;
+    }
+
+  {
+    int x1 = window->screen->xinerama_infos[window->fullscreen_monitors[2]].x_origin;
+    int x2 = window->screen->xinerama_infos[window->fullscreen_monitors[3]].x_origin +
+             window->screen->xinerama_infos[window->fullscreen_monitors[3]].width;
+    int y1 = window->screen->xinerama_infos[window->fullscreen_monitors[0]].y_origin;
+    int y2 = window->screen->xinerama_infos[window->fullscreen_monitors[1]].y_origin +
+             window->screen->xinerama_infos[window->fullscreen_monitors[1]].height;
+
+    if (x2 <= x1 || y2 <= y1)
+      {
+        window->has_fullscreen_monitors = FALSE;
+        set_net_wm_fullscreen_monitors (window);
+      }
+  }
+}
+
+void
+meta_window_get_fullscreen_rect (MetaWindow                   *window,
+                                 const MetaXineramaScreenInfo *fallback_xinerama,
+                                 MetaRectangle                *rect)
+{
+  if (window->has_fullscreen_monitors)
+    {
+      int n_monitors = window->screen->n_xinerama_infos;
+      int top = window->fullscreen_monitors[0];
+      int bottom = window->fullscreen_monitors[1];
+      int left = window->fullscreen_monitors[2];
+      int right = window->fullscreen_monitors[3];
+
+      if (top >= 0 && top < n_monitors &&
+          bottom >= 0 && bottom < n_monitors &&
+          left >= 0 && left < n_monitors &&
+          right >= 0 && right < n_monitors)
+        {
+          int x1 = window->screen->xinerama_infos[left].x_origin;
+          int x2 = window->screen->xinerama_infos[right].x_origin +
+                   window->screen->xinerama_infos[right].width;
+          int y1 = window->screen->xinerama_infos[top].y_origin;
+          int y2 = window->screen->xinerama_infos[bottom].y_origin +
+                   window->screen->xinerama_infos[bottom].height;
+
+          if (x2 > x1 && y2 > y1)
+            {
+              rect->x = x1;
+              rect->y = y1;
+              rect->width = x2 - x1;
+              rect->height = y2 - y1;
+              return;
+            }
+        }
+    }
+
+  rect->x = fallback_xinerama->x_origin;
+  rect->y = fallback_xinerama->y_origin;
+  rect->width = fallback_xinerama->width;
+  rect->height = fallback_xinerama->height;
+}
+
+gboolean
+meta_window_rect_is_borderless_fullscreen (MetaWindow          *window,
+                                           const MetaRectangle *rect)
+{
+  int i;
+
+  if (window->type != META_WINDOW_NORMAL || window->decorated)
+    return FALSE;
+
+  if (rect->width >= window->screen->width &&
+      rect->height >= window->screen->height)
+    return TRUE;
+
+  for (i = 0; i < window->screen->n_xinerama_infos; ++i)
+    {
+      if (rect->width >= window->screen->xinerama_infos[i].width &&
+          rect->height >= window->screen->xinerama_infos[i].height)
+        return TRUE;
+    }
+
+  return FALSE;
+}
+
+gboolean
+meta_window_is_borderless_fullscreen (MetaWindow *window)
+{
+  return meta_window_rect_is_borderless_fullscreen (window, &window->rect);
 }
 
 
@@ -5902,17 +6178,6 @@ recalc_window_features (MetaWindow *window)
   if (!window->has_resize_func)
     {      
       window->has_maximize_func = FALSE;
-      
-      /* don't allow fullscreen if we can't resize, unless the size
-       * is entire screen size (kind of broken, because we
-       * actually fullscreen to xinerama head size not screen size)
-       */
-      if (window->size_hints.min_width == window->screen->width &&
-          window->size_hints.min_height == window->screen->height &&
-          !window->decorated)
-        ; /* leave fullscreen available */
-      else
-        window->has_fullscreen_func = FALSE;
     }
 
   /* We leave fullscreen windows decorated, just push the frame outside

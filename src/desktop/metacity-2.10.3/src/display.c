@@ -297,7 +297,8 @@ meta_display_open (const char *name)
     "_NET_MOVERESIZE_WINDOW",
     "_NET_DESKTOP_GEOMETRY",
     "_NET_DESKTOP_VIEWPORT",
-    "_METACITY_VERSION"
+    "_METACITY_VERSION",
+    "_NET_WM_FULLSCREEN_MONITORS"
   };
   Atom atoms[G_N_ELEMENTS(atom_names)];
   
@@ -455,6 +456,7 @@ meta_display_open (const char *name)
   display->atom_net_desktop_geometry = atoms[89];
   display->atom_net_desktop_viewport = atoms[90];
   display->atom_metacity_version = atoms[91];
+  display->atom_net_wm_fullscreen_monitors = atoms[92];
 
   display->prop_hooks = NULL;
   meta_display_init_window_prop_hooks (display);
@@ -608,6 +610,39 @@ meta_display_open (const char *name)
 #else  /* HAVE_RENDER */
   meta_verbose ("Not compiled with Render support\n");
 #endif /* !HAVE_RENDER */
+
+#ifdef HAVE_RANDR
+  {
+    display->have_randr = FALSE;
+    display->randr_error_base = 0;
+    display->randr_event_base = 0;
+    display->randr_major_version = 0;
+    display->randr_minor_version = 0;
+
+    if (!XRRQueryExtension (display->xdisplay,
+                            &display->randr_event_base,
+                            &display->randr_error_base) ||
+        !XRRQueryVersion (display->xdisplay,
+                          &display->randr_major_version,
+                          &display->randr_minor_version))
+      {
+        display->randr_error_base = 0;
+        display->randr_event_base = 0;
+        display->randr_major_version = 0;
+        display->randr_minor_version = 0;
+      }
+    else
+      display->have_randr = TRUE;
+
+    meta_verbose ("Attempted to init RandR, found version %d.%d error base %d event base %d\n",
+                  display->randr_major_version,
+                  display->randr_minor_version,
+                  display->randr_error_base,
+                  display->randr_event_base);
+  }
+#else  /* HAVE_RANDR */
+  meta_verbose ("Not compiled with RandR support\n");
+#endif /* !HAVE_RANDR */
   
   /* Create the leader window here. Set its properties and
    * use the timestamp from one of the PropertyNotify events
@@ -2334,6 +2369,37 @@ event_callback (XEvent   *event,
 	      break;
 	    }
 	}
+#endif
+#ifdef HAVE_RANDR
+      if (META_DISPLAY_HAS_RANDR (display))
+        {
+          if (event->type == display->randr_event_base + RRScreenChangeNotify)
+            {
+              XRRScreenChangeNotifyEvent *rr_ev = (XRRScreenChangeNotifyEvent *) event;
+              MetaScreen *screen;
+
+              XRRUpdateConfiguration (event);
+              screen = meta_display_screen_for_root (display, rr_ev->root);
+              if (screen != NULL)
+                meta_screen_resize (screen,
+                                    DisplayWidth (display->xdisplay, screen->number),
+                                    DisplayHeight (display->xdisplay, screen->number));
+            }
+#ifdef RRNotify
+          else if (event->type == display->randr_event_base + RRNotify)
+            {
+              XRRNotifyEvent *rr_ev = (XRRNotifyEvent *) event;
+              MetaScreen *screen;
+
+              XRRUpdateConfiguration (event);
+              screen = meta_display_screen_for_root (display, rr_ev->window);
+              if (screen != NULL)
+                meta_screen_resize (screen,
+                                    DisplayWidth (display->xdisplay, screen->number),
+                                    DisplayHeight (display->xdisplay, screen->number));
+            }
+#endif
+        }
 #endif
       break;
     }

@@ -42,6 +42,9 @@
 #ifdef HAVE_XFREE_XINERAMA
 #include <X11/extensions/Xinerama.h>
 #endif
+#ifdef HAVE_RANDR
+#include <X11/extensions/Xrandr.h>
+#endif
 
 #include <X11/Xatom.h>
 #include <locale.h>
@@ -85,7 +88,7 @@ set_wm_check_hint (MetaScreen *screen)
 static int
 set_supported_hint (MetaScreen *screen)
 {
-#define N_SUPPORTED 58
+#define N_SUPPORTED 59
   Atom atoms[N_SUPPORTED];
   
   atoms[0] = screen->display->atom_net_wm_name;
@@ -146,8 +149,9 @@ set_supported_hint (MetaScreen *screen)
   atoms[55] = screen->display->atom_net_wm_state_demands_attention;
   atoms[56] = screen->display->atom_net_desktop_geometry;
   atoms[57] = screen->display->atom_net_desktop_viewport;
-  //atoms[58] = screen->display->atom_net_restack_window;
-  //atoms[59] = screen->display->atom_net_moveresize_window;
+  atoms[58] = screen->display->atom_net_wm_fullscreen_monitors;
+  //atoms[59] = screen->display->atom_net_restack_window;
+  //atoms[60] = screen->display->atom_net_moveresize_window;
   
   XChangeProperty (screen->display->xdisplay, screen->xroot,
                    screen->display->atom_net_supported,
@@ -198,7 +202,8 @@ reload_xinerama_infos (MetaScreen *screen)
   screen->display->xinerama_cache_invalidated = TRUE;
   
 #ifdef HAVE_XFREE_XINERAMA
-  if (XineramaIsActive (display->xdisplay))
+  if (!g_getenv ("METACITY_DEBUG_XINERAMA") &&
+      XineramaIsActive (display->xdisplay))
     {
       XineramaScreenInfo *infos;
       int n_infos;
@@ -253,6 +258,7 @@ reload_xinerama_infos (MetaScreen *screen)
 #ifdef HAVE_SOLARIS_XINERAMA
   /* This code from GDK, Copyright (C) 2002 Sun Microsystems */
   if (screen->n_xinerama_infos == 0 &&
+      !g_getenv ("METACITY_DEBUG_XINERAMA") &&
       XineramaGetState (screen->display->xdisplay,
                         screen->number))
     {
@@ -308,6 +314,105 @@ reload_xinerama_infos (MetaScreen *screen)
   meta_topic (META_DEBUG_XINERAMA,
               "Metacity compiled without Solaris Xinerama support\n");
 #endif /* HAVE_SOLARIS_XINERAMA */
+
+#ifdef HAVE_RANDR
+  if (screen->n_xinerama_infos == 0 &&
+      !g_getenv ("METACITY_DEBUG_XINERAMA") &&
+      META_DISPLAY_HAS_RANDR (display) &&
+      (display->randr_major_version > 1 ||
+       (display->randr_major_version == 1 &&
+        display->randr_minor_version >= 2)))
+    {
+      XRRScreenResources *resources = NULL;
+
+      meta_error_trap_push (display);
+      if (display->randr_major_version > 1 ||
+          display->randr_minor_version >= 3)
+        resources = XRRGetScreenResourcesCurrent (display->xdisplay,
+                                                  screen->xroot);
+      else
+        resources = XRRGetScreenResources (display->xdisplay,
+                                           screen->xroot);
+      meta_error_trap_pop (display, FALSE);
+
+      if (resources != NULL && resources->ncrtc > 0)
+        {
+          MetaXineramaScreenInfo *infos;
+          int n_infos = 0;
+          int i;
+
+          infos = g_new (MetaXineramaScreenInfo, resources->ncrtc);
+
+          for (i = 0; i < resources->ncrtc; ++i)
+            {
+              XRRCrtcInfo *crtc;
+              int j;
+              gboolean duplicate = FALSE;
+
+              meta_error_trap_push (display);
+              crtc = XRRGetCrtcInfo (display->xdisplay,
+                                     resources,
+                                     resources->crtcs[i]);
+              meta_error_trap_pop (display, FALSE);
+
+              if (crtc == NULL)
+                continue;
+
+              if (crtc->mode != None && crtc->width > 0 && crtc->height > 0)
+                {
+                  int width = (int) crtc->width;
+                  int height = (int) crtc->height;
+
+                  for (j = 0; j < n_infos; ++j)
+                    {
+                      if (infos[j].x_origin == crtc->x &&
+                          infos[j].y_origin == crtc->y &&
+                          infos[j].width == width &&
+                          infos[j].height == height)
+                        {
+                          duplicate = TRUE;
+                          break;
+                        }
+                    }
+
+                  if (!duplicate)
+                    {
+                      infos[n_infos].number = n_infos;
+                      infos[n_infos].x_origin = crtc->x;
+                      infos[n_infos].y_origin = crtc->y;
+                      infos[n_infos].width = width;
+                      infos[n_infos].height = height;
+
+                      meta_topic (META_DEBUG_XINERAMA,
+                                  "RandR monitor %d is %d,%d %d x %d\n",
+                                  infos[n_infos].number,
+                                  infos[n_infos].x_origin,
+                                  infos[n_infos].y_origin,
+                                  infos[n_infos].width,
+                                  infos[n_infos].height);
+
+                      ++n_infos;
+                    }
+                }
+
+              XRRFreeCrtcInfo (crtc);
+            }
+
+          if (n_infos > 0)
+            {
+              screen->xinerama_infos = infos;
+              screen->n_xinerama_infos = n_infos;
+            }
+          else
+            {
+              g_free (infos);
+            }
+        }
+
+      if (resources != NULL)
+        XRRFreeScreenResources (resources);
+    }
+#endif /* HAVE_RANDR */
 
   
   /* If no Xinerama, fill in the single screen info so
@@ -577,6 +682,22 @@ meta_screen_new (MetaDisplay *display,
   screen->xinerama_infos = NULL;
   screen->n_xinerama_infos = 0;
   screen->last_xinerama_index = 0;  
+
+#ifdef HAVE_RANDR
+  if (META_DISPLAY_HAS_RANDR (display))
+    {
+      int mask = RRScreenChangeNotifyMask;
+#ifdef RRCrtcChangeNotifyMask
+      if (display->randr_major_version > 1 ||
+          (display->randr_major_version == 1 &&
+           display->randr_minor_version >= 2))
+        mask |= RRCrtcChangeNotifyMask | RROutputChangeNotifyMask;
+#endif
+      meta_error_trap_push (display);
+      XRRSelectInput (display->xdisplay, screen->xroot, mask);
+      meta_error_trap_pop (display, FALSE);
+    }
+#endif
   
   reload_xinerama_infos (screen);
   
@@ -2179,6 +2300,7 @@ meta_screen_resize_func (MetaScreen *screen,
     {
       meta_window_update_struts (window);
     }
+  meta_window_revalidate_fullscreen_monitors (window);
   meta_window_queue_move_resize (window);
 }
 

@@ -115,6 +115,10 @@ struct _MetaWindow
 
   /* Whether we're fullscreen */
   guint fullscreen : 1;
+
+  /* Whether _NET_WM_FULLSCREEN_MONITORS is set (top, bottom, left, right) */
+  guint has_fullscreen_monitors : 1;
+  int fullscreen_monitors[4];
   
   /* Whether we're sticky in the multi-workspace sense
    * (vs. the not-scroll-with-viewport sense, we don't
@@ -365,6 +369,13 @@ void        meta_window_activate           (MetaWindow  *window,
                                             guint32      current_time);
 void        meta_window_make_fullscreen    (MetaWindow  *window);
 void        meta_window_unmake_fullscreen  (MetaWindow  *window);
+gboolean    meta_window_rect_is_borderless_fullscreen (MetaWindow          *window,
+                                                       const MetaRectangle *rect);
+gboolean    meta_window_is_borderless_fullscreen      (MetaWindow          *window);
+void        meta_window_get_fullscreen_rect           (MetaWindow                   *window,
+                                                       const MetaXineramaScreenInfo *fallback_xinerama,
+                                                       MetaRectangle                *rect);
+void        meta_window_revalidate_fullscreen_monitors (MetaWindow         *window);
 
 /* args to move are window pos, not frame pos */
 void        meta_window_move               (MetaWindow  *window,

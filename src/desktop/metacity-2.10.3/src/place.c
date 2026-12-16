@@ -682,6 +682,22 @@ meta_window_place (MetaWindow        *window,
       goto done_no_constraints;
       break;
     }
+
+  /* Borderless fullscreen windows (e.g. games without _NET_WM_STATE_FULLSCREEN)
+   * should sit cleanly on their monitor without being pushed down by panels
+   * or cascaded.
+   */
+  if (meta_window_is_borderless_fullscreen (window))
+    {
+      if (!(window->size_hints.flags & (USPosition | PPosition)) &&
+          x == 0 && y == 0)
+        {
+          xi = meta_screen_get_current_xinerama (window->screen);
+          x = xi->x_origin;
+          y = xi->y_origin;
+        }
+      goto done_no_constraints;
+    }
   
   if (meta_prefs_get_disable_workarounds ())
     {
