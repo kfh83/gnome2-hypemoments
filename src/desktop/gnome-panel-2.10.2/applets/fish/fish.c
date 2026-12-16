@@ -514,6 +514,9 @@ display_about_dialog (BonoboUIComponent *uic,
 	gtk_window_set_screen (GTK_WINDOW (fish->about_dialog),
 			       gtk_widget_get_screen (GTK_WIDGET (fish)));
 
+	g_signal_connect (fish->about_dialog, "response",
+			  G_CALLBACK (gtk_widget_destroy),
+			  NULL);
 	g_signal_connect (fish->about_dialog, "destroy",
 			  G_CALLBACK (gtk_widget_destroyed),
 			  &fish->about_dialog);

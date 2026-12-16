@@ -2607,6 +2607,8 @@ display_about_dialog (BonoboUIComponent *uic,
 	gtk_window_set_screen (GTK_WINDOW (cd->about),
 			       gtk_widget_get_screen (cd->applet));
 
+	g_signal_connect (G_OBJECT (cd->about), "response",
+			  G_CALLBACK (gtk_widget_destroy), NULL);
 	g_signal_connect (G_OBJECT(cd->about), "destroy",
 			  (GCallback)gtk_widget_destroyed, &cd->about);
 	

@@ -1542,6 +1542,10 @@ activate_action_about (GtkAction *action,
 	gtk_window_set_transient_for (GTK_WINDOW (about), 
 				      GTK_WINDOW (window->app));
 
+	g_signal_connect (G_OBJECT (about),
+			  "response",
+			  G_CALLBACK (gtk_widget_destroy),
+			  NULL);
 	g_signal_connect (G_OBJECT (about), 
 			  "destroy",
 			  G_CALLBACK (gtk_widget_destroyed), 

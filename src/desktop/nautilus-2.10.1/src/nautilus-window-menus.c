@@ -457,11 +457,18 @@ action_about_nautilus_callback (GtkAction *action,
 		if (logo != NULL) {
 			g_object_unref (logo);
 		}
+		g_free (logo_path);
 		
 		gtk_window_set_transient_for (GTK_WINDOW (about), GTK_WINDOW (user_data));
 
+		g_signal_connect (about, "response",
+				  G_CALLBACK (gtk_widget_destroy),
+				  NULL);
+
 		eel_add_weak_pointer (&about);
 	}
+
+	g_free (license_trans);
 	
 	gtk_window_present (GTK_WINDOW (about));
 }

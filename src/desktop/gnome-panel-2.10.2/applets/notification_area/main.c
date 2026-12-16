@@ -136,6 +136,8 @@ about_cb (BonoboUIComponent *uic,
   
   gtk_window_set_screen (GTK_WINDOW (tray->about_dialog), screen);
 
+  g_signal_connect (tray->about_dialog, "response",
+                    G_CALLBACK (gtk_widget_destroy), NULL);
   g_object_add_weak_pointer (G_OBJECT (tray->about_dialog),
                              (gpointer) &tray->about_dialog);
 

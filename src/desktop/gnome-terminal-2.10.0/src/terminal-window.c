@@ -2710,6 +2710,8 @@ about_callback (GtkWidget      *menuitem,
 
   terminal_util_set_unique_role (GTK_WINDOW (about), "gnome-terminal-about");
   
+  g_signal_connect (about, "response",
+                    G_CALLBACK (gtk_widget_destroy), NULL);
   g_object_add_weak_pointer (G_OBJECT (about), (void**) &about);
 
   gtk_widget_show (about);
