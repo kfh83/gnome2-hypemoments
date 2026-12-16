@@ -106,13 +106,6 @@ enum recur_type {
 	RECUR_CUSTOM
 };
 
-static const int type_map[] = {
-	RECUR_NONE,
-	RECUR_SIMPLE,
-	RECUR_CUSTOM,
-	-1
-};
-
 static const int freq_map[] = {
 	ICAL_DAILY_RECURRENCE,
 	ICAL_WEEKLY_RECURRENCE,
@@ -403,17 +396,12 @@ append_exception (RecurrencePage *rpage, ECalComponentDateTime *datetime)
 static void
 fill_exception_widgets (RecurrencePage *rpage, ECalComponent *comp)
 {
-	RecurrencePagePrivate *priv;
 	GSList *list, *l;
-	gboolean added = FALSE;
 
-	priv = rpage->priv;
 	e_cal_component_get_exdate_list (comp, &list);
 
 	for (l = list; l; l = l->next) {
 		ECalComponentDateTime *cdt;
-
-		added = TRUE;
 
 		cdt = l->data;
 		append_exception (rpage, cdt);
@@ -540,8 +528,7 @@ sensitize_buttons (RecurrencePage *rpage)
 				if (list && g_list_length (list) > 1)
 					read_only = TRUE;
 
-				g_list_foreach (list, (GFunc) g_object_unref, NULL);
-				g_list_free (list);
+				g_list_free_full (list, (GDestroyNotify) g_object_unref);
 			}
 		}
 	}
@@ -637,7 +624,7 @@ simple_recur_to_comp (RecurrencePage *rpage, ECalComponent *comp)
 	}
 
 	case ICAL_MONTHLY_RECURRENCE: {
-		enum month_num_options month_num;
+		int month_num;
 		enum month_day_options month_day;
 		
 		g_assert (GTK_BIN (priv->special)->child != NULL);
@@ -990,7 +977,7 @@ make_recur_month_num_menu (int month_index)
 
 	GtkWidget *menu, *submenu, *item, *submenu_item;
 	GtkWidget *omenu;
-	int i;
+	gsize i;
 
 	menu = gtk_menu_new ();
 
@@ -1048,7 +1035,7 @@ make_recur_month_menu (void)
 
 	GtkWidget *menu;
 	GtkWidget *omenu;
-	int i;
+	gsize i;
 
 	menu = gtk_menu_new ();
 
@@ -2076,12 +2063,10 @@ static void
 exception_add_cb (GtkWidget *widget, gpointer data)
 {
 	RecurrencePage *rpage;
-	RecurrencePagePrivate *priv;
 	GtkWidget *dialog, *date_edit;
 	gboolean date_set;
 	
 	rpage = RECURRENCE_PAGE (data);
-	priv = rpage->priv;
 
 	dialog = create_exception_dialog (rpage, "Add exception", &date_edit);
 	

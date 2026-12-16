@@ -35,7 +35,7 @@
 static GtkHBoxClass *el_parent;
 
 static void
-el_init(GObject *o)
+el_init(GTypeInstance *instance, gpointer g_class)
 {
 	/*EInfoLabel *el = (EInfoLabel *)o;*/
 }
@@ -71,8 +71,9 @@ el_expose_event(GtkWidget *w, GdkEventExpose *event)
 }
 
 static void
-el_class_init(GObjectClass *klass)
+el_class_init(gpointer g_class, gpointer class_data)
 {
+	GObjectClass *klass = g_class;
 	klass->finalize = el_finalise;
 	
 	((GtkObjectClass *)klass)->destroy = el_destroy;
@@ -88,10 +89,11 @@ e_info_label_get_type(void)
 		static const GTypeInfo info = {
 			sizeof(EInfoLabelClass),
 			NULL, NULL,
-			(GClassInitFunc)el_class_init,
+			el_class_init,
 			NULL, NULL,
 			sizeof(EInfoLabel), 0,
-			(GInstanceInitFunc)el_init
+			el_init,
+			NULL
 		};
 		el_parent = g_type_class_ref(gtk_hbox_get_type());
 		type = g_type_register_static(gtk_hbox_get_type(), "EInfoLabel", &info, 0);

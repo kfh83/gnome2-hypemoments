@@ -41,7 +41,7 @@ struct _AlarmNotifyPrivate {
 	   just need to hash based on source */
 	GHashTable *uri_client_hash [E_CAL_SOURCE_TYPE_LAST];
         ESourceList *source_lists [E_CAL_SOURCE_TYPE_LAST];	
-        GMutex *mutex;
+        GMutex mutex;
 };
 
 
@@ -223,7 +223,7 @@ alarm_notify_init (AlarmNotify *an, AlarmNotifyClass *klass)
 
 	priv = g_new0 (AlarmNotifyPrivate, 1);
 	an->priv = priv;
-	priv->mutex = g_mutex_new ();
+	g_mutex_init (&priv->mutex);
 
 	for (i = 0; i < E_CAL_SOURCE_TYPE_LAST; i++)
 		priv->uri_client_hash[i] = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, g_object_unref);
@@ -264,7 +264,7 @@ alarm_notify_finalize (GObject *object)
 
 	alarm_queue_done ();
 
-	g_mutex_free (priv->mutex);
+	g_mutex_clear (&priv->mutex);
 	g_free (priv);
 
 	if (G_OBJECT_CLASS (parent_class)->finalize)
@@ -334,10 +334,10 @@ alarm_notify_add_calendar (AlarmNotify *an, ECalSourceType source_type,  ESource
 	priv = an->priv;
 	str_uri = e_source_get_uri (source);
 	
-	g_mutex_lock (an->priv->mutex);
+	g_mutex_lock (&an->priv->mutex);
 	/* See if we already know about this uri */
 	if (g_hash_table_lookup (priv->uri_client_hash[source_type], str_uri)) {
-		g_mutex_unlock (an->priv->mutex);
+		g_mutex_unlock (&an->priv->mutex);
 		return;
 	}
 	/* if loading of this requires password and password is not currently availble in e-password
@@ -345,7 +345,7 @@ alarm_notify_add_calendar (AlarmNotify *an, ECalSourceType source_type,  ESource
 
 	if ((e_source_get_property (source, "auth") && 
 	     (!e_passwords_get_password (e_source_get_property(source, "auth-domain"), str_uri)))) {
-		g_mutex_unlock (an->priv->mutex);
+		g_mutex_unlock (&an->priv->mutex);
 		return;
 	}
 	client = auth_new_cal_from_source (source, source_type);
@@ -355,7 +355,7 @@ alarm_notify_add_calendar (AlarmNotify *an, ECalSourceType source_type,  ESource
 		g_signal_connect (G_OBJECT (client), "cal_opened", G_CALLBACK (cal_opened_cb), an);
 		e_cal_open_async (client, FALSE);
 	}
-	g_mutex_unlock (an->priv->mutex);
+	g_mutex_unlock (&an->priv->mutex);
 }
 
 void

@@ -29,10 +29,10 @@
 #include "e-week-view.h"
 #include "calendar-commands.h"
 #include "goto.h"
-#include <glib/gstrfuncs.h>
+#include <glib.h>
 #include <libgnome/gnome-i18n.h>
 
-static void ea_cal_view_class_init (EaCalViewClass *klass);
+static void ea_cal_view_class_init (gpointer g_class, gpointer class_data);
 
 static AtkObject* ea_cal_view_get_parent (AtkObject *accessible);
 static void ea_cal_view_real_initialize (AtkObject *accessible, gpointer data);
@@ -45,14 +45,14 @@ static void ea_cal_view_event_added_cb (ECalendarView *cal_view,
 static gboolean idle_dates_changed (gpointer data);
 static void ea_cal_view_dates_change_cb (GnomeCalendar *gcal, gpointer data);
 
-static void atk_action_interface_init (AtkActionIface *iface);
+static void atk_action_interface_init (gpointer g_iface, gpointer iface_data);
 static gboolean action_interface_do_action (AtkAction *action, gint i);
 static gint action_interface_get_n_actions (AtkAction *action);
-static G_CONST_RETURN gchar*
+static const gchar*
 action_interface_get_description(AtkAction *action, gint i);
-static G_CONST_RETURN gchar*
+static const gchar*
 action_interface_get_keybinding (AtkAction *action, gint i);
-static G_CONST_RETURN gchar*
+static const gchar*
 action_interface_action_get_name(AtkAction *action, gint i);
 
 static gpointer parent_class = NULL;
@@ -70,7 +70,7 @@ ea_cal_view_get_type (void)
 			sizeof (EaCalViewClass),
 			(GBaseInitFunc) NULL, /* base init */
 			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) ea_cal_view_class_init, /* class init */
+			ea_cal_view_class_init, /* class init */
 			(GClassFinalizeFunc) NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (EaCalView), /* instance size */
@@ -80,7 +80,7 @@ ea_cal_view_get_type (void)
 		};
 
 		static const GInterfaceInfo atk_action_info = {
-			(GInterfaceInitFunc) atk_action_interface_init,
+			atk_action_interface_init,
 			(GInterfaceFinalizeFunc) NULL,
 			NULL
 		};
@@ -108,8 +108,9 @@ ea_cal_view_get_type (void)
 }
 
 static void
-ea_cal_view_class_init (EaCalViewClass *klass)
+ea_cal_view_class_init (gpointer g_class, gpointer class_data)
 {
+	EaCalViewClass *klass = g_class;
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -146,7 +147,7 @@ ea_cal_view_real_initialize (AtkObject *accessible, gpointer data)
 
         ATK_OBJECT_CLASS (parent_class)->initialize (accessible, data);
 	if (role == ATK_ROLE_INVALID)
-		role = atk_role_register ("Calendar View");
+		role = ATK_ROLE_CALENDAR;
 	accessible->role = role;
 	cal_view = E_CALENDAR_VIEW (data);
 
@@ -191,7 +192,6 @@ ea_cal_view_event_changed_cb (ECalendarView *cal_view, ECalendarViewEvent *event
                               gpointer data)
 {
 	AtkObject *atk_obj;
-	EaCalView *ea_cal_view;
 	AtkObject *event_atk_obj = NULL;
 
 	g_return_if_fail (E_IS_CALENDAR_VIEW (cal_view));
@@ -199,7 +199,6 @@ ea_cal_view_event_changed_cb (ECalendarView *cal_view, ECalendarViewEvent *event
 	atk_obj = gtk_widget_get_accessible (GTK_WIDGET(cal_view));
 	if (!EA_IS_CAL_VIEW (atk_obj))
 		return;
-	ea_cal_view = EA_CAL_VIEW (atk_obj);
 
 	if ((E_IS_DAY_VIEW (cal_view)) && event && event->canvas_item) {
 		event_atk_obj =
@@ -230,7 +229,6 @@ ea_cal_view_event_added_cb (ECalendarView *cal_view, ECalendarViewEvent *event,
                             gpointer data)
 {
 	AtkObject *atk_obj;
-	EaCalView *ea_cal_view;
 	AtkObject *event_atk_obj = NULL;
 	gint index;
 
@@ -239,7 +237,6 @@ ea_cal_view_event_added_cb (ECalendarView *cal_view, ECalendarViewEvent *event,
 	atk_obj = gtk_widget_get_accessible (GTK_WIDGET(cal_view));
 	if (!EA_IS_CAL_VIEW (atk_obj))
 		return;
-	ea_cal_view = EA_CAL_VIEW (atk_obj);
 
 	if ((E_IS_DAY_VIEW (cal_view)) && event && event->canvas_item) {
 		event_atk_obj =
@@ -311,8 +308,9 @@ static const char * action_name [CAL_VIEW_ACTION_NUM] = {
 };
 
 static void
-atk_action_interface_init (AtkActionIface *iface)
+atk_action_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkActionIface *iface = g_iface;
 	g_return_if_fail (iface != NULL);
 
 	iface->do_action = action_interface_do_action;
@@ -381,17 +379,16 @@ action_interface_get_n_actions (AtkAction *action)
 	return CAL_VIEW_ACTION_NUM;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 action_interface_get_description(AtkAction *action, gint index)
 {
 	return action_interface_action_get_name (action, index);
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 action_interface_get_keybinding (AtkAction *action, gint index)
 {
 	GtkWidget *widget;
-	EaCalView *ea_cal_view;
 
 	widget = GTK_ACCESSIBLE (action)->widget;
 	if (widget == NULL)
@@ -403,7 +400,6 @@ action_interface_get_keybinding (AtkAction *action, gint index)
 	if (!GTK_WIDGET_IS_SENSITIVE (widget) || !GTK_WIDGET_VISIBLE (widget))
 		return FALSE;
 
-	 ea_cal_view = EA_CAL_VIEW (action);
 
 	 switch (index) {
 	 case 0:
@@ -432,7 +428,7 @@ action_interface_get_keybinding (AtkAction *action, gint index)
 	 return NULL;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 action_interface_action_get_name(AtkAction *action, gint i)
 {
 	if (i >= 0 && i < CAL_VIEW_ACTION_NUM)

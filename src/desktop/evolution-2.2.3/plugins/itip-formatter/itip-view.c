@@ -34,8 +34,10 @@
 #include <camel/camel-medium.h>
 #include <camel/camel-mime-message.h>
 #include <libedataserver/e-time-utils.h>
+#include <libedataserver/e-util.h>
 #include <libedataserverui/e-source-option-menu.h>
 #include <libecal/e-cal.h>
+#include <libecal/e-cal-time-util.h>
 #include <gtkhtml/gtkhtml-embedded.h>
 #include <mail/em-format-hook.h>
 #include <mail/em-format-html.h>
@@ -588,11 +590,17 @@ set_end_text (ItipView *view)
 }
 
 static void
+destroy_widget_cb (GtkWidget *widget, gpointer data)
+{
+	gtk_widget_destroy (widget);
+}
+
+static void
 set_info_items (GtkWidget *info_box, GSList *info_items) 
 {
 	GSList *l;
 	
-	gtk_container_foreach (GTK_CONTAINER (info_box), (GtkCallback) gtk_widget_destroy, NULL);
+	gtk_container_foreach (GTK_CONTAINER (info_box), destroy_widget_cb, NULL);
 	
 	for (l = info_items; l; l = l->next) {
 		ItipViewInfoItem *item = l->data;	
@@ -688,7 +696,7 @@ set_buttons (ItipView *view)
 	
 	priv = view->priv;
 
-	gtk_container_foreach (GTK_CONTAINER (priv->button_box), (GtkCallback) gtk_widget_destroy, NULL);
+	gtk_container_foreach (GTK_CONTAINER (priv->button_box), destroy_widget_cb, NULL);
 
 	/* Everything gets the open button */
 	set_one_button (view, "_Open Calendar", GTK_STOCK_JUMP_TO, ITIP_VIEW_RESPONSE_OPEN);
@@ -764,10 +772,8 @@ itip_view_destroy (GtkObject *object)
 static void
 itip_view_class_init (ItipViewClass *klass)
 {
-	GObjectClass *object_class;
 	GtkObjectClass *gtkobject_class;
 	
-	object_class = G_OBJECT_CLASS (klass);
 	gtkobject_class = GTK_OBJECT_CLASS (klass);
 	
 	gtkobject_class->destroy = itip_view_destroy;
@@ -1405,15 +1411,12 @@ itip_view_add_upper_info_item (ItipView *view, ItipViewInfoItemType type, const 
 guint
 itip_view_add_upper_info_item_printf (ItipView *view, ItipViewInfoItemType type, const char *format, ...)
 {
-	ItipViewPrivate *priv;
 	va_list args;
 	char *message;
 	guint id;
 	
 	g_return_val_if_fail (view != NULL, 0);
 	g_return_val_if_fail (ITIP_IS_VIEW (view), 0);	
-	
-	priv = view->priv;
 
 	va_start (args, format);
 	message = g_strdup_vprintf (format, args);
@@ -1463,7 +1466,7 @@ itip_view_clear_upper_info_items (ItipView *view)
 	
 	priv = view->priv;
 
-	gtk_container_foreach (GTK_CONTAINER (priv->upper_info_box), (GtkCallback) gtk_widget_destroy, NULL);
+	gtk_container_foreach (GTK_CONTAINER (priv->upper_info_box), destroy_widget_cb, NULL);
 
 	for (l = priv->upper_info_items; l; l = l->next) {
 		ItipViewInfoItem *item = l->data;
@@ -1503,15 +1506,12 @@ itip_view_add_lower_info_item (ItipView *view, ItipViewInfoItemType type, const 
 guint
 itip_view_add_lower_info_item_printf (ItipView *view, ItipViewInfoItemType type, const char *format, ...)
 {
-	ItipViewPrivate *priv;
 	va_list args;
 	char *message;
 	guint id;
 	
 	g_return_val_if_fail (view != NULL, 0);
 	g_return_val_if_fail (ITIP_IS_VIEW (view), 0);	
-	
-	priv = view->priv;
 
 	va_start (args, format);
 	message = g_strdup_vprintf (format, args);
@@ -1561,7 +1561,7 @@ itip_view_clear_lower_info_items (ItipView *view)
 	
 	priv = view->priv;
 
-	gtk_container_foreach (GTK_CONTAINER (priv->lower_info_box), (GtkCallback) gtk_widget_destroy, NULL);
+	gtk_container_foreach (GTK_CONTAINER (priv->lower_info_box), destroy_widget_cb, NULL);
 
 	for (l = priv->lower_info_items; l; l = l->next) {
 		ItipViewInfoItem *item = l->data;

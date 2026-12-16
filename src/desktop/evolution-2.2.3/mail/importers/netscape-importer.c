@@ -88,7 +88,7 @@ static char          *filter_name = N_("Priority Filter \"%s\"");
 typedef struct {
 	EvolutionIntelligentImporter *ii;
 
-	GMutex *status_lock;
+	GMutex status_lock;
 	char *status_what;
 	int status_pc;
 	int status_timeout_id;
@@ -1210,7 +1210,7 @@ netscape_import_filters (NsImporter *importer)
 	}
 
 	fc = em_filter_context_new ();
-	user = g_build_filename(g_get_home_dir (), "evolution/filters.xml");
+	user = g_build_filename(g_get_home_dir (), "evolution/filters.xml", NULL);
 	system = EVOLUTION_PRIVDATADIR "/filtertypes.xml";
 
 	if (rule_context_load ((RuleContext *)fc, system, user) < 0) {
@@ -1786,11 +1786,11 @@ netscape_status(CamelOperation *op, const char *what, int pc, void *data)
 	else if (pc == CAMEL_OPERATION_END)
 		pc = 100;
 
-	g_mutex_lock(importer->status_lock);
+	g_mutex_lock(&importer->status_lock);
 	g_free(importer->status_what);
 	importer->status_what = g_strdup(what);
 	importer->status_pc = pc;
-	g_mutex_unlock(importer->status_lock);
+	g_mutex_unlock(&importer->status_lock);
 }
 
 static gboolean
@@ -1803,11 +1803,11 @@ netscape_status_timeout(void *data)
 	if (!importer->status_what)
 		return TRUE;
 
-	g_mutex_lock(importer->status_lock);
+	g_mutex_lock(&importer->status_lock);
 	what = importer->status_what;
 	importer->status_what = NULL;
 	pc = importer->status_pc;
-	g_mutex_unlock(importer->status_lock);
+	g_mutex_unlock(&importer->status_lock);
 
 	gtk_progress_bar_set_fraction((GtkProgressBar *)importer->progressbar, (gfloat)(pc/100.0));
 	gtk_progress_bar_set_text((GtkProgressBar *)importer->progressbar, what);
@@ -1853,7 +1853,7 @@ netscape_destroy_cb (NsImporter *importer, GObject *object)
 	if (importer->status_timeout_id)
 		g_source_remove(importer->status_timeout_id);
 	g_free(importer->status_what);
-	g_mutex_free(importer->status_lock);
+	g_mutex_clear(&importer->status_lock);
 
 	if (importer->dialog)
 		gtk_widget_destroy(importer->dialog);
@@ -1934,7 +1934,7 @@ netscape_intelligent_importer_new(void)
 			   "Would you like them to be imported into Evolution?");
 	
 	netscape = g_new0 (NsImporter, 1);
-	netscape->status_lock = g_mutex_new();
+	g_mutex_init(&netscape->status_lock);
 	netscape_restore_settings (netscape);
 	importer = evolution_intelligent_importer_new (netscape_can_import,
 						       netscape_create_structure,

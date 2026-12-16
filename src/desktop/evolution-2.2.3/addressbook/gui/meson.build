@@ -1,0 +1,6 @@
+subdir('merging')
+subdir('contact-editor')
+subdir('contact-list-editor')
+subdir('search')
+subdir('widgets')
+subdir('component')

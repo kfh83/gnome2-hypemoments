@@ -167,7 +167,7 @@ get_components_from_bonobo (EUserCreatableItemsHandler *handler)
 	char *iid, *alias;
 	GNOME_Evolution_Component corba_component;
 	Component *component;
-	int i;
+	guint i;
 
 	CORBA_exception_init (&ev);
 	info_list = bonobo_activation_query (component_query, NULL, &ev);
@@ -241,7 +241,7 @@ ensure_menu_items (EUserCreatableItemsHandler *handler)
 	default_verb = NULL;
 	for (p = priv->components; p != NULL; p = p->next) {
 		const Component *component;
-		int i;
+		guint i;
 
 		component = (const Component *) p->data;
 		if (component->type_list != NULL) {
@@ -262,7 +262,7 @@ ensure_menu_items (EUserCreatableItemsHandler *handler)
 				    && strcmp (corba_item->id, "message") == 0)
 					default_verb = item->verb;
 
-				if (corba_item->iconName == "") {
+				if (corba_item->iconName == NULL || corba_item->iconName[0] == '\0') {
 					item->icon = NULL;
 				} else {
 					item->icon = e_icon_factory_get_icon (corba_item->iconName, E_ICON_SIZE_MENU);
@@ -349,7 +349,7 @@ execute_verb (EUserCreatableItemsHandler *handler,
 	const char *p;
 	const char *id;
 	GSList *component_list_item;
-	int i;
+	guint i;
 
 	priv = handler->priv;
 
@@ -416,7 +416,7 @@ add_verbs (EUserCreatableItemsHandler *handler,
 	component_num = 0;
 	for (p = priv->components; p != NULL; p = p->next) {
 		const Component *component;
-		int i;
+		guint i;
 
 		component = (const Component *) p->data;
 

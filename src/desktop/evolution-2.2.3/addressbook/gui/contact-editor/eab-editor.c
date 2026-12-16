@@ -33,8 +33,8 @@
 static void eab_editor_default_show  (EABEditor *editor);
 static void eab_editor_default_raise (EABEditor *editor);
 static void eab_editor_default_close (EABEditor *editor);
-static void eab_editor_class_init    (EABEditorClass *klass);
-static void eab_editor_init          (EABEditor *editor);
+static void eab_editor_class_init    (gpointer g_class, gpointer class_data);
+static void eab_editor_init          (GTypeInstance *instance, gpointer g_class);
 
 /* Signal IDs */
 enum {
@@ -54,22 +54,24 @@ static guint editor_signals[LAST_SIGNAL];
 GType
 eab_editor_get_type (void)
 {
-	static GType editor_type = 0;
+	static gsize editor_type = 0;
 
-	if (!editor_type) {
+	if (g_once_init_enter (&editor_type)) {
 		static const GTypeInfo editor_info =  {
 			sizeof (EABEditorClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) eab_editor_class_init,
+			eab_editor_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (EABEditor),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) eab_editor_init,
+			eab_editor_init,
+			NULL
 		};
 
-		editor_type = g_type_register_static (G_TYPE_OBJECT, "EABEditor", &editor_info, 0);
+		GType type = g_type_register_static (G_TYPE_OBJECT, "EABEditor", &editor_info, 0);
+		g_once_init_leave (&editor_type, type);
 	}
 
 	return editor_type;
@@ -121,8 +123,9 @@ eab_editor_default_get_window (EABEditor *editor)
 }
 
 static void
-eab_editor_class_init (EABEditorClass *klass)
+eab_editor_class_init (gpointer g_class, gpointer class_data)
 {
+	EABEditorClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_ref (G_TYPE_OBJECT);
@@ -176,7 +179,7 @@ eab_editor_class_init (EABEditorClass *klass)
 }
 
 static void
-eab_editor_init (EABEditor *editor)
+eab_editor_init (GTypeInstance *instance, gpointer g_class)
 {
 }
 

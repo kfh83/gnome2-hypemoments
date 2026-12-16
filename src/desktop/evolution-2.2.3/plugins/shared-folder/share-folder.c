@@ -24,7 +24,7 @@
 #endif
 #include <glade/glade.h>
 #include "share-folder.h"
-#include <glib/gmain.h>
+#include <glib.h>
 #include <gtk/gtktreemodel.h>
 #include <gtk/gtkliststore.h>
 #include <gtk/gtktreeselection.h>
@@ -51,8 +51,8 @@ struct _SharedUser {
 };
 typedef struct _SharedUser SharedUser;
 
-static void share_folder_class_init (ShareFolderClass *class);
-static void share_folder_init       (ShareFolder *sf);
+static void share_folder_class_init (gpointer class, gpointer class_data);
+static void share_folder_init       (GTypeInstance *instance, gpointer g_class);
 static void share_folder_destroy    (GtkObject *obj);
 static void share_folder_finalise   (GObject *obj);
 static void free_user_node(EShUsers *user);
@@ -77,27 +77,30 @@ static GtkVBoxClass *parent_class = NULL;
 GType
 share_folder_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (ShareFolderClass),
 			NULL, NULL,
-			(GClassInitFunc) share_folder_class_init,
+			share_folder_class_init,
 			NULL, NULL,
 			sizeof (ShareFolder),
 			0,
-			(GInstanceInitFunc) share_folder_init
+			share_folder_init,
+			NULL
 		};
+		GType type;
 
 		type = g_type_register_static (gtk_vbox_get_type (), "ShareFolder", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return (GType) type_id;
 }
 
 static void
-share_folder_class_init (ShareFolderClass *klass)
+share_folder_class_init (gpointer klass, gpointer class_data)
 {
 	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
 	GtkObjectClass *object_class = GTK_OBJECT_CLASS (klass);
@@ -126,8 +129,10 @@ share_folder_destroy (GtkObject *obj)
 }
 
 static void
-share_folder_init (ShareFolder *sf)
+share_folder_init (GTypeInstance *instance, gpointer g_class)
 {
+	ShareFolder *sf = (ShareFolder *) instance;
+
 	sf->gcontainer = NULL;
 	sf->users = 0;
 	sf->flag_for_ok = 0;
@@ -165,18 +170,15 @@ find_node(GList *list, gchar *email)
 	SharedUser *user = NULL;
 	EShUsers *usr = NULL; 
 	GList *tmp;
-	gint i ;
 	
 	if(list){
-		tmp = g_list_first(list); 
-		for(i=0; tmp  ; i++)
+		for(tmp = g_list_first(list); tmp; tmp = g_list_next(tmp))
 		{
 			user = tmp->data;
 			usr = user->user_node;
 			if(!g_ascii_strcasecmp(usr->email, email)){
 				return user; /*if found, it returns that user*/
 			}
-			tmp= g_list_next(tmp);
 		}
 	}
 	return NULL;
@@ -186,8 +188,7 @@ static void
 free_all (ShareFolder *sf)
 {
 	if (sf->users_list){
-		g_list_foreach (sf->users_list,(GFunc) free_node, NULL);
-		g_list_free (sf->users_list);
+		g_list_free_full (sf->users_list, (GDestroyNotify) free_node);
 		sf->users_list = NULL;
 	}
 
@@ -425,18 +426,15 @@ share_folder (ShareFolder *sf)
 		GList *list = NULL;
 
 			if(new_list){
-				g_list_foreach (new_list, (GFunc) free_user_node, NULL);
-				g_list_free (new_list);
+				g_list_free_full (new_list, (GDestroyNotify) free_user_node);
 			}
 			if(update_list){
-				g_list_foreach (update_list, (GFunc) free_user_node, NULL);
-				g_list_free (update_list);
+				g_list_free_full (update_list, (GDestroyNotify) free_user_node);
 			}
 
 			new_list = NULL;
 			if(remove_list){
-				g_list_foreach (remove_list,(GFunc) free_user_node, NULL);
-				g_list_free (remove_list);
+				g_list_free_full (remove_list, (GDestroyNotify) free_user_node);
 			}
 			remove_list = NULL;
 			if (sf->gcontainer) {
@@ -450,18 +448,18 @@ share_folder (ShareFolder *sf)
 
 		} else {
 			if (new_list) {
-				if (e_gw_connection_share_folder (sf->cnc, sf->container_id, new_list, sf->sub, sf->mesg, 0) == E_GW_CONNECTION_STATUS_OK);
+				e_gw_connection_share_folder (sf->cnc, sf->container_id, new_list, sf->sub, sf->mesg, 0);
 			}
 
 			if (update_list) {
 				sf->sub = "Shared Folder rights updated";
 
-				if (e_gw_connection_share_folder (sf->cnc, sf->container_id, update_list, sf->sub, sf->mesg, 2) == E_GW_CONNECTION_STATUS_OK);
+				e_gw_connection_share_folder (sf->cnc, sf->container_id, update_list, sf->sub, sf->mesg, 2);
 			}
 		}  
 		if (remove_list) {
 			sf->sub = "Shared Folder removed";
-			if (e_gw_connection_share_folder (sf->cnc, sf->container_id, remove_list, sf->sub, sf->mesg, 1) == E_GW_CONNECTION_STATUS_OK);
+			e_gw_connection_share_folder (sf->cnc, sf->container_id, remove_list, sf->sub, sf->mesg, 1);
 		}
 
 	}
@@ -549,9 +547,11 @@ address_button_clicked_cb (GtkButton *button, gpointer data)
 	static void 
 user_selected(GtkTreeSelection *selection, ShareFolder *sf)
 {
+	GtkTreeModel *model;
 
 	gtk_tree_selection_set_mode(selection, GTK_SELECTION_SINGLE);
-	if (gtk_tree_selection_get_selected (selection, &(sf->model), &(sf->iter))){
+	if (gtk_tree_selection_get_selected (selection, &model, &(sf->iter))){
+		sf->model = GTK_LIST_STORE (model);
 		gtk_widget_set_sensitive (GTK_WIDGET (sf->remove), TRUE);
 
 	} 
@@ -566,9 +566,12 @@ add_right_clicked (GtkCellRenderer *renderer, gchar *arg1, ShareFolder *sf )
 	EShUsers *user = NULL;
 	char *email = NULL;
 	GtkTreeSelection *selection = NULL;
+	GtkTreeModel *model = NULL;
 	selection = gtk_tree_view_get_selection(GTK_TREE_VIEW (sf->user_list));
 	gtk_tree_selection_set_mode(selection, GTK_SELECTION_SINGLE);
-	if (! gtk_tree_selection_get_selected (selection, &(sf->model), &(sf->iter)));
+	if (! gtk_tree_selection_get_selected (selection, &model, &(sf->iter)))
+		return;
+	sf->model = GTK_LIST_STORE (model);
 	gtk_tree_model_get ((GtkTreeModel *) sf->model, &(sf->iter), 0, &email, 1, &right , -1);
 	usr = find_node(sf->users_list, email);
 	if (!usr)
@@ -647,7 +650,7 @@ share_folder_construct (ShareFolder *sf)
 		g_warning ("could not get xml");
 	}
 	sf->vbox = GTK_VBOX (glade_xml_get_widget(sf->xml, "vboxSharing"));
-	sf->table = GTK_WIDGET (glade_xml_get_widget (sf->xml, "vbox194"));
+	sf->table = GTK_VBOX (glade_xml_get_widget (sf->xml, "vbox194"));
 	gtk_widget_set_sensitive (GTK_WIDGET (sf->table), FALSE);
 
 	sf->shared = GTK_RADIO_BUTTON (glade_xml_get_widget (sf->xml, "radShared"));
@@ -694,7 +697,7 @@ share_folder_construct (ShareFolder *sf)
 	gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (sf->scrolled_window), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
 
 	sf->model = gtk_list_store_new (4, G_TYPE_STRING, G_TYPE_BOOLEAN, G_TYPE_BOOLEAN, G_TYPE_BOOLEAN);
-	sf->user_list = gtk_tree_view_new ();
+	sf->user_list = GTK_TREE_VIEW (gtk_tree_view_new ());
 	gtk_scrolled_window_add_with_viewport (GTK_SCROLLED_WINDOW (sf->scrolled_window), (GtkWidget *)sf->user_list);
 	gtk_tree_view_set_model (GTK_TREE_VIEW (sf->user_list), GTK_TREE_MODEL (sf->model));
 	gtk_widget_show (GTK_WIDGET (sf->user_list));

@@ -21,7 +21,7 @@
  */
 
 #ifndef _CERTIFICATE_VIEWER_H_
-#define _CERTIFICATE_VIEWER_H
+#define _CERTIFICATE_VIEWER_H_
 
 #include <gtk/gtkwidget.h>
 #include "e-cert.h"

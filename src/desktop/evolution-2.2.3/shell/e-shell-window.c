@@ -198,7 +198,6 @@ init_view (EShellWindow *window,
 	CORBA_Environment ev;
 	int sidebar_notebook_page_num;
 	int view_notebook_page_num;
-	int statusbar_notebook_page_num;
 
 	g_assert (view->view_widget == NULL);
 	g_assert (view->sidebar_widget == NULL);
@@ -254,7 +253,6 @@ init_view (EShellWindow *window,
 
 	sidebar_notebook_page_num = gtk_notebook_page_num (GTK_NOTEBOOK (priv->sidebar_notebook), view->sidebar_widget);
 	view_notebook_page_num = gtk_notebook_page_num (GTK_NOTEBOOK (priv->view_notebook), view->view_widget);
-	statusbar_notebook_page_num = gtk_notebook_page_num (GTK_NOTEBOOK (priv->view_notebook), view->statusbar_widget);
 
 	/* Since we always add a view page and a sidebar page at the same time...  */
 	g_assert (sidebar_notebook_page_num == view_notebook_page_num);
@@ -774,8 +772,7 @@ impl_finalize (GObject *object)
 {
 	EShellWindowPrivate *priv = E_SHELL_WINDOW (object)->priv;
 
-	g_slist_foreach (priv->component_views, (GFunc) component_view_free, NULL);
-	g_slist_free (priv->component_views);
+	g_slist_free_full (priv->component_views, (GDestroyNotify) component_view_free);
 
 	g_object_unref(priv->menu);
 

@@ -31,8 +31,7 @@
 #include <e-util/e-config.h>
 #include <mail/em-config.h>
 #include <mail/em-event.h>
-#include <dbus/dbus-glib.h>
-#include <dbus/dbus-glib-lowlevel.h>
+#include <gio/gio.h>
 #include <camel/camel-folder.h>
 
 #define GCONF_KEY "/apps/evolution/mail/notify/gen_dbus_msg"
@@ -88,47 +87,30 @@ send_dbus_message (const char *message_name, const char *data)
 {
 	GConfClient *client = gconf_client_get_default ();
 
-	if (gconf_client_get_bool(client, GCONF_KEY, NULL)) {
-		DBusConnection *bus;
-		DBusError error;
-		DBusMessage *message;
+	if (gconf_client_get_bool (client, GCONF_KEY, NULL)) {
+		GDBusConnection *bus;
+		GError *error = NULL;
 
-		/* Get a connection to the session bus */
-		dbus_error_init (&error);
-		bus = dbus_bus_get (DBUS_BUS_SESSION,
-				    &error);
-
+		bus = g_bus_get_sync (G_BUS_TYPE_SESSION, NULL, &error);
 		if (!bus) {
-			printf ("Failed to connect to the D-BUS daemon: %s\n", error.message);
-			dbus_error_free (&error);
+			g_warning ("Failed to connect to the D-Bus daemon: %s",
+				   error ? error->message : "unknown error");
+			g_clear_error (&error);
+		} else {
+			if (!g_dbus_connection_emit_signal (bus,
+							    NULL,
+							    DBUS_PATH,
+							    DBUS_INTERFACE,
+							    message_name,
+							    g_variant_new ("(s)", data ? data : ""),
+							    &error)) {
+				g_warning ("Failed to emit D-Bus signal %s: %s",
+					   message_name,
+					   error ? error->message : "unknown error");
+				g_clear_error (&error);
+			}
+			g_object_unref (bus);
 		}
-
-		/* Set up this connection to work in a GLib event loop  */
-		dbus_connection_setup_with_g_main (bus, NULL);
-
-		/* Create a new message on the DBUS_INTERFACE */
-		message = dbus_message_new_signal (DBUS_PATH,
-						   DBUS_INTERFACE,
-						   message_name);
-
-		/* Appends the data as an argument to the message */
-		dbus_message_append_args (message,
-#if DBUS_VERSION >= 310
-					  DBUS_TYPE_STRING, &data,
-#else
-					  DBUS_TYPE_STRING, data,
-#endif
-					  DBUS_TYPE_INVALID);
-
-		/* Sends the message */
-		dbus_connection_send (bus,
-				      message,
-				      NULL);
-
-		/* Frees the message */
-		dbus_message_unref (message);
-
-		/* printf("New message [%s] with arg [%s]!\n", message_name, data); */
 	}
 
 	g_object_unref (client);

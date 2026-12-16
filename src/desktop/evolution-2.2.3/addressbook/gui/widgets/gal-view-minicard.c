@@ -31,7 +31,7 @@ gal_view_minicard_load (GalView *view,
 	doc = xmlParseFile (filename);
 	if (doc) {
 		xmlNode *root = xmlDocGetRootElement(doc);
-		GAL_VIEW_MINICARD (view)->column_width = e_xml_get_double_prop_by_name_with_default (root, "column_width", 150);
+		GAL_VIEW_MINICARD (view)->column_width = e_xml_get_double_prop_by_name_with_default (root, BAD_CAST "column_width", 150);
 		xmlFreeDoc(doc);
 	}
 }
@@ -43,9 +43,9 @@ gal_view_minicard_save (GalView *view,
 	xmlDoc *doc;
 	xmlNode *root;
 
-	doc = xmlNewDoc("1.0");
-	root = xmlNewNode (NULL, "EMinicardViewState");
-	e_xml_set_double_prop_by_name (root, "column_width", GAL_VIEW_MINICARD (view)->column_width);
+	doc = xmlNewDoc(BAD_CAST "1.0");
+	root = xmlNewNode (NULL, BAD_CAST "EMinicardViewState");
+	e_xml_set_double_prop_by_name (root, BAD_CAST "column_width", GAL_VIEW_MINICARD (view)->column_width);
 	xmlDocSetRootElement(doc, root);
 	xmlSaveFile(filename, doc);
 	xmlFreeDoc(doc);
@@ -101,8 +101,9 @@ gal_view_minicard_dispose         (GObject *object)
 }
 
 static void
-gal_view_minicard_class_init      (GObjectClass *object_class)
+gal_view_minicard_class_init      (gpointer g_class, gpointer class_data)
 {
+	GObjectClass *object_class    = G_OBJECT_CLASS (g_class);
 	GalViewClass *gal_view_class  = GAL_VIEW_CLASS(object_class);
 	gal_view_minicard_parent_class  = g_type_class_ref (PARENT_TYPE);
 
@@ -118,8 +119,9 @@ gal_view_minicard_class_init      (GObjectClass *object_class)
 }
 
 static void
-gal_view_minicard_init      (GalViewMinicard *gvm)
+gal_view_minicard_init      (GTypeInstance *instance, gpointer g_class)
 {
+	GalViewMinicard *gvm = GAL_VIEW_MINICARD (instance);
 	gvm->title = NULL;
 	gvm->column_width = 150.0;
 
@@ -163,22 +165,24 @@ gal_view_minicard_construct  (GalViewMinicard *view,
 GType
 gal_view_minicard_get_type        (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info =  {
 			sizeof (GalViewMinicardClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) gal_view_minicard_class_init,
+			gal_view_minicard_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (GalViewMinicard),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) gal_view_minicard_init,
+			gal_view_minicard_init,
+			NULL
 		};
 
-		type = g_type_register_static (PARENT_TYPE, "GalViewMinicard", &info, 0);
+		GType gtype = g_type_register_static (PARENT_TYPE, "GalViewMinicard", &info, 0);
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;
@@ -187,7 +191,7 @@ gal_view_minicard_get_type        (void)
 static void
 column_width_changed (EMinicardViewWidget *w, double width, GalViewMinicard *view)
 {
-	d(g_print("%s: Old width = %f, New width = %f\n", G_GNUC_FUNCTION, view->column_width, width));
+	d(g_print("%s: Old width = %f, New width = %f\n", G_STRFUNC, view->column_width, width));
 	if (view->column_width != width) {
 		view->column_width = width;
 		gal_view_changed(GAL_VIEW(view));

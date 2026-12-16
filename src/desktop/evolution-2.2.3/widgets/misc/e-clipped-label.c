@@ -44,7 +44,7 @@
 
 
 static void e_clipped_label_class_init (EClippedLabelClass *class);
-static void e_clipped_label_init (EClippedLabel *label);
+static void e_clipped_label_init (GTypeInstance *instance, gpointer g_class);
 static void e_clipped_label_size_request (GtkWidget      *widget,
 					  GtkRequisition *requisition);
 static void e_clipped_label_size_allocate (GtkWidget *widget,
@@ -77,7 +77,7 @@ e_clipped_label_get_type (void)
 			sizeof (EClippedLabel),
 			sizeof (EClippedLabelClass),
 			(GtkClassInitFunc) e_clipped_label_class_init,
-			(GtkObjectInitFunc) e_clipped_label_init,
+			e_clipped_label_init,
 			NULL, /* reserved 1 */
 			NULL, /* reserved 2 */
 			(GtkClassInitFunc) NULL
@@ -113,8 +113,9 @@ e_clipped_label_class_init (EClippedLabelClass *class)
 
 
 static void
-e_clipped_label_init (EClippedLabel *label)
+e_clipped_label_init (GTypeInstance *instance, gpointer g_class)
 {
+	EClippedLabel *label = (EClippedLabel *) instance;
 	GTK_WIDGET_SET_FLAGS (label, GTK_NO_WINDOW);
 
 	label->label = NULL;

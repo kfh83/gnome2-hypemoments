@@ -107,7 +107,6 @@ e_calendar_weather_migrate (EPlugin *epl, ECalEventTargetComponent *data)
 		g_object_unref (weather);
 
 	e_source_list_sync (source_list, NULL);
-	return 0;
 }
 
 static void
@@ -118,7 +117,7 @@ parse_subtree (GtkTreeIter *parent, xmlNode *node)
 
 	if (node->type == XML_ELEMENT_NODE) {
 		gtk_tree_store_append (store, &iter, parent);
-		if (strcmp (node->name, "location") == 0) {
+		if (strcmp ((const char*) node->name, "location") == 0) {
 			xmlAttr *attr;
 
 			child = node->children;
@@ -126,11 +125,11 @@ parse_subtree (GtkTreeIter *parent, xmlNode *node)
 			gtk_tree_store_set (store, &iter, 0, child->content, -1);
 
 			for (attr = node->properties; attr; attr = attr->next) {
-				if (strcmp (attr->name, "code") == 0)
+				if (strcmp ((const char*) attr->name, "code") == 0)
 					gtk_tree_store_set (store, &iter, 1, attr->children->content, -1);
-				else if (strcmp (attr->name, "url") == 0)
+				else if (strcmp ((const char*) attr->name, "url") == 0)
 					gtk_tree_store_set (store, &iter, 2, attr->children->content, -1);
-				else if (strcmp (attr->name, "type") == 0)
+				else if (strcmp ((const char*) attr->name, "type") == 0)
 					gtk_tree_store_set (store, &iter, 3, attr->children->content, -1);
 			}
 		} else {
@@ -140,7 +139,7 @@ parse_subtree (GtkTreeIter *parent, xmlNode *node)
 				parse_subtree (&iter, child);
 
 			for (attr = node->properties; attr; attr = attr->next)
-				if (strcmp (attr->name, "name") == 0)
+				if (strcmp ((const char*) attr->name, "name") == 0)
 					gtk_tree_store_set (store, &iter, 0, attr->children->content, -1);
 		}
 	}

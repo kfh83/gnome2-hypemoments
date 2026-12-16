@@ -59,8 +59,8 @@ static GList *rename_uri(RuleContext *rc, const char *olduri, const char *newuri
 static GList *delete_uri(RuleContext *rc, const char *uri, GCompareFunc cmp);
 static FilterElement *new_element(RuleContext *rc, const char *name);
 
-static void rule_context_class_init(RuleContextClass *klass);
-static void rule_context_init(RuleContext *rc);
+static void rule_context_class_init(gpointer g_class, gpointer class_data);
+static void rule_context_init(GTypeInstance *instance, gpointer g_class);
 static void rule_context_finalise(GObject *obj);
 
 #define _PRIVATE(x)(((RuleContext *)(x))->priv)
@@ -91,12 +91,13 @@ rule_context_get_type(void)
 			sizeof(RuleContextClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) rule_context_class_init,
+			rule_context_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof(RuleContext),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) rule_context_init,
+			rule_context_init,
+			NULL
 		};
 		
 		type = g_type_register_static(G_TYPE_OBJECT, "RuleContext", &info, 0);
@@ -106,8 +107,9 @@ rule_context_get_type(void)
 }
 
 static void
-rule_context_class_init(RuleContextClass *klass)
+rule_context_class_init(gpointer g_class, gpointer class_data)
 {
+	RuleContextClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS(klass);
 	
 	parent_class = g_type_class_ref(G_TYPE_OBJECT);
@@ -155,8 +157,9 @@ rule_context_class_init(RuleContextClass *klass)
 }
 
 static void
-rule_context_init(RuleContext *rc)
+rule_context_init(GTypeInstance *instance, gpointer g_class)
 {
+	RuleContext *rc = (RuleContext *) instance;
 	rc->priv = g_malloc0(sizeof(*rc->priv));
 	
 	rc->part_set_map = g_hash_table_new(g_str_hash, g_str_equal);
@@ -194,10 +197,8 @@ rule_context_finalise(GObject *obj)
 	
 	g_free(rc->error);
 	
-	g_list_foreach(rc->parts, (GFunc)g_object_unref, NULL);
-	g_list_free(rc->parts);
-	g_list_foreach(rc->rules, (GFunc)g_object_unref, NULL);
-	g_list_free(rc->rules);
+	g_list_free_full (rc->parts, g_object_unref);
+	g_list_free_full (rc->rules, g_object_unref);
 
 	g_free(rc->priv);
 	
@@ -314,7 +315,7 @@ load(RuleContext *rc, const char *system, const char *user)
 	}
 
 	root = xmlDocGetRootElement(systemdoc);
-	if (root == NULL || strcmp(root->name, "filterdescription")) {
+	if (root == NULL || strcmp((const char*) root->name, "filterdescription")) {
 		rule_context_set_error(rc, g_strdup_printf("Unable to load system rules '%s': Invalid format", system));
 		xmlFreeDoc(systemdoc);
 		return -1;
@@ -334,7 +335,7 @@ load(RuleContext *rc, const char *system, const char *user)
 			d(printf("loading parts ...\n"));
 			rule = set->children;
 			while (rule) {
-				if (!strcmp(rule->name, "part")) {
+				if (!strcmp((const char*) rule->name, "part")) {
 					FilterPart *part = FILTER_PART(g_object_new(part_map->type, NULL, NULL));
 					
 					if (filter_part_xml_create(part, rule, rc) == 0) {
@@ -351,7 +352,7 @@ load(RuleContext *rc, const char *system, const char *user)
 			rule = set->children;
 			while (rule) {
 				d(printf("checking node: %s\n", rule->name));
-				if (!strcmp(rule->name, "rule")) {
+				if (!strcmp((const char*) rule->name, "rule")) {
 					FilterRule *part = FILTER_RULE(g_object_new(rule_map->type, NULL, NULL));
 					
 					if (filter_rule_xml_decode(part, rule, rc) == 0) {
@@ -380,7 +381,7 @@ load(RuleContext *rc, const char *system, const char *user)
 				rule = set->children;
 				while (rule) {
 					d(printf("checking node: %s\n", rule->name));
-					if (!strcmp(rule->name, "rule")) {
+					if (!strcmp((const char*) rule->name, "rule")) {
 						FilterRule *part = FILTER_RULE(g_object_new(rule_map->type, NULL, NULL));
 						
 						if (filter_rule_xml_decode(part, rule, rc) == 0) {
@@ -431,14 +432,14 @@ save(RuleContext *rc, const char *user)
 	struct _rule_set_map *map;
 	int ret;
 	
-	doc = xmlNewDoc("1.0");
+	doc = xmlNewDoc(BAD_CAST "1.0");
 	/* FIXME: set character encoding to UTF-8? */
-	root = xmlNewDocNode(doc, NULL, "filteroptions", NULL);
+	root = xmlNewDocNode(doc, NULL, BAD_CAST "filteroptions", NULL);
 	xmlDocSetRootElement(doc, root);
 	l = rc->rule_set_list;
 	while (l) {
 		map = l->data;
-		rules = xmlNewDocNode(doc, NULL, map->name, NULL);
+		rules = xmlNewDocNode(doc, NULL, BAD_CAST map->name, NULL);
 		xmlAddChild(root, rules);
 		rule = NULL;
 		while ((rule = map->next(rc, rule, NULL))) {
@@ -560,7 +561,7 @@ revert(RuleContext *rc, const char *user)
 			rule = set->children;
 			while (rule) {
 				d(printf("checking node: %s\n", rule->name));
-				if (!strcmp(rule->name, "rule")) {
+				if (!strcmp((const char*) rule->name, "rule")) {
 					FilterRule *part = FILTER_RULE(g_object_new(rule_map->type, NULL, NULL));
 					
 					if (filter_rule_xml_decode(part, rule, rc) == 0) {

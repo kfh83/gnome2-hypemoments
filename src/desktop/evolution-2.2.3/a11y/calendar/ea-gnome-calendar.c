@@ -30,10 +30,10 @@
 #include <libecal/e-cal-time-util.h>
 #include <libgnome/gnome-i18n.h>
 
-static void ea_gnome_calendar_class_init (EaGnomeCalendarClass *klass);
+static void ea_gnome_calendar_class_init (gpointer g_class, gpointer class_data);
 
-static G_CONST_RETURN gchar* ea_gnome_calendar_get_name (AtkObject *accessible);
-static G_CONST_RETURN gchar* ea_gnome_calendar_get_description (AtkObject *accessible);
+static const gchar* ea_gnome_calendar_get_name (AtkObject *accessible);
+static const gchar* ea_gnome_calendar_get_description (AtkObject *accessible);
 static gint ea_gnome_calendar_get_n_children (AtkObject* obj);
 static AtkObject * ea_gnome_calendar_ref_child (AtkObject *obj, gint i);
 
@@ -56,7 +56,7 @@ ea_gnome_calendar_get_type (void)
 			sizeof (EaGnomeCalendarClass),
 			(GBaseInitFunc) NULL, /* base init */
 			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) ea_gnome_calendar_class_init, /* class init */
+			ea_gnome_calendar_class_init, /* class init */
 			(GClassFinalizeFunc) NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (EaGnomeCalendar), /* instance size */
@@ -86,8 +86,9 @@ ea_gnome_calendar_get_type (void)
 }
 
 static void
-ea_gnome_calendar_class_init (EaGnomeCalendarClass *klass)
+ea_gnome_calendar_class_init (gpointer g_class, gpointer class_data)
 {
+	EaGnomeCalendarClass *klass = g_class;
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -239,7 +240,7 @@ ea_gnome_calendar_get_label_description (GnomeCalendar *gcal)
 	return buffer;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_gnome_calendar_get_name (AtkObject *accessible)
 {
 	if (accessible->name)
@@ -247,7 +248,7 @@ ea_gnome_calendar_get_name (AtkObject *accessible)
 	return _("Gnome Calendar");
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_gnome_calendar_get_description (AtkObject *accessible)
 {
 	if (accessible->description)

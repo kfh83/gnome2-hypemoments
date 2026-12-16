@@ -591,7 +591,7 @@ em_channel_setup(EMsgPort **port, GIOChannel **channel, GIOFunc func)
 	*port = e_msgport_new();
 	*channel = g_io_channel_unix_new(e_msgport_fd(*port));
 	source = g_io_create_watch(*channel, G_IO_IN);
-	g_source_set_callback(source, (GSourceFunc)func, *port, NULL);
+	g_source_set_callback(source, G_SOURCE_FUNC(func), *port, NULL);
 	g_source_set_can_recurse(source, FALSE);
 	id = g_source_attach(source, NULL);
 	g_source_unref(source);
@@ -656,9 +656,9 @@ do_async_event(struct _mail_msg *mm)
 	m->func(m->o, m->event_data, m->data);
 	m->thread = ~0;
 
-	g_mutex_lock(m->ea->lock);
+	g_mutex_lock(&m->ea->lock);
 	m->ea->tasks = g_slist_remove(m->ea->tasks, m);
-	g_mutex_unlock(m->ea->lock);
+	g_mutex_unlock(&m->ea->lock);
 }
 
 static int
@@ -682,7 +682,7 @@ MailAsyncEvent *mail_async_event_new(void)
 	MailAsyncEvent *ea;
 
 	ea = g_malloc0(sizeof(*ea));
-	ea->lock = g_mutex_new();
+	g_mutex_init(&ea->lock);
 
 	return ea;
 }
@@ -704,9 +704,9 @@ int mail_async_event_emit(MailAsyncEvent *ea, mail_async_event_t type, MailAsync
 	m->thread = ~0;
 	
 	id = m->msg.seq;
-	g_mutex_lock(ea->lock);
+	g_mutex_lock(&ea->lock);
 	ea->tasks = g_slist_prepend(ea->tasks, m);
-	g_mutex_unlock(ea->lock);
+	g_mutex_unlock(&ea->lock);
 
 	/* We use an idle function instead of our own message port only because the
 	   gui message ports's notification buffer might overflow and deadlock us */
@@ -727,23 +727,23 @@ int mail_async_event_destroy(MailAsyncEvent *ea)
 	pthread_t thread = pthread_self();
 	struct _proxy_msg *m;
 
-	g_mutex_lock(ea->lock);
+	g_mutex_lock(&ea->lock);
 	while (ea->tasks) {
 		m = ea->tasks->data;
 		id = m->msg.seq;
 		if (m->thread == thread) {
 			g_warning("Destroying async event from inside an event, returning EDEADLK");
-			g_mutex_unlock(ea->lock);
+			g_mutex_unlock(&ea->lock);
 			errno = EDEADLK;
 			return -1;
 		}
-		g_mutex_unlock(ea->lock);
+		g_mutex_unlock(&ea->lock);
 		mail_msg_wait(id);
-		g_mutex_lock(ea->lock);
+		g_mutex_lock(&ea->lock);
 	}
-	g_mutex_unlock(ea->lock);
+	g_mutex_unlock(&ea->lock);
 
-	g_mutex_free(ea->lock);
+	g_mutex_clear(&ea->lock);
 	g_free(ea);
 
 	return 0;
@@ -772,25 +772,25 @@ do_call(struct _mail_msg *mm)
 	switch(m->type) {
 	case MAIL_CALL_p_p:
 		p1 = va_arg(ap, void *);
-		m->ret = m->func(p1);
+		m->ret = ((void *(*)(void *)) m->func)(p1);
 		break;
 	case MAIL_CALL_p_pp:
 		p1 = va_arg(ap, void *);
 		p2 = va_arg(ap, void *);
-		m->ret = m->func(p1, p2);
+		m->ret = ((void *(*)(void *, void *)) m->func)(p1, p2);
 		break;
 	case MAIL_CALL_p_ppp:
 		p1 = va_arg(ap, void *);
 		p2 = va_arg(ap, void *);
 		p3 = va_arg(ap, void *);
-		m->ret = m->func(p1, p2, p3);
+		m->ret = ((void *(*)(void *, void *, void *)) m->func)(p1, p2, p3);
 		break;
 	case MAIL_CALL_p_pppp:
 		p1 = va_arg(ap, void *);
 		p2 = va_arg(ap, void *);
 		p3 = va_arg(ap, void *);
 		p4 = va_arg(ap, void *);
-		m->ret = m->func(p1, p2, p3, p4);
+		m->ret = ((void *(*)(void *, void *, void *, void *)) m->func)(p1, p2, p3, p4);
 		break;
 	case MAIL_CALL_p_ppppp:
 		p1 = va_arg(ap, void *);
@@ -798,7 +798,7 @@ do_call(struct _mail_msg *mm)
 		p3 = va_arg(ap, void *);
 		p4 = va_arg(ap, void *);
 		p5 = va_arg(ap, void *);
-		m->ret = m->func(p1, p2, p3, p4, p5);
+		m->ret = ((void *(*)(void *, void *, void *, void *, void *)) m->func)(p1, p2, p3, p4, p5);
 		break;
 	case MAIL_CALL_p_ppippp:
 		p1 = va_arg(ap, void *);
@@ -807,7 +807,7 @@ do_call(struct _mail_msg *mm)
 		p3 = va_arg(ap, void *);
 		p4 = va_arg(ap, void *);
 		p5 = va_arg(ap, void *);
-		m->ret = m->func(p1, p2, i1, p3, p4, p5);
+		m->ret = ((void *(*)(void *, void *, int, void *, void *, void *)) m->func)(p1, p2, i1, p3, p4, p5);
 		break;
 	}
 }

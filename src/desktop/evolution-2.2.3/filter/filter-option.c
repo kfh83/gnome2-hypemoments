@@ -45,8 +45,8 @@ static GtkWidget *get_widget (FilterElement *fe);
 static void build_code (FilterElement *fe, GString *out, struct _FilterPart *ff);
 static void format_sexp (FilterElement *, GString *);
 
-static void filter_option_class_init (FilterOptionClass *klass);
-static void filter_option_init (FilterOption *fo);
+static void filter_option_class_init (gpointer g_class, gpointer class_data);
+static void filter_option_init (GTypeInstance *instance, gpointer g_class);
 static void filter_option_finalise (GObject *obj);
 
 
@@ -63,12 +63,13 @@ filter_option_get_type (void)
 			sizeof (FilterOptionClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) filter_option_class_init,
+			filter_option_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (FilterOption),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) filter_option_init,
+			filter_option_init,
+			NULL
 		};
 		
 		type = g_type_register_static (FILTER_TYPE_ELEMENT, "FilterOption", &info, 0);
@@ -78,8 +79,9 @@ filter_option_get_type (void)
 }
 
 static void
-filter_option_class_init (FilterOptionClass *klass)
+filter_option_class_init (gpointer g_class, gpointer class_data)
 {
+	FilterOptionClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	FilterElementClass *fe_class = FILTER_ELEMENT_CLASS (klass);
 	
@@ -99,8 +101,9 @@ filter_option_class_init (FilterOptionClass *klass)
 }
 
 static void
-filter_option_init (FilterOption *fo)
+filter_option_init (GTypeInstance *instance, gpointer g_class)
 {
+	FilterOption *fo = (FilterOption *) instance;
 	fo->type = "option";
 }
 
@@ -204,24 +207,24 @@ xml_create (FilterElement *fe, xmlNodePtr node)
 	
 	n = node->children;
 	while (n) {
-		if (!strcmp (n->name, "option")) {
+		if (!strcmp ((const char*) n->name, "option")) {
 			char *tmp, *value, *title = NULL, *code = NULL;
 			
-			value = xmlGetProp (n, "value");
+			value = (char*) xmlGetProp (n, BAD_CAST "value");
 			work = n->children;
 			while (work) {
-				if (!strcmp (work->name, "title")) {
+				if (!strcmp ((const char*) work->name, "title")) {
 					if (!title) {
-						if (!(tmp = xmlNodeGetContent (work)))
-							tmp = xmlStrdup ("");
+						if (!(tmp = (char*) xmlNodeGetContent (work)))
+							tmp = (char*) xmlStrdup (BAD_CAST "");
 						
 						title = g_strdup (tmp);
 						xmlFree (tmp);
 					}
-				} else if (!strcmp (work->name, "code")) {
+				} else if (!strcmp ((const char*) work->name, "code")) {
 					if (!code) {
-						if (!(tmp = xmlNodeGetContent (work)))
-							tmp = xmlStrdup ("");
+						if (!(tmp = (char*) xmlNodeGetContent (work)))
+							tmp = (char*) xmlStrdup (BAD_CAST "");
 						
 						code = g_strdup (tmp);
 						xmlFree (tmp);
@@ -248,11 +251,11 @@ xml_encode (FilterElement *fe)
 	FilterOption *fo = (FilterOption *)fe;
 	
 	d(printf ("Encoding option as xml\n"));
-	value = xmlNewNode (NULL, "value");
-	xmlSetProp (value, "name", fe->name);
-	xmlSetProp (value, "type", fo->type);
+	value = xmlNewNode (NULL, BAD_CAST "value");
+	xmlSetProp (value, BAD_CAST "name", BAD_CAST fe->name);
+	xmlSetProp (value, BAD_CAST "type", BAD_CAST fo->type);
 	if (fo->current)
-		xmlSetProp (value, "value", fo->current->value);
+		xmlSetProp (value, BAD_CAST "value", BAD_CAST fo->current->value);
 	
 	return value;
 }
@@ -265,8 +268,8 @@ xml_decode (FilterElement *fe, xmlNodePtr node)
 	
 	d(printf ("Decoding option from xml\n"));
 	xmlFree (fe->name);
-	fe->name = xmlGetProp (node, "name");
-	value = xmlGetProp (node, "value");
+	fe->name = (char*) xmlGetProp (node, BAD_CAST "name");
+	value = (char*) xmlGetProp (node, BAD_CAST "value");
 	if (value) {
 		fo->current = find_option (fo, value);
 		xmlFree (value);

@@ -213,6 +213,13 @@ configure_file(
   install_dir: libdir / 'pkgconfig',
 )
 
+eds_pc_dep = declare_dependency(
+  variables: {
+    'idldir': meson.current_source_dir() / 'src',
+  },
+)
+meson.override_dependency('evolution-data-server-' + base_version, eds_pc_dep)
+
 eds_common_deps = [libxml_dep, libbonobo_dep, libgnome_dep, nspr_dep, threads_dep]
 eds_ui_deps = [libxml_dep, libbonobo_dep, libgnome_dep, gtk_dep, libgnomeui_dep, libglade_dep, threads_dep]
 eds_book_deps = [libxml_dep, gconf_dep, libbonobo_dep, libgnome_dep, gnome_vfs_dep, threads_dep]

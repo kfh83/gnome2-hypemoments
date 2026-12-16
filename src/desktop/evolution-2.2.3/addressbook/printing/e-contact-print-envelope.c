@@ -40,15 +40,17 @@ typedef struct {
 } EcpeLine;
 
 static void
-startset(void *pointer, EcpeLine **iterator)
+startset(gpointer pointer, gpointer data)
 {
+	EcpeLine **iterator = data;
 	(*iterator)--;
 	(*iterator)->start = GPOINTER_TO_INT(pointer);
 }
 
 static void
-lengthset(void *pointer, EcpeLine **iterator)
+lengthset(gpointer pointer, gpointer data)
 {
+	EcpeLine **iterator = data;
 	(*iterator)--;
 	(*iterator)->length = GPOINTER_TO_INT(pointer);
 }
@@ -79,11 +81,11 @@ ecpe_break(char *address)
 	ret_val = g_new(EcpeLine, length + 1);
 
 	iterator = ret_val + length;
-	g_list_foreach(startlist, (GFunc) startset, &iterator);
+	g_list_foreach(startlist, startset, &iterator);
 	g_list_free(startlist);
 
 	iterator = ret_val + length;
-	g_list_foreach(lengthlist, (GFunc) lengthset, &iterator);
+	g_list_foreach(lengthlist, lengthset, &iterator);
 	g_list_free(lengthlist);
 
 	ret_val[length].start = -1;
@@ -118,7 +120,7 @@ ecpe_linelist_print(GnomePrintContext *pc, GnomeFont *font, char *address, EcpeL
 	gnome_print_setfont(pc, font);
 	for (i = 0; linelist[i].length != -1; i++) {
 		gnome_print_moveto(pc, x, y + gnome_font_get_ascender(font));
-		gnome_print_show_sized (pc, address + linelist[i].start, linelist[i].length);
+		gnome_print_show_sized (pc, (const guchar *) (address + linelist[i].start), linelist[i].length);
 		y -= gnome_font_get_size(font);
 	}
 }
@@ -145,9 +147,9 @@ ecpe_print(GnomePrintContext *pc, EContact *contact, gboolean as_return)
 	address = e_contact_get(contact, E_CONTACT_ADDRESS_LABEL_WORK);
 	linelist = ecpe_break(address);
 	if (as_return)
-		font = gnome_font_find ("Sans", 9);
+		font = gnome_font_find ((const guchar *) "Sans", 9);
 	else
-		font = gnome_font_find ("Sans", 12);
+		font = gnome_font_find ((const guchar *) "Sans", 12);
 	ecpe_linelist_dimensions(font, address, linelist, NULL, &y);
 	if (as_return) {
 		x = 36;
@@ -195,7 +197,7 @@ e_contact_print_envelope_button(GnomeDialog *dialog, gint button, gpointer data)
 
 		ecpe_print(pc, contact, FALSE);
 		
-		preview = GTK_WIDGET(gnome_print_job_preview_new(master, "Print Preview"));
+		preview = GTK_WIDGET(gnome_print_job_preview_new(master, (const guchar *) "Print Preview"));
 		gtk_widget_show_all(preview);
 		break;
 	case GNOME_PRINT_DIALOG_RESPONSE_CANCEL:

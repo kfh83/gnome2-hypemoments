@@ -25,10 +25,10 @@
 #include <libgnome/gnome-i18n.h>
 #include "ea-addressbook-view.h"
 
-static G_CONST_RETURN gchar* ea_ab_view_get_name (AtkObject *accessible);
-static G_CONST_RETURN gchar* ea_ab_view_get_description (AtkObject *accessible);
+static const gchar* ea_ab_view_get_name (AtkObject *accessible);
+static const gchar* ea_ab_view_get_description (AtkObject *accessible);
 
-static void ea_ab_view_class_init (EABViewClass *klass);
+static void ea_ab_view_class_init (gpointer g_class, gpointer class_data);
 
 static gpointer parent_class = NULL;
 
@@ -45,7 +45,7 @@ ea_ab_view_get_type (void)
 			sizeof (EABViewClass),
 			(GBaseInitFunc) NULL,  /* base_init */
 			(GBaseFinalizeFunc) NULL,  /* base_finalize */
-			(GClassInitFunc) ea_ab_view_class_init,
+			ea_ab_view_class_init,
 			(GClassFinalizeFunc) NULL, /* class_finalize */
 			NULL,	/* class_data */
 			sizeof (EaABView),
@@ -74,8 +74,9 @@ ea_ab_view_get_type (void)
 }
 
 static void
-ea_ab_view_class_init (EABViewClass *klass)
+ea_ab_view_class_init (gpointer g_class, gpointer class_data)
 {
+	EABViewClass *klass = g_class;
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -84,7 +85,7 @@ ea_ab_view_class_init (EABViewClass *klass)
 	class->get_description = ea_ab_view_get_description;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_ab_view_get_name (AtkObject *accessible)
 {
 	g_return_val_if_fail (EA_IS_AB_VIEW(accessible), NULL);
@@ -94,7 +95,7 @@ ea_ab_view_get_name (AtkObject *accessible)
 	return _("evolution addressbook");
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_ab_view_get_description (AtkObject *accessible)
 {
 	if (accessible->description)

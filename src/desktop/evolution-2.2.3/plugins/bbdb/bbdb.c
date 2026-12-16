@@ -152,7 +152,7 @@ bbdb_do_it (EBook *book, const char *name, const char *email)
 {
 	char *query_string;
 	EBookQuery *query;
-	GList *contacts, *l;
+	GList *contacts = NULL, *l;
 	EContact *contact;
 
 	gboolean status;
@@ -174,9 +174,12 @@ bbdb_do_it (EBook *book, const char *name, const char *email)
 	query = e_book_query_from_string (query_string);
 	g_free (query_string);
 
+	contacts = NULL;
 	status = e_book_get_contacts (book, query, &contacts, NULL);
 	if (query)
 		e_book_query_unref (query);
+	if (!status)
+		return;
 	if (contacts != NULL) {
 		for (l = contacts; l != NULL; l = l->next)
 			g_object_unref ((GObject *)l->data);
@@ -190,9 +193,12 @@ bbdb_do_it (EBook *book, const char *name, const char *email)
 	query = e_book_query_from_string (query_string);
 	g_free (query_string);
 
+	contacts = NULL;
 	status = e_book_get_contacts (book, query, &contacts, NULL);
 	if (query)
 		e_book_query_unref (query);
+	if (!status)
+		return;
 	if (contacts != NULL) {
 
 		/* FIXME: If there's more than one contact with this

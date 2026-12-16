@@ -597,7 +597,6 @@ eabc_general_offline(EConfig *ec, EConfigItem *item, struct _GtkWidget *parent, 
 	AddressbookSourceDialog *sdialog = data;
 	GtkWidget *offline_setting;
 	const char *offline_sync;
-	int row;
 	gboolean is_local_book;
 	
 	is_local_book = g_str_has_prefix (e_source_group_peek_base_uri (sdialog->source_group), "file:");
@@ -605,7 +604,6 @@ eabc_general_offline(EConfig *ec, EConfigItem *item, struct _GtkWidget *parent, 
 	if (old) 
 		return old;
 	else {
-		row = ((GtkTable*)parent)->nrows;
 		offline_setting = gtk_check_button_new_with_label (N_("Copy book content locally for offline operation"));
 		gtk_widget_show (offline_setting);
 		gtk_container_add (GTK_CONTAINER (parent), offline_setting);
@@ -900,30 +898,30 @@ eabc_details_limit(EConfig *ec, EConfigItem *item, struct _GtkWidget *parent, st
 #endif
 
 static EConfigItem eabc_items[] = {
-	{ E_CONFIG_BOOK, "", },
-	{ E_CONFIG_PAGE, "00.general", N_("General") },
-	{ E_CONFIG_SECTION, "00.general/10.display", N_("Addressbook") },
-	{ E_CONFIG_ITEM, "00.general/10.display/10.name", "hbox122", eabc_general_name },
-	{ E_CONFIG_ITEM, "00.general/10.display/20.offline", NULL, eabc_general_offline },
+	{ E_CONFIG_BOOK, "", NULL, NULL, NULL },
+	{ E_CONFIG_PAGE, "00.general", N_("General"), NULL, NULL },
+	{ E_CONFIG_SECTION, "00.general/10.display", N_("Addressbook"), NULL, NULL },
+	{ E_CONFIG_ITEM, "00.general/10.display/10.name", "hbox122", eabc_general_name, NULL },
+	{ E_CONFIG_ITEM, "00.general/10.display/20.offline", NULL, eabc_general_offline, NULL },
 #ifdef HAVE_LDAP
-	{ E_CONFIG_SECTION, "00.general/20.server", N_("Server Information") },
-	{ E_CONFIG_ITEM, "00.general/20.server/00.host", "table31", eabc_general_host },
-	{ E_CONFIG_SECTION, "00.general/30.auth", N_("Authentication") },
-	{ E_CONFIG_ITEM, "00.general/30.auth/00.auth", "table32", eabc_general_auth },
+	{ E_CONFIG_SECTION, "00.general/20.server", N_("Server Information"), NULL, NULL },
+	{ E_CONFIG_ITEM, "00.general/20.server/00.host", "table31", eabc_general_host, NULL },
+	{ E_CONFIG_SECTION, "00.general/30.auth", N_("Authentication"), NULL, NULL },
+	{ E_CONFIG_ITEM, "00.general/30.auth/00.auth", "table32", eabc_general_auth, NULL },
 
-	{ E_CONFIG_PAGE, "10.details", N_("Details") },
-	{ E_CONFIG_SECTION, "10.details/00.search", N_("Searching") },
-	{ E_CONFIG_ITEM, "10.details/00.search/00.search", "table33", eabc_details_search },
-	{ E_CONFIG_SECTION, "10.details/10.limit", N_("Downloading") },
-	{ E_CONFIG_ITEM, "10.details/10.limit/00.limit", "table34", eabc_details_limit },
+	{ E_CONFIG_PAGE, "10.details", N_("Details"), NULL, NULL },
+	{ E_CONFIG_SECTION, "10.details/00.search", N_("Searching"), NULL, NULL },
+	{ E_CONFIG_ITEM, "10.details/00.search/00.search", "table33", eabc_details_search, NULL },
+	{ E_CONFIG_SECTION, "10.details/10.limit", N_("Downloading"), NULL, NULL },
+	{ E_CONFIG_ITEM, "10.details/10.limit/00.limit", "table34", eabc_details_limit, NULL },
 #endif
-	{ 0 },
+	{ 0, NULL, NULL, NULL, NULL },
 };
 
 /* items needed for the 'new addressbook' window */
 static EConfigItem eabc_new_items[] = {
-	{ E_CONFIG_ITEM, "00.general/10.display/00.type", NULL, eabc_general_type },
-	{ 0 },
+	{ E_CONFIG_ITEM, "00.general/10.display/00.type", NULL, eabc_general_type, NULL },
+	{ 0, NULL, NULL, NULL, NULL },
 };
 
 static void
@@ -938,7 +936,7 @@ eabc_commit(EConfig *ec, GSList *items, void *data)
 		d(printf("committing addressbook changes\n"));
 
 		/* these api's kinda suck */
-		xml = xmlNewNode(NULL, "dummy");
+		xml = xmlNewNode(NULL, BAD_CAST "dummy");
 		e_source_dump_to_xml_node(sdialog->source, xml);
 		e_source_update_from_xml_node(sdialog->original_source, xml->children, NULL);
 		xmlFreeNode(xml);

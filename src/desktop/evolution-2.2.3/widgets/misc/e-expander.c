@@ -59,8 +59,8 @@ typedef struct {
   guint      button_down : 1;
 } EExpanderPrivate;
 
-static void e_expander_class_init (EExpanderClass *klass);
-static void e_expander_init       (EExpander      *expander);
+static void e_expander_class_init (gpointer g_class, gpointer class_data);
+static void e_expander_init       (GTypeInstance *instance, gpointer g_class);
 
 static void e_expander_set_property (GObject          *object,
 				       guint             prop_id,
@@ -119,13 +119,14 @@ e_expander_get_type (void)
 	sizeof (EExpanderClass),
 	NULL,		/* base_init */
 	NULL,		/* base_finalize */
-	(GClassInitFunc) e_expander_class_init,
+	e_expander_class_init,
 	NULL,		/* class_finalize */
 	NULL,		/* class_data */
 	sizeof (EExpander),
 	0,		/* n_preallocs */
-	(GInstanceInitFunc) e_expander_init,
-      };
+	e_expander_init,
+			NULL
+		};
       
       expander_type = g_type_register_static (GTK_TYPE_BIN,
 					      "EExpander",
@@ -136,8 +137,9 @@ e_expander_get_type (void)
 }
 
 static void
-e_expander_class_init (EExpanderClass *klass)
+e_expander_class_init (gpointer g_class, gpointer class_data)
 {
+	EExpanderClass *klass = g_class;
   GObjectClass *gobject_class;
   GtkObjectClass *gtkobject_class;
   GtkWidgetClass *widget_class;
@@ -246,8 +248,9 @@ e_expander_class_init (EExpanderClass *klass)
 }
 
 static void
-e_expander_init (EExpander *expander)
+e_expander_init (GTypeInstance *instance, gpointer g_class)
 {
+	EExpander *expander = (EExpander *) instance;
   EExpanderPrivate *priv;
 
   /* ESTUFF */
@@ -592,7 +595,6 @@ static GdkRectangle
 get_expander_bounds (EExpander *expander)
 {
   GtkWidget *widget;
-  GtkBin *bin;
   EExpanderPrivate *priv;
   GdkRectangle bounds;
   gint border_width;
@@ -604,7 +606,6 @@ get_expander_bounds (EExpander *expander)
   gboolean ltr;
 
   widget = GTK_WIDGET (expander);
-  bin = GTK_BIN (expander);
 
   priv = E_EXPANDER_GET_PRIVATE (expander);
 
@@ -755,9 +756,6 @@ e_expander_expose (GtkWidget      *widget,
   if (GTK_WIDGET_DRAWABLE (widget))
     {
       EExpander *expander = E_EXPANDER (widget);
-      EExpanderPrivate *priv;
-
-      priv = E_EXPANDER_GET_PRIVATE (expander);
 
       e_expander_paint (expander);
 
@@ -777,14 +775,9 @@ is_in_expander_panel (EExpander *expander,
 		      gint         y)
 {
   GtkWidget *widget;
-  GtkBin *bin;
   GdkRectangle area;
-  gint border_width;
 
   widget = GTK_WIDGET (expander);
-  bin = GTK_BIN (expander);
-
-  border_width = GTK_CONTAINER (expander)->border_width;
 
   area = get_expander_bounds (expander);
 
@@ -1240,7 +1233,7 @@ e_expander_set_label (EExpander *expander,
  *               a #GtkLabel. This string is owned by GTK+ and
  *               must not be modified or freed.
  **/
-G_CONST_RETURN char *
+const char *
 e_expander_get_label (EExpander *expander)
 {
   EExpanderPrivate *priv;

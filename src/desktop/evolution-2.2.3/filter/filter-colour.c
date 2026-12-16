@@ -41,8 +41,8 @@ static GtkWidget *get_widget (FilterElement *fe);
 static void build_code (FilterElement *fe, GString *out, struct _FilterPart *ff);
 static void format_sexp (FilterElement *, GString *);
 
-static void filter_colour_class_init (FilterColourClass *klass);
-static void filter_colour_init (FilterColour *fc);
+static void filter_colour_class_init (gpointer g_class, gpointer class_data);
+static void filter_colour_init (GTypeInstance *instance, gpointer g_class);
 static void filter_colour_finalise (GObject *obj);
 
 
@@ -58,12 +58,13 @@ filter_colour_get_type (void)
 			sizeof (FilterColourClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) filter_colour_class_init,
+			filter_colour_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (FilterColour),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) filter_colour_init,
+			filter_colour_init,
+			NULL
 		};
 		
 		type = g_type_register_static (FILTER_TYPE_ELEMENT, "FilterColour", &info, 0);
@@ -73,8 +74,9 @@ filter_colour_get_type (void)
 }
 
 static void
-filter_colour_class_init (FilterColourClass *klass)
+filter_colour_class_init (gpointer g_class, gpointer class_data)
 {
+	FilterColourClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	FilterElementClass *fe_class = FILTER_ELEMENT_CLASS (klass);
 	
@@ -93,9 +95,8 @@ filter_colour_class_init (FilterColourClass *klass)
 }
 
 static void
-filter_colour_init (FilterColour *fc)
+filter_colour_init (GTypeInstance *instance, gpointer g_class)
 {
-	;
 }
 
 static void
@@ -144,18 +145,18 @@ xml_encode (FilterElement *fe)
 	char hex[16];
 	
 	d(printf("Encoding colour as xml\n"));
-	value = xmlNewNode(NULL, "value");
-	xmlSetProp(value, "name", fe->name);
-	xmlSetProp(value, "type", "colour");
+	value = xmlNewNode(NULL, BAD_CAST "value");
+	xmlSetProp(value, BAD_CAST "name", BAD_CAST fe->name);
+	xmlSetProp(value, BAD_CAST "type", BAD_CAST "colour");
 	
 	sprintf(hex, "%04x", fc->r);
-	xmlSetProp(value, "red", hex);
+	xmlSetProp(value, BAD_CAST "red", BAD_CAST hex);
 	sprintf(hex, "%04x", fc->g);
-	xmlSetProp(value, "green", hex);
+	xmlSetProp(value, BAD_CAST "green", BAD_CAST hex);
 	sprintf(hex, "%04x", fc->b);
-	xmlSetProp(value, "blue", hex);
+	xmlSetProp(value, BAD_CAST "blue", BAD_CAST hex);
 	sprintf(hex, "%04x", fc->a);
-	xmlSetProp(value, "alpha", hex);
+	xmlSetProp(value, BAD_CAST "alpha", BAD_CAST hex);
 	
 	return value;
 }
@@ -166,7 +167,7 @@ get_value (xmlNodePtr node, char *name)
 	unsigned int ret;
 	char *value;
 	
-	value = xmlGetProp(node, name);
+	value = (char*) xmlGetProp(node, BAD_CAST name);
 	sscanf(value, "%04x", &ret);
 	xmlFree(value);
 	return ret;
@@ -179,7 +180,7 @@ xml_decode (FilterElement *fe, xmlNodePtr node)
 	FilterColour *fc = (FilterColour *)fe;
 	
 	xmlFree (fe->name);
-	fe->name = xmlGetProp(node, "name");
+	fe->name = (char*) xmlGetProp(node, BAD_CAST "name");
 	fc->r = get_value(node, "red");
 	fc->g = get_value(node, "green");
 	fc->b = get_value(node, "blue");

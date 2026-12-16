@@ -91,9 +91,9 @@ struct _ESendOptionsDialogPrivate {
 	GtkWidget *until_label;
 };
 
-static void e_sendoptions_dialog_class_init (GObjectClass *object_class);
+static void e_sendoptions_dialog_class_init (gpointer g_class, gpointer class_data);
 static void e_sendoptions_dialog_finalize (GObject *object);
-static void e_sendoptions_dialog_init (GObject *object);
+static void e_sendoptions_dialog_init (GTypeInstance *instance, gpointer g_class);
 static void e_sendoptions_dialog_dispose (GObject *object);
 
 static GObjectClass *parent_class = NULL;
@@ -181,7 +181,7 @@ e_send_options_fill_widgets_with_data (ESendOptionsDialog *sod)
 	else
 		gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (priv->delay_delivery), FALSE);
 	
-	if (!gopts->delay_until || (!difftime (gopts->delay_until, tmp) < 0))
+	if (!gopts->delay_until || (difftime (gopts->delay_until, tmp) < 0))
 		e_date_edit_set_time (E_DATE_EDIT (priv->delay_until), 0);
 	else
 		e_date_edit_set_time (E_DATE_EDIT (priv->delay_until), gopts->delay_until);
@@ -315,12 +315,10 @@ delay_until_date_changed_cb (GtkWidget *dedit, gpointer data)
 {
 	ESendOptionsDialog *sod;
 	ESendOptionsDialogPrivate *priv;
-	ESendOptionsGeneral *gopts;
 	time_t tmp, current;
 
 	sod = data;
 	priv = sod->priv;
-	gopts = sod->data->gopts;	
 	
 	current = time (NULL);
 	tmp = e_date_edit_get_time (E_DATE_EDIT (priv->delay_until));
@@ -403,7 +401,7 @@ get_widgets (ESendOptionsDialog *sod)
 	priv->priority = GW ("combo-priority");
 	priv->status = GW ("status-tracking");
 	priv->classification = GW ("classification-combo");
-	priv->notebook = GW ("notebook");
+	priv->notebook = GTK_NOTEBOOK (GW ("notebook"));
 	priv->reply_request = GW ("reply-request-button");
 	priv->reply_convenient = GW ("reply-convinient");
 	priv->reply_within = GW ("reply-within");
@@ -682,8 +680,9 @@ e_sendoptions_dialog_dispose (GObject *object)
 
 /* Object initialization function for the task page */
 static void
-e_sendoptions_dialog_init (GObject *object)
+e_sendoptions_dialog_init (GTypeInstance *instance, gpointer g_class)
 {
+	GObject *object = (GObject *) instance;
 	ESendOptionsDialog *sod;
 	ESendOptionsDialogPrivate *priv;
 	ESendOptionsData *new;
@@ -740,8 +739,9 @@ e_sendoptions_dialog_init (GObject *object)
 
 /* Class initialization function for the Send Options */
 static void
-e_sendoptions_dialog_class_init (GObjectClass *object)
+e_sendoptions_dialog_class_init (gpointer g_class, gpointer class_data)
 {
+	GObjectClass *object = g_class;
 	ESendOptionsDialogClass *klass;
 	GObjectClass *object_class;
 
@@ -761,12 +761,12 @@ GType e_sendoptions_dialog_get_type (void)
       sizeof (ESendOptionsDialogClass),
       NULL,   /* base_init */
       NULL,   /* base_finalize */
-      (GClassInitFunc) e_sendoptions_dialog_class_init,   /* class_init */
+      e_sendoptions_dialog_class_init,   /* class_init */
       NULL,   /* class_finalize */
       NULL,   /* class_data */
       sizeof (ESendOptionsDialog),
      0,      /* n_preallocs */
-     (GInstanceInitFunc) e_sendoptions_dialog_init,
+     e_sendoptions_dialog_init,
  	NULL    /* instance_init */
     };
     type = g_type_register_static (G_TYPE_OBJECT,

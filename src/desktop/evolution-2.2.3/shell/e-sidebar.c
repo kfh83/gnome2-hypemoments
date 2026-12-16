@@ -219,7 +219,7 @@ layout_buttons (ESidebar *sidebar)
 	for (; p != NULL; p = p->next) {
 		button = p->data;
 
-		if (g_slist_length (rows [row_number]) == btns_per_row)
+		if ((int) g_slist_length (rows [row_number]) == btns_per_row)
 			row_number ++;
 
 		rows [row_number] = g_slist_append (rows [row_number], button->button_widget);
@@ -376,8 +376,7 @@ impl_dispose (GObject *object)
 	ESidebarPrivate *priv = E_SIDEBAR (object)->priv;
 	GConfClient *gconf_client = gconf_client_get_default ();
 
-	g_slist_foreach (priv->buttons, (GFunc) button_free, NULL);
-	g_slist_free (priv->buttons);
+	g_slist_free_full (priv->buttons, (GDestroyNotify) button_free);
 	priv->buttons = NULL;
 
 	if (priv->style_changed_id) {

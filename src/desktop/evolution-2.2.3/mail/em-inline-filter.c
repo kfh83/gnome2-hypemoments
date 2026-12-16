@@ -36,7 +36,7 @@
 #define d(x) 
 
 static void em_inline_filter_class_init (EMInlineFilterClass *klass);
-static void em_inline_filter_init (CamelObject *object);
+static void em_inline_filter_init (CamelObject *object, CamelObjectClass *klass);
 static void em_inline_filter_finalize (CamelObject *object);
 
 static void emif_filter(CamelMimeFilter *f, char *in, size_t len, size_t prespace, char **out, size_t *outlen, size_t *outprespace);
@@ -75,7 +75,7 @@ em_inline_filter_class_init (EMInlineFilterClass *klass)
 }
 
 static void
-em_inline_filter_init (CamelObject *object)
+em_inline_filter_init (CamelObject *object, CamelObjectClass *klass)
 {
 	EMInlineFilter *emif = (EMInlineFilter *)object;
 
@@ -106,12 +106,12 @@ enum {
 const struct {
 	const char *name;
 	CamelTransferEncoding type;
-	int plain:1;
+	guint plain:1;
 } emif_types[] = {
 	{ "text/plain", CAMEL_TRANSFER_ENCODING_DEFAULT, 1, },
-	{ "application/octet-stream", CAMEL_TRANSFER_ENCODING_UUENCODE, },
-	{ "application/mac-binhex40", CAMEL_TRANSFER_ENCODING_7BIT, },
-	{ "application/postscript", CAMEL_TRANSFER_ENCODING_7BIT, },
+	{ "application/octet-stream", CAMEL_TRANSFER_ENCODING_UUENCODE, 0, },
+	{ "application/mac-binhex40", CAMEL_TRANSFER_ENCODING_7BIT, 0, },
+	{ "application/postscript", CAMEL_TRANSFER_ENCODING_7BIT, 0, },
 	{ "text/plain", CAMEL_TRANSFER_ENCODING_7BIT, 1, },
 };
 
@@ -129,7 +129,7 @@ emif_add_part(EMInlineFilter *emif, const char *data, int len)
 	else
 		type = emif_types[emif->state].type;
 
-	g_byte_array_append(emif->data, data, len);
+	g_byte_array_append(emif->data, (const guint8 *) data, len);
 	mem = camel_stream_mem_new_with_byte_array(emif->data);
 	emif->data = g_byte_array_new();
 
@@ -295,7 +295,7 @@ emif_scan(CamelMimeFilter *f, char *in, size_t len, int final)
 	if (final) {
 		emif_add_part(emif, data_start, inend-data_start);
 	} else {
-		g_byte_array_append(emif->data, data_start, inend-data_start);
+		g_byte_array_append(emif->data, (const guint8 *) data_start, inend-data_start);
 	}
 
 	return 0;

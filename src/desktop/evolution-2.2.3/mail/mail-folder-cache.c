@@ -334,13 +334,10 @@ free_folder_info(struct _folder_info *mfi)
 static void
 update_1folder(struct _folder_info *mfi, int new, CamelFolderInfo *info)
 {
-	struct _store_info *si;
 	struct _folder_update *up;
 	CamelFolder *folder;
 	int unread = -1;
 	int deleted;
-	
-	si  = mfi->store_info;
 
 	folder = mfi->folder;
 	if (folder) {
@@ -403,7 +400,7 @@ setup_folder(CamelFolderInfo *fi, struct _store_info *si)
 		up = g_malloc0(sizeof(*up));
 		up->full_name = g_strdup(mfi->full_name);
 		up->uri = g_strdup(fi->uri);
-		up->unread = (fi->unread==-1)?0:fi->unread;
+		up->unread = (fi->unread==(guint32)-1)?0:fi->unread;
 		up->store = si->store;
 		camel_object_ref(up->store);
 		
@@ -481,13 +478,11 @@ folder_finalised(CamelObject *o, gpointer event_data, gpointer user_data)
 static void
 folder_renamed(CamelObject *o, gpointer event_data, gpointer user_data)
 {
-	CamelFolder *folder = (CamelFolder *)o;
-	char *old = event_data;
+	d(CamelFolder *folder = (CamelFolder *)o);
+	d(char *old = event_data);
 
 	d(printf("Folder renamed from '%s' to '%s'\n", old, folder->full_name));
 
-	old = old;
-	folder = folder;
 	/* Dont do anything, do it from the store rename event? */
 }
 
@@ -634,7 +629,7 @@ rename_folders(struct _store_info *si, const char *oldbase, const char *newbase,
 
 	up->full_name = g_strdup(mfi->full_name);
 	up->uri = g_strdup(mfi->uri);
-	up->unread = fi->unread==-1?0:fi->unread;
+	up->unread = fi->unread==(guint32)-1?0:fi->unread;
 	up->store = si->store;
 	camel_object_ref(up->store);
 	
@@ -687,7 +682,7 @@ store_folder_renamed(CamelObject *o, void *event_data, void *data)
 	if (si) {
 		GPtrArray *folders = g_ptr_array_new();
 		CamelFolderInfo *top;
-		int i;
+		guint i;
 
 		/* Ok, so for some reason the folderinfo we have comes in all messed up from
 		   imap, should find out why ... this makes it workable */
@@ -710,7 +705,7 @@ struct _update_data {
 	struct _update_data *prev;
 	
 	int id;			/* id for cancellation */
-	int cancel:1;		/* also tells us we're cancelled */
+	guint cancel:1;		/* also tells us we're cancelled */
 
 	void (*done)(CamelStore *store, CamelFolderInfo *info, void *data);
 	void *data;

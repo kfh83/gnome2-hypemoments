@@ -27,6 +27,7 @@
 #include <e-util/e-icon-factory.h>
 #include "e-util/e-dialog-utils.h"
 
+#include <stdlib.h>
 #include <string.h>
 #include <libgnome/gnome-i18n.h>
 #include <libgnome/gnome-util.h>
@@ -44,7 +45,7 @@ void e_pixmaps_update (BonoboUIComponent *uic, EPixmap *pixcache)
 	int i;
 
 	if (!done_init) {
-		g_atexit (free_pixmaps);
+		atexit (free_pixmaps);
 		done_init = 1;
 	}
 

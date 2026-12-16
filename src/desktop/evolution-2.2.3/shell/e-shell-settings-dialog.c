@@ -153,7 +153,7 @@ load_pages (EShellSettingsDialog *dialog)
 	GSList *language_list;
 	GList *page_list;
 	GList *p;
-	int i, j;
+	CORBA_unsigned_long i, j;
 
 	priv = dialog->priv;
 	
@@ -252,7 +252,7 @@ load_pages (EShellSettingsDialog *dialog)
 			for (j = 0; j < list._length; j++) {
 				if (g_hash_table_lookup (priv->types, list._buffer[j]) == NULL)
 					g_hash_table_insert (priv->types, g_strdup (list._buffer[j]), 
-							     GINT_TO_POINTER (i));
+							     GINT_TO_POINTER ((gint) i));
 			}
 		}
 		

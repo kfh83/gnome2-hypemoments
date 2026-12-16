@@ -29,13 +29,13 @@
 #include "ea-calendar-helpers.h"
 #include "ea-gnome-calendar.h"
 #include "calendar-commands.h"
-#include <glib/gstrfuncs.h>
+#include <glib.h>
 #include <libgnome/gnome-i18n.h>
 
-static void ea_day_view_class_init (EaDayViewClass *klass);
+static void ea_day_view_class_init (gpointer g_class, gpointer class_data);
 
-static G_CONST_RETURN gchar* ea_day_view_get_name (AtkObject *accessible);
-static G_CONST_RETURN gchar* ea_day_view_get_description (AtkObject *accessible);
+static const gchar* ea_day_view_get_name (AtkObject *accessible);
+static const gchar* ea_day_view_get_description (AtkObject *accessible);
 static gint         ea_day_view_get_n_children      (AtkObject *obj);
 static AtkObject*   ea_day_view_ref_child           (AtkObject *obj,
                                                      gint i);
@@ -54,7 +54,7 @@ ea_day_view_get_type (void)
 			sizeof (EaDayViewClass),
 			(GBaseInitFunc) NULL, /* base init */
 			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) ea_day_view_class_init, /* class init */
+			ea_day_view_class_init, /* class init */
 			(GClassFinalizeFunc) NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (EaDayView), /* instance size */
@@ -87,8 +87,9 @@ ea_day_view_get_type (void)
 }
 
 static void
-ea_day_view_class_init (EaDayViewClass *klass)
+ea_day_view_class_init (gpointer g_class, gpointer class_data)
 {
+	EaDayViewClass *klass = g_class;
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -120,7 +121,7 @@ ea_day_view_new (GtkWidget *widget)
 	return accessible;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_day_view_get_name (AtkObject *accessible)
 {
 	EDayView *day_view;
@@ -162,7 +163,7 @@ ea_day_view_get_name (AtkObject *accessible)
 	return accessible->name;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_day_view_get_description (AtkObject *accessible)
 {
 	EDayView *day_view;
@@ -240,14 +241,14 @@ ea_day_view_ref_child (AtkObject *accessible, gint index)
 	else {
 		--index;
 		/* a long event */
-		if (index < day_view->long_events->len) {
+		if (index < (gint) day_view->long_events->len) {
 			event = &g_array_index (day_view->long_events,
 						EDayViewEvent, index);
 		}
 		else {
 			index -= day_view->long_events->len;
 			day = 0;
-			while (index >= day_view->events[day]->len) {
+			while (index >= (gint) day_view->events[day]->len) {
 				index -= day_view->events[day]->len;
 				++day;
 			}

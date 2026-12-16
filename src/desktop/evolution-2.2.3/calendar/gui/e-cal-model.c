@@ -23,7 +23,7 @@
 #endif
 
 #include <string.h>
-#include <glib/garray.h>
+#include <glib.h>
 #include <libgnome/gnome-i18n.h>
 #include <e-util/e-time-utils.h>
 #include <libecal/e-cal-time-util.h>
@@ -176,7 +176,7 @@ e_cal_model_init (ECalModel *model)
 static void
 clear_objects_array (ECalModelPrivate *priv)
 {
-	gint i;
+	guint i;
 
 	for (i = 0; i < priv->objects->len; i++) {
 		ECalModelComponent *comp_data;
@@ -419,7 +419,7 @@ ecm_value_at (ETableModel *etm, int col, int row)
 	priv = model->priv;
 
 	g_return_val_if_fail (col >= 0 && col < E_CAL_MODEL_FIELD_LAST, NULL);
-	g_return_val_if_fail (row >= 0 && row < priv->objects->len, NULL);
+	g_return_val_if_fail (row >= 0 && (guint) row < priv->objects->len, NULL);
 
 	comp_data = g_ptr_array_index (priv->objects, row);
 	g_assert (comp_data != NULL);
@@ -652,7 +652,7 @@ ecm_set_value_at (ETableModel *etm, int col, int row, const void *value)
 	priv = model->priv;
 
 	g_return_if_fail (col >= 0 && col < E_CAL_MODEL_FIELD_LAST);
-	g_return_if_fail (row >= 0 && row < priv->objects->len);
+	g_return_if_fail (row >= 0 && (guint) row < priv->objects->len);
 
 	comp_data = g_ptr_array_index (priv->objects, row);
 	g_assert (comp_data != NULL);
@@ -694,7 +694,7 @@ ecm_is_cell_editable (ETableModel *etm, int col, int row)
 	priv = model->priv;
 
 	g_return_val_if_fail (col >= 0 && col <= E_CAL_MODEL_FIELD_LAST, FALSE);
-	g_return_val_if_fail (row >= -1 || (row >= 0 && row < priv->objects->len), FALSE);
+	g_return_val_if_fail (row >= -1 || (row >= 0 && (guint) row < priv->objects->len), FALSE);
 
 	switch (col) {
 	case E_CAL_MODEL_FIELD_CATEGORIES :
@@ -923,8 +923,7 @@ ecm_get_color_for_component (ECalModel *model, ECalModelComponent *comp_data)
 {
 	ESource *source;
 	guint32 source_color;
-	ECalModelPrivate *priv;
-	gint i, first_empty = 0;
+	gsize i, first_empty = 0;
 	static AssignedColorData assigned_colors[] = {
 		{ "#BECEDD", NULL }, /* 190 206 221     Blue */
 		{ "#E2F0EF", NULL }, /* 226 240 239     Light Blue */
@@ -939,8 +938,6 @@ ecm_get_color_for_component (ECalModel *model, ECalModelComponent *comp_data)
 	};
 
 	g_return_val_if_fail (E_IS_CAL_MODEL (model), NULL);
-
-	priv = model->priv;
              
 	source = e_cal_get_source (comp_data->client);
 	if (e_source_get_color (source, &source_color)) {
@@ -1228,7 +1225,7 @@ find_client_data (ECalModel *model, ECal *client)
 static ECalModelComponent *
 search_by_uid_and_client (ECalModelPrivate *priv, ECal *client, const char *uid)
 {
-	gint i;
+	guint i;
 
 	for (i = 0; i < priv->objects->len; i++) {
 		ECalModelComponent *comp_data = g_ptr_array_index (priv->objects, i);
@@ -1250,7 +1247,7 @@ search_by_uid_and_client (ECalModelPrivate *priv, ECal *client, const char *uid)
 static gint
 get_position_in_array (GPtrArray *objects, gpointer item)
 {
-	gint i;
+	guint i;
 
 	for (i = 0; i < objects->len; i++) {
 		if (g_ptr_array_index (objects, i) == item)
@@ -1562,15 +1559,10 @@ add_new_client (ECalModel *model, ECal *client, gboolean do_query)
 void
 e_cal_model_add_client (ECalModel *model, ECal *client)
 {
-	ECalModelPrivate *priv;
-	ECalModelClient *client_data;
-	
 	g_return_if_fail (E_IS_CAL_MODEL (model));
 	g_return_if_fail (E_IS_CAL (client));
 
-	priv = model->priv;
-
-	client_data = add_new_client (model, client, TRUE);	
+	add_new_client (model, client, TRUE);
 }
 
 static void
@@ -1628,13 +1620,10 @@ remove_client (ECalModel *model, ECalModelClient *client_data)
 void
 e_cal_model_remove_client (ECalModel *model, ECal *client)
 {
-	ECalModelPrivate *priv;
 	ECalModelClient *client_data;
 	
 	g_return_if_fail (E_IS_CAL_MODEL (model));
 	g_return_if_fail (E_IS_CAL (client));
-
-	priv = model->priv;
 
 	client_data = find_client_data (model, client);
 	if (client_data)
@@ -1886,7 +1875,7 @@ e_cal_model_get_component_at (ECalModel *model, gint row)
 
 	priv = model->priv;
 
-	g_return_val_if_fail (row >= 0 && row < priv->objects->len, NULL);
+	g_return_val_if_fail (row >= 0 && (guint) row < priv->objects->len, NULL);
 
 	return g_ptr_array_index (priv->objects, row);
 }

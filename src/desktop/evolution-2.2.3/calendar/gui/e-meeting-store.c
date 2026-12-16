@@ -39,7 +39,7 @@
 #include "e-meeting-attendee.h"
 #include "e-meeting-store.h"
 
-#define ROW_VALID(store, row) (row >= 0 && row < store->priv->attendees->len)
+#define ROW_VALID(store, row) ((row) >= 0 && (guint) (row) < (store)->priv->attendees->len)
 
 struct _EMeetingStorePrivate {
 	GPtrArray *attendees;
@@ -54,7 +54,7 @@ struct _EMeetingStorePrivate {
 
 	GPtrArray *refresh_queue;
 	GHashTable *refresh_data;
-	GMutex *mutex;
+	GMutex mutex;
 	guint refresh_idle_id;
 
 	guint callback_idle_id;
@@ -96,13 +96,13 @@ start_addressbook_server (EMeetingStore *store)
 static icalparameter_cutype
 text_to_type (const char *type)
 {
-	if (!g_strcasecmp (type, _("Individual")))
+	if (!g_ascii_strcasecmp (type, _("Individual")))
 		return ICAL_CUTYPE_INDIVIDUAL;
-	else if (!g_strcasecmp (type, _("Group")))
+	else if (!g_ascii_strcasecmp (type, _("Group")))
 		return ICAL_CUTYPE_GROUP;
-	else if (!g_strcasecmp (type, _("Resource")))
+	else if (!g_ascii_strcasecmp (type, _("Resource")))
 		return ICAL_CUTYPE_RESOURCE;
-	else if (!g_strcasecmp (type, _("Room")))
+	else if (!g_ascii_strcasecmp (type, _("Room")))
 		return ICAL_CUTYPE_ROOM;
 	else
 		return ICAL_CUTYPE_NONE;
@@ -131,13 +131,13 @@ type_to_text (icalparameter_cutype type)
 static icalparameter_role
 text_to_role (const char *role)
 {
-	if (!g_strcasecmp (role, _("Chair")))
+	if (!g_ascii_strcasecmp (role, _("Chair")))
 		return ICAL_ROLE_CHAIR;
-	else if (!g_strcasecmp (role, _("Required Participant")))
+	else if (!g_ascii_strcasecmp (role, _("Required Participant")))
 		return ICAL_ROLE_REQPARTICIPANT;
-	else if (!g_strcasecmp (role, _("Optional Participant")))
+	else if (!g_ascii_strcasecmp (role, _("Optional Participant")))
 		return ICAL_ROLE_OPTPARTICIPANT;
-	else if (!g_strcasecmp (role, _("Non-Participant")))
+	else if (!g_ascii_strcasecmp (role, _("Non-Participant")))
 		return ICAL_ROLE_NONPARTICIPANT;
 	else
 		return ICAL_ROLE_NONE;
@@ -165,7 +165,7 @@ role_to_text (icalparameter_role role)
 static gboolean
 text_to_boolean (const char *role)
 {
-	if (!g_strcasecmp (role, _("Yes")))
+	if (!g_ascii_strcasecmp (role, _("Yes")))
 		return TRUE;
 	else
 		return FALSE;
@@ -183,19 +183,19 @@ boolean_to_text (gboolean b)
 static icalparameter_partstat
 text_to_partstat (const char *partstat)
 {
-	if (!g_strcasecmp (partstat, _("Needs Action")))
+	if (!g_ascii_strcasecmp (partstat, _("Needs Action")))
 		return ICAL_PARTSTAT_NEEDSACTION;
-	else if (!g_strcasecmp (partstat, _("Accepted")))
+	else if (!g_ascii_strcasecmp (partstat, _("Accepted")))
 		return ICAL_PARTSTAT_ACCEPTED;
-	else if (!g_strcasecmp (partstat, _("Declined")))
+	else if (!g_ascii_strcasecmp (partstat, _("Declined")))
 		return ICAL_PARTSTAT_DECLINED;
-	else if (!g_strcasecmp (partstat, _("Tentative")))
+	else if (!g_ascii_strcasecmp (partstat, _("Tentative")))
 		return ICAL_PARTSTAT_TENTATIVE;
-	else if (!g_strcasecmp (partstat, _("Delegated")))
+	else if (!g_ascii_strcasecmp (partstat, _("Delegated")))
 		return ICAL_PARTSTAT_DELEGATED;
-	else if (!g_strcasecmp (partstat, _("Completed")))
+	else if (!g_ascii_strcasecmp (partstat, _("Completed")))
 		return ICAL_PARTSTAT_COMPLETED;
-	else if (!g_strcasecmp (partstat, _("In Process")))
+	else if (!g_ascii_strcasecmp (partstat, _("In Process")))
 		return ICAL_PARTSTAT_INPROCESS;
 	else
 		return ICAL_PARTSTAT_NONE;
@@ -456,8 +456,8 @@ iter_parent (GtkTreeModel *model, GtkTreeIter *iter, GtkTreeIter *child)
 }
 
 static void
-ems_tree_model_init (GtkTreeModelIface *iface)
-{
+ems_tree_model_init (gpointer g_iface, gpointer iface_data){
+	GtkTreeModelIface *iface = g_iface;
 	iface->get_flags = get_flags;
 	iface->get_n_columns = get_n_columns;
 	iface->get_column_type = get_column_type;
@@ -517,41 +517,6 @@ e_meeting_store_set_value (EMeetingStore *store, int row, int col, const gchar *
 	}
 }
 
-static gboolean
-is_cell_editable (EMeetingStore *etm, int col, int row)
-{
-	EMeetingStore *store;
-	EMeetingStorePrivate *priv;
-	EMeetingAttendee *attendee;
-	EMeetingAttendeeEditLevel level;
-	
-	store = E_MEETING_STORE (etm);	
-	priv = store->priv;
-	
-	if (col == E_MEETING_STORE_DELTO_COL
-	    || col == E_MEETING_STORE_DELFROM_COL)
-		return FALSE;
-	
-	if (row == -1)
-		return TRUE;
-	if (row >= priv->attendees->len)
-		return TRUE;
-	
-	attendee = g_ptr_array_index (priv->attendees, row);
-	level = e_meeting_attendee_get_edit_level (attendee);
-
-	switch (level) {
-	case E_MEETING_ATTENDEE_EDIT_FULL:
-		return TRUE;
-	case E_MEETING_ATTENDEE_EDIT_STATUS:
-		return col == E_MEETING_STORE_STATUS_COL;
-	case E_MEETING_ATTENDEE_EDIT_NONE:
-		return FALSE;
-	}
-
-	return TRUE;
-}
-
 static void
 refresh_queue_remove (EMeetingStore *store, EMeetingAttendee *attendee) 
 {
@@ -563,9 +528,9 @@ refresh_queue_remove (EMeetingStore *store, EMeetingAttendee *attendee)
 	/* Free the queue data */
 	qdata = g_hash_table_lookup (priv->refresh_data, itip_strip_mailto (e_meeting_attendee_get_address (attendee)));
 	if (qdata) {
-		g_mutex_lock (priv->mutex);
+		g_mutex_lock (&priv->mutex);
 		g_hash_table_remove (priv->refresh_data, itip_strip_mailto (e_meeting_attendee_get_address (attendee)));
-		g_mutex_unlock (priv->mutex);
+		g_mutex_unlock (&priv->mutex);
 		g_ptr_array_free (qdata->call_backs, TRUE);
 		g_ptr_array_free (qdata->data, TRUE);
 		g_free (qdata);
@@ -581,7 +546,7 @@ ems_finalize (GObject *obj)
 {
 	EMeetingStore *store = E_MEETING_STORE (obj);
 	EMeetingStorePrivate *priv;
-	int i;
+	guint i;
 	
 	priv = store->priv;
 
@@ -608,7 +573,7 @@ ems_finalize (GObject *obj)
 
 	g_free (priv->fb_uri);
 
-	g_mutex_free (priv->mutex);
+	g_mutex_clear (&priv->mutex);
 
 	g_async_queue_unref (priv->async_queue);
  		
@@ -619,8 +584,8 @@ ems_finalize (GObject *obj)
 }
 
 static void
-ems_class_init (GObjectClass *klass)
-{
+ems_class_init (gpointer g_class, gpointer class_data){
+	GObjectClass *klass = g_class;
 	parent_class = g_type_class_peek_parent (klass);
 
 	klass->finalize = ems_finalize;
@@ -628,8 +593,8 @@ ems_class_init (GObjectClass *klass)
 
 
 static void
-ems_init (EMeetingStore *store)
-{
+ems_init (GTypeInstance *instance, gpointer g_class){
+	EMeetingStore *store = (EMeetingStore *) instance;
 	EMeetingStorePrivate *priv;
 
 	priv = g_new0 (EMeetingStorePrivate, 1);
@@ -645,7 +610,7 @@ ems_init (EMeetingStore *store)
 	priv->refresh_queue = g_ptr_array_new ();
 	priv->refresh_data = g_hash_table_new (g_str_hash, g_str_equal);
 
-	priv->mutex = g_mutex_new ();
+	g_mutex_init (&priv->mutex);
 
 	priv->async_queue = g_async_queue_new ();
 
@@ -655,35 +620,37 @@ ems_init (EMeetingStore *store)
 GType
 e_meeting_store_get_type (void)
 {
-	static GType ems_type = 0;
+	static gsize ems_type = 0;
 
-	if (!ems_type) {
+	if (g_once_init_enter (&ems_type)) {
 		static const GTypeInfo ems_info = {
 				sizeof (EMeetingStoreClass),
 				NULL,           /* base_init */
 				NULL,           /* base_finalize */
-				(GClassInitFunc) ems_class_init,
+				ems_class_init,
 				NULL,           /* class_finalize */
 				NULL,           /* class_data */
 				sizeof (EMeetingStore),
 				0,
-				(GInstanceInitFunc) ems_init };
+				ems_init,
+				NULL };
 				                                                                                                
 		static const GInterfaceInfo tree_model_info = {
-				(GInterfaceInitFunc) ems_tree_model_init,
+				ems_tree_model_init,
 				NULL,
 				NULL };
 					                                                                                              
-		ems_type = g_type_register_static (GTK_TYPE_LIST_STORE, 
-						   "EMeetingStore",
-						   &ems_info, 0);
+		GType type = g_type_register_static (GTK_TYPE_LIST_STORE, 
+						     "EMeetingStore",
+						     &ems_info, 0);
  
-		g_type_add_interface_static (ems_type, 
+		g_type_add_interface_static (type, 
 					     GTK_TYPE_TREE_MODEL, 
 					     &tree_model_info);
+		g_once_init_leave (&ems_type, type);
 	}
 
-	return ems_type;
+	return (GType) ems_type;
 }
 
 GObject *
@@ -749,7 +716,8 @@ attendee_changed_cb (EMeetingAttendee *attendee, gpointer data)
 	EMeetingStore *store = E_MEETING_STORE (data);
 	GtkTreePath *path;
 	GtkTreeIter iter;
-	gint row = -1, i;
+	gint row = -1;
+	guint i;
 	                                                                           
 	for (i = 0; i < store->priv->attendees->len; i++) {
 		if (attendee == g_ptr_array_index (store->priv->attendees, i)) {
@@ -827,7 +795,8 @@ e_meeting_store_add_attendee_with_defaults (EMeetingStore *store)
 void
 e_meeting_store_remove_attendee (EMeetingStore *store, EMeetingAttendee *attendee)
 {
-	gint i, row = -1;
+	gint row = -1;
+	guint i;
 	GtkTreePath *path;
 
 	for (i = 0; i < store->priv->attendees->len; i++) {
@@ -852,7 +821,7 @@ e_meeting_store_remove_attendee (EMeetingStore *store, EMeetingAttendee *attende
 void
 e_meeting_store_remove_all_attendees (EMeetingStore *store)
 {
-	gint i;
+	guint i;
 	GtkTreePath *path = gtk_tree_path_new ();
 
 	gtk_tree_path_append_index (path, 0);
@@ -873,7 +842,7 @@ EMeetingAttendee *
 e_meeting_store_find_attendee (EMeetingStore *store, const gchar *address, gint *row)
 {
 	EMeetingAttendee *attendee;
-	int i;
+	guint i;
 	
 	if (address == NULL)
 		return NULL;
@@ -884,7 +853,7 @@ e_meeting_store_find_attendee (EMeetingStore *store, const gchar *address, gint 
 		attendee = g_ptr_array_index (store->priv->attendees, i);
 			
 		attendee_address = e_meeting_attendee_get_address (attendee);
-		if (attendee_address && !g_strcasecmp (itip_strip_mailto (attendee_address), itip_strip_mailto (address))) {
+		if (attendee_address && !g_ascii_strcasecmp (itip_strip_mailto (attendee_address), itip_strip_mailto (address))) {
 			if (row != NULL)
 				*row = i;
 
@@ -908,7 +877,8 @@ GtkTreePath *
 e_meeting_store_find_attendee_path (EMeetingStore *store, EMeetingAttendee *attendee)
 {
 	GtkTreePath *path;
-	gint row = -1, i;
+	gint row = -1;
+	guint i;
 	                                                                           
 	for (i = 0; i < store->priv->attendees->len; i++) {
 		if (attendee == g_ptr_array_index (store->priv->attendees, i)) {
@@ -989,20 +959,21 @@ typedef struct {
 
 /* Process the callbacks in the main thread. Avoids widget redrawing issues. */
 static gboolean
-process_callbacks_main_thread (EMeetingStore *store)
+process_callbacks_main_thread (gpointer data)
 {
+	EMeetingStore *store = data;
 	EMeetingStorePrivate *priv;
 	QueueCbData *aqueue_data;
 	gboolean threads_done = FALSE;
 
 	priv = store->priv;
 
-	g_mutex_lock (priv->mutex);
+	g_mutex_lock (&priv->mutex);
 	if (priv->num_threads == 0) {
 		threads_done = TRUE;
 		priv->callback_idle_id = 0;
 	}
-	g_mutex_unlock (priv->mutex);
+	g_mutex_unlock (&priv->mutex);
 
 	while ((aqueue_data = g_async_queue_try_pop (priv->async_queue)) != NULL) {
 		aqueue_data->call_back (aqueue_data->data);
@@ -1017,7 +988,7 @@ static void
 process_callbacks (EMeetingStoreQueueData *qdata) 
 {
 	EMeetingStore *store;
-	int i;
+	guint i;
 
 	store = qdata->store;
 
@@ -1030,9 +1001,9 @@ process_callbacks (EMeetingStoreQueueData *qdata)
 		g_async_queue_push (store->priv->async_queue, aqueue_data);
 	}
 
-	g_mutex_lock (store->priv->mutex);
+	g_mutex_lock (&store->priv->mutex);
 	store->priv->num_threads--;
-	g_mutex_unlock (store->priv->mutex);
+	g_mutex_unlock (&store->priv->mutex);
 
 	refresh_queue_remove (qdata->store, qdata->attendee);
 	g_async_queue_unref (store->priv->async_queue);
@@ -1219,7 +1190,7 @@ typedef struct {
 #define USER_SUB   "%u"
 #define DOMAIN_SUB "%d"
 
-static gboolean
+static gpointer
 freebusy_async (gpointer data)
 {
 	FreeBusyAsyncData *fbd = data;
@@ -1229,8 +1200,7 @@ freebusy_async (gpointer data)
 	if (fbd->client) {
 		e_cal_get_free_busy (fbd->client, fbd->users, fbd->startt, fbd->endt, &(fbd->fb_data), NULL);
 
-		g_list_foreach (fbd->users, (GFunc)g_free, NULL);
-		g_list_free (fbd->users);
+		g_list_free_full (fbd->users, (GDestroyNotify) g_free);
 
 		if (fbd->fb_data != NULL) {
 			ECalComponent *comp = fbd->fb_data->data;
@@ -1240,14 +1210,14 @@ freebusy_async (gpointer data)
 			process_free_busy (fbd->qdata, comp_str);
 			g_free (comp_str);
 
-			return TRUE;
+			return NULL;
 		}
 	}
 
 	/* Look for fburl's of attendee with no free busy info on server */
 	if (!e_meeting_attendee_is_set_address (attendee)) {
 		process_callbacks (fbd->qdata);
-		return TRUE;
+		return NULL;
 	}
 
 	
@@ -1277,7 +1247,7 @@ freebusy_async (gpointer data)
 		process_callbacks (fbd->qdata);
 	}
 
-	return TRUE;
+	return NULL;
 
 
 }
@@ -1293,7 +1263,7 @@ refresh_busy_periods (gpointer data)
 	EMeetingStorePrivate *priv;
 	EMeetingAttendee *attendee = NULL;
 	EMeetingStoreQueueData *qdata = NULL;
-	int i;
+	guint i;
 	GThread *thread;
 	GError *error = NULL;
 	FreeBusyAsyncData *fbd;
@@ -1339,17 +1309,17 @@ refresh_busy_periods (gpointer data)
 		struct icaltimetype itt;
 				
 		itt = icaltime_null_time ();
-		itt.year = g_date_year (&qdata->start.date);
-		itt.month = g_date_month (&qdata->start.date);
-		itt.day = g_date_day (&qdata->start.date);
+		itt.year = g_date_get_year (&qdata->start.date);
+		itt.month = g_date_get_month (&qdata->start.date);
+		itt.day = g_date_get_day (&qdata->start.date);
 		itt.hour = qdata->start.hour;
 		itt.minute = qdata->start.minute;
 		fbd->startt = icaltime_as_timet_with_zone (itt, priv->zone);
 
 		itt = icaltime_null_time ();
-		itt.year = g_date_year (&qdata->end.date);
-		itt.month = g_date_month (&qdata->end.date);
-		itt.day = g_date_day (&qdata->end.date);
+		itt.year = g_date_get_year (&qdata->end.date);
+		itt.month = g_date_get_month (&qdata->end.date);
+		itt.day = g_date_get_day (&qdata->end.date);
 		itt.hour = qdata->end.hour;
 		itt.minute = qdata->end.minute;
 		fbd->endt = icaltime_as_timet_with_zone (itt, priv->zone);
@@ -1362,28 +1332,30 @@ refresh_busy_periods (gpointer data)
 
 	g_async_queue_ref (priv->async_queue);
 
-	g_mutex_lock (store->priv->mutex);
+	g_mutex_lock (&store->priv->mutex);
 	store->priv->num_threads++;
-	g_mutex_unlock (store->priv->mutex);
+	g_mutex_unlock (&store->priv->mutex);
 
-	thread = g_thread_create ((GThreadFunc) freebusy_async, fbd, FALSE, &error);
+	thread = g_thread_try_new ("freebusy", freebusy_async, fbd, &error);
 	if (!thread) {
 		/* do clean up stuff here */
-		g_list_foreach (fbd->users, (GFunc)g_free, NULL);
-		g_list_free (fbd->users);
+		g_list_free_full (fbd->users, (GDestroyNotify) g_free);
 		g_free (fbd->email);
 		priv->refresh_idle_id = 0;
 
 		g_async_queue_unref (priv->async_queue);
 
-		g_mutex_lock (store->priv->mutex);
+		g_mutex_lock (&store->priv->mutex);
 		store->priv->num_threads--;
-		g_mutex_unlock (store->priv->mutex);
+		g_mutex_unlock (&store->priv->mutex);
 
 		return FALSE;
-	} else if (priv->callback_idle_id == 0) {
-		priv->callback_idle_id = g_idle_add (process_callbacks_main_thread, 
-						     store);
+	} else {
+		g_thread_unref (thread);
+		if (priv->callback_idle_id == 0) {
+			priv->callback_idle_id = g_idle_add (process_callbacks_main_thread, 
+							     store);
+		}
 	}
 	return TRUE;
 }
@@ -1398,7 +1370,7 @@ refresh_queue_add (EMeetingStore *store, int row,
 	EMeetingStorePrivate *priv;
 	EMeetingAttendee *attendee;
 	EMeetingStoreQueueData *qdata;
-	int i;
+	guint i;
 
 	priv = store->priv;
 
@@ -1415,7 +1387,7 @@ refresh_queue_add (EMeetingStore *store, int row,
 			return;
 	}
 
-	g_mutex_lock (priv->mutex);
+	g_mutex_lock (&priv->mutex);
 	qdata = g_hash_table_lookup (priv->refresh_data, itip_strip_mailto (e_meeting_attendee_get_address (attendee)));
 
 	if (qdata == NULL) {
@@ -1434,7 +1406,7 @@ refresh_queue_add (EMeetingStore *store, int row,
 		g_ptr_array_add (qdata->call_backs, call_back);
 		g_ptr_array_add (qdata->data, data);
 
-		g_hash_table_insert (priv->refresh_data, itip_strip_mailto (e_meeting_attendee_get_address (attendee)), qdata);
+		g_hash_table_insert (priv->refresh_data, (gpointer) itip_strip_mailto (e_meeting_attendee_get_address (attendee)), qdata);
 	} else {
 		if (e_meeting_time_compare_times (start, &qdata->start) == -1)
 			qdata->start = *start;
@@ -1443,7 +1415,7 @@ refresh_queue_add (EMeetingStore *store, int row,
 		g_ptr_array_add (qdata->call_backs, call_back);
 		g_ptr_array_add (qdata->data, data);
 	}
-	g_mutex_unlock (priv->mutex);
+	g_mutex_unlock (&priv->mutex);
 
 
 	g_object_ref (attendee);
@@ -1515,7 +1487,7 @@ e_meeting_store_refresh_all_busy_periods (EMeetingStore *store,
 					  EMeetingStoreRefreshCallback call_back,
 					  gpointer data)
 {
-	int i;
+	guint i;
 	
 	g_return_if_fail (E_IS_MEETING_STORE (store));
 	

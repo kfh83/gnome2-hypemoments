@@ -29,8 +29,8 @@
 #include "eab-marshal.h"
 #include "e-minicard-view-widget.h"
 
-static void e_minicard_view_widget_init		 (EMinicardViewWidget		 *widget);
-static void e_minicard_view_widget_class_init	 (EMinicardViewWidgetClass	 *klass);
+static void e_minicard_view_widget_init		 (GTypeInstance *instance, gpointer g_class);
+static void e_minicard_view_widget_class_init	 (gpointer g_class, gpointer class_data);
 static void e_minicard_view_widget_set_property  (GObject *object, guint prop_id, const GValue *value, GParamSpec *pspec);
 static void e_minicard_view_widget_get_property  (GObject *object, guint prop_id, GValue *value, GParamSpec *pspec);
 static void e_minicard_view_widget_dispose       (GObject *object);
@@ -62,30 +62,33 @@ static guint signals [LAST_SIGNAL] = {0, };
 GType
 e_minicard_view_widget_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info =  {
 			sizeof (EMinicardViewWidgetClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) e_minicard_view_widget_class_init,
+			e_minicard_view_widget_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (EMinicardViewWidget),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) e_minicard_view_widget_init,
+			e_minicard_view_widget_init,
+			NULL
 		};
 
-		type = g_type_register_static (e_canvas_get_type (), "EMinicardViewWidget", &info, 0);
+		GType gtype = g_type_register_static (e_canvas_get_type (), "EMinicardViewWidget", &info, 0);
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;
 }
 
 static void
-e_minicard_view_widget_class_init (EMinicardViewWidgetClass *klass)
+e_minicard_view_widget_class_init (gpointer g_class, gpointer class_data)
 {
+	EMinicardViewWidgetClass *klass = g_class;
 	GObjectClass *object_class;
 	GtkWidgetClass *widget_class;
 	ECanvasClass *canvas_class;
@@ -167,8 +170,9 @@ e_minicard_view_widget_class_init (EMinicardViewWidgetClass *klass)
 }
 
 static void
-e_minicard_view_widget_init (EMinicardViewWidget *view)
+e_minicard_view_widget_init (GTypeInstance *instance, gpointer g_class)
 {
+	EMinicardViewWidget *view = E_MINICARD_VIEW_WIDGET (instance);
 	view->emv = NULL;
 
 	view->book = NULL;

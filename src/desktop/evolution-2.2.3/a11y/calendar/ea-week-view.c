@@ -32,10 +32,10 @@
 #include <gal/e-text/e-text.h>
 #include <libgnome/gnome-i18n.h>
 
-static void ea_week_view_class_init (EaWeekViewClass *klass);
+static void ea_week_view_class_init (gpointer g_class, gpointer class_data);
 
-static G_CONST_RETURN gchar* ea_week_view_get_name (AtkObject *accessible);
-static G_CONST_RETURN gchar* ea_week_view_get_description (AtkObject *accessible);
+static const gchar* ea_week_view_get_name (AtkObject *accessible);
+static const gchar* ea_week_view_get_description (AtkObject *accessible);
 static gint         ea_week_view_get_n_children      (AtkObject *obj);
 static AtkObject*   ea_week_view_ref_child           (AtkObject *obj,
 						      gint i);
@@ -55,7 +55,7 @@ ea_week_view_get_type (void)
 			sizeof (EaWeekViewClass),
 			(GBaseInitFunc) NULL, /* base init */
 			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) ea_week_view_class_init, /* class init */
+			ea_week_view_class_init, /* class init */
 			(GClassFinalizeFunc) NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (EaWeekView), /* instance size */
@@ -89,8 +89,9 @@ ea_week_view_get_type (void)
 }
 
 static void
-ea_week_view_class_init (EaWeekViewClass *klass)
+ea_week_view_class_init (gpointer g_class, gpointer class_data)
 {
+	EaWeekViewClass *klass = g_class;
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -122,7 +123,7 @@ ea_week_view_new (GtkWidget *widget)
 	return accessible;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_week_view_get_name (AtkObject *accessible)
 {
 	EWeekView *week_view;
@@ -166,7 +167,7 @@ ea_week_view_get_name (AtkObject *accessible)
 	return accessible->name;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_week_view_get_description (AtkObject *accessible)
 {
 	EWeekView *week_view;
@@ -198,7 +199,7 @@ ea_week_view_get_n_children (AtkObject *accessible)
 {
 	EWeekView *week_view;
 	gint i, count = 0;
-	gint event_index;
+	guint event_index;
 
 	g_return_val_if_fail (EA_IS_WEEK_VIEW (accessible), -1);
 
@@ -299,7 +300,7 @@ ea_week_view_ref_child (AtkObject *accessible, gint index)
 		else
 			continue;
 
-			if (count == index) {
+		if (count == index) {
 			if (span->text_item) {
 				/* Not use atk_gobject_accessible_for_object for event
 				 * text_item we need to do special thing here

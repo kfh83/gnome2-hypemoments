@@ -35,7 +35,7 @@ static GObjectClass *eme_parent;
 static ESEvent *es_event;
 
 static void
-eme_init(GObject *o)
+eme_init(GTypeInstance *o, gpointer g_class)
 {
 	/*ESEvent *eme = (ESEvent *)o; */
 }
@@ -50,42 +50,43 @@ static void
 eme_target_free(EEvent *ep, EEventTarget *t)
 {
 	switch (t->type) {
-	case ES_EVENT_TARGET_STATE: {
-		ESEventTargetState *s = (ESEventTargetState *)t;
-
-		s = s;
-		break; }
+	case ES_EVENT_TARGET_STATE:
+		break;
 	}
 
 	((EEventClass *)eme_parent)->target_free(ep, t);
 }
 
 static void
-eme_class_init(GObjectClass *klass)
+eme_class_init(gpointer klass, gpointer class_data)
 {
-	klass->finalize = eme_finalise;
+	((GObjectClass *)klass)->finalize = eme_finalise;
 	((EEventClass *)klass)->target_free = eme_target_free;
 }
 
 GType
 es_event_get_type(void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (type == 0) {
+	if (g_once_init_enter(&type_id)) {
 		static const GTypeInfo info = {
 			sizeof(ESEventClass),
 			NULL, NULL,
-			(GClassInitFunc)eme_class_init,
+			eme_class_init,
 			NULL, NULL,
 			sizeof(ESEvent), 0,
-			(GInstanceInitFunc)eme_init
+			eme_init,
+			NULL
 		};
+		GType type;
+
 		eme_parent = g_type_class_ref(e_event_get_type());
 		type = g_type_register_static(e_event_get_type(), "ESEvent", &info, 0);
+		g_once_init_leave(&type_id, type);
 	}
 
-	return type;
+	return (GType)type_id;
 }
 
 /**
@@ -167,7 +168,7 @@ emeh_finalise(GObject *o)
 }
 
 static void
-emeh_class_init(EPluginHookClass *klass)
+emeh_class_init(gpointer klass, gpointer class_data)
 {
 	int i;
 
@@ -190,17 +191,19 @@ emeh_class_init(EPluginHookClass *klass)
 GType
 es_event_hook_get_type(void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type_id = 0;
+
+	if (g_once_init_enter(&type_id)) {
 		static const GTypeInfo info = {
-			sizeof(ESEventHookClass), NULL, NULL, (GClassInitFunc) emeh_class_init, NULL, NULL,
-			sizeof(ESEventHook), 0, (GInstanceInitFunc) NULL,
+			sizeof(ESEventHookClass), NULL, NULL, emeh_class_init, NULL, NULL,
+			sizeof(ESEventHook), 0, NULL, NULL
 		};
+		GType type;
 
 		emeh_parent_class = g_type_class_ref(e_event_hook_get_type());
 		type = g_type_register_static(e_event_hook_get_type(), "ESEventHook", &info, 0);
+		g_once_init_leave(&type_id, type);
 	}
-	
-	return type;
+
+	return (GType)type_id;
 }

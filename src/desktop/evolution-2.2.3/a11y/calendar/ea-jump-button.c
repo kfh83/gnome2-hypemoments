@@ -30,17 +30,17 @@
 #include <libgnomecanvas/gnome-canvas.h>
 #include <libgnome/gnome-i18n.h>
 
-static void ea_jump_button_class_init (EaJumpButtonClass *klass);
+static void ea_jump_button_class_init (gpointer g_class, gpointer class_data);
 
-static G_CONST_RETURN gchar* ea_jump_button_get_name (AtkObject *accessible);
-static G_CONST_RETURN gchar* ea_jump_button_get_description (AtkObject *accessible);
+static const gchar* ea_jump_button_get_name (AtkObject *accessible);
+static const gchar* ea_jump_button_get_description (AtkObject *accessible);
 
 /* action interface */
-static void                  atk_action_interface_init  (AtkActionIface *iface);
+static void                  atk_action_interface_init  (gpointer g_iface, gpointer iface_data);
 static gboolean              jump_button_do_action      (AtkAction      *action,
                                                          gint           i);
 static gint                  jump_button_get_n_actions  (AtkAction      *action);
-static G_CONST_RETURN gchar* jump_button_get_keybinding (AtkAction      *action,
+static const gchar* jump_button_get_keybinding (AtkAction      *action,
                                                          gint           i);
 
 static gpointer parent_class = NULL;
@@ -59,7 +59,7 @@ ea_jump_button_get_type (void)
 			sizeof (EaJumpButtonClass),
 			(GBaseInitFunc) NULL, /* base init */
 			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) ea_jump_button_class_init, /* class init */
+			ea_jump_button_class_init, /* class init */
 			(GClassFinalizeFunc) NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (EaJumpButton), /* instance size */
@@ -70,7 +70,7 @@ ea_jump_button_get_type (void)
 
 		static const GInterfaceInfo atk_action_info =
 			{
-				(GInterfaceInitFunc) atk_action_interface_init,
+				atk_action_interface_init,
 				(GInterfaceFinalizeFunc) NULL,
 				NULL
 			};
@@ -100,8 +100,9 @@ ea_jump_button_get_type (void)
 }
 
 static void
-ea_jump_button_class_init (EaJumpButtonClass *klass)
+ea_jump_button_class_init (gpointer g_class, gpointer class_data)
 {
+	EaJumpButtonClass *klass = g_class;
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -127,7 +128,7 @@ ea_jump_button_new (GObject *obj)
 						    NULL));
 		atk_object_initialize (atk_obj, target_obj);
 		if (event_role == ATK_ROLE_INVALID)
-			event_role = atk_role_register ("Jump Button");
+			event_role = ATK_ROLE_PUSH_BUTTON;
 		atk_obj->role = event_role;
 	}
 
@@ -139,7 +140,7 @@ ea_jump_button_new (GObject *obj)
 	return atk_obj;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_jump_button_get_name (AtkObject *accessible)
 {
 	g_return_val_if_fail (EA_IS_JUMP_BUTTON (accessible), NULL);
@@ -149,7 +150,7 @@ ea_jump_button_get_name (AtkObject *accessible)
 	return _("Jump button");
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_jump_button_get_description (AtkObject *accessible)
 {
 	if (accessible->description)
@@ -159,8 +160,9 @@ ea_jump_button_get_description (AtkObject *accessible)
 }
 
 static void
-atk_action_interface_init (AtkActionIface *iface)
+atk_action_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkActionIface *iface = g_iface;
   g_return_if_fail (iface != NULL);
 
   iface->do_action = jump_button_do_action;
@@ -206,7 +208,7 @@ jump_button_get_n_actions (AtkAction *action)
   return 1;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 jump_button_get_keybinding (AtkAction *action,
                             gint      i)
 {

@@ -26,6 +26,7 @@
 #include "eab-gui-util.h"
 #include "eab-marshal.h"
 #include "util/eab-book-util.h"
+#include "a11y/addressbook/ea-addressbook.h"
 
 #include <gtk/gtkselection.h>
 #include <gtk/gtkdnd.h>
@@ -93,7 +94,7 @@ e_minicard_view_drag_data_get(GtkWidget *widget,
 		gtk_selection_data_set (selection_data,
 					selection_data->target,
 					8,
-					value, strlen (value));
+					(const guchar *) value, strlen (value));
 		break;
 	}
 	case DND_TARGET_TYPE_SOURCE_VCARD_LIST: {
@@ -106,7 +107,7 @@ e_minicard_view_drag_data_get(GtkWidget *widget,
 		gtk_selection_data_set (selection_data,
 					selection_data->target,
 					8,
-					value, strlen (value));
+					(const guchar *) value, strlen (value));
 		break;
 	}
 	}
@@ -115,8 +116,7 @@ e_minicard_view_drag_data_get(GtkWidget *widget,
 static void
 clear_drag_data (EMinicardView *view)
 {
-	g_list_foreach (view->drag_list, (GFunc)g_object_unref, NULL);
-	g_list_free (view->drag_list);
+	g_list_free_full (view->drag_list, g_object_unref);
 	view->drag_list = NULL;
 }
 
@@ -477,8 +477,9 @@ compare_to_utf_str (EMinicard *card, const char *utf_str)
 #endif
 
 static void
-e_minicard_view_class_init (EMinicardViewClass *klass)
+e_minicard_view_class_init (gpointer g_class, gpointer class_data)
 {
+	EMinicardViewClass *klass = g_class;
 	GObjectClass *object_class;
 	GnomeCanvasItemClass *item_class;
 	EReflowClass *reflow_class;
@@ -540,8 +541,9 @@ e_minicard_view_class_init (EMinicardViewClass *klass)
 }
 
 static void
-e_minicard_view_init (EMinicardView *view)
+e_minicard_view_init (GTypeInstance *instance, gpointer g_class)
 {
+	EMinicardView *view = E_MINICARD_VIEW (instance);
 	view->drag_list = NULL;
 	view->adapter = NULL;
 	view->canvas_drag_data_get_id = 0;
@@ -553,22 +555,24 @@ e_minicard_view_init (EMinicardView *view)
 GType
 e_minicard_view_get_type (void)
 {
-	static GType reflow_type = 0;
+	static gsize reflow_type = 0;
 
-	if (!reflow_type) {
+	if (g_once_init_enter (&reflow_type)) {
 		static const GTypeInfo reflow_info =  {
 			sizeof (EMinicardViewClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) e_minicard_view_class_init,
+			e_minicard_view_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (EMinicardView),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) e_minicard_view_init,
+			e_minicard_view_init,
+			NULL
 		};
 
-		reflow_type = g_type_register_static (PARENT_TYPE, "EMinicardView", &reflow_info, 0);
+		GType type = g_type_register_static (PARENT_TYPE, "EMinicardView", &reflow_info, 0);
+		g_once_init_leave (&reflow_type, type);
 	}
 
 	return reflow_type;

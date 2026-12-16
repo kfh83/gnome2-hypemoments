@@ -42,8 +42,8 @@ static void rule_copy(FilterRule *dest, FilterRule *src);
 /*static void build_code(FilterRule *, GString *out);*/
 static GtkWidget *get_widget(FilterRule *fr, RuleContext *rc);
 
-static void em_filter_rule_class_init(EMFilterRuleClass *klass);
-static void em_filter_rule_init(EMFilterRule *ff);
+static void em_filter_rule_class_init(gpointer g_class, gpointer class_data);
+static void em_filter_rule_init(GTypeInstance *instance, gpointer g_class);
 static void em_filter_rule_finalise(GObject *obj);
 
 static FilterRuleClass *parent_class = NULL;
@@ -51,30 +51,31 @@ static FilterRuleClass *parent_class = NULL;
 GType
 em_filter_rule_get_type(void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter(&type)) {
 		static const GTypeInfo info = {
 			sizeof(EMFilterRuleClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) em_filter_rule_class_init,
+			em_filter_rule_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof(EMFilterRule),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc)em_filter_rule_init,
+			em_filter_rule_init,
+			NULL
 		};
-		
-		type = g_type_register_static(FILTER_TYPE_RULE, "EMFilterRule", &info, 0);
+
+		g_once_init_leave(&type, g_type_register_static(FILTER_TYPE_RULE, "EMFilterRule", &info, 0));
 	}
-	
+
 	return type;
 }
 
 static void
-em_filter_rule_class_init(EMFilterRuleClass *klass)
-{
+em_filter_rule_class_init(gpointer g_class, gpointer class_data){
+	EMFilterRuleClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS(klass);
 	FilterRuleClass *fr_class =(FilterRuleClass *)klass;
 	
@@ -93,9 +94,7 @@ em_filter_rule_class_init(EMFilterRuleClass *klass)
 }
 
 static void
-em_filter_rule_init(EMFilterRule *ff)
-{
-	;
+em_filter_rule_init(GTypeInstance *instance, gpointer g_class){
 }
 
 static void
@@ -221,7 +220,7 @@ xml_encode(FilterRule *fr)
 	
         node = FILTER_RULE_CLASS(parent_class)->xml_encode(fr);
 	g_assert(node != NULL);
-	set = xmlNewNode(NULL, "actionset");
+	set = xmlNewNode(NULL, BAD_CAST "actionset");
 	xmlAddChild(node, set);
 	l = ff->actions;
 	while (l) {
@@ -243,8 +242,8 @@ load_set(xmlNodePtr node, EMFilterRule *ff, RuleContext *rc)
 	
 	work = node->children;
 	while (work) {
-		if (!strcmp(work->name, "part")) {
-			rulename = xmlGetProp(work, "name");
+		if (!strcmp((const char*) work->name, "part")) {
+			rulename = (char*) xmlGetProp(work, BAD_CAST "name");
 			part = em_filter_context_find_action((EMFilterContext *)rc, rulename);
 			if (part) {
 				part = filter_part_clone(part);
@@ -274,7 +273,7 @@ xml_decode(FilterRule *fr, xmlNodePtr node, RuleContext *rc)
 	
 	work = node->children;
 	while (work) {
-		if (!strcmp(work->name, "actionset")) {
+		if (!strcmp((const char*) work->name, "actionset")) {
 			load_set(work, ff, rc);
 		}
 		work = work->next;
@@ -293,8 +292,7 @@ rule_copy(FilterRule *dest, FilterRule *src)
 	fsrc =(EMFilterRule *)src;
 	
 	if (fdest->actions) {
-		g_list_foreach(fdest->actions, (GFunc)g_object_unref, NULL);
-		g_list_free(fdest->actions);
+		g_list_free_full (fdest->actions, (GDestroyNotify) g_object_unref);
 		fdest->actions = NULL;
 	}
 	

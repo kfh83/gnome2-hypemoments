@@ -48,9 +48,7 @@ static GObjectClass *eme_parent;
 static EMEvent *em_event;
 
 static void
-eme_init(GObject *o)
-{
-	/*EMEvent *eme = (EMEvent *)o; */
+eme_init(GTypeInstance *instance, gpointer g_class){
 }
 
 static void
@@ -83,8 +81,8 @@ eme_target_free(EEvent *ep, EEventTarget *t)
 }
 
 static void
-eme_class_init(GObjectClass *klass)
-{
+eme_class_init(gpointer g_class, gpointer class_data){
+	GObjectClass *klass = g_class;
 	klass->finalize = eme_finalise;
 	((EEventClass *)klass)->target_free = eme_target_free;
 }
@@ -92,19 +90,20 @@ eme_class_init(GObjectClass *klass)
 GType
 em_event_get_type(void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (type == 0) {
+	if (g_once_init_enter(&type)) {
 		static const GTypeInfo info = {
 			sizeof(EMEventClass),
 			NULL, NULL,
-			(GClassInitFunc)eme_class_init,
+			eme_class_init,
 			NULL, NULL,
 			sizeof(EMEvent), 0,
-			(GInstanceInitFunc)eme_init
+			eme_init,
+			NULL
 		};
 		eme_parent = g_type_class_ref(e_event_get_type());
-		type = g_type_register_static(e_event_get_type(), "EMEvent", &info, 0);
+		g_once_init_leave(&type, g_type_register_static(e_event_get_type(), "EMEvent", &info, 0));
 	}
 
 	return type;
@@ -187,8 +186,8 @@ emeh_finalise(GObject *o)
 }
 
 static void
-emeh_class_init(EPluginHookClass *klass)
-{
+emeh_class_init(gpointer g_class, gpointer class_data){
+	EPluginHookClass *klass = g_class;
 	int i;
 
 	((GObjectClass *)klass)->finalize = emeh_finalise;
@@ -203,17 +202,17 @@ emeh_class_init(EPluginHookClass *klass)
 GType
 em_event_hook_get_type(void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter(&type)) {
 		static const GTypeInfo info = {
-			sizeof(EMEventHookClass), NULL, NULL, (GClassInitFunc) emeh_class_init, NULL, NULL,
-			sizeof(EMEventHook), 0, (GInstanceInitFunc) NULL,
+			sizeof(EMEventHookClass), NULL, NULL, emeh_class_init, NULL, NULL,
+			sizeof(EMEventHook), 0, (GInstanceInitFunc) NULL, NULL
 		};
 
 		emeh_parent_class = g_type_class_ref(e_event_hook_get_type());
-		type = g_type_register_static(e_event_hook_get_type(), "EMEventHook", &info, 0);
+		g_once_init_leave(&type, g_type_register_static(e_event_hook_get_type(), "EMEventHook", &info, 0));
 	}
-	
+
 	return type;
 }

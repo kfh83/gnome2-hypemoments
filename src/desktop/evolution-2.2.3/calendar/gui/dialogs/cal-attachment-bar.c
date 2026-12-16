@@ -390,7 +390,7 @@ add_from_user (CalAttachmentBar *bar)
 	CompEditor *editor;
 	GPtrArray *file_list;
 	gboolean is_inline = FALSE;
-	int i;
+	guint i;
 	
 	editor = COMP_EDITOR (gtk_widget_get_toplevel (GTK_WIDGET (bar)));
 	
@@ -436,10 +436,10 @@ cab_remove(EPopup *ep, EPopupItem *item, void *data)
 
 /* Popup menu handling.  */
 static EPopupItem cab_popups[] = {
-	{ E_POPUP_ITEM, "10.attach", N_("_Remove"), cab_remove, NULL, GTK_STOCK_REMOVE, EM_POPUP_ATTACHMENTS_MANY },
-	{ E_POPUP_ITEM, "20.attach", N_("_Properties"), cab_properties, NULL, GTK_STOCK_PROPERTIES, EM_POPUP_ATTACHMENTS_ONE },
-	{ E_POPUP_BAR, "30.attach.00", NULL, NULL, NULL, NULL, EM_POPUP_ATTACHMENTS_MANY|EM_POPUP_ATTACHMENTS_ONE },
-	{ E_POPUP_ITEM, "30.attach.01", N_("_Add attachment..."), cab_add, NULL, GTK_STOCK_ADD, 0 },
+	{ E_POPUP_ITEM, "10.attach", N_("_Remove"), cab_remove, NULL, GTK_STOCK_REMOVE, EM_POPUP_ATTACHMENTS_MANY, 0 },
+	{ E_POPUP_ITEM, "20.attach", N_("_Properties"), cab_properties, NULL, GTK_STOCK_PROPERTIES, EM_POPUP_ATTACHMENTS_ONE, 0 },
+	{ E_POPUP_BAR, "30.attach.00", NULL, NULL, NULL, NULL, EM_POPUP_ATTACHMENTS_MANY|EM_POPUP_ATTACHMENTS_ONE, 0 },
+	{ E_POPUP_ITEM, "30.attach.01", N_("_Add attachment..."), cab_add, NULL, GTK_STOCK_ADD, 0, 0 },
 };
 
 static void
@@ -456,7 +456,7 @@ cab_popup_position(GtkMenu *menu, int *x, int *y, gboolean *push_in, gpointer us
 	if (selection == NULL)
 		return;
 	
-	image = gnome_icon_list_get_icon_pixbuf_item (icon_list, (gint)selection->data);
+	image = gnome_icon_list_get_icon_pixbuf_item (icon_list, GPOINTER_TO_INT (selection->data));
 	if (image == NULL)
 		return;
 	
@@ -477,7 +477,7 @@ cab_popup(CalAttachmentBar *bar, GdkEventButton *event, int id)
 {
 	GList *p;
 	GSList *attachments = NULL, *menus = NULL;
-	int i;
+	gsize i;
 	EMPopup *emp;
 	EMPopupTargetAttachments *t;
 	GtkMenu *menu;
@@ -593,15 +593,13 @@ key_press_event(GtkWidget *widget, GdkEventKey *event)
 /* Initialization.  */
 
 static void
-class_init (CalAttachmentBarClass *klass)
-{
+class_init (gpointer g_class, gpointer class_data){
+	CalAttachmentBarClass *klass = g_class;
 	GtkObjectClass *object_class;
 	GtkWidgetClass *widget_class;
-	GnomeIconListClass *icon_list_class;
 	
 	object_class = GTK_OBJECT_CLASS (klass);
 	widget_class = GTK_WIDGET_CLASS (klass);
-	icon_list_class = GNOME_ICON_LIST_CLASS (klass);
 	
 	parent_class = g_type_class_ref (gnome_icon_list_get_type ());
 	
@@ -624,8 +622,8 @@ class_init (CalAttachmentBarClass *klass)
 }
 
 static void
-init (CalAttachmentBar *bar)
-{
+init (GTypeInstance *instance, gpointer g_class){
+	CalAttachmentBar *bar = (CalAttachmentBar *) instance;
 	CalAttachmentBarPrivate *priv;
 	
 	priv = g_new (CalAttachmentBarPrivate, 1);
@@ -641,23 +639,25 @@ init (CalAttachmentBar *bar)
 GType
 cal_attachment_bar_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 	
-	if (type == 0) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (CalAttachmentBarClass),
 			NULL, NULL,
-			(GClassInitFunc) class_init,
+			class_init,
 			NULL, NULL,
 			sizeof (CalAttachmentBar),
 			0,
-			(GInstanceInitFunc) init,
+			init,
+			NULL
 		};
 		
-		type = g_type_register_static (GNOME_TYPE_ICON_LIST, "CalAttachmentBar", &info, 0);
+		GType gtype = g_type_register_static (GNOME_TYPE_ICON_LIST, "CalAttachmentBar", &info, 0);
+		g_once_init_leave (&type, gtype);
 	}
 	
-	return type;
+	return (GType) type;
 }
 
 GtkWidget *
@@ -699,33 +699,6 @@ cal_attachment_bar_new (GtkAdjustment *adj)
 				_("Attachment Bar"));
 	
 	return GTK_WIDGET (new);
-}
-
-static char *
-get_default_charset (void)
-{
-	GConfClient *gconf;
-	const char *locale;
-	char *charset;
-	
-	gconf = gconf_client_get_default ();
-	charset = gconf_client_get_string (gconf, "/apps/evolution/mail/composer/charset", NULL);
-	
-	if (!charset || charset[0] == '\0') {
-		g_free (charset);
-		charset = gconf_client_get_string (gconf, "/apps/evolution/mail/format/charset", NULL);
-		if (charset && charset[0] == '\0') {
-			g_free (charset);
-			charset = NULL;
-		}
-	}
-	
-	g_object_unref (gconf);
-	
-	if (!charset && (locale = e_iconv_locale_charset ()))
-		charset = g_strdup (locale);
-	
-	return charset ? charset : g_strdup ("us-ascii");
 }
 
 void 
@@ -801,7 +774,7 @@ cal_attachment_bar_get_attachment_list (CalAttachmentBar *bar)
 		mstream = (CamelStreamMem *) camel_stream_mem_new ();
 			
 		camel_data_wrapper_decode_to_stream (wrapper, (CamelStream *) mstream);
-		buffer = g_memdup (mstream->buffer->data, mstream->buffer->len);
+		buffer = g_memdup2 (mstream->buffer->data, mstream->buffer->len);
 
 
 		/* Extract the content from the stream and write it down
@@ -820,7 +793,7 @@ cal_attachment_bar_get_attachment_list (CalAttachmentBar *bar)
 		}
 
 		/* write the camel mime part  (attachment->body) into the file*/
-		if (camel_write (fd, buffer, mstream->buffer->len) == -1) {
+		if (camel_write (fd, (const char*) buffer, mstream->buffer->len) == -1) {
 			/* TODO handle error condition */
 			g_message ("DEBUG: camel write failed.\n");
 			continue;
@@ -903,15 +876,15 @@ cal_attachment_bar_get_mime_attach_list (CalAttachmentBar *bar)
 		CalAttachment *attach = (CalAttachment *) l->data;
 		CamelDataWrapper *wrapper;
 		CamelStreamMem *mstream;
-		unsigned char *buffer = NULL;
-		char *desc;
+		char *buffer = NULL;
+		const char *desc;
 		
 		cal_mime_attach = g_malloc0 (sizeof (struct CalMimeAttach));
 		wrapper = camel_medium_get_content_object (CAMEL_MEDIUM (attach->body));
 		mstream = (CamelStreamMem *) camel_stream_mem_new ();
 			
 		camel_data_wrapper_decode_to_stream (wrapper, (CamelStream *) mstream);
-		buffer = g_memdup (mstream->buffer->data, mstream->buffer->len);
+		buffer = g_memdup2 (mstream->buffer->data, mstream->buffer->len);
 		
 		cal_mime_attach->encoded_data = buffer;
 		cal_mime_attach->length = mstream->buffer->len;

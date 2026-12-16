@@ -43,8 +43,8 @@ static void efhp_builtin_init(EMFormatHTMLPrintClass *efhc);
 static EMFormatHTMLClass *efhp_parent;
 
 static void
-efhp_init(GObject *o)
-{
+efhp_init(GTypeInstance *instance, gpointer g_class){
+	GObject *o = (GObject *) instance;
 	EMFormatHTMLPrint *efhp = (EMFormatHTMLPrint *)o;
 	GtkWidget *html = (GtkWidget *)efhp->formathtml.html;
 
@@ -80,27 +80,28 @@ efhp_base_init(EMFormatHTMLPrintClass *efhpklass)
 }
 
 static void
-efhp_class_init(GObjectClass *klass)
-{
+efhp_class_init(gpointer g_class, gpointer class_data){
+	GObjectClass *klass = g_class;
 	klass->finalize = efhp_finalise;
 }
 
 GType
 em_format_html_print_get_type(void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (type == 0) {
+	if (g_once_init_enter(&type)) {
 		static const GTypeInfo info = {
 			sizeof(EMFormatHTMLPrintClass),
 			(GBaseInitFunc)efhp_base_init, NULL,
-			(GClassInitFunc)efhp_class_init,
+			efhp_class_init,
 			NULL, NULL,
 			sizeof(EMFormatHTMLPrint), 0,
-			(GInstanceInitFunc)efhp_init
+			efhp_init,
+			NULL
 		};
 		efhp_parent = g_type_class_ref(em_format_html_get_type());
-		type = g_type_register_static(em_format_html_get_type(), "EMFormatHTMLPrint", &info, 0);
+		g_once_init_leave(&type, g_type_register_static(em_format_html_get_type(), "EMFormatHTMLPrint", &info, 0));
 	}
 
 	return type;
@@ -137,7 +138,7 @@ efhp_footer_cb(GtkHTML *html, GnomePrintContext *print_context, double x, double
 		gnome_print_setrgbcolor(print_context, .0, .0, .0);
 		gnome_print_moveto(print_context, x + width - tw, y - gnome_font_get_ascender(info->local_font));
 		gnome_print_setfont(print_context, info->local_font);
-		gnome_print_show(print_context, text);
+		gnome_print_show(print_context, (const guchar *) text);
 		gnome_print_grestore(print_context);
 		
 		g_free(text);
@@ -154,13 +155,12 @@ emfhp_complete(EMFormatHTMLPrint *efhp, void *data)
 	GnomePrintJob *print_job;
 	gdouble line = 0.0;
 	struct footer_info info;
-	int res = GNOME_PRINT_OK;
 
 	print_job = gnome_print_job_new(efhp->config);
 	print_context = gnome_print_job_get_context(print_job);
 
 	gtk_html_print_set_master(efhp->formathtml.html, print_job);
-	info.local_font = gnome_font_find_closest("Sans Regular", 10.0);
+	info.local_font = gnome_font_find_closest((const guchar *) "Sans Regular", 10.0);
 	if (info.local_font) {
 		line = gnome_font_get_ascender(info.local_font) - gnome_font_get_descender(info.local_font);	
 		info.page_num = 1;
@@ -175,9 +175,9 @@ emfhp_complete(EMFormatHTMLPrint *efhp, void *data)
 	gnome_print_job_close(print_job);
 
 	if (efhp->preview)
-		gtk_widget_show(gnome_print_job_preview_new(print_job, _("Print Preview")));
+		gtk_widget_show(gnome_print_job_preview_new(print_job, (const guchar *) _("Print Preview")));
 	else
-		res = gnome_print_job_print(print_job);
+		gnome_print_job_print(print_job);
 
 	g_object_unref(print_job);
 	g_object_unref(efhp);

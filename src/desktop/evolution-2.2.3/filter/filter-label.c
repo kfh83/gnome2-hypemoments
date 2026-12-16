@@ -43,8 +43,8 @@
 
 static void xml_create (FilterElement *fe, xmlNodePtr node);
 
-static void filter_label_class_init (FilterLabelClass *klass);
-static void filter_label_init (FilterLabel *label);
+static void filter_label_class_init (gpointer g_class, gpointer class_data);
+static void filter_label_init (GTypeInstance *instance, gpointer g_class);
 static void filter_label_finalise (GObject *obj);
 
 
@@ -61,12 +61,13 @@ filter_label_get_type (void)
 			sizeof (FilterLabelClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) filter_label_class_init,
+			filter_label_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (FilterLabel),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) filter_label_init,
+			filter_label_init,
+			NULL
 		};
 		
 		type = g_type_register_static (FILTER_TYPE_OPTION, "FilterLabel", &info, 0);
@@ -76,8 +77,9 @@ filter_label_get_type (void)
 }
 
 static void
-filter_label_class_init (FilterLabelClass *klass)
+filter_label_class_init (gpointer g_class, gpointer class_data)
 {
+	FilterLabelClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	FilterElementClass *fe_class = FILTER_ELEMENT_CLASS (klass);
 	
@@ -90,8 +92,9 @@ filter_label_class_init (FilterLabelClass *klass)
 }
 
 static void
-filter_label_init (FilterLabel *fl)
+filter_label_init (GTypeInstance *instance, gpointer g_class)
 {
+	FilterLabel *fl = (FilterLabel *) instance;
 	((FilterOption *) fl)->type = "label";
 }
 
@@ -133,7 +136,7 @@ int filter_label_count (void)
 const char *
 filter_label_label (int i)
 {
-	if (i < 0 || i >= sizeof (labels) / sizeof (labels[0]))
+	if (i < 0 || (gsize) i >= G_N_ELEMENTS (labels))
 		return NULL;
 	else
 		return labels[i].value;
@@ -142,7 +145,7 @@ filter_label_label (int i)
 int
 filter_label_index (const char *label)
 {
-	int i;
+	gsize i;
 	
 	for (i = 0; i < sizeof (labels) / sizeof (labels[0]); i++) {
 		if (strcmp (labels[i].value, label) == 0)

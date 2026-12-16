@@ -55,7 +55,7 @@ struct _EContactPrintContext
 	GnomePrintJob     *master;
 	gdouble x;
 	gdouble y;
-	gint column;
+	guint column;
 	EContactPrintStyle *style;
 	gboolean first_section;
 	gchar first_char_on_page;
@@ -260,7 +260,7 @@ e_contact_output(GnomePrintContext *pc, GnomeFont *font, double x, double y, dou
 	for ( list_start = list; list; list = g_list_next(list)) {
 		y -= gnome_font_get_ascender(font);
 		gnome_print_moveto(pc, x, y);
-		gnome_print_show(pc, (char *)list->data);
+		gnome_print_show(pc, (const guchar *) list->data);
 		y -= gnome_font_get_descender(font);
 		y -= .2 * gnome_font_get_size (font);
 		if ( first_line ) {
@@ -268,8 +268,7 @@ e_contact_output(GnomePrintContext *pc, GnomeFont *font, double x, double y, dou
 			first_line = 0;
 		}
 	}
-	g_list_foreach( list_start, (GFunc) g_free, NULL );
-	g_list_free( list_start );
+	g_list_free_full (list_start, g_free);
 	gnome_print_grestore(pc);
 }
 
@@ -514,14 +513,10 @@ complete_sequence(EBookView *book_view, EBookViewStatus status, EContactPrintCon
 {
 	GList *contacts = ctxt->contacts;
 
-	gdouble page_width  = 72 * (ctxt->style->page_width - ctxt->style->left_margin - ctxt->style->right_margin);
-
 	ctxt->first_contact = TRUE;
 	ctxt->character = NULL;
 	ctxt->y = (ctxt->style->page_height - ctxt->style->top_margin) * 72;
 	ctxt->x = (ctxt->style->left_margin) * 72;
-	if ( ctxt->style->letter_tabs ) 
-		page_width -= e_contact_get_letter_tab_width(ctxt);
 	
 	ctxt->first_char_on_page = 'A' - 1;
 
@@ -529,13 +524,13 @@ complete_sequence(EBookView *book_view, EBookViewStatus status, EContactPrintCon
 
 	for(; contacts; contacts = contacts->next) {
 		EContact *contact = contacts->data;
-		guchar *file_as;
+		gchar *file_as;
 		gchar *letter_str = NULL;
 
 		file_as = e_contact_get (contact, E_CONTACT_FILE_AS);
 
 		if (file_as != NULL) {
-			letter_str = g_strndup (file_as, g_utf8_next_char (file_as) - (gchar *) file_as);
+			letter_str = g_strndup (file_as, g_utf8_next_char (file_as) - file_as);
 		}
 		if ( file_as && (!ctxt->character || g_utf8_collate (ctxt->character, letter_str) != 0) ) {
 			g_free (ctxt->character);
@@ -555,7 +550,8 @@ complete_sequence(EBookView *book_view, EBookViewStatus status, EContactPrintCon
 				e_contact_print_letter_heading(ctxt, ctxt->character);
 		}
 		g_free (letter_str);
-		ctxt->last_char_on_page = file_as ? toupper (*file_as) : ' ';
+		ctxt->last_char_on_page = file_as ? toupper ((guchar) *file_as) : ' ';
+		g_free (file_as);
 		if ( ctxt->last_char_on_page < ctxt->first_char_on_page )
 			ctxt->first_char_on_page = ctxt->last_char_on_page;
 		e_contact_print_contact(contact, ctxt);
@@ -572,7 +568,7 @@ complete_sequence(EBookView *book_view, EBookViewStatus status, EContactPrintCon
 		g_object_unref(book_view);
 	if (ctxt->type == GNOME_PRINT_DIALOG_RESPONSE_PREVIEW) {
 		GtkWidget *preview;
-		preview = GTK_WIDGET(gnome_print_job_preview_new(ctxt->master, "Print Preview"));
+		preview = GTK_WIDGET(gnome_print_job_preview_new(ctxt->master, (const guchar *) "Print Preview"));
 		gtk_widget_show_all(preview);
 	} else {
 		gnome_print_job_print(ctxt->master);
@@ -583,8 +579,7 @@ complete_sequence(EBookView *book_view, EBookViewStatus status, EContactPrintCon
 		g_object_unref(ctxt->book);
 	if (ctxt->query)
 		e_book_query_unref (ctxt->query);
-	g_list_foreach(ctxt->contacts, (GFunc) g_object_unref, NULL);
-	g_list_free(ctxt->contacts);
+	g_list_free_full (ctxt->contacts, g_object_unref);
 	g_object_unref(ctxt->style->headings_font);
 	g_object_unref(ctxt->style->body_font);
 	g_object_unref(ctxt->style->header_font);
@@ -704,7 +699,7 @@ static double get_float( char *data )
 static void get_font( char *data, GnomeFont **variable )
 {
 	if ( data ) {
-		GnomeFont *font = gnome_font_find_from_full_name( data );
+		GnomeFont *font = gnome_font_find_from_full_name ((const guchar *) data);
 		if ( font ) {
 			g_object_unref(*variable);
 			*variable = font;
@@ -727,8 +722,8 @@ e_contact_build_style(EContactPrintStyle *style)
 	style->letter_tabs = TRUE;
 	style->letter_headings = FALSE;
 
-	style->headings_font = gnome_font_find_closest_from_weight_slant ("Sans", GNOME_FONT_BOLD, FALSE, 8);
-	style->body_font = gnome_font_find_closest_from_weight_slant ("Sans", GNOME_FONT_BOOK, FALSE, 6);
+	style->headings_font = gnome_font_find_closest_from_weight_slant ((const guchar *) "Sans", GNOME_FONT_BOLD, FALSE, 8);
+	style->body_font = gnome_font_find_closest_from_weight_slant ((const guchar *) "Sans", GNOME_FONT_BOOK, FALSE, 6);
 
 	style->print_using_grey = TRUE;
 	style->paper_type = 0;
@@ -752,13 +747,13 @@ e_contact_build_style(EContactPrintStyle *style)
 #endif
 	style->orientation_portrait = FALSE;
 
-	style->header_font = gnome_font_find_closest_from_weight_slant ("Sans", GNOME_FONT_BOOK, FALSE, 6);
+	style->header_font = gnome_font_find_closest_from_weight_slant ((const guchar *) "Sans", GNOME_FONT_BOOK, FALSE, 6);
 
 	style->left_header = g_strdup("");
 	style->center_header = g_strdup("");
 	style->right_header = g_strdup("");
 
-	style->footer_font = gnome_font_find_closest_from_weight_slant ("Sans", GNOME_FONT_BOOK, FALSE, 6);
+	style->footer_font = gnome_font_find_closest_from_weight_slant ((const guchar *) "Sans", GNOME_FONT_BOOK, FALSE, 6);
 
 	style->left_footer = g_strdup("");
 	style->center_footer = g_strdup("");
@@ -771,10 +766,10 @@ e_contact_build_style(EContactPrintStyle *style)
 		xmlNodePtr stylenode = xmlDocGetRootElement(styledoc);
 		xmlNodePtr node;
 		for (node = stylenode->children; node; node = node->next) {
-			char *data = xmlNodeGetContent ( node );
-			if ( !strcmp( node->name, "title" ) ) {
+			char *data = (char *)  xmlNodeGetContent ( node );
+			if ( !strcmp( (const char*) node->name, "title" ) ) {
 				get_string(data, &(style->title));
-			} else if ( !strcmp( node->name, "type" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "type" ) ) {
 				lowify( data );
 				if ( !strcmp( data, "cards" ) )
 					style->type = E_CONTACT_PRINT_TYPE_CARDS;
@@ -782,62 +777,62 @@ e_contact_build_style(EContactPrintStyle *style)
 					style->type = E_CONTACT_PRINT_TYPE_MEMO_STYLE;
 				else if ( !strcmp( data, "phone_list" ) )
 					style->type = E_CONTACT_PRINT_TYPE_PHONE_LIST;
-			} else if ( !strcmp( node->name, "sections_start_new_page" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "sections_start_new_page" ) ) {
 				style->sections_start_new_page = get_bool(data);
-			} else if ( !strcmp( node->name, "num_columns" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "num_columns" ) ) {
 				style->num_columns = get_integer(data);
-			} else if ( !strcmp( node->name, "blank_forms" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "blank_forms" ) ) {
 				style->blank_forms = get_integer(data);
-			} else if ( !strcmp( node->name, "letter_tabs" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "letter_tabs" ) ) {
 				style->letter_tabs = get_bool(data);
-			} else if ( !strcmp( node->name, "letter_headings" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "letter_headings" ) ) {
 				style->letter_headings = get_bool(data);
-			} else if ( !strcmp( node->name, "headings_font" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "headings_font" ) ) {
 				get_font( data, &(style->headings_font) );
-			} else if ( !strcmp( node->name, "body_font" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "body_font" ) ) {
 				get_font( data, &(style->body_font) );
-			} else if ( !strcmp( node->name, "print_using_grey" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "print_using_grey" ) ) {
 				style->print_using_grey = get_bool(data);
-			} else if ( !strcmp( node->name, "paper_width" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "paper_width" ) ) {
 				style->paper_width = get_float(data);
-			} else if ( !strcmp( node->name, "paper_height" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "paper_height" ) ) {
 				style->paper_height = get_float(data);
-			} else if ( !strcmp( node->name, "top_margin" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "top_margin" ) ) {
 				style->top_margin = get_float(data);
-			} else if ( !strcmp( node->name, "left_margin" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "left_margin" ) ) {
 				style->left_margin = get_float(data);
-			} else if ( !strcmp( node->name, "bottom_margin" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "bottom_margin" ) ) {
 				style->bottom_margin = get_float(data);
-			} else if ( !strcmp( node->name, "right_margin" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "right_margin" ) ) {
 				style->right_margin = get_float(data);
-			} else if ( !strcmp( node->name, "page_width" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "page_width" ) ) {
 				style->page_width = get_float(data);
-			} else if ( !strcmp( node->name, "page_height" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "page_height" ) ) {
 				style->page_height = get_float(data);
-			} else if ( !strcmp( node->name, "orientation" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "orientation" ) ) {
 				if ( data ) {
 					lowify(data);
 					style->orientation_portrait = strcmp(data, "landscape");
 				} else {
 					style->orientation_portrait = TRUE;
 				}
-			} else if ( !strcmp( node->name, "header_font" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "header_font" ) ) {
 				get_font( data, &(style->header_font) );
-			} else if ( !strcmp( node->name, "left_header" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "left_header" ) ) {
 				get_string(data, &(style->left_header));
-			} else if ( !strcmp( node->name, "center_header" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "center_header" ) ) {
 				get_string(data, &(style->center_header));
-			} else if ( !strcmp( node->name, "right_header" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "right_header" ) ) {
 				get_string(data, &(style->right_header));
-			} else if ( !strcmp( node->name, "footer_font" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "footer_font" ) ) {
 				get_font( data, &(style->footer_font) );
-			} else if ( !strcmp( node->name, "left_footer" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "left_footer" ) ) {
 				get_string(data, &(style->left_footer));
-			} else if ( !strcmp( node->name, "center_footer" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "center_footer" ) ) {
 				get_string(data, &(style->center_footer));
-			} else if ( !strcmp( node->name, "right_footer" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "right_footer" ) ) {
 				get_string(data, &(style->right_footer));
-			} else if ( !strcmp( node->name, "reverse_on_even_pages" ) ) {
+			} else if ( !strcmp( (const char*) node->name, "reverse_on_even_pages" ) ) {
 				style->reverse_on_even_pages = get_bool(data);
 			}
 			if ( data )
@@ -901,14 +896,7 @@ e_contact_print_response(GtkWidget *dialog, gint response_id, gpointer data)
 		ctxt->letter_tab_font = gnome_font_find (gnome_font_get_name(ctxt->style->headings_font), font_size);
 	
 		ctxt->pc = pc;
-#warning FIXME gnome_print_multipage_new_from_sizes
-#if 0
-		ctxt->pc = GNOME_PRINT_CONTEXT(gnome_print_multipage_new_from_sizes(pc, 
-										   72 * style->paper_width, 
-										   72 * style->paper_height,
-										   72 * style->page_width,
-										   72 * style->page_height));
-#endif
+		/* FIXME gnome_print_multipage_new_from_sizes */
 		
 		ctxt->book = book;
 		ctxt->query = query;
@@ -947,14 +935,7 @@ e_contact_print_response(GtkWidget *dialog, gint response_id, gpointer data)
 		ctxt->letter_tab_font = gnome_font_find (gnome_font_get_name(ctxt->style->headings_font), font_size);
 		
 		ctxt->pc = pc;
-#warning FIXME gnome_print_multipage_new_from_sizes
-#if 0
-		ctxt->pc = GNOME_PRINT_CONTEXT(gnome_print_multipage_new_from_sizes(pc, 
-										   72 * style->paper_width, 
-										   72 * style->paper_height,
-										   72 * style->page_width,
-										   72 * style->page_height));
-#endif
+		/* FIXME gnome_print_multipage_new_from_sizes */
 		ctxt->book = book;
 		ctxt->query = query;
 
@@ -964,8 +945,10 @@ e_contact_print_response(GtkWidget *dialog, gint response_id, gpointer data)
 			e_contact_do_print(book, ctxt->query, ctxt);
 		}
 		else if (uses_list) {
+			GList *l;
 			ctxt->contacts = g_list_copy (contact_list);
-			g_list_foreach (ctxt->contacts, (GFunc)g_object_ref, NULL);
+			for (l = ctxt->contacts; l; l = l->next)
+				g_object_ref (l->data);
 			complete_sequence(NULL, E_BOOK_VIEW_STATUS_OK, ctxt);
 		}
 		else {
@@ -1042,15 +1025,8 @@ e_contact_print_preview(EBook *book, char *query)
 	ctxt->letter_heading_font = gnome_font_find (gnome_font_get_name(ctxt->style->headings_font), gnome_font_get_size (ctxt->style->headings_font) * 1.5);
 	ctxt->letter_tab_font = gnome_font_find (gnome_font_get_name(ctxt->style->headings_font), font_size);
 
-		ctxt->pc = pc;
-#warning FIXME gnome_print_multipage_new_from_sizes
-#if 0
-	ctxt->pc = GNOME_PRINT_CONTEXT(gnome_print_multipage_new_from_sizes(pc, 
-									    72 * style->paper_width, 
-									    72 * style->paper_height,
-									    72 * style->page_width,
-									    72 * style->page_height));
-#endif
+	ctxt->pc = pc;
+	/* FIXME gnome_print_multipage_new_from_sizes */
 	ctxt->book = book;
 	ctxt->query = e_book_query_from_string (query);
 	ctxt->contacts = NULL;

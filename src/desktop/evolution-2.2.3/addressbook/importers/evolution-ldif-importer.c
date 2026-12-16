@@ -56,30 +56,27 @@ static struct {
 	int flags;
 }
 ldif_fields[] = {
-	{ "cn", E_CONTACT_FULL_NAME },
+	{ "cn", E_CONTACT_FULL_NAME, 0 },
 	{ "mail", E_CONTACT_EMAIL, FLAG_LIST },
-#if 0
-	{ "givenname", E_CONTACT_GIVEN_NAME },
-#endif
-	{ "sn", E_CONTACT_FAMILY_NAME },
-	{ "xmozillanickname", E_CONTACT_NICKNAME },
-	{ "o", E_CONTACT_ORG },
-	{ "locality", 0, FLAG_ADDRESS},
+	{ "sn", E_CONTACT_FAMILY_NAME, 0 },
+	{ "xmozillanickname", E_CONTACT_NICKNAME, 0 },
+	{ "o", E_CONTACT_ORG, 0 },
+	{ "locality", 0, FLAG_ADDRESS },
 	{ "st", 0, FLAG_ADDRESS },
 	{ "streetaddress", 0, FLAG_ADDRESS },
-	{ "title", E_CONTACT_TITLE },
+	{ "title", E_CONTACT_TITLE, 0 },
 	{ "postalcode", 0, FLAG_ADDRESS },
 	{ "countryname", 0, FLAG_ADDRESS },
-	{ "telephonenumber", E_CONTACT_PHONE_BUSINESS},
-	{ "homephone", E_CONTACT_PHONE_HOME },
-	{ "facsimiletelephonenumber", E_CONTACT_PHONE_BUSINESS_FAX },
-	{ "ou", E_CONTACT_ORG_UNIT },
-	{ "pagerphone", E_CONTACT_PHONE_PAGER },
-	{ "cellphone", E_CONTACT_PHONE_MOBILE },
-	{ "mobile", E_CONTACT_PHONE_MOBILE },
-	{ "homeurl", E_CONTACT_HOMEPAGE_URL },
-	{ "description", E_CONTACT_NOTE },
-	{ "xmozillausehtmlmail", E_CONTACT_WANTS_HTML }
+	{ "telephonenumber", E_CONTACT_PHONE_BUSINESS, 0 },
+	{ "homephone", E_CONTACT_PHONE_HOME, 0 },
+	{ "facsimiletelephonenumber", E_CONTACT_PHONE_BUSINESS_FAX, 0 },
+	{ "ou", E_CONTACT_ORG_UNIT, 0 },
+	{ "pagerphone", E_CONTACT_PHONE_PAGER, 0 },
+	{ "cellphone", E_CONTACT_PHONE_MOBILE, 0 },
+	{ "mobile", E_CONTACT_PHONE_MOBILE, 0 },
+	{ "homeurl", E_CONTACT_HOMEPAGE_URL, 0 },
+	{ "description", E_CONTACT_NOTE, 0 },
+	{ "xmozillausehtmlmail", E_CONTACT_WANTS_HTML, 0 }
 };
 static int num_ldif_fields = sizeof(ldif_fields) / sizeof (ldif_fields[0]);
 
@@ -268,8 +265,7 @@ parseLine (EContact *contact, EContactAddress *address, char **buf)
 					list = g_list_append (list, g_strdup (ldif_value->str));
 					e_contact_set (contact, ldif_fields[i].contact_field, list);
 
-					g_list_foreach (list, (GFunc) g_free, NULL);
-					g_list_free (list);
+					g_list_free_full (list, g_free);
 				}
 				else {
 					/* FIXME is everything a string? */
@@ -295,8 +291,7 @@ parseLine (EContact *contact, EContactAddress *address, char **buf)
 				email = g_list_append (email, g_strdup (ldif_value->str));
 				e_contact_set (contact, E_CONTACT_EMAIL, email);
 
-				g_list_foreach (email, (GFunc) g_free, NULL);
-				g_list_free (email);
+				g_list_free_full (email, g_free);
 			}
 		}
 
@@ -401,9 +396,9 @@ resolve_list_card (LDIFImporter *gci, EContact *contact)
 	}		
 	e_contact_set_attributes (contact, E_CONTACT_EMAIL, email_attrs);
 
-	g_list_foreach (email, (GFunc) g_free, NULL);
-	g_list_free (email);
-	g_list_foreach (email_attrs, (GFunc) e_vcard_attribute_free, NULL);
+	g_list_free_full (email, g_free);
+	for (l = email_attrs; l; l = l->next)
+		e_vcard_attribute_free (l->data);
 	g_list_free (email_attrs);
 }
 
@@ -597,8 +592,7 @@ importer_destroy_cb (gpointer data,
 	if (gci->book)
 		g_object_unref (gci->book);
 
-	g_list_foreach (gci->contactlist, (GFunc) g_object_unref, NULL);
-	g_list_free (gci->contactlist);
+	g_list_free_full (gci->contactlist, g_object_unref);
 
 	g_free (gci);
 }

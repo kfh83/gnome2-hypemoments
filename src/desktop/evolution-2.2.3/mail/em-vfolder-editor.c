@@ -44,8 +44,8 @@ em_vfolder_editor_finalise (GObject *obj)
 }
 
 static void
-em_vfolder_editor_class_init (EMVFolderEditorClass *klass)
-{
+em_vfolder_editor_class_init (gpointer g_class, gpointer class_data){
+	EMVFolderEditorClass *klass = g_class;
 	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
 	RuleEditorClass *re_class = (RuleEditorClass *) klass;
 	
@@ -58,32 +58,31 @@ em_vfolder_editor_class_init (EMVFolderEditorClass *klass)
 }
 
 static void
-em_vfolder_editor_init (EMVFolderEditor *ve)
-{
-	;
+em_vfolder_editor_init (GTypeInstance *instance, gpointer g_class){
 }
 
 GtkType
 em_vfolder_editor_get_type (void)
 {
-	static GtkType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (EMVFolderEditorClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) em_vfolder_editor_class_init,
+			em_vfolder_editor_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EMVFolderEditor),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) em_vfolder_editor_init,
+			em_vfolder_editor_init,
+			NULL
 		};
-		
-		type = g_type_register_static (RULE_TYPE_EDITOR, "EMVFolderEditor", &info, 0);
+
+		g_once_init_leave (&type, g_type_register_static (RULE_TYPE_EDITOR, "EMVFolderEditor", &info, 0));
 	}
-	
+
 	return type;
 }
 

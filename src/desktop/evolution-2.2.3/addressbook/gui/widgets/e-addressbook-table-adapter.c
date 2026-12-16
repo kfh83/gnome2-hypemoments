@@ -212,8 +212,9 @@ addressbook_value_to_string (ETableModel *etc, int col, const void *value)
 }
 
 static void
-eab_table_adapter_class_init (GObjectClass *object_class)
+eab_table_adapter_class_init (gpointer g_class, gpointer class_data)
 {
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 	ETableModelClass *model_class = (ETableModelClass *) object_class;
 
 	parent_class = g_type_class_peek_parent (object_class);
@@ -234,9 +235,9 @@ eab_table_adapter_class_init (GObjectClass *object_class)
 }
 
 static void
-eab_table_adapter_init (GObject *object)
+eab_table_adapter_init (GTypeInstance *instance, gpointer g_class)
 {
-	EAddressbookTableAdapter *adapter = EAB_TABLE_ADAPTER(object);
+	EAddressbookTableAdapter *adapter = EAB_TABLE_ADAPTER (instance);
 	EAddressbookTableAdapterPrivate *priv;
 
 	priv = adapter->priv = g_new0 (EAddressbookTableAdapterPrivate, 1);
@@ -293,22 +294,24 @@ model_changed (EABModel *model,
 GType
 eab_table_adapter_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info =  {
 			sizeof (EAddressbookTableAdapterClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) eab_table_adapter_class_init,
+			eab_table_adapter_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (EAddressbookTableAdapter),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) eab_table_adapter_init,
+			eab_table_adapter_init,
+			NULL
 		};
 
-		type = g_type_register_static (PARENT_TYPE, "EAddressbookTableAdapter", &info, 0);
+		GType gtype = g_type_register_static (PARENT_TYPE, "EAddressbookTableAdapter", &info, 0);
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;

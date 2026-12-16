@@ -98,8 +98,10 @@ static void *ms_thread_msg_new(CamelSession *session, CamelSessionThreadOps *ops
 static void ms_thread_msg_free(CamelSession *session, CamelSessionThreadMsg *m);
 
 static void
-init (MailSession *session)
+init (CamelObject *object, CamelObjectClass *klass)
 {
+	MailSession *session = (MailSession *) object;
+
 	session->lock = e_mutex_new(E_MUTEX_REC);
 	session->async = mail_async_event_new();
 }
@@ -419,7 +421,7 @@ session_play_sound (CamelFilterDriver *driver, const char *filename, gpointer us
 }
 
 static void
-main_system_beep (CamelFilterDriver *driver, gpointer user_data)
+main_system_beep (CamelFilterDriver *driver, gpointer user_data, gpointer dummy)
 {
 	gdk_beep ();
 }
@@ -520,7 +522,7 @@ get_filter_driver (CamelSession *session, const char *type, CamelException *ex)
 /* TODO: This is very temporary, until we have a better way to do the progress reporting,
    we just borrow a dummy mail-mt thread message and hook it onto out camel thread message */
 
-static mail_msg_op_t ms_thread_ops_dummy = { NULL };
+static mail_msg_op_t ms_thread_ops_dummy = { NULL, NULL, NULL, NULL };
 
 static void *ms_thread_msg_new(CamelSession *session, CamelSessionThreadOps *ops, unsigned int size)
 {

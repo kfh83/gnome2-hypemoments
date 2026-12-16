@@ -91,8 +91,8 @@ struct _EMFolderTreePrivate {
 	gboolean (*excluded_func)(EMFolderTree *emft, GtkTreeModel *model, GtkTreeIter *iter, void *data);
 	void *excluded_data;
 
-	int do_multiselect:1;	/* multiple select mode */
-	int cursor_set:1;	/* set to TRUE means we or something
+	guint do_multiselect:1;	/* multiple select mode */
+	guint cursor_set:1;	/* set to TRUE means we or something
 				 * else has set the cursor, otherwise
 				 * we need to set it when we set the
 				 * selection */
@@ -149,8 +149,8 @@ static guint signals[LAST_SIGNAL] = { 0 };
 
 extern CamelSession *session;
 
-static void em_folder_tree_class_init (EMFolderTreeClass *klass);
-static void em_folder_tree_init (EMFolderTree *emft);
+static void em_folder_tree_class_init (gpointer g_class, gpointer class_data);
+static void em_folder_tree_init (GTypeInstance *instance, gpointer g_class);
 static void em_folder_tree_destroy (GtkObject *obj);
 static void em_folder_tree_finalize (GObject *obj);
 
@@ -178,30 +178,31 @@ static GtkVBoxClass *parent_class = NULL;
 GType
 em_folder_tree_get_type (void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (EMFolderTreeClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) em_folder_tree_class_init,
+			em_folder_tree_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EMFolderTree),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) em_folder_tree_init,
+			em_folder_tree_init,
+			NULL
 		};
-		
-		type = g_type_register_static (GTK_TYPE_VBOX, "EMFolderTree", &info, 0);
+
+		g_once_init_leave (&type, g_type_register_static (GTK_TYPE_VBOX, "EMFolderTree", &info, 0));
 	}
-	
+
 	return type;
 }
 
 static void
-em_folder_tree_class_init (EMFolderTreeClass *klass)
-{
+em_folder_tree_class_init (gpointer g_class, gpointer class_data){
+	EMFolderTreeClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	GtkObjectClass *gtk_object_class = GTK_OBJECT_CLASS (klass);
 	GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
@@ -393,8 +394,8 @@ emft_free_select_uri(void *v, void *data)
 }
 
 static void
-em_folder_tree_init (EMFolderTree *emft)
-{
+em_folder_tree_init (GTypeInstance *instance, gpointer g_class){
+	EMFolderTree *emft = (EMFolderTree *) instance;
 	struct _EMFolderTreePrivate *priv;
 	
 	priv = g_new0 (struct _EMFolderTreePrivate, 1);
@@ -776,7 +777,7 @@ tree_drag_data_get(GtkWidget *widget, GdkDragContext *context, GtkSelectionData 
 	switch (info) {
 	case DND_DRAG_TYPE_FOLDER:
 		/* dragging to a new location in the folder tree */
-		gtk_selection_data_set(selection, drag_atoms[info], 8, uri, strlen (uri) + 1);
+		gtk_selection_data_set(selection, drag_atoms[info], 8, (const guchar *) uri, strlen (uri) + 1);
 		break;
 	case DND_DRAG_TYPE_TEXT_URI_LIST:
 		/* dragging to nautilus or something, probably */
@@ -874,7 +875,7 @@ emft_drop_folder(struct _DragDataReceivedAsync *m)
 
 	d(printf(" * Drop folder '%s' onto '%s'\n", m->selection->data, m->full_name));
 
-	if (!(src = mail_tool_uri_to_folder(m->selection->data, 0, &m->msg.ex)))
+	if (!(src = mail_tool_uri_to_folder((const char*) m->selection->data, 0, &m->msg.ex)))
 		return;
 	
 	/* handles dropping to the root properly */
@@ -916,7 +917,7 @@ emft_drop_async_desc (struct _mail_msg *mm, int done)
 	char *buf;
 	
 	if (m->info == DND_DROP_TYPE_FOLDER) {
-		url = camel_url_new (m->selection->data, NULL);
+		url = camel_url_new ((const char*) m->selection->data, NULL);
 		
 		if (m->move)
 			buf = g_strdup_printf (_("Moving folder %s"), url->fragment ? url->fragment : url->path + 1);
@@ -1042,12 +1043,12 @@ emft_drop_popup_cancel(EPopup *ep, EPopupItem *item, void *data)
 }
 
 static EPopupItem emft_drop_popup_menu[] = {
-	{ E_POPUP_ITEM, "00.emc.00", N_("_Copy to Folder"), emft_drop_popup_copy, NULL, NULL, 1 },
-	{ E_POPUP_ITEM, "00.emc.01", N_("_Move to Folder"), emft_drop_popup_move, NULL, NULL, 1 },
-	{ E_POPUP_ITEM, "00.emc.02", N_("_Copy"), emft_drop_popup_copy, NULL, "stock_folder-copy", 2 },
-	{ E_POPUP_ITEM, "00.emc.03", N_("_Move"), emft_drop_popup_move, NULL, "stock_folder-move", 2 },
-	{ E_POPUP_BAR, "10.emc" },
-	{ E_POPUP_ITEM, "99.emc.00", N_("Cancel _Drag"), emft_drop_popup_cancel, NULL, "stock_cancel", 0 },
+	{ E_POPUP_ITEM, "00.emc.00", N_("_Copy to Folder"), emft_drop_popup_copy, NULL, NULL, 1, 0 },
+	{ E_POPUP_ITEM, "00.emc.01", N_("_Move to Folder"), emft_drop_popup_move, NULL, NULL, 1, 0 },
+	{ E_POPUP_ITEM, "00.emc.02", N_("_Copy"), emft_drop_popup_copy, NULL, "stock_folder-copy", 2, 0 },
+	{ E_POPUP_ITEM, "00.emc.03", N_("_Move"), emft_drop_popup_move, NULL, "stock_folder-move", 2, 0 },
+	{ E_POPUP_BAR, "10.emc", NULL, NULL, NULL, NULL, 0, 0 },
+	{ E_POPUP_ITEM, "99.emc.00", N_("Cancel _Drag"), emft_drop_popup_cancel, NULL, "stock_cancel", 0, 0 },
 };
 
 static void
@@ -1067,7 +1068,7 @@ tree_drag_data_received(GtkWidget *widget, GdkDragContext *context, int x, int y
 	CamelStore *store;
 	GtkTreeIter iter;
 	char *full_name;
-	int i;
+	gsize i;
 
 	if (!gtk_tree_view_get_dest_row_at_pos (priv->treeview, x, y, &dest_path, &pos))
 		return;
@@ -2193,7 +2194,6 @@ static void
 emft_popup_copy_folder_selected (const char *uri, void *data)
 {
 	struct _copy_folder_data *cfd = data;
-	struct _EMFolderTreePrivate *priv;
 	CamelStore *fromstore = NULL, *tostore = NULL;
 	char *tobase = NULL, *frombase = NULL, *fromuri = NULL;
 	CamelException ex;
@@ -2203,8 +2203,6 @@ emft_popup_copy_folder_selected (const char *uri, void *data)
 		g_free (cfd);
 		return;
 	}
-	
-	priv = cfd->emft->priv;
 	
 	camel_exception_init (&ex);
 
@@ -2556,7 +2554,7 @@ emft_popup_delete_rec (CamelStore *store, CamelFolderInfo *fi, CamelException *e
 		
 		if (!CAMEL_IS_VEE_FOLDER (folder)) {
 			GPtrArray *uids = camel_folder_get_uids (folder);
-			int i;
+			guint i;
 			
 			camel_folder_freeze (folder);
 			for (i = 0; i < uids->len; i++)
@@ -2809,14 +2807,14 @@ static EPopupItem emft_popup_items[] = {
 	{ E_POPUP_ITEM, "10.emc.00", N_("_Copy..."), emft_popup_copy, NULL, "stock_folder-copy", 0, EM_POPUP_FOLDER_FOLDER|EM_POPUP_FOLDER_SELECT },
 	{ E_POPUP_ITEM, "10.emc.01", N_("_Move..."), emft_popup_move, NULL, "stock_folder-move", 0, EM_POPUP_FOLDER_FOLDER|EM_POPUP_FOLDER_DELETE },
 	
-	{ E_POPUP_BAR, "20.emc" },
+	{ E_POPUP_BAR, "20.emc", NULL, NULL, NULL, NULL, 0, 0 },
 	/* FIXME: need to disable for nochildren folders */
 	{ E_POPUP_ITEM, "20.emc.00", N_("_New Folder..."), emft_popup_new_folder, NULL, "stock_new-dir", 0, EM_POPUP_FOLDER_INFERIORS },
 	/* FIXME: need to disable for undeletable folders */
 	{ E_POPUP_ITEM, "20.emc.01", N_("_Delete"), emft_popup_delete_folder, NULL, "stock_delete", 0, EM_POPUP_FOLDER_FOLDER|EM_POPUP_FOLDER_DELETE },
 	{ E_POPUP_ITEM, "20.emc.02", N_("_Rename..."), emft_popup_rename_folder, NULL, NULL, 0, EM_POPUP_FOLDER_FOLDER|EM_POPUP_FOLDER_DELETE },
 	
-	{ E_POPUP_BAR, "80.emc" },
+	{ E_POPUP_BAR, "80.emc", NULL, NULL, NULL, NULL, 0, 0 },
 	{ E_POPUP_ITEM, "80.emc.00", N_("_Properties"), emft_popup_properties, NULL, "stock_folder-properties", 0, EM_POPUP_FOLDER_FOLDER|EM_POPUP_FOLDER_SELECT }
 };
 
@@ -2842,7 +2840,7 @@ emft_popup (EMFolderTree *emft, GdkEvent *event)
 	char *uri, *full_name;
 	GtkMenu *menu;
 	EMPopup *emp;
-	int i;
+	gsize i;
 
 	treeview = emft->priv->treeview;
 

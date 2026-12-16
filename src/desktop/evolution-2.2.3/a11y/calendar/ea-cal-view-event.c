@@ -30,23 +30,23 @@
 #include <gal/e-text/e-text.h>
 #include <libgnome/gnome-i18n.h>
 
-static void ea_cal_view_event_class_init (EaCalViewEventClass *klass);
+static void ea_cal_view_event_class_init (gpointer g_class, gpointer class_data);
 
-static G_CONST_RETURN gchar* ea_cal_view_event_get_name (AtkObject *accessible);
-static G_CONST_RETURN gchar* ea_cal_view_event_get_description (AtkObject *accessible);
+static const gchar* ea_cal_view_event_get_name (AtkObject *accessible);
+static const gchar* ea_cal_view_event_get_description (AtkObject *accessible);
 static AtkObject* ea_cal_view_event_get_parent (AtkObject *accessible);
 static gint ea_cal_view_event_get_index_in_parent (AtkObject *accessible);
 
 /* component interface */
-static void atk_component_interface_init (AtkComponentIface *iface);
+static void atk_component_interface_init (gpointer g_iface, gpointer iface_data);
 static void ea_cal_view_get_extents (AtkComponent *component,
 				     gint *x, gint *y, gint *width, gint *height,
 				     AtkCoordType coord_type);
 /* action interface */
-static void atk_action_interface_init (AtkActionIface *iface);
+static void atk_action_interface_init (gpointer g_iface, gpointer iface_data);
 static gboolean ea_cal_view_event_do_action (AtkAction *action, gint i);
 static gint ea_cal_view_event_get_n_actions (AtkAction *action);
-static G_CONST_RETURN gchar* ea_cal_view_event_action_get_name (AtkAction *action, gint i);
+static const gchar* ea_cal_view_event_action_get_name (AtkAction *action, gint i);
 
 
 #ifdef ACC_DEBUG
@@ -70,7 +70,7 @@ ea_cal_view_event_get_type (void)
 			sizeof (EaCalViewEventClass),
 			(GBaseInitFunc) NULL, /* base init */
 			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) ea_cal_view_event_class_init, /* class init */
+			ea_cal_view_event_class_init, /* class init */
 			(GClassFinalizeFunc) NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (EaCalViewEvent), /* instance size */
@@ -80,13 +80,13 @@ ea_cal_view_event_get_type (void)
 		};
 
 		static const GInterfaceInfo atk_component_info = {
-			(GInterfaceInitFunc) atk_component_interface_init,
+			atk_component_interface_init,
 			(GInterfaceFinalizeFunc) NULL,
 			NULL
 		};
 
                 static const GInterfaceInfo atk_action_info = {
-                        (GInterfaceInitFunc) atk_action_interface_init,
+                        atk_action_interface_init,
                         (GInterfaceFinalizeFunc) NULL,
                         NULL
                 };
@@ -120,8 +120,9 @@ ea_cal_view_event_get_type (void)
 }
 
 static void
-ea_cal_view_event_class_init (EaCalViewEventClass *klass)
+ea_cal_view_event_class_init (gpointer g_class, gpointer class_data)
 {
+	EaCalViewEventClass *klass = g_class;
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
 #ifdef ACC_DEBUG
 	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
@@ -193,7 +194,7 @@ ea_cal_view_event_new (GObject *obj)
 						    NULL));
 		atk_object_initialize (atk_obj, target_obj);
 		if (event_role == ATK_ROLE_INVALID)
-			event_role = atk_role_register ("Calendar Event");
+			event_role = ATK_ROLE_PANEL;
 		atk_obj->role = event_role;
 #ifdef ACC_DEBUG
 		++n_ea_cal_view_event_created;
@@ -210,7 +211,7 @@ ea_cal_view_event_new (GObject *obj)
 	return atk_obj;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_cal_view_event_get_name (AtkObject *accessible)
 {
 	AtkGObjectAccessible *atk_gobj;
@@ -259,7 +260,7 @@ ea_cal_view_event_get_name (AtkObject *accessible)
 	return accessible->name;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_cal_view_event_get_description (AtkObject *accessible)
 {
 	if (accessible->description)
@@ -368,8 +369,9 @@ ea_cal_view_event_get_index_in_parent (AtkObject *accessible)
 /* Atk Component Interface */
 
 static void 
-atk_component_interface_init (AtkComponentIface *iface)
+atk_component_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkComponentIface *iface = g_iface;
   g_return_if_fail (iface != NULL);
 
   iface->get_extents = ea_cal_view_get_extents;
@@ -486,8 +488,9 @@ static const char * action_name [CAL_VIEW_EVENT_ACTION_NUM] = {
 };
 
 static void
-atk_action_interface_init (AtkActionIface *iface)
+atk_action_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkActionIface *iface = g_iface;
         g_return_if_fail (iface != NULL);
 
         iface->do_action = ea_cal_view_event_do_action;
@@ -518,7 +521,7 @@ ea_cal_view_event_get_n_actions (AtkAction *action)
         return CAL_VIEW_EVENT_ACTION_NUM;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_cal_view_event_action_get_name (AtkAction *action, gint i)
 {
         if (i >= 0 && i < CAL_VIEW_EVENT_ACTION_NUM)

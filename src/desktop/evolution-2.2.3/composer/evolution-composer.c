@@ -54,7 +54,7 @@ corba_recipientlist_to_destv (const GNOME_Evolution_Composer_RecipientList *cl)
 {
 	GNOME_Evolution_Composer_Recipient *recip;
 	EDestination **destv;
-	int i;
+	guint i;
 
 	if (cl->_length == 0)
 		return NULL;
@@ -320,9 +320,7 @@ evolution_composer_class_init (EvolutionComposerClass *klass)
 static void
 evolution_composer_init (EvolutionComposer *composer)
 {
-	EAccount *account;
-	
-	account = mail_config_get_default_account ();
+	mail_config_get_default_account ();
 	composer->composer = e_msg_composer_new ();
 	composer->priv = g_malloc0(sizeof(*composer->priv));
 }

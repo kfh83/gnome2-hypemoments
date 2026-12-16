@@ -1,0 +1,80 @@
+libevolution_addressbook = shared_module('evolution-addressbook',
+	[
+		'addressbook-component.c',
+		'addressbook-config.c',
+		'addressbook-migrate.c',
+		'autocompletion-config.c',
+		'addressbook.c',
+		'addressbook-view.c',
+		'component-factory.c',
+	],
+	shell_idl[0],
+	link_with: [
+		libevolution_smime,
+		libecontactprint,
+		libeshell,
+		libeabbookmerging,
+		libeabwidgets,
+		libeaddressbooksearch,
+		libfilter,
+		libeabutil,
+		libecontacteditor,
+		libecontactlisteditor,
+		libemiscwidgets,
+		libmenus,
+		libevolution_addressbook_a11y,
+		libeutil,
+	],
+	include_directories: [
+		top_inc,
+		shell_inc,
+		widgets_misc_inc,
+		include_directories('../../util'),
+		include_directories('../contact-editor'),
+		include_directories('../contact-list-editor'),
+		include_directories('../widgets'),
+		include_directories('../../../a11y/addressbook'),
+	],
+	c_args: [
+		'-DG_LOG_DOMAIN="evolution-addressbook"',
+		'-DEVOLUTION_DATADIR="' + datadir + '"',
+		'-DEVOLUTION_GLADEDIR="' + gladedir + '"',
+		'-DEVOLUTION_ETSPECDIR="' + etspecdir + '"',
+		'-DEVOLUTION_IMAGESDIR="' + imagesdir + '"',
+		'-DEVOLUTION_LOCALEDIR="' + localedir + '"',
+		'-DEVOLUTION_UIDIR="' + evolutionuidir + '"',
+		'-DPREFIX="' + prefix + '"',
+	],
+	dependencies: common_deps + ldap_deps,
+	install: true,
+	install_dir: componentdir,
+	install_rpath: install_rpath,
+)
+
+install_data('ldap-config.glade', install_dir: gladedir)
+
+ab_server_in = configure_file(
+	input: 'GNOME_Evolution_Addressbook.server.in.in',
+	output: 'GNOME_Evolution_Addressbook.server.in',
+	configuration: server_conf,
+)
+custom_target('GNOME_Evolution_Addressbook.server',
+	input: ab_server_in,
+	output: 'GNOME_Evolution_Addressbook_' + base_version + '.server',
+	command: [intltool_merge, '-o', '-u', '-q', po_dir, '@INPUT@', '@OUTPUT@'],
+	install: true,
+	install_dir: serverdir,
+)
+
+ab_schema = custom_target('apps_evolution_addressbook.schemas',
+	input: 'apps_evolution_addressbook.schemas.in.in',
+	output: 'apps_evolution_addressbook-' + base_version + '.schemas',
+	command: [merge_xml, msgfmt, po_dir, '@INPUT@', '@OUTPUT@'],
+	install: true,
+	install_dir: schemadir,
+)
+meson.add_install_script(
+	install_schemas, gconftool,
+	sysconfdir / 'gconf/gconf.xml.defaults',
+	schemadir / ('apps_evolution_addressbook-' + base_version + '.schemas'),
+)

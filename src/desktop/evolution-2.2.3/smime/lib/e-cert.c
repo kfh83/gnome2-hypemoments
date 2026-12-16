@@ -164,8 +164,9 @@ e_cert_dispose (GObject *object)
 }
 
 static void
-e_cert_class_init (ECertClass *klass)
+e_cert_class_init (gpointer g_class, gpointer class_data)
 {
+	ECertClass *klass = g_class;
 	GObjectClass *object_class;
 
 	object_class = G_OBJECT_CLASS(klass);
@@ -176,8 +177,9 @@ e_cert_class_init (ECertClass *klass)
 }
 
 static void
-e_cert_init (ECert *ec)
+e_cert_init (GTypeInstance *instance, gpointer g_class)
 {
+	ECert *ec = (ECert *) instance;
 	ec->priv = g_new0 (ECertPrivate, 1);
 }
 
@@ -191,12 +193,13 @@ e_cert_get_type (void)
 			sizeof (ECertClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) e_cert_class_init,
+			e_cert_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (ECert),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) e_cert_init,
+			e_cert_init,
+			NULL
 		};
 
 		cert_type = g_type_register_static (PARENT_TYPE, "ECert", &cert_info, 0);
@@ -429,7 +432,7 @@ const char*
 e_cert_get_usage(ECert *cert)
 {
 	if (cert->priv->usage_string == NULL) {
-		int i;
+		gsize i;
 		GString *str = g_string_new("");
 		CERTCertificate *icert = e_cert_get_internal_cert (cert);
 

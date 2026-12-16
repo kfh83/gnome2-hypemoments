@@ -114,8 +114,8 @@ emf_insert_cache(EMFormat *emf, const char *partid)
 }
 
 static void
-emf_init(GObject *o)
-{
+emf_init(GTypeInstance *instance, gpointer g_class){
+	GObject *o = (GObject *) instance;
 	EMFormat *emf = (EMFormat *)o;
 	
 	emf->inline_table = g_hash_table_new(g_str_hash, g_str_equal);
@@ -154,8 +154,8 @@ emf_base_init(EMFormatClass *emfklass)
 }
 
 static void
-emf_class_init(GObjectClass *klass)
-{
+emf_class_init(gpointer g_class, gpointer class_data){
+	GObjectClass *klass = g_class;
 	((EMFormatClass *)klass)->type_handlers = g_hash_table_new(g_str_hash, g_str_equal);
 	emf_builtin_init((EMFormatClass *)klass);
 
@@ -179,19 +179,20 @@ emf_class_init(GObjectClass *klass)
 GType
 em_format_get_type(void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (type == 0) {
+	if (g_once_init_enter(&type)) {
 		static const GTypeInfo info = {
 			sizeof(EMFormatClass),
 			(GBaseInitFunc)emf_base_init, NULL,
-			(GClassInitFunc)emf_class_init,
+			emf_class_init,
 			NULL, NULL,
 			sizeof(EMFormat), 0,
-			(GInstanceInitFunc)emf_init
+			emf_init,
+			NULL
 		};
 		emf_parent = g_type_class_ref(G_TYPE_OBJECT);
-		type = g_type_register_static(G_TYPE_OBJECT, "EMFormat", &info, 0);
+		g_once_init_leave(&type, g_type_register_static(G_TYPE_OBJECT, "EMFormat", &info, 0));
 	}
 
 	return type;
@@ -869,7 +870,7 @@ static const struct {
 void
 em_format_default_headers(EMFormat *emf)
 {
-	int i;
+	gsize i;
 	
 	em_format_clear_headers(emf);
 	for (i=0; i<sizeof(default_headers)/sizeof(default_headers[0]); i++)
@@ -1326,7 +1327,7 @@ emf_multipart_related(EMFormat *emf, CamelStream *stream, CamelMimePart *part, c
 	content_type = camel_mime_part_get_content_type(part);
 	start = camel_content_type_param (content_type, "start");
 	if (start && strlen(start)>2) {
-		int len;
+		gsize len;
 		const char *cid;
 
 		/* strip <>'s */
@@ -1485,23 +1486,23 @@ emf_message_deliverystatus(EMFormat *emf, CamelStream *stream, CamelMimePart *pa
 
 static EMFormatHandler type_builtin_table[] = {
 #ifdef ENABLE_SMIME
-	{ "application/x-pkcs7-mime", (EMFormatFunc)emf_application_xpkcs7mime, EM_FORMAT_HANDLER_INLINE_DISPOSITION },
+	{ "application/x-pkcs7-mime", (EMFormatFunc)emf_application_xpkcs7mime, EM_FORMAT_HANDLER_INLINE_DISPOSITION, NULL },
 #endif
-	{ "multipart/alternative", emf_multipart_alternative },
-	{ "multipart/appledouble", emf_multipart_appledouble },
-	{ "multipart/encrypted", emf_multipart_encrypted },
-	{ "multipart/mixed", emf_multipart_mixed },
-	{ "multipart/signed", emf_multipart_signed },
-	{ "multipart/related", emf_multipart_related },
-	{ "multipart/*", emf_multipart_mixed },
-	{ "message/rfc822", emf_message_rfc822, EM_FORMAT_HANDLER_INLINE },
-	{ "message/news", emf_message_rfc822, EM_FORMAT_HANDLER_INLINE },
-	{ "message/delivery-status", emf_message_deliverystatus },
-	{ "message/*", emf_message_rfc822, EM_FORMAT_HANDLER_INLINE },
+	{ "multipart/alternative", emf_multipart_alternative, 0, NULL },
+	{ "multipart/appledouble", emf_multipart_appledouble, 0, NULL },
+	{ "multipart/encrypted", emf_multipart_encrypted, 0, NULL },
+	{ "multipart/mixed", emf_multipart_mixed, 0, NULL },
+	{ "multipart/signed", emf_multipart_signed, 0, NULL },
+	{ "multipart/related", emf_multipart_related, 0, NULL },
+	{ "multipart/*", emf_multipart_mixed, 0, NULL },
+	{ "message/rfc822", emf_message_rfc822, EM_FORMAT_HANDLER_INLINE, NULL },
+	{ "message/news", emf_message_rfc822, EM_FORMAT_HANDLER_INLINE, NULL },
+	{ "message/delivery-status", emf_message_deliverystatus, 0, NULL },
+	{ "message/*", emf_message_rfc822, EM_FORMAT_HANDLER_INLINE, NULL },
 
 	/* Insert brokenly-named parts here */
 #ifdef ENABLE_SMIME
-	{ "application/pkcs7-mime", (EMFormatFunc)emf_application_xpkcs7mime, EM_FORMAT_HANDLER_INLINE_DISPOSITION },
+	{ "application/pkcs7-mime", (EMFormatFunc)emf_application_xpkcs7mime, EM_FORMAT_HANDLER_INLINE_DISPOSITION, NULL },
 #endif
 
 };
@@ -1509,7 +1510,7 @@ static EMFormatHandler type_builtin_table[] = {
 static void
 emf_builtin_init(EMFormatClass *klass)
 {
-	int i;
+	gsize i;
 
 	for (i=0;i<sizeof(type_builtin_table)/sizeof(type_builtin_table[0]);i++)
 		g_hash_table_insert(klass->type_handlers, type_builtin_table[i].mime_type, &type_builtin_table[i]);

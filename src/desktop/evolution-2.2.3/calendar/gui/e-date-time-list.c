@@ -37,9 +37,9 @@
 
 static GType column_types [E_DATE_TIME_LIST_NUM_COLUMNS];
 
-static void         e_date_time_list_init            (EDateTimeList      *file_list);
-static void         e_date_time_list_class_init      (EDateTimeListClass *class);
-static void         e_date_time_list_tree_model_init (GtkTreeModelIface  *iface);
+static void         e_date_time_list_init            (GTypeInstance *instance, gpointer g_class);
+static void         e_date_time_list_class_init      (gpointer g_class, gpointer class_data);
+static void         e_date_time_list_tree_model_init (gpointer g_iface, gpointer iface_data);
 static void         e_date_time_list_finalize        (GObject            *object);
 static guint        e_date_time_list_get_flags       (GtkTreeModel       *tree_model);
 static gint         e_date_time_list_get_n_columns   (GtkTreeModel       *tree_model);
@@ -76,44 +76,48 @@ static GObjectClass *parent_class = NULL;
 GtkType
 e_date_time_list_get_type (void)
 {
-	static GType date_time_list_type = 0;
+	static gsize date_time_list_type = 0;
 
-	if (!date_time_list_type) {
+	if (g_once_init_enter (&date_time_list_type)) {
 		static const GTypeInfo date_time_list_info =
 		{
 			sizeof (EDateTimeListClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) e_date_time_list_class_init,
+			e_date_time_list_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (EDateTimeList),
 			0,
-			(GInstanceInitFunc) e_date_time_list_init,
+			e_date_time_list_init,
+			NULL
 		};
 
 		static const GInterfaceInfo tree_model_info =
 		{
-			(GInterfaceInitFunc) e_date_time_list_tree_model_init,
+			e_date_time_list_tree_model_init,
 			NULL,
 			NULL
 		};
 
+		GType type;
+
 		column_types [E_DATE_TIME_LIST_COLUMN_DESCRIPTION] = G_TYPE_STRING;
 
-		date_time_list_type = g_type_register_static (G_TYPE_OBJECT, "EDateTimeList",
-							      &date_time_list_info, 0);
-		g_type_add_interface_static (date_time_list_type,
+		type = g_type_register_static (G_TYPE_OBJECT, "EDateTimeList",
+					       &date_time_list_info, 0);
+		g_type_add_interface_static (type,
 					     GTK_TYPE_TREE_MODEL,
 					     &tree_model_info);
+		g_once_init_leave (&date_time_list_type, type);
 	}
 
-	return date_time_list_type;
+	return (GtkType) date_time_list_type;
 }
 
 static void
-e_date_time_list_class_init (EDateTimeListClass *class)
-{
+e_date_time_list_class_init (gpointer g_class, gpointer class_data){
+	EDateTimeListClass *class = g_class;
 	GObjectClass *object_class;
 
 	parent_class = g_type_class_peek_parent (class);
@@ -123,8 +127,8 @@ e_date_time_list_class_init (EDateTimeListClass *class)
 }
 
 static void
-e_date_time_list_tree_model_init (GtkTreeModelIface *iface)
-{
+e_date_time_list_tree_model_init (gpointer g_iface, gpointer iface_data){
+	GtkTreeModelIface *iface = g_iface;
 	iface->get_flags = e_date_time_list_get_flags;
 	iface->get_n_columns = e_date_time_list_get_n_columns;
 	iface->get_column_type = e_date_time_list_get_column_type;
@@ -140,8 +144,8 @@ e_date_time_list_tree_model_init (GtkTreeModelIface *iface)
 }
 
 static void
-e_date_time_list_init (EDateTimeList *date_time_list)
-{
+e_date_time_list_init (GTypeInstance *instance, gpointer g_class){
+	EDateTimeList *date_time_list = (EDateTimeList *) instance;
 	date_time_list->stamp         = g_random_int ();
 	date_time_list->columns_dirty = FALSE;
 	date_time_list->list          = NULL;

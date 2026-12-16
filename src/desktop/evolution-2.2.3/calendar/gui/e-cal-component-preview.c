@@ -269,7 +269,7 @@ write_html (GtkHTMLStream *stream, ECal *ecal, ECalComponent *comp, icaltimezone
 		gtk_html_stream_printf (stream, "<TD>");
 
 		for (node = l; node != NULL; node = node->next) {
-			gint i;
+			gsize i;
 			GString *str = g_string_new ("");;
 
 			text = * (ECalComponentText *) node->data;

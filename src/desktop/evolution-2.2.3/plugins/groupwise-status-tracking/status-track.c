@@ -200,10 +200,8 @@ void org_gnome_track_status (void *ep, EMPopupTargetSelect *t)
 	while (str) {
 		temp2 = g_strsplit (str, ";", -1) ;
 		if (*temp2) {
-			if (strlen(temp2[0]));
 			if (strlen(temp2[1]))
 				add_recipient (table, temp2[1], row) ;
-			if (strlen(temp2[2]));
 			if (strlen(temp2[3]))
 				row = add_detail (table,"delivered" , temp2[3], row) ;
 			if (strlen(temp2[4]))

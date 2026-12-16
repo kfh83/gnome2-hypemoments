@@ -347,8 +347,7 @@ guess_vcard_encoding (const char *filename)
 		return VCARD_ENCODING_NONE;
 	}
 		
-	fgets (line, 4096, handle);
-	if (line == NULL) {
+	if (fgets (line, sizeof (line), handle) == NULL) {
 		fclose (handle);
 		g_print ("\n");
 		return VCARD_ENCODING_NONE;
@@ -466,8 +465,7 @@ importer_destroy_cb (gpointer data,
 	if (gci->book)
 		g_object_unref (gci->book);
 
-	g_list_foreach (gci->contactlist, (GFunc) g_object_unref, NULL);
-	g_list_free (gci->contactlist);
+	g_list_free_full (gci->contactlist, g_object_unref);
 
 	g_free (gci);
 }

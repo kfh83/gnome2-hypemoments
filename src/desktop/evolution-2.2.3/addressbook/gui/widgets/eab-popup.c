@@ -35,9 +35,9 @@
 static GObjectClass *eabp_parent;
 
 static void
-eabp_init(GObject *o)
+eabp_init(GTypeInstance *instance, gpointer g_class)
 {
-	/*EABPopup *eabp = (EABPopup *)o; */
+	/*EABPopup *eabp = (EABPopup *)instance; */
 }
 
 static void
@@ -52,7 +52,7 @@ eabp_target_free(EPopup *ep, EPopupTarget *t)
 	switch (t->type) {
 	case EAB_POPUP_TARGET_SELECT: {
 		EABPopupTargetSelect *s = (EABPopupTargetSelect *)t;
-		int i;
+		guint i;
 
 		for (i=0;i<s->cards->len;i++)
 			g_object_unref(s->cards->pdata[i]);
@@ -82,8 +82,10 @@ eabp_target_free(EPopup *ep, EPopupTarget *t)
 }
 
 static void
-eabp_class_init(GObjectClass *klass)
+eabp_class_init(gpointer g_class, gpointer class_data)
 {
+	GObjectClass *klass = g_class;
+
 	klass->finalize = eabp_finalise;
 	((EPopupClass *)klass)->target_free = eabp_target_free;
 }
@@ -91,19 +93,22 @@ eabp_class_init(GObjectClass *klass)
 GType
 eab_popup_get_type(void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (type == 0) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof(EABPopupClass),
 			NULL, NULL,
-			(GClassInitFunc)eabp_class_init,
+			eabp_class_init,
 			NULL, NULL,
 			sizeof(EABPopup), 0,
-			(GInstanceInitFunc)eabp_init
+			eabp_init,
+			NULL
 		};
+		GType gtype;
 		eabp_parent = g_type_class_ref(e_popup_get_type());
-		type = g_type_register_static(e_popup_get_type(), "EABPopup", &info, 0);
+		gtype = g_type_register_static(e_popup_get_type(), "EABPopup", &info, 0);
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;
@@ -134,7 +139,8 @@ eab_popup_target_new_select(EABPopup *eabp, struct _EBook *book, int readonly, G
 {
 	EABPopupTargetSelect *t = e_popup_target_new(&eabp->popup, EAB_POPUP_TARGET_SELECT, sizeof(*t));
 	guint32 mask = ~0;
-	int has_email = FALSE, i;
+	int has_email = FALSE;
+	guint i;
 
 	/* FIXME: duplicated in eab-menu.c */
 
@@ -150,8 +156,7 @@ eab_popup_target_new_select(EABPopup *eabp, struct _EBook *book, int readonly, G
 		if (email) {
 			has_email = TRUE;
 			
-			g_list_foreach(email, (GFunc)g_free, NULL);
-			g_list_free(email);
+			g_list_free_full(email, g_free);
 		}
 	}
 
@@ -289,8 +294,9 @@ eabph_finalise(GObject *o)
 }
 
 static void
-eabph_class_init(EPluginHookClass *klass)
+eabph_class_init(gpointer g_class, gpointer class_data)
 {
+	EPluginHookClass *klass = g_class;
 	int i;
 
 	((GObjectClass *)klass)->finalize = eabph_finalise;
@@ -305,16 +311,18 @@ eabph_class_init(EPluginHookClass *klass)
 GType
 eab_popup_hook_get_type(void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 	
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
-			sizeof(EABPopupHookClass), NULL, NULL, (GClassInitFunc) eabph_class_init, NULL, NULL,
-			sizeof(EABPopupHook), 0, (GInstanceInitFunc) NULL,
+			sizeof(EABPopupHookClass), NULL, NULL, eabph_class_init, NULL, NULL,
+			sizeof(EABPopupHook), 0, NULL, NULL
 		};
+		GType gtype;
 
 		eabph_parent_class = g_type_class_ref(e_popup_hook_get_type());
-		type = g_type_register_static(e_popup_hook_get_type(), "EABPopupHook", &info, 0);
+		gtype = g_type_register_static(e_popup_hook_get_type(), "EABPopupHook", &info, 0);
+		g_once_init_leave (&type, gtype);
 	}
 	
 	return type;

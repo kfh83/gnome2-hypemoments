@@ -267,7 +267,7 @@ fetch_mail_fetch (struct _mail_msg *mm)
 {
 	struct _fetch_mail_msg *m = (struct _fetch_mail_msg *)mm;
 	struct _filter_mail_msg *fm = (struct _filter_mail_msg *)mm;
-	int i;
+	guint i;
 
 	if (m->cancel)
 		camel_operation_register (m->cancel);
@@ -686,7 +686,7 @@ send_queue_send(struct _mail_msg *mm)
 	CamelFolder *sent_folder = mail_component_get_folder(NULL, MAIL_COMPONENT_FOLDER_SENT);
 	GPtrArray *uids, *send_uids = NULL;
 	CamelException ex;
-	int i, j;
+	guint i, j;
 	
 	d(printf("sending queue\n"));
 	
@@ -964,7 +964,7 @@ transfer_messages_transfer (struct _mail_msg *mm)
 	/* make sure all deleted messages are marked as seen */
 
 	if (m->delete) {
-		int i;
+		guint i;
 
 		for (i = 0; i < m->uids->len; i++)
 			camel_folder_set_message_flags (m->source, m->uids->pdata[i], 
@@ -1137,7 +1137,7 @@ do_build_attachment (CamelFolder *folder, GPtrArray *uids, GPtrArray *messages, 
 	CamelMultipart *multipart;
 	CamelMimePart *part;
 	char *subject;
-	int i;
+	guint i;
 
 	if (messages->len == 0) {
 		d->done(folder, messages, NULL, NULL, d->data);
@@ -1364,7 +1364,7 @@ remove_folder_get (struct _mail_msg *mm)
 	CamelStore *store;
 	CamelFolder *folder;
 	GPtrArray *uids;
-	int i;
+	guint i;
 	
 	m->removed = FALSE;
 	
@@ -1817,7 +1817,7 @@ static char * get_messages_desc(struct _mail_msg *mm, int done)
 static void get_messages_get(struct _mail_msg *mm)
 {
 	struct _get_messages_msg *m = (struct _get_messages_msg *)mm;
-	int i;
+	guint i;
 	CamelMimeMessage *message;
 
 	for (i=0; i<m->uids->len; i++) {
@@ -1843,7 +1843,7 @@ static void get_messages_got(struct _mail_msg *mm)
 static void get_messages_free(struct _mail_msg *mm)
 {
 	struct _get_messages_msg *m = (struct _get_messages_msg *)mm;
-	int i;
+	guint i;
 	
 	em_utils_uids_free (m->uids);
 	for (i=0;i<m->messages->len;i++) {
@@ -1939,7 +1939,8 @@ save_messages_save (struct _mail_msg *mm)
 	CamelStreamFilter *filtered_stream;
 	CamelMimeFilterFrom *from_filter;
 	CamelStream *stream;
-	int fd, i;
+	int fd;
+	guint i;
 	char *from;
 	
 	fd = open (m->path, O_WRONLY | O_CREAT | O_TRUNC, 0666);

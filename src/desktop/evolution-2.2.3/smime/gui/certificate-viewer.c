@@ -52,8 +52,7 @@ free_data (gpointer data, GObject *where_the_object_was)
 {
 	CertificateViewerData *cvm = data;
 
-	g_list_foreach (cvm->cert_chain, (GFunc)g_object_unref, NULL);
-	g_list_free (cvm->cert_chain);
+	g_list_free_full (cvm->cert_chain, g_object_unref);
 
 	g_object_unref (cvm->gui);
 	g_free (cvm);
@@ -64,7 +63,6 @@ free_data (gpointer data, GObject *where_the_object_was)
 static void
 fill_in_general (CertificateViewerData *cvm_data, ECert *cert)
 {
-	CERTCertificate *mcert = e_cert_get_internal_cert (cert);
 	GtkWidget *label;
 	const char *text;
 	char *markup;
@@ -173,8 +171,7 @@ populate_fields_tree (CertificateViewerData *cvm_data, EASN1Object *asn1, GtkTre
 				populate_fields_tree (cvm_data, subasn1, &new_iter);
 			}
 		}
-		g_list_foreach (children, (GFunc)g_object_unref, NULL);
-		g_list_free (children);
+		g_list_free_full (children, g_object_unref);
 	}
 }
 

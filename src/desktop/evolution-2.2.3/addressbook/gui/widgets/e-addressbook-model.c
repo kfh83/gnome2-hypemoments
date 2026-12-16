@@ -283,8 +283,9 @@ backend_died (EBook *book,
 }
 
 static void
-eab_model_class_init (GObjectClass *object_class)
+eab_model_class_init (gpointer g_class, gpointer class_data)
 {
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 	parent_class = g_type_class_ref (PARENT_TYPE);
 
 	object_class->dispose = addressbook_dispose;
@@ -415,9 +416,9 @@ eab_model_class_init (GObjectClass *object_class)
 }
 
 static void
-eab_model_init (GObject *object)
+eab_model_init (GTypeInstance *instance, gpointer g_class)
 {
-	EABModel *model = EAB_MODEL(object);
+	EABModel *model = EAB_MODEL (instance);
 	model->book = NULL;
 	model->query = e_book_query_any_field_contains ("");
 	model->book_view = NULL;
@@ -488,8 +489,6 @@ book_view_loaded (EBook *book, EBookStatus status, EBookView *book_view, gpointe
 static void
 get_view (EABModel *model)
 {
-	gboolean success;
-
 	if (model->book && model->query) {
 		ESource *source;
 		const char *limit_str;
@@ -507,7 +506,7 @@ get_view (EABModel *model)
 			model->first_get_view = FALSE;
 
 			if (e_book_check_static_capability (model->book, "do-initial-query")) {
-				success = e_book_async_get_book_view (model->book, model->query, NULL, limit, book_view_loaded, model);
+				e_book_async_get_book_view (model->book, model->query, NULL, limit, book_view_loaded, model);
 			} else {
 				free_data (model);
 
@@ -519,7 +518,7 @@ get_view (EABModel *model)
 			}
 		}
 		else
-			success = e_book_async_get_book_view (model->book, model->query, NULL, limit, book_view_loaded, model);
+			e_book_async_get_book_view (model->book, model->query, NULL, limit, book_view_loaded, model);
 
 	}
 }
@@ -643,22 +642,24 @@ eab_model_get_property (GObject *object, guint prop_id, GValue *value, GParamSpe
 GType
 eab_model_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info =  {
 			sizeof (EABModelClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) eab_model_class_init,
+			eab_model_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (EABModel),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) eab_model_init,
+			eab_model_init,
+			NULL
 		};
 
-		type = g_type_register_static (PARENT_TYPE, "EABModel", &info, 0);
+		GType gtype = g_type_register_static (PARENT_TYPE, "EABModel", &info, 0);
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;

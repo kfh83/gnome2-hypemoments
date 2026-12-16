@@ -103,12 +103,6 @@ impl_prepareForOffline (PortableServer_Servant servant,
 			GNOME_Evolution_ConnectionList **active_connection_list,
 			CORBA_Environment *ev)
 {
-	MailOfflineHandler *offline_handler;
-	MailOfflineHandlerPrivate *priv;
-
-	offline_handler = MAIL_OFFLINE_HANDLER (bonobo_object_from_servant (servant));
-	priv = offline_handler->priv;
-
 	*active_connection_list = create_connection_list ();
 }
 
@@ -160,10 +154,6 @@ impl_goOffline (PortableServer_Servant servant,
 		const GNOME_Evolution_OfflineProgressListener progress_listener,
 		CORBA_Environment *ev)
 {
-	MailOfflineHandler *offline_handler;
-
-	offline_handler = MAIL_OFFLINE_HANDLER (bonobo_object_from_servant (servant));
-
 	/* This will disable further auto-mail-check action. */
 	camel_session_set_online (session, FALSE);
 
@@ -197,12 +187,6 @@ static void
 impl_goOnline (PortableServer_Servant servant,
 	       CORBA_Environment *ev)
 {
-	MailOfflineHandler *offline_handler;
-	MailOfflineHandlerPrivate *priv;
-	
-	offline_handler = MAIL_OFFLINE_HANDLER (bonobo_object_from_servant (servant));
-	priv = offline_handler->priv;
-	
 	/* Enable auto-mail-checking */
 	camel_session_set_online (session, TRUE);
 	

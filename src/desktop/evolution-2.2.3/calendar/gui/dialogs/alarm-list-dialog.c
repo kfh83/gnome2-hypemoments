@@ -244,8 +244,7 @@ alarm_list_dialog_run (GtkWidget *parent, ECal *ecal, EAlarmList *list_store)
 	icon_list = e_icon_factory_get_icon_list ("stock_calendar");
 	if (icon_list) {
 		gtk_window_set_icon_list (GTK_WINDOW (dialog.toplevel), icon_list);
-		g_list_foreach (icon_list, (GFunc) g_object_unref, NULL);
-		g_list_free (icon_list);
+		g_list_free_full (icon_list, (GDestroyNotify) g_object_unref);
 	}
 
 	gtk_window_set_transient_for (GTK_WINDOW (dialog.toplevel),

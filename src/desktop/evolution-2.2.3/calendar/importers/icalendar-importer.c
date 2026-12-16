@@ -44,7 +44,15 @@
 #include <importer/evolution-importer.h>
 #include <importer/evolution-intelligent-importer.h>
 #include <importer/GNOME_Evolution_Importer.h>
-#include <libical/icalvcal.h>
+#if defined(__has_include)
+#  if __has_include(<libical/icalvcal.h>)
+#    include <libical/icalvcal.h>
+#  else
+#    include <libicalvcal/icalvcal.h>
+#  endif
+#else
+#  include <libical/icalvcal.h>
+#endif
 #include <e-util/e-dialog-widgets.h>
 #include "evolution-calendar-importer.h"
 #include "common/authentication.h"
@@ -90,7 +98,7 @@ static const char *import_type_strings[] = {
  */
 
 static void
-importer_destroy_cb (gpointer user_data)
+importer_destroy_cb (gpointer user_data, GObject *where_the_object_was)
 {
 	ICalImporter *ici = (ICalImporter *) user_data;
 	
@@ -167,28 +175,10 @@ prepare_tasks (icalcomponent *icalcomp, GList *vtodos)
 }
 
 static gboolean
-update_single_object (ECal *client, icalcomponent *icalcomp)
-{
-	char *uid;
-	icalcomponent *tmp_icalcomp;
-
-	uid = (char *) icalcomponent_get_uid (icalcomp);
-
-	/* FIXME Shouldn't we check for RIDs here? */
-	/* FIXME Should we always create a new UID? */
-	if (uid && e_cal_get_object (client, uid, NULL, &tmp_icalcomp, NULL))
-		return e_cal_modify_object (client, icalcomp, CALOBJ_MOD_ALL, NULL);
-
-	return e_cal_create_object (client, icalcomp, &uid, NULL);	
-}
-
-static gboolean
 update_objects (ECal *client, icalcomponent *icalcomp)
 {
-	icalcomponent *subcomp;
 	icalcomponent_kind kind;
 	icalcomponent *vcal;
-	GError *error = NULL;
 	gboolean success = TRUE;
 
 	kind = icalcomponent_isa (icalcomp);
@@ -429,7 +419,7 @@ ical_importer_new (void)
 						NULL,
 						ici);
 
-	g_object_weak_ref (G_OBJECT (ici->importer), (GWeakNotify) importer_destroy_cb, ici);
+	g_object_weak_ref (G_OBJECT (ici->importer), importer_destroy_cb, ici);
 
 	return BONOBO_OBJECT (ici->importer);
 }
@@ -545,7 +535,7 @@ vcal_importer_new (void)
 						NULL,
 						ici);
 
-	g_object_weak_ref (G_OBJECT (ici->importer), (GWeakNotify) importer_destroy_cb, ici);
+	g_object_weak_ref (G_OBJECT (ici->importer), importer_destroy_cb, ici);
 
 	return BONOBO_OBJECT (ici->importer);
 }
@@ -556,7 +546,7 @@ vcal_importer_new (void)
 
 
 static void
-gnome_calendar_importer_destroy_cb (gpointer user_data)
+gnome_calendar_importer_destroy_cb (gpointer user_data, GObject *where_the_object_was)
 {
 	ICalIntelligentImporter *ici = (ICalIntelligentImporter *) user_data;
 
@@ -728,7 +718,7 @@ gnome_calendar_importer_new (void)
 						       ici);
 
 
-	g_object_weak_ref (G_OBJECT (importer), (GWeakNotify) gnome_calendar_importer_destroy_cb, ici);
+	g_object_weak_ref (G_OBJECT (importer), gnome_calendar_importer_destroy_cb, ici);
 
 	control = create_checkboxes_control (ici);
 	bonobo_object_add_interface (BONOBO_OBJECT (importer),

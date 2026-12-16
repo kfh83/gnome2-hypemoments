@@ -215,30 +215,6 @@ get_source_name (ESourceGroup *group, const char *path)
 }
 
 static void
-add_to_notes (EContact *contact, EContactField field)
-{
-	const gchar *old_text;
-	const gchar *field_text;
-	gchar       *new_text;
-
-	old_text = e_contact_get_const (contact, E_CONTACT_NOTE);
-	if (old_text && strstr (old_text, e_contact_pretty_name (field)))
-		return;
-
-	field_text = e_contact_get_const (contact, field);
-	if (!field_text || !*field_text)
-		return;
-
-	new_text = g_strdup_printf ("%s%s%s: %s",
-				    old_text ? old_text : "",
-				    old_text && *old_text &&
-				    *(old_text + strlen (old_text) - 1) != '\n' ? "\n" : "",
-				    e_contact_pretty_name (field), field_text);
-	e_contact_set (contact, E_CONTACT_NOTE, new_text);
-	g_free (new_text);
-}
-
-static void
 migrate_contacts (MigrationContext *context, EBook *old_book, EBook *new_book)
 {
 	EBookQuery *query = e_book_query_any_field_contains ("");
@@ -374,8 +350,7 @@ migrate_contacts (MigrationContext *context, EBook *old_book, EBook *new_book)
 		dialog_set_progress (context, (double)num_added / num_contacts);
 	}
 
-	g_list_foreach (contacts, (GFunc)g_object_unref, NULL);
-	g_list_free (contacts);
+	g_list_free_full (contacts, g_object_unref);
 }
 
 static void
@@ -546,8 +521,7 @@ migrate_local_folders (MigrationContext *context, ESourceGroup *on_this_computer
 		g_free (source_name);
 	}
 
-	g_slist_foreach (dirs, (GFunc)g_free, NULL);
-	g_slist_free (dirs);
+	g_slist_free_full (dirs, g_free);
 	g_free (local_contact_folder);
 	g_free (old_path);
 
@@ -595,7 +569,7 @@ get_integer_child (xmlNode *node,
 		return defval;
 
 	xml_string = xmlNodeListGetString (node->doc, p, 1);
-	retval = atoi (xml_string);
+	retval = atoi ((const char*) xml_string);
 	xmlFree (xml_string);
 
 	return retval;
@@ -620,7 +594,7 @@ migrate_ldap_servers (MigrationContext *context, ESourceGroup *on_ldap_servers)
 			return FALSE;
 
 		root = xmlDocGetRootElement (doc);
-		if (root == NULL || strcmp (root->name, "addressbooks") != 0) {
+		if (root == NULL || strcmp ((const char*) root->name, "addressbooks") != 0) {
 			xmlFreeDoc (doc);
 			return FALSE;
 		}
@@ -628,7 +602,7 @@ migrate_ldap_servers (MigrationContext *context, ESourceGroup *on_ldap_servers)
 		/* count the number of servers, so we can give progress */
 		num_contactservers = 0;
 		for (child = root->children; child; child = child->next) {
-			if (!strcmp (child->name, "contactserver")) {
+			if (!strcmp ((const char*) child->name, "contactserver")) {
 				num_contactservers++;
 			}
 		}
@@ -638,7 +612,7 @@ migrate_ldap_servers (MigrationContext *context, ESourceGroup *on_ldap_servers)
 
 		servernum = 0;
 		for (child = root->children; child; child = child->next) {
-			if (!strcmp (child->name, "contactserver")) {
+			if (!strcmp ((const char*) child->name, "contactserver")) {
 				char *port, *host, *rootdn, *scope, *authmethod, *ssl;
 				char *emailaddr, *binddn, *limitstr;
 				int limit;
@@ -752,14 +726,14 @@ migrate_completion_folders (MigrationContext *context)
 		dialog_set_folder_name (context, _("Autocompletion Settings"));
 
 		root = xmlDocGetRootElement (doc);
-		if (root == NULL || strcmp (root->name, "EvolutionFolderList") != 0) {
+		if (root == NULL || strcmp ((const char*) root->name, "EvolutionFolderList") != 0) {
 			xmlFreeDoc (doc);
 			return FALSE;
 		}
 
 		for (child = root->children; child; child = child->next) {
-			if (!strcmp (child->name, "folder")) {
-				char *physical_uri = e_xml_get_string_prop_by_name (child, "physical-uri");
+			if (!strcmp ((const char*) child->name, "folder")) {
+				char *physical_uri = e_xml_get_string_prop_by_name (child, BAD_CAST "physical-uri");
 				ESource *source = NULL;
 
 				/* if the physical uri is file://...
@@ -781,7 +755,7 @@ migrate_completion_folders (MigrationContext *context)
 						source = e_source_list_peek_source_by_uid (context->source_list, uid);
 				}
 				else {
-					char *name = e_xml_get_string_prop_by_name (child, "display-name");
+					char *name = e_xml_get_string_prop_by_name (child, BAD_CAST "display-name");
 
 					source = get_source_by_name (context->source_list, name);
 
@@ -877,8 +851,7 @@ migrate_contact_lists_for_local_folders (MigrationContext *context, ESourceGroup
 			dialog_set_progress (context, (double)num_converted / num_contacts);
 		}
 
-		g_list_foreach (contacts, (GFunc)g_object_unref, NULL);
-		g_list_free (contacts);
+		g_list_free_full (contacts, g_object_unref);
 
 		g_object_unref (book);
 	}
@@ -979,8 +952,7 @@ migrate_company_phone_for_local_folders (MigrationContext *context, ESourceGroup
 			dialog_set_progress (context, (double)num_converted / num_contacts);
 		}
 
-		g_list_foreach (contacts, (GFunc)g_object_unref, NULL);
-		g_list_free (contacts);
+		g_list_free_full (contacts, g_object_unref);
 
 		g_object_unref (book);
 	}

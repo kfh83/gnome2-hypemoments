@@ -36,8 +36,8 @@
 #include <camel/camel-url.h>
 
 
-static void em_filter_source_element_class_init(EMFilterSourceElementClass *klass);
-static void em_filter_source_element_init(EMFilterSourceElement *fs);
+static void em_filter_source_element_class_init(gpointer g_class, gpointer class_data);
+static void em_filter_source_element_init(GTypeInstance *instance, gpointer g_class);
 static void em_filter_source_element_finalize(GObject *obj);
 
 static int source_eq(FilterElement *fe, FilterElement *cm);
@@ -72,30 +72,31 @@ static FilterElementClass *parent_class = NULL;
 GType
 em_filter_source_element_get_type(void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter(&type)) {
 		static const GTypeInfo info = {
 			sizeof(EMFilterSourceElementClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc)em_filter_source_element_class_init,
+			em_filter_source_element_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof(EMFilterSourceElement),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc)em_filter_source_element_init,
+			em_filter_source_element_init,
+			NULL
 		};
-		
-		type = g_type_register_static(FILTER_TYPE_ELEMENT, "EMFilterSourceElement", &info, 0);
+
+		g_once_init_leave(&type, g_type_register_static(FILTER_TYPE_ELEMENT, "EMFilterSourceElement", &info, 0));
 	}
-	
+
 	return type;
 }
 
 static void
-em_filter_source_element_class_init(EMFilterSourceElementClass *klass)
-{
+em_filter_source_element_class_init(gpointer g_class, gpointer class_data){
+	EMFilterSourceElementClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS(klass);
 	FilterElementClass *fe_class = FILTER_ELEMENT_CLASS(klass);
 	
@@ -115,8 +116,8 @@ em_filter_source_element_class_init(EMFilterSourceElementClass *klass)
 }
 
 static void
-em_filter_source_element_init(EMFilterSourceElement *fs)
-{
+em_filter_source_element_init(GTypeInstance *instance, gpointer g_class){
+	EMFilterSourceElement *fs = (EMFilterSourceElement *) instance;
 	fs->priv = g_new(struct _EMFilterSourceElementPrivate, 1);
 	fs->priv->sources = NULL;
 	fs->priv->current_url = NULL;
@@ -177,12 +178,12 @@ xml_encode(FilterElement *fe)
 	
 	EMFilterSourceElement *fs = (EMFilterSourceElement *)fe;
 	
-	value = xmlNewNode(NULL, "value");
-	xmlSetProp(value, "name", fe->name);
-	xmlSetProp(value, "type", "uri");
+	value = xmlNewNode(NULL, BAD_CAST "value");
+	xmlSetProp(value, BAD_CAST "name", BAD_CAST fe->name);
+	xmlSetProp(value, BAD_CAST "type", BAD_CAST "uri");
 	
 	if (fs->priv->current_url)
-		xmlNewTextChild(value, NULL, "uri", fs->priv->current_url);
+		xmlNewTextChild(value, NULL, BAD_CAST "uri", BAD_CAST fs->priv->current_url);
 	
 	return value;
 }
@@ -196,8 +197,8 @@ xml_decode(FilterElement *fe, xmlNodePtr node)
 	
 	node = node->children;
 	while (node != NULL) {
-		if (!strcmp(node->name, "uri")) {
-			uri = xmlNodeGetContent(node);
+		if (!strcmp((const char*) node->name, "uri")) {
+			uri = (char*) xmlNodeGetContent(node);
 			url = camel_url_new(uri, NULL);
 			xmlFree(uri);
 			
@@ -220,7 +221,7 @@ clone(FilterElement *fe)
 	EMFilterSourceElement *cpy = em_filter_source_element_new();
 	GList *i;
 	
-	((FilterElement *)cpy)->name = xmlStrdup(fe->name);
+	((FilterElement *)cpy)->name = (char*) xmlStrdup(BAD_CAST fe->name);
 	
 	cpy->priv->current_url = g_strdup(fs->priv->current_url);
 	

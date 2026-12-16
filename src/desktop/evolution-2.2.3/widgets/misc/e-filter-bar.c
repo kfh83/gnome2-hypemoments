@@ -246,7 +246,7 @@ menubar_activated (ESearchBar *esb, int id, void *data)
 		e_search_bar_set_item_id (esb, E_FILTERBAR_ADVANCED_ID);
 		break;
 	default:
-		if (id >= efb->menu_base && id < efb->menu_base + efb->menu_rules->len) {
+		if (id >= efb->menu_base && id < efb->menu_base + (int) efb->menu_rules->len) {
 #if d(!)0
 			GString *out = g_string_new ("");
 			
@@ -289,7 +289,7 @@ option_changed (ESearchBar *esb, void *data)
 		do_advanced (esb);
 		break;
 	default:
-		if (id >= efb->option_base && id < efb->option_base + efb->option_rules->len) {
+		if (id >= efb->option_base && id < efb->option_base + (int) efb->option_rules->len) {
 			efb->current_query = (FilterRule *)efb->option_rules->pdata[id - efb->option_base];
 			if (efb->config && efb->current_query) {
 				g_object_get (G_OBJECT (esb), "text", &query, NULL);
@@ -329,7 +329,7 @@ build_items (ESearchBar *esb, ESearchBarItem *items, int type, int *start, GPtrA
 	
 	/* So gtk calls a signal again if you connect to it WHILE inside a changed event.
 	   So this snot is to work around that shit fucked up situation */
-	for (i=0;i<rules->len;i++)
+	for (i=0;i<(int)rules->len;i++)
 		gtksux = g_slist_prepend(gtksux, rules->pdata[i]);
 
 	g_ptr_array_set_size(rules, 0);
@@ -419,7 +419,7 @@ build_items (ESearchBar *esb, ESearchBarItem *items, int type, int *start, GPtrA
 static void
 free_built_items (GArray *menu)
 {
-	int i;
+	guint i;
 
 	for (i = 0; i < menu->len; i ++) {
 		ESearchBarItem *item;
@@ -567,7 +567,7 @@ get_property (GObject *object, guint property_id, GValue *value, GParamSpec *psp
 			GString *out = g_string_new ("");
 			
 			filter_rule_build_code (efb->current_query, out);
-			g_value_set_string_take_ownership (value, out->str);
+			g_value_take_string (value, out->str);
 			g_string_free (out, FALSE);
 		} else {
 			g_value_set_string (value, NULL);
@@ -582,25 +582,25 @@ get_property (GObject *object, guint property_id, GValue *value, GParamSpec *psp
 		
 		item_id = e_search_bar_get_item_id ((ESearchBar *) efb);
 		
-		doc = xmlNewDoc ("1.0");
-		root = xmlNewDocNode (doc, NULL, "state", NULL);
+		doc = xmlNewDoc (BAD_CAST "1.0");
+		root = xmlNewDocNode (doc, NULL, BAD_CAST "state", NULL);
 		xmlDocSetRootElement (doc, root);
 		
 		if (item_id == E_FILTERBAR_ADVANCED_ID) {
 			/* advanced query, save the filterbar state */
-			node = xmlNewChild (root, NULL, "filter-bar", NULL);
+			node = xmlNewChild (root, NULL, BAD_CAST "filter-bar", NULL);
 			xmlAddChild (node, filter_rule_xml_encode (efb->current_query));
 		} else {
 			/* simple query, save the searchbar state */
 			text = e_search_bar_get_text ((ESearchBar *) efb);
 			subitem_id = e_search_bar_get_subitem_id ((ESearchBar *) efb);
 			
-			node = xmlNewChild (root, NULL, "search-bar", NULL);
-			xmlSetProp (node, "text", text ? text : "");
+			node = xmlNewChild (root, NULL, BAD_CAST "search-bar", NULL);
+			xmlSetProp (node, BAD_CAST "text", BAD_CAST (text ? text : ""));
 			sprintf (buf, "%d", item_id);
-			xmlSetProp (node, "item_id", buf);
+			xmlSetProp (node, BAD_CAST "item_id", BAD_CAST buf);
 			sprintf (buf, "%d", subitem_id);
-			xmlSetProp (node, "subitem_id", buf);
+			xmlSetProp (node, BAD_CAST "subitem_id", BAD_CAST buf);
 			g_free (text);
 		}
 		
@@ -613,7 +613,7 @@ get_property (GObject *object, guint property_id, GValue *value, GParamSpec *psp
 		text[n] = '\0';
 		xmlFree (xmlbuf);
 		
-		g_value_set_string_take_ownership (value, text);
+		g_value_take_string (value, text);
 		
 		break; }
 	default:
@@ -628,7 +628,7 @@ xml_get_prop_int (xmlNodePtr node, const char *prop)
 	char *buf;
 	int ret;
 	
-	if ((buf = xmlGetProp (node, prop))) {
+	if ((buf = (char*) xmlGetProp (node, BAD_CAST prop))) {
 		ret = strtol (buf, NULL, 10);
 		xmlFree (buf);
 	} else {
@@ -651,18 +651,18 @@ set_property (GObject *object, guint property_id, const GValue *value, GParamSpe
 	switch (property_id) {
 	case PROP_STATE:
 		if ((state = g_value_get_string (value))) {
-			if (!(doc = xmlParseDoc ((char *) state)))
+			if (!(doc = xmlParseDoc (BAD_CAST (char *) state)))
 				return;
 			
 			root = doc->children;
-			if (strcmp (root->name, "state") != 0) {
+			if (strcmp ((const char*) root->name, "state") != 0) {
 				xmlFreeDoc (doc);
 				return;
 			}
 			
 			node = root->children;
 			while (node != NULL) {
-				if (!strcmp (node->name, "filter-bar")) {
+				if (!strcmp ((const char*) node->name, "filter-bar")) {
 					FilterRule *rule = NULL;
 					
 					if ((node = node->children)) {
@@ -682,12 +682,12 @@ set_property (GObject *object, guint property_id, const GValue *value, GParamSpe
 					efb->setquery = FALSE;
 					
 					break;
-				} else if (!strcmp (node->name, "search-bar")) {
+				} else if (!strcmp ((const char*) node->name, "search-bar")) {
 					int subitem_id, item_id;
 					char *text;
 					
 					/* set the text first (it doesn't emit a signal) */
-					text = xmlGetProp (node, "text");
+					text = (char*) xmlGetProp (node, BAD_CAST "text");
 					e_search_bar_set_text ((ESearchBar *) efb, text);
 					xmlFree (text);
 					
@@ -727,7 +727,7 @@ set_property (GObject *object, guint property_id, const GValue *value, GParamSpe
 
 static void clear_rules(EFilterBar *efb, GPtrArray *rules)
 {
-	int i;
+	guint i;
 	FilterRule *rule;
 
 	/* clear out any data on old rules */
@@ -831,8 +831,9 @@ class_init (EFilterBarClass *klass)
 }
 
 static void
-init (EFilterBar *efb)
+init (GTypeInstance *instance, gpointer g_class)
 {
+	EFilterBar *efb = (EFilterBar *) instance;
 	g_signal_connect (efb, "menu_activated", G_CALLBACK (menubar_activated), NULL);
 	g_signal_connect (efb, "query_changed", G_CALLBACK (option_changed), NULL);
 	g_signal_connect (efb, "search_activated", G_CALLBACK (option_changed), NULL);
@@ -884,7 +885,7 @@ e_filter_bar_get_type (void)
 			sizeof (EFilterBar),
 			sizeof (EFilterBarClass),
 			(GtkClassInitFunc) class_init,
-			(GtkObjectInitFunc) init,
+			init,
 			/* reserved_1 */ NULL,
 		       	/* reserved_2 */ NULL,
 			(GtkClassInitFunc) NULL,

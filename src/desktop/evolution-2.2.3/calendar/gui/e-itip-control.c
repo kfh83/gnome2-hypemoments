@@ -116,10 +116,8 @@ G_DEFINE_TYPE (EItipControl, e_itip_control, GTK_TYPE_VBOX);
 static void
 e_itip_control_class_init (EItipControlClass *klass)
 {
-	GObjectClass *object_class;
 	GtkObjectClass *gtkobject_class;
 	
-	object_class = G_OBJECT_CLASS (klass);
 	gtkobject_class = GTK_OBJECT_CLASS (klass);
 	
 	gtkobject_class->destroy = e_itip_control_destroy;
@@ -343,7 +341,6 @@ find_server (EItipControl *itip, ECalComponent *comp, gboolean show_selector)
 		sources = e_source_group_peek_sources (group);
 		for (m = sources; m; m = m->next) {
 			ESource *source;
-			ECal *ecal;
 			
 			source = m->data;
 			
@@ -355,14 +352,16 @@ find_server (EItipControl *itip, ECalComponent *comp, gboolean show_selector)
 			}
 			fd->count++;
 
-			ecal = start_calendar_server (itip, source, priv->type, find_cal_opened_cb, fd);				
+			start_calendar_server (itip, source, priv->type, find_cal_opened_cb, fd);
 		}		
 	}
 }
 
 static void
-cleanup_ecal (ECal *ecal) 
+cleanup_ecal (gpointer data)
 {
+	ECal *ecal = data;
+
 	/* Clean up any signals */
 	g_signal_handlers_disconnect_matched (ecal, G_SIGNAL_MATCH_FUNC, 0, 0, NULL, cal_opened_cb, NULL);
 	g_signal_handlers_disconnect_matched (ecal, G_SIGNAL_MATCH_FUNC, 0, 0, NULL, find_cal_opened_cb, NULL);
@@ -371,7 +370,7 @@ cleanup_ecal (ECal *ecal)
 }
 
 static void
-html_destroyed (gpointer data)
+html_destroyed (gpointer data, GObject *where_the_object_was)
 {
 	EItipControl *itip = data;
 	EItipControlPrivate *priv;
@@ -428,7 +427,7 @@ e_itip_control_init (EItipControl *itip)
 	gtk_widget_show (scrolled_window);
 
 	gtk_container_add (GTK_CONTAINER (scrolled_window), priv->html);
-	g_object_weak_ref (G_OBJECT (priv->html), (GWeakNotify)html_destroyed, itip);
+	g_object_weak_ref (G_OBJECT (priv->html), html_destroyed, itip);
 	gtk_widget_set_usize (scrolled_window, 600, 400);
 	gtk_box_pack_start (GTK_BOX (itip), scrolled_window, FALSE, FALSE, 6);
 
@@ -505,7 +504,7 @@ e_itip_control_destroy (GtkObject *obj)
 		
 		if (priv->html) {
 			g_signal_handlers_disconnect_matched (priv->html, G_SIGNAL_MATCH_DATA, 0, 0, NULL, NULL, itip);
-			g_object_weak_unref (G_OBJECT (priv->html), (GWeakNotify)html_destroyed, itip);
+			g_object_weak_unref (G_OBJECT (priv->html), html_destroyed, itip);
 		}
 		
 		g_free (priv);
@@ -640,7 +639,7 @@ find_attendee (icalcomponent *ical_comp, const char *address)
 
 		text = g_strdup (itip_strip_mailto (attendee));
 		text = g_strstrip (text);
-		if (!g_strcasecmp (address, text)) {
+		if (!g_ascii_strcasecmp (address, text)) {
 			g_free (text);
 			break;
 		}
@@ -845,14 +844,11 @@ static void
 set_date_label (EItipControl *itip, GtkHTML *html, GtkHTMLStream *html_stream,
 		ECalComponent *comp)
 {
-	EItipControlPrivate *priv;
 	ECalComponentDateTime datetime;
 	static char buffer[1024];
 	gchar *str;
 	gboolean wrote = FALSE, task_completed = FALSE;
 	ECalComponentVType type;
-
-	priv = itip->priv;
 
 	type = e_cal_component_get_vtype (comp);
 
@@ -1987,32 +1983,6 @@ update_attendee_status (EItipControl *itip)
 }
 
 static void
-remove_item (EItipControl *itip)
-{
-	EItipControlPrivate *priv;
-	const char *uid;
-	GtkWidget *dialog;
-	GError *error = NULL;
-	
-	priv = itip->priv;
-
-	/* FIXME Is this check necessary? */
-	if (!priv->current_ecal)
-		return;
-	
-	e_cal_component_get_uid (priv->comp, &uid);
-	e_cal_remove_object (priv->current_ecal, uid, &error);
-	if (!error || error->code == E_CALENDAR_STATUS_OBJECT_NOT_FOUND) {
-		dialog = gnome_ok_dialog (_("Removal Complete"));
-		gnome_dialog_run_and_close (GNOME_DIALOG (dialog));
-	} else {
-		delete_error_dialog (error, e_cal_component_get_vtype (priv->comp));
-	}
-	
-	g_clear_error (&error);
-}
-
-static void
 send_item (EItipControl *itip)
 {
 	EItipControlPrivate *priv;
@@ -2094,7 +2064,7 @@ url_requested_cb (GtkHTML *html, const gchar *url, GtkHTMLStream *handle, gpoint
 	}
 
        	while ((len = read (fd, buffer, 4096)) > 0) {
-		gtk_html_write (html, handle, buffer, len);
+		gtk_html_write (html, handle, (const char*) buffer, len);
 	}
 
 	if (len < 0) {
@@ -2465,7 +2435,6 @@ ok_clicked_cb (GtkWidget *widget, gpointer data)
 
 	if (priv->rsvp && status) {
 		ECalComponent *comp = NULL;
-		ECalComponentVType vtype;
 		icalcomponent *ical_comp;
 		icalproperty *prop;
 		icalvalue *value;
@@ -2475,7 +2444,6 @@ ok_clicked_cb (GtkWidget *widget, gpointer data)
 		comp = e_cal_component_clone (priv->comp);
 		if (comp == NULL)
 			return;
-		vtype = e_cal_component_get_vtype (comp);
 		
 		if (priv->my_address == NULL)
 			find_my_address (itip, priv->ical_comp, NULL);
@@ -2497,7 +2465,7 @@ ok_clicked_cb (GtkWidget *widget, gpointer data)
 			
 			text = g_strdup (itip_strip_mailto (attendee));
 			text = g_strstrip (text);
-			if (g_strcasecmp (priv->my_address, text))
+			if (g_ascii_strcasecmp (priv->my_address, text))
 				list = g_slist_prepend (list, prop);
 			g_free (text);
 		}

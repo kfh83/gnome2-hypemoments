@@ -108,10 +108,8 @@ impl_prepareForOffline (PortableServer_Servant servant,
 			CORBA_Environment *ev)
 {
 	CalendarOfflineHandler *offline_handler;
-	CalendarOfflineHandlerPrivate *priv;
 	
 	offline_handler = CALENDAR_OFFLINE_HANDLER (bonobo_object_from_servant (servant));
-	priv = offline_handler->priv;
 
 	*active_connection_list = create_connection_list (offline_handler);
 }

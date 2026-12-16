@@ -297,8 +297,9 @@ ecce_start_editing (GtkCellEditable *cell_editable, GdkEvent *event)
 }
 
 static void
-ecce_cell_editable_init (GtkCellEditableIface *iface)
+ecce_cell_editable_init (gpointer g_iface, gpointer iface_data)
 {
+	GtkCellEditableIface *iface = g_iface;
 	iface->start_editing = ecce_start_editing;
 }
 
@@ -314,8 +315,9 @@ ecce_finalize (GObject *obj)
 }
 
 static void
-ecce_init (EComboCellEditable *ecce)
+ecce_init (GTypeInstance *instance, gpointer g_class)
 {
+	EComboCellEditable *ecce = (EComboCellEditable *) instance;
 	GtkWidget *entry, *btn, *box;
 
 	box = gtk_hbox_new (FALSE, 0);
@@ -349,8 +351,9 @@ ecce_grab_focus (GtkWidget *widget)
 }
 
 static void
-ecce_class_init (GObjectClass *klass)
+ecce_class_init (gpointer g_class, gpointer class_data)
 {
+	GObjectClass *klass = g_class;
 	GtkWidgetClass *widget_class = (GtkWidgetClass *)klass;
 
 	klass->finalize = ecce_finalize;
@@ -370,16 +373,17 @@ e_combo_cell_editable_get_type (void)
 			sizeof (EComboCellEditableClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) ecce_class_init,
+			ecce_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (EComboCellEditable),
 			0,              /* n_preallocs */
-			(GInstanceInitFunc) ecce_init,
+			ecce_init,
+			NULL
 		};
 
 		static const GInterfaceInfo cell_editable_info = {
-			(GInterfaceInitFunc) ecce_cell_editable_init,
+			ecce_cell_editable_init,
 			NULL, 
 			NULL 
 		};

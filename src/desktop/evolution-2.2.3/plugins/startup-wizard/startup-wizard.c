@@ -92,7 +92,7 @@ get_intelligent_importers (void)
 	GList *iids_ret = NULL;
 	CORBA_Environment ev;
 	char *query;
-	int i;
+	guint i;
 
 	CORBA_exception_init (&ev);
 	query = g_strdup_printf ("repo_ids.has ('IDL:GNOME/Evolution/IntelligentImporter:%s')", BASE_VERSION);
@@ -236,8 +236,7 @@ startup_wizard (EPlugin *ep, ESEventTargetUpgrade *target)
 	g_object_unref (client);
 	
 	if (accounts != NULL) {
-		g_slist_foreach (accounts, (GFunc) g_free, NULL);
-		g_slist_free (accounts);
+		g_slist_free_full (accounts, g_free);
 
 		return;
 	}	

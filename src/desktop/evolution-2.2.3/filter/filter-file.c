@@ -48,8 +48,8 @@ static GtkWidget *get_widget (FilterElement *fe);
 static void build_code (FilterElement *fe, GString *out, struct _FilterPart *ff);
 static void format_sexp (FilterElement *, GString *);
 
-static void filter_file_class_init (FilterFileClass *klass);
-static void filter_file_init (FilterFile *ff);
+static void filter_file_class_init (gpointer g_class, gpointer class_data);
+static void filter_file_init (GTypeInstance *instance, gpointer g_class);
 static void filter_file_finalise (GObject *obj);
 
 
@@ -66,12 +66,13 @@ filter_file_get_type (void)
 			sizeof (FilterFileClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) filter_file_class_init,
+			filter_file_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (FilterFile),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) filter_file_init,
+			filter_file_init,
+			NULL
 		};
 		
 		type = g_type_register_static (FILTER_TYPE_ELEMENT, "FilterFile", &info, 0);
@@ -81,8 +82,9 @@ filter_file_get_type (void)
 }
 
 static void
-filter_file_class_init (FilterFileClass *klass)
+filter_file_class_init (gpointer g_class, gpointer class_data)
 {
+	FilterFileClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	FilterElementClass *fe_class = FILTER_ELEMENT_CLASS (klass);
 	
@@ -102,9 +104,8 @@ filter_file_class_init (FilterFileClass *klass)
 }
 
 static void
-filter_file_init (FilterFile *ff)
+filter_file_init (GTypeInstance *instance, gpointer g_class)
 {
-	;
 }
 
 static void
@@ -138,7 +139,7 @@ filter_file_new_type_name (const char *type)
 	FilterFile *file;
 	
 	file = filter_file_new ();
-	file->type = xmlStrdup (type);
+	file->type = (char*) xmlStrdup (BAD_CAST type);
 	
 	return file;
 }
@@ -217,12 +218,12 @@ xml_encode (FilterElement *fe)
 	
 	d(printf ("Encoding %s as xml\n", type));
 	
-	value = xmlNewNode (NULL, "value");
-	xmlSetProp (value, "name", fe->name);
-	xmlSetProp (value, "type", type);
+	value = xmlNewNode (NULL, BAD_CAST "value");
+	xmlSetProp (value, BAD_CAST "name", BAD_CAST fe->name);
+	xmlSetProp (value, BAD_CAST "type", BAD_CAST type);
 	
-	cur = xmlNewChild (value, NULL, type, NULL);
-	xmlNodeSetContent (cur, file->path);
+	cur = xmlNewChild (value, NULL, BAD_CAST type, NULL);
+	xmlNodeSetContent (cur, BAD_CAST file->path);
 	
 	return value;
 }
@@ -234,8 +235,8 @@ xml_decode (FilterElement *fe, xmlNodePtr node)
 	char *name, *str, *type;
 	xmlNodePtr n;
 	
-	name = xmlGetProp (node, "name");
-	type = xmlGetProp (node, "type");
+	name = (char*) xmlGetProp (node, BAD_CAST "name");
+	type = (char*) xmlGetProp (node, BAD_CAST "type");
 	
 	d(printf("Decoding %s from xml %p\n", type, fe));
 	d(printf ("Name = %s\n", name));
@@ -250,8 +251,8 @@ xml_decode (FilterElement *fe, xmlNodePtr node)
 	
 	n = node->children;
 	while (n != NULL) {
-		if (!strcmp (n->name, type)) {
-			str = xmlNodeGetContent (n);
+		if (!strcmp ((const char*) n->name, type)) {
+			str = (char*) xmlNodeGetContent (n);
 			file->path = g_strdup (str ? str : "");
 			xmlFree (str);
 			

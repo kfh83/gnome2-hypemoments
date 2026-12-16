@@ -21,7 +21,7 @@
  */
 
 #ifndef _CA_TRUST_DIALOG_H_
-#define _CA_TRUST_DIALOG_H
+#define _CA_TRUST_DIALOG_H_
 
 #include <gtk/gtkwidget.h>
 #include "e-cert.h"

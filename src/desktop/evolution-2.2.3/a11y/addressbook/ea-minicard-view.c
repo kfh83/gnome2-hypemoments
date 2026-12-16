@@ -23,7 +23,7 @@
 #include <libgnome/gnome-i18n.h>
 #include <string.h>
 #include <gtk/gtkaccessible.h>
-#include <glib/gstrfuncs.h>
+#include <glib.h>
 #include <libgnome/gnome-i18n.h>
 #include "ea-minicard.h"
 #include "ea-minicard-view.h"
@@ -36,17 +36,17 @@ static const char * action_name[] = {
 };
 
 
-static G_CONST_RETURN gchar* ea_minicard_view_get_name (AtkObject *accessible);
-static G_CONST_RETURN gchar* ea_minicard_view_get_description (AtkObject *accessible);
+static const gchar* ea_minicard_view_get_name (AtkObject *accessible);
+static const gchar* ea_minicard_view_get_description (AtkObject *accessible);
 
-static void ea_minicard_view_class_init (EaMinicardViewClass *klass);
+static void ea_minicard_view_class_init (gpointer g_class, gpointer class_data);
 
 static gint ea_minicard_view_get_n_children (AtkObject *obj);
 static AtkObject *ea_minicard_view_ref_child (AtkObject *obj, gint i);
 
 static AtkStateSet *ea_minicard_view_ref_state_set(AtkObject *obj);
 
-static void atk_selection_interface_init (AtkSelectionIface *iface);
+static void atk_selection_interface_init (gpointer g_iface, gpointer iface_data);
 static gboolean selection_interface_add_selection (AtkSelection *selection,
 						   gint i);
 static gboolean selection_interface_clear_selection (AtkSelection *selection);
@@ -56,11 +56,11 @@ static gint selection_interface_get_selection_count (AtkSelection *selection);
 static gboolean selection_interface_is_child_selected (AtkSelection *selection,
 						       gint i);
 
-static void atk_action_interface_init (AtkActionIface *iface);
+static void atk_action_interface_init (gpointer g_iface, gpointer iface_data);
 static gboolean atk_action_interface_do_action (AtkAction *iface, gint i);
 static gint atk_action_interface_get_n_action (AtkAction *iface);
-static G_CONST_RETURN gchar* atk_action_interface_get_description (AtkAction *iface, gint i);
-static G_CONST_RETURN gchar* atk_action_interface_get_name (AtkAction *iface, gint i);
+static const gchar* atk_action_interface_get_description (AtkAction *iface, gint i);
+static const gchar* atk_action_interface_get_name (AtkAction *iface, gint i);
 
 static gpointer parent_class = NULL;
 
@@ -77,7 +77,7 @@ ea_minicard_view_get_type (void)
 			sizeof (EaMinicardViewClass),
 			(GBaseInitFunc) NULL,  /* base_init */
 			(GBaseFinalizeFunc) NULL,  /* base_finalize */
-			(GClassInitFunc) ea_minicard_view_class_init,
+			ea_minicard_view_class_init,
 			(GClassFinalizeFunc) NULL, /* class_finalize */
 			NULL,	   /* class_data */
 			sizeof (EaMinicardView),
@@ -87,13 +87,13 @@ ea_minicard_view_get_type (void)
 		};
 
 		static const GInterfaceInfo atk_selection_info = {
-			(GInterfaceInitFunc) atk_selection_interface_init,
+			atk_selection_interface_init,
 			(GInterfaceFinalizeFunc) NULL,
 			NULL
 		};
 			
 		static const GInterfaceInfo atk_action_info = {
-			(GInterfaceInitFunc) atk_action_interface_init,
+			atk_action_interface_init,
 			(GInterfaceFinalizeFunc) NULL,
 			NULL
 		};
@@ -123,8 +123,9 @@ ea_minicard_view_get_type (void)
 }
 
 static void
-ea_minicard_view_class_init (EaMinicardViewClass *klass)
+ea_minicard_view_class_init (gpointer g_class, gpointer class_data)
 {
+	EaMinicardViewClass *klass = g_class;
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -136,7 +137,7 @@ ea_minicard_view_class_init (EaMinicardViewClass *klass)
 	class->ref_child = ea_minicard_view_ref_child;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_minicard_view_get_name (AtkObject *accessible)
 {
 	EReflow *reflow;
@@ -159,7 +160,7 @@ ea_minicard_view_get_name (AtkObject *accessible)
 	return accessible->name;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_minicard_view_get_description (AtkObject *accessible)
 {
 	g_return_val_if_fail (EA_IS_MINICARD_VIEW(accessible), NULL);
@@ -256,8 +257,9 @@ ea_minicard_view_ref_child (AtkObject *accessible, gint index)
 /* atkselection interface */
 
 static void
-atk_selection_interface_init (AtkSelectionIface *iface)
+atk_selection_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkSelectionIface *iface = g_iface;
 	g_return_if_fail (iface != NULL);
 
 	iface->add_selection = selection_interface_add_selection;
@@ -338,8 +340,9 @@ selection_interface_is_child_selected (AtkSelection *selection, gint i)
 	return e_selection_model_is_row_selected (reflow->selection, i);
 }
 
-static void atk_action_interface_init (AtkActionIface *iface)
+static void atk_action_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkActionIface *iface = g_iface;
 	g_return_if_fail (iface != NULL);
 
 	iface->do_action = atk_action_interface_do_action;
@@ -393,16 +396,16 @@ static gint atk_action_interface_get_n_action (AtkAction *iface)
 	return G_N_ELEMENTS (action_name);
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 atk_action_interface_get_description (AtkAction *iface, gint i)
 {
 	return atk_action_interface_get_name (iface, i);
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 atk_action_interface_get_name (AtkAction *iface, gint i)
 {
-	if( i >= G_N_ELEMENTS (action_name) || i < 0)
+	if( i >= (gint) G_N_ELEMENTS (action_name) || i < 0)
 		return NULL;
 
 	return action_name[i];

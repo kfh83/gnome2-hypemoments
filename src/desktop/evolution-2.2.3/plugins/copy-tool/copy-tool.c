@@ -62,7 +62,7 @@ ct_selection_get(GtkWidget *widget, GtkSelectionData *data, guint info, guint ti
 		tmp = addr && addr[0] ? addr : address_uri + 7;
 		printf("get selection, setting to' %s'\n", tmp);
 
-		gtk_selection_data_set(data, data->target, 8, tmp, strlen(tmp));
+		gtk_selection_data_set(data, data->target, 8, (const guchar *) tmp, strlen(tmp));
 		g_free(addr);
 		camel_url_free(curl);
 		camel_object_unref(cia);

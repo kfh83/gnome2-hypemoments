@@ -37,7 +37,7 @@ void
 e_store_corba_icon_from_pixbuf (GdkPixbuf *pixbuf,
 				GNOME_Evolution_Icon *icon_return)
 {
-	const char *sp;
+	const guchar *sp;
 	CORBA_octet *dp;
 	int width, height, total_width, rowstride;
 	int i, j;

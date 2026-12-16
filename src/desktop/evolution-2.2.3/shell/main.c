@@ -333,7 +333,6 @@ idle_cb (void *data)
 	CORBA_Environment ev;
 	EShellConstructResult result;
 	EShellStartupLineMode startup_line_mode;
-	gboolean have_evolution_uri;
 
 #ifdef KILL_PROCESS_CMD
 	kill_old_dataserver ();
@@ -379,8 +378,6 @@ idle_cb (void *data)
 
 	}
 
-	have_evolution_uri = FALSE;
-
 	if (shell != NULL) {
 		e_shell_create_window (shell, default_component_id, NULL);
 		open_uris (corba_shell, uri_list);
@@ -419,7 +416,7 @@ idle_cb (void *data)
    thread.  */
 
 static void (*gnome_segv_handler) (int);
-static GStaticMutex segv_mutex = G_STATIC_MUTEX_INIT;
+static GMutex segv_mutex;
 static pthread_t main_thread;
 
 static void
@@ -435,7 +432,7 @@ segv_redirect (int sig)
 		   thread may get cleaned up before bug-buddy can get a stack
 		   trace. So we block by trying to lock a mutex we know is
 		   already locked.  */
-		g_static_mutex_lock (&segv_mutex);
+		g_mutex_lock (&segv_mutex);
 	}
 }
 
@@ -460,7 +457,7 @@ setup_segv_redirect (void)
 	sa.sa_handler = SIG_IGN;
 	sigaction (SIGXFSZ, &sa, NULL);
 	gnome_segv_handler = osa.sa_handler;
-	g_static_mutex_lock (&segv_mutex);
+	g_mutex_lock (&segv_mutex);
 }
 
 int
@@ -558,8 +555,7 @@ main (int argc, char **argv)
 	icon_list = e_icon_factory_get_icon_list ("stock_mail");
 	if (icon_list) {
 		gtk_window_set_default_icon_list (icon_list);
-		g_list_foreach (icon_list, (GFunc) g_object_unref, NULL);
-		g_list_free (icon_list);
+		g_list_free_full (icon_list, g_object_unref);
 	}
 
 	/* FIXME We shouldn't be using the old directory at all I think */

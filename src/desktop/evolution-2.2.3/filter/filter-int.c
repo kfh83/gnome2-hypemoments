@@ -42,8 +42,8 @@ static GtkWidget *get_widget (FilterElement *fe);
 static void build_code (FilterElement *fe, GString *out, struct _FilterPart *ff);
 static void format_sexp (FilterElement *fe, GString *out);
 
-static void filter_int_class_init (FilterIntClass *klass);
-static void filter_int_init (FilterInt *fi);
+static void filter_int_class_init (gpointer g_class, gpointer class_data);
+static void filter_int_init (GTypeInstance *instance, gpointer g_class);
 static void filter_int_finalise (GObject *obj);
 
 
@@ -60,12 +60,13 @@ filter_int_get_type (void)
 			sizeof (FilterIntClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) filter_int_class_init,
+			filter_int_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (FilterInt),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) filter_int_init,
+			filter_int_init,
+			NULL
 		};
 		
 		type = g_type_register_static (FILTER_TYPE_ELEMENT, "FilterInt", &info, 0);
@@ -75,8 +76,9 @@ filter_int_get_type (void)
 }
 
 static void
-filter_int_class_init (FilterIntClass *klass)
+filter_int_class_init (gpointer g_class, gpointer class_data)
 {
+	FilterIntClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	FilterElementClass *fe_class = FILTER_ELEMENT_CLASS (klass);
 	
@@ -96,8 +98,9 @@ filter_int_class_init (FilterIntClass *klass)
 }
 
 static void
-filter_int_init (FilterInt *fi)
+filter_int_init (GTypeInstance *instance, gpointer g_class)
 {
+	FilterInt *fi = (FilterInt *) instance;
 	fi->min = 0;
 	fi->max = G_MAXINT;
 }
@@ -184,12 +187,12 @@ xml_encode (FilterElement *fe)
 	
 	d(printf("Encoding %s as xml\n", type));
 	
-	value = xmlNewNode (NULL, "value");
-	xmlSetProp (value, "name", fe->name);
-	xmlSetProp (value, "type", type);
+	value = xmlNewNode (NULL, BAD_CAST "value");
+	xmlSetProp (value, BAD_CAST "name", BAD_CAST fe->name);
+	xmlSetProp (value, BAD_CAST "type", BAD_CAST type);
 	
 	sprintf(intval, "%d", fs->val);
-	xmlSetProp (value, type, intval);
+	xmlSetProp (value, BAD_CAST type, BAD_CAST intval);
 	
 	return value;
 }
@@ -203,18 +206,18 @@ xml_decode (FilterElement *fe, xmlNodePtr node)
 	
 	d(printf("Decoding integer from xml %p\n", fe));
 	
-	name = xmlGetProp (node, "name");
+	name = (char*) xmlGetProp (node, BAD_CAST "name");
 	d(printf ("Name = %s\n", name));
 	xmlFree (fe->name);
 	fe->name = name;
 	
-	type = xmlGetProp(node, "type");
+	type = (char*) xmlGetProp(node, BAD_CAST "type");
 	d(printf ("Type = %s\n", type));
 	g_free(fs->type);
 	fs->type = g_strdup(type);
 	xmlFree(type);
 	
-	intval = xmlGetProp (node, fs->type ? fs->type : "integer");
+	intval = (char*) xmlGetProp (node, BAD_CAST (fs->type ? fs->type : "integer"));
 	if (intval) {
 		d(printf ("Value = %s\n", intval));
 		fs->val = atoi (intval);

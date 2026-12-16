@@ -40,8 +40,8 @@
 
 #include "em-folder-selection-button.h"
 
-static void em_folder_selection_button_class_init (EMFolderSelectionButtonClass *klass);
-static void em_folder_selection_button_init (EMFolderSelectionButton *emfsb);
+static void em_folder_selection_button_class_init (gpointer g_class, gpointer class_data);
+static void em_folder_selection_button_init (GTypeInstance *instance, gpointer g_class);
 static void em_folder_selection_button_destroy (GtkObject *obj);
 static void em_folder_selection_button_finalize (GObject *obj);
 static void em_folder_selection_button_clicked (GtkButton *button);
@@ -73,30 +73,31 @@ static guint signals[LAST_SIGNAL] = { 0 };
 GType
 em_folder_selection_button_get_type (void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (EMFolderSelectionButtonClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) em_folder_selection_button_class_init,
+			em_folder_selection_button_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EMFolderSelectionButton),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) em_folder_selection_button_init,
+			em_folder_selection_button_init,
+			NULL
 		};
-		
-		type = g_type_register_static (GTK_TYPE_BUTTON, "EMFolderSelectionButton", &info, 0);
+
+		g_once_init_leave (&type, g_type_register_static (GTK_TYPE_BUTTON, "EMFolderSelectionButton", &info, 0));
 	}
-	
+
 	return type;
 }
 
 static void
-em_folder_selection_button_class_init (EMFolderSelectionButtonClass *klass)
-{
+em_folder_selection_button_class_init (gpointer g_class, gpointer class_data){
+	EMFolderSelectionButtonClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	GtkObjectClass *gtk_object_class = GTK_OBJECT_CLASS (klass);
 	GtkButtonClass *button_class = GTK_BUTTON_CLASS (klass);
@@ -138,8 +139,8 @@ set_contents (EMFolderSelectionButton *button)
 }
 
 static void
-em_folder_selection_button_init (EMFolderSelectionButton *emfsb)
-{
+em_folder_selection_button_init (GTypeInstance *instance, gpointer g_class){
+	EMFolderSelectionButton *emfsb = (EMFolderSelectionButton *) instance;
 	struct _EMFolderSelectionButtonPrivate *priv;
 	GtkWidget *box;
 	
@@ -185,8 +186,7 @@ em_folder_selection_button_finalize (GObject *obj)
 	struct _EMFolderSelectionButtonPrivate *priv = ((EMFolderSelectionButton *) obj)->priv;
 
 	GList *lst = ((EMFolderSelectionButton*) obj)->priv->uris;
-	g_list_foreach (lst, (GFunc) g_free, NULL);
-	g_list_free (lst);
+	g_list_free_full (lst, (GDestroyNotify) g_free);
 	
 	g_free (priv->title);
 	g_free (priv->caption);
@@ -290,8 +290,7 @@ em_folder_selection_button_set_selection_mult (EMFolderSelectionButton *button, 
 	g_return_if_fail (EM_IS_FOLDER_SELECTION_BUTTON (button));
 	
 	if (priv->uris) {
-		g_list_foreach (priv->uris, (GFunc) g_free, NULL);
-		g_list_free (priv->uris);
+		g_list_free_full (priv->uris, (GDestroyNotify) g_free);
 		priv->uris = NULL;
 	}
 	

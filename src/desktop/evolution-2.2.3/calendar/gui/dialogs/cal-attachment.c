@@ -89,8 +89,8 @@ real_changed (CalAttachment *cal_attachment)
 
 
 static void
-class_init (CalAttachmentClass *klass)
-{
+class_init (gpointer g_class, gpointer class_data){
+	CalAttachmentClass *klass = g_class;
 	GObjectClass *object_class;
 	
 	object_class = (GObjectClass*) klass;
@@ -110,8 +110,8 @@ class_init (CalAttachmentClass *klass)
 }
 
 static void
-init (CalAttachment *cal_attachment)
-{
+init (GTypeInstance *instance, gpointer g_class){
+	CalAttachment *cal_attachment = (CalAttachment *) instance;
 	cal_attachment->editor_gui = NULL;
 	cal_attachment->body = NULL;
 	cal_attachment->size = 0;
@@ -121,25 +121,27 @@ init (CalAttachment *cal_attachment)
 GType
 cal_attachment_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 	
-	if (type == 0) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (CalAttachmentClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) class_init,
+			class_init,
 			NULL,
 			NULL,
 			sizeof (CalAttachment),
 			0,
-			(GInstanceInitFunc) init,
+			init,
+			NULL
 		};
 		
-		type = g_type_register_static (G_TYPE_OBJECT, "CalAttachment", &info, 0);
+		GType gtype = g_type_register_static (G_TYPE_OBJECT, "CalAttachment", &info, 0);
+		g_once_init_leave (&type, gtype);
 	}
 	
-	return type;
+	return (GType) type;
 }
 
 /**
@@ -476,7 +478,7 @@ cal_attachment_edit (CalAttachment *attachment, GtkWidget *parent)
 				      disposition && !g_ascii_strcasecmp (disposition, "inline"));
 	
 	connect_widget (editor_gui, "dialog", "response", (GCallback)response_cb, dialog_data);
-#warning "signal connect while alive"	
+	/* FIXME: signal connect while alive */
 	/* make sure that when the composer gets hidden/closed that our windows also close */
 	parent = gtk_widget_get_toplevel (parent);
 	gtk_signal_connect_while_alive (GTK_OBJECT (parent), "destroy", (GCallback)close_cb, dialog_data,

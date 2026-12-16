@@ -209,7 +209,7 @@ pipe_to_sa_full (CamelMimeMessage *msg, const char *in, char **argv, int rv_err,
 		
 		camel_stream_write_to_stream (stream, (CamelStream *) memstream);
 		camel_object_unref (stream);
-		g_byte_array_append (output_buffer, "", 1);
+		g_byte_array_append (output_buffer, (const guint8 *) "", 1);
 
 		d(printf ("child process output: %s len: %d\n", output_buffer->data, output_buffer->len));
 	}
@@ -571,7 +571,7 @@ em_junk_sa_check_junk (CamelMimeMessage *msg)
 
 	rv = pipe_to_sa_full (msg, NULL, argv, 0, 1, out) != 0;
 
-	if (!rv && out && !strcmp (out->data, "0/0\n")) {
+	if (!rv && out && !strcmp ((const char*) out->data, "0/0\n")) {
 		/* an error occured */
 		if (em_junk_sa_respawn_spamd ()) {
 			g_byte_array_set_size (out, 0);

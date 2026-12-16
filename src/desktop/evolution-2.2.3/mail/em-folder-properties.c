@@ -211,10 +211,10 @@ emfp_get_folder_item(EConfig *ec, EConfigItem *item, struct _GtkWidget *parent, 
 #define EMFP_FOLDER_SECTION (2)
 
 static EMConfigItem emfp_items[] = {
-	{ E_CONFIG_BOOK,  "", NULL },
-	{ E_CONFIG_PAGE, "00.general", N_("General") },
-	{ E_CONFIG_SECTION, "00.general/00.folder", NULL /* set by code */ },
-	{ E_CONFIG_ITEM, "00.general/00.folder/00.info", NULL, emfp_get_folder_item },
+	{ E_CONFIG_BOOK,  "", NULL, NULL, NULL },
+	{ E_CONFIG_PAGE, "00.general", N_("General"), NULL, NULL },
+	{ E_CONFIG_SECTION, "00.general/00.folder", NULL /* set by code */, NULL, NULL },
+	{ E_CONFIG_ITEM, "00.general/00.folder/00.info", NULL, emfp_get_folder_item, NULL },
 };
 
 static void
@@ -295,7 +295,7 @@ emfp_dialog_got_folder (char *uri, CamelFolder *folder, void *data)
 	ec = em_config_new(E_CONFIG_BOOK, "org.gnome.evolution.mail.folderConfig");
 	prop_data->config = ec;
 	l = NULL;
-	for (i=0;i<sizeof(emfp_items)/sizeof(emfp_items[0]);i++)
+	for (i=0;i<(gint32)(sizeof(emfp_items)/sizeof(emfp_items[0]));i++)
 		l = g_slist_prepend(l, &emfp_items[i]);
 	e_config_add_items((EConfig *)ec, l, emfp_commit, NULL, emfp_free, prop_data);
 

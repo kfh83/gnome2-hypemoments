@@ -70,8 +70,8 @@ struct _EMConfigPrivate {
 };
 
 static void
-emp_init(GObject *o)
-{
+emp_init(GTypeInstance *instance, gpointer g_class){
+	GObject *o = (GObject *) instance;
 	EMConfig *emp = (EMConfig *)o;
 
 	emp->priv = g_malloc0(sizeof(*emp->priv));
@@ -165,8 +165,8 @@ emp_set_target(EConfig *ep, EConfigTarget *t)
 }
 
 static void
-emp_class_init(GObjectClass *klass)
-{
+emp_class_init(gpointer g_class, gpointer class_data){
+	GObjectClass *klass = g_class;
 	klass->finalize = emp_finalise;
 	((EConfigClass *)klass)->set_target = emp_set_target;
 	((EConfigClass *)klass)->target_free = emp_target_free;
@@ -175,19 +175,20 @@ emp_class_init(GObjectClass *klass)
 GType
 em_config_get_type(void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (type == 0) {
+	if (g_once_init_enter(&type)) {
 		static const GTypeInfo info = {
 			sizeof(EMConfigClass),
 			NULL, NULL,
-			(GClassInitFunc)emp_class_init,
+			emp_class_init,
 			NULL, NULL,
 			sizeof(EMConfig), 0,
-			(GInstanceInitFunc)emp_init
+			emp_init,
+			NULL
 		};
 		emp_parent = g_type_class_ref(e_config_get_type());
-		type = g_type_register_static(e_config_get_type(), "EMConfig", &info, 0);
+		g_once_init_leave(&type, g_type_register_static(e_config_get_type(), "EMConfig", &info, 0));
 	}
 
 	return type;
@@ -289,8 +290,8 @@ emph_finalise(GObject *o)
 }
 
 static void
-emph_class_init(EPluginHookClass *klass)
-{
+emph_class_init(gpointer g_class, gpointer class_data){
+	EPluginHookClass *klass = g_class;
 	int i;
 
 	((GObjectClass *)klass)->finalize = emph_finalise;
@@ -305,17 +306,17 @@ emph_class_init(EPluginHookClass *klass)
 GType
 em_config_hook_get_type(void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter(&type)) {
 		static const GTypeInfo info = {
-			sizeof(EMConfigHookClass), NULL, NULL, (GClassInitFunc) emph_class_init, NULL, NULL,
-			sizeof(EMConfigHook), 0, (GInstanceInitFunc) NULL,
+			sizeof(EMConfigHookClass), NULL, NULL, emph_class_init, NULL, NULL,
+			sizeof(EMConfigHook), 0, (GInstanceInitFunc) NULL, NULL
 		};
 
 		emph_parent_class = g_type_class_ref(e_config_hook_get_type());
-		type = g_type_register_static(e_config_hook_get_type(), "EMConfigHook", &info, 0);
+		g_once_init_leave(&type, g_type_register_static(e_config_hook_get_type(), "EMConfigHook", &info, 0));
 	}
-	
+
 	return type;
 }

@@ -76,7 +76,7 @@
 typedef struct {
 	EvolutionIntelligentImporter *ii;
 
-	GMutex *status_lock;
+	GMutex status_lock;
 	char *status_what;
 	int status_pc;
 	int status_timeout_id;
@@ -97,7 +97,7 @@ typedef struct {
 } PineImporter;
 
 static void
-pine_importer_response(GtkWidget *w, guint button, void *data)
+pine_importer_response(GtkWidget *w, gint button, void *data)
 {
 	PineImporter *importer = data;
 
@@ -222,8 +222,7 @@ import_contact(EBook *book, char *line)
 				g_object_unref(d);
 			}
 			e_contact_set_attributes(card, E_CONTACT_EMAIL, list);
-			g_list_foreach(list, (GFunc)e_vcard_attribute_free, NULL);
-			g_list_free(list);
+			g_list_free_full (list, (GDestroyNotify) e_vcard_attribute_free);
 			g_strfreev(addrs);
 			e_contact_set(card, E_CONTACT_IS_LIST, GINT_TO_POINTER(TRUE));
 		} else {
@@ -381,11 +380,11 @@ pine_status(CamelOperation *op, const char *what, int pc, void *data)
 	else if (pc == CAMEL_OPERATION_END)
 		pc = 100;
 
-	g_mutex_lock(importer->status_lock);
+	g_mutex_lock(&importer->status_lock);
 	g_free(importer->status_what);
 	importer->status_what = g_strdup(what);
 	importer->status_pc = pc;
-	g_mutex_unlock(importer->status_lock);
+	g_mutex_unlock(&importer->status_lock);
 }
 
 static gboolean
@@ -398,11 +397,11 @@ pine_status_timeout(void *data)
 	if (!importer->status_what)
 		return TRUE;
 
-	g_mutex_lock(importer->status_lock);
+	g_mutex_lock(&importer->status_lock);
 	what = importer->status_what;
 	importer->status_what = NULL;
 	pc = importer->status_pc;
-	g_mutex_unlock(importer->status_lock);
+	g_mutex_unlock(&importer->status_lock);
 
 	gtk_progress_bar_set_fraction((GtkProgressBar *)importer->progressbar, (gfloat)(pc/100.0));
 	gtk_progress_bar_set_text((GtkProgressBar *)importer->progressbar, what);
@@ -446,7 +445,7 @@ pine_destroy_cb (PineImporter *importer, GtkObject *object)
 	if (importer->status_timeout_id)
 		g_source_remove(importer->status_timeout_id);
 	g_free(importer->status_what);
-	g_mutex_free(importer->status_lock);
+	g_mutex_clear(&importer->status_lock);
 
 	if (importer->dialog)
 		gtk_widget_destroy(importer->dialog);
@@ -499,7 +498,7 @@ pine_intelligent_importer_new(void)
 			   "Would you like to import them into Evolution?");
 
 	pine = g_new0 (PineImporter, 1);
-	pine->status_lock = g_mutex_new();
+	g_mutex_init(&pine->status_lock);
 	pine_restore_settings(pine);
 	importer = evolution_intelligent_importer_new (pine_can_import,
 						       pine_create_structure,

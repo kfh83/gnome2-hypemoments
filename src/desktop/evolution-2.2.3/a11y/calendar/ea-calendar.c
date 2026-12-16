@@ -153,7 +153,7 @@ ea_calendar_focus_watcher (GSignalInvocationHint *ihint,
 					return TRUE;
 
 			}
-			atk_focus_tracker_notify (ea_event);
+			atk_object_notify_state_change (ea_event, ATK_STATE_FOCUSED, TRUE);
 		}
 	}
 	else if (E_IS_DAY_VIEW (object)) {
@@ -177,7 +177,7 @@ ea_calendar_focus_watcher (GSignalInvocationHint *ihint,
 #ifdef ACC_DEBUG
 			printf ("EvoAcc: focus notify on day main item %p\n", (void *)object);
 #endif
-			atk_focus_tracker_notify (ea_event);
+			atk_object_notify_state_change (ea_event, ATK_STATE_FOCUSED, TRUE);
 		}
 	} else if (E_IS_WEEK_VIEW (object)) {
 		EWeekView *week_view = E_WEEK_VIEW (object);
@@ -200,7 +200,7 @@ ea_calendar_focus_watcher (GSignalInvocationHint *ihint,
 #ifdef ACC_DEBUG
 			printf ("EvoAcc: focus notify on week main item %p\n", (void *)object);
 #endif
-			atk_focus_tracker_notify (ea_event);
+			atk_object_notify_state_change (ea_event, ATK_STATE_FOCUSED, TRUE);
 		}
 	}
 	return TRUE;

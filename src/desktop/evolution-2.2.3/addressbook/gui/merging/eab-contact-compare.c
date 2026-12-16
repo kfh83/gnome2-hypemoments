@@ -321,7 +321,7 @@ eab_contact_compare_name (EContact *contact1, EContact *contact2)
 {
 	EContactName *a, *b;
 	gint matches=0, possible=0;
-	gboolean given_match = FALSE, additional_match = FALSE, family_match = FALSE;
+	gboolean family_match = FALSE;
 
 	g_return_val_if_fail (E_IS_CONTACT (contact1), EAB_CONTACT_MATCH_NOT_APPLICABLE);
 	g_return_val_if_fail (E_IS_CONTACT (contact2), EAB_CONTACT_MATCH_NOT_APPLICABLE);
@@ -339,7 +339,6 @@ eab_contact_compare_name (EContact *contact1, EContact *contact2)
 		++possible;
 		if (name_fragment_match_with_synonyms (a->given, b->given, FALSE /* both inputs are complete */)) {
 			++matches;
-			given_match = TRUE;
 		}
 	}
 
@@ -347,7 +346,6 @@ eab_contact_compare_name (EContact *contact1, EContact *contact2)
 		++possible;
 		if (name_fragment_match_with_synonyms (a->additional, b->additional, FALSE /* both inputs are complete */)) {
 			++matches;
-			additional_match = TRUE;
 		}
 	}
 
@@ -491,11 +489,8 @@ eab_contact_compare_email (EContact *contact1, EContact *contact2)
 	contact2_email = e_contact_get (contact2, E_CONTACT_EMAIL);
 
 	if (contact1_email == NULL || contact2_email == NULL) {
-		g_list_foreach (contact1_email, (GFunc)g_free, NULL);
-		g_list_free (contact1_email);
-
-		g_list_foreach (contact2_email, (GFunc)g_free, NULL);
-		g_list_free (contact2_email);
+		g_list_free_full (contact1_email, g_free);
+		g_list_free_full (contact2_email, g_free);
 		return EAB_CONTACT_MATCH_NOT_APPLICABLE;
 	}
 
@@ -519,11 +514,8 @@ eab_contact_compare_email (EContact *contact1, EContact *contact2)
 		i1 = i1->next;
 	}
 
-	g_list_foreach (contact1_email, (GFunc)g_free, NULL);
-	g_list_free (contact1_email);
-
-	g_list_foreach (contact2_email, (GFunc)g_free, NULL);
-	g_list_free (contact2_email);
+	g_list_free_full (contact1_email, g_free);
+	g_list_free_full (contact2_email, g_free);
 
 	return match;
 }
@@ -585,8 +577,7 @@ match_search_info_free (MatchSearchInfo *info)
 
 		/* This should already have been deallocated, but just in case... */
 		if (info->avoid) {
-			g_list_foreach (info->avoid, (GFunc) g_object_unref, NULL);
-			g_list_free (info->avoid);
+			g_list_free_full (info->avoid, g_object_unref);
 			info->avoid = NULL;
 		}
 
@@ -656,7 +647,7 @@ query_cb (EBook *book, EBookStatus status, GList *contacts, gpointer closure)
 
 #define MAX_QUERY_PARTS 10
 static void
-use_common_book_cb (EBook *book, gpointer closure)
+use_common_book_cb (EBook *book, EBookStatus status, gpointer closure)
 {
 	MatchSearchInfo *info = (MatchSearchInfo *) closure;
 	EContact *contact = info->contact;
@@ -668,7 +659,7 @@ use_common_book_cb (EBook *book, gpointer closure)
 	EBookQuery *query = NULL;
 	int i;
 
-	if (book == NULL) {
+	if (status != E_BOOK_ERROR_OK || book == NULL) {
 		info->cb (info->contact, NULL, EAB_CONTACT_MATCH_NONE, info->closure);
 		match_search_info_free (info);
 		return;
@@ -713,8 +704,7 @@ use_common_book_cb (EBook *book, gpointer closure)
 			}
 		}
 	}
-	g_list_foreach (contact_email, (GFunc)g_free, NULL);
-	g_list_free (contact_email);
+	g_list_free_full (contact_email, g_free);
 	
 	
 	/* Build up our full query from the parts. */
@@ -760,7 +750,7 @@ eab_contact_locate_match (EContact *contact, EABContactMatchQueryCallback cb, gp
 	info->closure = closure;
 	info->avoid = NULL;
 
-	addressbook_load_default_book ((EBookCallback) use_common_book_cb, info);
+	addressbook_load_default_book (use_common_book_cb, info);
 }
 
 /**
@@ -778,6 +768,7 @@ void
 eab_contact_locate_match_full (EBook *book, EContact *contact, GList *avoid, EABContactMatchQueryCallback cb, gpointer closure)
 {
 	MatchSearchInfo *info;
+	GList *l;
 
 	g_return_if_fail (contact && E_IS_CONTACT (contact));
 	g_return_if_fail (cb != NULL);
@@ -788,11 +779,12 @@ eab_contact_locate_match_full (EBook *book, EContact *contact, GList *avoid, EAB
 	info->cb = cb;
 	info->closure = closure;
 	info->avoid = g_list_copy (avoid);
-	g_list_foreach (info->avoid, (GFunc) g_object_ref, NULL);
+	for (l = info->avoid; l; l = l->next)
+		g_object_ref (l->data);
 
 	if (book)
-		use_common_book_cb (book, info);
+		use_common_book_cb (book, E_BOOK_ERROR_OK, info);
 	else
-		addressbook_load_default_book ((EBookCallback) use_common_book_cb, info);
+		addressbook_load_default_book (use_common_book_cb, info);
 }
 

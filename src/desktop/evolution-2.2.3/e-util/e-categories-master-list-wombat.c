@@ -115,8 +115,9 @@ ecmlw_dispose (GObject *object)
 
 
 static void
-ecmlw_class_init (GObjectClass *object_class)
+ecmlw_class_init (gpointer g_class, gpointer class_data)
 {
+	GObjectClass *object_class = g_class;
 	ECategoriesMasterListClass *ecml_class = E_CATEGORIES_MASTER_LIST_CLASS(object_class);
 
 	parent_class          = g_type_class_ref (PARENT_TYPE);
@@ -137,8 +138,9 @@ property_change_cb (EConfigListener   *listener,
 }
 
 static void
-ecmlw_init (ECategoriesMasterListWombat *ecmlw)
+ecmlw_init (GTypeInstance *instance, gpointer g_class)
 {
+	ECategoriesMasterListWombat *ecmlw = (ECategoriesMasterListWombat *) instance;
 	ecmlw->priv = g_new (ECategoriesMasterListWombatPriv, 1);
 	ecmlw->priv->listener = e_config_listener_new ();
 
@@ -162,12 +164,13 @@ e_categories_master_list_wombat_get_type (void)
 			sizeof (ECategoriesMasterListWombatClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) ecmlw_class_init,
+			ecmlw_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (ECategoriesMasterListWombat),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) ecmlw_init,
+			ecmlw_init,
+			NULL
 		};
 
 		type = g_type_register_static (PARENT_TYPE, "ECategoriesMasterListWombat", &info, 0);

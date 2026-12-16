@@ -166,7 +166,7 @@ ignore_tag(const char *tag)
 {
 	char *t = alloca(strlen(tag)+1), c, *out;
 	const char *in;
-	int i;
+	gsize i;
 
 	/* we could use a aho-corasick matcher here too ... but we wont */
 
@@ -223,25 +223,6 @@ struct _trie {
 	EMemChunk *state_chunks;
 	EMemChunk *match_chunks;
 };
-
-static void 
-dump_trie(struct _state *s, int d)
-{
-	char *p = alloca(d*2+1);
-	struct _match *m;
-
-	memset(p, ' ', d*2);
-	p[d*2]=0;
-	
-	printf("%s[state] %p: %d  fail->%p\n", p, s, s->final, s->fail);
-	m = s->matches;
-	while (m) {
-		printf(" %s'%c' -> %p\n", p, m->ch, m->match);
-		if (m->match)
-			dump_trie(m->match, d+1);
-		m = m->next;
-	}
-}
 
 /* This builds an Aho-Corasick search trie for a set of utf8 words */
 /* See
@@ -403,7 +384,7 @@ struct _submatch {
 struct _searcher {
 	struct _trie *t;
 
-	char *(*next_token)();	/* callbacks for more tokens */
+	char *(*next_token)(void *);	/* callbacks for more tokens */
 	void *next_data;
 
 	int words;		/* how many words */
@@ -432,7 +413,7 @@ struct _searcher {
 };
 
 static void
-searcher_set_tokenfunc(struct _searcher *s, char *(*next)(), void *data)
+searcher_set_tokenfunc(struct _searcher *s, char *(*next)(void *), void *data)
 {
 	s->next_token = next;
 	s->next_data = data;
@@ -543,7 +524,7 @@ output_token(struct _searcher *s, struct _token *token)
 }
 
 static struct _token *
-find_token(struct _searcher *s, int start)
+find_token(struct _searcher *s, unsigned int start)
 {
 	register struct _token *token;
 
@@ -640,7 +621,7 @@ output_subpending(struct _searcher *s)
 
 /* returns true if a merge took place */
 static int
-merge_subpending(struct _searcher *s, int offstart, int offend)
+merge_subpending(struct _searcher *s, unsigned int offstart, unsigned int offend)
 {
 	int i;
 
@@ -654,7 +635,7 @@ merge_subpending(struct _searcher *s, int offstart, int offend)
 				if (offstart < s->submatches[i].offstart)
 					s->submatches[i].offstart = offstart;
 				s->submatches[i].offend = offend;
-				if (s->submatchp > i)
+				if (s->submatchp > (unsigned int)i)
 					s->submatchp = i+1;
 			}
 		}
@@ -665,10 +646,10 @@ merge_subpending(struct _searcher *s, int offstart, int offend)
 }
 
 static void
-push_subpending(struct _searcher *s, int offstart, int offend)
+push_subpending(struct _searcher *s, unsigned int offstart, unsigned int offend)
 {
 	/* This is really an assertion, we just ignore the last pending match instead of crashing though */
-	if (s->submatchp >= s->words) {
+	if (s->submatchp >= (unsigned int)s->words) {
 		d(printf("ERROR: submatch pending stack overflow\n"));
 		s->submatchp = s->words-1;
 	}
@@ -693,7 +674,7 @@ static void
 flush_extra(struct _searcher *s)
 {
 	unsigned int start;
-	int i;
+	guint i;
 	struct _token *starttoken, *token;
 
 	/* find earliest char that can be in contention */
@@ -721,7 +702,7 @@ searcher_next_token(struct _searcher *s)
 	struct _trie *t = s->t;
 	struct _state *q = s->state;
 	struct _match *m = NULL;
-	int offstart, offend;
+	unsigned int offstart, offend;
 	guint32 c;
 
 	while (e_dlist_empty(&s->output)) {
@@ -897,7 +878,7 @@ search_info_add_string(struct _search_info *si, const char *s)
 static void
 search_info_clear(struct _search_info *si)
 {
-	int i;
+	guint i;
 
 	for (i=0;i<si->strv->len;i++)
 		g_free(si->strv->pdata[i]);
@@ -908,7 +889,7 @@ search_info_clear(struct _search_info *si)
 static void
 search_info_free(struct _search_info *si)
 {
-	int i;
+	guint i;
 
 	for (i=0;i<si->strv->len;i++)
 		g_free(si->strv->pdata[i]);
@@ -922,7 +903,7 @@ static struct _search_info *
 search_info_clone(struct _search_info *si)
 {
 	struct _search_info *out;
-	int i;
+	guint i;
 
 	out = search_info_new();
 	for (i=0;i<si->strv->len;i++)
@@ -987,8 +968,8 @@ e_searching_tokenizer_finalise (GObject *obj)
 }
 
 static void
-e_searching_tokenizer_class_init (ESearchingTokenizerClass *klass)
-{
+e_searching_tokenizer_class_init (gpointer g_class, gpointer class_data){
+	ESearchingTokenizerClass *klass = g_class;
 	GObjectClass *obj_class = (GObjectClass *) klass;
 	HTMLTokenizerClass *tok_class = HTML_TOKENIZER_CLASS (klass);
 	
@@ -1016,8 +997,8 @@ e_searching_tokenizer_class_init (ESearchingTokenizerClass *klass)
 }
 
 static void
-e_searching_tokenizer_init (ESearchingTokenizer *st)
-{
+e_searching_tokenizer_init (GTypeInstance *instance, gpointer g_class){
+	ESearchingTokenizer *st = (ESearchingTokenizer *) instance;
 	struct _ESearchingTokenizerPrivate *p;
 
 	p = st->priv = g_new0 (struct _ESearchingTokenizerPrivate, 1);
@@ -1034,22 +1015,23 @@ e_searching_tokenizer_init (ESearchingTokenizer *st)
 GType
 e_searching_tokenizer_get_type (void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (ESearchingTokenizerClass),
 			NULL, NULL,
-			(GClassInitFunc) e_searching_tokenizer_class_init,
+			e_searching_tokenizer_class_init,
 			NULL, NULL,
 			sizeof (ESearchingTokenizer),
 			0,
-			(GInstanceInitFunc) e_searching_tokenizer_init,
+			e_searching_tokenizer_init,
+			NULL
 		};
-		
-		type = g_type_register_static (HTML_TYPE_TOKENIZER, "ESearchingTokenizer", &info, 0);
+
+		g_once_init_leave (&type, g_type_register_static (HTML_TYPE_TOKENIZER, "ESearchingTokenizer", &info, 0));
 	}
-	
+
 	return type;
 }
 
@@ -1063,8 +1045,9 @@ e_searching_tokenizer_new (void)
 
 /* blah blah the htmltokeniser doesn't like being asked
    for a token if it doens't hvae any! */
-static char *get_token(HTMLTokenizer *t)
+static char *get_token(void *data)
 {
+	HTMLTokenizer *t = data;
 	HTMLTokenizerClass *klass = HTML_TOKENIZER_CLASS (parent_class);
 	
 	return klass->has_more(t) ? klass->next_token(t) : NULL;

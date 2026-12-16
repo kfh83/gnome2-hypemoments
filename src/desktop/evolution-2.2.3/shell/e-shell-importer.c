@@ -132,8 +132,8 @@ typedef struct _SelectedImporterData{
 /*#define IMPORTER_DEBUG*/
 
 #ifdef IMPORTER_DEBUG
-#define IN g_print ("=====> %s (%d)\n", G_GNUC_FUNCTION, __LINE__)
-#define OUT g_print ("<==== %s (%d)\n", G_GNUC_FUNCTION, __LINE__)
+#define IN g_print ("=====> %s (%d)\n", G_STRFUNC, __LINE__)
+#define OUT g_print ("<==== %s (%d)\n", G_STRFUNC, __LINE__)
 #else
 #define IN
 #define OUT
@@ -171,7 +171,7 @@ static GtkWidget *
 create_help (const char *name)
 {
 	GtkWidget *label;
-	int i;
+	gsize i;
 
 	for (i = 0; i < num_info; i++) {
 		if (!strcmp (name, info[i].name))
@@ -385,7 +385,8 @@ get_iid_for_filetype (const char *filename, char **ret_iid)
 	Bonobo_ServerInfoList *info_list;
 	CORBA_Environment ev;
 	GList *can_handle = NULL;
-	int i, len = 0;
+	CORBA_unsigned_long i;
+	int len = 0;
 
 	CORBA_exception_init (&ev);
 	info_list = bonobo_activation_query (IMPORTER_REPO_ID_QUERY, NULL, &ev);
@@ -575,7 +576,7 @@ create_plugin_menu (ImportData *data)
 {
 	Bonobo_ServerInfoList *info_list;
 	CORBA_Environment ev;
-	int i;
+	guint i;
 	GtkWidget *menu;
 	GtkWidget *item;
 
@@ -727,7 +728,7 @@ get_intelligent_importers (void)
 	Bonobo_ServerInfoList *info_list;
 	GList *iids_ret = NULL;
 	CORBA_Environment ev;
-	int i;
+	guint i;
 
 	CORBA_exception_init (&ev);
 	info_list = bonobo_activation_query (IMPORTER_INTEL_REPO_ID_QUERY, NULL, &ev);

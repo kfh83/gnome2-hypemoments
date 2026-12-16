@@ -197,7 +197,7 @@ e_dialog_set_transient_for (GtkWindow *dialog,
 static void
 dialog_realized (GtkWindow *dialog, gpointer xid)
 {
-	e_dialog_set_transient_for_xid (dialog, (GdkNativeWindow)xid);
+	e_dialog_set_transient_for_xid (dialog, (GdkNativeWindow) GPOINTER_TO_UINT (xid));
 }
 
 /**
@@ -222,7 +222,7 @@ e_dialog_set_transient_for_xid (GtkWindow *dialog,
 	if (!GTK_WIDGET_REALIZED (dialog)) {
 		g_signal_connect (dialog, "realize",
 				  G_CALLBACK (dialog_realized),
-				  (gpointer) xid);
+				  GUINT_TO_POINTER (xid));
 		return;
 	}
 
@@ -294,7 +294,10 @@ char *
 e_file_dialog_save (const char *title)
 {
 	GtkWidget *selection;
-	char *path, *filename = NULL;
+	char *filename = NULL;
+#ifndef USE_GTKFILECHOOSER
+	char *path;
+#endif
 
 #ifdef USE_GTKFILECHOOSER
 	selection = gtk_file_chooser_dialog_new (title,

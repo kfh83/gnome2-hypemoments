@@ -50,8 +50,8 @@
 #include "e-contact-list-editor-marshal.h"
 #include "eab-contact-merging.h"
 
-static void e_contact_list_editor_init		(EContactListEditor		 *editor);
-static void e_contact_list_editor_class_init	(EContactListEditorClass	 *klass);
+static void e_contact_list_editor_init		(GTypeInstance *instance, gpointer g_class);
+static void e_contact_list_editor_class_init	(gpointer g_class, gpointer class_data);
 static void e_contact_list_editor_set_property (GObject *object, guint prop_id, const GValue *value, GParamSpec *pspec);
 static void e_contact_list_editor_get_property (GObject *object, guint prop_id, GValue *value, GParamSpec *pspec);
 static void e_contact_list_editor_dispose (GObject *object);
@@ -115,22 +115,24 @@ enum {
 GType
 e_contact_list_editor_get_type (void)
 {
-	static GType cle_type = 0;
+	static gsize cle_type = 0;
 
-	if (!cle_type) {
+	if (g_once_init_enter (&cle_type)) {
 		static const GTypeInfo cle_info =  {
 			sizeof (EContactListEditorClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) e_contact_list_editor_class_init,
+			e_contact_list_editor_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (EContactListEditor),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) e_contact_list_editor_init,
+			e_contact_list_editor_init,
+			NULL
 		};
 
-		cle_type = g_type_register_static (EAB_TYPE_EDITOR, "EContactListEditor", &cle_info, 0);
+		GType type = g_type_register_static (EAB_TYPE_EDITOR, "EContactListEditor", &cle_info, 0);
+		g_once_init_leave (&cle_type, type);
 	}
 
 	return cle_type;
@@ -138,8 +140,9 @@ e_contact_list_editor_get_type (void)
 
 
 static void
-e_contact_list_editor_class_init (EContactListEditorClass *klass)
+e_contact_list_editor_class_init (gpointer g_class, gpointer class_data)
 {
+	EContactListEditorClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	EABEditorClass *editor_class = EAB_EDITOR_CLASS (klass);
 
@@ -187,8 +190,9 @@ e_contact_list_editor_class_init (EContactListEditorClass *klass)
 }
 
 static void
-e_contact_list_editor_init (EContactListEditor *editor)
+e_contact_list_editor_init (GTypeInstance *instance, gpointer g_class)
 {
+	EContactListEditor *editor = E_CONTACT_LIST_EDITOR (instance);
 	GladeXML *gui;
 	GList *icon_list;
 
@@ -275,8 +279,7 @@ e_contact_list_editor_init (EContactListEditor *editor)
 	icon_list = e_icon_factory_get_icon_list ("stock_contact-list");
 	if (icon_list) {
 		gtk_window_set_icon_list (GTK_WINDOW (editor->app), icon_list);
-		g_list_foreach (icon_list, (GFunc) g_object_unref, NULL);
-		g_list_free (icon_list);
+		g_list_free_full (icon_list, g_object_unref);
 	}
 
 	gtk_widget_show_all (editor->app);
@@ -934,7 +937,7 @@ table_drag_data_received_cb (ETable *table, int row, int col,
 
 	if (!strcmp (target_type, VCARD_TYPE)) {
 
-		GList *contact_list = eab_contact_list_from_string (selection_data->data);
+		GList *contact_list = eab_contact_list_from_string ((const char*) selection_data->data);
 		GList *c;
 
 		if (contact_list)
@@ -951,8 +954,7 @@ table_drag_data_received_cb (ETable *table, int row, int col,
 				changed = TRUE;
 			}
 		}
-		g_list_foreach (contact_list, (GFunc)g_object_unref, NULL);
-		g_list_free (contact_list);
+		g_list_free_full (contact_list, g_object_unref);
 
 		/* Skip to the end of the list */
 		if (adj->upper - adj->lower > adj->page_size)
@@ -1036,22 +1038,19 @@ fill_in_info(EContactListEditor *editor)
 {
 	if (editor->contact) {
 		EContactPhoto *photo;
-		char *file_as;
+		const char *file_as;
 		gboolean show_addresses = FALSE;
-		gboolean is_evolution_list = FALSE;
 		GList *email_list;
 		GList *iter;
 
 		file_as = e_contact_get_const (editor->contact, E_CONTACT_FILE_AS);
 		email_list = e_contact_get_attributes (editor->contact, E_CONTACT_EMAIL);
-		is_evolution_list = GPOINTER_TO_INT (e_contact_get (editor->contact, E_CONTACT_IS_LIST));
 		show_addresses = GPOINTER_TO_INT (e_contact_get (editor->contact, E_CONTACT_LIST_SHOW_ADDRESSES));
 
 		gtk_editable_delete_text (GTK_EDITABLE (editor->list_name_entry), 0, -1);
 		if (file_as) {
 			int position = 0;
 			gtk_editable_insert_text (GTK_EDITABLE (editor->list_name_entry), file_as, strlen (file_as), &position);
-			g_free (file_as);
 		}
 
 		gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON(editor->visible_addrs_checkbutton), !show_addresses);
@@ -1106,7 +1105,8 @@ fill_in_info(EContactListEditor *editor)
 			e_contact_list_model_add_destination (E_CONTACT_LIST_MODEL (editor->model), list_dest);
 		}
 
-		g_list_foreach (email_list, (GFunc) e_vcard_attribute_free, NULL);
+		for (iter = email_list; iter; iter = iter->next)
+			e_vcard_attribute_free (iter->data);
 		g_list_free (email_list);
 
 		photo = e_contact_get (editor->contact, E_CONTACT_LOGO);

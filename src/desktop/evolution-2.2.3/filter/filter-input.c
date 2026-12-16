@@ -47,8 +47,8 @@ static GtkWidget *get_widget (FilterElement *fe);
 static void build_code (FilterElement *fe, GString *out, struct _FilterPart *ff);
 static void format_sexp (FilterElement *, GString *);
 
-static void filter_input_class_init (FilterInputClass *klass);
-static void filter_input_init (FilterInput *fi);
+static void filter_input_class_init (gpointer g_class, gpointer class_data);
+static void filter_input_init (GTypeInstance *instance, gpointer g_class);
 static void filter_input_finalise (GObject *obj);
 
 
@@ -65,12 +65,13 @@ filter_input_get_type (void)
 			sizeof (FilterInputClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) filter_input_class_init,
+			filter_input_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (FilterInput),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) filter_input_init,
+			filter_input_init,
+			NULL
 		};
 		
 		type = g_type_register_static (FILTER_TYPE_ELEMENT, "FilterInput", &info, 0);
@@ -80,8 +81,9 @@ filter_input_get_type (void)
 }
 
 static void
-filter_input_class_init (FilterInputClass *klass)
+filter_input_class_init (gpointer g_class, gpointer class_data)
 {
+	FilterInputClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	FilterElementClass *fe_class = FILTER_ELEMENT_CLASS (klass);
 	
@@ -101,8 +103,9 @@ filter_input_class_init (FilterInputClass *klass)
 }
 
 static void
-filter_input_init (FilterInput *fi)
+filter_input_init (GTypeInstance *instance, gpointer g_class)
 {
+	FilterInput *fi = (FilterInput *) instance;
 	fi->values = g_list_prepend (NULL, g_strdup (""));
 }
 
@@ -112,8 +115,7 @@ filter_input_finalise (GObject *obj)
 	FilterInput *fi = (FilterInput *) obj;
 	
 	xmlFree (fi->type);
-	g_list_foreach (fi->values, (GFunc)g_free, NULL);
-	g_list_free (fi->values);
+	g_list_free_full (fi->values, g_free);
 	
         G_OBJECT_CLASS (parent_class)->finalize (obj);
 }
@@ -137,7 +139,7 @@ filter_input_new_type_name (const char *type)
 	FilterInput *fi;
 	
 	fi = filter_input_new ();
-	fi->type = xmlStrdup (type);
+	fi->type = (char*) xmlStrdup (BAD_CAST type);
 	
 	d(printf("new type %s = %p\n", type, fi));
 	
@@ -243,18 +245,18 @@ xml_encode (FilterElement *fe)
 	
 	d(printf ("Encoding %s as xml\n", type));
 	
-	value = xmlNewNode (NULL, "value");
-	xmlSetProp (value, "name", fe->name);
-	xmlSetProp (value, "type", type);
+	value = xmlNewNode (NULL, BAD_CAST "value");
+	xmlSetProp (value, BAD_CAST "name", BAD_CAST fe->name);
+	xmlSetProp (value, BAD_CAST "type", BAD_CAST type);
 	l = fi->values;
 	while (l) {
 		xmlNodePtr cur;
 		char *str = l->data;
 		
-                cur = xmlNewChild (value, NULL, type, NULL);
+                cur = xmlNewChild (value, NULL, BAD_CAST type, NULL);
 		
-		str = xmlEncodeEntitiesReentrant (NULL, str);
-		xmlNodeSetContent (cur, str);
+		str = (char*) xmlEncodeEntitiesReentrant (NULL, BAD_CAST str);
+		xmlNodeSetContent (cur, BAD_CAST str);
 		xmlFree (str);
 		
 		l = l->next;
@@ -279,8 +281,8 @@ xml_decode (FilterElement *fe, xmlNodePtr node)
 	g_list_free (fi->values);
 	fi->values = NULL;
 
-	name = xmlGetProp (node, "name");
-	type = xmlGetProp (node, "type");
+	name = (char*) xmlGetProp (node, BAD_CAST "name");
+	type = (char*) xmlGetProp (node, BAD_CAST "type");
 	
 	d(printf("Decoding %s from xml %p\n", type, fe));
 	d(printf ("Name = %s\n", name));
@@ -290,9 +292,9 @@ xml_decode (FilterElement *fe, xmlNodePtr node)
 	fi->type = type;
 	n = node->children;
 	while (n) {
-		if (!strcmp (n->name, type)) {
-			if (!(str = xmlNodeGetContent (n)))
-				str = xmlStrdup ("");
+		if (!strcmp ((const char*) n->name, type)) {
+			if (!(str = (char*) xmlNodeGetContent (n)))
+				str = (char*) xmlStrdup (BAD_CAST "");
 			
 			d(printf ("  '%s'\n", str));
 			fi->values = g_list_append (fi->values, g_strdup (str));

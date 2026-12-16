@@ -44,8 +44,8 @@ static void build_code (FilterRule *, GString * out);
 static void rule_copy  (FilterRule *dest, FilterRule *src);
 static GtkWidget *get_widget (FilterRule * fr, struct _RuleContext *f);
 
-static void filter_rule_class_init (FilterRuleClass *klass);
-static void filter_rule_init (FilterRule *fr);
+static void filter_rule_class_init (gpointer g_class, gpointer class_data);
+static void filter_rule_init (GTypeInstance *instance, gpointer g_class);
 static void filter_rule_finalise (GObject *obj);
 
 #define _PRIVATE(x) (((FilterRule *)(x))->priv)
@@ -73,12 +73,13 @@ filter_rule_get_type ()
 			sizeof (FilterRuleClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) filter_rule_class_init,
+			filter_rule_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (FilterRule),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) filter_rule_init,
+			filter_rule_init,
+			NULL
 		};
 		
 		type = g_type_register_static (G_TYPE_OBJECT, "FilterRule", &info, 0);
@@ -88,8 +89,9 @@ filter_rule_get_type ()
 }
 
 static void
-filter_rule_class_init (FilterRuleClass *klass)
+filter_rule_class_init (gpointer g_class, gpointer class_data)
 {
+	FilterRuleClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	
 	parent_class = g_type_class_ref (G_TYPE_OBJECT);
@@ -118,8 +120,9 @@ filter_rule_class_init (FilterRuleClass *klass)
 }
 
 static void
-filter_rule_init (FilterRule *fr)
+filter_rule_init (GTypeInstance *instance, gpointer g_class)
 {
+	FilterRule *fr = (FilterRule *) instance;
 	fr->priv = g_malloc0 (sizeof (*fr->priv));
 }
 
@@ -130,8 +133,7 @@ filter_rule_finalise (GObject *obj)
 	
 	g_free (fr->name);
 	g_free (fr->source);
-	g_list_foreach (fr->parts, (GFunc)g_object_unref, NULL);
-	g_list_free (fr->parts);
+	g_list_free_full (fr->parts, g_object_unref);
 	
 	g_free (fr->priv);
 	
@@ -258,7 +260,7 @@ static int
 rule_eq (FilterRule *fr, FilterRule *cm)
 {
 	return fr->grouping == cm->grouping
-		&& fr->threading == fr->threading
+		&& fr->threading == cm->threading
 		&& ((fr->name && cm->name && strcmp (fr->name, cm->name) == 0)
 		     || (fr->name == NULL && cm->name == NULL))
 		&& ((fr->source && cm->source && strcmp (fr->source, cm->source) == 0)
@@ -280,13 +282,13 @@ xml_encode (FilterRule *fr)
 	xmlNodePtr node, set, work;
 	GList *l;
 	
-	node = xmlNewNode (NULL, "rule");
+	node = xmlNewNode (NULL, BAD_CAST "rule");
 	switch (fr->grouping) {
 	case FILTER_GROUP_ALL:
-		xmlSetProp (node, "grouping", "all");
+		xmlSetProp (node, BAD_CAST "grouping", BAD_CAST "all");
 		break;
 	case FILTER_GROUP_ANY:
-		xmlSetProp (node, "grouping", "any");
+		xmlSetProp (node, BAD_CAST "grouping", BAD_CAST "any");
 		break;
 	}
 
@@ -294,30 +296,30 @@ xml_encode (FilterRule *fr)
 	case FILTER_THREAD_NONE:
 		break;
 	case FILTER_THREAD_ALL:
-		xmlSetProp(node, "threading", "all");
+		xmlSetProp(node, BAD_CAST "threading", BAD_CAST "all");
 		break;
 	case FILTER_THREAD_REPLIES:
-		xmlSetProp(node, "threading", "replies");
+		xmlSetProp(node, BAD_CAST "threading", BAD_CAST "replies");
 		break;
 	case FILTER_THREAD_REPLIES_PARENTS:
-		xmlSetProp(node, "threading", "replies_parents");
+		xmlSetProp(node, BAD_CAST "threading", BAD_CAST "replies_parents");
 		break;
 	}
 
 	if (fr->source) {
-		xmlSetProp (node, "source", fr->source);
+		xmlSetProp (node, BAD_CAST "source", BAD_CAST fr->source);
 	} else {
 		/* set to the default filter type */
-		xmlSetProp (node, "source", "incoming");
+		xmlSetProp (node, BAD_CAST "source", BAD_CAST "incoming");
 	}
 	
 	if (fr->name) {
-		work = xmlNewNode (NULL, "title");
-		xmlNodeSetContent (work, fr->name);
+		work = xmlNewNode (NULL, BAD_CAST "title");
+		xmlNodeSetContent (work, BAD_CAST fr->name);
 		xmlAddChild (node, work);
 	}
 	
-	set = xmlNewNode (NULL, "partset");
+	set = xmlNewNode (NULL, BAD_CAST "partset");
 	xmlAddChild (node, set);
 	l = fr->parts;
 	while (l) {
@@ -338,8 +340,8 @@ load_set (xmlNodePtr node, FilterRule *fr, RuleContext *f)
 	
 	work = node->children;
 	while (work) {
-		if (!strcmp (work->name, "part")) {
-			rulename = xmlGetProp (work, "name");
+		if (!strcmp ((const char*) work->name, "part")) {
+			rulename = (char*) xmlGetProp (work, BAD_CAST "name");
 			part = rule_context_find_part (f, rulename);
 			if (part) {
 				part = filter_part_clone (part);
@@ -386,7 +388,7 @@ xml_decode (FilterRule *fr, xmlNodePtr node, RuleContext *f)
 		fr->name = NULL;
 	}
 	
-	grouping = xmlGetProp (node, "grouping");
+	grouping = (char*) xmlGetProp (node, BAD_CAST "grouping");
 	if (!strcmp (grouping, "any"))
 		fr->grouping = FILTER_GROUP_ANY;
 	else
@@ -395,7 +397,7 @@ xml_decode (FilterRule *fr, xmlNodePtr node, RuleContext *f)
 
 	fr->threading = FILTER_THREAD_NONE;
 	if (f->flags & RULE_CONTEXT_THREADING
-	    && (grouping = xmlGetProp (node, "threading"))) {
+	    && (grouping = (char*) xmlGetProp (node, BAD_CAST "threading"))) {
 		if (!strcmp(grouping, "all"))
 			fr->threading = FILTER_THREAD_ALL;
 		else if (!strcmp(grouping, "replies"))
@@ -406,7 +408,7 @@ xml_decode (FilterRule *fr, xmlNodePtr node, RuleContext *f)
 	}
 	
 	g_free (fr->source);
-	source = xmlGetProp (node, "source");
+	source = (char*) xmlGetProp (node, BAD_CAST "source");
 	if (source) {
 		fr->source = g_strdup (source);
 		xmlFree (source);
@@ -417,13 +419,13 @@ xml_decode (FilterRule *fr, xmlNodePtr node, RuleContext *f)
 	
 	work = node->children;
 	while (work) {
-		if (!strcmp (work->name, "partset")) {
+		if (!strcmp ((const char*) work->name, "partset")) {
 			load_set (work, fr, f);
-		} else if (!strcmp (work->name, "title") || !strcmp (work->name, "_title")) {
+		} else if (!strcmp ((const char*) work->name, "title") || !strcmp ((const char*) work->name, "_title")) {
 			if (!fr->name) {
 				char *str, *decstr;
 				
-				str = xmlNodeGetContent (work);
+				str = (char*) xmlNodeGetContent (work);
 				decstr = g_strdup (str);
 				if (str)
 					xmlFree (str);
@@ -451,8 +453,7 @@ rule_copy (FilterRule *dest, FilterRule *src)
 	dest->threading = src->threading;
 
 	if (dest->parts) {
-		g_list_foreach (dest->parts, (GFunc) g_object_unref, NULL);
-		g_list_free (dest->parts);
+		g_list_free_full (dest->parts, g_object_unref);
 		dest->parts = NULL;
 	}
 	
@@ -789,7 +790,7 @@ get_widget (FilterRule *fr, struct _RuleContext *f)
 
 	label = gtk_label_new_with_mnemonic (_("_Rule name:"));
 	name = gtk_entry_new ();
-	gtk_label_set_mnemonic_widget (label, name);
+	gtk_label_set_mnemonic_widget (GTK_LABEL (label), name);
 
 	if (!fr->name) {
 		fr->name = g_strdup (_("Untitled"));

@@ -136,9 +136,6 @@ vfolder_setup_do(struct _mail_msg *mm)
 static void
 vfolder_setup_done(struct _mail_msg *mm)
 {
-	struct _setup_msg *m = (struct _setup_msg *)mm;
-
-	m = m;
 }
 
 static void
@@ -286,9 +283,6 @@ vfolder_adduri_do(struct _mail_msg *mm)
 static void
 vfolder_adduri_done(struct _mail_msg *mm)
 {
-	struct _adduri_msg *m = (struct _adduri_msg *)mm;
-
-	m = m;
 }
 
 static void
@@ -296,8 +290,7 @@ vfolder_adduri_free (struct _mail_msg *mm)
 {
 	struct _adduri_msg *m = (struct _adduri_msg *)mm;
 
-	g_list_foreach(m->folders, (GFunc)camel_object_unref, NULL);
-	g_list_free(m->folders);
+	g_list_free_full (m->folders, (GDestroyNotify) camel_object_unref);
 	g_free(m->uri);
 }
 
@@ -791,23 +784,16 @@ static void context_rule_removed(RuleContext *ctx, FilterRule *rule)
 static void
 store_folder_created(CamelObject *o, void *event_data, void *data)
 {
-	CamelStore *store = (CamelStore *)o;
-	CamelFolderInfo *info = event_data;
-
-	store = store;
-	info = info;
 }
 
 static void
 store_folder_deleted(CamelObject *o, void *event_data, void *data)
 {
-	CamelStore *store = (CamelStore *)o;
 	CamelFolderInfo *info = event_data;
 	FilterRule *rule;
 	char *user;
 
 	d(printf("Folder deleted: %s\n", info->name));
-	store = store;
 
 	/* Warning not thread safe, but might be enough */
 

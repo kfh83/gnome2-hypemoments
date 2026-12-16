@@ -105,7 +105,7 @@ itip_organizer_is_user (ECalComponent *comp, ECal *client)
  		if (e_cal_get_static_capability (client, CAL_STATIC_CAPABILITY_ORGANIZER_NOT_EMAIL_ADDRESS)) { 
  			char *email;
  			
-  			if (e_cal_get_cal_address (client, &email, NULL) && !g_strcasecmp (email, strip)) {
+  			if (e_cal_get_cal_address (client, &email, NULL) && !g_ascii_strcasecmp (email, strip)) {
 				g_free (email);
 				
  				return TRUE;
@@ -145,7 +145,7 @@ itip_strip_mailto (const gchar *address)
 	if (address == NULL)
 		return NULL;
 	
-	if (!g_strncasecmp (address, "mailto:", 7))
+	if (!g_ascii_strncasecmp (address, "mailto:", 7))
 		address += 7;
 
 	return address;
@@ -242,7 +242,7 @@ users_has_attendee (GList *users, const char *address)
 	GList *l;
 
 	for (l = users; l != NULL; l = l->next) {
-		if (!g_strcasecmp (address, l->data))
+		if (!g_ascii_strcasecmp (address, l->data))
 			return TRUE;
 	}
 
@@ -324,7 +324,7 @@ comp_to_list (ECalComponentItipMethod method, ECalComponent *comp, GList *users)
 
 			if (users_has_attendee (users, att->value))
 				continue;
-			else if (!g_strcasecmp (att->value, organizer.value))
+			else if (!g_ascii_strcasecmp (att->value, organizer.value))
 				continue;
 			
 			recipient = &(to_list->_buffer[to_list->_length]);
@@ -1024,8 +1024,7 @@ itip_send_comp (ECalComponentItipMethod method, ECalComponent *send_comp,
 		icalcomponent_free (top_level);
 
 	if (users) {
-		g_list_foreach (users, (GFunc) g_free, NULL);
-		g_list_free (users);
+		g_list_free_full (users, (GDestroyNotify) g_free);
 	}
 	
 	if (to_list != NULL)

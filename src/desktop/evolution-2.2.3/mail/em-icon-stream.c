@@ -45,7 +45,7 @@ struct _emis_cache_node {
 };
 
 static void em_icon_stream_class_init (EMIconStreamClass *klass);
-static void em_icon_stream_init (CamelObject *object);
+static void em_icon_stream_init (CamelObject *object, CamelObjectClass *klass);
 static void em_icon_stream_finalize (CamelObject *object);
 
 static ssize_t emis_sync_write(CamelStream *stream, const char *buffer, size_t n);
@@ -94,7 +94,7 @@ em_icon_stream_class_init (EMIconStreamClass *klass)
 }
 
 static void
-em_icon_stream_init (CamelObject *object)
+em_icon_stream_init (CamelObject *object, CamelObjectClass *klass)
 {
 	EMIconStream *emis = (EMIconStream *)object;
 
@@ -139,7 +139,7 @@ emis_sync_write(CamelStream *stream, const char *buffer, size_t n)
 	if (emis->loader == NULL)
 		return -1;
 
-	if (!gdk_pixbuf_loader_write(emis->loader, buffer, n, NULL)) {
+	if (!gdk_pixbuf_loader_write(emis->loader, (const guchar *) buffer, n, NULL)) {
 		emis_cleanup(emis);
 		return -1;
 	}
@@ -176,15 +176,15 @@ emis_sync_close(CamelStream *stream)
 	width = gdk_pixbuf_get_width(pixbuf);
 	height = gdk_pixbuf_get_height(pixbuf);
 
-	if (width != emis->width || height != emis->height) {
+	if (width != (int) emis->width || height != (int) emis->height) {
 		if (width >= height) {
-			if (width > emis->width) {
+			if (width > (int) emis->width) {
 				ratio = width / emis->width;
 				width = emis->width;
 				height /= ratio;
 			}
 		} else {
-			if (height > emis->height) {
+			if (height > (int) emis->height) {
 				ratio = height / emis->height;
 				height = emis->height;
 				width /= ratio;

@@ -102,8 +102,9 @@ contact_list_model_dispose (GObject *o)
 }
 
 static void
-e_contact_list_model_class_init (GObjectClass *object_class)
+e_contact_list_model_class_init (gpointer g_class, gpointer class_data)
 {
+	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 	ETableModelClass *model_class = (ETableModelClass *) object_class;
 
 	parent_class = g_type_class_ref (PARENT_TYPE);
@@ -123,9 +124,9 @@ e_contact_list_model_class_init (GObjectClass *object_class)
 }
 
 static void
-e_contact_list_model_init (GObject *object)
+e_contact_list_model_init (GTypeInstance *instance, gpointer g_class)
 {
-	EContactListModel *model = E_CONTACT_LIST_MODEL(object);
+	EContactListModel *model = E_CONTACT_LIST_MODEL (instance);
 
 	model->data_alloc = 10;
 	model->data_count = 0;
@@ -135,22 +136,24 @@ e_contact_list_model_init (GObject *object)
 GType
 e_contact_list_model_get_type (void)
 {
-	static GType cle_type = 0;
+	static gsize cle_type = 0;
 
-	if (!cle_type) {
+	if (g_once_init_enter (&cle_type)) {
 		static const GTypeInfo cle_info =  {
 			sizeof (EContactListModelClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) e_contact_list_model_class_init,
+			e_contact_list_model_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (EContactListModel),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) e_contact_list_model_init,
+			e_contact_list_model_init,
+			NULL
 		};
 
-		cle_type = g_type_register_static (E_TABLE_MODEL_TYPE, "EContactListModel", &cle_info, 0);
+		GType type = g_type_register_static (E_TABLE_MODEL_TYPE, "EContactListModel", &cle_info, 0);
+		g_once_init_leave (&cle_type, type);
 	}
 
 	return cle_type;

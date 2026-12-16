@@ -48,8 +48,8 @@ static void build_code(FilterElement *fe, GString *out, struct _FilterPart *ff);
 static void format_sexp(FilterElement *, GString *);
 static void emff_copy_value(FilterElement *de, FilterElement *se);
 
-static void em_filter_folder_element_class_init(EMFilterFolderElementClass *class);
-static void em_filter_folder_element_init(EMFilterFolderElement *ff);
+static void em_filter_folder_element_class_init(gpointer g_class, gpointer class_data);
+static void em_filter_folder_element_init(GTypeInstance *instance, gpointer g_class);
 static void em_filter_folder_element_finalise(GObject *obj);
 
 static FilterElementClass *parent_class = NULL;
@@ -57,30 +57,31 @@ static FilterElementClass *parent_class = NULL;
 GType
 em_filter_folder_element_get_type(void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter(&type)) {
 		static const GTypeInfo info = {
 			sizeof(EMFilterFolderElementClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc)em_filter_folder_element_class_init,
+			em_filter_folder_element_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof(EMFilterFolderElement),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc)em_filter_folder_element_init,
+			em_filter_folder_element_init,
+			NULL
 		};
-		
-		type = g_type_register_static(FILTER_TYPE_ELEMENT, "EMFilterFolderElement", &info, 0);
+
+		g_once_init_leave(&type, g_type_register_static(FILTER_TYPE_ELEMENT, "EMFilterFolderElement", &info, 0));
 	}
-	
+
 	return type;
 }
 
 static void
-em_filter_folder_element_class_init(EMFilterFolderElementClass *klass)
-{
+em_filter_folder_element_class_init(gpointer g_class, gpointer class_data){
+	EMFilterFolderElementClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS(klass);
 	FilterElementClass *fe_class = FILTER_ELEMENT_CLASS(klass);
 	
@@ -101,9 +102,7 @@ em_filter_folder_element_class_init(EMFilterFolderElementClass *klass)
 }
 
 static void
-em_filter_folder_element_init(EMFilterFolderElement *ff)
-{
-	;
+em_filter_folder_element_init(GTypeInstance *instance, gpointer g_class){
 }
 
 static void
@@ -176,12 +175,12 @@ xml_encode(FilterElement *fe)
 	
 	d(printf("Encoding folder as xml\n"));
 	
-	value = xmlNewNode(NULL, "value");
-	xmlSetProp(value, "name", fe->name);
-	xmlSetProp(value, "type", "folder");
+	value = xmlNewNode(NULL, BAD_CAST "value");
+	xmlSetProp(value, BAD_CAST "name", BAD_CAST fe->name);
+	xmlSetProp(value, BAD_CAST "type", BAD_CAST "folder");
 	
-	work = xmlNewChild(value, NULL, "folder", NULL);
-	xmlSetProp(work, "uri", ff->uri);
+	work = xmlNewChild(value, NULL, BAD_CAST "folder", NULL);
+	xmlSetProp(work, BAD_CAST "uri", BAD_CAST ff->uri);
 	
 	return value;
 }
@@ -195,14 +194,14 @@ xml_decode(FilterElement *fe, xmlNodePtr node)
 	d(printf("Decoding folder from xml %p\n", fe));
 	
 	xmlFree(fe->name);
-	fe->name = xmlGetProp(node, "name");
+	fe->name = (char*) xmlGetProp(node, BAD_CAST "name");
 	
 	n = node->children;
 	while(n) {
-		if (!strcmp(n->name, "folder")) {
+		if (!strcmp((const char*) n->name, "folder")) {
 			char *uri;
 			
-			uri = xmlGetProp(n, "uri");
+			uri = (char*) xmlGetProp(n, BAD_CAST "uri");
 			g_free(ff->uri);
 			ff->uri = g_strdup(uri);
 			xmlFree(uri);

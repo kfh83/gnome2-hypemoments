@@ -22,7 +22,7 @@
 
 #include "e-uid.h"
 
-#include <glib/gstrfuncs.h>
+#include <glib.h>
 
 #include <string.h>
 #include <time.h>

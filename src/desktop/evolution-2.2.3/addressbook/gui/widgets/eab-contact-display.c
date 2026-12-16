@@ -260,8 +260,7 @@ accum_multival_attribute (GString *gstr, EContact *contact, const char *html_lab
 		const char *str = (const char *) l->data;
 		accum_name_value (gstr, html_label, str, icon, html_flags);
 	}
-	g_list_foreach (val_list, (GFunc) g_free, NULL);
-	g_list_free (val_list);
+	g_list_free_full (val_list, g_free);
 }
 
 static void
@@ -327,8 +326,7 @@ render_contact (GtkHTMLStream *html_stream, EContact *contact)
 		nl = "\n";
 #endif
 	}
-	g_list_foreach (email_list, (GFunc)g_free, NULL);
-	g_list_free (email_list);
+	g_list_free_full (email_list, g_free);
 
 	if (accum->len) {
 
@@ -488,10 +486,10 @@ eab_contact_display_render_compact (EABContactDisplay *display, EContact *contac
 			   image here.  we don't scale the pixbuf
 			   itself, just insert width/height tags in
 			   the html */
-			gdk_pixbuf_loader_write (loader, photo->data, photo->length, NULL);
+			gdk_pixbuf_loader_write (loader, (const guchar *) photo->data, photo->length, NULL);
 			pixbuf = gdk_pixbuf_loader_get_pixbuf (loader);
 			if (pixbuf)
-				gdk_pixbuf_ref (pixbuf);
+				g_object_ref (pixbuf);
 			gdk_pixbuf_loader_close (loader, NULL);
 			g_object_unref (loader);
 			if (pixbuf) {
@@ -510,7 +508,7 @@ eab_contact_display_render_compact (EABContactDisplay *display, EContact *contac
 				}
 			}
 
-			gdk_pixbuf_unref (pixbuf);
+			g_object_unref (pixbuf);
 			gtk_html_stream_printf (html_stream, "<img width=\"%d\" height=\"%d\" src=\"internal-contact-photo:\">",
 						calced_width, calced_height);
 			e_contact_photo_free (photo);
@@ -638,34 +636,19 @@ eab_contact_display_new (void)
 	g_signal_connect (display, "link_clicked",
 			  G_CALLBACK (on_link_clicked),
 			  display);
-#if 0
-	g_signal_connect (display, "object_requested",
-			  G_CALLBACK (on_object_requested),
-			  mail_display);
-	g_signal_connect (display, "button_press_event",
-			  G_CALLBACK (html_button_press_event), mail_display);
-	g_signal_connect (display, "motion_notify_event",
-			  G_CALLBACK (html_motion_notify_event), mail_display);
-	g_signal_connect (display, "enter_notify_event",
-			  G_CALLBACK (html_enter_notify_event), mail_display);
-	g_signal_connect (display, "iframe_created",
-			  G_CALLBACK (html_iframe_created), mail_display);
-	g_signal_connect (display, "on_url",
-			  G_CALLBACK (html_on_url), mail_display);
-#endif
 
 	return GTK_WIDGET (display);
 }
 
 
 static void
-eab_contact_display_init (GObject *object)
+eab_contact_display_init (GTypeInstance *instance, gpointer g_class)
 {
-	gtk_html_construct (object);
+	gtk_html_construct (GTK_HTML (instance));
 }
 
 static void
-eab_contact_display_class_init (GtkObjectClass *object_class)
+eab_contact_display_class_init (gpointer g_class, gpointer class_data)
 {
 	/*	object_class->destroy = mail_display_destroy;*/
 }
@@ -673,22 +656,24 @@ eab_contact_display_class_init (GtkObjectClass *object_class)
 GType
 eab_contact_display_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info =  {
 			sizeof (EABContactDisplayClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) eab_contact_display_class_init,
+			eab_contact_display_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (EABContactDisplay),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) eab_contact_display_init,
+			eab_contact_display_init,
+			NULL
 		};
 
-		type = g_type_register_static (PARENT_TYPE, "EABContactDisplay", &info, 0);
+		GType gtype = g_type_register_static (PARENT_TYPE, "EABContactDisplay", &info, 0);
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;

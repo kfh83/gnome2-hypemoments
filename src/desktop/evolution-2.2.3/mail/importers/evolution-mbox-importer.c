@@ -57,8 +57,8 @@
 
 /*  #define IMPORTER_DEBUG */
 #ifdef IMPORTER_DEBUG
-#define IN g_print ("=====> %s (%d)\n", G_GNUC_FUNCTION, __LINE__)
-#define OUT g_print ("<==== %s (%d)\n", G_GNUC_FUNCTION, __LINE__)
+#define IN g_print ("=====> %s (%d)\n", G_STRFUNC, __LINE__)
+#define OUT g_print ("<==== %s (%d)\n", G_STRFUNC, __LINE__)
 #else
 #define IN
 #define OUT
@@ -67,7 +67,7 @@
 typedef struct {
 	EvolutionImporter *ii;
 
-	GMutex *status_lock;
+	GMutex status_lock;
 	char *status_what;
 	int status_pc;
 	int status_timeout_id;
@@ -154,7 +154,7 @@ importer_destroy_cb(void *data, GObject *object)
 	if (importer->status_timeout_id)
 		g_source_remove(importer->status_timeout_id);
 	g_free(importer->status_what);
-	g_mutex_free(importer->status_lock);
+	g_mutex_clear(&importer->status_lock);
 
 	if (importer->dialog)
 		gtk_widget_destroy(importer->dialog);
@@ -172,11 +172,11 @@ mbox_status(CamelOperation *op, const char *what, int pc, void *data)
 	else if (pc == CAMEL_OPERATION_END)
 		pc = 100;
 
-	g_mutex_lock(importer->status_lock);
+	g_mutex_lock(&importer->status_lock);
 	g_free(importer->status_what);
 	importer->status_what = g_strdup(what);
 	importer->status_pc = pc;
-	g_mutex_unlock(importer->status_lock);
+	g_mutex_unlock(&importer->status_lock);
 }
 
 static gboolean
@@ -189,11 +189,11 @@ mbox_status_timeout(void *data)
 	if (!importer->status_what)
 		return TRUE;
 
-	g_mutex_lock(importer->status_lock);
+	g_mutex_lock(&importer->status_lock);
 	what = importer->status_what;
 	importer->status_what = NULL;
 	pc = importer->status_pc;
-	g_mutex_unlock(importer->status_lock);
+	g_mutex_unlock(&importer->status_lock);
 
 	gtk_progress_bar_set_fraction((GtkProgressBar *)importer->progressbar, (gfloat)(pc/100.0));
 	gtk_progress_bar_set_text((GtkProgressBar *)importer->progressbar, what);
@@ -202,7 +202,7 @@ mbox_status_timeout(void *data)
 }
 
 static void
-mbox_importer_response(GtkWidget *w, guint button, void *data)
+mbox_importer_response(GtkWidget *w, gint button, void *data)
 {
 	MboxImporter *importer = data;
 
@@ -249,7 +249,7 @@ mbox_importer_new(void)
 	MboxImporter *mbox;
 	
 	mbox = g_new0 (MboxImporter, 1);
-	mbox->status_lock = g_mutex_new();
+	g_mutex_init(&mbox->status_lock);
 	mbox->ii = evolution_importer_new(create_control_fn, support_format_fn, load_file_fn, process_item_fn, NULL, mbox);
 	g_object_weak_ref(G_OBJECT(mbox->ii), importer_destroy_cb, mbox);
 	

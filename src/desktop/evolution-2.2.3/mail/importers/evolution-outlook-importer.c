@@ -64,7 +64,7 @@ static int mail_importer_import_outlook(const char *path, const char *folderuri,
 typedef struct {
 	EvolutionImporter *ii;
 
-	GMutex *status_lock;
+	GMutex status_lock;
 	char *status_what;
 	int status_pc;
 	int status_timeout_id;
@@ -92,7 +92,7 @@ typedef struct oe_msg_segmentheader oe_msg_segmentheader;
 /* EvolutionImporter methods */
 
 /* Based on code from liboe 0.92 (STABLE)
-   Copyright (C) 2000 Stephan B. Nedregård (stephan@micropop.com)
+   Copyright (C) 2000 Stephan B. NedregÃ¥rd (stephan@micropop.com)
    Modified 2001 Iain Holmes  <iain@ximian.com>
    Copyright (C) 2001 Ximian, Inc. */
 
@@ -152,7 +152,7 @@ support_format_fn(EvolutionImporter *importer, const char *filename, void *data)
 
 	/* Outlook Express sniffer.
 	   Taken from liboe 0.92 (STABLE)
-	   Copyright (C) 2000 Stephan B. Nedregård (stephan@micropop.com) */
+	   Copyright (C) 2000 Stephan B. NedregÃ¥rd (stephan@micropop.com) */
 
 	handle = fopen (filename, "rb");
 	if (handle == NULL)
@@ -188,7 +188,7 @@ importer_destroy_cb(void *data, GObject *object)
 	if (importer->status_timeout_id)
 		g_source_remove(importer->status_timeout_id);
 	g_free(importer->status_what);
-	g_mutex_free(importer->status_lock);
+	g_mutex_clear(&importer->status_lock);
 
 	if (importer->dialog)
 		gtk_widget_destroy(importer->dialog);
@@ -206,11 +206,11 @@ outlook_status(CamelOperation *op, const char *what, int pc, void *data)
 	else if (pc == CAMEL_OPERATION_END)
 		pc = 100;
 
-	g_mutex_lock(importer->status_lock);
+	g_mutex_lock(&importer->status_lock);
 	g_free(importer->status_what);
 	importer->status_what = g_strdup(what);
 	importer->status_pc = pc;
-	g_mutex_unlock(importer->status_lock);
+	g_mutex_unlock(&importer->status_lock);
 }
 
 static gboolean
@@ -223,11 +223,11 @@ outlook_status_timeout(void *data)
 	if (!importer->status_what)
 		return TRUE;
 
-	g_mutex_lock(importer->status_lock);
+	g_mutex_lock(&importer->status_lock);
 	what = importer->status_what;
 	importer->status_what = NULL;
 	pc = importer->status_pc;
-	g_mutex_unlock(importer->status_lock);
+	g_mutex_unlock(&importer->status_lock);
 
 	gtk_progress_bar_set_fraction((GtkProgressBar *)importer->progressbar, (gfloat)(pc/100.0));
 	gtk_progress_bar_set_text((GtkProgressBar *)importer->progressbar, what);
@@ -236,7 +236,7 @@ outlook_status_timeout(void *data)
 }
 
 static void
-outlook_importer_response(GtkWidget *w, guint button, void *data)
+outlook_importer_response(GtkWidget *w, gint button, void *data)
 {
 	OutlookImporter *importer = data;
 
@@ -284,7 +284,7 @@ outlook_importer_new(void)
 	OutlookImporter *oli;
 
 	oli = g_new0 (OutlookImporter, 1);
-	oli->status_lock = g_mutex_new();
+	g_mutex_init(&oli->status_lock);
 	importer = evolution_importer_new (create_control_fn, support_format_fn, load_file_fn, process_item_fn, NULL, oli);
 	g_object_weak_ref((GObject *)importer, importer_destroy_cb, oli);
 
@@ -350,7 +350,7 @@ import_outlook_import(struct _mail_msg *mm)
 		pos = 0x54;
 		do {
 			oe_msg_segmentheader header;
-			int pc;
+			int pc = 0;
 			size_t len;
 			CamelStream *mem;
 			CamelMimeMessage *msg;
@@ -370,10 +370,10 @@ import_outlook_import(struct _mail_msg *mm)
 			/* the -4 is some magical value */
 			len = header.include - sizeof(header) - 4;
 			/* sanity check */
-			if (len > (pos + st.st_size))
+			if (st.st_size < 0 || len > (size_t)(pos + st.st_size))
 				goto fail2;
 			g_byte_array_set_size(buffer, len);
-			if (read(fd, buffer->data, len) != len)
+			if (read(fd, buffer->data, len) != (ssize_t)len)
 				goto fail2;
 
 			pos += len;

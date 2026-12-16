@@ -37,8 +37,8 @@
 
 #define d(x) 
 
-static void em_filter_context_class_init(EMFilterContextClass *klass);
-static void em_filter_context_init(EMFilterContext *fc);
+static void em_filter_context_class_init(gpointer g_class, gpointer class_data);
+static void em_filter_context_init(GTypeInstance *instance, gpointer g_class);
 static void em_filter_context_finalise(GObject *obj);
 
 static GList *filter_rename_uri(RuleContext *rc, const char *olduri, const char *newuri, GCompareFunc cmp);
@@ -50,30 +50,31 @@ static RuleContextClass *parent_class = NULL;
 GType
 em_filter_context_get_type(void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter(&type)) {
 		static const GTypeInfo info = {
 			sizeof(EMFilterContextClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) em_filter_context_class_init,
+			em_filter_context_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof(EMFilterContext),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) em_filter_context_init,
+			em_filter_context_init,
+			NULL
 		};
-		
-		type = g_type_register_static(RULE_TYPE_CONTEXT, "EMFilterContext", &info, 0);
+
+		g_once_init_leave(&type, g_type_register_static(RULE_TYPE_CONTEXT, "EMFilterContext", &info, 0));
 	}
-	
+
 	return type;
 }
 
 static void
-em_filter_context_class_init(EMFilterContextClass *klass)
-{
+em_filter_context_class_init(gpointer g_class, gpointer class_data){
+	EMFilterContextClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS(klass);
 	RuleContextClass *rc_class = RULE_CONTEXT_CLASS(klass);
 	
@@ -88,8 +89,8 @@ em_filter_context_class_init(EMFilterContextClass *klass)
 }
 
 static void
-em_filter_context_init(EMFilterContext *fc)
-{
+em_filter_context_init(GTypeInstance *instance, gpointer g_class){
+	EMFilterContext *fc = (EMFilterContext *) instance;
 	rule_context_add_part_set((RuleContext *) fc, "partset", filter_part_get_type(),
 				   rule_context_add_part, rule_context_next_part);
 	rule_context_add_part_set((RuleContext *) fc, "actionset", filter_part_get_type(),
@@ -105,8 +106,7 @@ em_filter_context_finalise(GObject *obj)
 {
 	EMFilterContext *fc = (EMFilterContext *)obj;
 	
-	g_list_foreach(fc->actions, (GFunc)g_object_unref, NULL);
-	g_list_free(fc->actions);
+	g_list_free_full (fc->actions, (GDestroyNotify) g_object_unref);
 	
         G_OBJECT_CLASS(parent_class)->finalize(obj);
 }
@@ -163,7 +163,6 @@ filter_rename_uri(RuleContext *rc, const char *olduri, const char *newuri, GComp
 	GList *l, *el;
 	FilterPart *action;
 	FilterElement *element;
-	int count = 0;
 	GList *changed = NULL;
 	
 	d(printf("uri '%s' renamed to '%s'\n", olduri, newuri));
@@ -207,8 +206,6 @@ filter_rename_uri(RuleContext *rc, const char *olduri, const char *newuri, GComp
 			changed = g_list_append(changed, g_strdup(rule->name));
 			filter_rule_emit_changed(rule);
 		}
-		
-		count += rulecount;
 	}
 	
 	/* might need to call parent class, if it did anything ... parent_class->rename_uri(f, olduri, newuri, cmp); */
@@ -226,7 +223,6 @@ filter_delete_uri(RuleContext *rc, const char *uri, GCompareFunc cmp)
 	GList *l, *el;
 	FilterPart *action;
 	FilterElement *element;
-	int count = 0;
 	GList *deleted = NULL;
 	
 	d(printf("uri '%s' deleted\n", uri));
@@ -262,7 +258,6 @@ filter_delete_uri(RuleContext *rc, const char *uri, GCompareFunc cmp)
 					l = l->next;
 					em_filter_rule_remove_action((EMFilterRule *)rule, action);
 					g_object_unref(action);
-					count++;
 					if (!recorded)
 						deleted = g_list_append(deleted, g_strdup(rule->name));
 					goto next_action;

@@ -233,8 +233,8 @@ efhd_gtkhtml_style_set(GtkHTML *html, GtkStyle *old, EMFormatHTMLDisplay *efhd)
 }
 
 static void
-efhd_init(GObject *o)
-{
+efhd_init(GTypeInstance *instance, gpointer g_class){
+	GObject *o = (GObject *) instance;
 	EMFormatHTMLDisplay *efhd = (EMFormatHTMLDisplay *)o;
 #define efh ((EMFormatHTML *)efhd)
 
@@ -274,8 +274,8 @@ efhd_bool_accumulator(GSignalInvocationHint *ihint, GValue *out, const GValue *i
 }
 
 static void
-efhd_class_init(GObjectClass *klass)
-{
+efhd_class_init(gpointer g_class, gpointer class_data){
+	GObjectClass *klass = g_class;
 	((EMFormatClass *)klass)->find_handler = efhd_find_handler;
 	((EMFormatClass *)klass)->format_clone = efhd_format_clone;
 	((EMFormatClass *)klass)->format_prefix = efhd_format_prefix;
@@ -324,22 +324,22 @@ efhd_class_init(GObjectClass *klass)
 GType
 em_format_html_display_get_type(void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (type == 0) {
+	if (g_once_init_enter(&type)) {
 		static const GTypeInfo info = {
 			sizeof(EMFormatHTMLDisplayClass),
 			NULL, NULL,
-			(GClassInitFunc)efhd_class_init,
+			efhd_class_init,
 			NULL, NULL,
 			sizeof(EMFormatHTMLDisplay), 0,
-			(GInstanceInitFunc)efhd_init
+			efhd_init,
+			NULL
 		};
 		efhd_parent = g_type_class_ref(em_format_html_get_type());
 		efhd_format_class = g_type_class_ref(em_format_get_type());
-		type = g_type_register_static(em_format_html_get_type(), "EMFormatHTMLDisplay", &info, 0);
-
 		efhd_bonobo_handlers = g_hash_table_new(g_str_hash, g_str_equal);
+		g_once_init_leave(&type, g_type_register_static(em_format_html_get_type(), "EMFormatHTMLDisplay", &info, 0));
 	}
 
 	return type;
@@ -584,7 +584,7 @@ efhd_html_button_press_event (GtkWidget *widget, GdkEventButton *event, EMFormat
 	HTMLObject *obj;
 	const char *url;
 	gboolean res = FALSE;
-	gint offset;
+	guint offset;
 	EMFormatPURI *puri = NULL;
 	char *uri = NULL;
 
@@ -1091,9 +1091,9 @@ efhd_attachment_button_show(GtkWidget *w, void *data)
 }
 
 static EPopupItem efhd_menu_items[] = {
-	{ E_POPUP_BAR, "05.display", },
-	{ E_POPUP_ITEM, "05.display.00", N_("_View Inline"), efhd_attachment_show },
-	{ E_POPUP_ITEM, "05.display.00", N_("_Hide"), efhd_attachment_show },
+	{ E_POPUP_BAR, "05.display", NULL, NULL, NULL, NULL, 0, 0 },
+	{ E_POPUP_ITEM, "05.display.00", N_("_View Inline"), efhd_attachment_show, NULL, NULL, 0, 0 },
+	{ E_POPUP_ITEM, "05.display.00", N_("_Hide"), efhd_attachment_show, NULL, NULL, 0, 0 },
 };
 
 static void
@@ -1197,7 +1197,7 @@ efhd_drag_data_get(GtkWidget *w, GdkDragContext *drag, GtkSelectionData *data, g
 		/* Kludge around Nautilus requesting the same data many times */
 		uri = g_object_get_data((GObject *)w, "e-drag-uri");
 		if (uri) {
-			gtk_selection_data_set(data, data->target, 8, uri, strlen(uri));
+			gtk_selection_data_set(data, data->target, 8, (const guchar *) uri, strlen(uri));
 			return;
 		}
 
@@ -1207,7 +1207,7 @@ efhd_drag_data_get(GtkWidget *w, GdkDragContext *drag, GtkSelectionData *data, g
 
 		uri = g_strdup_printf("file://%s\r\n", path);
 		g_free(path);
-		gtk_selection_data_set(data, data->target, 8, uri, strlen(uri));
+		gtk_selection_data_set(data, data->target, 8, (const guchar *) uri, strlen(uri));
 		g_object_set_data_full((GObject *)w, "e-drag-uri", uri, g_free);
 		break;
 	default:
@@ -1441,7 +1441,7 @@ efhd_bonobo_object(EMFormatHTML *efh, GtkHTMLEmbedded *eb, EMFormatHTMLPObject *
 	}
 	
 	/* ...convert the CamelStreamMem to a BonoboStreamMem... */
-	bstream = bonobo_stream_mem_create(cstream->buffer->data, cstream->buffer->len, TRUE, FALSE);
+	bstream = bonobo_stream_mem_create((const char*) cstream->buffer->data, cstream->buffer->len, TRUE, FALSE);
 	camel_object_unref(cstream);
 	
 	/* ...and hydrate the PersistStream from the BonoboStream. */
@@ -1470,7 +1470,7 @@ efhd_check_server_prop(Bonobo_ServerInfo *component, const char *propname, const
 {
 	CORBA_sequence_CORBA_string stringv;
 	Bonobo_ActivationProperty *prop;
-	int i;
+	guint i;
 
 	prop = bonobo_server_info_prop_find(component, propname);
 	if (!prop || prop->v._d != Bonobo_ACTIVATION_P_STRINGV)

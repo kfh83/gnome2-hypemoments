@@ -92,7 +92,7 @@ display_error_message (GtkWidget *parent, GError *error)
 	GtkWidget *dialog;
 
 	dialog = gtk_message_dialog_new (GTK_WINDOW (parent), 0, GTK_MESSAGE_ERROR, GTK_BUTTONS_CLOSE,
-					 error->message);
+					 "%s", error->message);
 	gtk_dialog_run (GTK_DIALOG (dialog));
 	gtk_widget_destroy (dialog);
 }
@@ -132,8 +132,8 @@ add_nummeric_to_rdf (xmlNodePtr node, const gchar *tag, gint *nummeric)
 {
 	if (nummeric) {
 		gchar *value = g_strdup_printf ("%d", *nummeric);
-		xmlNodePtr cur_node = xmlNewChild (node, NULL, tag, value);
-		xmlSetProp (cur_node, "rdf:datatype", "http://www.w3.org/2001/XMLSchema#integer");
+		xmlNodePtr cur_node = xmlNewChild (node, NULL, BAD_CAST tag, BAD_CAST value);
+		xmlSetProp (cur_node, BAD_CAST "rdf:datatype", BAD_CAST "http://www.w3.org/2001/XMLSchema#integer");
 		g_free (value);
 	}
 }
@@ -151,11 +151,11 @@ add_time_to_rdf (xmlNodePtr node, const gchar *tag, icaltimetype *time)
 					(time->hour < 10)?"0":"", time->hour, 
 					(time->minute < 10)?"0":"", time->minute, 
 					(time->second < 10)?"0":"", time->second);
-		cur_node = xmlNewChild (node, NULL, tag, str);
+		cur_node = xmlNewChild (node, NULL, BAD_CAST tag, BAD_CAST str);
 
 		/* Not sure about this property */
 		tmp = g_strdup_printf ("http://www.w3.org/2002/12/cal/tzd/%s#tz", calendar_config_get_timezone ());
-		xmlSetProp (cur_node, "rdf:datatype", tmp);
+		xmlSetProp (cur_node, BAD_CAST "rdf:datatype", BAD_CAST tmp);
 		g_free (tmp);
 
 		g_free (str);
@@ -168,8 +168,8 @@ add_string_to_rdf (xmlNodePtr node, const gchar *tag, const char *value)
 {
 	if (value) {
 		xmlNodePtr cur_node = NULL;
-		cur_node = xmlNewChild (node, NULL, tag, value);
-		xmlSetProp (cur_node, "rdf:datatype", "http://www.w3.org/2001/XMLSchema#string");
+		cur_node = xmlNewChild (node, NULL, BAD_CAST tag, BAD_CAST value);
+		xmlSetProp (cur_node, BAD_CAST "rdf:datatype", BAD_CAST "http://www.w3.org/2001/XMLSchema#string");
 	}
 }
 
@@ -217,7 +217,7 @@ do_save_calendar_rdf (FormatHandler *handler, EPlugin *ep, ECalPopupTargetSource
 
 	result = gnome_vfs_open_uri (&handle, uri, GNOME_VFS_OPEN_READ);
 	if (result == GNOME_VFS_OK) 
-		doit = e_error_run(gtk_widget_get_toplevel (GTK_WIDGET (target->selector)),
+		doit = e_error_run(GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (target->selector))),
 			 E_ERROR_ASK_FILE_EXISTS_OVERWRITE, dest_uri, NULL) == GTK_RESPONSE_OK;
 
 	if (doit) {
@@ -234,34 +234,34 @@ do_save_calendar_rdf (FormatHandler *handler, EPlugin *ep, ECalPopupTargetSource
 		xmlDocPtr doc = xmlNewDoc((xmlChar *) "1.0");
 		xmlNodePtr fnode = doc->children;
 
-		doc->children = xmlNewDocNode (doc, NULL, "rdf:RDF", NULL);
-		xmlSetProp (doc->children, "xmlns:rdf", "http://www.w3.org/1999/02/22-rdf-syntax-ns#");
-		xmlSetProp (doc->children, "xmlns", "http://www.w3.org/2002/12/cal/ical#");
+		doc->children = xmlNewDocNode (doc, NULL, BAD_CAST "rdf:RDF", NULL);
+		xmlSetProp (doc->children, BAD_CAST "xmlns:rdf", BAD_CAST "http://www.w3.org/1999/02/22-rdf-syntax-ns#");
+		xmlSetProp (doc->children, BAD_CAST "xmlns", BAD_CAST "http://www.w3.org/2002/12/cal/ical#");
 
-		fnode = xmlNewChild (doc->children, NULL, "Vcalendar", NULL);
+		fnode = xmlNewChild (doc->children, NULL, BAD_CAST "Vcalendar", NULL);
 
 		/* Should Evolution publicise these? */
-		xmlSetProp (fnode, "xmlns:x-wr", "http://www.w3.org/2002/12/cal/prod/Apple_Comp_628d9d8459c556fa#");
-		xmlSetProp (fnode, "xmlns:x-lic", "http://www.w3.org/2002/12/cal/prod/Apple_Comp_628d9d8459c556fa#");
+		xmlSetProp (fnode, BAD_CAST "xmlns:x-wr", BAD_CAST "http://www.w3.org/2002/12/cal/prod/Apple_Comp_628d9d8459c556fa#");
+		xmlSetProp (fnode, BAD_CAST "xmlns:x-lic", BAD_CAST "http://www.w3.org/2002/12/cal/prod/Apple_Comp_628d9d8459c556fa#");
 
 		/* Not sure if it's correct like this */
-		xmlNewChild (fnode, NULL, "prodid", "-//" PACKAGE_STRING "//iCal 1.0//EN");
+		xmlNewChild (fnode, NULL, BAD_CAST "prodid", BAD_CAST "-//" PACKAGE_STRING "//iCal 1.0//EN");
 
 		/* Assuming GREGORIAN is the only supported calendar scale */
-		xmlNewChild (fnode, NULL, "calscale", "GREGORIAN");
+		xmlNewChild (fnode, NULL, BAD_CAST "calscale", BAD_CAST "GREGORIAN");
 
 		temp = calendar_config_get_timezone ();
-		xmlNewChild (fnode, NULL, "x-wr:timezone", temp);
+		xmlNewChild (fnode, NULL, BAD_CAST "x-wr:timezone", BAD_CAST temp);
 		g_free (temp);
 
-		xmlNewChild (fnode, NULL, "method", "PUBLISH");
+		xmlNewChild (fnode, NULL, BAD_CAST "method", BAD_CAST "PUBLISH");
 
-		xmlNewChild (fnode, NULL, "x-wr:relcalid", e_source_peek_uid (primary_source));
+		xmlNewChild (fnode, NULL, BAD_CAST "x-wr:relcalid", BAD_CAST e_source_peek_uid (primary_source));
 
-		xmlNewChild (fnode, NULL, "x-wr:calname", e_source_peek_name (primary_source));
+		xmlNewChild (fnode, NULL, BAD_CAST "x-wr:calname", BAD_CAST e_source_peek_name (primary_source));
 
 		/* Version of this RDF-format */
-		xmlNewChild (fnode, NULL, "version", "2.0");
+		xmlNewChild (fnode, NULL, BAD_CAST "version", BAD_CAST "2.0");
 
 		while (objects != NULL) {
 			ECalComponent *comp = objects->data;
@@ -272,18 +272,18 @@ do_save_calendar_rdf (FormatHandler *handler, EPlugin *ep, ECalPopupTargetSource
 			struct icaltimetype *temp_time;
 			int *temp_int;
 			ECalComponentText temp_comptext; 
-			xmlNodePtr c_node = xmlNewChild (fnode, NULL, "component", NULL);
-			xmlNodePtr node = xmlNewChild (c_node, NULL, "Vevent", NULL);
+			xmlNodePtr c_node = xmlNewChild (fnode, NULL, BAD_CAST "component", NULL);
+			xmlNodePtr node = xmlNewChild (c_node, NULL, BAD_CAST "Vevent", NULL);
 
 			/* Getting the stuff */
 			e_cal_component_get_uid (comp, &temp_constchar);
 			tmp_str = g_strdup_printf ("#%s", temp_constchar);
-			xmlSetProp (node, "about", tmp_str);
+			xmlSetProp (node, BAD_CAST "about", BAD_CAST tmp_str);
 			g_free (tmp_str);
 			add_string_to_rdf (node, "uid",temp_constchar);
 
 			e_cal_component_get_summary (comp, &temp_comptext);
-			add_string_to_rdf (node, "summary",&temp_comptext?temp_comptext.value:NULL);
+			add_string_to_rdf (node, "summary", temp_comptext.value);
 
 			e_cal_component_get_description_list (comp, &temp_list);
 			add_list_to_rdf (node, "description", temp_list, ECALCOMPONENTTEXT);

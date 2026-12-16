@@ -76,8 +76,9 @@ struct _EEventPrivate {
 static GObjectClass *ep_parent;
 
 static void
-ep_init(GObject *o)
+ep_init(GTypeInstance *instance, gpointer g_class)
 {
+	GObject *o = (GObject *) instance;
 	EEvent *emp = (EEvent *)o;
 	struct _EEventPrivate *p;
 
@@ -105,8 +106,7 @@ ep_finalise(GObject *o)
 		g_free(node);
 	}
 
-	g_slist_foreach(p->sorted, (GFunc)g_free, NULL);
-	g_slist_free(p->sorted);
+	g_slist_free_full (p->sorted, g_free);
 
 	g_free(p);
 
@@ -121,8 +121,9 @@ ep_target_free(EEvent *ep, EEventTarget *t)
 }
 
 static void
-ep_class_init(GObjectClass *klass)
+ep_class_init(gpointer g_class, gpointer class_data)
 {
+	GObjectClass *klass = g_class;
 	d(printf("EEvent class init %p '%s'\n", klass, g_type_name(((GObjectClass *)klass)->g_type_class.g_type)));
 
 	klass->finalize = ep_finalise;
@@ -145,9 +146,10 @@ e_event_get_type(void)
 		static const GTypeInfo info = {
 			sizeof(EEventClass),
 			(GBaseInitFunc)NULL, NULL,
-			(GClassInitFunc)ep_class_init, NULL, NULL,
+			ep_class_init, NULL, NULL,
 			sizeof(EEvent), 0,
-			(GInstanceInitFunc)ep_init
+			ep_init,
+			NULL
 		};
 		ep_parent = g_type_class_ref(G_TYPE_OBJECT);
 		type = g_type_register_static(G_TYPE_OBJECT, "EEvent", &info, 0);
@@ -195,8 +197,7 @@ e_event_add_items(EEvent *emp, GSList *items, EEventItemsFunc freefunc, void *da
 	e_dlist_addtail(&emp->priv->events, (EDListNode *)node);
 
 	if (emp->priv->sorted) {
-		g_slist_foreach(emp->priv->sorted, (GFunc)g_free, NULL);
-		g_slist_free(emp->priv->sorted);
+		g_slist_free_full (emp->priv->sorted, g_free);
 		emp->priv->sorted = NULL;
 	}
 
@@ -222,8 +223,7 @@ e_event_remove_items(EEvent *emp, void *handle)
 	g_free(node);
 
 	if (emp->priv->sorted) {
-		g_slist_foreach(emp->priv->sorted, (GFunc)g_free, NULL);
-		g_slist_free(emp->priv->sorted);
+		g_slist_free_full (emp->priv->sorted, g_free);
 		emp->priv->sorted = NULL;
 	}	
 }
@@ -419,8 +419,7 @@ emph_free_items(EEvent *ee, GSList *items, void *data)
 {
 	/*EPluginHook *eph = data;*/
 
-	g_slist_foreach(items, (GFunc)emph_free_item, NULL);
-	g_slist_free(items);
+	g_slist_free_full(items, (GDestroyNotify)emph_free_item);
 }
 
 static struct _EEventItem *
@@ -432,7 +431,7 @@ emph_construct_item(EPluginHook *eph, xmlNodePtr root, EEventHookClass *klass)
 
 	item = g_malloc0(sizeof(*item));
 
-	tmp = xmlGetProp(root, "target");
+	tmp = (char*) xmlGetProp(root, BAD_CAST "target");
 	if (tmp == NULL)
 		goto error;
 	map = g_hash_table_lookup(klass->target_map, tmp);
@@ -441,7 +440,7 @@ emph_construct_item(EPluginHook *eph, xmlNodePtr root, EEventHookClass *klass)
 		goto error;
 	item->target_type = map->id;
 	item->type = e_plugin_hook_id(root, emph_item_types, "type");
-	if (item->type == -1)
+	if ((int)item->type == -1)
 		item->type = E_EVENT_PASS;
 	item->priority = e_plugin_xml_int(root, "priority", 0);
 	item->id = e_plugin_xml_prop(root, "id");
@@ -477,7 +476,7 @@ emph_construct(EPluginHook *eph, EPlugin *ep, xmlNodePtr root)
 
 	node = root->children;
 	while (node) {
-		if (strcmp(node->name, "event") == 0) {
+		if (strcmp((const char*) node->name, "event") == 0) {
 			struct _EEventItem *item;
 
 			item = emph_construct_item(eph, node, klass);
@@ -504,8 +503,9 @@ emph_finalise(GObject *o)
 }
 
 static void
-emph_class_init(EPluginHookClass *klass)
+emph_class_init(gpointer g_class, gpointer class_data)
 {
+	EPluginHookClass *klass = g_class;
 	((GObjectClass *)klass)->finalize = emph_finalise;
 	klass->construct = emph_construct;
 
@@ -532,8 +532,9 @@ e_event_hook_get_type(void)
 	
 	if (!type) {
 		static const GTypeInfo info = {
-			sizeof(EEventHookClass), NULL, NULL, (GClassInitFunc) emph_class_init, NULL, NULL,
+			sizeof(EEventHookClass), NULL, NULL, emph_class_init, NULL, NULL,
 			sizeof(EEventHook), 0, (GInstanceInitFunc) NULL,
+			NULL
 		};
 
 		emph_parent_class = g_type_class_ref(e_plugin_hook_get_type());

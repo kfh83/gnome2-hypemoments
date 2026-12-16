@@ -77,8 +77,9 @@ struct _EMenuPrivate {
 static GObjectClass *em_parent;
 
 static void
-em_init(GObject *o)
+em_init(GTypeInstance *instance, gpointer g_class)
 {
+	GObject *o = (GObject *) instance;
 	EMenu *emp = (EMenu *)o;
 	struct _EMenuPrivate *p;
 
@@ -129,8 +130,9 @@ em_target_free(EMenu *ep, EMenuTarget *t)
 }
 
 static void
-em_class_init(GObjectClass *klass)
+em_class_init(gpointer g_class, gpointer class_data)
 {
+	GObjectClass *klass = g_class;
 	d(printf("EMenu class init %p '%s'\n", klass, g_type_name(((GObjectClass *)klass)->g_type_class.g_type)));
 
 	klass->finalize = em_finalise;
@@ -161,10 +163,11 @@ e_menu_get_type(void)
 		static const GTypeInfo info = {
 			sizeof(EMenuClass),
 			(GBaseInitFunc)em_base_init, NULL,
-			(GClassInitFunc)em_class_init,
+			em_class_init,
 			NULL, NULL,
 			sizeof(EMenu), 0,
-			(GInstanceInitFunc)em_init
+			em_init,
+			NULL
 		};
 		em_parent = g_type_class_ref(G_TYPE_OBJECT);
 		type = g_type_register_static(G_TYPE_OBJECT, "EMenu", &info, 0);
@@ -680,12 +683,9 @@ emph_free_pixmap(struct _EMenuPixmap *pixmap)
 static void
 emph_free_menu(struct _EMenuHookMenu *menu)
 {
-	g_slist_foreach(menu->items, (GFunc)emph_free_item, NULL);
-	g_slist_free(menu->items);
-	g_slist_foreach(menu->uis, (GFunc)emph_free_ui, NULL);
-	g_slist_free(menu->uis);
-	g_slist_foreach(menu->pixmaps, (GFunc)emph_free_pixmap, NULL);
-	g_slist_free(menu->pixmaps);
+	g_slist_free_full(menu->items, (GDestroyNotify)emph_free_item);
+	g_slist_free_full(menu->uis, (GDestroyNotify)emph_free_ui);
+	g_slist_free_full(menu->pixmaps, (GDestroyNotify)emph_free_pixmap);
 
 	g_free(menu->id);
 	g_free(menu);
@@ -709,7 +709,7 @@ emph_construct_item(EPluginHook *eph, EMenuHookMenu *menu, xmlNodePtr root, EMen
 	else
 		item->activate = G_CALLBACK(emph_menu_activate);
 
-	if (item->type == -1 || item->user_data == NULL)
+	if ((int)item->type == -1 || item->user_data == NULL)
 		goto error;
 
 	d(printf("   path=%s\n", item->path));
@@ -756,7 +756,7 @@ emph_construct_menu(EPluginHook *eph, xmlNodePtr root)
 	menu = g_malloc0(sizeof(*menu));
 	menu->hook = (EMenuHook *)eph;
 
-	tmp = xmlGetProp(root, "target");
+	tmp = (char*) xmlGetProp(root, BAD_CAST "target");
 	if (tmp == NULL)
 		goto error;
 	map = g_hash_table_lookup(klass->target_map, tmp);
@@ -773,14 +773,14 @@ emph_construct_menu(EPluginHook *eph, xmlNodePtr root)
 	}
 	node = root->children;
 	while (node) {
-		if (0 == strcmp(node->name, "item")) {
+		if (0 == strcmp((const char*) node->name, "item")) {
 			struct _EMenuItem *item;
 
 			item = emph_construct_item(eph, menu, node, map);
 			if (item)
 				menu->items = g_slist_append(menu->items, item);
-		} else if (0 == strcmp(node->name, "ui")) {
-			tmp = xmlGetProp(node, "file");
+		} else if (0 == strcmp((const char*) node->name, "ui")) {
+			tmp = (char*) xmlGetProp(node, BAD_CAST "file");
 			if (tmp) {
 				EMenuUIFile *ui = g_malloc0(sizeof(*ui));
 
@@ -789,7 +789,7 @@ emph_construct_menu(EPluginHook *eph, xmlNodePtr root)
 				ui->appname = g_strdup("Evolution");
 				menu->uis = g_slist_append(menu->uis, ui);
 			}
-		} else if (0 == strcmp(node->name, "pixmap")) {
+		} else if (0 == strcmp((const char*) node->name, "pixmap")) {
 			struct _EMenuPixmap *pixmap;
 
 			pixmap = emph_construct_pixmap(eph, menu, node);
@@ -824,7 +824,7 @@ emph_construct(EPluginHook *eph, EPlugin *ep, xmlNodePtr root)
 
 	node = root->children;
 	while (node) {
-		if (strcmp(node->name, "menu") == 0) {
+		if (strcmp((const char*) node->name, "menu") == 0) {
 			struct _EMenuHookMenu *menu;
 
 			menu = emph_construct_menu(eph, node);
@@ -848,15 +848,15 @@ emph_finalise(GObject *o)
 {
 	EPluginHook *eph = (EPluginHook *)o;
 
-	g_slist_foreach(emph->menus, (GFunc)emph_free_menu, NULL);
-	g_slist_free(emph->menus);
+	g_slist_free_full(emph->menus, (GDestroyNotify)emph_free_menu);
 
 	((GObjectClass *)emph_parent_class)->finalize(o);
 }
 
 static void
-emph_class_init(EPluginHookClass *klass)
+emph_class_init(gpointer g_class, gpointer class_data)
 {
+	EPluginHookClass *klass = g_class;
 	d(printf("EMenuHook class init %p '%s'\n", klass, g_type_name(((GObjectClass *)klass)->g_type_class.g_type)));
 
 	((GObjectClass *)klass)->finalize = emph_finalise;
@@ -884,8 +884,9 @@ e_menu_hook_get_type(void)
 	
 	if (!type) {
 		static const GTypeInfo info = {
-			sizeof(EMenuHookClass), NULL, NULL, (GClassInitFunc) emph_class_init, NULL, NULL,
+			sizeof(EMenuHookClass), NULL, NULL, emph_class_init, NULL, NULL,
 			sizeof(EMenuHook), 0, (GInstanceInitFunc) NULL,
+			NULL
 		};
 
 		emph_parent_class = g_type_class_ref(e_plugin_hook_get_type());

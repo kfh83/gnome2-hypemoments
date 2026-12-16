@@ -43,8 +43,8 @@ static void xml_create(FilterElement *fe, xmlNodePtr node);
 static FilterElement *clone(FilterElement *fe);
 static void copy_value(FilterElement *de, FilterElement *se);
 
-static void filter_element_class_init (FilterElementClass *klass);
-static void filter_element_init	(FilterElement *fe);
+static void filter_element_class_init (gpointer g_class, gpointer class_data);
+static void filter_element_init	(GTypeInstance *instance, gpointer g_class);
 static void filter_element_finalise (GObject *obj);
 
 static GObjectClass *parent_class = NULL;
@@ -60,12 +60,13 @@ filter_element_get_type (void)
 			sizeof (FilterElementClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) filter_element_class_init,
+			filter_element_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (FilterElement),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) filter_element_init,
+			filter_element_init,
+			NULL
 		};
 		fe_table = g_hash_table_new(g_str_hash, g_str_equal);
 		type = g_type_register_static (G_TYPE_OBJECT, "FilterElement", &info, 0);
@@ -75,8 +76,9 @@ filter_element_get_type (void)
 }
 
 static void
-filter_element_class_init (FilterElementClass *klass)
+filter_element_class_init (gpointer g_class, gpointer class_data)
 {
+	FilterElementClass *klass = g_class;
 	parent_class = g_type_class_ref (G_TYPE_OBJECT);
 	
 	((GObjectClass *)klass)->finalize = filter_element_finalise;
@@ -90,9 +92,8 @@ filter_element_class_init (FilterElementClass *klass)
 }
 
 static void
-filter_element_init (FilterElement *fe)
+filter_element_init (GTypeInstance *instance, gpointer g_class)
 {
-	;
 }
 
 static void
@@ -256,7 +257,7 @@ element_eq (FilterElement *fe, FilterElement *cm)
 static void
 xml_create (FilterElement *fe, xmlNodePtr node)
 {
-	fe->name = xmlGetProp (node, "name");
+	fe->name = (char*) xmlGetProp (node, BAD_CAST "name");
 }
 
 static FilterElement *

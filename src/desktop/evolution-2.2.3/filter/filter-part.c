@@ -37,8 +37,8 @@
 
 #define d(x)
 
-static void filter_part_class_init (FilterPartClass *klass);
-static void filter_part_init (FilterPart *fp);
+static void filter_part_class_init (gpointer g_class, gpointer class_data);
+static void filter_part_init (GTypeInstance *instance, gpointer g_class);
 static void filter_part_finalise (GObject *obj);
 
 
@@ -55,12 +55,13 @@ filter_part_get_type (void)
 			sizeof (FilterPartClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) filter_part_class_init,
+			filter_part_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (FilterPart),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) filter_part_init,
+			filter_part_init,
+			NULL
 		};
 		
 		type = g_type_register_static (G_TYPE_OBJECT, "FilterPart", &info, 0);
@@ -70,8 +71,9 @@ filter_part_get_type (void)
 }
 
 static void
-filter_part_class_init (FilterPartClass *klass)
+filter_part_class_init (gpointer g_class, gpointer class_data)
 {
+	FilterPartClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	
 	parent_class = g_type_class_ref (G_TYPE_OBJECT);
@@ -80,9 +82,8 @@ filter_part_class_init (FilterPartClass *klass)
 }
 
 static void
-filter_part_init (FilterPart *fp)
+filter_part_init (GTypeInstance *instance, gpointer g_class)
 {
-	;
 }
 
 static void
@@ -170,15 +171,15 @@ filter_part_xml_create (FilterPart *ff, xmlNodePtr node, RuleContext *rc)
 	char *type, *str;
 	FilterElement *el;
 	
-	str = xmlGetProp (node, "name");
+	str = (char*) xmlGetProp (node, BAD_CAST "name");
 	ff->name = g_strdup (str);
 	if (str)
 		xmlFree (str);
 	
 	n = node->children;
 	while (n) {
-		if (!strcmp (n->name, "input")) {
-			type = xmlGetProp (n, "type");
+		if (!strcmp ((const char*) n->name, "input")) {
+			type = (char*) xmlGetProp (n, BAD_CAST "type");
 			d(printf ("creating new element type input '%s'\n", type));
 			if (type != NULL
 			    && (el = rule_context_new_element(rc, type)) != NULL) {
@@ -189,16 +190,16 @@ filter_part_xml_create (FilterPart *ff, xmlNodePtr node, RuleContext *rc)
 			} else {
 				g_warning ("Invalid xml format, missing/unknown input type");
 			}
-		} else if (!strcmp (n->name, "title")) {
+		} else if (!strcmp ((const char*) n->name, "title")) {
 			if (!ff->title) {
-				str = xmlNodeGetContent (n);
+				str = (char*) xmlNodeGetContent (n);
 				ff->title = g_strdup (str);
 				if (str)
 					xmlFree (str);
 			}
-		} else if (!strcmp (n->name, "code")) {
+		} else if (!strcmp ((const char*) n->name, "code")) {
 			if (!ff->code) {
-				str = xmlNodeGetContent (n);
+				str = (char*) xmlNodeGetContent (n);
 				ff->code = g_strdup (str);
 				if (str)
 					xmlFree (str);
@@ -221,8 +222,8 @@ filter_part_xml_encode (FilterPart *fp)
 	
 	g_return_val_if_fail (fp != NULL, NULL);
 	
-	part = xmlNewNode (NULL, "part");
-	xmlSetProp (part, "name", fp->name);
+	part = xmlNewNode (NULL, BAD_CAST "part");
+	xmlSetProp (part, BAD_CAST "name", BAD_CAST fp->name);
 	l = fp->elements;
 	while (l) {
 		fe = l->data;
@@ -247,8 +248,8 @@ filter_part_xml_decode (FilterPart *fp, xmlNodePtr node)
 	
 	n = node->children;
 	while (n) {
-		if (!strcmp (n->name, "value")) {
-			name = xmlGetProp (n, "name");
+		if (!strcmp ((const char*) n->name, "value")) {
+			name = (char*) xmlGetProp (n, BAD_CAST "name");
 			d(printf ("finding element part %p %s = %p\n", name, name, fe));
 			fe = filter_part_find_element (fp, name);
 			d(printf ("finding element part %p %s = %p\n", name, name, fe));

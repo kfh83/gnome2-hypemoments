@@ -44,37 +44,37 @@ e_pub_uri_from_xml (EPublishUri *uri, const gchar *xml)
 	GSList *l = NULL;
 	
 	uri->location = NULL;
-	doc = xmlParseDoc ((char *)xml);
+	doc = xmlParseDoc (BAD_CAST (char *)xml);
 	if (doc == NULL) {
 		uri->location = NULL;
 		return;
 	}
 	
 	root = doc->children;
-	if (strcmp (root->name, "uri") != 0) {
+	if (strcmp ((const char*) root->name, "uri") != 0) {
 		return;
 	}
-	location = xmlGetProp (root, "location");
-	enabled = xmlGetProp (root, "enabled");
-	frequency = xmlGetProp (root, "frequency");
-	username = xmlGetProp (root, "username");
-	publish_time = xmlGetProp (root, "publish_time");
+	location = xmlGetProp (root, BAD_CAST "location");
+	enabled = xmlGetProp (root, BAD_CAST "enabled");
+	frequency = xmlGetProp (root, BAD_CAST "frequency");
+	username = xmlGetProp (root, BAD_CAST "username");
+	publish_time = xmlGetProp (root, BAD_CAST "publish_time");
 	
 	if (location != NULL)
-		uri->location = g_strdup (location);
+		uri->location = g_strdup ((const char *) location);
 	if (enabled != NULL)
-		uri->enabled = atoi (enabled);
+		uri->enabled = atoi ((const char*) enabled);
 	if (frequency != NULL)
-		uri->publish_freq = atoi (frequency);
+		uri->publish_freq = atoi ((const char*) frequency);
 	if (username != NULL)
-		uri->username = g_strdup (username);
+		uri->username = g_strdup ((const char *) username);
 	if (publish_time != NULL)
-		uri->last_pub_time = g_strdup (publish_time);
+		uri->last_pub_time = g_strdup ((const char *) publish_time);
 	
 	uri->password = g_strdup ("");
 
 	for (p = root->children; p != NULL; p = p->next) {
-		xmlChar *uid = xmlGetProp (p, "uid");
+		xmlChar *uid = xmlGetProp (p, BAD_CAST "uid");
 
 		l = g_slist_append (l, uid);
 	}	
@@ -100,22 +100,22 @@ e_pub_uri_to_xml (EPublishUri *uri)
 	g_return_val_if_fail (uri != NULL, NULL);
 	g_return_val_if_fail (uri->location != NULL, NULL);
 
-	doc = xmlNewDoc ("1.0");
+	doc = xmlNewDoc (BAD_CAST "1.0");
 
-	root = xmlNewDocNode (doc, NULL, "uri", NULL);
+	root = xmlNewDocNode (doc, NULL, BAD_CAST "uri", NULL);
 	enabled = g_strdup_printf ("%d", uri->enabled);
 	frequency = g_strdup_printf ("%d", uri->publish_freq);
-	xmlSetProp (root, "location", uri->location);
-	xmlSetProp (root, "enabled", enabled);
-	xmlSetProp (root, "frequency", frequency);
-	xmlSetProp (root, "username", uri->username);
-	xmlSetProp (root, "publish_time", uri->last_pub_time);
+	xmlSetProp (root, BAD_CAST "location", BAD_CAST uri->location);
+	xmlSetProp (root, BAD_CAST "enabled", BAD_CAST enabled);
+	xmlSetProp (root, BAD_CAST "frequency", BAD_CAST frequency);
+	xmlSetProp (root, BAD_CAST "username", BAD_CAST uri->username);
+	xmlSetProp (root, BAD_CAST "publish_time", BAD_CAST uri->last_pub_time);
 	
 	for (cals = uri->calendars; cals != NULL; cals = cals->next) {
 		xmlNodePtr node;
 		
-		node = xmlNewChild (root, NULL, "source", NULL);
-		xmlSetProp (node, "uid", cals->data);
+		node = xmlNewChild (root, NULL, BAD_CAST "source", NULL);
+		xmlSetProp (node, BAD_CAST "uid", cals->data);
 	}
 	xmlDocSetRootElement (doc, root);
 
@@ -136,20 +136,14 @@ is_publish_time (EPublishUri *uri) {
 	icaltimezone *utc;
 	struct icaltimetype current_itt, adjust_itt;
 
-	if (!uri->last_pub_time) {
-		utc = icaltimezone_get_utc_timezone ();
-		current_itt = icaltime_current_time_with_zone (utc);		
+	utc = icaltimezone_get_utc_timezone ();
+	current_itt = icaltime_current_time_with_zone (utc);
+
+	if (!uri->last_pub_time || uri->last_pub_time[0] == '\0') {
+		g_free (uri->last_pub_time);
 		uri->last_pub_time = g_strdup (icaltime_as_ical_string (current_itt));
 		return TRUE;
-		
 	} else {
-		if (strlen (uri->last_pub_time) == 0) {
-			uri->last_pub_time = g_strdup (icaltime_as_ical_string (current_itt));
-			return TRUE;
-		}
-		
-		utc = icaltimezone_get_utc_timezone ();
-		current_itt = icaltime_current_time_with_zone (utc);
 		adjust_itt = icaltime_from_string (uri->last_pub_time);
 		
 		switch (uri->publish_freq) {

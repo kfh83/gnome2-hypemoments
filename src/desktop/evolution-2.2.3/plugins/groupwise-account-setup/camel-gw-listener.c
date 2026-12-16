@@ -63,7 +63,7 @@ static void finalize (GObject *object);
 
 
 static void 
-camel_gw_listener_class_init (CamelGwListenerClass *class)
+camel_gw_listener_class_init (gpointer class, gpointer class_data)
 {
 	GObjectClass *object_class;
 	
@@ -76,8 +76,10 @@ camel_gw_listener_class_init (CamelGwListenerClass *class)
 }
 
 static void 
-camel_gw_listener_init (CamelGwListener *config_listener,  CamelGwListenerClass *class)
+camel_gw_listener_init (GTypeInstance *instance, gpointer class)
 {
+	CamelGwListener *config_listener = CAMEL_GW_LISTENER (instance);
+
 	config_listener->priv = g_new0 (CamelGwListenerPrivate, 1);	
 }
 
@@ -433,7 +435,7 @@ get_addressbook_names_from_server (char *source_url)
 	char *uri;
 	const char *use_ssl;
 	const char *poa_address;
-	guint32 flags = E_PASSWORDS_REMEMBER_FOREVER;
+	guint32 flags = E_PASSWORDS_REMEMBER_FOREVER | E_PASSWORDS_SECRET;
 
 	url = camel_url_new (source_url, NULL);
         if (url == NULL) {
@@ -463,7 +465,7 @@ get_addressbook_names_from_server (char *source_url)
 		prompt = g_strconcat (failed_auth, password_prompt, NULL);
 		g_free (password_prompt);
 		password = e_passwords_ask_password (prompt, "Groupwise", key, prompt,
-                                                     E_PASSWORDS_REMEMBER_FOREVER|E_PASSWORDS_SECRET, &remember,
+                                                     flags, &remember,
 						     NULL);
 		g_free (prompt);
 		
@@ -856,23 +858,27 @@ camel_gw_listener_construct (CamelGwListener *config_listener)
 GType
 camel_gw_listener_get_type (void)
 {
-	static GType camel_gw_listener_type  = 0;
+	static gsize type_id = 0;
 
-	if (!camel_gw_listener_type) {
-		static GTypeInfo info = {
-                        sizeof (CamelGwListenerClass),
-                        (GBaseInitFunc) NULL,
-                        (GBaseFinalizeFunc) NULL,
-                        (GClassInitFunc) camel_gw_listener_class_init,
-                        NULL, NULL,
-                        sizeof (CamelGwListener),
-                        0,
-                        (GInstanceInitFunc) camel_gw_listener_init
-                };
+	if (g_once_init_enter (&type_id)) {
+		static const GTypeInfo info = {
+			sizeof (CamelGwListenerClass),
+			NULL,
+			NULL,
+			camel_gw_listener_class_init,
+			NULL, NULL,
+			sizeof (CamelGwListener),
+			0,
+			camel_gw_listener_init,
+			NULL
+		};
+		GType camel_gw_listener_type;
+
 		camel_gw_listener_type = g_type_register_static (PARENT_TYPE, "CamelGwListener", &info, 0);
+		g_once_init_leave (&type_id, camel_gw_listener_type);
 	}
 
-	return camel_gw_listener_type;
+	return (GType) type_id;
 }
 
 CamelGwListener*

@@ -42,8 +42,8 @@ em_search_context_finalise (GObject *obj)
 }
 
 static void
-em_search_context_class_init (EMSearchContextClass *klass)
-{
+em_search_context_class_init (gpointer g_class, gpointer class_data){
+	EMSearchContextClass *klass = g_class;
 	parent_class = g_type_class_ref (RULE_TYPE_CONTEXT);
 	
 	((GObjectClass *)klass)->finalize = em_search_context_finalise;
@@ -51,8 +51,8 @@ em_search_context_class_init (EMSearchContextClass *klass)
 }
 
 static void
-em_search_context_init (EMSearchContext *vc)
-{
+em_search_context_init (GTypeInstance *instance, gpointer g_class){
+	EMSearchContext *vc = (EMSearchContext *) instance;
 	rule_context_add_part_set ((RuleContext *)vc, "partset", filter_part_get_type (),
 				   rule_context_add_part, rule_context_next_part);
 		
@@ -65,24 +65,25 @@ em_search_context_init (EMSearchContext *vc)
 GType
 em_search_context_get_type (void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (EMSearchContextClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) em_search_context_class_init,
+			em_search_context_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EMSearchContext),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) em_search_context_init,
+			em_search_context_init,
+			NULL
 		};
-		
-		type = g_type_register_static (RULE_TYPE_CONTEXT, "EMSearchContext", &info, 0);
+
+		g_once_init_leave (&type, g_type_register_static (RULE_TYPE_CONTEXT, "EMSearchContext", &info, 0));
 	}
-	
+
 	return type;
 }
 

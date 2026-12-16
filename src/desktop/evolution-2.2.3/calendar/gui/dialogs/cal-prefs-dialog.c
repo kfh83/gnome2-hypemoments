@@ -80,7 +80,6 @@ static void cal_prefs_dialog_url_add_clicked (GtkWidget *button, DialogData *dia
 static void cal_prefs_dialog_url_edit_clicked (GtkWidget *button, DialogData *dialog_data);
 static void cal_prefs_dialog_url_remove_clicked (GtkWidget *button, DialogData *dialog_data);
 static void cal_prefs_dialog_url_enable_clicked (GtkWidget *button, DialogData *dialog_data);
-static void cal_prefs_dialog_url_list_change (GtkTreeSelection *selection, DialogData *dialog_data);
 static void cal_prefs_dialog_url_list_enable_toggled (GtkCellRendererToggle *renderer, const char *path_string, DialogData *dialog_data);
 static void cal_prefs_dialog_url_list_double_click(GtkTreeView *treeview, 
 						   GtkTreePath *path, 
@@ -631,7 +630,7 @@ cal_prefs_dialog_url_add_clicked (GtkWidget *button, DialogData *dialog_data)
 		dialog_data->url_editor = url_editor_dialog_new (dialog_data, 
 								 url);
 		
-		if (url->location != "") {
+		if (url->location && url->location[0] != '\0') {
 			gtk_list_store_append(GTK_LIST_STORE (model), &iter);
 			gtk_list_store_set (GTK_LIST_STORE(model), &iter, 
 					   URL_LIST_ENABLED_COLUMN, 
@@ -834,34 +833,6 @@ cal_prefs_dialog_url_list_double_click (GtkTreeView *treeview,
 	cal_prefs_dialog_url_edit_clicked  (NULL, dialog_data);
 }				
 
-static void
-cal_prefs_dialog_url_list_change (GtkTreeSelection *selection, 
-				  DialogData *dialog_data)
-{
-	EPublishUri *url = NULL;
-	GtkTreeModel *model;
-	GtkTreeIter iter;
-	int state;
-	
-	state = gtk_tree_selection_get_selected (selection, &model, &iter);
-	if (state) {
-		gtk_tree_model_get (model, &iter, 
-				    URL_LIST_FREE_BUSY_URL_COLUMN, &url, 
-				    -1);
-
-		if (url->location && url->enabled)
-			gtk_button_set_label ((GtkButton *) dialog_data->url_enable, _("Disable"));
-		else
-			gtk_button_set_label ((GtkButton *) dialog_data->url_enable, _("Enable"));
-	} else {
-		gtk_widget_grab_focus (GTK_WIDGET (dialog_data->url_add));
-	}
-	
-	gtk_widget_set_sensitive (GTK_WIDGET (dialog_data->url_edit), state);
-	gtk_widget_set_sensitive (GTK_WIDGET (dialog_data->url_remove), state);
-	gtk_widget_set_sensitive (GTK_WIDGET (dialog_data->url_enable), state);
-}
-
 /* Shows the current Free/Busy settings in the dialog */
 static void
 show_fb_config (DialogData *dialog_data)
@@ -919,8 +890,7 @@ show_fb_config (DialogData *dialog_data)
 		g_free (xml);
 	}
 
-	g_slist_foreach (url_config_list, (GFunc) g_free, NULL);
-	g_slist_free (url_config_list);
+	g_slist_free_full (url_config_list, (GDestroyNotify) g_free);
 
 	template_url = calendar_config_get_free_busy_template ();
 	gtk_entry_set_text (GTK_ENTRY (dialog_data->template_url), template_url);

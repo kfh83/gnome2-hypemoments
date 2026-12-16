@@ -72,13 +72,13 @@ static GType col_types[] = {
 };
 
 /* GObject virtual method overrides */
-static void em_folder_tree_model_class_init (EMFolderTreeModelClass *klass);
-static void em_folder_tree_model_init (EMFolderTreeModel *model);
+static void em_folder_tree_model_class_init (gpointer g_class, gpointer class_data);
+static void em_folder_tree_model_init (GTypeInstance *instance, gpointer g_class);
 static void em_folder_tree_model_finalize (GObject *obj);
 
 /* interface init methods */
-static void tree_model_iface_init (GtkTreeModelIface *iface);
-static void tree_sortable_iface_init (GtkTreeSortableIface *iface);
+static void tree_model_iface_init (gpointer g_iface, gpointer iface_data);
+static void tree_sortable_iface_init (gpointer g_iface, gpointer iface_data);
 
 static void account_changed (EAccountList *accounts, EAccount *account, gpointer user_data);
 static void account_removed (EAccountList *accounts, EAccount *account, gpointer user_data);
@@ -96,46 +96,49 @@ static GtkTreeStoreClass *parent_class = NULL;
 GType
 em_folder_tree_model_get_type (void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (EMFolderTreeModelClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) em_folder_tree_model_class_init,
+			em_folder_tree_model_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EMFolderTreeModel),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) em_folder_tree_model_init,
+			em_folder_tree_model_init,
+			NULL
 		};
 		static const GInterfaceInfo tree_model_info = {
-			(GInterfaceInitFunc) tree_model_iface_init,
+			tree_model_iface_init,
 			NULL,
 			NULL
 		};
 		static const GInterfaceInfo sortable_info = {
-			(GInterfaceInitFunc) tree_sortable_iface_init,
+			tree_sortable_iface_init,
 			NULL,
 			NULL
 		};
-		
-		type = g_type_register_static (GTK_TYPE_TREE_STORE, "EMFolderTreeModel", &info, 0);
-		
-		g_type_add_interface_static (type, GTK_TYPE_TREE_MODEL,
+		GType gtype;
+
+		gtype = g_type_register_static (GTK_TYPE_TREE_STORE, "EMFolderTreeModel", &info, 0);
+
+		g_type_add_interface_static (gtype, GTK_TYPE_TREE_MODEL,
 					     &tree_model_info);
-		g_type_add_interface_static (type, GTK_TYPE_TREE_SORTABLE,
+		g_type_add_interface_static (gtype, GTK_TYPE_TREE_SORTABLE,
 					     &sortable_info);
+		g_once_init_leave (&type, gtype);
 	}
-	
+
 	return type;
 }
 
 
 static void
-em_folder_tree_model_class_init (EMFolderTreeModelClass *klass)
-{
+em_folder_tree_model_class_init (gpointer g_class, gpointer class_data){
+	EMFolderTreeModelClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	
 	parent_class = g_type_class_ref (GTK_TYPE_TREE_STORE);
@@ -232,8 +235,8 @@ sort_cb (GtkTreeModel *model, GtkTreeIter *a, GtkTreeIter *b, gpointer user_data
 }
 
 static void
-em_folder_tree_model_init (EMFolderTreeModel *model)
-{
+em_folder_tree_model_init (GTypeInstance *instance, gpointer g_class){
+	EMFolderTreeModel *model = (EMFolderTreeModel *) instance;
 	model->store_hash = g_hash_table_new (g_direct_hash, g_direct_equal);
 	model->uri_hash = g_hash_table_new (g_str_hash, g_str_equal);
 	
@@ -307,15 +310,11 @@ em_folder_tree_model_finalize (GObject *obj)
 
 
 static void
-tree_model_iface_init (GtkTreeModelIface *iface)
-{
-	;
+tree_model_iface_init (gpointer g_iface, gpointer iface_data){
 }
 
 static void
-tree_sortable_iface_init (GtkTreeSortableIface *iface)
-{
-	;
+tree_sortable_iface_init (gpointer g_iface, gpointer iface_data){
 }
 
 
@@ -332,17 +331,17 @@ em_folder_tree_model_load_state (EMFolderTreeModel *model, const char *filename)
 		return;
 	
 	/* setup some defaults - expand "Local Folders" and "vFolders" */
-	model->state = xmlNewDoc ("1.0");
-	root = xmlNewDocNode (model->state, NULL, "tree-state", NULL);
+	model->state = xmlNewDoc (BAD_CAST "1.0");
+	root = xmlNewDocNode (model->state, NULL, BAD_CAST "tree-state", NULL);
 	xmlDocSetRootElement (model->state, root);
 	
-	node = xmlNewChild (root, NULL, "node", NULL);
-	xmlSetProp (node, "name", "local");
-	xmlSetProp (node, "expand", "true");
+	node = xmlNewChild (root, NULL, BAD_CAST "node", NULL);
+	xmlSetProp (node, BAD_CAST "name", BAD_CAST "local");
+	xmlSetProp (node, BAD_CAST "expand", BAD_CAST "true");
 	
-	node = xmlNewChild (root, NULL, "node", NULL);
-	xmlSetProp (node, "name", "vfolder");
-	xmlSetProp (node, "expand", "true");
+	node = xmlNewChild (root, NULL, BAD_CAST "node", NULL);
+	xmlSetProp (node, BAD_CAST "name", BAD_CAST "vfolder");
+	xmlSetProp (node, BAD_CAST "expand", BAD_CAST "true");
 }
 
 
@@ -443,7 +442,7 @@ em_folder_tree_model_set_folder_info (EMFolderTreeModel *model, GtkTreeIter *ite
 	
 	/* HACK: if we have the folder, and its the outbox folder, we need the total count, not unread */
 	/* This is duplicated in mail-folder-cache too, should perhaps be functionised */
-	unread = fi->unread == -1 ? 0 : fi->unread;
+	unread = fi->unread == (guint32) -1 ? 0 : fi->unread;
 	if (mail_note_get_folder_from_uri(fi->uri, &folder) && folder) {
 		if (folder == mail_component_get_folder(NULL, MAIL_COMPONENT_FOLDER_OUTBOX)) {
 			int total;
@@ -921,8 +920,8 @@ find_xml_node (xmlNodePtr root, const char *name)
 	
 	node = root->children;
 	while (node != NULL) {
-		if (!strcmp (node->name, "node")) {
-			nname = xmlGetProp (node, "name");
+		if (!strcmp ((const char*) node->name, "node")) {
+			nname = (char*) xmlGetProp (node, BAD_CAST "name");
 			if (nname && !strcmp (nname, name)) {
 				xmlFree (nname);
 				return node;
@@ -949,7 +948,7 @@ em_folder_tree_model_get_expanded (EMFolderTreeModel *model, const char *key)
 	   Second, it shouldn't use an xml tree to store a bit table in memory! */
 
 	node = model->state ? model->state->children : NULL;
-	if (!node || strcmp (node->name, "tree-state") != 0)
+	if (!node || strcmp ((const char*) node->name, "tree-state") != 0)
 		return FALSE;
 	
 	name = buf = g_alloca (strlen (key) + 1);
@@ -965,7 +964,7 @@ em_folder_tree_model_get_expanded (EMFolderTreeModel *model, const char *key)
 		if ((node = find_xml_node (node, name))) {
 			gboolean expanded;
 			
-			buf = xmlGetProp (node, "expand");
+			buf = (char*) xmlGetProp (node, BAD_CAST "expand");
 			expanded = buf && !strcmp (buf, "true");
 			xmlFree (buf);
 			
@@ -988,10 +987,10 @@ em_folder_tree_model_set_expanded (EMFolderTreeModel *model, const char *key, gb
 	char *buf, *p;
 	
 	if (model->state == NULL)
-		model->state = xmlNewDoc ("1.0");
+		model->state = xmlNewDoc (BAD_CAST "1.0");
 	
 	if (!model->state->children) {
-		node = xmlNewDocNode (model->state, NULL, "tree-state", NULL);
+		node = xmlNewDocNode (model->state, NULL, BAD_CAST "tree-state", NULL);
 		xmlDocSetRootElement (model->state, node);
 	} else {
 		node = model->state->children;
@@ -1015,11 +1014,11 @@ em_folder_tree_model_set_expanded (EMFolderTreeModel *model, const char *key, gb
 			}
 			
 			/* node (or parent node) doesn't exist, need to add it */
-			node = xmlNewChild (parent, NULL, "node", NULL);
-			xmlSetProp (node, "name", name);
+			node = xmlNewChild (parent, NULL, BAD_CAST "node", NULL);
+			xmlSetProp (node, BAD_CAST "name", BAD_CAST name);
 		}
 		
-		xmlSetProp (node, "expand", expanded || p ? "true" : "false");
+		xmlSetProp (node, BAD_CAST "expand", BAD_CAST ((expanded || p) ? "true" : "false"));
 		
 		name = p ? p + 1 : NULL;
 	} while (name);
@@ -1052,9 +1051,9 @@ expand_foreach_r (EMFolderTreeModel *model, xmlNodePtr parent, const char *dirna
 	char *path, *name, *expand;
 	
 	while (node != NULL) {
-		if (!strcmp (node->name, "node")) {
-			name = xmlGetProp (node, "name");
-			expand = xmlGetProp (node, "expand");
+		if (!strcmp ((const char*) node->name, "node")) {
+			name = (char*) xmlGetProp (node, BAD_CAST "name");
+			expand = (char*) xmlGetProp (node, BAD_CAST "expand");
 			
 			if (expand && name && !strcmp (expand, "true")) {
 				if (dirname)
@@ -1082,7 +1081,7 @@ em_folder_tree_model_expand_foreach (EMFolderTreeModel *model, EMFTModelExpandFu
 	xmlNodePtr root;
 	
 	root = model->state ? model->state->children : NULL;
-	if (!root || !root->children || strcmp (root->name, "tree-state") != 0)
+	if (!root || !root->children || strcmp ((const char*) root->name, "tree-state") != 0)
 		return;
 	
 	expand_foreach_r (model, root, NULL, func, user_data);
@@ -1134,12 +1133,12 @@ em_folder_tree_model_get_selected (EMFolderTreeModel *model)
 	char *buf, *uri;
 	
 	node = model->state ? model->state->children : NULL;
-	if (!node || strcmp (node->name, "tree-state") != 0)
+	if (!node || strcmp ((const char*) node->name, "tree-state") != 0)
 		return NULL;
 	
 	node = node->children;
 	while (node != NULL) {
-		if (!strcmp (node->name, "selected"))
+		if (!strcmp ((const char*) node->name, "selected"))
 			break;
 		node = node->next;
 	}
@@ -1147,7 +1146,7 @@ em_folder_tree_model_get_selected (EMFolderTreeModel *model)
 	if (node == NULL)
 		return NULL;
 	
-	buf = xmlGetProp (node, "uri");
+	buf = (char*) xmlGetProp (node, BAD_CAST "uri");
 	uri = g_strdup (buf);
 	xmlFree (buf);
 	
@@ -1161,10 +1160,10 @@ em_folder_tree_model_set_selected (EMFolderTreeModel *model, const char *uri)
 	xmlNodePtr root, node;
 	
 	if (model->state == NULL)
-		model->state = xmlNewDoc ("1.0");
+		model->state = xmlNewDoc (BAD_CAST "1.0");
 	
 	if (!model->state->children) {
-		root = xmlNewDocNode (model->state, NULL, "tree-state", NULL);
+		root = xmlNewDocNode (model->state, NULL, BAD_CAST "tree-state", NULL);
 		xmlDocSetRootElement (model->state, root);
 	} else {
 		root = model->state->children;
@@ -1172,13 +1171,13 @@ em_folder_tree_model_set_selected (EMFolderTreeModel *model, const char *uri)
 	
 	node = root->children;
 	while (node != NULL) {
-		if (!strcmp (node->name, "selected"))
+		if (!strcmp ((const char*) node->name, "selected"))
 			break;
 		node = node->next;
 	}
 	
 	if (node == NULL)
-		node = xmlNewChild (root, NULL, "selected", NULL);
+		node = xmlNewChild (root, NULL, BAD_CAST "selected", NULL);
 	
-	xmlSetProp (node, "uri", uri);
+	xmlSetProp (node, BAD_CAST "uri", BAD_CAST uri);
 }

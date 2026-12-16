@@ -88,8 +88,9 @@ struct _EPopupPrivate {
 static GObjectClass *ep_parent;
 
 static void
-ep_init(GObject *o)
+ep_init(GTypeInstance *instance, gpointer g_class)
 {
+	GObject *o = (GObject *) instance;
 	EPopup *emp = (EPopup *)o;
 	struct _EPopupPrivate *p;
 
@@ -147,8 +148,9 @@ ep_target_free(EPopup *ep, EPopupTarget *t)
 }
 
 static void
-ep_class_init(GObjectClass *klass)
+ep_class_init(gpointer g_class, gpointer class_data)
 {
+	GObjectClass *klass = g_class;
 	d(printf("EPopup class init %p '%s'\n", klass, g_type_name(((GObjectClass *)klass)->g_type_class.g_type)));
 
 	klass->finalize = ep_finalise;
@@ -177,9 +179,10 @@ e_popup_get_type(void)
 		static const GTypeInfo info = {
 			sizeof(EPopupClass),
 			(GBaseInitFunc)ep_base_init, NULL,
-			(GClassInitFunc)ep_class_init, NULL, NULL,
+			ep_class_init, NULL, NULL,
 			sizeof(EPopup), 0,
-			(GInstanceInitFunc)ep_init
+			ep_init,
+			NULL
 		};
 		ep_parent = g_type_class_ref(G_TYPE_OBJECT);
 		type = g_type_register_static(G_TYPE_OBJECT, "EPopup", &info, 0);
@@ -457,7 +460,7 @@ e_popup_create_menu(EPopup *emp, EPopupTarget *target, guint32 mask)
 	GString *ppath = g_string_new("");
 	GHashTable *tree_hash = g_hash_table_new(g_str_hash, g_str_equal);
 	EDList head = E_DLIST_INITIALISER(head);
-	int i;
+	guint i;
 
 	emp->target = target;
 	ep_add_static_items(emp);
@@ -729,7 +732,7 @@ emph_popup_factory(EPopup *emp, void *data)
 	d(printf("popup factory called %s mask %08x\n", menu->id?menu->id:"all menus", emp->target->mask));
 
 	/* If we're disabled, then don't add the menu's. */
-	if (emp->target->type != menu->target_type
+	if (emp->target->type != (guint32)menu->target_type
 	    || !menu->hook->hook.plugin->enabled)
 		return;
 
@@ -750,8 +753,7 @@ emph_free_item(struct _EPopupItem *item)
 static void
 emph_free_menu(struct _EPopupHookMenu *menu)
 {
-	g_slist_foreach(menu->items, (GFunc)emph_free_item, NULL);
-	g_slist_free(menu->items);
+	g_slist_free_full(menu->items, (GDestroyNotify)emph_free_item);
 
 	g_free(menu->id);
 	g_free(menu);
@@ -764,7 +766,7 @@ emph_construct_item(EPluginHook *eph, EPopupHookMenu *menu, xmlNodePtr root, EPo
 
 	d(printf("  loading menu item\n"));
 	item = g_malloc0(sizeof(*item));
-	if ((item->type = e_plugin_hook_id(root, emph_item_types, "type")) == -1
+	if ((int)(item->type = e_plugin_hook_id(root, emph_item_types, "type")) == -1
 	    || item->type == E_POPUP_IMAGE)
 		goto error;
 	item->path = e_plugin_xml_prop(root, "path");
@@ -802,7 +804,7 @@ emph_construct_menu(EPluginHook *eph, xmlNodePtr root)
 	menu = g_malloc0(sizeof(*menu));
 	menu->hook = (EPopupHook *)eph;
 
-	tmp = xmlGetProp(root, "target");
+	tmp = (char*) xmlGetProp(root, BAD_CAST "target");
 	if (tmp == NULL)
 		goto error;
 	map = g_hash_table_lookup(klass->target_map, tmp);
@@ -819,7 +821,7 @@ emph_construct_menu(EPluginHook *eph, xmlNodePtr root)
 	}
 	node = root->children;
 	while (node) {
-		if (0 == strcmp(node->name, "item")) {
+		if (0 == strcmp((const char*) node->name, "item")) {
 			struct _EPopupItem *item;
 
 			item = emph_construct_item(eph, menu, node, map);
@@ -850,7 +852,7 @@ emph_construct(EPluginHook *eph, EPlugin *ep, xmlNodePtr root)
 
 	node = root->children;
 	while (node) {
-		if (strcmp(node->name, "menu") == 0) {
+		if (strcmp((const char*) node->name, "menu") == 0) {
 			struct _EPopupHookMenu *menu;
 
 			menu = emph_construct_menu(eph, node);
@@ -872,15 +874,15 @@ emph_finalise(GObject *o)
 {
 	EPluginHook *eph = (EPluginHook *)o;
 
-	g_slist_foreach(emph->menus, (GFunc)emph_free_menu, NULL);
-	g_slist_free(emph->menus);
+	g_slist_free_full(emph->menus, (GDestroyNotify)emph_free_menu);
 
 	((GObjectClass *)emph_parent_class)->finalize(o);
 }
 
 static void
-emph_class_init(EPluginHookClass *klass)
+emph_class_init(gpointer g_class, gpointer class_data)
 {
+	EPluginHookClass *klass = g_class;
 	((GObjectClass *)klass)->finalize = emph_finalise;
 	klass->construct = emph_construct;
 
@@ -908,8 +910,9 @@ e_popup_hook_get_type(void)
 	
 	if (!type) {
 		static const GTypeInfo info = {
-			sizeof(EPopupHookClass), NULL, NULL, (GClassInitFunc) emph_class_init, NULL, NULL,
+			sizeof(EPopupHookClass), NULL, NULL, emph_class_init, NULL, NULL,
 			sizeof(EPopupHook), 0, (GInstanceInitFunc) NULL,
+			NULL
 		};
 
 		emph_parent_class = g_type_class_ref(e_plugin_hook_get_type());

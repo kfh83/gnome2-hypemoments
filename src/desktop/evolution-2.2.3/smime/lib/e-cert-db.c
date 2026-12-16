@@ -218,6 +218,7 @@ install_loadable_roots (void)
 	SECMODListLock *lock = SECMOD_GetDefaultModuleListLock ();
 	SECMODModule *RootsModule = NULL;
 	int i;
+	gsize j;
 	
 	SECMOD_GetReadLock (lock);
 	while (!RootsModule && list) {
@@ -275,8 +276,8 @@ install_loadable_roots (void)
 			"/opt/mozilla/lib/mozilla"
 		};
 		
-		for (i = 0; i < G_N_ELEMENTS (paths_to_check); i ++) {
-			char *dll_path = g_module_build_path (paths_to_check [i], "nssckbi");
+		for (j = 0; j < G_N_ELEMENTS (paths_to_check); j ++) {
+			char *dll_path = g_build_filename (paths_to_check [j], "libnssckbi." G_MODULE_SUFFIX, NULL);
 			
 			if (g_file_test (dll_path, G_FILE_TEST_EXISTS)) {
 				PRInt32 modType;
@@ -295,8 +296,9 @@ install_loadable_roots (void)
 }
 
 static void
-e_cert_db_class_init (ECertDBClass *klass)
+e_cert_db_class_init (gpointer g_class, gpointer class_data)
 {
+	ECertDBClass *klass = g_class;
 	GObjectClass *object_class;
 
 	object_class = G_OBJECT_CLASS(klass);
@@ -341,8 +343,9 @@ e_cert_db_class_init (ECertDBClass *klass)
 }
 
 static void
-e_cert_db_init (ECertDB *ec)
+e_cert_db_init (GTypeInstance *instance, gpointer g_class)
 {
+	ECertDB *ec = (ECertDB *) instance;
 	ec->priv = g_new0 (ECertDBPrivate, 1);
 }
 
@@ -356,12 +359,13 @@ e_cert_db_get_type (void)
 			sizeof (ECertDBClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) e_cert_db_class_init,
+			e_cert_db_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (ECertDB),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) e_cert_db_init,
+			e_cert_db_init,
+			NULL
 		};
 
 		cert_type = g_type_register_static (PARENT_TYPE, "ECertDB", &cert_info, 0);
@@ -372,16 +376,16 @@ e_cert_db_get_type (void)
 
 
 
-GStaticMutex init_mutex = G_STATIC_MUTEX_INIT;
+static GMutex init_mutex;
 static ECertDB *cert_db = NULL;
 
 ECertDB*
 e_cert_db_peek (void)
 {
-	g_static_mutex_lock (&init_mutex);
+	g_mutex_lock (&init_mutex);
 	if (!cert_db)
 		cert_db = g_object_new (E_TYPE_CERT_DB, NULL);
-	g_static_mutex_unlock (&init_mutex);
+	g_mutex_unlock (&init_mutex);
 
 	return cert_db;
 }
@@ -777,8 +781,7 @@ e_cert_db_import_certs (ECertDB *certdb,
 		cert = e_cert_new_from_der ((char*)currItem->data, currItem->len);
 		if (!cert) {
 			/* XXX gerror */
-			g_list_foreach (certs, (GFunc)g_object_unref, NULL);
-			g_list_free (certs);
+			g_list_free_full (certs, g_object_unref);
 			PORT_FreeArena(arena, PR_FALSE);
 			return FALSE;
 		}
@@ -795,8 +798,7 @@ e_cert_db_import_certs (ECertDB *certdb,
 		rv = FALSE;
 	}  
 
-	g_list_foreach (certs, (GFunc)g_object_unref, NULL);
-	g_list_free (certs);
+	g_list_free_full (certs, g_object_unref);
 	PORT_FreeArena(arena, PR_FALSE);
 	return rv;
 }
@@ -869,7 +871,7 @@ default_nickname (CERTCertificate *cert)
 	char *nickname = NULL;
 	char *tmp = NULL;
 	int count;
-	char *nickFmt=NULL, *nickFmtWithNum = NULL;
+	char *nickFmt = NULL;
 	CERTCertificate *dummycert;
 	PK11SlotInfo *slot=NULL;
 	CK_OBJECT_HANDLE keyHandle;
@@ -893,7 +895,6 @@ default_nickname (CERTCertificate *cert)
 	count = 1;
 
 	nickFmt = "%1$s's %2$s ID";
-	nickFmtWithNum = "%1$s's %2$s ID #%3$d";
 
 	nickname = PR_smprintf(nickFmt, username, caname);
 	/*

@@ -234,7 +234,7 @@ composer_get_message (EMsgComposer *composer, gboolean save_html_object_data)
 	EDestination **recipients, **recipients_bcc;
 	gboolean send_html, confirm_html;
 	CamelInternetAddress *cia;
-	int hidden = 0, shown = 0;
+	int shown = 0;
 	int num = 0, num_bcc = 0, num_post = 0;
 	const char *subject;
 	GConfClient *gconf;
@@ -263,10 +263,8 @@ composer_get_message (EMsgComposer *composer, gboolean save_html_object_data)
 				if (camel_address_length ((CamelAddress *) cia) > 0) {
 					camel_address_remove ((CamelAddress *) cia, -1);
 					num++;
-					if (e_destination_is_evolution_list (recipients[i])
-					    && !e_destination_list_show_addresses (recipients[i])) {
-						hidden++;
-					} else {
+					if (!(e_destination_is_evolution_list (recipients[i])
+					      && !e_destination_list_show_addresses (recipients[i]))) {
 						shown++;
 					}
 				}
@@ -295,8 +293,7 @@ composer_get_message (EMsgComposer *composer, gboolean save_html_object_data)
 
 	postlist = e_msg_composer_hdrs_get_post_to((EMsgComposerHdrs *) composer->hdrs);
 	num_post = g_list_length(postlist);
-	g_list_foreach(postlist, (GFunc)g_free, NULL);
-	g_list_free(postlist);
+	g_list_free_full (postlist, (GDestroyNotify) g_free);
 	
 	/* I'm sensing a lack of love, er, I mean recipients. */
 	if (num == 0 && num_post == 0) {
@@ -356,7 +353,7 @@ composer_get_message (EMsgComposer *composer, gboolean save_html_object_data)
 		if (account->id->organization && *account->id->organization) {
 			char *org;
 			
-			org = camel_header_encode_string (account->id->organization);
+			org = camel_header_encode_string ((const unsigned char *) account->id->organization);
 			camel_medium_set_header (CAMEL_MEDIUM (message), "Organization", org);
 			g_free (org);
 		}
@@ -746,7 +743,7 @@ static void
 edit_messages (CamelFolder *folder, GPtrArray *uids, GPtrArray *msgs, void *user_data)
 {
 	gboolean replace = GPOINTER_TO_INT (user_data);
-	int i;
+	guint i;
 	
 	if (msgs == NULL)
 		return;
@@ -830,7 +827,7 @@ forward_non_attached (GPtrArray *messages, int style, const char *fromuri)
 	CamelMimeMessage *message;
 	EMsgComposer *composer;
 	char *subject, *text;
-	int i;
+	guint i;
 	guint32 flags;
 
 	if (messages->len == 0)
@@ -1027,13 +1024,10 @@ void
 em_utils_redirect_message (CamelMimeMessage *message)
 {
 	EMsgComposer *composer;
-	CamelDataWrapper *wrapper;
 	
 	g_return_if_fail (CAMEL_IS_MIME_MESSAGE (message));
 	
 	composer = redirect_get_composer (message);
-	
-	wrapper = camel_medium_get_content_object (CAMEL_MEDIUM (message));
 	
 	gtk_widget_show (GTK_WIDGET (composer));
 	e_msg_composer_unset_changed (composer);
@@ -1510,7 +1504,8 @@ attribution_format (const char *format, CamelMimeMessage *message)
 {
 	register const char *inptr;
 	const char *start;
-	int tzone, len, i;
+	int tzone, len;
+	gsize i;
 	char buf[64], *s;
 	GString *str;
 	struct tm tm;

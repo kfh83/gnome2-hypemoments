@@ -43,8 +43,8 @@ e_print_load_config (void)
 	config = gnome_print_config_from_string (str, 0);
 
 	/* Its unlikely people will want to preserve this too often */
-	gnome_print_config_set_int (config, GNOME_PRINT_KEY_NUM_COPIES, 1);
-	gnome_print_config_set_boolean (config, GNOME_PRINT_KEY_COLLATE, FALSE);
+	gnome_print_config_set_int (config, (const guchar *) GNOME_PRINT_KEY_NUM_COPIES, 1);
+	gnome_print_config_set_boolean (config, (const guchar *) GNOME_PRINT_KEY_COLLATE, FALSE);
 	
 	return config;
 }
@@ -89,7 +89,7 @@ e_print_get_dialog_with_config (const char *title, int flags, GnomePrintConfig *
 	GtkWidget *dialog;
 
 	dialog = g_object_new (GNOME_TYPE_PRINT_DIALOG, "print_config", config, NULL);
-	gnome_print_dialog_construct (GNOME_PRINT_DIALOG (dialog), title, flags);
+	gnome_print_dialog_construct (GNOME_PRINT_DIALOG (dialog), (const guchar *) title, flags);
 
 	g_signal_connect(dialog, "response", G_CALLBACK(print_dialog_response), NULL);
 

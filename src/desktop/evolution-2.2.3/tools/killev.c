@@ -67,7 +67,7 @@ kill_process (const char *proc_name, KillevComponent *comp)
 		return FALSE;
 
 	desc = g_string_new (NULL);
-	for (i = 0; i < comp->names->len; i++) {
+	for (i = 0; i < (int) comp->names->len; i++) {
 		if (i > 0)
 			g_string_append (desc, " / ");
 		g_string_append (desc, comp->names->pdata[i]);
@@ -124,7 +124,7 @@ add_matching_query (const char *query)
 	CORBA_Environment ev;
 	const char *location, *name;
 	KillevComponent *comp;
-	int i;
+	guint i;
 
 	CORBA_exception_init (&ev);
 

@@ -36,6 +36,7 @@
 #include <mail/mail-component.h>
 #include <mail/mail-config.h>
 #include <mail/em-vfolder-rule.h>
+#include <mail/mail-vfolder.h>
 #include <filter/filter-rule.h>
 #include <camel/camel-store.h>
 #include <camel/camel-session.h>
@@ -456,7 +457,7 @@ get_container_id(EGwConnection *cnc, gchar *fname)
 {
 	GList *container_list = NULL;	
 	gchar *id = NULL;
-	const char *name;
+	char *name;
 	/* get list of containers */
 	if (e_gw_connection_get_container_list (cnc, "folders", &(container_list)) == E_GW_CONNECTION_STATUS_OK) {
 		GList *container = NULL;
@@ -466,9 +467,11 @@ get_container_id(EGwConnection *cnc, gchar *fname)
 			/* if Null is passed as name then we return top lavel id*/
 			if (fname == NULL) {
 				id = g_strdup (e_gw_container_get_id (container->data));
+				g_free (name);
 				break;
 			} else if (!strcmp (name, fname)) {
 				id = g_strdup (e_gw_container_get_id (container->data));
+				g_free (name);
 				break;
 			}
 			g_free (name);

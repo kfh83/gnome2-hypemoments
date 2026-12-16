@@ -117,8 +117,8 @@ static void search_result (EABView *eav, EBookViewStatus status, AddressbookView
 
 static void activate_source (AddressbookView *view, ESource *source);
 
-static void addressbook_view_init	(AddressbookView      *view);
-static void addressbook_view_class_init	(AddressbookViewClass *klass);
+static void addressbook_view_init	(GTypeInstance *instance, gpointer g_class);
+static void addressbook_view_class_init	(gpointer g_class, gpointer class_data);
 static void addressbook_view_dispose    (GObject *object);
 
 typedef struct {
@@ -162,15 +162,6 @@ view_contact_cb (BonoboUIComponent *uih, void *user_data, const char *path)
 	EABView *v = get_current_view (view);
 	if (v)
 		eab_view_view(v);
-}
-
-static void
-search_cb (BonoboUIComponent *uih, void *user_data, const char *path)
-{
-	AddressbookView *view = (AddressbookView *) user_data;
-	EABView *v = get_current_view (view);
-	if (v)
-		gtk_widget_show(eab_search_dialog_new(v));
 }
 
 static void
@@ -756,7 +747,7 @@ primary_source_selection_changed_callback (ESourceSelector *selector,
 static EPopupItem abv_source_popups[] = {
 	{ E_POPUP_ITEM, "10.new", N_("New Address Book"), new_addressbook_cb, NULL, "stock_contact", 0, 0 },
 	{ E_POPUP_ITEM, "20.delete", N_("Delete"), delete_addressbook_cb, NULL, "stock_delete", 0, EAB_POPUP_SOURCE_USER|EAB_POPUP_SOURCE_PRIMARY },
-	{ E_POPUP_BAR,  "30.bar"},
+	{ E_POPUP_BAR,  "30.bar", NULL, NULL, NULL, NULL, 0, 0 },
 	{ E_POPUP_ITEM, "30.properties", N_("Properties..."), edit_addressbook_cb, NULL,"stock_folder-properties", 0, EAB_POPUP_SOURCE_PRIMARY },
 };
 
@@ -772,7 +763,7 @@ popup_event_callback(ESourceSelector *selector, ESource *source, GdkEventButton 
 	EABPopup *ep;
 	EABPopupTargetSource *t;
 	GSList *menus = NULL;
-	int i;
+	gsize i;
 	GtkMenu *menu;
 
 	ep = eab_popup_new("org.gnome.evolution.addressbook.source.popup");
@@ -839,7 +830,7 @@ selector_tree_drag_motion (GtkWidget *widget,
 	GtkTreeViewDropPosition pos;
 	GtkTreeModel *model;
 	GtkTreeIter iter;
-	GdkDragAction action;
+	GdkDragAction action = 0;
 	
 	if (!gtk_tree_view_get_dest_row_at_pos (GTK_TREE_VIEW (widget),
 						x, y, &path, &pos))
@@ -982,7 +973,7 @@ selector_tree_drag_data_received (GtkWidget *widget,
 	}
 	e_book_open (target_book, TRUE, NULL);
 
-	eab_book_and_contact_list_from_string (data->data, &source_book, &contactlist);
+	eab_book_and_contact_list_from_string ((const char*) data->data, &source_book, &contactlist);
 
 	if (source_book) {
 		if (!e_book_open (source_book, FALSE, NULL)) {
@@ -1039,30 +1030,33 @@ destroy_callback(gpointer data, GObject *where_object_was)
 GType
 addressbook_view_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info =  {
 			sizeof (AddressbookViewClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) addressbook_view_class_init,
+			addressbook_view_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (EABView),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) addressbook_view_init,
+			addressbook_view_init,
+			NULL
 		};
 
-		type = g_type_register_static (PARENT_TYPE, "AddressbookView", &info, 0);
+		GType gtype = g_type_register_static (PARENT_TYPE, "AddressbookView", &info, 0);
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;
 }
 
 static void
-addressbook_view_class_init (AddressbookViewClass *klass)
+addressbook_view_class_init (gpointer g_class, gpointer class_data)
 {
+	AddressbookViewClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	object_class->dispose = addressbook_view_dispose;
@@ -1071,8 +1065,9 @@ addressbook_view_class_init (AddressbookViewClass *klass)
 }
 
 static void
-addressbook_view_init (AddressbookView *view)
+addressbook_view_init (GTypeInstance *instance, gpointer g_class)
 {
+	AddressbookView *view = ADDRESSBOOK_VIEW (instance);
 	AddressbookViewPrivate *priv;
 	GtkWidget *selector_scrolled_window;
 	AtkObject *a11y;
@@ -1284,7 +1279,7 @@ activate_source (AddressbookView *view,
 				}
 				else {
 					data = g_new (BookOpenData, 1);
-					data->view = g_object_ref (uid_view);
+					data->view = g_object_ref (EAB_VIEW (uid_view));
 					data->source = source; /* transfer the ref we get back from g_object_get */
 
 					addressbook_load (book, book_open_cb, data);
@@ -1327,7 +1322,7 @@ activate_source (AddressbookView *view,
 
 		if (book) {
 			data = g_new (BookOpenData, 1);
-			data->view = g_object_ref (uid_view);
+			data->view = g_object_ref (EAB_VIEW (uid_view));
 			data->source = g_object_ref (source);
 
 			addressbook_load (book, book_open_cb, data);

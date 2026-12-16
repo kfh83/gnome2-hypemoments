@@ -176,7 +176,7 @@ e_timezone_dialog_add_timezones (ETimezoneDialog *etd)
 	icalarray *zones;
 	GtkWidget *listitem;
 	GtkCombo *combo;
-	int i;
+	guint i;
 
 	priv = etd->priv;
 
@@ -490,12 +490,9 @@ static icaltimezone *
 get_zone_from_point (ETimezoneDialog *etd,
 		     EMapPoint *point)
 {
-	ETimezoneDialogPrivate *priv;
 	icalarray *zones;
 	double longitude, latitude;
-	int i;
-
-	priv = etd->priv;
+	guint i;
 
 	if (point == NULL)
 		return NULL;
@@ -626,7 +623,7 @@ on_combo_changed (GtkEditable *entry, ETimezoneDialog *etd)
 	icalarray *zones;
 	icaltimezone *map_zone = NULL;
 	char *location;
-	int i;
+	guint i;
 
 	priv = etd->priv;
 

@@ -433,10 +433,8 @@ static void
 dn_e_cal_view_objects_modified_cb (ECalView *query, GList *objects, gpointer data)
 {
 	GnomeCalendar *gcal;
-	GnomeCalendarPrivate *priv;
 
 	gcal = GNOME_CALENDAR (data);
-	priv = gcal->priv;
 
 	/* We have to retag the whole thing: an event may change dates
 	 * and the tag_calendar_by_comp() below would not know how to
@@ -461,10 +459,6 @@ dn_e_cal_view_objects_removed_cb (ECalView *query, GList *uids, gpointer data)
 static void
 dn_e_cal_view_done_cb (ECalView *query, ECalendarStatus status, gpointer data)
 {
-	GnomeCalendar *gcal;
-
-	gcal = GNOME_CALENDAR (data);
-
 	/* FIXME Better error reporting */
 	if (status != E_CALENDAR_STATUS_OK)
 		g_warning (G_STRLOC ": Query did not successfully complete");
@@ -508,7 +502,7 @@ get_times_for_views (GnomeCalendar *gcal, GnomeCalendarViewType view_type, time_
 		   week start day. */
 
 		/* Get the weekday corresponding to start_time, 0 (Sun) to 6 (Sat). */
-		weekday = g_date_weekday (&date) % 7;
+		weekday = g_date_get_weekday (&date) % 7;
 
 		/* Find the first working day in the week, 0 (Sun) to 6 (Sat). */
 		first_day = (E_DAY_VIEW (priv->views[view_type])->week_start_day + 1) % 7;
@@ -545,9 +539,9 @@ get_times_for_views (GnomeCalendar *gcal, GnomeCalendarViewType view_type, time_
 			g_date_subtract_days (&date, offset);
 		}
 
-		tt.year = g_date_year (&date);
-		tt.month = g_date_month (&date);
-		tt.day = g_date_day (&date);
+		tt.year = g_date_get_year (&date);
+		tt.month = g_date_get_month (&date);
+		tt.day = g_date_get_day (&date);
 
 		*start_time = icaltime_as_timet_with_zone (tt, priv->zone);
 		*end_time = time_add_day_with_zone (*start_time, days_shown, priv->zone);
@@ -962,11 +956,9 @@ static void
 table_selection_change_cb (ETable *etable, gpointer data)
 {
 	GnomeCalendar *gcal;
-	int n_selected;
 
 	gcal = GNOME_CALENDAR (data);
 
-	n_selected = e_table_selected_count (etable);
 	gtk_signal_emit (GTK_OBJECT (gcal), gnome_calendar_signals[TASKPAD_SELECTION_CHANGED]);
 }
 
@@ -1157,17 +1149,17 @@ update_adjustment (GnomeCalendar *gcal, GtkAdjustment *adjustment, EWeekView *we
 	g_date_add_days (&date, week_offset * 7);
 
 	/* Convert the old & new first days shown to julian values. */
-	old_first_day_julian = g_date_julian (&week_view->first_day_shown);
-	new_first_day_julian = g_date_julian (&date);
+	old_first_day_julian = g_date_get_julian (&week_view->first_day_shown);
+	new_first_day_julian = g_date_get_julian (&date);
 
 	/* If we are already showing the date, just return. */
 	if (old_first_day_julian == new_first_day_julian)
 		return;
 
 	/* Convert it to a time_t. */
-	start_tt.year = g_date_year (&date);
-	start_tt.month = g_date_month (&date);
-	start_tt.day = g_date_day (&date);
+	start_tt.year = g_date_get_year (&date);
+	start_tt.month = g_date_get_month (&date);
+	start_tt.day = g_date_get_day (&date);
 
 	lower = icaltime_as_timet_with_zone (start_tt, gcal->priv->zone);
 
@@ -1208,7 +1200,7 @@ config_categories_changed_cb (EConfigListener *config_listener, const char *key,
 		cat_list = g_list_remove (cat_list, cat_list->data);
 	}
 
-	cal_search_bar_set_categories (priv->search_bar, cat_array);
+	cal_search_bar_set_categories (CAL_SEARCH_BAR (priv->search_bar), cat_array);
 
 	g_ptr_array_free (cat_array, TRUE);
 }
@@ -1616,13 +1608,9 @@ gnome_calendar_goto_date (GnomeCalendar *gcal,
 void
 gnome_calendar_goto (GnomeCalendar *gcal, time_t new_time)
 {
-	GnomeCalendarPrivate *priv;
-	
 	g_return_if_fail (gcal != NULL);
 	g_return_if_fail (GNOME_IS_CALENDAR (gcal));
 	g_return_if_fail (new_time != -1);
-
-	priv = gcal->priv;
 
 	update_view_times (gcal, new_time);
 	gnome_calendar_update_date_navigator (gcal);
@@ -1719,10 +1707,6 @@ gnome_calendar_dayjump (GnomeCalendar *gcal, time_t time)
 static void
 focus_current_view (GnomeCalendar *gcal)
 {
-	GnomeCalendarPrivate *priv;
-
-	priv = gcal->priv;
-
 	gtk_widget_grab_focus (gnome_calendar_get_current_view_widget (gcal));
 }
 
@@ -2063,14 +2047,14 @@ gc_define_views(EPopup *ep, EPopupItem *pitem, void *data)
 
 static EPopupItem gc_popups[] = {
 	/* Code generates the path to fit */
-	{ E_POPUP_BAR, NULL },
-	{ E_POPUP_RADIO|E_POPUP_ACTIVE, NULL, N_("Custom View"), },
-	{ E_POPUP_ITEM, NULL, N_("Save Custom View"), gc_save_custom_view },
+	{ E_POPUP_BAR, NULL, NULL, NULL, NULL, NULL, 0, 0 },
+	{ E_POPUP_RADIO|E_POPUP_ACTIVE, NULL, N_("Custom View"), NULL, NULL, NULL, 0, 0 },
+	{ E_POPUP_ITEM, NULL, N_("Save Custom View"), gc_save_custom_view, NULL, NULL, 0, 0 },
 
 	/* index == 3, when we have non-custom view */
 
-	{ E_POPUP_BAR, NULL },
-	{ E_POPUP_ITEM, NULL, N_("Define Views..."), gc_define_views },
+	{ E_POPUP_BAR, NULL, NULL, NULL, NULL, NULL, 0, 0 },
+	{ E_POPUP_ITEM, NULL, N_("Define Views..."), gc_define_views, NULL, NULL, 0, 0 },
 };
 
 static void
@@ -2108,7 +2092,7 @@ gnome_calendar_view_popup_factory (GnomeCalendar *gcal, EPopup *ep, const char *
 {
 	GnomeCalendarPrivate *priv;
 	int length;
-	int i;
+	gsize i;
 	gboolean found = FALSE;
 	char *id;
 	GSList *menus = NULL;
@@ -2125,12 +2109,12 @@ gnome_calendar_view_popup_factory (GnomeCalendar *gcal, EPopup *ep, const char *
 	length = gal_view_collection_get_count(priv->view_instance->collection);
 	id = gal_view_instance_get_current_view_id (priv->view_instance);
 
-	for (i = 0; i < length; i++) {
+	for (i = 0; i < (gsize) length; i++) {
 		GalViewCollectionItem *item = gal_view_collection_get_view_item(priv->view_instance->collection, i);
 
 		pitem = g_malloc0(sizeof(*pitem));
 		pitem->type = E_POPUP_RADIO;
-		pitem->path = g_strdup_printf("%s/%02d.item", prefix, i);
+		pitem->path = g_strdup_printf("%s/%02" G_GSIZE_FORMAT ".item", prefix, i);
 		pitem->label = g_strdup(item->title);
 		pitem->activate = gc_set_view;
 		pitem->user_data = g_strdup(item->id);
@@ -2150,7 +2134,7 @@ gnome_calendar_view_popup_factory (GnomeCalendar *gcal, EPopup *ep, const char *
 	for (i = found?3:0; i<sizeof(gc_popups)/sizeof(gc_popups[0]);i++) {
 		pitem = g_malloc0(sizeof(*pitem));
 		memcpy(pitem, &gc_popups[i], sizeof(*pitem));
-		pitem->path = g_strdup_printf("%s/%02d.item", prefix, i+length);
+		pitem->path = g_strdup_printf("%s/%02" G_GSIZE_FORMAT ".item", prefix, i + (gsize) length);
 		menus = g_slist_prepend(menus, pitem);
 	}
 
@@ -2382,12 +2366,10 @@ static void
 backend_error_cb (ECal *client, const char *message, gpointer data)
 {
 	GnomeCalendar *gcal;
-	GnomeCalendarPrivate *priv;
 	char *errmsg;
 	char *uristr;
 
 	gcal = GNOME_CALENDAR (data);
-	priv = gcal->priv;
 
 	uristr = get_uri_without_password (e_cal_get_uri (client));
 	errmsg = g_strdup_printf (_("Error on %s:\n %s"), uristr, message);
@@ -2448,12 +2430,8 @@ backend_died_cb (ECal *ecal, gpointer data)
 GtkWidget *
 gnome_calendar_construct (GnomeCalendar *gcal)
 {
-	GnomeCalendarPrivate *priv;
-
 	g_return_val_if_fail (gcal != NULL, NULL);
 	g_return_val_if_fail (GNOME_IS_CALENDAR (gcal), NULL);
-
-	priv = gcal->priv;
 
 	return GTK_WIDGET (gcal);
 }
@@ -2735,10 +2713,6 @@ gnome_calendar_set_selected_time_range (GnomeCalendar *gcal,
 					time_t	       start_time,
 					time_t	       end_time)
 {
-	GnomeCalendarPrivate *priv;
-
-	priv = gcal->priv;
-
 	update_view_times (gcal, start_time);
 	gnome_calendar_update_date_navigator (gcal);
 	gnome_calendar_notify_dates_shown_changed (gcal);
@@ -2820,10 +2794,6 @@ gnome_calendar_get_current_time_range (GnomeCalendar *gcal,
 				       time_t	 *start_time,
 				       time_t	 *end_time)
 {
-	GnomeCalendarPrivate *priv;
-
-	priv = gcal->priv;
-
 	e_calendar_view_get_selected_time_range (E_CALENDAR_VIEW (gnome_calendar_get_current_view_widget (gcal)),
 					    start_time, end_time);
 }
@@ -2836,12 +2806,9 @@ gnome_calendar_get_visible_time_range (GnomeCalendar *gcal,
 				       time_t	 *start_time,
 				       time_t	 *end_time)
 {
-	GnomeCalendarPrivate *priv;
 	gboolean retval = FALSE;
 
 	g_return_val_if_fail (GNOME_IS_CALENDAR (gcal), FALSE);
-
-	priv = gcal->priv;
 
 	retval = e_calendar_view_get_visible_time_range (E_CALENDAR_VIEW (gnome_calendar_get_current_view_widget (gcal)),
 						    start_time, end_time);
@@ -2919,20 +2886,20 @@ gnome_calendar_on_date_navigator_selection_changed (ECalendarItem *calitem, Gnom
 	    && !g_date_compare (&end_date, &new_end_date))
 		return;
 	
-	new_days_shown = g_date_julian (&new_end_date) - g_date_julian (&new_start_date) + 1;
+	new_days_shown = g_date_get_julian (&new_end_date) - g_date_get_julian (&new_start_date) + 1;
 
 	/* If a complete week is selected we show the Week view.
 	   Note that if weekends are compressed and the week start day is set
 	   to Sunday we don't actually show complete weeks in the Week view,
 	   so this may need tweaking. */
-	if (g_date_weekday (&new_start_date) % 7 == priv->week_start)
+	if (g_date_get_weekday (&new_start_date) % 7 == priv->week_start)
 		starts_on_week_start_day = TRUE;
 
 	/* Update selection to be in the new time range */
 	tt = icaltime_null_time ();
-	tt.year = g_date_year (&new_start_date);
-	tt.month  = g_date_month (&new_start_date);
-	tt.day = g_date_day (&new_start_date);
+	tt.year = g_date_get_year (&new_start_date);
+	tt.month  = g_date_get_month (&new_start_date);
+	tt.day = g_date_get_day (&new_start_date);
 	new_time = icaltime_as_timet_with_zone (tt, priv->zone);
 	
 	/* Switch views as appropriate, and change the number of days or weeks
@@ -3199,13 +3166,10 @@ gnome_calendar_delete_selection		(GnomeCalendar  *gcal)
 void
 gnome_calendar_delete_selected_occurrence (GnomeCalendar *gcal)
 {
-	GnomeCalendarPrivate *priv;
 	FocusLocation location;
 	GtkWidget *view;
 
 	g_return_if_fail (GNOME_IS_CALENDAR (gcal));
-
-	priv = gcal->priv;
 
 	location = get_focus_location (gcal);
 
@@ -3279,8 +3243,7 @@ gnome_calendar_purge (GnomeCalendar *gcal, time_t older_than)
 				e_cal_remove_object (client, icalcomponent_get_uid (m->data), NULL);
 		}
 
-		g_list_foreach (objects, (GFunc) icalcomponent_free, NULL);
-		g_list_free (objects);
+		g_list_free_full (objects, (GDestroyNotify) icalcomponent_free);
 	}
 
 	e_calendar_view_set_status_message (E_CALENDAR_VIEW (priv->week_view), NULL);

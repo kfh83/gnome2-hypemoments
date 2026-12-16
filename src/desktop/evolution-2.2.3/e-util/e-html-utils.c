@@ -94,7 +94,7 @@ url_extract (const unsigned char **text, gboolean full_url)
 			return NULL;
 	}
 
-	out = g_strndup (*text, end - *text);
+	out = g_strndup ((const char*) *text, end - *text);
 	*text = end;
 	return out;
 }
@@ -128,7 +128,7 @@ email_address_extract (const unsigned char **cur, char **out, const unsigned cha
 	if (dot > end)
 		return NULL;
 
-	addr = g_strndup (start, end - start);
+	addr = g_strndup ((const char*) start, end - start);
 	*out -= *cur - start;
 	*cur = end;
 
@@ -146,7 +146,7 @@ is_citation (const unsigned char *c, gboolean saw_citation)
 	/* A line that starts with a ">" is a citation, unless it's
 	 * just mbox From-mangling...
 	 */
-	if (strncmp (c, ">From ", 6) != 0)
+	if (strncmp ((const char*) c, ">From ", 6) != 0)
 		return TRUE;
 
 	/* If the previous line was a citation, then say this
@@ -228,7 +228,7 @@ e_text_to_html_full (const char *input, unsigned int flags, guint32 color)
 
 	col = 0;
 
-	for (cur = linestart = input; cur && *cur; cur = next) {
+	for (cur = linestart = (const unsigned char *) input; cur && *cur; cur = next) {
 		gunichar u;
 
 		if (flags & E_TEXT_TO_HTML_MARK_CITATION && col == 0) {
@@ -259,27 +259,27 @@ e_text_to_html_full (const char *input, unsigned int flags, guint32 color)
 			out += sprintf (out, "&gt; ");
 		}
 
-		u = g_utf8_get_char (cur);
+		u = g_utf8_get_char ((const char*) cur);
 		if (g_unichar_isalpha (u) &&
 		    (flags & E_TEXT_TO_HTML_CONVERT_URLS)) {
 			char *tmpurl = NULL, *refurl = NULL, *dispurl = NULL;
 
-			if (!strncasecmp (cur, "http://", 7) ||
-			    !strncasecmp (cur, "https://", 8) ||
-			    !strncasecmp (cur, "ftp://", 6) ||
-			    !strncasecmp (cur, "nntp://", 7) ||
-			    !strncasecmp (cur, "mailto:", 7) ||
-			    !strncasecmp (cur, "news:", 5) ||
-			    !strncasecmp (cur, "file:", 5) ||
-			    !strncasecmp (cur, "callto:", 7) ||
-			    !strncasecmp (cur, "h323:", 5) ||
-			    !strncasecmp (cur, "webcal:", 7)) {
+			if (!strncasecmp ((const char*) cur, "http://", 7) ||
+			    !strncasecmp ((const char*) cur, "https://", 8) ||
+			    !strncasecmp ((const char*) cur, "ftp://", 6) ||
+			    !strncasecmp ((const char*) cur, "nntp://", 7) ||
+			    !strncasecmp ((const char*) cur, "mailto:", 7) ||
+			    !strncasecmp ((const char*) cur, "news:", 5) ||
+			    !strncasecmp ((const char*) cur, "file:", 5) ||
+			    !strncasecmp ((const char*) cur, "callto:", 7) ||
+			    !strncasecmp ((const char*) cur, "h323:", 5) ||
+			    !strncasecmp ((const char*) cur, "webcal:", 7)) {
 				tmpurl = url_extract (&cur, TRUE);
 				if (tmpurl) {
 					refurl = e_text_to_html (tmpurl, 0);
 					dispurl = g_strdup (refurl);
 				}
-			} else if (!strncasecmp (cur, "www.", 4) &&
+			} else if (!strncasecmp ((const char*) cur, "www.", 4) &&
 				   is_url_char (*(cur + 4))) {
 				tmpurl = url_extract (&cur, FALSE);
 				if (tmpurl) {
@@ -304,7 +304,7 @@ e_text_to_html_full (const char *input, unsigned int flags, guint32 color)
 
 			if (!*cur)
 				break;
-			u = g_utf8_get_char (cur);
+			u = g_utf8_get_char ((const char*) cur);
 		}
 
 		if (u == '@' && (flags & E_TEXT_TO_HTML_CONVERT_ADDRESSES)) {
@@ -324,7 +324,7 @@ e_text_to_html_full (const char *input, unsigned int flags, guint32 color)
 
 				if (!*cur)
 					break;
-				u = g_utf8_get_char (cur);
+				u = g_utf8_get_char ((const char*) cur);
 			}
 		}
 

@@ -37,7 +37,7 @@ struct _EUrlEntryPrivate {
 };
 
 static void class_init (EUrlEntryClass *klass);
-static void init (EUrlEntry *url_entry);
+static void init (GTypeInstance *instance, gpointer g_class);
 static void destroy (GtkObject *obj);
 
 static void button_clicked_cb (GtkWidget *widget, gpointer data);
@@ -61,7 +61,7 @@ e_url_entry_get_type (void)
         sizeof (EUrlEntry),
         sizeof (EUrlEntryClass),
         (GtkClassInitFunc) class_init,
-        (GtkObjectInitFunc) init,
+        init,
         /* reserved_1 */ NULL,
         /* reserved_2 */ NULL,
         (GtkClassInitFunc) NULL,
@@ -91,8 +91,9 @@ class_init (EUrlEntryClass *klass)
 
 
 static void
-init (EUrlEntry *url_entry)
+init (GTypeInstance *instance, gpointer g_class)
 {
+	EUrlEntry *url_entry = (EUrlEntry *) instance;
 	EUrlEntryPrivate *priv;
 	GtkWidget *pixmap;
 

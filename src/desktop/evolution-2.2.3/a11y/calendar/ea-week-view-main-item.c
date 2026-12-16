@@ -31,11 +31,11 @@
 #include <libgnome/gnome-i18n.h>
 
 /* EaWeekViewMainItem */
-static void ea_week_view_main_item_class_init (EaWeekViewMainItemClass *klass);
+static void ea_week_view_main_item_class_init (gpointer g_class, gpointer class_data);
 
 static void ea_week_view_main_item_finalize (GObject *object);
-static G_CONST_RETURN gchar* ea_week_view_main_item_get_name (AtkObject *accessible);
-static G_CONST_RETURN gchar* ea_week_view_main_item_get_description (AtkObject *accessible);
+static const gchar* ea_week_view_main_item_get_name (AtkObject *accessible);
+static const gchar* ea_week_view_main_item_get_description (AtkObject *accessible);
 
 static gint         ea_week_view_main_item_get_n_children (AtkObject *obj);
 static AtkObject*   ea_week_view_main_item_ref_child (AtkObject *obj,
@@ -48,14 +48,14 @@ static void ea_week_view_main_item_dates_change_cb (GnomeCalendar *gcal, gpointe
 static void ea_week_view_main_item_time_change_cb (EWeekView *week_view, gpointer data);
 
 /* component interface */
-static void atk_component_interface_init (AtkComponentIface *iface);
+static void atk_component_interface_init (gpointer g_iface, gpointer iface_data);
 static void component_interface_get_extents (AtkComponent *component,
 					     gint *x, gint *y,
 					     gint *width, gint *height,
 					     AtkCoordType coord_type);
 
 /* atk table interface */
-static void atk_table_interface_init (AtkTableIface *iface);
+static void atk_table_interface_init (gpointer g_iface, gpointer iface_data);
 static gint table_interface_get_index_at (AtkTable *table,
 					  gint     row,
 					  gint     column);
@@ -98,16 +98,16 @@ static AtkObject* table_interface_get_column_header (AtkTable *table,
 						     gint in_col);
 static AtkObject* table_interface_get_caption (AtkTable *table);
 
-static G_CONST_RETURN gchar*
+static const gchar*
 table_interface_get_column_description (AtkTable *table, gint in_col);
 
-static G_CONST_RETURN gchar*
+static const gchar*
 table_interface_get_row_description (AtkTable *table, gint row);
 
 static AtkObject* table_interface_get_summary (AtkTable *table);
 
 /* atk selection interface */
-static void atk_selection_interface_init (AtkSelectionIface *iface);
+static void atk_selection_interface_init (gpointer g_iface, gpointer iface_data);
 static gboolean selection_interface_add_selection (AtkSelection *selection,
 						   gint i);
 static gboolean selection_interface_clear_selection (AtkSelection *selection);
@@ -158,7 +158,7 @@ ea_week_view_main_item_get_type (void)
 			sizeof (EaWeekViewMainItemClass),
 			(GBaseInitFunc) NULL, /* base init */
 			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) ea_week_view_main_item_class_init,
+			ea_week_view_main_item_class_init,
 			(GClassFinalizeFunc) NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (EaWeekViewMainItem), /* instance size */
@@ -168,18 +168,18 @@ ea_week_view_main_item_get_type (void)
 		};
 
 		static const GInterfaceInfo atk_component_info = {
-			(GInterfaceInitFunc) atk_component_interface_init,
+			atk_component_interface_init,
 			(GInterfaceFinalizeFunc) NULL,
 			NULL
 		};
 
 		static const GInterfaceInfo atk_table_info = {
-			(GInterfaceInitFunc) atk_table_interface_init,
+			atk_table_interface_init,
 			(GInterfaceFinalizeFunc) NULL,
 			NULL
 		};
 		static const GInterfaceInfo atk_selection_info = {
-			(GInterfaceInitFunc) atk_selection_interface_init,
+			atk_selection_interface_init,
 			(GInterfaceFinalizeFunc) NULL,
 			NULL
 		};
@@ -213,8 +213,9 @@ ea_week_view_main_item_get_type (void)
 }
 
 static void
-ea_week_view_main_item_class_init (EaWeekViewMainItemClass *klass)
+ea_week_view_main_item_class_init (gpointer g_class, gpointer class_data)
 {
+	EaWeekViewMainItemClass *klass = g_class;
 	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
 
@@ -285,7 +286,7 @@ ea_week_view_main_item_finalize (GObject *object)
 #endif
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_week_view_main_item_get_name (AtkObject *accessible)
 {
 	AtkObject *parent;
@@ -295,7 +296,7 @@ ea_week_view_main_item_get_name (AtkObject *accessible)
 
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_week_view_main_item_get_description (AtkObject *accessible)
 {
 	return _("a table to view and select the current time range");
@@ -452,7 +453,7 @@ ea_week_view_main_item_time_change_cb (EWeekView *week_view, gpointer data)
 			       "active-descendant-changed",
 			       item_cell);
         	g_signal_emit_by_name (data, "selection_changed");
-                atk_focus_tracker_notify (item_cell);
+                atk_object_notify_state_change (item_cell, ATK_STATE_FOCUSED, TRUE);
                 g_object_unref (item_cell);
 	}
 }
@@ -491,8 +492,6 @@ ea_week_view_main_item_get_row_at_index (EaWeekViewMainItem *ea_main_item,
 {
 	AtkGObjectAccessible *atk_gobj;
 	GObject *g_obj;
-	EWeekViewMainItem *main_item;
-	EWeekView *week_view;
 	gint n_children;
 
 	g_return_val_if_fail (ea_main_item, -1);
@@ -501,9 +500,6 @@ ea_week_view_main_item_get_row_at_index (EaWeekViewMainItem *ea_main_item,
 	g_obj = atk_gobject_accessible_get_object (atk_gobj);
 	if (!g_obj)
 		return -1;
-
-	main_item = E_WEEK_VIEW_MAIN_ITEM (g_obj);
-	week_view = main_item->week_view;
 
 	n_children = ea_week_view_main_item_get_n_children (ATK_OBJECT (ea_main_item));
 	if (index >= 0 && index < n_children)
@@ -517,8 +513,6 @@ ea_week_view_main_item_get_column_at_index (EaWeekViewMainItem *ea_main_item,
 {
 	AtkGObjectAccessible *atk_gobj;
 	GObject *g_obj;
-	EWeekViewMainItem *main_item;
-	EWeekView *week_view;
 	gint n_children;
 
 	g_return_val_if_fail (ea_main_item, -1);
@@ -527,9 +521,6 @@ ea_week_view_main_item_get_column_at_index (EaWeekViewMainItem *ea_main_item,
 	g_obj = atk_gobject_accessible_get_object (atk_gobj);
 	if (!g_obj)
 		return -1;
-
-	main_item = E_WEEK_VIEW_MAIN_ITEM (g_obj);
-	week_view = main_item->week_view;
 
 	n_children = ea_week_view_main_item_get_n_children (ATK_OBJECT (ea_main_item));
 	if (index >= 0 && index < n_children)
@@ -543,8 +534,6 @@ ea_week_view_main_item_get_row_label (EaWeekViewMainItem *ea_main_item,
 {
 	AtkGObjectAccessible *atk_gobj;
 	GObject *g_obj;
-	EWeekViewMainItem *main_item;
-	EWeekView *week_view;
 
 	g_return_val_if_fail (ea_main_item, 0);
 
@@ -552,9 +541,6 @@ ea_week_view_main_item_get_row_label (EaWeekViewMainItem *ea_main_item,
 	g_obj = atk_gobject_accessible_get_object (atk_gobj);
 	if (!g_obj)
 		return 0 ;
-
-	main_item = E_WEEK_VIEW_MAIN_ITEM (g_obj);
-	week_view = main_item->week_view;
 
 	return g_snprintf (buffer, buffer_size, "the %i week",
 			   row + 1);
@@ -609,8 +595,9 @@ ea_week_view_main_item_destory_cell_data (EaWeekViewMainItem *ea_main_item)
 /* Atk Component Interface */
 
 static void 
-atk_component_interface_init (AtkComponentIface *iface)
+atk_component_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkComponentIface *iface = g_iface;
 	g_return_if_fail (iface != NULL);
 
 	iface->get_extents = component_interface_get_extents;
@@ -645,8 +632,9 @@ component_interface_get_extents (AtkComponent *component,
 /* atk table interface */
 
 static void 
-atk_table_interface_init (AtkTableIface *iface)
+atk_table_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkTableIface *iface = g_iface;
 	g_return_if_fail (iface != NULL);
 
 	iface->ref_at = table_interface_ref_at;
@@ -715,17 +703,12 @@ table_interface_get_n_columns (AtkTable *table)
 {
 	AtkGObjectAccessible *atk_gobj;
 	GObject *g_obj;
-	EWeekViewMainItem *main_item;
-	EWeekView *week_view;
 	EaWeekViewMainItem* ea_main_item = EA_WEEK_VIEW_MAIN_ITEM (table);
 
 	atk_gobj = ATK_GOBJECT_ACCESSIBLE (ea_main_item);
 	g_obj = atk_gobject_accessible_get_object (atk_gobj);
 	if (!g_obj)
 		return -1;
-
-	main_item = E_WEEK_VIEW_MAIN_ITEM (g_obj);
-	week_view = main_item->week_view;
 
 	return 7;
 }
@@ -771,8 +754,7 @@ table_interface_get_column_extent_at (AtkTable      *table,
 	child = atk_object_ref_accessible_child (ATK_OBJECT (ea_main_item),
 						 index);
 	if (child)
-		atk_component_get_size (ATK_COMPONENT (child),
-					&width, &height);
+		atk_component_get_extents (ATK_COMPONENT (child), NULL, NULL, &width, &height, ATK_XY_SCREEN);
 
 	return width;
 }
@@ -792,8 +774,7 @@ table_interface_get_row_extent_at (AtkTable      *table,
 	child = atk_object_ref_accessible_child (ATK_OBJECT (ea_main_item),
 						 index);
 	if (child)
-		atk_component_get_size (ATK_COMPONENT (child),
-					&width, &height);
+		atk_component_get_extents (ATK_COMPONENT (child), NULL, NULL, &width, &height, ATK_XY_SCREEN);
 
 	return height;
 }
@@ -1031,14 +1012,12 @@ table_interface_get_caption (AtkTable	*table)
 	return NULL;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 table_interface_get_column_description (AtkTable	  *table,
 					gint       in_col)
 {
 	AtkGObjectAccessible *atk_gobj;
 	GObject *g_obj;
-	EWeekViewMainItem *main_item;
-	EWeekView *week_view;
 	EaWeekViewMainItem* ea_main_item = EA_WEEK_VIEW_MAIN_ITEM (table);
 	const gchar *description;
 	EaCellTable *cell_data;
@@ -1047,9 +1026,6 @@ table_interface_get_column_description (AtkTable	  *table,
 	g_obj = atk_gobject_accessible_get_object (atk_gobj);
 	if (!g_obj)
 		return NULL;
-
-	main_item = E_WEEK_VIEW_MAIN_ITEM (g_obj);
-	week_view = main_item->week_view;
 
 	if (in_col < 0 || in_col > 6)
 		return NULL;
@@ -1093,7 +1069,7 @@ table_interface_get_column_description (AtkTable	  *table,
 	return description;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 table_interface_get_row_description (AtkTable    *table,
 				     gint        row)
 {
@@ -1140,8 +1116,9 @@ table_interface_get_summary (AtkTable	*table)
 /* atkselection interface */
 
 static void
-atk_selection_interface_init (AtkSelectionIface *iface)
+atk_selection_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkSelectionIface *iface = g_iface;
 	g_return_if_fail (iface != NULL);
 
 	iface->add_selection = selection_interface_add_selection;

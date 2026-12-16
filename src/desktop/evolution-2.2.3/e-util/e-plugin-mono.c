@@ -162,8 +162,9 @@ epm_finalise(GObject *o)
 }
 
 static void
-epm_class_init(EPluginClass *klass)
+epm_class_init(gpointer g_class, gpointer class_data)
 {
+	EPluginClass *klass = g_class;
 	((GObjectClass *)klass)->finalize = epm_finalise;
 	klass->construct = epm_construct;
 	klass->invoke = epm_invoke;
@@ -171,8 +172,9 @@ epm_class_init(EPluginClass *klass)
 }
 
 static void
-epm_init(GObject *o)
+epm_init(GTypeInstance *instance, gpointer g_class)
 {
+	GObject *o = (GObject *) instance;
 	EPlugin *ep = (EPlugin *)o;
 
 	epm->priv = g_malloc0(sizeof(*epm->priv));
@@ -186,8 +188,9 @@ e_plugin_mono_get_type(void)
 	
 	if (!type) {
 		static const GTypeInfo info = {
-			sizeof(EPluginMonoClass), NULL, NULL, (GClassInitFunc) epm_class_init, NULL, NULL,
-			sizeof(EPluginMono), 0, (GInstanceInitFunc) epm_init,
+			sizeof(EPluginMonoClass), NULL, NULL, epm_class_init, NULL, NULL,
+			sizeof(EPluginMono), 0, epm_init,
+			NULL
 		};
 
 		epm_parent_class = g_type_class_ref(e_plugin_get_type());

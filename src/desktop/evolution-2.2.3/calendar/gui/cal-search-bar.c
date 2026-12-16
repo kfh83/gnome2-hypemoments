@@ -132,7 +132,7 @@ cal_search_bar_init (CalSearchBar *cal_search)
 static void
 free_categories (GPtrArray *categories)
 {
-	int i;
+	guint i;
 
 	for (i = 0; i < categories->len; i++) {
 		g_assert (categories->pdata[i] != NULL);
@@ -205,7 +205,7 @@ get_current_category (CalSearchBar *cal_search)
 		int i;
 
 		i = subid - CATEGORIES_OFFSET;
-		g_assert (i >= 0 && i < priv->categories->len);
+		g_assert (i >= 0 && (guint) i < priv->categories->len);
 
 		return priv->categories->pdata[i];
 	}
@@ -268,11 +268,8 @@ notify_category_is (CalSearchBar *cal_search)
 static void
 regen_query (CalSearchBar *cal_search)
 {
-	CalSearchBarPrivate *priv;
 	int id;
 	const char *category;
-
-	priv = cal_search->priv;
 
 	/* Fetch the data from the ESearchBar's entry widgets */
 
@@ -332,7 +329,7 @@ make_suboptions (CalSearchBar *cal_search)
 {
 	CalSearchBarPrivate *priv;
 	ESearchBarSubitem *subitems;
-	int i;
+	guint i;
 
 	priv = cal_search->priv;
 
@@ -396,7 +393,8 @@ cal_search_bar_construct (CalSearchBar *cal_search, guint32 flags)
 {
 	ESearchBarItem *items;
 	guint32 bit = 0x1;
-	int i, j;
+	gsize i;
+	int j;
 	
 	g_return_val_if_fail (IS_CAL_SEARCH_BAR (cal_search), NULL);
 	
@@ -460,7 +458,7 @@ static GPtrArray *
 sort_categories (GPtrArray *categories)
 {
 	GPtrArray *c;
-	int i;
+	guint i;
 
 	c = g_ptr_array_new ();
 	g_ptr_array_set_size (c, categories->len);

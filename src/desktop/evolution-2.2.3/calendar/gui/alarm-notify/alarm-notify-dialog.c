@@ -223,8 +223,7 @@ alarm_notify_dialog (time_t trigger, time_t occur_start, time_t occur_end,
 	icon_list = e_icon_factory_get_icon_list ("stock_alarm");
 	if (icon_list) {
 		gtk_window_set_icon_list (GTK_WINDOW (an->dialog), icon_list);
-		g_list_foreach (icon_list, (GFunc) g_object_unref, NULL);
-		g_list_free (icon_list);
+		g_list_free_full (icon_list, (GDestroyNotify) g_object_unref);
 	}
 
 	g_signal_connect (G_OBJECT (an->dialog), "response", G_CALLBACK (dialog_response_cb), an);

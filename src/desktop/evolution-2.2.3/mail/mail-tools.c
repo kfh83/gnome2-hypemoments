@@ -99,15 +99,15 @@ mail_tool_get_trash (const gchar *url, int connect, CamelException *ex)
 }
 
 static char *
-mail_tool_get_local_movemail_path (const unsigned char *uri, CamelException *ex)
+mail_tool_get_local_movemail_path (const char *uri, CamelException *ex)
 {
-	unsigned char *safe_uri, *c;
+	char *safe_uri, *c;
 	char *path, *full;
 	struct stat st;
 
 	safe_uri = g_strdup (uri);
 	for (c = safe_uri; *c; c++)
-		if (strchr("/:;=|%&#!*^()\\, ", *c) || !isprint((int) *c))
+		if (strchr("/:;=|%&#!*^()\\, ", *c) || !isprint((unsigned char) *c))
 			*c = '_';
 
 	path = g_strdup_printf("%s/mail/spool", mail_component_peek_base_directory(NULL));

@@ -29,8 +29,8 @@
 #include <gtk/gtkentry.h>
 #include <gtk/gtklabel.h>
 
-static void e_contact_editor_fullname_init		(EContactEditorFullname		 *card);
-static void e_contact_editor_fullname_class_init	(EContactEditorFullnameClass	 *klass);
+static void e_contact_editor_fullname_init		(GTypeInstance *instance, gpointer g_class);
+static void e_contact_editor_fullname_class_init	(gpointer g_class, gpointer class_data);
 static void e_contact_editor_fullname_set_property (GObject *object, guint prop_id, const GValue *value, GParamSpec *pspec);
 static void e_contact_editor_fullname_get_property (GObject *object, guint prop_id, GValue *value, GParamSpec *pspec);
 static void e_contact_editor_fullname_dispose (GObject *object);
@@ -50,30 +50,33 @@ enum {
 GType
 e_contact_editor_fullname_get_type (void)
 {
-	static GType contact_editor_fullname_type = 0;
+	static gsize contact_editor_fullname_type = 0;
 
-	if (!contact_editor_fullname_type) {
+	if (g_once_init_enter (&contact_editor_fullname_type)) {
 		static const GTypeInfo contact_editor_fullname_info =  {
 			sizeof (EContactEditorFullnameClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) e_contact_editor_fullname_class_init,
+			e_contact_editor_fullname_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (EContactEditorFullname),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) e_contact_editor_fullname_init,
+			e_contact_editor_fullname_init,
+			NULL
 		};
 
-		contact_editor_fullname_type = g_type_register_static (GTK_TYPE_DIALOG, "EContactEditorFullname", &contact_editor_fullname_info, 0);
+		GType type = g_type_register_static (GTK_TYPE_DIALOG, "EContactEditorFullname", &contact_editor_fullname_info, 0);
+		g_once_init_leave (&contact_editor_fullname_type, type);
 	}
 
 	return contact_editor_fullname_type;
 }
 
 static void
-e_contact_editor_fullname_class_init (EContactEditorFullnameClass *klass)
+e_contact_editor_fullname_class_init (gpointer g_class, gpointer class_data)
 {
+	EContactEditorFullnameClass *klass = g_class;
 	GObjectClass *object_class;
 
 	object_class = G_OBJECT_CLASS (klass);
@@ -99,8 +102,9 @@ e_contact_editor_fullname_class_init (EContactEditorFullnameClass *klass)
 }
 
 static void
-e_contact_editor_fullname_init (EContactEditorFullname *e_contact_editor_fullname)
+e_contact_editor_fullname_init (GTypeInstance *instance, gpointer g_class)
 {
+	EContactEditorFullname *e_contact_editor_fullname = E_CONTACT_EDITOR_FULLNAME (instance);
 	GladeXML *gui;
 	GtkWidget *widget;
 	GList *icon_list;
@@ -135,8 +139,7 @@ e_contact_editor_fullname_init (EContactEditorFullname *e_contact_editor_fullnam
 	icon_list = e_icon_factory_get_icon_list ("stock_contact");
 	if (icon_list) {
 		gtk_window_set_icon_list (GTK_WINDOW (e_contact_editor_fullname), icon_list);
-		g_list_foreach (icon_list, (GFunc) g_object_unref, NULL);
-		g_list_free (icon_list);
+		g_list_free_full (icon_list, g_object_unref);
 	}
 }
 

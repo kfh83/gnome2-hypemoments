@@ -126,15 +126,14 @@ get_selector(struct _EMsgComposer *composer, const char *title, guint32 flags)
 	icon_list = e_icon_factory_get_icon_list ("stock_mail-compose");
 	if (icon_list) {
 		gtk_window_set_icon_list (GTK_WINDOW (selection), icon_list);
-		g_list_foreach (icon_list, (GFunc) g_object_unref, NULL);
-		g_list_free (icon_list);
+		g_list_free_full (icon_list, g_object_unref);
 	}
 	
 	return selection;
 }
 
 static void
-select_file_response(GtkWidget *selector, guint response, struct _EMsgComposer *composer)
+select_file_response(GtkWidget *selector, gint response, struct _EMsgComposer *composer)
 {
 	if (response == GTK_RESPONSE_OK) {
 		const char *name;
@@ -184,7 +183,7 @@ void e_msg_composer_select_file(struct _EMsgComposer *composer, GtkWidget **w, E
 
 
 static void
-select_attach_response(GtkWidget *selector, guint response, struct _EMsgComposer *composer)
+select_attach_response(GtkWidget *selector, gint response, struct _EMsgComposer *composer)
 {
 	if (response == GTK_RESPONSE_OK) {
 		GSList *names;
@@ -214,8 +213,7 @@ select_attach_response(GtkWidget *selector, guint response, struct _EMsgComposer
 
 		func(composer, names, gtk_toggle_button_get_active(showinline));
 
-		g_slist_foreach(names, (GFunc)g_free, NULL);
-		g_slist_free(names);
+		g_slist_free_full (names, g_free);
 	}
 
 	gtk_widget_destroy(selector);

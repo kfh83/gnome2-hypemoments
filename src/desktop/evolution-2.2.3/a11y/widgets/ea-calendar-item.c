@@ -27,7 +27,7 @@
 #include <time.h>
 #include <string.h>
 #include <libgnomecanvas/gnome-canvas.h>
-#include <glib/gdate.h>
+#include <glib.h>
 #include <gal/util/e-util.h>
 #include <libgnome/gnome-i18n.h>
 #include <gal/util/e-util.h>
@@ -38,17 +38,17 @@
 #define EA_CALENDAR_COLUMN_NUM E_CALENDAR_COLS_PER_MONTH
 
 /* EaCalendarItem */
-static void ea_calendar_item_class_init (EaCalendarItemClass *klass);
+static void ea_calendar_item_class_init (gpointer g_class, gpointer class_data);
 static void ea_calendar_item_finalize (GObject *object);
 
-static G_CONST_RETURN gchar* ea_calendar_item_get_name (AtkObject *accessible);
-static G_CONST_RETURN gchar* ea_calendar_item_get_description (AtkObject *accessible);
+static const gchar* ea_calendar_item_get_name (AtkObject *accessible);
+static const gchar* ea_calendar_item_get_description (AtkObject *accessible);
 static gint ea_calendar_item_get_n_children (AtkObject *accessible);
 static AtkObject *ea_calendar_item_ref_child (AtkObject *accessible, gint index);
 static AtkStateSet* ea_calendar_item_ref_state_set (AtkObject *accessible);
 
 /* atk table interface */
-static void atk_table_interface_init (AtkTableIface *iface);
+static void atk_table_interface_init (gpointer g_iface, gpointer iface_data);
 static gint table_interface_get_index_at (AtkTable *table,
 					  gint     row,
 					  gint     column);
@@ -91,16 +91,16 @@ static AtkObject* table_interface_get_column_header (AtkTable *table,
 						     gint in_col);
 static AtkObject* table_interface_get_caption (AtkTable *table);
 
-static G_CONST_RETURN gchar*
+static const gchar*
 table_interface_get_column_description (AtkTable *table, gint in_col);
 
-static G_CONST_RETURN gchar*
+static const gchar*
 table_interface_get_row_description (AtkTable *table, gint row);
 
 static AtkObject* table_interface_get_summary (AtkTable *table);
 
 /* atk selection interface */
-static void atk_selection_interface_init (AtkSelectionIface *iface);
+static void atk_selection_interface_init (gpointer g_iface, gpointer iface_data);
 static gboolean selection_interface_add_selection (AtkSelection *selection,
 						   gint i);
 static gboolean selection_interface_clear_selection (AtkSelection *selection);
@@ -151,7 +151,7 @@ ea_calendar_item_get_type (void)
 			sizeof (EaCalendarItemClass),
 			(GBaseInitFunc) NULL, /* base init */
 			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) ea_calendar_item_class_init, /* class init */
+			ea_calendar_item_class_init, /* class init */
 			(GClassFinalizeFunc) NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (EaCalendarItem), /* instance size */
@@ -161,12 +161,12 @@ ea_calendar_item_get_type (void)
 		};
 
 		static const GInterfaceInfo atk_table_info = {
-			(GInterfaceInitFunc) atk_table_interface_init,
+			atk_table_interface_init,
 			(GInterfaceFinalizeFunc) NULL,
 			NULL
 		};
 		static const GInterfaceInfo atk_selection_info = {
-			(GInterfaceInitFunc) atk_selection_interface_init,
+			atk_selection_interface_init,
 			(GInterfaceFinalizeFunc) NULL,
 			NULL
 		};
@@ -196,8 +196,9 @@ ea_calendar_item_get_type (void)
 }
 
 static void
-ea_calendar_item_class_init (EaCalendarItemClass *klass)
+ea_calendar_item_class_init (gpointer g_class, gpointer class_data)
 {
+	EaCalendarItemClass *klass = g_class;
 	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
 
@@ -266,7 +267,7 @@ ea_calendar_item_finalize (GObject *object)
 #endif
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_calendar_item_get_name (AtkObject *accessible)
 {
 	GObject *g_obj;
@@ -330,7 +331,7 @@ ea_calendar_item_get_name (AtkObject *accessible)
 	return accessible->name;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_calendar_item_get_description (AtkObject *accessible)
 {
 	if (accessible->description)
@@ -438,8 +439,9 @@ ea_calendar_item_ref_child (AtkObject *accessible, gint index)
 /* atk table interface */
 
 static void 
-atk_table_interface_init (AtkTableIface *iface)
+atk_table_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkTableIface *iface = g_iface;
 	g_return_if_fail (iface != NULL);
 
 	iface->ref_at = table_interface_ref_at;
@@ -781,12 +783,11 @@ table_interface_get_caption (AtkTable	*table)
 	return NULL;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 table_interface_get_column_description (AtkTable *table, gint in_col)
 {
 	AtkGObjectAccessible *atk_gobj;
 	GObject *g_obj;
-	ECalendarItem *calitem;
 	EaCalendarItem* ea_calitem = EA_CALENDAR_ITEM (table);
 	const gchar *description = NULL;
 	EaCellTable *cell_data;
@@ -797,7 +798,6 @@ table_interface_get_column_description (AtkTable *table, gint in_col)
 	if (!g_obj)
 		return NULL;
 
-	calitem = E_CALENDAR_ITEM (g_obj);
 	n_columns = table_interface_get_n_columns (table);
 	if (in_col < 0 || in_col >= n_columns)
 		return NULL;
@@ -817,12 +817,11 @@ table_interface_get_column_description (AtkTable *table, gint in_col)
 	return description;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 table_interface_get_row_description (AtkTable *table, gint row)
 {
 	AtkGObjectAccessible *atk_gobj;
 	GObject *g_obj;
-	ECalendarItem *calitem;
 	EaCalendarItem* ea_calitem = EA_CALENDAR_ITEM (table);
 	const gchar *description = NULL;
 	EaCellTable *cell_data;
@@ -833,7 +832,6 @@ table_interface_get_row_description (AtkTable *table, gint row)
 	if (!g_obj)
 		return NULL;
 
-	calitem = E_CALENDAR_ITEM (g_obj);
 	n_rows = table_interface_get_n_rows (table);
 	if (row < 0 || row >= n_rows)
 		return NULL;
@@ -863,8 +861,9 @@ table_interface_get_summary (AtkTable	*table)
 /* atkselection interface */
 
 static void
-atk_selection_interface_init (AtkSelectionIface *iface)
+atk_selection_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkSelectionIface *iface = g_iface;
 	g_return_if_fail (iface != NULL);
 
 	iface->add_selection = selection_interface_add_selection;
@@ -934,8 +933,8 @@ selection_interface_ref_selection (AtkSelection *selection, gint i)
 		return NULL;
 
 	g_obj = atk_gobject_accessible_get_object (ATK_GOBJECT_ACCESSIBLE (ea_calitem));
-
 	calitem = E_CALENDAR_ITEM (g_obj);
+
 	e_calendar_item_get_selection (calitem, &start_date, &end_date);
 	if (!e_calendar_item_get_offset_for_date (calitem,
 						  g_date_get_year (&start_date),
@@ -972,7 +971,6 @@ selection_interface_is_child_selected (AtkSelection *selection, gint index)
 {
 	AtkGObjectAccessible *atk_gobj;
 	GObject *g_obj;
-	ECalendarItem *calitem;
 	EaCalendarItem* ea_calitem = EA_CALENDAR_ITEM (selection);
 	gint row, column, n_children;
 
@@ -981,7 +979,6 @@ selection_interface_is_child_selected (AtkSelection *selection, gint index)
 	if (!g_obj)
 		return FALSE;
 
-	calitem = E_CALENDAR_ITEM (g_obj);
 	n_children = atk_object_get_n_accessible_children (ATK_OBJECT (selection));
 	if (index < 0 || index >= n_children)
 		return FALSE;
@@ -1042,7 +1039,6 @@ ea_calendar_item_get_cell_data (EaCalendarItem *ea_calitem)
 {
 	AtkGObjectAccessible *atk_gobj;
 	GObject *g_obj;
-	ECalendarItem *calitem;
 	EaCellTable *cell_data;
 
 	g_return_val_if_fail (ea_calitem, NULL);
@@ -1052,7 +1048,6 @@ ea_calendar_item_get_cell_data (EaCalendarItem *ea_calitem)
 	if (!g_obj)
 		return NULL;
 
-	calitem = E_CALENDAR_ITEM (g_obj);
 
 	cell_data = g_object_get_data (G_OBJECT(ea_calitem),
 				       "ea-calendar-cell-table");
@@ -1103,7 +1098,7 @@ ea_calendar_item_get_row_label (EaCalendarItem *ea_calitem, gint row,
 
 	calitem = E_CALENDAR_ITEM (g_obj);
 
-	index = atk_table_get_index_at (ATK_TABLE (ea_calitem), row, 0);
+	index = ATK_TABLE_GET_IFACE (ea_calitem)->get_index_at (ATK_TABLE (ea_calitem), row, 0);
 	if (!e_calendar_item_get_date_for_offset (calitem, index,
 						  &year, &month, &day))
 		return FALSE;

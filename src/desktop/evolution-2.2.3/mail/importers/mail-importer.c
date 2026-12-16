@@ -157,7 +157,7 @@ decode_status(const char *status)
 	const char *p;
 	char c;
 	guint32 flags = 0;
-	int i;
+	gsize i;
 
 	p = status;
 	while ((c = *p++)) {
@@ -174,7 +174,7 @@ decode_mozilla_status(const char *tmp)
 {
 	unsigned long status = strtoul(tmp, NULL, 16);
 	guint32 flags = 0;
-	int i;
+	gsize i;
 
 	for (i=0;i<sizeof(status_flags)/sizeof(status_flags[0]);i++)
 		if (status_flags[i].mozflag & status)
@@ -228,7 +228,7 @@ import_mbox_import(struct _mail_msg *mm)
 		while (camel_mime_parser_step(mp, 0, 0) == CAMEL_MIME_PARSER_STATE_FROM) {
 			CamelMimeMessage *msg;
 			const char *tmp;
-			int pc;
+			int pc = 0;
 			guint32 flags = 0;
 
 			if (st.st_size > 0)

@@ -216,14 +216,15 @@ drop_action(CompEditor *editor, GdkDragContext *context, guint32 action, GtkSele
 	CamelURL *url;
 	CamelMimeMessage *msg;
 	char *content_type;
-	int i, success=FALSE, delete=FALSE;
+	guint i;
+	int success=FALSE, delete=FALSE;
 
 	switch (info) {
 	case DND_TYPE_MESSAGE_RFC822:
 		d(printf ("dropping a message/rfc822\n"));
 		/* write the message(s) out to a CamelStream so we can use it */
 		stream = camel_stream_mem_new ();
-		camel_stream_write (stream, selection->data, selection->length);
+		camel_stream_write (stream, (const char*) selection->data, selection->length);
 		camel_stream_reset (stream);
 		
 		msg = camel_mime_message_new ();
@@ -239,7 +240,7 @@ drop_action(CompEditor *editor, GdkDragContext *context, guint32 action, GtkSele
 	case DND_TYPE_TEXT_URI_LIST:
 	case DND_TYPE_NETSCAPE_URL:
 		d(printf ("dropping a text/uri-list\n"));
-		tmp = g_strndup (selection->data, selection->length);
+		tmp = g_strndup ((const char*) selection->data, selection->length);
 		urls = g_strsplit (tmp, "\n", 0);
 		g_free (tmp);
 		
@@ -278,7 +279,7 @@ drop_action(CompEditor *editor, GdkDragContext *context, guint32 action, GtkSele
 		d(printf ("dropping a %s\n", content_type));
 		
 		mime_part = camel_mime_part_new ();
-		camel_mime_part_set_content (mime_part, selection->data, selection->length, content_type);
+		camel_mime_part_set_content (mime_part, (const char*) selection->data, selection->length, content_type);
 		camel_mime_part_set_disposition (mime_part, "inline");
 		
 		cal_attachment_bar_attach_mime_part
@@ -300,8 +301,8 @@ drop_action(CompEditor *editor, GdkDragContext *context, guint32 action, GtkSele
 
 		uids = g_ptr_array_new();
 
-		inptr = selection->data;
-		inend = selection->data + selection->length;
+		inptr = (char *) selection->data;
+		inend = (char *) selection->data + selection->length;
 		while (inptr < inend) {
 			char *start = inptr;
 
@@ -315,7 +316,7 @@ drop_action(CompEditor *editor, GdkDragContext *context, guint32 action, GtkSele
 		}
 
 		if (uids->len > 0) {
-			folder = mail_tool_uri_to_folder(selection->data, 0, &ex);
+			folder = mail_tool_uri_to_folder((const char*) selection->data, 0, &ex);
 			if (folder) {
 				if (uids->len == 1) {
 					msg = camel_folder_get_message(folder, uids->pdata[0], &ex);
@@ -368,7 +369,7 @@ drop_action(CompEditor *editor, GdkDragContext *context, guint32 action, GtkSele
 				camel_object_unref(folder);
 			} else {
 				e_error_run((GtkWindow *)editor, "mail-editor:attach-nomessages",
-					    selection->data, camel_exception_get_description(&ex), NULL);
+					    (const char*) selection->data, camel_exception_get_description(&ex), NULL);
 			}
 
 			camel_exception_clear(&ex);
@@ -409,10 +410,10 @@ drop_popup_cancel(EPopup *ep, EPopupItem *item, void *data)
 }
 
 static EPopupItem drop_popup_menu[] = {
-	{ E_POPUP_ITEM, "00.emc.02", N_("_Copy"), drop_popup_copy, NULL, "stock_mail-copy", 0 },
-	{ E_POPUP_ITEM, "00.emc.03", N_("_Move"), drop_popup_move, NULL, "stock_mail-move", 0 },
-	{ E_POPUP_BAR, "10.emc" },
-	{ E_POPUP_ITEM, "99.emc.00", N_("Cancel _Drag"), drop_popup_cancel, NULL, NULL, 0 },
+	{ E_POPUP_ITEM, "00.emc.02", N_("_Copy"), drop_popup_copy, NULL, "stock_mail-copy", 0, 0 },
+	{ E_POPUP_ITEM, "00.emc.03", N_("_Move"), drop_popup_move, NULL, "stock_mail-move", 0, 0 },
+	{ E_POPUP_BAR, "10.emc", NULL, NULL, NULL, NULL, 0, 0 },
+	{ E_POPUP_ITEM, "99.emc.00", N_("Cancel _Drag"), drop_popup_cancel, NULL, NULL, 0, 0 },
 };
 
 static void
@@ -441,7 +442,7 @@ drag_data_received (CompEditor *editor, GdkDragContext *context,
 		EMPopup *emp;
 		GSList *menus = NULL;
 		GtkMenu *menu;
-		int i;
+		gsize i;
 		struct _drop_data *m;
 
 		m = g_malloc0(sizeof(*m));
@@ -476,7 +477,7 @@ drag_motion(GObject *o, GdkDragContext *context, gint x, gint y, guint time, Com
 	GdkDragAction action, actions = 0;
 
 	for (targets = context->targets; targets; targets = targets->next) {
-		int i;
+		gsize i;
 
 		for (i=0;i<sizeof(drag_info)/sizeof(drag_info[0]);i++)
 			if (targets->data == (void *)drag_info[i].atom)
@@ -500,13 +501,11 @@ comp_editor_class_init (CompEditorClass *klass)
 {
 	GObjectClass *object_class;
 	GtkWidgetClass *widget_class;
-	GObjectClass *gobject_class;
-	int i;
+	gsize i;
 
 	for (i=0;i<sizeof(drag_info)/sizeof(drag_info[0]);i++)
 		drag_info[i].atom = gdk_atom_intern(drag_info[i].target, FALSE);
 
-	gobject_class = G_OBJECT_CLASS(klass);
 	object_class = G_OBJECT_CLASS (klass);
 	widget_class = GTK_WIDGET_CLASS (klass);
 
@@ -566,10 +565,6 @@ listen_for_changes (CompEditor *editor)
 static void
 commit_all_fields (CompEditor *editor)
 {
-	CompEditorPrivate *priv;
-
-	priv = editor->priv;
-
 	gtk_window_set_focus (GTK_WINDOW (editor), NULL);
 }
 
@@ -817,10 +812,6 @@ static int
 delete_event_cb (GtkWidget *widget, GdkEvent *event, gpointer data)
 {
 	CompEditor *editor = COMP_EDITOR (data);
-	CompEditorPrivate *priv;
-	ECalComponentText text;
-	
-	priv = editor->priv;
 
 	commit_all_fields (editor);
 	
@@ -1658,8 +1649,7 @@ set_icon_from_comp (CompEditor *editor)
 	icon_list = e_icon_factory_get_icon_list (icon_name);
 	if (icon_list) {
 		gtk_window_set_icon_list (GTK_WINDOW (editor), icon_list);
-		g_list_foreach (icon_list, (GFunc) g_object_unref, NULL);
-		g_list_free (icon_list);
+		g_list_free_full (icon_list, (GDestroyNotify) g_object_unref);
 	}
 }
 
@@ -1745,7 +1735,7 @@ real_edit_comp (CompEditor *editor, ECalComponent *comp)
 	e_cal_component_get_uid (comp, &uid);
 	cal_attachment_bar_set_local_attachment_store ((CalAttachmentBar *) priv->attachment_bar, 
 			e_cal_get_local_attachment_store (priv->client)); 
-	cal_attachment_bar_set_comp_uid (priv->attachment_bar, g_strdup	(uid));
+	cal_attachment_bar_set_comp_uid (CAL_ATTACHMENT_BAR (priv->attachment_bar), g_strdup (uid));
 
 	fill_widgets (editor);
 
@@ -1974,12 +1964,8 @@ raise_and_focus (GtkWidget *widget)
 void
 comp_editor_focus (CompEditor *editor)
 {
-	CompEditorPrivate *priv;
-
 	g_return_if_fail (editor != NULL);
 	g_return_if_fail (IS_COMP_EDITOR (editor));
-
-	priv = editor->priv;
 
 	gtk_widget_show (GTK_WIDGET (editor));
 	raise_and_focus (GTK_WIDGET (editor));
@@ -2040,9 +2026,6 @@ static void
 needs_send_cb (GtkObject *obj, gpointer data)
 {
 	CompEditor *editor = COMP_EDITOR (data);
-	CompEditorPrivate *priv;
-
-	priv = editor->priv;
 
 	comp_editor_set_needs_send (editor, TRUE);
 }

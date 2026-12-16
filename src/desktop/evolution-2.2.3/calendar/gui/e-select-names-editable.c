@@ -35,7 +35,7 @@ struct _ESelectNamesEditablePriv {
 static ENameSelectorEntryClass *parent_class;
 
 static void
-esne_cell_editable_init (GtkCellEditableIface *iface)
+esne_cell_editable_init (gpointer g_iface, gpointer iface_data)
 {
 }
 
@@ -51,14 +51,14 @@ esne_finalize (GObject *obj)
 }
 
 static void
-esne_init (ESelectNamesEditable *esne)
-{
+esne_init (GTypeInstance *instance, gpointer g_class){
+	ESelectNamesEditable *esne = (ESelectNamesEditable *) instance;
 	esne->priv = g_new0 (ESelectNamesEditablePriv, 1);
 }
 
 static void
-esne_class_init (GObjectClass *klass)
-{
+esne_class_init (gpointer g_class, gpointer class_data){
+	GObjectClass *klass = g_class;
 	klass->finalize = esne_finalize;
 	
 	parent_class = E_NAME_SELECTOR_ENTRY_CLASS (g_type_class_peek_parent (klass));
@@ -67,33 +67,36 @@ esne_class_init (GObjectClass *klass)
 GType
 e_select_names_editable_get_type (void)
 {
-	static GType esne_type = 0;
+	static gsize esne_type = 0;
 	
-	if (!esne_type) {
+	if (g_once_init_enter (&esne_type)) {
 		static const GTypeInfo esne_info = {
 			sizeof (ESelectNamesEditableClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) esne_class_init,
+			esne_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (ESelectNamesEditable),
 			0,              /* n_preallocs */
-			(GInstanceInitFunc) esne_init,
+			esne_init,
+			NULL
 		};
 
 		static const GInterfaceInfo cell_editable_info = {
-			(GInterfaceInitFunc) esne_cell_editable_init,
+			esne_cell_editable_init,
 			NULL, 
 			NULL 
 		};
+		GType type;
       
-		esne_type = g_type_register_static (E_TYPE_NAME_SELECTOR_ENTRY, "ESelectNamesEditable", &esne_info, 0);
+		type = g_type_register_static (E_TYPE_NAME_SELECTOR_ENTRY, "ESelectNamesEditable", &esne_info, 0);
 		
-		g_type_add_interface_static (esne_type, GTK_TYPE_CELL_EDITABLE, &cell_editable_info);
+		g_type_add_interface_static (type, GTK_TYPE_CELL_EDITABLE, &cell_editable_info);
+		g_once_init_leave (&esne_type, type);
 	}
 	
-	return esne_type;
+	return (GType) esne_type;
 }
 
 ESelectNamesEditable *

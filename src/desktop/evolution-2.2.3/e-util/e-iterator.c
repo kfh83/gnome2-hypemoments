@@ -12,8 +12,8 @@
 #include "e-iterator.h"
 #include "e-util-marshal.h"
 
-static void e_iterator_init (EIterator *card);
-static void e_iterator_class_init (EIteratorClass *klass);
+static void e_iterator_init (GTypeInstance *instance, gpointer g_class);
+static void e_iterator_class_init (gpointer g_class, gpointer class_data);
 
 #define PARENT_TYPE G_TYPE_OBJECT
 
@@ -45,12 +45,13 @@ e_iterator_get_type (void)
 			sizeof (EIteratorClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc)  e_iterator_class_init,
+			e_iterator_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EIterator),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) e_iterator_init
+			e_iterator_init,
+			NULL
 		};
 
 		type = g_type_register_static (PARENT_TYPE, "EIterator", &info, 0);
@@ -60,8 +61,9 @@ e_iterator_get_type (void)
 }
 
 static void
-e_iterator_class_init (EIteratorClass *klass)
+e_iterator_class_init (gpointer g_class, gpointer class_data)
 {
+	EIteratorClass *klass = g_class;
 	GObjectClass *object_class;
 
 	object_class = G_OBJECT_CLASS(klass);
@@ -93,7 +95,7 @@ e_iterator_class_init (EIteratorClass *klass)
  * e_iterator_init:
  */
 static void
-e_iterator_init (EIterator *card)
+e_iterator_init (GTypeInstance *instance, gpointer g_class)
 {
 }
 

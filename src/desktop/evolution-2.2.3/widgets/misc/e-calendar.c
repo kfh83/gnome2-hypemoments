@@ -534,11 +534,7 @@ e_calendar_drag_motion (GtkWidget      *widget,
 			gint            y,
 			guint           time)
 {
-	ECalendar *cal;
-
 	g_return_val_if_fail (E_IS_CALENDAR (widget), FALSE);
-
-	cal = E_CALENDAR (widget);
 
 #if 0
 	g_print ("In e_calendar_drag_motion\n");
@@ -553,11 +549,7 @@ e_calendar_drag_leave (GtkWidget      *widget,
 		       GdkDragContext *context,
 		       guint           time)
 {
-	ECalendar *cal;
-
 	g_return_if_fail (E_IS_CALENDAR (widget));
-
-	cal = E_CALENDAR (widget);
 
 #if 0
 	g_print ("In e_calendar_drag_leave\n");

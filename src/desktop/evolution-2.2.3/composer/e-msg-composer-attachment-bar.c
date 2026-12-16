@@ -434,10 +434,10 @@ emcab_remove(EPopup *ep, EPopupItem *item, void *data)
 
 /* Popup menu handling.  */
 static EPopupItem emcab_popups[] = {
-	{ E_POPUP_ITEM, "10.attach", N_("_Remove"), emcab_remove, NULL, GTK_STOCK_REMOVE, EM_POPUP_ATTACHMENTS_MANY },
-	{ E_POPUP_ITEM, "20.attach", N_("_Properties"), emcab_properties, NULL, GTK_STOCK_PROPERTIES, EM_POPUP_ATTACHMENTS_ONE },
-	{ E_POPUP_BAR, "30.attach.00", NULL, NULL, NULL, NULL, EM_POPUP_ATTACHMENTS_MANY|EM_POPUP_ATTACHMENTS_ONE },
-	{ E_POPUP_ITEM, "30.attach.01", N_("_Add attachment..."), emcab_add, NULL, GTK_STOCK_ADD, 0 },
+	{ E_POPUP_ITEM, "10.attach", N_("_Remove"), emcab_remove, NULL, GTK_STOCK_REMOVE, EM_POPUP_ATTACHMENTS_MANY, 0 },
+	{ E_POPUP_ITEM, "20.attach", N_("_Properties"), emcab_properties, NULL, GTK_STOCK_PROPERTIES, EM_POPUP_ATTACHMENTS_ONE, 0 },
+	{ E_POPUP_BAR, "30.attach.00", NULL, NULL, NULL, NULL, EM_POPUP_ATTACHMENTS_MANY|EM_POPUP_ATTACHMENTS_ONE, 0 },
+	{ E_POPUP_ITEM, "30.attach.01", N_("_Add attachment..."), emcab_add, NULL, GTK_STOCK_ADD, 0, 0 },
 };
 
 static void
@@ -454,7 +454,7 @@ emcab_popup_position(GtkMenu *menu, int *x, int *y, gboolean *push_in, gpointer 
 	if (selection == NULL)
 		return;
 	
-	image = gnome_icon_list_get_icon_pixbuf_item (icon_list, (gint)selection->data);
+	image = gnome_icon_list_get_icon_pixbuf_item (icon_list, GPOINTER_TO_INT (selection->data));
 	if (image == NULL)
 		return;
 	
@@ -475,7 +475,7 @@ emcab_popup(EMsgComposerAttachmentBar *bar, GdkEventButton *event, int id)
 {
 	GList *p;
 	GSList *attachments = NULL, *menus = NULL;
-	int i;
+	gsize i;
 	EMPopup *emp;
 	EMPopupTargetAttachments *t;
 	GtkMenu *menu;
@@ -596,15 +596,13 @@ key_press_event(GtkWidget *widget, GdkEventKey *event)
 /* Initialization.  */
 
 static void
-class_init (EMsgComposerAttachmentBarClass *klass)
+class_init (gpointer klass, gpointer class_data)
 {
 	GtkObjectClass *object_class;
 	GtkWidgetClass *widget_class;
-	GnomeIconListClass *icon_list_class;
 	
 	object_class = GTK_OBJECT_CLASS (klass);
 	widget_class = GTK_WIDGET_CLASS (klass);
-	icon_list_class = GNOME_ICON_LIST_CLASS (klass);
 	
 	parent_class = g_type_class_ref (gnome_icon_list_get_type ());
 	
@@ -628,8 +626,9 @@ class_init (EMsgComposerAttachmentBarClass *klass)
 }
 
 static void
-init (EMsgComposerAttachmentBar *bar)
+init (GTypeInstance *instance, gpointer g_class)
 {
+	EMsgComposerAttachmentBar *bar = E_MSG_COMPOSER_ATTACHMENT_BAR (instance);
 	EMsgComposerAttachmentBarPrivate *priv;
 	
 	priv = g_new (EMsgComposerAttachmentBarPrivate, 1);
@@ -645,23 +644,26 @@ init (EMsgComposerAttachmentBar *bar)
 GType
 e_msg_composer_attachment_bar_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 	
-	if (type == 0) {
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (EMsgComposerAttachmentBarClass),
 			NULL, NULL,
-			(GClassInitFunc) class_init,
+			class_init,
 			NULL, NULL,
 			sizeof (EMsgComposerAttachmentBar),
 			0,
-			(GInstanceInitFunc) init,
+			init,
+			NULL
 		};
+		GType type;
 		
 		type = g_type_register_static (GNOME_TYPE_ICON_LIST, "EMsgComposerAttachmentBar", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
 	
-	return type;
+	return (GType) type_id;
 }
 
 GtkWidget *

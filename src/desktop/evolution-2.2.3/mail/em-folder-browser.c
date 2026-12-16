@@ -159,8 +159,8 @@ emfb_pane_button_release_event(GtkWidget *w, GdkEventButton *e, EMFolderBrowser 
 }
 
 static void
-emfb_init(GObject *o)
-{
+emfb_init(GTypeInstance *instance, gpointer g_class){
+	GObject *o = (GObject *) instance;
 	EMFolderBrowser *emfb = (EMFolderBrowser *)o;
 	RuleContext *search_context = mail_component_peek_search_context (mail_component_peek ());
 	struct _EMFolderBrowserPrivate *p;
@@ -257,8 +257,8 @@ emfb_destroy(GtkObject *o)
 }
 
 static void
-emfb_class_init(GObjectClass *klass)
-{
+emfb_class_init(gpointer g_class, gpointer class_data){
+	GObjectClass *klass = g_class;
 	klass->finalize = emfb_finalise;
 
 	((GtkObjectClass *)klass)->destroy = emfb_destroy;
@@ -269,19 +269,20 @@ emfb_class_init(GObjectClass *klass)
 GType
 em_folder_browser_get_type(void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (type == 0) {
+	if (g_once_init_enter(&type)) {
 		static const GTypeInfo info = {
 			sizeof(EMFolderBrowserClass),
 			NULL, NULL,
-			(GClassInitFunc)emfb_class_init,
+			emfb_class_init,
 			NULL, NULL,
 			sizeof(EMFolderBrowser), 0,
-			(GInstanceInitFunc)emfb_init
+			emfb_init,
+			NULL
 		};
 		emfb_parent = g_type_class_ref(em_folder_view_get_type());
-		type = g_type_register_static(em_folder_view_get_type(), "EMFolderBrowser", &info, 0);
+		g_once_init_leave(&type, g_type_register_static(em_folder_view_get_type(), "EMFolderBrowser", &info, 0));
 	}
 
 	return type;
@@ -402,7 +403,7 @@ emfb_search_config_search(EFilterBar *efb, FilterRule *rule, int id, const char 
 			if (input)
 				filter_input_set_value(input, query);
 			
-			words = camel_search_words_split(query);
+			words = camel_search_words_split((const unsigned char *) query);
 			for (i=0;i<words->len;i++)
 				strings = g_slist_prepend(strings, g_strdup(words->words[i]->word));
 			camel_search_words_free (words);
@@ -583,7 +584,7 @@ emfb_mark_all_read(BonoboUIComponent *uid, void *data, const char *path)
 	/* FIXME: make a 'mark messages' function? */
 	EMFolderView *emfv = data;
 	GPtrArray *uids;
-	int i;
+	guint i;
 
 	if (emfv->folder == NULL)
 		return;
@@ -744,7 +745,7 @@ static const EMFolderViewEnable emfb_enable_map[] = {
 	{ "MessageMarkAllAsRead", EM_POPUP_SELECT_FOLDER },
 	{ "ViewHideSelected", EM_POPUP_SELECT_MANY },
 	{ "ViewShowAll", EM_FOLDER_VIEW_SELECT_HIDDEN },
-	{ NULL },
+	{ NULL, 0 },
 };
 
 static void

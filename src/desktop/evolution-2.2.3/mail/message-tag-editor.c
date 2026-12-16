@@ -29,8 +29,8 @@
 
 #include "message-tag-editor.h"
 
-static void message_tag_editor_class_init (MessageTagEditorClass *class);
-static void message_tag_editor_init (MessageTagEditor *editor);
+static void message_tag_editor_class_init (gpointer g_class, gpointer class_data);
+static void message_tag_editor_init (GTypeInstance *instance, gpointer g_class);
 static void message_tag_editor_finalise (GObject *obj);
 
 static CamelTag *get_tag_list (MessageTagEditor *editor);
@@ -41,30 +41,31 @@ static GtkDialogClass *parent_class = NULL;
 GType
 message_tag_editor_get_type (void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (MessageTagEditorClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) message_tag_editor_class_init,
+			message_tag_editor_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (MessageTagEditor),
 			0,
-			(GInstanceInitFunc) message_tag_editor_init,
+			message_tag_editor_init,
+			NULL
 		};
-		
-		type = g_type_register_static (gtk_dialog_get_type (), "MessageTagEditor", &info, 0);
+
+		g_once_init_leave (&type, g_type_register_static (gtk_dialog_get_type (), "MessageTagEditor", &info, 0));
 	}
-	
+
 	return type;
 }
 
 static void
-message_tag_editor_class_init (MessageTagEditorClass *klass)
-{
+message_tag_editor_class_init (gpointer g_class, gpointer class_data){
+	MessageTagEditorClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	
 	parent_class = g_type_class_ref (gtk_dialog_get_type ());
@@ -76,8 +77,8 @@ message_tag_editor_class_init (MessageTagEditorClass *klass)
 }
 
 static void
-message_tag_editor_init (MessageTagEditor *editor)
-{
+message_tag_editor_init (GTypeInstance *instance, gpointer g_class){
+	MessageTagEditor *editor = (MessageTagEditor *) instance;
 	gtk_window_set_default_size((GtkWindow *)editor, 400, 500);
 	gtk_dialog_add_buttons (GTK_DIALOG (editor),
 				GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,

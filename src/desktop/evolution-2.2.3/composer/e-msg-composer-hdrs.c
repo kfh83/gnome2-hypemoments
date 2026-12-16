@@ -67,6 +67,10 @@
 #include "addressbook/gui/contact-editor/e-contact-editor.h"
 #include "addressbook/gui/contact-list-editor/e-contact-list-editor.h"
 
+/* libedataserverui/e-name-selector-entry.h has a typo (missing _entry_) */
+void e_name_selector_entry_set_contact_editor_func (ENameSelectorEntry *name_selector_entry, gpointer func);
+void e_name_selector_entry_set_contact_list_editor_func (ENameSelectorEntry *name_selector_entry, gpointer func);
+
 
 
 /* Indexes in the GtkTable assigned to various items */
@@ -83,7 +87,7 @@
 typedef struct {
 	GtkWidget *label;
 	GtkWidget *entry;
-	int visible:1;
+	unsigned int visible:1;
 } EMsgComposerHdrPair;
 
 struct _EMsgComposerHdrsPrivate {
@@ -121,8 +125,6 @@ static int signals[LAST_SIGNAL];
 static void
 addressbook_dialog_response (ENameSelectorDialog *name_selector_dialog, gint response, gpointer user_data)
 {
-	EMsgComposerHdrs *hdrs = E_MSG_COMPOSER_HDRS (user_data);
-
 	gtk_widget_hide (GTK_WIDGET (name_selector_dialog));
 }
 
@@ -148,8 +150,10 @@ typedef struct {
 } EMsgComposerHdrsAndString;
 
 static void
-e_msg_composer_hdrs_and_string_free (EMsgComposerHdrsAndString *emchas)
+e_msg_composer_hdrs_and_string_free (gpointer data, GClosure *closure)
 {
+	EMsgComposerHdrsAndString *emchas = data;
+
 	if (emchas->hdrs)
 		g_object_unref (emchas->hdrs);
 	g_free (emchas->string);
@@ -207,8 +211,7 @@ from_changed (GtkWidget *item, gpointer data)
 	/* folders should be made relative to the new from */
 	if (!hdrs->priv->post_custom) {
 		e_msg_composer_hdrs_set_post_to_list (hdrs, post_items);
-		g_list_foreach (post_items, (GFunc)g_free, NULL);
-		g_list_free(post_items);
+		g_list_free_full (post_items, g_free);
 	}
 	
 	g_signal_emit (hdrs, signals [FROM_CHANGED], 0);
@@ -316,7 +319,8 @@ create_from_optionmenu (EMsgComposerHdrs *hdrs)
 {
 	struct _EMsgComposerHdrsPrivate *priv = hdrs->priv;
 	GtkWidget *hbox, *omenu, *menu, *item, *first = NULL;
-	int i = 0, history = 0, m, matches;
+	int i = 0, history = 0, matches;
+	guint m;
 	GPtrArray *addresses;
 	GConfClient *gconf;
 	EAccount *account;
@@ -496,8 +500,7 @@ post_browser_response (EMFolderSelector *emfs, int response, EMsgComposerHdrs *h
 		GList *uris = em_folder_selector_get_selected_uris (emfs);
 		e_msg_composer_hdrs_set_post_to_list (hdrs, uris);
 		hdrs->priv->post_custom = FALSE;
-		g_list_foreach (uris, (GFunc) g_free, NULL);
-		g_list_free (uris);
+		g_list_free_full (uris, g_free);
 	}
 	
 	gtk_widget_destroy ((GtkWidget *) emfs);
@@ -522,8 +525,7 @@ post_browser_clicked_cb (GtkButton *button, EMsgComposerHdrs *hdrs)
 	
 	post_items = e_msg_composer_hdrs_get_post_to (hdrs);	
 	em_folder_selector_set_selected_list ((EMFolderSelector *) dialog, post_items);
-	g_list_foreach (post_items, (GFunc) g_free, NULL);
-	g_list_free (post_items);
+	g_list_free_full (post_items, g_free);
 	
 	g_signal_connect (dialog, "response", G_CALLBACK (post_browser_response), hdrs);
 	gtk_widget_show (dialog);
@@ -538,17 +540,14 @@ post_entry_changed_cb (GtkButton *button, EMsgComposerHdrs *hdrs)
 static EMsgComposerHdrPair 
 header_new_recipient (EMsgComposerHdrs *hdrs, const char *name, const char *tip)
 {
-	EMsgComposerHdrsPrivate *priv;
 	EMsgComposerHdrPair ret;
-	
-	priv = hdrs->priv;
 	
 	ret.label = gtk_button_new_with_mnemonic (name);
 	GTK_OBJECT_UNSET_FLAGS (ret.label, GTK_CAN_FOCUS);
 	g_signal_connect_data (ret.label, "clicked",
 			       G_CALLBACK (address_button_clicked_cb),
 			       e_msg_composer_hdrs_and_string_create (hdrs, name),
-			       (GClosureNotify) e_msg_composer_hdrs_and_string_free,
+			       e_msg_composer_hdrs_and_string_free,
 			       0);
 	
 	gtk_tooltips_set_tip (hdrs->priv->tooltips, ret.label,
@@ -584,21 +583,21 @@ create_headers (EMsgComposerHdrs *hdrs)
 	 */
 	priv->reply_to.label = gtk_label_new_with_mnemonic (_("_Reply-To:"));
 	priv->reply_to.entry = gtk_entry_new ();
-	gtk_label_set_mnemonic_widget (priv->reply_to.label, priv->reply_to.entry);
+	gtk_label_set_mnemonic_widget (GTK_LABEL (priv->reply_to.label), priv->reply_to.entry);
 	
 	/*
 	 * From
 	 */
 	priv->from.label = gtk_label_new_with_mnemonic (_("Fr_om:"));
 	priv->from.entry = create_from_optionmenu (hdrs);
-	gtk_label_set_mnemonic_widget (priv->from.label, e_msg_composer_hdrs_get_from_omenu (hdrs));
+	gtk_label_set_mnemonic_widget (GTK_LABEL (priv->from.label), e_msg_composer_hdrs_get_from_omenu (hdrs));
 	
 	/*
 	 * Subject
 	 */
 	priv->subject.label = gtk_label_new_with_mnemonic (_("S_ubject:"));
 	priv->subject.entry = gtk_entry_new ();
-	gtk_label_set_mnemonic_widget (priv->subject.label, priv->subject.entry);
+	gtk_label_set_mnemonic_widget (GTK_LABEL (priv->subject.label), priv->subject.entry);
 	g_signal_connect (priv->subject.entry, "changed",
 			  G_CALLBACK (entry_changed), hdrs);
 
@@ -798,7 +797,7 @@ destroy (GtkObject *object)
 
 
 static void
-class_init (EMsgComposerHdrsClass *class)
+class_init (gpointer class, gpointer class_data)
 {
 	GtkObjectClass *object_class;
 	
@@ -846,8 +845,9 @@ class_init (EMsgComposerHdrsClass *class)
 }
 
 static void
-init (EMsgComposerHdrs *hdrs)
+init (GTypeInstance *instance, gpointer g_class)
 {
+	EMsgComposerHdrs *hdrs = E_MSG_COMPOSER_HDRS (instance);
 	EMsgComposerHdrsPrivate *priv;
 	
 	priv = g_new0 (EMsgComposerHdrsPrivate, 1);
@@ -868,25 +868,28 @@ init (EMsgComposerHdrs *hdrs)
 GType
 e_msg_composer_hdrs_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 	
-	if (type == 0) {
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (EMsgComposerHdrsClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) class_init,
+			class_init,
 			NULL,
 			NULL,
 			sizeof (EMsgComposerHdrs),
 			0,
-			(GInstanceInitFunc) init,
+			init,
+			NULL
 		};
+		GType type;
 		
 		type = g_type_register_static (gtk_table_get_type (), "EMsgComposerHdrs", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
 	
-	return type;
+	return (GType) type_id;
 }
 
 GtkWidget *
@@ -1166,8 +1169,6 @@ void
 e_msg_composer_hdrs_set_to (EMsgComposerHdrs *hdrs,
 			    EDestination **to_destv)
 {
-	char *str;
-	
 	g_return_if_fail (E_IS_MSG_COMPOSER_HDRS (hdrs));
 
 	destinations_to_name_selector_entry (E_NAME_SELECTOR_ENTRY (hdrs->priv->to.entry), to_destv);
@@ -1177,8 +1178,6 @@ void
 e_msg_composer_hdrs_set_cc (EMsgComposerHdrs *hdrs,
 			    EDestination **cc_destv)
 {
-	char *str;
-	
 	g_return_if_fail (E_IS_MSG_COMPOSER_HDRS (hdrs));
 
 	destinations_to_name_selector_entry (E_NAME_SELECTOR_ENTRY (hdrs->priv->cc.entry), cc_destv);
@@ -1191,8 +1190,6 @@ void
 e_msg_composer_hdrs_set_bcc (EMsgComposerHdrs *hdrs,
 			     EDestination **bcc_destv)
 {
-	char *str;
-	
 	g_return_if_fail (E_IS_MSG_COMPOSER_HDRS (hdrs));
 
 	destinations_to_name_selector_entry (E_NAME_SELECTOR_ENTRY (hdrs->priv->bcc.entry), bcc_destv);
@@ -1337,8 +1334,7 @@ e_msg_composer_hdrs_set_post_to_base (EMsgComposerHdrs *hdrs, const char *base, 
 	hdrs->priv->post_custom = post_custom;
 
 	g_string_free(caption, TRUE);
-        g_list_foreach(lst, (GFunc)g_free, NULL);
-	g_list_free(lst);
+	g_list_free_full (lst, g_free);
 }
 
 void
@@ -1418,7 +1414,6 @@ destination_list_to_destv (GList *destinations)
 EDestination **
 e_msg_composer_hdrs_get_to (EMsgComposerHdrs *hdrs)
 {
-	char *str = NULL;
 	EDestinationStore *destination_store;
 	GList *destinations;
 	EDestination **destv = NULL;
@@ -1438,7 +1433,6 @@ e_msg_composer_hdrs_get_to (EMsgComposerHdrs *hdrs)
 EDestination **
 e_msg_composer_hdrs_get_cc (EMsgComposerHdrs *hdrs)
 {
-	char *str = NULL;
 	EDestinationStore *destination_store;
 	GList *destinations;
 	EDestination **destv = NULL;
@@ -1458,7 +1452,6 @@ e_msg_composer_hdrs_get_cc (EMsgComposerHdrs *hdrs)
 EDestination **
 e_msg_composer_hdrs_get_bcc (EMsgComposerHdrs *hdrs)
 {
-	char *str = NULL;
 	EDestinationStore *destination_store;
 	GList *destinations;
 	EDestination **destv = NULL;

@@ -132,7 +132,7 @@ ep_construct(EPlugin *ep, xmlNodePtr root)
 
 	node = root->children;
 	while (node) {
-		if (strcmp(node->name, "hook") == 0) {
+		if (strcmp((const char*) node->name, "hook") == 0) {
 			struct _EPluginHook *hook;
 			EPluginHookClass *type;
 			char *class = e_plugin_xml_prop(node, "class");
@@ -169,9 +169,9 @@ ep_construct(EPlugin *ep, xmlNodePtr root)
 				g_hash_table_insert(ep_plugins_pending, oldclass, l);
 				ep->hooks_pending = g_slist_prepend(ep->hooks_pending, node);
 			}
-		} else if (strcmp(node->name, "description") == 0) {
+		} else if (strcmp((const char*) node->name, "description") == 0) {
 			ep->description = e_plugin_xml_content_domain(node, ep->domain);
-		} else if (strcmp(node->name, "author") == 0) {
+		} else if (strcmp((const char*) node->name, "author") == 0) {
 			char *name = e_plugin_xml_prop(node, "name");
 			char *email = e_plugin_xml_prop(node, "email");
 
@@ -213,23 +213,24 @@ ep_finalise(GObject *o)
 	g_free(ep->domain);
 	g_slist_free(ep->hooks_pending);
 
-	g_slist_foreach(ep->hooks, (GFunc)g_object_unref, NULL);
-	g_slist_free(ep->hooks);
+	g_slist_free_full (ep->hooks, g_object_unref);
 
 	((GObjectClass *)ep_parent_class)->finalize(o);
 }
 
 static void
-ep_init(GObject *o)
+ep_init(GTypeInstance *instance, gpointer g_class)
 {
+	GObject *o = (GObject *) instance;
 	EPlugin *ep = (EPlugin *)o;
 
 	ep->enabled = TRUE;
 }
 
 static void
-ep_class_init(EPluginClass *klass)
+ep_class_init(gpointer g_class, gpointer class_data)
 {
+	EPluginClass *klass = g_class;
 	((GObjectClass *)klass)->finalize = ep_finalise;
 	klass->construct = ep_construct;
 	klass->enable = ep_enable;
@@ -252,8 +253,9 @@ e_plugin_get_type(void)
 		char *path, *col, *p;
 
 		static const GTypeInfo info = {
-			sizeof(EPluginClass), NULL, NULL, (GClassInitFunc)ep_class_init, NULL, NULL,
-			sizeof(EPlugin), 0, (GInstanceInitFunc)ep_init,
+			sizeof(EPluginClass), NULL, NULL, ep_class_init, NULL, NULL,
+			sizeof(EPlugin), 0, ep_init,
+			NULL
 		};
 
 		ep_parent_class = g_type_class_ref(G_TYPE_OBJECT);
@@ -297,7 +299,7 @@ ep_load(const char *filename)
 	}
 
 	root = xmlDocGetRootElement(doc);
-	if (strcmp(root->name, "e-plugin-list") != 0) {
+	if (strcmp((const char*) root->name, "e-plugin-list") != 0) {
 		g_warning("No <e-plugin-list> root element: %s", filename);
 		xmlFreeDoc(doc);
 		return -1;
@@ -308,7 +310,7 @@ ep_load(const char *filename)
 	pdoc->plugins = NULL;
 
 	for (root = root->children; root ; root = root->next) {
-		if (strcmp(root->name, "e-plugin") == 0) {
+		if (strcmp((const char*) root->name, "e-plugin") == 0) {
 			char *prop, *id;
 			EPluginClass *klass;
 
@@ -324,7 +326,7 @@ ep_load(const char *filename)
 				continue;
 			}
 
-			prop = xmlGetProp(root, "type");
+			prop = (char*) xmlGetProp(root, BAD_CAST "type");
 			if (prop == NULL) {
 				g_free(id);
 				g_warning("Invalid e-plugin entry in '%s': no type", filename);
@@ -381,7 +383,7 @@ ep_load_pending(EPlugin *ep, EPluginHookClass *type)
 	while (l) {
 		GSList *n = l->next;
 		xmlNodePtr node = l->data;
-		char *class = xmlGetProp(node, "class");
+		char *class = (char *)  xmlGetProp(node, BAD_CAST "class");
 		EPluginHook *hook;
 
 		phd(printf(" checking pending hook '%s'\n", class?class:"<unknown>"));
@@ -612,17 +614,12 @@ e_plugin_enable(EPlugin *ep, int state)
 char *
 e_plugin_xml_prop(xmlNodePtr node, const char *id)
 {
-	char *p = xmlGetProp(node, id);
+	char *p = (char *) xmlGetProp(node, BAD_CAST id);
+	char *out = g_strdup(p);
 
-	if (g_mem_is_system_malloc()) {
-		return p;
-	} else {
-		char * out = g_strdup(p);
-
-		if (p)
-			xmlFree(p);
-		return out;
-	}
+	if (p)
+		xmlFree(p);
+	return out;
 }
 
 /**
@@ -642,7 +639,7 @@ e_plugin_xml_prop_domain(xmlNodePtr node, const char *id, const char *domain)
 {
 	char *p, *out;
 
-	p = xmlGetProp(node, id);
+	p = (char*) xmlGetProp(node, BAD_CAST id);
 	if (p == NULL)
 		return NULL;
 
@@ -668,7 +665,7 @@ e_plugin_xml_prop_domain(xmlNodePtr node, const char *id, const char *domain)
 int
 e_plugin_xml_int(xmlNodePtr node, const char *id, int def)
 {
-	char *p = xmlGetProp(node, id);
+	char *p = (char *)  xmlGetProp(node, BAD_CAST id);
 
 	if (p)
 		return atoi(p);
@@ -689,17 +686,12 @@ e_plugin_xml_int(xmlNodePtr node, const char *id, int def)
 char *
 e_plugin_xml_content(xmlNodePtr node)
 {
-	char *p = xmlNodeGetContent(node);
+	char *p = (char *) xmlNodeGetContent(node);
+	char *out = g_strdup(p);
 
-	if (g_mem_is_system_malloc()) {
-		return p;
-	} else {
-		char * out = g_strdup(p);
-
-		if (p)
-			xmlFree(p);
-		return out;
-	}
+	if (p)
+		xmlFree(p);
+	return out;
 }
 
 /**
@@ -718,7 +710,7 @@ e_plugin_xml_content_domain(xmlNodePtr node, const char *domain)
 {
 	char *p, *out;
 
-	p = xmlNodeGetContent(node);
+	p = (char*) xmlNodeGetContent(node);
 	if (p == NULL)
 		return NULL;
 
@@ -805,7 +797,7 @@ epl_construct(EPlugin *ep, xmlNodePtr root)
 	if (ep->enabled) {
 		xmlChar *tmp;
 
-		tmp = xmlGetProp(root, "load-on-startup");
+		tmp = xmlGetProp(root, BAD_CAST "load-on-startup");
 		if (tmp) {
 			xmlFree(tmp);
 			if (epl_loadmodule(ep) != 0)
@@ -857,8 +849,9 @@ epl_finalise(GObject *o)
 }
 
 static void
-epl_class_init(EPluginClass *klass)
+epl_class_init(gpointer g_class, gpointer class_data)
 {
+	EPluginClass *klass = g_class;
 	((GObjectClass *)klass)->finalize = epl_finalise;
 	klass->construct = epl_construct;
 	klass->invoke = epl_invoke;
@@ -882,8 +875,9 @@ e_plugin_lib_get_type(void)
 	
 	if (!type) {
 		static const GTypeInfo info = {
-			sizeof(EPluginLibClass), NULL, NULL, (GClassInitFunc) epl_class_init, NULL, NULL,
+			sizeof(EPluginLibClass), NULL, NULL, epl_class_init, NULL, NULL,
 			sizeof(EPluginLib), 0, (GInstanceInitFunc) NULL,
+			NULL
 		};
 
 		epl_parent_class = g_type_class_ref(e_plugin_get_type());
@@ -916,8 +910,9 @@ eph_finalise(GObject *o)
 }
 
 static void
-eph_class_init(EPluginHookClass *klass)
+eph_class_init(gpointer g_class, gpointer class_data)
 {
+	EPluginHookClass *klass = g_class;
 	((GObjectClass *)klass)->finalize = eph_finalise;
 	klass->construct = eph_construct;
 	klass->enable = eph_enable;
@@ -938,8 +933,9 @@ e_plugin_hook_get_type(void)
 	
 	if (!type) {
 		static const GTypeInfo info = {
-			sizeof(EPluginHookClass), NULL, NULL, (GClassInitFunc) eph_class_init, NULL, NULL,
+			sizeof(EPluginHookClass), NULL, NULL, eph_class_init, NULL, NULL,
 			sizeof(EPluginHook), 0, (GInstanceInitFunc) NULL,
+			NULL
 		};
 
 		eph_parent_class = g_type_class_ref(G_TYPE_OBJECT);
@@ -1060,7 +1056,7 @@ e_plugin_hook_mask(xmlNodePtr root, const struct _EPluginHookTargetKey *map, con
 	char *val, *p, *start, c;
 	guint32 mask = 0;
 
-	val = xmlGetProp(root, prop);
+	val = (char*) xmlGetProp(root, BAD_CAST prop);
 	if (val == NULL)
 		return 0;
 
@@ -1111,7 +1107,7 @@ e_plugin_hook_id(xmlNodePtr root, const struct _EPluginHookTargetKey *map, const
 	char *val;
 	int i;
 
-	val = xmlGetProp(root, prop);
+	val = (char*) xmlGetProp(root, BAD_CAST prop);
 	if (val == NULL)
 		return ~0;
 

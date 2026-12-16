@@ -38,7 +38,7 @@
 #include "e-signature.h"
 
 
-static void e_signature_class_init (ESignatureClass *klass);
+static void e_signature_class_init (gpointer g_class, gpointer class_data);
 static void e_signature_init (ESignature *sig, ESignatureClass *klass);
 static void e_signature_finalize (GObject *object);
 
@@ -55,11 +55,12 @@ e_signature_get_type (void)
 		GTypeInfo type_info = {
 			sizeof (ESignatureClass),
 			NULL, NULL,
-			(GClassInitFunc) e_signature_class_init,
+			e_signature_class_init,
 			NULL, NULL,
 			sizeof (ESignature),
 			0,
 			(GInstanceInitFunc) e_signature_init,
+			NULL
 		};
 		
 		type = g_type_register_static (G_TYPE_OBJECT, "ESignature", &type_info, 0);
@@ -69,8 +70,9 @@ e_signature_get_type (void)
 }
 
 static void
-e_signature_class_init (ESignatureClass *klass)
+e_signature_class_init (gpointer g_class, gpointer class_data)
 {
+	ESignatureClass *klass = g_class;
 	GObjectClass *object_class = (GObjectClass *) klass;
 	
 	parent_class = g_type_class_ref (G_TYPE_OBJECT);
@@ -144,7 +146,7 @@ xml_set_bool (xmlNodePtr node, const char *name, gboolean *val)
 	gboolean bool;
 	char *buf;
 	
-	if ((buf = xmlGetProp (node, name))) {
+	if ((buf = (char*) xmlGetProp (node, BAD_CAST name))) {
 		bool = (!strcmp (buf, "true") || !strcmp (buf, "yes"));
 		xmlFree (buf);
 		
@@ -162,7 +164,7 @@ xml_set_prop (xmlNodePtr node, const char *name, char **val)
 {
 	char *buf, *new_val;
 	
-	buf = xmlGetProp (node, name);
+	buf = (char*) xmlGetProp (node, BAD_CAST name);
 	new_val = g_strdup (buf);
 	xmlFree (buf);
 	
@@ -184,7 +186,7 @@ xml_set_content (xmlNodePtr node, char **val)
 {
 	char *buf, *new_val;
 	
-	buf = xmlNodeGetContent (node);
+	buf = (char*) xmlNodeGetContent (node);
         new_val = g_strdup (buf);
 	xmlFree (buf);
 	
@@ -217,11 +219,11 @@ e_signature_uid_from_xml (const char *xml)
 	xmlDocPtr doc;
 	char *uid = NULL;
 	
-	if (!(doc = xmlParseDoc ((char *) xml)))
+	if (!(doc = xmlParseDoc (BAD_CAST (char *) xml)))
 		return NULL;
 	
 	node = doc->children;
-	if (strcmp (node->name, "signature") != 0) {
+	if (strcmp ((const char*) node->name, "signature") != 0) {
 		xmlFreeDoc (doc);
 		return NULL;
 	}
@@ -251,11 +253,11 @@ e_signature_set_from_xml (ESignature *signature, const char *xml)
 	gboolean bool;
 	char *buf;
 	
-	if (!(doc = xmlParseDoc ((char *) xml)))
+	if (!(doc = xmlParseDoc (BAD_CAST (char *) xml)))
 		return FALSE;
 	
 	node = doc->children;
-	if (strcmp (node->name, "signature") != 0) {
+	if (strcmp ((const char*) node->name, "signature") != 0) {
 		xmlFreeDoc (doc);
 		return FALSE;
 	}
@@ -292,11 +294,11 @@ e_signature_set_from_xml (ESignature *signature, const char *xml)
 	
 	cur = node->children;
 	while (cur) {
-		if (!strcmp (cur->name, "filename")) {
+		if (!strcmp ((const char*) cur->name, "filename")) {
 			changed |= xml_set_content (cur, &signature->filename);
 			changed |= xml_set_bool (cur, "script", &signature->script);
 			break;
-		} else if (!strcmp (cur->name, "script")) {
+		} else if (!strcmp ((const char*) cur->name, "script")) {
 			/* this is for handling 1.4 signature script definitions */
 			changed |= xml_set_content (cur, &signature->filename);
 			if (!signature->script) {
@@ -330,26 +332,26 @@ e_signature_to_xml (ESignature *signature)
 	xmlDocPtr doc;
 	int n;
 	
-	doc = xmlNewDoc ("1.0");
+	doc = xmlNewDoc (BAD_CAST "1.0");
 	
-	root = xmlNewDocNode (doc, NULL, "signature", NULL);
+	root = xmlNewDocNode (doc, NULL, BAD_CAST "signature", NULL);
 	xmlDocSetRootElement (doc, root);
 	
-	xmlSetProp (root, "name", signature->name);
-	xmlSetProp (root, "uid", signature->uid);
-	xmlSetProp (root, "auto", signature->autogen ? "true" : "false");
+	xmlSetProp (root, BAD_CAST "name", BAD_CAST signature->name);
+	xmlSetProp (root, BAD_CAST "uid", BAD_CAST signature->uid);
+	xmlSetProp (root, BAD_CAST "auto", BAD_CAST (signature->autogen ? "true" : "false"));
 	
 	if (!signature->autogen) {
-		xmlSetProp (root, "format", signature->html ? "text/html" : "text/plain");
+		xmlSetProp (root, BAD_CAST "format", BAD_CAST (signature->html ? "text/html" : "text/plain"));
 		
 		if (signature->filename) {
-			node = xmlNewTextChild (root, NULL, "filename", signature->filename);
+			node = xmlNewTextChild (root, NULL, BAD_CAST "filename", BAD_CAST signature->filename);
 			if (signature->script)
-				xmlSetProp (node, "script", "true");
+				xmlSetProp (node, BAD_CAST "script", BAD_CAST "true");
 		}
 	} else {
 		/* this is to make Evolution-1.4 and older 1.5 versions happy */
-		xmlSetProp (root, "format", "text/html");
+		xmlSetProp (root, BAD_CAST "format", BAD_CAST "text/html");
 	}
 	
 	xmlDocDumpMemory (doc, (xmlChar **) &xmlbuf, &n);

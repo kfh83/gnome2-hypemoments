@@ -418,7 +418,6 @@ eab_select_source (const gchar *title, const gchar *message, const gchar *select
 	ESourceList *source_list;
 	GtkWidget *dialog;
 	GtkWidget *ok_button;
-	GtkWidget *cancel_button;
 	GtkWidget *label;
 	GtkWidget *selector;
 	GtkWidget *scrolled_window;
@@ -432,7 +431,7 @@ eab_select_source (const gchar *title, const gchar *message, const gchar *select
 					      NULL);
 	gtk_window_set_default_size (GTK_WINDOW (dialog), 200, 350);
 
-	cancel_button = gtk_dialog_add_button (GTK_DIALOG (dialog), GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL);
+	gtk_dialog_add_button (GTK_DIALOG (dialog), GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL);
 	ok_button = gtk_dialog_add_button (GTK_DIALOG (dialog), GTK_STOCK_OK, GTK_RESPONSE_ACCEPT);
 	gtk_widget_set_sensitive (ok_button, FALSE);
 
@@ -472,7 +471,7 @@ void
 eab_contact_save (char *title, EContact *contact, GtkWindow *parent_window)
 {
 	GtkWidget *filesel;
-	char *file, *full_filename;
+	char *file;
 	char *name;
 	SaveAsInfo *info = g_new(SaveAsInfo, 1);
 
@@ -498,11 +497,15 @@ eab_contact_save (char *title, EContact *contact, GtkWindow *parent_window)
 			  G_CALLBACK (filechooser_response), info);
 	g_object_weak_ref (G_OBJECT (filesel), destroy_it, info);
 #else
-	filesel = gtk_file_selection_new (title);
+	{
+		char *full_filename;
 
-	full_filename = g_strdup_printf ("%s/%s", g_get_home_dir (), file);
-	gtk_file_selection_set_filename (GTK_FILE_SELECTION (filesel), full_filename);
-	g_free (full_filename);
+		filesel = gtk_file_selection_new (title);
+
+		full_filename = g_strdup_printf ("%s/%s", g_get_home_dir (), file);
+		gtk_file_selection_set_filename (GTK_FILE_SELECTION (filesel), full_filename);
+		g_free (full_filename);
+	}
 	
 	info->filesel = filesel;
 	info->vcard = e_vcard_to_string (E_VCARD (contact), EVC_FORMAT_VCARD_30);
@@ -529,7 +532,7 @@ eab_contact_list_save (char *title, GList *list, GtkWindow *parent_window)
 {
 	GtkWidget *filesel;
 	SaveAsInfo *info = g_new(SaveAsInfo, 1);
-	char *file, *full_filename;
+	char *file;
 
 #ifdef USE_GTKFILECHOOSER
 	filesel = gtk_file_chooser_dialog_new (title,
@@ -559,9 +562,11 @@ eab_contact_list_save (char *title, GList *list, GtkWindow *parent_window)
 	gtk_file_chooser_set_current_folder (GTK_FILE_CHOOSER (filesel), g_get_home_dir ());
 	gtk_file_chooser_set_current_name (GTK_FILE_CHOOSER (filesel), file);
 #else
-	full_filename = g_strdup_printf ("%s/%s", g_get_home_dir (), file);
-	gtk_file_selection_set_filename (GTK_FILE_SELECTION (filesel), full_filename);
-	g_free (full_filename);
+	{
+		char *full_filename = g_strdup_printf ("%s/%s", g_get_home_dir (), file);
+		gtk_file_selection_set_filename (GTK_FILE_SELECTION (filesel), full_filename);
+		g_free (full_filename);
+	}
 #endif
 
 	info->filesel = filesel;
@@ -780,8 +785,7 @@ eab_send_to_contact_and_email_num_list (GList *c)
 			if (emails != NULL)
 				++to_length;
 		}
-		g_list_foreach (emails, (GFunc)g_free, NULL);
-		g_list_free (emails);
+		g_list_free_full (emails, g_free);
 	}
 
 	/* Now I have to make a CORBA sequences that represents a recipient list with
@@ -817,7 +821,7 @@ eab_send_to_contact_and_email_num_list (GList *c)
 
 		if (emails != NULL) {
 
-			is_list = (gboolean)e_contact_get (contact, E_CONTACT_IS_LIST);
+			is_list = GPOINTER_TO_INT (e_contact_get (contact, E_CONTACT_IS_LIST));
 			is_hidden = is_list && !e_contact_get (contact, E_CONTACT_LIST_SHOW_ADDRESSES);
 
 			if (is_list) {
@@ -877,8 +881,7 @@ eab_send_to_contact_and_email_num_list (GList *c)
 				g_free (addr);
 			}
 
-			g_list_foreach (emails, (GFunc)g_free, NULL);
-			g_list_free (emails);
+			g_list_free_full (emails, g_free);
 		}
 
 		c = c->next;
@@ -1038,8 +1041,7 @@ eab_send_contact_list (GList *contacts, EABDisposition disposition)
 
 		eab_send_to_contact_and_email_num_list (list);
 
-		g_list_foreach (list, (GFunc)g_free, NULL);
-		g_list_free (list);
+		g_list_free_full (list, g_free);
 		break;
 	}
 	case EAB_DISPOSITION_AS_ATTACHMENT:

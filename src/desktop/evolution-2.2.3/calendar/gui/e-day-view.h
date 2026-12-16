@@ -296,7 +296,7 @@ struct _EDayView
 	/* An array holding the number of columns in each row, in each day.
 	   Note that there are a maximum of 12 * 24 rows (when a row is 5 mins)
 	   but we don't always have that many rows. */
-	guint8 cols_per_row[E_DAY_VIEW_MAX_DAYS][12 * 24];
+	gint8 cols_per_row[E_DAY_VIEW_MAX_DAYS][12 * 24];
 
 	/* Sizes of the various time strings. */
 	gint small_hour_widths[24];

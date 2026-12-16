@@ -523,10 +523,10 @@ is_custom_alarm (ECalComponentAlarm *ca, char *old_summary, CalUnits user_units,
 		return FALSE;
 	}
 
-	if (user_interval != -1) {
+	if (user_interval >= 0) {
 		switch (user_units) {
 		case CAL_DAYS:		
-			if (trigger.u.rel_duration.days == user_interval
+			if (trigger.u.rel_duration.days == (unsigned int) user_interval
 			    && trigger.u.rel_duration.hours == 0
 			    && trigger.u.rel_duration.minutes == 0) {
 				if (alarm_type)
@@ -537,7 +537,7 @@ is_custom_alarm (ECalComponentAlarm *ca, char *old_summary, CalUnits user_units,
 			
 		case CAL_HOURS:
 			if (trigger.u.rel_duration.days == 0
-			    && trigger.u.rel_duration.hours == user_interval
+			    && trigger.u.rel_duration.hours == (unsigned int) user_interval
 			    && trigger.u.rel_duration.minutes == 0) {
 				if (alarm_type)
 					*alarm_type = ALARM_USER_TIME;		
@@ -548,7 +548,7 @@ is_custom_alarm (ECalComponentAlarm *ca, char *old_summary, CalUnits user_units,
 		case CAL_MINUTES:
 			if (trigger.u.rel_duration.days == 0
 			    && trigger.u.rel_duration.hours == 0
-			    && trigger.u.rel_duration.minutes == user_interval) {
+			    && trigger.u.rel_duration.minutes == (unsigned int) user_interval) {
 				if (alarm_type)
 					*alarm_type = ALARM_USER_TIME;		
 				return FALSE;

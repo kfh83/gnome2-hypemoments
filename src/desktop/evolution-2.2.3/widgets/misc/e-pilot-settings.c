@@ -39,8 +39,8 @@ struct _EPilotSettingsPrivate
 };
 
 
-static void class_init (EPilotSettingsClass *klass);
-static void init (EPilotSettings *ps);
+static void class_init (gpointer g_class, gpointer class_data);
+static void init (GTypeInstance *instance, gpointer g_class);
 
 static GObjectClass *parent_class = NULL;
 
@@ -55,12 +55,13 @@ e_pilot_settings_get_type (void)
                         sizeof (EPilotSettingsClass),
                         (GBaseInitFunc) NULL,
                         (GBaseFinalizeFunc) NULL,
-                        (GClassInitFunc) class_init,
+                        class_init,
                         NULL, NULL,
                         sizeof (EPilotSettings),
                         0,
-                        (GInstanceInitFunc) init
-                };
+                        init,
+			NULL
+		};
 		type = g_type_register_static (GTK_TYPE_TABLE, "EPilotSettings", &info, 0);
 	}
 
@@ -68,8 +69,9 @@ e_pilot_settings_get_type (void)
 }
 
 static void
-class_init (EPilotSettingsClass *klass)
+class_init (gpointer g_class, gpointer class_data)
 {
+	EPilotSettingsClass *klass = g_class;
 	GObjectClass *object_class;
 
 	object_class = G_OBJECT_CLASS (klass);
@@ -78,8 +80,9 @@ class_init (EPilotSettingsClass *klass)
 }
 
 static void
-init (EPilotSettings *ps)
+init (GTypeInstance *instance, gpointer g_class)
 {
+	EPilotSettings *ps = (EPilotSettings *) instance;
 	EPilotSettingsPrivate *priv;
 	
 	priv = g_new0 (EPilotSettingsPrivate, 1);

@@ -99,8 +99,9 @@ struct _EConfigPrivate {
 static GObjectClass *ep_parent;
 
 static void
-ep_init(GObject *o)
+ep_init(GTypeInstance *instance, gpointer g_class)
 {
+	GObject *o = (GObject *) instance;
 	EConfig *emp = (EConfig *)o;
 	struct _EConfigPrivate *p;
 
@@ -162,8 +163,9 @@ ec_set_target(EConfig *emp, EConfigTarget *target)
 }
 
 static void
-ep_class_init(GObjectClass *klass)
+ep_class_init(gpointer g_class, gpointer class_data)
 {
+	GObjectClass *klass = g_class;
 	d(printf("EConfig class init %p '%s'\n", klass, g_type_name(((GObjectClass *)klass)->g_type_class.g_type)));
 
 	klass->finalize = ep_finalise;
@@ -194,9 +196,10 @@ e_config_get_type(void)
 		static const GTypeInfo info = {
 			sizeof(EConfigClass),
 			(GBaseInitFunc)ep_base_init, NULL,
-			(GClassInitFunc)ep_class_init, NULL, NULL,
+			ep_class_init, NULL, NULL,
 			sizeof(EConfig), 0,
-			(GInstanceInitFunc)ep_init
+			ep_init,
+			NULL
 		};
 		ep_parent = g_type_class_ref(G_TYPE_OBJECT);
 		type = g_type_register_static(G_TYPE_OBJECT, "EConfig", &info, 0);
@@ -477,7 +480,7 @@ ec_rebuild(EConfig *emp)
 			}
 
 			if (wn->widget == NULL) {
-				if (item->type != emp->type) {
+				if ((int)item->type != emp->type) {
 					g_warning("EConfig book/druid type mismatch");
 					break;
 				}
@@ -822,7 +825,7 @@ e_config_create_widget(EConfig *emp)
 	GPtrArray *items = g_ptr_array_new();
 	GSList *l;
 	/*char *domain = NULL;*/
-	int i;
+	guint i;
 
 	g_assert(emp->target != NULL);
 
@@ -1280,7 +1283,7 @@ ech_config_factory(EConfig *emp, void *data)
 
 	d(printf("config factory called %s\n", group->id?group->id:"all menus"));
 
-	if (emp->target->type != group->target_type
+	if (emp->target->type != (guint32)group->target_type
 	    || !group->hook->hook.plugin->enabled)
 		return;
 
@@ -1303,8 +1306,7 @@ emph_free_item(struct _EConfigItem *item)
 static void
 emph_free_group(struct _EConfigHookGroup *group)
 {
-	g_slist_foreach(group->items, (GFunc)emph_free_item, NULL);
-	g_slist_free(group->items);
+	g_slist_free_full(group->items, (GDestroyNotify)emph_free_item);
 
 	g_free(group->id);
 	g_free(group);
@@ -1336,7 +1338,7 @@ emph_construct_item(EPluginHook *eph, EConfigHookGroup *menu, xmlNodePtr root, E
 
 	d(printf("  loading config item\n"));
 	item = g_malloc0(sizeof(*item));
-	if ((item->type = e_plugin_hook_id(root, ech_item_types, "type")) == -1)
+	if ((int)(item->type = e_plugin_hook_id(root, ech_item_types, "type")) == -1)
 		goto error;
 	item->path = e_plugin_xml_prop(root, "path");
 	item->label = e_plugin_xml_prop_domain(root, "label", eph->plugin->domain);
@@ -1370,7 +1372,7 @@ emph_construct_menu(EPluginHook *eph, xmlNodePtr root)
 	d(printf(" loading menu\n"));
 	menu = g_malloc0(sizeof(*menu));
 
-	tmp = xmlGetProp(root, "target");
+	tmp = (char*) xmlGetProp(root, BAD_CAST "target");
 	if (tmp == NULL)
 		goto error;
 	map = g_hash_table_lookup(klass->target_map, tmp);
@@ -1391,7 +1393,7 @@ emph_construct_menu(EPluginHook *eph, xmlNodePtr root)
 	menu->hook = (EConfigHook *)eph;
 	node = root->children;
 	while (node) {
-		if (0 == strcmp(node->name, "item")) {
+		if (0 == strcmp((const char*) node->name, "item")) {
 			struct _EConfigItem *item;
 
 			item = emph_construct_item(eph, menu, node, map);
@@ -1422,7 +1424,7 @@ emph_construct(EPluginHook *eph, EPlugin *ep, xmlNodePtr root)
 
 	node = root->children;
 	while (node) {
-		if (strcmp(node->name, "group") == 0) {
+		if (strcmp((const char*) node->name, "group") == 0) {
 			struct _EConfigHookGroup *group;
 
 			group = emph_construct_menu(eph, node);
@@ -1444,15 +1446,15 @@ emph_finalise(GObject *o)
 {
 	EPluginHook *eph = (EPluginHook *)o;
 
-	g_slist_foreach(emph->groups, (GFunc)emph_free_group, NULL);
-	g_slist_free(emph->groups);
+	g_slist_free_full(emph->groups, (GDestroyNotify)emph_free_group);
 
 	((GObjectClass *)emph_parent_class)->finalize(o);
 }
 
 static void
-emph_class_init(EPluginHookClass *klass)
+emph_class_init(gpointer g_class, gpointer class_data)
 {
+	EPluginHookClass *klass = g_class;
 	((GObjectClass *)klass)->finalize = emph_finalise;
 	klass->construct = emph_construct;
 
@@ -1479,8 +1481,9 @@ e_config_hook_get_type(void)
 	
 	if (!type) {
 		static const GTypeInfo info = {
-			sizeof(EConfigHookClass), NULL, NULL, (GClassInitFunc) emph_class_init, NULL, NULL,
+			sizeof(EConfigHookClass), NULL, NULL, emph_class_init, NULL, NULL,
 			sizeof(EConfigHook), 0, (GInstanceInitFunc) NULL,
+			NULL
 		};
 
 		emph_parent_class = g_type_class_ref(e_plugin_hook_get_type());

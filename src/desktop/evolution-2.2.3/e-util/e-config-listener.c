@@ -33,7 +33,7 @@ struct _EConfigListenerPrivate {
 	GHashTable *keys;
 };
 
-static void e_config_listener_class_init (EConfigListenerClass *klass);
+static void e_config_listener_class_init (gpointer g_class, gpointer class_data);
 static void e_config_listener_init       (EConfigListener *cl, EConfigListenerClass *klass);
 static void e_config_listener_finalize   (GObject *object);
 
@@ -47,8 +47,9 @@ enum {
 static guint config_listener_signals[LAST_SIGNAL];
 
 static void
-e_config_listener_class_init (EConfigListenerClass *klass)
+e_config_listener_class_init (gpointer g_class, gpointer class_data)
 {
+	EConfigListenerClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -134,13 +135,14 @@ e_config_listener_get_type (void)
                         sizeof (EConfigListenerClass),
                         (GBaseInitFunc) NULL,
                         (GBaseFinalizeFunc) NULL,
-                        (GClassInitFunc) e_config_listener_class_init,
+                        e_config_listener_class_init,
                         NULL,
                         NULL,
                         sizeof (EConfigListener),
                         0,
-                        (GInstanceInitFunc) e_config_listener_init
-                };
+                        (GInstanceInitFunc) e_config_listener_init,
+			NULL
+		};
                 type = g_type_register_static (PARENT_TYPE, "EConfigListener", &info, 0);
 	}
 

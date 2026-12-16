@@ -134,7 +134,7 @@ struct _MessageList {
 	guint idle_id, seen_id;
 
 	/* locks */
-	GMutex *hide_lock;	/* for any 'hide' info above */
+	GMutex hide_lock;	/* for any 'hide' info above */
 
 	/* list of outstanding regeneration requests */
 	GList *regen;
@@ -218,8 +218,8 @@ void           message_list_save_state (MessageList *ml);
 double         message_list_get_scrollbar_position (MessageList *ml);
 void           message_list_set_scrollbar_position (MessageList *ml, double pos);
 
-#define MESSAGE_LIST_LOCK(m, l) g_mutex_lock(((MessageList *)m)->l)
-#define MESSAGE_LIST_UNLOCK(m, l) g_mutex_unlock(((MessageList *)m)->l)
+#define MESSAGE_LIST_LOCK(m, l) g_mutex_lock(&((MessageList *)m)->l)
+#define MESSAGE_LIST_UNLOCK(m, l) g_mutex_unlock(&((MessageList *)m)->l)
 
 #ifdef __cplusplus
 }

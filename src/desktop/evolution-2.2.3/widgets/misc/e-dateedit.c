@@ -136,8 +136,8 @@ enum {
 static gint date_edit_signals [LAST_SIGNAL] = { 0 };
 
 
-static void e_date_edit_class_init		(EDateEditClass	*class);
-static void e_date_edit_init			(EDateEdit	*dedit);
+static void e_date_edit_class_init		(gpointer g_class, gpointer class_data);
+static void e_date_edit_init			(GTypeInstance *instance, gpointer g_class);
 static void create_children			(EDateEdit	*dedit);
 static void e_date_edit_dispose			(GObject	*object);
 static gboolean e_date_edit_mnemonic_activate	(GtkWidget	*widget,
@@ -222,12 +222,13 @@ e_date_edit_get_type		(void)
 			sizeof (EDateEditClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) e_date_edit_class_init,
+			e_date_edit_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (EDateEdit),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) e_date_edit_init,
+			e_date_edit_init,
+			NULL
 		};
 
 		date_edit_type = g_type_register_static (GTK_TYPE_HBOX, "EDateEdit", &date_edit_info, 0);
@@ -238,8 +239,9 @@ e_date_edit_get_type		(void)
 
 
 static void
-e_date_edit_class_init		(EDateEditClass	*class)
+e_date_edit_class_init		(gpointer g_class, gpointer class_data)
 {
+	EDateEditClass	*class = g_class;
 	GObjectClass *object_class = (GObjectClass *) class;
 	GtkWidgetClass *widget_class = (GtkWidgetClass *) class;
 
@@ -264,8 +266,9 @@ e_date_edit_class_init		(EDateEditClass	*class)
 
 
 static void
-e_date_edit_init		(EDateEdit	*dedit)
+e_date_edit_init		(GTypeInstance *instance, gpointer g_class)
 {
+	EDateEdit	*dedit = (EDateEdit	*) instance;
 	EDateEditPrivate *priv;
 
 	dedit->priv = priv = g_new0 (EDateEditPrivate, 1);
@@ -698,12 +701,9 @@ e_date_edit_set_date		(EDateEdit	*dedit,
 				 gint		 month,
 				 gint		 day)
 {
-	EDateEditPrivate *priv;
 	gboolean date_changed = FALSE;
 
 	g_return_if_fail (E_IS_DATE_EDIT (dedit));
-
-	priv = dedit->priv;
 
 	date_changed = e_date_edit_set_date_internal (dedit, TRUE, FALSE,
 						      year - 1900, month - 1,
@@ -805,12 +805,9 @@ e_date_edit_set_date_and_time_of_day       (EDateEdit      *dedit,
 					    gint            hour,
 					    gint            minute)
 {
-	EDateEditPrivate *priv;
 	gboolean date_changed, time_changed;
 
 	g_return_if_fail (E_IS_DATE_EDIT (dedit));
-
-	priv = dedit->priv;
 
 	date_changed = e_date_edit_set_date_internal (dedit, TRUE, FALSE,
 						      year - 1900, month - 1, day);
@@ -1250,10 +1247,7 @@ static void
 on_date_popup_date_selected	(ECalendarItem	*calitem,
 				 EDateEdit	*dedit)
 {
-	EDateEditPrivate *priv;
 	GDate start_date, end_date;
-
-	priv = dedit->priv;
 
 	hide_date_popup (dedit);
 

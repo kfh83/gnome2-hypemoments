@@ -20,6 +20,7 @@
  */
 
 #include <config.h>
+#include <math.h>
 #include <string.h>
 #include <glib.h>
 #include <gtk/gtkdnd.h>
@@ -39,11 +40,12 @@
 #include "e-minicard-label.h"
 #include "e-minicard-view.h"
 #include "e-contact-editor.h"
+#include "a11y/addressbook/ea-addressbook.h"
 #include <e-util/e-icon-factory.h>
 #include <libebook/e-destination.h>
 
-static void e_minicard_init		(EMinicard		 *card);
-static void e_minicard_class_init	(EMinicardClass	 *klass);
+static void e_minicard_init		(GTypeInstance *instance, gpointer g_class);
+static void e_minicard_class_init	(gpointer g_class, gpointer class_data);
 static void e_minicard_set_property  (GObject *object, guint prop_id, const GValue *value, GParamSpec *pspec);
 static void e_minicard_get_property  (GObject *object, guint prop_id, GValue *value, GParamSpec *pspec);
 static void e_minicard_dispose (GObject *object);
@@ -66,8 +68,9 @@ static GnomeCanvasGroupClass *parent_class = NULL;
 #define LIST_ICON_NAME "stock_contact-list"
 
 static void
-e_minicard_field_destroy(EMinicardField *field)
+e_minicard_field_destroy (gpointer data)
 {
+	EMinicardField *field = data;
 	gtk_object_destroy(GTK_OBJECT(field->label));
 	g_free(field);
 }
@@ -96,30 +99,33 @@ static guint e_minicard_signals [LAST_SIGNAL] = {0, };
 GType
 e_minicard_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info =  {
 			sizeof (EMinicardClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) e_minicard_class_init,
+			e_minicard_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (EMinicard),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) e_minicard_init,
+			e_minicard_init,
+			NULL
 		};
 
-		type = g_type_register_static (gnome_canvas_group_get_type (), "EMinicard", &info, 0);
+		GType gtype = g_type_register_static (gnome_canvas_group_get_type (), "EMinicard", &info, 0);
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;
 }
 
 static void
-e_minicard_class_init (EMinicardClass *klass)
+e_minicard_class_init (gpointer g_class, gpointer class_data)
 {
+	EMinicardClass *klass = g_class;
 	GObjectClass *object_class = (GObjectClass*) klass;
 	GnomeCanvasItemClass *item_class = (GnomeCanvasItemClass *) klass;
 
@@ -223,8 +229,9 @@ e_minicard_class_init (EMinicardClass *klass)
 }
 
 static void
-e_minicard_init (EMinicard *minicard)
+e_minicard_init (GTypeInstance *instance, gpointer g_class)
 {
+	EMinicard *minicard = E_MINICARD (instance);
 	minicard->rect             = NULL;
 	minicard->fields           = NULL;
 	minicard->width            = 10;
@@ -334,7 +341,7 @@ e_minicard_set_property  (GObject *object, guint prop_id, const GValue *value, G
 		}
 		break;
 	case PROP_HAS_CURSOR:
-		d(g_print("%s: PROP_HAS_CURSOR\n", G_GNUC_FUNCTION));
+		d(g_print("%s: PROP_HAS_CURSOR\n", G_STRFUNC));
 		if (e_minicard->has_cursor != g_value_get_boolean (value))
 			set_has_cursor (e_minicard, g_value_get_boolean (value));
 		break;
@@ -404,13 +411,12 @@ e_minicard_dispose (GObject *object)
 	e_minicard = E_MINICARD (object);
 	
 	if (e_minicard->fields) {
-		g_list_foreach(e_minicard->fields, (GFunc) e_minicard_field_destroy, NULL);
-		g_list_free(e_minicard->fields);
+		g_list_free_full (e_minicard->fields, e_minicard_field_destroy);
 		e_minicard->fields = NULL;
 	}
 
 	if (e_minicard->list_icon_pixbuf) {
-		gdk_pixbuf_unref (e_minicard->list_icon_pixbuf);
+		g_object_unref (e_minicard->list_icon_pixbuf);
 		e_minicard->list_icon_pixbuf = NULL;
 	}
 
@@ -514,10 +520,6 @@ e_minicard_realize (GnomeCanvasItem *item)
 static void
 e_minicard_unrealize (GnomeCanvasItem *item)
 {
-	EMinicard *e_minicard;
-
-	e_minicard = E_MINICARD (item);
-
 	if (GNOME_CANVAS_ITEM_CLASS(parent_class)->unrealize)
 		(* GNOME_CANVAS_ITEM_CLASS(parent_class)->unrealize) (item);
 }
@@ -534,8 +536,7 @@ editor_closed_cb (GtkObject *editor, gpointer data)
 gboolean
 e_minicard_activate_editor(EMinicard *minicard)
 {
-	GnomeCanvasItem *item = NULL;
-	item = minicard;
+	GnomeCanvasItem *item = GNOME_CANVAS_ITEM (minicard);
       
 	if (minicard->editor) {
 		eab_editor_raise (minicard->editor);
@@ -573,16 +574,14 @@ static gboolean
 e_minicard_event (GnomeCanvasItem *item, GdkEvent *event)
 {
 	EMinicard *e_minicard;
-	GtkWidget *canvas;
 	
 	e_minicard = E_MINICARD (item);
-	canvas = GTK_WIDGET (GNOME_CANVAS_ITEM (item)->canvas);
 
 	switch( event->type ) {
 	case GDK_FOCUS_CHANGE:
 		{
 			GdkEventFocus *focus_event = (GdkEventFocus *) event;
-			d(g_print("%s: GDK_FOCUS_CHANGE: %s\n", G_GNUC_FUNCTION, focus_event->in?"in":"out"));
+			d(g_print("%s: GDK_FOCUS_CHANGE: %s\n", G_STRFUNC, focus_event->in?"in":"out"));
 			if (focus_event->in) {
 				/* Chris: When EMinicard gets the cursor, if it doesn't have the focus, it should take it.  */
 				e_minicard->has_focus = TRUE;
@@ -624,7 +623,7 @@ e_minicard_event (GnomeCanvasItem *item, GdkEvent *event)
 	}
 	case GDK_BUTTON_RELEASE:
 		e_minicard_selected(e_minicard, event);
-		if (e_minicard->drag_button == event->button.button) {
+		if ((guint) e_minicard->drag_button == event->button.button) {
 			e_minicard->drag_button = 0;
 			e_minicard->drag_button_down = FALSE;
 			e_minicard->button_x = -1;
@@ -638,8 +637,8 @@ e_minicard_event (GnomeCanvasItem *item, GdkEvent *event)
 		break;
 	case GDK_MOTION_NOTIFY:
 		if (e_minicard->drag_button_down && event->motion.state & GDK_BUTTON1_MASK) {
-			if (MAX (abs (e_minicard->button_x - event->motion.x),
-				 abs (e_minicard->button_y - event->motion.y)) > 3) {
+			if (MAX (fabs (e_minicard->button_x - event->motion.x),
+				 fabs (e_minicard->button_y - event->motion.y)) > 3) {
 				gint ret_val;
 
 				ret_val = e_minicard_drag_begin(e_minicard, event);
@@ -880,8 +879,7 @@ remodel( EMinicard *e_minicard )
 			}
 		}
 
-		g_list_foreach(list, (GFunc) e_minicard_field_destroy, NULL);
-		g_list_free(list);
+		g_list_free_full (list, e_minicard_field_destroy);
 	}
 }
 

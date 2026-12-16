@@ -22,6 +22,7 @@
 #include <config.h>
 #endif
 
+#include <stdlib.h>
 #include <string.h>
 #include <libedataserver/e-source-list.h>
 #include "config-data.h"
@@ -85,7 +86,7 @@ ensure_inited (void)
 		return;
 	}
 
-	g_atexit ((GVoidFunc) do_cleanup);
+	atexit (do_cleanup);
 
 	/* load the sources for calendars and tasks */
 	calendar_source_list = e_source_list_new_for_gconf (conf_client,
@@ -215,8 +216,7 @@ config_data_save_blessed_program (const char *program)
 	l = gconf_client_get_list (conf_client, KEY_PROGRAMS, GCONF_VALUE_STRING, NULL);
 	l = g_slist_append (l, g_strdup (program));
 	gconf_client_set_list (conf_client, KEY_PROGRAMS, GCONF_VALUE_STRING, l, NULL);
-	g_slist_foreach (l, (GFunc) g_free, NULL);
-	g_slist_free (l);
+	g_slist_free_full (l, (GDestroyNotify) g_free);
 }
 
 /**

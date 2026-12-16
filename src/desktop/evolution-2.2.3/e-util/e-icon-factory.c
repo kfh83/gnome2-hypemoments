@@ -370,7 +370,7 @@ e_icon_factory_get_icon_list (const char *icon_name)
 	
 	icon_key = g_alloca (strlen (icon_name) + 9);
 	
-	for (i = 0; i < G_N_ELEMENTS (icon_list_sizes); i++) {
+	for (i = 0; (gsize) i < G_N_ELEMENTS (icon_list_sizes); i++) {
 		size = icon_list_sizes[i];
 		sprintf (icon_key, "%dx%d/%s", size, size, icon_name);
 		

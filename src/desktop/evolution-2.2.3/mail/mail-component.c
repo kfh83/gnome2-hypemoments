@@ -104,11 +104,11 @@ struct _store_info {
 	void *done_data;
 
 	int ref_count:31;
-	int removed:1;
+	guint removed:1;
 };
 
 struct _MailComponentPrivate {
-	GMutex *lock;
+	GMutex lock;
 
 	/* states/data used during shutdown */
 	enum { MC_QUIT_START, MC_QUIT_SYNC, MC_QUIT_THREADS } quit_state;
@@ -138,11 +138,11 @@ static struct {
 	CamelFolder *folder;
 } mc_default_folders[] = {
 	/* translators: standard local mailbox names */
-	{ N_("Inbox"), },
-	{ N_("Drafts"), },
-	{ N_("Outbox"), },
-	{ N_("Sent"), },
-	{ "Inbox", },		/* 'always local' inbox */
+	{ N_("Inbox"), NULL, NULL },
+	{ N_("Drafts"), NULL, NULL },
+	{ N_("Outbox"), NULL, NULL },
+	{ N_("Sent"), NULL, NULL },
+	{ "Inbox", NULL, NULL },		/* 'always local' inbox */
 };
 
 static struct _store_info *
@@ -230,7 +230,7 @@ static void
 mc_add_local_store_done(CamelStore *store, CamelFolderInfo *info, void *data)
 {
 	/*MailComponent *mc = data;*/
-	int i;
+	gsize i;
 
 	for (i=0;i<sizeof(mc_default_folders)/sizeof(mc_default_folders[0]);i++) {
 		if (mc_default_folders[i].folder)
@@ -253,11 +253,11 @@ mc_setup_local_store(MailComponent *mc)
 	CamelURL *url;
 	char *tmp;
 	CamelException ex;
-	int i;
+	gsize i;
 
-	g_mutex_lock(p->lock);
+	g_mutex_lock(&p->lock);
 	if (p->local_store != NULL) {
-		g_mutex_unlock(p->lock);
+		g_mutex_unlock(&p->lock);
 		return;
 	}
 
@@ -283,7 +283,7 @@ mc_setup_local_store(MailComponent *mc)
 	}
 
 	camel_url_free(url);
-	g_mutex_unlock(p->lock);
+	g_mutex_unlock(&p->lock);
 
 	g_object_ref(mc);
 	camel_object_ref(p->local_store);
@@ -291,7 +291,7 @@ mc_setup_local_store(MailComponent *mc)
 
 	return;
 fail:
-	g_mutex_unlock(p->lock);
+	g_mutex_unlock(&p->lock);
 
 	g_warning("Could not setup local store/folder: %s", ex.desc);
 
@@ -471,7 +471,7 @@ impl_finalize (GObject *object)
 	}
 	
 	g_free (priv->context_path);
-	g_mutex_free(priv->lock);
+	g_mutex_clear(&priv->lock);
 	g_free (priv);
 	
 	(* G_OBJECT_CLASS (parent_class)->finalize) (object);
@@ -916,7 +916,7 @@ mail_component_init (MailComponent *component)
 	priv = g_new0 (MailComponentPrivate, 1);
 	component->priv = priv;
 	
-	priv->lock = g_mutex_new();
+	g_mutex_init(&priv->lock);
 
 	priv->base_directory = g_build_filename (g_get_home_dir (), ".evolution", NULL);
 	if (camel_mkdir (priv->base_directory, 0777) == -1 && errno != EEXIST)

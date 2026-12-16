@@ -47,8 +47,8 @@ static FilterRule *create_rule (RuleEditor *re);
 
 static void cursor_changed (GtkTreeView *treeview, RuleEditor *re);
 
-static void rule_editor_class_init (RuleEditorClass *klass);
-static void rule_editor_init (RuleEditor *re);
+static void rule_editor_class_init (gpointer g_class, gpointer class_data);
+static void rule_editor_init (GTypeInstance *instance, gpointer g_class);
 static void rule_editor_finalise (GObject *obj);
 static void rule_editor_destroy (GtkObject *obj);
 
@@ -80,12 +80,13 @@ rule_editor_get_type (void)
 			sizeof (RuleEditorClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) rule_editor_class_init,
+			rule_editor_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (RuleEditor),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) rule_editor_init,
+			rule_editor_init,
+			NULL
 		};
 		
 		/* TODO: Remove when it works (or never will) */
@@ -98,8 +99,9 @@ rule_editor_get_type (void)
 }
 
 static void
-rule_editor_class_init (RuleEditorClass *klass)
+rule_editor_class_init (gpointer g_class, gpointer class_data)
 {
+	RuleEditorClass *klass = g_class;
 	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
 	GtkObjectClass *object_class = (GtkObjectClass *) klass;
 	
@@ -115,8 +117,9 @@ rule_editor_class_init (RuleEditorClass *klass)
 }
 
 static void
-rule_editor_init (RuleEditor *re)
+rule_editor_init (GTypeInstance *instance, gpointer g_class)
 {
+	RuleEditor *re = (RuleEditor *) instance;
 	re->priv = g_malloc0 (sizeof (*re->priv));
 }
 

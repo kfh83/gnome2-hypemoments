@@ -35,8 +35,8 @@
 
 static FilterRule *create_rule (RuleEditor *re);
 
-static void em_filter_editor_class_init (EMFilterEditorClass *klass);
-static void em_filter_editor_init (EMFilterEditor *fe);
+static void em_filter_editor_class_init (gpointer g_class, gpointer class_data);
+static void em_filter_editor_init (GTypeInstance *instance, gpointer g_class);
 static void em_filter_editor_finalise (GObject *obj);
 
 
@@ -46,30 +46,31 @@ static RuleEditorClass *parent_class = NULL;
 GtkType
 em_filter_editor_get_type (void)
 {
-	static GtkType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (EMFilterEditorClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) em_filter_editor_class_init,
+			em_filter_editor_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EMFilterEditor),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) em_filter_editor_init,
+			em_filter_editor_init,
+			NULL
 		};
-		
-		type = g_type_register_static (RULE_TYPE_EDITOR, "EMFilterEditor", &info, 0);
+
+		g_once_init_leave (&type, g_type_register_static (RULE_TYPE_EDITOR, "EMFilterEditor", &info, 0));
 	}
-	
+
 	return type;
 }
 
 static void
-em_filter_editor_class_init (EMFilterEditorClass *klass)
-{
+em_filter_editor_class_init (gpointer g_class, gpointer class_data){
+	EMFilterEditorClass *klass = g_class;
 	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
 	RuleEditorClass *re_class = (RuleEditorClass *) klass;
 	
@@ -82,9 +83,7 @@ em_filter_editor_class_init (EMFilterEditorClass *klass)
 }
 
 static void
-em_filter_editor_init (EMFilterEditor *fe)
-{
-	;
+em_filter_editor_init (GTypeInstance *instance, gpointer g_class){
 }
 
 static void

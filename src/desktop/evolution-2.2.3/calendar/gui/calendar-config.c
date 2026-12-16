@@ -29,6 +29,7 @@
 #include <config.h>
 #endif
 
+#include <stdlib.h>
 #include <string.h>
 #include <time.h>
 #include <libgnomeui/gnome-dialog.h>
@@ -64,7 +65,7 @@ calendar_config_init (void)
 		return;
 
 	config = gconf_client_get_default ();
-	g_atexit ((GVoidFunc) do_cleanup);
+	atexit (do_cleanup);
 
 	gconf_client_add_dir (config, CALENDAR_CONFIG_PREFIX, GCONF_CLIENT_PRELOAD_RECURSIVE, NULL);
 }

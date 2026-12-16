@@ -63,7 +63,8 @@ e_week_view_layout_events	(GArray		*events,
 {
 	EWeekViewEvent *event;
 	EWeekViewEventSpan *span;
-	gint num_days, day, event_num, span_num;
+	gint num_days, day;
+	guint event_num, span_num;
 	guint8 *grid;
 	GArray *spans;
 

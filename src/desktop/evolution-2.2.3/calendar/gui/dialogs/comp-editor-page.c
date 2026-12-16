@@ -30,8 +30,8 @@
 
 
 
-static void comp_editor_page_class_init (CompEditorPageClass *class);
-static void comp_editor_page_init (CompEditorPage *page);
+static void comp_editor_page_class_init (gpointer g_class, gpointer class_data);
+static void comp_editor_page_init (GTypeInstance *instance, gpointer g_class);
 static void comp_editor_page_destroy (GtkObject *object);
 
 static GtkObjectClass *parent_class = NULL;
@@ -64,32 +64,35 @@ static guint comp_editor_page_signals[LAST_SIGNAL];
 GtkType
 comp_editor_page_get_type (void)
 {
-	static GtkType comp_editor_page_type = 0;
+	static gsize comp_editor_page_type = 0;
 
-	if (!comp_editor_page_type) {
-		static const GtkTypeInfo comp_editor_page_info = {
-			"CompEditorPage",
-			sizeof (CompEditorPage),
+	if (g_once_init_enter (&comp_editor_page_type)) {
+		static const GTypeInfo comp_editor_page_info = {
 			sizeof (CompEditorPageClass),
-			(GtkClassInitFunc) comp_editor_page_class_init,
-			(GtkObjectInitFunc) comp_editor_page_init,
-			NULL, /* reserved_1 */
-			NULL, /* reserved_2 */
-			(GtkClassInitFunc) NULL
+			NULL,
+			NULL,
+			comp_editor_page_class_init,
+			NULL,
+			NULL,
+			sizeof (CompEditorPage),
+			0,
+			comp_editor_page_init,
+			NULL
 		};
 
-		comp_editor_page_type =
-			gtk_type_unique (GTK_TYPE_OBJECT,
-					 &comp_editor_page_info);
+		GType type = g_type_register_static (GTK_TYPE_OBJECT,
+						     "CompEditorPage",
+						     &comp_editor_page_info, 0);
+		g_once_init_leave (&comp_editor_page_type, type);
 	}
 
-	return comp_editor_page_type;
+	return (GtkType) comp_editor_page_type;
 }
 
 /* Class initialization function for the abstract editor page */
 static void
-comp_editor_page_class_init (CompEditorPageClass *class)
-{
+comp_editor_page_class_init (gpointer g_class, gpointer class_data){
+	CompEditorPageClass *class = g_class;
 	GtkObjectClass *object_class;
 
 	object_class = (GtkObjectClass *) class;
@@ -159,8 +162,8 @@ comp_editor_page_class_init (CompEditorPageClass *class)
 
 
 static void
-comp_editor_page_init (CompEditorPage *page)
-{
+comp_editor_page_init (GTypeInstance *instance, gpointer g_class){
+	CompEditorPage *page = (CompEditorPage *) instance;
 	page->client = NULL;
 	page->accel_group = NULL;
 }

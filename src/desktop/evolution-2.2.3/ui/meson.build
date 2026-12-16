@@ -1,0 +1,16 @@
+install_data(
+	'evolution.xml',
+	'evolution-addressbook.xml',
+	'evolution-calendar.xml',
+	'evolution-composer-entries.xml',
+	'evolution-executive-summary.xml',
+	'evolution-mail-message.xml',
+	'evolution-mail-list.xml',
+	'evolution-mail-global.xml',
+	'evolution-mail-messagedisplay.xml',
+	'evolution-message-composer.xml',
+	'evolution-signature-editor.xml',
+	'evolution-subscribe.xml',
+	'evolution-tasks.xml',
+	install_dir: evolutionuidir,
+)

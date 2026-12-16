@@ -30,7 +30,7 @@ add_attendee_cb (gpointer key, gpointer value, gpointer user_data)
 {
 	ECalComponentAttendee *ca;
 	const char *str, *name;
-	GList **attendees = user_data;
+	GSList **attendees = user_data;
 
 	if (!camel_internet_address_get (value, 0, &name, &str))
 		return;
@@ -72,7 +72,7 @@ set_description (ECalComponent *comp, CamelMimeMessage *message)
 	mem = camel_stream_mem_new ();
 	camel_data_wrapper_decode_to_stream (content, mem);
 
-	str = g_strndup (((CamelStreamMem *) mem)->buffer->data, ((CamelStreamMem *) mem)->buffer->len);
+	str = g_strndup ((const char*) ((CamelStreamMem *) mem)->buffer->data, ((CamelStreamMem *) mem)->buffer->len);
 	camel_object_unref (mem);
 
 	text.value = str;
@@ -115,7 +115,7 @@ do_mail_to_task (EMPopupTargetSelect *t, ESource *tasks_source)
 	/* open the task client */
 	client = e_cal_new (tasks_source, E_CAL_SOURCE_TYPE_TODO);
 	if (e_cal_open (client, FALSE, NULL)) {
-		int i;
+		guint i;
 
 		for (i = 0; i < (t->uids ? t->uids->len : 0); i++) {
 			CamelMimeMessage *message;

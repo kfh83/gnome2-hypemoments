@@ -30,7 +30,7 @@
 
 /* EDayViewCell */
 
-static void e_day_view_cell_class_init (EDayViewCellClass *class);
+static void e_day_view_cell_class_init (gpointer g_class, gpointer class_data);
 
 EA_FACTORY_GOBJECT (EA_TYPE_DAY_VIEW_CELL, ea_day_view_cell, ea_day_view_cell_new)
 
@@ -44,7 +44,7 @@ e_day_view_cell_get_type (void)
 			sizeof (EDayViewCellClass),
 			(GBaseInitFunc) NULL, /* base init */
 			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) e_day_view_cell_class_init, /* class init */
+			e_day_view_cell_class_init, /* class init */
 			(GClassFinalizeFunc) NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (EDayViewCell), /* instance size */
@@ -61,7 +61,7 @@ e_day_view_cell_get_type (void)
 }
 
 static void
-e_day_view_cell_class_init (EDayViewCellClass *class)
+e_day_view_cell_class_init (gpointer g_class, gpointer class_data)
 {
     EA_SET_FACTORY (e_day_view_cell_get_type (), ea_day_view_cell);
 }
@@ -89,16 +89,16 @@ e_day_view_cell_new (EDayView *day_view, gint row, gint column)
 
 /* EaDayViewCell */
 
-static void ea_day_view_cell_class_init (EaDayViewCellClass *klass);
+static void ea_day_view_cell_class_init (gpointer g_class, gpointer class_data);
 
-static G_CONST_RETURN gchar* ea_day_view_cell_get_name (AtkObject *accessible);
-static G_CONST_RETURN gchar* ea_day_view_cell_get_description (AtkObject *accessible);
+static const gchar* ea_day_view_cell_get_name (AtkObject *accessible);
+static const gchar* ea_day_view_cell_get_description (AtkObject *accessible);
 static AtkStateSet* ea_day_view_cell_ref_state_set (AtkObject *obj);
 static AtkObject * ea_day_view_cell_get_parent (AtkObject *accessible);
 static gint ea_day_view_cell_get_index_in_parent (AtkObject *accessible);
 
 /* component interface */
-static void atk_component_interface_init (AtkComponentIface *iface);
+static void atk_component_interface_init (gpointer g_iface, gpointer iface_data);
 static void component_interface_get_extents (AtkComponent *component,
 					     gint *x, gint *y,
 					     gint *width, gint *height,
@@ -122,7 +122,7 @@ ea_day_view_cell_get_type (void)
 			sizeof (EaDayViewCellClass),
 			(GBaseInitFunc) NULL, /* base init */
 			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) ea_day_view_cell_class_init, /* class init */
+			ea_day_view_cell_class_init, /* class init */
 			(GClassFinalizeFunc) NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (EaDayViewCell), /* instance size */
@@ -132,7 +132,7 @@ ea_day_view_cell_get_type (void)
 		};
 
 		static const GInterfaceInfo atk_component_info = {
-			(GInterfaceInitFunc) atk_component_interface_init,
+			atk_component_interface_init,
 			(GInterfaceFinalizeFunc) NULL,
 			NULL
 		};
@@ -147,8 +147,9 @@ ea_day_view_cell_get_type (void)
 }
 
 static void
-ea_day_view_cell_class_init (EaDayViewCellClass *klass)
+ea_day_view_cell_class_init (gpointer g_class, gpointer class_data)
 {
+	EaDayViewCellClass *klass = g_class;
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
 
 #ifdef ACC_DEBUG
@@ -196,7 +197,7 @@ static void ea_day_view_cell_finalize (GObject *object)
 }
 #endif
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_day_view_cell_get_name (AtkObject *accessible)
 {
 	AtkGObjectAccessible *atk_gobj;
@@ -230,7 +231,7 @@ ea_day_view_cell_get_name (AtkObject *accessible)
 	return accessible->name;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_day_view_cell_get_description (AtkObject *accessible)
 {
 	return ea_day_view_cell_get_name (accessible);
@@ -304,15 +305,16 @@ ea_day_view_cell_get_index_in_parent (AtkObject *accessible)
 
 	cell = E_DAY_VIEW_CELL (g_obj);
 	parent = atk_object_get_parent (accessible);
-	return atk_table_get_index_at (ATK_TABLE (parent),
+	return ATK_TABLE_GET_IFACE (parent)->get_index_at (ATK_TABLE (parent),
 				       cell->row, cell->column);
 }
 
 /* Atk Component Interface */
 
 static void 
-atk_component_interface_init (AtkComponentIface *iface)
+atk_component_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkComponentIface *iface = g_iface;
 	g_return_if_fail (iface != NULL);
 
 	iface->get_extents = component_interface_get_extents;

@@ -72,6 +72,7 @@
 #include "widgets/misc/e-error.h"
 
 #include "e-contact-editor.h"
+#include "a11y/addressbook/ea-addressbook.h"
 #include <gdk/gdkkeysyms.h>
 #include <ctype.h>
 #include <string.h>
@@ -83,8 +84,8 @@
 
 #define d(x)
 
-static void eab_view_init		(EABView		 *card);
-static void eab_view_class_init	(EABViewClass	 *klass);
+static void eab_view_init		(GTypeInstance *instance, gpointer g_class);
+static void eab_view_class_init	(gpointer g_class, gpointer class_data);
 
 static void eab_view_set_property (GObject *object, guint prop_id, const GValue *value, GParamSpec *pspec);
 static void eab_view_get_property (GObject *object, guint prop_id, GValue *value, GParamSpec *pspec);
@@ -182,35 +183,36 @@ static ESearchBarItem addressbook_search_items[] = {
 GType
 eab_view_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info =  {
 			sizeof (EABViewClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) eab_view_class_init,
+			eab_view_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (EABView),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) eab_view_init,
+			eab_view_init,
+			NULL
 		};
 
-		type = g_type_register_static (PARENT_TYPE, "EABView", &info, 0);
+		GType gtype = g_type_register_static (PARENT_TYPE, "EABView", &info, 0);
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;
 }
 
 static void
-eab_view_class_init (EABViewClass *klass)
+eab_view_class_init (gpointer g_class, gpointer class_data)
 {
+	EABViewClass *klass = g_class;
 	GObjectClass *object_class;
-	GtkWidgetClass *widget_class;
 
 	object_class = G_OBJECT_CLASS(klass);
-	widget_class = GTK_WIDGET_CLASS(klass);
 
 	parent_class = gtk_type_class (PARENT_TYPE);
 
@@ -292,8 +294,9 @@ eab_view_class_init (EABViewClass *klass)
 }
 
 static void
-eab_view_init (EABView *eav)
+eab_view_init (GTypeInstance *instance, gpointer g_class)
 {
+	EABView *eav = EAB_VIEW (instance);
 	eav->view_type = EAB_VIEW_NONE;
 
 	eav->model = NULL;
@@ -358,8 +361,7 @@ eab_view_dispose (GObject *object)
 	}
 
 	if (eav->clipboard_contacts) {
-		g_list_foreach (eav->clipboard_contacts, (GFunc)g_object_unref, NULL);
-		g_list_free (eav->clipboard_contacts);
+		g_list_free_full (eav->clipboard_contacts, g_object_unref);
 		eav->clipboard_contacts = NULL;
 	}
 
@@ -796,7 +798,7 @@ static GList *
 get_contact_list (EABPopupTargetSelect *t)
 {
 	GList *list = NULL;
-	int i;
+	guint i;
 
 	for (i=0;i<t->cards->len;i++)
 		list = g_list_prepend(list, t->cards->pdata[i]);
@@ -928,17 +930,17 @@ static EPopupItem eabv_popup_items[] = {
 	{ E_POPUP_ITEM, "10.new",  N_("New Contact..."), new_card, NULL, "stock_contact", 0, EAB_POPUP_SELECT_EDITABLE},
 	{ E_POPUP_ITEM, "15.newlist", N_("New Contact List..."), new_list, NULL, "stock_contact-list", 0, EAB_POPUP_SELECT_EDITABLE },
 
-	{ E_POPUP_BAR, "20.bar" },
+	{ E_POPUP_BAR, "20.bar", NULL, NULL, NULL, NULL, 0, 0 },
 	{ E_POPUP_ITEM, "30.saveas", N_("Save as VCard..."), save_as, NULL, "stock_save-as", 0, EAB_POPUP_SELECT_ANY },
 	{ E_POPUP_ITEM, "40.forward", N_("Forward Contact"), send_as, NULL, "stock_mail-forward", 0, EAB_POPUP_SELECT_ANY },
 	{ E_POPUP_ITEM, "50.mailto", N_("Send Message to Contact"), send_to, NULL, "stock_mail-send", 0, EAB_POPUP_SELECT_ANY|EAB_POPUP_SELECT_EMAIL },
 	{ E_POPUP_ITEM, "60.print", N_("Print"), print, NULL, "stock_print", 0, EAB_POPUP_SELECT_ANY },
 
-	{ E_POPUP_BAR, "70.bar" },
+	{ E_POPUP_BAR, "70.bar", NULL, NULL, NULL, NULL, 0, 0 },
 	{ E_POPUP_ITEM, "80.copyto", N_("Copy to Address Book..."), copy_to_folder, NULL, NULL, 0, EAB_POPUP_SELECT_ANY },
 	{ E_POPUP_ITEM, "90.moveto", N_("Move to Address Book..."), move_to_folder, NULL, NULL, 0, EAB_POPUP_SELECT_ANY|EAB_POPUP_SELECT_EDITABLE },
 
-	{ E_POPUP_BAR, "a0.bar" },
+	{ E_POPUP_BAR, "a0.bar", NULL, NULL, NULL, NULL, 0, 0 },
 	{ E_POPUP_ITEM, "b0.cut", N_("Cut"), cut, NULL, "stock_cut", 0, EAB_POPUP_SELECT_ANY|EAB_POPUP_SELECT_EDITABLE },
 	{ E_POPUP_ITEM, "c0.copy", N_("Copy"), copy, NULL, "stock_copy", 0, EAB_POPUP_SELECT_ANY },
 	{ E_POPUP_ITEM, "d0.paste", N_("Paste"), paste, NULL, "stock_paste", 0, EAB_POPUP_SELECT_EDITABLE },
@@ -978,7 +980,7 @@ do_popup_menu(EABView *view, GdkEvent *event)
 	EABPopup *ep;
 	EABPopupTargetSelect *t;
 	GSList *menus = NULL;
-	int i;
+	gsize i;
 	GtkMenu *menu;
 	GPtrArray *cards = g_ptr_array_new();
 	ContactAndBook *contact_and_book;
@@ -1107,7 +1109,7 @@ table_drag_data_get (ETable             *table,
 		gtk_selection_data_set (selection_data,
 					selection_data->target,
 					8,
-					value, strlen (value));
+					(const guchar *) value, strlen (value));
 		break;
 	}
 	case DND_TARGET_TYPE_SOURCE_VCARD: {
@@ -1118,13 +1120,12 @@ table_drag_data_get (ETable             *table,
 		gtk_selection_data_set (selection_data,
 					selection_data->target,
 					8,
-					value, strlen (value));
+					(const guchar *) value, strlen (value));
 		break;
 	}
 	}
 
-	g_list_foreach (contact_list, (GFunc) g_object_unref, NULL);
-	g_list_free (contact_list);
+	g_list_free_full (contact_list, g_object_unref);
 }
 
 static void
@@ -1621,7 +1622,7 @@ e_contact_print_button(GtkDialog *dialog, gint response, gpointer data)
 		pc = gnome_print_job_get_context( master );
 		e_printable_reset(printable);
 		while (e_printable_data_left(printable)) {
-			gnome_print_beginpage (pc, "Contacts");
+			gnome_print_beginpage (pc, (const guchar *) "Contacts");
 			if (gnome_print_gsave(pc) == -1)
 				/* FIXME */;
 			if (gnome_print_translate(pc, 72, 72) == -1)
@@ -1646,7 +1647,7 @@ e_contact_print_button(GtkDialog *dialog, gint response, gpointer data)
 		pc = gnome_print_job_get_context( master );
 		e_printable_reset(printable);
 		while (e_printable_data_left(printable)) {
-			gnome_print_beginpage (pc, "Contacts");
+			gnome_print_beginpage (pc, (const guchar *) "Contacts");
 			if (gnome_print_gsave(pc) == -1)
 				/* FIXME */;
 			if (gnome_print_translate(pc, 72, 72) == -1)
@@ -1662,7 +1663,7 @@ e_contact_print_button(GtkDialog *dialog, gint response, gpointer data)
 				/* FIXME */;
 		}
 		gnome_print_job_close(master);
-		preview = GTK_WIDGET(gnome_print_job_preview_new(master, "Print Preview"));
+		preview = GTK_WIDGET(gnome_print_job_preview_new(master, (const guchar *) "Print Preview"));
 		gtk_widget_show_all(preview);
 		g_object_unref (master);
 		break;
@@ -1822,7 +1823,7 @@ eab_view_print_preview(EABView *view)
 		pc = gnome_print_job_get_context( master );
 		e_printable_reset(printable);
 		while (e_printable_data_left(printable)) {
-			gnome_print_beginpage (pc, "Contacts");
+			gnome_print_beginpage (pc, (const guchar *) "Contacts");
 			if (gnome_print_gsave(pc) == -1)
 				/* FIXME */;
 			if (gnome_print_translate(pc, 72, 72) == -1)
@@ -1838,7 +1839,7 @@ eab_view_print_preview(EABView *view)
 				/* FIXME */;
 		}
 		gnome_print_job_close(master);
-		preview = GTK_WIDGET(gnome_print_job_preview_new(master, "Print Preview"));
+		preview = GTK_WIDGET(gnome_print_job_preview_new(master, (const guchar *) "Print Preview"));
 		gtk_widget_show_all(preview);
 		g_object_unref (master);
 		g_object_unref (printable);
@@ -1911,7 +1912,7 @@ selection_get (GtkWidget *invisible,
 	value = eab_contact_list_to_string (view->clipboard_contacts);
 
 	gtk_selection_data_set (selection_data, GDK_SELECTION_TYPE_STRING,
-				8, value, strlen (value));
+				8, (const guchar *) value, strlen (value));
 				
 }
 
@@ -1921,8 +1922,7 @@ selection_clear_event (GtkWidget *invisible,
 		       EABView *view)
 {
 	if (view->clipboard_contacts) {
-		g_list_foreach (view->clipboard_contacts, (GFunc)g_object_unref, NULL);
-		g_list_free (view->clipboard_contacts);
+		g_list_free_full (view->clipboard_contacts, g_object_unref);
 		view->clipboard_contacts = NULL;
 	}
 }
@@ -1945,7 +1945,7 @@ selection_received (GtkWidget *invisible,
 			memcpy (str, selection_data->data, selection_data->length);
 			contact_list = eab_contact_list_from_string (str);
 		} else
-			contact_list = eab_contact_list_from_string (selection_data->data);
+			contact_list = eab_contact_list_from_string ((const char*) selection_data->data);
 		
 		for (l = contact_list; l; l = l->next) {
 			EContact *contact = l->data;
@@ -1954,8 +1954,7 @@ selection_received (GtkWidget *invisible,
 			eab_merging_book_add_contact (view->book, contact, NULL /* XXX */, NULL);
 		}
 
-		g_list_foreach (contact_list, (GFunc)g_object_unref, NULL);
-		g_list_free (contact_list);
+		g_list_free_full (contact_list, g_object_unref);
 		g_free (str);
 	}
 }

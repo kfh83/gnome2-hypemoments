@@ -21,7 +21,7 @@ enum {
 };
 
 /* Static functions */
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_combo_button_get_name (AtkObject *a11y)
 {
 	GtkWidget *widget;
@@ -41,7 +41,7 @@ ea_combo_button_get_name (AtkObject *a11y)
 }
 
 /* Action interface */
-static G_CONST_RETURN gchar *
+static const gchar *
 ea_combo_button_action_get_name (AtkAction *action, gint i)
 {
 	switch (i)
@@ -87,8 +87,9 @@ ea_combo_button_get_n_actions (AtkAction *action)
 }
 
 static void
-atk_action_interface_init (AtkActionIface *iface)
+atk_action_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkActionIface *iface = g_iface;
 	g_return_if_fail (iface != NULL);	
 
 	iface->do_action = ea_combo_button_do_action;
@@ -97,8 +98,9 @@ atk_action_interface_init (AtkActionIface *iface)
 }
 
 static void
-ea_combo_button_class_init (EaComboButtonClass *klass)
+ea_combo_button_class_init (gpointer g_class, gpointer class_data)
 {
+	EaComboButtonClass *klass = g_class;
 	AtkObjectClass *atk_object_class = ATK_OBJECT_CLASS (klass);
 
 	parent_class  = g_type_class_ref (parent_type);
@@ -107,7 +109,7 @@ ea_combo_button_class_init (EaComboButtonClass *klass)
 }
 
 static void
-ea_combo_button_init (EaComboButton *a11y)
+ea_combo_button_init (GTypeInstance *instance, gpointer g_class)
 {
 	/* Empty for now */
 }
@@ -125,17 +127,17 @@ ea_combo_button_get_type (void)
 			sizeof (EaComboButtonClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) ea_combo_button_class_init,
+			ea_combo_button_class_init,
 			(GClassFinalizeFunc) NULL,
 			NULL, /* class_data */
 			sizeof (EaComboButton),
 			0,
-			(GInstanceInitFunc) ea_combo_button_init,
+			ea_combo_button_init,
 			NULL /* value_tree */
 		};
 
 		static const GInterfaceInfo atk_action_info = {
-			(GInterfaceInitFunc) atk_action_interface_init,
+			atk_action_interface_init,
 			(GInterfaceFinalizeFunc) NULL,
 			NULL
 		};

@@ -390,12 +390,6 @@ owa_editor_entry_changed(GtkWidget *entry, EConfig *config)
 	g_free(url_string);
 }
 
-static void
-destroy_label(GtkWidget *old, GtkWidget *label)
-{
-	gtk_widget_destroy(label);
-}
-
 static char *
 construct_owa_url (CamelURL *url) 
 {

@@ -42,7 +42,7 @@
 static CamelStreamClass *parent_class = NULL;
 
 static void
-em_vfs_stream_init (CamelObject *object)
+em_vfs_stream_init (CamelObject *object, CamelObjectClass *klass)
 {
 	/*EMVFSStream *emvfs = (EMVFSStream *)object;*/
 }

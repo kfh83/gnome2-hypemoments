@@ -420,7 +420,7 @@ e_contact_csv_get_header_line (GSList * csv_all_fields)
 	gchar **field_name_array;
 	gchar *header_line;
 
-	gint loop_counter;
+	guint loop_counter;
 
 	field_number = g_slist_length (csv_all_fields);
 	field_name_array = g_new0 (gchar *, field_number + 1);
@@ -450,7 +450,7 @@ e_contact_to_csv (EContact * contact, GSList * csv_all_fields)
 	gchar **field_value_array;
 	gchar *aline;
 
-	gint loop_counter;
+	guint loop_counter;
 
 	field_number = g_slist_length (csv_all_fields);
 	field_value_array = g_new0 (gchar *, field_number + 1);
@@ -789,8 +789,7 @@ action_list_cards_init (ActionContext * p_actctx)
 
 	action_list_cards (contacts, p_actctx);
 
-	g_list_foreach (contacts, (GFunc)g_object_unref, NULL);
-	g_list_free (contacts);
+	g_list_free_full (contacts, g_object_unref);
 
 	return SUCCESS;
 }

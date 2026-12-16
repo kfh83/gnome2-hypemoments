@@ -294,8 +294,7 @@ init_widgets (UrlDialogData *url_dlg_data)
 	icon_list = e_icon_factory_get_icon_list ("stock_calendar");
 	if (icon_list) {
 		gtk_window_set_icon_list (GTK_WINDOW (url_dlg_data->url_editor), icon_list);
-		g_list_foreach (icon_list, (GFunc) g_object_unref, NULL);
-		g_list_free (icon_list);
+		g_list_free_full (icon_list, (GDestroyNotify) g_object_unref);
 	}
 	
 	gtk_widget_show (url_dlg_data->scrolled_window);

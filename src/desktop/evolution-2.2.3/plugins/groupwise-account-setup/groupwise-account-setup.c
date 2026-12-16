@@ -25,6 +25,7 @@
  */
 
 
+#include <stdlib.h>
 #include "camel-gw-listener.h"
 #include <gtk/gtk.h>
 #include "mail/em-config.h"
@@ -45,7 +46,7 @@ e_plugin_lib_enable (EPluginLib *ep, int enable)
 {
 	if (!config_listener) {
 		config_listener = camel_gw_listener_new ();	
-	 	g_atexit ( free_groupwise_listener );
+		atexit ( free_groupwise_listener );
 	}
 
 	return 0;
@@ -55,8 +56,6 @@ e_plugin_lib_enable (EPluginLib *ep, int enable)
 GtkWidget *
 org_gnome_gw_account_setup(struct _EPlugin *epl, struct _EConfigHookItemFactoryData *data)
 {
-	GtkWidget *w;
-
 	if (data->old)
 		return data->old;
         /* FIXME, with new soap camel provider we don't need extra settings in receiving options page, Remove them

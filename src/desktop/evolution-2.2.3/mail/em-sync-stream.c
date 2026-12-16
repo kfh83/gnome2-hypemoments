@@ -77,7 +77,7 @@ struct _write_msg {
 };
 
 static void em_sync_stream_class_init (EMSyncStreamClass *klass);
-static void em_sync_stream_init (CamelObject *object);
+static void em_sync_stream_init (CamelObject *object, CamelObjectClass *klass);
 static void em_sync_stream_finalize (CamelObject *object);
 
 static ssize_t stream_write(CamelStream *stream, const char *buffer, size_t n);
@@ -178,7 +178,7 @@ emcs_gui_received(GIOChannel *source, GIOCondition cond, void *data)
 }
 
 static void
-em_sync_stream_init (CamelObject *object)
+em_sync_stream_init (CamelObject *object, CamelObjectClass *klass)
 {
 	EMSyncStream *emss = (EMSyncStream *)object;
 	struct _EMSyncStreamPrivate *p;

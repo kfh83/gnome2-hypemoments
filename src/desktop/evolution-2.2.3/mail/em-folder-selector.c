@@ -53,8 +53,8 @@
 extern CamelSession *session;
 
 
-static void em_folder_selector_class_init (EMFolderSelectorClass *klass);
-static void em_folder_selector_init (EMFolderSelector *emfs);
+static void em_folder_selector_class_init (gpointer g_class, gpointer class_data);
+static void em_folder_selector_init (GTypeInstance *instance, gpointer g_class);
 static void em_folder_selector_destroy (GtkObject *obj);
 static void em_folder_selector_finalize (GObject *obj);
 
@@ -65,30 +65,31 @@ static GtkDialogClass *parent_class = NULL;
 GType
 em_folder_selector_get_type (void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (EMFolderSelectorClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) em_folder_selector_class_init,
+			em_folder_selector_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EMFolderSelector),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) em_folder_selector_init,
+			em_folder_selector_init,
+			NULL
 		};
-		
-		type = g_type_register_static (GTK_TYPE_DIALOG, "EMFolderSelector", &info, 0);
+
+		g_once_init_leave (&type, g_type_register_static (GTK_TYPE_DIALOG, "EMFolderSelector", &info, 0));
 	}
-	
+
 	return type;
 }
 
 static void
-em_folder_selector_class_init (EMFolderSelectorClass *klass)
-{
+em_folder_selector_class_init (gpointer g_class, gpointer class_data){
+	EMFolderSelectorClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	GtkObjectClass *gtk_object_class = GTK_OBJECT_CLASS (klass);
 	
@@ -99,8 +100,8 @@ em_folder_selector_class_init (EMFolderSelectorClass *klass)
 }
 
 static void
-em_folder_selector_init (EMFolderSelector *emfs)
-{
+em_folder_selector_init (GTypeInstance *instance, gpointer g_class){
+	EMFolderSelector *emfs = (EMFolderSelector *) instance;
 	emfs->selected_path = NULL;
 	emfs->selected_uri = NULL;
 }

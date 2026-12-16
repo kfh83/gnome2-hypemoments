@@ -67,8 +67,9 @@ type_as_function ## _factory_get_accessible_type (void)				\
 										\
 										\
 static void									\
-type_as_function ## _factory_class_init (AtkObjectFactoryClass *klass)		\
+type_as_function ## _factory_class_init (gpointer g_class, gpointer class_data)	\
 {										\
+  AtkObjectFactoryClass *klass = g_class;					\
   klass->create_accessible   = type_as_function ## _factory_create_accessible;	\
   klass->get_accessible_type = type_as_function ## _factory_get_accessible_type;\
 }										\
@@ -76,25 +77,27 @@ type_as_function ## _factory_class_init (AtkObjectFactoryClass *klass)		\
 static GType									\
 type_as_function ## _factory_get_type (void)					\
 {										\
-  static GType t = 0;								\
+  static gsize t = 0;								\
 										\
-  if (!t)									\
+  if (g_once_init_enter (&t))							\
   {										\
     char *name;									\
+    GType gtype;								\
     static const GTypeInfo tinfo =						\
     {										\
       sizeof (AtkObjectFactoryClass),				         	\
-      NULL, NULL, (GClassInitFunc) type_as_function ## _factory_class_init,	\
+      NULL, NULL, type_as_function ## _factory_class_init,			\
       NULL, NULL, sizeof (AtkObjectFactory), 0, NULL, NULL			\
     };										\
 										\
     name = g_strconcat (g_type_name (type), "Factory", NULL);			\
-    t = g_type_register_static (						\
+    gtype = g_type_register_static (						\
 	    ATK_TYPE_OBJECT_FACTORY, name, &tinfo, 0);				\
     g_free (name);								\
+    g_once_init_leave (&t, gtype);						\
   }										\
 										\
-  return t;									\
+  return (GType) t;								\
 }
 
 #define EA_FACTORY(type, type_as_function, opt_create_accessible)	        \

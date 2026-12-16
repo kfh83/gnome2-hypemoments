@@ -268,7 +268,7 @@ impl_Shell_handleURI (PortableServer_Servant servant,
 	}
 
 	if (show) {
-		GtkWidget *shell_window;
+		EShellWindow *shell_window;
 		
 		shell_window = e_shell_create_window (shell, component_info->id, NULL);
 		if (shell_window == NULL) {
@@ -625,7 +625,6 @@ e_shell_construct (EShell *shell,
 	EShellPrivate *priv;
 	CORBA_Object corba_object;
 	gboolean start_online;
-	GSList *component;
 	
 	g_return_val_if_fail (E_IS_SHELL (shell), E_SHELL_CONSTRUCT_RESULT_INVALIDARG);
 	g_return_val_if_fail (startup_line_mode == E_SHELL_STARTUP_LINE_MODE_CONFIG
@@ -648,7 +647,7 @@ e_shell_construct (EShell *shell,
 		gtk_main_iteration ();	
 	
 	/* activate all the components (peek list does this implictly) */
-	component = e_component_registry_peek_list (shell->priv->component_registry);
+	e_component_registry_peek_list (shell->priv->component_registry);
 	
 	e_shell_attempt_upgrade(shell);
 
@@ -692,7 +691,6 @@ e_shell_new (EShellStartupLineMode startup_line_mode,
 	     EShellConstructResult *construct_result_return)
 {
 	EShell *new;
-	EShellPrivate *priv;
 	EShellConstructResult construct_result;
 
 	new = g_object_new (e_shell_get_type (), NULL);
@@ -704,8 +702,6 @@ e_shell_new (EShellStartupLineMode startup_line_mode,
 		bonobo_object_unref (BONOBO_OBJECT (new));
 		return NULL;
 	}
-
-	priv = new->priv;
 
 	*construct_result_return = E_SHELL_CONSTRUCT_RESULT_OK;
 	return new;
@@ -894,14 +890,11 @@ e_shell_create_window (EShell *shell,
 		       EShellWindow *template_window)
 {
 	EShellWindow *window;
-	EShellPrivate *priv;
 
 	/* FIXME need to actually copy settings from template_window.  */
 
 	g_return_val_if_fail (shell != NULL, NULL);
 	g_return_val_if_fail (E_IS_SHELL (shell), NULL);
-
-	priv = shell->priv;
 
 	window = E_SHELL_WINDOW (e_shell_window_new (shell, component_id));
 
@@ -987,10 +980,7 @@ gboolean
 e_shell_save_settings (EShell *shell)
 {
 	GConfClient *client;
-	EShellPrivate *priv;
 	gboolean is_offline;
-
-	priv = shell->priv;
 
 	is_offline = ( e_shell_get_line_status (shell) == E_SHELL_LINE_STATUS_OFFLINE );
 

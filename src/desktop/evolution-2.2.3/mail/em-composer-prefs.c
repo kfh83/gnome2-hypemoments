@@ -70,8 +70,8 @@
 
 #define d(x)
 
-static void em_composer_prefs_class_init (EMComposerPrefsClass *class);
-static void em_composer_prefs_init       (EMComposerPrefs *dialog);
+static void em_composer_prefs_class_init (gpointer g_class, gpointer class_data);
+static void em_composer_prefs_init       (GTypeInstance *instance, gpointer g_class);
 static void em_composer_prefs_destroy    (GtkObject *obj);
 static void em_composer_prefs_finalise   (GObject *obj);
 
@@ -82,28 +82,29 @@ static GtkVBoxClass *parent_class = NULL;
 GType
 em_composer_prefs_get_type (void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (EMComposerPrefsClass),
 			NULL, NULL,
-			(GClassInitFunc) em_composer_prefs_class_init,
+			em_composer_prefs_class_init,
 			NULL, NULL,
 			sizeof (EMComposerPrefs),
 			0,
-			(GInstanceInitFunc) em_composer_prefs_init,
+			em_composer_prefs_init,
+			NULL
 		};
-		
-		type = g_type_register_static (gtk_vbox_get_type (), "EMComposerPrefs", &info, 0);
+
+		g_once_init_leave (&type, g_type_register_static (gtk_vbox_get_type (), "EMComposerPrefs", &info, 0));
 	}
-	
+
 	return type;
 }
 
 static void
-em_composer_prefs_class_init (EMComposerPrefsClass *klass)
-{
+em_composer_prefs_class_init (gpointer g_class, gpointer class_data){
+	EMComposerPrefsClass *klass = g_class;
 	GObjectClass *gobject_class = G_OBJECT_CLASS (klass);
 	GtkObjectClass *object_class = GTK_OBJECT_CLASS (klass);
 	
@@ -114,8 +115,8 @@ em_composer_prefs_class_init (EMComposerPrefsClass *klass)
 }
 
 static void
-em_composer_prefs_init (EMComposerPrefs *prefs)
-{
+em_composer_prefs_init (GTypeInstance *instance, gpointer g_class){
+	EMComposerPrefs *prefs = (EMComposerPrefs *) instance;
 	prefs->enabled_pixbuf = e_icon_factory_get_icon ("stock_mark", E_ICON_SIZE_MENU);
 	prefs->sig_hash = g_hash_table_new (g_direct_hash, g_direct_equal);
 }
@@ -646,7 +647,7 @@ spell_setup (EMComposerPrefs *prefs)
 	GtkListStore *model;
 	GtkTreeIter iter;
 	GtkWidget *widget;
-	int i;
+	guint i;
 	
 	model = (GtkListStore *) gtk_tree_view_get_model (prefs->language);
 	
@@ -792,16 +793,16 @@ emcp_widget_glade(EConfig *ec, EConfigItem *item, struct _GtkWidget *parent, str
 
 /* plugin meta-data */
 static EMConfigItem emcp_items[] = {
-	{ E_CONFIG_BOOK, "", "composer_toplevel", emcp_widget_glade },
-	{ E_CONFIG_PAGE, "00.general", "vboxGeneral", emcp_widget_glade },
-	{ E_CONFIG_SECTION, "00.general/00.behavior", "vboxBehavior", emcp_widget_glade },
-	{ E_CONFIG_SECTION, "00.general/10.alerts", "vboxAlerts", emcp_widget_glade },
-	{ E_CONFIG_PAGE, "10.signatures", "vboxSignatures", emcp_widget_glade },
+	{ E_CONFIG_BOOK, "", "composer_toplevel", emcp_widget_glade, NULL },
+	{ E_CONFIG_PAGE, "00.general", "vboxGeneral", emcp_widget_glade, NULL },
+	{ E_CONFIG_SECTION, "00.general/00.behavior", "vboxBehavior", emcp_widget_glade, NULL },
+	{ E_CONFIG_SECTION, "00.general/10.alerts", "vboxAlerts", emcp_widget_glade, NULL },
+	{ E_CONFIG_PAGE, "10.signatures", "vboxSignatures", emcp_widget_glade, NULL },
 	/* signature/signatures and signature/preview parts not usable */
 
-	{ E_CONFIG_PAGE, "20.spellcheck", "vboxSpellChecking", emcp_widget_glade },
-	{ E_CONFIG_SECTION, "20.spellcheck/00.languages", "vbox178", emcp_widget_glade },
-	{ E_CONFIG_SECTION, "20.spellcheck/00.options", "vboxOptions", emcp_widget_glade },
+	{ E_CONFIG_PAGE, "20.spellcheck", "vboxSpellChecking", emcp_widget_glade, NULL },
+	{ E_CONFIG_SECTION, "20.spellcheck/00.languages", "vbox178", emcp_widget_glade, NULL },
+	{ E_CONFIG_SECTION, "20.spellcheck/00.options", "vboxOptions", emcp_widget_glade, NULL },
 };
 
 static void
@@ -826,7 +827,7 @@ em_composer_prefs_construct (EMComposerPrefs *prefs)
 	EMConfig *ec;
 	EMConfigTargetPrefs *target;
 	GSList *l;
-	int i;
+	gsize i;
 	
 	prefs->gconf = mail_config_get_gconf_client ();
 	

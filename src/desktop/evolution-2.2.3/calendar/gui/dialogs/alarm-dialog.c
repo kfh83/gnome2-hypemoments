@@ -831,7 +831,7 @@ action_selection_done_cb (GtkMenuShell *menu_shell, gpointer data)
 	
 	action = e_dialog_option_menu_get (dialog->action, action_map);
 	for (i = 0; action_map[i] != -1 ; i++) {
-		if (action == action_map[i]) {
+		if ((int) action == action_map[i]) {
 			page = i;
 			break;
 		}
@@ -943,8 +943,7 @@ alarm_dialog_run (GtkWidget *parent, ECal *ecal, ECalComponentAlarm *alarm)
 	icon_list = e_icon_factory_get_icon_list ("stock_calendar");
 	if (icon_list) {
 		gtk_window_set_icon_list (GTK_WINDOW (dialog.toplevel), icon_list);
-		g_list_foreach (icon_list, (GFunc) g_object_unref, NULL);
-		g_list_free (icon_list);
+		g_list_free_full (icon_list, (GDestroyNotify) g_object_unref);
 	}
 
 	gtk_window_set_transient_for (GTK_WINDOW (dialog.toplevel),

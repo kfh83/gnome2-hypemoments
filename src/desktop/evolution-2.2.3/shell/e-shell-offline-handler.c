@@ -93,8 +93,8 @@ struct _EShellOfflineHandlerPrivate {
 	int num_total_connections;
 	GHashTable *id_to_component_info;
 
-	int procedure_in_progress : 1;
-	int finished : 1;
+	unsigned int procedure_in_progress : 1;
+	unsigned int finished : 1;
 };
 
 
@@ -158,7 +158,7 @@ static GNOME_Evolution_ConnectionList *
 duplicate_connection_list (const GNOME_Evolution_ConnectionList *source)
 {
 	GNOME_Evolution_ConnectionList *copy;
-	int i;
+	guint i;
 
 	copy = GNOME_Evolution_ConnectionList__alloc ();
 
@@ -473,13 +473,8 @@ finalize_offline_hash_foreach (void *key,
 			       void *value,
 			       void *user_data)
 {
-	EShellOfflineHandler *offline_handler;
-	EShellOfflineHandlerPrivate *priv;
 	ComponentInfo *component_info;
 	CORBA_Environment ev;
-
-	offline_handler = E_SHELL_OFFLINE_HANDLER (user_data);
-	priv = offline_handler->priv;
 
 	component_info = (ComponentInfo *) value;
 
@@ -529,7 +524,7 @@ update_dialog_tree_view_hash_foreach (void *key,
 	ComponentInfo *component_info;
 	const GNOME_Evolution_Connection *p;
 	GtkTreeModel *model = GTK_TREE_MODEL (user_data);
-	int i;
+	guint i;
 
 	component_info = (ComponentInfo *) data;
 	for (i = 0, p = component_info->active_connection_list->_buffer;

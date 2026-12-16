@@ -12,8 +12,8 @@
 #include "e-list.h"
 #include "e-list-iterator.h"
 
-static void e_list_init (EList *list);
-static void e_list_class_init (EListClass *klass);
+static void e_list_init (GTypeInstance *instance, gpointer g_class);
+static void e_list_class_init (gpointer g_class, gpointer class_data);
 static void e_list_dispose (GObject *object);
 
 static GObjectClass *parent_class;
@@ -37,12 +37,13 @@ e_list_get_type (void)
 			sizeof (EListClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc)  e_list_class_init,
+			e_list_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EList),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) e_list_init
+			e_list_init,
+			NULL
 		};
 
 		type = g_type_register_static (G_TYPE_OBJECT, "EList", &info, 0);
@@ -52,8 +53,9 @@ e_list_get_type (void)
 }
 
 static void
-e_list_class_init (EListClass *klass)
+e_list_class_init (gpointer g_class, gpointer class_data)
 {
+	EListClass *klass = g_class;
 	GObjectClass *object_class;
 
 	object_class = G_OBJECT_CLASS(klass);
@@ -67,8 +69,9 @@ e_list_class_init (EListClass *klass)
  * e_list_init:
  */
 static void
-e_list_init (EList *list)
+e_list_init (GTypeInstance *instance, gpointer g_class)
 {
+	EList *list = (EList *) instance;
 	list->list = NULL;
 	list->iterators = NULL;
 }

@@ -67,7 +67,7 @@ gint                  e_expander_get_spacing       (EExpander   *expander);
 
 void                  e_expander_set_label         (EExpander   *expander,
                                                     const gchar *label);
-G_CONST_RETURN gchar *e_expander_get_label         (EExpander   *expander);
+const gchar *e_expander_get_label         (EExpander   *expander);
 
 void                  e_expander_set_use_underline (EExpander   *expander,
                                                     gboolean     use_underline);

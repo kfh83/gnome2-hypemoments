@@ -109,10 +109,10 @@ make_factory (PortableServer_POA poa, const char *iid, gpointer impl_ptr, CORBA_
 }
 
 static BonoboActivationPluginObject plugin_list[] = {
-	{ FACTORY_ID, make_factory},
-	{ NULL }
+	{ FACTORY_ID, make_factory, { NULL } },
+	{ NULL, NULL, { NULL } }
 };
 
 const  BonoboActivationPlugin Bonobo_Plugin_info = {
-	plugin_list, "Evolution Mail component factory"
+	plugin_list, "Evolution Mail component factory", { NULL }
 };

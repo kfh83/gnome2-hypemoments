@@ -47,8 +47,8 @@
 
 #include "em-account-editor.h"
 
-static void em_account_prefs_class_init (EMAccountPrefsClass *class);
-static void em_account_prefs_init       (EMAccountPrefs *prefs);
+static void em_account_prefs_class_init (gpointer g_class, gpointer class_data);
+static void em_account_prefs_init       (GTypeInstance *instance, gpointer g_class);
 static void em_account_prefs_finalise   (GObject *obj);
 static void em_account_prefs_destroy    (GtkObject *object);
 
@@ -64,28 +64,29 @@ static GtkVBoxClass *parent_class = NULL;
 GType
 em_account_prefs_get_type (void)
 {
-	static GType type = 0;
-	
-	if (!type) {
-		GTypeInfo type_info = {
+	static gsize type = 0;
+
+	if (g_once_init_enter (&type)) {
+		static const GTypeInfo type_info = {
 			sizeof (EMAccountPrefsClass),
 			NULL, NULL,
-			(GClassInitFunc) em_account_prefs_class_init,
+			em_account_prefs_class_init,
 			NULL, NULL,
 			sizeof (EMAccountPrefs),
 			0,
-			(GInstanceInitFunc) em_account_prefs_init,
+			em_account_prefs_init,
+			NULL
 		};
-		
-		type = g_type_register_static (gtk_vbox_get_type (), "EMAccountPrefs", &type_info, 0);
+
+		g_once_init_leave (&type, g_type_register_static (gtk_vbox_get_type (), "EMAccountPrefs", &type_info, 0));
 	}
-	
+
 	return type;
 }
 
 static void
-em_account_prefs_class_init (EMAccountPrefsClass *klass)
-{
+em_account_prefs_class_init (gpointer g_class, gpointer class_data){
+	EMAccountPrefsClass *klass = g_class;
 	GtkObjectClass *gtk_object_class = (GtkObjectClass *) klass;
 	GObjectClass *object_class = (GObjectClass *) klass;
 	
@@ -97,8 +98,8 @@ em_account_prefs_class_init (EMAccountPrefsClass *klass)
 }
 
 static void
-em_account_prefs_init (EMAccountPrefs *prefs)
-{
+em_account_prefs_init (GTypeInstance *instance, gpointer g_class){
+	EMAccountPrefs *prefs = (EMAccountPrefs *) instance;
 	prefs->druid = NULL;
 	prefs->editor = NULL;
 }
@@ -405,7 +406,6 @@ mail_accounts_load (EMAccountPrefs *prefs)
 	GtkTreeIter iter;
 	char *name, *val;
 	EIterator *node;
-	int row = 0;
 	
 	model = (GtkListStore *) gtk_tree_view_get_model (prefs->table);
 	gtk_list_store_clear (model);
@@ -441,8 +441,6 @@ mail_accounts_load (EMAccountPrefs *prefs)
 		
 		if (url)
 			camel_url_free (url);
-		
-		row++;
 		
 		e_iterator_next (node);
 	}

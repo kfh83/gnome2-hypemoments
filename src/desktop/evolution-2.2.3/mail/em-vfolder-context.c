@@ -42,8 +42,8 @@ em_vfolder_context_finalise(GObject *obj)
 }
 
 static void
-em_vfolder_context_class_init(EMVFolderContextClass *klass)
-{
+em_vfolder_context_class_init(gpointer g_class, gpointer class_data){
+	EMVFolderContextClass *klass = g_class;
 	parent_class = g_type_class_ref(RULE_TYPE_CONTEXT);
 	
 	((GObjectClass *)klass)->finalize = em_vfolder_context_finalise;
@@ -51,8 +51,8 @@ em_vfolder_context_class_init(EMVFolderContextClass *klass)
 }
 
 static void
-em_vfolder_context_init(EMVFolderContext *vc)
-{
+em_vfolder_context_init(GTypeInstance *instance, gpointer g_class){
+	EMVFolderContext *vc = (EMVFolderContext *) instance;
 	rule_context_add_part_set((RuleContext *) vc, "partset", filter_part_get_type(),
 				   rule_context_add_part, rule_context_next_part);
 	
@@ -65,24 +65,25 @@ em_vfolder_context_init(EMVFolderContext *vc)
 GType
 em_vfolder_context_get_type(void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter(&type)) {
 		static const GTypeInfo info = {
 			sizeof(EMVFolderContextClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) em_vfolder_context_class_init,
+			em_vfolder_context_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof(EMVFolderContext),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) em_vfolder_context_init,
+			em_vfolder_context_init,
+			NULL
 		};
-		
-		type = g_type_register_static(RULE_TYPE_CONTEXT, "EMVFolderContext", &info, 0);
+
+		g_once_init_leave(&type, g_type_register_static(RULE_TYPE_CONTEXT, "EMVFolderContext", &info, 0));
 	}
-	
+
 	return type;
 }
 

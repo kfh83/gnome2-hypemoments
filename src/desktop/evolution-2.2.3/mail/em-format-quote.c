@@ -55,8 +55,8 @@ static void emfq_builtin_init(EMFormatQuoteClass *efhc);
 static EMFormatClass *emfq_parent;
 
 static void
-emfq_init(GObject *o)
-{
+emfq_init(GTypeInstance *instance, gpointer g_class){
+	GObject *o = (GObject *) instance;
 	EMFormatQuote *emfq =(EMFormatQuote *) o;
 	
 	emfq->priv = g_malloc0(sizeof(*emfq->priv));
@@ -86,8 +86,8 @@ emfq_base_init(EMFormatQuoteClass *emfqklass)
 }
 
 static void
-emfq_class_init(GObjectClass *klass)
-{
+emfq_class_init(gpointer g_class, gpointer class_data){
+	GObjectClass *klass = g_class;
 	((EMFormatClass *) klass)->format_clone = emfq_format_clone;
 	((EMFormatClass *) klass)->format_error = emfq_format_error;
 	((EMFormatClass *) klass)->format_message = emfq_format_message;
@@ -100,22 +100,23 @@ emfq_class_init(GObjectClass *klass)
 GType
 em_format_quote_get_type(void)
 {
-	static GType type = 0;
-	
-	if (type == 0) {
+	static gsize type = 0;
+
+	if (g_once_init_enter(&type)) {
 		static const GTypeInfo info = {
 			sizeof(EMFormatQuoteClass),
 			(GBaseInitFunc)emfq_base_init, NULL,
-			(GClassInitFunc)emfq_class_init,
+			emfq_class_init,
 			NULL, NULL,
 			sizeof(EMFormatQuote), 0,
-			(GInstanceInitFunc) emfq_init
+			emfq_init,
+			NULL
 		};
-		
+
 		emfq_parent = g_type_class_ref(em_format_get_type());
-		type = g_type_register_static(em_format_get_type(), "EMFormatQuote", &info, 0);
+		g_once_init_leave(&type, g_type_register_static(em_format_get_type(), "EMFormatQuote", &info, 0));
 	}
-	
+
 	return type;
 }
 
@@ -213,7 +214,7 @@ emfq_format_address (GString *out, struct _camel_header_address *a)
 				
 				g_string_append_printf (out, "%s &lt;", name);
 				/* rfc2368 for mailto syntax and url encoding extras */
-				if ((real = camel_header_encode_phrase (a->name))) {
+				if ((real = camel_header_encode_phrase ((const unsigned char *) a->name))) {
 					mailaddr = g_strdup_printf ("%s <%s>", real, a->v.addr);
 					g_free (real);
 					mailto = camel_url_encode (mailaddr, "?=&()");
@@ -503,19 +504,19 @@ emfq_ignore(EMFormat *emf, CamelStream *stream, CamelMimePart *part, EMFormatHan
 }
 
 static EMFormatHandler type_builtin_table[] = {
-	{ "text/plain",(EMFormatFunc)emfq_text_plain },
-	{ "text/enriched",(EMFormatFunc)emfq_text_enriched },
-	{ "text/richtext",(EMFormatFunc)emfq_text_enriched },
-	{ "text/html",(EMFormatFunc)emfq_text_html },
+	{ "text/plain",(EMFormatFunc)emfq_text_plain, 0, NULL },
+	{ "text/enriched",(EMFormatFunc)emfq_text_enriched, 0, NULL },
+	{ "text/richtext",(EMFormatFunc)emfq_text_enriched, 0, NULL },
+	{ "text/html",(EMFormatFunc)emfq_text_html, 0, NULL },
 /*	{ "multipart/related",(EMFormatFunc)emfq_multipart_related },*/
-	{ "message/external-body", (EMFormatFunc)emfq_ignore },
-	{ "multipart/appledouble", (EMFormatFunc)emfq_ignore },
+	{ "message/external-body", (EMFormatFunc)emfq_ignore, 0, NULL },
+	{ "multipart/appledouble", (EMFormatFunc)emfq_ignore, 0, NULL },
 };
 
 static void
 emfq_builtin_init(EMFormatQuoteClass *efhc)
 {
-	int i;
+	gsize i;
 	
 	for (i=0;i<sizeof(type_builtin_table)/sizeof(type_builtin_table[0]);i++)
 		em_format_class_add_handler((EMFormatClass *)efhc, &type_builtin_table[i]);

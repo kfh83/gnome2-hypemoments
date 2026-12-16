@@ -244,16 +244,21 @@ bbdb_merge_buddy_to_contact (EBook *book, GaimBuddy *b, EContact *c)
 		photo = e_contact_get (c, E_CONTACT_PHOTO);
 		if (photo == NULL) {
 
+			gsize len = 0;
+
 			photo = g_new0 (EContactPhoto, 1);
 
-			if (! g_file_get_contents (b->icon, &photo->data, &photo->length, &error)) {
+			if (! g_file_get_contents (b->icon, &photo->data, &len, &error)) {
 				g_warning ("bbdb: Could not read buddy icon: %s\n", error->message);
 				g_error_free (error);
+				e_contact_photo_free (photo);
 				for (l = ims; l != NULL; l = l->next)
 					g_free ((char *) l->data);
 				g_list_free (ims);
 				return dirty;
 			}
+
+			photo->length = (int) len;
 
 			e_contact_set (c, E_CONTACT_PHOTO, (gpointer) photo);
 			dirty = TRUE;
@@ -308,7 +313,7 @@ bbdb_get_gaim_buddy_list (void)
 	}
 
 	root = xmlDocGetRootElement (buddy_xml);
-	if (strcmp (root->name, "gaim")) {
+	if (strcmp ((const char*) root->name, "gaim")) {
 		fprintf (stderr, "bbdb: Could not parse Gaim buddy list.\n");
 		xmlFreeDoc (buddy_xml);
 		return NULL;
@@ -316,7 +321,7 @@ bbdb_get_gaim_buddy_list (void)
 
 	blist = NULL;
 	for (child = root->children; child != NULL; child = child->next) {
-		if (! strcmp (child->name, "blist")) {
+		if (! strcmp ((const char*) child->name, "blist")) {
 			blist = child;
 			break;
 		}
@@ -328,7 +333,7 @@ bbdb_get_gaim_buddy_list (void)
 	}
 
 	for (child = blist->children; child != NULL; child = child->next) {
-		if (! strcmp (child->name, "group"))
+		if (! strcmp ((const char*) child->name, "group"))
 			parse_buddy_group (child, &buddies);
 	}
 
@@ -359,10 +364,10 @@ static char *
 get_node_text (xmlNodePtr node)
 {
 	if (node->children == NULL || node->children->content == NULL ||
-	    strcmp (node->children->name, "text"))
+	    strcmp ((const char*) node->children->name, "text"))
 		return NULL;
 
-	return g_strdup (node->children->content);
+	return g_strdup ((const char *) node->children->content);
 }
 
 static char *
@@ -391,7 +396,7 @@ parse_contact (xmlNodePtr contact, GList **buddies)
 	GaimBuddy  *gb;
 
 	for (child = contact->children; child != NULL; child = child->next) {
-		if (! strcmp (child->name, "buddy")) {
+		if (! strcmp ((const char*) child->name, "buddy")) {
 			buddy = child;
 			break;
 		}
@@ -404,20 +409,20 @@ parse_contact (xmlNodePtr contact, GList **buddies)
 
 	gb = g_new0 (GaimBuddy, 1);
 
-	gb->proto = e_xml_get_string_prop_by_name (buddy, "proto");
+	gb->proto = e_xml_get_string_prop_by_name (buddy, BAD_CAST "proto");
 
 	for (child = buddy->children; child != NULL; child = child->next) {
-		if (! strcmp (child->name, "setting")) {
+		if (! strcmp ((const char*) child->name, "setting")) {
 			char *setting_type;
-			setting_type = e_xml_get_string_prop_by_name (child, "name");
+			setting_type = e_xml_get_string_prop_by_name (child, BAD_CAST "name");
 
 			if (! strcmp (setting_type, "buddy_icon"))
 				gb->icon = get_buddy_icon_from_setting (child);
 
 			g_free (setting_type);
-		} else if (! strcmp (child->name, "name"))
+		} else if (! strcmp ((const char*) child->name, "name"))
 			gb->account_name = get_node_text (child);
-		else if (! strcmp (child->name, "alias"))
+		else if (! strcmp ((const char*) child->name, "alias"))
 			gb->alias = get_node_text (child);
 			
 	}
@@ -431,7 +436,7 @@ parse_buddy_group (xmlNodePtr group, GList **buddies)
 	xmlNodePtr child;
 
 	for (child = group->children; child != NULL; child = child->next) {
-		if (strcmp (child->name, "contact"))
+		if (strcmp ((const char*) child->name, "contact"))
 			continue;
 
 		parse_contact (child, buddies);

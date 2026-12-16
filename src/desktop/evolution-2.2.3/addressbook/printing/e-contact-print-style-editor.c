@@ -21,14 +21,11 @@
 
 #include "e-contact-print-style-editor.h"
 
-static void e_contact_print_style_editor_init		(EContactPrintStyleEditor		 *card);
-static void e_contact_print_style_editor_class_init	(EContactPrintStyleEditorClass	 *klass);
 static void e_contact_print_style_editor_set_arg        (GtkObject *o, GtkArg *arg, guint arg_id);
 static void e_contact_print_style_editor_get_arg        (GtkObject *object, GtkArg *arg, guint arg_id);
 static void e_contact_print_style_editor_destroy        (GtkObject *object);
 
-static GtkVBoxClass *parent_class = NULL;
-
+G_DEFINE_TYPE (EContactPrintStyleEditor, e_contact_print_style_editor, GTK_TYPE_VBOX)
 
 /* The arguments we take */
 enum {
@@ -36,64 +33,17 @@ enum {
 	ARG_CARD
 };
 
-GtkType
-e_contact_print_style_editor_get_type (void)
-{
-  static GtkType contact_print_style_editor_type = 0;
-
-  if (!contact_print_style_editor_type)
-    {
-      static const GtkTypeInfo contact_print_style_editor_info =
-      {
-        "EContactPrintStyleEditor",
-        sizeof (EContactPrintStyleEditor),
-        sizeof (EContactPrintStyleEditorClass),
-        (GtkClassInitFunc) e_contact_print_style_editor_class_init,
-        (GtkObjectInitFunc) e_contact_print_style_editor_init,
-        /* reserved_1 */ NULL,
-        /* reserved_2 */ NULL,
-        (GtkClassInitFunc) NULL,
-      };
-
-      contact_print_style_editor_type = gtk_type_unique (gtk_vbox_get_type (), &contact_print_style_editor_info);
-    }
-
-  return contact_print_style_editor_type;
-}
-
 static void
 e_contact_print_style_editor_class_init (EContactPrintStyleEditorClass *klass)
 {
   GtkObjectClass *object_class;
-  GtkVBoxClass *vbox_class;
 
   object_class = (GtkObjectClass*) klass;
-  vbox_class = (GtkVBoxClass *) klass;
 
-  parent_class = gtk_type_class (gtk_vbox_get_type ());
-  
   object_class->set_arg = e_contact_print_style_editor_set_arg;
   object_class->get_arg = e_contact_print_style_editor_get_arg;
   object_class->destroy = e_contact_print_style_editor_destroy;
 }
-
-#if 0
-static void
-_add_image(GtkTable *table, gchar *image, int left, int right, int top, int bottom)
-{
-	gtk_table_attach(table,
-			 gtk_widget_new(gtk_alignment_get_type(),
-					"child", gnome_pixmap_new_from_file(image),
-					"xalign", (double) 0,
-					"yalign", (double) 0,
-					"xscale", (double) 0,
-					"yscale", (double) 0,
-					NULL),
-			 left, right, top, bottom,
-			 GTK_FILL, GTK_FILL,
-			 0, 0);
-}
-#endif
 
 static void
 e_contact_print_style_editor_init (EContactPrintStyleEditor *e_contact_print_style_editor)
@@ -117,23 +67,19 @@ e_contact_print_style_editor_destroy (GtkObject *object)
 		e_contact_print_style_editor->gui = NULL;
 	}
 
-	(* GTK_OBJECT_CLASS (parent_class)->destroy) (object);
+	(* GTK_OBJECT_CLASS (e_contact_print_style_editor_parent_class)->destroy) (object);
 }
 
 GtkWidget*
 e_contact_print_style_editor_new (char *filename)
 {
-	GtkWidget *widget = GTK_WIDGET (gtk_type_new (e_contact_print_style_editor_get_type ()));
+	GtkWidget *widget = GTK_WIDGET (g_object_new (e_contact_print_style_editor_get_type (), NULL));
 	return widget;
 }
 
 static void
 e_contact_print_style_editor_set_arg (GtkObject *o, GtkArg *arg, guint arg_id)
 {
-	EContactPrintStyleEditor *e_contact_print_style_editor;
-
-	e_contact_print_style_editor = E_CONTACT_PRINT_STYLE_EDITOR (o);
-	
 	switch (arg_id){
 	default:
 		break;
@@ -143,10 +89,6 @@ e_contact_print_style_editor_set_arg (GtkObject *o, GtkArg *arg, guint arg_id)
 static void
 e_contact_print_style_editor_get_arg (GtkObject *object, GtkArg *arg, guint arg_id)
 {
-	EContactPrintStyleEditor *e_contact_print_style_editor;
-
-	e_contact_print_style_editor = E_CONTACT_PRINT_STYLE_EDITOR (object);
-
 	switch (arg_id) {
 	default:
 	  arg->type = GTK_TYPE_INVALID;

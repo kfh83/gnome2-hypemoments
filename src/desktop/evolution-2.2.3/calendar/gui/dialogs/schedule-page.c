@@ -274,9 +274,6 @@ update_time (SchedulePage *spage, ECalComponentDateTime *start_date, ECalCompone
 static void
 clear_widgets (SchedulePage *spage)
 {
-	SchedulePagePrivate *priv;
-	
-	priv = spage->priv;
 }
 
 /* fill_widgets handler for the schedule page */
@@ -320,12 +317,6 @@ schedule_page_fill_widgets (CompEditorPage *page, ECalComponent *comp)
 static gboolean
 schedule_page_fill_component (CompEditorPage *page, ECalComponent *comp)
 {
-	SchedulePage *spage;
-	SchedulePagePrivate *priv;
-	
-	spage = SCHEDULE_PAGE (page);
-	priv = spage->priv;
-
 	return TRUE;
 }
 

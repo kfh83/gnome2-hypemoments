@@ -87,8 +87,8 @@ enum {
 };
 
 
-static void e_contact_editor_init		(EContactEditor		 *editor);
-static void e_contact_editor_class_init	(EContactEditorClass	 *klass);
+static void e_contact_editor_init		(GTypeInstance *instance, gpointer g_class);
+static void e_contact_editor_class_init	(gpointer g_class, gpointer class_data);
 static void e_contact_editor_set_property (GObject *object, guint prop_id, const GValue *value, GParamSpec *pspec);
 static void e_contact_editor_get_property (GObject *object, guint prop_id, GValue *value, GParamSpec *pspec);
 static void e_contact_editor_dispose (GObject *object);
@@ -210,30 +210,33 @@ gint email_default [] = { 0, 1, 2, 2 };
 GType
 e_contact_editor_get_type (void)
 {
-	static GType contact_editor_type = 0;
+	static gsize contact_editor_type = 0;
 
-	if (!contact_editor_type) {
+	if (g_once_init_enter (&contact_editor_type)) {
 		static const GTypeInfo contact_editor_info =  {
 			sizeof (EContactEditorClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) e_contact_editor_class_init,
+			e_contact_editor_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (EContactEditor),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) e_contact_editor_init,
+			e_contact_editor_init,
+			NULL
 		};
 
-		contact_editor_type = g_type_register_static (EAB_TYPE_EDITOR, "EContactEditor", &contact_editor_info, 0);
+		GType type = g_type_register_static (EAB_TYPE_EDITOR, "EContactEditor", &contact_editor_info, 0);
+		g_once_init_leave (&contact_editor_type, type);
 	}
 
 	return contact_editor_type;
 }
 
 static void
-e_contact_editor_class_init (EContactEditorClass *klass)
+e_contact_editor_class_init (gpointer g_class, gpointer class_data)
 {
+	EContactEditorClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	EABEditorClass *editor_class = EAB_EDITOR_CLASS (klass);
 
@@ -436,7 +439,6 @@ file_as_get_style (EContactEditor *editor)
 	EContactName *name = editor->name;
 	const gchar *company;
 	int i;
-	int style;
 
 	if (!(file_as && GTK_IS_ENTRY(file_as)))
 		return -1;
@@ -444,7 +446,6 @@ file_as_get_style (EContactEditor *editor)
 	company = gtk_entry_get_text (GTK_ENTRY (company_w));
 	filestring = g_strdup (gtk_entry_get_text (file_as));
 
-	style = -1;
 	for (i = 0; i < 5; i++) {
 		trystring = name_to_style (name, company, i);
 		if (!strcmp(trystring, filestring)) {
@@ -495,8 +496,7 @@ file_as_set_style (EContactEditor *editor, int style)
 	if (widget && GTK_IS_COMBO (widget)) {
 		GtkCombo *combo = GTK_COMBO (widget);
 		gtk_combo_set_popdown_strings (combo, strings);
-		g_list_foreach (strings, (GFunc) g_free, NULL);
-		g_list_free (strings);
+		g_list_free_full (strings, g_free);
 	}
 
 	if (style != -1) {
@@ -630,7 +630,7 @@ init_email_record_location (EContactEditor *editor, gint record)
 	GtkWidget *location_menu;
 	GtkWidget *email_entry;
 	gchar     *widget_name;
-	gint       i;
+	gsize      i;
 
 	widget_name = g_strdup_printf ("entry-email-%d", record);
 	email_entry = glade_xml_get_widget (editor->gui, widget_name);
@@ -727,7 +727,7 @@ phone_index_to_type (gint index, const gchar **type_1, const gchar **type_2)
 static gint
 get_email_location (EVCardAttribute *attr)
 {
-	gint i;
+	gsize i;
 
 	for (i = 0; i < G_N_ELEMENTS (common_location); i++) {
 		if (e_vcard_attribute_has_type (attr, common_location [i].name))
@@ -740,7 +740,7 @@ get_email_location (EVCardAttribute *attr)
 static gint
 get_im_location (EVCardAttribute *attr)
 {
-	gint i;
+	gsize i;
 
 	for (i = 0; i < G_N_ELEMENTS (common_location); i++) {
 		if (e_vcard_attribute_has_type (attr, common_location [i].name))
@@ -753,7 +753,7 @@ get_im_location (EVCardAttribute *attr)
 static gint
 get_phone_type (EVCardAttribute *attr)
 {
-	gint i;
+	gsize i;
 
 	for (i = 0; i < G_N_ELEMENTS (phones); i++) {
 		if (e_vcard_attribute_has_type (attr, phones [i].type_1) &&
@@ -912,7 +912,7 @@ extract_email (EContactEditor *editor)
 {
 	GList *attr_list = NULL;
 	GList *old_attr_list;
-	GList *l, *l_next;
+	GList *l;
 	gint   i;
 
 	for (i = 1; i <= EMAIL_SLOTS; i++) {
@@ -942,11 +942,9 @@ extract_email (EContactEditor *editor)
 	/* Splice in the old attributes, minus the EMAIL_SLOTS first */
 
 	old_attr_list = e_contact_get_attributes (editor->contact, E_CONTACT_EMAIL);
-	for (l = old_attr_list, i = 1; l && i <= EMAIL_SLOTS; l = l_next, i++) {
-		l_next = g_list_next (l);
-
+	for (l = old_attr_list, i = 1; l && i <= EMAIL_SLOTS; i++) {
 		e_vcard_attribute_free (l->data);
-		g_list_delete_link (l, l);
+		l = g_list_delete_link (l, l);
 	}
 
 	old_attr_list = l;
@@ -1134,7 +1132,7 @@ extract_phone (EContactEditor *editor)
 {
 	GList *attr_list = NULL;
 	GList *old_attr_list;
-	GList *l, *l_next;
+	GList *l;
 	gint   i;
 
 	for (i = 1; i <= PHONE_SLOTS; i++) {
@@ -1175,11 +1173,9 @@ extract_phone (EContactEditor *editor)
 	/* Splice in the old attributes, minus the PHONE_SLOTS first */
 
 	old_attr_list = get_attributes_named (E_VCARD (editor->contact), "TEL");
-	for (l = old_attr_list, i = 1; l && i <= PHONE_SLOTS; l = l_next, i++) {
-		l_next = g_list_next (l);
-
+	for (l = old_attr_list, i = 1; l && i <= PHONE_SLOTS; i++) {
 		e_vcard_attribute_free (l->data);
-		g_list_delete_link (l, l);
+		l = g_list_delete_link (l, l);
 	}
 
 	old_attr_list = l;
@@ -1197,7 +1193,7 @@ init_phone_record_type (EContactEditor *editor, gint record)
 	GtkWidget *phone_type_menu;
 	GtkWidget *phone_entry;
 	gchar     *widget_name;
-	gint       i;
+	gsize      i;
 
 	widget_name = g_strdup_printf ("entry-phone-%d", record);
 	phone_entry = glade_xml_get_widget (editor->gui, widget_name);
@@ -1240,7 +1236,7 @@ sensitize_phone_types (EContactEditor *editor, GtkWidget *option_menu)
 {
 	GtkWidget *menu;
 	GList     *item_list, *l;
-	gint       i;
+	gsize      i;
 
 	menu = gtk_option_menu_get_menu (GTK_OPTION_MENU (option_menu));
 	l = item_list = gtk_container_get_children (GTK_CONTAINER (menu));
@@ -1299,34 +1295,37 @@ sensitize_phone (EContactEditor *editor)
 static void
 init_im_record_location (EContactEditor *editor, gint record)
 {
-	GtkWidget *location_option_menu;
-	GtkWidget *location_menu;
 	GtkWidget *name_entry;
 	gchar     *widget_name;
-	gint       i;
 
 	widget_name = g_strdup_printf ("entry-im-name-%d", record);
 	name_entry = glade_xml_get_widget (editor->gui, widget_name);
 	g_free (widget_name);
 
 #ifdef ENABLE_IM_LOCATION
-	widget_name = g_strdup_printf ("optionmenu-im-location-%d", record);
-	location_option_menu = glade_xml_get_widget (editor->gui, widget_name);
-	g_free (widget_name);
+	{
+		GtkWidget *location_option_menu;
+		GtkWidget *location_menu;
+		gsize      i;
 
-	location_menu = gtk_menu_new ();
+		widget_name = g_strdup_printf ("optionmenu-im-location-%d", record);
+		location_option_menu = glade_xml_get_widget (editor->gui, widget_name);
+		g_free (widget_name);
 
-	for (i = 0; i < G_N_ELEMENTS (common_location); i++) {
-		GtkWidget *item;
+		location_menu = gtk_menu_new ();
 
-		item = gtk_menu_item_new_with_label (_(common_location [i].pretty_name));
-		gtk_menu_shell_append (GTK_MENU_SHELL (location_menu), item);
+		for (i = 0; i < G_N_ELEMENTS (common_location); i++) {
+			GtkWidget *item;
+
+			item = gtk_menu_item_new_with_label (_(common_location [i].pretty_name));
+			gtk_menu_shell_append (GTK_MENU_SHELL (location_menu), item);
+		}
+
+		gtk_widget_show_all (location_menu);
+		gtk_option_menu_set_menu (GTK_OPTION_MENU (location_option_menu), location_menu);
+
+		g_signal_connect (location_option_menu, "changed", G_CALLBACK (object_changed), editor);
 	}
-
-	gtk_widget_show_all (location_menu);
-	gtk_option_menu_set_menu (GTK_OPTION_MENU (location_option_menu), location_menu);
-
-	g_signal_connect (location_option_menu, "changed", G_CALLBACK (object_changed), editor);
 #endif
 
 	g_signal_connect (name_entry, "changed", G_CALLBACK (object_changed), editor);
@@ -1339,7 +1338,7 @@ init_im_record_service (EContactEditor *editor, gint record)
 	GtkWidget *service_option_menu;
 	GtkWidget *service_menu;
 	gchar     *widget_name;
-	gint       i;
+	gsize      i;
 
 	widget_name = g_strdup_printf ("optionmenu-im-service-%d", record);
 	service_option_menu = glade_xml_get_widget (editor->gui, widget_name);
@@ -1410,7 +1409,7 @@ fill_in_im (EContactEditor *editor)
 	GList *im_attr_list;
 	GList *l;
 	gint   record_n;
-	gint   i;
+	gsize  i;
 
 	/* Clear */
 
@@ -1478,8 +1477,8 @@ static void
 extract_im (EContactEditor *editor)
 {
 	GList **service_attr_list;
-	gint    remaining_slots = IM_SLOTS;
-	gint    i;
+	guint   remaining_slots = IM_SLOTS;
+	gsize   i;
 
 	service_attr_list = g_new0 (GList *, G_N_ELEMENTS (im_service));
 
@@ -1510,9 +1509,9 @@ extract_im (EContactEditor *editor)
 
 	for (i = 0; i < G_N_ELEMENTS (im_service); i++) {
 		GList *old_service_attr_list;
-		gint   filled_in_slots;
-		GList *l, *l_next;
-		gint   j;
+		guint  filled_in_slots;
+		GList *l;
+		guint  j;
 
 		/* Splice in the old attributes, minus the filled_in_slots first */
 
@@ -1520,11 +1519,9 @@ extract_im (EContactEditor *editor)
 		filled_in_slots = MIN (remaining_slots, g_list_length (old_service_attr_list));
 		remaining_slots -= filled_in_slots;
 
-		for (l = old_service_attr_list, j = 0; l && j < filled_in_slots; l = l_next, j++) {
-			l_next = g_list_next (l);
-
+		for (l = old_service_attr_list, j = 0; l && j < filled_in_slots; j++) {
 			e_vcard_attribute_free (l->data);
-			g_list_delete_link (l, l);
+			l = g_list_delete_link (l, l);
 		}
 
 		old_service_attr_list = l;
@@ -1543,7 +1540,7 @@ sensitize_im_types (EContactEditor *editor, GtkWidget *option_menu)
 {
 	GtkWidget *menu;
 	GList     *item_list, *l;
-	gint       i;
+	gsize      i;
 
 	menu = gtk_option_menu_get_menu (GTK_OPTION_MENU (option_menu));
 	l = item_list = gtk_container_get_children (GTK_CONTAINER (menu));
@@ -1598,7 +1595,7 @@ sensitize_im_record (EContactEditor *editor, gint record, gboolean enabled)
 static void
 sensitize_im (EContactEditor *editor)
 {
-	gint i;
+	gsize i;
 	gboolean enabled; 
 	gboolean no_ims_supported;
 	
@@ -2128,7 +2125,7 @@ fill_in_simple_field (EContactEditor *editor, GtkWidget *widget, gint field_id)
 		e_contact_photo_free (photo);
 	}
 	else if (GTK_IS_TOGGLE_BUTTON (widget)) {
-		gboolean val = (gboolean) e_contact_get (contact, field_id);
+		gboolean val = GPOINTER_TO_INT (e_contact_get (contact, field_id));
 		gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (widget), val);
 	}
 	else {
@@ -2178,10 +2175,12 @@ extract_simple_field (EContactEditor *editor, GtkWidget *widget, gint field_id)
 	}
 	else if (E_IS_IMAGE_CHOOSER (widget)) {
 		EContactPhoto photo;
+		gsize length;
 
 		if (editor->image_set &&
 		    e_image_chooser_get_image_data (E_IMAGE_CHOOSER (widget),
-						    &photo.data, &photo.length)) {
+						    &photo.data, &length)) {
+			photo.length = length;
 			e_contact_set (contact, field_id, &photo);
 			g_free (photo.data);
 		}
@@ -2191,7 +2190,7 @@ extract_simple_field (EContactEditor *editor, GtkWidget *widget, gint field_id)
 	}
 	else if (GTK_IS_TOGGLE_BUTTON (widget)) {
 		gboolean val = gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (widget));
-		e_contact_set (contact, field_id, (gpointer) val);
+		e_contact_set (contact, field_id, GINT_TO_POINTER (val));
 	}
 	else {
 		g_warning (G_STRLOC ": Unhandled widget class in mappings!");
@@ -2219,7 +2218,7 @@ static void
 init_simple (EContactEditor *editor)
 {
 	GtkWidget *widget;
-	gint       i;
+	gsize      i;
 
 	for (i = 0; i < G_N_ELEMENTS (simple_field_map); i++) {
 		GtkWidget *widget;
@@ -2247,7 +2246,7 @@ static void
 fill_in_simple (EContactEditor *editor)
 {
 	EContactName *name;
-	gint          i;
+	gsize         i;
 
 	for (i = 0; i < G_N_ELEMENTS (simple_field_map); i++) {
 		GtkWidget *widget;
@@ -2284,7 +2283,7 @@ fill_in_simple (EContactEditor *editor)
 static void
 extract_simple (EContactEditor *editor)
 {
-	gint i;
+	gsize i;
 
 	for (i = 0; i < G_N_ELEMENTS (simple_field_map); i++) {
 		GtkWidget *widget;
@@ -2308,7 +2307,7 @@ extract_simple (EContactEditor *editor)
 static void
 sensitize_simple (EContactEditor *editor)
 {
-	gint i;
+	gsize i;
 
 	for (i = 0; i < G_N_ELEMENTS (simple_field_map); i++) {
 		GtkWidget *widget;
@@ -2494,11 +2493,11 @@ categories_clicked (GtkWidget *button, EContactEditor *editor)
 	result = gtk_dialog_run (dialog);
 	g_free (categories);
 	if (result == GTK_RESPONSE_OK) {
-		categories = e_categories_dialog_get_categories (E_CATEGORIES_DIALOG (dialog));
+		const char *new_categories = e_categories_dialog_get_categories (E_CATEGORIES_DIALOG (dialog));
 		if (entry && GTK_IS_ENTRY(entry))
-			gtk_entry_set_text (GTK_ENTRY (entry), categories);
+			gtk_entry_set_text (GTK_ENTRY (entry), new_categories);
 		else
-			e_contact_set (editor->contact, E_CONTACT_CATEGORIES, categories);
+			e_contact_set (editor->contact, E_CONTACT_CATEGORIES, (gpointer) new_categories);
 	}
 	gtk_widget_destroy(GTK_WIDGET(dialog));
 }
@@ -2573,8 +2572,6 @@ file_selector_deleted (GtkWidget *widget)
 static void
 image_clicked (GtkWidget *button, EContactEditor *editor)
 {
-	GtkWidget *clear_button;
-	GtkWidget *dialog;
 	const gchar *title = _("Please select an image for this contact");
 	const gchar *no_image = _("No image");
 
@@ -2594,11 +2591,11 @@ image_clicked (GtkWidget *button, EContactEditor *editor)
 		g_signal_connect (editor->file_selector, "response",
 				  G_CALLBACK (file_chooser_response), editor);
 #else
+		GtkWidget *clear_button;
+
 		/* Create the selector */
 
 		editor->file_selector = gtk_file_selection_new (title);
-
-		dialog = GTK_FILE_SELECTION (editor->file_selector)->fileop_dialog;
 
 		clear_button = gtk_dialog_add_button (GTK_DIALOG (editor->file_selector), no_image, 0);
 
@@ -3039,8 +3036,9 @@ expand_phone_toggle (EContactEditor *ce)
 }
 
 static void
-e_contact_editor_init (EContactEditor *e_contact_editor)
+e_contact_editor_init (GTypeInstance *instance, gpointer g_class)
 {
+	EContactEditor *e_contact_editor = E_CONTACT_EDITOR (instance);
 	GladeXML *gui;
 	GtkWidget *widget, *label;
 	char *icon_path;
@@ -3518,7 +3516,7 @@ e_contact_editor_create_web(gchar *name,
 			    gint int1, gint int2)
 {
 	GtkWidget *widget = e_url_entry_new ();
-	AtkObject *a11y = gtk_widget_get_accessible (e_url_entry_get_entry (widget));
+	AtkObject *a11y = gtk_widget_get_accessible (e_url_entry_get_entry (E_URL_ENTRY (widget)));
 
 	if (a11y != NULL) {
 		atk_object_set_name (a11y, string1);

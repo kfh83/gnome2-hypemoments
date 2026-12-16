@@ -77,7 +77,7 @@ install_folder_response (EMFolderSelector *emfs, int response, gpointer *data)
 		gtk_widget_destroy (GTK_WIDGET (emfs));
 	} else {
 		model = accept_data->model;
-		item_id = accept_data->item_id;
+		item_id = (gchar *) accept_data->item_id;
 		uri = em_folder_selector_get_selected_uri (emfs);
 		path = em_folder_selector_get_selected_path (emfs);
 		names = g_strsplit (path, "/", -1);
@@ -169,7 +169,7 @@ org_gnome_popup_wizard (EPlugin *ep, EMEventTargetMessage *target)
 	CamelMimePart *mime_part ;
 	CamelMultipart *mp ;
 	char *notification;
-	char *start_message;
+	char *start_message = NULL;
 	char *buffer = NULL;
 	
 	if (!msg)
@@ -210,7 +210,7 @@ org_gnome_popup_wizard (EPlugin *ep, EMEventTargetMessage *target)
 			gnome_druid_append_page(wizard, GNOME_DRUID_PAGE(title_page));	
 			gtk_widget_show_all (GTK_WIDGET (title_page));
 			item_id = camel_mime_message_get_message_id (msg);
-			g_signal_connect (title_page, "next", G_CALLBACK(accept_clicked), item_id);
+			g_signal_connect (title_page, "next", G_CALLBACK(accept_clicked), (gpointer) item_id);
 		} else 
 			g_warning ("Could not get the sender name");
 

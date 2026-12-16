@@ -19,7 +19,7 @@ struct _EComponentListenerPrivate {
 	Bonobo_Unknown component;
 };
 
-static void e_component_listener_class_init (EComponentListenerClass *klass);
+static void e_component_listener_class_init (gpointer g_class, gpointer class_data);
 static void e_component_listener_init       (EComponentListener *cl, EComponentListenerClass *klass);
 static void e_component_listener_finalize   (GObject *object);
 
@@ -59,8 +59,9 @@ connection_listen_cb (gpointer object, gpointer user_data)
 }
 
 static void
-e_component_listener_class_init (EComponentListenerClass *klass)
+e_component_listener_class_init (gpointer g_class, gpointer class_data)
 {
+	EComponentListenerClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -116,12 +117,13 @@ e_component_listener_get_type (void)
                         sizeof (EComponentListenerClass),
                         (GBaseInitFunc) NULL,
                         (GBaseFinalizeFunc) NULL,
-                        (GClassInitFunc) e_component_listener_class_init,
+                        e_component_listener_class_init,
                         NULL, NULL,
                         sizeof (EComponentListener),
                         0,
-                        (GInstanceInitFunc) e_component_listener_init
-                };
+                        (GInstanceInitFunc) e_component_listener_init,
+			NULL
+		};
 		type = g_type_register_static (G_TYPE_OBJECT, "EComponentListener", &info, 0);
 	}
 

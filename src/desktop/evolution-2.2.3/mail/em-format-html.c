@@ -89,7 +89,7 @@ struct _EMFormatHTMLPrivate {
 	GHashTable *text_inline_parts;
 
 	EDList pending_jobs;
-	GMutex *lock;
+	GMutex lock;
 };
 
 static void efh_url_requested(GtkHTML *html, const char *url, GtkHTMLStream *handle, EMFormatHTML *efh);
@@ -114,15 +114,15 @@ static CamelDataCache *emfh_http_cache;
 #define EMFH_HTTP_CACHE_PATH "http"
 
 static void
-efh_init(GObject *o)
-{
+efh_init(GTypeInstance *instance, gpointer g_class){
+	GObject *o = (GObject *) instance;
 	EMFormatHTML *efh = (EMFormatHTML *)o;
 
 	efh->priv = g_malloc0(sizeof(*efh->priv));
 
 	e_dlist_init(&efh->pending_object_list);
 	e_dlist_init(&efh->priv->pending_jobs);
-	efh->priv->lock = g_mutex_new();
+	g_mutex_init(&efh->priv->lock);
 	efh->priv->format_id = -1;
 	efh->priv->text_inline_parts = g_hash_table_new(g_str_hash, g_str_equal);
 
@@ -203,6 +203,7 @@ efh_finalise(GObject *o)
 
 	g_hash_table_foreach(efh->priv->text_inline_parts, efh_free_cache, NULL);
 	g_hash_table_destroy(efh->priv->text_inline_parts);
+	g_mutex_clear(&efh->priv->lock);
 
 	g_free(efh->priv);
 
@@ -216,8 +217,8 @@ efh_base_init(EMFormatHTMLClass *efhklass)
 }
 
 static void
-efh_class_init(GObjectClass *klass)
-{
+efh_class_init(gpointer g_class, gpointer class_data){
+	GObjectClass *klass = g_class;
 	((EMFormatClass *)klass)->format_clone = efh_format_clone;
 	((EMFormatClass *)klass)->format_error = efh_format_error;
 	((EMFormatClass *)klass)->format_message = efh_format_message;
@@ -232,22 +233,24 @@ efh_class_init(GObjectClass *klass)
 GType
 em_format_html_get_type(void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (type == 0) {
+	if (g_once_init_enter(&type)) {
 		static const GTypeInfo info = {
 			sizeof(EMFormatHTMLClass),
 			(GBaseInitFunc)efh_base_init, NULL,
-			(GClassInitFunc)efh_class_init,
+			efh_class_init,
 			NULL, NULL,
 			sizeof(EMFormatHTML), 0,
-			(GInstanceInitFunc)efh_init
+			efh_init,
+			NULL
 		};
 		const char *base_directory = mail_component_peek_base_directory (mail_component_peek ());
 		char *path;
+		GType gtype;
 
 		efh_parent = g_type_class_ref(em_format_get_type());
-		type = g_type_register_static(em_format_get_type(), "EMFormatHTML", &info, 0);
+		gtype = g_type_register_static(em_format_get_type(), "EMFormatHTML", &info, 0);
 
 		/* cache expiry - 2 hour access, 1 day max */
 		path = alloca(strlen(base_directory)+16);
@@ -257,6 +260,7 @@ em_format_html_get_type(void)
 			camel_data_cache_set_expire_age(emfh_http_cache, 24*60*60);
 			camel_data_cache_set_expire_access(emfh_http_cache, 2*60*60);
 		}
+		g_once_init_leave(&type, gtype);
 	}
 
 	return type;
@@ -420,9 +424,9 @@ em_format_html_job_new(EMFormatHTML *emfh, void (*callback)(struct _EMFormatHTML
 void
 em_format_html_job_queue(EMFormatHTML *emfh, struct _EMFormatHTMLJob *job)
 {
-	g_mutex_lock(emfh->priv->lock);
+	g_mutex_lock(&emfh->priv->lock);
 	e_dlist_addtail(&emfh->priv->pending_jobs, (EDListNode *)job);
-	g_mutex_unlock(emfh->priv->lock);
+	g_mutex_unlock(&emfh->priv->lock);
 }
 
 /* ********************************************************************** */
@@ -785,7 +789,6 @@ static void
 efh_text_html(EMFormatHTML *efh, CamelStream *stream, CamelMimePart *part, EMFormatHandler *info)
 {
 	const char *location;
-	EMFormatPURI *puri;
 	char *cid = NULL;
 
 	camel_stream_printf (stream,
@@ -816,7 +819,7 @@ efh_text_html(EMFormatHTML *efh, CamelStream *stream, CamelMimePart *part, EMFor
 		}
 	}
 
-	puri = em_format_add_puri((EMFormat *)efh, sizeof(EMFormatPURI), cid, part, efh_write_text_html);
+	em_format_add_puri((EMFormat *)efh, sizeof(EMFormatPURI), cid, part, efh_write_text_html);
 	d(printf("adding iframe, location %s\n", cid));
 	camel_stream_printf(stream,
 			    "<iframe src=\"%s\" frameborder=0 scrolling=no>could not get %s</iframe>\n"
@@ -860,7 +863,7 @@ efh_message_external(EMFormatHTML *efh, CamelStream *stream, CamelMimePart *part
 		else
 			path = g_strdup_printf("/%s", *name=='/'?name+1:name);
 
-		if (mode && &mode)
+		if (mode && *mode)
 			sprintf(ftype, ";type=%c",  *mode);
 		else
 			ftype[0] = 0;
@@ -967,7 +970,7 @@ emfh_multipart_related_check(struct _EMFormatHTMLJob *job, int cancelled)
 		if (puri->use_count == 0) {
 			d(printf("part '%s' '%s' used '%d'\n", puri->uri?puri->uri:"", puri->cid, puri->use_count));
 			if (puri->func == emfh_write_related) {
-				g_string_printf(((EMFormat *)job->format)->part_id, puri->part_id);
+				g_string_printf(((EMFormat *)job->format)->part_id, "%s", puri->part_id);
 				em_format_part((EMFormat *)job->format, (CamelStream *)job->stream, puri->part);
 			}
 			/* else it was probably added by a previous format this loop */
@@ -989,7 +992,6 @@ efh_multipart_related(EMFormat *emf, CamelStream *stream, CamelMimePart *part, c
 	CamelContentType *content_type;
 	const char *start;
 	int i, nparts, partidlen, displayid = 0;
-	EMFormatPURI *puri;
 	struct _EMFormatHTMLJob *job;
 
 	if (!CAMEL_IS_MULTIPART(mp)) {
@@ -1001,7 +1003,7 @@ efh_multipart_related(EMFormat *emf, CamelStream *stream, CamelMimePart *part, c
 	content_type = camel_mime_part_get_content_type(part);
 	start = camel_content_type_param (content_type, "start");
 	if (start && strlen(start)>2) {
-		int len;
+		gsize len;
 		const char *cid;
 
 		/* strip <>'s */
@@ -1036,9 +1038,8 @@ efh_multipart_related(EMFormat *emf, CamelStream *stream, CamelMimePart *part, c
 		body_part = camel_multipart_get_part(mp, i);
 		if (body_part != display_part) {
 			g_string_append_printf(emf->part_id, "related.%d", i);
-			puri = em_format_add_puri(emf, sizeof(EMFormatPURI), NULL, body_part, emfh_write_related);
+			em_format_add_puri(emf, sizeof(EMFormatPURI), NULL, body_part, emfh_write_related);
 			g_string_truncate(emf->part_id, partidlen);
-			d(printf(" part '%s' '%s' added\n", puri->uri?puri->uri:"", puri->cid));
 		}
 	}
 	
@@ -1077,42 +1078,42 @@ efh_image(EMFormatHTML *efh, CamelStream *stream, CamelMimePart *part, EMFormatH
 }
 
 static EMFormatHandler type_builtin_table[] = {
-	{ "image/gif", (EMFormatFunc)efh_image },
-	{ "image/jpeg", (EMFormatFunc)efh_image },
-	{ "image/png", (EMFormatFunc)efh_image },
-	{ "image/x-png", (EMFormatFunc)efh_image },
-	{ "image/tiff", (EMFormatFunc)efh_image },
-	{ "image/x-bmp", (EMFormatFunc)efh_image },
-	{ "image/bmp", (EMFormatFunc)efh_image },
-	{ "image/svg", (EMFormatFunc)efh_image },
-	{ "image/x-cmu-raster", (EMFormatFunc)efh_image },
-	{ "image/x-ico", (EMFormatFunc)efh_image },
-	{ "image/x-portable-anymap", (EMFormatFunc)efh_image },
-	{ "image/x-portable-bitmap", (EMFormatFunc)efh_image },
-	{ "image/x-portable-graymap", (EMFormatFunc)efh_image },
-	{ "image/x-portable-pixmap", (EMFormatFunc)efh_image },
-	{ "image/x-xpixmap", (EMFormatFunc)efh_image },
-	{ "text/enriched", (EMFormatFunc)efh_text_enriched },
-	{ "text/plain", (EMFormatFunc)efh_text_plain },
-	{ "text/html", (EMFormatFunc)efh_text_html },
-	{ "text/richtext", (EMFormatFunc)efh_text_enriched },
-	{ "text/*", (EMFormatFunc)efh_text_plain },
-	{ "message/external-body", (EMFormatFunc)efh_message_external },
-	{ "message/delivery-status", (EMFormatFunc)efh_message_deliverystatus },
-	{ "multipart/related", (EMFormatFunc)efh_multipart_related },
+	{ "image/gif", (EMFormatFunc)efh_image, 0, NULL },
+	{ "image/jpeg", (EMFormatFunc)efh_image, 0, NULL },
+	{ "image/png", (EMFormatFunc)efh_image, 0, NULL },
+	{ "image/x-png", (EMFormatFunc)efh_image, 0, NULL },
+	{ "image/tiff", (EMFormatFunc)efh_image, 0, NULL },
+	{ "image/x-bmp", (EMFormatFunc)efh_image, 0, NULL },
+	{ "image/bmp", (EMFormatFunc)efh_image, 0, NULL },
+	{ "image/svg", (EMFormatFunc)efh_image, 0, NULL },
+	{ "image/x-cmu-raster", (EMFormatFunc)efh_image, 0, NULL },
+	{ "image/x-ico", (EMFormatFunc)efh_image, 0, NULL },
+	{ "image/x-portable-anymap", (EMFormatFunc)efh_image, 0, NULL },
+	{ "image/x-portable-bitmap", (EMFormatFunc)efh_image, 0, NULL },
+	{ "image/x-portable-graymap", (EMFormatFunc)efh_image, 0, NULL },
+	{ "image/x-portable-pixmap", (EMFormatFunc)efh_image, 0, NULL },
+	{ "image/x-xpixmap", (EMFormatFunc)efh_image, 0, NULL },
+	{ "text/enriched", (EMFormatFunc)efh_text_enriched, 0, NULL },
+	{ "text/plain", (EMFormatFunc)efh_text_plain, 0, NULL },
+	{ "text/html", (EMFormatFunc)efh_text_html, 0, NULL },
+	{ "text/richtext", (EMFormatFunc)efh_text_enriched, 0, NULL },
+	{ "text/*", (EMFormatFunc)efh_text_plain, 0, NULL },
+	{ "message/external-body", (EMFormatFunc)efh_message_external, 0, NULL },
+	{ "message/delivery-status", (EMFormatFunc)efh_message_deliverystatus, 0, NULL },
+	{ "multipart/related", (EMFormatFunc)efh_multipart_related, 0, NULL },
 
 	/* This is where one adds those busted, non-registered types,
 	   that some idiot mailer writers out there decide to pull out
 	   of their proverbials at random. */
 
-	{ "image/jpg", (EMFormatFunc)efh_image },
-	{ "image/pjpeg", (EMFormatFunc)efh_image },
+	{ "image/jpg", (EMFormatFunc)efh_image, 0, NULL },
+	{ "image/pjpeg", (EMFormatFunc)efh_image, 0, NULL },
 };
 
 static void
 efh_builtin_init(EMFormatHTMLClass *efhc)
 {
-	int i;
+	gsize i;
 
 	for (i=0;i<sizeof(type_builtin_table)/sizeof(type_builtin_table[0]);i++)
 		em_format_class_add_handler((EMFormatClass *)efhc, &type_builtin_table[i]);
@@ -1171,9 +1172,9 @@ static void efh_format_do(struct _mail_msg *mm)
 
 	do {
 		/* now dispatch any added tasks ... */
-		g_mutex_lock(m->format->priv->lock);
+		g_mutex_lock(&m->format->priv->lock);
 		while ((job = (struct _EMFormatHTMLJob *)e_dlist_remhead(&m->format->priv->pending_jobs))) {
-			g_mutex_unlock(m->format->priv->lock);
+			g_mutex_unlock(&m->format->priv->lock);
 
 			/* This is an implicit check to see if the gtkhtml has been destroyed */
 			if (!cancelled)
@@ -1196,9 +1197,9 @@ static void efh_format_do(struct _mail_msg *mm)
 				camel_url_free(job->base);
 			g_free(job);
 
-			g_mutex_lock(m->format->priv->lock);
+			g_mutex_lock(&m->format->priv->lock);
 		}
-		g_mutex_unlock(m->format->priv->lock);
+		g_mutex_unlock(&m->format->priv->lock);
 
 		if (m->estream) {
 			/* Closing this base stream can queue more jobs, so we need
@@ -1444,7 +1445,7 @@ efh_format_address (GString *out, struct _camel_header_address *a)
 				
 				g_string_append_printf (out, "%s &lt;", name);
 				/* rfc2368 for mailto syntax and url encoding extras */
-				if ((real = camel_header_encode_phrase (a->name))) {
+				if ((real = camel_header_encode_phrase ((const unsigned char *) a->name))) {
 					mailaddr = g_strdup_printf("%s <%s>", real, a->v.addr);
 					g_free (real);
 					mailto = camel_url_encode (mailaddr, "?=&()");

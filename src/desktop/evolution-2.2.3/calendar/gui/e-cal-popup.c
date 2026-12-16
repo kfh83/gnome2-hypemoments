@@ -38,9 +38,8 @@
 static GObjectClass *ecalp_parent;
 
 static void
-ecalp_init(GObject *o)
+ecalp_init(GTypeInstance *instance, gpointer g_class)
 {
-	/*ECalPopup *eabp = (ECalPopup *)o; */
 }
 
 static void
@@ -55,7 +54,7 @@ ecalp_target_free(EPopup *ep, EPopupTarget *t)
 	switch (t->type) {
 	case E_CAL_POPUP_TARGET_SELECT: {
 		ECalPopupTargetSelect *s = (ECalPopupTargetSelect *)t;
-		int i;
+		guint i;
 
 		for (i=0;i<s->events->len;i++)
 			e_cal_model_free_component_data(s->events->pdata[i]);
@@ -73,8 +72,8 @@ ecalp_target_free(EPopup *ep, EPopupTarget *t)
 }
 
 static void
-ecalp_class_init(GObjectClass *klass)
-{
+ecalp_class_init(gpointer g_class, gpointer class_data){
+	GObjectClass *klass = g_class;
 	klass->finalize = ecalp_finalise;
 	((EPopupClass *)klass)->target_free = ecalp_target_free;
 }
@@ -82,22 +81,26 @@ ecalp_class_init(GObjectClass *klass)
 GType
 e_cal_popup_get_type(void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (type == 0) {
+	if (g_once_init_enter(&type)) {
 		static const GTypeInfo info = {
 			sizeof(ECalPopupClass),
 			NULL, NULL,
-			(GClassInitFunc)ecalp_class_init,
+			ecalp_class_init,
 			NULL, NULL,
 			sizeof(ECalPopup), 0,
-			(GInstanceInitFunc)ecalp_init
+			ecalp_init,
+			NULL
 		};
+		GType gtype;
+
 		ecalp_parent = g_type_class_ref(e_popup_get_type());
-		type = g_type_register_static(e_popup_get_type(), "ECalPopup", &info, 0);
+		gtype = g_type_register_static(e_popup_get_type(), "ECalPopup", &info, 0);
+		g_once_init_leave(&type, gtype);
 	}
 
-	return type;
+	return (GType) type;
 }
 
 ECalPopup *e_cal_popup_new(const char *menuid)
@@ -305,8 +308,8 @@ ecalph_finalise(GObject *o)
 }
 
 static void
-ecalph_class_init(EPluginHookClass *klass)
-{
+ecalph_class_init(gpointer g_class, gpointer class_data){
+	EPluginHookClass *klass = g_class;
 	int i;
 
 	((GObjectClass *)klass)->finalize = ecalph_finalise;
@@ -321,17 +324,19 @@ ecalph_class_init(EPluginHookClass *klass)
 GType
 e_cal_popup_hook_get_type(void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 	
-	if (!type) {
+	if (g_once_init_enter(&type)) {
 		static const GTypeInfo info = {
-			sizeof(ECalPopupHookClass), NULL, NULL, (GClassInitFunc) ecalph_class_init, NULL, NULL,
-			sizeof(ECalPopupHook), 0, (GInstanceInitFunc) NULL,
+			sizeof(ECalPopupHookClass), NULL, NULL, ecalph_class_init, NULL, NULL,
+			sizeof(ECalPopupHook), 0, (GInstanceInitFunc) NULL, NULL
 		};
+		GType gtype;
 
 		ecalph_parent_class = g_type_class_ref(e_popup_hook_get_type());
-		type = g_type_register_static(e_popup_hook_get_type(), "ECalPopupHook", &info, 0);
+		gtype = g_type_register_static(e_popup_hook_get_type(), "ECalPopupHook", &info, 0);
+		g_once_init_leave(&type, gtype);
 	}
 	
-	return type;
+	return (GType) type;
 }

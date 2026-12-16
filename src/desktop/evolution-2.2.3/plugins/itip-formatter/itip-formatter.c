@@ -523,7 +523,6 @@ find_server (FormatItipPObject *pitip, ECalComponent *comp)
 		sources = e_source_group_peek_sources (group);
 		for (m = sources; m; m = m->next) {
 			ESource *source;
-			ECal *ecal;
 			
 			source = m->data;
 			
@@ -548,7 +547,7 @@ find_server (FormatItipPObject *pitip, ECalComponent *comp)
 			fd->count++;
 			d(printf ("Increasing itip formatter search count to %d\n", fd->count));
 
-			ecal = start_calendar_server (pitip, source, pitip->type, find_cal_opened_cb, fd);
+			start_calendar_server (pitip, source, pitip->type, find_cal_opened_cb, fd);
 		}		
 	}
 }
@@ -588,7 +587,7 @@ find_attendee (icalcomponent *ical_comp, const char *address)
 
 		text = g_strdup (itip_strip_mailto (attendee));
 		text = g_strstrip (text);
-		if (!g_strcasecmp (address, text)) {
+		if (!g_ascii_strcasecmp (address, text)) {
 			g_free (text);
 			break;
 		}
@@ -961,7 +960,7 @@ extract_itip_data (FormatItipPObject *pitip, GtkContainer *container)
 	mem = camel_stream_mem_new ();
 	camel_data_wrapper_decode_to_stream (content, mem);
 
-	pitip->vcalendar = g_strndup (((CamelStreamMem *) mem)->buffer->data, ((CamelStreamMem *) mem)->buffer->len);
+	pitip->vcalendar = g_strndup ((const char*) ((CamelStreamMem *) mem)->buffer->data, ((CamelStreamMem *) mem)->buffer->len);
 
 	camel_object_unref (mem);	
 
@@ -1201,7 +1200,6 @@ view_response_cb (GtkWidget *widget, ItipViewResponse response, gpointer data)
 
         if (itip_view_get_rsvp (ITIP_VIEW (pitip->view)) && status) {
                 ECalComponent *comp = NULL;
-                ECalComponentVType vtype;
                 icalcomponent *ical_comp;
                 icalproperty *prop;
                 icalvalue *value;
@@ -1213,8 +1211,6 @@ view_response_cb (GtkWidget *widget, ItipViewResponse response, gpointer data)
                 if (comp == NULL)
                         return;
 		
-                vtype = e_cal_component_get_vtype (comp);
-
                 if (pitip->my_address == NULL)
                         find_my_address (pitip, pitip->ical_comp, NULL);
                 g_assert (pitip->my_address != NULL);
@@ -1240,9 +1236,9 @@ view_response_cb (GtkWidget *widget, ItipViewResponse response, gpointer data)
 			
 			/* We do this to ensure there is at most one
 			 * attendee in the response */
-                        if (found || g_strcasecmp (pitip->my_address, text))
+                        if (found || g_ascii_strcasecmp (pitip->my_address, text))
                                 list = g_slist_prepend (list, prop);
-			else if (!g_strcasecmp (pitip->my_address, text))
+			else if (!g_ascii_strcasecmp (pitip->my_address, text))
 				found = TRUE;
                         g_free (text);			
                 }
@@ -1737,7 +1733,7 @@ itip_formatter_page_factory (EPlugin *ep, EConfigHookItemFactoryData *hook_data)
 	initialize_selection (E_SOURCE_SELECTOR (ess), source_list);
 	
 	g_signal_connect (ess, "selection_changed", G_CALLBACK (source_selection_changed), source_list);
-	g_object_weak_ref (G_OBJECT (page), (GWeakNotify) g_object_unref, source_list);
+	g_object_set_data_full (G_OBJECT (page), "itip-source-list", source_list, g_object_unref);
 
 	gtk_widget_show_all (page);
 

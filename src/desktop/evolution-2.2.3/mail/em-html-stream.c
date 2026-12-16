@@ -34,7 +34,7 @@
 #define d(x) 
 
 static void em_html_stream_class_init (EMHTMLStreamClass *klass);
-static void em_html_stream_init (CamelObject *object);
+static void em_html_stream_init (CamelObject *object, CamelObjectClass *klass);
 static void em_html_stream_finalize (CamelObject *object);
 
 static ssize_t emhs_sync_write(CamelStream *stream, const char *buffer, size_t n);
@@ -72,7 +72,7 @@ em_html_stream_class_init (EMHTMLStreamClass *klass)
 }
 
 static void
-em_html_stream_init (CamelObject *object)
+em_html_stream_init (CamelObject *object, CamelObjectClass *klass)
 {
 	/*EMHTMLStream *emhs = (EMHTMLStream *)object;*/
 }

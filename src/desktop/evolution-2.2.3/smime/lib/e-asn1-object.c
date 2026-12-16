@@ -93,8 +93,7 @@ e_asn1_object_dispose (GObject *object)
 		if (obj->priv->value)
 			g_free (obj->priv->value);
 
-		g_list_foreach (obj->priv->children, (GFunc)g_object_unref, NULL);
-		g_list_free (obj->priv->children);
+		g_list_free_full (obj->priv->children, g_object_unref);
 
 		g_free (obj->priv);
 		obj->priv = NULL;
@@ -102,8 +101,9 @@ e_asn1_object_dispose (GObject *object)
 }
 
 static void
-e_asn1_object_class_init (EASN1ObjectClass *klass)
+e_asn1_object_class_init (gpointer g_class, gpointer class_data)
 {
+	EASN1ObjectClass *klass = g_class;
 	GObjectClass *object_class;
 
 	object_class = G_OBJECT_CLASS(klass);
@@ -114,8 +114,9 @@ e_asn1_object_class_init (EASN1ObjectClass *klass)
 }
 
 static void
-e_asn1_object_init (EASN1Object *asn1)
+e_asn1_object_init (GTypeInstance *instance, gpointer g_class)
 {
+	EASN1Object *asn1 = (EASN1Object *) instance;
 	asn1->priv = g_new0 (EASN1ObjectPrivate, 1);
 
 	asn1->priv->valid_container = TRUE;
@@ -131,12 +132,13 @@ e_asn1_object_get_type (void)
 			sizeof (EASN1ObjectClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) e_asn1_object_class_init,
+			e_asn1_object_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (EASN1Object),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) e_asn1_object_init,
+			e_asn1_object_init,
+			NULL
 		};
 
 		asn1_object_type = g_type_register_static (PARENT_TYPE, "EASN1Object", &asn1_object_info, 0);
@@ -254,7 +256,7 @@ build_from_der (EASN1Object *parent, char *data, char *end)
 			return FALSE;
 		}
 		data++;
-		len = get_der_item_length (data, end, &bytesUsed, &indefinite);
+		len = get_der_item_length ((unsigned char *) data, (unsigned char *) end, &bytesUsed, &indefinite);
 		data += bytesUsed;
 		if ((len < 0) || ((data+len) > end))
 			return FALSE;
@@ -352,8 +354,10 @@ GList*
 e_asn1_object_get_children (EASN1Object *obj)
 {
 	GList *children = g_list_copy (obj->priv->children);
+	GList *l;
 
-	g_list_foreach (children, (GFunc)g_object_ref, NULL);
+	for (l = children; l; l = l->next)
+		g_object_ref (l->data);
 
 	return children;
 }

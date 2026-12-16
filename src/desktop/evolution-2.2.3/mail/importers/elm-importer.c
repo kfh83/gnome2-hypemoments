@@ -65,7 +65,7 @@ typedef struct {
 
 	GHashTable *prefs;
 
-	GMutex *status_lock;
+	GMutex status_lock;
 	char *status_what;
 	int status_pc;
 	int status_timeout_id;
@@ -315,11 +315,11 @@ elm_status(CamelOperation *op, const char *what, int pc, void *data)
 	else if (pc == CAMEL_OPERATION_END)
 		pc = 100;
 
-	g_mutex_lock(importer->status_lock);
+	g_mutex_lock(&importer->status_lock);
 	g_free(importer->status_what);
 	importer->status_what = g_strdup(what);
 	importer->status_pc = pc;
-	g_mutex_unlock(importer->status_lock);
+	g_mutex_unlock(&importer->status_lock);
 }
 
 static gboolean
@@ -332,11 +332,11 @@ elm_status_timeout(void *data)
 	if (!importer->status_what)
 		return TRUE;
 
-	g_mutex_lock(importer->status_lock);
+	g_mutex_lock(&importer->status_lock);
 	what = importer->status_what;
 	importer->status_what = NULL;
 	pc = importer->status_pc;
-	g_mutex_unlock(importer->status_lock);
+	g_mutex_unlock(&importer->status_lock);
 
 	gtk_progress_bar_set_fraction((GtkProgressBar *)importer->progressbar, (gfloat)(pc/100.0));
 	gtk_progress_bar_set_text((GtkProgressBar *)importer->progressbar, what);
@@ -385,7 +385,7 @@ elm_destroy_cb (ElmImporter *importer, GtkObject *object)
 	if (importer->status_timeout_id)
 		g_source_remove(importer->status_timeout_id);
 	g_free(importer->status_what);
-	g_mutex_free(importer->status_lock);
+	g_mutex_clear(&importer->status_lock);
 
 	if (importer->dialog)
 		gtk_widget_destroy(importer->dialog);
@@ -437,7 +437,7 @@ elm_intelligent_importer_new(void)
 			   "Would you like to import them into Evolution?");
 
 	elm = g_new0 (ElmImporter, 1);
-	elm->status_lock = g_mutex_new();
+	g_mutex_init(&elm->status_lock);
 	elm_restore_settings (elm);
 	importer = evolution_intelligent_importer_new (elm_can_import,
 						       elm_create_structure,

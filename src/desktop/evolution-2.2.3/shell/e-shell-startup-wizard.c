@@ -143,7 +143,7 @@ start_wizard (void)
 	CORBA_Environment ev;
 	GNOME_Evolution_Wizard wizard;
 	char *query;
-	int i;
+	guint i;
 
 	CORBA_exception_init (&ev);
 	query = g_strdup_printf ("repo_ids.has ('IDL:GNOME/Evolution/StartupWizard:%s')", BASE_VERSION);
@@ -222,7 +222,7 @@ next_func (GnomeDruidPage *page,
 	   SWData *data)
 {
 	CORBA_Environment ev;
-	int pagenum;
+	guint pagenum;
 
 	CORBA_exception_init (&ev);
 	pagenum = page_to_num (page);
@@ -523,7 +523,7 @@ get_intelligent_importers (void)
 	GList *iids_ret = NULL;
 	CORBA_Environment ev;
 	char *query;
-	int i;
+	guint i;
 
 	CORBA_exception_init (&ev);
 	query = g_strdup_printf ("repo_ids.has ('IDL:GNOME/Evolution/IntelligentImporter:%s')", BASE_VERSION);
@@ -802,7 +802,7 @@ key_press_event_callback (GtkWidget   *widget,
 							 GTK_DIALOG_MODAL,
 							 GTK_MESSAGE_WARNING,
 							 GTK_BUTTONS_NONE,
-							 confirmations);
+							 "%s", confirmations);
 
 		gtk_dialog_add_button (GTK_DIALOG (confirm_dialog), GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL);
 		gtk_dialog_add_button (GTK_DIALOG (confirm_dialog), GTK_STOCK_QUIT, GTK_RESPONSE_OK);
@@ -827,15 +827,14 @@ e_shell_startup_wizard_create (void)
 	SWData *data;
 	GSList *accounts;
 	GtkWidget *page;
-	int i;
+	guint i;
 
 	client = gconf_client_get_default ();
 	accounts = gconf_client_get_list (client, "/apps/evolution/mail/accounts", GCONF_VALUE_STRING, NULL);
 	g_object_unref (client);
 
 	if (accounts != NULL) {
-		g_slist_foreach (accounts, (GFunc) g_free, NULL);
-		g_slist_free (accounts);
+		g_slist_free_full (accounts, g_free);
 		return TRUE;
 	}
 

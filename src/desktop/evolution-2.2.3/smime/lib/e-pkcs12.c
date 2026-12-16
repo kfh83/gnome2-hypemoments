@@ -118,8 +118,9 @@ e_pkcs12_dispose (GObject *object)
 }
 
 static void
-e_pkcs12_class_init (EPKCS12Class *klass)
+e_pkcs12_class_init (gpointer g_class, gpointer class_data)
 {
+	EPKCS12Class *klass = g_class;
 	GObjectClass *object_class;
 
 	object_class = G_OBJECT_CLASS(klass);
@@ -130,8 +131,9 @@ e_pkcs12_class_init (EPKCS12Class *klass)
 }
 
 static void
-e_pkcs12_init (EPKCS12 *ec)
+e_pkcs12_init (GTypeInstance *instance, gpointer g_class)
 {
+	EPKCS12 *ec = (EPKCS12 *) instance;
 	ec->priv = g_new0 (EPKCS12Private, 1);
 }
 
@@ -145,12 +147,13 @@ e_pkcs12_get_type (void)
 			sizeof (EPKCS12Class),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) e_pkcs12_class_init,
+			e_pkcs12_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (EPKCS12),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) e_pkcs12_init,
+			e_pkcs12_init,
+			NULL
 		};
 
 		pkcs12_type = g_type_register_static (PARENT_TYPE, "EPKCS12", &pkcs12_info, 0);
@@ -229,7 +232,7 @@ prompt_for_password (char *title, char *prompt, SECItem *pwd)
 		
 		SECITEM_AllocItem(NULL, pwd, sizeof (gunichar2) * (len + 1));
 		
-		outptr =  pwd->data;
+		outptr = (char *) pwd->data;
 		while (inptr && (c = (gunichar2) (g_utf8_get_char (inptr) & 0xffff))) {
 			inptr = g_utf8_next_char (inptr);
 			c = GUINT16_TO_BE (c);
@@ -412,7 +415,7 @@ nickname_collision(SECItem *oldNick, PRBool *cancel, void *wincx)
 
 	new_nick = PR_Malloc (sizeof (SECItem));
 	new_nick->type = siAsciiString;
-	new_nick->data = nickname;
+	new_nick->data = (unsigned char *) nickname;
 	new_nick->len  = strlen((char*)new_nick->data);
 	return new_nick;
 }

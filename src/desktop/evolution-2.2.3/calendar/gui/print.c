@@ -269,15 +269,15 @@ get_font_for_size (double h, GnomeFontWeight weight, gboolean italic)
 
 	/* This function is broken in gnome-print (it doesn't find a suitable face).
 	 * face = gnome_font_face_find_closest_from_weight_slant (DEFAULT_FONT, weight, italic); */
-	face = gnome_font_face_find (font_name);
+	face = gnome_font_face_find ((const guchar *) font_name);
 
 	asc = gnome_font_face_get_ascender (face);
-	desc = abs (gnome_font_face_get_descender (face));
+	desc = fabs (gnome_font_face_get_descender (face));
 	size = h * 1000 / (asc + desc);
 
 	/* This function is broken in gnome-print (it doesn't find a suitable font).
 	 * font = gnome_font_find_closest_from_weight_slant (DEFAULT_FONT, weight, italic, size); */
-	font = gnome_font_find_closest (font_name, size);
+	font = gnome_font_find_closest ((const guchar *) font_name, size);
 
 	g_object_unref (face);
 	if (italic)
@@ -428,7 +428,7 @@ print_text(GnomePrintContext *pc, GnomeFont *font, const char *text,
 	gnome_print_moveto (pc, x, y);
 	gnome_print_setfont (pc, font);
 	gnome_print_setrgbcolor (pc, 0, 0, 0);
-	gnome_print_show (pc, text);
+	gnome_print_show (pc, (const guchar *) text);
 
 	gnome_print_grestore (pc);
 }
@@ -559,7 +559,6 @@ print_month_small (GnomePrintContext *pc, GnomeCalendar *gcal, time_t month,
 		   int bordertitle)
 {
 	icaltimezone *zone = calendar_config_get_icaltimezone ();
-	ECal *client;
 	GnomeFont *font, *font_bold, *font_normal;
 	time_t now, next;
 	int x, y;
@@ -567,7 +566,7 @@ print_month_small (GnomePrintContext *pc, GnomeCalendar *gcal, time_t month,
 	int day, weekday, week_start_day;
 	char buf[100];
 	struct tm tm;
-	double font_size, max_font_size;
+	double font_size;
 	double header_size, col_width, row_height, text_xpad, w;
 	double cell_top, cell_bottom, cell_left, cell_right, text_right;
 	char *daynames[] = { N_("Su"), N_("Mo"), N_("Tu"), N_("We"),
@@ -587,8 +586,6 @@ print_month_small (GnomePrintContext *pc, GnomeCalendar *gcal, time_t month,
 
 	top -= header_size;
 
-	client = gnome_calendar_get_default_client (gcal);
-
 	col_width = (right - left) / 7;
 
 	/* The top row with the day abbreviations gets an extra bit of
@@ -597,13 +594,6 @@ print_month_small (GnomePrintContext *pc, GnomeCalendar *gcal, time_t month,
 
 	/* First we need to calculate a reasonable font size. We start with a
 	   rough guess of just under the height of each row. */
-	font_size = row_height;
-
-	/* Check that it isn't going to be too wide. The characters are about
-	   twice as high as they are wide, but we need to fit two characters
-	   into each cell, so we don't want to go over col_width. */
-	max_font_size = col_width * 0.65;
-
 	font_size = row_height;
 
 	/* get month days */
@@ -752,7 +742,7 @@ bound_text(GnomePrintContext *pc, GnomeFont *font, const char *text,
 			c=*wordstart;
 			*wordstart=0;
 			gnome_print_moveto(pc, left, top);
-			gnome_print_show(pc, outbuffer);
+			gnome_print_show(pc, (const guchar *) outbuffer);
 			*wordstart=c;
 			memcpy(outbuffer, wordstart, o-wordstart);
 			width = gnome_font_get_width_utf8_sized(font, outbuffer, o-wordstart);
@@ -775,7 +765,7 @@ bound_text(GnomePrintContext *pc, GnomeFont *font, const char *text,
 	if (dump==0) {
 		*o=0;
 		gnome_print_moveto(pc, left, top);
-		gnome_print_show(pc, outbuffer);
+		gnome_print_show(pc, (const guchar *) outbuffer);
 		top -= gnome_font_get_size (font);
 	}
 	g_free(outbuffer);
@@ -971,7 +961,7 @@ static void
 free_event_array (GArray *array)
 {
 	EDayViewEvent *event;
-	gint event_num;
+	guint event_num;
 
 	for (event_num = 0; event_num < array->len; event_num++) {
 		event = &g_array_index (array, EDayViewEvent, event_num);
@@ -1156,7 +1146,8 @@ print_day_details (GnomePrintContext *pc, GnomeCalendar *gcal, time_t whence,
 	GnomeFont *font;
 	time_t start, end;
 	struct pdinfo pdi;
-	gint rows_in_top_display, i;
+	gint rows_in_top_display;
+	guint i;
 	double font_size, max_font_size;
 	ECalModel *model = gnome_calendar_get_calendar_model (gcal);
 
@@ -1580,7 +1571,8 @@ print_week_summary (GnomePrintContext *pc, GnomeCalendar *gcal,
 	EWeekViewEvent *event;
 	struct psinfo psi;
 	time_t day_start;
-	gint rows_per_day[E_WEEK_VIEW_MAX_WEEKS * 7], day, event_num;
+	gint rows_per_day[E_WEEK_VIEW_MAX_WEEKS * 7], day;
+	guint event_num;
 	GArray *spans;
 	GnomeFont *font;
 	double cell_width, cell_height;
@@ -1798,7 +1790,6 @@ print_todo_details (GnomePrintContext *pc, GnomeCalendar *gcal,
 		    time_t start, time_t end,
 		    double left, double right, double top, double bottom)
 {
-	ECal *client;
 	GnomeFont *font_summary;
 	double y, yend, x, xend;
 	struct icaltimetype *tt;
@@ -1812,7 +1803,6 @@ print_todo_details (GnomePrintContext *pc, GnomeCalendar *gcal,
 	task_pad = gnome_calendar_get_task_pad (gcal);
 	table = e_calendar_table_get_table (task_pad);
 	model = e_calendar_table_get_model (task_pad);
-	client = e_cal_model_get_default_client (model);
 
 	font_summary = get_font_for_size (10, GNOME_FONT_BOOK, FALSE);
 
@@ -2476,7 +2466,7 @@ print_calendar (GnomeCalendar *gcal, gboolean preview, time_t date,
 	GnomePrintJob *gpm;
 	GnomePrintContext *pc;
 	double l, r, t, b;
-	char *old_orientation;
+	guchar *old_orientation;
 	
 	g_return_if_fail (gcal != NULL);
 	g_return_if_fail (GNOME_IS_CALENDAR (gcal));
@@ -2484,14 +2474,14 @@ print_calendar (GnomeCalendar *gcal, gboolean preview, time_t date,
 	print_config = e_print_load_config ();
 
 	/* Don't save the orientation if we guessed it to be nice to the user */
-	old_orientation = gnome_print_config_get (print_config, GNOME_PRINT_KEY_PAGE_ORIENTATION);
+	old_orientation = gnome_print_config_get (print_config, (const guchar *) GNOME_PRINT_KEY_PAGE_ORIENTATION);
 	if (default_view == PRINT_VIEW_MONTH) {
-		if (old_orientation && !strcmp (old_orientation, "R90")) {
+		if (old_orientation && !strcmp ((const char *) old_orientation, "R90")) {
 			g_free (old_orientation);
 			old_orientation = NULL;
 		}
 		    
-		gnome_print_config_set (print_config, GNOME_PRINT_KEY_PAGE_ORIENTATION, "R90");
+		gnome_print_config_set (print_config, (const guchar *) GNOME_PRINT_KEY_PAGE_ORIENTATION, (const guchar *) "R90");
 	}
 
 	if (!preview) {
@@ -2575,7 +2565,7 @@ print_calendar (GnomeCalendar *gcal, gboolean preview, time_t date,
 	if (preview) {
 		GtkWidget *gpmp;
 
-		gpmp = gnome_print_job_preview_new (gpm, _("Print Preview"));
+		gpmp = gnome_print_job_preview_new (gpm, (const guchar *) _("Print Preview"));
 		gtk_widget_show (gpmp);
 	} else {
 		gnome_print_job_print (gpm);
@@ -2583,7 +2573,7 @@ print_calendar (GnomeCalendar *gcal, gboolean preview, time_t date,
 
 	/* Don't save the orientation if we guessed it to be nice to the user */
 	if (old_orientation) {
-		gnome_print_config_set (print_config, GNOME_PRINT_KEY_PAGE_ORIENTATION, old_orientation);
+		gnome_print_config_set (print_config, (const guchar *) GNOME_PRINT_KEY_PAGE_ORIENTATION, old_orientation);
 		
 		e_print_save_config (print_config);
 		g_free (old_orientation);
@@ -2663,7 +2653,7 @@ print_comp (ECalComponent *comp, ECal *client, gboolean preview)
 	if (preview) {
 		GtkWidget *gpmp;
 
-		gpmp = gnome_print_job_preview_new (gpm, _("Print Preview"));
+		gpmp = gnome_print_job_preview_new (gpm, (const guchar *) _("Print Preview"));
 		gtk_widget_show (gpmp);
 	} else {
 		gnome_print_job_print (gpm);
@@ -2680,7 +2670,7 @@ print_title (GnomePrintContext *pc, const char *title,
 	GnomeFont *font;
 	double w, x, y;
 
-	font = gnome_font_find_closest ("Sans Bold", 18);
+	font = gnome_font_find_closest ((const guchar *) "Sans Bold", 18);
 
 	w = gnome_font_get_width_utf8 (font, title);
 
@@ -2690,7 +2680,7 @@ print_title (GnomePrintContext *pc, const char *title,
 	gnome_print_moveto (pc, x, y);
 	gnome_print_setfont (pc, font);
 	gnome_print_setrgbcolor (pc, 0, 0, 0);
-	gnome_print_show (pc, title);
+	gnome_print_show (pc, (const guchar *) title);
 
 	g_object_unref (font);
 }
@@ -2770,7 +2760,7 @@ print_table (ETable *etable, const char *dialog_title, const char *print_header,
 	bottom_margin = b;
 
 	do {
-		gnome_print_beginpage (pc, "Tasks");
+		gnome_print_beginpage (pc, (const guchar *) "Tasks");
 		gnome_print_gsave (pc);
 
 		gnome_print_translate (pc, left_margin, bottom_margin);
@@ -2789,7 +2779,7 @@ print_table (ETable *etable, const char *dialog_title, const char *print_header,
 
 	if (preview) {
 		GtkWidget *gpmp;
-		gpmp = gnome_print_job_preview_new (gpm, _("Print Preview"));
+		gpmp = gnome_print_job_preview_new (gpm, (const guchar *) _("Print Preview"));
 		gtk_widget_show (gpmp);
 	} else {
 		gnome_print_job_print (gpm);

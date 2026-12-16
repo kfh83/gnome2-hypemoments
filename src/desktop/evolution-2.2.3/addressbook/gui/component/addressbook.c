@@ -224,7 +224,7 @@ addressbook_authenticate (EBook *book, gboolean previous_failure, ESource *sourc
 			cb (book, E_BOOK_ERROR_CANCELLED, closure);
 	}
 
-	g_free (uri);
+	g_free (stripped_uri);
 }
 
 
@@ -257,7 +257,7 @@ load_source_cb (EBook *book, EBookStatus status, gpointer closure)
 
 		auth = e_source_get_property (load_source_data->source, "auth");
 		if (auth && strcmp (auth, "none")) {
-			g_signal_connect (book, "auth_required", auth_required_cb, NULL);
+			g_signal_connect (book, "auth_required", G_CALLBACK (auth_required_cb), NULL);
 			
 			if (e_book_is_online (book)) {
 				addressbook_authenticate (book, FALSE, load_source_data->source,

@@ -39,9 +39,9 @@
 
 static GType column_types [E_ALARM_LIST_NUM_COLUMNS];
 
-static void         e_alarm_list_init            (EAlarmList         *file_list);
-static void         e_alarm_list_class_init      (EAlarmListClass    *class);
-static void         e_alarm_list_tree_model_init (GtkTreeModelIface  *iface);
+static void         e_alarm_list_init            (GTypeInstance *instance, gpointer g_class);
+static void         e_alarm_list_class_init      (gpointer g_class, gpointer class_data);
+static void         e_alarm_list_tree_model_init (gpointer g_iface, gpointer iface_data);
 static void         e_alarm_list_finalize        (GObject            *object);
 static guint        e_alarm_list_get_flags       (GtkTreeModel       *tree_model);
 static gint         e_alarm_list_get_n_columns   (GtkTreeModel       *tree_model);
@@ -78,44 +78,48 @@ static GObjectClass *parent_class = NULL;
 GtkType
 e_alarm_list_get_type (void)
 {
-	static GType alarm_list_type = 0;
+	static gsize alarm_list_type = 0;
 
-	if (!alarm_list_type) {
+	if (g_once_init_enter (&alarm_list_type)) {
 		static const GTypeInfo alarm_list_info =
 		{
 			sizeof (EAlarmListClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) e_alarm_list_class_init,
+			e_alarm_list_class_init,
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (EAlarmList),
 			0,
-			(GInstanceInitFunc) e_alarm_list_init,
+			e_alarm_list_init,
+			NULL
 		};
 
 		static const GInterfaceInfo tree_model_info =
 		{
-			(GInterfaceInitFunc) e_alarm_list_tree_model_init,
+			e_alarm_list_tree_model_init,
 			NULL,
 			NULL
 		};
 
+		GType type;
+
 		column_types [E_ALARM_LIST_COLUMN_DESCRIPTION] = G_TYPE_STRING;
 
-		alarm_list_type = g_type_register_static (G_TYPE_OBJECT, "EAlarmList",
-							  &alarm_list_info, 0);
-		g_type_add_interface_static (alarm_list_type,
+		type = g_type_register_static (G_TYPE_OBJECT, "EAlarmList",
+					       &alarm_list_info, 0);
+		g_type_add_interface_static (type,
 					     GTK_TYPE_TREE_MODEL,
 					     &tree_model_info);
+		g_once_init_leave (&alarm_list_type, type);
 	}
 
-	return alarm_list_type;
+	return (GtkType) alarm_list_type;
 }
 
 static void
-e_alarm_list_class_init (EAlarmListClass *class)
-{
+e_alarm_list_class_init (gpointer g_class, gpointer class_data){
+	EAlarmListClass *class = g_class;
 	GObjectClass *object_class;
 
 	parent_class = g_type_class_peek_parent (class);
@@ -125,8 +129,8 @@ e_alarm_list_class_init (EAlarmListClass *class)
 }
 
 static void
-e_alarm_list_tree_model_init (GtkTreeModelIface *iface)
-{
+e_alarm_list_tree_model_init (gpointer g_iface, gpointer iface_data){
+	GtkTreeModelIface *iface = g_iface;
 	iface->get_flags = e_alarm_list_get_flags;
 	iface->get_n_columns = e_alarm_list_get_n_columns;
 	iface->get_column_type = e_alarm_list_get_column_type;
@@ -142,8 +146,8 @@ e_alarm_list_tree_model_init (GtkTreeModelIface *iface)
 }
 
 static void
-e_alarm_list_init (EAlarmList *alarm_list)
-{
+e_alarm_list_init (GTypeInstance *instance, gpointer g_class){
+	EAlarmList *alarm_list = (EAlarmList *) instance;
 	alarm_list->stamp         = g_random_int ();
 	alarm_list->columns_dirty = FALSE;
 	alarm_list->list          = NULL;
@@ -392,27 +396,27 @@ get_alarm_duration_string (struct icaldurationtype *duration)
 	have_something = FALSE;
 
 	if (duration->days >= 1) {
-		g_string_sprintf (string, ngettext("%d day", "%d days", duration->days), duration->days);
+		g_string_printf (string, ngettext("%d day", "%d days", duration->days), duration->days);
 		have_something = TRUE;
 	}
 
 	if (duration->weeks >= 1) {
-		g_string_sprintf (string, ngettext("%d week","%d weeks", duration->weeks), duration->weeks);
+		g_string_printf (string, ngettext("%d week","%d weeks", duration->weeks), duration->weeks);
 		have_something = TRUE;
 	}
 
 	if (duration->hours >= 1) {
-		g_string_sprintf (string, ngettext("%d hour", "%d hours", duration->hours), duration->hours);
+		g_string_printf (string, ngettext("%d hour", "%d hours", duration->hours), duration->hours);
 		have_something = TRUE;
 	}
 
 	if (duration->minutes >= 1) {
-		g_string_sprintf (string, ngettext("%d minute", "%d minutes", duration->minutes), duration->minutes);
+		g_string_printf (string, ngettext("%d minute", "%d minutes", duration->minutes), duration->minutes);
 		have_something = TRUE;
 	}
 
 	if (duration->seconds >= 1) {
-		g_string_sprintf (string, ngettext("%d second", "%d seconds", duration->seconds), duration->seconds);
+		g_string_printf (string, ngettext("%d second", "%d seconds", duration->seconds), duration->seconds);
 		have_something = TRUE;
 	}
 

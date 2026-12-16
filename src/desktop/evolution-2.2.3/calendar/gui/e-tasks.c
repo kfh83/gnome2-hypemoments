@@ -38,6 +38,7 @@
 #include "e-util/e-config-listener.h"
 #include "e-util/e-time-utils.h"
 #include "shell/e-user-creatable-items-handler.h"
+#include <libedataserver/e-categories.h>
 #include <libedataserver/e-url.h>
 #include <libecal/e-cal-time-util.h>
 #include "widgets/menus/gal-view-menus.h"
@@ -391,7 +392,7 @@ table_drag_data_get (ETable             *table,
 			comp_str = icalcomponent_as_ical_string (vcal);
 			if (comp_str) {
 				gtk_selection_data_set (selection_data, selection_data->target,
-							8, comp_str, strlen (comp_str));
+							8, (const guchar *) comp_str, strlen (comp_str));
 			}
 			icalcomponent_free (vcal);
 		}
@@ -607,7 +608,7 @@ config_categories_changed_cb (EConfigListener *config_listener, const char *key,
 		cat_list = g_list_remove (cat_list, cat_list->data);
 	}
 
-	cal_search_bar_set_categories (priv->search_bar, cat_array);
+	cal_search_bar_set_categories (CAL_SEARCH_BAR (priv->search_bar), cat_array);
 
 	g_ptr_array_free (cat_array, TRUE);
 }
@@ -752,12 +753,10 @@ static void
 backend_error_cb (ECal *client, const char *message, gpointer data)
 {
 	ETasks *tasks;
-	ETasksPrivate *priv;
 	char *errmsg;
 	char *urinopwd;
 
 	tasks = E_TASKS (data);
-	priv = tasks->priv;
 
 	urinopwd = get_uri_without_password (e_cal_get_uri (client));
 	errmsg = g_strdup_printf (_("Error on %s:\n %s"), urinopwd, message);
@@ -888,10 +887,6 @@ typedef void (*open_func) (ECal *, ECalendarStatus, ETasks *);
 static gboolean
 open_ecal (ETasks *tasks, ECal *cal, gboolean only_if_exists, open_func of)
 {
-	ETasksPrivate *priv;
-
-	priv = tasks->priv;
-	
 	set_status_message (tasks, _("Opening tasks at %s"), e_cal_get_uri (cal));
 
 	g_signal_connect (G_OBJECT (cal), "cal_opened", G_CALLBACK (of), tasks);
@@ -1160,8 +1155,7 @@ e_tasks_delete_completed (ETasks *tasks)
 			e_cal_remove_object (client, icalcomponent_get_uid (m->data), NULL);
 		}
 
-		g_list_foreach (objects, (GFunc) icalcomponent_free, NULL);
-		g_list_free (objects);
+		g_list_free_full (objects, (GDestroyNotify) icalcomponent_free);
 	}
 
 	set_status_message (tasks, NULL);

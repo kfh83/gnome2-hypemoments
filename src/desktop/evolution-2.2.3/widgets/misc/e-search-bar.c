@@ -106,14 +106,13 @@ verb_name_from_id (int id)
 static void
 clear_search (ESearchBar *esb)
 {
-	int item_row;
 	GtkWidget *widget;
 	ESearchBarSubitem *subitems;
 
 	e_search_bar_set_text (esb, "");
 	e_search_bar_set_item_id (esb, 0);
 
-	item_row = find_id (esb->option_menu, 0, "EsbChoiceId", &widget);
+	find_id (esb->option_menu, 0, "EsbChoiceId", &widget);
 
 	subitems = g_object_get_data (G_OBJECT (widget), "EsbChoiceSubitems");
 	activate_by_subitems (esb, 0, subitems);
@@ -761,7 +760,7 @@ impl_get_property (GObject *object, guint prop_id, GValue *value, GParamSpec *ps
 		break;
 
 	case PROP_TEXT:
-		g_value_set_string_take_ownership (value, e_search_bar_get_text (esb));
+		g_value_take_string (value, e_search_bar_get_text (esb));
 		break;
 
 	default:
@@ -831,8 +830,9 @@ impl_dispose (GObject *object)
 
 
 static void
-class_init (ESearchBarClass *klass)
+class_init (gpointer g_class, gpointer class_data)
 {
+	ESearchBarClass *klass = g_class;
 	GObjectClass *object_class;
 	
 	object_class = G_OBJECT_CLASS (klass);
@@ -896,8 +896,9 @@ class_init (ESearchBarClass *klass)
 }
 
 static void
-init (ESearchBar *esb)
+init (GTypeInstance *instance, gpointer g_class)
 {
+	ESearchBar *esb = (ESearchBar *) instance;
 	esb->ui_component     = NULL;
 	esb->menu_items       = NULL;
 
@@ -1103,12 +1104,13 @@ e_search_bar_get_type (void)
 			sizeof (ESearchBarClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) class_init,
+			class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (ESearchBar),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) init,
+			init,
+			NULL
 		};
 
 		type = g_type_register_static (gtk_hbox_get_type (), "ESearchBar", &info, 0);

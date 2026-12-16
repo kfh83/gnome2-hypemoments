@@ -33,8 +33,8 @@
 #include <gal/widgets/e-canvas-utils.h>
 #include <gdk/gdkkeysyms.h>
 
-static void e_minicard_label_init		(EMinicardLabel		 *card);
-static void e_minicard_label_class_init	(EMinicardLabelClass	 *klass);
+static void e_minicard_label_init		(GTypeInstance *instance, gpointer g_class);
+static void e_minicard_label_class_init	(gpointer g_class, gpointer class_data);
 static void e_minicard_label_set_property  (GObject *object, guint prop_id, const GValue *value, GParamSpec *pspec);
 static void e_minicard_label_get_property  (GObject *object, guint prop_id, GValue *value, GParamSpec *pspec);
 static gboolean e_minicard_label_event (GnomeCanvasItem *item, GdkEvent *event);
@@ -72,30 +72,33 @@ static guint e_minicard_label_signals [LAST_SIGNAL] = {0, };
 GType
 e_minicard_label_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info =  {
 			sizeof (EMinicardLabelClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) e_minicard_label_class_init,
+			e_minicard_label_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (EMinicardLabel),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) e_minicard_label_init,
+			e_minicard_label_init,
+			NULL
 		};
 
-		type = g_type_register_static (gnome_canvas_group_get_type (), "EMinicardLabel", &info, 0);
+		GType gtype = g_type_register_static (gnome_canvas_group_get_type (), "EMinicardLabel", &info, 0);
+		g_once_init_leave (&type, gtype);
 	}
 
 	return type;
 }
 
 static void
-e_minicard_label_class_init (EMinicardLabelClass *klass)
+e_minicard_label_class_init (gpointer g_class, gpointer class_data)
 {
+	EMinicardLabelClass *klass = g_class;
 	GObjectClass *object_class;
 	GnomeCanvasItemClass *item_class;
 
@@ -183,8 +186,9 @@ e_minicard_label_class_init (EMinicardLabelClass *klass)
 }
 
 static void
-e_minicard_label_init (EMinicardLabel *minicard_label)
+e_minicard_label_init (GTypeInstance *instance, gpointer g_class)
 {
+  EMinicardLabel *minicard_label = E_MINICARD_LABEL (instance);
   minicard_label->width = 10;
   minicard_label->height = 10;
   minicard_label->rect = NULL;
@@ -336,10 +340,6 @@ e_minicard_label_realize (GnomeCanvasItem *item)
 static void
 e_minicard_label_unrealize (GnomeCanvasItem *item)
 {
-	EMinicardLabel *e_minicard_label;
-
-	e_minicard_label = E_MINICARD_LABEL (item);
-
 	if (GNOME_CANVAS_ITEM_CLASS( parent_class )->unrealize)
 		(* GNOME_CANVAS_ITEM_CLASS( parent_class )->unrealize) (item);
 }

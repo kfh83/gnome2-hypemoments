@@ -72,7 +72,7 @@ impl_GNOME_Evolution_Wizard__get_pages (PortableServer_Servant servant,
 	EvolutionWizard *wizard;
 	EvolutionWizardPage *page;
 	GNOME_Evolution_Wizard_PageList *pages;
-	int i;
+	guint i;
 
 	bonobo_object = bonobo_object_from_servant (servant);
 	wizard = EVOLUTION_WIZARD (bonobo_object);
@@ -106,8 +106,8 @@ impl_GNOME_Evolution_Wizard_notifyAction (PortableServer_Servant servant,
 	priv = wizard->priv;
 
 	if (pagenumber < 0
-	    || pagenumber > priv->pages->len
-	    || (action != GNOME_Evolution_Wizard_BACK && pagenumber == priv->pages->len)) {
+	    || (guint) pagenumber > priv->pages->len
+	    || (action != GNOME_Evolution_Wizard_BACK && (guint) pagenumber == priv->pages->len)) {
 		CORBA_exception_set (ev, CORBA_USER_EXCEPTION,
 				     ex_GNOME_Evolution_Wizard_NoPage, NULL);
 		return;
@@ -159,7 +159,7 @@ static void
 dispose (GObject *object)
 {
 	EvolutionWizard *wizard = EVOLUTION_WIZARD (object);
-	int i;
+	guint i;
 
 	if (wizard->priv->event_source) {
 		bonobo_object_unref (wizard->priv->event_source);
@@ -382,7 +382,7 @@ evolution_wizard_set_page (EvolutionWizard *wizard,
 
 	priv = wizard->priv;
 
-	g_return_if_fail (page_number >= 0 && page_number < priv->pages->len);
+	g_return_if_fail (page_number >= 0 && (guint) page_number < priv->pages->len);
 
 	if (opt_ev == NULL) {
 		CORBA_exception_init (&ev);

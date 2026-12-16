@@ -207,8 +207,8 @@ static void em_account_editor_construct(EMAccountEditor *emae, EAccount *account
 static GtkVBoxClass *emae_parent;
 
 static void
-emae_init(GObject *o)
-{
+emae_init(GTypeInstance *instance, gpointer g_class){
+	GObject *o = (GObject *) instance;
 	EMAccountEditor *emae = (EMAccountEditor *)o;
 
 	emae->priv = g_malloc0(sizeof(*emae->priv));
@@ -245,27 +245,28 @@ emae_finalise(GObject *o)
 }
 
 static void
-emae_class_init(GObjectClass *klass)
-{
+emae_class_init(gpointer g_class, gpointer class_data){
+	GObjectClass *klass = g_class;
 	klass->finalize = emae_finalise;
 }
 
 GType
 em_account_editor_get_type(void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (type == 0) {
+	if (g_once_init_enter(&type)) {
 		static const GTypeInfo info = {
 			sizeof(EMAccountEditorClass),
 			NULL, NULL,
-			(GClassInitFunc)emae_class_init,
+			emae_class_init,
 			NULL, NULL,
 			sizeof(EMAccountEditor), 0,
-			(GInstanceInitFunc)emae_init
+			emae_init,
+			NULL
 		};
 		emae_parent = g_type_class_ref(G_TYPE_OBJECT);
-		type = g_type_register_static(G_TYPE_OBJECT, "EMAccountEditor", &info, 0);
+		g_once_init_leave(&type, g_type_register_static(G_TYPE_OBJECT, "EMAccountEditor", &info, 0));
 	}
 
 	return type;
@@ -435,8 +436,7 @@ emae_check_license(EMAccountEditor *emae, CamelProvider *prov)
 					      providers_list, NULL);
 		}
 
-		g_slist_foreach(providers_list, (GFunc)g_free, NULL);
-		g_slist_free(providers_list);
+		g_slist_free_full (providers_list, (GDestroyNotify) g_free);
 	}
 
 	return accepted;
@@ -480,7 +480,7 @@ em_account_editor_ssl_selector_new(char *widget_name, char *string1, char *strin
 	GtkComboBox *dropdown = (GtkComboBox *)gtk_combo_box_new();
 	GtkCellRenderer *cell = gtk_cell_renderer_text_new();
 	GtkListStore *store;
-	int i;
+	gsize i;
 	GtkTreeIter iter;
 
 	gtk_widget_show((GtkWidget *)dropdown);
@@ -1120,7 +1120,8 @@ emae_ssl_changed(GtkComboBox *dropdown, EMAccountEditorService *service)
 static void
 emae_service_provider_changed(EMAccountEditorService *service)
 {
-	int i, j;
+	int i;
+	gsize j;
 	void (*show)(GtkWidget *);
 	CamelURL *url = emae_account_url(service->emae, emae_service_info[service->type].account_uri_key);
 
@@ -1336,7 +1337,7 @@ emae_authtype_changed(GtkComboBox *dropdown, EMAccountEditorService *service)
 	int id = gtk_combo_box_get_active(dropdown);
 	GtkTreeModel *model;
 	GtkTreeIter iter;
-	CamelServiceAuthType *authtype;
+	CamelServiceAuthType *authtype = NULL;
 	CamelURL *url;
 
 	if (id == -1)
@@ -1495,7 +1496,7 @@ emae_setup_service(EMAccountEditor *emae, EMAccountEditorService *service, Glade
 	CamelURL *url = emae_account_url(emae, info->account_uri_key);
 	const char *uri = e_account_get_string(emae->account, info->account_uri_key);
 	const char *tmp;
-	int i;
+	gsize i;
 
 	service->provider = uri?camel_provider_get(uri, NULL):NULL;
 
@@ -1596,7 +1597,7 @@ static struct {
 static void
 emae_queue_widgets(EMAccountEditor *emae, GladeXML *xml, const char *first, ...)
 {
-	int i = 0;
+	gsize i = 0;
 	va_list ap;
 
 	va_start(ap, first);
@@ -1619,7 +1620,7 @@ emae_identity_page(EConfig *ec, EConfigItem *item, struct _GtkWidget *parent, st
 	EMAccountEditor *emae = data;
 	EMAccountEditorPrivate *gui = emae->priv;
 	EAccount *account = emae->account;
-	int i;
+	gsize i;
 	GtkWidget *w;
 	GladeXML *xml;
 
@@ -1805,7 +1806,7 @@ emae_option_checkspin_check_changed(GtkToggleButton *toggle, EMAccountEditorServ
 static GtkWidget *
 emae_option_checkspin(EMAccountEditorService *service, CamelURL *url, const char *name, const char *fmt, const char *info)
 {
-	GtkWidget *hbox, *check, *spin, *label;
+	GtkWidget *hbox, *check, *spin, *label = NULL;
 	double min, def, max;
 	char *pre, *post;
 	const char *val;
@@ -2166,34 +2167,34 @@ emae_widget_glade(EConfig *ec, EConfigItem *item, struct _GtkWidget *parent, str
 
 /* plugin meta-data for "org.gnome.evolution.mail.config.accountEditor" */
 static EMConfigItem emae_editor_items[] = {
-	{ E_CONFIG_BOOK, "", },
-	{ E_CONFIG_PAGE, "00.identity", "vboxIdentityBorder", emae_identity_page },
-	{ E_CONFIG_SECTION, "00.identity/00.name", "account_vbox", emae_widget_glade },
-	{ E_CONFIG_SECTION_TABLE, "00.identity/10.required", "identity_required_table", emae_widget_glade },
-	{ E_CONFIG_SECTION_TABLE, "00.identity/20.info", "identity_optional_table", emae_widget_glade },
+	{ E_CONFIG_BOOK, "", NULL, NULL, NULL },
+	{ E_CONFIG_PAGE, "00.identity", "vboxIdentityBorder", emae_identity_page, NULL },
+	{ E_CONFIG_SECTION, "00.identity/00.name", "account_vbox", emae_widget_glade, NULL },
+	{ E_CONFIG_SECTION_TABLE, "00.identity/10.required", "identity_required_table", emae_widget_glade, NULL },
+	{ E_CONFIG_SECTION_TABLE, "00.identity/20.info", "identity_optional_table", emae_widget_glade, NULL },
 
-	{ E_CONFIG_PAGE, "10.receive", "vboxSourceBorder", emae_receive_page },
-	{ E_CONFIG_SECTION_TABLE, "10.receive/00.type", "source_type_table", emae_widget_glade },
-	{ E_CONFIG_SECTION_TABLE, "10.receive/10.config", "table4", emae_widget_glade },
-	{ E_CONFIG_SECTION, "10.receive/20.security", "vbox181", emae_widget_glade },
-	{ E_CONFIG_SECTION, "10.receive/30.auth", "vbox179", emae_widget_glade },
+	{ E_CONFIG_PAGE, "10.receive", "vboxSourceBorder", emae_receive_page, NULL },
+	{ E_CONFIG_SECTION_TABLE, "10.receive/00.type", "source_type_table", emae_widget_glade, NULL },
+	{ E_CONFIG_SECTION_TABLE, "10.receive/10.config", "table4", emae_widget_glade, NULL },
+	{ E_CONFIG_SECTION, "10.receive/20.security", "vbox181", emae_widget_glade, NULL },
+	{ E_CONFIG_SECTION, "10.receive/30.auth", "vbox179", emae_widget_glade, NULL },
 
 	/* Most sections for this is auto-generated fromt the camel config */
-	{ E_CONFIG_PAGE, "20.receive_options", N_("Receiving Options"), },
-	{ E_CONFIG_SECTION_TABLE, "20.receive_options/10.mailcheck", N_("Checking for New Mail"), },
-	{ E_CONFIG_ITEM_TABLE, "20.receive_options/10.mailcheck/00.autocheck", NULL, emae_receive_options_item, },
+	{ E_CONFIG_PAGE, "20.receive_options", N_("Receiving Options"), NULL, NULL },
+	{ E_CONFIG_SECTION_TABLE, "20.receive_options/10.mailcheck", N_("Checking for New Mail"), NULL, NULL },
+	{ E_CONFIG_ITEM_TABLE, "20.receive_options/10.mailcheck/00.autocheck", NULL, emae_receive_options_item, NULL },
 
-	{ E_CONFIG_PAGE, "30.send", "vboxTransportBorder", emae_send_page },
-	{ E_CONFIG_SECTION_TABLE, "30.send/00.type", "transport_type_table", emae_widget_glade },
-	{ E_CONFIG_SECTION, "30.send/10.config", "vbox12", emae_widget_glade },
-	{ E_CONFIG_SECTION, "30.send/20.security", "vbox183", emae_widget_glade },
-	{ E_CONFIG_SECTION, "30.send/30.auth", "vbox61", emae_widget_glade },
+	{ E_CONFIG_PAGE, "30.send", "vboxTransportBorder", emae_send_page, NULL },
+	{ E_CONFIG_SECTION_TABLE, "30.send/00.type", "transport_type_table", emae_widget_glade, NULL },
+	{ E_CONFIG_SECTION, "30.send/10.config", "vbox12", emae_widget_glade, NULL },
+	{ E_CONFIG_SECTION, "30.send/20.security", "vbox183", emae_widget_glade, NULL },
+	{ E_CONFIG_SECTION, "30.send/30.auth", "vbox61", emae_widget_glade, NULL },
 
-	{ E_CONFIG_PAGE, "40.defaults", "vboxFoldersBorder", emae_defaults_page },
-	{ E_CONFIG_SECTION, "40.defaults/00.folders", "vbox184", emae_widget_glade },
-	{ E_CONFIG_SECTION_TABLE, "40.defaults/10.composing", "table8", emae_widget_glade },
+	{ E_CONFIG_PAGE, "40.defaults", "vboxFoldersBorder", emae_defaults_page, NULL },
+	{ E_CONFIG_SECTION, "40.defaults/00.folders", "vbox184", emae_widget_glade, NULL },
+	{ E_CONFIG_SECTION_TABLE, "40.defaults/10.composing", "table8", emae_widget_glade, NULL },
 
-	{ E_CONFIG_PAGE, "50.security", "vboxSecurityBorder", emae_security_page },
+	{ E_CONFIG_PAGE, "50.security", "vboxSecurityBorder", emae_security_page, NULL },
 	/* 1x1 table(!) not vbox: { E_CONFIG_SECTION, "50.security/00.gpg", "table19", emae_widget_glade }, */
 	/* table not vbox: { E_CONFIG_SECTION, "50.security/10.smime", "smime_table", emae_widget_glade }, */
 	{ 0 },
@@ -2238,34 +2239,34 @@ emae_widget_druid_glade(EConfig *ec, EConfigItem *item, struct _GtkWidget *paren
 
 /* plugin meta-data for "org.gnome.evolution.mail.config.accountDruid" */
 static EMConfigItem emae_druid_items[] = {
-	{ E_CONFIG_DRUID, "", },
-	{ E_CONFIG_PAGE_START, "0.start", "start_page", emae_widget_druid_glade },
+	{ E_CONFIG_DRUID, "", NULL, NULL, NULL },
+	{ E_CONFIG_PAGE_START, "0.start", "start_page", emae_widget_druid_glade, NULL },
 
-	{ E_CONFIG_PAGE, "00.identity", "vboxIdentityBorder", emae_identity_page },
-	{ E_CONFIG_SECTION, "00.identity/00.name", "account_vbox", emae_widget_glade },
-	{ E_CONFIG_SECTION_TABLE, "00.identity/10.required", "identity_required_table", emae_widget_glade },
-	{ E_CONFIG_SECTION_TABLE, "00.identity/20.info", "identity_optional_table", emae_widget_glade },
+	{ E_CONFIG_PAGE, "00.identity", "vboxIdentityBorder", emae_identity_page, NULL },
+	{ E_CONFIG_SECTION, "00.identity/00.name", "account_vbox", emae_widget_glade, NULL },
+	{ E_CONFIG_SECTION_TABLE, "00.identity/10.required", "identity_required_table", emae_widget_glade, NULL },
+	{ E_CONFIG_SECTION_TABLE, "00.identity/20.info", "identity_optional_table", emae_widget_glade, NULL },
 
-	{ E_CONFIG_PAGE, "10.receive", "vboxSourceBorder", emae_receive_page },
-	{ E_CONFIG_SECTION_TABLE, "10.receive/00.type", "source_type_table", emae_widget_glade },
-	{ E_CONFIG_SECTION_TABLE, "10.receive/10.config", "table4", emae_widget_glade },
-	{ E_CONFIG_SECTION, "10.receive/20.security", "vbox181", emae_widget_glade },
-	{ E_CONFIG_SECTION, "10.receive/30.auth", "vbox179", emae_widget_glade },
+	{ E_CONFIG_PAGE, "10.receive", "vboxSourceBorder", emae_receive_page, NULL },
+	{ E_CONFIG_SECTION_TABLE, "10.receive/00.type", "source_type_table", emae_widget_glade, NULL },
+	{ E_CONFIG_SECTION_TABLE, "10.receive/10.config", "table4", emae_widget_glade, NULL },
+	{ E_CONFIG_SECTION, "10.receive/20.security", "vbox181", emae_widget_glade, NULL },
+	{ E_CONFIG_SECTION, "10.receive/30.auth", "vbox179", emae_widget_glade, NULL },
 
 	/* Most sections for this is auto-generated fromt the camel config */
-	{ E_CONFIG_PAGE, "20.receive_options", N_("Receiving Options"), },
-	{ E_CONFIG_SECTION_TABLE, "20.receive_options/10.mailcheck", N_("Checking for New Mail"), },
-	{ E_CONFIG_ITEM_TABLE, "20.receive_options/10.mailcheck/00.autocheck", NULL, emae_receive_options_item, },
+	{ E_CONFIG_PAGE, "20.receive_options", N_("Receiving Options"), NULL, NULL },
+	{ E_CONFIG_SECTION_TABLE, "20.receive_options/10.mailcheck", N_("Checking for New Mail"), NULL, NULL },
+	{ E_CONFIG_ITEM_TABLE, "20.receive_options/10.mailcheck/00.autocheck", NULL, emae_receive_options_item, NULL },
 
-	{ E_CONFIG_PAGE, "30.send", "vboxTransportBorder", emae_send_page },
-	{ E_CONFIG_SECTION_TABLE, "30.send/00.type", "transport_type_table", emae_widget_glade },
-	{ E_CONFIG_SECTION, "30.send/10.config", "vbox12", emae_widget_glade },
-	{ E_CONFIG_SECTION, "30.send/20.security", "vbox183", emae_widget_glade },
-	{ E_CONFIG_SECTION, "30.send/30.auth", "vbox61", emae_widget_glade },
+	{ E_CONFIG_PAGE, "30.send", "vboxTransportBorder", emae_send_page, NULL },
+	{ E_CONFIG_SECTION_TABLE, "30.send/00.type", "transport_type_table", emae_widget_glade, NULL },
+	{ E_CONFIG_SECTION, "30.send/10.config", "vbox12", emae_widget_glade, NULL },
+	{ E_CONFIG_SECTION, "30.send/20.security", "vbox183", emae_widget_glade, NULL },
+	{ E_CONFIG_SECTION, "30.send/30.auth", "vbox61", emae_widget_glade, NULL },
 
-	{ E_CONFIG_PAGE, "40.management", "management_frame", emae_management_page },
+	{ E_CONFIG_PAGE, "40.management", "management_frame", emae_management_page, NULL },
 
-	{ E_CONFIG_PAGE_FINISH, "999.end", "finish_page", emae_widget_druid_glade },
+	{ E_CONFIG_PAGE_FINISH, "999.end", "finish_page", emae_widget_druid_glade, NULL },
 	{ 0 },
 };
 

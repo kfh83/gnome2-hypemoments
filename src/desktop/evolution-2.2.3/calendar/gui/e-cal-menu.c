@@ -38,9 +38,8 @@ static void ecalm_standard_menu_factory(EMenu *emp, void *data);
 static GObjectClass *ecalm_parent;
 
 static void
-ecalm_init(GObject *o)
+ecalm_init(GTypeInstance *instance, gpointer g_class)
 {
-	/*ECalMenu *emp = (ECalMenu *)o; */
 }
 
 static void
@@ -55,7 +54,7 @@ ecalm_target_free(EMenu *ep, EMenuTarget *t)
 	switch (t->type) {
 	case E_CAL_MENU_TARGET_SELECT: {
 		ECalMenuTargetSelect *s = (ECalMenuTargetSelect *)t;
-		int i;
+		guint i;
 
 		for (i=0;i<s->events->len;i++)
 			e_cal_model_free_component_data(s->events->pdata[i]);
@@ -68,8 +67,8 @@ ecalm_target_free(EMenu *ep, EMenuTarget *t)
 }
 
 static void
-ecalm_class_init(GObjectClass *klass)
-{
+ecalm_class_init(gpointer g_class, gpointer class_data){
+	GObjectClass *klass = g_class;
 	klass->finalize = ecalm_finalise;
 	((EMenuClass *)klass)->target_free = ecalm_target_free;
 
@@ -79,22 +78,26 @@ ecalm_class_init(GObjectClass *klass)
 GType
 e_cal_menu_get_type(void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (type == 0) {
+	if (g_once_init_enter(&type)) {
 		static const GTypeInfo info = {
 			sizeof(ECalMenuClass),
 			NULL, NULL,
-			(GClassInitFunc)ecalm_class_init,
+			ecalm_class_init,
 			NULL, NULL,
 			sizeof(ECalMenu), 0,
-			(GInstanceInitFunc)ecalm_init
+			ecalm_init,
+			NULL
 		};
+		GType gtype;
+
 		ecalm_parent = g_type_class_ref(e_menu_get_type());
-		type = g_type_register_static(e_menu_get_type(), "ECalMenu", &info, 0);
+		gtype = g_type_register_static(e_menu_get_type(), "ECalMenu", &info, 0);
+		g_once_init_leave(&type, gtype);
 	}
 
-	return type;
+	return (GType) type;
 }
 
 ECalMenu *e_cal_menu_new(const char *menuid)
@@ -255,8 +258,8 @@ ecalph_finalise(GObject *o)
 }
 
 static void
-ecalph_class_init(EPluginHookClass *klass)
-{
+ecalph_class_init(gpointer g_class, gpointer class_data){
+	EPluginHookClass *klass = g_class;
 	int i;
 
 	((GObjectClass *)klass)->finalize = ecalph_finalise;
@@ -272,17 +275,19 @@ ecalph_class_init(EPluginHookClass *klass)
 GType
 e_cal_menu_hook_get_type(void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 	
-	if (!type) {
+	if (g_once_init_enter(&type)) {
 		static const GTypeInfo info = {
-			sizeof(ECalMenuHookClass), NULL, NULL, (GClassInitFunc) ecalph_class_init, NULL, NULL,
-			sizeof(ECalMenuHook), 0, (GInstanceInitFunc) NULL,
+			sizeof(ECalMenuHookClass), NULL, NULL, ecalph_class_init, NULL, NULL,
+			sizeof(ECalMenuHook), 0, (GInstanceInitFunc) NULL, NULL
 		};
+		GType gtype;
 
 		ecalph_parent_class = g_type_class_ref(e_menu_hook_get_type());
-		type = g_type_register_static(e_menu_hook_get_type(), "ECalMenuHook", &info, 0);
+		gtype = g_type_register_static(e_menu_hook_get_type(), "ECalMenuHook", &info, 0);
+		g_once_init_leave(&type, gtype);
 	}
 	
-	return type;
+	return (GType) type;
 }

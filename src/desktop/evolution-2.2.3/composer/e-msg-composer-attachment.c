@@ -92,15 +92,16 @@ real_changed (EMsgComposerAttachment *msg_composer_attachment)
 
 
 static void
-class_init (EMsgComposerAttachmentClass *klass)
+class_init (gpointer klass, gpointer class_data)
 {
 	GObjectClass *object_class;
+	EMsgComposerAttachmentClass *attachment_class = klass;
 	
 	object_class = (GObjectClass*) klass;
 	parent_class = g_type_class_ref (G_TYPE_OBJECT);
 	
 	object_class->finalize = finalise;
-	klass->changed = real_changed;
+	attachment_class->changed = real_changed;
 	
 	signals[CHANGED] = g_signal_new ("changed",
 					 E_TYPE_MSG_COMPOSER_ATTACHMENT,
@@ -113,8 +114,10 @@ class_init (EMsgComposerAttachmentClass *klass)
 }
 
 static void
-init (EMsgComposerAttachment *msg_composer_attachment)
+init (GTypeInstance *instance, gpointer g_class)
 {
+	EMsgComposerAttachment *msg_composer_attachment = E_MSG_COMPOSER_ATTACHMENT (instance);
+
 	msg_composer_attachment->editor_gui = NULL;
 	msg_composer_attachment->body = NULL;
 	msg_composer_attachment->size = 0;
@@ -124,25 +127,28 @@ init (EMsgComposerAttachment *msg_composer_attachment)
 GType
 e_msg_composer_attachment_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 	
-	if (type == 0) {
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (EMsgComposerAttachmentClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) class_init,
+			class_init,
 			NULL,
 			NULL,
 			sizeof (EMsgComposerAttachment),
 			0,
-			(GInstanceInitFunc) init,
+			init,
+			NULL
 		};
+		GType type;
 		
 		type = g_type_register_static (G_TYPE_OBJECT, "EMsgComposerAttachment", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
 	
-	return type;
+	return (GType) type_id;
 }
 
 
@@ -453,7 +459,7 @@ e_msg_composer_attachment_edit (EMsgComposerAttachment *attachment, GtkWidget *p
 				      disposition && !g_ascii_strcasecmp (disposition, "inline"));
 	
 	connect_widget (editor_gui, "dialog", "response", (GCallback)response_cb, dialog_data);
-#warning "signal connect while alive"	
+	/* FIXME: signal connect while alive */
 	/* make sure that when the composer gets hidden/closed that our windows also close */
 	parent = gtk_widget_get_toplevel (parent);
 	gtk_signal_connect_while_alive (GTK_OBJECT (parent), "destroy", (GCallback)close_cb, dialog_data,

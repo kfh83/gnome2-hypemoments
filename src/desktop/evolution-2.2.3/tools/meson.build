@@ -1,0 +1,17 @@
+executable('killev',
+	'killev.c',
+	link_with: [libeutil],
+	include_directories: [top_inc],
+	c_args: [
+		'-DG_LOG_DOMAIN="evolution-tools"',
+		'-DEVOLUTION_LOCALEDIR="' + localedir + '"',
+		'-DPREFIX="' + prefix + '"',
+		'-DSYSCONFDIR="' + sysconfdir + '"',
+		'-DDATADIR="' + datadir + '"',
+		'-DLIBDIR="' + libdir + '"',
+	],
+	dependencies: common_deps,
+	install: true,
+	install_dir: privlibexecdir,
+	install_rpath: install_rpath,
+)

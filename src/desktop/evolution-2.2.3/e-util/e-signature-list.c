@@ -48,7 +48,7 @@ enum {
 
 static guint signals [LAST_SIGNAL] = { 0 };
 
-static void e_signature_list_class_init (ESignatureListClass *klass);
+static void e_signature_list_class_init (gpointer g_class, gpointer class_data);
 static void e_signature_list_init (ESignatureList *list, ESignatureListClass *klass);
 static void e_signature_list_finalize (GObject *object);
 static void e_signature_list_dispose (GObject *object);
@@ -66,11 +66,12 @@ e_signature_list_get_type (void)
 		GTypeInfo type_info = {
 			sizeof (ESignatureListClass),
 			NULL, NULL,
-			(GClassInitFunc) e_signature_list_class_init,
+			e_signature_list_class_init,
 			NULL, NULL,
 			sizeof (ESignatureList),
 			0,
 			(GInstanceInitFunc) e_signature_list_init,
+			NULL
 		};
 		
 		type = g_type_register_static (E_TYPE_LIST, "ESignatureList", &type_info, 0);
@@ -81,8 +82,9 @@ e_signature_list_get_type (void)
 
 
 static void
-e_signature_list_class_init (ESignatureListClass *klass)
+e_signature_list_class_init (gpointer g_class, gpointer class_data)
 {
+	ESignatureListClass *klass = g_class;
 	GObjectClass *object_class = (GObjectClass *) klass;
 	
 	parent_class = g_type_class_ref (E_TYPE_LIST);

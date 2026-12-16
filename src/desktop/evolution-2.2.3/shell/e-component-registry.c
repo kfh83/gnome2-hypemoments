@@ -39,7 +39,7 @@
 struct _EComponentRegistryPrivate {
 	GSList *infos;
 
-	int init:1;
+	unsigned int init:1;
 };
 
 G_DEFINE_TYPE (EComponentRegistry, e_component_registry, G_TYPE_OBJECT)
@@ -96,8 +96,7 @@ component_info_free (EComponentInfo *info)
 	if (info->iface != NULL)
 		bonobo_object_release_unref (info->iface, NULL);
 
-	g_slist_foreach (info->uri_schemas, (GFunc) g_free, NULL);
-	g_slist_free (info->uri_schemas);
+	g_slist_free_full (info->uri_schemas, g_free);
 
 	g_free (info);
 }
@@ -121,7 +120,7 @@ set_schemas (EComponentInfo *component_info,
 {
 	Bonobo_ActivationProperty *property = bonobo_server_info_prop_find (server_info, "evolution:uri_schemas");
 	Bonobo_StringList *list;
-	int i;
+	guint i;
 
 	if (property == NULL)
 		return;
@@ -147,7 +146,7 @@ query_components (EComponentRegistry *registry)
 	GSList *language_list;
 	const GList *l;
 	char *query;
-	int i;
+	guint i;
 
 	if (registry->priv->init)
 		return;
@@ -172,7 +171,7 @@ query_components (EComponentRegistry *registry)
 		language_list = g_slist_append(language_list, l->data);
 
 	for (i = 0; i < info_list->_length; i++) {
-		const char *id;
+		char *id;
 		const char *label;
 		const char *menu_label;
 		const char *menu_accelerator;
@@ -254,7 +253,7 @@ impl_finalize (GObject *object)
 	component_registry = E_COMPONENT_REGISTRY (object);
 	priv = component_registry->priv;
 
-	g_slist_foreach (priv->infos, (GFunc) component_info_free, NULL);
+	g_slist_free_full (priv->infos, (GDestroyNotify) component_info_free);
 	g_free (priv);
 
 	(* G_OBJECT_CLASS (e_component_registry_parent_class)->finalize) (object);
@@ -341,7 +340,7 @@ e_component_registry_activate (EComponentRegistry *registry,
 
 	info = e_component_registry_peek_info (registry, ECR_FIELD_ID, id);
 	if (info == NULL) {
-		g_warning (G_GNUC_FUNCTION " - Unknown id \"%s\"", id);
+		g_warning ("%s - Unknown id \"%s\"", G_STRFUNC, id);
 		return CORBA_OBJECT_NIL;
 	}
 

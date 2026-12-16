@@ -125,7 +125,7 @@ org_gnome_prefer_plain_config_mode(struct _EPlugin *epl, struct _EConfigHookItem
 	GtkCellRenderer *cell;
 	GtkListStore *store;
 	GtkWidget *w;
-	int i;
+	gsize i;
 	GtkTreeIter iter;
 
 	if (data->old)
@@ -165,7 +165,7 @@ int
 e_plugin_lib_enable(EPluginLib *ep, int enable)
 {
 	char *key;
-	int i;
+	gsize i;
 
 	if (enable) {
 		epp_gconf = gconf_client_get_default();

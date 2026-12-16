@@ -57,8 +57,8 @@
 #include "mail-config.h"
 #include "em-config.h"
 
-static void em_mailer_prefs_class_init (EMMailerPrefsClass *class);
-static void em_mailer_prefs_init       (EMMailerPrefs *dialog);
+static void em_mailer_prefs_class_init (gpointer g_class, gpointer class_data);
+static void em_mailer_prefs_init       (GTypeInstance *instance, gpointer g_class);
 static void em_mailer_prefs_finalise   (GObject *obj);
 
 static GtkVBoxClass *parent_class = NULL;
@@ -107,28 +107,29 @@ static const struct {
 GtkType
 em_mailer_prefs_get_type (void)
 {
-	static GType type = 0;
-	
-	if (!type) {
-		GTypeInfo type_info = {
+	static gsize type = 0;
+
+	if (g_once_init_enter (&type)) {
+		static const GTypeInfo type_info = {
 			sizeof (EMMailerPrefsClass),
 			NULL, NULL,
-			(GClassInitFunc) em_mailer_prefs_class_init,
+			em_mailer_prefs_class_init,
 			NULL, NULL,
 			sizeof (EMMailerPrefs),
 			0,
-			(GInstanceInitFunc) em_mailer_prefs_init,
+			em_mailer_prefs_init,
+			NULL
 		};
-		
-		type = g_type_register_static (gtk_vbox_get_type (), "EMMailerPrefs", &type_info, 0);
+
+		g_once_init_leave (&type, g_type_register_static (gtk_vbox_get_type (), "EMMailerPrefs", &type_info, 0));
 	}
-	
+
 	return type;
 }
 
 static void
-em_mailer_prefs_class_init (EMMailerPrefsClass *klass)
-{
+em_mailer_prefs_class_init (gpointer g_class, gpointer class_data){
+	EMMailerPrefsClass *klass = g_class;
 	GObjectClass *object_class;
 	
 	object_class = (GObjectClass *) klass;
@@ -138,8 +139,8 @@ em_mailer_prefs_class_init (EMMailerPrefsClass *klass)
 }
 
 static void
-em_mailer_prefs_init (EMMailerPrefs *preferences)
-{
+em_mailer_prefs_init (GTypeInstance *instance, gpointer g_class){
+	EMMailerPrefs *preferences = (EMMailerPrefs *) instance;
 	preferences->gconf = mail_config_get_gconf_client ();
 }
 
@@ -357,8 +358,7 @@ emmp_save_headers (EMMailerPrefs *prefs)
 	}
 	
 	gconf_client_set_list (prefs->gconf, "/apps/evolution/mail/display/headers", GCONF_VALUE_STRING, header_list, NULL);
-	g_slist_foreach (header_list, (GFunc) g_free, NULL);
-	g_slist_free (header_list);
+	g_slist_free_full (header_list, (GDestroyNotify) g_free);
 }
 
 static void
@@ -592,7 +592,8 @@ trash_days_activate (GtkWidget *item, EMMailerPrefs *prefs)
 static void
 emmp_empty_trash_init (EMMailerPrefs *prefs)
 {
-	int locked, days, hist = 0, i;
+	int locked, days, hist = 0;
+	gsize i;
 	GtkWidget *menu, *item;
 	
 	toggle_button_init (prefs, prefs->empty_trash, FALSE,
@@ -672,22 +673,22 @@ emmp_widget_glade(EConfig *ec, EConfigItem *item, struct _GtkWidget *parent, str
 
 /* plugin meta-data */
 static EMConfigItem emmp_items[] = {
-	{ E_CONFIG_BOOK, "", "preferences_toplevel", emmp_widget_glade },
-	{ E_CONFIG_PAGE, "00.general", "vboxGeneral", emmp_widget_glade },
-	{ E_CONFIG_SECTION, "00.general/00.fonts", "vboxMessageFonts", emmp_widget_glade },
-	{ E_CONFIG_SECTION, "00.general/10.display", "vboxMessageDisplay", emmp_widget_glade },
-	{ E_CONFIG_SECTION, "00.general/20.delete", "vboxDeletingMail", emmp_widget_glade },
-	{ E_CONFIG_SECTION, "00.general/30.newmail", "vboxNewMailNotify", emmp_widget_glade },
-	{ E_CONFIG_PAGE, "10.html", "vboxHtmlMail", emmp_widget_glade },
-	{ E_CONFIG_SECTION, "10.html/00.general", "vbox173", emmp_widget_glade },
-	{ E_CONFIG_SECTION, "10.html/10.images", "vbox190", emmp_widget_glade },
-	{ E_CONFIG_PAGE, "20.labels", "frameColours", emmp_widget_glade },
+	{ E_CONFIG_BOOK, "", "preferences_toplevel", emmp_widget_glade, NULL },
+	{ E_CONFIG_PAGE, "00.general", "vboxGeneral", emmp_widget_glade, NULL },
+	{ E_CONFIG_SECTION, "00.general/00.fonts", "vboxMessageFonts", emmp_widget_glade, NULL },
+	{ E_CONFIG_SECTION, "00.general/10.display", "vboxMessageDisplay", emmp_widget_glade, NULL },
+	{ E_CONFIG_SECTION, "00.general/20.delete", "vboxDeletingMail", emmp_widget_glade, NULL },
+	{ E_CONFIG_SECTION, "00.general/30.newmail", "vboxNewMailNotify", emmp_widget_glade, NULL },
+	{ E_CONFIG_PAGE, "10.html", "vboxHtmlMail", emmp_widget_glade, NULL },
+	{ E_CONFIG_SECTION, "10.html/00.general", "vbox173", emmp_widget_glade, NULL },
+	{ E_CONFIG_SECTION, "10.html/10.images", "vbox190", emmp_widget_glade, NULL },
+	{ E_CONFIG_PAGE, "20.labels", "frameColours", emmp_widget_glade, NULL },
 	/* this is a table, so we can't use it { E_CONFIG_SECTION, "20.labels/00.labels", "tableColours", emmp_widget_glade }, */
-	{ E_CONFIG_PAGE, "30.headers", "vboxHeaderTab", emmp_widget_glade },
+	{ E_CONFIG_PAGE, "30.headers", "vboxHeaderTab", emmp_widget_glade, NULL },
 	/* no subvbox for section { E_CONFIG_PAGE, "30.headers/00.headers", "vbox199", emmp_widget_glade }, */
-	{ E_CONFIG_PAGE, "40.junk", "vbox161", emmp_widget_glade },
+	{ E_CONFIG_PAGE, "40.junk", "vbox161", emmp_widget_glade, NULL },
 	/* no subvbox for section { E_CONFIG_SECTION, "40.junk/00.general", xxx, emmp_widget_glade } */
-	{ E_CONFIG_SECTION, "40.junk/10.options", "vbox204", emmp_widget_glade },
+	{ E_CONFIG_SECTION, "40.junk/10.options", "vbox204", emmp_widget_glade, NULL },
 };
 
 static void
@@ -710,7 +711,8 @@ em_mailer_prefs_construct (EMMailerPrefs *prefs)
 	char *font, *buf;
 	GladeXML *gui;
 	gboolean locked;
-	int val, i;
+	int val;
+	gsize i;
 	EMConfig *ec;
 	EMConfigTargetPrefs *target;
 	GSList *l;
@@ -868,12 +870,12 @@ em_mailer_prefs_construct (EMMailerPrefs *prefs)
 		char *widget_name;
 		label = list->data;
 		
-		widget_name = g_strdup_printf ("txtLabel%d", i);
+		widget_name = g_strdup_printf ("txtLabel%" G_GSIZE_FORMAT, i);
 		prefs->labels[i].name = GTK_ENTRY (glade_xml_get_widget (gui, widget_name));
 		gtk_widget_set_sensitive ((GtkWidget *) prefs->labels[i].name, !locked);
 		g_free (widget_name);
 		
-		widget_name = g_strdup_printf ("colorLabel%d", i);
+		widget_name = g_strdup_printf ("colorLabel%" G_GSIZE_FORMAT, i);
 		prefs->labels[i].color = GNOME_COLOR_PICKER (glade_xml_get_widget (gui, widget_name));
 		gtk_widget_set_sensitive ((GtkWidget *) prefs->labels[i].color, !locked);
 		g_free (widget_name);
@@ -974,8 +976,7 @@ em_mailer_prefs_construct (EMMailerPrefs *prefs)
 	}
 	
 	g_hash_table_destroy (default_header_hash);
-	g_slist_foreach (header_config_list, (GFunc) g_free, NULL);
-	g_slist_free (header_config_list);
+	g_slist_free_full (header_config_list, (GDestroyNotify) g_free);
 	
 	p = header_add_list;
 	while (p) {
@@ -1042,18 +1043,18 @@ emmp_header_from_xmldoc (xmlDocPtr doc)
 		return NULL;
 	
 	root = doc->children;
-	if (strcmp (root->name, "header") != 0)
+	if (strcmp ((const char*) root->name, "header") != 0)
 		return NULL;
 	
-	name = xmlGetProp (root, "name");
+	name = xmlGetProp (root, BAD_CAST "name");
 	if (name == NULL)
 		return NULL;
 	
 	h = g_malloc0 (sizeof (struct _EMMailerPrefsHeader));
-	h->name = g_strdup (name);
+	h->name = g_strdup ((const char *) name);
 	xmlFree (name);
 	
-	if (xmlHasProp (root, "enabled"))
+	if (xmlHasProp (root, BAD_CAST "enabled"))
 		h->enabled = 1;
 	else
 		h->enabled = 0;
@@ -1076,7 +1077,7 @@ em_mailer_prefs_header_from_xml (const char *xml)
 	struct _EMMailerPrefsHeader *header;
 	xmlDocPtr doc;
 	
-	if (!(doc = xmlParseDoc ((char *) xml)))
+	if (!(doc = xmlParseDoc (BAD_CAST (char *) xml)))
 		return NULL;
 	
 	header = emmp_header_from_xmldoc (doc);
@@ -1121,12 +1122,12 @@ em_mailer_prefs_header_to_xml (struct _EMMailerPrefsHeader *header)
 	g_return_val_if_fail (header != NULL, NULL);
 	g_return_val_if_fail (header->name != NULL, NULL);
 	
-	doc = xmlNewDoc ("1.0");
+	doc = xmlNewDoc (BAD_CAST "1.0");
 	
-	root = xmlNewDocNode (doc, NULL, "header", NULL);
-	xmlSetProp (root, "name", header->name);
+	root = xmlNewDocNode (doc, NULL, BAD_CAST "header", NULL);
+	xmlSetProp (root, BAD_CAST "name", BAD_CAST header->name);
 	if (header->enabled)
-		xmlSetProp (root, "enabled", NULL);
+		xmlSetProp (root, BAD_CAST "enabled", NULL);
 	
 	xmlDocSetRootElement (doc, root);
 	xmlDocDumpMemory (doc, &xml, &size);

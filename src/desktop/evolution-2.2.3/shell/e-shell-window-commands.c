@@ -552,16 +552,6 @@ command_about_box (BonoboUIComponent *uih,
 }
 
 static void
-command_help_faq (BonoboUIComponent *uih,
-		  EShellWindow *window,
-		  const char *path)
-{
-	/* FIXME Show when we have a faq */
-	/* FIXME use the error */
-	gnome_url_show ("http://gnome.org/projects/evolution/faq.shtml", NULL);	
-}
-
-static void
 command_quick_reference (BonoboUIComponent *uih,
 			 EShellWindow *window,
 			 const char *path)

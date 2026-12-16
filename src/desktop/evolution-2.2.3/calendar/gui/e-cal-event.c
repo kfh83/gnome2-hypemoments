@@ -28,7 +28,7 @@
 static GObjectClass *ece_parent;
 
 static void
-ece_init (GObject *o)
+ece_init (GTypeInstance *instance, gpointer g_class)
 {
 }
 
@@ -53,8 +53,8 @@ ece_target_free (EEvent *ev, EEventTarget *t)
 }
 
 static void
-ece_class_init (GObjectClass *klass)
-{
+ece_class_init (gpointer g_class, gpointer class_data){
+	GObjectClass *klass = g_class;
 	klass->finalize = ece_finalize;
 	((EEventClass *)klass)->target_free = ece_target_free;
 }
@@ -62,22 +62,26 @@ ece_class_init (GObjectClass *klass)
 GType
 e_cal_event_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (ECalEventClass),
 			NULL, NULL,
-			(GClassInitFunc) ece_class_init,
+			ece_class_init,
 			NULL, NULL,
 			sizeof (ECalEvent), 0,
-			(GInstanceInitFunc) ece_init
+			ece_init,
+			NULL
 		};
+		GType gtype;
+
 		ece_parent = g_type_class_ref (e_event_get_type ());
-		type = g_type_register_static (e_event_get_type (), "ECalEvent", &info, 0);
+		gtype = g_type_register_static (e_event_get_type (), "ECalEvent", &info, 0);
+		g_once_init_leave (&type, gtype);
 	}
 
-	return type;
+	return (GType) type;
 }
 
 ECalEvent *
@@ -123,8 +127,8 @@ eceh_finalize (GObject *o)
 }
 
 static void
-eceh_class_init (EPluginHookClass *klass)
-{
+eceh_class_init (gpointer g_class, gpointer class_data){
+	EPluginHookClass *klass = g_class;
 	int i;
 
 	((GObjectClass *)klass)->finalize = eceh_finalize;
@@ -139,21 +143,25 @@ eceh_class_init (EPluginHookClass *klass)
 GType
 e_cal_event_hook_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (ECalEventHookClass),
 			NULL, NULL,
-			(GClassInitFunc) eceh_class_init,
+			eceh_class_init,
 			NULL, NULL,
 			sizeof (ECalEventHook), 0,
 			(GInstanceInitFunc) NULL,
+			NULL
 		};
 
+		GType gtype;
+
 		eceh_parent_class = g_type_class_ref (e_event_hook_get_type ());
-		type = g_type_register_static (e_event_hook_get_type (), "ECalEventHook", &info, 0);
+		gtype = g_type_register_static (e_event_hook_get_type (), "ECalEventHook", &info, 0);
+		g_once_init_leave (&type, gtype);
 	}
 
-	return type;
+	return (GType) type;
 }

@@ -107,7 +107,7 @@ xml_find_node (xmlNodePtr parent, const char *name)
 	
 	node = parent->children;
 	while (node != NULL) {
-		if (node->name && !strcmp (node->name, name))
+		if (node->name && !strcmp ((const char*) node->name, name))
 			return node;
 		
 		node = node->next;
@@ -125,7 +125,7 @@ upgrade_xml_uris (xmlDocPtr doc, char * (* upgrade_uri) (const char *uri))
 	if (!doc || !(root = xmlDocGetRootElement (doc)))
 		return;
 	
-	if (!root->name || strcmp (root->name, "filteroptions") != 0) {
+	if (!root->name || strcmp ((const char*) root->name, "filteroptions") != 0) {
 		/* root node is not <filteroptions>, nothing to upgrade */
 		return;
 	}
@@ -137,27 +137,27 @@ upgrade_xml_uris (xmlDocPtr doc, char * (* upgrade_uri) (const char *uri))
 	
 	node = node->children;
 	while (node != NULL) {
-		if (node->name && !strcmp (node->name, "rule")) {
+		if (node->name && !strcmp ((const char*) node->name, "rule")) {
 			xmlNodePtr actionset, part, val, n;
 			
 			if ((actionset = xml_find_node (node, "actionset"))) {
 				/* filters.xml */
 				part = actionset->children;
 				while (part != NULL) {
-					if (part->name && !strcmp (part->name, "part")) {
+					if (part->name && !strcmp ((const char*) part->name, "part")) {
 						val = part->children;
 						while (val != NULL) {
-							if (val->name && !strcmp (val->name, "value")) {
+							if (val->name && !strcmp ((const char*) val->name, "value")) {
 								char *type;
 								
-								type = xmlGetProp (val, "type");
+								type = (char*) xmlGetProp (val, BAD_CAST "type");
 								if (type && !strcmp (type, "folder")) {
 									if ((n = xml_find_node (val, "folder"))) {
-										uri = xmlGetProp (n, "uri");
+										uri = (char*) xmlGetProp (n, BAD_CAST "uri");
 										new = upgrade_uri (uri);
 										xmlFree (uri);
 										
-										xmlSetProp (n, "uri", new);
+										xmlSetProp (n, BAD_CAST "uri", BAD_CAST new);
 										g_free (new);
 									}
 								}
@@ -175,12 +175,12 @@ upgrade_xml_uris (xmlDocPtr doc, char * (* upgrade_uri) (const char *uri))
 				/* vfolders.xml */
 				n = actionset->children;
 				while (n != NULL) {
-					if (n->name && !strcmp (n->name, "folder")) {
-						uri = xmlGetProp (n, "uri");
+					if (n->name && !strcmp ((const char*) n->name, "folder")) {
+						uri = (char*) xmlGetProp (n, BAD_CAST "uri");
 						new = upgrade_uri (uri);
 						xmlFree (uri);
 						
-						xmlSetProp (n, "uri", new);
+						xmlSetProp (n, BAD_CAST "uri", BAD_CAST new);
 						g_free (new);
 					}
 					
@@ -511,11 +511,11 @@ load_accounts_1_0 (xmlDocPtr doc)
 			   - this will be picked up later in the conversion */
 			sprintf (key, "transport_url_%d", i);
 			node = e_bconf_get_entry (source, key);
-			if (node && (val = xmlGetProp (node, "value"))) {
+			if (node && (val = (char*) xmlGetProp (node, BAD_CAST "value"))) {
 				tmp = e_bconf_hex_decode (val);
 				xmlFree (val);
 				if (strncmp (tmp, "exchanget:", 10) == 0)
-					xmlSetProp (node, "value", rawuri);
+					xmlSetProp (node, BAD_CAST "value", BAD_CAST rawuri);
 				g_free (tmp);
 			} else {
 				d(printf (" couldn't find transport uri?\n"));
@@ -620,13 +620,13 @@ static char *
 utf8_reencode (const char *txt)
 {
 	GString *out = g_string_new ("");
-	const unsigned char *p;
+	const char *p;
 	char *res;
 	
 	/* convert:
         libxml1  8 bit utf8 converted to xml entities byte-by-byte chars -> utf8 */
 	
-	p =  (const unsigned char *) txt;
+	p = txt;
 	
 	while (*p) {
 		g_string_append_c (out,(char) g_utf8_get_char (p));
@@ -666,18 +666,18 @@ upgrade_xml_1_2_rec (xmlNodePtr node)
 	/* upgrades the content of a node, if the node has a specific parent/node name */
 	
 	for (i = 0; tags[i].name; i++) {
-		if (!strcmp (node->name, tags[i].name)) {
+		if (!strcmp ((const char*) node->name, tags[i].name)) {
 			if (tags[i].tags != NULL) {
 				work = node->children;
 				while (work) {
 					for (j = 0; tags[i].tags[j]; j++) {
-						if (!strcmp (work->name, tags[i].tags[j])) {
-							txt = xmlNodeGetContent (work);
+						if (!strcmp ((const char*) work->name, tags[i].tags[j])) {
+							txt = (char*) xmlNodeGetContent (work);
 							if (is_xml1encoded (txt)) {
 								tmp = decode_xml1 (txt);
 								d(printf ("upgrading xml node %s/%s '%s' -> '%s'\n",
 									  tags[i].name, tags[i].tags[j], txt, tmp));
-								xmlNodeSetContent (work, tmp);
+								xmlNodeSetContent (work, BAD_CAST tmp);
 								g_free (tmp);
 							}
 							xmlFree (txt);
@@ -690,11 +690,11 @@ upgrade_xml_1_2_rec (xmlNodePtr node)
 			
 			if (tags[i].props != NULL) {
 				for (j = 0; tags[i].props[j]; j++) {
-					txt = xmlGetProp (node, tags[i].props[j]);
+					txt = (char*) xmlGetProp (node, BAD_CAST tags[i].props[j]);
 					tmp = utf8_reencode (txt);
 					d(printf ("upgrading xml property %s on node %s '%s' -> '%s'\n",
 						  tags[i].props[j], tags[i].name, txt, tmp));
-					xmlSetProp (node, tags[i].props[j], tmp);
+					xmlSetProp (node, BAD_CAST tags[i].props[j], BAD_CAST tmp);
 					g_free (tmp);
 					xmlFree (txt);
 				}
@@ -741,15 +741,15 @@ upgrade_passwords_1_2(void)
 		return 0;
 
 	root = priv_doc->children;
-	if (strcmp(root->name, "bonobo-config") != 0) {
+	if (strcmp((const char*) root->name, "bonobo-config") != 0) {
 		xmlFreeDoc(priv_doc);
 		return 0;
 	}
 
 	root = root->children;
 	while (root) {
-		if (!strcmp(root->name, "section")) {
-			char *path = xmlGetProp(root, "path");
+		if (!strcmp((const char*) root->name, "section")) {
+			char *path = (char *)  xmlGetProp(root, BAD_CAST "path");
 
 			/* All sections of form
 			   <section path="/Passwords/COMPONENT">
@@ -761,8 +761,8 @@ upgrade_passwords_1_2(void)
 			if (path && !strncmp(path, "/Passwords/", 11)) {
 				entry = root->children;
 				while (entry) {
-					if (!strcmp(entry->name, "entry")) {
-						char *namep = xmlGetProp(entry, "name"), *valuep = xmlGetProp(entry, "value");
+					if (!strcmp((const char*) entry->name, "entry")) {
+						char *namep = (char *) xmlGetProp(entry, BAD_CAST "name"), *valuep = (char *) xmlGetProp(entry, BAD_CAST "value");
 						
 						if (namep && valuep) {
 							char *value = e_bconf_hex_decode(valuep);
@@ -822,91 +822,91 @@ upgrade_passwords_1_2(void)
 
 /* Mail/Accounts/ * */
 static e_bconf_map_t cc_map[] = {
-	{ "account_always_cc_%i", "always", E_BCONF_MAP_BOOL },
-	{ "account_always_cc_addrs_%i", "recipients", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT },
-	{ NULL },
+	{ "account_always_cc_%i", "always", E_BCONF_MAP_BOOL, NULL },
+	{ "account_always_cc_addrs_%i", "recipients", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT, NULL },
+	{ NULL, NULL, 0, NULL },
 };
 
 static e_bconf_map_t bcc_map[] = {
-	{ "account_always_cc_%i", "always", E_BCONF_MAP_BOOL },
-	{ "account_always_bcc_addrs_%i", "recipients", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT },
-	{ NULL },
+	{ "account_always_cc_%i", "always", E_BCONF_MAP_BOOL, NULL },
+	{ "account_always_bcc_addrs_%i", "recipients", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT, NULL },
+	{ NULL, NULL, 0, NULL },
 };
 
 static e_bconf_map_t pgp_map[] = {
-	{ "account_pgp_encrypt_to_self_%i", "encrypt-to-self", E_BCONF_MAP_BOOL },
-	{ "account_pgp_always_trust_%i", "always-trust", E_BCONF_MAP_BOOL },
-	{ "account_pgp_always_sign_%i", "always-sign", E_BCONF_MAP_BOOL },
-	{ "account_pgp_no_imip_sign_%i", "no-imip-sign", E_BCONF_MAP_BOOL },
-	{ "account_pgp_key_%i", "key-id", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT },
-	{ NULL },
+	{ "account_pgp_encrypt_to_self_%i", "encrypt-to-self", E_BCONF_MAP_BOOL, NULL },
+	{ "account_pgp_always_trust_%i", "always-trust", E_BCONF_MAP_BOOL, NULL },
+	{ "account_pgp_always_sign_%i", "always-sign", E_BCONF_MAP_BOOL, NULL },
+	{ "account_pgp_no_imip_sign_%i", "no-imip-sign", E_BCONF_MAP_BOOL, NULL },
+	{ "account_pgp_key_%i", "key-id", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT, NULL },
+	{ NULL, NULL, 0, NULL },
 };
 
 static e_bconf_map_t smime_map[] = {
-	{ "account_smime_encrypt_to_self_%i", "encrypt-to-self", E_BCONF_MAP_BOOL },
-	{ "account_smime_always_sign_%i", "always-sign", E_BCONF_MAP_BOOL },
-	{ "account_smime_key_%i", "key-id", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT },
-	{ NULL },
+	{ "account_smime_encrypt_to_self_%i", "encrypt-to-self", E_BCONF_MAP_BOOL, NULL },
+	{ "account_smime_always_sign_%i", "always-sign", E_BCONF_MAP_BOOL, NULL },
+	{ "account_smime_key_%i", "key-id", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT, NULL },
+	{ NULL, NULL, 0, NULL },
 };
 
 static e_bconf_map_t identity_sig_map[] = {
-	{ "identity_autogenerated_signature_%i", "auto", E_BCONF_MAP_BOOL },
-	{ "identity_def_signature_%i", "default", E_BCONF_MAP_LONG },
-	{ NULL },
+	{ "identity_autogenerated_signature_%i", "auto", E_BCONF_MAP_BOOL, NULL },
+	{ "identity_def_signature_%i", "default", E_BCONF_MAP_LONG, NULL },
+	{ NULL, NULL, 0, NULL },
 };
 
 static e_bconf_map_t identity_map[] = {
-	{ "identity_name_%i", "name", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT },
-	{ "identity_address_%i", "addr-spec", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT },
-	{ "identity_reply_to_%i", "reply-to", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT },
-	{ "identity_organization_%i", "organization", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT },
+	{ "identity_name_%i", "name", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT, NULL },
+	{ "identity_address_%i", "addr-spec", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT, NULL },
+	{ "identity_reply_to_%i", "reply-to", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT, NULL },
+	{ "identity_organization_%i", "organization", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT, NULL },
 	{ NULL, "signature", E_BCONF_MAP_CHILD, identity_sig_map },
-	{ NULL },
+	{ NULL, NULL, 0, NULL },
 };
 
 static e_bconf_map_t source_map[] = {
-	{ "source_save_passwd_%i", "save-passwd", E_BCONF_MAP_BOOL },
-	{ "source_keep_on_server_%i", "keep-on-server", E_BCONF_MAP_BOOL },
-	{ "source_auto_check_%i", "auto-check", E_BCONF_MAP_BOOL },
-	{ "source_auto_check_time_%i", "auto-check-timeout", E_BCONF_MAP_LONG },
-	{ "source_url_%i", "url", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT },
-	{ NULL },
+	{ "source_save_passwd_%i", "save-passwd", E_BCONF_MAP_BOOL, NULL },
+	{ "source_keep_on_server_%i", "keep-on-server", E_BCONF_MAP_BOOL, NULL },
+	{ "source_auto_check_%i", "auto-check", E_BCONF_MAP_BOOL, NULL },
+	{ "source_auto_check_time_%i", "auto-check-timeout", E_BCONF_MAP_LONG, NULL },
+	{ "source_url_%i", "url", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT, NULL },
+	{ NULL, NULL, 0, NULL },
 };
 
 static e_bconf_map_t transport_map[] = {
-	{ "transport_save_passwd_%i", "save-passwd", E_BCONF_MAP_BOOL },
-	{ "transport_url_%i", "url", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT },
-	{ NULL },
+	{ "transport_save_passwd_%i", "save-passwd", E_BCONF_MAP_BOOL, NULL },
+	{ "transport_url_%i", "url", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT, NULL },
+	{ NULL, NULL, 0, NULL },
 };
 
 static e_bconf_map_t account_map[] = {
-	{ "account_name_%i", "name", E_BCONF_MAP_STRING },
-	{ "source_enabled_%i", "enabled", E_BCONF_MAP_BOOL },
+	{ "account_name_%i", "name", E_BCONF_MAP_STRING, NULL },
+	{ "source_enabled_%i", "enabled", E_BCONF_MAP_BOOL, NULL },
 	{ NULL, "identity", E_BCONF_MAP_CHILD, identity_map },
 	{ NULL, "source", E_BCONF_MAP_CHILD, source_map },
 	{ NULL, "transport", E_BCONF_MAP_CHILD, transport_map },
-	{ "account_drafts_folder_uri_%i", "drafts-folder", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT },
-	{ "account_sent_folder_uri_%i", "sent-folder", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT },
+	{ "account_drafts_folder_uri_%i", "drafts-folder", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT, NULL },
+	{ "account_sent_folder_uri_%i", "sent-folder", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT, NULL },
 	{ NULL, "auto-cc", E_BCONF_MAP_CHILD, cc_map },
 	{ NULL, "auto-bcc", E_BCONF_MAP_CHILD, bcc_map },
 	{ NULL, "pgp", E_BCONF_MAP_CHILD, pgp_map },
 	{ NULL, "smime", E_BCONF_MAP_CHILD, smime_map },
-	{ NULL },
+	{ NULL, NULL, 0, NULL },
 };
 
 /* /Mail/Signatures/ * */
 static e_bconf_map_t signature_format_map[] = {
-	{ "text/plain", },
-	{ "text/html", },
-	{ NULL }
+	{ "text/plain", NULL, 0, NULL },
+	{ "text/html", NULL, 0, NULL },
+	{ NULL, NULL, 0, NULL }
 };
 
 static e_bconf_map_t signature_map[] = {
-	{ "name_%i", "name", E_BCONF_MAP_STRING },
+	{ "name_%i", "name", E_BCONF_MAP_STRING, NULL },
 	{ "html_%i", "format", E_BCONF_MAP_ENUM, signature_format_map },
-	{ "filename_%i", "filename", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT },
-	{ "script_%i", "script", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT },
-	{ NULL },
+	{ "filename_%i", "filename", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT, NULL },
+	{ "script_%i", "script", E_BCONF_MAP_STRING|E_BCONF_MAP_CONTENT, NULL },
+	{ NULL, NULL, 0, NULL },
 };
 
 /* ********************************************************************** */
@@ -1270,7 +1270,7 @@ is_mail_folder (const char *metadata)
 		return FALSE;
 	}
 	
-	if (!node->name || strcmp (node->name, "efolder") != 0) {
+	if (!node->name || strcmp ((const char*) node->name, "efolder") != 0) {
 		g_warning ("`%s' corrupt: root node is not 'efolder'", metadata);
 		xmlFreeDoc (doc);
 		return FALSE;
@@ -1278,8 +1278,8 @@ is_mail_folder (const char *metadata)
 	
 	node = node->children;
 	while (node != NULL) {
-		if (node->name && !strcmp (node->name, "type")) {
-			type = xmlNodeGetContent (node);
+		if (node->name && !strcmp ((const char*) node->name, "type")) {
+			type = (char*) xmlNodeGetContent (node);
 			if (!strcmp (type, "mail")) {
 				xmlFreeDoc (doc);
 				xmlFree (type);
@@ -1325,12 +1325,12 @@ get_local_et_expanded (const char *dirname)
 	
 	g_free (buf);
 	
-	if (!(node = xmlDocGetRootElement (doc)) || strcmp (node->name, "expanded_state") != 0) {
+	if (!(node = xmlDocGetRootElement (doc)) || strcmp ((const char*) node->name, "expanded_state") != 0) {
 		xmlFreeDoc (doc);
 		return -1;
 	}
 	
-	if (!(buf = xmlGetProp (node, "default"))) {
+	if (!(buf = (char*) xmlGetProp (node, BAD_CAST "default"))) {
 		xmlFreeDoc (doc);
 		return -1;
 	}
@@ -1369,24 +1369,24 @@ get_local_store_uri (const char *dirname, char **namep, int *indexp)
 		goto nofile;
 
 	node = doc->children;
-	if (strcmp(node->name, "folderinfo"))
+	if (strcmp((const char*) node->name, "folderinfo"))
 		goto dodefault;
 	
 	for (node = node->children; node; node = node->next) {
-		if (node->name && !strcmp (node->name, "folder")) {
-			tmp = xmlGetProp (node, "type");
+		if (node->name && !strcmp ((const char*) node->name, "folder")) {
+			tmp = (char*) xmlGetProp (node, BAD_CAST "type");
 			if (tmp) {
 				protocol = alloca(strlen(tmp)+1);
 				strcpy(protocol, tmp);
 				xmlFree(tmp);
 			}
-			tmp = xmlGetProp (node, "name");
+			tmp = (char*) xmlGetProp (node, BAD_CAST "name");
 			if (tmp) {
 				name = alloca(strlen(tmp)+1);
 				strcpy(name, tmp);
 				xmlFree(tmp);
 			}
-			tmp = xmlGetProp (node, "index");
+			tmp = (char*) xmlGetProp (node, BAD_CAST "index");
 			if (tmp) {
 				index = atoi(tmp);
 				xmlFree(tmp);
@@ -1422,7 +1422,7 @@ cp (const char *src, const char *dest, gboolean show_progress, int mode)
 	unsigned char readbuf[65536];
 	ssize_t nread, nwritten;
 	int errnosav, readfd, writefd;
-	size_t total = 0;
+	off_t total = 0;
 	struct stat st;
 	struct utimbuf ut;
 
@@ -1552,13 +1552,6 @@ static void
 mbox_build_filename (GString *path, const char *toplevel_dir, const char *full_name)
 {
 	const char *start, *inptr = full_name;
-	int subdirs = 0;
-	
-	while (*inptr != '\0') {
-		if (*inptr == '/')
-			subdirs++;
-		inptr++;
-	}
 
 	g_string_assign(path, toplevel_dir);
 	g_string_append_c (path, '/');
@@ -1591,7 +1584,8 @@ em_migrate_folder(EMMigrateSession *session, const char *dirname, const char *fu
 	GPtrArray *uids;
 	struct stat st;
 	int thread_list;
-	int index, i;
+	int index;
+	guint i;
 	GString *src, *dest;
 	int res = -1;
 
@@ -1617,7 +1611,8 @@ em_migrate_folder(EMMigrateSession *session, const char *dirname, const char *fu
 		size_t slen, dlen;
 		FILE *fp;
 		char *p;
-		int i, mode;
+		gsize i;
+		int mode;
 		
 		g_string_printf (src, "%s/%s", uri + 5, name);
 		mbox_build_filename (dest, ((CamelService *)session->store)->url->path, full_name);
@@ -1922,7 +1917,7 @@ upgrade_vfolder_sources_1_4 (xmlDocPtr doc)
 	if (!doc || !(root = xmlDocGetRootElement (doc)))
 		return;
 	
-	if (!root->name || strcmp (root->name, "filteroptions") != 0) {
+	if (!root->name || strcmp ((const char*) root->name, "filteroptions") != 0) {
 		/* root node is not <filteroptions>, nothing to upgrade */
 		return;
 	}
@@ -1934,19 +1929,19 @@ upgrade_vfolder_sources_1_4 (xmlDocPtr doc)
 	
 	node = node->children;
 	while (node != NULL) {
-		if (node->name && !strcmp (node->name, "rule")) {
+		if (node->name && !strcmp ((const char*) node->name, "rule")) {
 			xmlNodePtr sources;
 			char *src;
 			
-			if (!(src = xmlGetProp (node, "source")))
-				src = xmlStrdup ("local");  /* default to all local folders? */
+			if (!(src = (char*) xmlGetProp (node, BAD_CAST "source")))
+				src = (char*) xmlStrdup (BAD_CAST "local");  /* default to all local folders? */
 			
-			xmlSetProp (node, "source", "incoming");
+			xmlSetProp (node, BAD_CAST "source", BAD_CAST "incoming");
 			
 			if (!(sources = xml_find_node (node, "sources")))
-				sources = xmlNewChild (node, NULL, "sources", NULL);
+				sources = xmlNewChild (node, NULL, BAD_CAST "sources", NULL);
 			
-			xmlSetProp (sources, "with", src);
+			xmlSetProp (sources, BAD_CAST "with", BAD_CAST src);
 			xmlFree (src);
 		}
 		
@@ -2511,7 +2506,7 @@ remove_system_searches(xmlDocPtr searches)
 	 * searchtypes.xml file instead */
 
 	node = xmlDocGetRootElement(searches);
-	if (!node->name || strcmp(node->name, "filteroptions"))
+	if (!node->name || strcmp((const char*) node->name, "filteroptions"))
 		return;
 
 	if (!(node = xml_find_node(node, "ruleset")))
@@ -2521,10 +2516,10 @@ remove_system_searches(xmlDocPtr searches)
 	while (node != NULL) {
 		xmlNodePtr nnode = node->next;
 
-		if (node->name && !strcmp (node->name, "rule")) {
+		if (node->name && !strcmp ((const char*) node->name, "rule")) {
 			char *src;
 
-			src = xmlGetProp(node, "source");
+			src = (char*) xmlGetProp(node, BAD_CAST "source");
 			if (src && !strcmp(src, "demand")) {
 				xmlUnlinkNode(node);
 				xmlFreeNodeList(node);

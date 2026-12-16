@@ -30,8 +30,8 @@
 static void build_code (FilterElement *fe, GString *out, struct _FilterPart *ff);
 static void format_sexp (FilterElement *, GString *);
 
-static void filter_code_class_init (FilterCodeClass *class);
-static void filter_code_init (FilterCode *fc);
+static void filter_code_class_init (gpointer g_class, gpointer class_data);
+static void filter_code_init (GTypeInstance *instance, gpointer g_class);
 static void filter_code_finalise (GObject *obj);
 
 
@@ -48,12 +48,13 @@ filter_code_get_type (void)
 			sizeof (FilterCodeClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) filter_code_class_init,
+			filter_code_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (FilterCode),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) filter_code_init,
+			filter_code_init,
+			NULL
 		};
 		
 		type = g_type_register_static (FILTER_TYPE_INPUT, "FilterCode", &info, 0);
@@ -63,8 +64,9 @@ filter_code_get_type (void)
 }
 
 static void
-filter_code_class_init (FilterCodeClass *klass)
+filter_code_class_init (gpointer g_class, gpointer class_data)
 {
+	FilterCodeClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	FilterElementClass *fe_class = FILTER_ELEMENT_CLASS (klass);
 	
@@ -78,9 +80,10 @@ filter_code_class_init (FilterCodeClass *klass)
 }
 
 static void
-filter_code_init (FilterCode *fc)
+filter_code_init (GTypeInstance *instance, gpointer g_class)
 {
-	((FilterInput *) fc)->type = xmlStrdup ("code");
+	FilterCode *fc = (FilterCode *) instance;
+	((FilterInput *) fc)->type = (char*) xmlStrdup (BAD_CAST "code");
 }
 
 static void

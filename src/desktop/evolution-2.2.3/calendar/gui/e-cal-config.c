@@ -33,10 +33,12 @@ struct _ECalConfigPrivate {
 	guint source_changed_id;
 };
 
-#define _PRIVATE(o) (g_type_instance_get_private ((GTypeInstance *)o, e_cal_config_get_type ()))
+static gint ecp_private_offset;
+
+#define _PRIVATE(o) (G_STRUCT_MEMBER_P ((o), ecp_private_offset))
 
 static void
-ecp_init (GObject *o)
+ecp_init (GTypeInstance *instance, gpointer g_class)
 {
 }
 
@@ -94,34 +96,40 @@ ecp_set_target (EConfig *ec, EConfigTarget *t)
 }
 
 static void
-ecp_class_init (GObjectClass *klass)
-{
+ecp_class_init (gpointer g_class, gpointer class_data){
+	GObjectClass *klass = g_class;
 	((EConfigClass *)klass)->set_target = ecp_set_target;
 	((EConfigClass *)klass)->target_free = ecp_target_free;
 
-	g_type_class_add_private (klass, sizeof (struct _ECalConfigPrivate));
+	if (ecp_private_offset != 0)
+		g_type_class_adjust_private_offset (klass, &ecp_private_offset);
 }
 
 GType
 e_cal_config_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (ECalConfigClass),
 			NULL, NULL,
-			(GClassInitFunc) ecp_class_init,
+			ecp_class_init,
 			NULL, NULL,
 			sizeof (ECalConfig), 0,
-			(GInstanceInitFunc) ecp_init
+			ecp_init,
+			NULL
 		};
 
+		GType gtype;
+
 		ecp_parent_class = g_type_class_ref (e_config_get_type ());
-		type = g_type_register_static (e_config_get_type (), "ECalConfig", &info, 0);
+		gtype = g_type_register_static (e_config_get_type (), "ECalConfig", &info, 0);
+		ecp_private_offset = g_type_add_instance_private (gtype, sizeof (struct _ECalConfigPrivate));
+		g_once_init_leave (&type, gtype);
 	}
 
-	return type;
+	return (GType) type;
 }
 
 ECalConfig *
@@ -153,8 +161,8 @@ static const EConfigHookTargetMap ecph_targets[] = {
 };
 
 static void
-ecph_class_init (EPluginHookClass *klass)
-{
+ecph_class_init (gpointer g_class, gpointer class_data){
+	EPluginHookClass *klass = g_class;
 	int i;
 
 	klass->id = "org.gnome.evolution.calendar.config:1.0";
@@ -170,21 +178,25 @@ ecph_class_init (EPluginHookClass *klass)
 GType
 e_cal_config_hook_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (ECalConfigHookClass),
 			NULL, NULL,
-			(GClassInitFunc) ecph_class_init,
+			ecph_class_init,
 			NULL, NULL,
 			sizeof (ECalConfigHook), 0,
-			(GInstanceInitFunc) NULL
+			(GInstanceInitFunc) NULL,
+			NULL
 		};
 
+		GType gtype;
+
 		ecph_parent_class = g_type_class_ref (e_config_hook_get_type ());
-		type = g_type_register_static (e_config_hook_get_type (), "ECalConfigHook", &info, 0);
+		gtype = g_type_register_static (e_config_hook_get_type (), "ECalConfigHook", &info, 0);
+		g_once_init_leave (&type, gtype);
 	}
 
-	return type;
+	return (GType) type;
 }

@@ -61,8 +61,8 @@
 #include <e-util/e-icon-factory.h>
 #include "widgets/misc/e-dateedit.h"
 
-static void message_tag_followup_class_init (MessageTagFollowUpClass *class);
-static void message_tag_followup_init (MessageTagFollowUp *followup);
+static void message_tag_followup_class_init (gpointer g_class, gpointer class_data);
+static void message_tag_followup_init (GTypeInstance *instance, gpointer g_class);
 static void message_tag_followup_finalise (GObject *obj);
 
 static CamelTag *get_tag_list (MessageTagEditor *editor);
@@ -92,30 +92,31 @@ static MessageTagEditorClass *parent_class = NULL;
 GType
 message_tag_followup_get_type (void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter (&type)) {
 		static const GTypeInfo info = {
 			sizeof (MessageTagFollowUpClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) message_tag_followup_class_init,
+			message_tag_followup_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (MessageTagFollowUp),
 			0,
-			(GInstanceInitFunc) message_tag_followup_init,
+			message_tag_followup_init,
+			NULL
 		};
-		
-		type = g_type_register_static (message_tag_editor_get_type (), "MessageTagFollowUp", &info, 0);
+
+		g_once_init_leave (&type, g_type_register_static (message_tag_editor_get_type (), "MessageTagFollowUp", &info, 0));
 	}
-	
+
 	return type;
 }
 
 static void
-message_tag_followup_class_init (MessageTagFollowUpClass *klass)
-{
+message_tag_followup_class_init (gpointer g_class, gpointer class_data){
+	MessageTagFollowUpClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	MessageTagEditorClass *editor_class = (MessageTagEditorClass *) klass;
 	
@@ -128,8 +129,8 @@ message_tag_followup_class_init (MessageTagFollowUpClass *klass)
 }
 
 static void
-message_tag_followup_init (MessageTagFollowUp *editor)
-{
+message_tag_followup_init (GTypeInstance *instance, gpointer g_class){
+	MessageTagFollowUp *editor = (MessageTagFollowUp *) instance;
 	editor->combo = NULL;
 	editor->target_date = NULL;
 	editor->completed = NULL;
@@ -297,8 +298,7 @@ construct (MessageTagEditor *editor)
 	icon_list = e_icon_factory_get_icon_list ("stock_mail-flag-for-followup");
 	if (icon_list) {
 		gtk_window_set_icon_list (GTK_WINDOW (editor), icon_list);
-		g_list_foreach (icon_list, (GFunc) g_object_unref, NULL);
-		g_list_free (icon_list);
+		g_list_free_full (icon_list, (GDestroyNotify) g_object_unref);
 	}
 
 	gtk_dialog_set_has_separator (GTK_DIALOG (editor), FALSE);

@@ -112,8 +112,7 @@ long e_fsutils_usage(const char *inpath)
 	return size;
 
 fail:
-	g_slist_foreach(paths, (GFunc)g_free, NULL);
-	g_slist_free(paths);
+	g_slist_free_full (paths, g_free);
 
 	return -1;
 }

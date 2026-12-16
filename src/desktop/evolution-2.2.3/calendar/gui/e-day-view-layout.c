@@ -58,7 +58,7 @@ e_day_view_layout_long_events (GArray	   *events,
 			       gint	   *rows_in_top_display)
 {
 	EDayViewEvent *event;
-	gint event_num;
+	guint event_num;
 	guint8 *grid;
 
 	/* This is a temporary 2-d grid which is used to place events.
@@ -134,7 +134,8 @@ e_day_view_layout_day_events (GArray	   *events,
 			      gint8	   *cols_per_row)
 {
 	EDayViewEvent *event;
-	gint row, event_num;
+	gint row;
+	guint event_num;
 	guint8 *grid;
 
 	/* This is a temporary array which keeps track of rows which are

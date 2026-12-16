@@ -210,8 +210,7 @@ email_menu_free (EMailMenu *menu)
 	if (menu == NULL)
 		return;
 
-	g_list_foreach (menu->options, (GFunc) g_free, NULL);
-	g_list_free (menu->options);
+	g_list_free_full (menu->options, g_free);
 	g_free (menu);
 }
 
@@ -530,8 +529,7 @@ contact_picker_cleanup_cb (gpointer closure)
 {
 	ContactPicker *pick = (ContactPicker *) closure;
 
-	g_list_foreach (pick->contacts, (GFunc) g_object_unref, NULL);
-	g_list_free (pick->contacts);
+	g_list_free_full (pick->contacts, g_object_unref);
 
 	g_free (pick->new_name);
 	g_free (pick->new_email);
@@ -647,8 +645,9 @@ static void eab_popup_control_query   (EABPopupControl *);
 
 
 static void
-eab_popup_control_class_init (EABPopupControlClass *klass)
+eab_popup_control_class_init (gpointer g_class, gpointer class_data)
 {
+	EABPopupControlClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -657,8 +656,9 @@ eab_popup_control_class_init (EABPopupControlClass *klass)
 }
 
 static void
-eab_popup_control_init (EABPopupControl *pop)
+eab_popup_control_init (GTypeInstance *instance, gpointer g_class)
 {
+	EABPopupControl *pop = EAB_POPUP_CONTROL (instance);
 	pop->transitory = TRUE;
 }
 
@@ -708,22 +708,24 @@ eab_popup_control_dispose (GObject *obj)
 GType
 eab_popup_control_get_type (void)
 {
-	static GType pop_type = 0;
+	static gsize pop_type = 0;
 
-	if (!pop_type) {
+	if (g_once_init_enter (&pop_type)) {
 		static const GTypeInfo pop_info =  {
 			sizeof (EABPopupControlClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) eab_popup_control_class_init,
+			eab_popup_control_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (EABPopupControl),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) eab_popup_control_init,
+			eab_popup_control_init,
+			NULL
 		};
 
-		pop_type = g_type_register_static (gtk_event_box_get_type (), "EABPopupControl", &pop_info, 0);
+		GType type = g_type_register_static (gtk_event_box_get_type (), "EABPopupControl", &pop_info, 0);
+		g_once_init_leave (&pop_type, type);
 	}
 
 	return pop_type;
@@ -926,8 +928,6 @@ contact_editor_cb (EBook *book, EBookStatus status, gpointer closure)
 static void
 eab_popup_control_display_contact (EABPopupControl *pop, EContact *contact)
 {
-	GtkWidget *b;
-
 	g_return_if_fail (pop && EAB_IS_POPUP_CONTROL (pop));
 	g_return_if_fail (contact && E_IS_CONTACT (contact));
 	g_return_if_fail (pop->contact == NULL);
@@ -999,7 +999,7 @@ remove_contact_lists (GList *contacts)
 	GList *contacts_copy = g_list_copy (contacts);
 	GList *temp;
 	GPtrArray *indices = g_ptr_array_new ();
-	int i = 0;
+	guint i = 0;
 	
 	
 	for (temp = contacts_copy; temp != NULL; temp = g_list_next (temp), i++) {

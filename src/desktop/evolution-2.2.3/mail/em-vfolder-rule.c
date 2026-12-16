@@ -49,8 +49,8 @@ static void rule_copy(FilterRule *dest, FilterRule *src);
 /*static void build_code(FilterRule *, GString *out);*/
 static GtkWidget *get_widget(FilterRule *fr, RuleContext *f);
 
-static void em_vfolder_rule_class_init(EMVFolderRuleClass *klass);
-static void em_vfolder_rule_init(EMVFolderRule *vr);
+static void em_vfolder_rule_class_init(gpointer g_class, gpointer class_data);
+static void em_vfolder_rule_init(GTypeInstance *instance, gpointer g_class);
 static void em_vfolder_rule_finalise(GObject *obj);
 
 /* DO NOT internationalise these strings */
@@ -66,30 +66,31 @@ static FilterRuleClass *parent_class = NULL;
 GType
 em_vfolder_rule_get_type(void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type = 0;
+
+	if (g_once_init_enter(&type)) {
 		static const GTypeInfo info = {
 			sizeof(EMVFolderRuleClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc)em_vfolder_rule_class_init,
+			em_vfolder_rule_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof(EMVFolderRule),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc)em_vfolder_rule_init,
+			em_vfolder_rule_init,
+			NULL
 		};
-		
-		type = g_type_register_static(FILTER_TYPE_RULE, "EMVFolderRule", &info, 0);
+
+		g_once_init_leave(&type, g_type_register_static(FILTER_TYPE_RULE, "EMVFolderRule", &info, 0));
 	}
-	
+
 	return type;
 }
 
 static void
-em_vfolder_rule_class_init(EMVFolderRuleClass *klass)
-{
+em_vfolder_rule_class_init(gpointer g_class, gpointer class_data){
+	EMVFolderRuleClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS(klass);
 	FilterRuleClass *fr_class =(FilterRuleClass *)klass;
 	
@@ -108,8 +109,8 @@ em_vfolder_rule_class_init(EMVFolderRuleClass *klass)
 }
 
 static void
-em_vfolder_rule_init(EMVFolderRule *vr)
-{
+em_vfolder_rule_init(GTypeInstance *instance, gpointer g_class){
+	EMVFolderRule *vr = (EMVFolderRule *) instance;
 	vr->with = EM_VFOLDER_RULE_WITH_SPECIFIC;
 	vr->rule.source = g_strdup("incoming");
 }
@@ -119,8 +120,7 @@ em_vfolder_rule_finalise(GObject *obj)
 {
 	EMVFolderRule *vr =(EMVFolderRule *)obj;
 	
-	g_list_foreach(vr->sources, (GFunc)g_free, NULL);
-	g_list_free(vr->sources);
+	g_list_free_full (vr->sources, (GDestroyNotify) g_free);
 	
         G_OBJECT_CLASS(parent_class)->finalize(obj);
 }
@@ -258,13 +258,13 @@ xml_encode(FilterRule *fr)
         node = FILTER_RULE_CLASS(parent_class)->xml_encode(fr);
 	g_assert(node != NULL);
 	g_assert(vr->with >= 0 && vr->with < sizeof(with_names)/sizeof(with_names[0]));
-	set = xmlNewNode(NULL, "sources");
+	set = xmlNewNode(NULL, BAD_CAST "sources");
 	xmlAddChild(node, set);
-	xmlSetProp(set, "with", with_names[vr->with]);
+	xmlSetProp(set, BAD_CAST "with", BAD_CAST with_names[vr->with]);
 	l = vr->sources;
 	while (l) {
-		work = xmlNewNode(NULL, "folder");
-		xmlSetProp(work, "uri", l->data);
+		work = xmlNewNode(NULL, BAD_CAST "folder");
+		xmlSetProp(work, BAD_CAST "uri", l->data);
 		xmlAddChild(set, work);
 		l = l->next;
 	}
@@ -275,7 +275,7 @@ xml_encode(FilterRule *fr)
 static void
 set_with(EMVFolderRule *vr, const char *name)
 {
-	int i;
+	gsize i;
 
 	for(i=0;i<sizeof(with_names)/sizeof(with_names[0]);i++) {
 		if (!strcmp(name, with_names[i])) {
@@ -308,16 +308,16 @@ xml_decode(FilterRule *fr, xmlNodePtr node, struct _RuleContext *f)
 
 	set = node->children;
 	while (set) {
-		if (!strcmp(set->name, "sources")) {
-			tmp = xmlGetProp(set, "with");
+		if (!strcmp((const char*) set->name, "sources")) {
+			tmp = (char*) xmlGetProp(set, BAD_CAST "with");
 			if (tmp) {
 				set_with(vr, tmp);
 				xmlFree(tmp);
 			}
 			work = set->children;
 			while (work) {
-				if (!strcmp(work->name, "folder")) {
-					tmp = xmlGetProp(work, "uri");
+				if (!strcmp((const char*) work->name, "folder")) {
+					tmp = (char*) xmlGetProp(work, BAD_CAST "uri");
 					if (tmp) {
 						vr->sources = g_list_append(vr->sources, g_strdup(tmp));
 						xmlFree(tmp);
@@ -341,8 +341,7 @@ rule_copy(FilterRule *dest, FilterRule *src)
 	vsrc =(EMVFolderRule *)src;
 	
 	if (vdest->sources) {
-		g_list_foreach(vdest->sources, (GFunc)g_free, NULL);
-		g_list_free(vdest->sources);
+		g_list_free_full (vdest->sources, (GDestroyNotify) g_free);
 		vdest->sources = NULL;
 	}
 	

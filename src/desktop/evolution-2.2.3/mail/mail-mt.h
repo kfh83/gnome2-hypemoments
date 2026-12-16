@@ -76,7 +76,7 @@ gboolean mail_user_message (const char *type, const char *prompt, gboolean allow
 
 /* asynchronous event proxies */
 typedef struct _MailAsyncEvent {
-	GMutex *lock;
+	GMutex lock;
 	GSList *tasks;
 } MailAsyncEvent;
 

@@ -361,8 +361,6 @@ static void e_day_view_start_auto_scroll (EDayView *day_view,
 					  gboolean scroll_up);
 static gboolean e_day_view_auto_scroll_handler (gpointer data);
 
-static EDayViewEvent* e_day_view_get_popup_menu_event (EDayView *day_view);
-
 static gboolean e_day_view_on_top_canvas_drag_motion (GtkWidget      *widget,
 						      GdkDragContext *context,
 						      gint            x,
@@ -419,10 +417,6 @@ static void e_day_view_on_main_canvas_drag_data_received (GtkWidget      *widget
 							  guint           time,
 							  EDayView	 *day_view);
 
-static gboolean e_day_view_update_event_cb (EDayView *day_view,
-					    gint day,
-					    gint event_num,
-					    gpointer data);
 static gboolean e_day_view_remove_event_cb (EDayView *day_view,
 					    gint day,
 					    gint event_num,
@@ -507,9 +501,6 @@ time_range_changed_cb (ECalModel *model, time_t start_time, time_t end_time, gpo
 static void
 process_component (EDayView *day_view, ECalModelComponent *comp_data)
 {
-	EDayViewEvent *event;
-	gint day, event_num;
-	const char *uid, *rid;
 	ECalComponent *comp;
 	AddEventData add_event_data;
 
@@ -524,12 +515,6 @@ process_component (EDayView *day_view, ECalModelComponent *comp_data)
 		g_message (G_STRLOC ": Could not set icalcomponent on ECalComponent");
 		return;
 	}
-
-	e_cal_component_get_uid (comp, &uid);
-	if (e_cal_component_is_instance (comp))
-		rid = e_cal_component_get_recurid_as_string (comp);
-	else
-		rid = NULL;
 
 	/* Add the object */
 	add_event_data.day_view = day_view;
@@ -1076,8 +1061,6 @@ e_day_view_realize (GtkWidget *widget)
 {
 	EDayView *day_view;
 	GdkColormap *colormap;
-	gboolean success[E_DAY_VIEW_COLOR_LAST];
-	gint nfailed;
 
 	if (GTK_WIDGET_CLASS (e_day_view_parent_class)->realize)
 		(*GTK_WIDGET_CLASS (e_day_view_parent_class)->realize)(widget);
@@ -1199,7 +1182,7 @@ e_day_view_style_set (GtkWidget *widget,
 {
 	EDayView *day_view;
 	gint top_rows, top_canvas_height;
-	gint hour, max_large_hour_width;
+	gint hour;
 	gint minute, max_minute_width, i;
 	gint month, day, width;
 	gint longest_month_width, longest_abbreviated_month_width;
@@ -1211,7 +1194,8 @@ e_day_view_style_set (GtkWidget *widget,
 	PangoContext *pango_context;
 	PangoFontMetrics *font_metrics;
 	PangoLayout *layout;
-	gint week_day, event_num;
+	gint week_day;
+	guint event_num;
 	EDayViewEvent *event;
 
 	if (GTK_WIDGET_CLASS (e_day_view_parent_class)->style_set)
@@ -1345,7 +1329,6 @@ e_day_view_style_set (GtkWidget *widget,
 
 	/* Calculate the widths of all the time strings necessary. */
 	day_view->max_small_hour_width = 0;
-	max_large_hour_width = 0;
 	for (hour = 0; hour < 24; hour++) {
 		g_snprintf (buffer, sizeof (buffer), "%02i", hour);
 		pango_layout_set_text (layout, buffer, -1);
@@ -1446,7 +1429,6 @@ e_day_view_recalc_cell_sizes	(EDayView	*day_view)
 	gint day, max_width;
 	struct tm date_tm;
 	char buffer[128];
-	PangoFontDescription *font_desc;
 	PangoContext *pango_context;
 	PangoLayout *layout;
 	gint pango_width;
@@ -1454,7 +1436,6 @@ e_day_view_recalc_cell_sizes	(EDayView	*day_view)
 	g_return_if_fail (((GtkWidget*)day_view)->style != NULL);
 
 	/* Set up Pango prerequisites */
-	font_desc = gtk_widget_get_style (GTK_WIDGET (day_view))->font_desc;
 	pango_context = gtk_widget_get_pango_context (GTK_WIDGET (day_view));
 	layout = pango_layout_new (pango_context);
 
@@ -1576,46 +1557,6 @@ e_day_view_focus_out (GtkWidget *widget, GdkEventFocus *event)
 	return FALSE;
 }
 
-static gboolean
-e_day_view_update_event_cb (EDayView *day_view,
-			    gint day,
-			    gint event_num,
-			    gpointer data)
-{
-	EDayViewEvent *event;
-	ECalModelComponent *comp_data;
-
-	comp_data = data;
-#if 0
-	g_print ("In e_day_view_update_event_cb day:%i event_num:%i\n",
-		 day, event_num);
-#endif
-	if (day == E_DAY_VIEW_LONG_EVENT) {
-		event = &g_array_index (day_view->long_events, EDayViewEvent,
-					event_num);
-	} else {
-		event = &g_array_index (day_view->events[day], EDayViewEvent,
-					event_num);
-	}
-
-	e_cal_model_free_component_data (event->comp_data);
-	event->comp_data = e_cal_model_copy_component_data (comp_data);
-
-	if (day == E_DAY_VIEW_LONG_EVENT) {
-		e_day_view_update_long_event_label (day_view, event_num);
-		e_day_view_reshape_long_event (day_view, event_num);
-	} else {
-		e_day_view_update_event_label (day_view, day, event_num);
-		e_day_view_reshape_day_event (day_view, day, event_num);
-	}
-
-	g_signal_emit_by_name (G_OBJECT(day_view),
-			       "event_changed", event);
-
-	return TRUE;
-}
-
-
 /* This calls a given function for each event instance (in both views).
    If the callback returns FALSE the iteration is stopped.
    Note that it is safe for the callback to remove the event (since we
@@ -1625,16 +1566,12 @@ e_day_view_foreach_event		(EDayView	*day_view,
 					 EDayViewForeachEventCallback callback,
 					 gpointer	 data)
 {
-	EDayViewEvent *event;
 	gint day, event_num;
 
 	for (day = 0; day < day_view->days_shown; day++) {
 		for (event_num = day_view->events[day]->len - 1;
 		     event_num >= 0;
 		     event_num--) {
-			event = &g_array_index (day_view->events[day],
-						EDayViewEvent, event_num);
-
 			if (!(*callback) (day_view, day, event_num, data))
 				return;
 		}
@@ -1643,9 +1580,6 @@ e_day_view_foreach_event		(EDayView	*day_view,
 	for (event_num = day_view->long_events->len - 1;
 	     event_num >= 0;
 	     event_num--) {
-		event = &g_array_index (day_view->long_events,
-					EDayViewEvent, event_num);
-
 		if (!(*callback) (day_view, E_DAY_VIEW_LONG_EVENT, event_num,
 				  data))
 			return;
@@ -1879,7 +1813,8 @@ e_day_view_find_event_from_item (EDayView *day_view,
 				 gint *event_num_return)
 {
 	EDayViewEvent *event;
-	gint day, event_num;
+	gint day;
+	guint event_num;
 
 	for (day = 0; day < day_view->days_shown; day++) {
 		for (event_num = 0; event_num < day_view->events[day]->len;
@@ -1925,7 +1860,8 @@ e_day_view_find_event_from_uid (EDayView *day_view,
 				gint *event_num_return)
 {
 	EDayViewEvent *event;
-	gint day, event_num;
+	gint day;
+	guint event_num;
 	const char *u, *r;
 
 	if (!uid)
@@ -2091,7 +2027,7 @@ e_day_view_find_work_week_start		(EDayView	*day_view,
 	   week start day. */
 
 	/* Get the weekday corresponding to start_time, 0 (Sun) to 6 (Sat). */
-	weekday = g_date_weekday (&date) % 7;
+	weekday = g_date_get_weekday (&date) % 7;
 
 	/* Calculate the first working day of the week, 0 (Sun) to 6 (Sat).
 	   It will automatically default to the week start day if no days
@@ -2112,9 +2048,9 @@ e_day_view_find_work_week_start		(EDayView	*day_view,
 		g_date_subtract_days (&date, offset);
 	}
 
-	tt.year = g_date_year (&date);
-	tt.month = g_date_month (&date);
-	tt.day = g_date_day (&date);
+	tt.year = g_date_get_year (&date);
+	tt.month = g_date_get_month (&date);
+	tt.day = g_date_get_day (&date);
 
 	return icaltime_as_timet_with_zone (tt, e_calendar_view_get_timezone (E_CALENDAR_VIEW (day_view)));
 }
@@ -3115,11 +3051,10 @@ e_day_view_on_event_click (EDayView *day_view,
 static void
 e_day_view_reshape_resize_long_event_rect_item (EDayView *day_view)
 {
-	gint day, event_num, start_day, end_day;
+	gint event_num, start_day, end_day;
 	gint item_x, item_y, item_w, item_h;
 	gdouble x1, y1, x2, y2;
 
-	day = day_view->resize_event_day;
 	event_num = day_view->resize_event_num;
 
 	/* If we're not resizing an event, or the event is not shown,
@@ -3319,22 +3254,6 @@ e_day_view_on_event_right_click (EDayView *day_view,
 				    day, event_num);
 }
 
-static EDayViewEvent*
-e_day_view_get_popup_menu_event (EDayView *day_view)
-{
-	if (day_view->popup_event_num == -1)
-		return NULL;
-
-	if (day_view->popup_event_day == E_DAY_VIEW_LONG_EVENT)
-		return &g_array_index (day_view->long_events,
-				       EDayViewEvent,
-				       day_view->popup_event_num);
-	else
-		return &g_array_index (day_view->events[day_view->popup_event_day],
-				       EDayViewEvent,
-				       day_view->popup_event_num);
-}
-
 
 static gboolean
 e_day_view_on_top_canvas_button_release (GtkWidget *widget,
@@ -3394,21 +3313,8 @@ void
 e_day_view_update_calendar_selection_time (EDayView *day_view)
 {
 	time_t start, end;
-	GnomeCalendar *calendar;
 
 	e_day_view_get_selected_time_range ((ECalendarView *) day_view, &start, &end);
-
-#if 0
-	g_print ("Start: %s", ctime (&start));
-	g_print ("End  : %s", ctime (&end));
-#endif
-
-#if 0
-	calendar = e_calendar_view_get_calendar (E_CALENDAR_VIEW (day_view));
-	if (calendar)
-		gnome_calendar_set_selected_time_range (calendar,
-							start, end);
-#endif
 }
 
 
@@ -3725,17 +3631,10 @@ static void
 e_day_view_update_long_event_resize (EDayView *day_view,
 				     gint day)
 {
-	EDayViewEvent *event;
 	gint event_num;
 	gboolean need_reshape = FALSE;
 
-#if 0
-	g_print ("Updating resize Day:%i\n", day);
-#endif
-
 	event_num = day_view->resize_event_num;
-	event = &g_array_index (day_view->long_events, EDayViewEvent,
-				event_num);
 
 	if (day_view->resize_drag_pos == E_CALENDAR_VIEW_POS_LEFT_EDGE) {
 		day = MIN (day, day_view->resize_end_row);
@@ -3765,18 +3664,11 @@ static void
 e_day_view_update_resize (EDayView *day_view,
 			  gint row)
 {
-	EDayViewEvent *event;
 	gint day, event_num;
 	gboolean need_reshape = FALSE;
 
-#if 0
-	g_print ("Updating resize Row:%i\n", row);
-#endif
-
 	day = day_view->resize_event_day;
 	event_num = day_view->resize_event_num;
-	event = &g_array_index (day_view->events[day], EDayViewEvent,
-				event_num);
 
 	if (day_view->resize_drag_pos == E_CALENDAR_VIEW_POS_TOP_EDGE) {
 		row = MIN (row, day_view->resize_end_row);
@@ -4022,7 +3914,7 @@ e_day_view_free_event_array (EDayView *day_view,
 			     GArray *array)
 {
 	EDayViewEvent *event;
-	gint event_num;
+	guint event_num;
 
 	for (event_num = 0; event_num < array->len; event_num++) {
 		event = &g_array_index (array, EDayViewEvent, event_num);
@@ -4200,7 +4092,7 @@ static void
 e_day_view_reshape_long_events (EDayView *day_view)
 {
 	EDayViewEvent *event;
-	gint event_num;
+	guint event_num;
 
 	for (event_num = 0; event_num < day_view->long_events->len;
 	     event_num++) {
@@ -4230,7 +4122,6 @@ e_day_view_reshape_long_event (EDayView *day_view,
 	gint min_text_x, max_text_w, text_width, line_len;
 	gchar *text, *end_of_line;
 	gboolean show_icons = TRUE, use_max_width = FALSE;
-	PangoFontDescription *font_desc;
 	PangoContext *pango_context;
 	PangoLayout *layout;
 
@@ -4261,7 +4152,6 @@ e_day_view_reshape_long_event (EDayView *day_view,
 	e_cal_component_set_icalcomponent (comp, icalcomponent_new_clone (event->comp_data->icalcomp));
 
 	/* Set up Pango prerequisites */
-	font_desc = gtk_widget_get_style (GTK_WIDGET (day_view))->font_desc;
 	pango_context = gtk_widget_get_pango_context (GTK_WIDGET (day_view));
 	layout = pango_layout_new (pango_context);
 
@@ -4390,7 +4280,7 @@ static void
 e_day_view_reshape_day_events (EDayView *day_view,
 			       gint	 day)
 {
-	gint event_num;
+	guint event_num;
 
 	for (event_num = 0; event_num < day_view->events[day]->len;
 	     event_num++) {
@@ -4911,18 +4801,13 @@ e_day_view_change_duration_to_start_of_work_day (EDayView *day_view)
 	if (day_view->selection_in_top_canvas)
 		return;
 	else {
-		gint work_start_row,work_end_row,selection_start_row,selection_end_row;
+		gint work_start_row, selection_start_row;
 		
 		work_start_row =
 			e_day_view_convert_time_to_row (day_view, 
 							day_view->work_day_start_hour, 
 							day_view->work_day_start_minute);
-		work_end_row =
-			e_day_view_convert_time_to_row (day_view, 
-							day_view->work_day_end_hour - 1, 
-							day_view->work_day_end_minute + 30);
 		selection_start_row = day_view->selection_start_row;
-		selection_end_row = day_view->selection_end_row;
 		if (selection_start_row < work_start_row)
 			day_view->selection_end_row = work_start_row - 1;
 		else day_view->selection_start_row = work_start_row;
@@ -4947,16 +4832,11 @@ e_day_view_change_duration_to_end_of_work_day (EDayView *day_view)
 	if (day_view->selection_in_top_canvas)
 		return;
 	else { 
-		gint work_start_row,work_end_row,selection_start_row,selection_end_row;     
-		work_start_row =
-			e_day_view_convert_time_to_row (day_view, 
-							day_view->work_day_start_hour, 
-							day_view->work_day_start_minute);
+		gint work_end_row, selection_start_row;
 		work_end_row = e_day_view_convert_time_to_row (day_view, 
 							      day_view->work_day_end_hour-1, 
 							      day_view->work_day_end_minute+30);
 		selection_start_row = day_view->selection_start_row;
-		selection_end_row = day_view->selection_end_row;
 		if (selection_start_row <= work_end_row)
 			day_view->selection_end_row = work_end_row;
 		else {
@@ -5214,7 +5094,7 @@ e_day_view_get_next_tab_event (EDayView *day_view, GtkDirectionType direction,
 	}
 	/* go forward from the last long event */
 	else if ((new_day == E_DAY_VIEW_LONG_EVENT) &&
-		 (new_event_num >= day_view->long_events->len)) {
+		 (new_event_num >= (gint) day_view->long_events->len)) {
 		e_day_view_get_extreme_event (day_view, 0,
 					      days_shown - 1, TRUE,
 					      day_out, event_num_out);
@@ -5241,7 +5121,7 @@ e_day_view_get_next_tab_event (EDayView *day_view, GtkDirectionType direction,
 	}
 	/* go forward from the last event in current editting day */
 	else if ((new_day < E_DAY_VIEW_LONG_EVENT) &&
-		 (new_event_num >= day_view->events[new_day]->len)) {
+		 (new_event_num >= (gint) day_view->events[new_day]->len)) {
 		/* try to find a event from the next day in days shown
 		 */
 		e_day_view_get_extreme_event (day_view, (new_day + 1),
@@ -5936,7 +5816,6 @@ e_day_view_on_editing_stopped (EDayView *day_view,
 			       GnomeCanvasItem *item)
 {
 	gint day, event_num;
-	gboolean editing_long_event = FALSE;
 	EDayViewEvent *event;
 	gchar *text = NULL;
 	ECalComponentText summary;
@@ -5950,17 +5829,11 @@ e_day_view_on_editing_stopped (EDayView *day_view,
 	day = day_view->editing_event_day;
 	event_num = day_view->editing_event_num;
 
-#if 0
-	g_print ("In e_day_view_on_editing_stopped Day:%i Event:%i\n",
-		 day, event_num);
-#endif
-
 	/* If no item is being edited, just return. */
 	if (day == -1)
 		return;
 
 	if (day == E_DAY_VIEW_LONG_EVENT) {
-		editing_long_event = TRUE;
 		event = &g_array_index (day_view->long_events, EDayViewEvent,
 					event_num);
 	} else {
@@ -6397,7 +6270,8 @@ e_day_view_convert_position_in_top_canvas (EDayView *day_view,
 {
 	EDayViewEvent *event;
 	gint day, row, col;
-	gint event_num, start_day, end_day, item_x, item_y, item_w, item_h;
+	guint event_num;
+	gint start_day, end_day, item_x, item_y, item_w, item_h;
 
 	*day_return = -1;
 	if (event_num_return)
@@ -6472,7 +6346,8 @@ e_day_view_convert_position_in_main_canvas (EDayView *day_view,
 					    gint *row_return,
 					    gint *event_num_return)
 {
-	gint day, row, col, event_num;
+	gint day, row, col;
+	guint event_num;
 	gint item_x, item_y, item_w, item_h;
 
 #if 0
@@ -7004,7 +6879,7 @@ e_day_view_on_drag_data_get (GtkWidget          *widget,
 		comp_str = icalcomponent_as_ical_string (vcal);
 		if (comp_str) {
 			gtk_selection_data_set (selection_data, selection_data->target,
-						8, comp_str, strlen (comp_str));
+						8, (const guchar *) comp_str, strlen (comp_str));
 		}
 
 		icalcomponent_free (vcal);

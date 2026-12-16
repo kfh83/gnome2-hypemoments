@@ -48,8 +48,8 @@ static GtkWidget *get_widget (FilterElement *fe);
 static void build_code (FilterElement *fe, GString *out, struct _FilterPart *fds);
 static void format_sexp (FilterElement *, GString *);
 
-static void filter_datespec_class_init (FilterDatespecClass *klass);
-static void filter_datespec_init (FilterDatespec *fd);
+static void filter_datespec_class_init (gpointer g_class, gpointer class_data);
+static void filter_datespec_init (GTypeInstance *instance, gpointer g_class);
 static void filter_datespec_finalise (GObject *obj);
 
 #define PRIV(x) (((FilterDatespec *)(x))->priv)
@@ -104,12 +104,13 @@ filter_datespec_get_type (void)
 			sizeof (FilterDatespecClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc) filter_datespec_class_init,
+			filter_datespec_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (FilterDatespec),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) filter_datespec_init,
+			filter_datespec_init,
+			NULL
 		};
 		
 		type = g_type_register_static (FILTER_TYPE_ELEMENT, "FilterDatespec", &info, 0);
@@ -119,8 +120,9 @@ filter_datespec_get_type (void)
 }
 
 static void
-filter_datespec_class_init (FilterDatespecClass *klass)
+filter_datespec_class_init (gpointer g_class, gpointer class_data)
 {
+	FilterDatespecClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	FilterElementClass *fe_class = FILTER_ELEMENT_CLASS (klass);
 	
@@ -140,8 +142,9 @@ filter_datespec_class_init (FilterDatespecClass *klass)
 }
 
 static void
-filter_datespec_init (FilterDatespec *fd)
+filter_datespec_init (GTypeInstance *instance, gpointer g_class)
 {
+	FilterDatespec *fd = (FilterDatespec *) instance;
 	fd->priv = g_malloc0 (sizeof (*fd->priv));
 	fd->type = FDST_UNKNOWN;
 }
@@ -213,15 +216,15 @@ xml_encode (FilterElement *fe)
 	
 	d(printf ("Encoding datespec as xml\n"));
 	
-	value = xmlNewNode (NULL, "value");
-	xmlSetProp (value, "name", fe->name);
-	xmlSetProp (value, "type", "datespec");
+	value = xmlNewNode (NULL, BAD_CAST "value");
+	xmlSetProp (value, BAD_CAST "name", BAD_CAST fe->name);
+	xmlSetProp (value, BAD_CAST "type", BAD_CAST "datespec");
 	
-	work = xmlNewChild (value, NULL, "datespec", NULL);
+	work = xmlNewChild (value, NULL, BAD_CAST "datespec", NULL);
 	sprintf (str, "%d", fds->type);
-	xmlSetProp (work, "type", str);
+	xmlSetProp (work, BAD_CAST "type", BAD_CAST str);
 	sprintf (str, "%d", (int)fds->value);
-	xmlSetProp (work, "value", str);
+	xmlSetProp (work, BAD_CAST "value", BAD_CAST str);
 	
 	return value;
 }
@@ -236,15 +239,15 @@ xml_decode (FilterElement *fe, xmlNodePtr node)
 	d(printf ("Decoding datespec from xml %p\n", fe));
 	
 	xmlFree (fe->name);
-	fe->name = xmlGetProp (node, "name");
+	fe->name = (char*) xmlGetProp (node, BAD_CAST "name");
 	
 	n = node->children;
 	while (n) {
-		if (!strcmp (n->name, "datespec")) {
-			val = xmlGetProp (n, "type");
+		if (!strcmp ((const char*) n->name, "datespec")) {
+			val = (char*) xmlGetProp (n, BAD_CAST "type");
 			fds->type = atoi (val);
 			xmlFree (val);
-			val = xmlGetProp (n, "value");
+			val = (char*) xmlGetProp (n, BAD_CAST "value");
 			fds->value = atoi (val);
 			xmlFree (val);
 			break;

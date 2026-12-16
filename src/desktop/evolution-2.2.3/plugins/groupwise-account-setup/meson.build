@@ -1,0 +1,26 @@
+shared_module('org-gnome-gw-account-setup',
+	[
+		'groupwise-account-setup.c',
+		'camel-gw-listener.c',
+	],
+	shell_idl[0],
+	link_with: [libeutil, libemiscwidgets],
+	include_directories: [top_inc, shell_inc, widgets_misc_inc, include_directories('.')],
+	c_args: [
+		'-DEVOLUTION_GLADEDIR="' + gladedir + '"',
+		'-DEVOLUTION_LOCALEDIR="' + localedir + '"',
+		'-DEVOLUTION_DATADIR="' + datadir + '"',
+	],
+	dependencies: common_deps,
+	install: true,
+	install_dir: plugindir,
+	install_rpath: install_rpath,
+)
+
+configure_file(
+	input: 'org-gnome-gw-account-setup.eplug.in',
+	output: 'org-gnome-gw-account-setup.eplug',
+	configuration: eplug_conf,
+	install: true,
+	install_dir: plugindir,
+)

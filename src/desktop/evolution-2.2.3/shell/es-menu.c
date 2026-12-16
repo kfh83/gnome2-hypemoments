@@ -34,7 +34,7 @@
 static GObjectClass *esm_parent;
 
 static void
-esm_init(GObject *o)
+esm_init(GTypeInstance *o, gpointer g_class)
 {
 	/*ESMenu *esm = (ESMenu *)o; */
 }
@@ -49,44 +49,45 @@ static void
 esm_target_free(EMenu *ep, EMenuTarget *t)
 {
 	switch (t->type) {
-	case ES_MENU_TARGET_SHELL: {
-		ESMenuTargetShell *s = (ESMenuTargetShell *)t;
-
-		s = s;
-		break; }
+	case ES_MENU_TARGET_SHELL:
+		break;
 	}
 
 	((EMenuClass *)esm_parent)->target_free(ep, t);
 }
 
 static void
-esm_class_init(GObjectClass *klass)
+esm_class_init(gpointer klass, gpointer class_data)
 {
 	printf("es menu class init\n");
 
-	klass->finalize = esm_finalise;
+	((GObjectClass *)klass)->finalize = esm_finalise;
 	((EMenuClass *)klass)->target_free = esm_target_free;
 }
 
 GType
 es_menu_get_type(void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (type == 0) {
+	if (g_once_init_enter(&type_id)) {
 		static const GTypeInfo info = {
 			sizeof(ESMenuClass),
 			NULL, NULL,
-			(GClassInitFunc)esm_class_init,
+			esm_class_init,
 			NULL, NULL,
 			sizeof(ESMenu), 0,
-			(GInstanceInitFunc)esm_init
+			esm_init,
+			NULL
 		};
+		GType type;
+
 		esm_parent = g_type_class_ref(e_menu_get_type());
 		type = g_type_register_static(e_menu_get_type(), "ESMenu", &info, 0);
+		g_once_init_leave(&type_id, type);
 	}
 
-	return type;
+	return (GType)type_id;
 }
 
 ESMenu *es_menu_new(const char *menuid)
@@ -145,7 +146,7 @@ esph_finalise(GObject *o)
 }
 
 static void
-esph_class_init(EPluginHookClass *klass)
+esph_class_init(gpointer klass, gpointer class_data)
 {
 	int i;
 
@@ -172,17 +173,19 @@ esph_class_init(EPluginHookClass *klass)
 GType
 es_menu_hook_get_type(void)
 {
-	static GType type = 0;
-	
-	if (!type) {
+	static gsize type_id = 0;
+
+	if (g_once_init_enter(&type_id)) {
 		static const GTypeInfo info = {
-			sizeof(ESMenuHookClass), NULL, NULL, (GClassInitFunc) esph_class_init, NULL, NULL,
-			sizeof(ESMenuHook), 0, (GInstanceInitFunc) NULL,
+			sizeof(ESMenuHookClass), NULL, NULL, esph_class_init, NULL, NULL,
+			sizeof(ESMenuHook), 0, NULL, NULL
 		};
+		GType type;
 
 		esph_parent_class = g_type_class_ref(e_menu_hook_get_type());
 		type = g_type_register_static(e_menu_hook_get_type(), "ESMenuHook", &info, 0);
+		g_once_init_leave(&type_id, type);
 	}
-	
-	return type;
+
+	return (GType)type_id;
 }

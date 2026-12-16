@@ -107,7 +107,7 @@ e_send_options_load_general_opts (ESendOptionsGeneral *gopts, EGwSendOptionsGene
 
 	temp = time (NULL);
 
-	gopts->priority = ggopts->priority;
+	gopts->priority = (ESendOptionsPriority) ggopts->priority;
 
 	gopts->reply_enabled = ggopts->reply_enabled;
 	gopts->reply_convenient = ggopts->reply_convenient;
@@ -129,14 +129,14 @@ static void
 e_send_options_load_status_options (ESendOptionsStatusTracking *sopts, EGwSendOptionsStatusTracking *gsopts)
 {
 	sopts->tracking_enabled = gsopts->tracking_enabled;
-	sopts->track_when = gsopts->track_when;
+	sopts->track_when = (TrackInfo) gsopts->track_when;
 
 	sopts->autodelete = gsopts->autodelete;
 
-	sopts->opened = gsopts->opened;
-	sopts->accepted = gsopts->accepted;
-	sopts->declined = gsopts->declined;
-	sopts->completed = gsopts->completed;
+	sopts->opened = (ESendOptionsReturnNotify) gsopts->opened;
+	sopts->accepted = (ESendOptionsReturnNotify) gsopts->accepted;
+	sopts->declined = (ESendOptionsReturnNotify) gsopts->declined;
+	sopts->completed = (ESendOptionsReturnNotify) gsopts->completed;
 }
 
 static void
@@ -249,11 +249,7 @@ send_options_finalize ()
 static void 
 e_send_options_copy_general_opts (ESendOptionsGeneral *gopts, EGwSendOptionsGeneral *ggopts)
 {
-	time_t temp;
-
-	temp = time (NULL);
-
-	ggopts->priority = gopts->priority;
+	ggopts->priority = (EGwSendOptionsPriority) gopts->priority;
 
 	ggopts->reply_enabled = gopts->reply_enabled;
 	ggopts->reply_convenient = gopts->reply_convenient;
@@ -285,14 +281,14 @@ static void
 e_send_options_copy_status_options (ESendOptionsStatusTracking *sopts, EGwSendOptionsStatusTracking *gsopts)
 {
 	gsopts->tracking_enabled = sopts->tracking_enabled;
-	gsopts->track_when = sopts->track_when;
+	gsopts->track_when = (EGwTrackInfo) sopts->track_when;
 
 	gsopts->autodelete = sopts->autodelete;
 
-	gsopts->opened = sopts->opened;
-	gsopts->accepted = sopts->accepted;
-	gsopts->declined = sopts->declined;
-	gsopts->completed = sopts->completed;
+	gsopts->opened = (EGwSendOptionsReturnNotify) sopts->opened;
+	gsopts->accepted = (EGwSendOptionsReturnNotify) sopts->accepted;
+	gsopts->declined = (EGwSendOptionsReturnNotify) sopts->declined;
+	gsopts->completed = (EGwSendOptionsReturnNotify) sopts->completed;
 }
 
 static gboolean
@@ -493,7 +489,7 @@ add_send_options_to_source (EGwSendOptions *n_opts)
 	ESource *csource, *tsource;
 	ESourceList *list;
 	EGwSendOptionsGeneral *gopts;
-	EGwSendOptionsStatusTracking *topts, *mopts, *copts;
+	EGwSendOptionsStatusTracking *topts, *copts;
 
 	list = e_source_list_new_for_gconf (gconf, "/apps/evolution/calendar/sources");
 	csource = get_source (list);
@@ -502,7 +498,6 @@ add_send_options_to_source (EGwSendOptions *n_opts)
 	tsource = get_source (list);
 	
 	gopts = e_gw_sendoptions_get_general_options (n_opts);
-	mopts = e_gw_sendoptions_get_status_tracking_options (n_opts, "mail");
 	copts = e_gw_sendoptions_get_status_tracking_options (n_opts, "calendar");
 	topts = e_gw_sendoptions_get_status_tracking_options (n_opts, "task");
 

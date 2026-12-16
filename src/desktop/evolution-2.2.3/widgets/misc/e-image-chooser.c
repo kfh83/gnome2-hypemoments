@@ -57,8 +57,8 @@ enum {
 
 static gint image_chooser_signals [LAST_SIGNAL] = { 0 };
 
-static void e_image_chooser_init	 (EImageChooser		 *chooser);
-static void e_image_chooser_class_init	 (EImageChooserClass	 *klass);
+static void e_image_chooser_init	 (GTypeInstance *instance, gpointer g_class);
+static void e_image_chooser_class_init	 (gpointer g_class, gpointer class_data);
 #if 0
 static void e_image_chooser_set_property (GObject *object, guint prop_id, const GValue *value, GParamSpec *pspec);
 static void e_image_chooser_get_property (GObject *object, guint prop_id, GValue *value, GParamSpec *pspec);
@@ -109,12 +109,13 @@ e_image_chooser_get_type (void)
 			sizeof (EImageChooserClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) e_image_chooser_class_init,
+			e_image_chooser_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (EImageChooser),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) e_image_chooser_init,
+			e_image_chooser_init,
+			NULL
 		};
 
 		eic_type = g_type_register_static (PARENT_TYPE, "EImageChooser", &eic_info, 0);
@@ -125,8 +126,9 @@ e_image_chooser_get_type (void)
 
 
 static void
-e_image_chooser_class_init (EImageChooserClass *klass)
+e_image_chooser_class_init (gpointer g_class, gpointer class_data)
 {
+	EImageChooserClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_ref (PARENT_TYPE);
@@ -155,8 +157,9 @@ browse_for_image_cb (GtkWidget *button, gpointer data)
 #endif
 
 static void
-e_image_chooser_init (EImageChooser *chooser)
+e_image_chooser_init (GTypeInstance *instance, gpointer g_class)
 {
+	EImageChooser *chooser = (EImageChooser *) instance;
 	EImageChooserPrivate *priv;
 	GtkWidget *alignment;
 
@@ -232,11 +235,11 @@ set_image_from_data (EImageChooser *chooser,
 	GdkPixbufLoader *loader = gdk_pixbuf_loader_new ();
 	GdkPixbuf *pixbuf;
 
-	gdk_pixbuf_loader_write (loader, data, length, NULL);
+	gdk_pixbuf_loader_write (loader, (const guchar *) data, length, NULL);
 
 	pixbuf = gdk_pixbuf_loader_get_pixbuf (loader);
 	if (pixbuf)
-		gdk_pixbuf_ref (pixbuf);
+		g_object_ref (pixbuf);
 	gdk_pixbuf_loader_close (loader, NULL);
 	g_object_unref (loader);
 
@@ -306,11 +309,11 @@ set_image_from_data (EImageChooser *chooser,
 					      chooser->priv->image_height / 2 - new_height / 2);
 
 			gtk_image_set_from_pixbuf (GTK_IMAGE (chooser->priv->image), composite);
-			gdk_pixbuf_unref (scaled);
-			gdk_pixbuf_unref (composite);
+			g_object_unref (scaled);
+			g_object_unref (composite);
 		}
 
-		gdk_pixbuf_unref (pixbuf);
+		g_object_unref (pixbuf);
 
 		g_free (chooser->priv->image_buf);
 		chooser->priv->image_buf = data;
@@ -414,14 +417,14 @@ image_drag_data_received_cb (GtkWidget *widget,
 		GnomeVFSResult result;
 		GnomeVFSHandle *handle;
 		char *uri;
-		char *nl = strstr (selection_data->data, "\r\n");
+		char *nl = strstr ((const char*) selection_data->data, "\r\n");
 		char *buf = NULL;
 		GnomeVFSFileInfo info;
 
 		if (nl)
-			uri = g_strndup (selection_data->data, nl - (char*)selection_data->data);
+			uri = g_strndup ((const char*) selection_data->data, nl - (char*)selection_data->data);
 		else
-			uri = g_strdup (selection_data->data);
+			uri = g_strdup ((const char *) selection_data->data);
 
 		printf ("uri == %s\n", uri);
 

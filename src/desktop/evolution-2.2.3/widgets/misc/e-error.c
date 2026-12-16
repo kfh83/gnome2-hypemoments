@@ -107,7 +107,7 @@ static struct {
 static int
 map_response(const char *name)
 {
-	int i;
+	gsize i;
 	
 	for (i=0;i<sizeof(response_map)/sizeof(response_map[0]);i++)
 		if (!strcmp(name, response_map[i].name))
@@ -130,7 +130,7 @@ static struct {
 static int
 map_type(const char *name)
 {
-	int i;
+	gsize i;
 
 	if (name) {
 		for (i=0;i<sizeof(type_map)/sizeof(type_map[0]);i++)
@@ -176,8 +176,8 @@ ee_load(const char *path)
 
 	root = xmlDocGetRootElement(doc);
 	if (root == NULL
-	    || strcmp(root->name, "error-list") != 0
-	    || (tmp = xmlGetProp(root, "domain")) == NULL) {
+	    || strcmp((const char*) root->name, "error-list") != 0
+	    || (tmp = (char*) xmlGetProp(root, BAD_CAST "domain")) == NULL) {
 		g_warning("Error file '%s' invalid format", path);
 		xmlFreeDoc(doc);
 		return;
@@ -192,12 +192,12 @@ ee_load(const char *path)
 		table->errors = g_hash_table_new(g_str_hash, g_str_equal);
 		g_hash_table_insert(error_table, table->domain, table);
 
-		tmp2 = xmlGetProp(root, "translation-domain");
+		tmp2 = (char*) xmlGetProp(root, BAD_CAST "translation-domain");
 		if (tmp2) {
 			table->translation_domain = g_strdup(tmp2);
 			xmlFree(tmp2);
 
-			tmp2 = xmlGetProp(root, "translation-localedir");
+			tmp2 = (char*) xmlGetProp(root, BAD_CAST "translation-localedir");
 			if (tmp2) {
 				bindtextdomain(table->translation_domain, tmp2);
 				xmlFree(tmp2);
@@ -208,8 +208,8 @@ ee_load(const char *path)
 	xmlFree(tmp);
 
 	for (error = root->children;error;error = error->next) {
-		if (!strcmp(error->name, "error")) {
-			tmp = xmlGetProp(error, "id");
+		if (!strcmp((const char*) error->name, "error")) {
+			tmp = (char*) xmlGetProp(error, BAD_CAST "id");
 			if (tmp == NULL)
 				continue;
 
@@ -218,61 +218,61 @@ ee_load(const char *path)
 			xmlFree(tmp);
 			lastbutton = (struct _e_error_button *)&e->buttons;
 
-			tmp = xmlGetProp(error, "modal");
+			tmp = (char*) xmlGetProp(error, BAD_CAST "modal");
 			if (tmp) {
 				if (!strcmp(tmp, "true"))
 					e->flags |= GTK_DIALOG_MODAL;
 				xmlFree(tmp);
 			}
 
-			tmp = xmlGetProp(error, "type");
+			tmp = (char*) xmlGetProp(error, BAD_CAST "type");
 			e->type = map_type(tmp);
 			if (tmp)
 				xmlFree(tmp);
 
-			tmp = xmlGetProp(error, "default");
+			tmp = (char*) xmlGetProp(error, BAD_CAST "default");
 			if (tmp) {
 				e->default_response = map_response(tmp);
 				xmlFree(tmp);
 			}
 
 			for (scan = error->children;scan;scan=scan->next) {
-				if (!strcmp(scan->name, "primary")) {
-					if ((tmp = xmlNodeGetContent(scan))) {
+				if (!strcmp((const char*) scan->name, "primary")) {
+					if ((tmp = (char*) xmlNodeGetContent(scan))) {
 						e->primary = g_strdup(dgettext(table->translation_domain, tmp));
 						xmlFree(tmp);
 					}
-				} else if (!strcmp(scan->name, "secondary")) {
-					if ((tmp = xmlNodeGetContent(scan))) {
+				} else if (!strcmp((const char*) scan->name, "secondary")) {
+					if ((tmp = (char*) xmlNodeGetContent(scan))) {
 						e->secondary = g_strdup(dgettext(table->translation_domain, tmp));
 						xmlFree(tmp);
 					}
-				} else if (!strcmp(scan->name, "title")) {
-					if ((tmp = xmlNodeGetContent(scan))) {
+				} else if (!strcmp((const char*) scan->name, "title")) {
+					if ((tmp = (char*) xmlNodeGetContent(scan))) {
 						e->title = g_strdup(dgettext(table->translation_domain, tmp));
 						xmlFree(tmp);
 					}
-				} else if (!strcmp(scan->name, "help")) {
-					tmp = xmlGetProp(scan, "uri");
+				} else if (!strcmp((const char*) scan->name, "help")) {
+					tmp = (char*) xmlGetProp(scan, BAD_CAST "uri");
 					if (tmp) {
 						e->help_uri = g_strdup(tmp);
 						xmlFree(tmp);
 					}
-				} else if (!strcmp(scan->name, "button")) {
+				} else if (!strcmp((const char*) scan->name, "button")) {
 					struct _e_error_button *b;
 
 					b = g_malloc0(sizeof(*b));
-					tmp = xmlGetProp(scan, "stock");
+					tmp = (char*) xmlGetProp(scan, BAD_CAST "stock");
 					if (tmp) {
 						b->stock = g_strdup(tmp);
 						xmlFree(tmp);
 					}
-					tmp = xmlGetProp(scan, "label");
+					tmp = (char*) xmlGetProp(scan, BAD_CAST "label");
 					if (tmp) {
 						b->label = g_strdup(dgettext(table->translation_domain, tmp));
 						xmlFree(tmp);
 					}
-					tmp = xmlGetProp(scan, "response");
+					tmp = (char*) xmlGetProp(scan, BAD_CAST "response");
 					if (tmp) {
 						b->response = map_response(tmp);
 						xmlFree(tmp);
@@ -304,7 +304,7 @@ ee_load_tables(void)
 	struct dirent *d;
 	const char *base = EVOLUTION_PRIVDATADIR "/errors";
 	struct _e_error_table *table;
-	int i;
+	gsize i;
 
 	if (error_table != NULL)
 		return;
@@ -364,7 +364,7 @@ static void
 ee_build_label(GString *out, const char *fmt, GPtrArray *args)
 {
 	const char *end, *newstart;
-	int id;
+	guint id;
 
 	while (fmt
 	       && (newstart = strchr(fmt, '{'))
@@ -386,7 +386,7 @@ ee_response(GtkWidget *w, guint button, struct _e_error *e)
 {
 	GError *err = NULL;
 
-	if (button == GTK_RESPONSE_HELP) {
+	if ((int) button == GTK_RESPONSE_HELP) {
 		g_signal_stop_emission_by_name(w, "response");
 		gnome_url_show(e->help_uri, &err);
 		if (err) {

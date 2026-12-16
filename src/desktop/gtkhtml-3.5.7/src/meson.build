@@ -221,6 +221,7 @@ libgtkhtml_dep = declare_dependency(
 	variables: {
 		'gtkhtml_datadir': gtkhtml_datadir,
 		'gtkhtml_apiversion': gtkhtml_api_version,
+		'gtkhtml_idldir': meson.project_source_root() / 'components/html-editor',
 	},
 )
 meson.override_dependency('libgtkhtml-' + gtkhtml_api_version, libgtkhtml_dep)

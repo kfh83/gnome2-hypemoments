@@ -90,7 +90,7 @@ struct _send_data {
 	CamelFolder *inbox;	/* since we're never asked to update this one, do it ourselves */
 	time_t inbox_update;
 
-	GMutex *lock;
+	GMutex lock;
 	GHashTable *folders;
 
 	GHashTable *active;	/* send_info's by uri */
@@ -140,7 +140,7 @@ static struct _send_data *setup_send_data(void)
 	
 	if (send_data == NULL) {
 		send_data = data = g_malloc0(sizeof(*data));
-		data->lock = g_mutex_new();
+		g_mutex_init(&data->lock);
 		data->folders = g_hash_table_new(g_str_hash, g_str_equal);
 		data->inbox = mail_component_get_folder(NULL, MAIL_COMPONENT_FOLDER_LOCAL_INBOX);
 		camel_object_ref(data->inbox);
@@ -200,7 +200,7 @@ free_send_data(void)
 	g_hash_table_destroy(data->active);
 	g_hash_table_foreach(data->folders, (GHFunc)free_folder_info, NULL);
 	g_hash_table_destroy(data->folders);
-	g_mutex_free(data->lock);
+	g_mutex_clear(&data->lock);
 	g_free(data);
 	send_data = NULL;
 }
@@ -331,8 +331,7 @@ build_dialog (EAccountList *accounts, CamelFolder *outbox, const char *destinati
 	icon_list = e_icon_factory_get_icon_list ("stock_mail-send-receive");
 	if (icon_list) {
 		gtk_window_set_icon_list (GTK_WINDOW (gd), icon_list);
-		g_list_foreach (icon_list, (GFunc) g_object_unref, NULL);
-		g_list_free (icon_list);
+		g_list_free_full (icon_list, (GDestroyNotify) g_object_unref);
 	}
 	
 	num_sources = 0;
@@ -622,7 +621,7 @@ receive_done (char *uri, void *data)
 		gtk_widget_set_sensitive((GtkWidget *)info->stop, FALSE);
 
 	/* remove/free this active download */
-	d(printf("%s: freeing info %p\n", G_GNUC_FUNCTION, info));
+	d(printf("%s: freeing info %p\n", G_STRFUNC, info));
 	if (info->type == SEND_SEND)
 		g_hash_table_remove(info->data->active, SEND_URI_KEY);
 	else
@@ -650,9 +649,9 @@ receive_get_folder(CamelFilterDriver *d, const char *uri, void *data, CamelExcep
 	struct _folder_info *oldinfo;
 	char *oldkey;
 
-	g_mutex_lock(info->data->lock);
+	g_mutex_lock(&info->data->lock);
 	oldinfo = g_hash_table_lookup(info->data->folders, uri);
-	g_mutex_unlock(info->data->lock);
+	g_mutex_unlock(&info->data->lock);
 	if (oldinfo) {
 		camel_object_ref(oldinfo->folder);
 		return oldinfo->folder;
@@ -663,7 +662,7 @@ receive_get_folder(CamelFilterDriver *d, const char *uri, void *data, CamelExcep
 
 	/* we recheck that the folder hasn't snuck in while we were loading it... */
 	/* and we assume the newer one is the same, but unref the old one anyway */
-	g_mutex_lock(info->data->lock);
+	g_mutex_lock(&info->data->lock);
 	
 	if (g_hash_table_lookup_extended(info->data->folders, uri, (void **)&oldkey, (void **)&oldinfo)) {
 		camel_object_unref(oldinfo->folder);
@@ -678,7 +677,7 @@ receive_get_folder(CamelFilterDriver *d, const char *uri, void *data, CamelExcep
 	
 	camel_object_ref (folder);
 	
-	g_mutex_unlock(info->data->lock);
+	g_mutex_unlock(&info->data->lock);
 	
 	return folder;
 }

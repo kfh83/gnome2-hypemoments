@@ -31,7 +31,7 @@
 
 /* ECalendarCell */
 
-static void e_calendar_cell_class_init (ECalendarCellClass *class);
+static void e_calendar_cell_class_init (gpointer g_class, gpointer class_data);
 
 EA_FACTORY_GOBJECT (EA_TYPE_CALENDAR_CELL, ea_calendar_cell, ea_calendar_cell_new)
 
@@ -45,7 +45,7 @@ e_calendar_cell_get_type (void)
 			sizeof (ECalendarCellClass),
 			(GBaseInitFunc) NULL, /* base init */
 			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) e_calendar_cell_class_init, /* class init */
+			e_calendar_cell_class_init, /* class init */
 			(GClassFinalizeFunc) NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (ECalendarCell), /* instance size */
@@ -62,7 +62,7 @@ e_calendar_cell_get_type (void)
 }
 
 static void
-e_calendar_cell_class_init (ECalendarCellClass *class)
+e_calendar_cell_class_init (gpointer g_class, gpointer class_data)
 {
     EA_SET_FACTORY (e_calendar_cell_get_type (), ea_calendar_cell);
 }
@@ -90,17 +90,17 @@ e_calendar_cell_new (ECalendarItem *calitem, gint row, gint column)
 
 /* EaCalendarCell */
 
-static void ea_calendar_cell_class_init (EaCalendarCellClass *klass);
-static void ea_calendar_cell_init (EaCalendarCell *a11y);
+static void ea_calendar_cell_class_init (gpointer g_class, gpointer class_data);
+static void ea_calendar_cell_init (GTypeInstance *instance, gpointer g_class);
 
-static G_CONST_RETURN gchar* ea_calendar_cell_get_name (AtkObject *accessible);
-static G_CONST_RETURN gchar* ea_calendar_cell_get_description (AtkObject *accessible);
+static const gchar* ea_calendar_cell_get_name (AtkObject *accessible);
+static const gchar* ea_calendar_cell_get_description (AtkObject *accessible);
 static AtkObject * ea_calendar_cell_get_parent (AtkObject *accessible);
 static gint ea_calendar_cell_get_index_in_parent (AtkObject *accessible);
 static AtkStateSet *ea_calendar_cell_ref_state_set (AtkObject *accessible);
 
 /* component interface */
-static void atk_component_interface_init (AtkComponentIface *iface);
+static void atk_component_interface_init (gpointer g_iface, gpointer iface_data);
 static void component_interface_get_extents (AtkComponent *component,
 					     gint *x, gint *y,
 					     gint *width, gint *height,
@@ -124,17 +124,17 @@ ea_calendar_cell_get_type (void)
 			sizeof (EaCalendarCellClass),
 			(GBaseInitFunc) NULL, /* base init */
 			(GBaseFinalizeFunc) NULL, /* base finalize */
-			(GClassInitFunc) ea_calendar_cell_class_init, /* class init */
+			ea_calendar_cell_class_init, /* class init */
 			(GClassFinalizeFunc) NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (EaCalendarCell), /* instance size */
 			0, /* nb preallocs */
-			(GInstanceInitFunc) ea_calendar_cell_init, /* instance init */
+			ea_calendar_cell_init, /* instance init */
 			NULL /* value table */
 		};
 
 		static const GInterfaceInfo atk_component_info = {
-			(GInterfaceInitFunc) atk_component_interface_init,
+			atk_component_interface_init,
 			(GInterfaceFinalizeFunc) NULL,
 			NULL
 		};
@@ -149,8 +149,9 @@ ea_calendar_cell_get_type (void)
 }
 
 static void
-ea_calendar_cell_class_init (EaCalendarCellClass *klass)
+ea_calendar_cell_class_init (gpointer g_class, gpointer class_data)
 {
+	EaCalendarCellClass *klass = g_class;
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
 
 #ifdef ACC_DEBUG
@@ -169,8 +170,9 @@ ea_calendar_cell_class_init (EaCalendarCellClass *klass)
 }
 
 static void
-ea_calendar_cell_init (EaCalendarCell *a11y)
+ea_calendar_cell_init (GTypeInstance *instance, gpointer g_class)
 {
+	EaCalendarCell *a11y = (EaCalendarCell *) instance;
 	a11y->state_set = atk_state_set_new ();
 	atk_state_set_add_state (a11y->state_set, ATK_STATE_TRANSIENT);
 	atk_state_set_add_state (a11y->state_set, ATK_STATE_ENABLED);
@@ -209,7 +211,7 @@ static void ea_calendar_cell_finalize (GObject *object)
 }
 #endif
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_calendar_cell_get_name (AtkObject *accessible)
 {
 	GObject *g_obj;
@@ -232,7 +234,7 @@ ea_calendar_cell_get_name (AtkObject *accessible)
 		cell = E_CALENDAR_CELL (g_obj);
 		atk_obj = ea_calendar_cell_get_parent (accessible);
 		ea_calitem = EA_CALENDAR_ITEM (atk_obj);
-		day_index = atk_table_get_index_at (ATK_TABLE (ea_calitem),
+		day_index = ATK_TABLE_GET_IFACE (ea_calitem)->get_index_at (ATK_TABLE (ea_calitem),
 						    cell->row, cell->column);
 		e_calendar_item_get_date_for_offset (cell->calitem, day_index,
 						     &year, &month, &day);
@@ -243,7 +245,7 @@ ea_calendar_cell_get_name (AtkObject *accessible)
 	return accessible->name;
 }
 
-static G_CONST_RETURN gchar*
+static const gchar*
 ea_calendar_cell_get_description (AtkObject *accessible)
 {
 	return ea_calendar_cell_get_name (accessible);
@@ -282,7 +284,7 @@ ea_calendar_cell_get_index_in_parent (AtkObject *accessible)
 		return -1;
 	cell = E_CALENDAR_CELL (g_obj);
 	parent = atk_object_get_parent (accessible);
-	return atk_table_get_index_at (ATK_TABLE (parent),
+	return ATK_TABLE_GET_IFACE (parent)->get_index_at (ATK_TABLE (parent),
 				       cell->row, cell->column);
 }
 
@@ -302,8 +304,9 @@ ea_calendar_cell_ref_state_set (AtkObject *accessible)
 /* Atk Component Interface */
 
 static void 
-atk_component_interface_init (AtkComponentIface *iface)
+atk_component_interface_init (gpointer g_iface, gpointer iface_data)
 {
+	AtkComponentIface *iface = g_iface;
 	g_return_if_fail (iface != NULL);
 
 	iface->get_extents = component_interface_get_extents;
@@ -338,7 +341,7 @@ component_interface_get_extents (AtkComponent *component,
 	calitem = cell->calitem;
 	atk_obj = atk_gobject_accessible_for_object (G_OBJECT (calitem));
 	ea_calitem = EA_CALENDAR_ITEM (atk_obj);
-	day_index = atk_table_get_index_at (ATK_TABLE (ea_calitem),
+	day_index = ATK_TABLE_GET_IFACE (ea_calitem)->get_index_at (ATK_TABLE (ea_calitem),
 					    cell->row, cell->column);
 	e_calendar_item_get_date_for_offset (calitem, day_index,
 					     &year, &month, &day);

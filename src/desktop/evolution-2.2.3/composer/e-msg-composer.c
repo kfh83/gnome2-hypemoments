@@ -136,7 +136,8 @@
 
 #define d(x)
 
-#define _PRIVATE(o) (g_type_instance_get_private ((GTypeInstance *)o, e_msg_composer_get_type()))
+static gint EMsgComposer_private_offset;
+#define _PRIVATE(o) ((EMsgComposerPrivate *) G_STRUCT_MEMBER_P ((o), EMsgComposer_private_offset))
 
 typedef struct _EMsgComposerPrivate {
 	EMMenu *menu;
@@ -267,7 +268,7 @@ get_text (Bonobo_PersistStream persist, char *format)
 	
 	stream_mem = BONOBO_STREAM_MEM (stream);
 	text = g_byte_array_new ();
-	g_byte_array_append (text, stream_mem->buffer, stream_mem->pos);
+	g_byte_array_append (text, (const guint8 *) stream_mem->buffer, stream_mem->pos);
 	bonobo_object_unref (BONOBO_OBJECT (stream));
 	
 	return text;
@@ -279,18 +280,18 @@ static CamelTransferEncoding
 best_encoding (GByteArray *buf, const char *charset)
 {
 	char *in, *out, outbuf[256], *ch;
-	size_t inlen, outlen;
-	int status, count = 0;
+	size_t inlen, outlen, status;
+	int count = 0;
 	iconv_t cd;
 	
 	if (!charset)
-		return -1;
+		return CAMEL_TRANSFER_ENCODING_DEFAULT;
 	
 	cd = e_iconv_open (charset, "utf-8");
 	if (cd == (iconv_t) -1)
-		return -1;
+		return CAMEL_TRANSFER_ENCODING_DEFAULT;
 	
-	in = buf->data;
+	in = (char *) buf->data;
 	inlen = buf->len;
 	do {
 		out = outbuf;
@@ -304,7 +305,7 @@ best_encoding (GByteArray *buf, const char *charset)
 	e_iconv_close (cd);
 	
 	if (status == (size_t) -1)
-		return -1;
+		return CAMEL_TRANSFER_ENCODING_DEFAULT;
 	
 	if (count == 0)
 		return CAMEL_TRANSFER_ENCODING_7BIT;
@@ -353,17 +354,17 @@ best_charset (GByteArray *buf, const char *default_charset, CamelTransferEncodin
 	
 	/* Next try the user-specified charset for this message */
 	*encoding = best_encoding (buf, default_charset);
-	if (*encoding != -1)
+	if (*encoding != CAMEL_TRANSFER_ENCODING_DEFAULT)
 		return g_strdup (default_charset);
 	
 	/* Now try the user's default charset from the mail config */
 	charset = composer_get_default_charset_setting ();
 	*encoding = best_encoding (buf, charset);
-	if (*encoding != -1)
+	if (*encoding != CAMEL_TRANSFER_ENCODING_DEFAULT)
 		return charset;
 	
 	/* Try to find something that will work */
-	if (!(charset = (char *) camel_charset_best (buf->data, buf->len))) {
+	if (!(charset = (char *) camel_charset_best ((const char*) buf->data, buf->len))) {
 		*encoding = CAMEL_TRANSFER_ENCODING_7BIT;
 		return NULL;
 	}
@@ -444,7 +445,7 @@ build_message (EMsgComposer *composer, gboolean save_html_object_data)
 	CamelException ex;
 	GByteArray *data;
 	char *charset;
-	int i;
+	guint i;
 	
 	if (composer->persist_stream_interface == CORBA_OBJECT_NIL)
 		return NULL;
@@ -473,7 +474,7 @@ build_message (EMsgComposer *composer, gboolean save_html_object_data)
 			}
 		}
 		data = g_byte_array_new ();
-		g_byte_array_append (data, composer->mime_body, strlen (composer->mime_body));
+		g_byte_array_append (data, (const guint8 *) composer->mime_body, strlen (composer->mime_body));
 		type = camel_content_type_decode (composer->mime_type);
 	} else {
 		data = get_text (composer->persist_stream_interface, "text/plain");
@@ -633,7 +634,8 @@ build_message (EMsgComposer *composer, gboolean save_html_object_data)
 	    || composer->smime_encrypt
 #endif
 		) {
-		int i, j;
+		gsize i;
+		int j;
 		const char *types[] = { CAMEL_RECIPIENT_TYPE_TO, CAMEL_RECIPIENT_TYPE_CC, CAMEL_RECIPIENT_TYPE_BCC };
 
 		recipients = g_ptr_array_new();
@@ -884,7 +886,7 @@ get_file_content (EMsgComposer *composer, const char *file_name, gboolean want_h
 	   signature file that is in his/her locale charset. If it's not in UTF-8 and not in
 	   the charset the composer is in (or their default mail charset) then fuck it,
 	   there's nothing we can do. */
-	if (buffer->len && !g_utf8_validate (buffer->data, buffer->len, NULL)) {
+	if (buffer->len && !g_utf8_validate ((const char*) buffer->data, buffer->len, NULL)) {
 		stream = (CamelStream *) memstream;
 		memstream = (CamelStreamMem *) camel_stream_mem_new ();
 		camel_stream_mem_set_byte_array (memstream, g_byte_array_new ());
@@ -910,8 +912,8 @@ get_file_content (EMsgComposer *composer, const char *file_name, gboolean want_h
 	
 	camel_object_unref (memstream);
 	
-	g_byte_array_append (buffer, "", 1);
-	content = buffer->data;
+	g_byte_array_append (buffer, (const guint8 *) "", 1);
+	content = (char *) buffer->data;
 	g_byte_array_free (buffer, FALSE);
 	
 	return content;
@@ -1149,15 +1151,12 @@ set_editor_text(EMsgComposer *composer, const char *text, ssize_t len, int set_s
 {
 	Bonobo_PersistStream persist;
 	BonoboStream *stream;
-	BonoboWidget *editor;
 	CORBA_Environment ev;
 	Bonobo_Unknown object;
 
 	g_return_if_fail (composer->persist_stream_interface != CORBA_OBJECT_NIL);
 	
 	persist = composer->persist_stream_interface;
-	
-	editor = BONOBO_WIDGET (composer->editor);
 	
 	CORBA_exception_init (&ev);
 
@@ -1380,7 +1379,7 @@ autosave_manager_query_load_orphans (AutosaveManager *am, GtkWindow *parent)
 	DIR *dir;
 	struct dirent *d;
 	GSList *match = NULL;
-	gint len = strlen (AUTOSAVE_SEED);
+	gsize len = strlen (AUTOSAVE_SEED);
 	gint load = FALSE;
 	
 	dir = opendir (g_get_home_dir());
@@ -1416,10 +1415,9 @@ autosave_manager_query_load_orphans (AutosaveManager *am, GtkWindow *parent)
 	while (match != NULL) {
 		GSList *next = match->next;
 		char *filename = match->data;
-		EMsgComposer *composer;
 		
 		if (load) { 
-			composer = autosave_load_draft (filename);
+			autosave_load_draft (filename);
 		} else {
 			unlink (filename);
 		}
@@ -2513,7 +2511,7 @@ composer_finalise (GObject *object)
 	composer = E_MSG_COMPOSER (object);
 	
 	if (composer->extra_hdr_names) {
-		int i;
+		guint i;
 		
 		for (i = 0; i < composer->extra_hdr_names->len; i++) {
 			g_free (composer->extra_hdr_names->pdata[i]);
@@ -2711,14 +2709,15 @@ drop_action(EMsgComposer *composer, GdkDragContext *context, guint32 action, Gtk
 	CamelURL *url;
 	CamelMimeMessage *msg;
 	char *content_type;
-	int i, success=FALSE, delete=FALSE;
+	guint i;
+	int success=FALSE, delete=FALSE;
 
 	switch (info) {
 	case DND_TYPE_MESSAGE_RFC822:
 		d(printf ("dropping a message/rfc822\n"));
 		/* write the message(s) out to a CamelStream so we can use it */
 		stream = camel_stream_mem_new ();
-		camel_stream_write (stream, selection->data, selection->length);
+		camel_stream_write (stream, (const char*) selection->data, selection->length);
 		camel_stream_reset (stream);
 		
 		msg = camel_mime_message_new ();
@@ -2734,7 +2733,7 @@ drop_action(EMsgComposer *composer, GdkDragContext *context, guint32 action, Gtk
 	case DND_TYPE_TEXT_URI_LIST:
 	case DND_TYPE_NETSCAPE_URL:
 		d(printf ("dropping a text/uri-list\n"));
-		tmp = g_strndup (selection->data, selection->length);
+		tmp = g_strndup ((const char*) selection->data, selection->length);
 		urls = g_strsplit (tmp, "\n", 0);
 		g_free (tmp);
 		
@@ -2773,7 +2772,7 @@ drop_action(EMsgComposer *composer, GdkDragContext *context, guint32 action, Gtk
 		d(printf ("dropping a %s\n", content_type));
 		
 		mime_part = camel_mime_part_new ();
-		camel_mime_part_set_content (mime_part, selection->data, selection->length, content_type);
+		camel_mime_part_set_content (mime_part, (const char*) selection->data, selection->length, content_type);
 		camel_mime_part_set_disposition (mime_part, "inline");
 		
 		e_msg_composer_attachment_bar_attach_mime_part
@@ -2795,8 +2794,8 @@ drop_action(EMsgComposer *composer, GdkDragContext *context, guint32 action, Gtk
 
 		uids = g_ptr_array_new();
 
-		inptr = selection->data;
-		inend = selection->data + selection->length;
+		inptr = (char *) selection->data;
+		inend = (char *) selection->data + selection->length;
 		while (inptr < inend) {
 			char *start = inptr;
 
@@ -2810,7 +2809,7 @@ drop_action(EMsgComposer *composer, GdkDragContext *context, guint32 action, Gtk
 		}
 
 		if (uids->len > 0) {
-			folder = mail_tool_uri_to_folder(selection->data, 0, &ex);
+			folder = mail_tool_uri_to_folder((const char*) selection->data, 0, &ex);
 			if (folder) {
 				if (uids->len == 1) {
 					msg = camel_folder_get_message(folder, uids->pdata[0], &ex);
@@ -2862,7 +2861,7 @@ drop_action(EMsgComposer *composer, GdkDragContext *context, guint32 action, Gtk
 				camel_object_unref(folder);
 			} else {
 				e_error_run((GtkWindow *)composer, "mail-composer:attach-nomessages",
-					    selection->data, camel_exception_get_description(&ex), NULL);
+					    (const char*) selection->data, camel_exception_get_description(&ex), NULL);
 			}
 
 			camel_exception_clear(&ex);
@@ -2903,10 +2902,10 @@ drop_popup_cancel(EPopup *ep, EPopupItem *item, void *data)
 }
 
 static EPopupItem drop_popup_menu[] = {
-	{ E_POPUP_ITEM, "00.emc.02", N_("_Copy"), drop_popup_copy, NULL, "stock_mail-copy", 0 },
-	{ E_POPUP_ITEM, "00.emc.03", N_("_Move"), drop_popup_move, NULL, "stock_mail-move", 0 },
-	{ E_POPUP_BAR, "10.emc" },
-	{ E_POPUP_ITEM, "99.emc.00", N_("Cancel _Drag"), drop_popup_cancel, NULL, NULL, 0 },
+	{ E_POPUP_ITEM, "00.emc.02", N_("_Copy"), drop_popup_copy, NULL, "stock_mail-copy", 0, 0 },
+	{ E_POPUP_ITEM, "00.emc.03", N_("_Move"), drop_popup_move, NULL, "stock_mail-move", 0, 0 },
+	{ E_POPUP_BAR, "10.emc", NULL, NULL, NULL, NULL, 0, 0 },
+	{ E_POPUP_ITEM, "99.emc.00", N_("Cancel _Drag"), drop_popup_cancel, NULL, NULL, 0, 0 },
 };
 
 static void
@@ -2935,7 +2934,7 @@ drag_data_received (EMsgComposer *composer, GdkDragContext *context,
 		EMPopup *emp;
 		GSList *menus = NULL;
 		GtkMenu *menu;
-		int i;
+		gsize i;
 		struct _drop_data *m;
 
 		m = g_malloc0(sizeof(*m));
@@ -2970,7 +2969,7 @@ drag_motion(GObject *o, GdkDragContext *context, gint x, gint y, guint time, EMs
 	GdkDragAction action, actions = 0;
 
 	for (targets = context->targets; targets; targets = targets->next) {
-		int i;
+		gsize i;
 
 		for (i=0;i<sizeof(drag_info)/sizeof(drag_info[0]);i++)
 			if (targets->data == (void *)drag_info[i].atom)
@@ -2989,12 +2988,15 @@ drag_motion(GObject *o, GdkDragContext *context, gint x, gint y, guint time, EMs
 }
 
 static void
-class_init (EMsgComposerClass *klass)
+class_init (gpointer klass, gpointer class_data)
 {
 	GtkObjectClass *object_class;
 	GtkWidgetClass *widget_class;
 	GObjectClass *gobject_class;
-	int i;
+	gsize i;
+
+	if (EMsgComposer_private_offset != 0)
+		g_type_class_adjust_private_offset (klass, &EMsgComposer_private_offset);
 
 	for (i=0;i<sizeof(drag_info)/sizeof(drag_info[0]);i++)
 		drag_info[i].atom = gdk_atom_intern(drag_info[i].target, FALSE);
@@ -3002,8 +3004,6 @@ class_init (EMsgComposerClass *klass)
 	gobject_class = G_OBJECT_CLASS(klass);
 	object_class = GTK_OBJECT_CLASS (klass);
 	widget_class = GTK_WIDGET_CLASS (klass);
-
-	g_type_class_add_private(gobject_class, sizeof(struct _EMsgComposerPrivate));
 	
 	gobject_class->finalize = composer_finalise;
 	gobject_class->dispose = composer_dispose;
@@ -3033,8 +3033,9 @@ class_init (EMsgComposerClass *klass)
 }
 
 static void
-init (EMsgComposer *composer)
+init (GTypeInstance *instance, gpointer g_class)
 {
+	EMsgComposer *composer = E_MSG_COMPOSER (instance);
 	EMsgComposerPrivate *p = _PRIVATE(composer);
 
 	composer->uic                      = NULL;
@@ -3093,23 +3094,27 @@ init (EMsgComposer *composer)
 GtkType
 e_msg_composer_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 	
-	if (type == 0) {
+	if (g_once_init_enter (&type_id)) {
 		static const GTypeInfo info = {
 			sizeof (EMsgComposerClass),
 			NULL, NULL,
-			(GClassInitFunc) class_init,
+			class_init,
 			NULL, NULL,
 			sizeof (EMsgComposer),
 			0,
-			(GInstanceInitFunc) init,
+			init,
+			NULL
 		};
+		GType type;
 		
 		type = g_type_register_static (bonobo_window_get_type (), "EMsgComposer", &info, 0);
+		EMsgComposer_private_offset = g_type_add_instance_private (type, sizeof (EMsgComposerPrivate));
+		g_once_init_leave (&type_id, type);
 	}
 	
-	return type;
+	return (GtkType) type_id;
 }
 
 static void
@@ -3389,8 +3394,7 @@ create_composer (int visible_mask)
 	icon_list = e_icon_factory_get_icon_list ("stock_mail-compose");
 	if (icon_list) {
 		gtk_window_set_icon_list (GTK_WINDOW (composer), icon_list);
-		g_list_foreach (icon_list, (GFunc) g_object_unref, NULL);
-		g_list_free (icon_list);
+		g_list_free_full (icon_list, g_object_unref);
 	}
 
 	/* DND support */
@@ -4028,15 +4032,13 @@ e_msg_composer_new_with_message (CamelMimeMessage *message)
 
 	new = create_composer (postto ? E_MSG_COMPOSER_VISIBLE_MASK_POST : E_MSG_COMPOSER_VISIBLE_MASK_MAIL);
 	if (!new) {
-		g_list_foreach(postto, (GFunc)g_free, NULL);
-		g_list_free(postto);
+		g_list_free_full (postto, g_free);
 		return NULL;
 	}
 	
 	if (postto) {
 		e_msg_composer_hdrs_set_post_to_list(E_MSG_COMPOSER_HDRS (new->hdrs), postto);
-		g_list_foreach(postto, (GFunc)g_free, NULL);
-		g_list_free(postto);
+		g_list_free_full (postto, g_free);
 		postto = NULL;
 	}
 	
@@ -4549,7 +4551,7 @@ e_msg_composer_set_body_text (EMsgComposer *composer, const char *text, ssize_t 
 {
 	g_return_if_fail (E_IS_MSG_COMPOSER (composer));
 	
-	set_editor_text (composer, text, len, TRUE, text == "");
+	set_editor_text (composer, text, len, TRUE, text != NULL && text[0] == '\0');
 }
 
 /**

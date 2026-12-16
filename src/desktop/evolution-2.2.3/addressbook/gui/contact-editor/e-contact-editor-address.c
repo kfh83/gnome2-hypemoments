@@ -36,8 +36,8 @@
 #include <stdlib.h>
 #include <locale.h>
 
-static void e_contact_editor_address_init		(EContactEditorAddress		 *card);
-static void e_contact_editor_address_class_init	(EContactEditorAddressClass	 *klass);
+static void e_contact_editor_address_init		(GTypeInstance *instance, gpointer g_class);
+static void e_contact_editor_address_class_init	(gpointer g_class, gpointer class_data);
 static void e_contact_editor_address_set_property (GObject *object, guint prop_id, const GValue *value, GParamSpec *pspec);
 static void e_contact_editor_address_get_property (GObject *object, guint prop_id, GValue *value, GParamSpec *pspec);
 static void e_contact_editor_address_dispose (GObject *object);
@@ -57,30 +57,33 @@ enum {
 GType
 e_contact_editor_address_get_type (void)
 {
-	static GType contact_editor_address_type = 0;
+	static gsize contact_editor_address_type = 0;
 
-	if (!contact_editor_address_type) {
+	if (g_once_init_enter (&contact_editor_address_type)) {
 		static const GTypeInfo contact_editor_address_info =  {
 			sizeof (EContactEditorAddressClass),
 			NULL,           /* base_init */
 			NULL,           /* base_finalize */
-			(GClassInitFunc) e_contact_editor_address_class_init,
+			e_contact_editor_address_class_init,
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (EContactEditorAddress),
 			0,             /* n_preallocs */
-			(GInstanceInitFunc) e_contact_editor_address_init,
+			e_contact_editor_address_init,
+			NULL
 		};
 
-		contact_editor_address_type = g_type_register_static (GTK_TYPE_DIALOG, "EContactEditorAddress", &contact_editor_address_info, 0);
+		GType type = g_type_register_static (GTK_TYPE_DIALOG, "EContactEditorAddress", &contact_editor_address_info, 0);
+		g_once_init_leave (&contact_editor_address_type, type);
 	}
 
 	return contact_editor_address_type;
 }
 
 static void
-e_contact_editor_address_class_init (EContactEditorAddressClass *klass)
+e_contact_editor_address_class_init (gpointer g_class, gpointer class_data)
 {
+	EContactEditorAddressClass *klass = g_class;
 	GObjectClass *object_class;
 
 	object_class = G_OBJECT_CLASS (klass);
@@ -396,13 +399,11 @@ fill_in_countries (GladeXML *gui)
 		static GList *country_list;
 		if (!sorted) {
 			int i;
-			char *locale;
 
 			for (i = 0; countries[i]; i++) {
 				countries[i] = _(countries[i]);
 			}
 
-			locale = setlocale (LC_COLLATE, NULL);
 			qsort (countries + 1, i - 1, sizeof (countries[0]), compare_func);
 			country_list = NULL;
 			for (i = 0; countries[i]; i++) {
@@ -416,8 +417,9 @@ fill_in_countries (GladeXML *gui)
 }
 
 static void
-e_contact_editor_address_init (EContactEditorAddress *e_contact_editor_address)
+e_contact_editor_address_init (GTypeInstance *instance, gpointer g_class)
 {
+	EContactEditorAddress *e_contact_editor_address = E_CONTACT_EDITOR_ADDRESS (instance);
 	GladeXML *gui;
 	GtkWidget *widget;
 	GList *icon_list;
@@ -450,8 +452,7 @@ e_contact_editor_address_init (EContactEditorAddress *e_contact_editor_address)
 	icon_list = e_icon_factory_get_icon_list ("stock_contact");
 	if (icon_list) {
 		gtk_window_set_icon_list (GTK_WINDOW (e_contact_editor_address), icon_list);
-		g_list_foreach (icon_list, (GFunc) g_object_unref, NULL);
-		g_list_free (icon_list);
+		g_list_free_full (icon_list, g_object_unref);
 	}
 }
 

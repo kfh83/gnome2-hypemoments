@@ -59,8 +59,8 @@ static void emmb_activate(EMFolderView *emfv, BonoboUIComponent *uic, int state)
 static EMFolderViewClass *emmb_parent;
 
 static void
-emmb_init(GObject *o)
-{
+emmb_init(GTypeInstance *instance, gpointer g_class){
+	GObject *o = (GObject *) instance;
 	EMMessageBrowser *emmb = (EMMessageBrowser *)o;
 	struct _EMMessageBrowserPrivate *p;
 
@@ -109,8 +109,8 @@ emmb_destroy(GtkObject *o)
 }
 
 static void
-emmb_class_init(GObjectClass *klass)
-{
+emmb_class_init(gpointer g_class, gpointer class_data){
+	GObjectClass *klass = g_class;
 	klass->finalize = emmb_finalise;
 	
 	((GtkObjectClass *)klass)->destroy = emmb_destroy;
@@ -124,19 +124,20 @@ emmb_class_init(GObjectClass *klass)
 GType
 em_message_browser_get_type(void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (type == 0) {
+	if (g_once_init_enter(&type)) {
 		static const GTypeInfo info = {
 			sizeof(EMMessageBrowserClass),
 			NULL, NULL,
-			(GClassInitFunc)emmb_class_init,
+			emmb_class_init,
 			NULL, NULL,
 			sizeof(EMMessageBrowser), 0,
-			(GInstanceInitFunc)emmb_init
+			emmb_init,
+			NULL
 		};
 		emmb_parent = g_type_class_ref(em_folder_view_get_type());
-		type = g_type_register_static(em_folder_view_get_type(), "EMMessageBrowser", &info, 0);
+		g_once_init_leave(&type, g_type_register_static(em_folder_view_get_type(), "EMMessageBrowser", &info, 0));
 	}
 
 	return type;
