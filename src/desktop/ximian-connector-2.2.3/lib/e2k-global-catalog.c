@@ -44,7 +44,7 @@ static gboolean e2k_gc_debug = FALSE;
 #endif
 
 struct _E2kGlobalCatalogPrivate {
-	GMutex *ldap_lock;
+	GMutex ldap_lock;
 	LDAP *ldap;
 
 	GPtrArray *entries;
@@ -88,7 +88,7 @@ init (GObject *object)
 	E2kGlobalCatalog *gc = E2K_GLOBAL_CATALOG (object);
 
 	gc->priv = g_new0 (E2kGlobalCatalogPrivate, 1);
-	gc->priv->ldap_lock = g_mutex_new ();
+	g_mutex_init (&gc->priv->ldap_lock);
 	gc->priv->entries = g_ptr_array_new ();
 	gc->priv->entry_cache = g_hash_table_new (e2k_ascii_strcase_hash,
 						  e2k_ascii_strcase_equal);
@@ -98,7 +98,7 @@ init (GObject *object)
 static void
 free_entry (E2kGlobalCatalogEntry *entry)
 {
-	int i;
+	guint i;
 
 	g_free (entry->dn);
 	g_free (entry->display_name);
@@ -134,7 +134,7 @@ static void
 finalize (GObject *object)
 {
 	E2kGlobalCatalog *gc = E2K_GLOBAL_CATALOG (object);
-	int i;
+	guint i;
 
 	if (gc->priv) {
 		if (gc->priv->ldap)
@@ -158,7 +158,7 @@ finalize (GObject *object)
 			g_free (gc->priv->password);
 		}
 
-		g_mutex_free (gc->priv->ldap_lock);
+		g_mutex_clear (&gc->priv->ldap_lock);
 
 		g_free (gc->priv);
 		gc->priv = NULL;
@@ -311,7 +311,7 @@ ntlm_bind (E2kGlobalCatalog *gc, E2kOperation *op, LDAP *ldap)
 #endif
 
 static int
-ldap_connect (E2kGlobalCatalog *gc, E2kOperation *op, LDAP *ldap)
+gc_ldap_connect (E2kGlobalCatalog *gc, E2kOperation *op, LDAP *ldap)
 {
 	int ldap_error;
 #ifndef HAVE_LDAP_NTLM_BIND
@@ -361,7 +361,7 @@ get_ldap_connection (E2kGlobalCatalog *gc, E2kOperation *op,
 	ldap_opt = LDAP_VERSION3;
 	ldap_set_option (*ldap, LDAP_OPT_PROTOCOL_VERSION, &ldap_opt);
 
-	ldap_error = ldap_connect (gc, op, *ldap);
+	ldap_error = gc_ldap_connect (gc, op, *ldap);
 	if (ldap_error != LDAP_SUCCESS) {
 		ldap_unbind (*ldap);
 		*ldap = NULL;
@@ -379,7 +379,7 @@ get_gc_connection (E2kGlobalCatalog *gc, E2kOperation *op)
 		if (err != LDAP_SERVER_DOWN)
 			return LDAP_SUCCESS;
 
-		return ldap_connect (gc, op, gc->priv->ldap);
+		return gc_ldap_connect (gc, op, gc->priv->ldap);
 	} else {
 		return get_ldap_connection (gc, op,
 					    gc->priv->server, 3268,
@@ -533,7 +533,7 @@ get_sid_values (E2kGlobalCatalog *gc, E2kOperation *op,
 		ldap_value_free (values);
 
 	entry->sid = e2k_sid_new_from_binary_sid (
-		type, bsid_values[0]->bv_val, entry->display_name);
+		type, (const guint8 *) bsid_values[0]->bv_val, entry->display_name);
 	entry->mask |= E2K_GLOBAL_CATALOG_LOOKUP_SID;
 
 	ldap_value_free_len (bsid_values);
@@ -707,7 +707,7 @@ e2k_global_catalog_lookup (E2kGlobalCatalog *gc,
 	g_return_val_if_fail (E2K_IS_GLOBAL_CATALOG (gc), E2K_GLOBAL_CATALOG_ERROR);
 	g_return_val_if_fail (key != NULL, E2K_GLOBAL_CATALOG_ERROR);
 
-	g_mutex_lock (gc->priv->ldap_lock);
+	g_mutex_lock (&gc->priv->ldap_lock);
 
 	entry = g_hash_table_lookup (gc->priv->entry_cache, key);
 	if (!entry)
@@ -840,7 +840,7 @@ e2k_global_catalog_lookup (E2kGlobalCatalog *gc,
 	if (status != E2K_GLOBAL_CATALOG_OK && !entry->dn)
 		g_free (entry);
 
-	g_mutex_unlock (gc->priv->ldap_lock);
+	g_mutex_unlock (&gc->priv->ldap_lock);
 	return status;
 }
 

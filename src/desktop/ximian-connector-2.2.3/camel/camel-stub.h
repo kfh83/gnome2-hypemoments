@@ -28,7 +28,7 @@ typedef struct {
 
 	char *backend_name;
 
-	GMutex *read_lock, *write_lock;
+	GMutex read_lock, write_lock;
 	CamelStubMarshal *cmd, *status;
 	pthread_t status_thread;
 } CamelStub;

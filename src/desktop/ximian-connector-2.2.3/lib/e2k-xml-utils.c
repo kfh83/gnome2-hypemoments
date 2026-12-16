@@ -247,7 +247,7 @@ e2k_xml_find_in (xmlNode *node, xmlNode *top, const char *name)
 			node = node->next;
 		}
 
-		if (node->name && !strcmp (node->name, name))
+		if (node->name && !strcmp ((const char*) node->name, name))
 			return node;
 	}
 

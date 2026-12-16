@@ -107,7 +107,7 @@ show_error_dialog()
 					       GTK_DIALOG_DESTROY_WITH_PARENT,
 					       GTK_MESSAGE_ERROR,
 					       GTK_BUTTONS_OK,
-					       err_string);
+					       "%s", err_string);
 	gtk_dialog_run (GTK_DIALOG (error_dialog));
 	gtk_widget_destroy (error_dialog);
 
@@ -157,8 +157,7 @@ make_dir (const char *path, mode_t mode)
 
 	g_assert(path && path[0] == '/');
 
-	p = copy = g_alloca (strlen (path) + 1);
-	strcpy(copy, path);
+	p = copy = g_strdup (path);
 	do {
 		p = strchr(p + 1, '/');
         	if (p)
@@ -183,7 +182,7 @@ cp (const char *src, const char *dest, gboolean show_progress)
 	unsigned char readbuf[65536];
 	ssize_t nread, nwritten;
 	int errnosav, readfd, writefd;
-	size_t total = 0;
+	off_t total = 0;
 	struct stat st;
 	struct utimbuf ut;
 

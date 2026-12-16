@@ -45,7 +45,7 @@
 static void
 account_connected (ExchangeAccount *account, gpointer shell_view_xid)
 {
-	exchange_oof_init (account, (GdkNativeWindow)shell_view_xid);
+	exchange_oof_init (account, GPOINTER_TO_UINT (shell_view_xid));
 }
 
 static void
@@ -175,7 +175,7 @@ exchange_oof_init (ExchangeAccount *account,
 	if (!exchange_oof_get (account, &oof, NULL)) {
 		g_signal_connect (account, "connected",
 				  G_CALLBACK (account_connected),
-				  (gpointer)shell_view_xid);
+				  GUINT_TO_POINTER (shell_view_xid));
 		return;
 	}
 	if (!oof)

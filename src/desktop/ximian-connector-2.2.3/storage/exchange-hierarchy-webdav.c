@@ -158,7 +158,7 @@ static ExchangeFolderType folder_types[] = {
 	{ "IPF.Contact", "contacts", FALSE },
 	{ "IPF.Appointment", "calendar", FALSE },
 	{ "IPF.Task", "tasks", FALSE },
-	{ NULL, NULL }
+	{ NULL, NULL, FALSE }
 };
 static GHashTable *folder_type_map;
 
@@ -713,9 +713,9 @@ scan_subtree (ExchangeHierarchy *hier, EFolder *parent, gboolean offline)
 	E2kResultIter *iter;
 	E2kResult *result;
 	E2kHTTPStatus status;
-	EFolder *folder, *tmp;
+	EFolder *folder;
 	GPtrArray *folders;
-	int i;
+	guint i;
 	gdouble fsize_d;
 	const char *name, *folder_size;
 	gboolean personal = ( EXCHANGE_HIERARCHY (hwd)->type == EXCHANGE_HIERARCHY_PERSONAL );
@@ -723,10 +723,10 @@ scan_subtree (ExchangeHierarchy *hier, EFolder *parent, gboolean offline)
 	if (offline) {
 		folders = g_ptr_array_new ();
 		exchange_hierarchy_webdav_offline_scan_subtree (EXCHANGE_HIERARCHY (hier), add_folders, folders);
-		for (i = 0; i <folders->len; i++) {
-			tmp = (EFolder *)folders->pdata[i];
+		for (i = 0; i < folders->len; i++) {
 			exchange_hierarchy_new_folder (hier, (EFolder *)folders->pdata[i]);
 		}
+		g_ptr_array_free (folders, TRUE);
 		return EXCHANGE_ACCOUNT_FOLDER_OK;
 	}
 
@@ -832,7 +832,7 @@ exchange_hierarchy_webdav_offline_scan_subtree (ExchangeHierarchy *hier,
 	struct scan_offline_data sod;
 	const char *path;
 	char *dir, *prefix;
-	int i;
+	guint i;
 
 	g_return_if_fail (EXCHANGE_IS_HIERARCHY (hier));
 

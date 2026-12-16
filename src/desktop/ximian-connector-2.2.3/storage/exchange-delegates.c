@@ -113,7 +113,8 @@ set_sd_for_href (ExchangeDelegates *delegates,
 static gboolean
 fill_in_sids (ExchangeDelegates *delegates)
 {
-	int u, u2, sd, needed_sids;
+	guint u, u2;
+	int sd, needed_sids;
 	ExchangeDelegatesUser *user, *user2;
 	GList *sids, *s;
 	E2kSid *sid;
@@ -208,7 +209,8 @@ get_folder_security (ExchangeDelegates *delegates)
 	GByteArray *binary_form;
 	ExchangeDelegatesUser *user;
 	guint32 perms;
-	int i, u;
+	int i;
+	guint u;
 
 	/* If we've been here before, just return the success or
 	 * failure result from last time.
@@ -301,7 +303,7 @@ get_user_list (ExchangeDelegates *delegates)
 	GPtrArray *display_names, *entryids, *privflags;
 	GByteArray *entryid;
 	ExchangeDelegatesUser *user;
-	int i;
+	guint i;
 
 	ctx = exchange_account_get_context (delegates->account);
 	iter = e2k_context_bpropfind_start (ctx, NULL,
@@ -361,7 +363,7 @@ add_remove_user (ExchangeDelegatesUser *user,
 		 GPtrArray *to_array, GPtrArray *from_array)
 {
 	ExchangeDelegatesUser *match;
-	int i;
+	guint i;
 
 	for (i = 0; i < from_array->len; i++) {
 		match = from_array->pdata[i];
@@ -406,7 +408,8 @@ add_button_clicked_cb (GtkWidget *widget, gpointer data)
 	const char *delegate_exchange_dn;
 	char *email;
 	ExchangeDelegatesUser *user, *match;
-	int response, u;
+	int response;
+	guint u;
 	GtkTreeIter iter;
 
 	if (!get_folder_security (delegates))
@@ -509,7 +512,7 @@ edit_button_clicked_cb (GtkWidget *widget, gpointer data)
 		return;
 
 	row = get_selected_row (delegates->table, &iter);
-	g_return_if_fail (row >= 0 && row < delegates->users->len);
+	g_return_if_fail (row >= 0 && (guint) row < delegates->users->len);
 
 	parent_window = gtk_widget_get_ancestor (widget, GTK_TYPE_WINDOW);
 	exchange_delegates_user_edit (delegates->users->pdata[row],
@@ -528,7 +531,7 @@ table_click_cb (GtkWidget *widget, GdkEventButton *event, gpointer data)
 		return FALSE;
 
 	row = get_selected_row (delegates->table, &iter);
-	if (row < 0 || row >= delegates->users->len)
+	if (row < 0 || (guint) row >= delegates->users->len)
 		return FALSE;
 
 	if (!get_folder_security (delegates))
@@ -553,7 +556,7 @@ remove_button_clicked_cb (GtkWidget *widget, gpointer data)
 		return;
 
 	row = get_selected_row (delegates->table, &iter);
-	g_return_if_fail (row >= 0 && row < delegates->users->len);
+	g_return_if_fail (row >= 0 && (guint) row < delegates->users->len);
 
 	user = delegates->users->pdata[row];
 
@@ -647,6 +650,7 @@ delegates_apply (ExchangeDelegates *delegates)
 	char *error = NULL;
 	E2kProperties *props;
 	int i, status;
+	guint u;
 
 	if (!delegates->loaded_folders)
 		return;
@@ -734,8 +738,8 @@ delegates_apply (ExchangeDelegates *delegates)
 		entryids = g_ptr_array_new ();
 		privflags = g_ptr_array_new ();
 
-		for (i = 0; i < delegates->users->len; i++) {
-			user = delegates->users->pdata[i];
+		for (u = 0; u < delegates->users->len; u++) {
+			user = delegates->users->pdata[u];
 			g_ptr_array_add (display_names, g_strdup (user->display_name)); 
 			entryid_dup = g_byte_array_new ();
 			g_byte_array_append (entryid_dup, user->entryid->data,
@@ -821,7 +825,7 @@ static void parent_destroyed (gpointer user_data, GObject *ex_parent);
 static void
 delegates_destroy (ExchangeDelegates *delegates)
 {
-	int i;
+	guint i;
 
 	g_object_unref (delegates->account);
 
@@ -899,7 +903,7 @@ exchange_delegates (ExchangeAccount *account, GtkWidget *parent)
 	ExchangeDelegatesUser *user;
 	GtkTreeViewColumn *column;
 	GtkTreeIter iter;
-	int i;
+	guint i;
 	
 	g_return_if_fail (GTK_IS_WIDGET (parent));
 	g_return_if_fail (EXCHANGE_IS_ACCOUNT (account));

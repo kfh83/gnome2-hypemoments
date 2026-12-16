@@ -287,8 +287,7 @@ add_account_esources (ExchangeAccount *account,
 			gconf_client_set_list (client,
 				       CONF_KEY_SELECTED_CAL_SOURCES, 
 				       GCONF_VALUE_STRING, ids, NULL);
-			g_slist_foreach (ids, (GFunc) g_free, NULL);
-			g_slist_free (ids);
+			g_slist_free_full (ids, (GDestroyNotify) g_free);
 			g_object_unref (source);
 			g_free (relative_uri);
 	
@@ -309,8 +308,7 @@ add_account_esources (ExchangeAccount *account,
 			gconf_client_set_list (client,  
 				       CONF_KEY_SELECTED_TASKS_SOURCES, 
 				       GCONF_VALUE_STRING, ids, NULL);
-			g_slist_foreach (ids, (GFunc) g_free, NULL);
-			g_slist_free (ids);
+			g_slist_free_full (ids, (GDestroyNotify) g_free);
 			g_object_unref (source);
 			g_free (relative_uri);
 		}
@@ -444,8 +442,7 @@ add_folder_esource (ExchangeAccount *account,
 			gconf_client_set_list (client,
 				       CONF_KEY_SELECTED_CAL_SOURCES, 
 				       GCONF_VALUE_STRING, ids, NULL);
-			g_slist_foreach (ids, (GFunc) g_free, NULL);
-			g_slist_free (ids);
+			g_slist_free_full (ids, (GDestroyNotify) g_free);
 		}
 		else if (folder_type == EXCHANGE_TASKS_FOLDER) {
 
@@ -458,8 +455,7 @@ add_folder_esource (ExchangeAccount *account,
 			gconf_client_set_list (client,  
 				       CONF_KEY_SELECTED_TASKS_SOURCES, 
 				       GCONF_VALUE_STRING, ids, NULL);
-			g_slist_foreach (ids, (GFunc) g_free, NULL);
-			g_slist_free (ids);
+			g_slist_free_full (ids, (GDestroyNotify) g_free);
 		}
 	}
 
@@ -479,8 +475,8 @@ add_sources (ExchangeAccount *account)
 	GPtrArray *exchange_folders;
 
 	exchange_folders = exchange_account_get_folders (account);                                                                                 
-        if (exchange_folders && exchange_folders->len > 0) {
-		int i;
+	if (exchange_folders && exchange_folders->len > 0) {
+		guint i;
 		const char *folder_type;
 		EFolder *folder;
 		GSList *folders = NULL;
@@ -518,8 +514,7 @@ add_sources (ExchangeAccount *account)
 		}
 		/* Add e-sources for all the folders */
 		add_account_esources (account, folders);
-		g_slist_foreach (folders, (GFunc) g_free, NULL);
-		g_slist_free (folders);
+		g_slist_free_full (folders, (GDestroyNotify) g_free);
         }
 }
 
@@ -585,8 +580,7 @@ remove_account_esource (ExchangeAccount *account,
 								CONF_KEY_SELECTED_CAL_SOURCES,
 								GCONF_VALUE_STRING, ids, NULL);
 						}
-						g_slist_foreach (ids, (GFunc) g_free, NULL);
-						g_slist_free (ids);
+						g_slist_free_full (ids, (GDestroyNotify) g_free);
 					}
 				}
 				else if (folder_type == EXCHANGE_TASKS_FOLDER) {
@@ -606,8 +600,7 @@ remove_account_esource (ExchangeAccount *account,
 								CONF_KEY_SELECTED_TASKS_SOURCES,
 								GCONF_VALUE_STRING, ids, NULL);
 						}
-						g_slist_foreach (ids, (GFunc) g_free, NULL);
-						g_slist_free (ids);
+						g_slist_free_full (ids, (GDestroyNotify) g_free);
 					}
 				}
 				e_source_list_remove_group (source_list, group);

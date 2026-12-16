@@ -55,7 +55,7 @@ enum {
 struct _CamelExchangeJournalEntry {
 	EDListNode node;
 	
-	int type;
+	guint32 type;
 
 	char *uid;
 };

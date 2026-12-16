@@ -246,7 +246,6 @@ static void
 new_connection (MailStubListener *listener, int cmd_fd, int status_fd,
 		ExchangeComponentAccount *baccount)
 {
-	MailStub *mse;
 	ExchangeAccount *account = baccount->account;
 	int mode;
 
@@ -254,12 +253,12 @@ new_connection (MailStubListener *listener, int cmd_fd, int status_fd,
 
 	exchange_account_is_offline (account, &mode);
 	if (mode != ONLINE_MODE) {
-		mse = mail_stub_exchange_new (account, cmd_fd, status_fd);
+		mail_stub_exchange_new (account, cmd_fd, status_fd);
 		goto end;
 	}
 
 	if (exchange_account_connect (account))
-		mse = mail_stub_exchange_new (account, cmd_fd, status_fd);
+		mail_stub_exchange_new (account, cmd_fd, status_fd);
 	else {
 		close (cmd_fd);
 		close (status_fd);

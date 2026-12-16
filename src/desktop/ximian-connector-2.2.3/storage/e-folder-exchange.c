@@ -423,19 +423,19 @@ e_folder_exchange_save_to_file (EFolder *folder, const char *filename)
 	g_return_val_if_fail (name && type && physical_uri && internal_uri,
 			      FALSE);
 
-	doc = xmlNewDoc ("1.0");
-	root = xmlNewDocNode (doc, NULL, "connector-folder", NULL);
-	xmlNewProp (root, "version", "1");
+	doc = xmlNewDoc (BAD_CAST "1.0");
+	root = xmlNewDocNode (doc, NULL, BAD_CAST "connector-folder", NULL);
+	xmlNewProp (root, BAD_CAST "version", BAD_CAST "1");
 	xmlDocSetRootElement (doc, root);
 
-	xmlNewChild (root, NULL, "displayname", name);
-	xmlNewChild (root, NULL, "type", type);
-	xmlNewChild (root, NULL, "outlook_class", outlook_class);
-	xmlNewChild (root, NULL, "physical_uri", physical_uri);
-	xmlNewChild (root, NULL, "internal_uri", internal_uri);
-	xmlNewChild (root, NULL, "folder_size", folder_size);
+	xmlNewChild (root, NULL, BAD_CAST "displayname", BAD_CAST name);
+	xmlNewChild (root, NULL, BAD_CAST "type", BAD_CAST type);
+	xmlNewChild (root, NULL, BAD_CAST "outlook_class", BAD_CAST outlook_class);
+	xmlNewChild (root, NULL, BAD_CAST "physical_uri", BAD_CAST physical_uri);
+	xmlNewChild (root, NULL, BAD_CAST "internal_uri", BAD_CAST internal_uri);
+	xmlNewChild (root, NULL, BAD_CAST "folder_size", BAD_CAST folder_size);
 	if (permanent_uri)
-		xmlNewChild (root, NULL, "permanent_uri", permanent_uri);
+		xmlNewChild (root, NULL, BAD_CAST "permanent_uri", BAD_CAST permanent_uri);
 
 	status = xmlSaveFile (filename, doc);
 	xmlFreeDoc (doc);
@@ -471,9 +471,9 @@ e_folder_exchange_new_from_file (ExchangeHierarchy *hier, const char *filename)
 		return NULL;
 
 	root = xmlDocGetRootElement (doc);
-	if (root == NULL || strcmp (root->name, "connector-folder") != 0)
+	if (root == NULL || strcmp ((const char*) root->name, "connector-folder") != 0)
 		return NULL;
-	version = xmlGetProp (root, "version");
+	version = (char*) xmlGetProp (root, BAD_CAST "version");
 	if (!version)
 		return NULL;
 	if (strcmp (version, "1") != 0) {
@@ -482,30 +482,30 @@ e_folder_exchange_new_from_file (ExchangeHierarchy *hier, const char *filename)
 	}
 	xmlFree (version);
 
-	node = e_xml_get_child_by_name (root, "displayname");
+	node = e_xml_get_child_by_name (root, BAD_CAST "displayname");
 	if (!node)
 		goto done;
-	display_name = xmlNodeGetContent (node);
+	display_name = (char*) xmlNodeGetContent (node);
 
-	node = e_xml_get_child_by_name (root, "type");
+	node = e_xml_get_child_by_name (root, BAD_CAST "type");
 	if (!node)
 		goto done;
-	type = xmlNodeGetContent (node);
+	type = (char*) xmlNodeGetContent (node);
 
-	node = e_xml_get_child_by_name (root, "outlook_class");
+	node = e_xml_get_child_by_name (root, BAD_CAST "outlook_class");
 	if (!node)
 		goto done;
-	outlook_class = xmlNodeGetContent (node);
+	outlook_class = (char*) xmlNodeGetContent (node);
 
-	node = e_xml_get_child_by_name (root, "physical_uri");
+	node = e_xml_get_child_by_name (root, BAD_CAST "physical_uri");
 	if (!node)
 		goto done;
-	physical_uri = xmlNodeGetContent (node);
+	physical_uri = (char*) xmlNodeGetContent (node);
 
-	node = e_xml_get_child_by_name (root, "internal_uri");
+	node = e_xml_get_child_by_name (root, BAD_CAST "internal_uri");
 	if (!node)
 		goto done;
-	internal_uri = xmlNodeGetContent (node);
+	internal_uri = (char*) xmlNodeGetContent (node);
 
 	if (!display_name || !type || !physical_uri || !internal_uri)
 		goto done;
@@ -514,15 +514,15 @@ e_folder_exchange_new_from_file (ExchangeHierarchy *hier, const char *filename)
 					type, outlook_class,
 					physical_uri, internal_uri);
 
-	node = e_xml_get_child_by_name (root, "permanent_uri");
+	node = e_xml_get_child_by_name (root, BAD_CAST "permanent_uri");
 	if (node) {
-		permanent_uri = xmlNodeGetContent (node);
+		permanent_uri = (char*) xmlNodeGetContent (node);
 		e_folder_exchange_set_permanent_uri (folder, permanent_uri);
 	}
 
-	node = e_xml_get_child_by_name (root, "folder_size");
+	node = e_xml_get_child_by_name (root, BAD_CAST "folder_size");
 	if (node) {
-		folder_size = xmlNodeGetContent (node);
+		folder_size = (char*) xmlNodeGetContent (node);
 		e_folder_exchange_set_folder_size (folder, atoi (folder_size));
 	}
 

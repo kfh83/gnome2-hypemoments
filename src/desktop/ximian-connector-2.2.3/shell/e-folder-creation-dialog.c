@@ -25,8 +25,8 @@
 #endif
 
 #include <string.h>
-#include <glib.h>
 #include <glib/gi18n-lib.h>
+#include <glib.h>
 #include <libgnome/gnome-util.h>
 
 #include <gtk/gtkentry.h>
@@ -316,15 +316,6 @@ setup_dialog (GtkWidget *dialog,
 	gtk_widget_show (dialog);
 }
 
-static void
-setup_folder_name_entry (GtkWidget *dialog,
-			 GladeXML *gui)
-{
-	GtkWidget *folder_name_entry;
-
-	folder_name_entry = glade_xml_get_widget (gui, "folder_name_entry");
-}
-
 static GtkWidget *
 add_storage_set_view (GtkWidget *dialog,
 		      GladeXML *gui,
@@ -532,7 +523,6 @@ e_folder_creation_dialog (EStorageSetView *parent_storage_set_view,
 	dialog = glade_xml_get_widget (gui, "create_folder_dialog");
 
 	setup_dialog (dialog, gui, GTK_WIDGET (parent_storage_set_view));
-	setup_folder_name_entry (dialog, gui);
 
 	storage_set = e_storage_set_view_get_storage_set (parent_storage_set_view);
 	storage_set_view = add_storage_set_view (dialog, gui, storage_set, default_parent);

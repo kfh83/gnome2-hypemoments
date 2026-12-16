@@ -27,7 +27,7 @@
 
 #include "e2k-operation.h"
 
-static GStaticMutex op_mutex = G_STATIC_MUTEX_INIT;
+static GMutex op_mutex;
 static GHashTable *active_ops = NULL;
 
 /**
@@ -44,11 +44,11 @@ e2k_operation_init (E2kOperation *op)
 
 	memset (op, 0, sizeof (E2kOperation));
 
-	g_static_mutex_lock (&op_mutex);
+	g_mutex_lock (&op_mutex);
 	if (!active_ops)
 		active_ops = g_hash_table_new (NULL, NULL);
 	g_hash_table_insert (active_ops, op, op);
-	g_static_mutex_unlock (&op_mutex);
+	g_mutex_unlock (&op_mutex);
 }
 
 /**
@@ -63,9 +63,9 @@ e2k_operation_free (E2kOperation *op)
 {
 	g_return_if_fail (op != NULL);
 
-	g_static_mutex_lock (&op_mutex);
+	g_mutex_lock (&op_mutex);
 	g_hash_table_remove (active_ops, op);
-	g_static_mutex_unlock (&op_mutex);
+	g_mutex_unlock (&op_mutex);
 }
 
 
@@ -90,19 +90,19 @@ e2k_operation_start (E2kOperation *op,
 	if (!op)
 		return;
 
-	g_static_mutex_lock (&op_mutex);
+	g_mutex_lock (&op_mutex);
 
 	op->canceller = canceller;
 	op->owner = owner;
 	op->data = data;
 
 	if (op->cancelled && op->canceller) {
-		g_static_mutex_unlock (&op_mutex);
+		g_mutex_unlock (&op_mutex);
 		op->canceller (op, op->owner, op->data);
 		return;
 	}
 
-	g_static_mutex_unlock (&op_mutex);
+	g_mutex_unlock (&op_mutex);
 }
 
 /**
@@ -121,11 +121,11 @@ e2k_operation_finish (E2kOperation *op)
 	if (!op)
 		return;
 
-	g_static_mutex_lock (&op_mutex);
+	g_mutex_lock (&op_mutex);
 	op->canceller = NULL;
 	op->owner = NULL;
 	op->data = NULL;
-	g_static_mutex_unlock (&op_mutex);
+	g_mutex_unlock (&op_mutex);
 }
 
 
@@ -142,16 +142,16 @@ e2k_operation_cancel (E2kOperation *op)
 {
 	g_return_if_fail (op != NULL);
 
-	g_static_mutex_lock (&op_mutex);
+	g_mutex_lock (&op_mutex);
 
 	if (!g_hash_table_lookup (active_ops, op) || op->cancelled) {
-		g_static_mutex_unlock (&op_mutex);
+		g_mutex_unlock (&op_mutex);
 		return;
 	}
 
 	g_hash_table_remove (active_ops, op);
 	op->cancelled = TRUE;
-	g_static_mutex_unlock (&op_mutex);
+	g_mutex_unlock (&op_mutex);
 
 	if (op->canceller)
 		op->canceller (op, op->owner, op->data);

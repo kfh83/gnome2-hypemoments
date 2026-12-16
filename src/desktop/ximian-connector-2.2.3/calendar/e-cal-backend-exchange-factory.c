@@ -29,7 +29,8 @@
 #include "e-cal-backend-exchange-tasks.h"
 
 static void
-e_cal_backend_exchange_factory_instance_init (ECalBackendExchangeFactory *factory)
+e_cal_backend_exchange_factory_instance_init (GTypeInstance *instance,
+					      gpointer       g_class)
 {
 }
 
@@ -68,7 +69,8 @@ _events_get_kind (ECalBackendFactory *factory)
 }
 
 static void
-todos_backend_exchange_factory_class_init (ECalBackendExchangeFactoryClass *klass)
+todos_backend_exchange_factory_class_init (gpointer klass,
+					   gpointer class_data)
 {
 	E_CAL_BACKEND_FACTORY_CLASS (klass)->get_protocol = _get_protocol;
 	E_CAL_BACKEND_FACTORY_CLASS (klass)->get_kind     = _todos_get_kind;
@@ -76,7 +78,8 @@ todos_backend_exchange_factory_class_init (ECalBackendExchangeFactoryClass *klas
 }
 
 static void
-events_backend_exchange_factory_class_init (ECalBackendExchangeFactoryClass *klass)
+events_backend_exchange_factory_class_init (gpointer klass,
+					    gpointer class_data)
 {
 	E_CAL_BACKEND_FACTORY_CLASS (klass)->get_protocol = _get_protocol;
 	E_CAL_BACKEND_FACTORY_CLASS (klass)->get_kind     = _events_get_kind;
@@ -86,49 +89,53 @@ events_backend_exchange_factory_class_init (ECalBackendExchangeFactoryClass *kla
 GType
 events_backend_exchange_factory_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
-		GTypeInfo info = {
+	if (g_once_init_enter (&type_id)) {
+		static const GTypeInfo info = {
 			sizeof (ECalBackendExchangeFactoryClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc)  events_backend_exchange_factory_class_init,
+			events_backend_exchange_factory_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
-			sizeof (ECalBackend),
+			sizeof (ECalBackendExchangeFactory),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) e_cal_backend_exchange_factory_instance_init
+			e_cal_backend_exchange_factory_instance_init,
+			NULL  /* value_table */
 		};
 
-		type = g_type_register_static (E_TYPE_CAL_BACKEND_FACTORY,
-					       "ECalBackendExchangeEventsFactory",
-					       &info, 0);
+		GType type = g_type_register_static (E_TYPE_CAL_BACKEND_FACTORY,
+						     "ECalBackendExchangeEventsFactory",
+						     &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }
 
 GType
 todos_backend_exchange_factory_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
-		GTypeInfo info = {
+	if (g_once_init_enter (&type_id)) {
+		static const GTypeInfo info = {
 			sizeof (ECalBackendExchangeFactoryClass),
 			NULL, /* base_class_init */
 			NULL, /* base_class_finalize */
-			(GClassInitFunc)  todos_backend_exchange_factory_class_init,
+			todos_backend_exchange_factory_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
-			sizeof (ECalBackend),
+			sizeof (ECalBackendExchangeFactory),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) e_cal_backend_exchange_factory_instance_init
+			e_cal_backend_exchange_factory_instance_init,
+			NULL  /* value_table */
 		};
 
-		type = g_type_register_static (E_TYPE_CAL_BACKEND_FACTORY,
-					       "ECalBackendExchangeTodosFactory",
-					       &info, 0);
+		GType type = g_type_register_static (E_TYPE_CAL_BACKEND_FACTORY,
+						     "ECalBackendExchangeTodosFactory",
+						     &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
-	return type;
+	return (GType) type_id;
 }

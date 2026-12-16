@@ -490,7 +490,7 @@ e2k_restriction_sub (const char *subtable, E2kRestriction *rn, gboolean unref)
 void
 e2k_restriction_unref (E2kRestriction *rn)
 {
-	int i;
+	guint i;
 
 	if (rn->ref_count--)
 		return;
@@ -946,7 +946,7 @@ e2k_restriction_extract (guint8 **data, int *len, E2kRestriction **rn)
 
 	if (!e2k_rule_extract_uint32 (data, len, &rnlen))
 		return FALSE;
-	if (rnlen > *len)
+	if (*len < 0 || rnlen > (guint32) *len)
 		return FALSE;
 
 	if (rnlen == 1 && (*data)[0] == 0xFF) {
@@ -969,7 +969,7 @@ e2k_restriction_extract (guint8 **data, int *len, E2kRestriction **rn)
 static void
 append_restriction (GByteArray *ba, E2kRestriction *rn)
 {
-	int i;
+	guint i;
 
 	e2k_rule_append_byte (ba, rn->type);
 

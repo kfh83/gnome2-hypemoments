@@ -79,7 +79,7 @@ copy_prop (gpointer key, gpointer value, gpointer data)
 	{
 		GPtrArray *orig = value, *copy;
 		GByteArray *new, *old;
-		int i;
+		guint i;
 
 		copy = g_ptr_array_new ();
 		for (i = 0; i < orig->len; i++) {
@@ -95,7 +95,7 @@ copy_prop (gpointer key, gpointer value, gpointer data)
 	case E2K_PROP_TYPE_STRING_ARRAY:
 	{
 		GPtrArray *orig = value, *copy;
-		int i;
+		guint i;
 
 		copy = g_ptr_array_new ();
 		for (i = 0; i < orig->len; i++)
@@ -158,7 +158,7 @@ free_prop (E2kPropInfo *pi, gpointer value)
 	case E2K_PROP_TYPE_BINARY_ARRAY:
 	{
 		GPtrArray *array = value;
-		int i;
+		guint i;
 
 		for (i = 0; i < array->len; i++)
 			g_byte_array_free (array->pdata[i], TRUE);
@@ -170,7 +170,7 @@ free_prop (E2kPropInfo *pi, gpointer value)
 	case E2K_PROP_TYPE_INT_ARRAY:
 	{
 		GPtrArray *array = value;
-		int i;
+		guint i;
 
 		for (i = 0; i < array->len; i++)
 			g_free (array->pdata[i]);

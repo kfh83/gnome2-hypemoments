@@ -280,7 +280,7 @@ static xmlNode *
 find_child (xmlNode *node, const char *name)
 {
 	for (node = node->xmlChildrenNode; node; node = node->next) {
-		if (node->name && !strcmp (node->name, name))
+		if (node->name && !strcmp ((const char*) node->name, name))
 			return node;
 	}
 	return NULL;
@@ -296,7 +296,7 @@ extract_sids (E2kSecurityDescriptor *sd, xmlNodePtr node)
 	E2kSidType type;
 
 	for (; node; node = node->next) {
-		if (strcmp (node->name, "sid") != 0) {
+		if (strcmp ((const char*) node->name, "sid") != 0) {
 			if (node->xmlChildrenNode)
 				extract_sids (sd, node->xmlChildrenNode);
 			continue;
@@ -308,9 +308,9 @@ extract_sids (E2kSecurityDescriptor *sd, xmlNodePtr node)
 		if (!string_sid_node || !type_node)
 			continue;
 
-		string_sid = xmlNodeGetContent (string_sid_node);
+		string_sid = (char*) xmlNodeGetContent (string_sid_node);
 
-		content = xmlNodeGetContent (type_node);
+		content = (char*) xmlNodeGetContent (type_node);
 		if (!content || !strcmp (content, "user"))
 			type = E2K_SID_TYPE_USER;
 		else if (!strcmp (content, "group"))
@@ -324,7 +324,7 @@ extract_sids (E2kSecurityDescriptor *sd, xmlNodePtr node)
 		xmlFree (content);
 
 		if (display_name_node)
-			display_name = xmlNodeGetContent (display_name_node);
+			display_name = (char*) xmlNodeGetContent (display_name_node);
 		else
 			display_name = NULL;
 
@@ -348,7 +348,7 @@ static gboolean
 parse_sid (E2kSecurityDescriptor *sd, GByteArray *binsd, guint16 *off,
 	   E2kSid **sid)
 {
-	int sid_len;
+	guint sid_len;
 
 	if (binsd->len - *off < E2K_SID_BINARY_SID_MIN_LEN)
 		return FALSE;
@@ -507,7 +507,8 @@ e2k_security_descriptor_to_binary (E2kSecurityDescriptor *sd)
 	E2k_SECURITY_DESCRIPTOR_RELATIVE sdbuf;
 	E2k_ACL aclbuf;
 	E2k_ACE *aces;
-	int off, ace, last_ace = -1, acl_size, ace_count;
+	guint ace;
+	int off, last_ace = -1, acl_size, ace_count;
 	const guint8 *bsid;
 
 	g_return_val_if_fail (E2K_IS_SECURITY_DESCRIPTOR (sd), NULL);
@@ -557,7 +558,7 @@ e2k_security_descriptor_to_binary (E2kSecurityDescriptor *sd)
 
 		if (last_ace != -1) {
 			if (ace_compar (&aces[last_ace], &aces[ace], sd) != -1) {
-				g_warning ("ACE order mismatch at %d\n", ace);
+				g_warning ("ACE order mismatch at %u\n", ace);
 				g_byte_array_free (binsd, TRUE);
 				return NULL;
 			}
@@ -617,7 +618,7 @@ e2k_security_descriptor_get_sids (E2kSecurityDescriptor *sd)
 	GList *sids = NULL;
 	GHashTable *added_sids;
 	E2k_ACE *aces;
-	int ace;
+	guint ace;
 
 	g_return_val_if_fail (E2K_IS_SECURITY_DESCRIPTOR (sd), NULL);
 
@@ -649,7 +650,7 @@ e2k_security_descriptor_remove_sid (E2kSecurityDescriptor *sd,
 				    E2kSid *sid)
 {
 	E2k_ACE *aces;
-	int ace;
+	guint ace;
 
 	g_return_if_fail (E2K_IS_SECURITY_DESCRIPTOR (sd));
 	g_return_if_fail (E2K_IS_SID (sid));
@@ -692,7 +693,8 @@ e2k_security_descriptor_get_permissions (E2kSecurityDescriptor *sd,
 {
 	E2k_ACE *aces;
 	guint32 mapi_perms, checkperm;
-	int ace, map;
+	guint ace;
+	int map;
 
 	g_return_val_if_fail (E2K_IS_SECURITY_DESCRIPTOR (sd), 0);
 	g_return_val_if_fail (E2K_IS_SID (sid), 0);

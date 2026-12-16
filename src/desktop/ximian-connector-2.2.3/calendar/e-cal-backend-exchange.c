@@ -141,7 +141,7 @@ load_cache (ECalBackendExchange *cbex, E2kUri *e2kuri)
 	icalproperty *prop;
 	char *lastmod, *mangled_uri, *storage_dir, *end;
 	const char *uristr;
-	int i;
+	gsize i;
 	struct stat buf;
 
 	cbex->priv->object_cache_file =
@@ -1156,7 +1156,6 @@ e_cal_backend_exchange_get_from (ECalBackendSync *backend, ECalComponent *comp,
 			char **name, char **email)
 {
 	ECalComponentOrganizer org;
-	ECalBackendSyncStatus status;
 
 	g_return_if_fail (E_IS_CAL_BACKEND_EXCHANGE (backend));
 
@@ -1166,7 +1165,7 @@ e_cal_backend_exchange_get_from (ECalBackendSync *backend, ECalComponent *comp,
 		*email = g_strdup (org.value);
 	} else {
 		get_cal_owner (backend, name);
-		status = get_cal_address (backend, NULL, email);
+		get_cal_address (backend, NULL, email);
 	}
 }
 
@@ -1260,7 +1259,7 @@ struct cbe_data {
 };
 
 static void
-e_cal_backend_exchange_compute_changes_foreach_key (const char *key, gpointer data)
+e_cal_backend_exchange_compute_changes_foreach_key (const char *key, const char *value, gpointer data)
 {
 	struct cbe_data *cbedata = data;
 	ECalBackendExchangeComponent *ecomp;
@@ -1322,7 +1321,7 @@ get_attachment (ECalBackendExchange *cbex, const char *uid,
 	char *attach_file_url, *attach_file;
 	int i;
 	GSList *list = NULL;
-	unsigned char *attach_data;
+	char *attach_data;
 
 	stream = camel_stream_mem_new_with_buffer (body, len);
 	msg = camel_mime_message_new ();
@@ -1345,10 +1344,11 @@ get_attachment (ECalBackendExchange *cbex, const char *uid,
 				stream_mem = (CamelStreamMem *)stream;
 			
 				camel_data_wrapper_decode_to_stream (content, stream);
-				attach_data = g_memdup (stream_mem->buffer->data, stream_mem->buffer->len);
+				attach_data = g_memdup2 (stream_mem->buffer->data, stream_mem->buffer->len);
 				attach_file = g_strdup_printf ("%s/%s-%s", cbex->priv->local_attachment_store, uid, filename);
 				// Attach
 				attach_file_url = save_attach_file (attach_file, attach_data, stream_mem->buffer->len);
+				g_free (attach_data);
 				g_free (attach_file);
 				d(printf ("attach file name : %s\n", attach_file_url));
 				list = g_slist_append (list, g_strdup (attach_file_url));
@@ -1495,7 +1495,8 @@ build_msg ( ECalBackendExchange *cbex, ECalComponent *comp, const char *subject,
 	content = (CamelStreamMem *)camel_stream_mem_new();
 	dw = camel_medium_get_content_object (CAMEL_MEDIUM (msg));
 	camel_data_wrapper_decode_to_stream(dw, (CamelStream *)content);
-	buffer = g_memdup (content->buffer->data, content->buffer->len);
+	buffer = g_malloc (content->buffer->len + 1);
+	memcpy (buffer, content->buffer->data, content->buffer->len);
 	buffer[content->buffer->len] = '\0';
 	d(printf ("|| Buffer: \n%s\n", buffer));
 	camel_object_unref (content);
@@ -1542,7 +1543,7 @@ get_changes (ECalBackendSync *backend, EDataCal *cal,
 	cbedata.kind = e_cal_backend_get_kind (E_CAL_BACKEND (cbex));
 	cbedata.deletes = NULL;
 	cbedata.ehash = ehash;
-	e_xmlhash_foreach_key (ehash, (EXmlHashFunc)e_cal_backend_exchange_compute_changes_foreach_key, &cbedata);
+	e_xmlhash_foreach_key (ehash, e_cal_backend_exchange_compute_changes_foreach_key, &cbedata);
 	
 	*deletes = cbedata.deletes;
 	
@@ -1601,6 +1602,12 @@ free_exchange_comp (gpointer value)
 }
 
 static void
+free_timezone (gpointer data)
+{
+	icaltimezone_free (data, 1);
+}
+
+static void
 init (ECalBackendExchange *cbex)
 {
 	cbex->priv = g_new0 (ECalBackendExchangePrivate, 1);
@@ -1611,7 +1618,7 @@ init (ECalBackendExchange *cbex)
 
 	cbex->priv->timezones = g_hash_table_new_full (
 		g_str_hash, g_str_equal,
-		g_free, (GDestroyNotify)icaltimezone_free);
+		g_free, free_timezone);
 }
 
 static void

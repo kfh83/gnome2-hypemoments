@@ -226,7 +226,7 @@ void
 e2k_rule_append_string (GByteArray *ba, const char *str)
 {
 	/* FIXME: verify encoding */
-	g_byte_array_append (ba, str, strlen (str) + 1);
+	g_byte_array_append (ba, (const guint8 *) str, strlen (str) + 1);
 }
 
 /**
@@ -247,7 +247,7 @@ e2k_rule_extract_string (guint8 **ptr, int *len, char **str)
 
 	for (slen = 0; slen < *len; slen++) {
 		if ((*ptr)[slen] == '\0') {
-			*str = g_strdup (*ptr);
+			*str = g_strdup ((const char *) *ptr);
 			*ptr += slen + 1;
 			*len -= slen + 1;
 			return TRUE;
@@ -304,7 +304,7 @@ e2k_rule_extract_unicode (guint8 **ptr, int *len, char **str)
 			*ptr += 2;
 			*len -= *ptr - start;
 
-			utf16 = g_memdup (start, *ptr - start);
+			utf16 = g_memdup2 (start, *ptr - start);
 			*str = g_utf16_to_utf8 (utf16, -1, NULL, NULL, NULL);
 			g_free (utf16);
 			return TRUE;
@@ -561,7 +561,7 @@ e2k_rule_free (E2kRule *rule)
 void
 e2k_rules_free (E2kRules *rules)
 {
-	int i;
+	guint i;
 
 	for (i = 0; i < rules->rules->len; i++)
 		e2k_rule_free (rules->rules->pdata[i]);
@@ -582,8 +582,8 @@ E2kRules *
 e2k_rules_from_binary (GByteArray *rules_data)
 {
 	guint8 *data;
-	int len, i;
-	guint32 nrules, pdlen;
+	int len;
+	guint32 i, nrules, pdlen;
 	E2kRules *rules;
 	E2kRule *rule;
 
@@ -627,7 +627,7 @@ e2k_rules_from_binary (GByteArray *rules_data)
 		 */
 		if (!e2k_rule_extract_uint32 (&data, &len, &pdlen))
 			goto error;
-		if (len < pdlen)
+		if (len < 0 || (guint32) len < pdlen)
 			goto error;
 		rule->provider_data = g_byte_array_sized_new (pdlen);
 		rule->provider_data->len = pdlen;
@@ -656,7 +656,7 @@ e2k_rules_to_binary (E2kRules *rules)
 {
 	GByteArray *ba;
 	E2kRule *rule;
-	int i;
+	guint i;
 
 	ba = g_byte_array_new ();
 	e2k_rule_append_byte (ba, rules->version);

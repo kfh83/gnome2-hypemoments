@@ -119,8 +119,8 @@ xntlm_parse_challenge (gpointer challenge, int len, char **nonce,
 		return FALSE;
 
 	if (nonce) {
-		*nonce = g_memdup (chall + NTLM_CHALLENGE_NONCE_POS,
-				   NTLM_CHALLENGE_NONCE_LEN);
+		*nonce = g_memdup2 (chall + NTLM_CHALLENGE_NONCE_POS,
+				    NTLM_CHALLENGE_NONCE_LEN);
 	}
 
 	if (!nt_domain && !w2k_domain)
@@ -158,11 +158,11 @@ ntlm_set_string (GByteArray *ba, int offset, const char *data, int len)
 	ba->data[offset + 1] = ba->data[offset + 3] = (len >> 8) & 0xFF;
 	ba->data[offset + 4] =  ba->len       & 0xFF;
 	ba->data[offset + 5] = (ba->len >> 8) & 0xFF;
-	g_byte_array_append (ba, data, len);
+	g_byte_array_append (ba, (const guint8 *) data, len);
 }
 
-static void ntlm_lanmanager_hash (const char *password, char hash[21]);
-static void ntlm_nt_hash         (const char *password, char hash[21]);
+static void ntlm_lanmanager_hash (const char *password, guchar hash[21]);
+static void ntlm_nt_hash         (const char *password, guchar hash[21]);
 static void ntlm_calc_response   (const guchar key[21],
 				  const guchar plaintext[8],
 				  guchar results[24]);
@@ -208,9 +208,9 @@ xntlm_authenticate (const char *nonce, const char *domain,
 	message = g_byte_array_new ();
 
 	ntlm_lanmanager_hash (password, hash);
-	ntlm_calc_response (hash, nonce, lm_resp);
+	ntlm_calc_response (hash, (const guchar *) nonce, lm_resp);
 	ntlm_nt_hash (password, hash);
-	ntlm_calc_response (hash, nonce, nt_resp);
+	ntlm_calc_response (hash, (const guchar *) nonce, nt_resp);
 
 	g_byte_array_set_size (message, NTLM_RESPONSE_BASE_SIZE);
 	memset (message->data, 0, NTLM_RESPONSE_BASE_SIZE);
@@ -224,9 +224,9 @@ xntlm_authenticate (const char *nonce, const char *domain,
 	ntlm_set_string (message, NTLM_RESPONSE_WORKSTATION_OFFSET,
 			 workstation, strlen (workstation));
 	ntlm_set_string (message, NTLM_RESPONSE_LM_RESP_OFFSET,
-			 lm_resp, sizeof (lm_resp));
+			 (const char*) lm_resp, sizeof (lm_resp));
 	ntlm_set_string (message, NTLM_RESPONSE_NT_RESP_OFFSET,
-			 nt_resp, sizeof (nt_resp));
+			 (const char*) nt_resp, sizeof (nt_resp));
 
 	return message;
 }
@@ -266,7 +266,7 @@ static unsigned char LM_PASSWORD_MAGIC[] = {
 };
 
 static void
-ntlm_lanmanager_hash (const char *password, char hash[21])
+ntlm_lanmanager_hash (const char *password, guchar hash[21])
 {
 	guchar lm_password [15];
 	XNTLM_DES_KS ks;
@@ -288,7 +288,7 @@ ntlm_lanmanager_hash (const char *password, char hash[21])
 }
 
 static void
-ntlm_nt_hash (const char *password, char hash[21])
+ntlm_nt_hash (const char *password, guchar hash[21])
 {
 	unsigned char *buf, *p;
 

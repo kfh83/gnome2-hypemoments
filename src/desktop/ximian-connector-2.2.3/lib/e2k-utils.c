@@ -238,7 +238,6 @@ e2k_lf_to_crlf (const char *in)
 char *
 e2k_crlf_to_lf (const char *in)
 {
-	int len;
 	const char *s;
 	char *out;
 	GString *str;
@@ -247,7 +246,6 @@ e2k_crlf_to_lf (const char *in)
 
 	str = g_string_new ("");
 
-	len = strlen (in);
 	for (s = in; *s; s++) {
 		if (*s != '\r')
 			str = g_string_append_c (str, *s);
@@ -372,7 +370,8 @@ static gboolean
 append_entryid_section (GByteArray *entryid, const char **permanenturl)
 {
 	const char *p;
-	char buf[44], byte;
+	char buf[44];
+	guint8 byte;
 	int endlen;
 
 	p = *permanenturl;
@@ -481,7 +480,7 @@ e2k_ascii_strcase_hash (gconstpointer v)
 gboolean
 e2k_restriction_folders_only (E2kRestriction *rn)
 {
-	int i;
+	guint i;
 
 	if (!rn)
 		return FALSE;
@@ -522,7 +521,7 @@ e2k_restriction_folders_only (E2kRestriction *rn)
 }
 
 /* From MAPIDEFS.H */
-static const char MAPI_ONE_OFF_UID[] = {
+static const guint8 MAPI_ONE_OFF_UID[] = {
 	0x81, 0x2b, 0x1f, 0xa4, 0xbe, 0xa3, 0x10, 0x19,
 	0x9d, 0x6e, 0x00, 0xdd, 0x01, 0x0f, 0x54, 0x02
 };
@@ -571,7 +570,7 @@ e2k_entryid_generate_oneoff (const char *display_name, const char *email, gboole
 	return entryid;
 }
 
-static const char MAPI_LOCAL_UID[] = {
+static const guint8 MAPI_LOCAL_UID[] = {
 	0xdc, 0xa7, 0x40, 0xc8, 0xc0, 0x42, 0x10, 0x1a,
 	0xb4, 0xb9, 0x08, 0x00, 0x2b, 0x2f, 0xe1, 0x82
 };
@@ -602,7 +601,7 @@ e2k_entryid_generate_local (const char *exchange_dn)
 	return entryid;
 }
 
-static const char MAPI_CONTACT_UID[] = {
+static const guint8 MAPI_CONTACT_UID[] = {
 	0xfe, 0x42, 0xaa, 0x0a, 0x18, 0xc7, 0x1a, 0x10,
 	0xe8, 0x85, 0x0b, 0x65, 0x1c, 0x24, 0x00, 0x00
 };
@@ -653,10 +652,10 @@ e2k_search_key_generate (const char *addrtype, const char *address)
 	guint8 *p;
 
 	search_key = g_byte_array_new ();
-	g_byte_array_append (search_key, addrtype, strlen (addrtype));
-	g_byte_array_append (search_key, ":", 1);
-	g_byte_array_append (search_key, address, strlen (address));
-	g_byte_array_append (search_key, "", 1);
+	g_byte_array_append (search_key, (const guint8 *) addrtype, strlen (addrtype));
+	g_byte_array_append (search_key, (const guint8 *) ":", 1);
+	g_byte_array_append (search_key, (const guint8 *) address, strlen (address));
+	g_byte_array_append (search_key, (const guint8 *) "", 1);
 
 	for (p = search_key->data; *p; p++)
 		*p = g_ascii_toupper (*p);

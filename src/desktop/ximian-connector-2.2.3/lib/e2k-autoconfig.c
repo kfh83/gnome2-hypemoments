@@ -547,11 +547,11 @@ e2k_autoconfig_get_context (E2kAutoconfig *ac, E2kOperation *op,
 	for (node = doc->children; node; node = e2k_xml_find (node, "meta")) {
 		gboolean ex55 = FALSE;
 
-		equiv = xmlGetProp (node, "http-equiv");
-		content = xmlGetProp (node, "content");
+		equiv = xmlGetProp (node, BAD_CAST "http-equiv");
+		content = xmlGetProp (node, BAD_CAST "content");
 		if (equiv && content &&
-		    !g_ascii_strcasecmp (equiv, "REFRESH") &&
-		    strstr (content, "/logon.asp"))
+		    !g_ascii_strcasecmp ((const char*) equiv, "REFRESH") &&
+		    strstr ((const char*) content, "/logon.asp"))
 			ex55 = TRUE;
 		if (equiv)
 			xmlFree (equiv);
@@ -569,8 +569,8 @@ e2k_autoconfig_get_context (E2kAutoconfig *ac, E2kOperation *op,
 	if (node) {
 		/* We won */
 		*result = E2K_AUTOCONFIG_OK;
-		href = xmlGetProp (node, "href");
-		ac->home_uri = g_strdup (href);
+		href = xmlGetProp (node, BAD_CAST "href");
+		ac->home_uri = g_strdup ((const char *) href);
 		xmlFree (href);
 	} else
 		*result = E2K_AUTOCONFIG_FAILED;
@@ -700,10 +700,10 @@ e2k_autoconfig_check_exchange (E2kAutoconfig *ac, E2kOperation *op)
 
 	if (doc) {
 		for (node = e2k_xml_find (doc->children, "img"); node; node = e2k_xml_find (node, "img")) {
-			prop = xmlGetProp (node, "src");
+			prop = (char*) xmlGetProp (node, BAD_CAST "src");
 			if (prop && strstr (prop, "public") && node->parent) {
 				node = node->parent;
-				prop = xmlGetProp (node, "href");
+				prop = (char*) xmlGetProp (node, BAD_CAST "href");
 				if (prop) {
 					euri = e2k_uri_new (prop);
 					ac->pf_server = g_strdup (euri->host);
@@ -768,7 +768,8 @@ static void
 find_global_catalog (E2kAutoconfig *ac)
 {
 	int count, len;
-	unsigned char answer[1024], namebuf[1024], *end, *p;
+	unsigned char answer[1024], *end, *p;
+	char namebuf[1024];
 	guint16 type, qclass, rdlength, priority, weight, port;
 	guint32 ttl;
 	HEADER *header;

@@ -199,7 +199,7 @@ encode_string (CamelStubMarshal *marshal, const char *str)
 
 	len = strlen (str);
 	encode_uint32 (marshal, len + 1);
-	g_byte_array_append (marshal->out, str, len);
+	g_byte_array_append (marshal->out, (const guint8 *) str, len);
 }
 
 static int
@@ -219,10 +219,13 @@ decode_string (CamelStubMarshal *marshal, char **str)
 	}
 
 	ret = g_malloc (len--);
-	if (marshal_read (marshal, ret, len) != len) {
-		g_free (ret);
-		*str = NULL;
-		return -1;
+	{
+		int n = marshal_read (marshal, ret, len);
+		if (n < 0 || (guint32) n != len) {
+			g_free (ret);
+			*str = NULL;
+			return -1;
+		}
 	}
 
 	ret[len] = 0;
@@ -401,10 +404,13 @@ camel_stub_marshal_decode_bytes (CamelStubMarshal *marshal, GByteArray **ba)
 
 	*ba = g_byte_array_new ();
 	g_byte_array_set_size (*ba, len);
-	if (len > 0 && marshal_read (marshal, (*ba)->data, len) != len) {
-		g_byte_array_free (*ba, TRUE);
-		*ba = NULL;
-		return -1;
+	if (len > 0) {
+		int n = marshal_read (marshal, (char *) (*ba)->data, len);
+		if (n < 0 || (guint32) n != len) {
+			g_byte_array_free (*ba, TRUE);
+			*ba = NULL;
+			return -1;
+		}
 	}
 
 	if (DEBUGGING)

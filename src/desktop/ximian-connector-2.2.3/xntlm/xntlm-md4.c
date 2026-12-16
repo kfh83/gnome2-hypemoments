@@ -21,7 +21,7 @@
 #include <config.h>
 #endif
 
-#include <glib/gtypes.h>
+#include <glib.h>
 #include "xntlm-md4.h"
 
 #include <string.h>
@@ -124,10 +124,9 @@ xntlm_md4sum (const unsigned char *in, int nbytes, unsigned char digest[16])
 	unsigned char M[128];
 	guint32 A, B, C, D;
 	int pbytes, nbits = nbytes * 8, remaining_bytes;
-	int total_len, offset;
+	int offset;
 
 	pbytes = (120 - (nbytes % 64)) % 64;
-	total_len = nbytes + pbytes + 8;
 
 	A = 0x67452301;
 	B = 0xEFCDAB89;

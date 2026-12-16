@@ -170,6 +170,13 @@ save_expanded_state (EFolderSelectionDialog *folder_selection_dialog)
 #endif
 
 static void
+storage_set_weak_notify (gpointer data,
+			 GObject *where_the_object_was)
+{
+	gtk_widget_destroy (GTK_WIDGET (data));
+}
+
+static void
 impl_dispose (GObject *object)
 {
 	EFolderSelectionDialog *folder_selection_dialog;
@@ -182,7 +189,7 @@ impl_dispose (GObject *object)
 #ifdef FIXME
 		save_expanded_state (folder_selection_dialog);
 #endif
-		g_object_weak_unref (G_OBJECT (priv->storage_set), (GWeakNotify) gtk_widget_destroy, folder_selection_dialog);
+		g_object_weak_unref (G_OBJECT (priv->storage_set), storage_set_weak_notify, folder_selection_dialog);
 		priv->storage_set = NULL;
 	}
 
@@ -399,7 +406,7 @@ e_folder_selection_dialog_construct (EFolderSelectionDialog *folder_selection_di
 	/* Make sure we get destroyed if the storage set gets destroyed.  */
 
 	priv->storage_set = storage_set;
-	g_object_weak_ref (G_OBJECT (storage_set), (GWeakNotify) gtk_widget_destroy, folder_selection_dialog);
+	g_object_weak_ref (G_OBJECT (storage_set), storage_set_weak_notify, folder_selection_dialog);
 
 	/* Set up the label.  */
 

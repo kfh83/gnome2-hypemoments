@@ -287,7 +287,6 @@ exchange_folder_size_display (EFolder *folder, GtkWidget *parent)
         GtkWidget *dialog, *table;
 	GList *l;
 	char *col_name;
-        int response;
 
         g_return_if_fail (GTK_IS_WIDGET (parent));
 
@@ -337,7 +336,7 @@ exchange_folder_size_display (EFolder *folder, GtkWidget *parent)
                                      column);
         gtk_tree_view_set_model (GTK_TREE_VIEW (table),
                                  GTK_TREE_MODEL (priv->model));
-	response = gtk_dialog_run (GTK_DIALOG (dialog));
+	gtk_dialog_run (GTK_DIALOG (dialog));
         gtk_widget_destroy (dialog);
         g_object_unref (xml);
 }

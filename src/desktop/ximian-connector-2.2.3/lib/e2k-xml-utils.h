@@ -14,7 +14,7 @@
 xmlDoc *e2k_parse_xml  (const char *buf, int len);
 xmlDoc *e2k_parse_html (const char *buf, int len);
 
-#define E2K_IS_NODE(node, nspace, nname) (!strcmp (node->name, nname) && node->ns && !strcmp (node->ns->href, nspace))
+#define E2K_IS_NODE(node, nspace, nname) (!strcmp ((const char *) (node)->name, (nname)) && (node)->ns && !strcmp ((const char *) (node)->ns->href, (nspace)))
 
 void  e2k_g_string_append_xml_escaped (GString *string, const char *value);
 

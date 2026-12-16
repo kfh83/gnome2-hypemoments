@@ -43,21 +43,21 @@ CamelProviderConfEntry exchange_conf_entries[] = {
 	  /* i18n: the '_' should appear before the same letter it
 	     does in the evolution:mail-config.glade "User_name"
 	     translation (or not at all) */
-	  N_("Windows User_name:") },
+	  N_("Windows User_name:"), NULL },
 
 	/* extra Exchange configuration settings */
 	{ CAMEL_PROVIDER_CONF_SECTION_START, "activedirectory", NULL,
 	  /* i18n: GAL is an Outlookism, AD is a Windowsism */
-	  N_("Global Address List / Active Directory") },
+	  N_("Global Address List / Active Directory"), NULL },
 	{ CAMEL_PROVIDER_CONF_ENTRY, "ad_server", NULL,
 	  /* i18n: "Global Catalog" is a Windowsism, but it's a
 	     technical term and may not have translations? */
-	  N_("Global Catalog server name:") },
+	  N_("Global Catalog server name:"), NULL },
 	{ CAMEL_PROVIDER_CONF_CHECKSPIN, "ad_limit", NULL,
 	  N_("Limit number of GAL responses: %s"), "y:1:500:10000" },
-	{ CAMEL_PROVIDER_CONF_SECTION_END },
+	{ CAMEL_PROVIDER_CONF_SECTION_END, NULL, NULL, NULL, NULL },
 	{ CAMEL_PROVIDER_CONF_SECTION_START, "generals", NULL,
-	  N_("Options") },
+	  N_("Options"), NULL },
 	{ CAMEL_PROVIDER_CONF_CHECKSPIN, "passwd_exp_warn_period", NULL,
 	  N_("Password Expiry Warning period: %s"), "y:1:7:90" },
 	{ CAMEL_PROVIDER_CONF_CHECKBOX, "offline_sync", NULL,
@@ -69,8 +69,8 @@ CamelProviderConfEntry exchange_conf_entries[] = {
 	  N_("Check new messages for Junk contents"), "0" },
 	{ CAMEL_PROVIDER_CONF_CHECKBOX, "filter_junk_inbox", "filter_junk",
 	  N_("Only check for Junk messages in the Inbox folder"), "0" },
-	{ CAMEL_PROVIDER_CONF_SECTION_END },
-	{ CAMEL_PROVIDER_CONF_END }
+	{ CAMEL_PROVIDER_CONF_SECTION_END, NULL, NULL, NULL, NULL },
+	{ CAMEL_PROVIDER_CONF_END, NULL, NULL, NULL, NULL }
 };
 
 typedef gboolean (CamelProviderValidateUserFunc) (CamelURL *camel_url, const char *url, gboolean *remember_password, CamelException *ex);
@@ -84,19 +84,19 @@ static gboolean exchange_validate_user_cb (CamelURL *camel_url, const char *owa_
 CamelProviderValidate validate_struct = { exchange_validate_user_cb };
 
 static CamelProvider exchange_provider = {
-	"exchange",
-	N_("Microsoft Exchange"),
+	.protocol = "exchange",
+	.name = N_("Microsoft Exchange"),
 
-	N_("For handling mail (and other data) on Microsoft Exchange servers"),
+	.description = N_("For handling mail (and other data) on Microsoft Exchange servers"),
 
-	"mail",
+	.domain = "mail",
 
-	CAMEL_PROVIDER_IS_REMOTE | CAMEL_PROVIDER_IS_SOURCE |
+	.flags = CAMEL_PROVIDER_IS_REMOTE | CAMEL_PROVIDER_IS_SOURCE |
 	CAMEL_PROVIDER_IS_STORAGE | CAMEL_PROVIDER_IS_EXTERNAL,
 
-	CAMEL_URL_NEED_USER | CAMEL_URL_HIDDEN_AUTH | CAMEL_URL_HIDDEN_HOST,
+	.url_flags = CAMEL_URL_NEED_USER | CAMEL_URL_HIDDEN_AUTH | CAMEL_URL_HIDDEN_HOST,
 
-	exchange_conf_entries 
+	.extra_conf = exchange_conf_entries
 
 	/* ... */
 };

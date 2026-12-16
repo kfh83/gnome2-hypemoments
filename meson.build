@@ -87,6 +87,7 @@ foreach component : [
 	'gnopernicus',
 	'gnome-system-tools',
 	'evolution',
+	'ximian-connector',
 ]
 	subproject(component)
 endforeach

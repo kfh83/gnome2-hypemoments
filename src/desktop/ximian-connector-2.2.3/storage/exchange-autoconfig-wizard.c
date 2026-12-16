@@ -653,7 +653,7 @@ exchange_autoconfig_wizard_new (void)
 static int
 find_page (ExchangeAutoconfigGUI *gui, gpointer page)
 {
-	int page_num;
+	guint page_num;
 
 	for (page_num = 0; page_num < gui->pages->len; page_num++) {
 		if (gui->pages->pdata[page_num] == (gpointer)page)

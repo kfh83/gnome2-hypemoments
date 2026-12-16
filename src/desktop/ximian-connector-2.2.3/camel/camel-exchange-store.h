@@ -29,7 +29,7 @@ typedef struct {
 	char *storage_path, *base_url;
 	char *trash_name;
 	GHashTable *folders;
-	GMutex *folders_lock;
+	GMutex folders_lock;
 
 } CamelExchangeStore;
 

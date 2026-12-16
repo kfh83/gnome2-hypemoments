@@ -273,11 +273,11 @@ get_changed_events (ECalBackendExchange *cbex, const char *since)
 	E2kRestriction *rn;
 	E2kResultIter *iter;
 	E2kResult *result;
-	const char *prop, *uid, *modtime, *attach_prop, *receipts;
+	const char *uid, *modtime, *attach_prop, *receipts;
 	char *body;
-	guint status;
+	guint status, i;
 	E2kContext *ctx;
-	int i, status_tracking = EX_NO_RECEIPTS;
+	int status_tracking = EX_NO_RECEIPTS;
 
 	g_return_val_if_fail (E_IS_CAL_BACKEND_EXCHANGE (cbex), SOUP_STATUS_CANCELLED);
 
@@ -375,7 +375,6 @@ get_changed_events (ECalBackendExchange *cbex, const char *since)
 	/* Now get the full text of any that weren't already cached. */
 	/* OWA usually sends the attachment and whole event body as part of
 		PR_INTERNET_CONTENT property. Fetch events created from OWA */
-	prop = PR_INTERNET_CONTENT;
 	iter = e_folder_exchange_bpropfind_start (cbex->folder, NULL,
 						  (const char **)hrefs->pdata,
 						  hrefs->len,
@@ -414,7 +413,7 @@ get_changed_events (ECalBackendExchange *cbex, const char *since)
 		/* The icaldata already has the attachment. So no need to
 			re-fetch it from the server. */
 		add_ical (cbex, result->href, modtime, uid,
-			  ical_data->data, ical_data->len, status_tracking);
+			  (const char*) ical_data->data, ical_data->len, status_tracking);
 	}
 	status = e2k_result_iter_free (iter);
 
@@ -1905,7 +1904,7 @@ get_free_busy (ECalBackendSync *backend, EDataCal *cal,
 		if (node && node->children && node->children->content) {
 			icalparameter *cn;
 
-			cn = icalparameter_new_cn (node->children->content);
+			cn = icalparameter_new_cn ((const char*) node->children->content);
 			icalproperty_add_parameter (organizer, cn);
 		}
 
@@ -1914,7 +1913,7 @@ get_free_busy (ECalBackendSync *backend, EDataCal *cal,
 		icalcomponent_set_dtend (vfb, icaltime_from_timet_with_zone (end, 0, utc));
 		icalcomponent_add_property (vfb, organizer);
 
-		set_freebusy_info (vfb, fbdata->children->content, start);
+		set_freebusy_info (vfb, (const char*) fbdata->children->content, start);
 
 		calobj = icalcomponent_as_ical_string (vfb);
 		*freebusy = g_list_prepend (*freebusy, g_strdup (calobj));

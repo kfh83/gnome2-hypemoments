@@ -57,7 +57,7 @@ camel_exchange_transport_class_init (CamelExchangeTransportClass *camel_exchange
 }
 
 static void
-camel_exchange_transport_init (CamelTransport *transport)
+camel_exchange_transport_init (CamelObject *object, CamelObjectClass *klass)
 {
 }
 

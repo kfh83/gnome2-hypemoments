@@ -96,7 +96,7 @@ sid_new_internal (E2kSidType type, const char *display_name,
 	sid->priv->type = type;
 
 	if (binary_sid)
-		sid->priv->binary_sid = g_memdup (binary_sid, E2K_SID_BINARY_SID_LEN (binary_sid));
+		sid->priv->binary_sid = g_memdup2 (binary_sid, E2K_SID_BINARY_SID_LEN (binary_sid));
 	if (string_sid)
 		sid->priv->string_sid = g_strdup (string_sid);
 	else if (!display_name)

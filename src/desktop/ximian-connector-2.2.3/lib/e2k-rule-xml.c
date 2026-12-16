@@ -184,11 +184,11 @@ new_value (xmlNode *part, const char *name, const char *type, const char *value)
 {
 	xmlNode *node;
 
-	node = xmlNewChild (part, NULL, "value", NULL);
-	xmlSetProp (node, "name", name);
-	xmlSetProp (node, "type", type);
+	node = xmlNewChild (part, NULL, BAD_CAST "value", NULL);
+	xmlSetProp (node, BAD_CAST "name", BAD_CAST name);
+	xmlSetProp (node, BAD_CAST "type", BAD_CAST type);
 	if (value)
-		xmlSetProp (node, "value", value);
+		xmlSetProp (node, BAD_CAST "value", BAD_CAST value);
 
 	return node;
 }
@@ -200,12 +200,12 @@ new_value_int (xmlNode *part, const char *name, const char *type,
 	xmlNode *node;
 	char *str;
 
-	node = xmlNewChild (part, NULL, "value", NULL);
-	xmlSetProp (node, "name", name);
-	xmlSetProp (node, "type", type);
+	node = xmlNewChild (part, NULL, BAD_CAST "value", NULL);
+	xmlSetProp (node, BAD_CAST "name", BAD_CAST name);
+	xmlSetProp (node, BAD_CAST "type", BAD_CAST type);
 
 	str = g_strdup_printf ("%ld", value);
-	xmlSetProp (node, value_name, str);
+	xmlSetProp (node, BAD_CAST value_name, BAD_CAST str);
 	g_free (str);
 
 	return node;
@@ -216,8 +216,8 @@ new_part (const char *part_name)
 {
 	xmlNode *part;
 
-	part = xmlNewNode (NULL, "part");
-	xmlSetProp (part, "name", part_name);
+	part = xmlNewNode (NULL, BAD_CAST "part");
+	xmlSetProp (part, BAD_CAST "name", BAD_CAST part_name);
 	return part;
 }
 
@@ -230,7 +230,7 @@ match (const char *part_name, const char *value_name, const char *value_value,
 	part = new_part (part_name);
 	value = new_value (part, value_name, "option", value_value);
 	value = new_value (part, string_name, "string", NULL);
-	xmlNewTextChild (value, NULL, "string", string_value);
+	xmlNewTextChild (value, NULL, BAD_CAST "string", BAD_CAST string_value);
 
 	return part;
 }
@@ -257,7 +257,7 @@ address_is (E2kRestriction *comment_rn, gboolean recipients, gboolean negated)
 	const char *relation, *display_name, *p;
 	char *addr, *full_addr;
 	GByteArray *ba;
-	int i;
+	guint i;
 
 	rn = comment_rn->res.comment.rn;
 	if (rn->type != E2K_RESTRICTION_PROPERTY ||
@@ -316,7 +316,7 @@ restriction_to_xml (E2kRestriction *rn, xmlNode *partset,
 	xmlNode *part, *value, *node;
 	E2kPropValue *pv;
 	const char *match_type;
-	int i;
+	guint i;
 
 	switch (rn->type) {
 	case E2K_RESTRICTION_AND:
@@ -478,11 +478,11 @@ restriction_to_xml (E2kRestriction *rn, xmlNode *partset,
 			value = new_value (part, "date-spec-type", "option", relation);
 			value = new_value (part, "versus", "datespec", NULL);
 
-			node = xmlNewChild (value, NULL, "datespec", NULL);
-			xmlSetProp (node, "type", "1");
+			node = xmlNewChild (value, NULL, BAD_CAST "datespec", NULL);
+			xmlSetProp (node, BAD_CAST "type", BAD_CAST "1");
 
 			timestamp = g_strdup_printf ("%lu", (unsigned long)e2k_parse_timestamp (pv->value));
-			xmlSetProp (node, "value", timestamp);
+			xmlSetProp (node, BAD_CAST "value", BAD_CAST timestamp);
 			g_free (timestamp);
 
 			break;
@@ -518,7 +518,7 @@ restriction_to_xml (E2kRestriction *rn, xmlNode *partset,
 				return FALSE;
 
 			part = new_part ("sensitivity");
-			xmlSetProp (part, "name", "sensitivity");
+			xmlSetProp (part, BAD_CAST "name", BAD_CAST "sensitivity");
 			new_value (part, "sensitivity-type", "option", relation);
 			new_value_int (part, "sensitivity", "option", "value",
 				       GPOINTER_TO_INT (pv->value));
@@ -606,7 +606,7 @@ action_to_xml (E2kAction *act, xmlNode *actionset)
 		entryid = stringify_entryid (
 			act->act.xfer.folder_source_key->data + 1,
 			act->act.xfer.folder_source_key->len - 1);
-		xmlNewTextChild (value, NULL, "entryid", entryid);
+		xmlNewTextChild (value, NULL, BAD_CAST "entryid", BAD_CAST entryid);
 		g_free (entryid);
 		break;
 
@@ -617,7 +617,7 @@ action_to_xml (E2kAction *act, xmlNode *actionset)
 		entryid = stringify_entryid (
 			act->act.reply.entryid->data,
 			act->act.reply.entryid->len);
-		xmlNewTextChild (value, NULL, "entryid", entryid);
+		xmlNewTextChild (value, NULL, BAD_CAST "entryid", BAD_CAST entryid);
 		g_free (entryid);
 		break;
 
@@ -643,7 +643,7 @@ action_to_xml (E2kAction *act, xmlNode *actionset)
 	case E2K_ACTION_FORWARD:
 	case E2K_ACTION_DELEGATE:
 	{
-		int i, j;
+		guint32 i, j;
 		E2kAddrList *list;
 		E2kAddrEntry *entry;
 		E2kPropValue *pv;
@@ -671,7 +671,7 @@ action_to_xml (E2kAction *act, xmlNode *actionset)
 
 			part = new_part (act->type == E2K_ACTION_FORWARD ? "forward" : "delegate");
 			value = new_value (part, "recipient", "recipient", NULL);
-			xmlNewTextChild (value, NULL, "recipient", full_addr);
+			xmlNewTextChild (value, NULL, BAD_CAST "recipient", BAD_CAST full_addr);
 			g_free (full_addr);
 
 			xmlAddChild (actionset, part);
@@ -709,28 +709,28 @@ rule_to_xml (E2kRule *rule, xmlNode *ruleset)
 {
 	xmlNode *top, *set;
 	E2kRestriction *rn;
-	int i;
+	guint i;
 
-	top = xmlNewChild (ruleset, NULL, "rule", NULL);
+	top = xmlNewChild (ruleset, NULL, BAD_CAST "rule", NULL);
 
-	xmlSetProp (top, "source", 
-		    (rule->state & E2K_RULE_STATE_ONLY_WHEN_OOF) ?
-		    "oof" : "incoming");
-	xmlSetProp (top, "enabled", (rule->state & E2K_RULE_STATE_ENABLED) ? "1" : "0");
+	xmlSetProp (top, BAD_CAST "source", 
+		    BAD_CAST ((rule->state & E2K_RULE_STATE_ONLY_WHEN_OOF) ?
+			      "oof" : "incoming"));
+	xmlSetProp (top, BAD_CAST "enabled", BAD_CAST ((rule->state & E2K_RULE_STATE_ENABLED) ? "1" : "0"));
 
 	if (rule->name)
-		xmlNewTextChild (top, NULL, "title", rule->name);
+		xmlNewTextChild (top, NULL, BAD_CAST "title", BAD_CAST rule->name);
 
-	set = xmlNewChild (top, NULL, "partset", NULL);
+	set = xmlNewChild (top, NULL, BAD_CAST "partset", NULL);
 	rn = rule->condition;
 	if (rn) {
 		E2kRestrictionType wrap_type;
 
 		if (rn->type == E2K_RESTRICTION_OR) {
-			xmlSetProp (top, "grouping", "any");
+			xmlSetProp (top, BAD_CAST "grouping", BAD_CAST "any");
 			wrap_type = E2K_RESTRICTION_OR;
 		} else {
-			xmlSetProp (top, "grouping", "all");
+			xmlSetProp (top, BAD_CAST "grouping", BAD_CAST "all");
 			wrap_type = E2K_RESTRICTION_AND;
 		}
 
@@ -741,9 +741,9 @@ rule_to_xml (E2kRule *rule, xmlNode *ruleset)
 			return FALSE;
 		}
 	} else
-		xmlSetProp (top, "grouping", "all");
+		xmlSetProp (top, BAD_CAST "grouping", BAD_CAST "all");
 
-	set = xmlNewChild (top, NULL, "actionset", NULL);
+	set = xmlNewChild (top, NULL, BAD_CAST "actionset", NULL);
 	for (i = 0; i < rule->actions->len; i++) {
 		if (!action_to_xml (rule->actions->pdata[i], set)) {
 			g_warning ("could not express action as xml");
@@ -773,13 +773,13 @@ e2k_rules_to_xml (E2kRules *rules)
 {
 	xmlDoc *doc;
 	xmlNode *top, *ruleset;
-	int i;
+	guint i;
 
 	doc = xmlNewDoc (NULL);
-	top = xmlNewNode (NULL, "filteroptions");
+	top = xmlNewNode (NULL, BAD_CAST "filteroptions");
 	xmlDocSetRootElement (doc, top);
 
-	ruleset = xmlNewChild (top, NULL, "ruleset", NULL);
+	ruleset = xmlNewChild (top, NULL, BAD_CAST "ruleset", NULL);
 
 	for (i = 0; i < rules->rules->len; i++)
 		rule_to_xml (rules->rules->pdata[i], ruleset);

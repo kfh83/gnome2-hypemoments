@@ -42,7 +42,7 @@ prop_get_binary_array (E2kResult *result, const char *propname, xmlNode *node)
 	array = g_ptr_array_new ();
 	for (node = node->xmlChildrenNode; node; node = node->next) {
 		if (node->xmlChildrenNode && node->xmlChildrenNode->content)
-			g_ptr_array_add (array, e2k_base64_decode (node->xmlChildrenNode->content));
+			g_ptr_array_add (array, e2k_base64_decode ((const char*) node->xmlChildrenNode->content));
 		else
 			g_ptr_array_add (array, g_byte_array_new ());
 	}
@@ -59,7 +59,7 @@ prop_get_string_array (E2kResult *result, const char *propname,
 	array = g_ptr_array_new ();
 	for (node = node->xmlChildrenNode; node; node = node->next) {
 		if (node->xmlChildrenNode && node->xmlChildrenNode->content)
-			g_ptr_array_add (array, g_strdup (node->xmlChildrenNode->content));
+			g_ptr_array_add (array, g_strdup ((const char *) node->xmlChildrenNode->content));
 		else
 			g_ptr_array_add (array, g_strdup (""));
 	}
@@ -74,7 +74,7 @@ prop_get_binary (E2kResult *result, const char *propname, xmlNode *node)
 	GByteArray *data;
 
 	if (node->xmlChildrenNode && node->xmlChildrenNode->content)
-		data = e2k_base64_decode (node->xmlChildrenNode->content);
+		data = e2k_base64_decode ((const char*) node->xmlChildrenNode->content);
 	else
 		data = g_byte_array_new ();
 
@@ -88,7 +88,7 @@ prop_get_string (E2kResult *result, const char *propname,
 	char *content;
 
 	if (node->xmlChildrenNode && node->xmlChildrenNode->content)
-		content = g_strdup (node->xmlChildrenNode->content);
+		content = g_strdup ((const char *) node->xmlChildrenNode->content);
 	else
 		content = g_strdup ("");
 
@@ -113,7 +113,7 @@ prop_parse (xmlNode *node, E2kResult *result)
 	if (!result->props)
 		result->props = e2k_properties_new ();
 
-	if (!strncmp (node->ns->href, E2K_NS_MAPI_ID, E2K_NS_MAPI_ID_LEN)) {
+	if (!strncmp ((const char*) node->ns->href, E2K_NS_MAPI_ID, E2K_NS_MAPI_ID_LEN)) {
 		/* Reinsert the illegal initial '0' that was stripped out
 		 * by sanitize_bad_multistatus. (This also covers us in
 		 * the cases where the server returns the property without
@@ -123,7 +123,7 @@ prop_parse (xmlNode *node, E2kResult *result)
 	} else
 		name = g_strdup_printf ("%s%s", node->ns->href, node->name);
 
-	type = xmlGetNsProp (node, "dt", E2K_NS_TYPE);
+	type = (char*) xmlGetNsProp (node, BAD_CAST "dt", BAD_CAST E2K_NS_TYPE);
 	if (type && !strcmp (type, "mv.bin.base64"))
 		prop_get_binary_array (result, name, node);
 	else if (type && !strcmp (type, "mv.int"))
@@ -157,7 +157,7 @@ propstat_parse (xmlNode *node, E2kResult *result)
 	node = node->xmlChildrenNode;
 	if (!E2K_IS_NODE (node, "DAV:", "status"))
 		return;
-	result->status = e2k_http_parse_status (node->xmlChildrenNode->content);
+	result->status = e2k_http_parse_status ((const char*) node->xmlChildrenNode->content);
 	if (result->status != E2K_HTTP_OK)
 		return;
 
@@ -204,7 +204,7 @@ sanitize_bad_multistatus (const char *buf, int len)
 {
 	GString *body;
 	const char *p;
-	int start, end;
+	int start;
 	char ns, badprop[7], *ret;
 
 	/* If there are no "mapi/id/{...}" namespace declarations, then
@@ -222,7 +222,6 @@ sanitize_bad_multistatus (const char *buf, int len)
 
 	p = strchr (p, '>');
 	g_return_val_if_fail (p != NULL, NULL);
-	end = p - body->str;
 
 	while (1) {
 		if (strncmp (body->str + start, "xmlns:", 6) != 0)
@@ -292,7 +291,7 @@ e2k_results_array_add_from_multistatus (GArray *results_array,
 		return;
 	node = doc->xmlRootNode;
 	if (!node || !E2K_IS_NODE (node, "DAV:", "multistatus")) {
-		xmlFree (doc);
+		xmlFreeDoc (doc);
 		return;
 	}
 
@@ -309,10 +308,10 @@ e2k_results_array_add_from_multistatus (GArray *results_array,
 				continue;
 
 			if (E2K_IS_NODE (rnode, "DAV:", "href"))
-				result.href = xmlNodeGetContent (rnode);
+				result.href = (char*) xmlNodeGetContent (rnode);
 			else if (E2K_IS_NODE (rnode, "DAV:", "status")) {
 				result.status = e2k_http_parse_status (
-					rnode->xmlChildrenNode->content);
+					(const char*) rnode->xmlChildrenNode->content);
 			} else if (E2K_IS_NODE (rnode, "DAV:", "propstat"))
 				propstat_parse (rnode, &result);
 			else

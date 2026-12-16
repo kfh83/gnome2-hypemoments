@@ -538,7 +538,7 @@ e2k_context_fba (E2kContext *ctx, SoupMessage *failed_msg)
 	if (!node)
 		goto failed;
 
-	method = xmlGetProp (node, "method");
+	method = (char*) xmlGetProp (node, BAD_CAST "method");
 	if (!method || g_ascii_strcasecmp (method, "post") != 0) {
 		if (method)
 			xmlFree (method);
@@ -546,7 +546,7 @@ e2k_context_fba (E2kContext *ctx, SoupMessage *failed_msg)
 	}
 	xmlFree (method);
 
-	value = xmlGetProp (node, "action");
+	value = (char*) xmlGetProp (node, BAD_CAST "action");
 	if (!value)
 		goto failed;
 	if (*value == '/') {
@@ -563,10 +563,10 @@ e2k_context_fba (E2kContext *ctx, SoupMessage *failed_msg)
 
 	form_body = g_string_new (NULL);
 	while ((node = e2k_xml_find (node, "input"))) {
-		name = xmlGetProp (node, "name");
+		name = (char*) xmlGetProp (node, BAD_CAST "name");
 		if (!name)
 			continue;
-		value = xmlGetProp (node, "value");
+		value = (char*) xmlGetProp (node, BAD_CAST "value");
 
 		if (!g_ascii_strcasecmp (name, "destination") && value) {
 			g_string_append (form_body, name);
@@ -1192,7 +1192,7 @@ write_prop (GString *xml, const char *propertyname,
 	gboolean b64enc, need_type;
 	GByteArray *data;
 	GPtrArray *array;
-	int i;
+	guint i;
 
 	if (value == NULL)
 		return;
@@ -2197,7 +2197,7 @@ e2k_context_transfer_start (E2kContext *ctx, E2kOperation *op,
 	SoupMessage *msg;
 	char *dest_uri;
 	const char **hrefs;
-	int i;
+	guint i;
 
 	g_return_val_if_fail (E2K_IS_CONTEXT (ctx), NULL);
 	g_return_val_if_fail (source_folder != NULL, NULL);
@@ -2343,11 +2343,11 @@ polled (SoupMessage *msg, gpointer user_data)
 		if (!ids)
 			continue;
 		for (ids = ids->xmlChildrenNode; ids; ids = ids->next) {
-			if (strcmp (ids->name, "li") != 0 ||
+			if (strcmp ((const char*) ids->name, "li") != 0 ||
 			    !ids->xmlChildrenNode ||
 			    !ids->xmlChildrenNode->content)
 				continue;
-			id = ids->xmlChildrenNode->content;
+			id = (char*) ids->xmlChildrenNode->content;
 			sub = g_hash_table_lookup (ctx->priv->subscriptions_by_id, id);
 			if (sub)
 				maybe_notification (sub);
@@ -2399,11 +2399,11 @@ do_notification (GIOChannel *source, GIOCondition condition, gpointer data)
 	E2kSubscription *sub;
 	char buffer[1024], *id, *lasts;
 	gsize len;
-	GIOError err;
+	GIOStatus status;
 
-	err = g_io_channel_read_chars (source, buffer, sizeof (buffer) - 1, &len, NULL);
-	if (err != G_IO_ERROR_NONE && err != G_IO_ERROR_AGAIN) {
-		g_warning ("do_notification I/O error: %d (%s)", err,
+	status = g_io_channel_read_chars (source, buffer, sizeof (buffer) - 1, &len, NULL);
+	if (status != G_IO_STATUS_NORMAL && status != G_IO_STATUS_AGAIN) {
+		g_warning ("do_notification I/O error: %d (%s)", status,
 			   g_strerror (errno));
 		return FALSE;
 	}

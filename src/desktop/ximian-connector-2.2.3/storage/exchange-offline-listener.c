@@ -60,7 +60,7 @@ set_online_status (ExchangeOfflineListener *ex_offline_listener, gboolean is_off
 }
 
 static void 
-online_status_changed (GConfClient *client, int cnxn_id, GConfEntry *entry, gpointer data)
+online_status_changed (GConfClient *client, guint cnxn_id, GConfEntry *entry, gpointer data)
 {
 	GConfValue *value;
 	gboolean offline = FALSE;
@@ -89,7 +89,7 @@ setup_offline_listener (ExchangeOfflineListener *ex_offline_listener)
 
 	priv->gconf_cnx = gconf_client_notify_add (priv->default_client, 
 				"/apps/evolution/shell/start_offline", 
-				(GConfClientNotifyFunc)online_status_changed, 
+				online_status_changed, 
 				(gpointer)ex_offline_listener, NULL, NULL);
 
 	value = gconf_client_get (priv->default_client, 
@@ -135,9 +135,9 @@ static void
 exchange_offline_listener_dispose (GObject *object)
 {
 	ExchangeOfflineListener *ex_offline_listener = EXCHANGE_OFFLINE_LISTENER (object);
-	gconf_client_notify_remove (ex_offline_listener->priv->default_client, 
-				ex_offline_listener->priv->gconf_cnx);
 	if (ex_offline_listener->priv->default_client) {
+		gconf_client_notify_remove (ex_offline_listener->priv->default_client, 
+					ex_offline_listener->priv->gconf_cnx);
 		g_object_unref (ex_offline_listener->priv->default_client);
 		ex_offline_listener->priv->default_client = NULL;
 	}
@@ -160,16 +160,17 @@ exchange_offline_listener_finalize (GObject *object)
 }
 
 static void
-exchange_offline_listener_init (ExchangeOfflineListener *listener)
+exchange_offline_listener_init (GTypeInstance *instance, gpointer g_class)
 {
+	ExchangeOfflineListener *listener = EXCHANGE_OFFLINE_LISTENER (instance);
 	ExchangeOfflineListenerPrivate *priv;
 	
-	priv =g_new0 (ExchangeOfflineListenerPrivate, 1);
+	priv = g_new0 (ExchangeOfflineListenerPrivate, 1);
 	listener->priv = priv;
 }
 
 static void
-exchange_offline_listener_class_init (ExchangeOfflineListener *klass)
+exchange_offline_listener_class_init (gpointer klass, gpointer class_data)
 {
 	GObjectClass *object_class;
 
@@ -183,21 +184,23 @@ exchange_offline_listener_class_init (ExchangeOfflineListener *klass)
 GType
 exchange_offline_listener_get_type (void)
 {
-	static GType type = 0;
+	static gsize type_id = 0;
 
-	if (!type) {
-		static GTypeInfo info = {
-                        sizeof (ExchangeOfflineListenerClass),
-                        (GBaseInitFunc) NULL,
-                        (GBaseFinalizeFunc) NULL,
-                        (GClassInitFunc) exchange_offline_listener_class_init,
-                        NULL, NULL,
-                        sizeof (ExchangeOfflineListener),
-                        0,
-                        (GInstanceInitFunc) exchange_offline_listener_init,
-                };
-		type = g_type_register_static (G_TYPE_OBJECT, "ExchangeOfflineListener", &info, 0);
+	if (g_once_init_enter (&type_id)) {
+		static const GTypeInfo info = {
+			sizeof (ExchangeOfflineListenerClass),
+			NULL,
+			NULL,
+			exchange_offline_listener_class_init,
+			NULL, NULL,
+			sizeof (ExchangeOfflineListener),
+			0,
+			exchange_offline_listener_init,
+			NULL
+		};
+		GType type = g_type_register_static (G_TYPE_OBJECT, "ExchangeOfflineListener", &info, 0);
+		g_once_init_leave (&type_id, type);
 	}
 
-	return type;
+	return (GType) type_id;
 }

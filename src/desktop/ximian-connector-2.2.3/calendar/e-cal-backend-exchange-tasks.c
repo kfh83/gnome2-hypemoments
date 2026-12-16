@@ -567,7 +567,8 @@ get_changed_tasks (ECalBackendExchange *cbex, const char *since)
 	const char *modtime, *str, *prop;
 	char *uid, *body;
 	char *tzid;
-	int status, i, priority, percent;
+	int status, priority, percent;
+	guint i;
 	float f_percent;
 	ECalComponent *ecal, *ecomp;
 	struct icaltimetype itt;
@@ -781,7 +782,7 @@ get_changed_tasks (ECalBackendExchange *cbex, const char *since)
 		if ((array = e2k_properties_get_prop (result->props, 
 				E2K_PR_EXCHANGE_KEYWORDS))) {
 			GSList *list = NULL;
-			int i;
+			guint i;
 		
 			for (i = 0; i < array->len; i++)
 				list = g_slist_prepend (list, array->pdata[i]);
@@ -846,7 +847,7 @@ get_changed_tasks (ECalBackendExchange *cbex, const char *since)
 		uid = g_hash_table_lookup (attachments, result->href);
 		/* Fetch component from cache and update it */
 		ecalbexcomp = get_exchange_comp (cbex, uid);
-		attachment_list = get_attachment (cbex, uid, ical_data->data, ical_data->len);
+		attachment_list = get_attachment (cbex, uid, (const char*) ical_data->data, ical_data->len);
 		if (attachment_list) {
 			ecomp = e_cal_component_new ();
 			e_cal_component_set_icalcomponent (ecomp, icalcomponent_new_clone (ecalbexcomp->icomp));
@@ -960,7 +961,6 @@ static ECalBackendSyncStatus
 create_task_object (ECalBackendSync *backend, EDataCal *cal,
 		    char **calobj, char **return_uid)
 {
-	ECalBackendExchangeTasks *ecalbextask;
 	ECalBackendExchange *ecalbex;
 	E2kProperties *props;
 	E2kContext *e2kctx;
@@ -978,7 +978,6 @@ create_task_object (ECalBackendSync *backend, EDataCal *cal,
 	ECalBackendSyncStatus status;
 	const char *temp_comp_uid;
 
-	ecalbextask = E_CAL_BACKEND_EXCHANGE_TASKS (backend);
 	ecalbex = E_CAL_BACKEND_EXCHANGE (backend);
 
 	g_return_val_if_fail (calobj != NULL, GNOME_Evolution_Calendar_ObjectNotFound);
@@ -1228,7 +1227,7 @@ receive_task_objects (ECalBackendSync *backend, EDataCal *cal,
                 return GNOME_Evolution_Calendar_InvalidObject;
 
 	for (l = comps; l; l = l->next) {
-                const char *uid, *rid;
+                const char *uid;
                 char *calobj;
                                                                                 
                 subcomp = l->data;
@@ -1243,7 +1242,6 @@ receive_task_objects (ECalBackendSync *backend, EDataCal *cal,
                 /*sanitize?*/
 
 		e_cal_component_get_uid (ecalcomp, &uid);
-                rid = e_cal_component_get_recurid_as_string (ecalcomp);
                                                                                 
                 /*see if the object is there in the cache. if found, modify object, else create object*/
                                                                                 

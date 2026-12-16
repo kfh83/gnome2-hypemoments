@@ -79,7 +79,7 @@ exchange_body_contains (struct _ESExp *f, int argc, struct _ESExpResult **argv,
 	CamelMessageInfo *info;
 	GHashTable *uid_hash = NULL;
 	GPtrArray *found_uids;
-	int i;
+	guint i;
 	
 	if (((CamelOfflineStore *) s->folder->parent_store)->state == CAMEL_OFFLINE_STORE_NETWORK_UNAVAIL)
 		return parent_class->body_contains (f, argc, argv, s);
@@ -136,7 +136,7 @@ exchange_body_contains (struct _ESExp *f, int argc, struct _ESExpResult **argv,
 	   access to the summary memory which is locked for the duration of
 	   the search, and wont vanish on us */
 	if (uid_hash == NULL) {
-		int i;
+		guint i;
 
 		uid_hash = g_hash_table_new (g_str_hash, g_str_equal);
 		for (i = 0; i < s->summary->len; i++) {

@@ -281,6 +281,14 @@ impl_dispose (GObject *object)
 }
 
 static void
+free_checkbox_key (gpointer key,
+		   gpointer value,
+		   gpointer user_data)
+{
+	g_free (key);
+}
+
+static void
 impl_finalize (GObject *object)
 {
 	EStorageSetView *storage_set_view;
@@ -290,7 +298,7 @@ impl_finalize (GObject *object)
 	priv = storage_set_view->priv;
 
 	if (priv->checkboxes != NULL) {
-		g_hash_table_foreach (priv->checkboxes, (GHFunc) g_free, NULL);
+		g_hash_table_foreach (priv->checkboxes, free_checkbox_key, NULL);
 		g_hash_table_destroy (priv->checkboxes);
 	}
 
@@ -781,12 +789,10 @@ etree_fill_in_children (ETreeModel *etree,
 			void *model_data)
 {
 	EStorageSetView *storage_set_view;
-	EStorageSet *storage_set;
 	ETreePath *parent;
 	char *path;
 
 	storage_set_view = E_STORAGE_SET_VIEW (model_data);
-	storage_set = storage_set_view->priv->storage_set;
 
 	parent = e_tree_model_node_get_parent (etree, tree_path);
 	path = (char *) e_tree_memory_node_get_data (E_TREE_MEMORY(etree), parent);
@@ -802,7 +808,6 @@ etree_set_value_at (ETreeModel *etree,
 		    const void *val,
 		    void *model_data)
 {
-	gboolean value;
 	char *path;
 	EStorageSetView *storage_set_view;
 	EStorageSetViewPrivate *priv;
@@ -818,7 +823,6 @@ etree_set_value_at (ETreeModel *etree,
 
 		e_tree_model_pre_change (etree);
 
-		value = GPOINTER_TO_INT (val);
 		path = (char *) e_tree_memory_node_get_data (E_TREE_MEMORY(etree), tree_path);
 		if (!priv->checkboxes) {
 			priv->checkboxes = g_hash_table_new (g_str_hash, g_str_equal);
@@ -1070,12 +1074,10 @@ close_folder_cb (EStorageSet *storage_set,
 {
 	EStorageSetView *storage_set_view;
 	EStorageSetViewPrivate *priv;
-	ETreeModel *etree;
 	ETreePath node;
 
 	storage_set_view = E_STORAGE_SET_VIEW (data);
 	priv = storage_set_view->priv;
-	etree = priv->etree_model;
 
 	node = lookup_node_in_hash (storage_set_view, path);
 	e_tree_model_node_request_collapse (priv->etree_model, node);
@@ -1217,7 +1219,7 @@ folder_changed_cb (EFolder *folder,
 	callback_data = (FolderChangedCallbackData *) data;
 
 	storage_set_view = callback_data->storage_set_view;
-	priv = callback_data->storage_set_view->priv;
+	priv = storage_set_view->priv;
 
 	node = g_hash_table_lookup (priv->path_to_etree_node, callback_data->path);
 	if (node == NULL) {
@@ -1311,13 +1313,11 @@ insert_folders (EStorageSetView *storage_set_view,
 
 	for (p = folder_path_list; p != NULL; p = p->next) {
 		EFolder *folder;
-		const char *folder_name;
 		const char *folder_path;
 		char *full_path;
 
 		folder_path = (const char *) p->data;
 		folder = e_storage_get_folder (storage, folder_path);
-		folder_name = e_folder_get_name (folder);
 
 		full_path = g_strconcat ("/", storage_name, folder_path, NULL);
 
@@ -1627,8 +1627,9 @@ e_storage_set_view_set_checkboxes_list (EStorageSetView *storage_set_view,
 
 	e_tree_model_pre_change (priv->etree_model);
 	if (priv->checkboxes) {
-		g_hash_table_foreach (priv->checkboxes, (GHFunc) g_free, NULL);
+		g_hash_table_foreach (priv->checkboxes, free_checkbox_key, NULL);
 		g_hash_table_destroy (priv->checkboxes);
+		priv->checkboxes = NULL;
 		changed = TRUE;
 	}
 

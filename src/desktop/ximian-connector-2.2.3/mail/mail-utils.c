@@ -199,11 +199,11 @@ mail_util_extract_transport_headers (E2kProperties *props)
 		ctend = strchr (ctstart, '\n');
 
 		headers = g_strdup_printf ("%.*s\nContent-Type: text/plain; charset=\"UTF-8\"%.*s\n\n",
-					   ctstart - hstart, hstart,
-					   hend - ctend, ctend);
+					   (int) (ctstart - hstart), hstart,
+					   (int) (hend - ctend), ctend);
 	} else {
 		headers = g_strdup_printf ("%.*s\nContent-Type: text/plain; charset=\"UTF-8\"\n\n\n",
-					   hend - hstart, hstart);
+					   (int) (hend - hstart), hstart);
 	}
 
 	return headers;
@@ -313,10 +313,10 @@ mail_util_demangle_delegated_meeting (GByteArray *body,
 	char *delegator_mailto, *ical_str;
 	int oldlen, newlen;
 
-	g_byte_array_append (body, "", 1);
+	g_byte_array_append (body, (const guint8 *) "", 1);
 	body->len--;
 
-	vstart = strstr (body->data, "BEGIN:VCALENDAR");
+	vstart = strstr ((const char*) body->data, "BEGIN:VCALENDAR");
 	if (!vstart)
 		return FALSE;
 	vend = strstr (vstart, "END:VCALENDAR");

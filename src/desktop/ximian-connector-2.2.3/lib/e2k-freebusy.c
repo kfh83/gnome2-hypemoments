@@ -85,7 +85,7 @@ static void
 merge_events (GArray *events)
 {
 	E2kFreebusyEvent evt, evt2;
-	int i;
+	guint i;
 
 	if (events->len < 2)
 		return;
@@ -106,7 +106,8 @@ static void
 add_data_for_status (E2kFreebusy *fb, GPtrArray *monthyears, GPtrArray *fbdatas, GArray *events)
 {
 	E2kFreebusyEvent evt;
-	int i, monthyear;
+	guint i;
+	int monthyear;
 	GByteArray *fbdata;
 	unsigned char *p;
 	struct tm tm;
@@ -286,7 +287,7 @@ e2k_freebusy_add_interval (E2kFreebusy *fb, E2kBusyStatus busystatus,
 			   time_t start, time_t end)
 {
 	E2kFreebusyEvent evt, *events;
-	int i;
+	guint i;
 
 	if (busystatus == E2K_BUSYSTATUS_FREE)
 		return;
@@ -339,13 +340,16 @@ void
 e2k_freebusy_clear_interval (E2kFreebusy *fb, time_t start, time_t end)
 {
 	E2kFreebusyEvent *evt;
-	int busystatus, i;
+	int busystatus;
+	guint i;
 
 	for (busystatus = 0; busystatus < E2K_BUSYSTATUS_MAX; busystatus++) {
-		for (i = 0; i < fb->events[busystatus]->len; i++) {
+		for (i = 0; i < fb->events[busystatus]->len; ) {
 			evt = &g_array_index (fb->events[busystatus], E2kFreebusyEvent, i);
-			if (evt->end < start || evt->start > end)
+			if (evt->end < start || evt->start > end) {
+				i++;
 				continue;
+			}
 
 			/* evt overlaps the interval. Truncate or
 			 * remove it.
@@ -357,7 +361,9 @@ e2k_freebusy_clear_interval (E2kFreebusy *fb, time_t start, time_t end)
 				evt->end = start;
 
 			if (evt->start >= evt->end)
-				g_array_remove_index (fb->events[busystatus], i--);
+				g_array_remove_index (fb->events[busystatus], i);
+			else
+				i++;
 		}
 	}
 }
@@ -448,12 +454,13 @@ add_events (GArray *events_array, E2kProperties *props,
 	    const char *month_list_prop, const char *data_list_prop)
 {
 	E2kFreebusyEvent *events = (E2kFreebusyEvent *)events_array->data;
-	int i, evt_start, evt_end, monthyear;
+	guint i;
+	int evt_start, evt_end, monthyear;
 	struct tm start_tm, end_tm;
 	time_t start, end;
 	GPtrArray *monthyears, *datas;
 	GByteArray *data;
-	char startend[4];
+	guint8 startend[4];
 
 	if (!events_array->len) {
 		e2k_properties_remove (props, month_list_prop);
@@ -487,7 +494,7 @@ add_events (GArray *events_array, E2kProperties *props,
 		end = e_mktime_utc (&start_tm);
 
 		data = g_byte_array_new ();
-		while (i << events_array->len &&
+		while (i < events_array->len &&
 		       events[i].end > start && events[i].start < end) {
 			if (events[i].start < start)
 				evt_start = 0;

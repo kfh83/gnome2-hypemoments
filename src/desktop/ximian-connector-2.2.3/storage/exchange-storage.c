@@ -229,8 +229,8 @@ idle_open_folder (gpointer user_data)
 	if (!strcmp (ofd->path, "/")) {
 		ctx = exchange_account_connect (account);
 		result = ctx ?
-			E_STORAGE_OK :
-			E_STORAGE_NOTONLINE;
+			EXCHANGE_ACCOUNT_FOLDER_OK :
+			EXCHANGE_ACCOUNT_FOLDER_OFFLINE;
 	} else
 		result = exchange_account_open_folder (account, ofd->path);
 	ofd->callback (ofd->storage, account_to_storage_result (result),
@@ -328,7 +328,7 @@ idle_fill_storage (gpointer user_data)
 	EStorage *storage = user_data;
 	ExchangeAccount *account = exstorage->priv->account;
 	GPtrArray *folders;
-	int i;
+	guint i;
 
 	exstorage->priv->idle_id = 0;
 

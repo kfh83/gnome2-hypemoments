@@ -392,7 +392,7 @@ e2k_cal_query_to_restriction (ECalBackendExchange *cbex,
 	E2kRestriction *rn;
 	ESExp *esexp;
 	ESExpResult *result;
-	int i;
+	gsize i;
 
 	g_return_val_if_fail (E_IS_CAL_BACKEND_EXCHANGE (cbex), NULL);
 	g_return_val_if_fail (sexp != NULL, NULL);

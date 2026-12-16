@@ -371,7 +371,7 @@ do_remove_favorite (GtkWidget *item, XCFolderCommandData *fcd)
 #define XC_FOLDER_COMMAND_MASK_PUBLIC      (1 << 5)
 #define XC_FOLDER_COMMAND_MASK_FOREIGN     (1 << 6)
 
-#define E_POPUP_SEPARATOR_WITH_MASK(mask) { "", NULL, (NULL), NULL, mask }
+#define E_POPUP_SEPARATOR_WITH_MASK(mask) { "", NULL, NULL, NULL, mask, NULL, NULL, 0, 0, 0, 0 }
 
 static EPopupMenu popup_menu [] = {
 	/*

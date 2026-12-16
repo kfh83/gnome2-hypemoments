@@ -44,10 +44,12 @@ class_init (CamelObjectClass *stub_class)
 }
 
 static void
-init (CamelStub *stub)
+init (CamelObject *object, CamelObjectClass *klass)
 {
-	stub->read_lock = g_mutex_new ();
-	stub->write_lock = g_mutex_new ();
+	CamelStub *stub = CAMEL_STUB (object);
+
+	g_mutex_init (&stub->read_lock);
+	g_mutex_init (&stub->write_lock);
 }
 
 static void
@@ -70,8 +72,8 @@ finalize (CamelStub *stub)
 	if (stub->backend_name)
 		g_free (stub->backend_name);
 
-	g_mutex_free (stub->read_lock);
-	g_mutex_free (stub->write_lock);
+	g_mutex_clear (&stub->read_lock);
+	g_mutex_clear (&stub->write_lock);
 
 	if (das_global_camel_stub == stub)
 		das_global_camel_stub = NULL;
@@ -222,10 +224,10 @@ stub_send_internal (CamelStub *stub, CamelException *ex, gboolean oneway,
 
 	camel_object_ref (CAMEL_OBJECT (stub));
 	if (!oneway)
-		g_mutex_lock (stub->read_lock);
+		g_mutex_lock (&stub->read_lock);
 
 	/* Send command */
-	g_mutex_lock (stub->write_lock);
+	g_mutex_lock (&stub->write_lock);
 	camel_stub_marshal_encode_uint32 (stub->cmd, command);
 	while (1) {
 		argtype = va_arg (ap, int);
@@ -269,7 +271,7 @@ stub_send_internal (CamelStub *stub, CamelException *ex, gboolean oneway,
 		case CAMEL_STUB_ARG_STRINGARRAY:
 		{
 			GPtrArray *arr = va_arg (ap, GPtrArray *);
-			int i;
+			guint i;
 
 			camel_stub_marshal_encode_uint32 (stub->cmd, arr->len);
 			for (i = 0; i < arr->len; i++)
@@ -280,7 +282,7 @@ stub_send_internal (CamelStub *stub, CamelException *ex, gboolean oneway,
 		case CAMEL_STUB_ARG_UINT32ARRAY:
 		{
 			GArray *arr = va_arg (ap, GArray *);
-			int i;
+			guint i;
 
 			camel_stub_marshal_encode_uint32 (stub->cmd, arr->len);
 			for (i = 0; i < arr->len; i++)
@@ -296,7 +298,7 @@ stub_send_internal (CamelStub *stub, CamelException *ex, gboolean oneway,
  done_input:
 
 	status = camel_stub_marshal_flush (stub->cmd);
-	g_mutex_unlock (stub->write_lock);
+	g_mutex_unlock (&stub->write_lock);
 
 	if (status == -1)
 		goto comm_fail;
@@ -386,7 +388,7 @@ stub_send_internal (CamelStub *stub, CamelException *ex, gboolean oneway,
 					GPtrArray **arr = va_arg (ap, GPtrArray **);
 					guint32 len;
 					char *string;
-					int i;
+					guint i;
 
 					status = camel_stub_marshal_decode_uint32 (stub->cmd, &len);
 					if (status == -1)
@@ -399,8 +401,8 @@ stub_send_internal (CamelStub *stub, CamelException *ex, gboolean oneway,
 					}
 
 					if (status == -1) {
-						while ((*arr)->len)
-							g_free ((*arr)->pdata[(*arr)->len]);
+						for (i = 0; i < (*arr)->len; i++)
+							g_free ((*arr)->pdata[i]);
 						g_ptr_array_free (*arr, TRUE);
 					}
 
@@ -410,7 +412,7 @@ stub_send_internal (CamelStub *stub, CamelException *ex, gboolean oneway,
 				case CAMEL_STUB_ARG_UINT32ARRAY:
 				{
 					GArray **arr = va_arg (ap, GArray **);
-					int i, len, unread_count;
+					guint32 i, len, unread_count;
 					status = camel_stub_marshal_decode_uint32 (stub->cmd, &len);
 					if (status == -1)
 						break;
@@ -447,7 +449,7 @@ stub_send_internal (CamelStub *stub, CamelException *ex, gboolean oneway,
 
  done:
 	if (!oneway)
-		g_mutex_unlock (stub->read_lock);
+		g_mutex_unlock (&stub->read_lock);
 	camel_object_unref (CAMEL_OBJECT (stub));
 	return TRUE;
 
@@ -464,7 +466,7 @@ stub_send_internal (CamelStub *stub, CamelException *ex, gboolean oneway,
 
  err_out:
 	if (!oneway)
-		g_mutex_unlock (stub->read_lock);
+		g_mutex_unlock (&stub->read_lock);
 	camel_object_unref (CAMEL_OBJECT (stub));
 	return FALSE;
 }

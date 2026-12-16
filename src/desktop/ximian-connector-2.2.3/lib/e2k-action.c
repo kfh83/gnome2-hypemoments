@@ -409,7 +409,7 @@ e2k_addr_list_set_oneoff (E2kAddrList *list, int entry_num,
 void
 e2k_addr_list_free (E2kAddrList *list)
 {
-	int i, j;
+	guint32 i, j;
 	E2kAddrEntry *entry;
 
 	for (i = 0; i < list->nentries; i++) {
@@ -478,7 +478,7 @@ e2k_action_free (E2kAction *act)
 void
 e2k_actions_free (GPtrArray *actions)
 {
-	int i;
+	guint i;
 
 	for (i = 0; i < actions->len; i++)
 		e2k_action_free (actions->pdata[i]);
@@ -667,7 +667,7 @@ e2k_actions_extract (guint8 **data, int *len, GPtrArray **actions)
 
 	if (!e2k_rule_extract_uint32 (data, len, &actlen))
 		return FALSE;
-	if (actlen > *len)
+	if (*len < 0 || actlen > (guint32) *len)
 		return FALSE;
 
 	if (!e2k_rule_extract_uint16 (data, len, &nacts))
@@ -690,7 +690,7 @@ static void
 append_action (GByteArray *ba, E2kAction *act)
 {
 	int actlen_offset, actlen;
-	char type;
+	guint8 type;
 
 	/* Save space for length */
 	actlen_offset = ba->len;
@@ -708,7 +708,7 @@ append_action (GByteArray *ba, E2kAction *act)
 
 		e2k_rule_append_uint16 (ba, act->act.xfer.store_entryid->len +
 					E2K_ACTION_XFER_STORE_ENTRYID_PREFIX_LEN);
-		g_byte_array_append (ba, E2K_ACTION_XFER_STORE_ENTRYID_PREFIX,
+		g_byte_array_append (ba, (const guint8 *) E2K_ACTION_XFER_STORE_ENTRYID_PREFIX,
 				     E2K_ACTION_XFER_STORE_ENTRYID_PREFIX_LEN);
 		g_byte_array_append (ba, act->act.xfer.store_entryid->data,
 				     act->act.xfer.store_entryid->len);
@@ -739,7 +739,7 @@ append_action (GByteArray *ba, E2kAction *act)
 	case E2K_ACTION_FORWARD:
 	case E2K_ACTION_DELEGATE:
 	{
-		int i, j;
+		guint32 i, j;
 		E2kAddrList *list;
 		E2kAddrEntry *entry;
 
@@ -786,7 +786,8 @@ append_action (GByteArray *ba, E2kAction *act)
 void
 e2k_actions_append (GByteArray *ba, GPtrArray *actions)
 {
-	int actlen_offset, actlen, i;
+	int actlen_offset, actlen;
+	guint i;
 
 	/* Save space for length */
 	actlen_offset = ba->len;

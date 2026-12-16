@@ -106,8 +106,10 @@ class_init (CamelFolderClass *camel_folder_class)
 	 CAMEL_MESSAGE_DELETED | CAMEL_MESSAGE_DRAFT | CAMEL_MESSAGE_SEEN)
 
 static void
-init (CamelFolder *folder)
+init (CamelObject *object, CamelObjectClass *klass)
 {
+	CamelFolder *folder = CAMEL_FOLDER (object);
+
 	folder->folder_flags = CAMEL_FOLDER_HAS_SUMMARY_CAPABILITY | CAMEL_FOLDER_HAS_SEARCH_CAPABILITY;
 	folder->permanent_flags =
 		CAMEL_EXCHANGE_SERVER_FLAGS | CAMEL_MESSAGE_FLAGGED |
@@ -162,7 +164,7 @@ folder_sync (CamelFolder *folder, gboolean expunge, CamelException *ex)
 	GPtrArray *summary, *uids;
 	CamelMessageInfo *info;
 	CamelFolder *trash;
-	int i;
+	guint i;
 
 	/* Give the backend a chance to process queued changes. */
 	camel_stub_send (exch->stub, NULL, CAMEL_STUB_CMD_SYNC_FOLDER,
@@ -254,7 +256,7 @@ append_message_data (CamelFolder *folder, GByteArray *message,
 		stream_cache = camel_data_cache_add (exch->cache,
 						     "cache", new_uid, NULL);
 		if (stream_cache) {
-			camel_stream_write (stream_cache, message->data,
+			camel_stream_write (stream_cache, (const char*) message->data,
 					    message->len);
 			camel_stream_flush (stream_cache);
 			camel_object_unref (CAMEL_OBJECT (stream_cache));
@@ -386,7 +388,7 @@ get_message_data (CamelFolder *folder, const char *uid, CamelException *ex)
 		return NULL;
 	}
 
-	camel_stream_write (stream, ba->data, ba->len);
+	camel_stream_write (stream, (const char*) ba->data, ba->len);
 	camel_stream_flush (stream);
 	camel_object_unref (CAMEL_OBJECT (stream));
 
@@ -431,7 +433,7 @@ search_by_expression (CamelFolder *folder, const char *expression,
 {
 	CamelFolderSearch *search;
 	GPtrArray *matches, *summary, *response;
-	int i;
+	guint i;
 
 	search = camel_exchange_search_new ();
 	camel_folder_search_set_folder (search, folder);
@@ -459,7 +461,7 @@ search_by_uids (CamelFolder *folder, const char *expression,
 {
 	CamelFolderSearch *search;
 	GPtrArray *matches, *summary, *response;
-	int i;
+	guint i;
 
 	summary = g_ptr_array_new();
 	for (i = 0; i < uids->len; i++) {
@@ -498,7 +500,7 @@ search_by_uids (CamelFolder *folder, const char *expression,
 static void
 search_free (CamelFolder *folder, GPtrArray *uids)
 {
-	int i;
+	guint i;
 
 	for (i = 0; i < uids->len; i++)
 		g_free (uids->pdata[i]);
@@ -516,7 +518,7 @@ transfer_messages_the_hard_way (CamelFolder *source, GPtrArray *uids,
 	CamelMessageInfo *info;
 	GByteArray *ba;
 	char *ret_uid;
-	int i;
+	guint i;
 
 	if (transferred_uids)
 		*transferred_uids = g_ptr_array_new ();
@@ -565,7 +567,7 @@ cache_xfer (CamelExchangeFolder *stub_source, CamelExchangeFolder *stub_dest,
 	    GPtrArray *src_uids, GPtrArray *dest_uids, gboolean delete)
 {
 	CamelStream *src, *dest;
-	int i;
+	guint i;
 
 	for (i = 0; i < src_uids->len; i++) {
 		if (!*(char *)dest_uids->pdata[i])
@@ -584,7 +586,7 @@ cache_xfer (CamelExchangeFolder *stub_source, CamelExchangeFolder *stub_dest,
 		}
 		camel_object_unref (CAMEL_OBJECT (src));
 
-		if (remove) {
+		if (delete) {
 			camel_data_cache_remove (stub_source->cache, "cache",
 						 src_uids->pdata[i], NULL);
 		}
@@ -601,7 +603,8 @@ transfer_messages_to (CamelFolder *source, GPtrArray *uids,
 	CamelOfflineStore *offline = (CamelOfflineStore *) source->parent_store;
 	CamelMessageInfo *info;
 	GPtrArray *ret_uids = NULL;
-	int hier_len, i;
+	int hier_len;
+	guint i;
 
 	camel_operation_start (NULL, delete_originals ? _("Moving messages") :
 			       _("Copying messages"));
@@ -656,7 +659,7 @@ transfer_messages_to (CamelFolder *source, GPtrArray *uids,
 		if (transferred_uids)
 			*transferred_uids = ret_uids;
 		else {
-			int i;
+			guint i;
 
 			for (i = 0; i < ret_uids->len; i++)
 				g_free (ret_uids->pdata[i]);
@@ -742,7 +745,7 @@ camel_exchange_folder_add_message (CamelExchangeFolder *exch,
 		if (einfo->info.message_id.id.id)
 			g_hash_table_insert (exch->thread_index_to_message_id,
 					     g_strdup (einfo->thread_index),
-					     g_memdup (&einfo->info.message_id, sizeof (CamelSummaryMessageID)));
+					     g_memdup2 (&einfo->info.message_id, sizeof (CamelSummaryMessageID)));
 
 		parent = find_parent (exch, einfo->thread_index);
 		if (parent && einfo->info.references == NULL) {
@@ -926,7 +929,7 @@ camel_exchange_folder_construct (CamelFolder *folder, CamelStore *parent,
 	guint32 folder_flags;
 	CamelMessageInfo *info;
 	CamelExchangeMessageInfo *einfo;
-	int i, len;
+	guint i, len;
 
 	short_name = strrchr (name, '/');
 	if (!short_name++)
@@ -984,7 +987,7 @@ camel_exchange_folder_construct (CamelFolder *folder, CamelStore *parent,
 		if (einfo->thread_index && einfo->info.message_id.id.id) {
 			g_hash_table_insert (exch->thread_index_to_message_id,
 					     g_strdup (einfo->thread_index),
-					     g_memdup (&einfo->info.message_id, sizeof (CamelSummaryMessageID)));
+					     g_memdup2 (&einfo->info.message_id, sizeof (CamelSummaryMessageID)));
 		}
 
 		camel_message_info_free(info);

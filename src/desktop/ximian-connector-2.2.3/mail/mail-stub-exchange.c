@@ -167,7 +167,7 @@ static void
 free_folder (gpointer key, gpointer value, gpointer ctx)
 {
 	MailStubExchangeFolder *mfld = value;
-	int i;
+	guint i;
 
 	e_folder_exchange_unsubscribe (mfld->folder);
 	g_signal_handlers_disconnect_by_func (mfld->folder, storage_folder_changed, mfld);
@@ -260,7 +260,7 @@ folder_changed (MailStubExchangeFolder *mfld)
 }
 
 static int
-find_message_index (MailStubExchangeFolder *mfld, int seq)
+find_message_index (MailStubExchangeFolder *mfld, guint32 seq)
 {
 	MailStubExchangeMessage *mmsg;
 	int low, high, mid;
@@ -324,7 +324,7 @@ message_remove_at_index (MailStub *stub, MailStubExchangeFolder *mfld, int index
 	}
 
 	if (mmsg->change_mask || mmsg->tag_updates) {
-		int i;
+		guint i;
 
 		for (i = 0; i < mfld->changed_messages->len; i++) {
 			if (mfld->changed_messages->pdata[i] == (gpointer)mmsg) {
@@ -349,7 +349,7 @@ static void
 message_removed (MailStub *stub, MailStubExchangeFolder *mfld, const char *href)
 {
 	MailStubExchangeMessage *mmsg;
-	guint index;
+	int index;
 
 	mmsg = g_hash_table_lookup (mfld->messages_by_href, href);
 	if (!mmsg)
@@ -488,8 +488,10 @@ static void
 storage_folder_changed (EFolder *folder, gpointer user_data)
 {
 	MailStubExchangeFolder *mfld = user_data;
+	int unread;
 
-	if (e_folder_get_unread_count (folder) > mfld->unread_count)
+	unread = e_folder_get_unread_count (folder);
+	if (unread >= 0 && (guint32) unread > mfld->unread_count)
 		refresh_folder_internal (MAIL_STUB (mfld->mse), mfld, TRUE);
 }
 
@@ -537,7 +539,8 @@ get_folder (MailStub *stub, const char *name, gboolean create,
 	E2kResult *result;
 	const char *prop, *uid;
 	guint32 article_num, camel_flags;
-	int i, m, total = -1, mode;
+	guint i;
+	int m, total = -1, mode;
 	ExchangeHierarchy *hier;
 
 	path = g_strdup_printf ("/%s", name);
@@ -643,7 +646,7 @@ get_folder (MailStub *stub, const char *name, gboolean create,
 
 		m = 0;
 		total = e2k_result_iter_get_total (iter);
-		while ((result = e2k_result_iter_next (iter)) && m < mfld->messages->len) {
+		while ((result = e2k_result_iter_next (iter)) && (guint) m < mfld->messages->len) {
 			prop = e2k_properties_get_prop (result->props,
 							PR_INTERNET_ARTICLE_NUMBER);
 			if (!prop)
@@ -662,7 +665,7 @@ get_folder (MailStub *stub, const char *name, gboolean create,
 			mmsg = mfld->messages->pdata[m];
 			while (strcmp (uid, mmsg->uid)) {
 				message_remove_at_index (stub, mfld, m);
-				if (m == mfld->messages->len) {
+				if ((guint) m == mfld->messages->len) {
 					mmsg = NULL;
 					if (article_num < mfld->high_article_num)
 						mfld->high_article_num = article_num - 1;
@@ -722,10 +725,12 @@ get_folder (MailStub *stub, const char *name, gboolean create,
 		}
 
 		/* Discard remaining messages that no longer exist. */
-		for (i = 0; i < mfld->messages->len; i++) {
+		for (i = 0; i < mfld->messages->len; ) {
 			mmsg = mfld->messages->pdata[i];
 			if (!mmsg->href)
-				message_remove_at_index (stub, mfld, i--);
+				message_remove_at_index (stub, mfld, i);
+			else
+				i++;
 		}
 	e_folder_exchange_subscribe (mfld->folder,
 				     E2K_CONTEXT_OBJECT_ADDED, 30,
@@ -817,7 +822,9 @@ sync_deletions (MailStubExchange *mse, MailStubExchangeFolder *mfld)
 	E2kRestriction *rn;
 	E2kResultIter *iter;
 	E2kResult *result;
-	int my_i, read, highest_unverified_index, highest_verified_seq;
+	int my_i, read, highest_unverified_index;
+	guint32 highest_verified_seq = 0;
+	gboolean have_highest_verified = FALSE;
 	MailStubExchangeMessage *mmsg, *my_mmsg;
 	gboolean changes = FALSE;
 
@@ -845,17 +852,16 @@ sync_deletions (MailStubExchange *mse, MailStubExchangeFolder *mfld)
 	if (prop)
 		visible_count = atoi (prop);
 
-	if (visible_count >= mfld->messages->len) {
-		if (mfld->deleted_count == deleted_count)
+	if (visible_count >= 0 && (guint) visible_count >= mfld->messages->len) {
+		if (deleted_count >= 0 && mfld->deleted_count == (guint32) deleted_count)
 			return;
 
-		if (mfld->deleted_count == 0) {
+		if (mfld->deleted_count == 0 && deleted_count >= 0) {
 			mfld->deleted_count = deleted_count;
 			return;
 		}
 	}
 
-	highest_verified_seq = -1;
 	highest_unverified_index = mfld->messages->len - 1;
 	new_deleted_count = deleted_count;
 
@@ -876,7 +882,7 @@ sync_deletions (MailStubExchange *mse, MailStubExchangeFolder *mfld)
 	my_i = mfld->messages->len - 1;
 	while ((result = e2k_result_iter_next (iter))) {
 		mmsg = find_message_by_href (mfld, result->href);
-		if (!mmsg || mmsg->seq >= highest_verified_seq) {
+		if (!mmsg || (have_highest_verified && mmsg->seq >= highest_verified_seq)) {
 			/* This is a new message or a message we already
 			 * verified. Skip it.
 			 */
@@ -907,10 +913,11 @@ sync_deletions (MailStubExchange *mse, MailStubExchangeFolder *mfld)
 			my_mmsg = mfld->messages->pdata[my_i];
 		}
 		highest_verified_seq = mmsg->seq;
+		have_highest_verified = TRUE;
 
 		if (my_i == 0 || my_i == e2k_result_iter_get_index (iter)) {
 			/* Nothing left to check, or we've gotten in sync */
-			if (mfld->deleted_count != new_deleted_count)
+			if (new_deleted_count >= 0 && mfld->deleted_count != (guint32) new_deleted_count)
 				mfld->deleted_count = new_deleted_count;
 			highest_unverified_index = -1;
 			break;
@@ -992,7 +999,8 @@ refresh_folder_internal (MailStub *stub, MailStubExchangeFolder *mfld,
 	char *prop, *uid, *href;
 	struct refresh_message rm, *rmp;
 	E2kHTTPStatus status;
-	int got, total, i, n, mode;
+	guint i;
+	int got, total, n, mode;
 	gpointer key, value;
 	MailStubExchangeMessage *mmsg;
 	MailStubExchange *mse = MAIL_STUB_EXCHANGE (stub);
@@ -1258,7 +1266,8 @@ expunge_uids (MailStub *stub, const char *folder_name, GPtrArray *uids)
 	E2kResultIter *iter;
 	E2kResult *result;
 	E2kHTTPStatus status;
-	int i, ndeleted;
+	guint i;
+	int ndeleted;
 
 	if (!uids->len) {
 		mail_stub_return_ok (stub);
@@ -1511,9 +1520,9 @@ process_flags (gpointer user_data)
 	MailStubExchange *mse = mfld->mse;
 	MailStubExchangeMessage *mmsg;
 	GPtrArray *seen = NULL, *unseen = NULL, *deleted = NULL;
-	int i;
+	guint i;
 
-	for (i = 0; i < mfld->changed_messages->len; i++) {
+	for (i = 0; i < mfld->changed_messages->len; ) {
 		mmsg = mfld->changed_messages->pdata[i];
 
 		if (mmsg->change_mask & MAIL_STUB_MESSAGE_SEEN) {
@@ -1540,7 +1549,9 @@ process_flags (gpointer user_data)
 			update_tags (mse, mmsg);
 
 		if (!mmsg->change_mask)
-			g_ptr_array_remove_index_fast (mfld->changed_messages, i--);
+			g_ptr_array_remove_index_fast (mfld->changed_messages, i);
+		else
+			i++;
 	}
 
 	if (seen || unseen) {
@@ -1765,9 +1776,9 @@ build_message_from_document (E2kContext *ctx, E2kOperation *op,
 	headers = mail_util_mapi_to_smtp_headers (results[0].props);
 
 	message = g_byte_array_new ();
-	g_byte_array_append (message, headers, strlen (headers));
+	g_byte_array_append (message, (const guint8 *) headers, strlen (headers));
 	g_free (headers);
-	g_byte_array_append (message, *body, *len);
+	g_byte_array_append (message, (const guint8 *) *body, *len);
 	g_free (*body);
 
 	*body = (char *)message->data;
@@ -1827,7 +1838,7 @@ unmangle_delegated_meeting_request (MailStubExchange *mse, E2kOperation *op,
 		folder = exchange_account_get_folder (account, delegator_uri);
 		if (folder) {
 			message = g_byte_array_new ();
-			g_byte_array_append (message, *body, *len);
+			g_byte_array_append (message, (const guint8 *) *body, *len);
 			mail_util_demangle_delegated_meeting (
 				message, entry->display_name,
 				entry->email,
@@ -1987,7 +1998,7 @@ transfer_messages (MailStub *stub, const char *source_name,
 	E2kResult *result;
 	E2kHTTPStatus status;
 	const char *uid;
-	int i, num;
+	guint i, num;
 
 	source = folder_from_name (mse, source_name, delete_originals ? MAPI_ACCESS_DELETE : 0, FALSE);
 	if (!source)
@@ -2036,7 +2047,7 @@ transfer_messages (MailStub *stub, const char *source_name,
 		if (!g_hash_table_lookup_extended (order, mmsg, &key, &value))
 			continue;
 		num = GPOINTER_TO_UINT (value);
-		if (num > new_uids->len)
+		if (num >= new_uids->len)
 			continue;
 
 		new_uids->pdata[num] = (char *)uidstrip (uid);
@@ -2135,8 +2146,9 @@ get_folder_info (MailStub *stub, const char *top, gboolean recursive)
 	ExchangeHierarchy *hier;
 	EFolder *folder;
 	const char *type, *name, *uri, *path;
-	int unread_count, i, toplen = top ? strlen (top) : 0;
-	char folder_flags;
+	guint i;
+	int unread_count, toplen = top ? strlen (top) : 0;
+	guint8 folder_flags;
 
 	exchange_account_rescan_tree (mse->account);
 
@@ -2229,7 +2241,7 @@ send_message (MailStub *stub, const char *from, GPtrArray *recipients,
 	E2kHTTPStatus status;
 	char *timestamp, hostname[256], *errmsg;
 	GString *data;
-	int i;
+	guint i;
 
 	if (!mse->mail_submission_uri) {
 		mail_stub_return_error (stub, _("No mail submission URI for this mailbox"));

@@ -125,13 +125,13 @@ http_status_to_pas (E2kHTTPStatus status)
 }
 
 #define DATE_FIELD(x,z) { E_CONTACT_##x, E2K_PR_CONTACTS_##x, z, FLAG_COMPOSITE | FLAG_UNLIKEABLE, proppatch_date, populate_date }
-#define EMAIL_FIELD(x,z) { E_CONTACT_##x, E2K_PR_MAPI_##x##_ADDRESS, z, FLAG_EMAIL | FLAG_COMPOSITE, proppatch_email }
+#define EMAIL_FIELD(x,z) { E_CONTACT_##x, E2K_PR_MAPI_##x##_ADDRESS, z, FLAG_EMAIL | FLAG_COMPOSITE, proppatch_email, NULL }
 #define ADDRESS_FIELD(x,z) { E_CONTACT_##x, E2K_PR_CONTACTS_##x, z, FLAG_COMPOSITE, proppatch_address, populate_address }
 
-#define CONTACT_FIELD(x,z) { E_CONTACT_##x, E2K_PR_CONTACTS_##x, z, 0 }
-#define MAPI_ID_FIELD(x,y,z) { E_CONTACT_##x, y, z, FLAG_UNLIKEABLE, NULL }
-#define CAL_FIELD(x,z) { E_CONTACT_##x, E2K_PR_CALENDAR_##x, z, FLAG_UNLIKEABLE, NULL }
-#define HTTPMAIL_FIELD(x,y,z) { E_CONTACT_##x, E2K_PR_HTTPMAIL_##y, z, FLAG_UNLIKEABLE | FLAG_PUT, NULL }
+#define CONTACT_FIELD(x,z) { E_CONTACT_##x, E2K_PR_CONTACTS_##x, z, 0, NULL, NULL }
+#define MAPI_ID_FIELD(x,y,z) { E_CONTACT_##x, y, z, FLAG_UNLIKEABLE, NULL, NULL }
+#define CAL_FIELD(x,z) { E_CONTACT_##x, E2K_PR_CALENDAR_##x, z, FLAG_UNLIKEABLE, NULL, NULL }
+#define HTTPMAIL_FIELD(x,y,z) { E_CONTACT_##x, E2K_PR_HTTPMAIL_##y, z, FLAG_UNLIKEABLE | FLAG_PUT, NULL, NULL }
 #define EXCHANGE_FIELD(x,y,z,w,v) { E_CONTACT_##x, E2K_PR_EXCHANGE_##y, z, FLAG_COMPOSITE, w, v }
 
 struct PropMapping {
@@ -369,11 +369,14 @@ e_contact_from_props (EBookBackendExchange *be, E2kResult *result)
 
 	content = camel_medium_get_content_object (CAMEL_MEDIUM (msg));
 	if (CAMEL_IS_MULTIPART (content)) {
+		guint j, n_parts;
+
 		multipart = (CamelMultipart *)content;
 		content = NULL;
 
-		for (i = 0; i < camel_multipart_get_number (multipart); i++) {
-			part = camel_multipart_get_part (multipart, i);
+		n_parts = camel_multipart_get_number (multipart);
+		for (j = 0; j < n_parts; j++) {
+			part = camel_multipart_get_part (multipart, j);
 			filename = camel_mime_part_get_filename (part);
 			if (filename && !strncmp (filename, "ContactPicture.", 15)) {
 				content = camel_medium_get_content_object (CAMEL_MEDIUM (part));
@@ -389,7 +392,7 @@ e_contact_from_props (EBookBackendExchange *be, E2kResult *result)
 			stream_mem = (CamelStreamMem *)stream;
 			camel_data_wrapper_decode_to_stream (content, stream);
 
-			photo.data = stream_mem->buffer->data;
+			photo.data = (char *) stream_mem->buffer->data;
 			photo.length = stream_mem->buffer->len;
 			e_contact_set (contact, E_CONTACT_PHOTO, &photo);
 
@@ -457,8 +460,9 @@ static const char *folder_props[] = {
 static const int n_folder_props = sizeof (folder_props) / sizeof (folder_props[0]);
 
 static gpointer
-build_cache (EBookBackendExchange *be)
+build_cache (gpointer data)
 {
+	EBookBackendExchange *be = data;
 	EBookBackendExchangePrivate *bepriv = be->priv;
 	E2kResultIter *iter;
 	E2kResult *result;
@@ -480,9 +484,10 @@ build_cache (EBookBackendExchange *be)
 	return NULL;
 }
 
-static gboolean
-update_cache (EBookBackendExchange *be)
+static gpointer
+update_cache (gpointer data)
 {
+	EBookBackendExchange *be = data;
 	EBookBackendExchangePrivate *bepriv = be->priv;
 	E2kResultIter *iter;
 	E2kResult *result;
@@ -499,7 +504,7 @@ update_cache (EBookBackendExchange *be)
 	stat (cache_file_name, &buf);
 	mod_time = buf.st_mtime;
 	tm = gmtime (&mod_time);
-	strftime (time_string, 100, "%Y-%m-%dT%H:%M:%SZ", tm);
+	strftime (time_string, sizeof (time_string), "%Y-%m-%dT%H:%M:%SZ", tm);
 
 	/* build hash table from storage file */
 
@@ -518,7 +523,7 @@ update_cache (EBookBackendExchange *be)
 	}
 	e_book_backend_cache_set_populated (bepriv->cache);
 	bepriv->is_cache_ready=TRUE;
-	return TRUE;
+	return NULL;
 }
 
 static GNOME_Evolution_Addressbook_CallStatus
@@ -1171,7 +1176,7 @@ build_message (const char *from_name, const char *from_email,
 
 		/* Determine the MIME type of the photo */
 		loader = gdk_pixbuf_loader_new ();
-		gdk_pixbuf_loader_write (loader, photo->data, photo->length, NULL);
+		gdk_pixbuf_loader_write (loader, (const guchar *) photo->data, photo->length, NULL);
 		gdk_pixbuf_loader_close (loader, NULL);
 
 		format = gdk_pixbuf_loader_get_format (loader);
@@ -1190,7 +1195,7 @@ build_message (const char *from_name, const char *from_email,
 
 		/* Build the MIME part */
 		photo_ba = g_byte_array_new ();
-		g_byte_array_append (photo_ba, photo->data, photo->length);
+		g_byte_array_append (photo_ba, (const guint8 *) photo->data, photo->length);
 		stream = camel_stream_mem_new_with_byte_array (photo_ba);
 
 		wrapper = camel_data_wrapper_new ();
@@ -1245,7 +1250,7 @@ do_put (EBookBackendExchange *be, EDataBook *book,
 	body = build_message (hier->owner_name, hier->owner_email,
 			      subject, note, photo);
 	status = e2k_context_put (be->priv->ctx, NULL, uri, "message/rfc822",
-				  body->data, body->len, NULL);
+				  (const char*) body->data, body->len, NULL);
 	g_byte_array_free (body, TRUE);
 
 	return status;
@@ -1655,7 +1660,7 @@ e_book_backend_exchange_build_restriction (const char *query,
 	ESExp *sexp;
 	ESExpResult *r;
 	E2kRestriction *rn;
-	int i;
+	gsize i;
 
 	sexp = e_sexp_new ();
 
@@ -1710,7 +1715,7 @@ subscription_notify (E2kContext *ctx, const char *uri,
 	E2kHTTPStatus status;
 	EContact *contact;
 	const char *uid;
-	int i;
+	guint i;
 
 	bonobo_object_ref (be);
 
@@ -2106,12 +2111,11 @@ e_book_backend_exchange_authenticate_user (EBookBackendSync *backend,
 
 		if (e_book_backend_cache_is_populated (bepriv->cache)) {
 			if (bepriv->is_writable)
-				g_thread_create ((GThreadFunc) update_cache, 
-						  be, FALSE, NULL);
+				g_thread_unref (g_thread_new ("update-cache", update_cache, be));
 		}
 		else if (bepriv->is_writable || bepriv->marked_for_offline){ 
 			/* for personal books we always cache*/
-			g_thread_create ((GThreadFunc) build_cache, be, FALSE, NULL);
+			g_thread_unref (g_thread_new ("build-cache", build_cache, be));
 		}
 		return GNOME_Evolution_Addressbook_Success;
 
@@ -2225,12 +2229,11 @@ e_book_backend_exchange_load_source (EBookBackend *backend,
 
 	if (e_book_backend_cache_is_populated (bepriv->cache)) {
 		if (bepriv->is_writable)
-			g_thread_create ((GThreadFunc) update_cache, 
-					  be, FALSE, NULL);
+			g_thread_unref (g_thread_new ("update-cache", update_cache, be));
 	}
 	else if (bepriv->is_writable || bepriv->marked_for_offline){ 
 		/* for personal books we always cache*/
-		g_thread_create ((GThreadFunc) build_cache, be, FALSE, NULL);
+		g_thread_unref (g_thread_new ("build-cache", build_cache, be));
 	}
 
 	return status;

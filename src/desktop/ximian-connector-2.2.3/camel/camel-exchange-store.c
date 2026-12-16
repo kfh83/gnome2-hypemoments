@@ -24,6 +24,7 @@
 #endif
 
 #include <string.h>
+#include <gal/util/e-util.h>
 
 #include <camel/camel-i18n.h>
 
@@ -104,7 +105,7 @@ init (CamelExchangeStore *exch, CamelExchangeStoreClass *klass)
 {
 	CamelStore *store = CAMEL_STORE (exch);
 
-	exch->folders_lock = g_mutex_new ();
+	g_mutex_init (&exch->folders_lock);
 	exch->folders = g_hash_table_new (g_str_hash, g_str_equal);
 
 	store->flags &= ~(CAMEL_STORE_VTRASH | CAMEL_STORE_VJUNK);
@@ -120,8 +121,7 @@ finalize (CamelExchangeStore *exch)
 	
 	g_free (exch->trash_name);
 	
-	if (exch->folders_lock)
-		g_mutex_free (exch->folders_lock);
+	g_mutex_clear (&exch->folders_lock);
 }
 
 CamelType
@@ -347,13 +347,13 @@ exchange_get_folder (CamelStore *store, const char *folder_name,
 		}
 	}
 	
-	g_mutex_lock (exch->folders_lock);
+	g_mutex_lock (&exch->folders_lock);
 	folder = g_hash_table_lookup (exch->folders, folder_name);
 	if (folder) {
 		/* This shouldn't actually happen, it should be caught
 		 * by the store-level cache...
 		 */
-		g_mutex_unlock (exch->folders_lock);
+		g_mutex_unlock (&exch->folders_lock);
 		camel_object_ref (CAMEL_OBJECT (folder));
 		g_free (folder_dir);
 		return folder;
@@ -361,7 +361,7 @@ exchange_get_folder (CamelStore *store, const char *folder_name,
 
 	folder = (CamelFolder *)camel_object_new (CAMEL_EXCHANGE_FOLDER_TYPE);
 	g_hash_table_insert (exch->folders, g_strdup (folder_name), folder);
-	g_mutex_unlock (exch->folders_lock);
+	g_mutex_unlock (&exch->folders_lock);
 	
 	if (!camel_exchange_folder_construct (folder, store, folder_name,
 					      flags, folder_dir, ((CamelOfflineStore *) store)->state,
@@ -467,7 +467,7 @@ exchange_get_folder_info (CamelStore *store, const char *top, guint32 flags, Cam
 	GArray *unread_counts;
 	GByteArray *folder_flags;
 	CamelFolderInfo *info;
-	int i;
+	guint i;
 #if 0	
 	if (((CamelOfflineStore *) store)->state == CAMEL_OFFLINE_STORE_NETWORK_UNAVAIL) {
 		camel_exception_set (ex, CAMEL_EXCEPTION_SYSTEM, _("Cannot get folder info in offline mode."));
@@ -608,9 +608,9 @@ stub_notification (CamelObject *object, gpointer event_data, gpointer user_data)
 		    camel_stub_marshal_decode_string (stub->status, &headers) == -1)
 			return;
 
-		g_mutex_lock (exch->folders_lock);
+		g_mutex_lock (&exch->folders_lock);
 		folder = g_hash_table_lookup (exch->folders, folder_name);
-		g_mutex_unlock (exch->folders_lock);
+		g_mutex_unlock (&exch->folders_lock);
 		if (folder) {
 			camel_exchange_folder_add_message (folder, uid, flags,
 							   size, headers);
@@ -631,9 +631,9 @@ stub_notification (CamelObject *object, gpointer event_data, gpointer user_data)
 		    camel_stub_marshal_decode_string (stub->status, &uid) == -1)
 			return;
 
-		g_mutex_lock (exch->folders_lock);
+		g_mutex_lock (&exch->folders_lock);
 		folder = g_hash_table_lookup (exch->folders, folder_name);
-		g_mutex_unlock (exch->folders_lock);
+		g_mutex_unlock (&exch->folders_lock);
 		if (folder)
 			camel_exchange_folder_remove_message (folder, uid);
 
@@ -651,9 +651,9 @@ stub_notification (CamelObject *object, gpointer event_data, gpointer user_data)
 		    camel_stub_marshal_decode_string (stub->status, &uid) == -1)
 			break;
 
-		g_mutex_lock (exch->folders_lock);
+		g_mutex_lock (&exch->folders_lock);
 		folder = g_hash_table_lookup (exch->folders, folder_name);
-		g_mutex_unlock (exch->folders_lock);
+		g_mutex_unlock (&exch->folders_lock);
 		if (folder)
 			camel_exchange_folder_uncache_message (folder, uid);
 
@@ -673,9 +673,9 @@ stub_notification (CamelObject *object, gpointer event_data, gpointer user_data)
 		    camel_stub_marshal_decode_uint32 (stub->status, &flags) == -1)
 			break;
 
-		g_mutex_lock (exch->folders_lock);
+		g_mutex_lock (&exch->folders_lock);
 		folder = g_hash_table_lookup (exch->folders, folder_name);
-		g_mutex_unlock (exch->folders_lock);
+		g_mutex_unlock (&exch->folders_lock);
 		if (folder)
 			camel_exchange_folder_update_message_flags (folder, uid, flags);
 
@@ -695,9 +695,9 @@ stub_notification (CamelObject *object, gpointer event_data, gpointer user_data)
 		    camel_stub_marshal_decode_string (stub->status, &value) == -1)
 			break;
 
-		g_mutex_lock (exch->folders_lock);
+		g_mutex_lock (&exch->folders_lock);
 		folder = g_hash_table_lookup (exch->folders, folder_name);
-		g_mutex_unlock (exch->folders_lock);
+		g_mutex_unlock (&exch->folders_lock);
 		if (folder)
 			camel_exchange_folder_update_message_tag (folder, uid, name, value);
 
@@ -716,9 +716,9 @@ stub_notification (CamelObject *object, gpointer event_data, gpointer user_data)
 		if (camel_stub_marshal_decode_folder (stub->status, &folder_name) == -1)
 			break;
 
-		g_mutex_lock (exch->folders_lock);
+		g_mutex_lock (&exch->folders_lock);
 		folder = g_hash_table_lookup (exch->folders, folder_name);
-		g_mutex_unlock (exch->folders_lock);
+		g_mutex_unlock (&exch->folders_lock);
 		if (folder)
 			camel_folder_freeze (folder);
 
@@ -734,9 +734,9 @@ stub_notification (CamelObject *object, gpointer event_data, gpointer user_data)
 		if (camel_stub_marshal_decode_folder (stub->status, &folder_name) == -1)
 			break;
 
-		g_mutex_lock (exch->folders_lock);
+		g_mutex_lock (&exch->folders_lock);
 		folder = g_hash_table_lookup (exch->folders, folder_name);
-		g_mutex_unlock (exch->folders_lock);
+		g_mutex_unlock (&exch->folders_lock);
 		if (folder)
 			camel_folder_thaw (folder);
 

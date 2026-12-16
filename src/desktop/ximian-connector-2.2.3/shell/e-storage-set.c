@@ -333,7 +333,7 @@ impl_finalize (GObject *object)
 	storage_set = E_STORAGE_SET (object);
 	priv = storage_set->priv;
 
-	g_hash_table_foreach (priv->name_to_named_storage, (GHFunc) name_to_named_storage_foreach_destroy, NULL);
+	g_hash_table_foreach_remove (priv->name_to_named_storage, name_to_named_storage_foreach_destroy, NULL);
 	g_hash_table_destroy (priv->name_to_named_storage);
 
 	g_free (priv);

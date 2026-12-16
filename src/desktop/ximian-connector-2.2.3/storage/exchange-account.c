@@ -67,7 +67,7 @@ struct _ExchangeAccountPrivate {
 	E2kGlobalCatalog *gc;
 	GHashTable *standard_uris;
 
-	GMutex *connect_lock;
+	GMutex connect_lock;
 	gboolean connecting, connected, account_online;
 
 	GPtrArray *hierarchies;
@@ -86,7 +86,7 @@ struct _ExchangeAccountPrivate {
 	EAccountList *account_list;
 	EAccount *account;
 
-	GMutex *discover_data_lock;
+	GMutex discover_data_lock;
 	GList *discover_datas;
 };
 
@@ -151,12 +151,12 @@ init (GObject *object)
 	ExchangeAccount *account = EXCHANGE_ACCOUNT (object);
 
 	account->priv = g_new0 (ExchangeAccountPrivate, 1);
-	account->priv->connect_lock = g_mutex_new ();
+	g_mutex_init (&account->priv->connect_lock);
 	account->priv->hierarchies = g_ptr_array_new ();
 	account->priv->hierarchies_by_folder = g_hash_table_new (NULL, NULL);
 	account->priv->foreign_hierarchies = g_hash_table_new (g_str_hash, g_str_equal);
 	account->priv->folders = g_hash_table_new (g_str_hash, g_str_equal);
-	account->priv->discover_data_lock = g_mutex_new ();
+	g_mutex_init (&account->priv->discover_data_lock);
 	account->priv->account_online = TRUE;
 	account->priv->nt_domain = NULL;
 }
@@ -177,7 +177,7 @@ static void
 dispose (GObject *object)
 {
 	ExchangeAccount *account = EXCHANGE_ACCOUNT (object);
-	int i;
+	guint i;
 
 	if (account->priv->account) {
 		g_object_unref (account->priv->account);
@@ -292,11 +292,9 @@ finalize (GObject *object)
 	if (account->priv->owa_url)
 		g_free (account->priv->owa_url);
 
-	if (account->priv->connect_lock)
-		g_mutex_free (account->priv->connect_lock);
+	g_mutex_clear (&account->priv->connect_lock);
 
-	if (account->priv->discover_data_lock)
-		g_mutex_free (account->priv->discover_data_lock);
+	g_mutex_clear (&account->priv->discover_data_lock);
 
 	g_free (account->priv);
 
@@ -310,7 +308,7 @@ E2K_MAKE_TYPE (exchange_account, ExchangeAccount, class_init, init, PARENT_TYPE)
 void
 exchange_account_rescan_tree (ExchangeAccount *account)
 {
-	int i;
+	guint i;
 
 	g_return_if_fail (EXCHANGE_IS_ACCOUNT (account));
 
@@ -514,7 +512,7 @@ exchange_account_xfer_folder (ExchangeAccount *account,
 static void
 remove_hierarchy (ExchangeAccount *account, ExchangeHierarchy *hier)
 {
-	int i;
+	guint i;
 
 	for (i = 0; i < account->priv->hierarchies->len; i++) {
 		if (account->priv->hierarchies->pdata[i] == hier) {
@@ -626,10 +624,10 @@ exchange_account_discover_shared_folder (ExchangeAccount *account,
 	dd.folder_name = folder_name;
 	e2k_operation_init (&dd.op);
 
-	g_mutex_lock (account->priv->discover_data_lock);
+	g_mutex_lock (&account->priv->discover_data_lock);
 	account->priv->discover_datas =
 		g_list_prepend (account->priv->discover_datas, &dd);
-	g_mutex_unlock (account->priv->discover_data_lock);
+	g_mutex_unlock (&account->priv->discover_data_lock);
 
 	status = e2k_global_catalog_lookup (account->priv->gc, &dd.op,
 					    E2K_GLOBAL_CATALOG_LOOKUP_BY_EMAIL,
@@ -640,10 +638,10 @@ exchange_account_discover_shared_folder (ExchangeAccount *account,
 	g_free (email);
 	e2k_operation_free (&dd.op);
 
-	g_mutex_lock (account->priv->discover_data_lock);
+	g_mutex_lock (&account->priv->discover_data_lock);
 	account->priv->discover_datas =
 		g_list_remove (account->priv->discover_datas, &dd);
-	g_mutex_unlock (account->priv->discover_data_lock);
+	g_mutex_unlock (&account->priv->discover_data_lock);
 
 	if (status != E2K_GLOBAL_CATALOG_OK) {
 		return (status == E2K_GLOBAL_CATALOG_ERROR) ?
@@ -665,7 +663,7 @@ exchange_account_cancel_discover_shared_folder (ExchangeAccount *account,
 
 	g_return_if_fail (EXCHANGE_IS_ACCOUNT (account));
 
-	g_mutex_lock (account->priv->discover_data_lock);
+	g_mutex_lock (&account->priv->discover_data_lock);
 	for (dds = account->priv->discover_datas; dds; dds = dds->next) {
 		dd = dds->data;
 		if (!strcmp (dd->user, user) &&
@@ -673,12 +671,12 @@ exchange_account_cancel_discover_shared_folder (ExchangeAccount *account,
 			break;
 	}
 	if (!dds) {
-		g_mutex_unlock (account->priv->discover_data_lock);
+		g_mutex_unlock (&account->priv->discover_data_lock);
 		return;
 	}
 
 	e2k_operation_cancel (&dd->op);
-	g_mutex_unlock (account->priv->discover_data_lock);
+	g_mutex_unlock (&account->priv->discover_data_lock);
 
 #ifdef FIXME
 	/* We can't actually cancel the hierarchy's attempt to get
@@ -912,7 +910,7 @@ is_password_expired (ExchangeAccount *account, E2kAutoconfig *ac)
 
 	result = e2k_kerberos_check_password (ac->username, domain,
 					      ac->password);
-	if (result != E2K_KERBEROS_OK || 
+	if (result != E2K_KERBEROS_OK && 
 	    result != E2K_KERBEROS_PASSWORD_EXPIRED) {
 		/* try again with nt domain */
 		domain = ac->nt_domain;
@@ -943,7 +941,6 @@ display_passwd_expiry_message (int max_passwd_age, ExchangeAccount *account)
 {
 	GladeXML *xml;
 	GtkWidget *top_widget, *change_passwd_button;
-	GtkResponseType response;
 	GtkLabel *warning_msg_label;
 	char *passwd_expiry_msg = 
 		g_strdup_printf ("Your password will expire in next %d days\n",
@@ -966,7 +963,7 @@ display_passwd_expiry_message (int max_passwd_age, ExchangeAccount *account)
 			  G_CALLBACK (change_passwd_cb), 
 			  account);
 
-	response = gtk_dialog_run (GTK_DIALOG (top_widget));
+	gtk_dialog_run (GTK_DIALOG (top_widget));
 
 	gtk_widget_destroy (top_widget);
 	g_object_unref (xml);
@@ -974,8 +971,9 @@ display_passwd_expiry_message (int max_passwd_age, ExchangeAccount *account)
 }
 
 static void
-find_passwd_exp_period (ExchangeAccount *account, E2kGlobalCatalogEntry *entry)
+find_passwd_exp_period (ExchangeAccount *account)
 {
+	E2kGlobalCatalogEntry *entry = NULL;
 	double max_pwd_age = 0;
 	int max_pwd_age_days;
 	E2kOperation gcop;
@@ -1060,7 +1058,7 @@ exchange_account_set_password (ExchangeAccount *account, char *old_pass, char *n
 
 	result = e2k_kerberos_change_password (account->priv->username, domain,
 					       old_pass, new_pass);
-	if (result != E2K_KERBEROS_OK || result != E2K_KERBEROS_PASSWORD_TOO_WEAK) {
+	if (result != E2K_KERBEROS_OK && result != E2K_KERBEROS_PASSWORD_TOO_WEAK) {
 		/* try with nt_domain */
 		domain = account->priv->nt_domain;
 		if (domain)
@@ -1306,22 +1304,22 @@ exchange_account_connect (ExchangeAccount *account)
 	g_return_val_if_fail (EXCHANGE_IS_ACCOUNT (account), NULL);
 
 	exchange_account_is_offline (account, &offline);
-	g_mutex_lock (account->priv->connect_lock);
+	g_mutex_lock (&account->priv->connect_lock);
 
 	if ((account->priv->connecting) || (offline == OFFLINE_MODE)){
-		g_mutex_unlock (account->priv->connect_lock);
+		g_mutex_unlock (&account->priv->connect_lock);
 		if (offline == OFFLINE_MODE) {
 			setup_account_hierarchies (account);
 			e_notice (NULL, GTK_MESSAGE_ERROR, _("Exchange Account is offline. Cannot display folders\n"));
 		}
 		return NULL;
 	} else if (account->priv->ctx) {
-		g_mutex_unlock (account->priv->connect_lock);
+		g_mutex_unlock (&account->priv->connect_lock);
 		return account->priv->ctx;
 	}
 
 	account->priv->connecting = TRUE;
-	g_mutex_unlock (account->priv->connect_lock);
+	g_mutex_unlock (&account->priv->connect_lock);
 
 	if (account->priv->windows_domain)
 		user_name = g_strdup_printf ("%s\\%s", account->priv->windows_domain, account->priv->username);
@@ -1502,7 +1500,7 @@ exchange_account_connect (ExchangeAccount *account)
 		return NULL;
 
 	/* Find the password expiery peripod and display warning */
-	find_passwd_exp_period(account, entry);
+	find_passwd_exp_period (account);
 	
 	/* Check for quota warnings */
 	e2k_operation_init (&gcop);

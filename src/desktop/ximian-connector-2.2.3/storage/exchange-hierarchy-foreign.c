@@ -41,7 +41,7 @@
 #include <unistd.h>
 
 struct _ExchangeHierarchyForeignPrivate {
-	GMutex *hide_private_lock;
+	GMutex hide_private_lock;
 	gboolean checked_hide_private;
 };
 
@@ -89,7 +89,7 @@ init (GObject *object)
 	ExchangeHierarchy *hier = EXCHANGE_HIERARCHY (object);
 
 	hfor->priv = g_new0 (ExchangeHierarchyForeignPrivate, 1);
-	hfor->priv->hide_private_lock = g_mutex_new ();
+	g_mutex_init (&hfor->priv->hide_private_lock);
 	hier->hide_private_items = TRUE;
 }
 
@@ -98,7 +98,7 @@ finalize (GObject *object)
 {
 	ExchangeHierarchyForeign *hfor = EXCHANGE_HIERARCHY_FOREIGN (object);
 
-	g_mutex_free (hfor->priv->hide_private_lock);
+	g_mutex_clear (&hfor->priv->hide_private_lock);
 	g_free (hfor->priv);
 
 	G_OBJECT_CLASS (parent_class)->finalize (object);
@@ -119,16 +119,17 @@ check_hide_private (ExchangeHierarchy *hier)
 	E2kContext *ctx;
 	E2kHTTPStatus status;
 	E2kResult *results;
-	int nresults, i;
+	int nresults;
+	guint i;
 	GPtrArray *entryids, *privflags;
 	GByteArray *entryid;
 	const char *my_dn, *delegate_dn;
 	char *uri;
 
-	g_mutex_lock (hfor->priv->hide_private_lock);
+	g_mutex_lock (&hfor->priv->hide_private_lock);
 
 	if (hfor->priv->checked_hide_private) {
-		g_mutex_unlock (hfor->priv->hide_private_lock);
+		g_mutex_unlock (&hfor->priv->hide_private_lock);
 		return;
 	}
 
@@ -144,13 +145,13 @@ check_hide_private (ExchangeHierarchy *hier)
 	hfor->priv->checked_hide_private = TRUE;
 
 	if (!E2K_HTTP_STATUS_IS_SUCCESSFUL (status) || nresults == 0) {
-		g_mutex_unlock (hfor->priv->hide_private_lock);
+		g_mutex_unlock (&hfor->priv->hide_private_lock);
 		return;
 	}
 	if (!E2K_HTTP_STATUS_IS_SUCCESSFUL (results[0].status) ||
 	    !results[0].props || nresults > 1) {
 		e2k_results_free (results, nresults);
-		g_mutex_unlock (hfor->priv->hide_private_lock);
+		g_mutex_unlock (&hfor->priv->hide_private_lock);
 		return;
 	}
 
@@ -174,7 +175,7 @@ check_hide_private (ExchangeHierarchy *hier)
 	}
 
 	e2k_results_free (results, nresults);
-	g_mutex_unlock (hfor->priv->hide_private_lock);
+	g_mutex_unlock (&hfor->priv->hide_private_lock);
 }
 
 static void
