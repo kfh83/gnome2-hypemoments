@@ -61,7 +61,8 @@
 #include <gtk/gtkclipboard.h>
 #include <string.h>
 
-#define EPHY_TAB_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_TAB, EphyTabPrivate))
+static gint EphyTabPrivate_offset;
+#define EPHY_TAB_GET_PRIVATE(object) ((EphyTabPrivate *) G_STRUCT_MEMBER_P ((object), EphyTabPrivate_offset))
 
 #define MAX_HIDDEN_POPUPS 5
 
@@ -89,8 +90,8 @@ struct _EphyTabPrivate
 	EphyEmbedDocumentType document_type;
 };
 
-static void ephy_tab_class_init		(EphyTabClass *klass);
-static void ephy_tab_init		(EphyTab *tab);
+static void ephy_tab_class_init		(gpointer g_class, gpointer class_data);
+static void ephy_tab_init		(GTypeInstance *instance, gpointer g_class);
 static void ephy_tab_finalize		(GObject *object);
 
 enum
@@ -147,21 +148,22 @@ static void	ephy_tab_set_popups_allowed	(EphyTab *tab,
 GType
 ephy_tab_get_type (void)
 {
-        static GType type = 0;
+        static gsize type = 0;
 
-        if (G_UNLIKELY (type == 0))
+        if (g_once_init_enter (&type))
         {
                 static const GTypeInfo our_info =
                 {
                         sizeof (EphyTabClass),
                         NULL, /* base_init */
                         NULL, /* base_finalize */
-                        (GClassInitFunc) ephy_tab_class_init,
+                        ephy_tab_class_init,
                         NULL,
                         NULL, /* class_data */
                         sizeof (EphyTab),
                         0, /* n_preallocs */
-                        (GInstanceInitFunc) ephy_tab_init
+                        ephy_tab_init,
+                        NULL /* value_table */
                 };
 		static const GInterfaceInfo link_info = 
 		{
@@ -169,15 +171,17 @@ ephy_tab_get_type (void)
 			NULL,
 			NULL
 		};
+		GType g_type;
 
+                g_type = g_type_register_static (GTK_TYPE_BIN,
+						 "EphyTab",
+						 &our_info, 0);
+		EphyTabPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyTabPrivate));
 
-                type = g_type_register_static (GTK_TYPE_BIN,
-					       "EphyTab",
-					       &our_info, 0);
-
-		g_type_add_interface_static (type,
+		g_type_add_interface_static (g_type,
 					     EPHY_TYPE_LINK,
 					     &link_info);
+		g_once_init_leave (&type, g_type);
         }
 
         return type;
@@ -336,8 +340,8 @@ ephy_tab_get_window (EphyTab *tab)
 }
 
 static void
-ephy_tab_class_init (EphyTabClass *class)
-{
+ephy_tab_class_init (gpointer g_class, gpointer class_data){
+	EphyTabClass *class = (EphyTabClass *) g_class;
         GObjectClass *object_class = G_OBJECT_CLASS (class);
 	GtkWidgetClass *widget_class = GTK_WIDGET_CLASS(class);
 
@@ -464,7 +468,8 @@ ephy_tab_class_init (EphyTabClass *class)
 							     1.0,
 							     G_PARAM_READABLE));
 
-	g_type_class_add_private (object_class, sizeof(EphyTabPrivate));
+	if (EphyTabPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyTabPrivate_offset);
 }
 
 static void
@@ -734,9 +739,7 @@ popups_manager_reset (EphyTab *tab)
 {
 	g_return_if_fail (EPHY_IS_TAB (tab));
 
-	g_slist_foreach (tab->priv->hidden_popups,
-			 (GFunc) popups_manager_free_info, NULL);
-	g_slist_free (tab->priv->hidden_popups);
+	g_slist_free_full (tab->priv->hidden_popups, (GDestroyNotify) popups_manager_free_info);
 	tab->priv->hidden_popups = NULL;
 
 	g_slist_foreach (tab->priv->shown_popups,
@@ -1587,8 +1590,8 @@ ephy_tab_security_change_cb (EphyEmbed *embed, EphyEmbedSecurityLevel level,
 }
 
 static void
-ephy_tab_init (EphyTab *tab)
-{
+ephy_tab_init (GTypeInstance *instance, gpointer g_class){
+	EphyTab *tab = (EphyTab *) instance;
 	GObject *embed;
 	EphyFaviconCache *cache;
 

@@ -62,7 +62,8 @@
 /* Until https://bugzilla.mozilla.org/show_bug.cgi?id=296002 is fixed */
 #define KEEP_TAB_IN_SAME_TOPLEVEL
 
-#define EPHY_NOTEBOOK_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_NOTEBOOK, EphyNotebookPrivate))
+static gint EphyNotebookPrivate_offset;
+#define EPHY_NOTEBOOK_GET_PRIVATE(object) ((EphyNotebookPrivate *) G_STRUCT_MEMBER_P ((object), EphyNotebookPrivate_offset))
 
 struct _EphyNotebookPrivate
 {
@@ -75,8 +76,8 @@ struct _EphyNotebookPrivate
 	gboolean show_tabs;
 };
 
-static void ephy_notebook_init           (EphyNotebook *notebook);
-static void ephy_notebook_class_init     (EphyNotebookClass *klass);
+static void ephy_notebook_init           (GTypeInstance *instance, gpointer g_class);
+static void ephy_notebook_class_init     (gpointer g_class, gpointer class_data);
 static void ephy_notebook_finalize       (GObject *object);
 static void move_tab_to_another_notebook (EphyNotebook *src,
 			                  EphyNotebook *dest,
@@ -110,21 +111,22 @@ static GObjectClass *parent_class = NULL;
 GType
 ephy_notebook_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 			{
 				sizeof (EphyNotebookClass),
 				NULL, /* base_init */
 				NULL, /* base_finalize */
-				(GClassInitFunc) ephy_notebook_class_init,
+				ephy_notebook_class_init,
 				NULL,
 				NULL, /* class_data */
 				sizeof (EphyNotebook),
 				0, /* n_preallocs */
-				(GInstanceInitFunc) ephy_notebook_init
+				ephy_notebook_init,
+				NULL /* value_table */
 			};
 
 		static const GInterfaceInfo link_info =
@@ -133,21 +135,24 @@ ephy_notebook_get_type (void)
 			NULL,
 			NULL
 		};
+		GType g_type;
 
-	type = g_type_register_static (GTK_TYPE_NOTEBOOK,
-				       "EphyNotebook",
-				       &our_info, 0);
-	g_type_add_interface_static (type,
-				     EPHY_TYPE_LINK,
-				     &link_info);
+		g_type = g_type_register_static (GTK_TYPE_NOTEBOOK,
+						 "EphyNotebook",
+						 &our_info, 0);
+		EphyNotebookPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyNotebookPrivate));
+		g_type_add_interface_static (g_type,
+					     EPHY_TYPE_LINK,
+					     &link_info);
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
 }
 
 static void
-ephy_notebook_class_init (EphyNotebookClass *klass)
-{
+ephy_notebook_class_init (gpointer g_class, gpointer class_data){
+	EphyNotebookClass *klass = (EphyNotebookClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -204,7 +209,8 @@ ephy_notebook_class_init (EphyNotebookClass *klass)
 			      1,
 			      EPHY_TYPE_TAB);
 
-	g_type_class_add_private (object_class, sizeof(EphyNotebookPrivate));
+	if (EphyNotebookPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyNotebookPrivate_offset);
 }
 
 static EphyNotebook *
@@ -515,6 +521,7 @@ button_release_cb (EphyNotebook *notebook,
 {
 	if (notebook->priv->drag_in_progress)
 	{
+#ifndef KEEP_TAB_IN_SAME_TOPLEVEL
 		gint cur_page_num;
 		GtkWidget *cur_page;
 
@@ -523,7 +530,6 @@ button_release_cb (EphyNotebook *notebook,
 		cur_page = gtk_notebook_get_nth_page (GTK_NOTEBOOK (notebook),
 						      cur_page_num);
 
-#ifndef KEEP_TAB_IN_SAME_TOPLEVEL
 		if (!is_in_notebook_window (notebook, event->x_root, event->y_root)
 		    && gtk_notebook_get_n_pages (GTK_NOTEBOOK (notebook)) > 1)
 		{
@@ -641,7 +647,7 @@ notebook_drag_data_received_cb (GtkWidget* widget, GdkDragContext *context,
 		char **split;
 
 		/* URL_TYPE has format: url \n title */
-		split = g_strsplit (selection_data->data, "\n", 2);
+		split = g_strsplit ((const char*) selection_data->data, "\n", 2);
 		if (split != NULL && split[0] != NULL && split[0][0] != '\0')
 		{
 			ephy_link_open (EPHY_LINK (notebook), split[0], tab,
@@ -701,8 +707,8 @@ tabs_visibility_notifier (GConfClient *client,
 }
 
 static void
-ephy_notebook_init (EphyNotebook *notebook)
-{
+ephy_notebook_init (GTypeInstance *instance, gpointer g_class){
+	EphyNotebook *notebook = (EphyNotebook *) instance;
 	notebook->priv = EPHY_NOTEBOOK_GET_PRIVATE (notebook);
 
 	gtk_notebook_set_scrollable (GTK_NOTEBOOK (notebook), TRUE);

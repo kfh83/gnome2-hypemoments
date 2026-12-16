@@ -43,7 +43,8 @@ enum
 	PROP_USER_TIME	
 };
 
-#define EPHY_EMBED_PERSIST_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_EMBED_PERSIST, EphyEmbedPersistPrivate))
+static gint EphyEmbedPersistPrivate_offset;
+#define EPHY_EMBED_PERSIST_GET_PRIVATE(object) ((EphyEmbedPersistPrivate *) G_STRUCT_MEMBER_P ((object), EphyEmbedPersistPrivate_offset))
 
 struct _EphyEmbedPersistPrivate
 {
@@ -58,37 +59,40 @@ struct _EphyEmbedPersistPrivate
 	guint32 user_time;
 };
 
-static void	ephy_embed_persist_class_init	(EphyEmbedPersistClass *klass);
-static void	ephy_embed_persist_init		(EphyEmbedPersist *ges);
+static void	ephy_embed_persist_class_init	(gpointer g_class, gpointer class_data);
+static void	ephy_embed_persist_init		(GTypeInstance *instance, gpointer g_class);
 
 static GObjectClass *parent_class = NULL;
 
 GType
 ephy_embed_persist_get_type (void)
 {
-       static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyEmbedPersistClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) ephy_embed_persist_class_init,
+			ephy_embed_persist_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EphyEmbedPersist),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) ephy_embed_persist_init
+			ephy_embed_persist_init,
+			NULL  /* value_table */
 		};
 
-		type = g_type_register_static (G_TYPE_OBJECT,
-					       "EphyEmbedPersist",
-					       &our_info, G_TYPE_FLAG_ABSTRACT);
+		GType gtype = g_type_register_static (G_TYPE_OBJECT,
+						      "EphyEmbedPersist",
+						      &our_info, G_TYPE_FLAG_ABSTRACT);
+		EphyEmbedPersistPrivate_offset = g_type_add_instance_private (gtype, sizeof (EphyEmbedPersistPrivate));
+		g_once_init_leave (&type, gtype);
 	}
 
-	return type;
+	return (GType) type;
 }
 
 /**
@@ -491,8 +495,8 @@ ephy_embed_persist_get_property (GObject *object,
 }
 
 static void
-ephy_embed_persist_init (EphyEmbedPersist *persist)
-{
+ephy_embed_persist_init (GTypeInstance *instance, gpointer g_class){
+	EphyEmbedPersist *persist = (EphyEmbedPersist *) instance;
 	persist->priv = EPHY_EMBED_PERSIST_GET_PRIVATE (persist);
 
 	LOG ("EphyEmbedPersist initialising %p", persist);
@@ -527,8 +531,8 @@ ephy_embed_persist_finalize (GObject *object)
 }
 
 static void
-ephy_embed_persist_class_init (EphyEmbedPersistClass *klass)
-{
+ephy_embed_persist_class_init (gpointer g_class, gpointer class_data){
+	EphyEmbedPersistClass *klass = (EphyEmbedPersistClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -645,7 +649,8 @@ ephy_embed_persist_class_init (EphyEmbedPersistClass *klass)
 							      0,
 							      G_PARAM_READWRITE));
 
-	g_type_class_add_private (object_class, sizeof(EphyEmbedPersistPrivate));
+	if (EphyEmbedPersistPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyEmbedPersistPrivate_offset);
 }
 
 /**

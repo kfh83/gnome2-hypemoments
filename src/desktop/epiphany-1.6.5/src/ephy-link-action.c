@@ -26,9 +26,9 @@
 GType
 ephy_link_action_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
@@ -40,7 +40,8 @@ ephy_link_action_get_type (void)
 			NULL, /* class_data */
 			sizeof (EphyLinkAction),
 			0,   /* n_preallocs */
-			NULL /* instance_init */
+			NULL, /* instance_init */
+			NULL  /* value_table */
 		};
 		static const GInterfaceInfo link_info = 
 		{
@@ -48,13 +49,15 @@ ephy_link_action_get_type (void)
 			NULL,
 			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (GTK_TYPE_ACTION,
-					       "EphyLinkAction",
-					       &our_info, G_TYPE_FLAG_ABSTRACT);
-		g_type_add_interface_static (type,
+		g_type = g_type_register_static (GTK_TYPE_ACTION,
+						 "EphyLinkAction",
+						 &our_info, G_TYPE_FLAG_ABSTRACT);
+		g_type_add_interface_static (g_type,
 					     EPHY_TYPE_LINK,
 					     &link_info);
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;

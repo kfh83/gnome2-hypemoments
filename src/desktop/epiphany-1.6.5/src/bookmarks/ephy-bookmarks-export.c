@@ -42,14 +42,14 @@ write_topics_list (EphyNode *topics,
 {
 	GPtrArray *children;
 	GList *keywords = NULL, *l;
-	int i;
+	guint i;
 	int ret = 0;
 
 	children = ephy_node_get_children (topics);
 	for (i = 0; i < children->len; i++)
 	{
 		EphyNode *kid;
-		EphyNodePriority priority;
+		int priority;
 
 		kid = g_ptr_array_index (children, i);
 
@@ -93,7 +93,8 @@ write_rdf (EphyBookmarks *bookmarks,
 	EphyNode *bmks, *topics, *smart_bmks;
 	GPtrArray *children;
 	char *file_uri;
-	int i, ret;
+	guint i;
+	int ret;
 
 	START_PROFILER ("Writing RDF")
 

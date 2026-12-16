@@ -74,7 +74,8 @@ struct _EphySpinnerCache
 	EphySpinnerCachePrivate *priv;
 };
 
-#define EPHY_SPINNER_CACHE_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_SPINNER_CACHE, EphySpinnerCachePrivate))
+static gint EphySpinnerCachePrivate_offset;
+#define EPHY_SPINNER_CACHE_GET_PRIVATE(object) ((EphySpinnerCachePrivate *) G_STRUCT_MEMBER_P ((object), EphySpinnerCachePrivate_offset))
 
 struct _EphySpinnerCachePrivate
 {
@@ -84,34 +85,38 @@ struct _EphySpinnerCachePrivate
 	GList *images;
 };
 
-static void ephy_spinner_cache_class_init (EphySpinnerCacheClass *klass);
-static void ephy_spinner_cache_init	  (EphySpinnerCache *cache);
+static void ephy_spinner_cache_class_init (gpointer g_class, gpointer class_data);
+static void ephy_spinner_cache_init	  (GTypeInstance *instance, gpointer g_class);
 
 static GObjectClass *cache_parent_class = NULL;
 
 static GType
 ephy_spinner_cache_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphySpinnerCacheClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) ephy_spinner_cache_class_init,
+			ephy_spinner_cache_class_init,
 			NULL,
 			NULL,
 			sizeof (EphySpinnerCache),
 			0,
-			(GInstanceInitFunc) ephy_spinner_cache_init
+			ephy_spinner_cache_init,
+			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (G_TYPE_OBJECT,
-					       "EphySpinnerCache",
-					       &our_info, 0);
+		g_type = g_type_register_static (G_TYPE_OBJECT,
+						 "EphySpinnerCache",
+						 &our_info, 0);
+		EphySpinnerCachePrivate_offset = g_type_add_instance_private (g_type, sizeof (EphySpinnerCachePrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -122,7 +127,7 @@ ephy_spinner_images_free (EphySpinnerImages *images)
 {
 	if (images != NULL)
 	{
-		g_list_foreach (images->images, (GFunc) g_object_unref, NULL);
+		g_list_free_full (images->images, g_object_unref);
 		g_object_unref (images->quiescent_pixbuf);
 
 		g_free (images);
@@ -133,6 +138,7 @@ static EphySpinnerImages *
 ephy_spinner_images_copy (EphySpinnerImages *images)
 {
 	EphySpinnerImages *copy = g_new (EphySpinnerImages, 1);
+	GList *l;
 
 	copy->size = images->size;
 	copy->width = images->width;
@@ -140,7 +146,10 @@ ephy_spinner_images_copy (EphySpinnerImages *images)
 
 	copy->quiescent_pixbuf = g_object_ref (images->quiescent_pixbuf);
 	copy->images = g_list_copy (images->images);
-	g_list_foreach (copy->images, (GFunc) g_object_ref, NULL);
+	for (l = copy->images; l != NULL; l = l->next)
+	{
+		g_object_ref (l->data);
+	}
 
 	return copy;
 }
@@ -148,7 +157,7 @@ ephy_spinner_images_copy (EphySpinnerImages *images)
 static void
 ephy_spinner_cache_unload (EphySpinnerCache *cache)
 {
-	g_list_foreach (cache->priv->images, (GFunc) ephy_spinner_images_free, NULL);
+	g_list_free_full (cache->priv->images, (GDestroyNotify) ephy_spinner_images_free);
 	cache->priv->images = NULL;
 	cache->priv->originals = NULL;
 }
@@ -384,8 +393,8 @@ ephy_spinner_cache_get_images (EphySpinnerCache *cache,
 }
 
 static void
-ephy_spinner_cache_init (EphySpinnerCache *cache)
-{
+ephy_spinner_cache_init (GTypeInstance *instance, gpointer g_class){
+	EphySpinnerCache *cache = (EphySpinnerCache *) instance;
 	cache->priv = EPHY_SPINNER_CACHE_GET_PRIVATE (cache);
 
 	LOG ("EphySpinnerCache initialising");
@@ -414,15 +423,16 @@ ephy_spinner_cache_finalize (GObject *object)
 }
 
 static void
-ephy_spinner_cache_class_init (EphySpinnerCacheClass *klass)
-{
+ephy_spinner_cache_class_init (gpointer g_class, gpointer class_data){
+	EphySpinnerCacheClass *klass = (EphySpinnerCacheClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	cache_parent_class = g_type_class_peek_parent (klass);
 
 	object_class->finalize = ephy_spinner_cache_finalize;
 
-	g_type_class_add_private (object_class, sizeof (EphySpinnerCachePrivate));
+	if (EphySpinnerCachePrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphySpinnerCachePrivate_offset);
 }
 
 static EphySpinnerCache *spinner_cache = NULL;
@@ -451,7 +461,8 @@ ephy_spinner_cache_ref (void)
 
 #define SPINNER_TIMEOUT 100	/* Milliseconds Per Frame */
 
-#define EPHY_SPINNER_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_SPINNER, EphySpinnerDetails))
+static gint EphySpinnerDetails_offset;
+#define EPHY_SPINNER_GET_PRIVATE(object) ((EphySpinnerDetails *) G_STRUCT_MEMBER_P ((object), EphySpinnerDetails_offset))
 
 struct _EphySpinnerDetails
 {
@@ -463,34 +474,38 @@ struct _EphySpinnerDetails
 	guint timer_task;
 };
 
-static void ephy_spinner_class_init (EphySpinnerClass *class);
-static void ephy_spinner_init	    (EphySpinner *spinner);
+static void ephy_spinner_class_init (gpointer g_class, gpointer class_data);
+static void ephy_spinner_init	    (GTypeInstance *instance, gpointer g_class);
 
 static GObjectClass *parent_class = NULL;
 
 GType
 ephy_spinner_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphySpinnerClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) ephy_spinner_class_init,
+			ephy_spinner_class_init,
 			NULL,
 			NULL, /* class_data */
 			sizeof (EphySpinner),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) ephy_spinner_init
+			ephy_spinner_init,
+			NULL /* value_table */
 		};
+		GType g_type;
 
-		type = g_type_register_static (GTK_TYPE_EVENT_BOX,
-					       "EphySpinner",
-					       &our_info, 0);
+		g_type = g_type_register_static (GTK_TYPE_EVENT_BOX,
+						 "EphySpinner",
+						 &our_info, 0);
+		EphySpinnerDetails_offset = g_type_add_instance_private (g_type, sizeof (EphySpinnerDetails));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -536,8 +551,8 @@ icon_theme_changed_cb (GtkIconTheme *icon_theme,
 }
 
 static void
-ephy_spinner_init (EphySpinner *spinner)
-{
+ephy_spinner_init (GTypeInstance *instance, gpointer g_class){
+	EphySpinner *spinner = (EphySpinner *) instance;
 	GtkWidget *widget = GTK_WIDGET (spinner);
 
 	gtk_widget_set_events (widget,
@@ -786,8 +801,8 @@ ephy_spinner_finalize (GObject *object)
 }
 
 static void
-ephy_spinner_class_init (EphySpinnerClass *class)
-{
+ephy_spinner_class_init (gpointer g_class, gpointer class_data){
+	EphySpinnerClass *class = (EphySpinnerClass *) g_class;
 	GObjectClass *object_class =  G_OBJECT_CLASS (class);
 	GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (class);
 
@@ -798,7 +813,8 @@ ephy_spinner_class_init (EphySpinnerClass *class)
 	widget_class->expose_event = ephy_spinner_expose;
 	widget_class->size_request = ephy_spinner_size_request;
 
-	g_type_class_add_private (object_class, sizeof (EphySpinnerDetails));
+	if (EphySpinnerDetails_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphySpinnerDetails_offset);
 }
 
 /*

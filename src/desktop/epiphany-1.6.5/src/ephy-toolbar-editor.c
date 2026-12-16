@@ -48,7 +48,8 @@
 
 #define DATA_KEY	"EphyToolbarEditor"
 
-#define EPHY_TOOLBAR_EDITOR_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_TOOLBAR_EDITOR, EphyToolbarEditorPrivate))
+static gint EphyToolbarEditorPrivate_offset;
+#define EPHY_TOOLBAR_EDITOR_GET_PRIVATE(object) ((EphyToolbarEditorPrivate *) G_STRUCT_MEMBER_P ((object), EphyToolbarEditorPrivate_offset))
 
 struct _EphyToolbarEditorPrivate
 {
@@ -163,8 +164,8 @@ ephy_toolbar_editor_response (GtkDialog *dialog,
 }
 
 static void
-ephy_toolbar_editor_init (EphyToolbarEditor *editor)
-{
+ephy_toolbar_editor_init (GTypeInstance *instance, gpointer g_class){
+	EphyToolbarEditor *editor = (EphyToolbarEditor *) instance;
 	editor->priv = EPHY_TOOLBAR_EDITOR_GET_PRIVATE (editor);
 	
 	editor->priv->model = EGG_TOOLBARS_MODEL
@@ -188,7 +189,7 @@ ephy_toolbar_editor_constructor (GType type,
 	const GFlagsValue *value;
 	EggTbModelFlags flags = 0;
 	char *pref;
-	int i;
+	gsize i;
 
         object = parent_class->constructor (type, n_construct_properties,
 					    construct_params);
@@ -341,8 +342,8 @@ ephy_toolbar_editor_set_property (GObject *object,
 }
 
 static void
-ephy_toolbar_editor_class_init (EphyToolbarEditorClass *klass)
-{
+ephy_toolbar_editor_class_init (gpointer g_class, gpointer class_data){
+	EphyToolbarEditorClass *klass = (EphyToolbarEditorClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	GtkDialogClass *dialog_class = GTK_DIALOG_CLASS (klass);
 
@@ -364,32 +365,37 @@ ephy_toolbar_editor_class_init (EphyToolbarEditorClass *klass)
 							      G_PARAM_WRITABLE |
 							      G_PARAM_CONSTRUCT_ONLY));
 
-	g_type_class_add_private (object_class, sizeof (EphyToolbarEditorPrivate));
+	if (EphyToolbarEditorPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyToolbarEditorPrivate_offset);
 }
 
 GType
 ephy_toolbar_editor_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyToolbarEditorClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) ephy_toolbar_editor_class_init,
+			ephy_toolbar_editor_class_init,
 			NULL,
 			NULL,
 			sizeof (EphyToolbarEditor),
 			0,
-			(GInstanceInitFunc) ephy_toolbar_editor_init
+			ephy_toolbar_editor_init,
+			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (GTK_TYPE_DIALOG,
-					       "EphyToolbarEditor",
-					       &our_info, 0);
+		g_type = g_type_register_static (GTK_TYPE_DIALOG,
+						 "EphyToolbarEditor",
+						 &our_info, 0);
+		EphyToolbarEditorPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyToolbarEditorPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;

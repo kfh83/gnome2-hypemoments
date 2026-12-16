@@ -72,7 +72,8 @@ typedef struct
 	gboolean sane_state;
 } PropertyInfo;
 
-#define EPHY_DIALOG_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_DIALOG, EphyDialogPrivate))
+static gint EphyDialogPrivate_offset;
+#define EPHY_DIALOG_GET_PRIVATE(object) ((EphyDialogPrivate *) G_STRUCT_MEMBER_P ((object), EphyDialogPrivate_offset))
 
 struct _EphyDialogPrivate
 {
@@ -101,34 +102,38 @@ enum
 
 static guint signals [LAST_SIGNAL] = { 0, };
 
-static void ephy_dialog_class_init (EphyDialogClass *klass);
-static void ephy_dialog_init	   (EphyDialog *window);
+static void ephy_dialog_class_init (gpointer g_class, gpointer class_data);
+static void ephy_dialog_init	   (GTypeInstance *instance, gpointer g_class);
 
 static GObjectClass *parent_class = NULL;
 
 GType
 ephy_dialog_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyDialogClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) ephy_dialog_class_init,
+			ephy_dialog_class_init,
 			NULL,
 			NULL, /* class_data */
 			sizeof (EphyDialog),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) ephy_dialog_init
+			ephy_dialog_init,
+			NULL /* value_table */
 		};
+		GType g_type;
 
-		type = g_type_register_static (G_TYPE_OBJECT,
-					       "EphyDialog",
-					       &our_info, 0);
+		g_type = g_type_register_static (G_TYPE_OBJECT,
+						 "EphyDialog",
+						 &our_info, 0);
+		EphyDialogPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyDialogPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -1099,7 +1104,7 @@ ephy_dialog_add_enum (EphyDialog *dialog,
 		      const char **items)
 {
 	PropertyInfo *info;
-	int i = 0;
+	guint i = 0;
 	GList *l = NULL;
 
 	info = lookup_info (dialog, id);
@@ -1288,8 +1293,7 @@ free_prop_info (PropertyInfo *info)
 {
 	if (info->string_enum)
 	{
-		g_list_foreach (info->string_enum, (GFunc)g_free, NULL);
-		g_list_free (info->string_enum);
+		g_list_free_full (info->string_enum, (GDestroyNotify) g_free);
 	}
 
 	g_free (info->pref);
@@ -1298,8 +1302,8 @@ free_prop_info (PropertyInfo *info)
 }
 
 static void
-ephy_dialog_init (EphyDialog *dialog)
-{
+ephy_dialog_init (GTypeInstance *instance, gpointer g_class){
+	EphyDialog *dialog = (EphyDialog *) instance;
 	dialog->priv = EPHY_DIALOG_GET_PRIVATE (dialog);
 
 	dialog->priv->default_width = -1;
@@ -1410,8 +1414,8 @@ ephy_dialog_get_property (GObject *object,
 }
 
 static void
-ephy_dialog_class_init (EphyDialogClass *klass)
-{
+ephy_dialog_class_init (gpointer g_class, gpointer class_data){
+	EphyDialogClass *klass = (EphyDialogClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -1482,7 +1486,8 @@ ephy_dialog_class_init (EphyDialogClass *klass)
 							   G_PARAM_READWRITE |
 							   G_PARAM_CONSTRUCT_ONLY));
 
-	g_type_class_add_private (object_class, sizeof (EphyDialogPrivate));
+	if (EphyDialogPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyDialogPrivate_offset);
 }
 
 EphyDialog *

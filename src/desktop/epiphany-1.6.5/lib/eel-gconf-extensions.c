@@ -53,7 +53,7 @@ eel_gconf_client_get_global (void)
 {
 	if (global_gconf_client == NULL) {
 		global_gconf_client = gconf_client_get_default ();
-		g_atexit (global_client_free);
+		atexit (global_client_free);
 	}
 	
 	return global_gconf_client;

@@ -39,7 +39,8 @@
 #include <gtk/gtkframe.h>
 #include <string.h>
 
-#define EPHY_FULLSCREEN_POPUP_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_FULLSCREEN_POPUP, EphyFullscreenPopupPrivate))
+static gint EphyFullscreenPopupPrivate_offset;
+#define EPHY_FULLSCREEN_POPUP_GET_PRIVATE(object) ((EphyFullscreenPopupPrivate *) G_STRUCT_MEMBER_P ((object), EphyFullscreenPopupPrivate_offset))
 
 struct _EphyFullscreenPopupPrivate
 {
@@ -209,8 +210,8 @@ ephy_fullscreen_popup_set_security_state (EphyFullscreenPopup *popup,
 /* Class implementation */
 
 static void
-ephy_fullscreen_popup_init (EphyFullscreenPopup *popup)
-{
+ephy_fullscreen_popup_init (GTypeInstance *instance, gpointer g_class){
+	EphyFullscreenPopup *popup = (EphyFullscreenPopup *) instance;
 	EphyFullscreenPopupPrivate *priv;
 
 	priv = popup->priv = EPHY_FULLSCREEN_POPUP_GET_PRIVATE (popup);
@@ -379,8 +380,8 @@ ephy_fullscreen_popup_realize (GtkWidget *widget)
 }
 
 static void
-ephy_fullscreen_popup_class_init (EphyFullscreenPopupClass *klass)
-{
+ephy_fullscreen_popup_class_init (gpointer g_class, gpointer class_data){
+	EphyFullscreenPopupClass *klass = (EphyFullscreenPopupClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
@@ -426,32 +427,37 @@ ephy_fullscreen_popup_class_init (EphyFullscreenPopupClass *klass)
 							      G_PARAM_WRITABLE |
 							      G_PARAM_CONSTRUCT_ONLY));
 
-	g_type_class_add_private (object_class, sizeof (EphyFullscreenPopupPrivate));
+	if (EphyFullscreenPopupPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyFullscreenPopupPrivate_offset);
 }
 
 GType
 ephy_fullscreen_popup_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyFullscreenPopupClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) ephy_fullscreen_popup_class_init,
+			ephy_fullscreen_popup_class_init,
 			NULL,
 			NULL,
 			sizeof (EphyFullscreenPopup),
 			0,
-			(GInstanceInitFunc) ephy_fullscreen_popup_init
+			ephy_fullscreen_popup_init,
+			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (GTK_TYPE_WINDOW,
-					       "EphyFullscreenPopup",
-					       &our_info, 0);
+		g_type = g_type_register_static (GTK_TYPE_WINDOW,
+						 "EphyFullscreenPopup",
+						 &our_info, 0);
+		EphyFullscreenPopupPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyFullscreenPopupPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;

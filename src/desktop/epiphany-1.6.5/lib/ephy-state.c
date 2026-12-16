@@ -34,8 +34,8 @@
 #include <gtk/gtkexpander.h>
 
 #define EPHY_STATES_XML_FILE	"states.xml"
-#define EPHY_STATES_XML_ROOT    "ephy_states"
-#define EPHY_STATES_XML_VERSION "1.0"
+#define EPHY_STATES_XML_ROOT    (BAD_CAST "ephy_states")
+#define EPHY_STATES_XML_VERSION (BAD_CAST "1.0")
 
 enum
 {
@@ -63,7 +63,7 @@ ephy_states_save (void)
                                      NULL);
 
 	ephy_node_db_write_to_xml_safe
-		(states_db, xml_file,
+		(states_db, BAD_CAST xml_file,
 		 EPHY_STATES_XML_ROOT,
 		 EPHY_STATES_XML_VERSION,
 		 NULL, /* comment */
@@ -78,7 +78,7 @@ find_by_name (const char *name)
 {
 	EphyNode *result = NULL;
 	GPtrArray *children;
-	int i;
+	guint i;
 
 	children = ephy_node_get_children (states);
 	for (i = 0; i < children->len; i++)
@@ -104,11 +104,10 @@ ensure_states (void)
 {
 	if (states == NULL)
 	{
-		volatile GType flags_type; /* work around gcc's optimiser */
 		char *xml_file;
 
 		/* make sure the type is known when we read the db */
-		flags_type = EPHY_TYPE_STATE_WINDOW_FLAGS;
+		g_type_ensure (EPHY_TYPE_STATE_WINDOW_FLAGS);
 
 		xml_file = g_build_filename (ephy_dot_dir (),
 					     EPHY_STATES_XML_FILE,

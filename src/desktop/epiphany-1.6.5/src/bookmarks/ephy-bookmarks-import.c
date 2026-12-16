@@ -901,8 +901,7 @@ parse_rdf_item (EphyBookmarks *bookmarks,
 	xmlFree (title);
 	xmlFree (link);
 
-	g_list_foreach (subjects, (GFunc)xmlFree, NULL);
-	g_list_free (subjects);
+	g_list_free_full (subjects, (GDestroyNotify) xmlFree);
 }
 
 gboolean

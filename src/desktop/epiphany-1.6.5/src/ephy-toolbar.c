@@ -58,7 +58,8 @@ enum
 	LAST_ACTION
 };
 
-#define EPHY_TOOLBAR_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_TOOLBAR, EphyToolbarPrivate))
+static gint EphyToolbarPrivate_offset;
+#define EPHY_TOOLBAR_GET_PRIVATE(object) ((EphyToolbarPrivate *) G_STRUCT_MEMBER_P ((object), EphyToolbarPrivate_offset))
 
 struct _EphyToolbarPrivate
 {
@@ -624,8 +625,8 @@ ephy_toolbar_hide (GtkWidget *widget)
 }
 
 static void
-ephy_toolbar_init (EphyToolbar *toolbar)
-{
+ephy_toolbar_init (GTypeInstance *instance, gpointer g_class){
+	EphyToolbar *toolbar = (EphyToolbar *) instance;
 	toolbar->priv = EPHY_TOOLBAR_GET_PRIVATE (toolbar);
 }
 
@@ -725,8 +726,8 @@ ephy_toolbar_set_property (GObject *object,
 }
 
 static void
-ephy_toolbar_class_init (EphyToolbarClass *klass)
-{
+ephy_toolbar_class_init (gpointer g_class, gpointer class_data){
+	EphyToolbarClass *klass = (EphyToolbarClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
@@ -783,27 +784,29 @@ ephy_toolbar_class_init (EphyToolbarClass *klass)
 							      G_PARAM_WRITABLE |
 							      G_PARAM_CONSTRUCT_ONLY));
 
-	g_type_class_add_private (object_class, sizeof(EphyToolbarPrivate));
+	if (EphyToolbarPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyToolbarPrivate_offset);
 }
 
 GType
 ephy_toolbar_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyToolbarClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) ephy_toolbar_class_init,
+			ephy_toolbar_class_init,
 			NULL,
 			NULL, /* class_data */
 			sizeof (EphyToolbar),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) ephy_toolbar_init
+			ephy_toolbar_init,
+			NULL /* value_table */
 		};
 		static const GInterfaceInfo link_info = 
 		{
@@ -811,13 +814,16 @@ ephy_toolbar_get_type (void)
 			NULL,
 			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (EGG_TYPE_EDITABLE_TOOLBAR,
-					       "EphyToolbar",
-					       &our_info, 0);
-		g_type_add_interface_static (type,
+		g_type = g_type_register_static (EGG_TYPE_EDITABLE_TOOLBAR,
+						 "EphyToolbar",
+						 &our_info, 0);
+		EphyToolbarPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyToolbarPrivate));
+		g_type_add_interface_static (g_type,
 					     EPHY_TYPE_LINK,
 					     &link_info);
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;

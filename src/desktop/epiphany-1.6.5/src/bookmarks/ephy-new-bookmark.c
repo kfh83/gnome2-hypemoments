@@ -42,8 +42,8 @@
 #include <glib/gi18n.h>
 #include <string.h>
 
-static void ephy_new_bookmark_class_init (EphyNewBookmarkClass *klass);
-static void ephy_new_bookmark_init (EphyNewBookmark *editor);
+static void ephy_new_bookmark_class_init (gpointer g_class, gpointer class_data);
+static void ephy_new_bookmark_init (GTypeInstance *instance, gpointer g_class);
 static void ephy_new_bookmark_finalize (GObject *object);
 static void ephy_new_bookmark_set_property (GObject *object,
 		                                guint prop_id,
@@ -56,7 +56,8 @@ static void ephy_new_bookmark_get_property (GObject *object,
 
 #define DATA_KEY	"EphyNode"
 
-#define EPHY_NEW_BOOKMARK_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_NEW_BOOKMARK, EphyNewBookmarkPrivate))
+static gint EphyNewBookmarkPrivate_offset;
+#define EPHY_NEW_BOOKMARK_GET_PRIVATE(object) ((EphyNewBookmarkPrivate *) G_STRUCT_MEMBER_P ((object), EphyNewBookmarkPrivate_offset))
 
 enum
 {
@@ -86,34 +87,38 @@ static GObjectClass *parent_class = NULL;
 GType
 ephy_new_bookmark_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyNewBookmarkClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) ephy_new_bookmark_class_init,
+			ephy_new_bookmark_class_init,
 			NULL,
 			NULL,
 			sizeof (EphyNewBookmark),
 			0,
-			(GInstanceInitFunc) ephy_new_bookmark_init
+			ephy_new_bookmark_init,
+			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (GTK_TYPE_DIALOG,
-					       "EphyNewBookmark",
-					       &our_info, 0);
+		g_type = g_type_register_static (GTK_TYPE_DIALOG,
+						 "EphyNewBookmark",
+						 &our_info, 0);
+		EphyNewBookmarkPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyNewBookmarkPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
 }
 
 static void
-ephy_new_bookmark_class_init (EphyNewBookmarkClass *klass)
-{
+ephy_new_bookmark_class_init (gpointer g_class, gpointer class_data){
+	EphyNewBookmarkClass *klass = (EphyNewBookmarkClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -138,7 +143,8 @@ ephy_new_bookmark_class_init (EphyNewBookmarkClass *klass)
 							      "",
 							      G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY));
 
-	g_type_class_add_private (object_class, sizeof(EphyNewBookmarkPrivate));
+	if (EphyNewBookmarkPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyNewBookmarkPrivate_offset);
 }
 
 static void
@@ -455,8 +461,8 @@ ephy_new_bookmark_get_property (GObject *object,
 }
 
 static void
-ephy_new_bookmark_init (EphyNewBookmark *editor)
-{
+ephy_new_bookmark_init (GTypeInstance *instance, gpointer g_class){
+	EphyNewBookmark *editor = (EphyNewBookmark *) instance;
 	editor->priv = EPHY_NEW_BOOKMARK_GET_PRIVATE (editor);
 }
 

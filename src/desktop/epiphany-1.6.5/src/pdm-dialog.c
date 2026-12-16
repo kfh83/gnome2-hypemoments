@@ -69,7 +69,8 @@ struct PdmActionInfo
 	gboolean delete_row_on_remove;
 };
 
-#define EPHY_PDM_DIALOG_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_PDM_DIALOG, PdmDialogPrivate))
+static gint PdmDialogPrivate_offset;
+#define EPHY_PDM_DIALOG_GET_PRIVATE(object) ((PdmDialogPrivate *) G_STRUCT_MEMBER_P ((object), PdmDialogPrivate_offset))
 
 struct PdmDialogPrivate
 {
@@ -116,11 +117,11 @@ EphyDialogProperty properties [] =
 	{ "passwords_treeview",		NULL, PT_NORMAL, 0 },
 	{ "passwords_remove_button",	NULL, PT_NORMAL, 0 },
 
-	{ NULL }
+	{ NULL, NULL, 0, 0 }
 };
 
-static void pdm_dialog_class_init	(PdmDialogClass *klass);
-static void pdm_dialog_init		(PdmDialog *dialog);
+static void pdm_dialog_class_init	(gpointer g_class, gpointer class_data);
+static void pdm_dialog_init		(GTypeInstance *instance, gpointer g_class);
 static void pdm_dialog_finalize		(GObject *object);
 
 /* Glade callbacks */
@@ -141,41 +142,46 @@ static GObjectClass *parent_class = NULL;
 GType 
 pdm_dialog_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (PdmDialogClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) pdm_dialog_class_init,
+			pdm_dialog_class_init,
 			NULL,
 			NULL, /* class_data */
 			sizeof (PdmDialog),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) pdm_dialog_init
+			pdm_dialog_init,
+			NULL /* value_table */
 		};
+		GType g_type;
 
-		type = g_type_register_static (EPHY_TYPE_DIALOG,
-					       "PdmDialog",
-					       &our_info, 0);
+		g_type = g_type_register_static (EPHY_TYPE_DIALOG,
+						 "PdmDialog",
+						 &our_info, 0);
+		PdmDialogPrivate_offset = g_type_add_instance_private (g_type, sizeof (PdmDialogPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
 }
 
 static void
-pdm_dialog_class_init (PdmDialogClass *klass)
-{
+pdm_dialog_class_init (gpointer g_class, gpointer class_data){
+	PdmDialogClass *klass = (PdmDialogClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
 
 	object_class->finalize = pdm_dialog_finalize;
 
-	g_type_class_add_private (object_class, sizeof(PdmDialogPrivate));
+	if (PdmDialogPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &PdmDialogPrivate_offset);
 }
 
 static void
@@ -290,8 +296,7 @@ pdm_cmd_delete_selection (PdmActionInfo *action)
 		gtk_tree_path_free (path);
 	}
 
-	g_list_foreach (llist, (GFunc)gtk_tree_path_free, NULL);
-	g_list_free (llist);
+	g_list_free_full (llist, (GDestroyNotify) gtk_tree_path_free);
 	g_list_free (rlist);
 
 	/* Selection */
@@ -798,8 +803,8 @@ sync_notebook_tab (GtkWidget *notebook,
 }
 
 static void
-pdm_dialog_init (PdmDialog *dialog)
-{
+pdm_dialog_init (GTypeInstance *instance, gpointer g_class){
+	PdmDialog *dialog = (PdmDialog *) instance;
 	PdmActionInfo *cookies, *passwords;
 	GtkWidget *notebook, *window;
 
@@ -977,11 +982,19 @@ show_cookies_properties (PdmDialog *dialog,
 	}
 	else
 	{
+		time_t expires = (time_t) info->expires;
 		struct tm t;
 		char s[128];
 		const char *fmt_hack = "%c";
-		strftime (s, sizeof(s), fmt_hack, localtime_r (&info->expires, &t));
-		str = g_locale_to_utf8 (s, -1, NULL, NULL, NULL);
+		if (localtime_r (&expires, &t) != NULL)
+		{
+			strftime (s, sizeof (s), fmt_hack, &t);
+			str = g_locale_to_utf8 (s, -1, NULL, NULL, NULL);
+		}
+		else
+		{
+			str = NULL;
+		}
 	}
 	label = gtk_label_new (str);
 	g_free (str);
@@ -1029,8 +1042,7 @@ pdm_dialog_cookies_properties_button_clicked_cb (GtkWidget *button,
 
 	g_value_unset (&val);
 
-	g_list_foreach (l, (GFunc)gtk_tree_path_free, NULL);
-	g_list_free (l);
+	g_list_free_full (l, (GDestroyNotify) gtk_tree_path_free);
 }
 
 void

@@ -36,7 +36,8 @@
 #include <gtk/gtkmenuitem.h>
 #include <string.h>
 
-#define EPHY_BOOKMARKS_MENU_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_BOOKMARKS_MENU, EphyBookmarksMenuPrivate))
+static gint EphyBookmarksMenuPrivate_offset;
+#define EPHY_BOOKMARKS_MENU_GET_PRIVATE(object) ((EphyBookmarksMenuPrivate *) G_STRUCT_MEMBER_P ((object), EphyBookmarksMenuPrivate_offset))
 
 struct _EphyBookmarksMenuPrivate
 {
@@ -58,15 +59,15 @@ struct _EphyBookmarksMenuPrivate
 
 /* this %x is bookmark node id */
 #define BMK_VERB_FORMAT		"Bmk%x"
-#define BMK_VERB_FORMAT_LENGTH	strlen (BMK_VERB_FORMAT) + MAXLEN + 1
+#define BMK_VERB_FORMAT_LENGTH	(sizeof (BMK_VERB_FORMAT) - 1 + MAXLEN + 1)
 
 /* first %x is bookmark node id, second %x is g_str_hash of path */
 #define BMK_NAME_FORMAT		"Bmk%x%x"
-#define	BMK_NAME_FORMAT_LENGTH	strlen (BMK_NAME_FORMAT) + 2 * MAXLEN + 1
+#define	BMK_NAME_FORMAT_LENGTH	(sizeof (BMK_NAME_FORMAT) - 1 + 2 * MAXLEN + 1)
 
 /* first %x is g_str_hash of folder name, 2nd %x is g_str_hash of path */
 #define FOLDER_VERB_FORMAT		"Fld%x%x"
-#define FOLDER_VERB_FORMAT_LENGTH	strlen (FOLDER_VERB_FORMAT) + 2 * MAXLEN + 1
+#define FOLDER_VERB_FORMAT_LENGTH	(sizeof (FOLDER_VERB_FORMAT) - 1 + 2 * MAXLEN + 1)
 
 #define BMK_ACCEL_PATH_PREFIX "<Actions>/BmkActions/"
 
@@ -81,29 +82,30 @@ enum
 	PROP_UI_MANAGER
 };
 
-static void ephy_bookmarks_menu_class_init (EphyBookmarksMenuClass *klass);
-static void ephy_bookmarks_menu_init	   (EphyBookmarksMenu *menu);
+static void ephy_bookmarks_menu_class_init (gpointer g_class, gpointer class_data);
+static void ephy_bookmarks_menu_init	   (GTypeInstance *instance, gpointer g_class);
 
 static GObjectClass *parent_class = NULL;
 
 GType
 ephy_bookmarks_menu_get_type (void)
 {
-        static GType type = 0;
+        static gsize type = 0;
 
-        if (G_UNLIKELY (type == 0))
+        if (g_once_init_enter (&type))
         {
                 static const GTypeInfo our_info =
                 {
                         sizeof (EphyBookmarksMenuClass),
                         NULL, /* base_init */
                         NULL, /* base_finalize */
-                        (GClassInitFunc) ephy_bookmarks_menu_class_init,
+                        ephy_bookmarks_menu_class_init,
                         NULL,
                         NULL, /* class_data */
                         sizeof (EphyBookmarksMenu),
                         0, /* n_preallocs */
-                        (GInstanceInitFunc) ephy_bookmarks_menu_init
+                        ephy_bookmarks_menu_init,
+                        NULL /* value_table */
                 };
 		static const GInterfaceInfo link_info = 
 		{
@@ -111,13 +113,16 @@ ephy_bookmarks_menu_get_type (void)
 			NULL,
 			NULL
 		};
+                GType g_type;
 
-                type = g_type_register_static (G_TYPE_OBJECT,
-					       "EphyBookmarksMenu",
-					       &our_info, 0);
-		g_type_add_interface_static (type,
+                g_type = g_type_register_static (G_TYPE_OBJECT,
+						 "EphyBookmarksMenu",
+						 &our_info, 0);
+		EphyBookmarksMenuPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyBookmarksMenuPrivate));
+		g_type_add_interface_static (g_type,
 					     EPHY_TYPE_LINK,
 					     &link_info);
+		g_once_init_leave (&type, g_type);
         }
 
         return type;
@@ -192,7 +197,7 @@ add_action_for_bookmark (EphyBookmarksMenu *menu,
 {
 	GtkAction *action;
 	char verb[BMK_VERB_FORMAT_LENGTH];
-	char apath[strlen (BMK_ACCEL_PATH_PREFIX) + BMK_VERB_FORMAT_LENGTH];
+	char apath[sizeof (BMK_ACCEL_PATH_PREFIX) - 1 + BMK_VERB_FORMAT_LENGTH];
 	guint id;
 
 	g_return_if_fail (bmk != NULL);
@@ -218,7 +223,7 @@ ensure_bookmark_actions (EphyBookmarksMenu *menu)
 {
 	EphyNode *bookmarks, *bmk;
 	GPtrArray *children;
-	int i;
+	guint i;
 
 	if (menu->priv->bmk_actions != NULL) return;
 
@@ -318,7 +323,7 @@ create_menu (EphyBookmarksMenu *menu,
 	EphyBookmarksMenuPrivate *p = menu->priv;
 	GList *node_list = NULL, *l;
 	guint phash;
-	int i;
+	guint i;
 
 	phash = g_str_hash (path);
 
@@ -357,7 +362,7 @@ create_submenu (EphyBookmarksMenu *menu,
 	EphyBookmarksMenuPrivate *p = menu->priv;
 	GtkAction *action;
 	char verb[FOLDER_VERB_FORMAT_LENGTH];
-	char apath[strlen (FOLDER_ACCEL_PATH_PREFIX) + FOLDER_VERB_FORMAT_LENGTH];
+	char apath[sizeof (FOLDER_ACCEL_PATH_PREFIX) - 1 + FOLDER_VERB_FORMAT_LENGTH];
 	const char *title;
 	char *folder;
 	char **folders;
@@ -429,7 +434,7 @@ ephy_bookmarks_menu_rebuild (EphyBookmarksMenu *menu)
 	GPtrArray *children;
 	GList *node_list = NULL, *l;
 	char *path;
-	int i;
+	guint i;
 
 	if (menu->priv->needs_update == FALSE)
 	{
@@ -681,8 +686,8 @@ activate_cb (GtkAction *action,
 }
 
 static void
-ephy_bookmarks_menu_init (EphyBookmarksMenu *menu)
-{
+ephy_bookmarks_menu_init (GTypeInstance *instance, gpointer g_class){
+	EphyBookmarksMenu *menu = (EphyBookmarksMenu *) instance;
 	menu->priv = EPHY_BOOKMARKS_MENU_GET_PRIVATE (menu);
 }
 
@@ -768,8 +773,8 @@ ephy_bookmarks_menu_finalize (GObject *o)
 }
 
 static void
-ephy_bookmarks_menu_class_init (EphyBookmarksMenuClass *klass)
-{
+ephy_bookmarks_menu_class_init (gpointer g_class, gpointer class_data){
+	EphyBookmarksMenuClass *klass = (EphyBookmarksMenuClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -797,7 +802,8 @@ ephy_bookmarks_menu_class_init (EphyBookmarksMenuClass *klass)
                                                               G_PARAM_WRITABLE |
 							      G_PARAM_CONSTRUCT_ONLY));
 
-	g_type_class_add_private (object_class, sizeof (EphyBookmarksMenuPrivate));
+	if (EphyBookmarksMenuPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyBookmarksMenuPrivate_offset);
 }
 
 EphyBookmarksMenu *

@@ -34,8 +34,8 @@
 #include <glib/gi18n.h>
 #include <libgnomevfs/gnome-vfs-uri.h>
 
-#define EPHY_HISTORY_XML_ROOT	 "ephy_history"
-#define EPHY_HISTORY_XML_VERSION "1.0"
+#define EPHY_HISTORY_XML_ROOT	 (const xmlChar *) "ephy_history"
+#define EPHY_HISTORY_XML_VERSION (const xmlChar *) "1.0"
 
 /* how often to save the history, in milliseconds */
 #define HISTORY_SAVE_INTERVAL (5 * 60 * 1000)
@@ -43,7 +43,8 @@
 /* if you change this remember to change also the user interface description */
 #define HISTORY_PAGE_OBSOLETE_DAYS 10
 
-#define EPHY_HISTORY_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_HISTORY, EphyHistoryPrivate))
+static gint EphyHistoryPrivate_offset;
+#define EPHY_HISTORY_GET_PRIVATE(object) ((EphyHistoryPrivate *) G_STRUCT_MEMBER_P ((object), EphyHistoryPrivate_offset))
 
 struct _EphyHistoryPrivate
 {
@@ -77,8 +78,8 @@ enum
 
 static guint signals[LAST_SIGNAL] = { 0 };
 
-static void ephy_history_class_init	(EphyHistoryClass *klass);
-static void ephy_history_init		(EphyHistory *history);
+static void ephy_history_class_init	(gpointer g_class, gpointer class_data);
+static void ephy_history_init		(GTypeInstance *instance, gpointer g_class);
 static void ephy_history_finalize	(GObject *object);
 
 static GObjectClass *parent_class = NULL;
@@ -86,29 +87,32 @@ static GObjectClass *parent_class = NULL;
 GType
 ephy_history_get_type (void)
 {
-        static GType type = 0;
+        static gsize type = 0;
 
-        if (G_UNLIKELY (type == 0))
+        if (g_once_init_enter (&type))
         {
                 static const GTypeInfo our_info =
                 {
                         sizeof (EphyHistoryClass),
                         NULL, /* base_init */
                         NULL, /* base_finalize */
-                        (GClassInitFunc) ephy_history_class_init,
+                        ephy_history_class_init,
                         NULL,
                         NULL, /* class_data */
                         sizeof (EphyHistory),
                         0, /* n_preallocs */
-                        (GInstanceInitFunc) ephy_history_init
+                        ephy_history_init,
+                        NULL /* value_table */
                 };
 
-                type = g_type_register_static (G_TYPE_OBJECT,
-					       "EphyHistory",
-					       &our_info, 0);
+                GType gtype = g_type_register_static (G_TYPE_OBJECT,
+						      "EphyHistory",
+						      &our_info, 0);
+		EphyHistoryPrivate_offset = g_type_add_instance_private (gtype, sizeof (EphyHistoryPrivate));
+                g_once_init_leave (&type, gtype);
         }
 
-        return type;
+        return (GType) type;
 }
 
 static void
@@ -160,8 +164,8 @@ ephy_history_get_property (GObject *object,
 }
 
 static void
-ephy_history_class_init (EphyHistoryClass *klass)
-{
+ephy_history_class_init (gpointer g_class, gpointer class_data){
+	EphyHistoryClass *klass = (EphyHistoryClass *) g_class;
         GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
         parent_class = g_type_class_peek_parent (klass);
@@ -211,7 +215,8 @@ ephy_history_class_init (EphyHistoryClass *klass)
 			      G_TYPE_STRING,
 			      G_TYPE_STRING);
 
-	g_type_class_add_private (object_class, sizeof (EphyHistoryPrivate));
+	if (EphyHistoryPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyHistoryPrivate_offset);
 }
 
 static gboolean
@@ -224,7 +229,7 @@ page_is_obsolete (EphyNode *node, GDate *now)
 		(node, EPHY_NODE_PAGE_PROP_LAST_VISIT);
 
         g_date_clear (&date, 1);
-        g_date_set_time (&date, last_visit);
+        g_date_set_time_t (&date, last_visit);
 
 	return (g_date_days_between (&date, now) >=
 		HISTORY_PAGE_OBSOLETE_DAYS);
@@ -235,12 +240,12 @@ remove_obsolete_pages (EphyHistory *eb)
 {
 	GPtrArray *children;
 	int i;
-	GTime now;
+	time_t now;
 	GDate current_date;
 
 	now = time (NULL);
         g_date_clear (&current_date, 1);
-        g_date_set_time (&current_date, time (NULL));
+        g_date_set_time_t (&current_date, now);
 
 	children = ephy_node_get_children (eb->priv->pages);
 	for (i = (int) children->len - 1; i >= 0; i--)
@@ -270,7 +275,7 @@ ephy_history_save (EphyHistory *eb)
 	LOG ("Saving history db");
 
 	ret = ephy_node_db_write_to_xml_safe
-		(eb->priv->db, eb->priv->xml_file,
+		(eb->priv->db, BAD_CAST eb->priv->xml_file,
 		 EPHY_HISTORY_XML_ROOT,
 		 EPHY_HISTORY_XML_VERSION,
 		 NULL, /* comment */
@@ -365,7 +370,8 @@ static void
 update_host_on_child_remove (EphyNode *node)
 {
 	GPtrArray *children;
-	int i, host_last_visit, new_host_last_visit = 0;
+	guint i;
+	int host_last_visit, new_host_last_visit = 0;
 
 	host_last_visit = ephy_node_get_property_int
 			(node, EPHY_NODE_PAGE_PROP_LAST_VISIT);
@@ -403,7 +409,7 @@ static gboolean
 update_hosts (EphyHistory *eh)
 {
 	GPtrArray *children;
-	int i;
+	guint i;
 	GList *empty = NULL;
 
 	children = ephy_node_get_children (eh->priv->hosts);
@@ -426,8 +432,7 @@ update_hosts (EphyHistory *eh)
 		}
 	}
 
-	g_list_foreach (empty, (GFunc)ephy_node_unref, NULL);
-	g_list_free (empty);
+	g_list_free_full (empty, (GDestroyNotify) ephy_node_unref);
 
 	eh->priv->update_hosts_idle = 0;
 
@@ -493,8 +498,8 @@ disable_history_notifier (GConfClient *client,
 }
 
 static void
-ephy_history_init (EphyHistory *eb)
-{
+ephy_history_init (GTypeInstance *instance, gpointer g_class){
+	EphyHistory *eb = (EphyHistory *) instance;
 	GValue value = { 0, };
 	EphyNodeDb *db;
 
@@ -624,7 +629,7 @@ ephy_history_new (void)
 static void
 ephy_history_host_visited (EphyHistory *eh,
 			   EphyNode *host,
-			   GTime now)
+			   time_t now)
 {
 	GValue value = { 0, };
 	int visits;
@@ -669,7 +674,7 @@ ephy_history_get_host (EphyHistory *eh, const char *url)
 	GList *host_locations = NULL, *l;
 	GValue value = { 0, };
 	const char *scheme = NULL;
-	GTime now;
+	time_t now;
 
 	g_return_val_if_fail (url != NULL, NULL);
 
@@ -773,8 +778,7 @@ ephy_history_get_host (EphyHistory *eh, const char *url)
 		gnome_vfs_uri_unref (vfs_uri);
 	}
 
-	g_list_foreach (host_locations, (GFunc)g_free, NULL);
-	g_list_free (host_locations);
+	g_list_free_full (host_locations, (GDestroyNotify) g_free);
 
 	return host;
 }
@@ -783,7 +787,7 @@ static void
 ephy_history_visited (EphyHistory *eh, EphyNode *node)
 {
 	GValue value = { 0, };
-	GTime now;
+	time_t now;
 	int visits;
 	const char *url;
 	int host_id;

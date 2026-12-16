@@ -340,26 +340,40 @@ mozilla_notifier_transform_string (GConfValue *gcvalue,
 	return TRUE;
 }
 
-static const PrefData notifier_entries[] =
+typedef struct
+{
+	const char *gconf_key;
+	const char *mozilla_pref;
+	PrefValueTransformFunc func;
+	gpointer user_data;
+} PrefEntry;
+
+static const PrefEntry notifier_entries[] =
 {
 	{ CONF_BROWSE_WITH_CARET,
 	  "accessibility.browsewithcaret",
-	  mozilla_notifier_transform_bool },
+	  mozilla_notifier_transform_bool,
+	  NULL },
 	{ CONF_NETWORK_CACHE_SIZE,
 	  "browser.cache.disk.capacity",
-	  transform_cache_size },
+	  transform_cache_size,
+	  NULL },
 	{ CONF_RENDERING_USE_OWN_COLORS,
 	  "browser.display.use_document_colors",
-	  mozilla_notifier_transform_bool_invert },
+	  mozilla_notifier_transform_bool_invert,
+	  NULL },
 	{ CONF_RENDERING_USE_OWN_FONTS,
 	  "browser.display.use_document_fonts",
-	  transform_use_own_fonts },
+	  transform_use_own_fonts,
+	  NULL },
 	{ CONF_SECURITY_ALLOW_POPUPS,
 	  "dom.disable_open_during_load",
-	  mozilla_notifier_transform_bool_invert },
+	  mozilla_notifier_transform_bool_invert,
+	  NULL },
 	{ CONF_RENDERING_LANGUAGE,
 	  "intl.accept_languages",
-	  transform_accept_languages_list },
+	  transform_accept_languages_list,
+	  NULL },
 	{ CONF_LANGUAGE_DEFAULT_ENCODING,
 	  "intl.charset.default",
 	  transform_encoding,
@@ -370,46 +384,60 @@ static const PrefData notifier_entries[] =
 	  GINT_TO_POINTER (TRUE) },
 	{ CONF_SECURITY_JAVA_ENABLED,
 	  "security.enable_java",
-	  mozilla_notifier_transform_bool },
+	  mozilla_notifier_transform_bool,
+	  NULL },
 	{ CONF_SECURITY_JAVASCRIPT_ENABLED,
 	  "javascript.enabled",
-	  mozilla_notifier_transform_bool },
+	  mozilla_notifier_transform_bool,
+	  NULL },
 	{ CONF_NETWORK_PROXY_AUTO_URL,
 	  "network.proxy.autoconfig_url",
-	  mozilla_notifier_transform_string },
+	  mozilla_notifier_transform_string,
+	  NULL },
 	{ CONF_NETWORK_HTTP_PROXY,
 	  "network.proxy.http",
-	  mozilla_notifier_transform_string },
+	  mozilla_notifier_transform_string,
+	  NULL },
 	{ CONF_NETWORK_HTTP_PROXY_PORT,
 	  "network.proxy.http_port",
-	  mozilla_notifier_transform_int },
+	  mozilla_notifier_transform_int,
+	  NULL },
 	{ CONF_NETWORK_FTP_PROXY,
 	  "network.proxy.ftp",
-	  mozilla_notifier_transform_string },
+	  mozilla_notifier_transform_string,
+	  NULL },
 	{ CONF_NETWORK_FTP_PROXY_PORT,
 	  "network.proxy.ftp_port",
-	  mozilla_notifier_transform_int },
+	  mozilla_notifier_transform_int,
+	  NULL },
 	{ CONF_NETWORK_SSL_PROXY,
 	  "network.proxy.ssl",
-	  mozilla_notifier_transform_string },
+	  mozilla_notifier_transform_string,
+	  NULL },
 	{ CONF_NETWORK_SSL_PROXY_PORT,
 	  "network.proxy.ssl_port",
-	  mozilla_notifier_transform_int },
+	  mozilla_notifier_transform_int,
+	  NULL },
 	{ CONF_NETWORK_SOCKS_PROXY,
 	  "network.proxy.socks",
-	  mozilla_notifier_transform_string },
+	  mozilla_notifier_transform_string,
+	  NULL },
 	{ CONF_NETWORK_SOCKS_PROXY_PORT,
 	  "network.proxy.socks_port",
-	  mozilla_notifier_transform_int },
+	  mozilla_notifier_transform_int,
+	  NULL },
 	{ CONF_NETWORK_PROXY_IGNORE_HOSTS,
 	  "network.proxy.no_proxies_on",
-	  transform_proxy_ignore_list },
+	  transform_proxy_ignore_list,
+	  NULL },
 	{ CONF_NETWORK_PROXY_MODE,
 	  "network.proxy.type",
-	  transform_proxy_mode },
+	  transform_proxy_mode,
+	  NULL },
 	{ CONF_SECURITY_COOKIES_ACCEPT,
 	  "network.cookie.cookieBehavior",
-	  transform_cookies_accept_mode },
+	  transform_cookies_accept_mode,
+	  NULL },
 };
 
 gboolean
@@ -455,7 +483,7 @@ notify_cb (GConfClient *client,
 	   PrefData *data)
 {
 	GConfValue *gcvalue;
-	GValue value = { 0, };
+	GValue value = G_VALUE_INIT;
 
 	g_return_if_fail (entry != NULL);
 	g_return_if_fail (data != NULL);
@@ -633,7 +661,7 @@ mozilla_notifiers_init (void)
 	{
 		const char *code = font_languages[i].code;
 		guint k;
-		char *types [] = { "variable", "monospace" };
+		const char *types [] = { "variable", "monospace" };
 		char key[255], pref[255];
 #ifdef MIGRATE_PIXEL_SIZE
 		char old_key[255];
@@ -736,6 +764,5 @@ mozilla_notifiers_shutdown (void)
 	eel_gconf_monitor_remove ("/system/proxy");
 	eel_gconf_monitor_remove ("/system/http_proxy");
 
-	g_list_foreach (notifiers, (GFunc) remove_notification, NULL);
-	g_list_free (notifiers);
+	g_list_free_full (notifiers, (GDestroyNotify) remove_notification);
 }

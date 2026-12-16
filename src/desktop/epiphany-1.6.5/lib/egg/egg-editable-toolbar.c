@@ -41,8 +41,8 @@
 #include <glib/gi18n.h>
 #include <string.h>
 
-static void egg_editable_toolbar_class_init	(EggEditableToolbarClass *klass);
-static void egg_editable_toolbar_init		(EggEditableToolbar *t);
+static void egg_editable_toolbar_class_init	(gpointer g_class, gpointer class_data);
+static void egg_editable_toolbar_init		(GTypeInstance *instance, gpointer g_class);
 static void egg_editable_toolbar_finalize	(GObject *object);
 
 #define MIN_TOOLBAR_HEIGHT 20
@@ -69,7 +69,8 @@ static guint egg_editable_toolbar_signals[LAST_SIGNAL] = { 0 };
 
 static GObjectClass *parent_class = NULL;
 
-#define EGG_EDITABLE_TOOLBAR_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EGG_TYPE_EDITABLE_TOOLBAR, EggEditableToolbarPrivate))
+static gint EggEditableToolbarPrivate_offset;
+#define EGG_EDITABLE_TOOLBAR_GET_PRIVATE(object) ((EggEditableToolbarPrivate *) G_STRUCT_MEMBER_P ((object), EggEditableToolbarPrivate_offset))
 
 struct _EggEditableToolbarPrivate
 {
@@ -87,25 +88,29 @@ struct _EggEditableToolbarPrivate
 GType
 egg_editable_toolbar_get_type (void)
 {
-  static GType type = 0;
+  static gsize type = 0;
 
-  if (G_UNLIKELY (type == 0))
+  if (g_once_init_enter (&type))
     {
       static const GTypeInfo our_info = {
 	sizeof (EggEditableToolbarClass),
 	NULL,			/* base_init */
 	NULL,			/* base_finalize */
-	(GClassInitFunc) egg_editable_toolbar_class_init,
+	egg_editable_toolbar_class_init,
 	NULL,
 	NULL,			/* class_data */
 	sizeof (EggEditableToolbar),
 	0,			/* n_preallocs */
-	(GInstanceInitFunc) egg_editable_toolbar_init
+	egg_editable_toolbar_init,
+	NULL			/* value_table */
       };
+      GType g_type;
 
-      type = g_type_register_static (GTK_TYPE_VBOX,
-				     "EggEditableToolbar",
-				     &our_info, 0);
+      g_type = g_type_register_static (GTK_TYPE_VBOX,
+				       "EggEditableToolbar",
+				       &our_info, 0);
+      EggEditableToolbarPrivate_offset = g_type_add_instance_private (g_type, sizeof (EggEditableToolbarPrivate));
+      g_once_init_leave (&type, g_type);
     }
 
   return type;
@@ -992,8 +997,7 @@ egg_editable_toolbar_deconstruct (EggEditableToolbar *toolbar)
     }
 
   children = gtk_container_get_children (GTK_CONTAINER (toolbar));
-  g_list_foreach (children, (GFunc) gtk_widget_destroy, NULL);
-  g_list_free (children);
+  g_list_free_full (children, (GDestroyNotify) gtk_widget_destroy);
 }
 
 void
@@ -1084,8 +1088,8 @@ egg_editable_toolbar_get_property (GObject    *object,
 }
 
 static void
-egg_editable_toolbar_class_init (EggEditableToolbarClass *klass)
-{
+egg_editable_toolbar_class_init (gpointer g_class, gpointer class_data){
+	EggEditableToolbarClass *klass = (EggEditableToolbarClass *) g_class;
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
   parent_class = g_type_class_peek_parent (klass);
@@ -1117,12 +1121,13 @@ egg_editable_toolbar_class_init (EggEditableToolbarClass *klass)
 							EGG_TYPE_TOOLBARS_MODEL,
 							G_PARAM_READWRITE));
 
-  g_type_class_add_private (object_class, sizeof (EggEditableToolbarPrivate));
+  if (EggEditableToolbarPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EggEditableToolbarPrivate_offset);
 }
 
 static void
-egg_editable_toolbar_init (EggEditableToolbar *t)
-{
+egg_editable_toolbar_init (GTypeInstance *instance, gpointer g_class){
+	EggEditableToolbar *t = (EggEditableToolbar *) instance;
   t->priv = EGG_EDITABLE_TOOLBAR_GET_PRIVATE (t);
 }
 

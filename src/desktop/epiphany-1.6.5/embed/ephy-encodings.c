@@ -30,7 +30,8 @@
 #include <glib/gi18n.h>
 #include <string.h>
 
-#define EPHY_ENCODINGS_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_ENCODINGS, EphyEncodingsPrivate))
+static gint EphyEncodingsPrivate_offset;
+#define EPHY_ENCODINGS_GET_PRIVATE(object) ((EphyEncodingsPrivate *) G_STRUCT_MEMBER_P ((object), EphyEncodingsPrivate_offset))
 
 struct _EphyEncodingsPrivate
 {
@@ -183,37 +184,40 @@ enum
 #define RECENT_KEY	"/apps/epiphany/general/recent_encodings"
 #define RECENT_MAX	4
 
-static void ephy_encodings_class_init	(EphyEncodingsClass *klass);
-static void ephy_encodings_init		(EphyEncodings *ma);
+static void ephy_encodings_class_init	(gpointer g_class, gpointer class_data);
+static void ephy_encodings_init		(GTypeInstance *instance, gpointer g_class);
 
 static GObjectClass *parent_class = NULL;
 
 GType
 ephy_encodings_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyEncodingsClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) ephy_encodings_class_init,
+			ephy_encodings_class_init,
 			NULL,
 			NULL,
 			sizeof (EphyEncodings),
 			0,
-			(GInstanceInitFunc) ephy_encodings_init
+			ephy_encodings_init,
+			NULL
 		};
 
-		type = g_type_register_static (G_TYPE_OBJECT,
-					       "EphyEncodings",
-					        &our_info, 0);
+		GType gtype = g_type_register_static (G_TYPE_OBJECT,
+						      "EphyEncodings",
+						      &our_info, 0);
+		EphyEncodingsPrivate_offset = g_type_add_instance_private (gtype, sizeof (EphyEncodingsPrivate));
+		g_once_init_leave (&type, gtype);
 	}
 
-	return type;
+	return (GType) type;
 }
 
 static void
@@ -227,8 +231,7 @@ ephy_encodings_finalize (GObject *object)
 	ephy_node_unref (encodings->priv->detectors);
 	ephy_node_unref (encodings->priv->root);
 
-	g_slist_foreach (encodings->priv->recent, (GFunc) g_free, NULL);
-	g_slist_free (encodings->priv->recent);
+	g_slist_free_full (encodings->priv->recent, (GDestroyNotify) g_free);
 
 	g_object_unref (encodings->priv->db);
 
@@ -238,15 +241,16 @@ ephy_encodings_finalize (GObject *object)
 }
 
 static void
-ephy_encodings_class_init (EphyEncodingsClass *klass)
-{
+ephy_encodings_class_init (gpointer g_class, gpointer class_data){
+	EphyEncodingsClass *klass = (EphyEncodingsClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
 
 	object_class->finalize = ephy_encodings_finalize;
 
-	g_type_class_add_private (object_class, sizeof (EphyEncodingsPrivate));
+	if (EphyEncodingsPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyEncodingsPrivate_offset);
 }
 
 /* copied from egg-toolbar-editor.c */
@@ -473,8 +477,8 @@ ephy_encodings_get_recent (EphyEncodings *encodings)
 }
 
 static void
-ephy_encodings_init (EphyEncodings *encodings)
-{
+ephy_encodings_init (GTypeInstance *instance, gpointer g_class){
+	EphyEncodings *encodings = (EphyEncodings *) instance;
 	EphyNodeDb *db;
 	GSList *list, *l;
 	guint i;

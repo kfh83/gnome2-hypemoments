@@ -31,10 +31,10 @@
 #include "ephy-marshal.h"
 #include "ephy-debug.h"
 
-static void ephy_tree_model_sort_class_init (EphyTreeModelSortClass *klass);
-static void ephy_tree_model_sort_init (EphyTreeModelSort *ma);
+static void ephy_tree_model_sort_class_init (gpointer g_class, gpointer class_data);
+static void ephy_tree_model_sort_init (GTypeInstance *instance, gpointer g_class);
 static void ephy_tree_model_sort_finalize (GObject *object);
-static void ephy_tree_model_sort_multi_drag_source_init (EggTreeMultiDragSourceIface *iface);
+static void ephy_tree_model_sort_multi_drag_source_init (gpointer g_iface, gpointer iface_data);
 static gboolean ephy_tree_model_sort_multi_row_draggable (EggTreeMultiDragSource *drag_source,
 							  GList *path_list);
 static gboolean ephy_tree_model_sort_multi_drag_data_get (EggTreeMultiDragSource *drag_source,
@@ -43,7 +43,8 @@ static gboolean ephy_tree_model_sort_multi_drag_data_get (EggTreeMultiDragSource
 static gboolean ephy_tree_model_sort_multi_drag_data_delete (EggTreeMultiDragSource *drag_source,
 							     GList *path_list);
 
-#define EPHY_TREE_MODEL_SORT_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_TREE_MODEL_SORT, EphyTreeModelSortPrivate))
+static gint EphyTreeModelSortPrivate_offset;
+#define EPHY_TREE_MODEL_SORT_GET_PRIVATE(object) ((EphyTreeModelSortPrivate *) G_STRUCT_MEMBER_P ((object), EphyTreeModelSortPrivate_offset))
 
 struct _EphyTreeModelSortPrivate
 {
@@ -57,56 +58,61 @@ static GObjectClass *parent_class = NULL;
 GType
 ephy_tree_model_sort_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyTreeModelSortClass),
 			NULL, /* base init */
 			NULL, /* base finalize */
-			(GClassInitFunc) ephy_tree_model_sort_class_init,
+			ephy_tree_model_sort_class_init,
 			NULL, /* class finalize */
 			NULL, /* class data */
 			sizeof (EphyTreeModelSort),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) ephy_tree_model_sort_init
+			ephy_tree_model_sort_init,
+			NULL /* value_table */
 		};
 		static const GInterfaceInfo multi_drag_source_info =
 		{
-			(GInterfaceInitFunc) ephy_tree_model_sort_multi_drag_source_init,
+			ephy_tree_model_sort_multi_drag_source_init,
 			NULL,
 			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (GTK_TYPE_TREE_MODEL_SORT,
-					       "EphyTreeModelSort",
-					       &our_info, 0);
+		g_type = g_type_register_static (GTK_TYPE_TREE_MODEL_SORT,
+						 "EphyTreeModelSort",
+						 &our_info, 0);
+		EphyTreeModelSortPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyTreeModelSortPrivate));
 
-		g_type_add_interface_static (type,
+		g_type_add_interface_static (g_type,
 					     EGG_TYPE_TREE_MULTI_DRAG_SOURCE,
 					     &multi_drag_source_info);
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
 }
 
 static void
-ephy_tree_model_sort_class_init (EphyTreeModelSortClass *klass)
-{
+ephy_tree_model_sort_class_init (gpointer g_class, gpointer class_data){
+	EphyTreeModelSortClass *klass = (EphyTreeModelSortClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
 
 	object_class->finalize = ephy_tree_model_sort_finalize;
 
-	g_type_class_add_private (object_class, sizeof (EphyTreeModelSortPrivate));
+	if (EphyTreeModelSortPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyTreeModelSortPrivate_offset);
 }
 
 static void
-ephy_tree_model_sort_init (EphyTreeModelSort *ma)
-{
+ephy_tree_model_sort_init (GTypeInstance *instance, gpointer g_class){
+	EphyTreeModelSort *ma = (EphyTreeModelSort *) instance;
 	ma->priv = EPHY_TREE_MODEL_SORT_GET_PRIVATE (ma);
 
 	ma->priv->base_drag_column_id = -1;
@@ -138,8 +144,8 @@ ephy_tree_model_sort_new (GtkTreeModel *child_model)
 }
 
 static void
-ephy_tree_model_sort_multi_drag_source_init (EggTreeMultiDragSourceIface *iface)
-{
+ephy_tree_model_sort_multi_drag_source_init (gpointer g_iface, gpointer iface_data){
+	EggTreeMultiDragSourceIface *iface = (EggTreeMultiDragSourceIface *) g_iface;
 	iface->row_draggable    = ephy_tree_model_sort_multi_row_draggable;
 	iface->drag_data_get    = ephy_tree_model_sort_multi_drag_data_get;
 	iface->drag_data_delete = ephy_tree_model_sort_multi_drag_data_delete;

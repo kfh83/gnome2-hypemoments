@@ -93,8 +93,9 @@ int_hash (gconstpointer a)
 }
 
 static void
-callback (long id, EphyNodeSignalData *data, gpointer *dummy)
+callback (gpointer key, gpointer value, gpointer dummy)
 {
+	EphyNodeSignalData *data = value;
 	ENESCData *user_data;
 	va_list valist;
 
@@ -102,9 +103,9 @@ callback (long id, EphyNodeSignalData *data, gpointer *dummy)
 
 	user_data = (ENESCData *) dummy;
 
-	G_VA_COPY(valist, user_data->valist);
-
 	if (data->type != user_data->type) return;
+
+	G_VA_COPY (valist, user_data->valist);
 
 	switch (data->type)
 	{
@@ -166,10 +167,11 @@ callback (long id, EphyNodeSignalData *data, gpointer *dummy)
 }
 
 static gboolean
-remove_invalidated_signals (long id,
-			    EphyNodeSignalData *data,
+remove_invalidated_signals (gpointer key,
+			    gpointer value,
 			    gpointer user_data)
 {
+	EphyNodeSignalData *data = value;
 	return data->invalidated;
 }
 
@@ -185,18 +187,18 @@ ephy_node_emit_signal (EphyNode *node, EphyNodeSignalType type, ...)
 	data.type = type;
 
 	g_hash_table_foreach (node->signals,
-			      (GHFunc) callback,
+			      callback,
 			      &data);
 
 	va_end (data.valist);
 
 	if (G_UNLIKELY (--node->emissions == 0 && node->invalidated_signals))
 	{
-		int removed;
+		guint removed;
 
 		removed = g_hash_table_foreach_remove
 				(node->signals,
-				 (GHRFunc) remove_invalidated_signals,
+				 remove_invalidated_signals,
 				 NULL);
 		g_assert (removed == node->invalidated_signals);
 
@@ -247,10 +249,12 @@ real_remove_child (EphyNode *node,
 }
 
 static void
-remove_child (long id,
-	      EphyNodeParent *node_info,
-	      EphyNode *node)
+remove_child (gpointer key,
+	      gpointer value,
+	      gpointer user_data)
 {
+	EphyNodeParent *node_info = value;
+	EphyNode *node = user_data;
 	real_remove_child (node_info->node, node, TRUE, FALSE);
 }
 
@@ -284,7 +288,7 @@ ephy_node_destroy (EphyNode *node)
 
         /* Remove from parents. */
 	g_hash_table_foreach (node->parents,
-			      (GHFunc) remove_child,
+			      remove_child,
 			      node);
 	g_hash_table_destroy (node->parents);
 
@@ -412,10 +416,12 @@ ephy_node_unref (EphyNode *node)
 }
 
 static void
-child_changed (guint id,
-	       EphyNodeParent *node_info,
-	       EphyNodeChange *change)
+child_changed (gpointer key,
+	       gpointer value,
+	       gpointer user_data)
 {
+	EphyNodeParent *node_info = value;
+	EphyNodeChange *change = user_data;
 	ephy_node_emit_signal (node_info->node, EPHY_NODE_CHILD_CHANGED,
 			       change->node, change->property_id);
 }
@@ -463,7 +469,7 @@ ephy_node_set_property (EphyNode *node,
 	change.node = node;
 	change.property_id = property_id;
 	g_hash_table_foreach (node->parents,
-			      (GHFunc) child_changed,
+			      child_changed,
 			      &change);
     
 	ephy_node_emit_signal (node, EPHY_NODE_CHANGED, property_id);
@@ -670,10 +676,12 @@ typedef struct
 } ForEachData;
 
 static void
-write_parent (guint id,
-	      EphyNodeParent *node_info,
-	      ForEachData* data)
+write_parent (gpointer key,
+	      gpointer value,
+	      gpointer user_data)
 {
+	EphyNodeParent *node_info = value;
+	ForEachData *data = user_data;
 	xmlTextWriterPtr writer = data->writer;
 
 	/* there already was an error, do nothing. this works around
@@ -681,11 +689,11 @@ write_parent (guint id,
 	 */
 	if (data->ret < 0) return;
 
-	data->ret = xmlTextWriterStartElement (writer, "parent");
+	data->ret = xmlTextWriterStartElement (writer, BAD_CAST "parent");
 	if (data->ret < 0) return;
 
 	data->ret = xmlTextWriterWriteFormatAttribute
-			(writer, "id", "%ld", node_info->node->id);
+			(writer, BAD_CAST "id", "%u", node_info->node->id);
 	if (data->ret < 0) return;
 
 	data->ret = xmlTextWriterEndElement (writer); /* parent */
@@ -696,7 +704,7 @@ int
 ephy_node_write_to_xml(EphyNode *node,
 		       xmlTextWriterPtr writer)
 {
-	xmlChar xml_buf[G_ASCII_DTOSTR_BUF_SIZE];
+	char xml_buf[G_ASCII_DTOSTR_BUF_SIZE];
 	guint i;
 	int ret;
 	ForEachData data;
@@ -705,11 +713,11 @@ ephy_node_write_to_xml(EphyNode *node,
 	g_return_val_if_fail (writer != NULL, -1);
 
 	/* start writing the node */
-	ret = xmlTextWriterStartElement (writer, "node");
+	ret = xmlTextWriterStartElement (writer, BAD_CAST "node");
 	if (ret < 0) goto out;
 
 	/* write node id */
-	ret = xmlTextWriterWriteFormatAttribute (writer, "id", "%ld", node->id);
+	ret = xmlTextWriterWriteFormatAttribute (writer, BAD_CAST "id", "%u", node->id);
 	if (ret < 0) goto out;
 
 	/* write node properties */
@@ -721,21 +729,21 @@ ephy_node_write_to_xml(EphyNode *node,
 
 		if (value == NULL) continue;
 
-		ret = xmlTextWriterStartElement (writer, "property");
+		ret = xmlTextWriterStartElement (writer, BAD_CAST "property");
 		if (ret < 0) break;
 
-		ret = xmlTextWriterWriteFormatAttribute (writer, "id", "%d", i);
+		ret = xmlTextWriterWriteFormatAttribute (writer, BAD_CAST "id", "%d", i);
 		if (ret < 0) break;
 
 		ret = xmlTextWriterWriteAttribute
-			(writer, "value_type", g_type_name (G_VALUE_TYPE (value)));
+			(writer, BAD_CAST "value_type", BAD_CAST g_type_name (G_VALUE_TYPE (value)));
 		if (ret < 0) break;
 
 		switch (G_VALUE_TYPE (value))
 		{
 		case G_TYPE_STRING:
 			ret = xmlTextWriterWriteString
-				(writer, g_value_get_string (value));
+				(writer, BAD_CAST g_value_get_string (value));
 			break;
 		case G_TYPE_BOOLEAN:
 			ret = xmlTextWriterWriteFormatString
@@ -752,12 +760,12 @@ ephy_node_write_to_xml(EphyNode *node,
 		case G_TYPE_FLOAT:
 			g_ascii_dtostr (xml_buf, sizeof (xml_buf), 
 					g_value_get_float (value));
-			ret = xmlTextWriterWriteString (writer, xml_buf);
+			ret = xmlTextWriterWriteString (writer, BAD_CAST xml_buf);
 			break;
 		case G_TYPE_DOUBLE:
 			g_ascii_dtostr (xml_buf, sizeof (xml_buf),
 					g_value_get_double (value));
-			ret = xmlTextWriterWriteString (writer, xml_buf);
+			ret = xmlTextWriterWriteString (writer, BAD_CAST xml_buf);
 			break;
 		default:
 			g_assert_not_reached ();
@@ -775,7 +783,7 @@ ephy_node_write_to_xml(EphyNode *node,
 	data.ret = 0;
 
 	g_hash_table_foreach (node->parents,
-			      (GHFunc) write_parent,
+			      write_parent,
 			      &data);
 	ret = data.ret;
 	if (ret < 0) goto out;
@@ -822,7 +830,7 @@ ephy_node_new_from_xml (EphyNodeDb *db, xmlNodePtr xml_node)
 
 	if (ephy_node_db_is_immutable (db)) return NULL; 
 
-	xml = xmlGetProp (xml_node, "id");
+	xml = (char*) xmlGetProp (xml_node, BAD_CAST "id");
 	if (xml == NULL)
 		return NULL;
 	id = atol (xml);
@@ -831,11 +839,11 @@ ephy_node_new_from_xml (EphyNodeDb *db, xmlNodePtr xml_node)
 	node = ephy_node_new_with_id (db, id);
 
 	for (xml_child = xml_node->children; xml_child != NULL; xml_child = xml_child->next) {
-		if (strcmp (xml_child->name, "parent") == 0) {
+		if (strcmp ((const char*) xml_child->name, "parent") == 0) {
 			EphyNode *parent;
 			long parent_id;
 
-			xml = xmlGetProp (xml_child, "id");
+			xml = (char*) xmlGetProp (xml_child, BAD_CAST "id");
 			g_assert (xml != NULL);
 			parent_id = atol (xml);
 			xmlFree (xml);
@@ -848,20 +856,20 @@ ephy_node_new_from_xml (EphyNodeDb *db, xmlNodePtr xml_node)
 
 				ephy_node_emit_signal (parent, EPHY_NODE_CHILD_ADDED, node);
 			}
-		} else if (strcmp (xml_child->name, "property") == 0) {
+		} else if (strcmp ((const char*) xml_child->name, "property") == 0) {
 			GType value_type;
 			GValue *value;
 			int property_id;
 
-			xml = xmlGetProp (xml_child, "id");
+			xml = (char*) xmlGetProp (xml_child, BAD_CAST "id");
 			property_id = atoi (xml);
 			xmlFree (xml);
 
-			xml = xmlGetProp (xml_child, "value_type");
+			xml = (char*) xmlGetProp (xml_child, BAD_CAST "value_type");
 			value_type = g_type_from_name (xml);
 			xmlFree (xml);
 
-			xml = xmlNodeGetContent (xml_child);
+			xml = (char*) xmlNodeGetContent (xml_child);
 			value = g_new0 (GValue, 1);
 			g_value_init (value, value_type);
 
@@ -971,7 +979,8 @@ ephy_node_sort_children (EphyNode *node,
 			 GCompareFunc compare_func)
 {
 	GPtrArray *newkids;
-	int i, *new_order;
+	guint i;
+	int *new_order;
 
 	if (ephy_node_db_is_immutable (node->db)) return;
 
@@ -1017,7 +1026,7 @@ ephy_node_reorder_children (EphyNode *node,
 			    int *new_order)
 {
 	GPtrArray *newkids;
-	int i;
+	guint i;
 
 	g_return_if_fail (EPHY_IS_NODE (node));
 	g_return_if_fail (new_order != NULL);
@@ -1272,16 +1281,32 @@ ephy_node_signal_disconnect (EphyNode *node,
 	}
 }
 
+static gpointer
+ephy_node_boxed_copy (gpointer boxed)
+{
+	ephy_node_ref (boxed);
+	return boxed;
+}
+
+static void
+ephy_node_boxed_free (gpointer boxed)
+{
+	ephy_node_unref (boxed);
+}
+
 GType
 ephy_node_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
-		type = g_boxed_type_register_static ("EphyNode",
-						     (GBoxedCopyFunc) ephy_node_ref,
-						     (GBoxedFreeFunc) ephy_node_unref);
+		GType g_type;
+
+		g_type = g_boxed_type_register_static ("EphyNode",
+						       ephy_node_boxed_copy,
+						       ephy_node_boxed_free);
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;

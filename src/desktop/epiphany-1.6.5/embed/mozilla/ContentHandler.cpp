@@ -230,6 +230,7 @@ NS_METHOD GContentHandler::Init ()
 #else
 	rv = MIMEInfo->GetMIMEType (&mMimeType);
 #endif
+	NS_ENSURE_SUCCESS (rv, rv);
 
 	nsCOMPtr<nsIURI> uri;
 	mLauncher->GetSource (getter_AddRefs(uri));
@@ -260,9 +261,10 @@ response_cb (GtkWidget *dialog,
 }
 
 static void
-release_cb (GContentHandler *data)
+release_cb (gpointer data, GClosure *closure)
 {
-	NS_RELEASE (data);
+	GContentHandler *handler = static_cast<GContentHandler *> (data);
+	NS_RELEASE (handler);
 }
 
 NS_METHOD GContentHandler::MIMEConfirmAction ()
@@ -338,7 +340,7 @@ NS_METHOD GContentHandler::MIMEConfirmAction ()
 	NS_ADDREF (this);
 	g_signal_connect_data (dialog, "response",
 			       G_CALLBACK (response_cb), this,
-			       (GClosureNotify) release_cb, (GConnectFlags) 0);
+			       release_cb, (GConnectFlags) 0);
 
 	/* FIXME: should find a way to get the user time of the user action which
 	 * initiated this content handler

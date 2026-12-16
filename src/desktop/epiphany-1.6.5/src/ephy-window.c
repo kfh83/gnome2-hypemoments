@@ -70,9 +70,9 @@
 #include <gtk/gtkdialog.h>
 #include <gtk/gtkmessagedialog.h>
 
-static void ephy_window_class_init		(EphyWindowClass *klass);
-static void ephy_window_link_iface_init		(EphyLinkIface *iface);
-static void ephy_window_init			(EphyWindow *gs);
+static void ephy_window_class_init		(gpointer g_class, gpointer class_data);
+static void ephy_window_link_iface_init		(gpointer g_iface, gpointer iface_data);
+static void ephy_window_init			(GTypeInstance *instance, gpointer g_class);
 static void ephy_window_finalize		(GObject *object);
 static void ephy_window_show			(GtkWidget *widget);
 static EphyTab *ephy_window_open_link		(EphyLink *link,
@@ -105,16 +105,16 @@ static const GtkActionEntry ephy_menu_entries [] = {
 
 	/* Toplevel */
 
-	{ "File", NULL, N_("_File") },
-	{ "Edit", NULL, N_("_Edit") },
-	{ "View", NULL, N_("_View") },
-	{ "Bookmarks", NULL, N_("_Bookmarks") },
-	{ "Go", NULL, N_("_Go") },
-	{ "Tools", NULL, N_("T_ools") },
-	{ "Tabs", NULL, N_("_Tabs") },
-	{ "Help", NULL, N_("_Help") },
-	{ "PopupAction", NULL, "" },
-	{ "NotebookPopupAction", NULL, "" },
+	{ "File", NULL, N_("_File"), NULL, NULL, NULL },
+	{ "Edit", NULL, N_("_Edit"), NULL, NULL, NULL },
+	{ "View", NULL, N_("_View"), NULL, NULL, NULL },
+	{ "Bookmarks", NULL, N_("_Bookmarks"), NULL, NULL, NULL },
+	{ "Go", NULL, N_("_Go"), NULL, NULL, NULL },
+	{ "Tools", NULL, N_("T_ools"), NULL, NULL, NULL },
+	{ "Tabs", NULL, N_("_Tabs"), NULL, NULL, NULL },
+	{ "Help", NULL, N_("_Help"), NULL, NULL, NULL },
+	{ "PopupAction", NULL, "", NULL, NULL, NULL },
+	{ "NotebookPopupAction", NULL, "", NULL, NULL, NULL },
 
 	/* File menu */
 
@@ -361,7 +361,8 @@ static const GtkActionEntry ephy_popups_entries [] = {
 /* Until https://bugzilla.mozilla.org/show_bug.cgi?id=296002 is fixed */
 #define KEEP_TAB_IN_SAME_TOPLEVEL
 
-#define EPHY_WINDOW_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_WINDOW, EphyWindowPrivate))
+static gint EphyWindowPrivate_offset;
+#define EPHY_WINDOW_GET_PRIVATE(object) ((EphyWindowPrivate *) G_STRUCT_MEMBER_P ((object), EphyWindowPrivate_offset))
 
 struct _EphyWindowPrivate
 {
@@ -418,36 +419,40 @@ static GObjectClass *parent_class = NULL;
 GType
 ephy_window_get_type (void)
 {
-        static GType type = 0;
+        static gsize type = 0;
 
-        if (G_UNLIKELY (type == 0))
+        if (g_once_init_enter (&type))
         {
                 static const GTypeInfo our_info =
                 {
                         sizeof (EphyWindowClass),
                         NULL, /* base_init */
                         NULL, /* base_finalize */
-                        (GClassInitFunc) ephy_window_class_init,
+                        ephy_window_class_init,
                         NULL,
                         NULL, /* class_data */
                         sizeof (EphyWindow),
                         0, /* n_preallocs */
-                        (GInstanceInitFunc) ephy_window_init
+                        ephy_window_init,
+                        NULL /* value_table */
                 };
 		static const GInterfaceInfo link_info = 
 		{
-			(GInterfaceInitFunc) ephy_window_link_iface_init,
+			ephy_window_link_iface_init,
 			NULL,
 			NULL
 		};
+		GType g_type;
 
-                type = g_type_register_static (GTK_TYPE_WINDOW,
-					       "EphyWindow",
-					       &our_info, 0);
+                g_type = g_type_register_static (GTK_TYPE_WINDOW,
+						 "EphyWindow",
+						 &our_info, 0);
+		EphyWindowPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyWindowPrivate));
 
-		g_type_add_interface_static (type,
+		g_type_add_interface_static (g_type,
 					     EPHY_TYPE_LINK,
 					     &link_info);
+		g_once_init_leave (&type, g_type);
         }
 
         return type;
@@ -1562,11 +1567,14 @@ popup_menu_at_coords (GtkMenu *menu, gint *x, gint *y, gboolean *push_in,
 {
 	GtkWidget *window = GTK_WIDGET (user_data);
 	EphyEmbedEvent *event;
+	guint ux = 0, uy = 0;
 
 	event = g_object_get_data (G_OBJECT (window), "context_event");
 	g_return_if_fail (event != NULL);
 
-	ephy_embed_event_get_coords (event, x, y);
+	ephy_embed_event_get_coords (event, &ux, &uy);
+	*x = (gint) ux;
+	*y = (gint) uy;
 
 	/* FIXME: better position the popup within the window bounds? */
 	ephy_gui_sanitise_popup_position (menu, window, x, y);
@@ -2277,8 +2285,7 @@ ephy_window_dispose (GObject *object)
 
 		/* Deactivate menus */
 		popups = gtk_ui_manager_get_toplevels (window->priv->manager, GTK_UI_MANAGER_POPUP);
-		g_slist_foreach (popups, (GFunc) gtk_menu_shell_deactivate, NULL);
-		g_slist_free (popups);
+		g_slist_free_full (popups, (GDestroyNotify) gtk_menu_shell_deactivate);
 	
 		single = ephy_embed_shell_get_embed_single (embed_shell);
 		g_signal_handlers_disconnect_by_func
@@ -2406,14 +2413,14 @@ ephy_window_focus_out_event (GtkWidget *widget,
 }
 
 static void
-ephy_window_link_iface_init (EphyLinkIface *iface)
-{
+ephy_window_link_iface_init (gpointer g_iface, gpointer iface_data){
+	EphyLinkIface *iface = (EphyLinkIface *) g_iface;
 	iface->open_link = ephy_window_open_link;
 }
 
 static void
-ephy_window_class_init (EphyWindowClass *klass)
-{
+ephy_window_class_init (gpointer g_class, gpointer class_data){
+	EphyWindowClass *klass = (EphyWindowClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
@@ -2455,7 +2462,8 @@ ephy_window_class_init (EphyWindowClass *klass)
 							       FALSE,
 							       G_PARAM_READWRITE));
 
-	g_type_class_add_private (object_class, sizeof (EphyWindowPrivate));
+	if (EphyWindowPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyWindowPrivate_offset);
 }
 
 static void
@@ -2596,8 +2604,8 @@ ephy_window_open_link (EphyLink *link,
 }
 
 static void
-ephy_window_init (EphyWindow *window)
-{
+ephy_window_init (GTypeInstance *instance, gpointer g_class){
+	EphyWindow *window = (EphyWindow *) instance;
 	EphyExtension *manager;
 	EphyEmbedSingle *single;
 	EggToolbarsModel *model;
@@ -2945,12 +2953,8 @@ ephy_window_add_tab (EphyWindow *window,
 		     gint position,
 		     gboolean jump_to)
 {
-	GtkWidget *widget;
-
 	g_return_if_fail (EPHY_IS_WINDOW (window));
 	g_return_if_fail (EPHY_IS_TAB (tab));
-
-	widget = GTK_WIDGET(ephy_tab_get_embed (tab));
 
 	ephy_notebook_add_tab (EPHY_NOTEBOOK (window->priv->notebook),
 			       tab, position, jump_to);
@@ -3012,8 +3016,7 @@ ephy_window_remove_tab (EphyWindow *window,
 	g_return_if_fail (EPHY_IS_EMBED (embed));
 
 	modified = ephy_embed_has_modified_forms (embed);
-	if (ephy_embed_has_modified_forms (embed)
-	    && confirm_close_with_modified_forms (window) == FALSE)
+	if (modified && confirm_close_with_modified_forms (window) == FALSE)
 	{
 		/* don't close the tab */
 		return;

@@ -50,7 +50,8 @@
 #define MAX_FAVORITES_NUM 10
 #define UPDATE_URI_DATA_KEY "updated-uri"
 
-#define EPHY_BOOKMARKS_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_BOOKMARKS, EphyBookmarksPrivate))
+static gint EphyBookmarksPrivate_offset;
+#define EPHY_BOOKMARKS_GET_PRIVATE(object) ((EphyBookmarksPrivate *) G_STRUCT_MEMBER_P ((object), EphyBookmarksPrivate_offset))
 
 struct _EphyBookmarksPrivate
 {
@@ -114,8 +115,8 @@ enum
 
 static guint ephy_bookmarks_signals[LAST_SIGNAL] = { 0 };
 
-static void ephy_bookmarks_class_init	(EphyBookmarksClass *klass);
-static void ephy_bookmarks_init		(EphyBookmarks *tab);
+static void ephy_bookmarks_class_init	(gpointer g_class, gpointer class_data);
+static void ephy_bookmarks_init		(GTypeInstance *instance, gpointer g_class);
 static void ephy_bookmarks_finalize	(GObject *object);
 
 static GObjectClass *parent_class = NULL;
@@ -123,30 +124,33 @@ static GObjectClass *parent_class = NULL;
 GType
 ephy_bookmarks_get_type (void)
 {
-        static GType type = 0;
+        static gsize type = 0;
 
-        if (G_UNLIKELY (type == 0))
+        if (g_once_init_enter (&type))
         {
                 static const GTypeInfo our_info =
                 {
                         sizeof (EphyBookmarksClass),
                         NULL, /* base_init */
                         NULL, /* base_finalize */
-                        (GClassInitFunc) ephy_bookmarks_class_init,
+                        ephy_bookmarks_class_init,
                         NULL,
                         NULL, /* class_data */
                         sizeof (EphyBookmarks),
                         0, /* n_preallocs */
-                        (GInstanceInitFunc) ephy_bookmarks_init
+                        ephy_bookmarks_init,
+                        NULL /* value_table */
                 };
-		volatile GType flags_type; /* work around gcc's optimiser */
+                GType g_type;
       
 		/* make sure the flags type is known */
-	      	flags_type = EPHY_TYPE_BOOKMARK_PROPERTY;
+		g_type_ensure (EPHY_TYPE_BOOKMARK_PROPERTY);
 
-                type = g_type_register_static (G_TYPE_OBJECT,
-					       "EphyBookmarks",
-					       &our_info, 0);
+                g_type = g_type_register_static (G_TYPE_OBJECT,
+						 "EphyBookmarks",
+						 &our_info, 0);
+		EphyBookmarksPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyBookmarksPrivate));
+		g_once_init_leave (&type, g_type);
         }
 
         return type;
@@ -278,8 +282,8 @@ ephy_bookmarks_get_property (GObject *object,
 
 
 static void
-ephy_bookmarks_class_init (EphyBookmarksClass *klass)
-{
+ephy_bookmarks_class_init (gpointer g_class, gpointer class_data){
+	EphyBookmarksClass *klass = (EphyBookmarksClass *) g_class;
         GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
         parent_class = g_type_class_peek_parent (klass);
@@ -306,7 +310,8 @@ ephy_bookmarks_class_init (EphyBookmarksClass *klass)
                                                               EPHY_TYPE_BOOKMARKSBAR_MODEL,
                                                               G_PARAM_READABLE));
 
-	g_type_class_add_private (object_class, sizeof(EphyBookmarksPrivate));
+	if (EphyBookmarksPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyBookmarksPrivate_offset);
 }
 
 static void
@@ -374,7 +379,7 @@ static EphyNode *
 compute_lower_fav (EphyNode *favorites, double *score)
 {
 	GPtrArray *children;
-	int i;
+	guint i;
 	EphyHistory *history;
 	EphyNode *result = NULL;
 
@@ -595,7 +600,7 @@ update_bookmark_keywords (EphyBookmarks *eb, EphyNode *bookmark)
 {
 	GValue value = { 0, };
 	GPtrArray *children;
-	int i;
+	guint i;
 	GString *list;
 	const char *title;
 	char *normalized_keywords, *case_normalized_keywords;
@@ -668,7 +673,7 @@ static gboolean
 bookmark_is_categorized (EphyBookmarks *eb, EphyNode *bookmark)
 {
 	GPtrArray *children;
-	int i;
+	guint i;
 
 	children = ephy_node_get_children (eb->priv->keywords);
 	for (i = 0; i < children->len; i++)
@@ -696,7 +701,7 @@ topics_removed_cb (EphyNode *node,
 		   EphyBookmarks *eb)
 {
 	GPtrArray *children;
-	int i;
+	guint i;
 
 	children = ephy_node_get_children (child);
 	for (i = 0; i < children->len; i++)
@@ -767,8 +772,8 @@ backup_file (const char *original_filename, const char *extension)
 }
 
 static void
-ephy_bookmarks_init (EphyBookmarks *eb)
-{
+ephy_bookmarks_init (GTypeInstance *instance, gpointer g_class){
+	EphyBookmarks *eb = (EphyBookmarks *) instance;
 	GValue value = { 0, };
 	EphyNodeDb *db;
 
@@ -1033,7 +1038,7 @@ ephy_bookmarks_find_bookmark (EphyBookmarks *eb,
 			      const char *url)
 {
 	GPtrArray *children;
-	int i;
+	guint i;
 
 	g_return_val_if_fail (EPHY_IS_BOOKMARKS (eb), NULL);
 	g_return_val_if_fail (eb->priv->bookmarks != NULL, NULL);
@@ -1369,7 +1374,7 @@ ephy_bookmarks_find_keyword (EphyBookmarks *eb,
 {
 	EphyNode *node;
 	GPtrArray *children;
-	int i;
+	guint i;
 	const char *topic_name;
 
 	g_return_val_if_fail (name != NULL, NULL);

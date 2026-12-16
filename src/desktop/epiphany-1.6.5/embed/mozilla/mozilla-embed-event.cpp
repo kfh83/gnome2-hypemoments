@@ -33,7 +33,8 @@
 #include <glib/ghash.h>
 #include <gtk/gtktypeutils.h>
 
-#define MOZILLA_EMBED_EVENT_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), MOZILLA_TYPE_EMBED_EVENT, MozillaEmbedEventPrivate))
+static gint MozillaEmbedEventPrivate_offset;
+#define MOZILLA_EMBED_EVENT_GET_PRIVATE(object) ((MozillaEmbedEventPrivate *) G_STRUCT_MEMBER_P ((object), MozillaEmbedEventPrivate_offset))
 
 struct _MozillaEmbedEventPrivate
 {
@@ -41,49 +42,52 @@ struct _MozillaEmbedEventPrivate
 	GHashTable *props;
 };
 
-static void mozilla_embed_event_class_init	(MozillaEmbedEventClass *klass);
-static void mozilla_embed_event_init		(MozillaEmbedEvent *event);
-static void ephy_embed_event_iface_init		(EphyEmbedEventIface *iface);
+static void mozilla_embed_event_class_init	(gpointer g_class, gpointer class_data);
+static void mozilla_embed_event_init		(GTypeInstance *instance, gpointer g_class);
+static void ephy_embed_event_iface_init		(gpointer g_iface, gpointer iface_data);
 
 static GObjectClass *parent_class = NULL;
 
 GType
 mozilla_embed_event_get_type (void)
 {
-       static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (MozillaEmbedEventClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) mozilla_embed_event_class_init,
+			mozilla_embed_event_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (MozillaEmbedEvent),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) mozilla_embed_event_init
+			mozilla_embed_event_init,
+			NULL  /* value_table */
 		};
 
 		static const GInterfaceInfo embed_event_info =
 		{
-			(GInterfaceInitFunc) ephy_embed_event_iface_init,
+			ephy_embed_event_iface_init,
         		NULL,
         		NULL
      		};
 
-		type = g_type_register_static (G_TYPE_OBJECT,
-					       "MozillaEmbedEvent",
-					       &our_info, (GTypeFlags) 0);
+		GType gtype = g_type_register_static (G_TYPE_OBJECT,
+						      "MozillaEmbedEvent",
+						      &our_info, (GTypeFlags) 0);
+		MozillaEmbedEventPrivate_offset = g_type_add_instance_private (gtype, sizeof (MozillaEmbedEventPrivate));
 
-		g_type_add_interface_static (type,
+		g_type_add_interface_static (gtype,
                                    	     EPHY_TYPE_EMBED_EVENT,
                                    	     &embed_event_info);
+		g_once_init_leave (&type, gtype);
 	}
 
-	return type;
+	return (GType) type;
 }
 
 MozillaEmbedEvent *
@@ -173,8 +177,8 @@ free_g_value (gpointer value)
 }
 
 static void
-mozilla_embed_event_init (MozillaEmbedEvent *event)
-{
+mozilla_embed_event_init (GTypeInstance *instance, gpointer g_class){
+	MozillaEmbedEvent *event = (MozillaEmbedEvent *) instance;
 	event->priv = MOZILLA_EMBED_EVENT_GET_PRIVATE (event);
 
 	LOG ("MozillaEmbedEvent %p initialising", event);
@@ -200,8 +204,8 @@ mozilla_embed_event_finalize (GObject *object)
 }
 
 static void
-ephy_embed_event_iface_init (EphyEmbedEventIface *iface)
-{
+ephy_embed_event_iface_init (gpointer g_iface, gpointer iface_data){
+	EphyEmbedEventIface *iface = (EphyEmbedEventIface *) g_iface;
 	iface->get_context = impl_get_context;
 	iface->get_button = impl_get_button;
 	iface->get_modifier = impl_get_modifier;
@@ -212,13 +216,14 @@ ephy_embed_event_iface_init (EphyEmbedEventIface *iface)
 }
 
 static void
-mozilla_embed_event_class_init (MozillaEmbedEventClass *klass)
-{
+mozilla_embed_event_class_init (gpointer g_class, gpointer class_data){
+	MozillaEmbedEventClass *klass = (MozillaEmbedEventClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = (GObjectClass *) g_type_class_peek_parent (klass);
 
 	object_class->finalize = mozilla_embed_event_finalize;
 
-	g_type_class_add_private (object_class, sizeof (MozillaEmbedEventPrivate));
+	if (MozillaEmbedEventPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &MozillaEmbedEventPrivate_offset);
 }

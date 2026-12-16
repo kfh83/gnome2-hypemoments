@@ -34,7 +34,8 @@
 #include <gtk/gtkimage.h>
 #include <gtk/gtkentrycompletion.h>
 
-#define EPHY_LOCATION_ACTION_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_LOCATION_ACTION, EphyLocationActionPrivate))
+static gint EphyLocationActionPrivate_offset;
+#define EPHY_LOCATION_ACTION_GET_PRIVATE(object) ((EphyLocationActionPrivate *) G_STRUCT_MEMBER_P ((object), EphyLocationActionPrivate_offset))
 
 struct _EphyLocationActionPrivate
 {
@@ -51,8 +52,8 @@ struct _EphyLocationActionPrivate
 	gboolean show_lock;
 };
 
-static void ephy_location_action_init       (EphyLocationAction *action);
-static void ephy_location_action_class_init (EphyLocationActionClass *class);
+static void ephy_location_action_init       (GTypeInstance *instance, gpointer g_class);
+static void ephy_location_action_class_init (gpointer g_class, gpointer class_data);
 static void ephy_location_action_finalize   (GObject *object);
 static void user_changed_cb		    (GtkWidget *proxy,
 					     EphyLocationAction *action);
@@ -84,26 +85,30 @@ static GObjectClass *parent_class = NULL;
 GType
 ephy_location_action_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo type_info =
 		{
 			sizeof (EphyLocationActionClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) ephy_location_action_class_init,
+			ephy_location_action_class_init,
 			(GClassFinalizeFunc) NULL,
 			NULL,
 			sizeof (EphyLocationAction),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) ephy_location_action_init,
+			ephy_location_action_init,
+			NULL /* value_table */
 		};
+		GType g_type;
 
-		type = g_type_register_static (EPHY_TYPE_LINK_ACTION,
-					       "EphyLocationAction",
-					       &type_info, 0);
+		g_type = g_type_register_static (EPHY_TYPE_LINK_ACTION,
+						 "EphyLocationAction",
+						 &type_info, 0);
+		EphyLocationActionPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyLocationActionPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -480,8 +485,8 @@ ephy_location_action_get_property (GObject *object,
 }
 
 static void
-ephy_location_action_class_init (EphyLocationActionClass *class)
-{
+ephy_location_action_class_init (gpointer g_class, gpointer class_data){
+	EphyLocationActionClass *class = (EphyLocationActionClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (class);
 	GtkActionClass *action_class = GTK_ACTION_CLASS (class);
 
@@ -561,7 +566,8 @@ ephy_location_action_class_init (EphyLocationActionClass *class)
 							      G_PARAM_WRITABLE |
 							      G_PARAM_CONSTRUCT_ONLY));
 
-	g_type_class_add_private (object_class, sizeof (EphyLocationActionPrivate));
+	if (EphyLocationActionPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyLocationActionPrivate_offset);
 }
 
 static int
@@ -602,7 +608,7 @@ static void
 init_actions_list (EphyLocationAction *action)
 {
 	GPtrArray *children;
-	int i;
+	guint i;
 
 	children = ephy_node_get_children (action->priv->smart_bmks);
 	for (i = 0; i < children->len; i++)
@@ -669,8 +675,8 @@ actions_child_changed_cb (EphyNode *node,
 }
 
 static void
-ephy_location_action_init (EphyLocationAction *action)
-{
+ephy_location_action_init (GTypeInstance *instance, gpointer g_class){
+	EphyLocationAction *action = (EphyLocationAction *) instance;
 	action->priv = EPHY_LOCATION_ACTION_GET_PRIVATE (action);
 
 	action->priv->address = g_strdup ("");

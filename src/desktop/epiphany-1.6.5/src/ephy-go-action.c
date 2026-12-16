@@ -28,33 +28,36 @@
 #include <gtk/gtktoolitem.h>
 #include <gtk/gtkbutton.h>
 
-static void ephy_go_action_class_init (EphyGoActionClass *class);
+static void ephy_go_action_class_init (gpointer g_class, gpointer class_data);
 
 static GObjectClass *parent_class = NULL;
 
 GType
 ephy_go_action_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo type_info =
 		{
 			sizeof (EphyGoActionClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) ephy_go_action_class_init,
+			ephy_go_action_class_init,
 			(GClassFinalizeFunc) NULL,
 			NULL,
 			sizeof (EphyGoAction),
 			0, /* n_preallocs */
 			(GInstanceInitFunc) NULL,
+			NULL /* value_table */
 		};
+		GType g_type;
 
-		type = g_type_register_static (GTK_TYPE_ACTION,
-					       "EphyGoAction",
-					       &type_info, 0);
+		g_type = g_type_register_static (GTK_TYPE_ACTION,
+						 "EphyGoAction",
+						 &type_info, 0);
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -103,8 +106,8 @@ disconnect_proxy (GtkAction *action,
 }
 
 static void
-ephy_go_action_class_init (EphyGoActionClass *class)
-{
+ephy_go_action_class_init (gpointer g_class, gpointer class_data){
+	EphyGoActionClass *class = (EphyGoActionClass *) g_class;
 	GtkActionClass *action_class = GTK_ACTION_CLASS (class);
 
 	parent_class = g_type_class_peek_parent (class);

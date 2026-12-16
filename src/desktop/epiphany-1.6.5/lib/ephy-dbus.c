@@ -25,7 +25,8 @@
 #include "ephy-marshal.h"
 #include "ephy-debug.h"
 
-#define EPHY_DBUS_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_DBUS, EphyDbusPrivate))
+static gint EphyDbusPrivate_offset;
+#define EPHY_DBUS_GET_PRIVATE(object) ((EphyDbusPrivate *) G_STRUCT_MEMBER_P ((object), EphyDbusPrivate_offset))
 
 struct _EphyDbusPrivate
 {
@@ -332,8 +333,8 @@ ephy_dbus_get_bus (EphyDbus *dbus,
 /* Class implementation */
 
 static void
-ephy_dbus_init (EphyDbus *dbus)
-{
+ephy_dbus_init (GTypeInstance *instance, gpointer g_class){
+	EphyDbus *dbus = (EphyDbus *) instance;
 	dbus->priv = EPHY_DBUS_GET_PRIVATE (dbus);
 
 	LOG ("EphyDbus initialising");
@@ -352,8 +353,8 @@ ephy_dbus_finalize (GObject *object)
 }
 
 static void
-ephy_dbus_class_init (EphyDbusClass *klass)
-{
+ephy_dbus_class_init (gpointer g_class, gpointer class_data){
+	EphyDbusClass *klass = (EphyDbusClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -382,7 +383,8 @@ ephy_dbus_class_init (EphyDbusClass *klass)
 			      1,
 			      EPHY_TYPE_DBUS_BUS);
 
-	g_type_class_add_private (object_class, sizeof(EphyDbusPrivate));
+	if (EphyDbusPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyDbusPrivate_offset);
 }
 
 GType
@@ -397,17 +399,18 @@ ephy_dbus_get_type (void)
 			sizeof (EphyDbusClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) ephy_dbus_class_init,
+			ephy_dbus_class_init,
 			NULL,
 			NULL, /* class_data */
 			sizeof (EphyDbus),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) ephy_dbus_init
+			ephy_dbus_init
 		};
 
 		type = g_type_register_static (G_TYPE_OBJECT,
 					       "EphyDbus",
 					       &our_info, 0);
+		EphyDbusPrivate_offset = g_type_add_instance_private (type, sizeof (EphyDbusPrivate));
 	}
 
 	return type;

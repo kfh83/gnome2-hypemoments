@@ -42,8 +42,8 @@ ephy_home_action_activate (GtkAction *action)
 }
 
 static void
-ephy_home_action_class_init (EphyHomeActionClass *class)
-{
+ephy_home_action_class_init (gpointer g_class, gpointer class_data){
+	EphyHomeActionClass *class = (EphyHomeActionClass *) g_class;
 	GtkActionClass *action_class = GTK_ACTION_CLASS (class);
 
 	action_class->activate = ephy_home_action_activate;
@@ -52,26 +52,29 @@ ephy_home_action_class_init (EphyHomeActionClass *class)
 GType
 ephy_home_action_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo type_info =
 		{
 			sizeof (EphyHomeActionClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) ephy_home_action_class_init,
+			ephy_home_action_class_init,
 			(GClassFinalizeFunc) NULL,
 			NULL,
 			sizeof (EphyHomeAction),
 			0, /* n_preallocs */
 			(GInstanceInitFunc) NULL,
+			NULL /* value_table */
 		};
+		GType g_type;
 
-		type = g_type_register_static (EPHY_TYPE_LINK_ACTION,
-					       "EphyHomeAction",
-					       &type_info, 0);
+		g_type = g_type_register_static (EPHY_TYPE_LINK_ACTION,
+						 "EphyHomeAction",
+						 &type_info, 0);
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;

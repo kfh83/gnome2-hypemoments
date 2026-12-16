@@ -30,7 +30,8 @@
 #include <gtk/gtktooltips.h>
 #include <glib/gi18n.h>
 
-#define EPHY_ZOOM_CONTROL_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_ZOOM_CONTROL, EphyZoomControlPrivate))
+static gint EphyZoomControlPrivate_offset;
+#define EPHY_ZOOM_CONTROL_GET_PRIVATE(object) ((EphyZoomControlPrivate *) G_STRUCT_MEMBER_P ((object), EphyZoomControlPrivate_offset))
 
 struct _EphyZoomControlPrivate
 {
@@ -55,33 +56,37 @@ static guint signals[LAST_SIGNAL];
 
 static GObjectClass *parent_class = NULL;
 
-static void	ephy_zoom_control_class_init	(EphyZoomControlClass *klass);
-static void	ephy_zoom_control_init		(EphyZoomControl *control);
+static void	ephy_zoom_control_class_init	(gpointer g_class, gpointer class_data);
+static void	ephy_zoom_control_init		(GTypeInstance *instance, gpointer g_class);
 static void	ephy_zoom_control_finalize	(GObject *o);
 
 GType
 ephy_zoom_control_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 			{
 				sizeof (EphyZoomControlClass),
 				NULL, /* base_init */
 				NULL, /* base_finalize */
-				(GClassInitFunc) ephy_zoom_control_class_init,
+				ephy_zoom_control_class_init,
 				NULL,
 				NULL, /* class_data */
 				sizeof (EphyZoomControl),
 				0, /* n_preallocs */
-				(GInstanceInitFunc) ephy_zoom_control_init,
+				ephy_zoom_control_init,
+				NULL /* value_table */
 			};
+		GType g_type;
 
-		type = g_type_register_static (GTK_TYPE_TOOL_ITEM,
-					       "EphyZoomControl",
-					       &our_info, 0);
+		g_type = g_type_register_static (GTK_TYPE_TOOL_ITEM,
+						 "EphyZoomControl",
+						 &our_info, 0);
+		EphyZoomControlPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyZoomControlPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -116,8 +121,8 @@ sync_zoom_cb (EphyZoomControl *control, GParamSpec *pspec, gpointer data)
 }
 
 static void
-ephy_zoom_control_init (EphyZoomControl *control)
-{
+ephy_zoom_control_init (GTypeInstance *instance, gpointer g_class){
+	EphyZoomControl *control = (EphyZoomControl *) instance;
 	EphyZoomControlPrivate *p;
 	GtkComboBox *combo;
 	GtkWidget *vbox;
@@ -250,8 +255,8 @@ ephy_zoom_control_set_tooltip (GtkToolItem *tool_item,
 }
 
 static void
-ephy_zoom_control_class_init (EphyZoomControlClass *klass)
-{
+ephy_zoom_control_class_init (gpointer g_class, gpointer class_data){
+	EphyZoomControlClass *klass = (EphyZoomControlClass *) g_class;
 	GObjectClass *object_class;
 	GtkToolItemClass *tool_item_class;
 
@@ -288,7 +293,8 @@ ephy_zoom_control_class_init (EphyZoomControlClass *klass)
 			      1,
 			      G_TYPE_FLOAT);
 
-	g_type_class_add_private (object_class, sizeof (EphyZoomControlPrivate));
+	if (EphyZoomControlPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyZoomControlPrivate_offset);
 }
 
 static void

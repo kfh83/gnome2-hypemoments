@@ -56,10 +56,11 @@
 #define ENTRY_WIDTH_CHARS	16
 #define TOOLITEM_WIDTH_CHARS	24
 
-static void ephy_bookmark_action_init       (EphyBookmarkAction *action);
-static void ephy_bookmark_action_class_init (EphyBookmarkActionClass *class);
+static void ephy_bookmark_action_init       (GTypeInstance *instance, gpointer g_class);
+static void ephy_bookmark_action_class_init (gpointer g_class, gpointer class_data);
 
-#define EPHY_BOOKMARK_ACTION_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_BOOKMARK_ACTION, EphyBookmarkActionPrivate))
+static gint EphyBookmarkActionPrivate_offset;
+#define EPHY_BOOKMARK_ACTION_GET_PRIVATE(object) ((EphyBookmarkActionPrivate *) G_STRUCT_MEMBER_P ((object), EphyBookmarkActionPrivate_offset))
 
 static GtkTargetEntry drag_targets[] =
 {
@@ -92,26 +93,30 @@ static GObjectClass *parent_class = NULL;
 GType
 ephy_bookmark_action_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo type_info =
 		{
 			sizeof (EphyBookmarkActionClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) ephy_bookmark_action_class_init,
+			ephy_bookmark_action_class_init,
 			(GClassFinalizeFunc) NULL,
 			NULL,
 			sizeof (EphyBookmarkAction),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) ephy_bookmark_action_init,
+			ephy_bookmark_action_init,
+			NULL /* value_table */
 		};
+		GType g_type;
 
-		type = g_type_register_static (EPHY_TYPE_LINK_ACTION,
-					       "EphyBookmarkAction",
-					       &type_info, 0);
+		g_type = g_type_register_static (EPHY_TYPE_LINK_ACTION,
+						 "EphyBookmarkAction",
+						 &type_info, 0);
+		EphyBookmarkActionPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyBookmarkActionPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -843,8 +848,8 @@ ephy_bookmark_action_finalize (GObject *object)
 }
 
 static void
-ephy_bookmark_action_class_init (EphyBookmarkActionClass *class)
-{
+ephy_bookmark_action_class_init (gpointer g_class, gpointer class_data){
+	EphyBookmarkActionClass *class = (EphyBookmarkActionClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (class);
 	GtkActionClass *action_class = GTK_ACTION_CLASS (class);
 
@@ -898,7 +903,8 @@ ephy_bookmark_action_class_init (EphyBookmarkActionClass *class)
                                                                NULL,
                                                                G_PARAM_READABLE));
 
-	g_type_class_add_private (object_class, sizeof(EphyBookmarkActionPrivate));
+	if (EphyBookmarkActionPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyBookmarkActionPrivate_offset);
 }
 
 static void
@@ -927,8 +933,8 @@ smart_child_removed_cb (EphyNode *smart_bmks,
 }
 
 static void
-ephy_bookmark_action_init (EphyBookmarkAction *action)
-{
+ephy_bookmark_action_init (GTypeInstance *instance, gpointer g_class){
+	EphyBookmarkAction *action = (EphyBookmarkAction *) instance;
 	EphyBookmarks *bookmarks;
 	EphyNode *node;
 

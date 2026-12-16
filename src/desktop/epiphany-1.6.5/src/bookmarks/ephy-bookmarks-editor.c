@@ -88,8 +88,8 @@ static GtkTargetEntry topic_drag_types [] =
 };
 static int n_topic_drag_types = G_N_ELEMENTS (topic_drag_types);
 
-static void ephy_bookmarks_editor_class_init (EphyBookmarksEditorClass *klass);
-static void ephy_bookmarks_editor_init (EphyBookmarksEditor *editor);
+static void ephy_bookmarks_editor_class_init (gpointer g_class, gpointer class_data);
+static void ephy_bookmarks_editor_init (GTypeInstance *instance, gpointer g_class);
 static void ephy_bookmarks_editor_finalize (GObject *object);
 static void ephy_bookmarks_editor_dispose  (GObject *object);
 static void ephy_bookmarks_editor_set_property (GObject *object,
@@ -133,7 +133,8 @@ static void cmd_select_all		  (GtkAction *action,
 static void cmd_help_contents		  (GtkAction *action,
 					   EphyBookmarksEditor *editor);
 
-#define EPHY_BOOKMARKS_EDITOR_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_BOOKMARKS_EDITOR, EphyBookmarksEditorPrivate))
+static gint EphyBookmarksEditorPrivate_offset;
+#define EPHY_BOOKMARKS_EDITOR_GET_PRIVATE(object) ((EphyBookmarksEditorPrivate *) G_STRUCT_MEMBER_P ((object), EphyBookmarksEditorPrivate_offset))
 
 #define CONF_BOOKMARKS_VIEW_DETAILS "/apps/epiphany/dialogs/bookmarks_view_details"
 
@@ -165,11 +166,11 @@ static GObjectClass *parent_class = NULL;
 
 static GtkActionEntry ephy_bookmark_popup_entries [] = {
 	/* Toplevel */
-	{ "File", NULL, N_("_File") },
-	{ "Edit", NULL, N_("_Edit") },
-	{ "View", NULL, N_("_View") },
-	{ "Help", NULL, N_("_Help") },
-	{ "PopupAction", NULL, "" },
+	{ "File", NULL, N_("_File"), NULL, NULL, NULL },
+	{ "Edit", NULL, N_("_Edit"), NULL, NULL, NULL },
+	{ "View", NULL, N_("_View"), NULL, NULL, NULL },
+	{ "Help", NULL, N_("_Help"), NULL, NULL, NULL },
+	{ "PopupAction", NULL, "", NULL, NULL, NULL },
 
 	/* File Menu*/
 	{ "NewTopic", GTK_STOCK_NEW, N_("_New Topic"), "<control>N",
@@ -489,7 +490,7 @@ cmd_delete (GtkAction *action,
 	}
 	else if (ephy_node_view_is_target (EPHY_NODE_VIEW (editor->priv->key_view)))
 	{
-		EphyNodePriority priority;
+		int priority;
 		GList *selected;
 		EphyNode *node;
 
@@ -868,8 +869,7 @@ cmd_bookmarks_import (GtkAction *action,
 	files = g_slist_concat (add_bookmarks_files (KDE_BOOKMARKS_DIR, "bookmarks.xml", 0), files);
 	
 	g_slist_foreach (files, (GFunc) add_bookmarks_source, store);
-	g_slist_foreach (files, (GFunc) g_free, NULL);
-	g_slist_free (files);
+	g_slist_free_full (files, (GDestroyNotify) g_free);
 
 	gtk_list_store_append (store, &iter);
 	gtk_list_store_set (store, &iter, 0, _("File"), 1, NULL, -1);
@@ -1049,26 +1049,30 @@ cmd_view_columns (GtkAction *action,
 GType
 ephy_bookmarks_editor_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyBookmarksEditorClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) ephy_bookmarks_editor_class_init,
+			ephy_bookmarks_editor_class_init,
 			NULL,
 			NULL,
 			sizeof (EphyBookmarksEditor),
 			0,
-			(GInstanceInitFunc) ephy_bookmarks_editor_init
+			ephy_bookmarks_editor_init,
+			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (GTK_TYPE_WINDOW,
-					       "EphyBookmarksEditor",
-					       &our_info, 0);
+		g_type = g_type_register_static (GTK_TYPE_WINDOW,
+						 "EphyBookmarksEditor",
+						 &our_info, 0);
+		EphyBookmarksEditorPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyBookmarksEditorPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -1085,8 +1089,8 @@ ephy_bookmarks_editor_show (GtkWidget *widget)
 }
 
 static void
-ephy_bookmarks_editor_class_init (EphyBookmarksEditorClass *klass)
-{
+ephy_bookmarks_editor_class_init (gpointer g_class, gpointer class_data){
+	EphyBookmarksEditorClass *klass = (EphyBookmarksEditorClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
@@ -1108,7 +1112,8 @@ ephy_bookmarks_editor_class_init (EphyBookmarksEditorClass *klass)
 							      EPHY_TYPE_BOOKMARKS,
 							      G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY));
 
-	g_type_class_add_private (object_class, sizeof(EphyBookmarksEditorPrivate));
+	if (EphyBookmarksEditorPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyBookmarksEditorPrivate_offset);
 }
 
 static void
@@ -1203,7 +1208,7 @@ ephy_bookmarks_editor_update_menu (EphyBookmarksEditor *editor)
 	if (key_focus && selected)
 	{
 		EphyNode *node = selected->data;
-		EphyNodePriority priority;
+		int priority;
 		guint id;
 
 		id = ephy_node_get_id (node);
@@ -1596,8 +1601,7 @@ get_details_value (EphyBookmarksEditor *editor)
 		value = VIEW_TITLE;
 	}
 
-	g_slist_foreach (svalues, (GFunc) g_free, NULL);
-	g_slist_free (svalues);
+	g_slist_free_full (svalues, (GDestroyNotify) g_free);
 
 	return value;
 }
@@ -1874,8 +1878,8 @@ ephy_bookmarks_editor_get_property (GObject *object,
 }
 
 static void
-ephy_bookmarks_editor_init (EphyBookmarksEditor *editor)
-{
+ephy_bookmarks_editor_init (GTypeInstance *instance, gpointer g_class){
+	EphyBookmarksEditor *editor = (EphyBookmarksEditor *) instance;
 	editor->priv = EPHY_BOOKMARKS_EDITOR_GET_PRIVATE (editor);
 
 	editor->priv->tb_model = EPHY_BOOKMARKSBAR_MODEL

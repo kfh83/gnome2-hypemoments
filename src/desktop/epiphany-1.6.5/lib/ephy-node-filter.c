@@ -27,8 +27,8 @@
 
 #include "ephy-node-filter.h"
 
-static void ephy_node_filter_class_init (EphyNodeFilterClass *klass);
-static void ephy_node_filter_init (EphyNodeFilter *node);
+static void ephy_node_filter_class_init (gpointer g_class, gpointer class_data);
+static void ephy_node_filter_init (GTypeInstance *instance, gpointer g_class);
 static void ephy_node_filter_finalize (GObject *object);
 static gboolean ephy_node_filter_expression_evaluate (EphyNodeFilterExpression *expression,
 						      EphyNode *node);
@@ -39,7 +39,8 @@ enum
 	LAST_SIGNAL
 };
 
-#define EPHY_NODE_FILTER_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_NODE_FILTER, EphyNodeFilterPrivate))
+static gint EphyNodeFilterPrivate_offset;
+#define EPHY_NODE_FILTER_GET_PRIVATE(object) ((EphyNodeFilterPrivate *) G_STRUCT_MEMBER_P ((object), EphyNodeFilterPrivate_offset))
 
 struct _EphyNodeFilterPrivate
 {
@@ -79,34 +80,38 @@ static guint ephy_node_filter_signals[LAST_SIGNAL] = { 0 };
 GType
 ephy_node_filter_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyNodeFilterClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) ephy_node_filter_class_init,
+			ephy_node_filter_class_init,
 			NULL,
 			NULL,
 			sizeof (EphyNodeFilter),
 			0,
-			(GInstanceInitFunc) ephy_node_filter_init
+			ephy_node_filter_init,
+			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (G_TYPE_OBJECT,
-					       "EphyNodeFilter",
-					       &our_info, 0);
+		g_type = g_type_register_static (G_TYPE_OBJECT,
+						 "EphyNodeFilter",
+						 &our_info, 0);
+		EphyNodeFilterPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyNodeFilterPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
 }
 
 static void
-ephy_node_filter_class_init (EphyNodeFilterClass *klass)
-{
+ephy_node_filter_class_init (gpointer g_class, gpointer class_data){
+	EphyNodeFilterClass *klass = (EphyNodeFilterClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -123,12 +128,13 @@ ephy_node_filter_class_init (EphyNodeFilterClass *klass)
 			      G_TYPE_NONE,
 			      0);
 
-	g_type_class_add_private (object_class, sizeof (EphyNodeFilterPrivate));
+	if (EphyNodeFilterPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyNodeFilterPrivate_offset);
 }
 
 static void
-ephy_node_filter_init (EphyNodeFilter *filter)
-{
+ephy_node_filter_init (GTypeInstance *instance, gpointer g_class){
+	EphyNodeFilter *filter = (EphyNodeFilter *) instance;
 	filter->priv = EPHY_NODE_FILTER_GET_PRIVATE (filter);
 
 	filter->priv->levels = g_ptr_array_new ();
@@ -157,7 +163,9 @@ ephy_node_filter_add_expression (EphyNodeFilter *filter,
 			         EphyNodeFilterExpression *exp,
 			         int level)
 {
-	while (level >= filter->priv->levels->len)
+	g_return_if_fail (level >= 0);
+
+	while ((guint) level >= filter->priv->levels->len)
 		g_ptr_array_add (filter->priv->levels, NULL);
 
 	/* FIXME bogosity! This only works because g_list_append (x, data) == x */
@@ -207,7 +215,7 @@ gboolean
 ephy_node_filter_evaluate (EphyNodeFilter *filter,
 			   EphyNode *node)
 {
-	int i;
+	guint i;
 
 	for (i = 0; i < filter->priv->levels->len; i++) {
 		GList *l, *list;
@@ -339,7 +347,7 @@ ephy_node_filter_expression_evaluate (EphyNodeFilterExpression *exp,
 	{
 		EphyNode *prop;
 		GPtrArray *children;
-		int i;
+		guint i;
 		
 		children = ephy_node_get_children (node);
 		for (i = 0; i < children->len; i++)

@@ -32,8 +32,8 @@
 #include <unistd.h>
 #include <sys/stat.h>
 
-static void ephy_node_db_class_init (EphyNodeDbClass *klass);
-static void ephy_node_db_init (EphyNodeDb *node);
+static void ephy_node_db_class_init (gpointer g_class, gpointer class_data);
+static void ephy_node_db_init (GTypeInstance *instance, gpointer g_class);
 static void ephy_node_db_finalize (GObject *object);
 
 /* FIXME I want to find a better way to deal with "root" nodes */
@@ -46,7 +46,8 @@ enum
 	PROP_IMMUTABLE,
 };
 
-#define EPHY_NODE_DB_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_NODE_DB, EphyNodeDbPrivate))
+static gint EphyNodeDbPrivate_offset;
+#define EPHY_NODE_DB_GET_PRIVATE(object) ((EphyNodeDbPrivate *) G_STRUCT_MEMBER_P ((object), EphyNodeDbPrivate_offset))
 
 struct _EphyNodeDbPrivate
 {
@@ -65,26 +66,30 @@ static GObjectClass *parent_class = NULL;
 GType
 ephy_node_db_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyNodeDbClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) ephy_node_db_class_init,
+			ephy_node_db_class_init,
 			NULL,
 			NULL,
 			sizeof (EphyNodeDb),
 			0,
-			(GInstanceInitFunc) ephy_node_db_init
+			ephy_node_db_init,
+			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (G_TYPE_OBJECT,
-					       "EphyNodeDb",
-					       &our_info, 0);
+		g_type = g_type_register_static (G_TYPE_OBJECT,
+						 "EphyNodeDb",
+						 &our_info, 0);
+		EphyNodeDbPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyNodeDbPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -146,8 +151,8 @@ ephy_node_db_set_property (GObject *object,
 }
 
 static void
-ephy_node_db_class_init (EphyNodeDbClass *klass)
-{
+ephy_node_db_class_init (gpointer g_class, gpointer class_data){
+	EphyNodeDbClass *klass = (EphyNodeDbClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -172,12 +177,13 @@ ephy_node_db_class_init (EphyNodeDbClass *klass)
 								FALSE,
 								G_PARAM_READWRITE));
 
-	g_type_class_add_private (object_class, sizeof (EphyNodeDbPrivate));
+	if (EphyNodeDbPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyNodeDbPrivate_offset);
 }
 
 static void
-ephy_node_db_init (EphyNodeDb *db)
-{
+ephy_node_db_init (GTypeInstance *instance, gpointer g_class){
+	EphyNodeDb *db = (EphyNodeDb *) instance;
 	db->priv = EPHY_NODE_DB_GET_PRIVATE (db);
 
 	/* id to node */
@@ -408,7 +414,7 @@ ephy_node_db_load_from_file (EphyNodeDb *db,
 		name = xmlTextReaderConstName (reader);
 		type = xmlTextReaderNodeType (reader);
 
-		if (xmlStrEqual (name, "node")
+		if (xmlStrEqual (name, BAD_CAST "node")
 		    && type == XML_READER_TYPE_ELEMENT)
 		{
 			xmlNodePtr subtree;
@@ -429,7 +435,7 @@ ephy_node_db_load_from_file (EphyNodeDb *db,
 			xmlChar *version;
 
 			/* check version info */
-			version = xmlTextReaderGetAttribute (reader, "version");
+			version = xmlTextReaderGetAttribute (reader, BAD_CAST "version");
 			if (xmlStrEqual (version, xml_version) == FALSE)
 			{
 				success = FALSE;
@@ -473,7 +479,7 @@ ephy_node_db_write_to_xml_valist (EphyNodeDb *db,
 	START_PROFILER ("Saving node db")
 
 	/* FIXME: do we want to turn compression on ? */
-	writer = xmlNewTextWriterFilename (filename, 0);
+	writer = xmlNewTextWriterFilename ((const char*) filename, 0);
 	if (writer == NULL)
 	{
 		return -1;
@@ -482,7 +488,7 @@ ephy_node_db_write_to_xml_valist (EphyNodeDb *db,
 	ret = xmlTextWriterSetIndent (writer, 1);
 	if (ret < 0) goto out;
 
-	ret = xmlTextWriterSetIndentString (writer, "  ");
+	ret = xmlTextWriterSetIndentString (writer, BAD_CAST "  ");
 	if (ret < 0) goto out;
 
 	ret = xmlTextWriterStartDocument (writer, "1.0", NULL, NULL);
@@ -491,7 +497,7 @@ ephy_node_db_write_to_xml_valist (EphyNodeDb *db,
 	ret = xmlTextWriterStartElement (writer, root);
 	if (ret < 0) goto out;
 
-	ret = xmlTextWriterWriteAttribute (writer, "version", version);
+	ret = xmlTextWriterWriteAttribute (writer, BAD_CAST "version", version);
 	if (ret < 0) goto out;
 
 	if (comment != NULL)
@@ -594,12 +600,12 @@ ephy_node_db_write_to_xml_safe (EphyNodeDb *db,
 	int ret = 0;
 	char *tmp_file;
 
-	tmp_file = g_strconcat (filename, ".tmp", NULL);
+	tmp_file = g_strconcat ((const char*) filename, ".tmp", NULL);
 
 	va_start (argptr, node);
  
 	ret = ephy_node_db_write_to_xml_valist
-		(db, tmp_file, root, version, comment, node, argptr);
+		(db, BAD_CAST tmp_file, root, version, comment, node, argptr);
 
 	va_end (argptr);
 
@@ -609,7 +615,7 @@ ephy_node_db_write_to_xml_safe (EphyNodeDb *db,
 		goto failed;
 	}
 
-	if (ephy_file_switch_temp_file (filename, tmp_file) == FALSE)
+	if (ephy_file_switch_temp_file ((const char*) filename, tmp_file) == FALSE)
 	{
 		ret = -1;
 	}

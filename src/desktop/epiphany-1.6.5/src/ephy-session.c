@@ -50,7 +50,8 @@
 #include <libxml/tree.h>
 #include <libxml/xmlwriter.h>
 
-#define EPHY_SESSION_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_SESSION, EphySessionPrivate))
+static gint EphySessionPrivate_offset;
+#define EPHY_SESSION_GET_PRIVATE(object) ((EphySessionPrivate *) G_STRUCT_MEMBER_P ((object), EphySessionPrivate_offset))
 
 struct _EphySessionPrivate
 {
@@ -65,9 +66,9 @@ struct _EphySessionPrivate
 #define HISTORY_WINDOW_ID	"HistoryWindow"
 #define SESSION_CRASHED		"type:session_crashed"
 
-static void ephy_session_class_init	(EphySessionClass *klass);
-static void ephy_session_iface_init	(EphyExtensionIface *iface);
-static void ephy_session_init		(EphySession *session);
+static void ephy_session_class_init	(gpointer g_class, gpointer class_data);
+static void ephy_session_iface_init	(gpointer g_iface, gpointer iface_data);
+static void ephy_session_init		(GTypeInstance *instance, gpointer g_class);
 
 enum
 {
@@ -80,37 +81,41 @@ static GObjectClass *parent_class = NULL;
 GType
 ephy_session_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphySessionClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) ephy_session_class_init,
+			ephy_session_class_init,
 			NULL,
 			NULL, /* class_data */
 			sizeof (EphySession),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) ephy_session_init
+			ephy_session_init,
+			NULL /* value_table */
 		};
 
 		static const GInterfaceInfo extension_info =
 		{
-			(GInterfaceInitFunc) ephy_session_iface_init,
+			ephy_session_iface_init,
 			NULL,
 			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (G_TYPE_OBJECT,
-					       "EphySession",
-					       &our_info, 0);
+		g_type = g_type_register_static (G_TYPE_OBJECT,
+						 "EphySession",
+						 &our_info, 0);
+		EphySessionPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphySessionPrivate));
 
-		g_type_add_interface_static (type,
+		g_type_add_interface_static (g_type,
 					     EPHY_TYPE_EXTENSION,
 					     &extension_info);
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -263,8 +268,8 @@ impl_detach_window (EphyExtension *extension,
 }
 
 static void
-ephy_session_init (EphySession *session)
-{
+ephy_session_init (GTypeInstance *instance, gpointer g_class){
+	EphySession *session = (EphySession *) instance;
 	session->priv = EPHY_SESSION_GET_PRIVATE (session);
 
 	LOG ("EphySession initialising");
@@ -304,8 +309,8 @@ ephy_session_finalize (GObject *object)
 }
 
 static void
-ephy_session_iface_init (EphyExtensionIface *iface)
-{
+ephy_session_iface_init (gpointer g_iface, gpointer iface_data){
+	EphyExtensionIface *iface = (EphyExtensionIface *) g_iface;
 	iface->attach_window = impl_attach_window;
 	iface->detach_window = impl_detach_window;
 }
@@ -339,8 +344,8 @@ ephy_session_get_property (GObject *object,
 }
 
 static void
-ephy_session_class_init (EphySessionClass *class)
-{
+ephy_session_class_init (gpointer g_class, gpointer class_data){
+	EphySessionClass *class = (EphySessionClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (class);
 
 	parent_class = g_type_class_peek_parent (class);
@@ -359,7 +364,8 @@ ephy_session_class_init (EphySessionClass *class)
 				      EPHY_TYPE_WINDOW,
 				      G_PARAM_READABLE));
 
-	g_type_class_add_private (object_class, sizeof (EphySessionPrivate));
+	if (EphySessionPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphySessionPrivate_offset);
 }
 
 static gboolean
@@ -486,12 +492,10 @@ ephy_session_close (EphySession *session)
 	ephy_embed_shell_prepare_close (embed_shell);
 
 	windows	= ephy_session_get_windows (session);
-	g_list_foreach (windows, (GFunc) gtk_widget_destroy, NULL);
-	g_list_free (windows);
+	g_list_free_full (windows, (GDestroyNotify) gtk_widget_destroy);
 
 	windows = g_list_copy (session->priv->tool_windows);
-	g_list_foreach (windows, (GFunc) gtk_widget_destroy, NULL);
-	g_list_free (windows);	
+	g_list_free_full (windows, (GDestroyNotify) gtk_widget_destroy);	
 
 	ephy_embed_shell_prepare_close (embed_shell);
 
@@ -501,8 +505,7 @@ ephy_session_close (EphySession *session)
 	 * Here, we just check if it's a dialogue and close it if it is one.
 	 */
 	windows = gtk_window_list_toplevels ();
-	g_list_foreach (windows, (GFunc) close_dialog, NULL);
-	g_list_free (windows);
+	g_list_free_full (windows, (GDestroyNotify) close_dialog);
 
 	session->priv->dont_save = FALSE;
 	g_object_unref (ephy_shell);
@@ -611,7 +614,7 @@ write_ephy_window (xmlTextWriterPtr writer,
 	role = gtk_window_get_role (GTK_WINDOW (window));
 	if (role != NULL)
 	{
-		ret = xmlTextWriterWriteAttribute (writer, "role", role);
+		ret = xmlTextWriterWriteAttribute (writer, BAD_CAST "role", BAD_CAST role);
 		if (ret < 0) return ret;
 	}
 

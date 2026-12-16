@@ -28,24 +28,32 @@ ephy_command_manager_base_init (gpointer g_class);
 GType
 ephy_command_manager_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyCommandManagerIface),
 			ephy_command_manager_base_init,
-			NULL,
+			NULL, /* base_finalize */
+			NULL, /* class_init */
+			NULL, /* class_finalize */
+			NULL, /* class_data */
+			0,    /* instance_size */
+			0,    /* n_preallocs */
+			NULL, /* instance_init */
+			NULL  /* value_table */
 		};
 
-		type = g_type_register_static (G_TYPE_INTERFACE,
-					       "EphyCommandManager",
-					       &our_info,
-					       (GTypeFlags)0);
+		GType gtype = g_type_register_static (G_TYPE_INTERFACE,
+						      "EphyCommandManager",
+						      &our_info,
+						      (GTypeFlags)0);
+		g_once_init_leave (&type, gtype);
 	}
 
-	return type;
+	return (GType) type;
 }
 
 static void

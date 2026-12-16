@@ -30,8 +30,8 @@
 #include <libxml/tree.h>
 #include <gdk/gdkproperty.h>
 
-static void egg_toolbars_model_class_init (EggToolbarsModelClass *klass);
-static void egg_toolbars_model_init       (EggToolbarsModel      *t);
+static void egg_toolbars_model_class_init (gpointer g_class, gpointer class_data);
+static void egg_toolbars_model_init       (GTypeInstance *instance, gpointer g_class);
 static void egg_toolbars_model_finalize   (GObject               *object);
 
 enum
@@ -64,7 +64,8 @@ static guint signals[LAST_SIGNAL] = { 0 };
 
 static GObjectClass *parent_class = NULL;
 
-#define EGG_TOOLBARS_MODEL_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EGG_TYPE_TOOLBARS_MODEL, EggToolbarsModelPrivate))
+static gint EggToolbarsModelPrivate_offset;
+#define EGG_TOOLBARS_MODEL_GET_PRIVATE(object) ((EggToolbarsModelPrivate *) G_STRUCT_MEMBER_P ((object), EggToolbarsModelPrivate_offset))
 
 struct EggToolbarsModelPrivate
 {
@@ -74,29 +75,32 @@ struct EggToolbarsModelPrivate
 GType
 egg_toolbars_model_get_type (void)
 {
-  static GType type = 0;
+  static gsize type = 0;
 
-  if (G_UNLIKELY (type == 0))
+  if (g_once_init_enter (&type))
     {
       static const GTypeInfo our_info = {
 	sizeof (EggToolbarsModelClass),
 	NULL,			/* base_init */
 	NULL,			/* base_finalize */
-	(GClassInitFunc) egg_toolbars_model_class_init,
+	egg_toolbars_model_class_init,
 	NULL,
 	NULL,			/* class_data */
 	sizeof (EggToolbarsModel),
 	0,			/* n_preallocs */
-	(GInstanceInitFunc) egg_toolbars_model_init
+	egg_toolbars_model_init,
+	NULL			/* value_table */
       };
-      volatile GType flags_type; /* work around gcc's optimiser */
+      GType g_type;
 
       /* make sure the flags type is known */
-      flags_type = EGG_TYPE_TB_MODEL_FLAGS;
+      g_type_ensure (EGG_TYPE_TB_MODEL_FLAGS);
 
-      type = g_type_register_static (G_TYPE_OBJECT,
-				     "EggToolbarsModel",
-				     &our_info, 0);
+      g_type = g_type_register_static (G_TYPE_OBJECT,
+				       "EggToolbarsModel",
+				       &our_info, 0);
+      EggToolbarsModelPrivate_offset = g_type_add_instance_private (g_type, sizeof (EggToolbarsModelPrivate));
+      g_once_init_leave (&type, g_type);
     }
 
   return type;
@@ -535,8 +539,8 @@ _egg_accumulator_STRING (GSignalInvocationHint *ihint,
 
 
 static void
-egg_toolbars_model_class_init (EggToolbarsModelClass *klass)
-{
+egg_toolbars_model_class_init (gpointer g_class, gpointer class_data){
+	EggToolbarsModelClass *klass = (EggToolbarsModelClass *) g_class;
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
   parent_class = g_type_class_peek_parent (klass);
@@ -608,22 +612,29 @@ egg_toolbars_model_class_init (EggToolbarsModelClass *klass)
 		  _egg_marshal_STRING__STRING_STRING,
 		  G_TYPE_STRING, 2, G_TYPE_STRING, G_TYPE_STRING);
 
-  g_type_class_add_private (object_class, sizeof (EggToolbarsModelPrivate));
+  if (EggToolbarsModelPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EggToolbarsModelPrivate_offset);
 }
 
 static void
-egg_toolbars_model_init (EggToolbarsModel *t)
-{
+egg_toolbars_model_init (GTypeInstance *instance, gpointer g_class){
+	EggToolbarsModel *t = (EggToolbarsModel *) instance;
   t->priv =EGG_TOOLBARS_MODEL_GET_PRIVATE (t);
 
   t->priv->toolbars = g_node_new (NULL);
 }
 
 static void
-free_toolbar (GNode *toolbar_node)
+free_item_node_cb (GNode *item_node, gpointer data)
+{
+  free_item_node (item_node);
+}
+
+static void
+free_toolbar (GNode *toolbar_node, gpointer data)
 {
   g_node_children_foreach (toolbar_node, G_TRAVERSE_ALL,
-    			   (GNodeForeachFunc) free_item_node, NULL);
+    			   free_item_node_cb, NULL);
   free_toolbar_node (toolbar_node);
 }
 
@@ -633,7 +644,7 @@ egg_toolbars_model_finalize (GObject *object)
   EggToolbarsModel *t = EGG_TOOLBARS_MODEL (object);
 
   g_node_children_foreach (t->priv->toolbars, G_TRAVERSE_ALL,
-    			   (GNodeForeachFunc) free_toolbar, NULL);
+    			   free_toolbar, NULL);
   g_node_destroy (t->priv->toolbars);
 
   G_OBJECT_CLASS (parent_class)->finalize (object);

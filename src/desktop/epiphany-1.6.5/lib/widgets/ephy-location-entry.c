@@ -51,7 +51,8 @@
 
 #include <string.h>
 
-#define EPHY_LOCATION_ENTRY_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_LOCATION_ENTRY, EphyLocationEntryPrivate))
+static gint EphyLocationEntryPrivate_offset;
+#define EPHY_LOCATION_ENTRY_GET_PRIVATE(object) ((EphyLocationEntryPrivate *) G_STRUCT_MEMBER_P ((object), EphyLocationEntryPrivate_offset))
 
 struct _EphyLocationEntryPrivate
 {
@@ -94,8 +95,8 @@ static GtkTargetEntry url_drag_types [] =
 };
 static int n_url_drag_types = G_N_ELEMENTS (url_drag_types);
 
-static void ephy_location_entry_class_init (EphyLocationEntryClass *klass);
-static void ephy_location_entry_init (EphyLocationEntry *le);
+static void ephy_location_entry_class_init (gpointer g_class, gpointer class_data);
+static void ephy_location_entry_init (GTypeInstance *instance, gpointer g_class);
 
 static GObjectClass *parent_class = NULL;
 
@@ -116,26 +117,30 @@ static gint signals[LAST_SIGNAL] = { 0 };
 GType
 ephy_location_entry_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyLocationEntryClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) ephy_location_entry_class_init,
+			ephy_location_entry_class_init,
 			NULL,
 			NULL,
 			sizeof (EphyLocationEntry),
 			0,
-			(GInstanceInitFunc) ephy_location_entry_init
+			ephy_location_entry_init,
+			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (GTK_TYPE_TOOL_ITEM,
-					       "EphyLocationEntry",
-					       &our_info, 0);
+		g_type = g_type_register_static (GTK_TYPE_TOOL_ITEM,
+						 "EphyLocationEntry",
+						 &our_info, 0);
+		EphyLocationEntryPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyLocationEntryPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -167,8 +172,8 @@ ephy_location_entry_finalize (GObject *object)
 }
 
 static void
-ephy_location_entry_class_init (EphyLocationEntryClass *klass)
-{
+ephy_location_entry_class_init (gpointer g_class, gpointer class_data){
+	EphyLocationEntryClass *klass = (EphyLocationEntryClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	GtkToolItemClass *tool_item_class = GTK_TOOL_ITEM_CLASS (klass);
 
@@ -219,7 +224,8 @@ ephy_location_entry_class_init (EphyLocationEntryClass *klass)
 		G_TYPE_NONE);
 
 
-	g_type_class_add_private (object_class, sizeof (EphyLocationEntryPrivate));
+	if (EphyLocationEntryPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyLocationEntryPrivate_offset);
 }
 
 static void
@@ -257,7 +263,7 @@ keyword_match (const char *list,
 
 	while (*p)
 	{
-		int i;
+		gsize i;
 
 		for (i = 0; i < keyword_len; i++)
 		{
@@ -284,7 +290,8 @@ completion_func (GtkEntryCompletion *completion,
 		 GtkTreeIter *iter,
 		 gpointer data)
 {
-	int i, len_key, len_prefix;
+	gsize i;
+	int len_key, len_prefix;
 	char *item = NULL;
 	char *keywords = NULL;
 	gboolean ret = FALSE;
@@ -597,8 +604,8 @@ ephy_location_entry_construct_contents (EphyLocationEntry *entry)
 }
 
 static void
-ephy_location_entry_init (EphyLocationEntry *le)
-{
+ephy_location_entry_init (GTypeInstance *instance, gpointer g_class){
+	EphyLocationEntry *le = (EphyLocationEntry *) instance;
 	EphyLocationEntryPrivate *p;
 
 	LOG ("EphyLocationEntry initialising %p", le);

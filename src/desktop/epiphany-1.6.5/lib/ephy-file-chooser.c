@@ -32,15 +32,16 @@
 #include <libgnomevfs/gnome-vfs-utils.h>
 #include <glib/gi18n.h>
 
-#define EPHY_FILE_CHOOSER_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_FILE_CHOOSER, EphyFileChooserPrivate))
+static gint EphyFileChooserPrivate_offset;
+#define EPHY_FILE_CHOOSER_GET_PRIVATE(object) ((EphyFileChooserPrivate *) G_STRUCT_MEMBER_P ((object), EphyFileChooserPrivate_offset))
 
 struct _EphyFileChooserPrivate
 {
 	char *persist_key;
 };
 
-static void ephy_file_chooser_class_init	(EphyFileChooserClass *klass);
-static void ephy_file_chooser_init		(EphyFileChooser *dialog);
+static void ephy_file_chooser_class_init	(gpointer g_class, gpointer class_data);
+static void ephy_file_chooser_init		(GTypeInstance *instance, gpointer g_class);
 
 enum
 {
@@ -53,26 +54,30 @@ static GObjectClass *parent_class = NULL;
 GType
 ephy_file_chooser_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyFileChooserClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) ephy_file_chooser_class_init,
+			ephy_file_chooser_class_init,
 			NULL,
 			NULL,
 			sizeof (EphyFileChooser),
 			0,
-			(GInstanceInitFunc) ephy_file_chooser_init
+			ephy_file_chooser_init,
+			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (GTK_TYPE_FILE_CHOOSER_DIALOG,
-					       "EphyFileChooser",
-					       &our_info, 0);
+		g_type = g_type_register_static (GTK_TYPE_FILE_CHOOSER_DIALOG,
+						 "EphyFileChooser",
+						 &our_info, 0);
+		EphyFileChooserPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyFileChooserPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -94,8 +99,8 @@ current_folder_changed_cb (GtkFileChooser *chooser, EphyFileChooser *dialog)
 }
 
 static void
-ephy_file_chooser_init (EphyFileChooser *dialog)
-{
+ephy_file_chooser_init (GTypeInstance *instance, gpointer g_class){
+	EphyFileChooser *dialog = (EphyFileChooser *) instance;
 	dialog->priv = EPHY_FILE_CHOOSER_GET_PRIVATE (dialog);
 }
 
@@ -265,8 +270,8 @@ ephy_file_chooser_get_property (GObject *object,
 }
 
 static void
-ephy_file_chooser_class_init (EphyFileChooserClass *klass)
-{
+ephy_file_chooser_class_init (gpointer g_class, gpointer class_data){
+	EphyFileChooserClass *klass = (EphyFileChooserClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -284,7 +289,8 @@ ephy_file_chooser_class_init (EphyFileChooserClass *klass)
 							      NULL,
 							      G_PARAM_READWRITE));
 
-	g_type_class_add_private (object_class, sizeof (EphyFileChooserPrivate));
+	if (EphyFileChooserPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyFileChooserPrivate_offset);
 }
 
 EphyFileChooser	*

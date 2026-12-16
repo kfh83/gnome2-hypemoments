@@ -38,11 +38,12 @@
 #include "ephy-marshal.h"
 #include <string.h>
 
-static void ephy_node_view_class_init (EphyNodeViewClass *klass);
-static void ephy_node_view_init (EphyNodeView *view);
+static void ephy_node_view_class_init (gpointer g_class, gpointer class_data);
+static void ephy_node_view_init (GTypeInstance *instance, gpointer g_class);
 static void ephy_node_view_finalize (GObject *object);
 
-#define EPHY_NODE_VIEW_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_NODE_VIEW, EphyNodeViewPrivate))
+static gint EphyNodeViewPrivate_offset;
+#define EPHY_NODE_VIEW_GET_PRIVATE(object) ((EphyNodeViewPrivate *) G_STRUCT_MEMBER_P ((object), EphyNodeViewPrivate_offset))
 
 struct _EphyNodeViewPrivate
 {
@@ -72,7 +73,7 @@ struct _EphyNodeViewPrivate
 	int searchable_data_column;
 
 	gboolean drag_started;
-	int drag_button;
+	guint drag_button;
 	int drag_x;
         int drag_y;
 	GtkTargetList *source_target_list;
@@ -108,26 +109,30 @@ static guint ephy_node_view_signals[LAST_SIGNAL] = { 0 };
 GType
 ephy_node_view_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyNodeViewClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) ephy_node_view_class_init,
+			ephy_node_view_class_init,
 			NULL,
 			NULL,
 			sizeof (EphyNodeView),
 			0,
-			(GInstanceInitFunc) ephy_node_view_init
+			ephy_node_view_init,
+			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (GTK_TYPE_TREE_VIEW,
-					       "EphyNodeView",
-					       &our_info, 0);
+		g_type = g_type_register_static (GTK_TYPE_TREE_VIEW,
+						 "EphyNodeView",
+						 &our_info, 0);
+		EphyNodeViewPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyNodeViewPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -624,8 +629,7 @@ get_selection_refs (GtkTreeView *tree_view)
 static void
 ref_list_free (GList *ref_list)
 {
-        g_list_foreach (ref_list, (GFunc) gtk_tree_row_reference_free, NULL);
-        g_list_free (ref_list);
+        g_list_free_full (ref_list, (GDestroyNotify) gtk_tree_row_reference_free);
 }
                                                                                                                               
 static void
@@ -1278,8 +1282,8 @@ ephy_node_view_set_sort (EphyNodeView *view, GType value_type, guint prop_id,
 }
 
 static void
-ephy_node_view_init (EphyNodeView *view)
-{
+ephy_node_view_init (GTypeInstance *instance, gpointer g_class){
+	EphyNodeView *view = (EphyNodeView *) instance;
 	view->priv = EPHY_NODE_VIEW_GET_PRIVATE (view);
 
 	view->priv->toggle_column = -1;
@@ -1416,11 +1420,7 @@ ephy_node_view_enable_drag_source (EphyNodeView *view,
 				   int base_drag_column,
 				   int extra_drag_column)
 {
-	GtkWidget *treeview;
-
 	g_return_if_fail (view != NULL);
-
-	treeview = GTK_WIDGET (view);
 
 	view->priv->source_target_list =
 		gtk_target_list_new (types, n_types);
@@ -1475,8 +1475,7 @@ ephy_node_view_edit (EphyNodeView *view, gboolean remove_if_cancelled)
 	view->priv->edited_node = get_node_from_path (view, path);
 	view->priv->remove_if_cancelled = remove_if_cancelled;
 
-	g_list_foreach (rows, (GFunc)gtk_tree_path_free, NULL);
-        g_list_free (rows);
+	g_list_free_full (rows, (GDestroyNotify) gtk_tree_path_free);
 }
 
 gboolean
@@ -1590,8 +1589,8 @@ ephy_node_view_popup (EphyNodeView *view, GtkWidget *menu)
 }
 
 static void
-ephy_node_view_class_init (EphyNodeViewClass *klass)
-{
+ephy_node_view_class_init (gpointer g_class, gpointer class_data){
+	EphyNodeViewClass *klass = (EphyNodeViewClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -1659,5 +1658,6 @@ ephy_node_view_class_init (EphyNodeViewClass *klass)
 			      G_TYPE_POINTER,
 			      G_TYPE_POINTER);
 
-	g_type_class_add_private (object_class, sizeof (EphyNodeViewPrivate));
+	if (EphyNodeViewPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyNodeViewPrivate_offset);
 }

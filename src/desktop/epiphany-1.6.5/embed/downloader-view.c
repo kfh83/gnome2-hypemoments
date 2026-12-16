@@ -68,7 +68,8 @@ enum
 	REMAINING_COL_POS
 };
 
-#define EPHY_DOWNLOADER_VIEW_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_DOWNLOADER_VIEW, DownloaderViewPrivate))
+static gint DownloaderViewPrivate_offset;
+#define EPHY_DOWNLOADER_VIEW_GET_PRIVATE(object) ((DownloaderViewPrivate *) G_STRUCT_MEMBER_P ((object), DownloaderViewPrivate_offset))
 
 struct DownloaderViewPrivate
 {
@@ -102,17 +103,17 @@ EphyDialogProperty properties [] =
 	{ "pause_button",		NULL, PT_NORMAL, 0 },
 	{ "abort_button",		NULL, PT_NORMAL, 0 },
 
-	{ NULL }
+	{ NULL, NULL, PT_NORMAL, 0 }
 };
 
 static void
 downloader_view_build_ui (DownloaderView *dv);
 static void
-downloader_view_class_init (DownloaderViewClass *klass);
+downloader_view_class_init (gpointer g_class, gpointer class_data);
 static void
 downloader_view_finalize (GObject *object);
 static void
-downloader_view_init (DownloaderView *dv);
+downloader_view_init (GTypeInstance *instance, gpointer g_class);
 
 /* Callbacks */
 void
@@ -128,41 +129,45 @@ static GObjectClass *parent_class = NULL;
 GType
 downloader_view_get_type (void)
 {
-       static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (DownloaderViewClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) downloader_view_class_init,
+			downloader_view_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (DownloaderView),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) downloader_view_init
+			downloader_view_init,
+			NULL  /* value_table */
 		};
 
-		type = g_type_register_static (EPHY_TYPE_DIALOG,
-					       "DownloaderView",
-					       &our_info, 0);
+		GType gtype = g_type_register_static (EPHY_TYPE_DIALOG,
+						      "DownloaderView",
+						      &our_info, 0);
+		DownloaderViewPrivate_offset = g_type_add_instance_private (gtype, sizeof (DownloaderViewPrivate));
+		g_once_init_leave (&type, gtype);
 	}
 
-	return type;
+	return (GType) type;
 }
 
 static void
-downloader_view_class_init (DownloaderViewClass *klass)
-{
+downloader_view_class_init (gpointer g_class, gpointer class_data){
+	DownloaderViewClass *klass = (DownloaderViewClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
 
 	object_class->finalize = downloader_view_finalize;
 
-	g_type_class_add_private (object_class, sizeof(DownloaderViewPrivate));
+	if (DownloaderViewPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &DownloaderViewPrivate_offset);
 }
 
 static void
@@ -247,8 +252,8 @@ prepare_close_cb (EphyEmbedShell *shell,
 }
 
 static void
-downloader_view_init (DownloaderView *dv)
-{
+downloader_view_init (GTypeInstance *instance, gpointer g_class){
+	DownloaderView *dv = (DownloaderView *) instance;
 	g_object_ref (embed_shell);
 
 	dv->priv = EPHY_DOWNLOADER_VIEW_GET_PRIVATE (dv);

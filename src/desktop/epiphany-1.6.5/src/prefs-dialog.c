@@ -61,8 +61,8 @@
 
 #define CONF_FONTS_FOR_LANGUAGE	"/apps/epiphany/dialogs/preferences_font_language"
 
-static void prefs_dialog_class_init	(PrefsDialogClass *klass);
-static void prefs_dialog_init		(PrefsDialog *pd);
+static void prefs_dialog_class_init	(gpointer g_class, gpointer class_data);
+static void prefs_dialog_init		(GTypeInstance *instance, gpointer g_class);
 
 /* Glade callbacks */
 void prefs_clear_cache_button_clicked_cb	(GtkWidget *button,
@@ -462,7 +462,7 @@ EphyDialogProperty properties [] =
 	{ "lang_down_button",		NULL,					PT_NORMAL,	0 },
 	{ "lang_treeview",		NULL,					PT_NORMAL,	0 },
 
-	{ NULL }
+	{ NULL, NULL, 0, 0 }
 };
 
 enum
@@ -479,7 +479,7 @@ EphyDialogProperty add_lang_props [] =
 	{ "languages_treeview",	 NULL,	PT_NORMAL,	G_TYPE_STRING },
 	{ "add_button",		 NULL,	PT_NORMAL,	0 },
 
-	{ NULL }
+	{ NULL, NULL, 0, 0 }
 };
 
 enum
@@ -500,7 +500,8 @@ enum
 	COL_ENC_CODE
 };
 
-#define EPHY_PREFS_DIALOG_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_PREFS_DIALOG, PrefsDialogPrivate))
+static gint PrefsDialogPrivate_offset;
+#define EPHY_PREFS_DIALOG_GET_PRIVATE(object) ((PrefsDialogPrivate *) G_STRUCT_MEMBER_P ((object), PrefsDialogPrivate_offset))
 
 struct PrefsDialogPrivate
 {
@@ -526,26 +527,30 @@ static GObjectClass *parent_class = NULL;
 GType
 prefs_dialog_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (PrefsDialogClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) prefs_dialog_class_init,
+			prefs_dialog_class_init,
 			NULL,
 			NULL, /* class_data */
 			sizeof (PrefsDialog),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) prefs_dialog_init
+			prefs_dialog_init,
+			NULL /* value_table */
 		};
+		GType g_type;
 
-		type = g_type_register_static (EPHY_TYPE_DIALOG,
-					       "PrefsDialog",
-					       &our_info, 0);
+		g_type = g_type_register_static (EPHY_TYPE_DIALOG,
+						 "PrefsDialog",
+						 &our_info, 0);
+		PrefsDialogPrivate_offset = g_type_add_instance_private (g_type, sizeof (PrefsDialogPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -580,15 +585,16 @@ prefs_dialog_finalize (GObject *object)
 }
 
 static void
-prefs_dialog_class_init (PrefsDialogClass *klass)
-{
+prefs_dialog_class_init (gpointer g_class, gpointer class_data){
+	PrefsDialogClass *klass = (PrefsDialogClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
 
 	object_class->finalize = prefs_dialog_finalize;
 
-	g_type_class_add_private (object_class, sizeof(PrefsDialogPrivate));
+	if (PrefsDialogPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &PrefsDialogPrivate_offset);
 }
 
 static void
@@ -659,8 +665,7 @@ setup_font_combo (EphyDialog *dialog,
 		gtk_list_store_append (store, &iter);
 		gtk_list_store_set (store, &iter, 0, (char *) l->data, -1);
 	}
-	g_list_foreach (fonts, (GFunc) g_free, NULL);
-	g_list_free (fonts);
+	g_list_free_full (fonts, (GDestroyNotify) g_free);
 
 	sortmodel = gtk_tree_model_sort_new_with_model (GTK_TREE_MODEL (store));
 	gtk_tree_sortable_set_sort_column_id
@@ -881,8 +886,7 @@ language_editor_update_pref (PrefsDialog *pd)
 	codes = g_slist_reverse (codes);
 	eel_gconf_set_string_list (CONF_RENDERING_LANGUAGE, codes);
 
-	g_slist_foreach (codes, (GFunc) g_free, NULL);
-	g_slist_free (codes);
+	g_slist_free_full (codes, (GDestroyNotify) g_free);
 }
 
 static void
@@ -971,8 +975,7 @@ add_lang_dialog_response_cb (GtkWidget *widget,
 			}
 		}			
 
-		g_list_foreach (rows, (GFunc) gtk_tree_path_free, NULL);
-		g_list_free (rows);
+		g_list_free_full (rows, (GDestroyNotify) gtk_tree_path_free);
 
 		language_editor_update_pref (pd);
 		language_editor_update_buttons (pd);
@@ -1081,7 +1084,7 @@ setup_add_language_dialog (PrefsDialog *pd)
 	GtkTreeViewColumn *column;
 	GtkTreeSelection *selection;
 	GtkTreeIter iter;
-	int i;
+	gsize i;
 
 	window = ephy_dialog_get_control (EPHY_DIALOG (pd), properties[WINDOW_PROP].id);
 
@@ -1419,11 +1422,9 @@ create_language_section (EphyDialog *dialog)
 		gtk_widget_set_sensitive (GTK_WIDGET (pd->priv->lang_treeview), FALSE);
 	}
 
-	g_slist_foreach (list, (GFunc) g_free, NULL);
-	g_slist_free (list);
+	g_slist_free_full (list, (GDestroyNotify) g_free);
 
-	g_slist_foreach (ulist, (GFunc) g_free, NULL);
-	g_slist_free (ulist);
+	g_slist_free_full (ulist, (GDestroyNotify) g_free);
 }
 
 static char*
@@ -1481,8 +1482,8 @@ create_download_path_label (EphyDialog *dialog)
 }
 	
 static void
-prefs_dialog_init (PrefsDialog *pd)
-{
+prefs_dialog_init (GTypeInstance *instance, gpointer g_class){
+	PrefsDialog *pd = (PrefsDialog *) instance;
 	EphyDialog *dialog = EPHY_DIALOG (pd);
 	EphyEncodings *encodings;
 	GtkWidget *window, *curr_button, *blank_button;

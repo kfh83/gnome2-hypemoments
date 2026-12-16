@@ -23,9 +23,9 @@
 #include "ephy-embed-dialog.h"
 
 static void
-ephy_embed_dialog_class_init (EphyEmbedDialogClass *klass);
+ephy_embed_dialog_class_init (gpointer g_class, gpointer class_data);
 static void
-ephy_embed_dialog_init (EphyEmbedDialog *window);
+ephy_embed_dialog_init (GTypeInstance *instance, gpointer g_class);
 static void
 ephy_embed_dialog_finalize (GObject *object);
 static void
@@ -45,7 +45,8 @@ enum
 	PROP_EPHY_EMBED
 };
 
-#define EPHY_EMBED_DIALOG_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_EMBED_DIALOG, EphyEmbedDialogPrivate))
+static gint EphyEmbedDialogPrivate_offset;
+#define EPHY_EMBED_DIALOG_GET_PRIVATE(object) ((EphyEmbedDialogPrivate *) G_STRUCT_MEMBER_P ((object), EphyEmbedDialogPrivate_offset))
 
 struct _EphyEmbedDialogPrivate
 {
@@ -57,34 +58,37 @@ static GObjectClass *parent_class = NULL;
 GType
 ephy_embed_dialog_get_type (void)
 {
-        static GType type = 0;
+        static gsize type = 0;
 
-        if (G_UNLIKELY (type == 0))
+        if (g_once_init_enter (&type))
         {
                 static const GTypeInfo our_info =
                 {
                         sizeof (EphyEmbedDialogClass),
                         NULL, /* base_init */
                         NULL, /* base_finalize */
-                        (GClassInitFunc) ephy_embed_dialog_class_init,
+                        ephy_embed_dialog_class_init,
                         NULL,
                         NULL, /* class_data */
                         sizeof (EphyEmbedDialog),
                         0, /* n_preallocs */
-                        (GInstanceInitFunc) ephy_embed_dialog_init
+                        ephy_embed_dialog_init,
+                        NULL /* value_table */
                 };
 
-                type = g_type_register_static (EPHY_TYPE_DIALOG,
-					       "EphyEmbedDialog",
-					       &our_info, 0);
+                GType gtype = g_type_register_static (EPHY_TYPE_DIALOG,
+						      "EphyEmbedDialog",
+						      &our_info, 0);
+		EphyEmbedDialogPrivate_offset = g_type_add_instance_private (gtype, sizeof (EphyEmbedDialogPrivate));
+                g_once_init_leave (&type, gtype);
         }
 
-        return type;
+        return (GType) type;
 }
 
 static void
-ephy_embed_dialog_class_init (EphyEmbedDialogClass *klass)
-{
+ephy_embed_dialog_class_init (gpointer g_class, gpointer class_data){
+	EphyEmbedDialogClass *klass = (EphyEmbedDialogClass *) g_class;
         GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
         parent_class = g_type_class_peek_parent (klass);
@@ -101,12 +105,13 @@ ephy_embed_dialog_class_init (EphyEmbedDialogClass *klass)
                                                               G_TYPE_OBJECT,
                                                               G_PARAM_READWRITE));
 
-	g_type_class_add_private (object_class, sizeof(EphyEmbedDialogPrivate));
+	if (EphyEmbedDialogPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyEmbedDialogPrivate_offset);
 }
 
 static void
-ephy_embed_dialog_init (EphyEmbedDialog *dialog)
-{
+ephy_embed_dialog_init (GTypeInstance *instance, gpointer g_class){
+	EphyEmbedDialog *dialog = (EphyEmbedDialog *) instance;
         dialog->priv = EPHY_EMBED_DIALOG_GET_PRIVATE (dialog);
 }
 

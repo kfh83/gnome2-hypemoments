@@ -1,6 +1,0 @@
-SUBDIRS = reference
-
-man_MANS = epiphany.1
-
-EXTRA_DIST = 		\
-	$(man_MANS)

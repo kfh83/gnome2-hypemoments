@@ -33,8 +33,8 @@
 #include <nsILocalFile.h>
 #include <nsMemory.h>
 
-static void mozilla_download_class_init	(MozillaDownloadClass *klass);
-static void mozilla_download_init	(MozillaDownload *ges);
+static void mozilla_download_class_init	(gpointer g_class, gpointer class_data);
+static void mozilla_download_init	(GTypeInstance *instance, gpointer g_class);
 static void mozilla_download_finalize	(GObject *object);
 
 enum
@@ -48,36 +48,40 @@ struct _MozillaDownloadPrivate
 	MozDownload *moz_download;
 };
 
-#define MOZILLA_DOWNLOAD_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), MOZILLA_TYPE_DOWNLOAD, MozillaDownloadPrivate))
+static gint MozillaDownloadPrivate_offset;
+#define MOZILLA_DOWNLOAD_GET_PRIVATE(object) ((MozillaDownloadPrivate *) G_STRUCT_MEMBER_P ((object), MozillaDownloadPrivate_offset))
 
 static GObjectClass *parent_class = NULL;
 
 GType
 mozilla_download_get_type (void)
 {
-       static GType type = 0;
+        static gsize type = 0;
 
-        if (G_UNLIKELY (type == 0))
+        if (g_once_init_enter (&type))
         {
                 static const GTypeInfo our_info =
                 {
                         sizeof (MozillaDownloadClass),
                         NULL, /* base_init */
                         NULL, /* base_finalize */
-                        (GClassInitFunc) mozilla_download_class_init,
+                        mozilla_download_class_init,
                         NULL, /* class_finalize */
                         NULL, /* class_data */
                         sizeof (MozillaDownload),
                         0,    /* n_preallocs */
-                        (GInstanceInitFunc) mozilla_download_init
+                        mozilla_download_init,
+                        NULL  /* value_table */
                 };
 
-                type = g_type_register_static (EPHY_TYPE_DOWNLOAD,
-					       "MozillaDownload",
-					       &our_info, (GTypeFlags)0);
+                GType gtype = g_type_register_static (EPHY_TYPE_DOWNLOAD,
+						      "MozillaDownload",
+						      &our_info, (GTypeFlags)0);
+		MozillaDownloadPrivate_offset = g_type_add_instance_private (gtype, sizeof (MozillaDownloadPrivate));
+                g_once_init_leave (&type, gtype);
         }
 
-        return type;
+        return (GType) type;
 }
 
 static char *
@@ -270,8 +274,8 @@ mozilla_download_get_property (GObject *object,
 }
 
 static void
-mozilla_download_class_init (MozillaDownloadClass *klass)
-{
+mozilla_download_class_init (gpointer g_class, gpointer class_data){
+	MozillaDownloadClass *klass = (MozillaDownloadClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	EphyDownloadClass *download_class = EPHY_DOWNLOAD_CLASS (klass);
 	
@@ -293,7 +297,8 @@ mozilla_download_class_init (MozillaDownloadClass *klass)
 	download_class->pause = impl_pause;
 	download_class->resume = impl_resume;
 
-	g_type_class_add_private (klass, sizeof (MozillaDownloadPrivate));
+	if (MozillaDownloadPrivate_offset != 0)
+		g_type_class_adjust_private_offset (klass, &MozillaDownloadPrivate_offset);
 
 	g_object_class_install_property (object_class,
 					 PROP_MOZDOWNLOAD,
@@ -306,8 +311,8 @@ mozilla_download_class_init (MozillaDownloadClass *klass)
 }
 
 static void
-mozilla_download_init (MozillaDownload *download)
-{
+mozilla_download_init (GTypeInstance *instance, gpointer g_class){
+	MozillaDownload *download = (MozillaDownload *) instance;
 	LOG ("MozillaDownload %p initialising", download);
 
 	download->priv = MOZILLA_DOWNLOAD_GET_PRIVATE (download);

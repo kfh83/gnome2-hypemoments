@@ -1,8 +1,8 @@
 [Desktop Entry]
 Encoding=UTF-8
-_Name=Epiphany Web Browser
-_GenericName=Web Browser
-_Comment=Browse the web
+Name=Epiphany Web Browser
+GenericName=Web Browser
+Comment=Browse the web
 Exec=epiphany %U
 StartupNotify=true
 Terminal=false

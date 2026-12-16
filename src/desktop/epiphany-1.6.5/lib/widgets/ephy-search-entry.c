@@ -26,10 +26,11 @@
 
 #include "ephy-search-entry.h"
 
-static void ephy_search_entry_class_init (EphySearchEntryClass *klass);
-static void ephy_search_entry_init (EphySearchEntry *entry);
+static void ephy_search_entry_class_init (gpointer g_class, gpointer class_data);
+static void ephy_search_entry_init (GTypeInstance *instance, gpointer g_class);
 
-#define EPHY_SEARCH_ENTRY_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_SEARCH_ENTRY, EphySearchEntryPrivate))
+static gint EphySearchEntryPrivate_offset;
+#define EPHY_SEARCH_ENTRY_GET_PRIVATE(object) ((EphySearchEntryPrivate *) G_STRUCT_MEMBER_P ((object), EphySearchEntryPrivate_offset))
 
 struct _EphySearchEntryPrivate
 {
@@ -51,34 +52,38 @@ static guint ephy_search_entry_signals[LAST_SIGNAL] = { 0 };
 GType
 ephy_search_entry_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphySearchEntryClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) ephy_search_entry_class_init,
+			ephy_search_entry_class_init,
 			NULL,
 			NULL,
 			sizeof (EphySearchEntry),
 			0,
-			(GInstanceInitFunc) ephy_search_entry_init
+			ephy_search_entry_init,
+			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (GTK_TYPE_ENTRY,
-					       "EphySearchEntry",
-					       &our_info, 0);
+		g_type = g_type_register_static (GTK_TYPE_ENTRY,
+						 "EphySearchEntry",
+						 &our_info, 0);
+		EphySearchEntryPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphySearchEntryPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
 }
 
 static void
-ephy_search_entry_class_init (EphySearchEntryClass *klass)
-{
+ephy_search_entry_class_init (gpointer g_class, gpointer class_data){
+	EphySearchEntryClass *klass = (EphySearchEntryClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -94,7 +99,8 @@ ephy_search_entry_class_init (EphySearchEntryClass *klass)
 			      1,
 			      G_TYPE_STRING);
 
-	g_type_class_add_private (object_class, sizeof (EphySearchEntryPrivate));
+	if (EphySearchEntryPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphySearchEntryPrivate_offset);
 }
 
 static gboolean
@@ -135,8 +141,8 @@ ephy_search_entry_destroy_cb (GtkEditable *editable,
 }
 
 static void
-ephy_search_entry_init (EphySearchEntry *entry)
-{
+ephy_search_entry_init (GTypeInstance *instance, gpointer g_class){
+	EphySearchEntry *entry = (EphySearchEntry *) instance;
 	entry->priv = EPHY_SEARCH_ENTRY_GET_PRIVATE (entry);
 
 	g_signal_connect (G_OBJECT (entry),

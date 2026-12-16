@@ -45,11 +45,11 @@
 #include <nsIWebProgressListener.h>
 #include <nsGfxCIID.h>
 
-static void	mozilla_embed_class_init	(MozillaEmbedClass *klass);
-static void	mozilla_embed_init		(MozillaEmbed *gs);
+static void	mozilla_embed_class_init	(gpointer g_class, gpointer class_data);
+static void	mozilla_embed_init		(GTypeInstance *instance, gpointer g_class);
 static void	mozilla_embed_destroy		(GtkObject *object);
 static void	mozilla_embed_finalize		(GObject *object);
-static void	ephy_embed_iface_init		(EphyEmbedIface *iface);
+static void	ephy_embed_iface_init		(gpointer g_iface, gpointer iface_data);
 
 static void mozilla_embed_location_changed_cb	(GtkMozEmbed *embed,
 						 MozillaEmbed *membed);
@@ -74,7 +74,8 @@ static void mozilla_embed_security_change_cb	(GtkMozEmbed *embed,
 						 MozillaEmbed *membed);
 static EphyEmbedSecurityLevel mozilla_embed_security_level (PRUint32 state);
 
-#define MOZILLA_EMBED_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), MOZILLA_TYPE_EMBED, MozillaEmbedPrivate))
+static gint MozillaEmbedPrivate_offset;
+#define MOZILLA_EMBED_GET_PRIVATE(object) ((MozillaEmbedPrivate *) G_STRUCT_MEMBER_P ((object), MozillaEmbedPrivate_offset))
 
 typedef enum
 {
@@ -125,8 +126,8 @@ impl_manager_can_do_command (EphyCommandManager *manager,
 }
 
 static void
-ephy_command_manager_iface_init (EphyCommandManagerIface *iface)
-{
+ephy_command_manager_iface_init (gpointer g_iface, gpointer iface_data){
+	EphyCommandManagerIface *iface = (EphyCommandManagerIface *) g_iface;
 	iface->do_command = impl_manager_do_command;
 	iface->can_do_command = impl_manager_can_do_command;
 }
@@ -134,50 +135,53 @@ ephy_command_manager_iface_init (EphyCommandManagerIface *iface)
 GType 
 mozilla_embed_get_type (void)
 {
-        static GType type = 0;
+        static gsize type = 0;
 
-        if (G_UNLIKELY (type == 0))
+        if (g_once_init_enter (&type))
         {
                 static const GTypeInfo our_info =
                 {
                         sizeof (MozillaEmbedClass),
                         NULL, /* base_init */
                         NULL, /* base_finalize */
-                        (GClassInitFunc) mozilla_embed_class_init,
+                        mozilla_embed_class_init,
                         NULL,
                         NULL, /* class_data */
                         sizeof (MozillaEmbed),
                         0, /* n_preallocs */
-                        (GInstanceInitFunc) mozilla_embed_init
+                        mozilla_embed_init,
+                        NULL /* value_table */
                 };
 
 		static const GInterfaceInfo embed_info =
 		{
-			(GInterfaceInitFunc) ephy_embed_iface_init,
+			ephy_embed_iface_init,
         		NULL,
         		NULL
      		};
 
 		static const GInterfaceInfo ephy_command_manager_info =
 		{
-			(GInterfaceInitFunc) ephy_command_manager_iface_init,
+			ephy_command_manager_iface_init,
         		NULL,
         		NULL
      		 };
 	
-                type = g_type_register_static (GTK_TYPE_MOZ_EMBED,
-					       "MozillaEmbed",
-					       &our_info, 
-					       (GTypeFlags)0);
-		g_type_add_interface_static (type,
+                GType gtype = g_type_register_static (GTK_TYPE_MOZ_EMBED,
+						      "MozillaEmbed",
+						      &our_info, 
+						      (GTypeFlags)0);
+		MozillaEmbedPrivate_offset = g_type_add_instance_private (gtype, sizeof (MozillaEmbedPrivate));
+		g_type_add_interface_static (gtype,
                                    	     EPHY_TYPE_EMBED,
                                    	     &embed_info);
-		g_type_add_interface_static (type,
+		g_type_add_interface_static (gtype,
                                    	     EPHY_TYPE_COMMAND_MANAGER,
                                    	     &ephy_command_manager_info);
+                g_once_init_leave (&type, gtype);
         }
 
-        return type;
+        return (GType) type;
 }
 
 static gboolean
@@ -241,7 +245,6 @@ static void
 mozilla_embed_realize (GtkWidget *widget)
 {
 	MozillaEmbedPrivate *mpriv = MOZILLA_EMBED (widget)->priv;
-	GtkBin *bin = GTK_BIN (widget);
 
 	GTK_WIDGET_CLASS (parent_class)->realize (widget);
 
@@ -323,8 +326,8 @@ mozilla_embed_constructor (GType type, guint n_construct_properties,
 }
 
 static void
-mozilla_embed_class_init (MozillaEmbedClass *klass)
-{
+mozilla_embed_class_init (gpointer g_class, gpointer class_data){
+	MozillaEmbedClass *klass = (MozillaEmbedClass *) g_class;
         GObjectClass *object_class = G_OBJECT_CLASS (klass);
      	GtkObjectClass *gtk_object_class = GTK_OBJECT_CLASS (klass); 
      	GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass); 
@@ -343,12 +346,13 @@ mozilla_embed_class_init (MozillaEmbedClass *klass)
 	foesid = g_signal_lookup ("focus-out-event", GTK_TYPE_WIDGET);
 #endif /* GTKMOZEMBED_BROKEN_FOCUS */
 
-	g_type_class_add_private (object_class, sizeof(MozillaEmbedPrivate));
+	if (MozillaEmbedPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &MozillaEmbedPrivate_offset);
 }
 
 static void
-mozilla_embed_init (MozillaEmbed *embed)
-{
+mozilla_embed_init (GTypeInstance *instance, gpointer g_class){
+	MozillaEmbed *embed = (MozillaEmbed *) instance;
         embed->priv = MOZILLA_EMBED_GET_PRIVATE (embed);
 	embed->priv->browser = new EphyBrowser ();
 
@@ -801,7 +805,7 @@ impl_set_encoding (EphyEmbed *embed,
 	if (NS_FAILED (rv)) return;
 
 	if (strcmp (currEnc.get(), encoding) != 0 ||
-	    encoding[0] == '\0' && !ephy_embed_has_automatic_encoding (embed))
+	    (encoding[0] == '\0' && !ephy_embed_has_automatic_encoding (embed)))
 	{
 		rv = mpriv->browser->ForceEncoding (encoding);
 		if (NS_FAILED (rv)) return;
@@ -1119,8 +1123,8 @@ mozilla_embed_security_level (PRUint32 state)
 }
 
 static void
-ephy_embed_iface_init (EphyEmbedIface *iface)
-{
+ephy_embed_iface_init (gpointer g_iface, gpointer iface_data){
+	EphyEmbedIface *iface = (EphyEmbedIface *) g_iface;
 	iface->load_url = impl_load_url; 
 	iface->stop_load = impl_stop_load;
 	iface->can_go_back = impl_can_go_back;

@@ -98,8 +98,7 @@ ephy_gui_menu_position_tree_selection (GtkMenu   *menu,
 
 		*y += CLAMP (cell_rect.y + cell_rect.height, 0, visible.height);
 
-		g_list_foreach (selected_rows, (GFunc)gtk_tree_path_free, NULL);
-		g_list_free (selected_rows);
+		g_list_free_full (selected_rows, (GDestroyNotify) gtk_tree_path_free);
 	}
 
 	ephy_gui_sanitise_popup_position (menu, widget, x, y);

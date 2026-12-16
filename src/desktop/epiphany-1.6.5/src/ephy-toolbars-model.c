@@ -33,7 +33,8 @@
 #define EPHY_TOOLBARS_XML_FILE		"epiphany-toolbars-2.xml"
 #define EPHY_TOOLBARS_XML_VERSION	"1.0"
 
-#define EPHY_TOOLBARS_MODEL_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_TOOLBARS_MODEL, EphyToolbarsModelPrivate))
+static gint EphyToolbarsModelPrivate_offset;
+#define EPHY_TOOLBARS_MODEL_GET_PRIVATE(object) ((EphyToolbarsModelPrivate *) G_STRUCT_MEMBER_P ((object), EphyToolbarsModelPrivate_offset))
 
 struct _EphyToolbarsModelPrivate
 {
@@ -43,33 +44,37 @@ struct _EphyToolbarsModelPrivate
 	guint style_notifier_id;
 };
 
-static void ephy_toolbars_model_class_init (EphyToolbarsModelClass *klass);
-static void ephy_toolbars_model_init       (EphyToolbarsModel *model);
+static void ephy_toolbars_model_class_init (gpointer g_class, gpointer class_data);
+static void ephy_toolbars_model_init       (GTypeInstance *instance, gpointer g_class);
 
 static GObjectClass *parent_class = NULL;
 
 GType
 ephy_toolbars_model_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info = {
-		sizeof (EphyToolbarsModelClass),
-		NULL,			/* base_init */
-		NULL,			/* base_finalize */
-		(GClassInitFunc) ephy_toolbars_model_class_init,
-		NULL,
-		NULL,			/* class_data */
-		sizeof (EphyToolbarsModel),
-		0,			/* n_preallocs */
-		(GInstanceInitFunc) ephy_toolbars_model_init
-	};
+			sizeof (EphyToolbarsModelClass),
+			NULL,			/* base_init */
+			NULL,			/* base_finalize */
+			ephy_toolbars_model_class_init,
+			NULL,
+			NULL,			/* class_data */
+			sizeof (EphyToolbarsModel),
+			0,			/* n_preallocs */
+			ephy_toolbars_model_init,
+			NULL			/* value_table */
+		};
+		GType g_type;
 
-	type = g_type_register_static (EGG_TYPE_TOOLBARS_MODEL,
-				       "EphyToolbarsModel",
-				       &our_info, 0);
+		g_type = g_type_register_static (EGG_TYPE_TOOLBARS_MODEL,
+						 "EphyToolbarsModel",
+						 &our_info, 0);
+		EphyToolbarsModelPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyToolbarsModelPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -249,8 +254,8 @@ ephy_toolbars_model_load (EphyToolbarsModel *model)
 }
 
 static void
-ephy_toolbars_model_init (EphyToolbarsModel *model)
-{
+ephy_toolbars_model_init (GTypeInstance *instance, gpointer g_class){
+	EphyToolbarsModel *model = (EphyToolbarsModel *) instance;
 	EphyToolbarsModelPrivate *priv;
 
 	priv = model->priv = EPHY_TOOLBARS_MODEL_GET_PRIVATE (model);
@@ -306,8 +311,8 @@ ephy_toolbars_model_finalize (GObject *object)
 }
 
 static void
-ephy_toolbars_model_class_init (EphyToolbarsModelClass *klass)
-{
+ephy_toolbars_model_class_init (gpointer g_class, gpointer class_data){
+	EphyToolbarsModelClass *klass = (EphyToolbarsModelClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -315,7 +320,8 @@ ephy_toolbars_model_class_init (EphyToolbarsModelClass *klass)
 	object_class->dispose = ephy_toolbars_model_dispose;
 	object_class->finalize = ephy_toolbars_model_finalize;
 
-	g_type_class_add_private (object_class, sizeof (EphyToolbarsModelPrivate));
+	if (EphyToolbarsModelPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyToolbarsModelPrivate_offset);
 }
 
 EggToolbarsModel *

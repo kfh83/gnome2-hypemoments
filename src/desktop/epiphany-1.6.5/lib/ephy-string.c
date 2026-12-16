@@ -30,7 +30,7 @@
 gboolean
 ephy_string_to_int (const char *string, gulong *integer)
 {
-	gulong result;
+	glong result;
 	char *parse_end;
 
 	/* Check for the case of an empty string. */

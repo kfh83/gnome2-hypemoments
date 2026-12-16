@@ -59,8 +59,7 @@ EphyContentPolicy::~EphyContentPolicy()
 {
 	LOG ("EphyContentPolicy dtor (%p)", this);
 
-	g_slist_foreach (mSafeProtocols, (GFunc) g_free, NULL);
-	g_slist_free (mSafeProtocols);
+	g_slist_free_full (mSafeProtocols, (GDestroyNotify) g_free);
 }
 
 #if MOZ_NSICONTENTPOLICY_VARIANT == 2

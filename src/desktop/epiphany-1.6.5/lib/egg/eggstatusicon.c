@@ -82,8 +82,8 @@ struct _EggStatusIconPrivate
   guint         blink_off : 1;
 };
 
-static void egg_status_icon_class_init (EggStatusIconClass *klass);
-static void egg_status_icon_init       (EggStatusIcon      *status_icon);
+static void egg_status_icon_class_init (gpointer g_class, gpointer class_data);
+static void egg_status_icon_init       (GTypeInstance *instance, gpointer g_class);
 
 static void egg_status_icon_finalize     (GObject      *object);
 static void egg_status_icon_set_property (GObject      *object,
@@ -109,34 +109,37 @@ static guint status_icon_signals [LAST_SIGNAL] = { 0 };
 GType
 egg_status_icon_get_type (void)
 {
-  static GType status_icon_type = 0;
+  static gsize status_icon_type = 0;
   
-  if (!status_icon_type)
+  if (g_once_init_enter (&status_icon_type))
     {
       static const GTypeInfo status_icon_info =
       {
 	sizeof (EggStatusIconClass),
 	NULL,		/* base_init */
 	NULL,		/* base_finalize */
-	(GClassInitFunc) egg_status_icon_class_init,
+	egg_status_icon_class_init,
 	NULL,		/* class_finalize */
 	NULL,		/* class_data */
 	sizeof (EggStatusIcon),
 	0,		/* n_preallocs */
-	(GInstanceInitFunc) egg_status_icon_init,
+	egg_status_icon_init,
+	NULL		/* value_table */
       };
+      GType g_type;
       
-      status_icon_type = g_type_register_static (G_TYPE_OBJECT,
-						 "EggStatusIcon",
-						 &status_icon_info, 0);
+      g_type = g_type_register_static (G_TYPE_OBJECT,
+				       "EggStatusIcon",
+				       &status_icon_info, 0);
+      g_once_init_leave (&status_icon_type, g_type);
     }
   
   return status_icon_type;
 }
 
 static void
-egg_status_icon_class_init (EggStatusIconClass *klass)
-{
+egg_status_icon_class_init (gpointer g_class, gpointer class_data){
+	EggStatusIconClass *klass = (EggStatusIconClass *) g_class;
   GObjectClass *gobject_class = (GObjectClass *) klass;
 
   parent_class = g_type_class_peek_parent (klass);
@@ -240,8 +243,8 @@ egg_status_icon_class_init (EggStatusIconClass *klass)
 }
 
 static void
-egg_status_icon_init (EggStatusIcon *status_icon)
-{
+egg_status_icon_init (GTypeInstance *instance, gpointer g_class){
+	EggStatusIcon *status_icon = (EggStatusIcon *) instance;
   status_icon->priv = g_new0 (EggStatusIconPrivate, 1);
 
   status_icon->priv->image_type = GTK_IMAGE_EMPTY;
@@ -664,7 +667,7 @@ egg_status_icon_get_pixbuf (EggStatusIcon *status_icon)
   return status_icon->priv->image_data.pixbuf;
 }
 
-G_CONST_RETURN gchar *
+const gchar *
 egg_status_icon_get_stock (EggStatusIcon *status_icon)
 {
   g_return_val_if_fail (EGG_IS_STATUS_ICON (status_icon), NULL);
@@ -708,7 +711,7 @@ egg_status_icon_set_balloon_text (EggStatusIcon *status_icon,
   g_return_if_fail (EGG_IS_STATUS_ICON (status_icon));
 }
 
-G_CONST_RETURN gchar *
+const gchar *
 egg_status_icon_get_balloon_text (EggStatusIcon *status_icon)
 {
   g_return_val_if_fail (EGG_IS_STATUS_ICON (status_icon), NULL);

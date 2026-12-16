@@ -238,8 +238,7 @@ ephy_file_helpers_shutdown (void)
 
 	del_on_exit = g_list_reverse (del_on_exit);
 	delete_files (del_on_exit);
-	g_list_foreach (del_on_exit, (GFunc)g_free, NULL);
-	g_list_free (del_on_exit);
+	g_list_free_full (del_on_exit, (GDestroyNotify) g_free);
 	del_on_exit = NULL;
 
 	if (mime_table != NULL)
@@ -416,19 +415,19 @@ load_mime_from_xml (void)
 		tag = xmlTextReaderConstName (reader);
 		type = xmlTextReaderNodeType (reader);
 
-		if (xmlStrEqual (tag, "safe") && type == XML_READER_TYPE_ELEMENT)
+		if (xmlStrEqual (tag, BAD_CAST "safe") && type == XML_READER_TYPE_ELEMENT)
 		{
 			permission = EPHY_MIME_PERMISSION_SAFE;
 		}
-		else if (xmlStrEqual (tag, "unsafe") && type == XML_READER_TYPE_ELEMENT)
+		else if (xmlStrEqual (tag, BAD_CAST "unsafe") && type == XML_READER_TYPE_ELEMENT)
 		{
 			permission = EPHY_MIME_PERMISSION_UNSAFE;
 		}
-		else if (xmlStrEqual (tag, "mime-type"))
+		else if (xmlStrEqual (tag, BAD_CAST "mime-type"))
 		{
 			xmlChar *type;
 
-			type = xmlTextReaderGetAttribute (reader, "type");
+			type = xmlTextReaderGetAttribute (reader, BAD_CAST "type");
 			g_hash_table_insert (mime_table, type,
 					     GINT_TO_POINTER (permission));
 		}
@@ -582,10 +581,7 @@ free_startup_timeout (void *data)
 
 	std = data;
 
-	g_slist_foreach (std->contexts,
-			 (GFunc) sn_launcher_context_unref,
-			 NULL);
-	g_slist_free (std->contexts);
+	g_slist_free_full (std->contexts, (GDestroyNotify) sn_launcher_context_unref);
 
 	if (std->timeout_id != 0) {
 		g_source_remove (std->timeout_id);
@@ -600,14 +596,14 @@ startup_timeout (void *data)
 {
 	StartupTimeoutData *std;
 	GSList *tmp;
-	GTimeVal now;
+	gint64 now;
 	int min_timeout;
 
 	std = data;
 
 	min_timeout = STARTUP_TIMEOUT_LENGTH;
 	
-	g_get_current_time (&now);
+	now = g_get_real_time ();
 	
 	tmp = std->contexts;
 	while (tmp != NULL) {
@@ -623,8 +619,7 @@ startup_timeout (void *data)
 							  &tv_sec, &tv_usec);
 
 		elapsed =
-			((((double)now.tv_sec - tv_sec) * G_USEC_PER_SEC +
-			  (now.tv_usec - tv_usec))) / 1000.0;
+			((double) (now - ((gint64) tv_sec * G_USEC_PER_SEC + tv_usec))) / 1000.0;
 
 		if (elapsed >= STARTUP_TIMEOUT_LENGTH) {
 			std->contexts = g_slist_remove (std->contexts,
@@ -776,8 +771,7 @@ ephy_file_launch_application (GnomeVFSMimeApplication *application,
 #endif /* HAVE_STARTUP_NOTIFICATION */
 
 	g_strfreev (envp);
-	g_list_foreach (uris, (GFunc) g_free,NULL);
-	g_list_free (uris);
+	g_list_free_full (uris, (GDestroyNotify) g_free);
 
 	if (result != GNOME_VFS_OK)
 	{
@@ -813,8 +807,7 @@ launch_desktop_item (const char *desktop_file,
 	gnome_desktop_item_set_launch_time (item, user_time);
 	ret = gnome_desktop_item_launch (item, uris, 0, error);
 
-	g_list_foreach (uris, (GFunc) g_free, NULL);
-	g_list_free (uris);
+	g_list_free_full (uris, (GDestroyNotify) g_free);
 	gnome_desktop_item_unref (item);
 
 	return ret;

@@ -46,34 +46,37 @@ struct _EphyModule
 
 typedef GType (*EphyModuleRegisterFunc) (GTypeModule *);
 
-static void ephy_module_init		(EphyModule *action);
-static void ephy_module_class_init	(EphyModuleClass *class);
+static void ephy_module_init		(GTypeInstance *instance, gpointer g_class);
+static void ephy_module_class_init	(gpointer g_class, gpointer class_data);
 
 static GObjectClass *parent_class = NULL;
 
 GType
 ephy_module_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo type_info =
 		{
 			sizeof (EphyModuleClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) ephy_module_class_init,
+			ephy_module_class_init,
 			(GClassFinalizeFunc) NULL,
 			NULL,
 			sizeof (EphyModule),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) ephy_module_init,
+			ephy_module_init,
+			NULL /* value_table */
 		};
+		GType g_type;
 
-		type = g_type_register_static (G_TYPE_TYPE_MODULE,
-					       "EphyModule",
-					       &type_info, 0);
+		g_type = g_type_register_static (G_TYPE_TYPE_MODULE,
+						 "EphyModule",
+						 &type_info, 0);
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -91,7 +94,7 @@ ephy_module_load (GTypeModule *gmodule)
 
 	if (module->library == NULL)
 	{
-		g_warning (g_module_error());
+		g_warning ("%s", g_module_error ());
 
 		return FALSE;
 	}
@@ -100,7 +103,7 @@ ephy_module_load (GTypeModule *gmodule)
 	if (!g_module_symbol (module->library, "register_module",
 			      (void *) &register_func))
 	{
-		g_warning (g_module_error());
+		g_warning ("%s", g_module_error ());
 		g_module_close (module->library);
 
 		return FALSE;
@@ -153,9 +156,9 @@ ephy_module_new_object (EphyModule *module)
 }
 
 static void
-ephy_module_init (EphyModule *module)
+ephy_module_init (GTypeInstance *instance, gpointer g_class)
 {
-	LOG ("EphyModule %p initialising", module);
+	LOG ("EphyModule %p initialising", instance);
 }
 
 static void
@@ -171,8 +174,8 @@ ephy_module_finalize (GObject *object)
 }
 
 static void
-ephy_module_class_init (EphyModuleClass *class)
-{
+ephy_module_class_init (gpointer g_class, gpointer class_data){
+	EphyModuleClass *class = (EphyModuleClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (class);
 	GTypeModuleClass *module_class = G_TYPE_MODULE_CLASS (class);
 

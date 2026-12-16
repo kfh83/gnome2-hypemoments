@@ -95,7 +95,8 @@
 #define MOZILLA_PROFILE_FILE "prefs.js"
 #define DEFAULT_PROFILE_FILE SHARE_DIR"/default-prefs.js"
 
-#define MOZILLA_EMBED_SINGLE_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), MOZILLA_TYPE_EMBED_SINGLE, MozillaEmbedSinglePrivate))
+static gint MozillaEmbedSinglePrivate_offset;
+#define MOZILLA_EMBED_SINGLE_GET_PRIVATE(object) ((MozillaEmbedSinglePrivate *) G_STRUCT_MEMBER_P ((object), MozillaEmbedSinglePrivate_offset))
 
 struct MozillaEmbedSinglePrivate
 {
@@ -107,12 +108,12 @@ struct MozillaEmbedSinglePrivate
 	EphySingle *mSingleObserver;
 };
 
-static void mozilla_embed_single_class_init	(MozillaEmbedSingleClass *klass);
-static void ephy_embed_single_iface_init	(EphyEmbedSingleIface *iface);
-static void ephy_cookie_manager_iface_init	(EphyCookieManagerIface *iface);
-static void ephy_password_manager_iface_init	(EphyPasswordManagerIface *iface);
-static void ephy_permission_manager_iface_init	(EphyPermissionManagerIface *iface);
-static void mozilla_embed_single_init		(MozillaEmbedSingle *ges);
+static void mozilla_embed_single_class_init	(gpointer g_class, gpointer class_data);
+static void ephy_embed_single_iface_init	(gpointer g_iface, gpointer iface_data);
+static void ephy_cookie_manager_iface_init	(gpointer g_iface, gpointer iface_data);
+static void ephy_password_manager_iface_init	(gpointer g_iface, gpointer iface_data);
+static void ephy_permission_manager_iface_init	(gpointer g_iface, gpointer iface_data);
+static void mozilla_embed_single_init		(GTypeInstance *instance, gpointer g_class);
 static gboolean have_gnome_url_handler		(const gchar *protocol);
 
 static GObjectClass *parent_class = NULL;
@@ -120,74 +121,78 @@ static GObjectClass *parent_class = NULL;
 GType
 mozilla_embed_single_get_type (void)
 {
-       static GType type = 0;
+        static gsize type = 0;
 
-        if (G_UNLIKELY (type == 0))
+        if (g_once_init_enter (&type))
         {
                 static const GTypeInfo our_info =
                 {
                         sizeof (MozillaEmbedSingleClass),
                         NULL, /* base_init */
                         NULL, /* base_finalize */
-                        (GClassInitFunc) mozilla_embed_single_class_init,
+                        mozilla_embed_single_class_init,
                         NULL, /* class_finalize */
                         NULL, /* class_data */
                         sizeof (MozillaEmbedSingle),
                         0,    /* n_preallocs */
-                        (GInstanceInitFunc) mozilla_embed_single_init
+                        mozilla_embed_single_init,
+                        NULL  /* value_table */
                 };
 
 		static const GInterfaceInfo embed_single_info =
 		{
-			(GInterfaceInitFunc) ephy_embed_single_iface_init,
+			ephy_embed_single_iface_init,
 			NULL,
 			NULL
 		};
 
 		static const GInterfaceInfo cookie_manager_info =
 		{
-			(GInterfaceInitFunc) ephy_cookie_manager_iface_init,
+			ephy_cookie_manager_iface_init,
 			NULL,
 			NULL
 		};
 
 		static const GInterfaceInfo password_manager_info =
 		{
-			(GInterfaceInitFunc) ephy_password_manager_iface_init,
+			ephy_password_manager_iface_init,
 			NULL,
 			NULL
 		};
 
 		static const GInterfaceInfo permission_manager_info =
 		{
-			(GInterfaceInitFunc) ephy_permission_manager_iface_init,
+			ephy_permission_manager_iface_init,
 			NULL,
 			NULL
 		};
 
-		type = g_type_register_static (G_TYPE_OBJECT,
-					       "MozillaEmbedSingle",
-					       &our_info,
-					       (GTypeFlags)0);
+		GType gtype = g_type_register_static (G_TYPE_OBJECT,
+						      "MozillaEmbedSingle",
+						      &our_info,
+						      (GTypeFlags)0);
+		MozillaEmbedSinglePrivate_offset = g_type_add_instance_private (gtype, sizeof (MozillaEmbedSinglePrivate));
 
-		g_type_add_interface_static (type,
+		g_type_add_interface_static (gtype,
 					     EPHY_TYPE_EMBED_SINGLE,
 					     &embed_single_info);
 
-		g_type_add_interface_static (type,
+		g_type_add_interface_static (gtype,
 					     EPHY_TYPE_COOKIE_MANAGER,
 					     &cookie_manager_info);
 
-		g_type_add_interface_static (type,
+		g_type_add_interface_static (gtype,
 					     EPHY_TYPE_PASSWORD_MANAGER,
 					     &password_manager_info);
 
-		g_type_add_interface_static (type,
+		g_type_add_interface_static (gtype,
 					     EPHY_TYPE_PERMISSION_MANAGER,
 					     &permission_manager_info);
+
+		g_once_init_leave (&type, gtype);
 	}
 
-        return type;
+        return (GType) type;
 }
 
 static gboolean
@@ -393,7 +398,7 @@ mozilla_init_profile (void)
 	profile_path = g_build_filename (ephy_dot_dir (), 
 					 MOZILLA_PROFILE_DIR, 
 					 NULL);
-        gtk_moz_embed_set_profile_path (profile_path, MOZILLA_PROFILE_NAME);
+        gtk_moz_embed_set_profile_path (profile_path, (char *) MOZILLA_PROFILE_NAME);
         g_free (profile_path);
 }
 
@@ -507,7 +512,7 @@ init_services (MozillaEmbedSingle *single)
 	mozilla_init_profile ();
 
 	/* Set mozilla binary path */
-	gtk_moz_embed_set_comp_path (MOZILLA_HOME);
+	gtk_moz_embed_set_comp_path ((char *) MOZILLA_HOME);
 
 	/* Fire up the beast */
 	gtk_moz_embed_push_startup ();
@@ -541,7 +546,7 @@ init_services (MozillaEmbedSingle *single)
 static void
 prepare_close_cb (EphyEmbedShell *shell)
 {
-	GValue value = { 0, };
+	GValue value = G_VALUE_INIT;
 
 	/* To avoid evil web sites posing an alert and thus inhibiting
 	 * shutdown, we just turn off javascript! :)
@@ -553,8 +558,8 @@ prepare_close_cb (EphyEmbedShell *shell)
 }
 
 static void
-mozilla_embed_single_init (MozillaEmbedSingle *mes)
-{
+mozilla_embed_single_init (GTypeInstance *instance, gpointer g_class){
+	MozillaEmbedSingle *mes = (MozillaEmbedSingle *) instance;
  	mes->priv = MOZILLA_EMBED_SINGLE_GET_PRIVATE (mes);
 
 	mes->priv->user_prefs =
@@ -1007,8 +1012,8 @@ impl_open_window (EphyEmbedSingle *single,
 }
 
 static void
-mozilla_embed_single_class_init (MozillaEmbedSingleClass *klass)
-{
+mozilla_embed_single_class_init (gpointer g_class, gpointer class_data){
+	MozillaEmbedSingleClass *klass = (MozillaEmbedSingleClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = (GObjectClass *) g_type_class_peek_parent (klass);
@@ -1016,12 +1021,13 @@ mozilla_embed_single_class_init (MozillaEmbedSingleClass *klass)
 	object_class->dispose = mozilla_embed_single_dispose;
 	object_class->finalize = mozilla_embed_single_finalize;
 
-	g_type_class_add_private (object_class, sizeof (MozillaEmbedSinglePrivate));
+	if (MozillaEmbedSinglePrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &MozillaEmbedSinglePrivate_offset);
 }
 
 static void
-ephy_embed_single_iface_init (EphyEmbedSingleIface *iface)
-{
+ephy_embed_single_iface_init (gpointer g_iface, gpointer iface_data){
+	EphyEmbedSingleIface *iface = (EphyEmbedSingleIface *) g_iface;
 	iface->clear_cache = impl_clear_cache;
 	iface->clear_auth_cache = impl_clear_auth_cache;
 	iface->set_offline_mode = impl_set_offline_mode;
@@ -1032,24 +1038,24 @@ ephy_embed_single_iface_init (EphyEmbedSingleIface *iface)
 }
 
 static void
-ephy_cookie_manager_iface_init (EphyCookieManagerIface *iface)
-{
+ephy_cookie_manager_iface_init (gpointer g_iface, gpointer iface_data){
+	EphyCookieManagerIface *iface = (EphyCookieManagerIface *) g_iface;
 	iface->list = impl_list_cookies;
 	iface->remove = impl_remove_cookie;
 	iface->clear = impl_clear_cookies;
 }
 
 static void
-ephy_password_manager_iface_init (EphyPasswordManagerIface *iface)
-{
+ephy_password_manager_iface_init (gpointer g_iface, gpointer iface_data){
+	EphyPasswordManagerIface *iface = (EphyPasswordManagerIface *) g_iface;
 	iface->add = NULL; /* not implemented yet */
 	iface->remove = impl_remove_password;
 	iface->list = impl_list_passwords;
 }
 
 static void
-ephy_permission_manager_iface_init (EphyPermissionManagerIface *iface)
-{
+ephy_permission_manager_iface_init (gpointer g_iface, gpointer iface_data){
+	EphyPermissionManagerIface *iface = (EphyPermissionManagerIface *) g_iface;
 	iface->add = impl_permission_manager_add;
 	iface->remove = impl_permission_manager_remove;
 	iface->clear = impl_permission_manager_clear;

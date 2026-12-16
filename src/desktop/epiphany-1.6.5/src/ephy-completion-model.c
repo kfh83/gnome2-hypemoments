@@ -25,11 +25,12 @@
 #include "ephy-shell.h"
 #include "ephy-history.h"
 
-static void ephy_completion_model_class_init (EphyCompletionModelClass *klass);
-static void ephy_completion_model_init (EphyCompletionModel *model);
-static void ephy_completion_model_tree_model_init (GtkTreeModelIface *iface);
+static void ephy_completion_model_class_init (gpointer g_class, gpointer class_data);
+static void ephy_completion_model_init (GTypeInstance *instance, gpointer g_class);
+static void ephy_completion_model_tree_model_init (gpointer g_iface, gpointer iface_data);
 
-#define EPHY_COMPLETION_MODEL_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_COMPLETION_MODEL, EphyCompletionModelPrivate))
+static gint EphyCompletionModelPrivate_offset;
+#define EPHY_COMPLETION_MODEL_GET_PRIVATE(object) ((EphyCompletionModelPrivate *) G_STRUCT_MEMBER_P ((object), EphyCompletionModelPrivate_offset))
 
 struct _EphyCompletionModelPrivate
 {
@@ -49,50 +50,55 @@ static GObjectClass *parent_class = NULL;
 GType
 ephy_completion_model_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyCompletionModelClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) ephy_completion_model_class_init,
+			ephy_completion_model_class_init,
 			NULL,
 			NULL,
 			sizeof (EphyCompletionModel),
 			0,
-			(GInstanceInitFunc) ephy_completion_model_init
+			ephy_completion_model_init,
+			NULL
 		};
 
 		static const GInterfaceInfo tree_model_info =
 		{
-			(GInterfaceInitFunc) ephy_completion_model_tree_model_init,
+			ephy_completion_model_tree_model_init,
 			NULL,
 			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (G_TYPE_OBJECT,
-					       "EphyCompletionModel",
-					       &our_info, 0);
+		g_type = g_type_register_static (G_TYPE_OBJECT,
+						 "EphyCompletionModel",
+						 &our_info, 0);
+		EphyCompletionModelPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyCompletionModelPrivate));
 
-		g_type_add_interface_static (type,
+		g_type_add_interface_static (g_type,
 					     GTK_TYPE_TREE_MODEL,
 					     &tree_model_info);
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
 }
 
 static void
-ephy_completion_model_class_init (EphyCompletionModelClass *klass)
-{
+ephy_completion_model_class_init (gpointer g_class, gpointer class_data){
+	EphyCompletionModelClass *klass = (EphyCompletionModelClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
 
-	g_type_class_add_private (object_class, sizeof (EphyCompletionModelPrivate));
+	if (EphyCompletionModelPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyCompletionModelPrivate_offset);
 }
 
 static GtkTreePath *
@@ -224,8 +230,8 @@ connect_signals (EphyCompletionModel *model, EphyNode *root)
 }
 
 static void
-ephy_completion_model_init (EphyCompletionModel *model)
-{
+ephy_completion_model_init (GTypeInstance *instance, gpointer g_class){
+	EphyCompletionModel *model = (EphyCompletionModel *) instance;
 	EphyBookmarks *bookmarks;
 	EphyHistory *history;
 
@@ -614,8 +620,8 @@ ephy_completion_model_iter_parent (GtkTreeModel *tree_model,
 }
 
 static void
-ephy_completion_model_tree_model_init (GtkTreeModelIface *iface)
-{
+ephy_completion_model_tree_model_init (gpointer g_iface, gpointer iface_data){
+	GtkTreeModelIface *iface = (GtkTreeModelIface *) g_iface;
 	iface->get_flags       = ephy_completion_model_get_flags;
 	iface->get_iter        = ephy_completion_model_get_iter;
 	iface->get_path        = ephy_completion_model_get_path;

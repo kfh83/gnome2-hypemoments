@@ -38,53 +38,58 @@ typedef struct
 
 static GQuark library_quark = 0;
 
-#define EPHY_SHLIB_LOADER_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_SHLIB_LOADER, EphyShlibLoaderPrivate))
+static gint EphyShlibLoaderPrivate_offset;
+#define EPHY_SHLIB_LOADER_GET_PRIVATE(object) ((EphyShlibLoaderPrivate *) G_STRUCT_MEMBER_P ((object), EphyShlibLoaderPrivate_offset))
 
 struct _EphyShlibLoaderPrivate
 {
 	GSList *data;
 };
 
-static void ephy_shlib_loader_class_init (EphyShlibLoaderClass *klass);
-static void ephy_shlib_loader_iface_init (EphyLoaderIface *iface);
-static void ephy_shlib_loader_init	  (EphyShlibLoader *loader);
+static void ephy_shlib_loader_class_init (gpointer g_class, gpointer class_data);
+static void ephy_shlib_loader_iface_init (gpointer g_iface, gpointer iface_data);
+static void ephy_shlib_loader_init	  (GTypeInstance *instance, gpointer g_class);
 
 static GObjectClass *parent_class = NULL;
 
 GType
 ephy_shlib_loader_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyShlibLoaderClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) ephy_shlib_loader_class_init,
+			ephy_shlib_loader_class_init,
 			NULL,
 			NULL, /* class_data */
 			sizeof (EphyShlibLoader),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) ephy_shlib_loader_init
+			ephy_shlib_loader_init,
+			NULL /* value_table */
 		};
 
 		static const GInterfaceInfo loader_info =
 		{
-			(GInterfaceInitFunc) ephy_shlib_loader_iface_init,
+			ephy_shlib_loader_iface_init,
 			NULL,
 			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (G_TYPE_OBJECT,
-					       "EphyShlibLoader",
-					       &our_info, 0);
+		g_type = g_type_register_static (G_TYPE_OBJECT,
+						 "EphyShlibLoader",
+						 &our_info, 0);
+		EphyShlibLoaderPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyShlibLoaderPrivate));
 
-		g_type_add_interface_static (type,
+		g_type_add_interface_static (g_type,
 					     EPHY_TYPE_LOADER,
 					     &loader_info);
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -106,8 +111,8 @@ free_loader_data (LoaderData *data)
 }
 
 static void
-ephy_shlib_loader_init (EphyShlibLoader *loader)
-{
+ephy_shlib_loader_init (GTypeInstance *instance, gpointer g_class){
+	EphyShlibLoader *loader = (EphyShlibLoader *) instance;
 	loader->priv = EPHY_SHLIB_LOADER_GET_PRIVATE (loader);
 
 	LOG ("EphyShlibLoader initialising");
@@ -120,8 +125,7 @@ ephy_shlib_loader_finalize (GObject *object)
 
 	LOG ("EphyShlibLoader finalising");
 
-	g_slist_foreach (loader->priv->data, (GFunc) free_loader_data, NULL);
-	g_slist_free (loader->priv->data);
+	g_slist_free_full (loader->priv->data, (GDestroyNotify) free_loader_data);
 
 	parent_class->finalize (object);
 }
@@ -219,23 +223,24 @@ impl_release_object (EphyLoader *eloader,
 }
 
 static void
-ephy_shlib_loader_iface_init (EphyLoaderIface *iface)
-{
+ephy_shlib_loader_iface_init (gpointer g_iface, gpointer iface_data){
+	EphyLoaderIface *iface = (EphyLoaderIface *) g_iface;
 	iface->type = "shlib";
 	iface->get_object = impl_get_object;
 	iface->release_object = impl_release_object;
 }
 
 static void
-ephy_shlib_loader_class_init (EphyShlibLoaderClass *klass)
-{
+ephy_shlib_loader_class_init (gpointer g_class, gpointer class_data){
+	EphyShlibLoaderClass *klass = (EphyShlibLoaderClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
 
 	object_class->finalize = ephy_shlib_loader_finalize;
 
-	g_type_class_add_private (object_class, sizeof (EphyShlibLoaderPrivate));
+	if (EphyShlibLoaderPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyShlibLoaderPrivate_offset);
 
 	library_quark = g_quark_from_string ("library");
 }

@@ -55,10 +55,11 @@ EphyDialogProperty properties [] =
 	{ "automatic_button",	NULL, PT_NORMAL, 0 },
 	{ "manual_button",	NULL, PT_NORMAL, 0 },
 
-	{ NULL }
+	{ NULL, NULL, 0, 0 }
 };
 
-#define EPHY_ENCODING_DIALOG_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_ENCODING_DIALOG, EphyEncodingDialogPrivate))
+static gint EphyEncodingDialogPrivate_offset;
+#define EPHY_ENCODING_DIALOG_GET_PRIVATE(object) ((EphyEncodingDialogPrivate *) G_STRUCT_MEMBER_P ((object), EphyEncodingDialogPrivate_offset))
 
 struct _EphyEncodingDialogPrivate
 {
@@ -71,8 +72,8 @@ struct _EphyEncodingDialogPrivate
 	gboolean update_tag;
 };
 
-static void	ephy_encoding_dialog_class_init		(EphyEncodingDialogClass *klass);
-static void	ephy_encoding_dialog_init		(EphyEncodingDialog *ge);
+static void	ephy_encoding_dialog_class_init		(gpointer g_class, gpointer class_data);
+static void	ephy_encoding_dialog_init		(GTypeInstance *instance, gpointer g_class);
 void		ephy_encoding_dialog_response_cb	(GtkWidget *widget,
 							 int response,
 							 EphyEncodingDialog *dialog);
@@ -82,26 +83,30 @@ static GObjectClass *parent_class = NULL;
 GType
 ephy_encoding_dialog_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyEncodingDialogClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) ephy_encoding_dialog_class_init,
+			ephy_encoding_dialog_class_init,
 			NULL,
 			NULL, /* class_data */
 			sizeof (EphyEncodingDialog),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) ephy_encoding_dialog_init
+			ephy_encoding_dialog_init,
+			NULL /* value_table */
 		};
+		GType g_type;
 
-		type = g_type_register_static (EPHY_TYPE_EMBED_DIALOG,
-					       "EphyEncodingDialog",
-					       &our_info, 0);
+		g_type = g_type_register_static (EPHY_TYPE_EMBED_DIALOG,
+						 "EphyEncodingDialog",
+						 &our_info, 0);
+		EphyEncodingDialogPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyEncodingDialogPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -147,8 +152,7 @@ sync_embed_cb (EphyEncodingDialog *dialog, GParamSpec *pspec, gpointer dummy)
 					      TRUE,
 					      0.5,
 					      0.0);
-		g_list_foreach (rows, (GFunc)gtk_tree_path_free, NULL);
-		g_list_free (rows);
+		g_list_free_full (rows, (GDestroyNotify) gtk_tree_path_free);
 	}
 
 	is_automatic = ephy_embed_has_automatic_encoding (embed);
@@ -284,8 +288,8 @@ automatic_toggled_cb (GtkToggleButton *button, EphyEncodingDialog *dialog)
 }
 
 static void
-ephy_encoding_dialog_init (EphyEncodingDialog *dialog)
-{
+ephy_encoding_dialog_init (GTypeInstance *instance, gpointer g_class){
+	EphyEncodingDialog *dialog = (EphyEncodingDialog *) instance;
 	GtkWidget *treeview, *scroller, *button;
 	GtkTreeSelection *selection;
 	EphyNode *node;
@@ -370,15 +374,16 @@ ephy_encoding_dialog_finalize (GObject *object)
 }
 
 static void
-ephy_encoding_dialog_class_init (EphyEncodingDialogClass *klass)
-{
+ephy_encoding_dialog_class_init (gpointer g_class, gpointer class_data){
+	EphyEncodingDialogClass *klass = (EphyEncodingDialogClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
 
 	object_class->finalize = ephy_encoding_dialog_finalize;
 
-	g_type_class_add_private (object_class, sizeof(EphyEncodingDialogPrivate));
+	if (EphyEncodingDialogPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyEncodingDialogPrivate_offset);
 }
 		
 EphyEncodingDialog *

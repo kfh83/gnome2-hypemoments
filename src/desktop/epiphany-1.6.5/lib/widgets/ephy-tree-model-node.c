@@ -29,12 +29,13 @@
 #include "ephy-node.h"
 #include "ephy-debug.h"
 
-static void ephy_tree_model_node_class_init (EphyTreeModelNodeClass *klass);
-static void ephy_tree_model_node_init (EphyTreeModelNode *model);
+static void ephy_tree_model_node_class_init (gpointer g_class, gpointer class_data);
+static void ephy_tree_model_node_init (GTypeInstance *instance, gpointer g_class);
 static void ephy_tree_model_node_finalize (GObject *object);
-static void ephy_tree_model_node_tree_model_init (GtkTreeModelIface *iface);
+static void ephy_tree_model_node_tree_model_init (gpointer g_iface, gpointer iface_data);
 
-#define EPHY_TREE_MODEL_NODE_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_TREE_MODEL_NODE, EphyTreeModelNodePrivate))
+static gint EphyTreeModelNodePrivate_offset;
+#define EPHY_TREE_MODEL_NODE_GET_PRIVATE(object) ((EphyTreeModelNodePrivate *) G_STRUCT_MEMBER_P ((object), EphyTreeModelNodePrivate_offset))
 
 struct _EphyTreeModelNodePrivate
 {
@@ -65,37 +66,41 @@ static GObjectClass *parent_class = NULL;
 GType
 ephy_tree_model_node_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyTreeModelNodeClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) ephy_tree_model_node_class_init,
+			ephy_tree_model_node_class_init,
 			NULL,
 			NULL,
 			sizeof (EphyTreeModelNode),
 			0,
-			(GInstanceInitFunc) ephy_tree_model_node_init
+			ephy_tree_model_node_init,
+			NULL
 		};
 
 		static const GInterfaceInfo tree_model_info =
 		{
-			(GInterfaceInitFunc) ephy_tree_model_node_tree_model_init,
+			ephy_tree_model_node_tree_model_init,
 			NULL,
 			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (G_TYPE_OBJECT,
-					       "EphyTreeModelNode",
-					       &our_info, 0);
+		g_type = g_type_register_static (G_TYPE_OBJECT,
+						 "EphyTreeModelNode",
+						 &our_info, 0);
+		EphyTreeModelNodePrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyTreeModelNodePrivate));
 
-		g_type_add_interface_static (type,
+		g_type_add_interface_static (g_type,
 					     GTK_TYPE_TREE_MODEL,
 					     &tree_model_info);
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -260,8 +265,8 @@ ephy_tree_model_node_get_property (GObject *object,
 }
 
 static void
-ephy_tree_model_node_class_init (EphyTreeModelNodeClass *klass)
-{
+ephy_tree_model_node_class_init (gpointer g_class, gpointer class_data){
+	EphyTreeModelNodeClass *klass = (EphyTreeModelNodeClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -278,15 +283,16 @@ ephy_tree_model_node_class_init (EphyTreeModelNodeClass *klass)
 							      "Root node",
 							      G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY));
 
-	g_type_class_add_private (object_class, sizeof (EphyTreeModelNodePrivate));
+	if (EphyTreeModelNodePrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyTreeModelNodePrivate_offset);
 }
 
 static void
-ephy_tree_model_node_init (EphyTreeModelNode *model)
-{
+ephy_tree_model_node_init (GTypeInstance *instance, gpointer g_class){
+	EphyTreeModelNode *model = (EphyTreeModelNode *) instance;
 	model->priv = EPHY_TREE_MODEL_NODE_GET_PRIVATE (model);
 	model->priv->stamp = g_random_int ();
-	model->priv->columns = g_ptr_array_new ();
+	model->priv->columns = g_ptr_array_new_with_free_func (g_free);
 	model->priv->columns_num = 0;
 }
 
@@ -295,7 +301,6 @@ ephy_tree_model_node_finalize (GObject *object)
 {
 	EphyTreeModelNode *model = EPHY_TREE_MODEL_NODE (object);
 
-	g_ptr_array_foreach (model->priv->columns, (GFunc) g_free, NULL);
 	g_ptr_array_free (model->priv->columns, TRUE);
 
 	G_OBJECT_CLASS (parent_class)->finalize (object);
@@ -599,8 +604,8 @@ ephy_tree_model_node_iter_from_node (EphyTreeModelNode *model,
 }
 
 static void
-ephy_tree_model_node_tree_model_init (GtkTreeModelIface *iface)
-{
+ephy_tree_model_node_tree_model_init (gpointer g_iface, gpointer iface_data){
+	GtkTreeModelIface *iface = (GtkTreeModelIface *) g_iface;
 	iface->get_flags       = ephy_tree_model_node_get_flags;
 	iface->get_iter        = ephy_tree_model_node_get_iter;
 	iface->get_path        = ephy_tree_model_node_get_path;

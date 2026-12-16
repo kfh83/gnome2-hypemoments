@@ -37,7 +37,8 @@
 #include <glib/gi18n.h>
 #include <string.h>
 
-#define EPHY_ENCODING_MENU_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_ENCODING_MENU, EphyEncodingMenuPrivate))
+static gint EphyEncodingMenuPrivate_offset;
+#define EPHY_ENCODING_MENU_GET_PRIVATE(object) ((EphyEncodingMenuPrivate *) G_STRUCT_MEMBER_P ((object), EphyEncodingMenuPrivate_offset))
 
 struct _EphyEncodingMenuPrivate
 {
@@ -53,8 +54,8 @@ struct _EphyEncodingMenuPrivate
 
 #define ENCODING_PLACEHOLDER_PATH	"/menubar/ViewMenu/ViewEncodingMenu/ViewEncodingPlaceholder"
 
-static void	ephy_encoding_menu_class_init	  (EphyEncodingMenuClass *klass);
-static void	ephy_encoding_menu_init		  (EphyEncodingMenu *menu);
+static void	ephy_encoding_menu_class_init	  (gpointer g_class, gpointer class_data);
+static void	ephy_encoding_menu_init		  (GTypeInstance *instance, gpointer g_class);
 
 enum
 {
@@ -67,34 +68,38 @@ static GObjectClass *parent_class = NULL;
 GType
 ephy_encoding_menu_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyEncodingMenuClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) ephy_encoding_menu_class_init,
+			ephy_encoding_menu_class_init,
 			NULL,
 			NULL,
 			sizeof (EphyEncodingMenu),
 			0,
-			(GInstanceInitFunc) ephy_encoding_menu_init
+			ephy_encoding_menu_init,
+			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (G_TYPE_OBJECT,
-					       "EphyEncodingMenu",
-					       &our_info, 0);
+		g_type = g_type_register_static (G_TYPE_OBJECT,
+						 "EphyEncodingMenu",
+						 &our_info, 0);
+		EphyEncodingMenuPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyEncodingMenuPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
 }
 
 static void
-ephy_encoding_menu_init (EphyEncodingMenu *menu)
-{
+ephy_encoding_menu_init (GTypeInstance *instance, gpointer g_class){
+	EphyEncodingMenu *menu = (EphyEncodingMenu *) instance;
 	menu->priv = EPHY_ENCODING_MENU_GET_PRIVATE (menu);
 
 	menu->priv->encodings =
@@ -368,7 +373,7 @@ ephy_encoding_menu_set_window (EphyEncodingMenu *menu, EphyWindow *window)
 	GtkAction *action;
 	EphyNode *encodings;
 	GPtrArray *children;
-	int i;
+	guint i;
 
 	g_return_if_fail (EPHY_IS_WINDOW (window));
 
@@ -461,8 +466,8 @@ ephy_encoding_menu_finalize (GObject *object)
 }
 
 static void
-ephy_encoding_menu_class_init (EphyEncodingMenuClass *klass)
-{
+ephy_encoding_menu_class_init (gpointer g_class, gpointer class_data){
+	EphyEncodingMenuClass *klass = (EphyEncodingMenuClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -480,7 +485,8 @@ ephy_encoding_menu_class_init (EphyEncodingMenuClass *klass)
 							      G_PARAM_READWRITE |
 							      G_PARAM_CONSTRUCT_ONLY));
 
-	g_type_class_add_private (object_class, sizeof(EphyEncodingMenuPrivate));
+	if (EphyEncodingMenuPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyEncodingMenuPrivate_offset);
 }
 
 EphyEncodingMenu *

@@ -32,13 +32,14 @@
 #include <gtk/gtkframe.h>
 #include <gtk/gtkwidget.h>
 
-static void ephy_statusbar_class_init	(EphyStatusbarClass *klass);
-static void ephy_statusbar_init		(EphyStatusbar *t);
+static void ephy_statusbar_class_init	(gpointer g_class, gpointer class_data);
+static void ephy_statusbar_init		(GTypeInstance *instance, gpointer g_class);
 static void ephy_statusbar_finalize	(GObject *object);
 
 static GObjectClass *parent_class = NULL;
 
-#define EPHY_STATUSBAR_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_STATUSBAR, EphyStatusbarPrivate))
+static gint EphyStatusbarPrivate_offset;
+#define EPHY_STATUSBAR_GET_PRIVATE(object) ((EphyStatusbarPrivate *) G_STRUCT_MEMBER_P ((object), EphyStatusbarPrivate_offset))
 
 struct _EphyStatusbarPrivate
 {
@@ -54,41 +55,46 @@ struct _EphyStatusbarPrivate
 GType
 ephy_statusbar_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyStatusbarClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) ephy_statusbar_class_init,
+			ephy_statusbar_class_init,
 			NULL,
 			NULL, /* class_data */
 			sizeof (EphyStatusbar),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) ephy_statusbar_init
+			ephy_statusbar_init,
+			NULL /* value_table */
 		};
+		GType g_type;
 
-		type = g_type_register_static (GTK_TYPE_STATUSBAR,
-					       "EphyStatusbar",
-					       &our_info, 0);
+		g_type = g_type_register_static (GTK_TYPE_STATUSBAR,
+						 "EphyStatusbar",
+						 &our_info, 0);
+		EphyStatusbarPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyStatusbarPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
 }
 
 static void
-ephy_statusbar_class_init (EphyStatusbarClass *klass)
-{
+ephy_statusbar_class_init (gpointer g_class, gpointer class_data){
+	EphyStatusbarClass *klass = (EphyStatusbarClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
 
 	object_class->finalize = ephy_statusbar_finalize;
 
-	g_type_class_add_private (object_class, sizeof (EphyStatusbarPrivate));
+	if (EphyStatusbarPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyStatusbarPrivate_offset);
 }
 
 static void
@@ -181,8 +187,8 @@ sync_shadow_type (EphyStatusbar *statusbar,
 }
 
 static void
-ephy_statusbar_init (EphyStatusbar *t)
-{
+ephy_statusbar_init (GTypeInstance *instance, gpointer g_class){
+	EphyStatusbar *t = (EphyStatusbar *) instance;
 	t->priv = EPHY_STATUSBAR_GET_PRIVATE (t);
 
 	t->tooltips = gtk_tooltips_new ();

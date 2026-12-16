@@ -34,8 +34,8 @@
 #define CONF_FIND_AUTOWRAP "/apps/epiphany/dialogs/find_autowrap"
 #define CONF_FIND_WORD "/apps/epiphany/dialogs/find_word"
 
-static void find_dialog_class_init (FindDialogClass *klass);
-static void find_dialog_init (FindDialog *dialog);
+static void find_dialog_class_init (gpointer g_class, gpointer class_data);
+static void find_dialog_init (GTypeInstance *instance, gpointer g_class);
 static void find_dialog_finalize (GObject *object);
 
 /* Glade callbacks */
@@ -47,7 +47,8 @@ void find_check_toggled_cb (GtkWidget *toggle, EphyDialog *dialog);
 
 static GObjectClass *parent_class = NULL;
 
-#define EPHY_FIND_DIALOG_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_FIND_DIALOG, FindDialogPrivate))
+static gint FindDialogPrivate_offset;
+#define EPHY_FIND_DIALOG_GET_PRIVATE(object) ((FindDialogPrivate *) G_STRUCT_MEMBER_P ((object), FindDialogPrivate_offset))
 
 struct FindDialogPrivate
 {
@@ -74,35 +75,38 @@ EphyDialogProperty properties [] =
 	{ "find_entry",		CONF_FIND_WORD,		PT_NORMAL, 0 },
 	{ "back_button",	NULL,			PT_NORMAL, 0 },
 	{ "forward_button",	NULL,			PT_NORMAL, 0 },
-	{ NULL }
+	{ NULL, NULL, PT_NORMAL, 0 }
 };
 
 GType
 find_dialog_get_type (void)
 {
-        static GType type = 0;
+        static gsize type = 0;
 
-        if (G_UNLIKELY (type == 0))
+        if (g_once_init_enter (&type))
         {
                 static const GTypeInfo our_info =
                 {
                         sizeof (FindDialogClass),
                         NULL, /* base_init */
                         NULL, /* base_finalize */
-                        (GClassInitFunc) find_dialog_class_init,
+                        find_dialog_class_init,
                         NULL,
                         NULL, /* class_data */
                         sizeof (FindDialog),
                         0, /* n_preallocs */
-                        (GInstanceInitFunc) find_dialog_init
+                        find_dialog_init,
+                        NULL /* value_table */
                 };
 
-                type = g_type_register_static (EPHY_TYPE_EMBED_DIALOG,
-					       "FindDialog",
-					       &our_info, 0);
+                GType gtype = g_type_register_static (EPHY_TYPE_EMBED_DIALOG,
+						      "FindDialog",
+						      &our_info, 0);
+		FindDialogPrivate_offset = g_type_add_instance_private (gtype, sizeof (FindDialogPrivate));
+                g_once_init_leave (&type, gtype);
         }
 
-        return type;
+        return (GType) type;
 
 }
 
@@ -184,8 +188,8 @@ impl_show (EphyDialog *dialog)
 }
 
 static void
-find_dialog_class_init (FindDialogClass *klass)
-{
+find_dialog_class_init (gpointer g_class, gpointer class_data){
+	FindDialogClass *klass = (FindDialogClass *) g_class;
         GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	EphyDialogClass *ephy_dialog_class;
 
@@ -196,7 +200,8 @@ find_dialog_class_init (FindDialogClass *klass)
 
 	ephy_dialog_class->show = impl_show;
 
-	g_type_class_add_private (object_class, sizeof (FindDialogPrivate));
+	if (FindDialogPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &FindDialogPrivate_offset);
 }
 
 static void
@@ -245,8 +250,8 @@ sync_embed (FindDialog *dialog, GParamSpec *pspec, gpointer data)
 }
 
 static void
-find_dialog_init (FindDialog *dialog)
-{
+find_dialog_init (GTypeInstance *instance, gpointer g_class){
+	FindDialog *dialog = (FindDialog *) instance;
 	GtkWidget *window;
 
 	dialog->priv = EPHY_FIND_DIALOG_GET_PRIVATE (dialog);

@@ -27,10 +27,11 @@
 #include <glib/gi18n.h>
 #include <gtk/gtktreeselection.h>
 
-static void ephy_topics_selector_class_init (EphyTopicsSelectorClass *klass);
-static void ephy_topics_selector_init (EphyTopicsSelector *editor);
+static void ephy_topics_selector_class_init (gpointer g_class, gpointer class_data);
+static void ephy_topics_selector_init (GTypeInstance *instance, gpointer g_class);
 
-#define EPHY_TOPICS_SELECTOR_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_TOPICS_SELECTOR, EphyTopicsSelectorPrivate))
+static gint EphyTopicsSelectorPrivate_offset;
+#define EPHY_TOPICS_SELECTOR_GET_PRIVATE(object) ((EphyTopicsSelectorPrivate *) G_STRUCT_MEMBER_P ((object), EphyTopicsSelectorPrivate_offset))
 
 struct _EphyTopicsSelectorPrivate
 {
@@ -52,26 +53,30 @@ static GObjectClass *parent_class = NULL;
 GType
 ephy_topics_selector_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyTopicsSelectorClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) ephy_topics_selector_class_init,
+			ephy_topics_selector_class_init,
 			NULL,
 			NULL,
 			sizeof (EphyTopicsSelector),
 			0,
-			(GInstanceInitFunc) ephy_topics_selector_init
+			ephy_topics_selector_init,
+			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (EPHY_TYPE_NODE_VIEW,
-					       "EphyTopicsSelector",
-					       &our_info, 0);
+		g_type = g_type_register_static (EPHY_TYPE_NODE_VIEW,
+						 "EphyTopicsSelector",
+						 &our_info, 0);
+		EphyTopicsSelectorPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyTopicsSelectorPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -183,13 +188,11 @@ ephy_topics_selector_constructor (GType type,
 {
 	GObject *object;
 	EphyTopicsSelector *selector;
-	EphyTopicsSelectorPrivate *priv;
 	GtkTreeSelection *selection;
 
 	object = parent_class->constructor (type, n_construct_properties,
                                             construct_params);
 	selector = EPHY_TOPICS_SELECTOR (object);
-	priv = EPHY_TOPICS_SELECTOR_GET_PRIVATE (object);
 
 	gtk_tree_view_set_headers_visible (GTK_TREE_VIEW (selector), FALSE);
 
@@ -262,8 +265,8 @@ node_toggled_cb (EphyTopicsSelector *selector, EphyNode *node,
 }
 
 static void
-ephy_topics_selector_init (EphyTopicsSelector *selector)
-{
+ephy_topics_selector_init (GTypeInstance *instance, gpointer g_class){
+	EphyTopicsSelector *selector = (EphyTopicsSelector *) instance;
 	selector->priv = EPHY_TOPICS_SELECTOR_GET_PRIVATE (selector);
 
 	selector->priv->filter = ephy_node_filter_new ();
@@ -323,8 +326,8 @@ ephy_topics_selector_new_topic (EphyTopicsSelector *selector)
 }
 
 static void
-ephy_topics_selector_class_init (EphyTopicsSelectorClass *klass)
-{
+ephy_topics_selector_class_init (gpointer g_class, gpointer class_data){
+	EphyTopicsSelectorClass *klass = (EphyTopicsSelectorClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -349,5 +352,6 @@ ephy_topics_selector_class_init (EphyTopicsSelectorClass *klass)
 							       "Bookmark",
 							       G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY));
 
-	g_type_class_add_private (object_class, sizeof(EphyTopicsSelectorPrivate));
+	if (EphyTopicsSelectorPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyTopicsSelectorPrivate_offset);
 }

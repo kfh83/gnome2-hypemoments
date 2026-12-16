@@ -79,8 +79,8 @@ static guint manager_signals[LAST_SIGNAL] = { 0 };
 
 static gboolean egg_tray_manager_check_running_xscreen (Screen *xscreen);
 
-static void egg_tray_manager_init (EggTrayManager *manager);
-static void egg_tray_manager_class_init (EggTrayManagerClass *klass);
+static void egg_tray_manager_init (GTypeInstance *instance, gpointer g_class);
+static void egg_tray_manager_class_init (gpointer g_class, gpointer class_data);
 
 static void egg_tray_manager_finalize     (GObject      *object);
 static void egg_tray_manager_set_property (GObject      *object,
@@ -97,24 +97,27 @@ static void egg_tray_manager_unmanage (EggTrayManager *manager);
 GType
 egg_tray_manager_get_type (void)
 {
-  static GType our_type = 0;
+  static gsize our_type = 0;
 
-  if (our_type == 0)
+  if (g_once_init_enter (&our_type))
     {
       static const GTypeInfo our_info =
       {
 	sizeof (EggTrayManagerClass),
 	(GBaseInitFunc) NULL,
 	(GBaseFinalizeFunc) NULL,
-	(GClassInitFunc) egg_tray_manager_class_init,
+	egg_tray_manager_class_init,
 	NULL, /* class_finalize */
 	NULL, /* class_data */
 	sizeof (EggTrayManager),
 	0,    /* n_preallocs */
-	(GInstanceInitFunc) egg_tray_manager_init
+	egg_tray_manager_init,
+	NULL  /* value_table */
       };
+      GType g_type;
 
-      our_type = g_type_register_static (G_TYPE_OBJECT, "EggTrayManager", &our_info, 0);
+      g_type = g_type_register_static (G_TYPE_OBJECT, "EggTrayManager", &our_info, 0);
+      g_once_init_leave (&our_type, g_type);
     }
 
   return our_type;
@@ -122,14 +125,14 @@ egg_tray_manager_get_type (void)
 }
 
 static void
-egg_tray_manager_init (EggTrayManager *manager)
-{
+egg_tray_manager_init (GTypeInstance *instance, gpointer g_class){
+	EggTrayManager *manager = (EggTrayManager *) instance;
   manager->socket_table = g_hash_table_new (NULL, NULL);
 }
 
 static void
-egg_tray_manager_class_init (EggTrayManagerClass *klass)
-{
+egg_tray_manager_class_init (gpointer g_class, gpointer class_data){
+	EggTrayManagerClass *klass = (EggTrayManagerClass *) g_class;
   GObjectClass *gobject_class;
   
   parent_class = g_type_class_peek_parent (klass);
@@ -686,13 +689,13 @@ egg_tray_manager_get_child_title (EggTrayManager *manager,
       return NULL;
     }
 
-  if (!g_utf8_validate (val, nitems, NULL))
+  if (!g_utf8_validate ((const char*) val, nitems, NULL))
     {
       XFree (val);
       return NULL;
     }
 
-  retval = g_strndup (val, nitems);
+  retval = g_strndup ((const char*) val, nitems);
 
   XFree (val);
 

@@ -35,7 +35,8 @@
 
 #define LABEL_WIDTH_CHARS	32
 
-#define EPHY_FAVORITES_MENU_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_FAVORITES_MENU, EphyFavoritesMenuPrivate))
+static gint EphyFavoritesMenuPrivate_offset;
+#define EPHY_FAVORITES_MENU_GET_PRIVATE(object) ((EphyFavoritesMenuPrivate *) G_STRUCT_MEMBER_P ((object), EphyFavoritesMenuPrivate_offset))
 
 struct _EphyFavoritesMenuPrivate
 {
@@ -46,8 +47,8 @@ struct _EphyFavoritesMenuPrivate
 	guint update_tag;
 };
 
-static void	ephy_favorites_menu_class_init	  (EphyFavoritesMenuClass *klass);
-static void	ephy_favorites_menu_init	  (EphyFavoritesMenu *menu);
+static void	ephy_favorites_menu_class_init	  (gpointer g_class, gpointer class_data);
+static void	ephy_favorites_menu_init	  (GTypeInstance *instance, gpointer g_class);
 static void	ephy_favorites_menu_finalize      (GObject *o);
 
 enum
@@ -61,21 +62,22 @@ static gpointer parent_class;
 GType
 ephy_favorites_menu_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyFavoritesMenuClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) ephy_favorites_menu_class_init,
+			ephy_favorites_menu_class_init,
 			NULL,
 			NULL, /* class_data */
 			sizeof (EphyFavoritesMenu),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) ephy_favorites_menu_init
+			ephy_favorites_menu_init,
+			NULL /* value_table */
 		};
 		static const GInterfaceInfo link_info = 
 		{
@@ -83,13 +85,16 @@ ephy_favorites_menu_get_type (void)
 			NULL,
 			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (G_TYPE_OBJECT,
-					       "EphyFavoritesMenu",
-					       &our_info, 0);
-		g_type_add_interface_static (type,
+		g_type = g_type_register_static (G_TYPE_OBJECT,
+						 "EphyFavoritesMenu",
+						 &our_info, 0);
+		EphyFavoritesMenuPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyFavoritesMenuPrivate));
+		g_type_add_interface_static (g_type,
 					     EPHY_TYPE_LINK,
 					     &link_info);
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -134,7 +139,7 @@ static void
 ephy_favorites_menu_rebuild (EphyFavoritesMenu *menu)
 {
 	EphyFavoritesMenuPrivate *p = menu->priv;
-	gint i;
+	guint i;
 	EphyNode *fav;
 	GPtrArray *children;
 	GtkUIManager *merge = GTK_UI_MANAGER (ephy_window_get_ui_manager (p->window));
@@ -221,8 +226,8 @@ ephy_favorites_menu_get_property (GObject *object,
 
 
 static void
-ephy_favorites_menu_class_init (EphyFavoritesMenuClass *klass)
-{
+ephy_favorites_menu_class_init (gpointer g_class, gpointer class_data){
+	EphyFavoritesMenuClass *klass = (EphyFavoritesMenuClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -240,7 +245,8 @@ ephy_favorites_menu_class_init (EphyFavoritesMenuClass *klass)
 							      G_PARAM_READWRITE |
 							      G_PARAM_CONSTRUCT_ONLY));
 
-	g_type_class_add_private (object_class, sizeof(EphyFavoritesMenuPrivate));
+	if (EphyFavoritesMenuPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyFavoritesMenuPrivate_offset);
 }
 
 static gboolean
@@ -278,8 +284,8 @@ fav_added_cb (EphyNode *node,
 }
 
 static void
-ephy_favorites_menu_init (EphyFavoritesMenu *menu)
-{
+ephy_favorites_menu_init (GTypeInstance *instance, gpointer g_class){
+	EphyFavoritesMenu *menu = (EphyFavoritesMenu *) instance;
 	EphyFavoritesMenuPrivate *p = EPHY_FAVORITES_MENU_GET_PRIVATE (menu);
 	EphyNode *fav;
 	menu->priv = p;

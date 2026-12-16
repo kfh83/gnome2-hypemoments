@@ -39,20 +39,21 @@
 #include <libgnomeui/libgnomeui.h>
 #include "ephy-debug.h"
 
-#define EPHY_FAVICON_CACHE_XML_ROOT    "ephy_favicons_cache"
-#define EPHY_FAVICON_CACHE_XML_VERSION "1.1"
+#define EPHY_FAVICON_CACHE_XML_ROOT    (const xmlChar *) "ephy_favicons_cache"
+#define EPHY_FAVICON_CACHE_XML_VERSION (const xmlChar *) "1.1"
 
 #define EPHY_FAVICON_CACHE_OBSOLETE_DAYS 30
 
 /* this is very generous, most files are 4k */
 #define EPHY_FAVICON_MAX_SIZE	64 * 1024 /* byte */
 
-static void ephy_favicon_cache_class_init (EphyFaviconCacheClass *klass);
-static void ephy_favicon_cache_init	  (EphyFaviconCache *cache);
+static void ephy_favicon_cache_class_init (gpointer g_class, gpointer class_data);
+static void ephy_favicon_cache_init	  (GTypeInstance *instance, gpointer g_class);
 static void ephy_favicon_cache_finalize	  (GObject *object);
 static gboolean kill_download		  (const char*, EphyEmbedPersist*, EphyFaviconCache*);
 
-#define EPHY_FAVICON_CACHE_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_FAVICON_CACHE, EphyFaviconCachePrivate))
+static gint EphyFaviconCachePrivate_offset;
+#define EPHY_FAVICON_CACHE_GET_PRIVATE(object) ((EphyFaviconCachePrivate *) G_STRUCT_MEMBER_P ((object), EphyFaviconCachePrivate_offset))
 
 struct _EphyFaviconCachePrivate
 {
@@ -95,34 +96,37 @@ static GObjectClass *parent_class = NULL;
 GType
 ephy_favicon_cache_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyFaviconCacheClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) ephy_favicon_cache_class_init,
+			ephy_favicon_cache_class_init,
 			NULL,
 			NULL,
 			sizeof (EphyFaviconCache),
 			0,
-			(GInstanceInitFunc) ephy_favicon_cache_init
+			ephy_favicon_cache_init,
+			NULL
 		};
 
-		type = g_type_register_static (G_TYPE_OBJECT,
-					       "EphyFaviconCache",
-					       &our_info, 0);
+		GType gtype = g_type_register_static (G_TYPE_OBJECT,
+						      "EphyFaviconCache",
+						      &our_info, 0);
+		EphyFaviconCachePrivate_offset = g_type_add_instance_private (gtype, sizeof (EphyFaviconCachePrivate));
+		g_once_init_leave (&type, gtype);
 	}
 
-	return type;
+	return (GType) type;
 }
 
 static void
-ephy_favicon_cache_class_init (EphyFaviconCacheClass *klass)
-{
+ephy_favicon_cache_class_init (gpointer g_class, gpointer class_data){
+	EphyFaviconCacheClass *klass = (EphyFaviconCacheClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -140,7 +144,8 @@ ephy_favicon_cache_class_init (EphyFaviconCacheClass *klass)
 			      1,
 			      G_TYPE_STRING);
 
-	g_type_class_add_private (object_class, sizeof (EphyFaviconCachePrivate));
+	if (EphyFaviconCachePrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyFaviconCachePrivate_offset);
 }
 
 EphyFaviconCache *
@@ -159,7 +164,7 @@ icon_is_obsolete (EphyNode *node, GDate *now)
 		(node, EPHY_NODE_FAVICON_PROP_LAST_USED);
 
 	g_date_clear (&date, 1);
-	g_date_set_time (&date, last_visit);
+	g_date_set_time_t (&date, last_visit);
 
 	return (g_date_days_between (&date, now) >=
 		EPHY_FAVICON_CACHE_OBSOLETE_DAYS);
@@ -189,13 +194,13 @@ static void
 remove_obsolete_icons (EphyFaviconCache *eb)
 {
 	GPtrArray *children;
-	int i;
-	GTime now;
+	guint i;
+	time_t now;
 	GDate current_date;
 
 	now = time (NULL);
 	g_date_clear (&current_date, 1);
-	g_date_set_time (&current_date, time (NULL));
+	g_date_set_time_t (&current_date, now);
 
 	children = ephy_node_get_children (eb->priv->icons);
 	for (i = 0; i < children->len; i++)
@@ -232,8 +237,8 @@ prepare_close_cb (EphyEmbedShell *shell,
 }
 
 static void
-ephy_favicon_cache_init (EphyFaviconCache *cache)
-{
+ephy_favicon_cache_init (GTypeInstance *instance, gpointer g_class){
+	EphyFaviconCache *cache = (EphyFaviconCache *) instance;
 	EphyNodeDb *db;
 
 	cache->priv = EPHY_FAVICON_CACHE_GET_PRIVATE (cache);
@@ -318,7 +323,7 @@ ephy_favicon_cache_finalize (GObject *object)
 	remove_obsolete_icons (cache);
 
 	ephy_node_db_write_to_xml_safe
-		(cache->priv->db, cache->priv->xml_file,
+		(cache->priv->db, BAD_CAST cache->priv->xml_file,
 		 EPHY_FAVICON_CACHE_XML_ROOT,
 		 EPHY_FAVICON_CACHE_XML_VERSION,
 		 NULL,
@@ -416,7 +421,7 @@ GdkPixbuf *
 ephy_favicon_cache_get (EphyFaviconCache *cache,
 			const char *url)
 {
-	GTime now;
+	time_t now;
 	EphyNode *icon;
 	GValue value = { 0, };
 	char *pix_file;

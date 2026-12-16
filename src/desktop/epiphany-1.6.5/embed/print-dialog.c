@@ -93,7 +93,7 @@ EphyDialogProperty print_props [] =
 	{ "to_spinbutton",			CONF_PRINT_FROM_PAGE,	  PT_AUTOAPPLY, G_TYPE_INT },
 	{ "from_spinbutton",			CONF_PRINT_TO_PAGE,	  PT_AUTOAPPLY, G_TYPE_INT },
 
-	{ NULL }
+	{ NULL, NULL, PT_NORMAL, 0 }
 };
 
 enum
@@ -128,7 +128,7 @@ EphyDialogProperty setup_props [] =
 	{ "print_color_radiobutton",		CONF_PRINT_COLOR,	  PT_AUTOAPPLY, 0 },
 	{ "orient_p_radiobutton",		CONF_PRINT_ORIENTATION,	  PT_AUTOAPPLY, 0 },
 
-	{ NULL }
+	{ NULL, NULL, PT_NORMAL, 0 }
 };
 
 static const
@@ -399,8 +399,7 @@ ephy_print_dialog_new (GtkWidget *parent,
 				    COL_PRINTER_NAME, l->data,
 				    -1);
 	}
-	g_list_foreach (printers, (GFunc)g_free, NULL);
-	g_list_free (printers);
+	g_list_free_full (printers, (GDestroyNotify) g_free);
 
 	gtk_combo_box_set_model (GTK_COMBO_BOX (widget), GTK_TREE_MODEL (store));
 	g_object_unref (store);

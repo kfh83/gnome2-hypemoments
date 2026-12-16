@@ -62,20 +62,29 @@ ephy_link_base_init (gpointer g_class)
 GType
 ephy_link_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyLinkIface),
 			ephy_link_base_init,
 			NULL,
+			NULL,
+			NULL,
+			NULL,
+			0,
+			0,
+			NULL,
+			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (G_TYPE_INTERFACE,
-					       "EphyLink",
-					       &our_info, (GTypeFlags)0);
+		g_type = g_type_register_static (G_TYPE_INTERFACE,
+						 "EphyLink",
+						 &our_info, (GTypeFlags)0);
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;

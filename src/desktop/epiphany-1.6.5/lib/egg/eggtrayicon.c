@@ -51,8 +51,8 @@ enum {
          
 static GtkPlugClass *parent_class = NULL;
 
-static void egg_tray_icon_init (EggTrayIcon *icon);
-static void egg_tray_icon_class_init (EggTrayIconClass *klass);
+static void egg_tray_icon_init (GTypeInstance *instance, gpointer g_class);
+static void egg_tray_icon_class_init (gpointer g_class, gpointer class_data);
 
 static void egg_tray_icon_get_property (GObject    *object,
 					guint       prop_id,
@@ -69,32 +69,35 @@ static void egg_tray_icon_manager_window_destroyed (EggTrayIcon *icon);
 GType
 egg_tray_icon_get_type (void)
 {
-  static GType our_type = 0;
+  static gsize our_type = 0;
 
-  if (our_type == 0)
+  if (g_once_init_enter (&our_type))
     {
       static const GTypeInfo our_info =
       {
 	sizeof (EggTrayIconClass),
 	(GBaseInitFunc) NULL,
 	(GBaseFinalizeFunc) NULL,
-	(GClassInitFunc) egg_tray_icon_class_init,
+	egg_tray_icon_class_init,
 	NULL, /* class_finalize */
 	NULL, /* class_data */
 	sizeof (EggTrayIcon),
 	0,    /* n_preallocs */
-	(GInstanceInitFunc) egg_tray_icon_init
+	egg_tray_icon_init,
+	NULL  /* value_table */
       };
+      GType g_type;
 
-      our_type = g_type_register_static (GTK_TYPE_PLUG, "EggTrayIcon", &our_info, 0);
+      g_type = g_type_register_static (GTK_TYPE_PLUG, "EggTrayIcon", &our_info, 0);
+      g_once_init_leave (&our_type, g_type);
     }
 
   return our_type;
 }
 
 static void
-egg_tray_icon_init (EggTrayIcon *icon)
-{
+egg_tray_icon_init (GTypeInstance *instance, gpointer g_class){
+	EggTrayIcon *icon = (EggTrayIcon *) instance;
   icon->stamp = 1;
   icon->orientation = GTK_ORIENTATION_HORIZONTAL;
   
@@ -102,8 +105,8 @@ egg_tray_icon_init (EggTrayIcon *icon)
 }
 
 static void
-egg_tray_icon_class_init (EggTrayIconClass *klass)
-{
+egg_tray_icon_class_init (gpointer g_class, gpointer class_data){
+	EggTrayIconClass *klass = (EggTrayIconClass *) g_class;
   GObjectClass *gobject_class = (GObjectClass *)klass;
   GtkWidgetClass *widget_class = (GtkWidgetClass *)klass;
 
@@ -203,7 +206,7 @@ egg_tray_icon_manager_filter (GdkXEvent *xevent, GdkEvent *event, gpointer user_
 
   if (xev->xany.type == ClientMessage &&
       xev->xclient.message_type == icon->manager_atom &&
-      xev->xclient.data.l[1] == icon->selection_atom)
+      (Atom) xev->xclient.data.l[1] == icon->selection_atom)
     {
       egg_tray_icon_update_manager_window (icon, TRUE);
     }

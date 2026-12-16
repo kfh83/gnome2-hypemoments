@@ -41,12 +41,13 @@
 
 #define LABEL_WIDTH_CHARS 32
 #define ACTION_VERB_FORMAT		"JmpTab%x"
-#define ACTION_VERB_FORMAT_LENGTH	strlen (ACTION_VERB_FORMAT) + 14 + 1
+#define ACTION_VERB_FORMAT_LENGTH	(sizeof (ACTION_VERB_FORMAT) - 1 + 14 + 1)
 #define ACCEL_PATH_FORMAT		"<Actions>/TabsActions/%s"
-#define ACCEL_PATH_FORMAT_LENGTH	strlen (ACCEL_PATH_FORMAT) -2 + ACTION_VERB_FORMAT_LENGTH
+#define ACCEL_PATH_FORMAT_LENGTH	(sizeof (ACCEL_PATH_FORMAT) - 1 - 2 + ACTION_VERB_FORMAT_LENGTH)
 #define DATA_KEY			"EphyTabsMenu::Action"
 
-#define EPHY_TABS_MENU_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_TABS_MENU, EphyTabsMenuPrivate))
+static gint EphyTabsMenuPrivate_offset;
+#define EPHY_TABS_MENU_GET_PRIVATE(object) ((EphyTabsMenuPrivate *) G_STRUCT_MEMBER_P ((object), EphyTabsMenuPrivate_offset))
 
 struct _EphyTabsMenuPrivate
 {
@@ -63,32 +64,36 @@ enum
 	PROP_WINDOW
 };
 
-static void	ephy_tabs_menu_class_init	(EphyTabsMenuClass *klass);
-static void	ephy_tabs_menu_init	  	(EphyTabsMenu *menu);
+static void	ephy_tabs_menu_class_init	(gpointer g_class, gpointer class_data);
+static void	ephy_tabs_menu_init	  	(GTypeInstance *instance, gpointer g_class);
 
 GType
 ephy_tabs_menu_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyTabsMenuClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) ephy_tabs_menu_class_init,
+			ephy_tabs_menu_class_init,
 			NULL,
 			NULL, /* class_data */
-			sizeof (EphyTab),
+			sizeof (EphyTabsMenu),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) ephy_tabs_menu_init
+			ephy_tabs_menu_init,
+			NULL /* value_table */
 		};
+		GType g_type;
 
-		type = g_type_register_static (G_TYPE_OBJECT,
-					       "EphyTabsMenu",
-					       &our_info, 0);
+		g_type = g_type_register_static (G_TYPE_OBJECT,
+						 "EphyTabsMenu",
+						 &our_info, 0);
+		EphyTabsMenuPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyTabsMenuPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -313,8 +318,8 @@ ephy_tabs_menu_get_property (GObject *object,
 }
 
 static void
-ephy_tabs_menu_class_init (EphyTabsMenuClass *klass)
-{
+ephy_tabs_menu_class_init (gpointer g_class, gpointer class_data){
+	EphyTabsMenuClass *klass = (EphyTabsMenuClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	object_class->set_property = ephy_tabs_menu_set_property;
@@ -329,12 +334,13 @@ ephy_tabs_menu_class_init (EphyTabsMenuClass *klass)
 							      G_PARAM_READWRITE |
 							      G_PARAM_CONSTRUCT_ONLY));
 
-	g_type_class_add_private (object_class, sizeof (EphyTabsMenuPrivate));
+	if (EphyTabsMenuPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyTabsMenuPrivate_offset);
 }
 
 static void
-ephy_tabs_menu_init (EphyTabsMenu *menu)
-{
+ephy_tabs_menu_init (GTypeInstance *instance, gpointer g_class){
+	EphyTabsMenu *menu = (EphyTabsMenu *) instance;
 	menu->priv = EPHY_TABS_MENU_GET_PRIVATE (menu);
 }
 

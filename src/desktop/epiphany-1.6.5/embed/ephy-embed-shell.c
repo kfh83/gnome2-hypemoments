@@ -32,7 +32,8 @@
 #include "ephy-encodings.h"
 #include "ephy-debug.h"
 
-#define EPHY_EMBED_SHELL_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_EMBED_SHELL, EphyEmbedShellPrivate))
+static gint EphyEmbedShellPrivate_offset;
+#define EPHY_EMBED_SHELL_GET_PRIVATE(object) ((EphyEmbedShellPrivate *) G_STRUCT_MEMBER_P ((object), EphyEmbedShellPrivate_offset))
 
 struct _EphyEmbedShellPrivate
 {
@@ -51,8 +52,8 @@ enum
 
 static guint signals[LAST_SIGNAL] = { 0 };
 
-static void ephy_embed_shell_class_init	(EphyEmbedShellClass *klass);
-static void ephy_embed_shell_init	(EphyEmbedShell *shell);
+static void ephy_embed_shell_class_init	(gpointer g_class, gpointer class_data);
+static void ephy_embed_shell_init	(GTypeInstance *instance, gpointer g_class);
 
 EphyEmbedShell *embed_shell = NULL;
 
@@ -61,29 +62,32 @@ static GObjectClass *parent_class = NULL;
 GType
 ephy_embed_shell_get_type (void)
 {
-       static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyEmbedShellClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) ephy_embed_shell_class_init,
+			ephy_embed_shell_class_init,
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (EphyEmbedShell),
 			0,    /* n_preallocs */
-			(GInstanceInitFunc) ephy_embed_shell_init
+			ephy_embed_shell_init,
+			NULL  /* value_table */
 		};
 
-		type = g_type_register_static (G_TYPE_OBJECT,
-					       "EphyEmbedShell",
-					       &our_info, 0);
+		GType gtype = g_type_register_static (G_TYPE_OBJECT,
+						      "EphyEmbedShell",
+						      &our_info, 0);
+		EphyEmbedShellPrivate_offset = g_type_add_instance_private (gtype, sizeof (EphyEmbedShellPrivate));
+		g_once_init_leave (&type, gtype);
 	}
 
-	return type;
+	return (GType) type;
 }
 
 static void
@@ -219,8 +223,8 @@ ephy_embed_shell_prepare_close (EphyEmbedShell *shell)
 }
 
 static void
-ephy_embed_shell_init (EphyEmbedShell *shell)
-{
+ephy_embed_shell_init (GTypeInstance *instance, gpointer g_class){
+	EphyEmbedShell *shell = (EphyEmbedShell *) instance;
 	shell->priv = EPHY_EMBED_SHELL_GET_PRIVATE (shell);
 
 	/* globally accessible singleton */
@@ -229,8 +233,8 @@ ephy_embed_shell_init (EphyEmbedShell *shell)
 }
 
 static void
-ephy_embed_shell_class_init (EphyEmbedShellClass *klass)
-{
+ephy_embed_shell_class_init (gpointer g_class, gpointer class_data){
+	EphyEmbedShellClass *klass = (EphyEmbedShellClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = (GObjectClass *) g_type_class_peek_parent (klass);
@@ -256,5 +260,6 @@ ephy_embed_shell_class_init (EphyEmbedShellClass *klass)
 			      g_cclosure_marshal_VOID__VOID,
 			      G_TYPE_NONE, 0);
 	
-	g_type_class_add_private (object_class, sizeof (EphyEmbedShellPrivate));
+	if (EphyEmbedShellPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyEmbedShellPrivate_offset);
 }

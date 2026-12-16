@@ -24,14 +24,15 @@
 
 #include <libgnomevfs/gnome-vfs-uri.h>
 
-#define EPHY_DOWNLOAD_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_DOWNLOAD, EphyDownloadPrivate))
+static gint EphyDownloadPrivate_offset;
+#define EPHY_DOWNLOAD_GET_PRIVATE(object) ((EphyDownloadPrivate *) G_STRUCT_MEMBER_P ((object), EphyDownloadPrivate_offset))
 
 #define REMAINING_TIME_UPDATE_SECS 2
 
 static void
-ephy_download_class_init (EphyDownloadClass *klass);
+ephy_download_class_init (gpointer g_class, gpointer class_data);
 static void
-ephy_download_init (EphyDownload *dv);
+ephy_download_init (GTypeInstance *instance, gpointer g_class);
 
 enum
 {
@@ -52,34 +53,37 @@ static guint ephy_download_signals[LAST_SIGNAL] = { 0 };
 GType
 ephy_download_get_type (void)
 {
-       static GType type = 0;
+        static gsize type = 0;
 
-        if (G_UNLIKELY (type == 0))
+        if (g_once_init_enter (&type))
         {
                 static const GTypeInfo our_info =
                 {
                         sizeof (EphyDownloadClass),
                         NULL, /* base_init */
                         NULL, /* base_finalize */
-                        (GClassInitFunc) ephy_download_class_init,
+                        ephy_download_class_init,
                         NULL, /* class_finalize */
                         NULL, /* class_data */
                         sizeof (EphyDownload),
                         0,    /* n_preallocs */
-                        (GInstanceInitFunc) ephy_download_init
+                        ephy_download_init,
+                        NULL  /* value_table */
                 };
 
-                type = g_type_register_static (G_TYPE_OBJECT,
-					       "EphyDownload",
-					       &our_info, 0);
+                GType gtype = g_type_register_static (G_TYPE_OBJECT,
+						      "EphyDownload",
+						      &our_info, 0);
+		EphyDownloadPrivate_offset = g_type_add_instance_private (gtype, sizeof (EphyDownloadPrivate));
+                g_once_init_leave (&type, gtype);
         }
 
-        return type;
+        return (GType) type;
 }
 
 static void
-ephy_download_class_init (EphyDownloadClass *klass)
-{
+ephy_download_class_init (gpointer g_class, gpointer class_data){
+	EphyDownloadClass *klass = (EphyDownloadClass *) g_class;
         GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
         parent_class = g_type_class_peek_parent (klass);
@@ -94,12 +98,13 @@ ephy_download_class_init (EphyDownloadClass *klass)
                               G_TYPE_NONE,
                               0);
 
-	g_type_class_add_private (object_class, sizeof(EphyDownloadPrivate));
+	if (EphyDownloadPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyDownloadPrivate_offset);
 }
 
 static void
-ephy_download_init (EphyDownload *download)
-{
+ephy_download_init (GTypeInstance *instance, gpointer g_class){
+	EphyDownload *download = (EphyDownload *) instance;
 	download->priv = EPHY_DOWNLOAD_GET_PRIVATE (download);
 
 	download->priv->remaining_time = 0;

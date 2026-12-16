@@ -76,8 +76,8 @@ static GtkTargetEntry page_drag_types [] =
 };
 static int n_page_drag_types = G_N_ELEMENTS (page_drag_types);
 
-static void ephy_history_window_class_init (EphyHistoryWindowClass *klass);
-static void ephy_history_window_init (EphyHistoryWindow *editor);
+static void ephy_history_window_class_init (gpointer g_class, gpointer class_data);
+static void ephy_history_window_init (GTypeInstance *instance, gpointer g_class);
 static void ephy_history_window_finalize (GObject *object);
 static void ephy_history_window_set_property (GObject *object,
 		                              guint prop_id,
@@ -112,7 +112,8 @@ static void cmd_select_all		  (GtkAction *action,
 static void cmd_help_contents		  (GtkAction *action,
 					   EphyHistoryWindow *editor);
 
-#define EPHY_HISTORY_WINDOW_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_HISTORY_WINDOW, EphyHistoryWindowPrivate))
+static gint EphyHistoryWindowPrivate_offset;
+#define EPHY_HISTORY_WINDOW_GET_PRIVATE(object) ((EphyHistoryWindowPrivate *) G_STRUCT_MEMBER_P ((object), EphyHistoryWindowPrivate_offset))
 
 #define CONF_HISTORY_DATE_FILTER "/apps/epiphany/dialogs/history_date_filter"
 #define CONF_HISTORY_VIEW_DETAILS "/apps/epiphany/dialogs/history_view_details"
@@ -161,11 +162,11 @@ static GObjectClass *parent_class = NULL;
 
 static GtkActionEntry ephy_history_ui_entries [] = {
 	/* Toplevel */
-	{ "File", NULL, N_("_File") },
-	{ "Edit", NULL, N_("_Edit") },
-	{ "View", NULL, N_("_View") },
-	{ "Help", NULL, N_("_Help") },
-	{ "PopupAction", NULL, "" },
+	{ "File", NULL, N_("_File"), NULL, NULL, NULL },
+	{ "Edit", NULL, N_("_Edit"), NULL, NULL, NULL },
+	{ "View", NULL, N_("_View"), NULL, NULL, NULL },
+	{ "Help", NULL, N_("_Help"), NULL, NULL, NULL },
+	{ "PopupAction", NULL, "", NULL, NULL, NULL },
 
 	/* File Menu */
 	{ "OpenInWindow", GTK_STOCK_OPEN, N_("Open in New _Window"), "<control>O",
@@ -457,7 +458,7 @@ cmd_delete (GtkAction *action,
 	}
 	else if (ephy_node_view_is_target (EPHY_NODE_VIEW (editor->priv->sites_view)))
 	{
-		EphyNodePriority priority;
+		int priority;
 		GList *selected;
 		EphyNode *node;
 
@@ -568,26 +569,30 @@ cmd_view_columns (GtkAction *action,
 GType
 ephy_history_window_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyHistoryWindowClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) ephy_history_window_class_init,
+			ephy_history_window_class_init,
 			NULL,
 			NULL,
 			sizeof (EphyHistoryWindow),
 			0,
-			(GInstanceInitFunc) ephy_history_window_init
+			ephy_history_window_init,
+			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (GTK_TYPE_WINDOW,
-					       "EphyHistoryWindow",
-					       &our_info, 0);
+		g_type = g_type_register_static (GTK_TYPE_WINDOW,
+						 "EphyHistoryWindow",
+						 &our_info, 0);
+		EphyHistoryWindowPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyHistoryWindowPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -604,8 +609,8 @@ ephy_history_window_show (GtkWidget *widget)
 }
 
 static void
-ephy_history_window_class_init (EphyHistoryWindowClass *klass)
-{
+ephy_history_window_class_init (gpointer g_class, gpointer class_data){
+	EphyHistoryWindowClass *klass = (EphyHistoryWindowClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
@@ -627,7 +632,8 @@ ephy_history_window_class_init (EphyHistoryWindowClass *klass)
 							      EPHY_TYPE_HISTORY,
 							      G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY));
 
-	g_type_class_add_private (object_class, sizeof(EphyHistoryWindowPrivate));
+	if (EphyHistoryWindowPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyHistoryWindowPrivate_offset);
 }
 
 static void
@@ -1172,8 +1178,7 @@ get_details_value (void)
 		value = VIEW_TITLE_AND_ADDRESS;
 	}
 
-	g_slist_foreach (svalues, (GFunc) g_free, NULL);
-	g_slist_free (svalues);
+	g_slist_free_full (svalues, (GDestroyNotify) g_free);
 
 	return value;
 }
@@ -1442,8 +1447,8 @@ ephy_history_window_get_property (GObject *object,
 }
 
 static void
-ephy_history_window_init (EphyHistoryWindow *editor)
-{
+ephy_history_window_init (GTypeInstance *instance, gpointer g_class){
+	EphyHistoryWindow *editor = (EphyHistoryWindow *) instance;
 	editor->priv = EPHY_HISTORY_WINDOW_GET_PRIVATE (editor);
 }
 

@@ -64,7 +64,8 @@
 
 #define AUTOMATION_IID "OAFIID:GNOME_Epiphany_Automation"
 
-#define EPHY_SHELL_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_SHELL, EphyShellPrivate))
+static gint EphyShellPrivate_offset;
+#define EPHY_SHELL_GET_PRIVATE(object) ((EphyShellPrivate *) G_STRUCT_MEMBER_P ((object), EphyShellPrivate_offset))
 
 struct _EphyShellPrivate
 {
@@ -87,8 +88,8 @@ struct _EphyShellPrivate
 
 EphyShell *ephy_shell = NULL;
 
-static void ephy_shell_class_init	(EphyShellClass *klass);
-static void ephy_shell_init		(EphyShell *shell);
+static void ephy_shell_class_init	(gpointer g_class, gpointer class_data);
+static void ephy_shell_init		(GTypeInstance *instance, gpointer g_class);
 static void ephy_shell_finalize		(GObject *object);
 static GObject *impl_get_embed_single   (EphyEmbedShell *embed_shell);
 
@@ -110,34 +111,38 @@ ephy_shell_error_quark (void)
 GType
 ephy_shell_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyShellClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) ephy_shell_class_init,
+			ephy_shell_class_init,
 			NULL,
 			NULL, /* class_data */
 			sizeof (EphyShell),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) ephy_shell_init
+			ephy_shell_init,
+			NULL /* value_table */
 		};
+		GType g_type;
 
-		type = g_type_register_static (EPHY_TYPE_EMBED_SHELL,
-					       "EphyShell",
-					       &our_info, 0);
+		g_type = g_type_register_static (EPHY_TYPE_EMBED_SHELL,
+						 "EphyShell",
+						 &our_info, 0);
+		EphyShellPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyShellPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
 }
 
 static void
-ephy_shell_class_init (EphyShellClass *klass)
-{
+ephy_shell_class_init (gpointer g_class, gpointer class_data){
+	EphyShellClass *klass = (EphyShellClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	EphyEmbedShellClass *embed_shell_class = EPHY_EMBED_SHELL_CLASS (klass);
 
@@ -147,7 +152,8 @@ ephy_shell_class_init (EphyShellClass *klass)
 
 	embed_shell_class->get_embed_single = impl_get_embed_single;
 
-	g_type_class_add_private (object_class, sizeof(EphyShellPrivate));
+	if (EphyShellPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyShellPrivate_offset);
 }
 
 static EphyEmbed *
@@ -281,8 +287,8 @@ ephy_automation_factory_new (EphyShell *shell)
 }
 
 static void
-ephy_shell_init (EphyShell *shell)
-{
+ephy_shell_init (GTypeInstance *instance, gpointer g_class){
+	EphyShell *shell = (EphyShell *) instance;
 	EphyShell **ptr = &ephy_shell;
 
 	shell->priv = EPHY_SHELL_GET_PRIVATE (shell);
@@ -371,7 +377,7 @@ save_yourself_cb (GnomeClient *client,
 
 	session = EPHY_SESSION (ephy_shell_get_session (shell));
 
-	argv[0] = g_get_prgname ();
+	argv[0] = (char *) g_get_prgname ();
 	argv[2] = save_to;
 	gnome_client_set_restart_command
 		(client, 3, argv);
@@ -691,7 +697,6 @@ ephy_shell_new_tab_full (EphyShell *shell,
 	EphyEmbed *embed;
 	gboolean in_new_window = TRUE;
 	gboolean jump_to;
-	EphyEmbed *previous_embed = NULL;
 	GtkWidget *nb;
 	int position = -1;
 	gboolean is_empty = FALSE;
@@ -717,11 +722,6 @@ ephy_shell_new_tab_full (EphyShell *shell,
 	}
 
 	toolbar = EPHY_TOOLBAR (ephy_window_get_toolbar (window));
-
-	if (previous_tab != NULL)
-	{
-		previous_embed = ephy_tab_get_embed (previous_tab);
-	}
 
 	if ((flags & EPHY_NEW_TAB_APPEND_AFTER) && previous_tab != NULL)
 	{
@@ -877,7 +877,6 @@ ephy_shell_get_toolbars_model (EphyShell *shell, gboolean fullscreen)
 		if (shell->priv->toolbars_model == NULL)
 		{
 			EphyBookmarks *bookmarks;
-			GObject *bookmarksbar_model;
 
 			shell->priv->toolbars_model = ephy_toolbars_model_new ();
 
@@ -886,7 +885,7 @@ ephy_shell_get_toolbars_model (EphyShell *shell, gboolean fullscreen)
 			 * this will connect the get_item_* signals
 			 */
 			bookmarks = ephy_shell_get_bookmarks (shell);
-			bookmarksbar_model = ephy_bookmarks_get_toolbars_model (bookmarks);
+			(void) ephy_bookmarks_get_toolbars_model (bookmarks);
 
 			/* ok, now we can load the model */
 			ephy_toolbars_model_load
@@ -922,7 +921,7 @@ toolwindow_show_cb (GtkWidget *widget, EphyShell *es)
 	LOG ("Ref shell for %s", G_OBJECT_TYPE_NAME (widget));
 
 	session = EPHY_SESSION (ephy_shell_get_session (es));
-	ephy_session_add_window (ephy_shell->priv->session, GTK_WINDOW (widget));
+	ephy_session_add_window (session, GTK_WINDOW (widget));
 	g_object_ref (ephy_shell);
 }
 
@@ -934,7 +933,7 @@ toolwindow_hide_cb (GtkWidget *widget, EphyShell *es)
 	LOG ("Unref shell for %s", G_OBJECT_TYPE_NAME (widget));
 
 	session = EPHY_SESSION (ephy_shell_get_session (es));
-	ephy_session_remove_window (ephy_shell->priv->session, GTK_WINDOW (widget));
+	ephy_session_remove_window (session, GTK_WINDOW (widget));
 	g_object_unref (ephy_shell);
 }
 

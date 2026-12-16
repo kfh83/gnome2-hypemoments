@@ -56,7 +56,8 @@
 #define CONF_LOADED_EXTENSIONS	"/apps/epiphany/general/active_extensions"
 #define SCHEMA_FILE		"/epiphany-extension.xsd"
 
-#define EPHY_EXTENSIONS_MANAGER_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_EXTENSIONS_MANAGER, EphyExtensionsManagerPrivate))
+static gint EphyExtensionsManagerPrivate_offset;
+#define EPHY_EXTENSIONS_MANAGER_GET_PRIVATE(object) ((EphyExtensionsManagerPrivate *) G_STRUCT_MEMBER_P ((object), EphyExtensionsManagerPrivate_offset))
 
 struct _EphyExtensionsManagerPrivate
 {
@@ -109,44 +110,48 @@ static guint signals[LAST_SIGNAL] = { 0 };
 
 static GObjectClass *parent_class = NULL;
 
-static void ephy_extensions_manager_class_init	(EphyExtensionsManagerClass *klass);
-static void ephy_extensions_manager_iface_init	(EphyExtensionIface *iface);
-static void ephy_extensions_manager_init	(EphyExtensionsManager *manager);
+static void ephy_extensions_manager_class_init	(gpointer g_class, gpointer class_data);
+static void ephy_extensions_manager_iface_init	(gpointer g_iface, gpointer iface_data);
+static void ephy_extensions_manager_init	(GTypeInstance *instance, gpointer g_class);
 
 GType
 ephy_extensions_manager_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyExtensionsManagerClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) ephy_extensions_manager_class_init,
+			ephy_extensions_manager_class_init,
 			NULL,
 			NULL, /* class_data */
 			sizeof (EphyExtensionsManager),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) ephy_extensions_manager_init
+			ephy_extensions_manager_init,
+			NULL /* value_table */
 		};
 
 		static const GInterfaceInfo extension_info =
 		{
-			(GInterfaceInitFunc) ephy_extensions_manager_iface_init,
+			ephy_extensions_manager_iface_init,
 			NULL,
 			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (G_TYPE_OBJECT,
-					       "EphyExtensionsManager",
-					       &our_info, 0);
+		g_type = g_type_register_static (G_TYPE_OBJECT,
+						 "EphyExtensionsManager",
+						 &our_info, 0);
+		EphyExtensionsManagerPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyExtensionsManagerPrivate));
 
-		g_type_add_interface_static (type,
+		g_type_add_interface_static (g_type,
 					     EPHY_TYPE_EXTENSION,
 					     &extension_info);
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -179,8 +184,7 @@ ephy_extensions_manager_load (EphyExtensionsManager *manager,
 		eel_gconf_set_string_list (CONF_LOADED_EXTENSIONS, gconf_exts);
 	}
 
-	g_slist_foreach (gconf_exts, (GFunc) g_free, NULL);
-	g_slist_free (gconf_exts);
+	g_slist_free_full (gconf_exts, (GDestroyNotify) g_free);
 }
 
 /**
@@ -219,8 +223,7 @@ ephy_extensions_manager_unload (EphyExtensionsManager *manager,
 		eel_gconf_set_string_list (CONF_LOADED_EXTENSIONS, gconf_exts);
 	}
 
-	g_slist_foreach (gconf_exts, (GFunc) g_free, NULL);
-	g_slist_free (gconf_exts);
+	g_slist_free_full (gconf_exts, (GDestroyNotify) g_free);
 }
 
 /**
@@ -265,8 +268,7 @@ free_extension_info (ExtensionInfo *info)
 	g_free (einfo->identifier);
 	xmlFree ((xmlChar *) einfo->name);
 	xmlFree ((xmlChar *) einfo->description);
-	g_list_foreach (einfo->authors, (GFunc) xmlFree, NULL);
-	g_list_free (einfo->authors);
+	g_list_free_full (einfo->authors, (GDestroyNotify) xmlFree);
 	xmlFree ((xmlChar *) einfo->url);
 	xmlFree ((xmlChar *) info->gettext_domain);
 	xmlFree ((xmlChar *) info->locale_directory);
@@ -387,7 +389,7 @@ ephy_extensions_manager_load_string (EphyExtensionsManager *manager,
 	 * put the schema validation on the Doc Tree and then pass that to the
 	 * reader. (maybe switch to RelaxNG?)
 	 */
-	doc = xmlParseDoc (xml);
+	doc = xmlParseDoc (BAD_CAST xml);
 
 	if (doc == NULL)
 	{
@@ -556,7 +558,7 @@ ephy_extensions_manager_load_string (EphyExtensionsManager *manager,
 		else if (state == STATE_URL &&
 			 type == XML_READER_TYPE_TEXT)
 		{
-			einfo->url = xmlTextReaderValue (reader);
+			einfo->url = (char*) xmlTextReaderValue (reader);
 		}
 		else if (state == STATE_AUTHOR &&
 			 type == XML_READER_TYPE_END_ELEMENT &&
@@ -643,8 +645,8 @@ ephy_extensions_manager_load_string (EphyExtensionsManager *manager,
 	xmlFreeDoc (doc);
 
 	/* assign localised strings */
-	einfo->description = description.string;
-	einfo->name = name.string;
+	einfo->description = (char*) description.string;
+	einfo->name = (char*) name.string;
 
 	/* sanity check */
 	if (ret < 0 || state != STATE_STOP ||
@@ -818,7 +820,7 @@ load_extension (EphyExtensionsManager *manager,
 	if (info->load_failed) return;
 
 	/* get a loader */
-	loader = get_loader_for_type (manager, info->loader_type);
+	loader = get_loader_for_type (manager, (const char*) info->loader_type);
 	if (loader == NULL)
 	{
 		g_warning ("No loader found for extension '%s' of type '%s'\n",
@@ -966,8 +968,7 @@ sync_loaded_extensions (EphyExtensionsManager *manager)
 		}
 	}
 
-	g_slist_foreach (active_extensions, (GFunc) g_free, NULL);
-	g_slist_free (active_extensions);
+	g_slist_free_full (active_extensions, (GDestroyNotify) g_free);
 
 	if (value != NULL)
 	{
@@ -1211,8 +1212,8 @@ init_schema_ctxt (EphyExtensionsManager *manager)
 #endif
 
 static void
-ephy_extensions_manager_init (EphyExtensionsManager *manager)
-{
+ephy_extensions_manager_init (GTypeInstance *instance, gpointer g_class){
+	EphyExtensionsManager *manager = (EphyExtensionsManager *) instance;
 	manager->priv = EPHY_EXTENSIONS_MANAGER_GET_PRIVATE (manager);
 
 	LOG ("EphyExtensionsManager initialising");
@@ -1247,6 +1248,12 @@ ephy_extensions_manager_startup (EphyExtensionsManager *manager)
 }
 
 static void
+monitor_cancel_cb (gpointer data)
+{
+	gnome_vfs_monitor_cancel ((GnomeVFSMonitorHandle *) data);
+}
+
+static void
 ephy_extensions_manager_finalize (GObject *object)
 {
 	EphyExtensionsManager *manager = EPHY_EXTENSIONS_MANAGER (object);
@@ -1256,18 +1263,14 @@ ephy_extensions_manager_finalize (GObject *object)
 
 	eel_gconf_notification_remove (manager->priv->active_extensions_notifier_id);
 
-	g_list_foreach (priv->dir_monitors, (GFunc) gnome_vfs_monitor_cancel, NULL);
-	g_list_free (priv->dir_monitors);
+	g_list_free_full (priv->dir_monitors, monitor_cancel_cb);
 
-	g_list_foreach (priv->extensions, (GFunc) g_object_unref, NULL);
-	g_list_free (priv->extensions);
+	g_list_free_full (priv->extensions, (GDestroyNotify) g_object_unref);
 
 	/* FIXME release loaded loaders */
-	g_list_foreach (priv->factories, (GFunc) free_loader_info, NULL);
-	g_list_free (priv->factories);
+	g_list_free_full (priv->factories, (GDestroyNotify) free_loader_info);
 
-	g_list_foreach (priv->data, (GFunc) free_extension_info, NULL);
-	g_list_free (priv->data);
+	g_list_free_full (priv->data, (GDestroyNotify) free_extension_info);
 
 	g_list_free (priv->windows);
 
@@ -1376,8 +1379,8 @@ impl_detach_tab (EphyExtension *extension,
 }
 
 static void
-ephy_extensions_manager_iface_init (EphyExtensionIface *iface)
-{
+ephy_extensions_manager_iface_init (gpointer g_iface, gpointer iface_data){
+	EphyExtensionIface *iface = (EphyExtensionIface *) g_iface;
 	iface->attach_window = impl_attach_window;
 	iface->detach_window = impl_detach_window;
 	iface->attach_tab    = impl_attach_tab;
@@ -1385,8 +1388,8 @@ ephy_extensions_manager_iface_init (EphyExtensionIface *iface)
 }
 
 static void
-ephy_extensions_manager_class_init (EphyExtensionsManagerClass *class)
-{
+ephy_extensions_manager_class_init (gpointer g_class, gpointer class_data){
+	EphyExtensionsManagerClass *class = (EphyExtensionsManagerClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (class);
 
 	parent_class = (GObjectClass *) g_type_class_peek_parent (class);
@@ -1424,7 +1427,8 @@ ephy_extensions_manager_class_init (EphyExtensionsManagerClass *class)
 			      1,
 			      G_TYPE_POINTER);
 	
-	g_type_class_add_private (object_class, sizeof (EphyExtensionsManagerPrivate));
+	if (EphyExtensionsManagerPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyExtensionsManagerPrivate_offset);
 
 	languages = g_get_language_names ();
 	g_assert (languages != NULL);

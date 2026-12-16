@@ -174,7 +174,7 @@ slowly_and_stupidly_obtain_timestamp (Display *xdisplay)
 		XChangeProperty (xdisplay, 
 				 xwindow, atom_name,
 				 atom_type,
-				 8, PropModeReplace, name, strlen (name));
+				 8, PropModeReplace, (const unsigned char *) name, strlen (name));
 	}
 	
 	XWindowEvent (xdisplay,
@@ -295,8 +295,9 @@ main (int argc, char *argv[])
 		GtkWidget *dialog;
 
 		dialog = gtk_message_dialog_new (NULL, GTK_DIALOG_MODAL,
-						GTK_BUTTONS_CLOSE, 
-						GTK_MESSAGE_ERROR, err->message);
+						 GTK_MESSAGE_ERROR,
+						 GTK_BUTTONS_CLOSE,
+						 "%s", err->message);
 		gtk_dialog_run (GTK_DIALOG (dialog));
 	}
 	else if (new_instance && ephy_shell)

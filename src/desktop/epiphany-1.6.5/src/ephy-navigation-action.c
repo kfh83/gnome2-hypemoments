@@ -43,7 +43,8 @@
 #define NTH_DATA_KEY	"GoNTh"
 #define URL_DATA_KEY	"GoURL"
 
-#define EPHY_NAVIGATION_ACTION_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_NAVIGATION_ACTION, EphyNavigationActionPrivate))
+static gint EphyNavigationActionPrivate_offset;
+#define EPHY_NAVIGATION_ACTION_GET_PRIVATE(object) ((EphyNavigationActionPrivate *) G_STRUCT_MEMBER_P ((object), EphyNavigationActionPrivate_offset))
 
 struct _EphyNavigationActionPrivate
 {
@@ -60,34 +61,38 @@ enum
 	PROP_WINDOW
 };
 
-static void ephy_navigation_action_init       (EphyNavigationAction *action);
-static void ephy_navigation_action_class_init (EphyNavigationActionClass *class);
+static void ephy_navigation_action_init       (GTypeInstance *instance, gpointer g_class);
+static void ephy_navigation_action_class_init (gpointer g_class, gpointer class_data);
 
 static GObjectClass *parent_class = NULL;
 
 GType
 ephy_navigation_action_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo type_info =
 		{
 			sizeof (EphyNavigationActionClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) ephy_navigation_action_class_init,
+			ephy_navigation_action_class_init,
 			(GClassFinalizeFunc) NULL,
 			NULL,
 			sizeof (EphyNavigationAction),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) ephy_navigation_action_init,
+			ephy_navigation_action_init,
+			NULL /* value_table */
 		};
+		GType g_type;
 
-		type = g_type_register_static (EPHY_TYPE_LINK_ACTION,
-					       "EphyNavigationAction",
-					       &type_info, 0);
+		g_type = g_type_register_static (EPHY_TYPE_LINK_ACTION,
+						 "EphyNavigationAction",
+						 &type_info, 0);
+		EphyNavigationActionPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyNavigationActionPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -337,8 +342,8 @@ connect_proxy (GtkAction *action, GtkWidget *proxy)
 }
 
 static void
-ephy_navigation_action_init (EphyNavigationAction *action)
-{
+ephy_navigation_action_init (GTypeInstance *instance, gpointer g_class){
+	EphyNavigationAction *action = (EphyNavigationAction *) instance;
 	action->priv = EPHY_NAVIGATION_ACTION_GET_PRIVATE (action);
 }
 
@@ -398,8 +403,8 @@ ephy_navigation_action_get_property (GObject *object,
 }
 
 static void
-ephy_navigation_action_class_init (EphyNavigationActionClass *class)
-{
+ephy_navigation_action_class_init (gpointer g_class, gpointer class_data){
+	EphyNavigationActionClass *class = (EphyNavigationActionClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (class);
 	GtkActionClass *action_class = GTK_ACTION_CLASS (class);
 
@@ -437,5 +442,6 @@ ephy_navigation_action_class_init (EphyNavigationActionClass *class)
 							      G_TYPE_OBJECT,
 							      G_PARAM_READWRITE));
 
-	g_type_class_add_private (object_class, sizeof (EphyNavigationActionPrivate));
+	if (EphyNavigationActionPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyNavigationActionPrivate_offset);
 }

@@ -80,7 +80,7 @@ void                  egg_status_icon_set_from_animation (EggStatusIcon      *st
 GtkImageType          egg_status_icon_get_image_type     (EggStatusIcon      *status_icon);
 
 GdkPixbuf            *egg_status_icon_get_pixbuf         (EggStatusIcon      *status_icon);
-G_CONST_RETURN gchar *egg_status_icon_get_stock          (EggStatusIcon      *status_icon);
+const gchar *egg_status_icon_get_stock          (EggStatusIcon      *status_icon);
 GdkPixbufAnimation   *egg_status_icon_get_animation      (EggStatusIcon      *status_icon);
 
 gint                  egg_status_icon_get_size           (EggStatusIcon      *status_icon);
@@ -91,7 +91,7 @@ void                  egg_status_icon_set_tooltip        (EggStatusIcon      *st
 
 void                  egg_status_icon_set_balloon_text   (EggStatusIcon      *status_icon,
 							  const gchar        *text);
-G_CONST_RETURN gchar *egg_status_icon_get_balloon_text   (EggStatusIcon      *status_icon);
+const gchar *egg_status_icon_get_balloon_text   (EggStatusIcon      *status_icon);
 
 void                  egg_status_icon_set_is_blinking    (EggStatusIcon      *status_icon,
 							  gboolean            enable_blinking);

@@ -52,7 +52,8 @@
 #define MENUITEM_WIDTH_CHARS	32
 #define LABEL_WIDTH_CHARS       32
 
-#define EPHY_TOPIC_ACTION_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_TOPIC_ACTION, EphyTopicActionPrivate))
+static gint EphyTopicActionPrivate_offset;
+#define EPHY_TOPIC_ACTION_GET_PRIVATE(object) ((EphyTopicActionPrivate *) G_STRUCT_MEMBER_P ((object), EphyTopicActionPrivate_offset))
 
 static GtkTargetEntry drag_targets[] =
 {
@@ -76,34 +77,38 @@ enum
 	PROP_TOPIC
 };
 
-static void ephy_topic_action_class_init (EphyTopicActionClass *class);
-static void ephy_topic_action_init       (EphyTopicAction *action);
+static void ephy_topic_action_class_init (gpointer g_class, gpointer class_data);
+static void ephy_topic_action_init       (GTypeInstance *instance, gpointer g_class);
 
 static GObjectClass *parent_class = NULL;
 
 GType
 ephy_topic_action_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo type_info =
 		{
 			sizeof (EphyTopicActionClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) ephy_topic_action_class_init,
+			ephy_topic_action_class_init,
 			(GClassFinalizeFunc) NULL,
 			NULL,
 			sizeof (EphyTopicAction),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) ephy_topic_action_init,
+			ephy_topic_action_init,
+			NULL /* value_table */
 		};
+		GType g_type;
 
-		type = g_type_register_static (EPHY_TYPE_LINK_ACTION,
-					       "EphyTopicAction",
-					       &type_info, 0);
+		g_type = g_type_register_static (EPHY_TYPE_LINK_ACTION,
+						 "EphyTopicAction",
+						 &type_info, 0);
+		EphyTopicActionPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyTopicActionPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -272,7 +277,7 @@ append_bookmarks_menu (EphyTopicAction *action, GtkWidget *menu, EphyNode *node,
 	else
 	{
 		GList *node_list = NULL, *l;
-		int i;
+		guint i;
 
 		for (i = 0; i < children->len; ++i)
 		{
@@ -336,7 +341,7 @@ open_in_tabs_activate_cb (GtkWidget *item, EphyTopicAction *action)
 	GPtrArray *children;
 	EphyTab *tab = NULL;
 	GList *node_list = NULL, *l;
-	int i;
+	guint i;
 
 	node = g_object_get_data (G_OBJECT (item), TOPIC_NODE_DATA_KEY);
 	g_return_if_fail (node != NULL);
@@ -524,7 +529,7 @@ build_topics_menu (EphyTopicAction *action)
 {
 	GtkWidget *menu, *item;
 	GPtrArray *children;
-	int i;
+	guint i;
 	EphyBookmarks *bookmarks;
 	EphyNode *all, *uncategorized, *node;
 	EphyNodePriority priority;
@@ -995,8 +1000,8 @@ ephy_topic_action_get_property (GObject *object,
 }
 
 static void
-ephy_topic_action_class_init (EphyTopicActionClass *class)
-{
+ephy_topic_action_class_init (gpointer g_class, gpointer class_data){
+	EphyTopicActionClass *class = (EphyTopicActionClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (class);
 	GtkActionClass *action_class = GTK_ACTION_CLASS (class);
 
@@ -1019,12 +1024,13 @@ ephy_topic_action_class_init (EphyTopicActionClass *class)
 				       G_PARAM_WRITABLE |
 				       G_PARAM_CONSTRUCT_ONLY));
 
-	g_type_class_add_private (object_class, sizeof(EphyTopicActionPrivate));
+	if (EphyTopicActionPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyTopicActionPrivate_offset);
 }
 
 static void
-ephy_topic_action_init (EphyTopicAction *action)
-{
+ephy_topic_action_init (GTypeInstance *instance, gpointer g_class){
+	EphyTopicAction *action = (EphyTopicAction *) instance;
 	action->priv = EPHY_TOPIC_ACTION_GET_PRIVATE (action);
 }
 

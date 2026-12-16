@@ -40,8 +40,8 @@
 #include <gtk/gtkscrolledwindow.h>
 #include <glib/gi18n.h>
 
-static void ephy_bookmark_properties_class_init (EphyBookmarkPropertiesClass *klass);
-static void ephy_bookmark_properties_init (EphyBookmarkProperties *editor);
+static void ephy_bookmark_properties_class_init (gpointer g_class, gpointer class_data);
+static void ephy_bookmark_properties_init (GTypeInstance *instance, gpointer g_class);
 static void ephy_bookmark_properties_set_property (GObject *object,
 		                               guint prop_id,
 		                               const GValue *value,
@@ -51,7 +51,8 @@ static void ephy_bookmark_properties_get_property (GObject *object,
 		                               GValue *value,
 		                               GParamSpec *pspec);
 
-#define EPHY_BOOKMARK_PROPERTIES_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_BOOKMARK_PROPERTIES, EphyBookmarkPropertiesPrivate))
+static gint EphyBookmarkPropertiesPrivate_offset;
+#define EPHY_BOOKMARK_PROPERTIES_GET_PRIVATE(object) ((EphyBookmarkPropertiesPrivate *) G_STRUCT_MEMBER_P ((object), EphyBookmarkPropertiesPrivate_offset))
 
 struct _EphyBookmarkPropertiesPrivate
 {
@@ -77,34 +78,38 @@ static GObjectClass *parent_class = NULL;
 GType
 ephy_bookmark_properties_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyBookmarkPropertiesClass),
 			NULL,
 			NULL,
-			(GClassInitFunc) ephy_bookmark_properties_class_init,
+			ephy_bookmark_properties_class_init,
 			NULL,
 			NULL,
 			sizeof (EphyBookmarkProperties),
 			0,
-			(GInstanceInitFunc) ephy_bookmark_properties_init
+			ephy_bookmark_properties_init,
+			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (GTK_TYPE_DIALOG,
-					       "EphyBookmarkProperties",
-					       &our_info, 0);
+		g_type = g_type_register_static (GTK_TYPE_DIALOG,
+						 "EphyBookmarkProperties",
+						 &our_info, 0);
+		EphyBookmarkPropertiesPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyBookmarkPropertiesPrivate));
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
 }
 
 static void
-ephy_bookmark_properties_class_init (EphyBookmarkPropertiesClass *klass)
-{
+ephy_bookmark_properties_class_init (gpointer g_class, gpointer class_data){
+	EphyBookmarkPropertiesClass *klass = (EphyBookmarkPropertiesClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = g_type_class_peek_parent (klass);
@@ -127,7 +132,8 @@ ephy_bookmark_properties_class_init (EphyBookmarkPropertiesClass *klass)
 							       "Bookmark",
 							       G_PARAM_READWRITE));
 
-	g_type_class_add_private (object_class, sizeof(EphyBookmarkPropertiesPrivate));
+	if (EphyBookmarkPropertiesPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyBookmarkPropertiesPrivate_offset);
 }
 
 static void
@@ -420,8 +426,8 @@ build_ui (EphyBookmarkProperties *editor)
 }
 
 static void
-ephy_bookmark_properties_init (EphyBookmarkProperties *editor)
-{
+ephy_bookmark_properties_init (GTypeInstance *instance, gpointer g_class){
+	EphyBookmarkProperties *editor = (EphyBookmarkProperties *) instance;
 	editor->priv = EPHY_BOOKMARK_PROPERTIES_GET_PRIVATE (editor);
 }
 

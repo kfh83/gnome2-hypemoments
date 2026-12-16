@@ -114,14 +114,16 @@ static const nsModuleComponentInfo sAppComps[] = {
 #else
 		NS_DOWNLOAD_CONTRACTID,
 #endif
-		MozDownloadConstructor
+		MozDownloadConstructor,
+		nsnull, nsnull, nsnull, nsnull, nsnull, nsnull, 0
 	},
 #ifdef ENABLE_FILEPICKER
 	{
 		G_FILEPICKER_CLASSNAME,
 		G_FILEPICKER_CID,
 		G_FILEPICKER_CONTRACTID,
-		GFilePickerConstructor
+		GFilePickerConstructor,
+		nsnull, nsnull, nsnull, nsnull, nsnull, nsnull, 0
 	},
 #endif
 #ifdef HAVE_MOZILLA_PSM
@@ -129,64 +131,74 @@ static const nsModuleComponentInfo sAppComps[] = {
 		GTK_NSSCLIENTAUTHDIALOGS_CLASSNAME,
 		GTK_NSSCLIENTAUTHDIALOGS_CID,
 		NS_CLIENTAUTHDIALOGS_CONTRACTID,
-		GtkNSSClientAuthDialogsConstructor
+		GtkNSSClientAuthDialogsConstructor,
+		nsnull, nsnull, nsnull, nsnull, nsnull, nsnull, 0
 	},
 	{
 		GTK_NSSDIALOGS_CLASSNAME,
 		GTK_NSSDIALOGS_CID,
 		NS_BADCERTLISTENER_CONTRACTID,
-		GtkNSSDialogsConstructor
+		GtkNSSDialogsConstructor,
+		nsnull, nsnull, nsnull, nsnull, nsnull, nsnull, 0
 	},
 	{
 		GTK_NSSDIALOGS_CLASSNAME,
 		GTK_NSSDIALOGS_CID,
 		NS_CERTIFICATEDIALOGS_CONTRACTID,
-		GtkNSSDialogsConstructor
+		GtkNSSDialogsConstructor,
+		nsnull, nsnull, nsnull, nsnull, nsnull, nsnull, 0
 	},
 	{
 		GTK_NSSKEYPAIRDIALOGS_CLASSNAME,
 		GTK_NSSKEYPAIRDIALOGS_CID,
 		NS_GENERATINGKEYPAIRINFODIALOGS_CONTRACTID,
-		GtkNSSKeyPairDialogsConstructor
+		GtkNSSKeyPairDialogsConstructor,
+		nsnull, nsnull, nsnull, nsnull, nsnull, nsnull, 0
 	},
 	{
 		GTK_NSSSECURITYWARNINGDIALOGS_CLASSNAME,
 		GTK_NSSSECURITYWARNINGDIALOGS_CID,
 		NS_SECURITYWARNINGDIALOGS_CONTRACTID,
-		GtkNSSSecurityWarningDialogsConstructor
+		GtkNSSSecurityWarningDialogsConstructor,
+		nsnull, nsnull, nsnull, nsnull, nsnull, nsnull, 0
 	},
 #endif
 	{
 		NS_IHELPERAPPLAUNCHERDLG_CLASSNAME,
 		G_CONTENTHANDLER_CID,
 		NS_IHELPERAPPLAUNCHERDLG_CONTRACTID,
-		GContentHandlerConstructor
+		GContentHandlerConstructor,
+		nsnull, nsnull, nsnull, nsnull, nsnull, nsnull, 0
 	},
 	{
 		EPHY_GLOBALHISTORY_CLASSNAME,
 		EPHY_GLOBALHISTORY_CID,
 		NS_GLOBALHISTORY2_CONTRACTID,
-		MozGlobalHistoryConstructor
+		MozGlobalHistoryConstructor,
+		nsnull, nsnull, nsnull, nsnull, nsnull, nsnull, 0
 	},
 	{
 		G_PRINTINGPROMPTSERVICE_CLASSNAME,
 		G_PRINTINGPROMPTSERVICE_CID,
 		G_PRINTINGPROMPTSERVICE_CONTRACTID,
-		GPrintingPromptServiceConstructor
+		GPrintingPromptServiceConstructor,
+		nsnull, nsnull, nsnull, nsnull, nsnull, nsnull, 0
 	},
 	{
 		EPHY_CONTENT_POLICY_CLASSNAME,
 		EPHY_CONTENT_POLICY_CID,
 		EPHY_CONTENT_POLICY_CONTRACTID,
 		EphyContentPolicyConstructor,
-		RegisterContentPolicy
+		RegisterContentPolicy,
+		nsnull, nsnull, nsnull, nsnull, nsnull, 0
 	},
 	{
 		EPHY_SIDEBAR_CLASSNAME,
 		EPHY_SIDEBAR_CID,
 		NS_SIDEBAR_CONTRACTID,
 		EphySidebarConstructor,
-		RegisterSidebar
+		RegisterSidebar,
+		nsnull, nsnull, nsnull, nsnull, nsnull, 0
 	},
 };
 

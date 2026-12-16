@@ -30,8 +30,8 @@
 #include <gtk/gtkstock.h>
 #include <gtk/gtkuimanager.h>
 
-static void ppview_toolbar_class_init (PPViewToolbarClass *klass);
-static void ppview_toolbar_init (PPViewToolbar *t);
+static void ppview_toolbar_class_init (gpointer g_class, gpointer class_data);
+static void ppview_toolbar_init (GTypeInstance *instance, gpointer g_class);
 static void ppview_toolbar_finalize (GObject *object);
 static void ppview_toolbar_set_window (PPViewToolbar *t, EphyWindow *window);
 static void
@@ -53,7 +53,8 @@ enum
 
 static GObjectClass *parent_class = NULL;
 
-#define EPHY_PPVIEW_TOOLBAR_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_PPVIEW_TOOLBAR, PPViewToolbarPrivate))
+static gint PPViewToolbarPrivate_offset;
+#define EPHY_PPVIEW_TOOLBAR_GET_PRIVATE(object) ((PPViewToolbarPrivate *) G_STRUCT_MEMBER_P ((object), PPViewToolbarPrivate_offset))
 
 struct PPViewToolbarPrivate
 {
@@ -121,34 +122,38 @@ static const char ui_info[] =
 GType
 ppview_toolbar_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (PPViewToolbarClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) ppview_toolbar_class_init,
+			ppview_toolbar_class_init,
 			NULL,
 			NULL, /* class_data */
 			sizeof (PPViewToolbar),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) ppview_toolbar_init
+			ppview_toolbar_init,
+			NULL /* value_table */
 		};
+		GType g_type;
 
-		type = g_type_register_static (G_TYPE_OBJECT,
-					       "PPViewToolbar",
-					       &our_info, 0);
+		g_type = g_type_register_static (G_TYPE_OBJECT,
+						 "PPViewToolbar",
+						 &our_info, 0);
+		PPViewToolbarPrivate_offset = g_type_add_instance_private (g_type, sizeof (PPViewToolbarPrivate));
+		g_once_init_leave (&type, g_type);
         }
 
 	return type;
 }
 
 static void
-ppview_toolbar_class_init (PPViewToolbarClass *klass)
-{
+ppview_toolbar_class_init (gpointer g_class, gpointer class_data){
+	PPViewToolbarClass *klass = (PPViewToolbarClass *) g_class;
         GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
         parent_class = g_type_class_peek_parent (klass);
@@ -167,7 +172,8 @@ ppview_toolbar_class_init (PPViewToolbarClass *klass)
 							      G_PARAM_WRITABLE |
 							      G_PARAM_CONSTRUCT_ONLY));
 
-	g_type_class_add_private (object_class, sizeof (PPViewToolbarPrivate));
+	if (PPViewToolbarPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &PPViewToolbarPrivate_offset);
 }
 
 static void
@@ -242,8 +248,8 @@ ppview_toolbar_set_window (PPViewToolbar *t, EphyWindow *window)
 }
 
 static void
-ppview_toolbar_init (PPViewToolbar *t)
-{
+ppview_toolbar_init (GTypeInstance *instance, gpointer g_class){
+	PPViewToolbar *t = (PPViewToolbar *) instance;
 	t->priv = EPHY_PPVIEW_TOOLBAR_GET_PRIVATE (t);
 
 	t->priv->current_page = 1;

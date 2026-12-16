@@ -55,7 +55,8 @@ enum
 
 static GObjectClass *parent_class = NULL;
 
-#define EPHY_BOOKMARKSBAR_GET_PRIVATE(object)(G_TYPE_INSTANCE_GET_PRIVATE ((object), EPHY_TYPE_BOOKMARKSBAR, EphyBookmarksBarPrivate))
+static gint EphyBookmarksBarPrivate_offset;
+#define EPHY_BOOKMARKSBAR_GET_PRIVATE(object) ((EphyBookmarksBarPrivate *) G_STRUCT_MEMBER_P ((object), EphyBookmarksBarPrivate_offset))
 
 struct _EphyBookmarksBarPrivate
 {
@@ -65,27 +66,28 @@ struct _EphyBookmarksBarPrivate
 	EggToolbarsModel *toolbars_model;
 };
 
-static void ephy_bookmarksbar_class_init	(EphyBookmarksBarClass *klass);
-static void ephy_bookmarksbar_init		(EphyBookmarksBar *toolbar);
+static void ephy_bookmarksbar_class_init	(gpointer g_class, gpointer class_data);
+static void ephy_bookmarksbar_init		(GTypeInstance *instance, gpointer g_class);
 
 GType
 ephy_bookmarksbar_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (G_UNLIKELY (type == 0))
+	if (g_once_init_enter (&type))
 	{
 		static const GTypeInfo our_info =
 		{
 			sizeof (EphyBookmarksBarClass),
 			NULL, /* base_init */
 			NULL, /* base_finalize */
-			(GClassInitFunc) ephy_bookmarksbar_class_init,
+			ephy_bookmarksbar_class_init,
 			NULL,
 			NULL, /* class_data */
 			sizeof (EphyBookmarksBar),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) ephy_bookmarksbar_init
+			ephy_bookmarksbar_init,
+			NULL /* value_table */
 		};
 
 		static const GInterfaceInfo link_info = 
@@ -94,13 +96,16 @@ ephy_bookmarksbar_get_type (void)
 			NULL,
 			NULL
 		};
+		GType g_type;
 
-		type = g_type_register_static (EGG_TYPE_EDITABLE_TOOLBAR,
-					       "EphyBookmarksBar",
-					       &our_info, 0);
-		g_type_add_interface_static (type,
+		g_type = g_type_register_static (EGG_TYPE_EDITABLE_TOOLBAR,
+						 "EphyBookmarksBar",
+						 &our_info, 0);
+		EphyBookmarksBarPrivate_offset = g_type_add_instance_private (g_type, sizeof (EphyBookmarksBarPrivate));
+		g_type_add_interface_static (g_type,
 					     EPHY_TYPE_LINK,
 					     &link_info);
+		g_once_init_leave (&type, g_type);
 	}
 
 	return type;
@@ -278,8 +283,8 @@ ephy_bookmarksbar_set_window (EphyBookmarksBar *toolbar,
 }
 
 static void
-ephy_bookmarksbar_init (EphyBookmarksBar *toolbar)
-{
+ephy_bookmarksbar_init (GTypeInstance *instance, gpointer g_class){
+	EphyBookmarksBar *toolbar = (EphyBookmarksBar *) instance;
 	toolbar->priv = EPHY_BOOKMARKSBAR_GET_PRIVATE (toolbar);
 }
 
@@ -332,8 +337,8 @@ ephy_bookmarksbar_get_property (GObject *object,
 }
 
 static void
-ephy_bookmarksbar_class_init (EphyBookmarksBarClass *klass)
-{
+ephy_bookmarksbar_class_init (gpointer g_class, gpointer class_data){
+	EphyBookmarksBarClass *klass = (EphyBookmarksBarClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	EggEditableToolbarClass *eet_class = EGG_EDITABLE_TOOLBAR_CLASS (klass);
 
@@ -363,7 +368,8 @@ ephy_bookmarksbar_class_init (EphyBookmarksBarClass *klass)
 							      G_PARAM_WRITABLE |
 							      G_PARAM_CONSTRUCT_ONLY));
 
-	g_type_class_add_private (object_class, sizeof(EphyBookmarksBarPrivate));
+	if (EphyBookmarksBarPrivate_offset != 0)
+		g_type_class_adjust_private_offset (object_class, &EphyBookmarksBarPrivate_offset);
 }
 
 GtkWidget *
