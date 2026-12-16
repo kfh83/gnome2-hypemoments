@@ -52,6 +52,19 @@ def merge(parent, translations):
 	for child in children:
 		parent.append(child)
 		merge(child, translations)
+		if "_value" in child.attrib:
+			original = child.attrib.pop("_value")
+			child.set("value", original)
+			attr_name = child.attrib.get("name")
+			if attr_name:
+				for language, catalog in translations.items():
+					text = catalog.gettext(original) if original else None
+					if text is None:
+						continue
+					translated = copy.deepcopy(child)
+					translated.set("name", f"{attr_name}-{language}")
+					translated.set("value", text)
+					parent.append(translated)
 		if not child.tag.startswith("_"):
 			continue
 		if len(child) > 0:
@@ -64,7 +77,7 @@ def merge(parent, translations):
 			text = catalog.gettext(child.text) if child.text else None
 			if text is None:
 				continue
-			translated = copy.copy(child)
+			translated = copy.deepcopy(child)
 			translated.set(LANGUAGE, language)
 			translated.text = text
 			parent.append(translated)

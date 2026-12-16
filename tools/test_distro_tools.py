@@ -11,6 +11,7 @@ from pathlib import Path
 import bootstrap_deps
 import install_deps
 import install_desktop
+import merge_xml
 import update_desktop_cache
 
 
@@ -203,6 +204,30 @@ class TestUpdateDesktopCache(unittest.TestCase):
             self.assertIn("image/png=eog.desktop;\n", text)
             self.assertIn("image/jpeg=eog.desktop;\n", text)
             self.assertNotIn("hidden.desktop", text)
+
+
+class TestMergeXml(unittest.TestCase):
+    def test_merges_bonobo_server_underscore_value(self) -> None:
+        import xml.etree.ElementTree as ET
+
+        class FakeCatalog:
+            def gettext(self, msg: str) -> str | None:
+                return {"Network Monitor": "Moniteur reseau"}.get(msg)
+
+        root = ET.fromstring(
+            '<oaf_info><oaf_server iid="OAFIID:Test">'
+            '<oaf_attribute name="name" type="string" _value="Network Monitor"/>'
+            "</oaf_server></oaf_info>"
+        )
+        merge_xml.merge(root, {"fr": FakeCatalog()})
+        attrs = [(el.get("name"), el.get("value"), "_value" in el.attrib) for el in root.findall(".//oaf_attribute")]
+        self.assertEqual(
+            attrs,
+            [
+                ("name", "Network Monitor", False),
+                ("name-fr", "Moniteur reseau", False),
+            ],
+        )
 
 
 if __name__ == "__main__":

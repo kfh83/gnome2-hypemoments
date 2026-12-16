@@ -258,6 +258,28 @@ def find_libgnomevfs(prefix: Path) -> Path | None:
     return None
 
 
+def check_bonobo_servers(prefix: Path, report: CheckReport) -> None:
+    server_files: list[Path] = []
+    for pattern in (
+        str(prefix / "lib/bonobo/servers/*.server"),
+        str(prefix / "lib64/bonobo/servers/*.server"),
+        str(prefix / "lib/*/bonobo/servers/*.server"),
+    ):
+        server_files.extend(Path(p) for p in sorted(glob.glob(pattern)))
+    if not server_files:
+        report.warn("Bonobo .server files", f"no .server files found under {prefix}")
+        return
+    unmerged = [
+        sf.name
+        for sf in server_files
+        if "_value=" in sf.read_text(encoding="utf-8", errors="replace")
+    ]
+    if unmerged:
+        report.fail("Bonobo .server files", f"unmerged _value= in: {', '.join(unmerged)}")
+    else:
+        report.ok("Bonobo .server files", f"{len(server_files)} files merged cleanly")
+
+
 def check_mime_and_gconf(prefix: Path, report: CheckReport) -> None:
     cache = prefix / "share/applications/mimeinfo.cache"
     if cache.is_file() and cache.stat().st_size > 0:
@@ -485,6 +507,7 @@ def main(argv: list[str] | None = None) -> int:
     check_ldd(prefix, report)
     check_xorg_and_fonts(report)
     check_gdm_integration(prefix, init_system, report)
+    check_bonobo_servers(prefix, report)
     check_mime_and_gconf(prefix, report)
     if not args.skip_gui:
         check_gui_smoke(prefix, report)
