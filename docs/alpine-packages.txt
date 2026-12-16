@@ -1,0 +1,134 @@
+# Verified build and runtime dependencies for Alpine Linux (musl, OpenRC).
+# Install with: python3 tools/install_deps.py --distro alpine
+#
+# Note: Alpine does not package three legacy GNOME 2 libraries:
+#   - libIDL (0.8.14, required by ORBit2)
+#   - libgnomecanvas (2.30.3, required by libgnomeui)
+#   - vte (0.28.2, required only by gnome-terminal)
+# Build those three tarballs into your prefix first, and pass
+# --native-file meson/clang-musl.ini when configuring Meson.
+
+# Toolchain and build generators
+bison
+clang
+flex
+gcc
+gettext
+gettext-dev
+gperf
+intltool
+lld
+llvm
+make
+meson
+ninja
+perl-xml-parser
+pkgconf
+py3-libxml2
+python3
+unzip
+zip
+
+# Documentation and XML
+docbook-xml
+docbook-xsl
+docbook2x
+libxml2-dev
+libxml2-utils
+libxslt
+libxslt-dev
+opensp
+
+# Base and GNOME 2 libraries
+alsa-lib-dev
+aspell-dev
+at-spi2-core-dev
+audiofile-dev
+avahi-dev
+bzip2-dev
+cdparanoia-dev
+cups-dev
+db-dev
+dbus-dev
+dbus-glib-dev
+e2fsprogs-dev
+elogind-dev
+fontconfig-dev
+freetype-dev
+gdk-pixbuf-dev
+glib-dev
+gnutls-dev
+gst-plugins-base-dev
+gstreamer-dev
+gtk+2.0-dev
+guile-dev
+hicolor-icon-theme
+json-glib-dev
+krb5-dev
+libart-lgpl-dev
+libcanberra-dev
+libexif-dev
+libffi-dev
+libgtop-dev
+libjpeg-turbo-dev
+libpng-dev
+librsvg-dev
+libsecret-dev
+libxklavier-dev
+linux-pam-dev
+nspr-dev
+nss-dev
+openldap-dev
+openssl-dev
+pcre2-dev
+popt-dev
+pulseaudio-dev
+samba-dev
+startup-notification-dev
+tiff-dev
+udisks2-dev
+util-linux-dev
+zlib-dev
+
+# X11
+libice-dev
+libsm-dev
+libx11-dev
+libxau-dev
+libxcomposite-dev
+libxcursor-dev
+libxdamage-dev
+libxdmcp-dev
+libxext-dev
+libxfixes-dev
+libxft-dev
+libxi-dev
+libxinerama-dev
+libxkbfile-dev
+libxmu-dev
+libxrandr-dev
+libxrender-dev
+libxres-dev
+libxscrnsaver-dev
+libxt-dev
+libxtst-dev
+libxxf86vm-dev
+xvfb
+
+# Runtime services
+avahi
+ca-certificates
+dbus
+dbus-x11
+elogind
+gnome-keyring
+gst-plugins-bad
+gst-plugins-base
+gst-plugins-good
+iproute2
+openssh-client
+openssl
+pipewire
+polkit
+udisks2
+upower
