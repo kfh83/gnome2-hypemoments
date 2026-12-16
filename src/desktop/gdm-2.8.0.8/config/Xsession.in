@@ -229,14 +229,19 @@ if [ "x$command" = "xdefault" ] ; then
   fi
 fi
 
-# Ensure XDG_RUNTIME_DIR exists on non-systemd/non-elogind setups
+# Ensure XDG_RUNTIME_DIR exists: prefer an existing systemd/elogind
+# /run/user/$uid directory before falling back to /tmp/runtime-$uid.
 if [ -z "$XDG_RUNTIME_DIR" ]; then
     uid="`id -u`"
     if [ -n "$uid" ]; then
-        XDG_RUNTIME_DIR="/tmp/runtime-$uid"
-        if [ ! -d "$XDG_RUNTIME_DIR" ]; then
-            mkdir -p "$XDG_RUNTIME_DIR" 2>/dev/null
-            chmod 0700 "$XDG_RUNTIME_DIR" 2>/dev/null
+        if [ -d "/run/user/$uid" ] && [ -w "/run/user/$uid" ]; then
+            XDG_RUNTIME_DIR="/run/user/$uid"
+        else
+            XDG_RUNTIME_DIR="/tmp/runtime-$uid"
+            if [ ! -d "$XDG_RUNTIME_DIR" ]; then
+                mkdir -p "$XDG_RUNTIME_DIR" 2>/dev/null
+                chmod 0700 "$XDG_RUNTIME_DIR" 2>/dev/null
+            fi
         fi
         export XDG_RUNTIME_DIR
     fi
@@ -250,14 +255,20 @@ elif [ -z "$sshagent" ] ; then
     echo "$0: ssh-agent not found!"
 fi
 
-# Start a D-Bus session bus when neither systemd nor xinitrc.d provided one
+# Reuse an existing user session bus (e.g. systemd user bus) if available,
+# otherwise start a D-Bus session bus when xinitrc.d did not provide one.
 if [ -z "$DBUS_SESSION_BUS_ADDRESS" ]; then
-    dbusrun="`gdmwhich dbus-run-session`"
-    dbuslaunch="`gdmwhich dbus-launch`"
-    if [ -n "$dbusrun" ] && [ -x "$dbusrun" ]; then
-        command="$dbusrun -- $command"
-    elif [ -n "$dbuslaunch" ] && [ -x "$dbuslaunch" ]; then
-        command="$dbuslaunch --exit-with-session $command"
+    if [ -n "$XDG_RUNTIME_DIR" ] && [ -S "$XDG_RUNTIME_DIR/bus" ]; then
+        DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+        export DBUS_SESSION_BUS_ADDRESS
+    else
+        dbusrun="`gdmwhich dbus-run-session`"
+        dbuslaunch="`gdmwhich dbus-launch`"
+        if [ -n "$dbusrun" ] && [ -x "$dbusrun" ]; then
+            command="$dbusrun -- $command"
+        elif [ -n "$dbuslaunch" ] && [ -x "$dbuslaunch" ]; then
+            command="$dbuslaunch --exit-with-session $command"
+        fi
     fi
 fi
 
