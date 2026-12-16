@@ -66,8 +66,8 @@ struct _CalendarClientClass
 
 typedef struct
 {
-  GTime start_time;
-  GTime end_time;
+  time_t start_time;
+  time_t end_time;
 } CalendarOccurrence;
 
 typedef struct
@@ -76,8 +76,8 @@ typedef struct
   char   *summary;
   char   *description;
   char   *color_string;
-  GTime   start_time;
-  GTime   end_time;
+  time_t   start_time;
+  time_t   end_time;
   guint   is_all_day : 1;
 
   /* Only used internally */
@@ -91,10 +91,10 @@ typedef struct
   char  *description;
   char  *color_string;
   char  *url;
-  GTime  start_time;
-  GTime  due_time;
+  time_t  start_time;
+  time_t  due_time;
   guint  percent_complete;
-  GTime  completed_time;
+  time_t  completed_time;
 } CalendarTask;
 
 typedef struct
@@ -116,7 +116,7 @@ typedef void (* CalendarDayIter) (CalendarClient *client,
 				  gpointer        user_data);
 
 
-GType           calendar_client_get_type                (void) G_GNUC_CONST;
+GType           calendar_client_get_type                (void);
 CalendarClient *calendar_client_new                     (void);
 
 void            calendar_client_get_date                (CalendarClient      *client,

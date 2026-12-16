@@ -414,7 +414,7 @@ calendar_client_new (void)
  *
  * "What?", you say, "Something useful in libc?"
  */
-static inline GTime
+static inline time_t
 make_time_for_day_begin (int day,
 			 int month,
 			 int year)
@@ -434,14 +434,14 @@ make_isodate_for_day_begin (int day,
 			    int month,
 			    int year)
 {
-  GTime utctime;
+  time_t utctime;
 
   utctime = make_time_for_day_begin (day, month, year);
 
   return utctime != -1 ? isodate_from_time_t (utctime) : NULL;
 }
 
-static GTime
+static time_t
 get_time_from_property (icalcomponent         *ical,
 			icalproperty_kind      prop_kind,
 			struct icaltimetype (* get_prop_func) (const icalproperty *prop),
@@ -511,7 +511,7 @@ get_ical_url (icalcomponent *ical)
   return g_strdup (icalproperty_get_url (prop));
 }
 
-static inline GTime
+static inline time_t
 get_ical_start_time (icalcomponent *ical,
                      icaltimezone  *default_zone)
 {
@@ -521,7 +521,7 @@ get_ical_start_time (icalcomponent *ical,
                                  default_zone);
 }
 
-static inline GTime
+static inline time_t
 get_ical_end_time (icalcomponent *ical,
                    icaltimezone  *default_zone)
 {
@@ -533,13 +533,13 @@ get_ical_end_time (icalcomponent *ical,
 
 static gboolean
 get_ical_is_all_day (icalcomponent *ical,
-                     GTime          start_gtime,
+                     time_t          start_gtime,
                      icaltimezone  *default_zone)
 {
   icalproperty            *prop;
   time_t                   start_time;
   struct tm               *start_tm;
-  GTime                    end_time;
+  time_t                    end_time;
   struct icaldurationtype  duration;
   struct icaltimetype      start_icaltime;
 
@@ -566,7 +566,7 @@ get_ical_is_all_day (icalcomponent *ical,
   return icaldurationtype_as_int (duration) % 86400 == 0;
 }
 
-static inline GTime
+static inline time_t
 get_ical_due_time (icalcomponent *ical,
                    icaltimezone  *default_zone)
 {
@@ -595,7 +595,7 @@ get_ical_percent_complete (icalcomponent *ical)
   return CLAMP (percent_complete, 0, 100);
 }
 
-static inline GTime
+static inline time_t
 get_ical_completed_time (icalcomponent *ical,
                          icaltimezone  *default_zone)
 {
@@ -748,8 +748,8 @@ resolve_timezone_id (const char *tzid,
 
 static gboolean
 calendar_appointment_collect_occurrence (ECalComponent  *component,
-					 GTime           occurrence_start,
-					 GTime           occurrence_end,
+					 time_t           occurrence_start,
+					 time_t           occurrence_end,
 					 GSList        **collect_loc)
 {
   CalendarOccurrence *occurrence;
@@ -767,8 +767,8 @@ static void
 calendar_appointment_generate_ocurrences (CalendarAppointment *appointment,
 					  icalcomponent       *ical,
 					  ECal                *source,
-					  GTime                start,
-					  GTime                end,
+					  time_t                start,
+					  time_t                end,
                                           icaltimezone        *default_zone)
 {
   ECalComponent *ecal;
@@ -1001,8 +1001,8 @@ static void
 calendar_event_generate_ocurrences (CalendarEvent *event,
 				    icalcomponent *ical,
 				    ECal          *source,
-				    GTime          start,
-				    GTime          end,
+				    time_t          start,
+				    time_t          end,
                                     icaltimezone  *default_zone)
 {
   if (event->type != CALENDAR_EVENT_APPOINTMENT)
@@ -1173,8 +1173,8 @@ calendar_client_handle_query_result (CalendarClientSource *source,
   gboolean             emit_signal;
   gboolean             events_changed;
   GSList              *l;
-  GTime                month_begin;
-  GTime                month_end;
+  time_t                month_begin;
+  time_t                month_end;
 
   client = source->client;
 
@@ -1359,8 +1359,8 @@ calendar_client_update_appointments (CalendarClient *client)
   char   *month_begin;
   char   *month_end;
 
-  if (client->priv->month == -1 ||
-      client->priv->year  == -1)
+  if (client->priv->month == (guint) -1 ||
+      client->priv->year  == (guint) -1)
     return;
 
   month_begin = make_isodate_for_day_begin (1,
@@ -1630,8 +1630,8 @@ typedef struct
 {
   CalendarClient *client;
   GSList         *events;
-  GTime           start_time;
-  GTime           end_time;
+  time_t           start_time;
+  time_t           end_time;
 } FilterData;
 
 typedef void (* CalendarEventFilterFunc) (const char    *uid,
@@ -1654,8 +1654,8 @@ filter_appointment (const char    *uid,
   for (l = occurrences; l; l = l->next)
     {
       CalendarOccurrence *occurrence = l->data;
-      GTime start_time = occurrence->start_time;
-      GTime end_time   = occurrence->end_time;
+      time_t start_time = occurrence->start_time;
+      time_t end_time   = occurrence->end_time;
 
       if ((start_time >= filter_data->start_time &&
            start_time < filter_data->end_time) ||
@@ -1681,14 +1681,11 @@ filter_task (const char    *uid,
 	     CalendarEvent *event,
 	     FilterData    *filter_data)
 {
-  CalendarTask *task;
-
   if (event->type != CALENDAR_EVENT_TASK)
     return;
 
-  task = CALENDAR_TASK (event);
-
 #ifdef FIX_BROKEN_TASKS_QUERY
+  CalendarTask *task = CALENDAR_TASK (event);
   if (task->start_time && task->start_time > filter_data->start_time)
     return;
 
@@ -1706,8 +1703,8 @@ static GSList *
 calendar_client_filter_events (CalendarClient          *client,
 			       GSList                  *sources,
 			       CalendarEventFilterFunc  filter_func,
-			       GTime                    start_time,
-			       GTime                    end_time)
+			       time_t                    start_time,
+			       time_t                    end_time)
 {
   FilterData  filter_data;
   GSList     *l;
@@ -1748,13 +1745,13 @@ calendar_client_get_events (CalendarClient    *client,
 {
   GSList *appointments;
   GSList *tasks;
-  GTime   day_begin;
-  GTime   day_end;
+  time_t   day_begin;
+  time_t   day_end;
 
   g_return_val_if_fail (CALENDAR_IS_CLIENT (client), NULL);
-  g_return_val_if_fail (client->priv->day   != -1 &&
-			client->priv->month != -1 &&
-			client->priv->year  != -1, NULL);
+  g_return_val_if_fail (client->priv->day   != (guint) -1 &&
+			client->priv->month != (guint) -1 &&
+			client->priv->year  != (guint) -1, NULL);
 
   day_begin = make_time_for_day_begin (client->priv->day,
 				       client->priv->month,
@@ -1803,14 +1800,14 @@ calendar_client_foreach_appointment_day (CalendarClient  *client,
 {
   GSList   *appointments, *l;
   gboolean  marked_days [32] = { FALSE, };
-  GTime     month_begin;
-  GTime     month_end;
+  time_t     month_begin;
+  time_t     month_end;
   int       i;
 
   g_return_if_fail (CALENDAR_IS_CLIENT (client));
   g_return_if_fail (iter_func != NULL);
-  g_return_if_fail (client->priv->month != -1 &&
-		    client->priv->year  != -1);
+  g_return_if_fail (client->priv->month != (guint) -1 &&
+		    client->priv->year  != (guint) -1);
 
   month_begin = make_time_for_day_begin (1,
 					 client->priv->month,
@@ -1830,7 +1827,7 @@ calendar_client_foreach_appointment_day (CalendarClient  *client,
 
       if (appointment->start_time)
         {
-          GTime day_time = appointment->start_time;
+          time_t day_time = appointment->start_time;
 
           if (day_time >= month_begin)
             marked_days [day_from_time_t (day_time)] = TRUE;
@@ -1841,7 +1838,7 @@ calendar_client_foreach_appointment_day (CalendarClient  *client,
               int duration = appointment->end_time - appointment->start_time;
               for (day_offset = 1; day_offset < duration / 86400; day_offset++)
                 {
-                  GTime day_time = appointment->start_time + day_offset * 86400;
+                  time_t day_time = appointment->start_time + day_offset * 86400;
 
                   if (day_time > month_end)
                     break;

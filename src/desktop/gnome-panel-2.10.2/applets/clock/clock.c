@@ -571,9 +571,9 @@ format_time (ClockFormat format,
         if (!tm)
                 return NULL;
 
-        if (year  == (tm->tm_year + 1900) &&
-            month == tm->tm_mon &&
-            day   == tm->tm_mday) {
+        if ((gint) year  == (tm->tm_year + 1900) &&
+            (gint) month == tm->tm_mon &&
+            (gint) day   == tm->tm_mday) {
                 if (format != CLOCK_FORMAT_12 && format != CLOCK_FORMAT_24)
                         format = clock_locale_format ();
 
@@ -715,9 +715,9 @@ filter_out_tasks (GtkTreeModel *model,
                   GtkTreeIter  *iter,
                   ClockData    *cd)
 {
-        GTime    start_time;
-        GTime    completed_time;
-        GTime    one_day_ago;
+        time_t   start_time;
+        time_t   completed_time;
+        time_t   one_day_ago;
         gboolean visible;
 
         gtk_tree_model_get (model, iter,
@@ -741,7 +741,7 @@ modify_task_text_attributes (GtkTreeModel *model,
                              gint          column,
                              ClockData    *cd)
 {
-        GTime           due_time;
+        time_t          due_time;
         PangoAttrList  *attr_list;
         PangoAttribute *attr;
         GtkTreeIter     child_iter;
@@ -1197,6 +1197,12 @@ constrain_list_size (GtkWidget      *widget,
 }
 
 static void
+free_constraint_data (gpointer data, GClosure *closure)
+{
+        g_free (data);
+}
+
+static void
 setup_list_size_constraint (GtkWidget *widget,
                             GtkWidget *calendar,
                             GtkWidget *tree)
@@ -1209,7 +1215,7 @@ setup_list_size_constraint (GtkWidget *widget,
 
         g_signal_connect_data (widget, "size-request",
                                G_CALLBACK (constrain_list_size), constraint,
-                               (GClosureNotify) g_free, 0);
+                               free_constraint_data, 0);
 }
 
 #endif /* HAVE_LIBECAL */
