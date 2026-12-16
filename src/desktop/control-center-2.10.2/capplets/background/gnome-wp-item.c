@@ -44,8 +44,17 @@ GnomeWPItem * gnome_wp_item_new (const gchar * filename,
   item->fileinfo = gnome_wp_info_new (item->filename, thumbnails);
 
   item->shade_type = gconf_client_get_string (client, WP_SHADING_KEY, NULL);
+  if (item->shade_type == NULL) {
+    item->shade_type = g_strdup ("solid");
+  }
   item->pri_color = gconf_client_get_string (client, WP_PCOLOR_KEY, NULL);
+  if (item->pri_color == NULL) {
+    item->pri_color = g_strdup ("#000000");
+  }
   item->sec_color = gconf_client_get_string (client, WP_SCOLOR_KEY, NULL);
+  if (item->sec_color == NULL) {
+    item->sec_color = g_strdup ("#000000");
+  }
 
   gdk_color_parse (item->pri_color, &color1);
   gdk_color_parse (item->sec_color, &color2);
@@ -60,7 +69,8 @@ GnomeWPItem * gnome_wp_item_new (const gchar * filename,
     }
     item->options = gconf_client_get_string (client, WP_OPTIONS_KEY, NULL);
 
-    if (!strcmp (item->options, "none")) {
+    if (item->options == NULL || !strcmp (item->options, "none")) {
+      g_free (item->options);
       item->options = g_strdup ("scaled");
     }
     gnome_wp_item_update_description (item);
@@ -213,8 +223,14 @@ GdkPixbuf * gnome_wp_item_get_thumbnail (GnomeWPItem * item,
       gnome_thumbnail_factory_save_thumbnail (thumbs, pixbuf,
 					      escaped_uri,
 					      item->fileinfo->mtime);
-      g_object_unref (pixbuf);
-      pixbuf = gdk_pixbuf_new_from_file (item->fileinfo->thumburi, NULL);
+      if (item->fileinfo->thumburi != NULL &&
+	  g_file_test (item->fileinfo->thumburi, G_FILE_TEST_EXISTS)) {
+	GdkPixbuf *reloaded = gdk_pixbuf_new_from_file (item->fileinfo->thumburi, NULL);
+	if (reloaded != NULL) {
+	  g_object_unref (pixbuf);
+	  pixbuf = reloaded;
+	}
+      }
     }
     g_free (escaped_uri);
   }
@@ -229,21 +245,31 @@ GdkPixbuf * gnome_wp_item_get_thumbnail (GnomeWPItem * item,
 	item->width = atoi (w_val);
 	item->height = atoi (h_val);
       } else {
-	gchar ** keys = NULL;
-	gchar ** vals = NULL;
+	gint img_w = 0, img_h = 0;
 
-	tmpbuf = gdk_pixbuf_new_from_file (item->filename, NULL);
+	if (gdk_pixbuf_get_file_info (item->filename, &img_w, &img_h) != NULL &&
+	    img_w > 0 && img_h > 0) {
+	  item->width = img_w;
+	  item->height = img_h;
+	} else {
+	  tmpbuf = gdk_pixbuf_new_from_file (item->filename, NULL);
+	  if (tmpbuf != NULL) {
+	    item->width = gdk_pixbuf_get_width (tmpbuf);
+	    item->height = gdk_pixbuf_get_height (tmpbuf);
+	    g_object_unref (tmpbuf);
+	  }
+	}
 
-	item->width = gdk_pixbuf_get_width (tmpbuf);
-	item->height = gdk_pixbuf_get_height (tmpbuf);
+	if (item->width > 0 && item->height > 0 && item->fileinfo->thumburi != NULL) {
+	  gchar ** keys = NULL;
+	  gchar ** vals = NULL;
 
-	collect_save_options (pixbuf, &keys, &vals, item->width, item->height);
-	gdk_pixbuf_savev (pixbuf, item->fileinfo->thumburi, "png",
-			  keys, vals, NULL);
-
-	g_object_unref (tmpbuf);
-	g_strfreev (keys);
-	g_strfreev (vals);
+	  collect_save_options (pixbuf, &keys, &vals, item->width, item->height);
+	  gdk_pixbuf_savev (pixbuf, item->fileinfo->thumburi, "png",
+			    keys, vals, NULL);
+	  g_strfreev (keys);
+	  g_strfreev (vals);
+	}
       }
     }
 
@@ -255,14 +281,18 @@ GdkPixbuf * gnome_wp_item_get_thumbnail (GnomeWPItem * item,
 
     tw = item->width / ratio;
     th = item->height / ratio;
+    if (tw < 1)
+      tw = 1;
+    if (th < 1)
+      th = 1;
 
-    if (!strcmp (item->options, "wallpaper")) {
+    if (item->options != NULL && !strcmp (item->options, "wallpaper")) {
       scaled = gnome_wp_pixbuf_tile (pixbuf, bgpixbuf, tw, th);
-    } else if (!strcmp (item->options, "centered")) {
+    } else if (item->options != NULL && !strcmp (item->options, "centered")) {
       scaled = gnome_wp_pixbuf_center (pixbuf, bgpixbuf, tw, th);
-    } else if (!strcmp (item->options, "stretched")) {
+    } else if (item->options != NULL && !strcmp (item->options, "stretched")) {
       scaled = gnome_wp_pixbuf_center (pixbuf, bgpixbuf, bw, bh);
-    } else if (!strcmp (item->options, "scaled")) {
+    } else {
       if ((gdouble) ph * (gdouble) bw > (gdouble) pw * (gdouble) bh) {
 	tw = 0.5 + (gdouble) pw * (gdouble) bh / (gdouble) ph;
 	th = bh;
@@ -270,17 +300,23 @@ GdkPixbuf * gnome_wp_item_get_thumbnail (GnomeWPItem * item,
 	th = 0.5 + (gdouble) ph * (gdouble) bw / (gdouble) pw;
 	tw = bw;
       }
+      if (tw < 1)
+	tw = 1;
+      if (th < 1)
+	th = 1;
       scaled = gnome_wp_pixbuf_center (pixbuf, bgpixbuf, tw, th);
     }
+    g_object_unref (pixbuf);
   }
 
-  g_object_unref (pixbuf);
   g_object_unref (bgpixbuf);
 
   return scaled;
 }
 
 void gnome_wp_item_update_description (GnomeWPItem * item) {
+  g_free (item->description);
+  item->description = NULL;
 
   if (!strcmp (item->filename, "(none)")) {
     item->description = g_strdup_printf ("<b>%s</b>", item->name);

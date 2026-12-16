@@ -99,6 +99,73 @@ test_background_xml (void)
 	g_assert_nonnull (item);
 	g_assert_cmpstr (item->name, ==, "Test Wallpaper");
 
+	/* Thumbnail preview and dimensions must load (previously thumburi missed file://). */
+	{
+		GdkPixbuf *thumb = gnome_wp_item_get_thumbnail (item, capplet.thumbs);
+		g_assert_nonnull (thumb);
+		g_object_unref (thumb);
+		g_assert_cmpint (item->width, ==, 16);
+		g_assert_cmpint (item->height, ==, 16);
+		gnome_wp_item_update_description (item);
+		g_assert_nonnull (strstr (item->description, "16 pixels x 16 pixels"));
+	}
+
+	/* GNOME 2.22+ XML <background> wrapper (Debian desktop-base) with <options>zoom</options>
+	 * must resolve to the concrete image file and normalize options to "scaled". */
+	{
+		g_autofree char *img2_path = g_build_filename (fake_home, "debian-wp.png", NULL);
+		g_autofree char *wrapper_xml = g_build_filename (fake_home, "gnome-background.xml", NULL);
+		g_autofree char *wrapper_body = NULL;
+		g_autofree char *list_xml = NULL;
+		GnomeWPItem *xml_item;
+		GdkPixbuf *thumb;
+
+		px = gdk_pixbuf_new (GDK_COLORSPACE_RGB, FALSE, 8, 32, 24);
+		gdk_pixbuf_fill (px, 0x228844ff);
+		g_assert_true (gdk_pixbuf_save (px, img2_path, "png", &err, NULL));
+		g_assert_no_error (err);
+		g_object_unref (px);
+
+		wrapper_body = g_strdup_printf (
+			"<background>\n"
+			"  <static>\n"
+			"    <duration>8640000.0</duration>\n"
+			"    <file>\n"
+			"      <size width=\"1920\" height=\"1080\">%s</size>\n"
+			"    </file>\n"
+			"  </static>\n"
+			"</background>\n",
+			img2_path);
+		g_assert_true (g_file_set_contents (wrapper_xml, wrapper_body, -1, &err));
+		g_assert_no_error (err);
+
+		list_xml = g_strdup_printf (
+			"<?xml version=\"1.0\"?>\n"
+			"<wallpapers>\n"
+			"  <wallpaper deleted=\"false\">\n"
+			"    <name>Debian XML Wallpaper</name>\n"
+			"    <filename>%s</filename>\n"
+			"    <options>zoom</options>\n"
+			"    <pcolor>#ffffff</pcolor>\n"
+			"    <scolor>#000000</scolor>\n"
+			"  </wallpaper>\n"
+			"</wallpapers>\n",
+			wrapper_xml);
+		g_assert_true (g_file_set_contents (bg_xml, list_xml, -1, &err));
+		g_assert_no_error (err);
+
+		gnome_wp_xml_load_list (&capplet);
+		xml_item = g_hash_table_lookup (capplet.wphash, img2_path);
+		g_assert_nonnull (xml_item);
+		g_assert_cmpstr (xml_item->name, ==, "Debian XML Wallpaper");
+		g_assert_cmpstr (xml_item->options, ==, "scaled");
+		thumb = gnome_wp_item_get_thumbnail (xml_item, capplet.thumbs);
+		g_assert_nonnull (thumb);
+		g_object_unref (thumb);
+		g_assert_cmpint (xml_item->width, ==, 32);
+		g_assert_cmpint (xml_item->height, ==, 24);
+	}
+
 	/* Round-trip save must succeed without leaks. */
 	gnome_wp_xml_save_list (&capplet);
 	g_assert_true (g_file_test (bg_xml, G_FILE_TEST_EXISTS));

@@ -30,7 +30,11 @@ GnomeWPInfo * gnome_wp_info_new (const gchar * uri,
   gchar * escaped_uri;
 
   info = gnome_vfs_file_info_new ();
-  escaped_uri = gnome_vfs_escape_path_string (uri);
+  if (g_path_is_absolute (uri)) {
+    escaped_uri = gnome_vfs_get_uri_from_local_path (uri);
+  } else {
+    escaped_uri = gnome_vfs_escape_path_string (uri);
+  }
   result = gnome_vfs_get_file_info (escaped_uri, info,
 				    GNOME_VFS_FILE_INFO_DEFAULT |
 				    GNOME_VFS_FILE_INFO_GET_MIME_TYPE |
@@ -93,7 +97,7 @@ GnomeWPInfo * gnome_wp_info_dup (const GnomeWPInfo * info) {
   new = g_new0 (GnomeWPInfo, 1);
 
   new->uri = g_strdup (info->uri);
-  new->thumburi = g_strdup (info->uri);
+  new->thumburi = g_strdup (info->thumburi);
 
   new->name = g_strdup (info->name);
   new->mime_type = g_strdup (info->mime_type);

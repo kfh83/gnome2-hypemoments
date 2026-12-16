@@ -8,7 +8,7 @@ libgnomewp = static_library('gnomewp',
 	'gnome-wp-utils.c',
 	'gnome-wp-xml.c',
 	c_args: bg_args,
-	dependencies: [libcommon_dep, xml_dep],
+	dependencies: [libcommon_dep, xml_dep, math_dep],
 )
 
 executable('gnome-background-properties',
@@ -16,7 +16,7 @@ executable('gnome-background-properties',
 	'gnome-wp-info.c',
 	c_args: bg_args,
 	link_with: libgnomewp,
-	dependencies: [libcommon_dep, xml_dep],
+	dependencies: [libcommon_dep, xml_dep, math_dep],
 	install: true,
 	install_rpath: install_rpath,
 )

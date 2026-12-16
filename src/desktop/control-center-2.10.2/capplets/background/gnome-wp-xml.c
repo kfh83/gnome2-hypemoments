@@ -18,7 +18,120 @@
  *
  */
 
+#include <math.h>
 #include "gnome-wp-capplet.h"
+
+static gchar *
+gnome_wp_xml_resolve_background_xml (const gchar *xml_filename)
+{
+  xmlDoc *doc;
+  xmlNode *root, *node, *child, *size_node;
+  gchar *best_path = NULL;
+  gdouble screen_ratio = 16.0 / 9.0;
+  gint screen_w = 1920, screen_h = 1080;
+  gdouble best_score = G_MAXDOUBLE;
+
+  if (gdk_screen_get_default () != NULL) {
+    screen_w = gdk_screen_get_width (gdk_screen_get_default ());
+    screen_h = gdk_screen_get_height (gdk_screen_get_default ());
+    if (screen_h > 0)
+      screen_ratio = (gdouble) screen_w / (gdouble) screen_h;
+  }
+
+  doc = xmlParseFile (xml_filename);
+  if (doc == NULL)
+    return NULL;
+
+  root = xmlDocGetRootElement (doc);
+  if (root == NULL || strcmp ((const char *) root->name, "background") != 0) {
+    xmlFreeDoc (doc);
+    return NULL;
+  }
+
+  for (node = root->children; node != NULL; node = node->next) {
+    if (node->type != XML_ELEMENT_NODE ||
+	strcmp ((const char *) node->name, "static") != 0)
+      continue;
+
+    for (child = node->children; child != NULL; child = child->next) {
+      if (child->type != XML_ELEMENT_NODE ||
+	  strcmp ((const char *) child->name, "file") != 0)
+	continue;
+
+      /* Check for <size width="..." height="...">path</size> children */
+      for (size_node = child->children; size_node != NULL; size_node = size_node->next) {
+	if (size_node->type != XML_ELEMENT_NODE ||
+	    strcmp ((const char *) size_node->name, "size") != 0)
+	  continue;
+
+	xmlChar *content = xmlNodeGetContent (size_node);
+	if (content != NULL) {
+	  gchar *path = g_strstrip (g_strdup ((const gchar *) content));
+	  xmlFree (content);
+	  if (g_file_test (path, G_FILE_TEST_IS_REGULAR)) {
+	    xmlChar *w_prop = xmlGetProp (size_node, BAD_CAST "width");
+	    xmlChar *h_prop = xmlGetProp (size_node, BAD_CAST "height");
+	    gint w = w_prop ? atoi ((const char *) w_prop) : 0;
+	    gint h = h_prop ? atoi ((const char *) h_prop) : 0;
+	    xmlFree (w_prop);
+	    xmlFree (h_prop);
+
+	    gdouble score = 1000.0;
+	    if (w > 0 && h > 0) {
+	      gdouble aspect_diff = fabs (((gdouble) w / (gdouble) h) - screen_ratio);
+	      gdouble size_diff = (fabs ((gdouble) (w - screen_w)) +
+				   fabs ((gdouble) (h - screen_h))) /
+				  (gdouble) (screen_w + screen_h);
+	      score = aspect_diff * 10.0 + size_diff;
+	    }
+	    if (best_path == NULL || score < best_score) {
+	      g_free (best_path);
+	      best_path = path;
+	      best_score = score;
+	      path = NULL;
+	    }
+	  }
+	  g_free (path);
+	}
+      }
+
+      /* Fallback: plain image path directly inside <file>...</file> */
+      if (best_path == NULL) {
+	xmlChar *content = xmlNodeGetContent (child);
+	if (content != NULL) {
+	  gchar *path = g_strstrip (g_strdup ((const gchar *) content));
+	  xmlFree (content);
+	  if (g_file_test (path, G_FILE_TEST_IS_REGULAR)) {
+	    best_path = path;
+	  } else {
+	    g_free (path);
+	  }
+	}
+      }
+
+      if (best_path != NULL)
+	break;
+    }
+
+    if (best_path != NULL)
+      break;
+  }
+
+  xmlFreeDoc (doc);
+  return best_path;
+}
+
+static gboolean
+gnome_wp_options_is_valid (const gchar *options)
+{
+  if (options == NULL)
+    return FALSE;
+  return !strcmp (options, "wallpaper") ||
+	 !strcmp (options, "centered") ||
+	 !strcmp (options, "scaled") ||
+	 !strcmp (options, "stretched") ||
+	 !strcmp (options, "none");
+}
 
 static gboolean gnome_wp_xml_get_bool (const xmlNode * parent,
 				       const gchar * prop_name) {
@@ -183,6 +296,19 @@ static void gnome_wp_xml_load_xml (GnomeWPCapplet * capplet,
 	}
       }
 
+      /* Resolve GNOME 2.22+ XML <background> wrappers (e.g. Debian desktop-base)
+       * to a concrete image file so previews, dimensions, and wallpaper apply work. */
+      if (wp->filename != NULL &&
+	  g_str_has_suffix (wp->filename, ".xml")) {
+	gchar *resolved = gnome_wp_xml_resolve_background_xml (wp->filename);
+	if (resolved == NULL) {
+	  gnome_wp_item_free (wp);
+	  continue;
+	}
+	g_free (wp->filename);
+	wp->filename = resolved;
+      }
+
       /* Make sure we don't already have this one and that filename exists */
       if (wp->filename != NULL) {
 	item = g_hash_table_lookup (capplet->wphash, wp->filename);
@@ -192,21 +318,37 @@ static void gnome_wp_xml_load_xml (GnomeWPCapplet * capplet,
 	  continue;
 	}
       } else {
+	gnome_wp_item_free (wp);
 	continue;
+      }
+
+      /* Normalize unsupported options (such as GNOME 2.28+ "zoom") to "scaled". */
+      if (!gnome_wp_options_is_valid (wp->options)) {
+	g_free (wp->options);
+	wp->options = g_strdup ("scaled");
       }
 
       /* Verify the colors and alloc some GdkColors here */
       if (wp->shade_type == NULL) {
 	wp->shade_type = gconf_client_get_string (capplet->client,
 						  WP_SHADING_KEY, NULL);
+	if (wp->shade_type == NULL) {
+	  wp->shade_type = g_strdup ("solid");
+	}
       }
       if (wp->pri_color == NULL) {
 	wp->pri_color = gconf_client_get_string (capplet->client,
 						 WP_PCOLOR_KEY, NULL);
+	if (wp->pri_color == NULL) {
+	  wp->pri_color = g_strdup ("#000000");
+	}
       }
       if (wp->sec_color == NULL) {
 	wp->sec_color = gconf_client_get_string (capplet->client,
 						 WP_SCOLOR_KEY, NULL);
+	if (wp->sec_color == NULL) {
+	  wp->sec_color = g_strdup ("#000000");
+	}
       }
       gdk_color_parse (wp->pri_color, &color1);
       gdk_color_parse (wp->sec_color, &color2);
@@ -218,8 +360,13 @@ static void gnome_wp_xml_load_xml (GnomeWPCapplet * capplet,
 	   g_file_test (wp->filename, G_FILE_TEST_EXISTS)) ||
 	  !strcmp (wp->filename, "(none)")) {
 	wp->fileinfo = gnome_wp_info_new (wp->filename, capplet->thumbs);
+	if (wp->fileinfo == NULL) {
+	  gnome_wp_item_free (wp);
+	  continue;
+	}
 
 	if (wp->name == NULL || !strcmp (wp->filename, "(none)")) {
+	  g_free (wp->name);
 	  wp->name = g_strdup (wp->fileinfo->name);
 	}
 
