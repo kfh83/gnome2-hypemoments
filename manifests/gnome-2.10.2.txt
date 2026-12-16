@@ -44,6 +44,7 @@ b78742d9466d1532b02fb781c6ab45733d08b015b8484539cd2bc8cef6778385 desktop https:/
 23ddae1d02694d9cf2d7f5149c1c92f71dfe252a978d3955a04339e75d7ce24a desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/gnopernicus-0.10.9.tar.bz2
 35a4e380fd85660567ad54401ae0e52ebbb6f47947ce6a585aad078ef630b824 desktop https://download.gnome.org/sources/gok/1.0/gok-1.0.10.tar.bz2
 b6a5abf78363205e01bf1d238eaf4c349c9725f57aa18e2adc0445268540c7e6 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/gpdf-2.10.0.tar.bz2
+da2a7e2c92d7ead726cb742a05230c311daed2fd3e8e11f069154eb746aef2e2 desktop https://download.gnome.org/sources/gthumb/2.6/gthumb-2.6.9.tar.bz2
 6d7f9686855225243ee3d56c4d1d17b3485a780ba60cc83b183c361ab7e3b7a0 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/gtk-engines-2.6.3.tar.bz2
 f72aaefde864ef15d5d3f0495a65cb15ba3de6e5b7dddbc7c556df3111e3f2cf desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/gtkhtml-3.5.7.tar.bz2
 c0e5cd9536e81bc89f088091ce16e4709cc6bb45f2a124fbafd8deaa9f005445 desktop https://download.gnome.org/sources/gtksourceview/1.2/gtksourceview-1.2.1.tar.bz2

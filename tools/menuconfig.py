@@ -409,6 +409,13 @@ COMPONENTS: Tuple[Component, ...] = (
         ("gnome-vfs", "libbonoboui", "libglade", "libgnomeui", "scrollkeeper"),
     ),
     Component(
+        "gthumb",
+        "gThumb Image Viewer",
+        "apps",
+        "Image viewer, browser, EXIF inspector, and photo organizer.",
+        ("GConf", "gnome-vfs", "libglade", "libgnome", "libgnomeprint", "libgnomeprintui", "libgnomeui", "scrollkeeper"),
+    ),
+    Component(
         "gedit",
         "gedit Text Editor",
         "apps",

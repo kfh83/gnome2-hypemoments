@@ -1,0 +1,510 @@
+version 2.6.9
+-------------
+	* Fixed bug #326879 - gthumb-2.6.8: fix compilation against 
+          libexif-0.6.13
+	* Fixed bug #318828: Exif Orientation Tag Incorrectly Updated.
+	* Fixed bug #305165: gthumb crash resize.
+	* Fixed bug #321124: Confusing handling of --disable-schemas-install
+	* Fixed bug #320947: Create Web Album Tool doesn't generate HTML pages 
+	  with International characters
+	* Fixed bug #321274: Incorrect log2 definition/detection
+	* Fixed bug #317623: [PATCH] Enter a directory or a catalog with the 
+	  ENTER key.
+	* Fixed bug #317628: [PATCH] Zoom in/out with CTRL + scrollwheel
+	* Fixed bug #317056: gthumb Cygwin build fixes.
+	* Fixed bug #316952: [PATCH] bind DELETE key to move a folder to trash
+	  in directory list.
+
+version 2.6.8
+-------------
+	* Fixed bug #316665: "MakerNotes" info from EXIF header is not present
+	* Fixed bug #316321: 2.6.7 image->resize  doesn't work correctrly
+	* Fixed bug #315356: Can't go to fullscreen view in 1 step when opening 
+	  a folder from nautilus.
+	* Fix crash when trying to delete files from a location where no trash
+	  is available.
+
+version 2.6.7
+-------------
+	* Set no limit to the max number of categories.
+	* Use less memory to load images.
+	* Fixed bug #313902: Starting with <image> as argument shows thumbnails 
+	  NOT <image>
+	* Fixed bug #301163: Web Album: Line breaks in Comments are lost.
+	* Fixed bug #312612: Resize bug.
+
+version 2.6.6
+-------------	
+	* Fixes bug #303544: Re-add the exif data to the resized images.  Patch
+          by Emmanuel Touzery.
+	* Fixed bug #306514: The call to g_strconcat() in resolve_all_symlinks()
+          was not null-terminated.  Patch by Brian Gerst.
+
+version 2.6.5
+-------------	
+	* Fixed bug #170391: Crash if the EXIF DateTime is too short.
+	* Do not allow to press the import button when an import operation
+	  is already underway.
+	* The comment text is now selectable.
+	* Added rw, xh and hi translations.
+
+version 2.6.4
+-------------	
+	* Fixed bug #145325: xhtml/xml support for Web Albums
+	* Create high quality thumbnails when the thumbnail size is greater 
+	  than 128.  Fixes bug #152441: fuzzy thumbnails, not sharp thumbnails.
+	* Fixed bug #164961: Browsing for Web Album location adds %20 to names 
+	  with spaces.
+	* Fixed bug #160232: gthumb doesn't import pictures from 
+	  ARGUS DC1500 camera.
+	* Fixed bug #165478: Rotated images no longer auto-refresh in image 
+	  viewer.
+	* Fixed bug #167502: crash trying to open specific image.
+	* Fixed bug #168938: Crash when loading a photo.
+	  
+version 2.6.3
+-------------	
+	* Fixed bug #161635: Scrollbar doesn't reset when viewing with next and
+	  previous.
+	* Fixed bug #156870: Duplicates allowed in catalogues.
+	* Fixed bug #149883: Saving pictures with files extensions in 
+	  uppercase doesn't work.
+	* Fixed bug #142897: Selected Categories area of Categories window 
+	  appears to be directly editable, but it is not.
+	* Fixed bug #160003: gthumb toolbar horizontal icons + text only shows 
+	  icons.
+	* Fixed bug #162323: Doesn't remember settings for serial port cameras.
+	* Fixed bug #162852: pressing the camera icon while importing photos 
+	  does bad things
+	* Fixed bug #163417: Filename in Rename Series (date %d) contains ":" 
+	  which is invalid filename under Windows.
+	* Fixed bug #156677:  - ctrl+S should be the save shortcut, not the 
+	  Slide Show
+	* Fixed bug #143102: gThumb SHOULD save sizes when window is maximized.
+	* Fixed bug #164344: EXIF hour off by one (DST)
+	* Fixed bug #164293: bad time in rename functionality
+	* Fixes bug #143161: Select previous directory in directory list.
+	* Fixes bug #149707: Remember last catalog for next catalog operation.
+	* Fixes bug #164325: "Import Photos" error handling when import 
+	  destination is read-only or device is full.
+	* Classic and ClassicClips album themes are now xhtml compliant.
+	
+version 2.6.2
+-------------	
+	* Fixed bug #159492: freezes when trying to create thumbnail for a JPEG
+	  file.
+	* Fixed bug #159672: log2() function already defined under cygwin.
+	* Fixed bug #159661: Symlinks in the root directory are incorrectly 
+  	  resolved.
+
+version 2.6.1
+-------------
+	* Fixed bug #158682: Modified image auto-saved through confirmation 
+	  dialog loses EXIF data.
+	* Fixed bug #158253: Crash when parsing dir with UTF8(?) filenames
+	* Fixed bug #158174: Clicking cancel while thumbnail list is still 
+          being extracted from camera crashes gthumb.
+	* Fixed Bug #156851: Crash on startup on 64-bit architectures, 
+	  and other 64-bit cleanliness issues.
+	* Fixed bug #156933: Patch to enable resizing of Import Photos dialog.
+	* Fixes bug #152542: Add F12 keybinding to the Revert action.
+	* Fixes bug #157761: Cannot resize the columns in the 
+	  "find duplicates" dialog of gthumb.
+	* Enhanced usability with non-loadable images, for example xcf images.
+
+version 2.6.0.1
+---------------
+	* Fixed bug #155958: Save as report incorrect write permissions issue.
+
+version 2.6.0
+-------------
+	* Check libraries version when configuring.
+
+version 2.5.2
+-------------
+	* Allow to burn the current catalog.
+	* Save and restore the geometry of the comment and categories dialogs.
+	* Fixed bug #134671: `Zoom to Fit' needlessly scales down image
+	* Display a "no image" message in the image list when no image
+          is present in the current folder/cartalog.
+	* Removed the "click on image to enlarge" message from the web
+	  album themes.
+	* Updated the user's manual.
+
+version 2.5.1
+-------------
+	* Added supported mime types list to the .desktop file.
+	* Fixed bug #150729: Problems saving .JPEG images.
+	* Added a resize grip to the statubar.
+	* Added nautilus:required_directory_content_mime_types
+          attribute to the catalog view component.
+
+version 2.5.0
+-------------
+	* Use the Gtk+ UI Manager to handle menus and toolbar.
+	* Use the Gtk+ FileChooser for saving and loading images or selecting
+          folders.
+	* New comment system that saves comments in the .comments subfolder.
+	* Added ability to write images and their comments to CDs using 
+          Nautilus.
+	* Make the comments dialog and the categories dialog modeless.
+	* Preserve EXIF data when saving an image.
+
+version 2.4.0
+-------------
+	* Allow to download video and audio files from a digital camera.
+	* Resized album theme previews.
+	* Removed the style attributes from the album theme files, uses css
+	  classes instead.
+	* Use '2' to set the zoom level to 200% and '3' to set it to 300%.
+	* Fixes debian bug #241800: gthumb: incorrect treatment of accented 
+	  character in tools - rename series
+
+version 2.3.3
+-------------
+	* Fixed bug #138979: DnD for non-Latin1 filenames fails.
+	* Fixed comment saving in folders with spacial characters.
+	* Recognize .JPG or .JPEG files as images.
+	* Added zoom buttons to the fullscreen toolbar.
+	* Updated the manual.
+	* The thumbnail inner border is slimmer now.
+	* Properly reset the modified flag when the current image is saved.
+	* Save the position of the paned window.
+
+version 2.3.2
+-------------
+	* Fixed bug #136097 (gthumb 2.2.1 ignores "save only changed fields" 
+	  tickbox).
+	* Fixed bug #135110 (An UTF8 string was not converted to the current 
+          locale (again)).
+	* Fixed bug #126452 (Compilation error in data/albumthemse/BlueStripes 
+	  with index.xml.in parsing.
+	* Fixed bug #136168 (Images with capitalized extensions (.JPG) are not 
+	  found by the image search/browser).
+	* Fixed bug #136451 (Quick multiple selection problem).
+	* Fixed bug #133452 (thumbnail-pane is resized when the application 
+	  window is resized).
+        * Removed the destination manager in the Create Web Album dialog.
+        * Fixed drag & drop (again :).
+
+version 2.3.1
+-------------
+	* Fixed bug #133131 (exif orientation tag not updated).
+	* Fixed bug #132614 (Comment font option menu in print dialog is
+          not disabled by default).
+	* Fixed bug #109016 (Searches should match directories too).
+	* Fixed bug #112254 (status line shoudl use date from comment rather
+          than mtime).
+	* Fixed bug #130473 ("add comment" dialog uses ctime instead of mtime).
+	* Fixed bug #130382 (gthumb keyboard usability issue).
+	* Fixed bug #112254 (Needs Randomize Option on Slide Show).
+	* Fixed bug #130823 (gthumb does not maintain permissions on files).
+	* Fixed bug #130824 (gthumb does not complain about lack of 
+          permissions).
+	* Fixed bug #130829 (gthumb ignores current directory when starting).
+	* Fixed bug #131852 (Moving images via drag-and-drop no longer works).
+	* Fixed bug #131853 (Changing folders produces flicker in image 
+	  viewer).
+	* Fixed thumbnail creation for jpeg images.
+	* Fixed drag and drop.
+
+version 2.3.0
+-------------
+	* Added photo importer tool.
+	* Added crop image tool.
+	* Added ability to print more images on one sheet.
+	* Ask whether to save a modified image.
+	* Implement generic transformations of non jpeg images.
+	* Use %f, %d, %s instead of *, ! and ? in the renaming tool.
+	* Allow to save void searches.
+	* Update "View Next Images" and "View Prev Image" sensitivity.
+	* New search icon.
+	* When serching use the file mtime if no time is defined in the 
+          comment.
+        * Removed Exit from the File menu.
+        * Simplify the Index Image dialog.
+	* Check write permissions before saving an image.
+	* Use a faster loader for jpeg images when creating thumbnails.
+	* Do not launch Nautilus explicitly, use gnome_url_show instead.
+	* Added --import-photos option to automatically open the import 
+	  photos dialog.
+
+version 2.2.0
+-------------
+	* Bugfixes.
+
+version 2.1.9
+-------------
+	* Bugfixes.
+
+version 2.1.8
+-------------
+	* Bugfixes.
+
+version 2.1.7
+-------------
+	* Manual updated.
+	* Bugfixes.
+
+version 2.1.6
+-------------
+	* Bugfixes.
+
+version 2.1.5
+-------------
+	* Bugfixes.
+
+version 2.1.4
+-------------
+	* Bugfixes.
+
+version 2.1.3
+-------------
+	* Web Album: added ability to resize images before copying them 
+	  to the destination, and to personalize the theme choosing the 
+          image caption.
+	* Print dialog: the user can choose the comment font; 
+          better preview; remember all settings; allow to set a custom 
+          paper size. 
+	* Bugfixes.
+
+version 2.1.2
+-------------
+	* Auto load a folder when hovering on it during a 
+	  'drag & drop' operation.
+	* Added normilize and stretch contrast.
+	* Added ability to change the preview content, now you can
+	  view the image itself (old behaviour), the image data
+          (including exif data if present), or the comment.
+	* Added ability to insert the image size in the 'rename
+          series' tool.
+	* Search is case insensitive now.
+	* Added prev, next buttons to the fullscreen toolbar.
+	* New print dialog, easier, prettier and saves the preferences.
+
+version 2.1.1
+-------------
+	* Added ability to insert image date in the 'rename series' tool.
+	* Fixed jpeg saving.
+	* Fixed toolbar not following the system style.
+	* Fixed album exporter creating a broken previous page link.
+
+version 2.1.0
+-------------
+	* New (faster) icon list widget.
+	* Use the new thumbnail system (share thumbnails with Nautilus 2.2).
+	* Print dialog ported to libgnomeprint 2.2.
+	* New tool: Create Web Album.
+	* Added ability to change list view (list or thumbnails).
+	* Compile some tools as dynamic modules, and load them only 
+	  when needed.
+	* Slideshow includes only selected images when more than one 
+	  image is selected.
+	* Update the icon theme on the fly.
+	* Added a black_background option to always use a black 
+	  background for the image viewer (only settable via gconf).
+
+version 2.0.1
+-------------
+	* Bugfixes.
+
+version 2.0.0
+-------------
+	* Updated manual.
+	* Bugfixes.
+
+version 1.108
+-------------
+	* Update only visible thumbnails.
+	* Bugfixes.
+
+version 1.107
+-------------
+	* Make image operations asynchronous and cancellable.
+	* Added image saving support to the viewer component. 
+	* Bugfixes.
+
+version 1.106
+-------------
+	* New image operations: auto adjust color levels, equalize histogram.
+	* Added an histogram tab to the image properties dialog.
+	* Delete operations now move files and folders to the Trash. 
+	* Added ability to copy, move and delete recursively folders.
+	* Better Drag & Drop support.
+	* Added a rename option to the overwrite dialog.
+	* Use a folder selector dialog to select the destination folder when
+	  copying or moving files.
+	* Bugfixes.
+
+version 1.105
+-------------
+	* New tools: edit image (hue, brightness, contrast, saturation, 
+	  color balance, etc.), convert format, change timestamp.
+	* Use gconf as configuration system instead of gnome-config.
+	* Added session management support.
+
+version 1.104
+-------------
+	* New tool: find duplicates.
+	* Added an image properties dialog that displays various image
+	  properties and EXIF data if present (you need libexif).
+	* Added ability to print the comment alongside the image.
+	* Added option to choose the click policy.
+	* Added "duplicate image" operation.
+	* Better handling of long comments.
+	* The image view component now supports printing, so you can print 
+	  an image (and its comment) using Nautilus.
+
+version 1.103
+-------------
+	* New tool: jpeg lossless transformations.
+	* The user can edit/view comments and delete images in fullscreen 
+	  mode.
+	* Changed the fourth layout type to something more usefull.
+	* Automatically update the content of a folder.
+
+version 1.102
+-------------
+	* New tool: rename series of images.
+	* Added a maintenance dialog where the user can delete old/all 
+	  comments/thumbnails, and backup and restore comments.
+	* Added header and footer support to the "Index Image" tool.
+	* Re-added the "Toolbar Style" option.
+	* Added Next/Prev Image buttons on toolbar.
+	* Click on an image to view the next one.
+	* Minor usability improvements.
+	* Bugfixes.
+
+version 1.101
+-------------
+	* Changed arrangement of menus.
+	* Preload next 2 images and previous one when browsing.
+	* Added ability to view an image in black and white.
+	* Bugfixes.
+	* Removed a few memleaks.
+
+version 1.100
+-------------
+	* Ported to GNOME 2.
+	* Added ability to go back and forward in history.
+	* Added ability to rename and delete folders.
+	* Better error reporting.
+	* Removed redundant options.
+
+version 0.10
+-------------
+	* Improved usability of the "Open with" dialog.
+
+version 0.9.9
+-------------
+	* View fullscreen directly from the contextual menu of a thumbnail.
+	* Option to switch automatically to full screen mode when the 
+	  slideshow starts.
+	* The user can specify an editor different from the ones associated 
+	  with images.
+	* Bugfixes.
+
+version 0.9.8
+-------------
+	* Minor features added.
+	* Bugfixes.
+
+version 0.9.7
+-------------
+	* Bugfixes.
+
+version 0.9.6
+-------------
+	* Selection works better when directories contain a lot of files.
+	* The location entry can stay on a separate toolbar.
+	* More keyboard shortcuts.
+	* Added "fit image to window only if larger" mode.
+	* Bugfixes.
+
+version 0.9.5
+-------------
+	* Added a search tool.
+	* Made an image viewer component.
+	* New icon.
+	* Bugfixes.
+
+version 0.9.4
+-------------
+	* Bugfixes.
+
+version 0.9.3
+-------------
+	* New feature: Add comments to images.
+	* Ask what to do when trying to overwrite a file.
+	* Bugfixes.
+	
+version 0.9.2
+---------------
+	* Fixed RPM build.
+	* Added 2 more layouts (Josua Groeger).
+
+version 0.9.1
+-------------
+	* New feature: Save thumbnails as single image.
+	* Various usability improvements.
+	* Mouse wheel support.
+
+version 0.9
+----------
+	* Faster zooming.
+	* Added a navigation window ala GIMP.
+	* Fully usable with the keyboard.
+	* Added a little manual.
+	* Can accept multiple directories at command line.
+
+version 0.8
+-----------
+	* Uses Gnome-VFS.
+	* Bugfixes.
+
+version 0.7.2
+-------------
+	* Added print support (optional).
+	* Fixed gdk-pixbuf detection.
+
+version 0.7.1
+-------------
+	* Translations: French, Japanese.
+
+version 0.7
+-----------
+	* New option: Thumbnails size.
+	* Added history menu.
+	
+version 0.6.4
+-------------
+	* Bookmarks are in a menu now (ala Nautilus).
+	* Bugfixes.
+
+version 0.6
+-----------
+	* New thumbnails view.
+	* New option: change window layout.
+
+version 0.5
+-----------
+	* New options: transparency type, checks color and size (ala Gimp).
+	* Rotate, Flip and Mirror image (not for animations).
+	* Faster image scrolling.
+
+version 0.4
+-----------
+	* Play GIF animations.
+	* Drag & Drop.
+	* Use Nautilus thumbnails (read only).
+
+version 0.3
+-----------
+	* Options dialog.
+	* TAB completion in location entry.
+	* More keyboard shortcuts.
+	* Translations: Dutch, Korean.
+
+version 0.2
+-----------
+	* First public version. 

@@ -63,6 +63,7 @@ all_components = [
 	'libgail-gnome',
 	'gdm',
 	'eog',
+	'gthumb',
 	'gedit',
 	'file-roller',
 	'gconf-editor',
