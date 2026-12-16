@@ -1,16 +1,14 @@
 # Verified official repository dependencies for Arch Linux and derivatives (Artix, Manjaro).
 # Install with: python3 tools/install_deps.py --distro arch
 #
-# Arch moved four GTK 2 libraries to the AUR; install them with an AUR helper
-# (for example: yay -S gtk2 libart-lgpl libgnomecanvas vte) before running meson setup:
-#   AUR: gtk2
-#   AUR: libart-lgpl
-#   AUR: libgnomecanvas
-#   AUR: vte
+# Arch moved gtk2, libart-lgpl, libgnomecanvas, and vte out of its official repos;
+# tools/install_deps.py and ./configure --setup bootstrap them automatically into
+# your prefix unless already installed from the AUR.
 
 # Toolchain and build generators
 bison
 clang
+diffutils
 flex
 gcc
 gettext
@@ -53,6 +51,7 @@ fontconfig
 freetype2
 gdk-pixbuf2
 glib2
+glib2-devel
 gnutls
 gst-plugins-bad
 gst-plugins-base
@@ -76,6 +75,7 @@ librsvg
 libsecret
 libtiff
 libxklavier
+ncurses
 nspr
 nss
 openssl

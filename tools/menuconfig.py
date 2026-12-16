@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import curses
 import dataclasses
+import glob
 import os
 import pathlib
 import re
@@ -741,12 +742,18 @@ def symbol_name(component_name: str) -> str:
 SYMBOL_TO_COMPONENT: Dict[str, str] = {symbol_name(c.name): c.name for c in COMPONENTS}
 
 
+def default_native_file(lib_dir: str = "/lib") -> str:
+    if glob.glob(os.path.join(lib_dir, "ld-musl-*.so.1")):
+        return "meson/clang-musl.ini"
+    return "meson/clang.ini"
+
+
 class BuildConfig:
     def __init__(self) -> None:
         self.prefix: str = "/opt/gnome-2.10"
         self.build_dir: str = "build"
         self.buildtype: str = "debugoptimized"
-        self.native_file: str = "meson/clang.ini"
+        self.native_file: str = default_native_file()
         self.sanitize: str = "none"
         self.werror: bool = True
         self.explicit: Set[str] = set(COMPONENT_ORDER)
@@ -949,6 +956,14 @@ class BuildConfig:
             f"--prefix={self.prefix}",
             f"--buildtype={self.buildtype}",
         ])
+
+        prefix_pc = [
+            str(pathlib.Path(self.prefix) / "lib" / "pkgconfig"),
+            str(pathlib.Path(self.prefix) / "lib64" / "pkgconfig"),
+        ]
+        existing_prefix_pc = [d for d in prefix_pc if pathlib.Path(d).is_dir()]
+        if existing_prefix_pc:
+            cmd.append("--pkg-config-path=" + ":".join(existing_prefix_pc))
 
         enabled = self.resolved_list()
         if len(enabled) == len(COMPONENTS):
@@ -1788,6 +1803,22 @@ def split_csv_args(values: Iterable[str]) -> List[str]:
 
 
 def run_meson_setup(config: BuildConfig, repo_root: pathlib.Path = REPO_ROOT) -> int:
+    bootstrap_script = repo_root / "tools" / "bootstrap_deps.py"
+    if bootstrap_script.is_file():
+        enabled = config.resolved_list()
+        comp_arg = "all" if len(enabled) == len(COMPONENTS) else ",".join(enabled)
+        bcmd = [
+            sys.executable,
+            str(bootstrap_script),
+            "--prefix",
+            config.prefix,
+            "--components",
+            comp_arg,
+        ]
+        bres = subprocess.run(bcmd, cwd=repo_root)
+        if bres.returncode != 0:
+            return bres.returncode
+
     cmd = config.build_meson_command(repo_root)
     print("Running:", shlex.join(cmd))
     res = subprocess.run(cmd, cwd=repo_root)

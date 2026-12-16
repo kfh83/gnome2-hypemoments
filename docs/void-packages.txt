@@ -1,8 +1,8 @@
 # Verified build and runtime dependencies for Void Linux (glibc and musl, runit).
 # Install with: python3 tools/install_deps.py --distro void
 #
-# Note: Void does not ship GTK 2 vte (0.28.2). Either build vte 0.28.2 into your prefix
-# or disable gnome-terminal via: ./configure --preset desktop --disable gnome-terminal --setup
+# Note: Void does not ship GTK 2 vte (0.28.2); tools/install_deps.py and
+# ./configure --setup bootstrap it into your prefix automatically.
 
 # Toolchain and build generators
 bison
@@ -80,6 +80,7 @@ libsecret-devel
 libuuid-devel
 libxklavier-devel
 mit-krb5-devel
+ncurses-devel
 nspr-devel
 nss-devel
 openssl-devel

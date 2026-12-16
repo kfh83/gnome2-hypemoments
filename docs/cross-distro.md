@@ -1,38 +1,38 @@
 # Building and installing on other Linux distributions
 
-GNOME 2.10 builds with Clang and Meson on Debian, Devuan, Fedora, Arch, Void, and Alpine, across systemd, sysvinit, runit, and OpenRC.
+GNOME 2.10 builds with Clang and Meson on Debian, Devuan, Fedora, Arch, Artix, Void (glibc and musl), and Alpine, across systemd, sysvinit, runit, and OpenRC. Every distribution uses the same three-step workflow from the repository root, with no manual AUR installs or manual tarball builds required.
 
 ## 1. Install build dependencies
 
-Run the dependency installer from the repository root. It reads `/etc/os-release` and uses the matching package manifest under `docs/`.
+Run the dependency installer from the repository root. It reads `/etc/os-release`, installs the distribution's packages from the matching manifest under `docs/`, and runs [bootstrap_deps.py](../tools/bootstrap_deps.py) to build any legacy GNOME 2 base libraries the distribution does not ship into your install prefix (default `/opt/gnome-2.10`):
 
 ```sh
 python3 tools/install_deps.py --dry-run
 python3 tools/install_deps.py
 ```
 
-You can also pick a distribution explicitly:
-
-```sh
-python3 tools/install_deps.py --distro devuan
-python3 tools/install_deps.py --distro fedora
-python3 tools/install_deps.py --distro arch
-python3 tools/install_deps.py --distro void
-python3 tools/install_deps.py --distro alpine
-```
+Pass `--prefix /usr/local` if you plan to install into `/usr/local`, or `--distro <name>` to override auto-detection (`debian`, `devuan`, `fedora`, `arch`, `void`, or `alpine`). On Debian, Devuan, and Fedora, every base library is already in the system repositories and nothing extra is bootstrapped.
 
 ## 2. Configure the build
 
-On glibc distributions (Debian, Devuan, Fedora, Arch, and Void glibc):
+Run `./configure --setup` to configure the build directory. It auto-detects musl (`meson/clang-musl.ini`) versus glibc (`meson/clang.ini`), adds bootstrapped prefix `pkgconfig` directories when present, and bootstraps any missing fallback library automatically if step 1 was skipped:
+
+```sh
+./configure --setup
+```
+
+To select a smaller preset or toggle individual components interactively, run `./configure` without `--setup`.
+
+You can also invoke Meson directly. On glibc distributions (Debian, Devuan, Fedora, Arch, and Void glibc):
 
 ```sh
 meson setup build --native-file meson/clang.ini
 ```
 
-On musl distributions (Void musl and Alpine), use the musl native file so binaries get a 2 MiB default thread stack instead of musl's 128 KiB default:
+On musl distributions (Void musl and Alpine), use the musl native file so binaries get a 2 MiB default thread stack instead of musl's 128 KiB default, and pass `--pkg-config-path=/opt/gnome-2.10/lib/pkgconfig` when fallback libraries were bootstrapped into the prefix:
 
 ```sh
-meson setup build --native-file meson/clang-musl.ini
+meson setup build --native-file meson/clang-musl.ini --pkg-config-path=/opt/gnome-2.10/lib/pkgconfig
 ```
 
 Meson auto-detects both `init_system` (`systemd`, `sysvinit`, `runit`, `openrc`, or `none`) and `pam_distro` (`debian`, `redhat`, `arch`, `void`, `alpine`, or `generic`) for GDM. You can override either option at configure time:
@@ -40,8 +40,6 @@ Meson auto-detects both `init_system` (`systemd`, `sysvinit`, `runit`, `openrc`,
 ```sh
 meson setup build --native-file meson/clang.ini -Dinit_system=runit -Dpam_distro=debian
 ```
-
-To select a smaller preset or toggle individual components, run `./configure` instead.
 
 ## 3. Build and install
 
@@ -72,24 +70,14 @@ Pass `--init sysvinit`, `--init runit`, `--init openrc`, or `--init systemd` if 
 
 ### Arch Linux and Artix
 
-[arch-packages.txt](arch-packages.txt) covers all official repository dependencies. Arch moved four legacy GTK 2 libraries to the AUR, so install them with an AUR helper before running `meson setup`:
-
-```sh
-yay -S gtk2 libart-lgpl libgnomecanvas vte
-```
+[arch-packages.txt](arch-packages.txt) covers all official repository dependencies. Arch moved `gtk2`, `libart-lgpl`, `libgnomecanvas`, and `vte` out of its official repositories, so `tools/install_deps.py` and `./configure --setup` automatically build them from verified GNOME tarballs into your prefix (or use them from the system if you already installed them from the AUR).
 
 On Artix Linux without systemd, pass `--non-systemd` to `tools/install_deps.py` so `systemd-libs` is skipped, and install `elogind` and `libelogind`.
 
 ### Void Linux (glibc and musl)
 
-[void-packages.txt](void-packages.txt) provides all dependencies except GTK 2 `vte` (`0.28.2`), which is used only by `gnome-terminal`. Either build `vte 0.28.2` into your install prefix first, or disable `gnome-terminal`:
-
-```sh
-./configure --preset desktop --disable gnome-terminal --setup
-```
-
-Enable the `dbus` and `elogind` runit services under `/var/service` before starting GDM.
+[void-packages.txt](void-packages.txt) installs all dependencies available in Void's repositories (automatically dropping `glibc-locales` on musl hosts). Void does not package GTK 2 `vte` (`0.28.2`), so `tools/install_deps.py` and `./configure --setup` build `vte` into your prefix automatically. Enable the `dbus` and `elogind` runit services under `/var/service` before starting GDM.
 
 ### Alpine Linux (musl and OpenRC)
 
-[alpine-packages.txt](alpine-packages.txt) covers all packages available in Alpine's repositories. Alpine does not ship `libIDL` (`0.8.14`), `libgnomecanvas` (`2.30.3`), or GTK 2 `vte` (`0.28.2`), so build those three tarballs into your prefix first and configure with `--native-file meson/clang-musl.ini`.
+[alpine-packages.txt](alpine-packages.txt) installs all packages available in Alpine's repositories. Alpine does not package `libIDL` (`0.8.14`), `libgnomecanvas` (`2.30.3`), or GTK 2 `vte` (`0.28.2`), so `tools/install_deps.py` and `./configure --setup` build those three libraries into your prefix automatically using `meson/clang-musl.ini`.

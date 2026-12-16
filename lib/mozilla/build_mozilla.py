@@ -544,7 +544,8 @@ def main() -> None:
     obj_dir.mkdir(parents=True, exist_ok=True)
 
     env = os.environ.copy()
-    # Keep system pkg-config paths so Mozilla does not pick up /usr/local GNOME libraries.
+    # Keep system pkg-config paths first so Mozilla does not pick up /usr/local GNOME libraries,
+    # but fall back to bootstrapped prefix libraries (e.g. gtk2 on Arch) when the system lacks gtk+-2.0.
     try:
         pc_path = subprocess.check_output(
             ["pkg-config", "--variable", "pc_path", "pkg-config"],
@@ -561,6 +562,24 @@ def main() -> None:
             "/usr/share/pkgconfig",
         ]
     env["PKG_CONFIG_PATH"] = ":".join(sys_pc)
+    has_sys_gtk2 = subprocess.run(
+        ["pkg-config", "--exists", "gtk+-2.0"],
+        env=env,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    ).returncode == 0
+    if not has_sys_gtk2:
+        prefix_pcs = [
+            os.path.join(prefix, "lib", "pkgconfig"),
+            os.path.join(prefix, "lib64", "pkgconfig"),
+        ]
+        extra_pcs = [d for d in prefix_pcs if os.path.isdir(d) and d not in sys_pc]
+        if extra_pcs:
+            env["PKG_CONFIG_PATH"] = ":".join(sys_pc + extra_pcs)
+            prefix_lib = os.path.join(prefix, "lib")
+            env["LDFLAGS"] = (env.get("LDFLAGS", "") + f" -L{prefix_lib} -Wl,-rpath,{prefix_lib}").strip()
+            existing_ld = env.get("LD_LIBRARY_PATH", "")
+            env["LD_LIBRARY_PATH"] = f"{prefix_lib}:{existing_ld}" if existing_ld else prefix_lib
     env["CC"] = "clang -std=gnu89"
     env["CXX"] = "clang++ -std=gnu++98"
     env["CFLAGS"] = (

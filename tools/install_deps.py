@@ -26,16 +26,13 @@ DISTRO_MANIFESTS: dict[str, Path] = {
 
 DISTRO_NOTES: dict[str, list[str]] = {
     "arch": [
-        "Arch Linux moved four GTK 2 packages to the AUR. Install them with an AUR helper before running meson setup:",
-        "  yay -S gtk2 libart-lgpl libgnomecanvas vte",
+        "Missing legacy GTK 2 libraries (gtk2, libart_lgpl, libgnomecanvas, vte) are built automatically into your prefix by tools/bootstrap_deps.py unless already installed from the AUR.",
     ],
     "void": [
-        "Void Linux does not ship GTK 2 vte (0.28.2). Either build vte 0.28.2 into your prefix or disable gnome-terminal:",
-        "  ./configure --preset desktop --disable gnome-terminal --setup",
+        "Missing GTK 2 vte (0.28.2) is built automatically into your prefix by tools/bootstrap_deps.py.",
     ],
     "alpine": [
-        "Alpine Linux does not package libIDL (0.8.14), libgnomecanvas (2.30.3), or GTK 2 vte (0.28.2).",
-        "Build those three tarballs into your prefix before running meson setup, and pass --native-file meson/clang-musl.ini.",
+        "Missing legacy GNOME 2 libraries (libIDL, libgnomecanvas, vte) are built automatically into your prefix by tools/bootstrap_deps.py.",
     ],
 }
 
@@ -170,6 +167,16 @@ def main(argv: list[str] | None = None) -> int:
         help="Run commands directly without sudo.",
     )
     parser.add_argument(
+        "--prefix",
+        default="/opt/gnome-2.10",
+        help="Install prefix for any fallback base libraries missing from the distribution (default: /opt/gnome-2.10).",
+    )
+    parser.add_argument(
+        "--skip-bootstrap",
+        action="store_true",
+        help="Only install distribution packages; do not build missing fallback libraries.",
+    )
+    parser.add_argument(
         "--print-packages",
         action="store_true",
         help="Print the resolved package list one per line and exit.",
@@ -206,6 +213,22 @@ def main(argv: list[str] | None = None) -> int:
     if not args.dry_run:
         for cmd in commands:
             subprocess.run(cmd, check=True)
+
+    if not args.skip_bootstrap and distro in {"arch", "void", "alpine"}:
+        bootstrap_cmd = [
+            sys.executable,
+            str(REPO_ROOT / "tools" / "bootstrap_deps.py"),
+            "--prefix",
+            args.prefix,
+        ]
+        if args.dry_run:
+            bootstrap_cmd.append("--dry-run")
+        if args.no_sudo:
+            bootstrap_cmd.append("--no-sudo")
+        print()
+        print("Bootstrapping any base libraries missing from the distribution:")
+        print("  " + shlex.join(bootstrap_cmd))
+        subprocess.run(bootstrap_cmd, check=True, cwd=REPO_ROOT)
 
     notes = list(DISTRO_NOTES.get(distro, []))
     if is_musl_system() and distro != "alpine":
