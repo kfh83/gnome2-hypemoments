@@ -129,7 +129,8 @@ def patch_tree(src: pathlib.Path) -> None:
     p = src / "security/manager/ssl/src/Makefile.in"
     s = p.read_text()
     orig = s
-    s = s.replace("-I$(DIST)/public/nss", "-I/usr/include/nss")
+    s = s.replace("-I$(DIST)/public/nss", "$(shell pkg-config --cflags-only-I nss)")
+    s = s.replace("-I/usr/include/nss", "$(shell pkg-config --cflags-only-I nss)")
     s = s.replace("EXTRA_DEPS = $(NSS_DEP_LIBS)", "EXTRA_DEPS =")
     s = s.replace("$(NSS_LIBS)", "-lsmime3 -lssl3 -lnss3 -lnssutil3")
     if s != orig:
@@ -453,6 +454,76 @@ def patch_tree(src: pathlib.Path) -> None:
         if "Requires: mozilla-nspr = %MOZILLA_VERSION%" in s:
             p.write_text(s.replace("Requires: mozilla-nspr = %MOZILLA_VERSION%", "Requires: nspr"))
 
+    # Clang 20+ treats passing decayed va_list array as va_list * as an error.
+    p = src / "js/src/jsapi.c"
+    s = p.read_text()
+    old = "#define JS_ADDRESSOF_VA_LIST(ap) (ap)"
+    new = "#define JS_ADDRESSOF_VA_LIST(ap) ((va_list *)(ap))"
+    if old in s:
+        p.write_text(s.replace(old, new))
+
+    # NSS 3.112+ (Fedora 45, etc.) removed crmf.h / cmmf.h / libcrmf.a.
+    p = src / "security/manager/ssl/src/nsCrypto.cpp"
+    s = p.read_text()
+    if "HAVE_NSS_CRMF" not in s:
+        s = s.replace(
+            'extern "C" {\n#include "crmf.h"\n#include "pk11pqg.h"\n}\n#include "cmmf.h"',
+            '#if !defined(__has_include) || __has_include("crmf.h")\n'
+            '#define HAVE_NSS_CRMF 1\n'
+            '#else\n'
+            '#define HAVE_NSS_CRMF 0\n'
+            '#endif\n'
+            'extern "C" {\n'
+            '#if HAVE_NSS_CRMF\n'
+            '#include "crmf.h"\n'
+            '#endif\n'
+            '#include "pk11pqg.h"\n'
+            '}\n'
+            '#if HAVE_NSS_CRMF\n'
+            '#include "cmmf.h"\n'
+            '#endif',
+        )
+        s = s.replace(
+            "//Utility funciton used to free the genertaed cert request messages\n"
+            "static void\n"
+            "nsFreeCertReqMessages(",
+            "#if HAVE_NSS_CRMF\n"
+            "//Utility funciton used to free the genertaed cert request messages\n"
+            "static void\n"
+            "nsFreeCertReqMessages(",
+        )
+        s = s.replace(
+            "NS_IMETHODIMP\nnsCrypto::GenerateCRMFRequest(nsIDOMCRMFObject** aReturn)\n{\n",
+            "#endif /* HAVE_NSS_CRMF */\n\n"
+            "NS_IMETHODIMP\nnsCrypto::GenerateCRMFRequest(nsIDOMCRMFObject** aReturn)\n{\n"
+            "#if !HAVE_NSS_CRMF\n"
+            "  *aReturn = nsnull;\n"
+            "  return NS_ERROR_NOT_IMPLEMENTED;\n"
+            "#else\n",
+        )
+        s = s.replace(
+            "  uiQueue->PostEvent(runnable);\n  return NS_OK;\n}\n\n//A wrapper for PLEvent",
+            "  uiQueue->PostEvent(runnable);\n  return NS_OK;\n#endif\n}\n\n//A wrapper for PLEvent",
+        )
+        s = s.replace(
+            "NS_IMETHODIMP\nnsCrypto::ImportUserCertificates(const nsAString& aNickname, \n"
+            "                                 const nsAString& aCmmfResponse, \n"
+            "                                 PRBool aDoForcedBackup, \n"
+            "                                 nsAString& aReturn)\n{\n",
+            "NS_IMETHODIMP\nnsCrypto::ImportUserCertificates(const nsAString& aNickname, \n"
+            "                                 const nsAString& aCmmfResponse, \n"
+            "                                 PRBool aDoForcedBackup, \n"
+            "                                 nsAString& aReturn)\n{\n"
+            "#if !HAVE_NSS_CRMF\n"
+            "  return NS_ERROR_NOT_IMPLEMENTED;\n"
+            "#else\n",
+        )
+        s = s.replace(
+            "  if (certRepContent) {\n    CMMF_DestroyCertRepContent(certRepContent);\n  }\n  return rv;\n}",
+            "  if (certRepContent) {\n    CMMF_DestroyCertRepContent(certRepContent);\n  }\n  return rv;\n#endif\n}",
+        )
+        p.write_text(s)
+
 
 def main() -> None:
     repo_root = pathlib.Path(sys.argv[1])
@@ -472,13 +543,28 @@ def main() -> None:
 
     env = os.environ.copy()
     # Keep system pkg-config paths so Mozilla does not pick up /usr/local GNOME libraries.
-    env["PKG_CONFIG_PATH"] = "/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/share/pkgconfig"
+    try:
+        pc_path = subprocess.check_output(
+            ["pkg-config", "--variable", "pc_path", "pkg-config"],
+            text=True,
+        ).strip()
+        sys_pc = [d for d in pc_path.split(":") if d and not d.startswith(("/usr/local", "/opt"))]
+    except (OSError, subprocess.CalledProcessError):
+        sys_pc = []
+    if not sys_pc:
+        sys_pc = [
+            "/usr/lib64/pkgconfig",
+            "/usr/lib/x86_64-linux-gnu/pkgconfig",
+            "/usr/lib/pkgconfig",
+            "/usr/share/pkgconfig",
+        ]
+    env["PKG_CONFIG_PATH"] = ":".join(sys_pc)
     env["CC"] = "clang -std=gnu89"
     env["CXX"] = "clang++ -std=gnu++98"
     env["CFLAGS"] = (
         "-O2 -fno-delete-null-pointer-checks -fno-strict-aliasing "
         "-Wno-implicit-function-declaration -Wno-implicit-int -Wno-int-conversion "
-        "-Wno-incompatible-function-pointer-types"
+        "-Wno-incompatible-function-pointer-types -Wno-incompatible-pointer-types"
     )
     env["CXXFLAGS"] = (
         "-O2 -fno-delete-null-pointer-checks -fno-strict-aliasing "

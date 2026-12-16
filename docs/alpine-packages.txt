@@ -53,6 +53,7 @@ dbus-dev
 dbus-glib-dev
 e2fsprogs-dev
 elogind-dev
+expat-dev
 fontconfig-dev
 freetype-dev
 gdk-pixbuf-dev
@@ -63,12 +64,14 @@ gstreamer-dev
 gtk+2.0-dev
 guile-dev
 hicolor-icon-theme
+iso-codes-dev
 json-glib-dev
 krb5-dev
 libart-lgpl-dev
 libcanberra-dev
 libexif-dev
 libffi-dev
+libgcrypt-dev
 libgtop-dev
 libjpeg-turbo-dev
 libpng-dev

@@ -1,6 +1,6 @@
 #!/usr/bin/perl 
 
-use lib '.';
+BEGIN { unshift @INC, '.'; }
 
 require 'readvaluesfile.pl';
 

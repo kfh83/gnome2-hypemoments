@@ -27,6 +27,7 @@ guile-3.0-dev
 hicolor-icon-theme
 intltool
 iproute2
+iso-codes
 # Lets ScrollKeeper read SGML manuals
 libart-2.0-dev
 libasound2-dev
@@ -45,12 +46,14 @@ libdb-dev
 libdbus-1-dev
 libdbus-glib-1-dev
 libexif-dev
+libexpat1-dev
 libext2fs-dev
 libffi-dev
 libfontconfig-dev
 libfreetype-dev
 libgail-common
 libgail-dev
+libgcrypt20-dev
 libgdk-pixbuf-xlib-2.0-dev
 libglib2.0-dev
 libgnomecanvas2-dev

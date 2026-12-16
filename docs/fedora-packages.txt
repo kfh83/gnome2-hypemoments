@@ -15,6 +15,7 @@ llvm
 make
 meson
 ninja-build
+perl
 perl-XML-Parser
 pkgconf-pkg-config
 python3
@@ -44,6 +45,7 @@ cups-devel
 dbus-devel
 dbus-glib-devel
 e2fsprogs-devel
+expat-devel
 fontconfig-devel
 freetype-devel
 gdk-pixbuf2-xlib-devel
@@ -54,6 +56,7 @@ gstreamer1-plugins-base-devel
 gtk2-devel
 guile30-devel
 hicolor-icon-theme
+iso-codes-devel
 json-glib-devel
 krb5-devel
 libIDL-devel
@@ -62,6 +65,7 @@ libcanberra-devel
 libdb-devel
 libexif-devel
 libffi-devel
+libgcrypt-devel
 libgnomecanvas-devel
 libgtop2-devel
 libjpeg-turbo-devel

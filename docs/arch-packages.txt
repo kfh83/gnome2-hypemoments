@@ -48,6 +48,7 @@ db
 dbus
 dbus-glib
 e2fsprogs
+expat
 fontconfig
 freetype2
 gdk-pixbuf2
@@ -59,11 +60,13 @@ gst-plugins-good
 gstreamer
 guile
 hicolor-icon-theme
+iso-codes
 json-glib
 krb5
 libcanberra
 libexif
 libffi
+libgcrypt
 libgtop
 libidl2
 libjpeg-turbo

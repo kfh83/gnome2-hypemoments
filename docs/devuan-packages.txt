@@ -35,6 +35,7 @@ xsltproc
 # Base and GNOME 2 libraries
 guile-3.0-dev
 hicolor-icon-theme
+iso-codes
 libart-2.0-dev
 libasound2-dev
 libatk-adaptor
@@ -52,12 +53,14 @@ libdbus-1-dev
 libdbus-glib-1-dev
 libelogind-dev
 libexif-dev
+libexpat1-dev
 libext2fs-dev
 libffi-dev
 libfontconfig-dev
 libfreetype-dev
 libgail-common
 libgail-dev
+libgcrypt20-dev
 libgdk-pixbuf-xlib-2.0-dev
 libglib2.0-dev
 libgnomecanvas2-dev

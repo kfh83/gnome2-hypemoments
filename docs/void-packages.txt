@@ -49,6 +49,7 @@ dbus-devel
 dbus-glib-devel
 e2fsprogs-devel
 elogind-devel
+expat-devel
 fontconfig-devel
 freetype-devel
 gdk-pixbuf-xlib-devel
@@ -59,6 +60,7 @@ gstreamer1-devel
 gtk+-devel
 guile-devel
 hicolor-icon-theme
+iso-codes
 json-glib-devel
 libIDL-devel
 libart-devel
@@ -66,6 +68,7 @@ libcanberra-devel
 libcdparanoia-devel
 libexif-devel
 libffi-devel
+libgcrypt-devel
 libgnomecanvas-devel
 libgtop-devel
 libjpeg-turbo-devel
