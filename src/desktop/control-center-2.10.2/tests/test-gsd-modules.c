@@ -281,6 +281,26 @@ test_default_editor_schema_and_null_callbacks (void)
 
 	fire_callbacks_for ("/apps/gnome_settings_daemon/default_editor/sync_text_types", NULL);
 	fire_callbacks_for ("/desktop/gnome/peripherals/mouse/left_handed", NULL);
+	/* Verify libinput acceleration speed mapping and non-NULL mouse callbacks. */
+	g_assert_cmpfloat_with_epsilon (gnome_settings_mouse_accel_to_libinput_speed (-1.0f), 0.0f, 1e-5);
+	g_assert_cmpfloat_with_epsilon (gnome_settings_mouse_accel_to_libinput_speed (0.2f), -1.0f, 1e-5);
+	g_assert_cmpfloat_with_epsilon (gnome_settings_mouse_accel_to_libinput_speed (1.0f), 0.0f, 1e-5);
+	g_assert_cmpfloat_with_epsilon (gnome_settings_mouse_accel_to_libinput_speed (6.0f), 1.0f, 1e-5);
+	{
+		GConfValue *v = gconf_value_new (GCONF_VALUE_FLOAT);
+		gconf_value_set_float (v, 3.5);
+		fire_callbacks_for ("/desktop/gnome/peripherals/mouse/motion_acceleration", v);
+		gconf_value_set_float (v, -1.0);
+		fire_callbacks_for ("/desktop/gnome/peripherals/mouse/motion_acceleration", v);
+		gconf_value_free (v);
+
+		v = gconf_value_new (GCONF_VALUE_BOOL);
+		gconf_value_set_bool (v, TRUE);
+		fire_callbacks_for ("/desktop/gnome/peripherals/mouse/left_handed", v);
+		gconf_value_set_bool (v, FALSE);
+		fire_callbacks_for ("/desktop/gnome/peripherals/mouse/left_handed", v);
+		gconf_value_free (v);
+	}
 	fire_callbacks_for ("/desktop/gnome/typing_break/enabled", NULL);
 	/* Short path under keybindings root has < 5 split elements (previously read past g_strsplit array). */
 	fire_callbacks_for ("/desktop/gnome/keybindings", NULL);

@@ -182,7 +182,7 @@ if run_gconf.found()
 				include_directories('../gnome-settings-daemon'),
 				include_directories('../capplets/common'),
 			],
-			dependencies: [common_deps, gio_dep, orbit_dep, vfs_dep, test_wait_dep],
+			dependencies: [common_deps, gio_dep, orbit_dep, vfs_dep, xi_dep, test_wait_dep],
 		),
 		gconftool.full_path(),
 		default_editor_schema_target,

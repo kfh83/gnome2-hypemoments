@@ -4,6 +4,8 @@
 #include <math.h>
 #include <gdk/gdkkeysyms.h>
 #include <X11/keysym.h>
+#include <X11/Xatom.h>
+#include <X11/extensions/XInput.h>
 #include <string.h>
 #include "gnome-settings-locate-pointer.h"
 #include "gnome-settings-daemon.h"
@@ -11,8 +13,141 @@
 
 #define DEFAULT_PTR_MAP_SIZE 128
 
+gfloat
+gnome_settings_mouse_accel_to_libinput_speed (gfloat motion_acceleration)
+{
+  if (motion_acceleration <= 0.0f)
+    return 0.0f;
+
+  if (motion_acceleration < 1.0f)
+    return CLAMP ((motion_acceleration - 1.0f) / 0.8f, -1.0f, 0.0f);
+
+  return CLAMP ((motion_acceleration - 1.0f) / 5.0f, 0.0f, 1.0f);
+}
+
+static gint
+set_libinput_left_handed (gboolean left_handed)
+{
+  Display *dpy = GDK_DISPLAY ();
+  int opcode, event, error;
+  Atom prop_atom;
+  XDeviceInfo *devices;
+  int n_devices = 0, i;
+  gint applied = 0;
+
+  if (!XQueryExtension (dpy, "XInputExtension", &opcode, &event, &error))
+    return 0;
+
+  prop_atom = XInternAtom (dpy, "libinput Left Handed Enabled", True);
+  if (prop_atom == None)
+    return 0;
+
+  devices = XListInputDevices (dpy, &n_devices);
+  if (devices == NULL)
+    return 0;
+
+  for (i = 0; i < n_devices; i++)
+    {
+      XDevice *dev;
+      Atom actual_type = None;
+      int actual_format = 0;
+      unsigned long nitems = 0, bytes_after = 0;
+      unsigned char *data = NULL;
+
+      if (devices[i].use != IsXExtensionPointer && devices[i].use != IsXPointer)
+	continue;
+
+      gdk_error_trap_push ();
+      dev = XOpenDevice (dpy, devices[i].id);
+      if (dev != NULL)
+	{
+	  if (XGetDeviceProperty (dpy, dev, prop_atom, 0, 1, False,
+				  XA_INTEGER, &actual_type, &actual_format,
+				  &nitems, &bytes_after, &data) == Success)
+	    {
+	      if (actual_type == XA_INTEGER && actual_format == 8 && nitems >= 1)
+		{
+		  unsigned char val = left_handed ? 1 : 0;
+		  XChangeDeviceProperty (dpy, dev, prop_atom, XA_INTEGER, 8,
+					 PropModeReplace, &val, 1);
+		  applied++;
+		}
+	      if (data != NULL)
+		XFree (data);
+	    }
+	  XCloseDevice (dpy, dev);
+	}
+      gdk_flush ();
+      gdk_error_trap_pop ();
+    }
+
+  XFreeDeviceList (devices);
+  return applied;
+}
+
+static gint
+set_libinput_accel_speed (gfloat motion_acceleration)
+{
+  Display *dpy = GDK_DISPLAY ();
+  int opcode, event, error;
+  Atom prop_atom, float_atom;
+  XDeviceInfo *devices;
+  int n_devices = 0, i;
+  gint applied = 0;
+  float speed = gnome_settings_mouse_accel_to_libinput_speed (motion_acceleration);
+
+  if (!XQueryExtension (dpy, "XInputExtension", &opcode, &event, &error))
+    return 0;
+
+  prop_atom = XInternAtom (dpy, "libinput Accel Speed", True);
+  float_atom = XInternAtom (dpy, "FLOAT", True);
+  if (prop_atom == None || float_atom == None)
+    return 0;
+
+  devices = XListInputDevices (dpy, &n_devices);
+  if (devices == NULL)
+    return 0;
+
+  for (i = 0; i < n_devices; i++)
+    {
+      XDevice *dev;
+      Atom actual_type = None;
+      int actual_format = 0;
+      unsigned long nitems = 0, bytes_after = 0;
+      unsigned char *data = NULL;
+
+      if (devices[i].use != IsXExtensionPointer && devices[i].use != IsXPointer)
+	continue;
+
+      gdk_error_trap_push ();
+      dev = XOpenDevice (dpy, devices[i].id);
+      if (dev != NULL)
+	{
+	  if (XGetDeviceProperty (dpy, dev, prop_atom, 0, 1, False,
+				  float_atom, &actual_type, &actual_format,
+				  &nitems, &bytes_after, &data) == Success)
+	    {
+	      if (actual_type == float_atom && actual_format == 32 && nitems >= 1)
+		{
+		  XChangeDeviceProperty (dpy, dev, prop_atom, float_atom, 32,
+					 PropModeReplace, (unsigned char *) &speed, 1);
+		  applied++;
+		}
+	      if (data != NULL)
+		XFree (data);
+	    }
+	  XCloseDevice (dpy, dev);
+	}
+      gdk_flush ();
+      gdk_error_trap_pop ();
+    }
+
+  XFreeDeviceList (devices);
+  return applied;
+}
+
 static void
-set_left_handed (gboolean left_handed)
+set_core_left_handed (gboolean left_handed)
 {
   unsigned char *buttons;
   gint n_buttons, i;
@@ -41,6 +176,15 @@ set_left_handed (gboolean left_handed)
     }
 
   XSetPointerMapping (GDK_DISPLAY (), buttons, n_buttons);
+}
+
+static void
+set_left_handed (gboolean left_handed)
+{
+  if (set_libinput_left_handed (left_handed) > 0)
+    set_core_left_handed (FALSE);
+  else
+    set_core_left_handed (left_handed);
 }
 
 static void
@@ -84,6 +228,8 @@ set_motion_acceleration (gfloat motion_acceleration)
       numerator = -1;
       denominator = -1;
     }
+
+  set_libinput_accel_speed (motion_acceleration);
 
   XChangePointerControl (GDK_DISPLAY (), True, False,
 			 numerator, denominator,

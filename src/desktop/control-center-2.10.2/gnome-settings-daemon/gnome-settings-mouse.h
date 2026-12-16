@@ -21,5 +21,6 @@
 
 void gnome_settings_mouse_init (GConfClient *client);
 void gnome_settings_mouse_load (GConfClient *client);
+gfloat gnome_settings_mouse_accel_to_libinput_speed (gfloat motion_acceleration);
 
 #endif
