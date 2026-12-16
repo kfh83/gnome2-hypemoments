@@ -1,0 +1,13 @@
+# Nuvola metatheme
+# (c) 2002-2003 David Vignoni <dvgn@libero.it>
+
+[Desktop Entry]
+Name=Nuvola
+Type=X-GNOME-Metatheme
+Comment=The Blue Style Surf
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Nuvola
+MetacityTheme=Nuvola
+IconTheme=Nuvola

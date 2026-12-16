@@ -33,6 +33,7 @@ all_components = [
 	'gnome-icon-theme',
 	'gtk-engines',
 	'gnome-themes',
+	'gnome-themes-extras',
 	'scrollkeeper',
 	'gnome-desktop',
 	'libwnck',

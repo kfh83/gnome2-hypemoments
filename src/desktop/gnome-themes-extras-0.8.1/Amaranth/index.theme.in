@@ -1,0 +1,13 @@
+# Amaranth metatheme
+# (c) 2002-2003 Christian Schaller <Uraeus@gnome.org>
+# (c) 2002-2003 Trevor Fountain  <Doches@linuxcult.com>
+[Desktop Entry]
+Name=Amaranth
+Type=X-GNOME-Metatheme
+Comment=Sterling Silver
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Amaranth
+MetacityTheme=Amaranth
+IconTheme=Amaranth

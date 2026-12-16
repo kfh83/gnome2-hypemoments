@@ -165,6 +165,13 @@ COMPONENTS: Tuple[Component, ...] = (
         ("gnome-icon-theme", "gtk-engines"),
     ),
     Component(
+        "gnome-themes-extras",
+        "GNOME Extra Themes",
+        "themes",
+        "Extra classic GTK 2, Metacity, and SVG icon themes (Amaranth, Gorilla, Lush, Nuvola, Wasp).",
+        ("gnome-icon-theme", "gtk-engines"),
+    ),
+    Component(
         "scrollkeeper",
         "ScrollKeeper Documentation Catalog",
         "themes",

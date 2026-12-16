@@ -1,0 +1,13 @@
+# Gorilla metatheme
+# (c) 2002-2003 Jakub 'Jimmac' Steiner <jimmac@ximian.com>
+
+[Desktop Entry]
+Name=Gorilla
+Type=X-GNOME-Metatheme
+Comment=The Vector Mono Goddess
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Gorilla
+MetacityTheme=Gorilla
+IconTheme=Gorilla

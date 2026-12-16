@@ -36,6 +36,7 @@ c087d9dea2fde0399fa5dce8b0a936ec53eb146f0b1eab2327e03d517cabd1d6 desktop https:/
 86cf0b81aa023fa93ed415653d51c96767f20b2d7334c893caba71e42654b0ae desktop https://download.gnome.org/sources/vte/0.28/vte-0.28.2.tar.xz
 3d31faeedb9bb5d304d7d4f44e0f188df094d5f5776f91aaa90741d0cc7a3a26 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/gnome-terminal-2.10.0.tar.bz2
 b78742d9466d1532b02fb781c6ab45733d08b015b8484539cd2bc8cef6778385 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/gnome-themes-2.10.2.tar.bz2
+8cbdb4a64d0b7ea506eb677ce521d84deda1d897bc27ea31a2a3c98af39c6fb4 desktop https://download.gnome.org/sources/gnome-themes-extras/0.8/gnome-themes-extras-0.8.1.tar.bz2
 4e4adff2a0f5b5270edb2cfe238e10cf68d309712e1e4048ce2d8fdca192a652 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/gnome-utils-2.10.1.tar.bz2
 89f42f17b4b6952718caea6d049a679ede1fd7e504ab5174b5105d31845b6094 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/gnome-volume-manager-1.2.2.tar.bz2
 70383b9d88063e8d75fb6f36dc83c1df590fbd2dc3c35c40f10c677f4bd4ab2a desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/gnome2-user-docs-2.8.1.tar.bz2

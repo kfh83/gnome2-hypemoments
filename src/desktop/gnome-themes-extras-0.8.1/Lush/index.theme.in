@@ -1,0 +1,14 @@
+# Lush metatheme
+# (c) 2002-2003 David Vignoni <dvgn@libero.it>
+# (c) 2002-2003 Christian Schaller <uraesu@gnome.org>
+
+[Desktop Entry]
+Name=Lush
+Type=X-GNOME-Metatheme
+Comment=Mild green theme
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Lush
+MetacityTheme=Lush
+IconTheme=Lush
