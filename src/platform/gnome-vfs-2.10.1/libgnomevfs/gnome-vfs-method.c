@@ -285,7 +285,15 @@ load_module_in_path_list (const gchar *base_name, const char *method_name, const
 		gchar *name;
 
 		path = p->data;
-		name = g_strconcat (path, G_DIR_SEPARATOR_S "lib", base_name, "." G_MODULE_SUFFIX, NULL);
+		if (g_str_has_prefix (base_name, "lib")) {
+			name = g_strconcat (path, G_DIR_SEPARATOR_S, base_name,
+					    g_str_has_suffix (base_name, "." G_MODULE_SUFFIX) ? "" : "." G_MODULE_SUFFIX,
+					    NULL);
+		} else {
+			name = g_strconcat (path, G_DIR_SEPARATOR_S "lib", base_name,
+					    g_str_has_suffix (base_name, "." G_MODULE_SUFFIX) ? "" : "." G_MODULE_SUFFIX,
+					    NULL);
+		}
 
 		load_module (name, method_name, args, method, transform);
 		g_free (name);
