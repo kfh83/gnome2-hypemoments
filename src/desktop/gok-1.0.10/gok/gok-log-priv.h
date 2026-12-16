@@ -43,11 +43,11 @@ void gok_log_impl_v (const char* file, int line,
  *
  * This is a private function please do not use.
  */
-void gok_log_enter_impl ();
+void gok_log_enter_impl (const char* prefix);
 
 /**
  * gok_log_leave_impl:
  *
  * This is a private function please do not use.
  */
-void gok_log_leave_impl ();
+void gok_log_leave_impl (void);

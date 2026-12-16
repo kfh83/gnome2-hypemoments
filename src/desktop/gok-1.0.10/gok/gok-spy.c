@@ -39,6 +39,7 @@
 #include "gok-data.h"
 #include "gok-modifier-keymasks.h"
 #include "gok-gconf-keys.h"
+#include "gok-gconf.h"
 #include "gok-word-complete.h"
 #include "gok-keyboard.h"
 
@@ -174,8 +175,6 @@ gok_spy_get_focussed_object (void)
  */
 void gok_spy_accessible_ref(Accessible* accessible)
 {
-	char *s;
-
 	gok_log_enter ();
 
 	if (accessible != NULL)
@@ -183,15 +182,17 @@ void gok_spy_accessible_ref(Accessible* accessible)
 		explicitrefs++;
 		Accessible_ref (accessible);
 #if defined(ENABLE_LOGGING_NORMAL)
-		s = Accessible_getName (accessible);
-		if (s == NULL)
 		{
-			gok_log ("%#x", accessible);
-		}
-		else
-		{
-			gok_log ("%#x %s", accessible, s);
-			SPI_freeString (s);
+			char *s = Accessible_getName (accessible);
+			if (s == NULL)
+			{
+				gok_log ("%p", accessible);
+			}
+			else
+			{
+				gok_log ("%p %s", accessible, s);
+				SPI_freeString (s);
+			}
 		}
 #endif
 	}
@@ -205,23 +206,23 @@ void gok_spy_accessible_ref(Accessible* accessible)
 
 void gok_spy_accessible_implicit_ref(Accessible* accessible)
 {
-	char *s;
-
 	gok_log_enter ();
 
 	if (accessible != NULL)
 	{
 		implicitrefs++;
 #if defined(ENABLE_LOGGING_NORMAL)
-		s = Accessible_getName (accessible);
-		if (s == NULL)
 		{
-			gok_log ("%#x", accessible);
-		}
-		else
-		{
-			gok_log ("%#x %s", accessible, s);
-			SPI_freeString (s);
+			char *s = Accessible_getName (accessible);
+			if (s == NULL)
+			{
+				gok_log ("%p", accessible);
+			}
+			else
+			{
+				gok_log ("%p %s", accessible, s);
+				SPI_freeString (s);
+			}
 		}
 #endif
 	}
@@ -235,22 +236,22 @@ void gok_spy_accessible_implicit_ref(Accessible* accessible)
 
 void gok_spy_accessible_unref(Accessible* accessible)
 {
-	char *s;
-
 	gok_log_enter ();
 
 	if (accessible != NULL)
 	{
 #if defined(ENABLE_LOGGING_NORMAL)
-		s = Accessible_getName (accessible);
-		if (s == NULL)
 		{
-			gok_log ("%#x", accessible);
-		}
-		else
-		{
-			gok_log ("%#x %s", accessible, s);
-			SPI_freeString (s);
+			char *s = Accessible_getName (accessible);
+			if (s == NULL)
+			{
+				gok_log ("%p", accessible);
+			}
+			else
+			{
+				gok_log ("%p %s", accessible, s);
+				SPI_freeString (s);
+			}
 		}
 #endif
 		explicitunrefs++;
@@ -271,6 +272,12 @@ gok_spy_idle_handler (gpointer data)
 }
 
 
+static void
+gok_spy_log_register (const char *what, gboolean success)
+{
+	gok_log ("%s returned: %d", what, success);
+}
+
 /**
  * gok_spy_open:
  *
@@ -279,7 +286,6 @@ gok_spy_idle_handler (gpointer data)
  */
 void gok_spy_open()
 {
-	gboolean success = FALSE;
 	GConfClient *gconf_client;
 
 	gok_log_enter ();
@@ -334,33 +340,33 @@ void gok_spy_open()
 		objectStateListener = SPI_createAccessibleEventListener (
 			gok_spy_object_state_listener, NULL);
 
-		success = SPI_registerGlobalEventListener (focusListener, "focus:"); 
-		gok_log ("SPI_registerGlobalEventListener for focus events returned: %d" , success);
-		success = SPI_registerGlobalEventListener (defunctnessListener, "object:state-changed:defunct");
-		gok_log ("SPI_registerGlobalEventListener for defunct state events returned: %d" , success); 
-		success = SPI_registerDeviceEventListener (mouseListener,
-			SPI_BUTTON_PRESSED | SPI_BUTTON_RELEASED, NULL);
-		gok_log ("SPI_registerDeviceEventListener for mouse events returned: %d" , success);
+		gok_spy_log_register ("SPI_registerGlobalEventListener for focus events",
+			SPI_registerGlobalEventListener (focusListener, "focus:"));
+		gok_spy_log_register ("SPI_registerGlobalEventListener for defunct state events",
+			SPI_registerGlobalEventListener (defunctnessListener, "object:state-changed:defunct"));
+		gok_spy_log_register ("SPI_registerDeviceEventListener for mouse events",
+			SPI_registerDeviceEventListener (mouseListener,
+				SPI_BUTTON_PRESSED | SPI_BUTTON_RELEASED, NULL));
 
-		success = SPI_registerGlobalEventListener (modifierListener,
-			"keyboard:modifiers");
-		gok_log ("SPI_registerGlobalEventListener for keyboard modifiers returned: %d", success);
+		gok_spy_log_register ("SPI_registerGlobalEventListener for keyboard modifiers",
+			SPI_registerGlobalEventListener (modifierListener,
+				"keyboard:modifiers"));
 
-		success = SPI_registerGlobalEventListener (
-			windowActivateListener, "window:activate");
-		gok_log ("SPI_registerGlobalEventListener for window:activate returned: %d", success);
+		gok_spy_log_register ("SPI_registerGlobalEventListener for window:activate",
+			SPI_registerGlobalEventListener (
+				windowActivateListener, "window:activate"));
 
-		success = SPI_registerGlobalEventListener (
-			windowDeactivateListener, "window:deactivate");
-		gok_log ("SPI_registerGlobalEventListener for window:deactivate returned: %d", success);
+		gok_spy_log_register ("SPI_registerGlobalEventListener for window:deactivate",
+			SPI_registerGlobalEventListener (
+				windowDeactivateListener, "window:deactivate"));
 
-		success = SPI_registerGlobalEventListener (
-			objectStateListener, "object:state-changed");
-		gok_log ("SPI_registerGlobalEventListener for object:state-changed returned: %d", success);
+		gok_spy_log_register ("SPI_registerGlobalEventListener for object:state-changed",
+			SPI_registerGlobalEventListener (
+				objectStateListener, "object:state-changed"));
 
-		success = SPI_registerGlobalEventListener (
-			objectStateListener, "object:children-changed");
-		gok_log ("SPI_registerGlobalEventListener for object:children-changed returned: %d", success);
+		gok_spy_log_register ("SPI_registerGlobalEventListener for object:children-changed",
+			SPI_registerGlobalEventListener (
+				objectStateListener, "object:children-changed"));
 
 	}
 	gok_log_leave ();
@@ -372,58 +378,55 @@ void gok_spy_open()
  * Call this to unhook all the gok_spy internal listeners. Do this as as the
  * first thing when shutting down the application.
  */
+static void
+gok_spy_log_deregister (const char *name, gboolean result)
+{
+	gok_log ("deregistering %s listener returned: %d", name, result);
+}
+
 void gok_spy_stop (void)
 {
-	gboolean result = FALSE;	
-	
 	spyshutdown = TRUE;
 	
 	if (focusListener != NULL) 
 	{
-		result = SPI_deregisterGlobalEventListenerAll(focusListener);
-		gok_log("deregistering focus listener returned: %d",result);
+		gok_spy_log_deregister ("focus", SPI_deregisterGlobalEventListenerAll(focusListener));
 		AccessibleEventListener_unref(focusListener);
 		focusListener = NULL;
 	}
 	if (defunctnessListener != NULL) 
 	{
-		result = SPI_deregisterGlobalEventListenerAll(defunctnessListener);
-		gok_log("deregistering defunctness listener returned: %d",result);
+		gok_spy_log_deregister ("defunctness", SPI_deregisterGlobalEventListenerAll(defunctnessListener));
 		AccessibleEventListener_unref(defunctnessListener);
 		defunctnessListener = NULL;
 	}
 	if (mouseListener != NULL)
 	{
-		result = SPI_deregisterDeviceEventListener (mouseListener, NULL);
-		gok_log("deregistering mouse listener returned: %d",result);
+		gok_spy_log_deregister ("mouse", SPI_deregisterDeviceEventListener (mouseListener, NULL));
 		AccessibleDeviceListener_unref(mouseListener);
 		mouseListener = NULL;
 	}
 	if (modifierListener != NULL)
 	{
-		result = SPI_deregisterGlobalEventListenerAll (modifierListener);
-		gok_log("deregistering modifier listener returned: %d",	result);
+		gok_spy_log_deregister ("modifier", SPI_deregisterGlobalEventListenerAll (modifierListener));
 		AccessibleEventListener_unref(modifierListener);
 		modifierListener = NULL;
 	}
 	if (windowActivateListener != NULL)
 	{
-		result = SPI_deregisterGlobalEventListenerAll (windowActivateListener);
-		gok_log("deregistering window activate listener returned: %d",result);
+		gok_spy_log_deregister ("window activate", SPI_deregisterGlobalEventListenerAll (windowActivateListener));
 		AccessibleDeviceListener_unref(windowActivateListener);
 		windowActivateListener = NULL;
 	}
 	if (windowDeactivateListener != NULL)
 	{
-		result= SPI_deregisterGlobalEventListenerAll (windowDeactivateListener);
-		gok_log("deregistering window deactivate listener returned: %d",result);
+		gok_spy_log_deregister ("window deactivate", SPI_deregisterGlobalEventListenerAll (windowDeactivateListener));
 		AccessibleEventListener_unref(windowDeactivateListener );
 		windowDeactivateListener = NULL;
 	}
 	if (objectStateListener != NULL)
 	{
-		result= SPI_deregisterGlobalEventListenerAll (objectStateListener);
-		gok_log("deregistering object state change listener returned: %d",result);
+		gok_spy_log_deregister ("object state change", SPI_deregisterGlobalEventListenerAll (objectStateListener));
 		AccessibleEventListener_unref(objectStateListener );
 		objectStateListener = NULL;
 	}
@@ -643,7 +646,6 @@ gok_spy_get_editable (Accessible *search_root)
 	int child_count = Accessible_getChildCount (search_root);
 	while (i < child_count) 
 	{
-	    AccessibleRole role = SPI_ROLE_INVALID;
 	    child = Accessible_getChildAtIndex (search_root, i);
 	    if (child) 
 	    {
@@ -1043,7 +1045,6 @@ Accessible* gok_spy_get_accessibleWithText()
 gboolean gok_spy_check_queues(void)
 {
 	EventNode* en = NULL;
-	char *s;
 	GokKeyboard *current_kbd;
 
 	gok_log_enter();
@@ -1061,10 +1062,10 @@ gboolean gok_spy_check_queues(void)
 #if defined(ENABLE_LOGGING_NORMAL)
 		if (en && en->event && en->event->source != NULL)
 		{
-			s = Accessible_getName (en->event->source);
+			char *s = Accessible_getName (en->event->source);
 			if (s == NULL)
 			{
-				gok_log ("%#x", en->event->source);
+				gok_log ("%p", en->event->source);
 			}
 			else
 			{
@@ -1224,18 +1225,26 @@ gboolean gok_spy_worth_searching (Accessible* accessible)
 		 */
 		if (!bmenu && !AccessibleStateSet_contains( ass, SPI_STATE_SHOWING ))
 		{
+#if defined(ENABLE_LOGGING_NORMAL)
 			gchar *name = Accessible_getName (accessible);
 			gchar *role_name = Accessible_getRoleName (accessible);
 			gok_log ("%s %s is not worth searching", role_name, name);
+			SPI_freeString (name);
+			SPI_freeString (role_name);
+#endif
 			worthiness = FALSE;
 		}
 		/* TODO: determine whether we can safely bypass manages-descendants objects */
 		/* it's not safe to exhaustviely search them */
 		if (AccessibleStateSet_contains( ass, SPI_STATE_MANAGES_DESCENDANTS ))
 		{
+#if defined(ENABLE_LOGGING_EXCEPTIONAL)
 			gchar *name = Accessible_getName (accessible);
 			gchar *role_name = Accessible_getRoleName (accessible);
 			gok_log_x ("Manages-descendants state found on %s [%s]", name, role_name);
+			SPI_freeString (name);
+			SPI_freeString (role_name);
+#endif
 		}
 		AccessibleStateSet_unref(ass);
 	}
@@ -1337,7 +1346,7 @@ gok_spy_node_get_node_named (GSList *list, gchar *name)
 static void
 gok_spy_distinguish_node_name (AccessibleNode *node)
 {
-	AccessibleRelation **relations;
+	AccessibleRelation **relations = NULL;
 	Accessible *labelAccessible = NULL;
 	AccessibleRelationType type = -1;
 	char *s;
@@ -1495,8 +1504,6 @@ GSList* gok_spy_append_node (GSList* nodes,
 			     Accessible* pAccessible,
 			     AccessibleNodeFlags flags)
 {
-	AccessibleNode* pLastNode = NULL;
-	AccessibleNode* pNewNode = NULL;
 	AccessibleRelation** relations = NULL;
 	Accessible* targetAccessible = NULL;
 	AccessibleRole role;
@@ -1912,7 +1919,7 @@ GSList* gok_spy_append_node (GSList* nodes,
 					    firstcellname = NULL;
 					}
 					/* use row index */
-					pName = g_strdup_printf ("%d",irow);
+					pName = g_strdup_printf ("%ld", irow);
 				    }
 				}
 				if (rowstring) SPI_freeString (rowstring);
@@ -1934,7 +1941,7 @@ GSList* gok_spy_append_node (GSList* nodes,
 				else {
 				    gchar *free_string = pName;
 				    /* use col index */
-				    pName = g_strconcat (pName, " ", g_strdup_printf ("%d",icol), NULL);
+				    pName = g_strdup_printf ("%s %ld", free_string ? free_string : "", icol);
 				    g_free (free_string);
 				}
 				AccessibleTable_unref (table);
@@ -2032,7 +2039,8 @@ gboolean
 gok_spy_is_primary_container (Accessible *accessible)
 {
     AccessibleRole role;
-    if (accessible) role = Accessible_getRole (accessible);
+    if (!accessible) return FALSE;
+    role = Accessible_getRole (accessible);
     if (role == SPI_ROLE_EXTENDED) { /* must check by name */
 	gboolean is_application = FALSE;
 	gchar *s = Accessible_getRoleName (accessible);
@@ -2140,7 +2148,6 @@ gok_spy_object_state_listener(const AccessibleEvent *event,
 void
 gok_spy_set_context_menu_accessible (Accessible *accessible, int action_index)
 {
-	gboolean availability_changed = FALSE;
 	GokSpyUIFlags menu_change_flags, new_flags;
 
 	if (theContextMenuAccessible != accessible) 
@@ -2149,7 +2156,6 @@ gok_spy_set_context_menu_accessible (Accessible *accessible, int action_index)
 			_priv_ui_nodes = gok_spy_remove_node (_priv_ui_nodes, theContextMenuAccessible);
 		if (theContextMenuAccessible) 
 			gok_spy_accessible_unref (theContextMenuAccessible);
-		availability_changed = TRUE;
 		theContextMenuAccessible = accessible;
 		if (accessible) 
 		{
@@ -2190,16 +2196,11 @@ gok_spy_context_menu_available (void)
 **/ 
 void gok_spy_process_focus (Accessible* accessible) 
 { 
-	Accessible* pnewWindowAccessible;
-	Accessible* ptempAccessible;
 	gboolean has_menu = FALSE;
 	AccessibleRole role;
 	
 	gok_log_enter();
 	g_assert(accessible != NULL);
-	
-	pnewWindowAccessible = NULL;
-	ptempAccessible = NULL;
 	
 	/*
 	 *  check to see if focus is on a text object 
@@ -2366,8 +2367,6 @@ gulong gok_spy_get_modmask (void)
  */
 void gok_spy_modifier_listener(const AccessibleEvent *event, void *user_data)
 {
-	const struct gok_modifier_keymask *m;
-       
 	keyboardmods = event->detail2;
 
 	gok_log_enter();
@@ -2460,7 +2459,7 @@ gok_spy_get_active_frame( )
 static gboolean
 gok_spy_find_and_append_toolbar_items (Accessible *root, AccessibleNodeFlags flags)
 {
-	Accessible *child, *tmp;
+	Accessible *child;
 	gint i, nchildren;
 	gboolean retval = FALSE;
 

@@ -245,8 +245,13 @@ gok_input_open (GokInput *input)
       input->open = TRUE;
     }
 #endif
-  if (!input && !input->open)
-    g_warning ("could not open device %s", input);
+  if (!input)
+    {
+      g_warning ("could not open device (null)");
+      return FALSE;
+    }
+  if (!input->open)
+    g_warning ("could not open device %s", input->name ? input->name : "(unnamed)");
   
   return input->open;
 }
@@ -319,7 +324,6 @@ find_input (Display	*display,
 	    char	*name,
 	    gboolean     extended_only)
 {
-	GokInput *input = NULL;
 	GSList *device_list = gok_input_get_device_list ();
 	
 	while (device_list && device_list->data) {
@@ -338,8 +342,6 @@ find_input_by_id (Display     *display,
 		  guint        id,
 		  gboolean     extended_only)
 {
-	int		i;
-	int		num_devices;
 	GSList *devices = gok_input_get_device_list ();
 	
 	while (devices && devices->data) {
@@ -360,9 +362,8 @@ gok_input_init (GdkFilterFunc filter_func)
 {
 #ifdef HAVE_XINPUT
 	XEventClass      event_list[40];
-	int              number;
+	int              number = 0;
 	GtkWidget       *window = gok_main_get_main_window ();
-	Display         *display;
 	GdkWindow       *root;
 	GSList          *device_list = gok_input_get_device_list ();
 	

@@ -32,16 +32,16 @@
 /*
   function declarations
 */
-const Boolean command_vertex_equals(const Object vertex_1, const Object vertex_2);
+Boolean command_vertex_equals(const Object vertex_1, const Object vertex_2);
 void command_vertex_free(const Command_Vertex vertex);
 Command_Vertex command_vertex_create(const Command_Vertex_Data vertex_data);
 void command_vertex_set_vertex_data(const Command_Vertex vertex, const Command_Vertex_Data vertex_data);
-const Command_Vertex_Data command_vertex_get_vertex_data(const Command_Vertex vertex);
+Command_Vertex_Data command_vertex_get_vertex_data(const Command_Vertex vertex);
 void command_vertex_sort_by_stat(const Command_Vertex vertex);
-const Command_Edge command_vertex_get_edge(const Command_Vertex vertex, const Command_Edge edge);
+Command_Edge command_vertex_get_edge(const Command_Vertex vertex, const Command_Edge edge);
 void command_vertex_remove_edge(const Command_Vertex vertex, const Command_Edge edge);
 void command_vertex_add_edge(const Command_Vertex vertex, const Command_Edge edge);
-const Arraylist command_vertex_get_edges(const Command_Vertex vertex);
+Arraylist command_vertex_get_edges(const Command_Vertex vertex);
 void command_vertex_dump_text(const Command_Vertex vertex, FILE *stream);
 void command_vertex_dump_binary(const Command_Vertex vertex, FILE *stream);
 

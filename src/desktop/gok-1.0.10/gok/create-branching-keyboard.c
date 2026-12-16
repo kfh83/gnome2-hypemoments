@@ -36,7 +36,7 @@ gint
 read_branch_count (GIOChannel *infile)
 {
     gchar *line;
-    guint len;
+    gsize len;
     GError *error = NULL;
     gint count = 0;
     GIOStatus status;
@@ -69,14 +69,13 @@ kbd_file_create (gchar *name, gint maxcols)
     kbd->maxcol = maxcols;
     utf8name = g_strconcat (name, ".kbd", NULL);
     fname = g_filename_from_utf8 (utf8name, -1, &stored, &bytz, NULL);
-    g_message ("[%d] creating %s", stored, fname);
+    g_message ("[%" G_GSIZE_FORMAT "] creating %s", stored, fname);
     kbd->io = g_io_channel_new_file (fname, "w", NULL);
     buf = g_strconcat ("<?xml version=\"1.0\"?>\n",
 		       "<GOK:GokFile xmlns:GOK=\"http://www.gnome.org/GOK\">\n\n",
 		       "<GOK:keyboard name=\"", name, "\" wordcompletion=\"yes\">\n", NULL);
     g_io_channel_write_chars (kbd->io, buf, -1, &bytz, NULL);
     g_free (buf);
-    buf = g_strconcat ("\t<GOK:key ");
     g_io_channel_write_chars (kbd->io, "\t<GOK:key left = \"0\" right = \"1\" top = \"0\" bottom = \"1\" type=\"branchBack\">\n", -1, &bytz, NULL);
     g_io_channel_write_chars (kbd->io, "\t\t<GOK:label type = \"branchBack\">\345\220\216\351\200\200</GOK:label>\n", -1, &bytz, NULL);
     g_io_channel_write_chars (kbd->io, "\t</GOK:key>\n", -1, &bytz, NULL);
@@ -93,14 +92,15 @@ kbd_file_close (KbdFile *kbd)
     gsize bytz;
     buf = g_strconcat ("</GOK:keyboard>\n</GOK:GokFile>\n", NULL);
     g_io_channel_write_chars (kbd->io, buf, -1, &bytz, NULL);
-    g_io_channel_close (kbd->io);
+    g_free (buf);
+    g_io_channel_shutdown (kbd->io, TRUE, NULL);
 }
 
 static void
 kbd_file_add_key (KbdFile *kbd, gunichar unichar, gchar *label, gchar *mod_label, gchar *branch_tag)
 {
     gsize bytz;
-    gchar *outputbuf, *tbuf;
+    gchar *tbuf;
     gchar buf[120];
     g_assert (kbd);
     g_assert (kbd->io);
@@ -144,7 +144,7 @@ static void
 create_kbd_from_file (GIOChannel *infile, gchar *kbd_name, gint columns)
 {
     gchar *line;
-    guint len;
+    gsize len;
     GError *error = NULL;
     GIOStatus status;
     KbdFile *branch_kbd = kbd_file_create (kbd_name, columns);
@@ -157,7 +157,7 @@ create_kbd_from_file (GIOChannel *infile, gchar *kbd_name, gint columns)
 	{
 	    if (error != NULL) 
 	    {
-		g_message (error->message);
+		g_message ("%s", error->message);
 	    }
 	    continue;
 	}
@@ -198,7 +198,6 @@ create_kbd_from_file (GIOChannel *infile, gchar *kbd_name, gint columns)
 
 int main (int argc, gchar **argv)
 {
-    GError *error;
     GIOChannel *infile;
     gint rows = 4;
     if (argc > 2)
@@ -208,8 +207,9 @@ int main (int argc, gchar **argv)
     else if (argc < 2 || !strcmp (argv[1], "--usage"))
     {
 	printf ("usage: create-branching-keyboard <infile.data> [<n_desired_rows>]\n");
+	return 1;
     }
-    if (infile = g_io_channel_new_file (argv[1], "r", NULL))
+    if ((infile = g_io_channel_new_file (argv[1], "r", NULL)) != NULL)
     {
 	gint cols;
 	g_io_channel_set_line_term (infile, NULL, -1);

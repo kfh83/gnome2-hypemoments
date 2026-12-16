@@ -306,7 +306,6 @@ void gok_feedback_close()
 {
     GConfClient* gconf_client = NULL;
     gchar* key;
-    gboolean successful;
     GokFeedback* pFeedback;
     GokFeedback* pFeedbackTemp;
 
@@ -314,9 +313,9 @@ void gok_feedback_close()
 
     gconf_client = gconf_client_get_default ();
 
-    successful = gok_gconf_set_string (gconf_client,
-                                       GOK_GCONF_FEEDBACKS_WORKAROUND,
-				       GOK_GCONF_WORKAROUND_TEXT);
+    gok_gconf_set_string (gconf_client,
+                          GOK_GCONF_FEEDBACKS_WORKAROUND,
+                          GOK_GCONF_WORKAROUND_TEXT);
 
     /* Loop through the feedbacks */
 
@@ -347,8 +346,8 @@ void gok_feedback_close()
 
             key = gok_feedback_get_key (pFeedback->pName,
                                         GOK_GCONF_FEEDBACK_PERMANENT);
-            successful = gok_gconf_set_bool (gconf_client, key,
-                                             pFeedback->bPermanent);
+            gok_gconf_set_bool (gconf_client, key,
+                                pFeedback->bPermanent);
             g_free (key);
 
             /*
@@ -359,14 +358,14 @@ void gok_feedback_close()
                                         GOK_GCONF_FEEDBACK_DISPLAYNAME);
 
             if (pFeedback->pDisplayName != NULL) {
-                successful = gok_gconf_set_string (gconf_client, key,
-                                                   pFeedback->pDisplayName);
+                gok_gconf_set_string (gconf_client, key,
+                                      pFeedback->pDisplayName);
             }
             else
             {
                 /* If pDisplayName is NULL default to pName */
-                successful = gok_gconf_set_string (gconf_client, key,
-                                                   pFeedback->pName);
+                gok_gconf_set_string (gconf_client, key,
+                                      pFeedback->pName);
             }
             g_free (key);
 
@@ -376,8 +375,8 @@ void gok_feedback_close()
 
             key = gok_feedback_get_key (pFeedback->pName,
                                         GOK_GCONF_FEEDBACK_FLASH);
-            successful = gok_gconf_set_bool (gconf_client, key,
-                                             pFeedback->bFlashOn);
+            gok_gconf_set_bool (gconf_client, key,
+                                pFeedback->bFlashOn);
             g_free (key);
 
             /*
@@ -386,8 +385,8 @@ void gok_feedback_close()
             
             key = gok_feedback_get_key (pFeedback->pName,
                                         GOK_GCONF_FEEDBACK_NUMBER_FLASHES);
-            successful = gok_gconf_set_int (gconf_client, key,
-                                            pFeedback->NumberFlashes);
+            gok_gconf_set_int (gconf_client, key,
+                               pFeedback->NumberFlashes);
             g_free (key);
 
             /*
@@ -396,8 +395,8 @@ void gok_feedback_close()
 
             key = gok_feedback_get_key (pFeedback->pName,
                                         GOK_GCONF_FEEDBACK_SOUND);
-            successful = gok_gconf_set_bool (gconf_client, key,
-                                             pFeedback->bSoundOn);
+            gok_gconf_set_bool (gconf_client, key,
+                                pFeedback->bSoundOn);
             g_free (key);
 
             /*
@@ -406,8 +405,8 @@ void gok_feedback_close()
 
             key = gok_feedback_get_key (pFeedback->pName,
                                         GOK_GCONF_FEEDBACK_SOUNDNAME);
-            successful = gok_gconf_set_string (gconf_client, key,
-                                               pFeedback->pNameSound);
+            gok_gconf_set_string (gconf_client, key,
+                                  pFeedback->pNameSound);
             g_free (key);
 
             /*
@@ -416,8 +415,8 @@ void gok_feedback_close()
 
             key = gok_feedback_get_key (pFeedback->pName,
                                         GOK_GCONF_FEEDBACK_SPEECH);
-            successful = gok_gconf_set_bool (gconf_client, key,
-                                             pFeedback->bSpeechOn);
+            gok_gconf_set_bool (gconf_client, key,
+                                pFeedback->bSpeechOn);
             g_free (key);
 
         }
@@ -493,7 +492,7 @@ void gok_feedback_unset_deleted_feedbacks_in_gconf()
                     entry = feedback_entry->data;
                     gok_log ("Unsetting %s", entry->key);
                     gconf_client_unset (gconf_client, entry->key, NULL);
-                    g_free (entry);
+                    gconf_entry_free (entry);
                     feedback_entry = feedback_entry->next;
                 }
                 g_slist_free (feedback_entries);

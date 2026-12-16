@@ -25,6 +25,7 @@
 
 #include <string.h>
 #include <gconf/gconf-client.h>
+#include "gok-gconf.h"
 #include "gok-log.h"
 
 /**
@@ -282,16 +283,17 @@ gok_gconf_get_string (GConfClient *client,
     GError *err = NULL;
 
     a_gchar = gconf_client_get_string (client, key, &err);
-    if (a_gchar == NULL)
-    {
-        gok_log_x ("Got unexpected NULL when getting key %s from GConf", key);
-        return FALSE;
-    }
     if (err != NULL)
     {
 	gok_log_x ("Error getting key %s from GConf", key);
 	g_error_free (err);
+	g_free (a_gchar);
 	return FALSE;
+    }
+    if (a_gchar == NULL)
+    {
+        gok_log_x ("Got unexpected NULL when getting key %s from GConf", key);
+        return FALSE;
     }
     else
     {

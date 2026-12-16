@@ -53,8 +53,8 @@ struct Command_Graph_Struct {
   private function declarations
 */
 static void remove_inbound_edges(const Arraylist vertices_list, const Command_Vertex the_vertex);
-static const int command_vertex_weight_sort(const Object vertex_1, const Object vertex_2);
-static const int command_vertex_keyboard_sort(const Object vertex_1, const Object vertex_2);
+static int command_vertex_weight_sort(const void *vertex_1, const void *vertex_2);
+static int command_vertex_keyboard_sort(const void *vertex_1, const void *vertex_2);
 static void remove_vertices(const Command_Graph graph);
 static void shift_command_vertex_history(const Command_Graph graph, const Command_Vertex vertex);
 static void create_vertices(const Command_Graph graph, char *buffer_ptr, const char *end_of_buffer);
@@ -235,13 +235,13 @@ void command_graph_sort_by_stat(const Command_Graph graph)
   arraylist_sort(command_graph_get_vertices(graph), command_vertex_weight_sort);
 }
 
-static const int command_vertex_weight_sort(const Object vertex_1, const Object vertex_2)
+static int command_vertex_weight_sort(const void *vertex_1, const void *vertex_2)
 {
   float vertex_weight_1;
   float vertex_weight_2;
 
-  vertex_weight_1 = command_vertex_data_get_weight(command_vertex_get_vertex_data((Object)*(int*)vertex_1));
-  vertex_weight_2 = command_vertex_data_get_weight(command_vertex_get_vertex_data((Object)*(int*)vertex_2));
+  vertex_weight_1 = command_vertex_data_get_weight(command_vertex_get_vertex_data(*(const Command_Vertex *)vertex_1));
+  vertex_weight_2 = command_vertex_data_get_weight(command_vertex_get_vertex_data(*(const Command_Vertex *)vertex_2));
 
   return (int)(vertex_weight_2 - vertex_weight_1);
 }
@@ -251,12 +251,12 @@ void command_graph_sort_by_keyboard(const Command_Graph graph)
   arraylist_sort(command_graph_get_vertices(graph), command_vertex_keyboard_sort);
 }
 
-static const int command_vertex_keyboard_sort(const Object vertex_1, const Object vertex_2)
+static int command_vertex_keyboard_sort(const void *vertex_1, const void *vertex_2)
 {
   const char *keyboard_id_1, *keyboard_id_2;
 
-  keyboard_id_1 = command_vertex_data_get_keyboard_id(command_vertex_get_vertex_data((Object)*(int*)vertex_1));
-  keyboard_id_2 = command_vertex_data_get_keyboard_id(command_vertex_get_vertex_data((Object)*(int*)vertex_2));
+  keyboard_id_1 = command_vertex_data_get_keyboard_id(command_vertex_get_vertex_data(*(const Command_Vertex *)vertex_1));
+  keyboard_id_2 = command_vertex_data_get_keyboard_id(command_vertex_get_vertex_data(*(const Command_Vertex *)vertex_2));
 
   return strcmp(keyboard_id_1, keyboard_id_2);
 }

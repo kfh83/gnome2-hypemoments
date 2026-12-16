@@ -39,7 +39,7 @@
 * returns: TRUE if it was opend OK, FALSE if not.
 **/
 gboolean
-gok_keyslotter_on (gboolean bOnOff, int keytype)
+gok_keyslotter_on (gboolean bOnOff, GokKeyActionType keytype)
 {
 	GokKeyboard* pKeyboard;
 	GokKey* pKey;
@@ -133,7 +133,7 @@ gok_keyslotter_on (gboolean bOnOff, int keytype)
 *
 * returns: void
 **/
-void gok_keyslotter_change_number_predictions (int Number, int keytype)
+void gok_keyslotter_change_number_predictions (int Number, GokKeyActionType keytype)
 {
 	GokKeyboard* pKeyboard;
 	GokKey* pKey;
@@ -181,7 +181,7 @@ void gok_keyslotter_change_number_predictions (int Number, int keytype)
 *
 * returns: TRUE if the prediction keys were added, FALSE if not.
 **/
-gboolean gok_keyslotter_add_prediction_keys (GokKeyboard* pKeyboard, int keytype)
+gboolean gok_keyslotter_add_prediction_keys (GokKeyboard* pKeyboard, GokKeyActionType keytype)
 {
 	GokKey* pKeyNew;
 	GokKey* pKeyPrevious, *pKeyNext;

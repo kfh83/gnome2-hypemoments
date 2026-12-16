@@ -108,7 +108,6 @@ gboolean gok_page_wordcomplete_apply ()
 {
 	GtkWidget* pWidget;
 	gboolean bDataChanged;
-	gchar* text;
 	
 	bDataChanged = FALSE;
 

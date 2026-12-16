@@ -93,9 +93,7 @@ gboolean gok_page_keyboard_initialize (GladeXML* xml)
 **/
 gboolean gok_page_keyboard_apply ()
 {
-	GtkWidget* pWidget;
 	gboolean bDataChanged;
-	gchar* text;
 	
 	bDataChanged = FALSE;
 

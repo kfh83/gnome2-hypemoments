@@ -30,7 +30,7 @@
 #elif defined(HAVE_GNU_VARIADIC)
 #define gok_log(args...) gok_log_impl("", -1, "", args)
 #else /* no variadic macros */
-static void gok_log (const char* format, ...)
+static inline void gok_log (const char* format, ...)
 {
     va_list ap;
     va_start (ap, format);
@@ -46,7 +46,7 @@ static void gok_log (const char* format, ...)
 #elif defined(HAVE_GNU_VARIADIC)
 #define gok_log(args...)
 #else /* no variadic macros */
-static void gok_log(const char* format, ...)
+static inline void gok_log(const char* format, ...)
 {
 }
 #endif /* variadic macros */
@@ -63,7 +63,7 @@ static void gok_log(const char* format, ...)
 #elif defined(HAVE_GNU_VARIADIC)
 #define gok_log_x(args...) gok_log_impl(__FILE__, __LINE__, __func__, args)
 #else /* no variadic macros */
-static void gok_log_x (const char* format, ...)
+static inline void gok_log_x (const char* format, ...)
 {
     va_list ap;
     va_start (ap, format);
@@ -79,7 +79,7 @@ static void gok_log_x (const char* format, ...)
 #elif defined(HAVE_GNU_VARIADIC)
 #define gok_log_x(args...) gok_log_impl(__FILE__, __LINE__, "", args)
 #else /* no variadic macros */
-static void gok_log_x (const char* format, ...)
+static inline void gok_log_x (const char* format, ...)
 {
     va_list ap;
     va_start (ap, format);
@@ -97,7 +97,7 @@ static void gok_log_x (const char* format, ...)
 #elif defined(HAVE_GNU_VARIADIC)
 #define gok_log_x(args...)
 #else /* no variadic macros */
-static void gok_log_x(const char* format, ...)
+static inline void gok_log_x(const char* format, ...)
 {
 }
 #endif /* variadic macros */

@@ -131,7 +131,6 @@ _wnck_activate_workspace (Screen *screen,
 void
 _modified_wnck_window_activate (WnckWindow *window)
 {
-  Screen  *screen;
   Window   xid;
   XWindowAttributes attrs;
 
@@ -148,7 +147,6 @@ void
 _modified_wnck_workspace_activate (WnckWorkspace *space,
 				   WnckWindow    *window)
 {
-  Screen  *screen;
   Window   xid;
   XWindowAttributes attrs;
 
@@ -173,7 +171,7 @@ gboolean gok_windowlister_show()
 	GokKeyboard* pKeyboardNew;
 	GokKey* pKey;
 	GokKey* pKeyPrevious;
-	int column;
+	int column = 1;
 	const gchar *window_name = NULL;
     GList *window_list_entry;
 

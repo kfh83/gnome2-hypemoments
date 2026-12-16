@@ -484,7 +484,7 @@ void gok_action_unset_deleted_actions_in_gconf ()
                     entry = action_entry->data;
                     gok_log ("Unsetting %s", entry->key);
                     gconf_client_unset (gconf_client, entry->key, NULL);
-                    g_free (entry);
+                    gconf_entry_free (entry);
                     action_entry = action_entry->next;
                 }
                 g_slist_free (action_entries);

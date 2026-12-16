@@ -41,7 +41,7 @@ typedef struct Command_Vertex_Data_Struct *Command_Vertex_Data;
 /*
   function declarations
 */
-const Boolean command_vertex_data_equals(const Object data_1, const Object data_2);
+Boolean command_vertex_data_equals(const Object data_1, const Object data_2);
 void command_vertex_data_free(const Command_Vertex_Data data);
 Command_Vertex_Data command_vertex_data_create(const char *keyboard_id, const char *key_id, const float weight);
 Command_Vertex_Data command_vertex_data_create_from_log(char *line);

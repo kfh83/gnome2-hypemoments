@@ -30,7 +30,7 @@
 
 static int indent = 0;
 
-void put_indent(FILE* stream) {
+static void put_indent(FILE* stream) {
     char* indent_string;
     int i;
 
@@ -88,7 +88,7 @@ void gok_log_enter_impl (const char* prefix)
     indent += INDENT;
 }
 
-void gok_log_leave_impl ()
+void gok_log_leave_impl (void)
 {
     indent -= INDENT;
     if (indent < 0) indent = 0;

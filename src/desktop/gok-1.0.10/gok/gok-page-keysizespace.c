@@ -52,8 +52,6 @@ gboolean gok_settings_page_keysizespace_initialize (GladeXML * xml)
 {
 	GtkWidget* fixedKeySpacing;
 	GtkWidget* pWindowSettings;
-	GtkWidget* widget;
-	GtkTooltips *tooltips;
 	gint i;
 
 	g_assert (xml != NULL);
@@ -66,8 +64,6 @@ gboolean gok_settings_page_keysizespace_initialize (GladeXML * xml)
 	
 	/* backup the initial settings */
 	gok_settings_page_keysizespace_backup();
-
-	tooltips = gtk_tooltips_new ();
 
 	/* create the example buttons for key size/spacing */
 	/* I'm doing this here because Glade doesn't know about GokButtons */

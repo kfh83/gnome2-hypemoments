@@ -114,7 +114,7 @@ void command_predictor_calculate_recency_percentages(const Command_Predictor pre
     }
 }
 
-const float command_predictor_get_recency_percent_correct(const Command_Predictor predictor, const int index)
+float command_predictor_get_recency_percent_correct(const Command_Predictor predictor, const int index)
 {
   return predictor->_recency_percent_correct[index];
 }
@@ -130,7 +130,7 @@ void command_predictor_calculate_frequency_percentages(const Command_Predictor p
     }
 }
 
-const float command_predictor_get_frequency_percent_correct(const Command_Predictor predictor, const int index)
+float command_predictor_get_frequency_percent_correct(const Command_Predictor predictor, const int index)
 {
   return predictor->_frequency_percent_correct[index];
 }

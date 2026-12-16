@@ -221,11 +221,9 @@ gok_scanner_find_node (xmlNode *pNode, const xmlChar* name, const xmlChar* targe
 	int      target_lang_len = strlen ((char *)target_lang);
 	gboolean lang_is_matched = FALSE;	
 	gboolean is_lang_match;
-	gboolean is_perfect_match;
 
 	gok_log_enter();
 	is_lang_match = FALSE;
-	is_perfect_match = FALSE;
 	/* loop through the document looking for the name string */
 	while (pNode != NULL)
 	{
@@ -872,7 +870,6 @@ gboolean gok_scanner_read_rates (xmlNode* pNode, GokAccessMethod* pAccessMethod)
 	xmlChar* pValueAsString = NULL;
 	gint TypeRate;
 	gint IdRate;
-	gint ValueDefault;
 
 	g_assert (pNode != NULL);
 	g_assert (pAccessMethod != NULL);
@@ -990,8 +987,8 @@ gboolean gok_scanner_read_description (xmlDoc* pDoc, xmlNode* pNode, GokAccessMe
 
 	gok_log_enter();
 	
-	if (pNode = gok_scanner_find_node (pNode, (const xmlChar *) "description", gok_scanner_get_lang (),
-					   NULL)) {
+	if ((pNode = gok_scanner_find_node (pNode, (const xmlChar *) "description", gok_scanner_get_lang (),
+					    NULL)) != NULL) {
 		pStringDescription = xmlNodeListGetString (pDoc, pNode->xmlChildrenNode, 1);
 		g_strlcpy (pAccessMethod->Description, _((gchar *)pStringDescription), MAX_DESCRIPTION_TEXT);
 		gok_log ("read access method description: [%s]", pStringDescription);
@@ -1764,7 +1761,7 @@ gboolean gok_scanner_change_method (gchar* NameAccessMethod)
 	pAccessMethod = m_pAccessMethodFirst;
 	while (pAccessMethod != NULL)
 	{
-		if (g_strcasecmp (pAccessMethod->Name, NameAccessMethod) == 0)
+		if (g_ascii_strcasecmp (pAccessMethod->Name, NameAccessMethod) == 0)
 		{
 			/* found the access method */
 			m_pAccessMethodCurrent = pAccessMethod;
@@ -3340,7 +3337,6 @@ gboolean
 gok_scanner_current_state_uses_corepointer (void)
 {
 	gboolean retval = FALSE;
-	GokAccessMethod *method;
 
 	if  (m_pEffectsLeftButtonDown ||
 	     m_pEffectsLeftButtonUp ||

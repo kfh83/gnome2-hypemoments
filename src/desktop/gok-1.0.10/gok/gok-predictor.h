@@ -98,7 +98,7 @@ void gok_predictor_add_key(const Gok_Predictor gok_predictor,
  *
  * Returns: an Arraylist of Command_Vertex_Data objects
  */
-const Arraylist gok_predictor_get(const Gok_Predictor gok_predictor,
+Arraylist gok_predictor_get(const Gok_Predictor gok_predictor,
 				  const int num_predictions,
 				  const char *keyboard_id,
 				  const Prediction_Algorithm algorithm);

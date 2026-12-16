@@ -385,7 +385,7 @@ gboolean gok_chunker_chunk (GokKeyboard* pKeyboard)
 				returnValue = gok_chunker_chunk_rows_ttb (pKeyboard, m_ChunkOrder);
 			}
 			else if ((m_ChunkOrder == CHUNKER_BOTTOMTOTOP_LEFTTORIGHT) ||
-						(CHUNKER_BOTTOMTOTOP_RIGHTTOLEFT))
+						(m_ChunkOrder == CHUNKER_BOTTOMTOTOP_RIGHTTOLEFT))
 			{
 				returnValue = gok_chunker_chunk_rows_btt (pKeyboard, m_ChunkOrder);
 			}
@@ -402,7 +402,7 @@ gboolean gok_chunker_chunk (GokKeyboard* pKeyboard)
 				returnValue = gok_chunker_chunk_cols_ltr (pKeyboard, m_ChunkOrder);
 			}
 			else if ((m_ChunkOrder == CHUNKER_TOPTOBOTTOM_RIGHTTOLEFT) ||
-						(CHUNKER_BOTTOMTOTOP_RIGHTTOLEFT))
+						(m_ChunkOrder == CHUNKER_BOTTOMTOTOP_RIGHTTOLEFT))
 			{
 				returnValue = gok_chunker_chunk_cols_rtl (pKeyboard, m_ChunkOrder);
 			}
@@ -491,6 +491,8 @@ gok_chunker_get_bestchunk (GokChunk* chunk, ChunkOrder order)
 						 better = TRUE;
 				}
 				break;	
+			default:
+				break;
 		}
 		if (better == TRUE) {
 			bestChunk = chunk;
@@ -2597,14 +2599,13 @@ void gok_chunker_highlight_center_key ()
 	gint centerColumn;
 	gint centerColumnAlternate;
 	GokKey* pKeyCenter;
-	GokKey* pKeyCenter1;
 	GokKey* pKeyCenter2;
 	GokKey* pKeyCenter3;
 	GokKey* pKeyCenter4;
 	gint rowsAway1, columnsAway1;
-	gint rowsAway2, columnsAway2;
-	gint rowsAway3, columnsAway3;
-	gint rowsAway4, columnsAway4;
+	gint rowsAway2 = G_MAXINT / 4, columnsAway2 = G_MAXINT / 4;
+	gint rowsAway3 = G_MAXINT / 4, columnsAway3 = G_MAXINT / 4;
+	gint rowsAway4 = G_MAXINT / 4, columnsAway4 = G_MAXINT / 4;
 	gint totalAway;
 
 	pKeyCenter = NULL;
@@ -2657,7 +2658,6 @@ void gok_chunker_highlight_center_key ()
 		centerColumnAlternate = -1; /* no alternate */
 	}
 
-	pKeyCenter1 = NULL;
 	pKeyCenter2 = NULL;
 	pKeyCenter3 = NULL;
 	pKeyCenter4 = NULL;
@@ -3776,7 +3776,6 @@ gboolean gok_chunker_if_right ()
 	GokKeyboard* pKeyboard;
 	GokKey* pKey;
 	GokKey* pKeySelected;
-	gboolean bFoundHighlightKey;
 
 	/* TODO: sort out selected vs highlighted distinction? */
 	/* pKeySelected = gok_feedback_get_selected_key(); */
@@ -3793,15 +3792,10 @@ gboolean gok_chunker_if_right ()
 	g_assert (pKeyboard != NULL);
 
 	/* find the key that is in the next column to the right */
-	bFoundHighlightKey = FALSE;
 	pKey = pKeyboard->pKeyFirst;
 	while (pKey != NULL)
 	{
-		if (pKey == pKeySelected)
-		{
-			bFoundHighlightKey = TRUE;
-		}
-		else
+		if (pKey != pKeySelected)
 		{
 			/* is the key on the same row as the current highlight? */
 			if ((pKey->Bottom >= m_CellHighlightedRow) &&

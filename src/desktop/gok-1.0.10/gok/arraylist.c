@@ -38,7 +38,7 @@ struct Arraylist_Struct {
   int _current_capacity;
   Object *_data;
   int _size;
-  const Boolean (*_equals)();
+  Boolean (*_equals)(const Object object_1, const Object object_2);
 };
 
 
@@ -54,7 +54,7 @@ void arraylist_free(const Arraylist list)
   free(list);
 }
 
-Arraylist arraylist_create(const Boolean (*equals)(const Object object_1, const Object object_2))
+Arraylist arraylist_create(Boolean (*equals)(const Object object_1, const Object object_2))
 {
   Arraylist list;
 
@@ -170,12 +170,12 @@ void arraylist_clear(const Arraylist list)
   list->_size = 0;
 }
 
-void arraylist_sort(const Arraylist list, const int (*compare)(const Object object_1, const Object object_2))
+void arraylist_sort(const Arraylist list, int (*compare)(const void *object_1, const void *object_2))
 {
   qsort(list->_data,
 	arraylist_size(list),
 	sizeof(Object),
-	(int (*)())compare);
+	compare);
 }
 
 static void *checked_malloc(const size_t size)

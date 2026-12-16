@@ -63,6 +63,8 @@
 #include "gok-bounds.h"
 #include "gok-keyslotter.h"
 #include "gok-gconf.h"
+#include "gok-input.h"
+#include "gok-repeat.h"
 
 #define USE_GCONF 1
 
@@ -316,7 +318,7 @@ static struct poptOption options[] = {
 
 static int segfaults = 0;
 /* private */
-static int gok_sig_handler(int sig)
+static void gok_sig_handler(int sig)
 {
 	switch (sig) {
 	case SIGSEGV:
@@ -342,7 +344,6 @@ static int gok_sig_handler(int sig)
 	gok_input_restore_corepointer ();
 
 	_exit(1);
-	return -1;  /* this line gets rid of compiler warning */ 
 }
 
 static void
@@ -355,7 +356,7 @@ gok_args_init (GokArgs *args)
 	args->custom_compose_kbd_name = NULL;
 	args->display_keyboard_editor = FALSE;
 	args->geometry = NULL;
-	args->geometry_bitmask;
+	args->geometry_bitmask = 0;
 	args->is_login = 0;
 	args->debug_nameless = FALSE;
 	args->remember_geometry = FALSE;
@@ -495,7 +496,7 @@ comparebasenames (gconstpointer a, gconstpointer b)
 	a_file = g_path_get_basename(a);
 	b_file = g_path_get_basename(b);
 
-	returncode = g_strcasecmp(a_file, b_file);
+	returncode = g_ascii_strcasecmp(a_file, b_file);
 	
 	g_free (a_file);
 	g_free (b_file);
@@ -535,8 +536,6 @@ gok_main_center_corepointer (GtkWidget *window)
 gint
 gok_main_open(gint argc, gchar *argv[])
 {
-	GnomeProgram *gok_program;
-
 	/* initialize member data */
 	m_pForegroundWindowAccessible = NULL;
 	m_pKeyboardFirst = NULL;
@@ -547,7 +546,7 @@ gok_main_open(gint argc, gchar *argv[])
 	gok_args_init (&gok_args);
 
 	/* Initialize Gnome */
-	gok_program = gnome_program_init (PACKAGE, VERSION,
+	gnome_program_init (PACKAGE, VERSION,
 		LIBGNOMEUI_MODULE, argc, argv,
 		GNOME_PARAM_POPT_TABLE, options,
 		GNOME_PROGRAM_STANDARD_PROPERTIES,
@@ -838,9 +837,9 @@ gok_log ("check for currently active frame");
 gok_log ("finished check");
 	
 	/* connect signal handlers; don't trap SIGKILL */ 
-	signal(SIGSEGV, (void (*)(int))gok_sig_handler);
-	signal(SIGTERM, (void (*)(int))gok_sig_handler);
-	signal(SIGINT,  (void (*)(int))gok_sig_handler);
+	signal(SIGSEGV, gok_sig_handler);
+	signal(SIGTERM, gok_sig_handler);
+	signal(SIGINT,  gok_sig_handler);
 
 	return 0;
 }
@@ -915,7 +914,6 @@ static char cursor_bits[] = {
 void
 gok_main_set_cursor (GdkCursor *cursor)
 {
-	GdkPixmap *source;
 	GdkColor color = { 0, 0, 0, 0 };
 	static GdkCursor *nilCursor = NULL;
 	if (!cursor) {
@@ -1535,7 +1533,7 @@ gok_main_keyboard_find_byname (const gchar *NameKeyboard)
 		pKB = m_pKeyboardFirst;
 		while (pKB != NULL)
 		{
-			if (g_strcasecmp (pKB->Name, NameKeyboard) == 0)
+			if (g_ascii_strcasecmp (pKB->Name, NameKeyboard) == 0)
 			{
 				/* found the keyboard */
 				break;
@@ -1706,7 +1704,6 @@ GtkWidget* gok_main_create_window (gboolean is_dock)
 {
 	GtkWidget *window1;
 	GtkWidget *fixed1;
-	GtkWidget *event1;
 
 	gok_log_enter();
 					
@@ -1985,7 +1982,7 @@ gok_main_read_keyboards_from_dir (const char *directory, GokKeyboard *keyboard)
 	/* find the locale specific keyboards */
 	langlist = (GList*) gnome_i18n_get_language_list(NULL);
 	if (langlist != NULL) {
-		gint i = 0;
+		guint i = 0;
 		guint l = g_list_length(langlist);
 		while ((i < l)) {
 			dirtemp = g_build_filename (directory, g_list_nth_data(langlist, i), NULL);
@@ -2630,7 +2627,7 @@ void gok_main_display_error (gchar* ErrorString)
 		GTK_DIALOG_DESTROY_WITH_PARENT,
 		GTK_MESSAGE_ERROR,
 		GTK_BUTTONS_CLOSE,
-		buffer);
+		"%s", buffer);
 	
 	gtk_window_set_title (GTK_WINDOW (pDialog), _("GOK Fatal Error"));
 	gtk_dialog_run (GTK_DIALOG (pDialog));
@@ -2834,7 +2831,6 @@ gok_main_check_sticky_keys (GtkWidget *widget)
 	int op_rtn, event_rtn, error_rtn;
 	Display *display = GDK_WINDOW_XDISPLAY (widget->window);
 	GtkWidget *dialog;
-	gboolean xkb_ok = FALSE;
 
 	g_assert (display);
 	if (XkbQueryExtension (display,
@@ -2845,7 +2841,6 @@ gok_main_check_sticky_keys (GtkWidget *widget)
 			XkbGetControls (display,
 					XkbControlsEnabledMask,
 					xkb);
-			xkb_ok = TRUE;
 		} 
 		if (!xkb || !(xkb->ctrls->enabled_ctrls & XkbStickyKeysMask)) {
 			gboolean sticky_is_set = FALSE;
@@ -2858,14 +2853,12 @@ gok_main_check_sticky_keys (GtkWidget *widget)
 					gok_gconf_set_bool (gconf_client, KEYBOARD_ACCESSIBILITY_ENABLE_KEY, TRUE); /* set keyboard accessibility key before setting sticky keys */
 				gok_gconf_set_bool (gconf_client, KEYBOARD_ACCESSIBILITY_STICKY_KEYS_KEY, 
 						    TRUE); /* turn on gconf key */
-				xkb_ok = TRUE;
 				sticky_is_set = TRUE;
 			}
 			else if (XkbChangeEnabledControls (display,
 						      XkbUseCoreKbd,
 						      XkbStickyKeysMask,
 						      XkbStickyKeysMask)) {
-				xkb_ok = TRUE;
 				sticky_is_set = TRUE;
 				g_message ("Sticky keys enabled.");
 			}
@@ -3015,8 +3008,6 @@ gok_main_warn (gchar *message, gboolean always, GCallback cancelfunc, GCallback 
 	if (always || gok_scanner_current_state_uses_corepointer ()) 
 	{
 		GtkWidget*	button;
-		gint         response_id;
-		gboolean 	returnCode = TRUE;
 
 		if (opt_out && okfunc) (*okfunc) ();
 
@@ -3027,7 +3018,7 @@ gok_main_warn (gchar *message, gboolean always, GCallback cancelfunc, GCallback 
 				GTK_DIALOG_DESTROY_WITH_PARENT,
 				GTK_MESSAGE_WARNING, 
 				GTK_BUTTONS_NONE,			
-				message);
+				"%s", message);
 			
 			button = gtk_button_new_from_stock(GTK_STOCK_HELP);
 			gtk_container_add (GTK_CONTAINER (GTK_DIALOG(_corepointer_warning)->action_area),
@@ -3079,8 +3070,6 @@ gok_main_check_accessibility ()
         
     if (!accessibility_on) {
 		GtkWidget*	button;
-		gint         response_id;
-		gboolean 	returnCode = TRUE;
 		
 		acd = gtk_message_dialog_new (
 			NULL, 

@@ -433,7 +433,6 @@ ApplyCase (gchar **pWord, WordPredictionCaseType caseType)
 	 * FIXME: requires a significant rework before unicode
 	 * characters can work with this framework.
 	 */
-	gunichar c;
 	int i, len;
 
 	switch (caseType) {
@@ -463,7 +462,6 @@ ApplyCase (gchar **pWord, WordPredictionCaseType caseType)
 static void
 WordCompleteApplyCase (const gchar *pWord, gchar **pPredictions, gint num)
 {
-	int i;
 	WordPredictionCaseType caseType = WORD_CASE_LOWER;
 
 	caseType = DetermineCase (pWord);

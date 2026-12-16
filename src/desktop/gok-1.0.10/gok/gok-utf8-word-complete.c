@@ -104,7 +104,6 @@ utf8_wordcomplete_open (GokWordComplete *complete, const gchar *directory)
 {
 	gchar *contents;
 	gchar **dictionary_lines = NULL;
-	gint i;
 	GError *error = NULL;
 	GokUTF8WordComplete *utf8_complete = GOK_UTF8WORDCOMPLETE (complete);
 
@@ -215,10 +214,9 @@ utf8_wordcomplete_predict_string (GokWordComplete *complete, const gchar* word, 
 {
 	gchar **word_predict_list;
 	gchar *normalized, *tmp;
-	gint  i, n, m = num_predictions;
+	gint  n;
 	GList *predictions;
 	GokUTF8WordComplete *utf8_complete = GOK_UTF8WORDCOMPLETE (complete);
-	gpointer data;
 	
 	/* validate the given values */
 	if (word == NULL || num_predictions < 1)
@@ -230,10 +228,10 @@ utf8_wordcomplete_predict_string (GokWordComplete *complete, const gchar* word, 
 	   reset the search pointers if need be */
 	if (!utf8_complete->most_recent_word || !g_str_has_prefix (word, utf8_complete->most_recent_word))
 	{
-		GList *start, *end;
+		GList *start = NULL, *end = NULL;
 		gunichar unicode_char = g_utf8_get_char (word);
 		if (utf8_complete->unicode_start_hash)
-			start = g_hash_table_lookup (utf8_complete->unicode_start_hash, (gpointer) unicode_char);
+			start = g_hash_table_lookup (utf8_complete->unicode_start_hash, GUINT_TO_POINTER (unicode_char));
 		if (start)
 		{
 			utf8_complete->start_search = start;
@@ -241,7 +239,7 @@ utf8_wordcomplete_predict_string (GokWordComplete *complete, const gchar* word, 
 		else
 			utf8_complete->start_search = utf8_complete->word_list;
 		if (utf8_complete->unicode_end_hash)
-			end = g_hash_table_lookup (utf8_complete->unicode_end_hash, (gpointer) unicode_char);
+			end = g_hash_table_lookup (utf8_complete->unicode_end_hash, GUINT_TO_POINTER (unicode_char));
 		if (end)
 		{
 			utf8_complete->end_search = end;
@@ -322,7 +320,6 @@ utf8_wordcomplete_add_new_word (GokWordComplete *complete, const gchar *word)
 static gboolean 
 utf8_wordcomplete_increment_word_frequency (GokWordComplete *complete, const gchar *word)
 {
-	WordPrediction *prediction;
 	GokUTF8WordComplete *ucomplete = GOK_UTF8WORDCOMPLETE (complete);
 	GList *node = utf8_wordcomplete_find_word (ucomplete, word);
 	if (node)
@@ -646,7 +643,7 @@ utf8_add_to_list_from_lines (GList *list, gchar **lines, gboolean read_freqs, gb
 				gsize bytes_read, bytes_written;
 				string = g_convert (string, -1, "UTF-8", "ISO-8859-1", &bytes_read, &bytes_written, &error);
 				if (error)
-					g_warning (error->message);
+					g_warning ("%s", error->message);
 			}
 			if (string)
 			{
@@ -698,13 +695,13 @@ utf8_wordcomplete_create_unicode_hash (GokUTF8WordComplete *complete)
 		{
 			/* search for previous entry, just in case locale's collation 
 			   sequence puts things in an 'unusual' order */
-			if (!g_hash_table_lookup (complete->unicode_start_hash, (gpointer) unicode_char)) 
+			if (!g_hash_table_lookup (complete->unicode_start_hash, GUINT_TO_POINTER (unicode_char))) 
 			{
-				g_hash_table_insert (complete->unicode_start_hash, (gpointer) unicode_char, next);
+				g_hash_table_insert (complete->unicode_start_hash, GUINT_TO_POINTER (unicode_char), next);
 			}
 			if (prev_char)
 			{
-				g_hash_table_insert (complete->unicode_end_hash, (gpointer) prev_char, next);
+				g_hash_table_insert (complete->unicode_end_hash, GUINT_TO_POINTER (prev_char), next);
 			}
 			prev_char = unicode_char;
 		}

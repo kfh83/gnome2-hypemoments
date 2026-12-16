@@ -103,8 +103,6 @@ gboolean gok_settingsdialog_open (gboolean bShow)
 gboolean gok_settingsdialog_show()
 {
 	gboolean bFirstShowing;
-	GtkWidget *label;
-	GtkWidget *notebook;
 	gboolean was_locked;
 
 	g_assert (m_pWindowSettings != NULL);

@@ -73,7 +73,7 @@ void
 on_window1_realize                     (GtkWidget       *widget,
                                         gpointer         user_data)
 {
-  gboolean is_dock = (gboolean) user_data;
+  gboolean is_dock = GPOINTER_TO_INT (user_data);
   GdkKeymap *map = gdk_keymap_get_default ();
 
   gok_main_center_corepointer (widget);

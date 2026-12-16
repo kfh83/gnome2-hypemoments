@@ -53,7 +53,7 @@ struct _GokButtonClass
   GtkToggleButtonClass parent_class;
 };
 
-GtkType    gok_button_get_type (void) G_GNUC_CONST;
+GType      gok_button_get_type (void);
 GtkWidget* gok_button_new_with_label (const gchar *pText, GokImagePlacementPolicy align);
 GtkWidget* gok_button_new_with_image (GtkWidget *image, GokImagePlacementPolicy align);
 void gok_button_set_image (GokButton *button, GtkImage *image);

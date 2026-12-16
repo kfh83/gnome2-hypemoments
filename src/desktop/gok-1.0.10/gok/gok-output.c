@@ -69,7 +69,7 @@ gok_output_update_predictions (GokOutput    *output,
 		case OUTPUT_KEYCODE:
 		case OUTPUT_KEYSYM:
 			prediction_list = gok_wordcomplete_process_and_predict (complete,
-										(gunichar) data,
+										GPOINTER_TO_UINT (data),
 										gok_data_get_num_predictions ());
 			part = gok_wordcomplete_get_word_part (complete);
 			if (gok_wordcomplete_validate_word (complete, part)) { 
@@ -122,7 +122,6 @@ static KeySym last_dead_key = 0;
 
 gunichar gok_output_unichar_from_keysym (KeySym keysym, guint mods)
 {
-	char *charstring;
 	if ((keysym >= 0xFF08) && (keysym < 0xFF20)) { /* X11 control codes, etc. */
 		last_dead_key = 0;
 		return (gunichar) keysym & 0x00FF; /* mask out the high bits */
@@ -201,7 +200,7 @@ GokOutput* gok_output_new_from_xml (xmlNode* pNode)
 	xmlChar* pStringAttributeValue;
 	xmlChar* pStringFlag;
 	gint typeOutput;
-	AccessibleKeySynthType flagOutput;
+	AccessibleKeySynthType flagOutput = SPI_KEY_PRESSRELEASE;
 
 	g_assert (pNode != NULL);
 		
@@ -362,15 +361,14 @@ void gok_output_send_to_system (GokOutput* pOutput, gboolean bWordCompletion)
 				unichar = gok_output_unichar_from_keysym (keysym, 
 									  gok_spy_get_modmask ());
 				if (last_dead_key && unichar) {
-					gchar *s;
-					s = gok_wordcomplete_process_unichar (gok_wordcomplete_get_default (), unichar);
+					gok_wordcomplete_process_unichar (gok_wordcomplete_get_default (), unichar);
 					gok_output_update_predictions (pOutput, 
-								       (gpointer) gok_output_unichar_postfix_from_deadkey (last_dead_key));
+								       GUINT_TO_POINTER (gok_output_unichar_postfix_from_deadkey (last_dead_key)));
 					last_dead_key = 0;
 				}
 				else if (unichar) {
 					gok_output_update_predictions (pOutput, 
-								       (gpointer) unichar);
+								       GUINT_TO_POINTER (unichar));
 				}
 			}
 		}
@@ -405,15 +403,14 @@ void gok_output_send_to_system (GokOutput* pOutput, gboolean bWordCompletion)
 				unichar = gok_output_unichar_from_keysym (keysym, 
 									  gok_spy_get_modmask ());
 				if (last_dead_key && unichar) {
-					gchar *s;
-					s = gok_wordcomplete_process_unichar (gok_wordcomplete_get_default (), unichar);
+					gok_wordcomplete_process_unichar (gok_wordcomplete_get_default (), unichar);
 					gok_output_update_predictions (pOutput, 
-								       (gpointer) gok_output_unichar_postfix_from_deadkey (last_dead_key));
+								       GUINT_TO_POINTER (gok_output_unichar_postfix_from_deadkey (last_dead_key)));
 					last_dead_key = 0;
 				}
 				else if (unichar) {
 					gok_output_update_predictions (pOutput, 
-								       (gpointer) unichar);
+								       GUINT_TO_POINTER (unichar));
 				}
 			}
 		}

@@ -388,7 +388,6 @@ void gok_modifier_update_modifier_keys (GokKeyboard* pKeyboard)
 {
 	GokKey* pKey;
 	int state;
-	gchar buffer[300];
 	
 	if (pKeyboard == NULL)
 	{

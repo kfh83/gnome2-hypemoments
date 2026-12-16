@@ -52,7 +52,7 @@ typedef struct _GokApplicationClass {
 } GokApplicationClass;
 
 /* public */
-GType      gok_application_get_type (void) G_GNUC_CONST;
+GType      gok_application_get_type (void);
 
 GtkWidget* gok_main_create_window (gboolean is_dock);
 void gok_main_set_cursor (GdkCursor *cursor);

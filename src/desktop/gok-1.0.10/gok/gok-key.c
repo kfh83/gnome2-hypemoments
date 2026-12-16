@@ -58,14 +58,16 @@ gint m_Group = 0; /* FIXME: statics are bad */
 
 #undef GOK_UTF8_DEBUG
 
+#ifdef GOK_UTF8_DEBUG
 static void 
 gok_key_print_utf8_debug (gchar *buf)
 {
       gchar *cp = buf;
       gunichar next_char;
-      while ((next_char = g_utf8_get_char_validated (cp, -1)) >= 0) 
+      while ((next_char = g_utf8_get_char_validated (cp, -1)) != (gunichar)-1 &&
+	     next_char != (gunichar)-2) 
       {
-	  fprintf (stderr, "[%x]", (unsigned long) next_char);
+	  fprintf (stderr, "[%lx]", (unsigned long) next_char);
 	  if (next_char == 0) 
 	  {
 	      fprintf (stderr, "\t");
@@ -82,6 +84,7 @@ gok_key_print_utf8_debug (gchar *buf)
       }
       fprintf (stderr, "\n");
 }
+#endif
 
 /* returned string must be freed */
 static gchar *
@@ -323,8 +326,6 @@ static unsigned int _numlock_mask = 0xFFFF;
 unsigned int
 gok_key_get_numlock_mask (Display *display)
 {
-	struct gok_modifier_keymask *m;
-
 	if (_numlock_mask == 0xFFFF) {
 		_numlock_mask = XkbKeysymToModifiers (display, XK_Num_Lock);
 	}
@@ -335,10 +336,10 @@ gok_key_get_numlock_mask (Display *display)
 int
 gok_key_get_xkb_type_index (XkbDescPtr xkb, KeyCode keycode, guint group)
 {
-	int num_groups = XkbKeyNumGroups (xkb, keycode);
-	int index;
+	guint num_groups;
 	if (!xkb) 
 	        return 1;
+	num_groups = XkbKeyNumGroups (xkb, keycode);
 	if (group >= num_groups) 
 		group = XkbOutOfRangeGroupNumber (XkbKeyGroupInfo (xkb, keycode));
 	return xkb->map->key_sym_map[keycode].kt_index[group];
@@ -425,9 +426,8 @@ static gchar *
 gok_key_label_from_keycode (KeyCode keycode, Display *display, guint level, guint group)
 {
   char buf[20];
-  int extra_rtn, nbytes, state = 0;
+  int extra_rtn, nbytes;
   KeySym keysym = 0;
-  XkbStateRec xkb_state;
   long ucs;
   gunichar unichar;
 
@@ -508,7 +508,6 @@ gok_key_modifier_for_keycode (Display *display, XkbDescPtr xkb, int keycode)
 	guint group = gok_key_get_effective_group ();
 	gint type = gok_key_get_xkb_type_index (xkb, keycode, group);
 	guint modmask = 0;	
-	GokModifier *modifier;
         /* FIXME: assumes modifier bindings don't depend on current modmask! */
 	gint level = gok_key_level_for_type (display, gok_keyboard_get_xkb_desc (), type, &modmask);
 	KeySym keysym = XkbKeycodeToKeysym (display, (KeyCode) keycode, 
@@ -564,13 +563,11 @@ gok_key_from_xkb_key (GokKey *prevKey, GokKeyboard *pKeyboard, Display *display,
 {
   GokKey *pKey;
   gchar *label;
-  gchar name[XkbKeyNameLength + 1];
   gchar keycode_name[8];
   int keycode;
   XkbBoundsRec *pBounds;
-  int width, height, len;
+  int len;
   gboolean is_modifier = FALSE;
-  unsigned int numlock_mask;
   int group, level;
 
   pKey = gok_key_new (prevKey, NULL, pKeyboard);
@@ -830,11 +827,6 @@ gboolean gok_key_initialize (GokKey* pKey, xmlNode* pNode)
 	xmlNode* pNodeWrapperChild;
 	GokOutput* pNewOutput;
 	GokOutput* pOutputTemp;
-	gboolean settings_locked;
-	guint modmask =  
-		SPI_KEYMASK_SHIFT | SPI_KEYMASK_SHIFTLOCK | SPI_KEYMASK_ALT | 
-		SPI_KEYMASK_CONTROL | SPI_KEYMASK_MOD1 | SPI_KEYMASK_MOD2 | SPI_KEYMASK_MOD3 | SPI_KEYMASK_MOD4 |
-		SPI_KEYMASK_MOD5; /* ASSUMPTION: this includes numlock mask */
 	
 	g_assert (pKey != NULL);
 	g_assert (pNode != NULL);
@@ -1283,7 +1275,6 @@ GokKeyLabel* gok_keylabel_new (GokKey* pKey, gchar* pLabelText, guint level, gui
 
 	if (pLabelText != NULL)
 	{
-	        int len = strlen (pLabelText);
 		pNewLabel->Text = g_strdup (pLabelText);
 	}
 	
@@ -1524,11 +1515,11 @@ gok_key_get_image (GokKey* pKey)
 GtkWidget *
 gok_key_status_image (GokKey *key) 
 {
-	GokUIState state = key->ComponentState;
 	GtkWidget *image = NULL;
 	gchar *icon_name, *file;
 
 #if STATUS_IMAGES
+	GokUIState state = key->ComponentState;
 	if (state.latched) {
 		icon_name = "latched.png";
 	}
@@ -1614,10 +1605,7 @@ gok_key_create_image_widget (GokKey* pKey)
 gchar* gok_key_get_label (GokKey* pKey)
 {
 	gchar* pTextReturned;
-	gchar* pToken;
-	gchar buffer[150];
 	GokKeyLabel* pKeyLabel;
-	gboolean bFoundLabel;
 	int  type = XkbAlphabeticIndex, keycode;
 	guint level;
 	guint group = gok_key_get_effective_group ();
@@ -1680,7 +1668,6 @@ gchar* gok_key_get_label (GokKey* pKey)
 	}
 	
 	/* find the correct label text for the current level and group */
-	bFoundLabel = FALSE;
 	pKeyLabel = pKey->pLabel;
 	while (pKeyLabel != NULL)
 	{
@@ -1953,9 +1940,9 @@ gok_key_update_toggle_state (GokKey *pKey)
 int gok_key_calculate_font_size (GokKey* pKey, gboolean bWidth, gboolean bHeight)
 {
 	/* TODO: account for any icons/images on this key! */
-	gint sizeFontWidth;
+	gint sizeFontWidth = GOK_MIN_FONT_SIZE;
 	gint sizeFontHeight;
-	gint sizeFontReturned;
+	gint sizeFontReturned = GOK_MIN_FONT_SIZE;
 	gint sizeTemp;
 	gint widthCell;
 	gint widthTrial;
@@ -2171,9 +2158,10 @@ void gok_key_set_font_size (GokKey* pKey, gint Size)
 **/
 gboolean gok_key_make_html_safe (gchar* pString, gchar* pSafeString, gint SafeStringLength)
 {
-	gint i1, i2;
+	gsize i1, len = strlen (pString);
+	gint i2;
 	
-	for (i1 = 0, i2 = 0; i1 < strlen (pString); i1++)
+	for (i1 = 0, i2 = 0; i1 < len; i1++)
 	{
 		if (pString[i1] == '<')
 		{

@@ -30,7 +30,6 @@
 */
 static const size_t char_size = sizeof(char);
 static const size_t short_size = sizeof(short);
-static const size_t float_size = sizeof(float);
 
 
 /*
@@ -42,7 +41,7 @@ struct Command_Edge_Struct {
 };
 
 
-const Boolean command_edge_equals(const Object edge_1, const Object edge_2)
+Boolean command_edge_equals(const Object edge_1, const Object edge_2)
 {
   return (command_vertex_equals(command_edge_get_next_vertex((Command_Edge)edge_1),
 				command_edge_get_next_vertex((Command_Edge)edge_2)));
@@ -75,12 +74,12 @@ void command_edge_set_edge_data(const Command_Edge edge, const Command_Edge_Data
   edge->_edge_data = edge_data;
 }
 
-const Command_Edge_Data command_edge_get_edge_data(const Command_Edge edge)
+Command_Edge_Data command_edge_get_edge_data(const Command_Edge edge)
 {
   return edge->_edge_data;
 }
 
-const Command_Vertex command_edge_get_next_vertex(const Command_Edge edge)
+Command_Vertex command_edge_get_next_vertex(const Command_Edge edge)
 {
   return edge->_next_vertex;
 }

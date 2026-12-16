@@ -34,7 +34,7 @@
 
 /* Private functions */
 static void gok_data_set_name_accessmethod_internal (const char* Name);
-static const GokComposeType gok_data_compose_type_from_string (const gchar *s);
+static GokComposeType gok_data_compose_type_from_string (const gchar *s);
 
 /* pointer to the first GokData setting */
 static GokSetting* m_pSettingFirst;
@@ -240,15 +240,17 @@ gboolean gok_data_read_settings (void)
         gok_gconf_get_string (gconf_client, GOK_GCONF_AUX_DICTS, 
 			         &m_AuxDicts);
 
-	gok_gconf_get_string (gconf_client, GOK_GCONF_DOCK_TYPE,
-			      &a_gchar);
-        m_eDockType = gok_data_dock_type_from_string (a_gchar);
-	g_free (a_gchar);
+	if (gok_gconf_get_string (gconf_client, GOK_GCONF_DOCK_TYPE,
+				  &a_gchar)) {
+	    m_eDockType = gok_data_dock_type_from_string (a_gchar);
+	    g_free (a_gchar);
+	}
 
-	gok_gconf_get_string (gconf_client, GOK_GCONF_COMPOSE_KBD_TYPE,
-			      &a_gchar);
-        compose_keyboard_type = gok_data_compose_type_from_string (a_gchar);
-	g_free (a_gchar);
+	if (gok_gconf_get_string (gconf_client, GOK_GCONF_COMPOSE_KBD_TYPE,
+				  &a_gchar)) {
+	    compose_keyboard_type = gok_data_compose_type_from_string (a_gchar);
+	    g_free (a_gchar);
+	}
 
 	/* Read in settings for individual access methods */
 	access_method_dirs
@@ -293,8 +295,9 @@ gboolean gok_data_read_settings (void)
 			a_gconfvalue = gconf_entry_get_value (a_gconfentry);
 
 			/* Check if it is an int or a string */
-			if ((a_gconfvalue->type != GCONF_VALUE_INT) 
-			    && (a_gconfvalue->type != GCONF_VALUE_STRING))
+			if ((a_gconfvalue == NULL)
+			    || ((a_gconfvalue->type != GCONF_VALUE_INT)
+				&& (a_gconfvalue->type != GCONF_VALUE_STRING)))
 			{
 			    gok_log_x ("*** Error: Key %s is not an int or a string",
 				       gconf_entry_get_key (a_gconfentry));
@@ -466,7 +469,6 @@ gok_data_fill_setting_values (gint settingValue, gchar *settingValueString, gint
 gboolean gok_data_get_setting (gchar* NameAccessMethod, gchar* NameSetting, gint* Value, gchar** ValueString)
 {
 	gchar* pPlus;
-	gint count;
 	GokSetting* pSetting;
 	gchar *FirstNameSetting;
 
@@ -1265,7 +1267,7 @@ gok_data_compose_keyboard_type_string (GokComposeType type)
     }
 }
 
-static const GokComposeType
+static GokComposeType
 gok_data_compose_type_from_string (const gchar *s)
 {
 	if (!strcmp ("xkb", s)) return GOK_COMPOSE_XKB;

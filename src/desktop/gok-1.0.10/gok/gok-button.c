@@ -32,45 +32,14 @@
 #include <stdio.h>
 #include <gnome.h>
 
-static void gok_button_class_init    (GokButtonClass *klass);
-static void gok_button_init          (GokButton      *gok_button);
 static gboolean gok_button_expose    (GtkWidget      *widget, GdkEventExpose *expose);
 GokKey* gok_button_find_key (GtkWidget* pWidget);
-
-static GtkToggleButtonClass *parent_class = NULL;
 
 void gok_input_detach_corepointer (void);
 
 /* TODO: make image/text relationship (i.e. image on left, label on right) configurable */
 
-/**
-* gok_button_get_type
-*
-* returns: the gok button type
-**/
-GtkType
-gok_button_get_type ()
-{
-  static GtkType GokButtonType = 0;
- if (!GokButtonType)
-    {
-      static const GtkTypeInfo GokButtonInfo =
-      {
-	"GokButton",
-	sizeof (GokButton),
-	sizeof (GokButtonClass),
-	(GtkClassInitFunc) gok_button_class_init,
-	(GtkObjectInitFunc) gok_button_init,
-	NULL,
-     NULL,
-	(GtkClassInitFunc) NULL,
-      };
-
-      GokButtonType = gtk_type_unique (GTK_TYPE_TOGGLE_BUTTON, &GokButtonInfo);
-    }
-
-  return GokButtonType;
-}
+G_DEFINE_TYPE (GokButton, gok_button, GTK_TYPE_TOGGLE_BUTTON)
 
 /**
 * gok_button_class_init
@@ -82,7 +51,6 @@ gok_button_class_init (GokButtonClass *klass)
 {
 	GtkWidgetClass   *widget_class;
 	widget_class   = (GtkWidgetClass*)   klass;
-	parent_class = g_type_class_peek_parent (klass);
 	widget_class->expose_event = gok_button_expose;
 }
 
@@ -316,13 +284,13 @@ gok_button_expose (GtkWidget      *widget,
 		   GdkEventExpose *event)
 {
  	gboolean retval = 
-		(* GTK_WIDGET_CLASS (parent_class)->expose_event) (widget, event);
+		(* GTK_WIDGET_CLASS (gok_button_parent_class)->expose_event) (widget, event);
 	
 	if (GTK_WIDGET_DRAWABLE (widget) && GOK_BUTTON (widget)->pImage) {
 		if (GOK_BUTTON (widget)->indicator_type != NULL) {
 			GtkWidget *image = GOK_BUTTON (widget)->pImage;
 			GdkRectangle rect;
-			gint indicator_size = 13, indicator_spacing = 2;
+			gint indicator_size = 13;
 			/* TODO: must get this from something other than a GtkToggleButton
 			   gtk_widget_style_get (image, "indicator_size", &indicator_size, 
 			   "indicator_spacing", &indicator_spacing, NULL);

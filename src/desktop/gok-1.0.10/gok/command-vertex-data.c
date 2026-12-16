@@ -59,7 +59,7 @@ static void extract_command(char *line, char **command_info);
 static char *find_next_space(const char *string);
 
 
-const Boolean command_vertex_data_equals(const Object data_1, const Object data_2)
+Boolean command_vertex_data_equals(const Object data_1, const Object data_2)
 {
   return (string_equals(command_vertex_data_get_keyboard_id((Command_Vertex_Data)data_1),
 			command_vertex_data_get_keyboard_id((Command_Vertex_Data)data_2)) &&

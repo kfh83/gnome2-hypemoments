@@ -52,7 +52,7 @@ typedef struct Arraylist_Struct *Arraylist;
   function declarations
 */
 void arraylist_free(const Arraylist list);
-Arraylist arraylist_create(const Boolean (*equals)(const Object object_1, const Object object_2));
+Arraylist arraylist_create(Boolean (*equals)(const Object object_1, const Object object_2));
 Boolean arraylist_add(const Arraylist list, Object object);
 Boolean arraylist_remove(const Arraylist list, const Object object);
 Boolean arraylist_contains(const Arraylist list, const Object object);
@@ -61,7 +61,7 @@ Boolean arraylist_is_empty(const Arraylist list);
 int arraylist_size(const Arraylist list);
 Object arraylist_get(const Arraylist list, const int index);
 void arraylist_clear(const Arraylist list);
-void arraylist_sort(const Arraylist list, const int (*compare)(const Object object_1, const Object object_2));
+void arraylist_sort(const Arraylist list, int (*compare)(const void *object_1, const void *object_2));
 
 
 #endif /* __defined_arraylist_h */

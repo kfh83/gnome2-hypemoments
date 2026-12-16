@@ -72,14 +72,14 @@ gok_composer_validate (gchar *keyboard_name, Accessible *accessible)
 	/* TODO: find the edit keys and make them insensitive if the accessible isn't editable */
 	gboolean is_editable = Accessible_isEditableText (accessible);
 
-	if (!Accessible_isEditableText (accessible)) {
+	if (!is_editable) {
 		GokKey *key = keyboard->pKeyFirst;
 
 		while (key != NULL)
 		{
 			if (key->Type == KEYTYPE_EDIT)
 			{
-				key->Style == KEYSTYLE_INSENSITIVE;
+				key->Style = KEYSTYLE_INSENSITIVE;
 			}
 			key = key->pKeyNext;
 		}
@@ -236,7 +236,7 @@ gboolean gok_composer_branch_textAction (GokKeyboard* pKeyboard, GokKey* pKey)
 	}
 
 	currentCaretPos = AccessibleText_getCaretOffset( paccessibleText );
-	fprintf (stderr, "starting caret position is %d\n", currentCaretPos);
+	fprintf (stderr, "starting caret position is %ld\n", currentCaretPos);
 	if (currentCaretPos < 0)
 	{
 		currentCaretPos = 0;
@@ -322,6 +322,8 @@ gboolean gok_composer_branch_textAction (GokKeyboard* pKeyboard, GokKey* pKey)
 				      AccessibleEditableText_pasteText ( peditableText, 
 									 currentCaretPos ));
 			break;
+		default:
+			break;
 		}
 		break;
 	case KEYTYPE_TOGGLESELECT:
@@ -359,7 +361,7 @@ gboolean gok_composer_branch_textAction (GokKeyboard* pKeyboard, GokKey* pKey)
 			currentCaretPos = rangeEnd;
 		returncode = AccessibleText_setCaretOffset (paccessibleText,
 							    currentCaretPos);
-		fprintf (stderr, "setting caret position to %d\n", currentCaretPos);
+		fprintf (stderr, "setting caret position to %ld\n", currentCaretPos);
 	}
 	if ((command->type == TEXT_COMMAND_SELECT) || (select_mode == TRUE)) {
 		if (command->type == TEXT_COMMAND_SELECT) {

@@ -1047,15 +1047,13 @@ gboolean gok_editor_validate_keyboard (GokKeyboard* pKeyboard)
 void gok_editor_message_filename_bad (gchar* Filename)
 {
 	GtkWidget* pDialog;
-	gchar buffer[101];
-
-	sprintf (buffer, _("This is not a valid keyboard filename:\n%s"), Filename);
 
 	pDialog = gtk_message_dialog_new (GTK_WINDOW(m_pWindowEditor),
 				GTK_DIALOG_DESTROY_WITH_PARENT,
 				GTK_MESSAGE_ERROR,
 				GTK_BUTTONS_CLOSE,
-				_(buffer));
+				_("This is not a valid keyboard filename:\n%s"),
+				Filename);
 
 	gtk_window_set_title (GTK_WINDOW (pDialog), _("Keyboard Filename Invalid"));
 	gtk_dialog_run (GTK_DIALOG (pDialog));

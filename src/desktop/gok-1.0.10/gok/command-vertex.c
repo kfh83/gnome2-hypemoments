@@ -43,11 +43,11 @@ struct Command_Vertex_Struct {
 /*
   private function declarations
 */
-static const int command_edge_weight_sort(const Object edge_1, const Object edge_2);
+static int command_edge_weight_sort(const void *edge_1, const void *edge_2);
 static void remove_outbound_edges(const Command_Vertex vertex);
 
 
-const Boolean command_vertex_equals(const Object vertex_1, const Object vertex_2)
+Boolean command_vertex_equals(const Object vertex_1, const Object vertex_2)
 {
   return command_vertex_data_equals(command_vertex_get_vertex_data((Command_Vertex)vertex_1),
 				    command_vertex_get_vertex_data((Command_Vertex)vertex_2));
@@ -98,7 +98,7 @@ void command_vertex_set_vertex_data(const Command_Vertex vertex, const Command_V
   vertex->_vertex_data = vertex_data;
 }
 
-const Command_Vertex_Data command_vertex_get_vertex_data(const Command_Vertex vertex)
+Command_Vertex_Data command_vertex_get_vertex_data(const Command_Vertex vertex)
 {
   return vertex->_vertex_data;
 }
@@ -108,18 +108,18 @@ void command_vertex_sort_by_stat(Command_Vertex vertex)
   arraylist_sort(command_vertex_get_edges(vertex), command_edge_weight_sort);
 }
 
-static const int command_edge_weight_sort(const Object edge_1, const Object edge_2)
+static int command_edge_weight_sort(const void *edge_1, const void *edge_2)
 {
   float edge_weight_1;
   float edge_weight_2;
 
-  edge_weight_1 = command_edge_data_get_weight(command_edge_get_edge_data((Object)*(int*)edge_1));
-  edge_weight_2 = command_edge_data_get_weight(command_edge_get_edge_data((Object)*(int*)edge_2));
+  edge_weight_1 = command_edge_data_get_weight(command_edge_get_edge_data(*(const Command_Edge *)edge_1));
+  edge_weight_2 = command_edge_data_get_weight(command_edge_get_edge_data(*(const Command_Edge *)edge_2));
 
   return (int)(edge_weight_2 - edge_weight_1);
 }
 
-const Command_Edge command_vertex_get_edge(const Command_Vertex vertex, const Command_Edge edge)
+Command_Edge command_vertex_get_edge(const Command_Vertex vertex, const Command_Edge edge)
 {
   Arraylist edges_list = command_vertex_get_edges(vertex);
   int index = arraylist_index_of(edges_list, edge);
@@ -166,7 +166,7 @@ void command_vertex_add_edge(const Command_Vertex vertex, const Command_Edge edg
     }
 }
 
-const Arraylist command_vertex_get_edges(const Command_Vertex vertex)
+Arraylist command_vertex_get_edges(const Command_Vertex vertex)
 {
   return vertex->_outbound_edges;
 }

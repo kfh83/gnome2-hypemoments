@@ -638,13 +638,13 @@ void gok_page_feedbacks_button_clicked_delete ()
 	g_assert (pComboEntry != NULL);
 	pNameFeedback = gtk_entry_get_text (GTK_ENTRY(pComboEntry));
 
-	sprintf (buffer, _("Do you wish to delete this feedback (%s)?"), pNameFeedback);
+	g_snprintf (buffer, sizeof (buffer), _("Do you wish to delete this feedback (%s)?"), pNameFeedback);
 
 	pDialog = gtk_message_dialog_new ((GtkWindow*)gok_settingsdialog_get_window(),
 			GTK_DIALOG_DESTROY_WITH_PARENT,
 			GTK_MESSAGE_QUESTION,
 			GTK_BUTTONS_YES_NO,
-			buffer);
+			"%s", buffer);
 	
 	gtk_window_set_title (GTK_WINDOW (pDialog), _("GOK Delete Feedback"));
 	result = gtk_dialog_run (GTK_DIALOG (pDialog));

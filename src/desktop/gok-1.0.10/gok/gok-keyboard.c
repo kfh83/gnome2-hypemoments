@@ -111,8 +111,6 @@ static int       *m_SectionColStart;
 static int        m_MinSectionTop = G_MAXINT;
 static int        m_MinSectionLeft = G_MAXINT;
 
-static GokKeyboard *_core_compose_keyboard;
-
 /* private prototypes */
 static gboolean gok_keyboard_focus_object (Accessible *accessible);
 static gboolean gok_keyboard_branch_gui_selectaction (GokKeyboard *keyboard, AccessibleNode *node, gint action_ndx);
@@ -290,19 +288,6 @@ gok_keyboard_get_section_row (gint i)
 }
 
 static gint
-gok_keyboard_section_row_columns (XkbGeometryPtr pGeom, XkbRowPtr rowp)
-{
-	int i, ncols = 0;
-	for (i = 0; i < rowp->num_keys; i++) {
-		XkbBoundsRec *pBounds;
-		pBounds = &pGeom->shapes[rowp->keys[i].shape_ndx].bounds;
-		ncols += MAX (1, (pBounds->x2 - pBounds->x1)/
-			      (pBounds->y2 - pBounds->y1));
-	}
-	return ncols;
-}
-
-static gint
 gok_keyboard_get_section_column (gint i)
 {
 	int retval;
@@ -369,12 +354,12 @@ gok_keyboard_xkb_geom_sections_init (XkbSectionPtr sections, int n_sections)
 		    int startRow = m_SectionRowStart[n];
 		    int endRow = startRow + sections[n].num_rows;
 		    if ((n != i) &&
-			((startRow >= m_SectionRowStart[i]) &&
-			 (startRow < m_SectionRowStart[i] 
-			  + sections[i].num_rows)) ||
-			((endRow >= m_SectionRowStart[i]) &&
-			 (endRow < m_SectionRowStart[i]
-			  + sections[i].num_rows))) {
+			(((startRow >= m_SectionRowStart[i]) &&
+			  (startRow < m_SectionRowStart[i] 
+			   + sections[i].num_rows)) ||
+			 ((endRow >= m_SectionRowStart[i]) &&
+			  (endRow < m_SectionRowStart[i]
+			   + sections[i].num_rows)))) {
 			if (m_SectionRowStart[n] > m_SectionRowStart[i]) {
 			    ++m_SectionRowStart[n];
 			}
@@ -388,8 +373,7 @@ static void
 gok_keyboard_add_compose_aux_keys (GokKeyboard *keyboard)
 {
     GokKey *pKey, *pKeyLast = keyboard->pKeyFirst;
-    gint row, firstrow, lastrow;
-    gint col;
+    gint row, firstrow;
     gboolean use_column = TRUE;
 
     g_assert (keyboard);
@@ -417,7 +401,6 @@ gok_keyboard_add_compose_aux_keys (GokKeyboard *keyboard)
 	keyboard->NumberRows++;
 	row = keyboard->NumberRows;
     }
-    lastrow = keyboard->NumberRows;
 
     /* back key must be first, for keyboards which will be laid out again */
     pKey = gok_key_new (NULL, keyboard->pKeyFirst, keyboard);
@@ -825,7 +808,6 @@ GokKeyboard*
 gok_keyboard_get_alpha ()
 {
 	GokKeyboard *pKeyboard;
-	GokKey *pKey;
 	gok_log_enter();
 	pKeyboard = gok_keyboard_compose_create (ALPHA_KEYBOARD, KEYBOARD_LAYOUT_NORMAL);
 	/* The third string is not used in the C locale but corresponds to a shift
@@ -909,7 +891,6 @@ gok_keyboard_get_alpha_by_frequency ()
 	 *   instead of in the order in which they are added
 	 */
 	GokKeyboard *pKeyboard;
-	GokKey *pKey;
 	gok_log_enter();
 	pKeyboard = gok_keyboard_compose_create (FREQ_KEYBOARD, KEYBOARD_LAYOUT_UPPERL);
 
@@ -1604,7 +1585,6 @@ gchar* gok_keyboard_get_name (GokKeyboard* pKeyboard)
 **/
 void gok_keyboard_calculate_font_size (GokKeyboard* pKeyboard)
 {
-	GokKeyboard* pKeyboardTemp;
 	GokKey* pKey;
 	gint sizeFont;
 
@@ -1878,7 +1858,6 @@ gok_keyboard_unpaint_pointer (GokKeyboard *pKeyboard, GtkWidget *pWindowMain)
 gboolean gok_keyboard_display (GokKeyboard* pKeyboard, GokKeyboard* pKeyboardCurrent, GtkWidget* pWindowMain, gboolean CallbackScanner)
 {
 	gchar* titleWindow;
-	GtkWidget* pFixedContainer;
 	GtkWidget* pNewButton;
 	GokKey* pKey;
 	gint heightWindow;
@@ -1897,8 +1876,6 @@ gboolean gok_keyboard_display (GokKeyboard* pKeyboard, GokKeyboard* pKeyboardCur
 	gint borderHeight = 0;
 	GdkRectangle rectFrame;
 	GdkRectangle rectTemp;
-	GokButton* pGokButton;
-	GtkButton* pButton;
 	gboolean bKeySizeChanged = FALSE;
 	gboolean expand = FALSE;
 
@@ -1923,9 +1900,6 @@ gboolean gok_keyboard_display (GokKeyboard* pKeyboard, GokKeyboard* pKeyboardCur
 	titleWindow = g_strconcat (_("GOK - "), pKeyboard->Name, NULL);
 	gtk_window_set_title (GTK_WINDOW(pWindowMain), titleWindow);
 	g_free (titleWindow);
-	
-	/* get the "fixed container" that holds the buttons */
-	pFixedContainer = GTK_BIN(pWindowMain)->child;
 	
 	if ((gok_data_get_dock_type () != GOK_DOCK_NONE) && gok_data_get_expand ()) {
 		borderWidth = GOK_KEYBOARD_DOCK_BORDERPIX;
@@ -3007,9 +2981,12 @@ gok_keyboard_do_leaf_action (Accessible *parent)
 	if (Accessible_isAction (child))
 	{
 	    AccessibleAction *action = Accessible_getAction (child);
-	    gchar *action_name = AccessibleAction_getName (action, 0);
 	    gboolean retval;
+#if defined(ENABLE_LOGGING_NORMAL)
+	    gchar *action_name = AccessibleAction_getName (action, 0);
 	    gok_log ("invoking action %s", action_name);
+	    SPI_freeString (action_name);
+#endif
 	    retval = AccessibleAction_doAction (action, 0);
 	    AccessibleAction_unref (action);
 	    Accessible_unref (child);
@@ -3109,7 +3086,6 @@ gok_keyboard_branch_or_invoke_actions (GokKeyboard *keyboard, AccessibleNode *no
 {
     gboolean retval = FALSE;
     AccessibleAction *action;
-    gchar *action_name;
 
     g_assert (keyboard);
     g_assert (node);
@@ -3121,8 +3097,13 @@ gok_keyboard_branch_or_invoke_actions (GokKeyboard *keyboard, AccessibleNode *no
 	if (keyboard && (keyboard->search_type == GOK_SPY_SEARCH_ACTIONABLE))
 	{
 	    gok_keyboard_grab_focus_if_button (keyboard, node);
-	    action_name = AccessibleAction_getName (action, action_ndx);
-	    gok_log ("invoking action %s", action_name);
+#if defined(ENABLE_LOGGING_NORMAL)
+	    {
+		gchar *action_name = AccessibleAction_getName (action, action_ndx);
+		gok_log ("invoking action %s", action_name);
+		SPI_freeString (action_name);
+	    }
+#endif
 	    retval = AccessibleAction_doAction (action, action_ndx);
 	}
 	else if ( gok_keyboard_has_multi_useful_actions (node->paccessible, action) ||
@@ -3137,8 +3118,13 @@ gok_keyboard_branch_or_invoke_actions (GokKeyboard *keyboard, AccessibleNode *no
 	else
 	{
 	    gok_keyboard_grab_focus_if_button (keyboard, node);
-	    action_name = AccessibleAction_getName (action, action_ndx);
-	    gok_log ("invoking action %s", action_name);
+#if defined(ENABLE_LOGGING_NORMAL)
+	    {
+		gchar *action_name = AccessibleAction_getName (action, action_ndx);
+		gok_log ("invoking action %s", action_name);
+		SPI_freeString (action_name);
+	    }
+#endif
 	    retval = AccessibleAction_doAction (action, action_ndx);
 	}
 	AccessibleAction_unref (action);
@@ -3157,12 +3143,9 @@ gok_keyboard_branch_or_invoke_actions (GokKeyboard *keyboard, AccessibleNode *no
 gboolean 
 gok_keyboard_branch_gui_actions (GokKeyboard *keyboard, AccessibleNode* node, gint action_ndx)
 {
-	AccessibleAction* paaction, *child_action;
 	Accessible* parent = NULL;
 	AccessibleStateSet *stateset = NULL;
-	gint i = 0;
 	gboolean branched = FALSE;
-	paaction = NULL;
 		
 	gok_log_enter();
 
@@ -3223,7 +3206,6 @@ gok_keyboard_branch_gui_actions (GokKeyboard *keyboard, AccessibleNode* node, gi
 gboolean 
 gok_keyboard_branch_gui_valuator (AccessibleNode* node)
 {
-	AccessibleValue* value;
 	AccessibleComponent *component;
 	GokKeyboard *valuator_kbd;
 	gok_log_enter();
@@ -3645,7 +3627,6 @@ gok_keyboard_follow_link (GokKey *key)
 		if (hypertext) {
 			Accessible *target = NULL;
 			AccessibleAction *action = NULL;
-			gboolean is_action = FALSE;
 			if (node->link >= 0) {
 				link = AccessibleHypertext_getLink (hypertext, node->link);
 			}
@@ -3786,7 +3767,7 @@ gok_keyboard_about (GokKey *pKey)
 	gtk_widget_show_all (hbox);
 		
 	if (pixbuf)
-		gdk_pixbuf_unref (pixbuf);
+		g_object_unref (pixbuf);
 			
 	gtk_window_set_wmclass (GTK_WINDOW (about), "gok", "GOK");
 	gtk_window_set_screen (GTK_WINDOW (about),
@@ -3816,8 +3797,6 @@ void
 gok_keyboard_dock (GokKey *pKey) 
 {
 	GokKeyboardDirection dir = GOK_DIRECTION_NONE;
-	GokDockType old_type = gok_data_get_dock_type ();
-	gint top = 0, bottom = 0;
 
 	if (pKey && pKey->pGeneral) 
 		dir = *(GokKeyboardDirection *) pKey->pGeneral;
@@ -4053,9 +4032,6 @@ GokKey* gok_keyboard_output_selectedkey (void)
 GokKey* gok_keyboard_output_key(GokKeyboard *keyboard, GokKey* pKey)
 {
 	GokOutput    delim_output;
-	GokKeyboard* pPredictedKeyboard;
-	GokKeyboard* pKeyboardTemp;
-	GokKey* pKeyTemp;
 	const gchar *str;
 	
 	gok_log_enter();
@@ -4200,7 +4176,7 @@ GokKey* gok_keyboard_output_key(GokKeyboard *keyboard, GokKey* pKey)
 							   gok_wordcomplete_get_default ()), 
 						   FALSE);
 			
-			if (str = gok_wordcomplete_get_delimiter (gok_wordcomplete_get_default ()))
+			if ((str = gok_wordcomplete_get_delimiter (gok_wordcomplete_get_default ())) != NULL)
 			{
 				if (strlen (str)) {
 					delim_output.Type = OUTPUT_KEYSTRING;
@@ -4483,6 +4459,7 @@ gboolean gok_keyboard_validate_dynamic_keys (Accessible* pAccessibleForeground)
 	gok_log_enter();
 
 	pKeyboard = gok_main_get_current_keyboard();
+	ui_flags.value = 0;
 	keyboard_ui_flags.value = pKeyboard->flags.value; /* safer than initializing to 0 */
     
 	/* are there any dynamic keys, or keys that branch to a dynamic keyboard */
@@ -4722,7 +4699,6 @@ GokKey *
 gok_keyboard_find_key_at (GokKeyboard *pKeyboard, gint x, gint y, GokKey *prev)
 {
 	GokKey *pKey = NULL;
-	gint row, col, n_rows, n_cols;
 
 	if (prev && gok_key_contains_point (prev, x, y)) {
 		return prev;
@@ -4810,7 +4786,6 @@ gok_keyboard_set_predictions (GokKeyboard *pKeyboard, gchar **list, gchar *add_w
 {
 	GokKey* pKey;
 	gint count;
-	gint length;
 	gboolean add_word_pending = add_word && (g_utf8_strlen (add_word, -1) > 2);
 	int i;
 

@@ -29,9 +29,9 @@
 extern "C" {
 #endif /* __cplusplus */
 
-gboolean gok_keyslotter_on (gboolean bOnOff, int keytype);
-void gok_keyslotter_change_number_predictions (int Number, int keytype);
-gboolean gok_keyslotter_add_prediction_keys (GokKeyboard* pKeyboard, int keytype);
+gboolean gok_keyslotter_on (gboolean bOnOff, GokKeyActionType keytype);
+void gok_keyslotter_change_number_predictions (int Number, GokKeyActionType keytype);
+gboolean gok_keyslotter_add_prediction_keys (GokKeyboard* pKeyboard, GokKeyActionType keytype);
 
 
 #ifdef __cplusplus

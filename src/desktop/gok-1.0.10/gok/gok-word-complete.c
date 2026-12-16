@@ -432,7 +432,7 @@ static gboolean
 gok_wordcomplete_unichar_is_combine (GokWordComplete *complete, gunichar letter)
 {
 	GUnicodeType utype = g_unichar_type (letter);
-	return (utype == G_UNICODE_COMBINING_MARK || utype == G_UNICODE_NON_SPACING_MARK);
+	return (utype == G_UNICODE_SPACING_MARK || utype == G_UNICODE_NON_SPACING_MARK);
 }
 
 static gboolean 
@@ -511,7 +511,7 @@ gok_wordcomplete_compose (GokWordComplete *complete, gunichar combining_letter, 
 	 * We will convert these into their equivalent unicode combining forms, and then use
 	 * utf8 normalization routines to convert them into their composed forms.
 	 */
-	if (combining_letter >= 0xa8 && combining_letter <= 0xb8 || combining_letter == 0x05e) 
+	if ((combining_letter >= 0xa8 && combining_letter <= 0xb8) || combining_letter == 0x05e) 
 	{
 		switch (combining_letter)
 		{
@@ -562,7 +562,7 @@ gok_wordcomplete_compose_push (GokWordComplete *complete, gunichar combining_let
 static gunichar
 gok_wordcomplete_last_combine (GokWordComplete *complete, gunichar combining_letter)
 {
-	gunichar last_letter = 0, letter = 0;
+	gunichar letter = 0;
 	gchar *word = gok_wordcomplete_get_word_part (complete);
 	if (word)
 	{
@@ -669,8 +669,7 @@ gok_wordcomplete_real_unichar_get_category (GokWordComplete *complete, gunichar 
 static gchar *
 gok_wordcomplete_real_process_unichar (GokWordComplete *complete, gunichar letter)
 {
-	gchar *prefix = NULL, *tmpstring = NULL;
-	gchar utf8char[7];
+	gchar *prefix = NULL;
 
 	switch (gok_wordcomplete_unichar_get_category (complete, letter))
 	{

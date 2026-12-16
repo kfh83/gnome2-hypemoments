@@ -57,7 +57,6 @@ static gboolean m_bChanged;
 gboolean gok_page_actions_initialize (GladeXML* xml)
 {
 	GtkWidget* pComboBox, *range;
-	GokAction* pAction;
 	GList* items = NULL;
 	GSList* pDevice = NULL;
 	GSList* slist;
@@ -152,7 +151,6 @@ gboolean gok_page_actions_revert ()
 	GokAction* pAction;
 	GokAction* pActionTemp;
 	gboolean bSettingsChanged;
-	gboolean bChangeCurrent;
 	gboolean bActionDeleted;
 	gboolean bCurrentActionDeleted;
 
@@ -160,7 +158,6 @@ gboolean gok_page_actions_revert ()
 	bCurrentActionDeleted = FALSE;
 	
 	bSettingsChanged = FALSE;
-	bChangeCurrent = FALSE;
 	
 	/* loop through all the actions */
 	pAction = gok_action_get_first_action();
@@ -546,13 +543,13 @@ void gok_page_actions_button_clicked_delete ()
 	g_assert (pComboEntry != NULL);
 	pNameAction = gtk_entry_get_text (GTK_ENTRY(pComboEntry));
 
-	sprintf (buffer, _("Do you wish to delete this action (%s)?"), pNameAction);
+	g_snprintf (buffer, sizeof (buffer), _("Do you wish to delete this action (%s)?"), pNameAction);
 
 	pDialog = gtk_message_dialog_new ((GtkWindow*)gok_settingsdialog_get_window(),
 			GTK_DIALOG_DESTROY_WITH_PARENT,
 			GTK_MESSAGE_QUESTION,
 			GTK_BUTTONS_YES_NO,
-			buffer);
+			"%s", buffer);
 	
 	gtk_window_set_title (GTK_WINDOW (pDialog), _("GOK Delete Action"));
 	result = gtk_dialog_run (GTK_DIALOG (pDialog));

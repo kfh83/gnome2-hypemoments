@@ -83,6 +83,7 @@ foreach component : [
 	'gnome-speech',
 	'gnome-mag',
 	'dasher',
+	'gok',
 ]
 	subproject(component)
 endforeach
