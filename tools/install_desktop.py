@@ -326,7 +326,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     opts = read_build_options(build_dir)
-    prefix = Path(opts.get("prefix", "/opt/gnome-2.10"))
+    prefix = Path(opts.get("prefix", "/usr/local"))
     libdir = resolve_path(prefix, opts.get("libdir", "lib"))
     sysconfdir = resolve_path(prefix, opts.get("sysconfdir", "etc"))
     datadir = resolve_path(prefix, opts.get("datadir", "share"))

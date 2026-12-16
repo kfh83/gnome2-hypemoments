@@ -750,7 +750,7 @@ def default_native_file(lib_dir: str = "/lib") -> str:
 
 class BuildConfig:
     def __init__(self) -> None:
-        self.prefix: str = "/opt/gnome-2.10"
+        self.prefix: str = "/usr/local"
         self.build_dir: str = "build"
         self.buildtype: str = "debugoptimized"
         self.native_file: str = default_native_file()
@@ -1469,7 +1469,7 @@ class MenuconfigUI:
             self._show_message_box(f"Help: {comp.name}", lines)
         elif kind == "opt":
             opt_help = {
-                "prefix": "Installation prefix passed to Meson (--prefix). Default is /opt/gnome-2.10; /usr/local is also supported.",
+                "prefix": "Installation prefix passed to Meson (--prefix). Default is /usr/local; /opt/gnome-2.10 is also supported.",
                 "build_dir": "Build directory passed to meson setup (for example, build).",
                 "buildtype": "Meson buildtype: debugoptimized, release, debug, or plain.",
                 "native_file": "Meson native file defining the compiler (default meson/clang.ini). Leave empty to use the system default compiler.",
@@ -1546,7 +1546,7 @@ class MenuconfigUI:
             self.config.dirty = True
             self.status_message = f"Set sanitizers = {self.config.sanitize}."
         elif opt_key == "prefix":
-            val = self._input_box("Install Prefix", "Enter install prefix (e.g. /opt/gnome-2.10 or /usr/local):", self.config.prefix)
+            val = self._input_box("Install Prefix", "Enter install prefix (e.g. /usr/local or /opt/gnome-2.10):", self.config.prefix)
             if val:
                 self.config.prefix = val
                 self.config.dirty = True
@@ -1779,7 +1779,7 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
         action="store_true",
         help="When used with --disable, also disable components that depend on the disabled ones.",
     )
-    parser.add_argument("--prefix", help="Set install prefix (e.g. /opt/gnome-2.10 or /usr/local).")
+    parser.add_argument("--prefix", help="Set install prefix (e.g. /usr/local or /opt/gnome-2.10).")
     parser.add_argument("--build-dir", help="Set Meson build directory.")
     parser.add_argument("--buildtype", choices=BUILDTYPES, help="Set Meson buildtype.")
     parser.add_argument("--native-file", help="Set Meson native file (empty string for default compiler).")

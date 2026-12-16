@@ -32,23 +32,23 @@ Or configure non-interactively from a preset:
 
 ```sh
 ./configure --list-presets
-./configure --preset minimal --prefix /opt/gnome-2.10 --setup
+./configure --preset minimal --setup
 ./configure --preset desktop --enable epiphany --setup
 ```
 
-[!] Install the desktop into `/opt/gnome-2.10`:
+[!] Install the desktop into `/usr/local` and let the linker find the new libraries after the install:
 
 ```sh
-sudo meson install -C build
-```
-
-[!] To install into `/usr/local` instead, set the prefix before the build, and let the linker find the new libraries after the install:
-
-```sh
-meson configure build -Dprefix=/usr/local
-ninja -C build
 sudo meson install -C build
 sudo ldconfig
+```
+
+[!] To install into `/opt/gnome-2.10` instead, set the prefix before the build:
+
+```sh
+meson configure build -Dprefix=/opt/gnome-2.10
+ninja -C build
+sudo meson install -C build
 ```
 
 [!] Programs in `/usr/local/bin` run in place of Debian's programs with the same name.
@@ -77,7 +77,7 @@ sudo ln -s /opt/gnome-2.10/share/xsessions/gnome-2.10.desktop /usr/local/share/x
 [!] GNOME 2.10 programs ask for other icon names than modern themes have. Make a modern theme such as Breeze usable for them with this command. It prints the name of the icon theme to choose:
 
 ```sh
-/opt/gnome-2.10/bin/gnome-icon-theme-bridge breeze
+gnome-icon-theme-bridge breeze
 ```
 
 [!] Run it again after an update of the theme.

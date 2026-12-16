@@ -4,14 +4,14 @@ GNOME 2.10 builds with Clang and Meson on Debian, Devuan, Fedora, Arch, Artix, V
 
 ## 1. Install build dependencies
 
-Run the dependency installer from the repository root. It reads `/etc/os-release`, installs the distribution's packages from the matching manifest under `docs/`, and runs [bootstrap_deps.py](../tools/bootstrap_deps.py) to build any legacy GNOME 2 base libraries the distribution does not ship into your install prefix (default `/opt/gnome-2.10`):
+Run the dependency installer from the repository root. It reads `/etc/os-release`, installs the distribution's packages from the matching manifest under `docs/`, and runs [bootstrap_deps.py](../tools/bootstrap_deps.py) to build any legacy GNOME 2 base libraries the distribution does not ship into your install prefix (default `/usr/local`):
 
 ```sh
 python3 tools/install_deps.py --dry-run
 python3 tools/install_deps.py
 ```
 
-Pass `--prefix /usr/local` if you plan to install into `/usr/local`, or `--distro <name>` to override auto-detection (`debian`, `devuan`, `fedora`, `arch`, `void`, or `alpine`). On Debian, Devuan, and Fedora, every base library is already in the system repositories and nothing extra is bootstrapped.
+Pass `--prefix /opt/gnome-2.10` if you prefer an isolated prefix under `/opt`, or `--distro <name>` to override auto-detection (`debian`, `devuan`, `fedora`, `arch`, `void`, or `alpine`). On Debian, Devuan, and Fedora, every base library is already in the system repositories and nothing extra is bootstrapped.
 
 ## 2. Configure the build
 
@@ -29,10 +29,10 @@ You can also invoke Meson directly. On glibc distributions (Debian, Devuan, Fedo
 meson setup build --native-file meson/clang.ini
 ```
 
-On musl distributions (Void musl and Alpine), use the musl native file so binaries get a 2 MiB default thread stack instead of musl's 128 KiB default, and pass `--pkg-config-path=/opt/gnome-2.10/lib/pkgconfig` when fallback libraries were bootstrapped into the prefix:
+On musl distributions (Void musl and Alpine), use the musl native file so binaries get a 2 MiB default thread stack instead of musl's 128 KiB default, and pass `--pkg-config-path=/usr/local/lib/pkgconfig` when fallback libraries were bootstrapped into the prefix:
 
 ```sh
-meson setup build --native-file meson/clang-musl.ini --pkg-config-path=/opt/gnome-2.10/lib/pkgconfig
+meson setup build --native-file meson/clang-musl.ini --pkg-config-path=/usr/local/lib/pkgconfig
 ```
 
 Meson auto-detects both `init_system` (`systemd`, `sysvinit`, `runit`, `openrc`, or `none`) and `pam_distro` (`debian`, `redhat`, `arch`, `void`, `alpine`, or `generic`) for GDM. You can override either option at configure time:

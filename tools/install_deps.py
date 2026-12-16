@@ -168,8 +168,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--prefix",
-        default="/opt/gnome-2.10",
-        help="Install prefix for any fallback base libraries missing from the distribution (default: /opt/gnome-2.10).",
+        default="/usr/local",
+        help="Install prefix for any fallback base libraries missing from the distribution (default: /usr/local).",
     )
     parser.add_argument(
         "--skip-bootstrap",

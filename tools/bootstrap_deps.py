@@ -25,7 +25,7 @@ from typing import Sequence
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FALLBACK_MANIFEST_DIR = REPO_ROOT / "manifests" / "fallbacks"
-DEFAULT_PREFIX = "/opt/gnome-2.10"
+DEFAULT_PREFIX = "/usr/local"
 
 
 @dataclasses.dataclass(frozen=True)
