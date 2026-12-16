@@ -28,7 +28,6 @@
 
 
 #define PARENT_TYPE bonobo_event_source_get_type ()
-static BonoboEventSourceClass *parent_class = NULL;
 
 typedef struct {
 	char *domain;
@@ -72,8 +71,6 @@ static void
 server_logging_class_init (ServerLoggingClass *klass)
 {
 	GObjectClass *object_class;
-
-	parent_class = g_type_class_peek_parent (klass);
 
 	object_class = G_OBJECT_CLASS (klass);
 	object_class->dispose = server_logging_dispose;

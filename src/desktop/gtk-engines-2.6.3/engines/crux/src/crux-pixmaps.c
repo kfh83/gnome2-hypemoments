@@ -50,7 +50,6 @@
 /* pixmap caching, borrowed from sawfish */
 
 static gulong cached_pixels, max_cached_pixels = 64 * 1024;
-static gulong hits, misses;
 
 typedef struct pixmap_cache_node_struct pixmap_cache_node;
 
@@ -157,11 +156,9 @@ pixmap_cache_ref (eazel_engine_image *im, int width, int height,
 	    n->ref_count++;
 	    *p1 = n->p1;
 	    *p2 = n->p2;
-	    hits++;
 	    return TRUE;
 	}
     }
-    misses++;
     return FALSE;
 }
 

@@ -35,7 +35,6 @@
 
 #define d(x)
 
-static CamelFolderSummaryClass *camel_vee_summary_parent;
 
 static void
 vee_message_info_free(CamelFolderSummary *s, CamelMessageInfo *info)
@@ -162,7 +161,6 @@ camel_vee_summary_get_type (void)
 	static CamelType type = CAMEL_INVALID_TYPE;
 
 	if (type == CAMEL_INVALID_TYPE) {
-		camel_vee_summary_parent = (CamelFolderSummaryClass *)camel_folder_summary_get_type();
 
 		type = camel_type_register(
 			camel_folder_summary_get_type(), "CamelVeeSummary",

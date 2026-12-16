@@ -164,7 +164,6 @@ struct _CamelTextIndexWord {
 /* CamelTextIndex */
 /* ********************************************************************** */
 
-static CamelObjectClass *camel_text_index_parent;
 
 /* call locked */
 static void
@@ -322,7 +321,7 @@ text_index_sync(CamelIndex *idx)
 
 static void tmp_name(const char *in, char *o)
 {
-	char *s;
+	const char *s;
 
 	s = strrchr(in, '/');
 	if (s) {
@@ -726,7 +725,6 @@ camel_text_index_class_init(CamelTextIndexClass *klass)
 {
 	CamelIndexClass *iklass = (CamelIndexClass *)klass;
 
-	camel_text_index_parent = CAMEL_OBJECT_CLASS(camel_type_get_global_classfuncs(camel_object_get_type()));
 
 	iklass->sync = text_index_sync;
 	iklass->compress = text_index_compress;
@@ -1356,7 +1354,6 @@ camel_text_index_validate(CamelTextIndex *idx)
 /* CamelTextIndexName */
 /* ********************************************************************** */
 
-static CamelIndexNameClass *camel_text_index_name_parent;
 
 #define CIN_CLASS(o) ((CamelTextIndexNameClass *)(((CamelObject *)o)->classfuncs))
 #define CIN_PRIVATE(o) (((CamelTextIndexName *)(o))->priv)
@@ -1480,7 +1477,6 @@ camel_text_index_name_class_init(CamelTextIndexNameClass *klass)
 {
 	CamelIndexNameClass *nklass = (CamelIndexNameClass *)klass;
 
-	camel_text_index_name_parent = CAMEL_INDEX_NAME_CLASS(camel_type_get_global_classfuncs(camel_index_name_get_type()));
 
 	nklass->add_word = text_index_name_add_word;
 	nklass->add_buffer = text_index_name_add_buffer;
@@ -1548,7 +1544,6 @@ camel_text_index_name_new(CamelTextIndex *idx, const char *name, camel_key_t nam
 /* CamelTextIndexCursor */
 /* ********************************************************************** */
 
-static CamelIndexCursorClass *camel_text_index_cursor_parent;
 
 #define CIC_CLASS(o) ((CamelTextIndexCursorClass *)(((CamelObject *)o)->classfuncs))
 #define CIC_PRIVATE(o) (((CamelTextIndexCursor *)(o))->priv)
@@ -1605,7 +1600,6 @@ camel_text_index_cursor_class_init(CamelTextIndexCursorClass *klass)
 {
 	CamelIndexCursorClass *cklass = (CamelIndexCursorClass *)klass;
 
-	camel_text_index_cursor_parent = CAMEL_INDEX_CURSOR_CLASS(camel_type_get_global_classfuncs(camel_index_cursor_get_type()));
 
 	cklass->next = text_index_cursor_next;
 	cklass->reset = text_index_cursor_reset;
@@ -1666,7 +1660,6 @@ camel_text_index_cursor_new(CamelTextIndex *idx, camel_block_t data)
 /* CamelTextIndexKeyCursor */
 /* ********************************************************************** */
 
-static CamelIndexCursorClass *camel_text_index_key_cursor_parent;
 
 #define CIKC_CLASS(o) ((CamelTextIndexKeyCursorClass *)(((CamelObject *)o)->classfuncs))
 #define CIKC_PRIVATE(o) (((CamelTextIndexKeyCursor *)(o))->priv)
@@ -1710,7 +1703,6 @@ camel_text_index_key_cursor_class_init(CamelTextIndexKeyCursorClass *klass)
 {
 	CamelIndexCursorClass *cklass = (CamelIndexCursorClass *)klass;
 
-	camel_text_index_key_cursor_parent = CAMEL_INDEX_CURSOR_CLASS(camel_type_get_global_classfuncs(camel_index_cursor_get_type()));
 
 	cklass->next = text_index_key_cursor_next;
 	cklass->reset = text_index_key_cursor_reset;

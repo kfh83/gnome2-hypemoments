@@ -17,7 +17,6 @@
 #include <glib/gi18n.h>
 
 #define CS_CLASS(a11y) (G_TYPE_INSTANCE_GET_CLASS ((a11y), C_TYPE_STREAM, GalA11yECellTreeClass))
-static AtkObjectClass *a11y_parent_class;
 #define A11Y_PARENT_TYPE (gal_a11y_e_cell_get_type ())
 
 static void
@@ -106,7 +105,7 @@ ectr_do_action_collapse (AtkAction *action)
 static void
 ectr_class_init (gpointer g_class, gpointer class_data)
 {
-	a11y_parent_class        = g_type_class_ref (A11Y_PARENT_TYPE);
+	(void) g_type_class_ref (A11Y_PARENT_TYPE);
 }
 
 static void

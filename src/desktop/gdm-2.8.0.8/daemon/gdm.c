@@ -2572,7 +2572,7 @@ gdm_handle_message (GdmConnection *conn, const char *msg, gpointer data)
 		            strlen (GDM_SOP_CHOSEN_LOCAL " ")) == 0) {
 		GdmDisplay *d;
 		long slave_pid;
-		char *p;
+		const char *p;
 
 		if (sscanf (msg, GDM_SOP_CHOSEN_LOCAL " %ld", &slave_pid)
 		    != 1)
@@ -2743,7 +2743,7 @@ gdm_handle_message (GdmConnection *conn, const char *msg, gpointer data)
 		            strlen (GDM_SOP_LOGIN " ")) == 0) {
 		GdmDisplay *d;
 		long slave_pid;
-		char *p;
+		const char *p;
 
 		if (sscanf (msg, GDM_SOP_LOGIN " %ld",
 			    &slave_pid) != 1)
@@ -2770,7 +2770,7 @@ gdm_handle_message (GdmConnection *conn, const char *msg, gpointer data)
 		            strlen (GDM_SOP_QUERYLOGIN " ")) == 0) {
 		GdmDisplay *d;
 		long slave_pid;
-		char *p;
+		const char *p;
 
 		if (sscanf (msg, GDM_SOP_QUERYLOGIN " %ld",
 			    &slave_pid) != 1)
@@ -2827,7 +2827,7 @@ gdm_handle_message (GdmConnection *conn, const char *msg, gpointer data)
 		            strlen (GDM_SOP_MIGRATE " ")) == 0) {
 		GdmDisplay *d;
 		long slave_pid;
-		char *p;
+		const char *p;
 		GSList *li;
 
 		if (sscanf (msg, GDM_SOP_MIGRATE " %ld", &slave_pid) != 1)
@@ -2860,7 +2860,7 @@ gdm_handle_message (GdmConnection *conn, const char *msg, gpointer data)
 		            strlen (GDM_SOP_COOKIE " ")) == 0) {
 		GdmDisplay *d;
 		long slave_pid;
-		char *p;
+		const char *p;
 
 		if (sscanf (msg, GDM_SOP_COOKIE " %ld",
 			    &slave_pid) != 1)
@@ -2887,7 +2887,7 @@ gdm_handle_message (GdmConnection *conn, const char *msg, gpointer data)
 		            strlen (GDM_SOP_AUTHFILE " ")) == 0) {
 		GdmDisplay *d;
 		long slave_pid;
-		char *p;
+		const char *p;
 
 		if (sscanf (msg, GDM_SOP_AUTHFILE " %ld",
 			    &slave_pid) != 1)
@@ -2991,7 +2991,7 @@ gdm_handle_message (GdmConnection *conn, const char *msg, gpointer data)
 		}
 	} else if (strncmp (msg, GDM_SOP_SYSLOG " ",
 		            strlen (GDM_SOP_SYSLOG " ")) == 0) {
-		char *p;
+		const char *p;
 		long pid;
 	       	int type;
 		p = strchr (msg, ' ');
@@ -3210,7 +3210,7 @@ static char *
 extract_dispnum (const char *addy)
 {
 	int num;
-	char *p;
+	const char *p;
 
 	gdm_assert (addy != NULL);
 

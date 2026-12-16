@@ -39,8 +39,6 @@
 
 #define PARENT_TYPE gtk_scrolled_window_get_type ()
 
-static GtkObjectClass *parent_class;
-
 enum {
 	PROP_0,
 	PROP_TABLE
@@ -207,7 +205,7 @@ e_table_scrolled_class_init (ETableScrolledClass *class)
 	object_class = (GObjectClass *) class;
 	widget_class = (GtkWidgetClass *) class;
 
-	parent_class = g_type_class_ref (PARENT_TYPE);
+	(void) g_type_class_ref (PARENT_TYPE);
 
 	object_class->get_property = ets_get_property;
 

@@ -56,11 +56,13 @@ static const char *down_arrow_xpm_data[] = {
 static void
 create_arrow_pixbufs (void)
 {
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	g_assert (right_arrow_pixbuf == NULL);
 	right_arrow_pixbuf = gdk_pixbuf_new_from_xpm_data (right_arrow_xpm_data);
 
 	g_assert (down_arrow_pixbuf == NULL);
 	down_arrow_pixbuf = gdk_pixbuf_new_from_xpm_data (down_arrow_xpm_data);
+	G_GNUC_END_IGNORE_DEPRECATIONS
 }
 
 static GdkPixbuf *

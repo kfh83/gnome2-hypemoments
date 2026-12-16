@@ -38,7 +38,6 @@ static void camel_mime_filter_charset_class_init (CamelMimeFilterCharsetClass *k
 static void camel_mime_filter_charset_init       (CamelMimeFilterCharset *obj, CamelObjectClass *klass);
 static void camel_mime_filter_charset_finalize   (CamelObject *o);
 
-static CamelMimeFilterClass *camel_mime_filter_charset_parent;
 
 CamelType
 camel_mime_filter_charset_get_type (void)
@@ -227,7 +226,6 @@ camel_mime_filter_charset_class_init (CamelMimeFilterCharsetClass *klass)
 {
 	CamelMimeFilterClass *filter_class = (CamelMimeFilterClass *) klass;
 	
-	camel_mime_filter_charset_parent = CAMEL_MIME_FILTER_CLASS (camel_type_get_global_classfuncs (camel_mime_filter_get_type ()));
 
 	filter_class->reset = reset;
 	filter_class->filter = filter;

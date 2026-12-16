@@ -57,7 +57,6 @@ static int imap4_entry_write (CamelOfflineJournal *journal, EDListNode *entry, F
 static int imap4_entry_play (CamelOfflineJournal *journal, EDListNode *entry, CamelException *ex);
 
 
-static CamelOfflineJournalClass *parent_class = NULL;
 
 
 CamelType
@@ -84,7 +83,6 @@ camel_imap4_journal_class_init (CamelIMAP4JournalClass *klass)
 {
 	CamelOfflineJournalClass *journal_class = (CamelOfflineJournalClass *) klass;
 	
-	parent_class = (CamelOfflineJournalClass *) camel_type_get_global_classfuncs (CAMEL_TYPE_OFFLINE_JOURNAL);
 	
 	journal_class->entry_free = imap4_entry_free;
 	journal_class->entry_load = imap4_entry_load;

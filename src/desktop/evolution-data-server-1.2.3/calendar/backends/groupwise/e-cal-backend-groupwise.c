@@ -1906,13 +1906,19 @@ send_object (ECalBackendGroupwise *cbgw, EDataCal *cal, icalcomponent *icalcomp,
 	switch (priv->mode) {
 	case CAL_MODE_ANY :
 	case CAL_MODE_REMOTE :
+		comp_str = e_cal_component_get_as_string (comp);
 		if (found_comp) {
-			char *comp_str;
+			char *old_object = NULL;
 			status = e_cal_backend_groupwise_modify_object (E_CAL_BACKEND_SYNC (cbgw), cal, comp_str,
-									CALOBJ_MOD_THIS, &comp_str, NULL);
-			g_free (comp_str);
-		} else
-			status = e_cal_backend_groupwise_create_object (E_CAL_BACKEND_SYNC (cbgw), cal, &comp_str, NULL);
+									CALOBJ_MOD_THIS, &old_object, NULL);
+			g_free (old_object);
+		} else {
+			char *new_comp_str = comp_str;
+			status = e_cal_backend_groupwise_create_object (E_CAL_BACKEND_SYNC (cbgw), cal, &new_comp_str, NULL);
+			if (new_comp_str != comp_str)
+				g_free (new_comp_str);
+		}
+		g_free (comp_str);
 
 		break;
 	case CAL_MODE_LOCAL :

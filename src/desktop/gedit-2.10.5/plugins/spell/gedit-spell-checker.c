@@ -166,8 +166,6 @@ static gboolean is_digit 				(const char *text, gint length);
 /* FIXME: should be freed by the class finalizer */
 static GSList *available_languages = NULL;
 
-static GObjectClass *parent_class = NULL;
-
 static guint signals[LAST_SIGNAL] = { 0 };
 
 GQuark
@@ -260,8 +258,6 @@ gedit_spell_checker_class_init (GeditSpellCheckerClass * klass)
 	GObjectClass *object_class;
 
 	object_class = G_OBJECT_CLASS (klass);
-
-	parent_class = g_type_class_peek_parent (klass);
 
 	object_class->set_property = gedit_spell_checker_set_property;
 	object_class->get_property = gedit_spell_checker_get_property;

@@ -457,7 +457,7 @@ gnome_print_encode_hex_wcs (gint size)
 int
 gnome_print_encode_hex (const guchar *in, guchar *out, gint in_size)
 {
-	const char tohex[16] = "0123456789abcdef";
+	const char tohex[] = "0123456789abcdef";
 	unsigned char b;
 	gint n;
 	gint p1; /* Points to where we are writing into the out buffer */

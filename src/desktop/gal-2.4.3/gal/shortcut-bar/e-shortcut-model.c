@@ -283,7 +283,7 @@ e_shortcut_model_real_add_group	(EShortcutModel	*shortcut_model,
 				 gint		 group_num,
 				 const gchar	*group_name)
 {
-	EShortcutModelGroup *group, tmp_group;
+	EShortcutModelGroup *group, tmp_group = { 0 };
 
 	g_return_if_fail (E_IS_SHORTCUT_MODEL (shortcut_model));
 	g_return_if_fail (group_num >= 0);
@@ -367,7 +367,7 @@ e_shortcut_model_real_add_item	(EShortcutModel	*shortcut_model,
 				 GdkPixbuf      *item_image)
 {
 	EShortcutModelGroup *group;
-	EShortcutModelItem *item, tmp_item;
+	EShortcutModelItem *item, tmp_item = { 0 };
 
 	g_return_if_fail (E_IS_SHORTCUT_MODEL (shortcut_model));
 	g_return_if_fail (group_num >= 0);

@@ -692,7 +692,7 @@ eel_escape_high_chars (const char *text)
 	const guchar *scanner;
 	char *result_scanner;
 	int escape_count;
-	static const gchar hex[16] = "0123456789ABCDEF";
+	static const gchar hex[] = "0123456789ABCDEF";
 
 #define ACCEPTABLE(a) ((a)>=32 && (a)<128)
 	

@@ -116,7 +116,6 @@ egg_toolbars_model_to_xml (EggToolbarsModel *t)
 
   tl = t->priv->toolbars;
 
-  xmlIndentTreeOutput = TRUE;
   doc = xmlNewDoc ((const xmlChar*) "1.0");
   doc->children = xmlNewDocNode (doc, NULL, (const xmlChar*) "toolbars", NULL);
 

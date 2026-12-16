@@ -114,10 +114,8 @@ static void folder_changed(CamelObject *o, gpointer event_data, gpointer user_da
 static void folder_renamed(CamelObject *o, gpointer event_data, gpointer user_data);
 static void folder_finalised(CamelObject *o, gpointer event_data, gpointer user_data);
 
-static guint ping_id = 0;
 static gboolean ping_cb (gpointer user_data);
 
-static guint notify_id = 0;
 static int notify_type = -1;
 
 static time_t last_notify = 0;
@@ -233,8 +231,8 @@ real_flush_updates(void *o, void *event_data, void *data)
 			gconf = mail_config_get_gconf_client ();
 			gconf_client_add_dir (gconf, "/apps/evolution/mail/notify",
 					      GCONF_CLIENT_PRELOAD_ONELEVEL, NULL);
-			notify_id = gconf_client_notify_add (gconf, "/apps/evolution/mail/notify",
-							     notify_type_changed, NULL, NULL, NULL);
+			gconf_client_notify_add (gconf, "/apps/evolution/mail/notify",
+						 notify_type_changed, NULL, NULL, NULL);
 			notify_type = gconf_client_get_int (gconf, "/apps/evolution/mail/notify/type", NULL);
 		}
 		
@@ -903,7 +901,7 @@ mail_note_store(CamelStore *store, CamelOperation *op,
 		count_trash = getenv("EVOLUTION_COUNT_TRASH") != NULL;
 		buf = getenv ("EVOLUTION_PING_TIMEOUT");
 		timeout = buf ? strtoul (buf, NULL, 10) * 1000 : 600000;
-		ping_id = g_timeout_add (timeout, ping_cb, NULL);
+		g_timeout_add (timeout, ping_cb, NULL);
 	}
 
 	si = g_hash_table_lookup(stores, store);

@@ -162,15 +162,13 @@ static void               html_tokenizer_tokenize_one_char   (HTMLTokenizer  *t,
 
 static void               add_unichar(HTMLTokenizer *t, gunichar wc);
 
-static GObjectClass *parent_class = NULL;
-
 static void
 html_tokenizer_class_init (gpointer g_class, gpointer class_data)
 {
 	HTMLTokenizerClass *klass = HTML_TOKENIZER_CLASS (g_class);
 	GObjectClass *object_class = (GObjectClass *) klass;
 
-	parent_class = g_type_class_ref (G_TYPE_OBJECT);
+	(void) g_type_class_ref (G_TYPE_OBJECT);
 
 	html_tokenizer_signals[HTML_TOKENIZER_BEGIN_SIGNAL] =
 		g_signal_new ("begin",

@@ -52,7 +52,6 @@ static int parse_xgwextensions (CamelIMAP4Engine *engine, CamelIMAP4Command *ic,
 				camel_imap4_token_t *token, CamelException *ex);
 
 
-static CamelObjectClass *parent_class = NULL;
 
 
 CamelType
@@ -77,7 +76,6 @@ camel_imap4_engine_get_type (void)
 static void
 camel_imap4_engine_class_init (CamelIMAP4EngineClass *klass)
 {
-	parent_class = camel_type_get_global_classfuncs (CAMEL_OBJECT_TYPE);
 	
 	klass->tagprefix = 'A';
 }

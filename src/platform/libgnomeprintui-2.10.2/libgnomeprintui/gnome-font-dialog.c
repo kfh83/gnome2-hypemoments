@@ -824,8 +824,6 @@ static void gnome_font_dialog_init (GTypeInstance *instance, gpointer g_class);
 
 static void gfsd_update_preview (GnomeFontSelection * fs, GnomeFont * font, GnomeFontDialog * gfsd);
 
-static GtkDialogClass *gfsd_parent_class = NULL;
-
 GType
 gnome_font_dialog_get_type (void)
 {
@@ -850,7 +848,7 @@ gnome_font_dialog_get_type (void)
 static void
 gnome_font_dialog_class_init (gpointer g_class, gpointer class_data)
 {
-	gfsd_parent_class = gtk_type_class (GTK_TYPE_DIALOG);
+	(void) gtk_type_class (GTK_TYPE_DIALOG);
 }
 
 static void

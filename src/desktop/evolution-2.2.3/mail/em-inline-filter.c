@@ -43,16 +43,12 @@ static void emif_filter(CamelMimeFilter *f, char *in, size_t len, size_t prespac
 static void emif_complete(CamelMimeFilter *f, char *in, size_t len, size_t prespace, char **out, size_t *outlen, size_t *outprespace);
 static void emif_reset(CamelMimeFilter *f);
 
-static CamelMimeFilterClass *parent_class = NULL;
-
 CamelType
 em_inline_filter_get_type (void)
 {
 	static CamelType type = CAMEL_INVALID_TYPE;
 	
 	if (type == CAMEL_INVALID_TYPE) {
-		parent_class = (CamelMimeFilterClass *)camel_mime_filter_get_type();
-
 		type = camel_type_register(camel_mime_filter_get_type(),
 					   "EMInlineFilter",
 					   sizeof (EMInlineFilter),

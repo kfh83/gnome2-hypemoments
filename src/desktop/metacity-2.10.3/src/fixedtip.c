@@ -25,7 +25,6 @@
 static GtkWidget *tip = NULL;
 static GtkWidget *label = NULL;
 static int screen_right_edge = 0;
-static int screen_bottom_edge = 0;
 
 static gint
 expose_handler (GtkTooltips *tooltips)
@@ -60,7 +59,6 @@ meta_fixed_tip_show (Display *xdisplay, int screen_number,
 	mon_num = gdk_screen_get_monitor_at_point (gdk_screen, root_x, root_y);
 	gdk_screen_get_monitor_geometry (gdk_screen, mon_num, &monitor);
 	screen_right_edge = monitor.x + monitor.width;
-	screen_bottom_edge = monitor.y + monitor.height;
       }
       
       gtk_widget_set_app_paintable (tip, TRUE);

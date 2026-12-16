@@ -1095,7 +1095,8 @@ totem_pl_parser_add_asx (TotemPlParser *parser, const char *url, gpointer data)
 
 	doc = xmlParseMemory (contents, size);
 	if (doc == NULL)
-		doc = xmlRecoverMemory (contents, size);
+		doc = xmlReadMemory (contents, size, NULL, NULL,
+				     XML_PARSE_RECOVER | XML_PARSE_NOERROR | XML_PARSE_NOWARNING);
 	g_free (contents);
 
 	/* If the document has no root, or no name */
@@ -1228,7 +1229,8 @@ totem_pl_parser_add_smil (TotemPlParser *parser, const char *url, gpointer data)
 
 	doc = xmlParseMemory (contents, size);
 	if (doc == NULL)
-		doc = xmlRecoverMemory (contents, size);
+		doc = xmlReadMemory (contents, size, NULL, NULL,
+				     XML_PARSE_RECOVER | XML_PARSE_NOERROR | XML_PARSE_NOWARNING);
 	g_free (contents);
 
 	/* If the document has no root, or no name */

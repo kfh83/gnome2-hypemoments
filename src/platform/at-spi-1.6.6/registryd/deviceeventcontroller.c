@@ -61,7 +61,6 @@ long keysym2ucs(KeySym keysym);
 
 #define CHECK_RELEASE_DELAY 20
 #define BIT(c, x)       (c[x/8]&(1<<(x%8)))
-static guint check_release_handler = 0;
 static Accessibility_DeviceEvent pressed_event;
 static SpiDEController *saved_controller; 
 static void wait_for_release_event (XEvent *event, SpiDEController *controller);
@@ -2547,7 +2546,6 @@ check_release (gpointer data)
 
   if (released)
     {
-      check_release_handler = 0;
       event->type = Accessibility_KEY_RELEASED_EVENT;
       ev._major = CORBA_NO_EXCEPTION;
       spi_controller_notify_keylisteners (saved_controller, event, CORBA_TRUE, &ev);
@@ -2560,7 +2558,7 @@ static void wait_for_release_event (XEvent          *event,
 {
   pressed_event = spi_keystroke_from_x_key_event ((XKeyEvent *) event);
   saved_controller = controller;
-  check_release_handler = g_timeout_add (CHECK_RELEASE_DELAY, check_release, &pressed_event);
+  g_timeout_add (CHECK_RELEASE_DELAY, check_release, &pressed_event);
 }
 
 BONOBO_TYPE_FUNC_FULL (SpiDEController,

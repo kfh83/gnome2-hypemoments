@@ -925,7 +925,7 @@ set_content_length (GnomeVFSFileInfo *file_info, const char *value)
 static char *
 strip_semicolon (const char *value)
 {
-	char *p = strchr (value, ';');
+	const char *p = strchr (value, ';');
 
 	if (p != NULL) {
 		return g_strndup (value, p - value);

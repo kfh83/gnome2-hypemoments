@@ -52,12 +52,10 @@ struct _CamelIndexPrivate {
 /* CamelIndex */
 /* ********************************************************************** */
 
-static CamelObjectClass *camel_index_parent;
 
 static void
 camel_index_class_init(CamelIndexClass *klass)
 {
-	camel_index_parent = CAMEL_OBJECT_CLASS(camel_type_get_global_classfuncs(camel_object_get_type()));
 }
 
 static void
@@ -256,14 +254,12 @@ camel_index_names(CamelIndex *idx)
 /* CamelIndexName */
 /* ********************************************************************** */
 
-static CamelObjectClass *camel_index_name_parent;
 
 #define CIN_CLASS(o) ((CamelIndexNameClass *)(((CamelObject *)o)->klass))
 
 static void
 camel_index_name_class_init(CamelIndexNameClass *klass)
 {
-	camel_index_name_parent = CAMEL_OBJECT_CLASS(camel_type_get_global_classfuncs(camel_object_get_type()));
 }
 
 static void
@@ -331,14 +327,12 @@ camel_index_name_add_buffer(CamelIndexName *idn, const char *buffer, size_t len)
 /* CamelIndexCursor */
 /* ********************************************************************** */
 
-static CamelObjectClass *camel_index_cursor_parent;
 
 #define CIC_CLASS(o) ((CamelIndexCursorClass *)(((CamelObject *)o)->klass))
 
 static void
 camel_index_cursor_class_init(CamelIndexCursorClass *klass)
 {
-	camel_index_cursor_parent = CAMEL_OBJECT_CLASS(camel_type_get_global_classfuncs(camel_object_get_type()));
 }
 
 static void

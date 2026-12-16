@@ -540,7 +540,9 @@ e_week_view_init (EWeekView *week_view)
 			  G_CALLBACK (e_week_view_on_motion), week_view);
 
 	/* Create the buttons to jump to each days. */
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	pixbuf = gdk_pixbuf_new_from_xpm_data ((const char**) jump_xpm);
+	G_GNUC_END_IGNORE_DEPRECATIONS
 
 	for (i = 0; i < E_WEEK_VIEW_MAX_WEEKS * 7; i++) {
 		week_view->jump_buttons[i] = gnome_canvas_item_new
@@ -3804,14 +3806,18 @@ e_week_view_on_jump_button_event (GnomeCanvasItem *item,
 
 		if (focus_event->in) {
 			week_view->focused_jump_button = day;
+			G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 			pixbuf = gdk_pixbuf_new_from_xpm_data ((const char**) jump_xpm_focused);
+			G_GNUC_END_IGNORE_DEPRECATIONS
 			gnome_canvas_item_set (week_view->jump_buttons[day],
 					       "GnomeCanvasPixbuf::pixbuf",
 					       pixbuf, NULL);
 		}
 		else {
 			week_view->focused_jump_button = E_WEEK_VIEW_JUMP_BUTTON_NO_FOCUS;
+			G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 			pixbuf = gdk_pixbuf_new_from_xpm_data ((const char**) jump_xpm);
+			G_GNUC_END_IGNORE_DEPRECATIONS
 			gnome_canvas_item_set (week_view->jump_buttons[day],
 					       "GnomeCanvasPixbuf::pixbuf",
 					       pixbuf, NULL);

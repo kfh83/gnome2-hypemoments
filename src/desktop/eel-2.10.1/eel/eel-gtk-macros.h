@@ -47,7 +47,7 @@
 #define EEL_BOILERPLATE(class_name, corba_name, prefix, parent_class_type,    \
                         register_type)                                        \
                                                                               \
-static gpointer parent_class;                                                 \
+static gpointer parent_class G_GNUC_UNUSED;                                   \
                                                                               \
 /* GLib calls these with its own signatures. */                               \
 static void                                                                   \

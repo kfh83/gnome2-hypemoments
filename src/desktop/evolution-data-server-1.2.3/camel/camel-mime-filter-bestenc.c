@@ -31,7 +31,6 @@
 static void camel_mime_filter_bestenc_class_init (CamelMimeFilterBestencClass *klass);
 static void camel_mime_filter_bestenc_init       (CamelMimeFilter *obj, CamelObjectClass *klass);
 
-static CamelMimeFilterClass *camel_mime_filter_bestenc_parent;
 
 CamelType
 camel_mime_filter_bestenc_get_type (void)
@@ -180,7 +179,6 @@ camel_mime_filter_bestenc_class_init (CamelMimeFilterBestencClass *klass)
 {
 	CamelMimeFilterClass *filter_class = (CamelMimeFilterClass *) klass;
 
-	camel_mime_filter_bestenc_parent = (CamelMimeFilterClass *)(camel_type_get_global_classfuncs (camel_mime_filter_get_type ()));
 
 	filter_class->reset = reset;
 	filter_class->filter = filter;

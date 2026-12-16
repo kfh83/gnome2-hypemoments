@@ -40,8 +40,6 @@
 
 static void ephy_automation_class_init (EphyAutomationClass *klass);
 
-static GObjectClass *parent_class = NULL;
-
 static void
 impl_ephy_automation_loadUrlWithStartupId (PortableServer_Servant _servant,
 					   const CORBA_char *url,
@@ -203,8 +201,6 @@ static void
 ephy_automation_class_init (EphyAutomationClass *klass)
 {
 	POA_GNOME_EphyAutomation__epv *epv = &klass->epv;
-
-	parent_class = g_type_class_peek_parent (klass);
 
 	/* connect implementation callbacks */
 	epv->loadurl = impl_ephy_automation_loadurl;

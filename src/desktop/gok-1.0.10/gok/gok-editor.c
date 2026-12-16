@@ -34,9 +34,6 @@
 
 #define TITLE_GOK_EDITOR _("GOK Keyboard Editor")
 
-/* pointer to the window group for the editor */
-static GtkWindowGroup* m_pWindowGroup;
-
 /* pointer to the window that displays the key parameters */
 static GtkWidget* m_pWindowEditor = NULL;
 
@@ -71,7 +68,6 @@ void gok_editor_run()
 {
 	GtkWidget *fixed1;
 	
-	m_pWindowGroup = NULL;
 	m_pWindowKeyboard = NULL;
 	m_bFileModified = FALSE;
 	m_pFilename = NULL;

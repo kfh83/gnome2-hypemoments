@@ -122,8 +122,9 @@ static char *
 get_display_number (void)
 {
         const char *display_name;
+        const char *p;
         char       *retval;
-        char       *p;
+        char       *dot;
                 
         display_name = gdk_display_get_name (gdk_display_get_default ());
 
@@ -135,9 +136,9 @@ get_display_number (void)
 
         retval = g_strdup (p);
 
-        p = strchr (retval, '.');
-        if (p != NULL)
-                *p = '\0';
+        dot = strchr (retval, '.');
+        if (dot != NULL)
+                *dot = '\0';
 
         return retval;
 }

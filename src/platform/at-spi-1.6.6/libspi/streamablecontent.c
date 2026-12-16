@@ -32,9 +32,6 @@
 /* Our parent Gtk object type */
 #define PARENT_TYPE SPI_TYPE_BASE
 
-/* A pointer to our parent object class */
-static GObjectClass *spi_streamable_parent_class;
-
 static AtkStreamableContent *
 get_streamable_from_servant (PortableServer_Servant servant)
 {
@@ -93,7 +90,6 @@ static void
 spi_streamable_class_init (SpiStreamableClass *klass)
 {
         POA_Accessibility_StreamableContent__epv *epv = &klass->epv;
-        spi_streamable_parent_class = g_type_class_peek_parent (klass);
 
         epv->getContentTypes = impl_accessibility_streamable_get_content_types;
         epv->getContent = impl_accessibility_streamable_get_content;

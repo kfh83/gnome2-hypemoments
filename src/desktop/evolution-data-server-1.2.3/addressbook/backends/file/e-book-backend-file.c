@@ -1180,7 +1180,7 @@ e_book_backend_file_load_source (EBookBackend           *backend,
 static gboolean
 select_changes (const char *name)
 {
-	char *p;
+	const char *p;
 
 	if (strlen (name) < strlen (CHANGES_DB_SUFFIX))
 		return FALSE;

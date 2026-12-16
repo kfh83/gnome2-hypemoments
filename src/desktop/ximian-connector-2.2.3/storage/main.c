@@ -55,7 +55,6 @@
 #include "exchange-component.h"
 #include "exchange-oof.h"
 
-static BonoboGenericFactory *component_factory = NULL;
 static EDataCalFactory *cal_factory = NULL;
 static EDataBookFactory *book_factory = NULL;
 
@@ -75,10 +74,9 @@ setup_component_factory (void)
 {
 	global_exchange_component = exchange_component_new ();
 
-	component_factory =
-		bonobo_generic_factory_new (EXCHANGE_COMPONENT_FACTORY_IID,
-					    exchange_component_factory,
-					    global_exchange_component);
+	bonobo_generic_factory_new (EXCHANGE_COMPONENT_FACTORY_IID,
+				    exchange_component_factory,
+				    global_exchange_component);
 	return TRUE;
 }
 

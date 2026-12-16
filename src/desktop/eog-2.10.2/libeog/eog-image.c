@@ -27,7 +27,6 @@
 #include "eog-image-jpeg.h"
 #endif
 
-static GThread     *thread                     = NULL;
 static gboolean     thread_running             = FALSE;
 static GQueue      *jobs_waiting               = NULL;
 static GQueue      *jobs_done                  = NULL;
@@ -265,7 +264,7 @@ add_image_to_queue (EogImage *image)
 	g_queue_push_tail (jobs_waiting, image);
 
 	if (!thread_running) {
-		thread = g_thread_new ("eog-thumbnails", create_thumbnails, NULL);
+		g_thread_unref (g_thread_new ("eog-thumbnails", create_thumbnails, NULL));
 		thread_running = TRUE;
 	}
 

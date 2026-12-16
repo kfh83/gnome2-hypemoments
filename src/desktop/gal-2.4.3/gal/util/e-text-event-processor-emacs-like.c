@@ -31,7 +31,6 @@ static void e_text_event_processor_emacs_like_class_init	(ETextEventProcessorEma
 static gint e_text_event_processor_emacs_like_event (ETextEventProcessor *tep, ETextEventProcessorEvent *event);
 
 #define PARENT_TYPE E_TEXT_EVENT_PROCESSOR_TYPE
-static ETextEventProcessorClass *parent_class = NULL;
 
 /* The arguments we take */
 enum {
@@ -113,7 +112,7 @@ e_text_event_processor_emacs_like_class_init (ETextEventProcessorEmacsLikeClass 
 
   processor_class = (ETextEventProcessorClass*) klass;
 
-  parent_class = g_type_class_ref (PARENT_TYPE);
+  (void) g_type_class_ref (PARENT_TYPE);
 
   processor_class->event = e_text_event_processor_emacs_like_event;
 }

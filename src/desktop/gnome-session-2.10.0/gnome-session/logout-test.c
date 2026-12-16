@@ -9,7 +9,7 @@
 
 #define COMMAND_H
 static gboolean autosave = FALSE;
-static gboolean save_selected = FALSE;
+static G_GNUC_UNUSED gboolean save_selected = FALSE;
 static gboolean logout_prompt = TRUE;
 
 #include "logout.c"

@@ -726,14 +726,6 @@ countdown_start (GStonesCave *cave)
 
 /*****************************************************************************/
 
-/* This widget will be used when querying the joystick device.  */
-static GtkWidget *joystick_widget   = NULL;
-
-/* The joystick should only be queried, if 'joystick_widget' has
-   focus.  This variable is used to store the focus information.  */
-static gboolean   joystick_has_focus= FALSE;
-
-
 void
 joystick_set_properties (guint32 deviceid, gfloat switch_level)
 {
@@ -755,8 +747,6 @@ joystick_focus_change_event (GtkWidget     *widget,
 			     GdkEventFocus *event,
 			     gpointer       client_data)
 {
-  joystick_has_focus= (event->in != 0);
-  
   return TRUE;
 }
 
@@ -773,8 +763,6 @@ joystick_set_widget (GtkWidget *widget)
                     (GtkSignalFunc) joystick_focus_change_event, 0);
   g_signal_connect (GTK_OBJECT (widget), "focus_out_event",
                     (GtkSignalFunc) joystick_focus_change_event, 0);
-
-  joystick_widget= widget;
 }
 
 

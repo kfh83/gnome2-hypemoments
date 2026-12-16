@@ -31,8 +31,6 @@
 
 #include "listener.h"
 
-static BonoboObjectClass *listener_parent_class;
-
 inline static EditorListener *
 listener_from_servant (PortableServer_Servant servant)
 {
@@ -257,7 +255,7 @@ listener_class_init (EditorListenerClass *klass)
 {
 	POA_GNOME_GtkHTML_Editor_Listener__epv *epv;
 
-	listener_parent_class = g_type_class_ref(bonobo_object_get_type ());
+	g_type_class_ref (bonobo_object_get_type ());
 
 	epv = &klass->epv;
 	epv->event = impl_event;

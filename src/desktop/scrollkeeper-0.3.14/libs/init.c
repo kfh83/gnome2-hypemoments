@@ -39,7 +39,9 @@ sk_init (void)
 	umask (0022);
 
 	network_loader = xmlGetExternalEntityLoader ();
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	xmlSetExternalEntityLoader (xmlNoNetExternalEntityLoader);
+	G_GNUC_END_IGNORE_DEPRECATIONS
 }
 
 void

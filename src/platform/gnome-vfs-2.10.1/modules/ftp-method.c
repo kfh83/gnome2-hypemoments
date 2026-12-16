@@ -179,8 +179,6 @@ static const int   control_port = 21;
 static GHashTable *connection_pools = NULL;
 G_LOCK_DEFINE_STATIC (connection_pools);
 static gint connection_pool_timeout = 0;
-static gint total_connections = 0;
-static gint allocated_connections = 0;
 
 #if ENABLE_FTP_DEBUG
 
@@ -1403,8 +1401,6 @@ ftp_connection_create (FtpConnectionPool *pool,
 
 	ftp_debug (conn, g_strdup ("created"));
 
-	total_connections++;
-
 	pool->num_connections++;
 	return GNOME_VFS_OK;
 }
@@ -1448,7 +1444,6 @@ ftp_connection_destroy (FtpConnection *conn,
 #endif
 	
 	g_free (conn);
-	total_connections--;
 }
 
 /* g_str_hash and g_str_equal don't take null arguments */
@@ -1601,10 +1596,6 @@ ftp_connection_acquire (GnomeVFSURI *uri,
 
 	*connection = conn;
 
-	if (result == GNOME_VFS_OK) {
-		allocated_connections++;
-	}
-
 	return result;
 }
 
@@ -1712,8 +1703,6 @@ ftp_connection_release (FtpConnection *conn,
 		pool->spare_connections = g_list_prepend (pool->spare_connections, 
 							  conn);
 	}
-
-	allocated_connections--;
 
 	if (connection_pool_timeout == 0) {
 		connection_pool_timeout = g_timeout_add (REAP_TIMEOUT, ftp_connection_pools_reap, NULL);

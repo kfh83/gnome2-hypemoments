@@ -35,14 +35,12 @@ static void filter(CamelMimeFilter *mf, char *in, size_t len,
 static void camel_mime_filter_basic_class_init (CamelMimeFilterBasicClass *klass);
 static void camel_mime_filter_basic_init       (CamelMimeFilterBasic *obj, CamelObjectClass *klass);
 
-static CamelMimeFilterClass *camel_mime_filter_basic_parent;
 
 static void
 camel_mime_filter_basic_class_init (CamelMimeFilterBasicClass *klass)
 {
 	CamelMimeFilterClass *filter_class = (CamelMimeFilterClass *) klass;
 	
-	camel_mime_filter_basic_parent = CAMEL_MIME_FILTER_CLASS(camel_type_get_global_classfuncs (camel_mime_filter_get_type ()));
 
 	filter_class->reset = reset;
 	filter_class->filter = filter;

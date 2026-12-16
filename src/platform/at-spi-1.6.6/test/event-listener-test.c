@@ -51,7 +51,6 @@ static SPIBoolean report_mouse_event  (const AccessibleDeviceEvent *event, void 
 
 static AccessibleEventListener *generic_listener;
 static AccessibleEventListener *specific_listener;
-static AccessibleEventListener *bounds_listener;
 static AccessibleEventListener *detail1_listener;
 static AccessibleEventListener *test_listener;
 static AccessibleEventListener *text_listener;
@@ -65,7 +64,6 @@ static AccessibleEventListener *parent_changed_listener;
 static AccessibleEventListener *window_listener;
 static AccessibleEventListener *table_summary_listener;
 static AccessibleEventListener *table_header_listener;
-static AccessibleEventListener *table_caption_listener;
 static AccessibleEventListener *table_row_description_listener;
 static AccessibleEventListener *table_column_description_listener;
 static AccessibleDeviceListener *mouse_device_listener;
@@ -114,7 +112,7 @@ main (int argc, char **argv)
 	  report_event, NULL); 
   specific_listener = SPI_createAccessibleEventListener (
 	  report_detail_event, NULL); 
-  bounds_listener = SPI_createAccessibleEventListener (
+  SPI_createAccessibleEventListener (
 	  report_bounds_event, NULL);
   text_listener = SPI_createAccessibleEventListener (
 	  report_text_event, NULL);
@@ -138,7 +136,7 @@ main (int argc, char **argv)
 	  report_table_summary_event, NULL);
   table_header_listener = SPI_createAccessibleEventListener (
 	  report_table_header_event, NULL);
-  table_caption_listener = SPI_createAccessibleEventListener (
+  SPI_createAccessibleEventListener (
 	  report_table_caption_event, NULL);
   table_row_description_listener = SPI_createAccessibleEventListener (
 	  report_table_row_description_event, NULL);

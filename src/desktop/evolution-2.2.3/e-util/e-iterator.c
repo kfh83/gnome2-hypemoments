@@ -17,8 +17,6 @@ static void e_iterator_class_init (gpointer g_class, gpointer class_data);
 
 #define PARENT_TYPE G_TYPE_OBJECT
 
-static GObjectClass *parent_class;
-
 enum {
 	INVALIDATE,
 	LAST_SIGNAL
@@ -68,7 +66,7 @@ e_iterator_class_init (gpointer g_class, gpointer class_data)
 
 	object_class = G_OBJECT_CLASS(klass);
 
-	parent_class = g_type_class_ref (PARENT_TYPE);
+	g_type_class_ref (PARENT_TYPE);
 
 	e_iterator_signals [INVALIDATE] =
 		g_signal_new ("invalidate",

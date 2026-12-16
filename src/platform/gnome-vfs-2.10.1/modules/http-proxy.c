@@ -311,9 +311,9 @@ static void parse_ignore_host(gpointer data, gpointer user_data)
 {
     gchar *hostname, *input, *netmask;
     gboolean ip_addr = FALSE, has_error = FALSE;
-    struct in_addr host, mask;
+    struct in_addr host;
 #ifdef ENABLE_IPV6
-    struct in6_addr host6, mask6;
+    struct in6_addr host6;
     gint i;
 #endif
     ProxyHostAddr *elt;
@@ -338,7 +338,7 @@ static void parse_ignore_host(gpointer data, gpointer user_data)
 		has_error = TRUE;
 	    }
 	    elt->mask.s_addr = htonl(~0 << width);
-	    elt->addr.s_addr &= mask.s_addr;
+	    elt->addr.s_addr &= elt->mask.s_addr;
 	} else {
 	    elt->mask.s_addr = 0xffffffff;
 	}
@@ -364,7 +364,7 @@ static void parse_ignore_host(gpointer data, gpointer user_data)
 		elt->mask6.s6_addr[i] = 0xff;
 	    }
 	    elt->mask6.s6_addr[i] = (0xff << (8 - width % 8)) & 0xff;
-	    ipv6_network_addr(&elt->addr6, &mask6, &elt->addr6);
+	    ipv6_network_addr(&elt->addr6, &elt->mask6, &elt->addr6);
 	} else {
 	    for (i = 0; i < 16; ++i) {
 		elt->mask6.s6_addr[i] = 0xff;

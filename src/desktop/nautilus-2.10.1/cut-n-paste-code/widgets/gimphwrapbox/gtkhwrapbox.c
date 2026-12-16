@@ -41,10 +41,6 @@ static GSList* reverse_list_row_children   (GtkWrapBox         *wbox,
 					    gboolean           *can_vexpand);
 
 
-/* --- variables --- */
-static gpointer parent_class = NULL;
-
-
 /* --- functions --- */
 G_DEFINE_TYPE (GtkHWrapBox, gtk_hwrap_box, GTK_TYPE_WRAP_BOX)
 
@@ -56,8 +52,6 @@ gtk_hwrap_box_class_init (GtkHWrapBoxClass *class)
   
   widget_class = GTK_WIDGET_CLASS (class);
   wrap_box_class = GTK_WRAP_BOX_CLASS (class);
-  
-  parent_class = gtk_type_class (GTK_TYPE_WRAP_BOX);
   
   widget_class->size_request = gtk_hwrap_box_size_request;
   widget_class->size_allocate = gtk_hwrap_box_size_allocate;

@@ -68,7 +68,6 @@ static void gedit_tooltips_unset_tip_window (GeditTooltips * tooltips);
 
 static gboolean get_keyboard_mode (GtkWidget * widget);
 
-static GtkObjectClass *parent_class;
 static const gchar *tooltips_data_key = "_GeditTooltipsData";
 
 GType
@@ -106,8 +105,6 @@ gedit_tooltips_class_init (gpointer g_class, gpointer class_data)
 	GtkObjectClass *object_class;
 
 	object_class = (GtkObjectClass *) g_class;
-
-	parent_class = g_type_class_peek_parent (g_class);
 
 	object_class->destroy = gedit_tooltips_destroy;
 }

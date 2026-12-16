@@ -1887,7 +1887,7 @@ gnet_inetaddr_get_interface_to (const GInetAddr* addr)
 {
   int sockfd;
 #ifdef ENABLE_IPV6
-  struct sockaddr_in6 myaddr6;
+  struct sockaddr_in6 myaddr6 = { 0 };
 #endif
   struct sockaddr_in myaddr;
   socklen_t len;
@@ -1915,7 +1915,7 @@ gnet_inetaddr_get_interface_to (const GInetAddr* addr)
 	}
 
       len = sizeof (myaddr6);
-      if (getsockname (sockfd, (struct sockaddr *)&(addr->sa), &len) != 0)
+      if (getsockname (sockfd, (struct sockaddr *) &myaddr6, &len) != 0)
 	{
 	  GNET_CLOSE_SOCKET (sockfd);
 	  g_free (iface);

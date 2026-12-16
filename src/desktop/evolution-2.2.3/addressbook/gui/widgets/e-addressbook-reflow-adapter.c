@@ -27,7 +27,6 @@ struct _EAddressbookReflowAdapterPrivate {
 };
 
 #define PARENT_TYPE e_reflow_model_get_type()
-static EReflowModel *parent_class;
 
 #define d(x)
 
@@ -373,8 +372,6 @@ e_addressbook_reflow_adapter_class_init (gpointer g_class, gpointer class_data)
 {
 	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
 	EReflowModelClass *model_class = (EReflowModelClass *) object_class;
-
-	parent_class = g_type_class_peek_parent (object_class);
 
 	object_class->set_property = addressbook_set_property;
 	object_class->get_property = addressbook_get_property;

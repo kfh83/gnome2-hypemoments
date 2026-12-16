@@ -26,8 +26,6 @@
 /* you may debug by adding item "running" to BONOBO_DEBUG_FLAGS
    environment variable. */
 
-static BonoboObjectClass *bonobo_running_context_parent_class = NULL;
-
 typedef struct {
 	gboolean    emitted_last_unref;
 	GHashTable *objects;
@@ -353,8 +351,6 @@ bonobo_running_context_class_init (BonoboRunningContextClass *klass)
 {
 	GObjectClass *object_class = (GObjectClass *) klass;
 	POA_Bonobo_RunningContext__epv *epv = &klass->epv;
-
-	bonobo_running_context_parent_class = g_type_class_peek_parent (klass);
 
 	((BonoboRunningContextClass *)klass)->last_unref = NULL;
 

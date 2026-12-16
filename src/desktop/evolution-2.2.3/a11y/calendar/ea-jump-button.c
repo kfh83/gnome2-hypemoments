@@ -43,8 +43,6 @@ static gint                  jump_button_get_n_actions  (AtkAction      *action)
 static const gchar* jump_button_get_keybinding (AtkAction      *action,
                                                          gint           i);
 
-static gpointer parent_class = NULL;
-
 GType
 ea_jump_button_get_type (void)
 {
@@ -104,8 +102,6 @@ ea_jump_button_class_init (gpointer g_class, gpointer class_data)
 {
 	EaJumpButtonClass *klass = g_class;
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
-
-	parent_class = g_type_class_peek_parent (klass);
 
 	class->get_name = ea_jump_button_get_name;
 	class->get_description = ea_jump_button_get_description;

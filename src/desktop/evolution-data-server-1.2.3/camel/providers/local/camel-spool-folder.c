@@ -49,7 +49,6 @@
 
 #define d(x) /*(printf("%s(%d): ", __FILE__, __LINE__),(x))*/
 
-static CamelFolderClass *parent_class = NULL;
 
 /* Returns the class for a CamelSpoolFolder */
 #define CSPOOLF_CLASS(so) CAMEL_SPOOL_FOLDER_CLASS (CAMEL_OBJECT_GET_CLASS(so))
@@ -68,7 +67,6 @@ camel_spool_folder_class_init(CamelSpoolFolderClass *klass)
 {
 	CamelLocalFolderClass *lklass = (CamelLocalFolderClass *)klass;
 
-	parent_class = (CamelFolderClass *)camel_mbox_folder_get_type();
 
 	lklass->create_summary = spool_create_summary;
 	lklass->lock = spool_lock;

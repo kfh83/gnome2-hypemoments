@@ -86,12 +86,10 @@ static void camel_folder_search_class_init (CamelFolderSearchClass *klass);
 static void camel_folder_search_init       (CamelFolderSearch *obj, CamelObjectClass *klass);
 static void camel_folder_search_finalize   (CamelObject *obj);
 
-static CamelObjectClass *camel_folder_search_parent;
 
 static void
 camel_folder_search_class_init (CamelFolderSearchClass *klass)
 {
-	camel_folder_search_parent = camel_type_get_global_classfuncs (camel_object_get_type ());
 
 	klass->not = search_not;
 

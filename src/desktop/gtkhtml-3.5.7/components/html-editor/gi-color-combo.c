@@ -49,7 +49,6 @@ enum {
 static guint gi_color_combo_signals [LAST_SIGNAL] = { 0, };
 
 #define PARENT_TYPE GI_COMBO_BOX_TYPE
-static GObjectClass *gi_color_combo_parent_class;
 
 #define make_color(CC,COL) (((COL) != NULL) ? (COL) : ((CC) ? ((CC)->default_color) : NULL))
 
@@ -73,7 +72,7 @@ static void
 gi_color_combo_class_init (gpointer g_class, gpointer class_data)
 {
 	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
-	gi_color_combo_parent_class = g_type_class_ref (PARENT_TYPE);
+	(void) g_type_class_ref (PARENT_TYPE);
 
 	gi_color_combo_signals [CHANGED] =
 		g_signal_new ("color_changed",

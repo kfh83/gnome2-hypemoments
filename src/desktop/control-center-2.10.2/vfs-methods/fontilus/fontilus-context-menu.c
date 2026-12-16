@@ -44,7 +44,6 @@ typedef struct {
 } FontilusContextMenuClass;
 
 static GType fcm_type = 0;
-static GObjectClass *parent_class = NULL;
 static GConfClient *default_client = NULL;
 
 static void fontilus_context_menu_init       (GTypeInstance *instance, gpointer g_class);
@@ -97,7 +96,6 @@ fontilus_context_menu_register_type (GTypeModule *module)
 static void
 fontilus_context_menu_class_init (gpointer g_class, gpointer class_data)
 {
-    parent_class = g_type_class_peek_parent (g_class);
 }
 static void menu_provider_iface_init (gpointer g_iface, gpointer iface_data)
 {

@@ -47,7 +47,6 @@ extern int camel_verbose_debug;
 
 static void get_capabilities(CamelPOP3Engine *pe);
 
-static CamelObjectClass *parent_class = NULL;
 
 /* Returns the class for a CamelStream */
 #define CS_CLASS(so) CAMEL_POP3_ENGINE_CLASS(CAMEL_OBJECT_GET_CLASS(so))
@@ -55,7 +54,6 @@ static CamelObjectClass *parent_class = NULL;
 static void
 camel_pop3_engine_class_init (CamelPOP3EngineClass *camel_pop3_engine_class)
 {
-	parent_class = camel_type_get_global_classfuncs( CAMEL_OBJECT_TYPE );
 }
 
 static void

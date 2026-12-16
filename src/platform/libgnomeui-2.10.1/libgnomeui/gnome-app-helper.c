@@ -379,8 +379,11 @@ create_pixmap (GnomeUIPixmapType pixmap_type, gconstpointer pixmap_info,
 
 	case GNOME_APP_PIXMAP_DATA:
 		if (pixmap_info != NULL) {
-			GdkPixbuf *pixbuf = gdk_pixbuf_new_from_xpm_data
+			GdkPixbuf *pixbuf;
+			G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+			pixbuf = gdk_pixbuf_new_from_xpm_data
 				((const char **)pixmap_info);
+			G_GNUC_END_IGNORE_DEPRECATIONS
 			if (pixbuf != NULL) {
 				pixmap = scale_pixbuf (pixbuf, icon_size);
 				g_object_unref (G_OBJECT (pixbuf));

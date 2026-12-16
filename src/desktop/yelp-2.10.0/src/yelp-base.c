@@ -54,7 +54,6 @@ static void           yelp_base_window_finalized_cb (YelpBase       *base,
 
 
 #define PARENT_TYPE BONOBO_OBJECT_TYPE
-static BonoboObjectClass *parent_class;
 
 static void
 impl_Yelp_newWindow (PortableServer_Servant  servant,
@@ -122,8 +121,6 @@ static void
 yelp_base_class_init (YelpBaseClass *klass)
 {
 	POA_GNOME_Yelp__epv *epv = &klass->epv;
-
-	parent_class = gtk_type_class (PARENT_TYPE);
 
 	epv->newWindow  = impl_Yelp_newWindow;
 	epv->getWindows = impl_Yelp_getWindows;

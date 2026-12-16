@@ -529,6 +529,7 @@ local_summary_decode_x_evolution(CamelLocalSummary *cls, const char *xev, CamelL
 	struct _camel_header_param *params, *scan;
 	guint32 uid, flags;
 	char *header;
+	const char *extra;
 	int i;
 	char uidstr[20];
 
@@ -550,9 +551,9 @@ local_summary_decode_x_evolution(CamelLocalSummary *cls, const char *xev, CamelL
 		return 0;
 
 	/* check for additional data */	
-	header = strchr(xev, ';');
-	if (header) {
-		params = camel_header_param_list_decode(header+1);
+	extra = strchr(xev, ';');
+	if (extra) {
+		params = camel_header_param_list_decode(extra+1);
 		scan = params;
 		while (scan) {
 			if (!strcasecmp(scan->name, "flags")) {

@@ -69,14 +69,12 @@ static	int       do_close      (CamelStream *stream);
 static	gboolean  do_eos        (CamelStream *stream);
 static	int       do_reset      (CamelStream *stream);
 
-static CamelStreamClass *camel_stream_filter_parent;
 
 static void
 camel_stream_filter_class_init (CamelStreamFilterClass *klass)
 {
 	CamelStreamClass *camel_stream_class = (CamelStreamClass *) klass;
 
-	camel_stream_filter_parent = CAMEL_STREAM_CLASS (camel_type_get_global_classfuncs (camel_stream_get_type ()));
 
 	camel_stream_class->read = do_read;
 	camel_stream_class->write = do_write;

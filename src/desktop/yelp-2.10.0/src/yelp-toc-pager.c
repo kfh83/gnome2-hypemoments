@@ -515,7 +515,9 @@ process_read_scrollkeeper (YelpTocPager *pager)
 		    sk_sax_handler.characters   = sk_characters;
 		    sk_sax_handler.initialized  = TRUE;
 		}
+		G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 		xmlSAXUserParseFile (&sk_sax_handler, pager, content_list);
+		G_GNUC_END_IGNORE_DEPRECATIONS
 	    }
 	}
     }

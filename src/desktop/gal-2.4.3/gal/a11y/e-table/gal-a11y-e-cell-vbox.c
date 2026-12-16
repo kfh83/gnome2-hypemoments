@@ -25,7 +25,6 @@
 #include <atk/atkcomponent.h>
 
 static GObjectClass *parent_class;
-static AtkComponentIface *component_parent_iface;
 #define PARENT_TYPE (gal_a11y_e_cell_get_type ())
 
 static gint
@@ -172,8 +171,6 @@ static void
 ecv_atk_component_iface_init (gpointer g_iface, gpointer iface_data)
 {
 	AtkComponentIface *iface = g_iface;
-
-	component_parent_iface         = g_type_interface_peek_parent (iface);
 
 	iface->ref_accessible_at_point = ecv_ref_accessible_at_point;
 }

@@ -86,7 +86,6 @@ struct _CamelSaslGssapiPrivate {
 static GByteArray *gssapi_challenge (CamelSasl *sasl, GByteArray *token, CamelException *ex);
 
 
-static CamelSaslClass *parent_class = NULL;
 
 
 static void
@@ -94,7 +93,6 @@ camel_sasl_gssapi_class_init (CamelSaslGssapiClass *klass)
 {
 	CamelSaslClass *camel_sasl_class = CAMEL_SASL_CLASS (klass);
 	
-	parent_class = CAMEL_SASL_CLASS (camel_type_get_global_classfuncs (camel_sasl_get_type ()));
 	
 	/* virtual method overload */
 	camel_sasl_class->challenge = gssapi_challenge;

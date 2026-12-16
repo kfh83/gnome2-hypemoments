@@ -59,9 +59,6 @@ static GokChunk* m_pChunkHighlighted;
 /* chunkitem (a key) that is highlighted */
 static GokChunkitem* m_pChunkitemHighlighted;
 
-/* flag will be TRUE if the currently highlighted chunk has been selected */
-static gboolean g_bChunkSelected;
-
 /* type of chunks in use */
 static ChunkTypes m_ChunkType;
 static ChunkOrder m_ChunkOrder;
@@ -126,7 +123,6 @@ void gok_chunker_initialize ()
 	m_CellHighlightedColumn = -1;
 	m_ChunkType = CHUNKER_NOCHUNKS;
 	m_ChunkOrder = CHUNKER_TOPTOBOTTOM_LEFTTORIGHT;
-	g_bChunkSelected = FALSE;
 	m_pChunkitemHighlighted = NULL;
 }
 
@@ -3985,8 +3981,6 @@ gboolean gok_chunker_select_chunk ()
 		return 0;
 	}
 
-	g_bChunkSelected = TRUE;
-	
 	/* count the number of keys in the chunk */
 	numKeysInChunk = gok_chunker_count_keys_in_chunk (m_pChunkHighlighted);
 	
@@ -3994,7 +3988,6 @@ gboolean gok_chunker_select_chunk ()
 	if (numKeysInChunk == 1)
 	{
 		gok_feedback_set_selected_key (m_pChunkHighlighted->pChunkitem->pKey);
-		g_bChunkSelected = FALSE; /* TODO: what if keys are chunks? */
 	}
 	
 	return numKeysInChunk;

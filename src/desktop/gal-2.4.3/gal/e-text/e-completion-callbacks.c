@@ -35,7 +35,6 @@ static void     callbacks_request_completion    (ECompletion *comp, const gchar 
 static void     callbacks_end_completion        (ECompletion *comp);
 
 #define PARENT_TYPE E_COMPLETION_TYPE
-static ECompletionClass *parent_class;
 
 
 
@@ -51,7 +50,7 @@ e_completion_callbacks_class_init (ECompletionCallbacksClass *klass)
 {
 	ECompletionClass *comp_class = (ECompletionClass *) klass;
 
-	parent_class = g_type_class_ref (PARENT_TYPE);
+	(void) g_type_class_ref (PARENT_TYPE);
 
 	comp_class->request_completion = callbacks_request_completion;
 	comp_class->end_completion = callbacks_end_completion;

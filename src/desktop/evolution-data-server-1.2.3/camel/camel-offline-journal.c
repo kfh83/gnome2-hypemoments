@@ -50,7 +50,6 @@ static void camel_offline_journal_init (CamelOfflineJournal *journal, CamelOffli
 static void camel_offline_journal_finalize (CamelObject *object);
 
 
-static CamelObjectClass *parent_class = NULL;
 
 
 CamelType
@@ -75,7 +74,6 @@ camel_offline_journal_get_type (void)
 static void
 camel_offline_journal_class_init (CamelOfflineJournalClass *klass)
 {
-	parent_class = camel_type_get_global_classfuncs (CAMEL_OBJECT_TYPE);
 }
 
 static void

@@ -44,7 +44,6 @@ enum {
 	LOGIN_PASSWD
 };
 
-static CamelSaslClass *parent_class = NULL;
 
 /* Returns the class for a CamelSaslLogin */
 #define CSP_CLASS(so) CAMEL_SASL_LOGIN_CLASS (CAMEL_OBJECT_GET_CLASS (so))
@@ -60,7 +59,6 @@ camel_sasl_login_class_init (CamelSaslLoginClass *camel_sasl_login_class)
 {
 	CamelSaslClass *camel_sasl_class = CAMEL_SASL_CLASS (camel_sasl_login_class);
 	
-	parent_class = CAMEL_SASL_CLASS (camel_type_get_global_classfuncs (camel_sasl_get_type ()));
 	
 	/* virtual method overload */
 	camel_sasl_class->challenge = login_challenge;

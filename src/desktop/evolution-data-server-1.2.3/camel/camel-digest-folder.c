@@ -45,7 +45,6 @@ struct _CamelDigestFolderPrivate {
 #define CAMEL_DIGEST_FOLDER_LOCK(f, l) (g_mutex_lock(&((CamelDigestFolder *)f)->priv->l))
 #define CAMEL_DIGEST_FOLDER_UNLOCK(f, l) (g_mutex_unlock(&((CamelDigestFolder *)f)->priv->l))
 
-static CamelFolderClass *parent_class = NULL;
 
 static void digest_refresh_info (CamelFolder *folder, CamelException *ex);
 static void digest_sync (CamelFolder *folder, gboolean expunge, CamelException *ex);
@@ -74,7 +73,6 @@ camel_digest_folder_class_init (CamelDigestFolderClass *camel_digest_folder_clas
 {
 	CamelFolderClass *camel_folder_class = CAMEL_FOLDER_CLASS (camel_digest_folder_class);
 	
-	parent_class = CAMEL_FOLDER_CLASS (camel_type_get_global_classfuncs (camel_folder_get_type ()));
 	
 	/* virtual method definition */
 	

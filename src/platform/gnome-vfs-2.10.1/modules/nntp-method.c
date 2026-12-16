@@ -112,8 +112,6 @@ static const int   nntp_port = 119;
 /* A GHashTable of GLists of NNTPConnections */
 static GHashTable *spare_connections = NULL;
 G_LOCK_DEFINE_STATIC (spare_connections);
-static int total_connections = 0;
-static int allocated_connections = 0;
 
 /* single element cache of file objects for a given newsgroup */
 static char* current_newsgroup_name = NULL;
@@ -378,9 +376,6 @@ nntp_connection_create (NNTPConnection **connptr, GnomeVFSURI *uri, GnomeVFSCont
 	}
 	*connptr = conn;
 
-	total_connections++;
-
-	/* g_message("successfully logged into server, total connections: %d", total_connections); */
 	return GNOME_VFS_OK;
 }
 
@@ -406,7 +401,6 @@ nntp_connection_destroy (NNTPConnection *conn)
 	g_free (conn->buffer);
 	
 	g_free (conn);
-	total_connections--;
 }
 
 /* hash routines for managing the pool of connections */
@@ -506,7 +500,6 @@ nntp_connection_acquire (GnomeVFSURI *uri, NNTPConnection **connection, GnomeVFS
 
 	*connection = conn;
 
-	if(result == GNOME_VFS_OK) allocated_connections++;
 	return result;
 }
 
@@ -536,7 +529,6 @@ nntp_connection_release (NNTPConnection *conn)
 		uri = gnome_vfs_uri_dup (conn->uri); 
 	}
 	g_hash_table_insert (spare_connections, uri, possible_connections);
-	allocated_connections--;
 
 	G_UNLOCK(spare_connections);
 }

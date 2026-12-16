@@ -648,7 +648,7 @@ gst_tool_read_xml_from_backend (GstTool *tool)
 	g_free (buffer);
 
 	if (tool->xml_document->str[0] == '<')
-		xml = xmlParseDoc (BAD_CAST tool->xml_document->str);
+		xml = xmlReadDoc (BAD_CAST tool->xml_document->str, NULL, NULL, XML_PARSE_NOENT);
 
 	g_string_free (tool->xml_document, TRUE);
 	tool->xml_document = NULL;
@@ -760,8 +760,6 @@ gst_tool_run_get_directive_va (GstTool *tool, const gchar *report_sign, const gc
 	/* FIXME: Instead of doing the following, we should pass around a value describing
 	 * tool I/O mode (as opposed to a string to report_progress ()). */
 	tool->report_hook_type = GST_REPORT_HOOK_LOAD;
-
-	xmlSubstituteEntitiesDefault (TRUE);
 
 	report_progress (tool);
 	xml = gst_tool_read_xml_from_backend(tool);

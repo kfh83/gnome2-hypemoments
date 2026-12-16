@@ -34,9 +34,6 @@
 /* Pointer to the first action in the list of actions */
 static GokAction* m_pActionFirst;
 
-/* This flag will be set TRUE if a new action is created by the user */
-static gboolean m_bActionsChanged;
-
 /* Private functions */
 void gok_action_unset_deleted_actions_in_gconf ();
 gboolean gok_action_store_actions_in_gconf ();
@@ -127,7 +124,6 @@ gboolean gok_action_open()
     gok_log_enter ();
 
     m_pActionFirst = NULL;
-    m_bActionsChanged = FALSE;
 
     gconf_client = gconf_client_get_default ();
     
@@ -789,7 +785,6 @@ void gok_action_delete_action (GokAction* pActionDelete)
  */
 void gok_action_set_modified (gboolean bTrueFalse)
 {
-    m_bActionsChanged = bTrueFalse;
 }
 
 /**

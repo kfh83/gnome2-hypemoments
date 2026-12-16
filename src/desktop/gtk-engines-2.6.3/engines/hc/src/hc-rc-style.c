@@ -24,8 +24,6 @@
 
 static void   hc_rc_style_class_init (HcRcStyleClass *klass);
 
-static GtkRcStyleClass *parent_class;
-
 GType hc_type_rc_style = 0;
 
 void hc_rc_style_init (HcRcStyle *style)
@@ -43,8 +41,6 @@ hc_rc_style_create_style (GtkRcStyle *rc_style)
 static void hc_rc_style_class_init (HcRcStyleClass *klass)
 {
   GtkRcStyleClass *rc_style_class = GTK_RC_STYLE_CLASS (klass);
-
-  parent_class = g_type_class_peek_parent (klass);
 
   rc_style_class->create_style = hc_rc_style_create_style;
 }

@@ -47,7 +47,6 @@ static void camel_vee_store_class_init (CamelVeeStoreClass *klass);
 static void camel_vee_store_init       (CamelVeeStore *obj, CamelObjectClass *klass);
 static void camel_vee_store_finalise   (CamelObject *obj);
 
-static CamelStoreClass *camel_vee_store_parent;
 
 CamelType
 camel_vee_store_get_type (void)
@@ -72,7 +71,6 @@ camel_vee_store_class_init (CamelVeeStoreClass *klass)
 {
 	CamelStoreClass *store_class = (CamelStoreClass *) klass;
 	
-	camel_vee_store_parent = (CamelStoreClass *)camel_store_get_type();
 
 	/* virtual method overload */
 	store_class->get_folder = vee_get_folder;

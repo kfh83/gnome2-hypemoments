@@ -365,7 +365,9 @@ brlmon_fatalError (void *ctx, const gchar *msg, ...)
 void 
 brlmon_xml_output (gchar* buffer, gint len)
 {
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
     xmlSAXParseMemory (mon_ctx, buffer, len, 0); 
+    G_GNUC_END_IGNORE_DEPRECATIONS
 }
 
 

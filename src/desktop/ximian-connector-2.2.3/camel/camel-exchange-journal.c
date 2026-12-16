@@ -56,9 +56,6 @@ static int exchange_entry_write (CamelOfflineJournal *journal, EDListNode *entry
 static int exchange_entry_play (CamelOfflineJournal *journal, EDListNode *entry, CamelException *ex);
 
 
-static CamelOfflineJournalClass *parent_class = NULL;
-
-
 CamelType
 camel_exchange_journal_get_type (void)
 {
@@ -82,8 +79,6 @@ static void
 camel_exchange_journal_class_init (CamelExchangeJournalClass *klass)
 {
 	CamelOfflineJournalClass *journal_class = (CamelOfflineJournalClass *) klass;
-	
-	parent_class = (CamelOfflineJournalClass *) camel_type_get_global_classfuncs (CAMEL_TYPE_OFFLINE_JOURNAL);
 	
 	journal_class->entry_free = exchange_entry_free;
 	journal_class->entry_load = exchange_entry_load;

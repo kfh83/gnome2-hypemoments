@@ -990,7 +990,9 @@ brl_xml_output (gchar *buffer,
 {
     if (brl_xml_initialized)
     {
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	xmlSAXParseMemory (brl_ctx, buffer, len, 0); 
+	G_GNUC_END_IGNORE_DEPRECATIONS
     }
     else
     {

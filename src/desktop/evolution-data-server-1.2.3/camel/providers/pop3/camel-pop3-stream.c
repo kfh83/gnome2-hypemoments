@@ -40,7 +40,6 @@
 extern int camel_verbose_debug;
 #define dd(x) (camel_verbose_debug?(x):0)
 
-static CamelObjectClass *parent_class = NULL;
 
 /* Returns the class for a CamelStream */
 #define CS_CLASS(so) CAMEL_POP3_STREAM_CLASS(CAMEL_OBJECT_GET_CLASS(so))
@@ -191,7 +190,6 @@ camel_pop3_stream_class_init (CamelStreamClass *camel_pop3_stream_class)
 {
 	CamelStreamClass *camel_stream_class = (CamelStreamClass *)camel_pop3_stream_class;
 
-	parent_class = camel_type_get_global_classfuncs( CAMEL_OBJECT_TYPE );
 
 	/* virtual method definition */
 	camel_stream_class->read = stream_read;

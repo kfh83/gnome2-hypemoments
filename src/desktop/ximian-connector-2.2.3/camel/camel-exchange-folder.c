@@ -45,8 +45,6 @@
 #include <camel/camel-stream-filter.h>
 #include <camel/camel-stream-mem.h>
 
-static CamelOfflineFolderClass *parent_class = NULL;
-
 /* Returns the class for a CamelFolder */
 #define CF_CLASS(so) CAMEL_FOLDER_CLASS (CAMEL_OBJECT_GET_CLASS(so))
 
@@ -86,8 +84,6 @@ static void exchange_sync (CamelFolder *folder, gboolean expunge, CamelException
 static void
 class_init (CamelFolderClass *camel_folder_class)
 {
-	parent_class = CAMEL_OFFLINE_FOLDER_CLASS (camel_type_get_global_classfuncs (camel_offline_folder_get_type ())) ;
-
 	/* virtual method definition */
 	camel_folder_class->sync = folder_sync;
 	camel_folder_class->expunge = exchange_expunge;

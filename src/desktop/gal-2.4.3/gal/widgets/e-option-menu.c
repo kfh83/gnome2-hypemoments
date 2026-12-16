@@ -29,8 +29,6 @@
 static void e_option_menu_init       (EOptionMenu         *card);
 static void e_option_menu_class_init (EOptionMenuClass    *klass);
 
-static GtkOptionMenuClass *parent_class = NULL;
-
 #define PARENT_TYPE (gtk_option_menu_get_type ())
 
 E_MAKE_TYPE (e_option_menu,
@@ -43,7 +41,7 @@ E_MAKE_TYPE (e_option_menu,
 static void
 e_option_menu_class_init (EOptionMenuClass *klass)
 {
-	parent_class = g_type_class_ref (PARENT_TYPE);
+	(void) g_type_class_ref (PARENT_TYPE);
 
 	E_OBJECT_CLASS_ADD_SIGNALS ((GtkObjectClass *) klass, signals, LAST_SIGNAL);
 }

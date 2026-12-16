@@ -28,8 +28,6 @@
 
 #define PARENT_TYPE e_selection_model_array_get_type ()
 
-static ESelectionModelArray *parent_class;
-
 static gint esms_get_row_count (ESelectionModelArray *esma);
 
 static void
@@ -43,7 +41,7 @@ e_selection_model_simple_class_init (ESelectionModelSimpleClass *klass)
 {
 	ESelectionModelArrayClass *esma_class;
 
-	parent_class              = g_type_class_ref (PARENT_TYPE);
+	(void) g_type_class_ref (PARENT_TYPE);
 
 	esma_class                = E_SELECTION_MODEL_ARRAY_CLASS(klass);
 

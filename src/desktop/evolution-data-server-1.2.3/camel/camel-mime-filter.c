@@ -38,7 +38,6 @@ struct _CamelMimeFilterPrivate {
 #define _PRIVATE(o) (((CamelMimeFilter *)(o))->priv)
 #define FCLASS(o) ((CamelMimeFilterClass *)(CAMEL_OBJECT_GET_CLASS(o)))
 
-static CamelObjectClass *camel_mime_filter_parent;
 
 static void complete (CamelMimeFilter *mf, char *in, size_t len, 
 		      size_t prespace, char **out, size_t *outlen, 
@@ -47,7 +46,6 @@ static void complete (CamelMimeFilter *mf, char *in, size_t len,
 static void
 camel_mime_filter_class_init (CamelMimeFilterClass *klass)
 {
-	camel_mime_filter_parent = camel_type_get_global_classfuncs (camel_object_get_type ());
 
 	klass->complete = complete;
 }

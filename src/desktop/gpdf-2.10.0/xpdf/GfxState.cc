@@ -2496,23 +2496,58 @@ GfxState::~GfxState() {
 
 // Used for copy();
 GfxState::GfxState(GfxState *state) {
-  memcpy(this, state, sizeof(GfxState));
-  if (fillColorSpace) {
-    fillColorSpace = state->fillColorSpace->copy();
-  }
-  if (strokeColorSpace) {
-    strokeColorSpace = state->strokeColorSpace->copy();
-  }
-  if (fillPattern) {
-    fillPattern = state->fillPattern->copy();
-  }
-  if (strokePattern) {
-    strokePattern = state->strokePattern->copy();
-  }
+  memcpy(ctm, state->ctm, sizeof(ctm));
+  px1 = state->px1;
+  py1 = state->py1;
+  px2 = state->px2;
+  py2 = state->py2;
+  pageWidth = state->pageWidth;
+  pageHeight = state->pageHeight;
+
+  fillColorSpace = state->fillColorSpace ? state->fillColorSpace->copy() : NULL;
+  strokeColorSpace = state->strokeColorSpace ? state->strokeColorSpace->copy() : NULL;
+  fillColor = state->fillColor;
+  strokeColor = state->strokeColor;
+  fillPattern = state->fillPattern ? state->fillPattern->copy() : NULL;
+  strokePattern = state->strokePattern ? state->strokePattern->copy() : NULL;
+  fillOpacity = state->fillOpacity;
+  strokeOpacity = state->strokeOpacity;
+
+  lineWidth = state->lineWidth;
+  lineDashLength = state->lineDashLength;
+  lineDashStart = state->lineDashStart;
   if (lineDashLength > 0) {
     lineDash = (double *)gmalloc(lineDashLength * sizeof(double));
     memcpy(lineDash, state->lineDash, lineDashLength * sizeof(double));
+  } else {
+    lineDash = NULL;
   }
+  flatness = state->flatness;
+  lineJoin = state->lineJoin;
+  lineCap = state->lineCap;
+  miterLimit = state->miterLimit;
+
+  font = state->font;
+  fontSize = state->fontSize;
+  memcpy(textMat, state->textMat, sizeof(textMat));
+  charSpace = state->charSpace;
+  wordSpace = state->wordSpace;
+  horizScaling = state->horizScaling;
+  leading = state->leading;
+  rise = state->rise;
+  render = state->render;
+
+  path = state->path;
+  curX = state->curX;
+  curY = state->curY;
+  lineX = state->lineX;
+  lineY = state->lineY;
+
+  clipXMin = state->clipXMin;
+  clipYMin = state->clipYMin;
+  clipXMax = state->clipXMax;
+  clipYMax = state->clipYMax;
+
   saved = NULL;
 }
 

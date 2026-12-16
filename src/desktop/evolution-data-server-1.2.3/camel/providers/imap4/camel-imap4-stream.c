@@ -52,7 +52,6 @@ static int stream_close  (CamelStream *stream);
 static gboolean stream_eos (CamelStream *stream);
 
 
-static CamelStreamClass *parent_class = NULL;
 
 
 CamelType
@@ -79,7 +78,6 @@ camel_imap4_stream_class_init (CamelIMAP4StreamClass *klass)
 {
 	CamelStreamClass *stream_class = (CamelStreamClass *) klass;
 	
-	parent_class = (CamelStreamClass *) camel_type_get_global_classfuncs (CAMEL_STREAM_TYPE);
 	
 	/* virtual method overload */
 	stream_class->read = stream_read;

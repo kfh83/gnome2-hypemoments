@@ -726,9 +726,11 @@ void
 mag_xml_output (char *buffer,
 		int   len)
 {
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	xmlSAXParseMemory (mag_ctx, 
 			   buffer, 
 			   len, 
 			   0); 
+	G_GNUC_END_IGNORE_DEPRECATIONS
 }
 

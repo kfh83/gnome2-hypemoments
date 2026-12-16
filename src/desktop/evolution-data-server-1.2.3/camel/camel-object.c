@@ -138,7 +138,6 @@ static unsigned int pair_id = 1;
 static EMutex *type_lock;
 
 static GHashTable *type_table;
-static EMemChunk *type_chunks;
 
 /* fundamental types are accessed via global */
 CamelType camel_object_type;
@@ -211,7 +210,6 @@ camel_type_init(void)
 	pair_chunks = e_memchunk_new(16, sizeof(CamelHookPair));
 	hook_chunks = e_memchunk_new(16, sizeof(CamelHookList));
 	type_lock = e_mutex_new(E_MUTEX_REC);
-	type_chunks = e_memchunk_new(32, sizeof(CamelType));
 	type_table = g_hash_table_new(NULL, NULL);
 }
 

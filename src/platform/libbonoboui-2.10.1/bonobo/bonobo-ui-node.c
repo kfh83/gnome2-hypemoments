@@ -917,7 +917,7 @@ do_parse (xmlParserCtxt *ctxt)
 	ctxt->sax = &bonoboSAXParser;
 	ctxt->userData = ps;
 	/* Magic to make entities work as expected */
-	ctxt->replaceEntities = TRUE;
+	xmlCtxtUseOptions (ctxt, XML_PARSE_NOENT);
 
 	xmlParseDocument (ctxt);
     

@@ -67,7 +67,9 @@ draw_background_helper (HTMLTableCell *cell,
 
 	if (cell->have_bgPixmap) {
 		if (cell->bgPixmap->animation) {
+			G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 			pixbuf = gdk_pixbuf_animation_get_static_image (cell->bgPixmap->animation);
+			G_GNUC_END_IGNORE_DEPRECATIONS
 		}
 	}
 	if (!HTML_IS_PLAIN_PAINTER (p))

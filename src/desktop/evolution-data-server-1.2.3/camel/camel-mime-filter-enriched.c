@@ -106,7 +106,6 @@ static void filter_complete (CamelMimeFilter *filter, char *in, size_t len, size
 static void filter_reset (CamelMimeFilter *filter);
 
 
-static CamelMimeFilterClass *parent_class = NULL;
 
 
 CamelType
@@ -134,7 +133,6 @@ camel_mime_filter_enriched_class_init (CamelMimeFilterEnrichedClass *klass)
 	CamelMimeFilterClass *filter_class = (CamelMimeFilterClass *) klass;
 	gsize i;
 	
-	parent_class = CAMEL_MIME_FILTER_CLASS (camel_mime_filter_get_type ());
 	
 	filter_class->reset = filter_reset;
 	filter_class->filter = filter_filter;

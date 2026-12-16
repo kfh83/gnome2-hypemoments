@@ -67,7 +67,7 @@ static char *
 e_data_book_factory_extract_proto_from_uri (const char *uri)
 {
 	char *proto;
-	char *p;
+	const char *p;
 
 	p = strchr (uri, ':');
 

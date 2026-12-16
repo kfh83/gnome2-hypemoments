@@ -11,7 +11,6 @@
 #include "gal-a11y-e-table.h"
 
 #define CS_CLASS(factory) (G_TYPE_INSTANCE_GET_CLASS ((factory), C_TYPE_STREAM, GalA11yETableFactoryClass))
-static AtkObjectFactoryClass *parent_class;
 #define PARENT_TYPE (ATK_TYPE_OBJECT_FACTORY)
 
 /* Static functions */
@@ -37,7 +36,7 @@ gal_a11y_e_table_factory_class_init (gpointer g_class, gpointer class_data)
 {
 	AtkObjectFactoryClass *factory_class = ATK_OBJECT_FACTORY_CLASS (g_class);
 
-	parent_class = g_type_class_ref (PARENT_TYPE);
+	(void) g_type_class_ref (PARENT_TYPE);
 
 	factory_class->create_accessible   = gal_a11y_e_table_factory_create_accessible;
 	factory_class->get_accessible_type = gal_a11y_e_table_factory_get_accessible_type;

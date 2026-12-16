@@ -36,7 +36,6 @@ static void   internet_remove		(CamelAddress *, int index);
 static void camel_internet_address_class_init (CamelInternetAddressClass *klass);
 static void camel_internet_address_init       (CamelInternetAddress *obj, CamelObjectClass *klass);
 
-static CamelAddressClass *camel_internet_address_parent;
 
 struct _address {
 	char *name;
@@ -48,7 +47,6 @@ camel_internet_address_class_init(CamelInternetAddressClass *klass)
 {
 	CamelAddressClass *address = (CamelAddressClass *) klass;
 
-	camel_internet_address_parent = CAMEL_ADDRESS_CLASS(camel_type_get_global_classfuncs(camel_address_get_type()));
 
 	address->decode = internet_decode;
 	address->encode = internet_encode;

@@ -484,7 +484,8 @@ groupwise_get_folder (CamelStore *store, const char *folder_name, guint32 flags,
 	CamelFolder *folder ;
 	CamelGroupwiseSummary *summary;
 	char *time_string = NULL;
-	char *storage_path, *folder_dir, *temp_str,*container_id ;
+	char *storage_path, *folder_dir, *container_id ;
+	const char *temp_str;
 	EGwConnectionStatus status ;
 	GList *list = NULL ;
 	gboolean done = FALSE ;
@@ -723,8 +724,8 @@ groupwise_get_folder_info (CamelStore *store, const char *top, guint32 flags, Ca
 	int status;
 	GPtrArray *folders;
 	GList *folder_list = NULL, *temp_list = NULL ;
-	const char *url, *top_folder, *temp_url ;
-	char *temp_str = NULL, *folder_real = NULL ;
+	const char *url, *top_folder, *temp_url, *temp_str = NULL ;
+	char *folder_real = NULL ;
 	CamelFolderInfo *info = NULL ;
 
 	CAMEL_SERVICE_LOCK (store, connect_lock) ;
@@ -911,7 +912,8 @@ groupwise_create_folder(CamelStore *store,
 	CamelGroupwiseStore *groupwise_store = CAMEL_GROUPWISE_STORE (store);
 	CamelGroupwiseStorePrivate  *priv = groupwise_store->priv;
 	CamelFolderInfo *root = NULL ;
-	char *parent_id , *child_container_id, *temp_parent = NULL;
+	char *parent_id , *child_container_id;
+	const char *temp_parent = NULL;
 	int status;
 	
 	if (((CamelOfflineStore *) store)->state == CAMEL_OFFLINE_STORE_NETWORK_UNAVAIL) {
@@ -1009,7 +1011,7 @@ groupwise_rename_folder(CamelStore *store,
 	CamelGroupwiseStorePrivate  *priv = groupwise_store->priv;
 	char *oldpath, *newpath, *storepath ;
 	const char *container_id ;
-	char *temp_old = NULL, *temp_new = NULL ;
+	const char *temp_old = NULL, *temp_new = NULL ;
 	
 	if (((CamelOfflineStore *) store)->state == CAMEL_OFFLINE_STORE_NETWORK_UNAVAIL) {
 		camel_exception_set (ex, CAMEL_EXCEPTION_SYSTEM, _("Cannot rename GroupWise folders in offline mode."));
@@ -1027,7 +1029,7 @@ groupwise_rename_folder(CamelStore *store,
 	if (temp_new) 
 		temp_new++ ;
 	else
-		temp_new = (char *)new_name ;
+		temp_new = new_name ;
 	
 	if (!container_id || e_gw_connection_rename_folder (priv->cnc, container_id , temp_new) != E_GW_CONNECTION_STATUS_OK)
 	{

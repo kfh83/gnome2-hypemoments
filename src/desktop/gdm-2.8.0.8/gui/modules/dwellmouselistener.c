@@ -81,7 +81,6 @@ typedef struct {
          guint32 time;
 } Crossings;
 
-static int lineno = 0;
 static GSList *binding_list = NULL;
 extern char **environ;
 static guint enter_signal_id = 0;
@@ -301,8 +300,6 @@ parse_line(gchar *buf)
 	Binding *tmp_binding = NULL;
 	static GdkDisplay *display = NULL;
 
-	lineno++;
-  
 	if (!display) {
 		if ((display = gdk_display_get_default ()) == NULL)
 			return NULL;

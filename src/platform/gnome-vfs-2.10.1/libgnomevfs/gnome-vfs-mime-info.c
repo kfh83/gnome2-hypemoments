@@ -57,9 +57,6 @@ typedef struct {
 	char *path;
 } MimeDirectory;
 
-/* These ones are used to automatically reload mime info on demand */
-static time_t last_checked;
-
 /* To initialize the module automatically */
 static gboolean gnome_vfs_mime_inited = FALSE;
 
@@ -161,7 +158,6 @@ gnome_vfs_mime_init (void)
 
 	g_strfreev (split_data_dirs);
 
-	last_checked = time (NULL);
 	gnome_vfs_mime_inited = TRUE;
 }
 

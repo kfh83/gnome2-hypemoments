@@ -312,17 +312,18 @@ camel_imap4_folder_new (CamelStore *store, const char *full_name, CamelException
 {
 	CamelIMAP4Folder *imap4_folder;
 	char *utf7_name, *name, *p;
+	const char *c;
 	CamelFolder *folder;
 	char *path;
 	char sep;
 	
-	if (!(p = strrchr (full_name, '/')))
-		p = (char *) full_name;
+	if (!(c = strrchr (full_name, '/')))
+		c = full_name;
 	else
-		p++;
+		c++;
 	
-	name = g_alloca (strlen (p) + 1);
-	strcpy (name, p);
+	name = g_alloca (strlen (c) + 1);
+	strcpy (name, c);
 	
 	utf7_name = g_alloca (strlen (full_name) + 1);
 	strcpy (utf7_name, full_name);

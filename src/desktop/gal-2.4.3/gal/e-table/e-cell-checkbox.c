@@ -41,8 +41,10 @@ static GdkPixbuf *checks [2];
 static void
 e_cell_checkbox_class_init (GtkObjectClass *object_class)
 {
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	checks [0] = gdk_pixbuf_new_from_xpm_data (check_empty_xpm);
 	checks [1] = gdk_pixbuf_new_from_xpm_data (check_filled_xpm);
+	G_GNUC_END_IGNORE_DEPRECATIONS
 }
 
 E_MAKE_TYPE(e_cell_checkbox, "ECellCheckbox", ECellCheckbox, e_cell_checkbox_class_init, NULL, PARENT_TYPE)

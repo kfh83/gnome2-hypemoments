@@ -45,7 +45,6 @@
 
 #define d(x) 
 
-static CamelStreamClass *parent_class = NULL;
 
 static ssize_t stream_read (CamelStream *stream, char *buffer, size_t n);
 static ssize_t stream_write (CamelStream *stream, const char *buffer, size_t n);
@@ -59,7 +58,6 @@ camel_http_stream_class_init (CamelHttpStreamClass *camel_http_stream_class)
 	CamelStreamClass *camel_stream_class =
 		CAMEL_STREAM_CLASS (camel_http_stream_class);
 	
-	parent_class = CAMEL_STREAM_CLASS (camel_type_get_global_classfuncs (camel_stream_get_type ()));
 	
 	/* virtual method overload */
 	camel_stream_class->read = stream_read;

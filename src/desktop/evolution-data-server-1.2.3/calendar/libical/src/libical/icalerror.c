@@ -74,11 +74,8 @@ icalerrorenum *icalerrno_return(void) {
 #endif
 
 
-static int foo;
-
 void icalerror_stop_here(void)
 {
-    foo++; /* Keep optimizers from removing routine */
 }
 
 void icalerror_crash_here(void)

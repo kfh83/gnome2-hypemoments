@@ -110,7 +110,9 @@ test_radar (void)
 	applet->gweather_pref.radar_enabled = TRUE;
 	info = fetch (applet, "------", "KPBZ");
 	g_assert_nonnull (info->radar);
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	g_assert_cmpint (gdk_pixbuf_animation_get_width (info->radar), ==, 1);
+	G_GNUC_END_IGNORE_DEPRECATIONS
 	weather_info_free (info);
 }
 

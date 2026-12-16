@@ -27,7 +27,6 @@
 #include "e-cal-config.h"
 
 static GObjectClass *ecp_parent_class;
-static GObjectClass *ecph_parent_class;
 
 struct _ECalConfigPrivate {
 	guint source_changed_id;
@@ -193,7 +192,7 @@ e_cal_config_hook_get_type (void)
 
 		GType gtype;
 
-		ecph_parent_class = g_type_class_ref (e_config_hook_get_type ());
+		g_type_class_ref (e_config_hook_get_type ());
 		gtype = g_type_register_static (e_config_hook_get_type (), "ECalConfigHook", &info, 0);
 		g_once_init_leave (&type, gtype);
 	}

@@ -42,7 +42,6 @@
 
 #define w(x)
 
-static CamelObjectClass *parent_class = NULL;
 
 /* Returns the class for a CamelSasl */
 #define CS_CLASS(so) CAMEL_SASL_CLASS (CAMEL_OBJECT_GET_CLASS (so))
@@ -52,7 +51,6 @@ static GByteArray *sasl_challenge (CamelSasl *sasl, GByteArray *token, CamelExce
 static void
 camel_sasl_class_init (CamelSaslClass *camel_sasl_class)
 {
-	parent_class = camel_type_get_global_classfuncs (CAMEL_OBJECT_TYPE);
 	
 	/* virtual method definition */
 	camel_sasl_class->challenge = sasl_challenge;

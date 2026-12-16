@@ -340,7 +340,7 @@ folder_info_new (CamelStore *store, CamelURL *url, const char *root, const char 
 {
 	/* FIXME: need to set fi->flags = CAMEL_FOLDER_NOSELECT (and possibly others) when appropriate */
 	CamelFolderInfo *fi;
-	char *base;
+	const char *base;
 
 	base = strrchr(path, '/');
 	

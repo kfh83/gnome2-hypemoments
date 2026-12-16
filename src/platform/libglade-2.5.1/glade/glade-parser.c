@@ -1191,7 +1191,9 @@ glade_parser_parse_file(const gchar *file, const gchar *domain)
     else
 	state.domain = textdomain(NULL);
 
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
     if (xmlSAXUserParseFile(&glade_parser, &state, file) < 0) {
+    G_GNUC_END_IGNORE_DEPRECATIONS
 	g_warning("document not well formed");
 	if (state.interface)
 	    glade_interface_destroy (state.interface);
@@ -1232,7 +1234,9 @@ glade_parser_parse_buffer(const gchar *buffer, gint len, const gchar *domain)
     else
 	state.domain = textdomain(NULL);
 
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
     if (xmlSAXUserParseMemory(&glade_parser, &state, buffer, len) < 0) {
+    G_GNUC_END_IGNORE_DEPRECATIONS
 	g_warning("document not well formed!");
 	if (state.interface)
 	    glade_interface_destroy (state.interface);

@@ -845,7 +845,7 @@ render_rect_alpha (EelCanvasRect *rect,
 
 		Display *dpy;
 		Picture  pict;
-		XRenderPictureAttributes attributes;
+		XRenderPictureAttributes attributes = { 0 };
 		XRenderColor color;
 
 		gdk_window_get_internal_paint_info (drawable, &real_drawable,

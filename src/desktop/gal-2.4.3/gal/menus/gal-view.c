@@ -31,9 +31,6 @@
 
 d(static gint depth = 0;)
 
-
-static GObjectClass *gal_view_parent_class;
-
 enum {
 	CHANGED,
 	LAST_SIGNAL
@@ -178,7 +175,7 @@ static void
 gal_view_class_init      (GObjectClass *object_class)
 {
 	GalViewClass *klass   = GAL_VIEW_CLASS(object_class);
-	gal_view_parent_class = g_type_class_ref (PARENT_TYPE);
+	(void) g_type_class_ref (PARENT_TYPE);
 	
 	klass->edit           = NULL;     
 	klass->load           = NULL;     

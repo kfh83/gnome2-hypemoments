@@ -401,8 +401,10 @@ ephy_bookmarks_export_mozilla (EphyBookmarks *bookmarks,
 	if (ret < 0) goto out;
 
 	/* Set up libxml stuff */
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	xmlLoadExtDtdDefaultValue = 1;
 	xmlSubstituteEntitiesDefault (1);
+	G_GNUC_END_IGNORE_DEPRECATIONS
 	
 	cur = xsltParseStylesheetFile ((const xmlChar *) ephy_file ("epiphany-bookmarks-html.xsl"));
 	if (cur == NULL) goto out;

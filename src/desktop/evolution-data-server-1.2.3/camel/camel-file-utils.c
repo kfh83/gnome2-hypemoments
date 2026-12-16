@@ -537,7 +537,8 @@ camel_write (int fd, const char *buf, size_t n)
 char *
 camel_file_util_savename(const char *filename)
 {
-	char *name, *slash;
+	char *name;
+	const char *slash;
 	int off;
 
 	name = g_malloc(strlen(filename)+3);

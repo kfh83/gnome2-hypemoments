@@ -91,6 +91,7 @@ gboolean camel_debug(const char *mode)
 		return TRUE;
 
 	if (debug_table) {
+		const char *c;
 		char *colon;
 		char *fallback;
 
@@ -98,11 +99,11 @@ gboolean camel_debug(const char *mode)
 			return TRUE;
 
 		/* Check for fully qualified debug */
-		colon = strchr(mode, ':');
-		if (colon) {
+		c = strchr(mode, ':');
+		if (c) {
 			fallback = g_alloca(strlen(mode)+1);
 			strcpy(fallback, mode);
-			colon = (colon-mode) + fallback;
+			colon = (c-mode) + fallback;
 			/* Now check 'module[:*]' */
 			*colon = 0;
 			if (g_hash_table_lookup(debug_table, fallback))

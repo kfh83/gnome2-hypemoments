@@ -31,10 +31,8 @@
 
 #define CS_CLASS(a11y) (G_TYPE_INSTANCE_GET_CLASS ((a11y), C_TYPE_STREAM, GalA11yETableItemClass))
 static GObjectClass *parent_class;
-static AtkComponentIface *component_parent_iface;
 static GType parent_type;
 static gint priv_offset;
-static GQuark		quark_accessible_object = 0;
 #define GET_PRIVATE(object) ((GalA11yETableItemPrivate *) (((char *) object) + priv_offset))
 #define PARENT_TYPE (parent_type)
 
@@ -667,8 +665,6 @@ eti_atk_component_iface_init (gpointer g_iface, gpointer iface_data)
 {
 	AtkComponentIface *iface = g_iface;
 
-	component_parent_iface         = g_type_interface_peek_parent (iface);
-
 	iface->ref_accessible_at_point = eti_ref_accessible_at_point;
 	iface->get_extents             = eti_get_extents;
 }
@@ -908,8 +904,6 @@ eti_class_init (gpointer g_class, gpointer class_data)
 {
 	AtkObjectClass *atk_object_class = ATK_OBJECT_CLASS (g_class);
 	GObjectClass *object_class = G_OBJECT_CLASS (g_class);
-
-	quark_accessible_object               = g_quark_from_static_string ("gtk-accessible-object");
 
 	parent_class                          = g_type_class_ref (PARENT_TYPE);
 

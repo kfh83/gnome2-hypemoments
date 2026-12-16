@@ -41,15 +41,12 @@ static ssize_t emhs_sync_write(CamelStream *stream, const char *buffer, size_t n
 static int emhs_sync_close(CamelStream *stream);
 static int emhs_sync_flush(CamelStream *stream);
 
-static EMSyncStreamClass *parent_class = NULL;
-
 CamelType
 em_html_stream_get_type (void)
 {
 	static CamelType type = CAMEL_INVALID_TYPE;
 	
 	if (type == CAMEL_INVALID_TYPE) {
-		parent_class = (EMSyncStreamClass *)em_sync_stream_get_type();
 		type = camel_type_register (em_sync_stream_get_type(),
 					    "EMHTMLStream",
 					    sizeof (EMHTMLStream),

@@ -55,10 +55,8 @@ static GSList *session_list = NULL;
 static GSList *session_list_revert = NULL;
 
 static gchar* current_session;
-static gchar* current_session_revert;
 
 static GSList *startup_list;
-static GSList *startup_list_revert;
 
 static GHashTable *hashed_sessions;
 
@@ -377,7 +375,6 @@ capplet_build (void)
 
   /* Frame for manually started programs */
   startup_list = startup_list_read ("Default");
-  startup_list_revert = startup_list_duplicate (startup_list);
 
   vbox = session_properties_create_page (&mark_dirty);
 
@@ -588,7 +585,6 @@ saved_sessions (GtkWidget *widget, GSList* session_names)
     gtk_list_store_append (GTK_LIST_STORE (sessions_store), &iter);
     gtk_list_store_set (GTK_LIST_STORE (sessions_store), &iter, 0, name, -1);
     if(!strcmp (current_session, name)) {
-       current_session_revert = g_strdup (current_session);
        gtk_tree_selection_select_iter (sessions_sel, &iter);
        current_found = TRUE;
     }

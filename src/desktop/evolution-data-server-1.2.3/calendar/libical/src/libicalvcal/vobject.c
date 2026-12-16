@@ -397,10 +397,11 @@ DLLEXPORT(VObject*) addGroup(VObject *o, const char *g)
 	    prop(VCGrouping=b)
 		prop(VCGrouping=a)
      */
-    char *dot = strrchr(g,'.');
-    if (dot) {
+    const char *cdot = strrchr(g,'.');
+    if (cdot) {
 	VObject *p, *t;
-	char *gs, *n = dot+1;
+	char *gs, *dot;
+	const char *n = cdot+1;
 	gs = dupStr(g,0);	/* so we can write to it. */
 	/* used to be
 	* t = p = addProp_(o,lookupProp_(n));

@@ -23,7 +23,7 @@ G_BEGIN_DECLS
 			   register_type_macro)				\
 static void type_as_function ## _class_init    (type ## Class *klass);	\
 static void type_as_function ## _instance_init (type          *object);	\
-static parent_type ## Class *parent_class = NULL;			\
+static parent_type ## Class *parent_class G_GNUC_UNUSED = NULL;		\
 static void								\
 type_as_function ## _class_init_trampoline (gpointer klass,		\
 					    gpointer data)		\

@@ -68,7 +68,6 @@
 static int logid;
 #endif
 
-static CamelCipherContextClass *parent_class = NULL;
 
 /**
  * camel_gpg_context_new:
@@ -1764,7 +1763,6 @@ camel_gpg_context_class_init (CamelGpgContextClass *klass)
 {
 	CamelCipherContextClass *cipher_class = CAMEL_CIPHER_CONTEXT_CLASS (klass);
 	
-	parent_class = CAMEL_CIPHER_CONTEXT_CLASS (camel_type_get_global_classfuncs (camel_cipher_context_get_type ()));
 	
 	cipher_class->hash_to_id = gpg_hash_to_id;
 	cipher_class->id_to_hash = gpg_id_to_hash;

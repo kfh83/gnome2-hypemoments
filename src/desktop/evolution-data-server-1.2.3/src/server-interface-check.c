@@ -28,7 +28,6 @@
 
 
 #define PARENT_TYPE bonobo_object_get_type ()
-static BonoboObjectClass *parent_class = NULL;
 
 
 static CORBA_char *
@@ -42,8 +41,6 @@ impl__get_interfaceVersion (PortableServer_Servant servant,
 static void
 server_interface_check_class_init (ServerInterfaceCheckClass *class)
 {
-	parent_class = g_type_class_ref (PARENT_TYPE);
-
 	class->epv._get_interfaceVersion = impl__get_interfaceVersion;
 }
 

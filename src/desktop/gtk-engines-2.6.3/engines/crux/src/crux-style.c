@@ -7,8 +7,6 @@
 
 GType crux_type_style = 0;
 
-static GtkStyleClass *parent_class = NULL;
-
 static void crux_style_class_init (CruxStyleClass *klass);
 
 static void
@@ -43,8 +41,6 @@ static void
 crux_style_class_init (CruxStyleClass *klass)
 {
   GtkStyleClass *style_class = GTK_STYLE_CLASS (klass);
-
-  parent_class = g_type_class_peek_parent (klass);
 
   crux_draw_style_class_init (style_class);
 }

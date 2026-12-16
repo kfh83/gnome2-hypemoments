@@ -820,7 +820,8 @@ static char*
 get_user_from_uri_or_password_line (const GnomeVFSURI *uri,
 				    const char *password_line)
 {
-	char *chr, *user = NULL;
+	const char *chr;
+	char *user = NULL;
 
 	if (!g_str_has_prefix (password_line, "Enter passphrase for key")) {
 		chr = strchr (password_line, '@');
@@ -838,7 +839,8 @@ get_user_from_uri_or_password_line (const GnomeVFSURI *uri,
 static char*
 get_object_from_password_line (const char *password_line)
 {
-	char *chr, *ptr, *object = NULL;
+	const char *chr, *ptr;
+	char *object = NULL;
 
 	if (g_str_has_prefix (password_line, "Enter passphrase for key")) {
 		ptr = strchr (password_line, '\'');

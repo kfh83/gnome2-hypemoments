@@ -31,8 +31,6 @@
 
 #define PARENT_TYPE G_TYPE_OBJECT
 
-static GObjectClass *parent_class;
-
 static gint es_model_to_sorted (ESorter *es, int row);
 static gint es_sorted_to_model (ESorter *es, int row);
 static void es_get_model_to_sorted_array (ESorter *es, int **array, int *count);
@@ -42,7 +40,7 @@ static gboolean es_needs_sorting(ESorter *es);
 static void
 es_class_init (ESorterClass *klass)
 {
-	parent_class                     = g_type_class_ref (PARENT_TYPE);
+	(void) g_type_class_ref (PARENT_TYPE);
 
 	klass->model_to_sorted           = es_model_to_sorted;
 	klass->sorted_to_model           = es_sorted_to_model;

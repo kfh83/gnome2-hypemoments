@@ -47,8 +47,6 @@ enum {
 
 static GSList *all_editors = NULL;
 
-static GtkObjectClass *parent_class = NULL;
-
 static guint editor_signals[LAST_SIGNAL];
 
 GType
@@ -128,7 +126,7 @@ eab_editor_class_init (gpointer g_class, gpointer class_data)
 	EABEditorClass *klass = g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
-	parent_class = g_type_class_ref (G_TYPE_OBJECT);
+	g_type_class_ref (G_TYPE_OBJECT);
 
 	klass->show = eab_editor_default_show;
 	klass->close = eab_editor_default_close;

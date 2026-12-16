@@ -33,8 +33,6 @@
 #include "htmlengine.h"
 #include "htmltext.h"
 
-static HTMLGdkPainterClass *parent_class = NULL;
-
 static void
 draw_border (HTMLPainter *painter,
 	     GdkColor *bg,
@@ -148,7 +146,7 @@ html_plain_painter_class_init (gpointer g_class, gpointer class_data)
 	HTMLPainterClass *painter_class;
 
 	painter_class = HTML_PAINTER_CLASS (object_class);
-	parent_class = g_type_class_ref (HTML_TYPE_GDK_PAINTER);
+	(void) g_type_class_ref (HTML_TYPE_GDK_PAINTER);
 
 	painter_class->draw_rect = draw_rect;
 	painter_class->fill_rect = fill_rect;

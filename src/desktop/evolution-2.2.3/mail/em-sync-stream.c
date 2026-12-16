@@ -84,8 +84,6 @@ static ssize_t stream_write(CamelStream *stream, const char *buffer, size_t n);
 static int stream_close(CamelStream *stream);
 static int stream_flush(CamelStream *stream);
 
-static CamelStreamClass *parent_class = NULL;
-
 CamelType
 em_sync_stream_get_type (void)
 {
@@ -112,8 +110,6 @@ static void
 em_sync_stream_class_init (EMSyncStreamClass *klass)
 {
 	CamelStreamClass *stream_class = CAMEL_STREAM_CLASS (klass);
-	
-	parent_class = (CamelStreamClass *) CAMEL_STREAM_TYPE;
 	
 	/* virtual method overload */
 	stream_class->write = stream_write;

@@ -28,8 +28,6 @@ enum {
 
 static guint e_book_listener_signals [LAST_SIGNAL];
 
-static BonoboObjectClass          *parent_class;
-
 struct _EBookListenerPrivate {
 	guint stopped      : 1;
 };
@@ -428,8 +426,6 @@ e_book_listener_class_init (EBookListenerClass *klass)
 {
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 	POA_GNOME_Evolution_Addressbook_BookListener__epv *epv;
-
-	parent_class = g_type_class_ref (BONOBO_TYPE_OBJECT);
 
 	e_book_listener_signals [RESPONSE] =
 		g_signal_new ("response",

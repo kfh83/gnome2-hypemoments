@@ -175,7 +175,6 @@ static struct {
 	{ "only-once",         (ESExpFunc *) do_only_once, 0 }
 };
 
-static CamelObjectClass *camel_filter_driver_parent;
 
 CamelType
 camel_filter_driver_get_type (void)
@@ -201,7 +200,6 @@ camel_filter_driver_class_init (CamelFilterDriverClass *klass)
 {
 	/*CamelObjectClass *object_class = (CamelObjectClass *) klass;*/
 
-	camel_filter_driver_parent = camel_type_get_global_classfuncs(camel_object_get_type());
 }
 
 static void

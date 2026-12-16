@@ -55,7 +55,6 @@ enum {
   ITEM_COUNT_CHANGED,
   LAST_SIGNAL
 };
-static GObjectClass *parent_class;
 static guint signals[LAST_SIGNAL];
 
 
@@ -76,8 +75,6 @@ G_DEFINE_TYPE (TrashMonitor, trash_monitor, G_TYPE_OBJECT)
 static void
 trash_monitor_class_init (TrashMonitorClass *class)
 {
-  parent_class = g_type_class_peek_parent (class);
-
   signals[ITEM_COUNT_CHANGED] = g_signal_new
     ("item_count_changed",
      G_TYPE_FROM_CLASS (class),

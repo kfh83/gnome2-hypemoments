@@ -459,7 +459,8 @@ strbreakup (const char *string,
 	    gint        max_tokens)
 {
 	GSList *string_list = NULL, *slist;
-	gchar **str_array, *s, *casefold, *new_string;
+	gchar **str_array, *casefold, *new_string;
+	const gchar *s;
 	guint i, n = 1;
 
 	g_return_val_if_fail (string != NULL, NULL);

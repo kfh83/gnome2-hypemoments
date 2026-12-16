@@ -846,6 +846,7 @@ e_cell_tree_construct (ECellTree *ect,
 		g_object_ref (subcell);
 		gtk_object_sink (GTK_OBJECT (subcell));
 	}
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	if (open_pixbuf)
 		ect->open_pixbuf = open_pixbuf;
 	else
@@ -854,6 +855,7 @@ e_cell_tree_construct (ECellTree *ect,
 		ect->closed_pixbuf = closed_pixbuf;
 	else
 		ect->closed_pixbuf = gdk_pixbuf_new_from_xpm_data ((const char **)tree_unexpanded_xpm);
+	G_GNUC_END_IGNORE_DEPRECATIONS
 
 	ect->draw_lines = draw_lines;
 }

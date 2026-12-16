@@ -221,7 +221,9 @@ collate_toggled (GtkWidget *widget, GnomePrintCopiesSelector *gpc)
 
 	collate = ((GtkToggleButton *) gpc->collate)->active;
 
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	pb = gdk_pixbuf_new_from_xpm_data (collate ? collate_xpm : nocollate_xpm);
+	G_GNUC_END_IGNORE_DEPRECATIONS
 	gtk_image_set_from_pixbuf (GTK_IMAGE (gpc->collate_image), pb);
 	g_object_unref (G_OBJECT (pb));
 
@@ -287,7 +289,9 @@ gnome_print_copies_selector_init (GTypeInstance *instance, gpointer g_class)
 
 	gtk_label_set_mnemonic_widget ((GtkLabel *) label, gpc->copies);
 
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	pb = gdk_pixbuf_new_from_xpm_data (nocollate_xpm);
+	G_GNUC_END_IGNORE_DEPRECATIONS
 	gpc->collate_image = gtk_image_new_from_pixbuf (pb);
 	g_object_unref (G_OBJECT (pb));
 	gtk_widget_show (gpc->collate_image);

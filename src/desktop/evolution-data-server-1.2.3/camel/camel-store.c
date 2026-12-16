@@ -946,7 +946,7 @@ camel_folder_info_build (GPtrArray *folders, const char *namespace,
 			} else {
 				/* we are missing a folder in the heirarchy so
 				   create a fake folder node */
-				const char *path;
+				char *path;
 				CamelURL *url;
 				char *sep;
 

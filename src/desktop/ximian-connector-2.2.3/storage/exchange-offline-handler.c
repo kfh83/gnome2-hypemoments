@@ -24,7 +24,6 @@
 #include "exchange-offline-handler.h"
 
 #define PARENT_TYPE bonobo_object_get_type ()
-static BonoboObjectClass *parent_class = NULL;
 
 /* GNOME::Evolution::Offline methods.  */
 
@@ -74,7 +73,7 @@ exchange_offline_handler_class_init (ExchangeOfflineHandlerClass *klass)
 	epv->goOffline         = impl_goOffline;
 	epv->goOnline          = impl_goOnline;
 
-	parent_class = g_type_class_ref (PARENT_TYPE);
+	g_type_class_ref (PARENT_TYPE);
 }
 
 static void

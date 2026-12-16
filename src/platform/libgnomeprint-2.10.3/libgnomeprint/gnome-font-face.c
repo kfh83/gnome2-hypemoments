@@ -1254,7 +1254,7 @@ gnome_font_face_ps_embed_t1 (GnomeFontPsObject *pso)
 	fbuf = b.buf;
 	/* Step 1: */	   
 	if (*fbuf == 0x80) {
-		const char hextab[16] = "0123456789abcdef";
+		const char hextab[] = "0123456789abcdef";
 		gint idx;
 		/* this is actually the same as a pfb to pfa converter
 		 * Reference: Adobe technical note 5040, "Supporting Downloadable PostScript

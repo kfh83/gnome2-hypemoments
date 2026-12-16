@@ -29,8 +29,6 @@
 
 #define d(x)
 
-static GObjectClass *parent_class;
-
 enum {
 	CHANGED,
 	LAST_SIGNAL
@@ -175,7 +173,7 @@ static void
 e_categories_master_list_class_init (GObjectClass *object_class)
 {
 	ECategoriesMasterListClass *klass = E_CATEGORIES_MASTER_LIST_CLASS(object_class);
-	parent_class = g_type_class_ref (PARENT_TYPE);
+	(void) g_type_class_ref (PARENT_TYPE);
 	
 	signals [CHANGED] =
 		g_signal_new ("changed",

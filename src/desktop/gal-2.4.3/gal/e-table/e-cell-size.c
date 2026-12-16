@@ -29,8 +29,6 @@
 
 #define PARENT_TYPE e_cell_text_get_type ()
 
-static ECellTextClass *parent_class;
-
 static char *
 ecd_get_text(ECellText *cell, ETableModel *model, int col, int row)
 {
@@ -61,7 +59,7 @@ e_cell_size_class_init (GtkObjectClass *object_class)
 {
 	ECellTextClass *ectc = (ECellTextClass *) object_class;
 
-	parent_class = g_type_class_ref (PARENT_TYPE);
+	(void) g_type_class_ref (PARENT_TYPE);
 
 	ectc->get_text  = ecd_get_text;
 	ectc->free_text = ecd_free_text;

@@ -99,7 +99,6 @@ static int xinput_types[N_INPUT_TYPES];
 extern char     **environ;
 static gboolean debug_gestures = FALSE;
 static GSList   *gesture_list  = NULL;
-static int      lineno         = 0;
 
 static gchar * screen_exec_display_string (GdkScreen *screen, const char *old);
 static void create_event_watcher (void);
@@ -363,7 +362,6 @@ parse_line (gchar *buf)
 		if ((display = gdk_display_get_default()) == NULL)
 			return NULL;
 	}
-	lineno++;
 
 	if ((*buf == '#') || (iseol(*buf)) || (buf == NULL))
 		return NULL;

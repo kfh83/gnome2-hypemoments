@@ -10,7 +10,6 @@
 #include <gtk/gtklabel.h>
 #include <glib/gi18n.h>
 
-static AtkObjectClass *parent_class;
 static GType parent_type;
 
 /*Action IDs */
@@ -103,7 +102,7 @@ ea_combo_button_class_init (gpointer g_class, gpointer class_data)
 	EaComboButtonClass *klass = g_class;
 	AtkObjectClass *atk_object_class = ATK_OBJECT_CLASS (klass);
 
-	parent_class  = g_type_class_ref (parent_type);
+	g_type_class_ref (parent_type);
 
 	atk_object_class->get_name = ea_combo_button_get_name;
 }

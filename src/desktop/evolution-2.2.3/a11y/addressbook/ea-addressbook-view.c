@@ -30,8 +30,6 @@ static const gchar* ea_ab_view_get_description (AtkObject *accessible);
 
 static void ea_ab_view_class_init (gpointer g_class, gpointer class_data);
 
-static gpointer parent_class = NULL;
-
 GType
 ea_ab_view_get_type (void)
 {
@@ -78,8 +76,6 @@ ea_ab_view_class_init (gpointer g_class, gpointer class_data)
 {
 	EABViewClass *klass = g_class;
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
-
-	parent_class = g_type_class_peek_parent (klass);
 
 	class->get_name = ea_ab_view_get_name;
 	class->get_description = ea_ab_view_get_description;

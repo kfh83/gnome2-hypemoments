@@ -1186,8 +1186,11 @@ draw_background_helper (HTMLTable *table,
 	GdkColor   *color = table->bgColor;
 	HTMLObject *o = HTML_OBJECT (table);
 
-	if (table->bgPixmap && table->bgPixmap->animation)
+	if (table->bgPixmap && table->bgPixmap->animation) {
+		G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 		pixbuf = gdk_pixbuf_animation_get_static_image (table->bgPixmap->animation);
+		G_GNUC_END_IGNORE_DEPRECATIONS
+	}
 	
 	if (color)
 		html_painter_alloc_color (p, color);

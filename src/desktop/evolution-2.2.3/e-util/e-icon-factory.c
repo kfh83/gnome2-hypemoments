@@ -203,8 +203,10 @@ e_icon_factory_init (void)
 	name_to_icon = g_hash_table_new (g_str_hash, g_str_equal);
 	g_signal_connect (G_OBJECT (icon_theme), "changed", G_CALLBACK (icon_theme_changed_cb), NULL);
 	
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	broken16_pixbuf = gdk_pixbuf_new_from_xpm_data ((const char **) broken_image_16_xpm);
 	broken24_pixbuf = gdk_pixbuf_new_from_xpm_data ((const char **) broken_image_24_xpm);
+	G_GNUC_END_IGNORE_DEPRECATIONS
 }
 
 static void

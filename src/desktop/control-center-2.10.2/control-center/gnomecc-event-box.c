@@ -38,8 +38,6 @@
 
 #define noVERBOSE
 
-static GnomeCanvasItemClass *parent_class;
-
 static double
 gnomecc_event_box_point (GnomeCanvasItem *item, double x, double y, int cx, int cy,
 			 GnomeCanvasItem **actual_item)
@@ -67,8 +65,6 @@ gnomecc_event_box_class_init (gpointer g_class, gpointer class_data)
 	GnomeCanvasItemClass *item_class;
 
 	item_class = (GnomeCanvasItemClass *) class;
-
-	parent_class = g_type_class_peek_parent (class);
 
 	item_class->point = gnomecc_event_box_point;
 }

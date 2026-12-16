@@ -30,8 +30,6 @@
 #include <math.h>
 #include <string.h>
 
-static GtkStyleClass *parent_class = NULL;
-
 static const GtkRequisition default_option_indicator_size = { 7, 13 };
 static const GtkBorder default_option_indicator_spacing = { 7, 5, 2, 2 };
 
@@ -1590,8 +1588,6 @@ static void
 hc_style_class_init (HcStyleClass *klass)
 {
   GtkStyleClass *style_class = GTK_STYLE_CLASS (klass);
-
-  parent_class = g_type_class_peek_parent (klass);
 
   style_class->draw_shadow = hc_draw_shadow;
   style_class->realize = hc_style_realize;

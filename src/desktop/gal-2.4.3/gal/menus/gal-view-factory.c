@@ -31,8 +31,6 @@
 
 d(static gint depth = 0;)
 
-static GObjectClass *gal_view_factory_parent_class;
-
 /**
  * gal_view_factory_get_title:
  * @factory: The factory to query.
@@ -93,7 +91,7 @@ static void
 gal_view_factory_class_init      (GObjectClass *object_class)
 {
 	GalViewFactoryClass *klass = GAL_VIEW_FACTORY_CLASS(object_class);
-	gal_view_factory_parent_class = g_type_class_ref (PARENT_TYPE);
+	(void) g_type_class_ref (PARENT_TYPE);
 	
 	klass->get_title = NULL;     
 	klass->new_view  = NULL;     

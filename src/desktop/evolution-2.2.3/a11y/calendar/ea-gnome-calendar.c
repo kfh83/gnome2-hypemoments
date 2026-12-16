@@ -41,8 +41,6 @@ static void ea_gcal_switch_view_cb (GtkNotebook *widget, GtkNotebookPage *page,
 				    guint index, gpointer data);
 static void ea_gcal_dates_change_cb (GnomeCalendar *gcal, gpointer data);
 
-static gpointer parent_class = NULL;
-
 GType
 ea_gnome_calendar_get_type (void)
 {
@@ -90,8 +88,6 @@ ea_gnome_calendar_class_init (gpointer g_class, gpointer class_data)
 {
 	EaGnomeCalendarClass *klass = g_class;
 	AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
-
-	parent_class = g_type_class_peek_parent (klass);
 
 	class->get_name = ea_gnome_calendar_get_name;
 	class->get_description = ea_gnome_calendar_get_description;

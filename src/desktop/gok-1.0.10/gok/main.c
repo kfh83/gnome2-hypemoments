@@ -169,8 +169,6 @@ void gok_main_mouse_button_listener (gint button, gint state, long mods, long ti
 void       gok_input_detach_corepointer (void);
 void       gok_input_restore_corepointer (void);
 
-static gint _screen_height, _screen_width;
-
 
 static struct poptOption options[] = {
 	{
@@ -316,13 +314,11 @@ static struct poptOption options[] = {
 	{NULL, '\0', 0, NULL, 0, NULL, NULL}
 };
 
-static int segfaults = 0;
 /* private */
 static void gok_sig_handler(int sig)
 {
 	switch (sig) {
 	case SIGSEGV:
-		segfaults++;
 		fprintf (stderr, "gok: Critical (nonrecoverable) error.\n");
 		/* N.B.: if SPI_exit SEGVs, GOK will keep restarting until killed by SIGTERM */
 #if ! defined ENABLE_LOGGING_NORMAL
@@ -1706,10 +1702,7 @@ GtkWidget* gok_main_create_window (gboolean is_dock)
 	GtkWidget *fixed1;
 
 	gok_log_enter();
-					
-	_screen_height = gdk_screen_get_height (gdk_screen_get_default ());
-	_screen_width = gdk_screen_get_width (gdk_screen_get_default ());
-	     
+
 	window1 = g_object_connect (gtk_widget_new (gtk_window_get_type (),
 				"user_data", NULL,
 				"can_focus", FALSE,

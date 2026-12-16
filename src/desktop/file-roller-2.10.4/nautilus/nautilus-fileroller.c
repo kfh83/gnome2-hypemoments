@@ -33,9 +33,6 @@
 #include "nautilus-fileroller.h"
 
 
-static GObjectClass *parent_class;
-
-
 static void
 extract_to_callback (NautilusMenuItem *item,
 		     gpointer          user_data)
@@ -319,7 +316,6 @@ static void
 nautilus_fr_class_init (gpointer class,
 			gpointer class_data)
 {
-	parent_class = g_type_class_peek_parent (class);
 }
 
 

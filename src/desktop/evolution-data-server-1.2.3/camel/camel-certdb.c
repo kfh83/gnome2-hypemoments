@@ -62,7 +62,6 @@ static const char *cert_get_string (CamelCertDB *certdb, CamelCert *cert, int st
 static void cert_set_string (CamelCertDB *certdb, CamelCert *cert, int string, const char *value);
 
 
-static CamelObjectClass *parent_class = NULL;
 
 
 CamelType
@@ -88,7 +87,6 @@ camel_certdb_get_type (void)
 static void
 camel_certdb_class_init (CamelCertDBClass *klass)
 {
-	parent_class = camel_type_get_global_classfuncs (camel_object_get_type ());
 	
 	klass->header_load = certdb_header_load;
 	klass->header_save = certdb_header_save;

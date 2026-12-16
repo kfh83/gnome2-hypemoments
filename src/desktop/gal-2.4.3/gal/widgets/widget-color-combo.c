@@ -48,7 +48,6 @@ enum {
 static guint color_combo_signals [LAST_SIGNAL] = { 0, };
 
 #define PARENT_TYPE GAL_COMBO_BOX_TYPE
-static GObjectClass *color_combo_parent_class;
 
 #define make_color(CC,COL) (((COL) != NULL) ? (COL) : ((CC) ? ((CC)->default_color) : NULL))
 
@@ -71,7 +70,7 @@ color_combo_set_color_internal (ColorCombo *cc, GdkColor *color)
 static void
 color_combo_class_init (GObjectClass *object_class)
 {
-	color_combo_parent_class = g_type_class_ref (PARENT_TYPE);
+	(void) g_type_class_ref (PARENT_TYPE);
 
 	color_combo_signals [CHANGED] =
 		g_signal_new ("color_changed",

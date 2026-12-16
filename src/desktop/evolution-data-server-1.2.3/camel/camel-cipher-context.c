@@ -52,7 +52,6 @@ struct _CamelCipherContextPrivate {
 	GMutex lock;
 };
 
-static CamelObjectClass *parent_class = NULL;
 
 /**
  * camel_cipher_context_new:
@@ -570,7 +569,6 @@ camel_cipher_context_finalise (CamelObject *o)
 static void
 camel_cipher_context_class_init (CamelCipherContextClass *camel_cipher_context_class)
 {
-	parent_class = camel_type_get_global_classfuncs (camel_object_get_type ());
 	
 	camel_cipher_context_class->hash_to_id = cipher_hash_to_id;
 	camel_cipher_context_class->id_to_hash = cipher_id_to_hash;

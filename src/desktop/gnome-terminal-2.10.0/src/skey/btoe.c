@@ -10,7 +10,7 @@
 #define WORD_BITS 11
 
 /* Dictionary for integer-word translations */
-static const char Wp[1 << WORD_BITS][4] = { "A", "ABE", "ACE", "ACT", "AD", "ADA", "ADD",
+static const char Wp[1 << WORD_BITS][5] = { "A", "ABE", "ACE", "ACT", "AD", "ADA", "ADD",
 "AGO", "AID", "AIM", "AIR", "ALL", "ALP", "AM", "AMY", "AN", "ANA",
 "AND", "ANN", "ANT", "ANY", "APE", "APS", "APT", "ARC", "ARE", "ARK",
 "ARM", "ART", "AS", "ASH", "ASK", "AT", "ATE", "AUG", "AUK", "AVE",

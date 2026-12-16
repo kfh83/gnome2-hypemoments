@@ -79,7 +79,6 @@ struct _EASN1ObjectPrivate {
 };
 
 #define PARENT_TYPE G_TYPE_OBJECT
-static GObjectClass *parent_class;
 
 static void
 e_asn1_object_dispose (GObject *object)
@@ -108,7 +107,7 @@ e_asn1_object_class_init (gpointer g_class, gpointer class_data)
 
 	object_class = G_OBJECT_CLASS(klass);
 
-	parent_class = g_type_class_ref (PARENT_TYPE);
+	g_type_class_ref (PARENT_TYPE);
 
 	object_class->dispose = e_asn1_object_dispose;
 }

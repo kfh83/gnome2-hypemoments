@@ -30,7 +30,6 @@
 #include <string.h>
 #include "camel-stream.h"
 
-static CamelObjectClass *parent_class = NULL;
 
 /* Returns the class for a CamelStream */
 #define CS_CLASS(so) CAMEL_STREAM_CLASS(CAMEL_OBJECT_GET_CLASS(so))
@@ -46,7 +45,6 @@ static int       stream_reset      (CamelStream *stream) { return 0; }
 static void
 camel_stream_class_init (CamelStreamClass *camel_stream_class)
 {
-	parent_class = camel_type_get_global_classfuncs( CAMEL_OBJECT_TYPE );
 
 	/* virtual method definition */
 	camel_stream_class->read = stream_read;

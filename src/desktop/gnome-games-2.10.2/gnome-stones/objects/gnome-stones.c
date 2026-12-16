@@ -49,7 +49,6 @@ static GStonesSignal SIGNAL_PLAYER_EXTRALIFE;
 static GStonesSignal SIGNAL_DOOR_OPEN;
 static GStonesSignal SIGNAL_MAGIC_WALL_START;
 static GStonesSignal SIGNAL_CAVE_PRE_SCAN;
-static GStonesSignal SIGNAL_CAVE_POST_SCAN;
 static GStonesSignal SIGNAL_PLAYER_DIE;
 static GStonesSignal SIGNAL_PLAYER_START;
 static GStonesSignal SIGNAL_OPTION_CHANGED;
@@ -1401,7 +1400,7 @@ objects_init (GStonesPlugin *plugin)
   SIGNAL_DOOR_OPEN       = gstones_signal ("door.open");
   SIGNAL_MAGIC_WALL_START= gstones_signal ("magic_wall.start");
   SIGNAL_CAVE_PRE_SCAN   = gstones_signal ("cave.pre_scan");
-  SIGNAL_CAVE_POST_SCAN  = gstones_signal ("cave.post_scan");
+  gstones_signal ("cave.post_scan");
   SIGNAL_PLAYER_DIE      = gstones_signal ("player.die");
   SIGNAL_PLAYER_START    = gstones_signal ("player.start");
   SIGNAL_OPTION_CHANGED  = gstones_signal ("option.changed");

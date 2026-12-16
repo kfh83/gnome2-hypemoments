@@ -69,12 +69,10 @@ static void camel_store_summary_class_init (CamelStoreSummaryClass *klass);
 static void camel_store_summary_init       (CamelStoreSummary *obj, CamelObjectClass *klass);
 static void camel_store_summary_finalise   (CamelObject *obj);
 
-static CamelObjectClass *camel_store_summary_parent;
 
 static void
 camel_store_summary_class_init (CamelStoreSummaryClass *klass)
 {
-	camel_store_summary_parent = camel_type_get_global_classfuncs (camel_object_get_type ());
 
 	klass->summary_header_load = summary_header_load;
 	klass->summary_header_save = summary_header_save;

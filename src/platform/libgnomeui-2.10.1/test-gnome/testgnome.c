@@ -1018,7 +1018,9 @@ create_icon_list(void)
 			  NULL);
 
 	GTK_WIDGET_SET_FLAGS(iconlist, GTK_CAN_FOCUS);
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	pix = gdk_pixbuf_new_from_xpm_data ((const gchar **)bomb_xpm);
+	G_GNUC_END_IGNORE_DEPRECATIONS
 
 	gtk_widget_grab_focus (iconlist);
 

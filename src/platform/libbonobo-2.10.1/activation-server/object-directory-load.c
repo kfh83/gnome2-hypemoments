@@ -563,7 +563,7 @@ od_load_context (xmlParserCtxt *ctxt,
         ctxt->sax = &od_SAXParser;
         ctxt->userData = info;
         /* Magic to make entities work as expected */
-	ctxt->replaceEntities = TRUE;
+        xmlCtxtUseOptions (ctxt, XML_PARSE_NOENT);
 
         xmlParseDocument (ctxt);
 

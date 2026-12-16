@@ -66,7 +66,7 @@ parse_for_url (char *code, char *name, xmlNode *parent)
 }
 
 static void
-find_station_url (gchar *station, EWeatherSourceCCF *source)
+find_station_url (const gchar *station, EWeatherSourceCCF *source)
 {
 	xmlDoc *doc;
 	xmlNode *root;

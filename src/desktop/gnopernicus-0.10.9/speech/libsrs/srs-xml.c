@@ -548,7 +548,9 @@ gboolean
 srs_output (gchar* buffer,
 	    gint len)
 {
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
     xmlSAXParseMemory (srs_ctx, buffer, len, 0);
+    G_GNUC_END_IGNORE_DEPRECATIONS
 
     return TRUE;
 }

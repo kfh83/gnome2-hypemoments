@@ -408,12 +408,10 @@ void mail_cancel_all(void)
 
 EMsgPort		*mail_gui_port;
 static GIOChannel	*mail_gui_channel;
-static guint		 mail_gui_watch;
 
 /* TODO: Merge these, gui_port2 doesn't do any mail_msg processing on the request (replies, forwards, frees) */
 EMsgPort		*mail_gui_port2;
 static GIOChannel	*mail_gui_channel2;
-static guint		 mail_gui_watch2;
 
 EMsgPort		*mail_gui_reply_port;
 static GIOChannel	*mail_gui_reply_channel;
@@ -602,8 +600,8 @@ em_channel_setup(EMsgPort **port, GIOChannel **channel, GIOFunc func)
 void mail_msg_init(void)
 {
 	em_channel_setup(&mail_gui_reply_port, &mail_gui_reply_channel, mail_msgport_replied);
-	mail_gui_watch = em_channel_setup(&mail_gui_port, &mail_gui_channel, mail_msgport_received);
-	mail_gui_watch2 = em_channel_setup(&mail_gui_port2, &mail_gui_channel2, mail_msgport_received2);
+	em_channel_setup(&mail_gui_port, &mail_gui_channel, mail_msgport_received);
+	em_channel_setup(&mail_gui_port2, &mail_gui_channel2, mail_msgport_received2);
 
 	mail_thread_queued = e_thread_new(E_THREAD_QUEUE);
 	e_thread_set_msg_destroy(mail_thread_queued, mail_msg_destroy, 0);

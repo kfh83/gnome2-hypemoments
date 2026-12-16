@@ -84,7 +84,6 @@ draw_varrow (GdkWindow     *window,
              gint           height);
 #endif
 
-static GtkStyleClass *parent_class = NULL;
 
 
 static GtkShadowType
@@ -2422,7 +2421,6 @@ thinice_style_class_init (ThiniceStyleClass *klass)
 {
   GtkStyleClass *style_class = GTK_STYLE_CLASS (klass);
 
-  parent_class = g_type_class_peek_parent (klass);
 
 #if 0
 #endif

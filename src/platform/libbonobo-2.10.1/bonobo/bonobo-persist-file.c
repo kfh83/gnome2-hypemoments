@@ -16,9 +16,6 @@
 
 #define PARENT_TYPE BONOBO_TYPE_PERSIST
 
-/* Parent GTK object class */
-static BonoboPersistClass *bonobo_persist_file_parent_class;
-
 static CORBA_char *
 impl_get_current_file (PortableServer_Servant servant, CORBA_Environment *ev)
 {
@@ -119,8 +116,6 @@ static void
 bonobo_persist_file_class_init (BonoboPersistFileClass *klass)
 {
 	POA_Bonobo_PersistFile__epv *epv = &klass->epv;
-
-	bonobo_persist_file_parent_class = g_type_class_peek_parent (klass);
 
 	/* Override and initialize methods */
 	klass->save = NULL;

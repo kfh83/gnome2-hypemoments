@@ -45,8 +45,6 @@ enum
 	LAST_SIGNAL
 };
 
-static GObjectClass *parent_class = NULL;
-
 static guint ephy_search_entry_signals[LAST_SIGNAL] = { 0 };
 
 GType
@@ -85,8 +83,6 @@ static void
 ephy_search_entry_class_init (gpointer g_class, gpointer class_data){
 	EphySearchEntryClass *klass = (EphySearchEntryClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
-
-	parent_class = g_type_class_peek_parent (klass);
 
 	ephy_search_entry_signals[SEARCH] =
 		g_signal_new ("search",

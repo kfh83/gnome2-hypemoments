@@ -27,7 +27,6 @@
 
 #include "camel-seekable-stream.h"
 
-static CamelStreamClass *parent_class = NULL;
 
 /* Returns the class for a CamelSeekableStream */
 #define CSS_CLASS(so) CAMEL_SEEKABLE_STREAM_CLASS (CAMEL_OBJECT_GET_CLASS(so))
@@ -44,7 +43,6 @@ camel_seekable_stream_class_init (CamelSeekableStreamClass *camel_seekable_strea
 	CamelStreamClass *camel_stream_class =
 		CAMEL_STREAM_CLASS (camel_seekable_stream_class);
 
-	parent_class = CAMEL_STREAM_CLASS( camel_type_get_global_classfuncs( CAMEL_STREAM_TYPE ) );
 
 	/* seekable stream methods */
 	camel_seekable_stream_class->seek = seek;

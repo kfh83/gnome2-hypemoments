@@ -28,7 +28,6 @@
 
 #include "camel-stream-null.h"
 
-static CamelObjectClass *parent_class = NULL;
 
 /* Returns the class for a CamelStream */
 #define CS_CLASS(so) CAMEL_STREAM_NULL_CLASS(CAMEL_OBJECT_GET_CLASS(so))
@@ -46,7 +45,6 @@ camel_stream_null_class_init (CamelStreamClass *camel_stream_null_class)
 {
 	CamelStreamClass *camel_stream_class = (CamelStreamClass *)camel_stream_null_class;
 
-	parent_class = camel_type_get_global_classfuncs( CAMEL_OBJECT_TYPE );
 
 	/* virtual method definition */
 	camel_stream_class->read = stream_read;

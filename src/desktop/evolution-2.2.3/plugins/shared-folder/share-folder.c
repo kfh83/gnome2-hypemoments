@@ -201,7 +201,7 @@ display_container (EGwContainer *container , ShareFolder *sf)
 {
 	gchar **tail;
 	gchar *id_shared;
-	gchar *id_unshared;
+	gchar *id_unshared = NULL;
 	gboolean byme = FALSE;
 	gboolean tome = FALSE;
 	gchar *email = NULL;
@@ -217,7 +217,8 @@ display_container (EGwContainer *container , ShareFolder *sf)
 		g_strfreev(tail);
 	}
 
-	if((!g_ascii_strcasecmp(id_unshared, sf->container_id)) || (!g_ascii_strcasecmp(id_shared, sf->container_id)) ){
+	if ((id_unshared && !g_ascii_strcasecmp (id_unshared, sf->container_id)) ||
+	    !g_ascii_strcasecmp (id_shared, sf->container_id)) {
 		sf->gcontainer = container;
 		byme = e_gw_container_get_is_shared_by_me(container);
 		tome = e_gw_container_get_is_shared_to_me(container);
@@ -278,6 +279,9 @@ display_container (EGwContainer *container , ShareFolder *sf)
 			}
 		}
 	}
+
+	g_free (id_shared);
+	g_free (id_unshared);
 }
 
 static void

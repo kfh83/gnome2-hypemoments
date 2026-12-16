@@ -39,10 +39,6 @@ static GokComposeType gok_data_compose_type_from_string (const gchar *s);
 /* pointer to the first GokData setting */
 static GokSetting* m_pSettingFirst;
 
-/* Will be TRUE if the settings have been changed, FALSE if not. */
-/* The settings get saved if this is TRUE. */
-static gboolean m_bSettingsChanged;
-
 /*
  Settings used by the GOK.
  Settings for each access method are kept on the access method (not here).
@@ -59,7 +55,6 @@ static gint m_GokKeyboardX;
 static gint m_GokKeyboardY;
 static gboolean m_bKeysizePriority;
 static gboolean m_bWordCompleteOn;
-static gboolean m_bCommandPredictOn;
 static gint m_NumberPredictions;
 static gchar *m_NameAccessMethod = NULL;
 static gboolean m_bUseGtkPlusTheme;
@@ -104,7 +99,6 @@ void gok_data_initialize ()
 	m_bKeysizePriority = TRUE;
 	gok_data_set_name_accessmethod_internal ("directselection");
 	m_bWordCompleteOn = FALSE;
-	m_bCommandPredictOn = FALSE;
 	m_NumberPredictions = 5;
 	m_bUseGtkPlusTheme = FALSE;
 	m_bExpandWindow = TRUE;
@@ -121,8 +115,6 @@ void gok_data_initialize ()
 	gok_gconf_set_string (gconf_client,
 			      GOK_GCONF_ACCESS_METHOD_SETTINGS_WORKAROUND,
 			      GOK_GCONF_WORKAROUND_TEXT);
-
-	m_bSettingsChanged = FALSE;
 }
 
 GConfClient*
@@ -684,9 +676,6 @@ gboolean gok_data_create_setting (gchar* NameAccessMethod, gchar* NameSetting, g
 	}
 	g_free (key);
 
-	/* settings are now modified */
-	m_bSettingsChanged = TRUE;
-
 	return TRUE;
 }
 
@@ -709,7 +698,6 @@ void gok_data_set_key_width (gint Width)
 	m_GokKeyWidth = Width;
 	gok_gconf_set_int (gconf_client, GOK_GCONF_KEY_WIDTH,
 				m_GokKeyWidth);
-	m_bSettingsChanged = TRUE;
 }
 
 /**
@@ -734,7 +722,6 @@ void gok_data_set_use_xkb_kbd (gboolean val)
 	m_bUseXkbKbd = val;
 	gok_gconf_set_bool (gconf_client, GOK_GCONF_USE_XKB_KBD,
 				m_bUseXkbKbd);
-	m_bSettingsChanged = TRUE;
 }
 
 /**
@@ -773,7 +760,6 @@ void gok_data_set_dock_type (GokDockType val)
 	}
 	gok_gconf_set_string (gconf_client, GOK_GCONF_DOCK_TYPE,
 			      typestring);
-	m_bSettingsChanged = TRUE;
 }
 
 /**
@@ -795,7 +781,6 @@ void gok_data_set_key_height (gint Height)
 	m_GokKeyHeight = Height;
 	gok_gconf_set_int (gconf_client, GOK_GCONF_KEY_HEIGHT,
 				m_GokKeyHeight);
-	m_bSettingsChanged = TRUE;
 }
 
 /**
@@ -817,7 +802,6 @@ void gok_data_set_key_spacing (gint Spacing)
 	m_GokKeySpacing = Spacing;
 	gok_gconf_set_int (gconf_client, GOK_GCONF_KEY_SPACING,
 				m_GokKeySpacing);
-	m_bSettingsChanged = TRUE;
 }
 
 /**
@@ -839,7 +823,6 @@ void gok_data_set_keyboard_x (gint X)
 	m_GokKeyboardX = X;
 	gok_gconf_set_int (gconf_client, GOK_GCONF_KEYBOARD_X,
 				m_GokKeyboardX);
-	m_bSettingsChanged = TRUE;
 }
 	
 /**
@@ -861,7 +844,6 @@ void gok_data_set_keyboard_y (gint Y)
 	m_GokKeyboardY = Y;
 	gok_gconf_set_int (gconf_client, GOK_GCONF_KEYBOARD_Y,
 				m_GokKeyboardY);
-	m_bSettingsChanged = TRUE;
 }
 
 /**
@@ -900,7 +882,6 @@ gok_data_set_name_accessmethod_internal (const char* Name)
 
 	g_free (m_NameAccessMethod);
 	m_NameAccessMethod = g_strdup (Name);
-	m_bSettingsChanged = TRUE;
 }
 	
 	
@@ -964,7 +945,6 @@ void gok_data_set_wordcomplete (gboolean bTrueFalse)
 	m_bWordCompleteOn = bTrueFalse;
 	gok_gconf_set_bool (gconf_client, GOK_GCONF_WORD_COMPLETE,
 				 m_bWordCompleteOn);
-	m_bSettingsChanged = TRUE;
 }
 
 /**
@@ -987,7 +967,6 @@ gboolean gok_data_get_commandprediction ()
  */
 void gok_data_set_commandprediction (gboolean bTrueFalse)
 {
-	m_bCommandPredictOn = bTrueFalse;
 /*	gok_gconf_set_bool (gconf_client, GOK_GCONF_WORD_COMPLETE,
 				 m_bWordCompleteOn);
 	m_bSettingsChanged = TRUE;
@@ -1013,7 +992,6 @@ void gok_data_set_num_predictions (gint Number)
 	m_NumberPredictions = Number;
 	gok_gconf_set_int (gconf_client, GOK_GCONF_NUMBER_PREDICTIONS,
 				m_NumberPredictions);
-	m_bSettingsChanged = TRUE;
 }
 
 /**
@@ -1035,7 +1013,6 @@ void gok_data_set_use_gtkplus_theme (gboolean bTrueFalse)
 	m_bUseGtkPlusTheme = bTrueFalse;
 	gok_gconf_set_bool (gconf_client, GOK_GCONF_USE_GTKPLUS_THEME,
 				 m_bUseGtkPlusTheme);
-	m_bSettingsChanged = TRUE;
 }
 
 /**
@@ -1091,7 +1068,6 @@ void gok_data_set_expand (gboolean bTrueFalse)
 				      kbd,
 				      gok_main_get_main_window (), TRUE);
 	}
-	m_bSettingsChanged = TRUE;
 }
 
 /**
@@ -1245,7 +1221,6 @@ gok_data_set_valuator_sensitivity (gdouble multiplier)
 	m_ValuatorSensitivity = multiplier;
 	gok_gconf_set_double (gconf_client, GOK_GCONF_VALUATOR_SENSITIVITY,
 			      m_ValuatorSensitivity);
-	m_bSettingsChanged = TRUE;
 }
 
 const gchar*
@@ -1357,7 +1332,6 @@ gok_data_set_aux_dictionaries (gchar *dictionaries)
 	m_AuxDicts = dictionaries;
 	gok_gconf_set_string (gconf_client, GOK_GCONF_AUX_DICTS,
 			      m_AuxDicts);
-	m_bSettingsChanged = TRUE;
 }
 
 gboolean gok_data_get_use_aux_dictionaries (void)
@@ -1369,5 +1343,4 @@ void gok_data_set_use_aux_dictionaries (gboolean use_aux)
 {	
 	m_bUseAuxDicts = use_aux;
 	gok_gconf_set_bool (gconf_client, GOK_GCONF_USE_AUX_DICTS, m_bUseAuxDicts);
-	m_bSettingsChanged = TRUE;
 }

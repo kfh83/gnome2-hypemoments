@@ -187,7 +187,7 @@ expect_host (SSL *ssl, const char *host)
 
 	/* The TLS server name extension doesn't allow addresses. */
 	return SSL_set_tlsext_host_name (ssl, host) == 1
-		&& SSL_set1_host (ssl, host) == 1;
+		&& X509_VERIFY_PARAM_set1_host (SSL_get0_param (ssl), host, 0) == 1;
 }
 
 #endif

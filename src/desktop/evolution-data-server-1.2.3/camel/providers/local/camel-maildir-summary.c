@@ -204,7 +204,8 @@ char *camel_maildir_summary_info_to_name(const CamelMaildirMessageInfo *info)
 /* returns 0 if the info matches (or there was none), otherwise we changed it */
 int camel_maildir_summary_name_to_info(CamelMaildirMessageInfo *info, const char *name)
 {
-	char *p, c;
+	const char *p;
+	char c;
 	guint32 set = 0;	/* what we set */
 	/*guint32 all = 0;*/	/* all flags */
 	gsize i;

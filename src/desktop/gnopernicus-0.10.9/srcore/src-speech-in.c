@@ -392,7 +392,9 @@ srcs_in_parse_input (gchar* buffer,
     sru_assert (len >= 0 && (gsize) len == strlen (buffer));
 
     /* fprintf (stderr, "\n%s", buffer); */
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
     xmlSAXParseMemory (srs_ctx, buffer, len, 0); 
+    G_GNUC_END_IGNORE_DEPRECATIONS
 }
 
 gboolean

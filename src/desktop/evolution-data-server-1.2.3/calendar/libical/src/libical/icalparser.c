@@ -1049,7 +1049,7 @@ struct slg_data {
 
 char* icalparser_string_line_generator(char *out, size_t buf_size, void *d)
 {
-    char *n;
+    const char *n;
     size_t size;
     struct slg_data* data = (struct slg_data*)d;
 

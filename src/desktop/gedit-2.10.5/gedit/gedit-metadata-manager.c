@@ -473,8 +473,6 @@ gedit_metadata_manager_save (gpointer data)
 		return TRUE;
 
 	resize_items ();
-		
-	xmlIndentTreeOutput = TRUE;
 
 	doc = xmlNewDoc (BAD_CAST "1.0");
 	if (doc == NULL)

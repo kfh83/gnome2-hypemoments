@@ -27,10 +27,7 @@
 /* Stone definitions */
 
 
-static GStonesObject *OBJECT_FRAME;
 static GStonesObject *OBJECT_EMPTY;
-static GStonesObject *OBJECT_WALL;
-static GStonesObject *OBJECT_DIRT;
 static GStonesObject *OBJECT_CRATE;
 static GStonesObject *OBJECT_GNOME;
 static GStonesObject *OBJECT_ENTRANCE;
@@ -519,10 +516,10 @@ static GStonesObjectDesc wall_object=
 gchar *
 objects_init (GStonesPlugin *plugin)
 {
-  OBJECT_FRAME       = object_find_object_by_name ("default:frame");
+  object_find_object_by_name ("default:frame");
   OBJECT_EMPTY       = object_register (plugin, &empty_object);
-  OBJECT_WALL        = object_register (plugin, &wall_object);
-  OBJECT_DIRT        = object_register (plugin, &dirt_object);
+  object_register (plugin, &wall_object);
+  object_register (plugin, &dirt_object);
   OBJECT_CRATE       = object_register (plugin, &crate_object);
   OBJECT_GNOME       = object_register (plugin, &gnome_object);
   OBJECT_ENTRANCE    = object_register (plugin, &entrance_object);

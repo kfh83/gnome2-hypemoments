@@ -116,7 +116,6 @@ static void camel_folder_summary_class_init (CamelFolderSummaryClass *klass);
 static void camel_folder_summary_init       (CamelFolderSummary *obj, CamelObjectClass *klass);
 static void camel_folder_summary_finalize   (CamelObject *obj);
 
-static CamelObjectClass *camel_folder_summary_parent;
 
 static void
 camel_folder_summary_init (CamelFolderSummary *s, CamelObjectClass *klass)
@@ -2906,7 +2905,6 @@ camel_message_info_dump (CamelMessageInfo *mi)
 static void
 camel_folder_summary_class_init (CamelFolderSummaryClass *klass)
 {
-	camel_folder_summary_parent = camel_type_get_global_classfuncs (camel_object_get_type ());
 
 	klass->summary_header_load = summary_header_load;
 	klass->summary_header_save = summary_header_save;

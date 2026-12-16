@@ -46,8 +46,6 @@ typedef struct
 GType callback_get_type (void);
 /*FIXME*/
 
-static GObjectClass *parent_class;
-
 /* UGLY but I don't know bonobo so... */
 static SRSGSMarkersCallback     cl_callback;
 
@@ -69,7 +67,6 @@ callback_class_init (CallbackClass *klass)
 {
     /* GObjectClass * object_class = G_OBJECT_CLASS(klass); */
     POA_GNOME_Speech_SpeechCallback__epv *epv = &klass->epv;
-    parent_class = g_type_class_peek_parent (klass);
 
     /* Setup entry point vector table */
     epv->notify = callback_notify;

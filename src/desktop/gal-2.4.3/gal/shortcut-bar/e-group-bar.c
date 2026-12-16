@@ -812,7 +812,7 @@ e_group_bar_add_group		(EGroupBar	*group_bar,
 				 GtkWidget	*button,
 				 gint		 position)
 {
-	EGroupBarChild *group, empty_group, *tmp_group;
+	EGroupBarChild *group, empty_group = { 0 }, *tmp_group;
 	gint group_num, tmp_group_num;
 
 	g_return_val_if_fail (group_bar != NULL, -1);

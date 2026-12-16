@@ -44,7 +44,6 @@
 
 extern int camel_verbose_debug;
 
-static CamelObjectClass *parent_class = NULL;
 
 /* Returns the class for a CamelStream */
 #define CS_CLASS(so) CAMEL_STREAM_PROCESS_CLASS(CAMEL_OBJECT_GET_CLASS(so))
@@ -68,7 +67,6 @@ camel_stream_process_class_init (CamelStreamProcessClass *camel_stream_process_c
 {
 	CamelStreamClass *camel_stream_class = (CamelStreamClass *) camel_stream_process_class;
 	
-	parent_class = camel_type_get_global_classfuncs (CAMEL_OBJECT_TYPE);
 	
 	/* virtual method definition */
 	camel_stream_class->read = stream_read;

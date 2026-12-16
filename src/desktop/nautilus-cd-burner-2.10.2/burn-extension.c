@@ -46,8 +46,6 @@ typedef struct
 static GType nautilus_burn_get_type      (void);
 static void  nautilus_burn_register_type (GTypeModule *module);
 
-static GObjectClass *parent_class;
-
 static void
 launch_process (char **argv, GtkWindow *parent)
 {
@@ -239,7 +237,6 @@ static void
 nautilus_burn_class_init (gpointer g_class,
 			  gpointer class_data)
 {
-	parent_class = g_type_class_peek_parent (g_class);
 }
 
 static GType burn_type = 0;

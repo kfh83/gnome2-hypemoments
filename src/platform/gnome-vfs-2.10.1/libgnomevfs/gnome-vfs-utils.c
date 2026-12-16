@@ -177,7 +177,7 @@ static const guchar uri_character_kind[128] =
  * This routine returns a g_malloced string.
  */
 
-static const gchar hex[16] = "0123456789ABCDEF";
+static const gchar hex[] = "0123456789ABCDEF";
 
 static gchar *
 gnome_vfs_escape_string_internal (const gchar *string, 
@@ -386,7 +386,8 @@ gnome_vfs_escape_set (const char *string,
 char *
 gnome_vfs_expand_initial_tilde (const char *path)
 {
-	char *slash_after_user_name, *user_name;
+	const char *slash_after_user_name;
+	char *user_name;
 	struct passwd *passwd_file_entry;
 
 	g_return_val_if_fail (path != NULL, NULL);
@@ -1320,7 +1321,7 @@ gnome_vfs_escape_high_chars (const char *string)
 	const guchar *scanner;
 	guchar *result_scanner;
 	int escape_count;
-	static const gchar hex[16] = "0123456789ABCDEF";
+	static const gchar hex[] = "0123456789ABCDEF";
 
 #define ACCEPTABLE(a) ((a)>=32 && (a)<128)
 	
@@ -1848,7 +1849,7 @@ gnome_vfs_make_uri_canonical (const char *uri)
 char *
 gnome_vfs_get_uri_scheme (const char *uri)
 {
-	char *colon;
+	const char *colon;
 
 	g_return_val_if_fail (uri != NULL, NULL);
 

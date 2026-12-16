@@ -647,7 +647,7 @@ camel_gw_folder_new(CamelStore *store, const char *folder_name, const char *fold
 	CamelFolder *folder;
 	CamelGroupwiseFolder *gw_folder;
 	char *summary_file, *state_file, *journal_file;
-	char *short_name;
+	const char *short_name;
 
 
 	folder = CAMEL_FOLDER (camel_object_new(camel_groupwise_folder_get_type ()) );
@@ -657,7 +657,7 @@ camel_gw_folder_new(CamelStore *store, const char *folder_name, const char *fold
 	if (short_name)
 		short_name++;
 	else
-		short_name = (char *) folder_name;
+		short_name = folder_name;
 	camel_folder_construct (folder, store, folder_name, short_name);
 
 	summary_file = g_strdup_printf ("%s/summary",folder_dir);

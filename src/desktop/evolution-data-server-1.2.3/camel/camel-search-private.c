@@ -419,10 +419,10 @@ header_match(const char *value, const char *match, camel_search_match_t how)
 gboolean
 camel_search_header_match (const char *value, const char *match, camel_search_match_t how, camel_search_t type, const char *default_charset)
 {
-	const char *name, *addr;
+	const char *name, *addr, *vdom, *mdom;
 	int truth = FALSE, i;
 	CamelInternetAddress *cia;
-	char *v, *vdom, *mdom;
+	char *v;
 
 	while (*value && isspace (*value))
 		value++;

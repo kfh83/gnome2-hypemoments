@@ -71,6 +71,7 @@ e2k_parse_xml (const char *buf, int len)
 
 	xmlFree (ctxt->sax);
         ctxt->sax = sax;
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 #if LIBXML_VERSION > 20600
 	ctxt->sax2 = 1;
 	ctxt->str_xml = xmlDictLookup (ctxt->dict, BAD_CAST "xml", 3);
@@ -83,6 +84,7 @@ e2k_parse_xml (const char *buf, int len)
 	 * XML be not well-formed.
 	 */
 	ctxt->recovery = TRUE;
+	G_GNUC_END_IGNORE_DEPRECATIONS
 	ctxt->vctxt.error = my_xml_parser_error_handler;
 	ctxt->vctxt.warning = my_xml_parser_error_handler;
 
@@ -117,7 +119,9 @@ e2k_parse_html (const char *buf, int len)
 	if (!sax) {
 		xmlInitParser();
 		sax = xmlMalloc (sizeof (htmlSAXHandler));
+		G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 		memcpy (sax, &htmlDefaultSAXHandler, sizeof (xmlSAXHandlerV1));
+		G_GNUC_END_IGNORE_DEPRECATIONS
 		sax->warning = my_xml_parser_error_handler;
 		sax->error = my_xml_parser_error_handler;
 	}

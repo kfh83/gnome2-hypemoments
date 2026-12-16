@@ -41,7 +41,6 @@ enum {
 	LAST_SIGNAL
 };
 
-static GnomeAppClass *parent_class;
 static gint gstdialog_signals[LAST_SIGNAL] = { 0 };
 
 GtkWidget *
@@ -186,7 +185,6 @@ gst_dialog_class_init (gpointer g_class, gpointer class_data)
 	GObjectClass *gobject_class;
 
 	gobject_class = G_OBJECT_CLASS (class);
-	parent_class = g_type_class_peek_parent (class);
 
 	gstdialog_signals[APPLY] = 
 		g_signal_new ("apply",

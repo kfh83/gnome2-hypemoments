@@ -29,12 +29,6 @@ On glibc distributions (Debian, Devuan, Fedora, Arch, and Void glibc):
 meson setup build --native-file meson/clang.ini
 ```
 
-On distributions shipping Clang 20 or newer (such as Fedora 42+ and rolling Void or Arch), pass `-Dwerror=false` so new compiler warnings do not stop the build:
-
-```sh
-meson setup build --native-file meson/clang.ini -Dwerror=false
-```
-
 On musl distributions (Void musl and Alpine), use the musl native file so binaries get a 2 MiB default thread stack instead of musl's 128 KiB default:
 
 ```sh

@@ -62,7 +62,6 @@ typedef enum
 static guchar teclas[] ={0x01, 0x02, 0x04, 0x08, 0x10 };
  
 static BRLDevCallback		client_callback = NULL;
-static ECODeviceType		eco_dev_type = ECODT_80;
 static ECODeviceData		ecodd;
 static guchar                   old_sensor_code=0;
 static guchar                   old_display_code=0;
@@ -360,8 +359,6 @@ eco_brl_open_device (gchar          *device_name,
         device->displays[1].width = 4;
         device->displays[1].type = BRL_DISP_STATUS;
       
-        eco_dev_type = ECODT_20;
-      
         rv = 1;
     }
   
@@ -380,8 +377,6 @@ eco_brl_open_device (gchar          *device_name,
         device->displays[1].start_cell = 0;
         device->displays[1].width = 4;
         device->displays[1].type = BRL_DISP_STATUS;
-      
-        eco_dev_type = ECODT_40;
       
         rv = 1;
     }
@@ -402,15 +397,12 @@ eco_brl_open_device (gchar          *device_name,
         device->displays[1].width = 4;
         device->displays[1].type = BRL_DISP_STATUS;
       
-        eco_dev_type = ECODT_80;
-      
         rv = 1;
     }
   
     else
     {
 	/* unknown device */
-        eco_dev_type = ECODT_GENERIC;
     }
   
     if (rv)

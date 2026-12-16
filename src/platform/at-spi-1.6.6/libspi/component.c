@@ -31,9 +31,6 @@
 /* Our parent Gtk object type */
 #define PARENT_TYPE SPI_TYPE_BASE
 
-/* A pointer to our parent object class */
-static GObjectClass *spi_component_parent_class;
-
 static AtkComponent *
 get_component_from_servant (PortableServer_Servant servant)
 {
@@ -206,7 +203,6 @@ static void
 spi_component_class_init (SpiComponentClass *klass)
 {
         POA_Accessibility_Component__epv *epv = &klass->epv;
-        spi_component_parent_class = g_type_class_peek_parent (klass);
 
         epv->contains = impl_accessibility_component_contains;
         epv->getAccessibleAtPoint = impl_accessibility_component_get_accessible_at_point;

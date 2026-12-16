@@ -102,7 +102,7 @@ decode_filename (const char *filename,
 		 char **domain)
 {
 	const char *p;
-	char *end;
+	const char *end;
 	GString *string;
 
 	*service = NULL;
@@ -150,8 +150,7 @@ decode_filename (const char *filename,
 	end = strchr (end+1, '.');
 	if (end == NULL)
 		goto error;
-	*end = 0;
-	*type = g_strdup (p);
+	*type = g_strndup (p, end - p);
 	p = end + 1;
 	
 	if (*p == 0 || *p == '.')

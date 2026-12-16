@@ -25,7 +25,6 @@
 static void camel_mime_filter_index_class_init (CamelMimeFilterIndexClass *klass);
 static void camel_mime_filter_index_finalize   (CamelObject *o);
 
-static CamelMimeFilterClass *camel_mime_filter_index_parent;
 
 CamelType
 camel_mime_filter_index_get_type (void)
@@ -95,7 +94,6 @@ camel_mime_filter_index_class_init (CamelMimeFilterIndexClass *klass)
 {
 	CamelMimeFilterClass *filter_class = (CamelMimeFilterClass *) klass;
 	
-	camel_mime_filter_index_parent = CAMEL_MIME_FILTER_CLASS (camel_type_get_global_classfuncs (camel_mime_filter_get_type ()));
 
 	/*filter_class->reset = reset;*/
 	filter_class->filter = filter;

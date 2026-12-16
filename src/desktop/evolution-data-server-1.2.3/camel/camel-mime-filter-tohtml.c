@@ -72,7 +72,6 @@ static void camel_mime_filter_tohtml_class_init (CamelMimeFilterToHTMLClass *kla
 static void camel_mime_filter_tohtml_init       (CamelMimeFilterToHTML *filter, CamelObjectClass *klass);
 static void camel_mime_filter_tohtml_finalize   (CamelObject *obj);
 
-static CamelMimeFilterClass *camel_mime_filter_tohtml_parent;
 
 
 CamelType
@@ -410,7 +409,6 @@ camel_mime_filter_tohtml_class_init (CamelMimeFilterToHTMLClass *klass)
 {
 	CamelMimeFilterClass *filter_class = (CamelMimeFilterClass *) klass;
 	
-	camel_mime_filter_tohtml_parent = CAMEL_MIME_FILTER_CLASS (camel_type_get_global_classfuncs (camel_mime_filter_get_type ()));
 	
 	filter_class->reset = filter_reset;
 	filter_class->filter = filter_filter;

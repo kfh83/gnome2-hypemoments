@@ -332,7 +332,9 @@ bonobo_selector_widget_instance_init (BonoboSelectorWidget *widget)
 
 	hbox = gtk_hbox_new (FALSE, 0);
 
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	pixbuf = gdk_pixbuf_new_from_xpm_data (bonobo_insert_component_xpm);
+	G_GNUC_END_IGNORE_DEPRECATIONS
 	pixmap = gtk_image_new_from_pixbuf (pixbuf);
 	g_object_unref (pixbuf);
 

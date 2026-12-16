@@ -355,7 +355,8 @@ bj_game_read_rules (char *filename)
 
                 doc = xmlParseMemory (contents, length);
                 if (doc == NULL)
-                        doc = xmlRecoverMemory (contents, length);
+                        doc = xmlReadMemory (contents, length, NULL, NULL,
+                                             XML_PARSE_RECOVER | XML_PARSE_NOERROR | XML_PARSE_NOWARNING);
 
                 g_free (contents);
 

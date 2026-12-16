@@ -175,7 +175,7 @@ is_month (const char *str, struct tm *tim)
 static int
 is_time (const char *str, struct tm *tim)
 {
-	char *p, *p2;
+	const char *p, *p2;
 
 	if ((p = strchr (str, ':')) && (p2 = strrchr (str, ':'))) {
 		if (p != p2) {

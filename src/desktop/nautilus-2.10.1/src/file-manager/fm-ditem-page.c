@@ -50,8 +50,6 @@
 static void fm_ditem_page_instance_init (GTypeInstance *g_provider, gpointer g_class);
 static void fm_ditem_page_class_init (gpointer g_class, gpointer data);
 
-static GObjectClass *parent_class;
-
 typedef struct ItemEntry {
 	const char *field;
 	const char *description;
@@ -463,9 +461,6 @@ fm_ditem_page_instance_init (GTypeInstance *g_provider, gpointer g_class)
 static void
 fm_ditem_page_class_init (gpointer g_class, gpointer data)
 {
-	FMDitemPageClass *class = g_class;
-
-	parent_class = g_type_class_peek_parent (class);
 }
 
 GType

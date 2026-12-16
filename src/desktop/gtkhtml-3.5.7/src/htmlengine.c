@@ -4222,7 +4222,9 @@ html_engine_draw_background (HTMLEngine *e,
 	/* return if no background pixmap is set */
 	bgpixmap = e->bgPixmapPtr;
 	if (bgpixmap && bgpixmap->animation) {
+		G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 		pixbuf = gdk_pixbuf_animation_get_static_image (bgpixmap->animation);
+		G_GNUC_END_IGNORE_DEPRECATIONS
 	}
 
 	html_painter_draw_background (e->painter, 

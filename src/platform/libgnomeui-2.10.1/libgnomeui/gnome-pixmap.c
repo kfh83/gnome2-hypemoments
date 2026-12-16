@@ -164,7 +164,9 @@ gnome_pixmap_new_from_xpm_d (const char **xpm_data)
 
 	g_return_val_if_fail (xpm_data != NULL, NULL);
 
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	pixbuf = gdk_pixbuf_new_from_xpm_data (xpm_data);
+	G_GNUC_END_IGNORE_DEPRECATIONS
 	if (pixbuf != NULL) {
 		retval = g_object_new (GNOME_TYPE_PIXMAP, NULL);
 		gtk_image_set_from_pixbuf (GTK_IMAGE (retval), pixbuf);
@@ -195,7 +197,9 @@ gnome_pixmap_new_from_xpm_d_at_size (const char **xpm_data, int width, int heigh
 
 	g_return_val_if_fail (xpm_data != NULL, NULL);
 
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	pixbuf = gdk_pixbuf_new_from_xpm_data (xpm_data);
+	G_GNUC_END_IGNORE_DEPRECATIONS
 	if (pixbuf != NULL) {
 		GdkPixbuf *scaled = gdk_pixbuf_scale_simple (pixbuf,
 							     width,
@@ -281,7 +285,9 @@ gnome_pixmap_load_xpm_d (GnomePixmap *gpixmap,
 	g_return_if_fail (gpixmap != NULL);
 	g_return_if_fail (GNOME_IS_PIXMAP (gpixmap));
 
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	pixbuf = gdk_pixbuf_new_from_xpm_data (xpm_data);
+	G_GNUC_END_IGNORE_DEPRECATIONS
 	if (pixbuf != NULL) {
 		gtk_image_set_from_pixbuf (GTK_IMAGE (gpixmap), pixbuf);
 		g_object_unref (G_OBJECT (pixbuf));
@@ -300,7 +306,9 @@ gnome_pixmap_load_xpm_d_at_size (GnomePixmap *gpixmap,
 	g_return_if_fail (gpixmap != NULL);
 	g_return_if_fail (GNOME_IS_PIXMAP (gpixmap));
 
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	pixbuf = gdk_pixbuf_new_from_xpm_data (xpm_data);
+	G_GNUC_END_IGNORE_DEPRECATIONS
 	if (pixbuf != NULL) {
 		GdkPixbuf *scaled = gdk_pixbuf_scale_simple (pixbuf,
 							     width,

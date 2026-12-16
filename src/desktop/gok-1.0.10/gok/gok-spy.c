@@ -102,7 +102,6 @@ static gboolean gok_spy_is_primary_container (Accessible *accessible);
  */
 
 static GQueue* eventQueue;
-static void* m_ptheAppChangeListener;
 static void* m_ptheWindowChangeListener;
 static void* m_ptheMouseButtonListener;
 static void* m_ptheStateChangeListener;
@@ -127,9 +126,11 @@ static AccessibleEventListener* windowActivateListener;
 static AccessibleEventListener* windowDeactivateListener;
 static AccessibleEventListener* objectStateListener;
 static gboolean m_gokSpyOpen = FALSE;
+#if defined(ENABLE_LOGGING_NORMAL)
 static gint explicitrefs;
 static gint explicitunrefs;
 static gint implicitrefs;
+#endif
 static gulong keyboardmods;
 static gboolean spyshutdown = FALSE;/* this global could be removed if we have a
 						way of removing our idle handler in gok_spy_stop */
@@ -179,11 +180,11 @@ void gok_spy_accessible_ref(Accessible* accessible)
 
 	if (accessible != NULL)
 	{
-		explicitrefs++;
 		Accessible_ref (accessible);
 #if defined(ENABLE_LOGGING_NORMAL)
 		{
 			char *s = Accessible_getName (accessible);
+			explicitrefs++;
 			if (s == NULL)
 			{
 				gok_log ("%p", accessible);
@@ -210,10 +211,10 @@ void gok_spy_accessible_implicit_ref(Accessible* accessible)
 
 	if (accessible != NULL)
 	{
-		implicitrefs++;
 #if defined(ENABLE_LOGGING_NORMAL)
 		{
 			char *s = Accessible_getName (accessible);
+			implicitrefs++;
 			if (s == NULL)
 			{
 				gok_log ("%p", accessible);
@@ -252,9 +253,9 @@ void gok_spy_accessible_unref(Accessible* accessible)
 				gok_log ("%p %s", accessible, s);
 				SPI_freeString (s);
 			}
+			explicitunrefs++;
 		}
 #endif
-		explicitunrefs++;
 		Accessible_unref (accessible);
 	}
 	else
@@ -314,12 +315,13 @@ void gok_spy_open()
 	if (m_gokSpyOpen != TRUE)
 	{
 		eventQueue = g_queue_new();
+#if defined(ENABLE_LOGGING_NORMAL)
 		explicitunrefs = 0;
 		explicitrefs = 0;
 		implicitrefs = 0;
+#endif
 		m_gokSpyOpen = TRUE;
 		m_ptheMouseButtonListener =NULL;
-		m_ptheAppChangeListener = NULL;
 		m_ptheWindowChangeListener = NULL;
 		m_ptheStateChangeListener = NULL;
 		m_ptheWindowAccessible = NULL;
@@ -455,10 +457,12 @@ void gok_spy_close(void)
 		if (m_ptheAccessibleWithText != NULL) gok_spy_accessible_unref(m_ptheAccessibleWithText);
 		if (theContextMenuAccessible != NULL) gok_spy_accessible_unref(theContextMenuAccessible);
 
+#if defined(ENABLE_LOGGING_NORMAL)
 		gok_log("accessible reference balance is  [%d] (should be zero)",explicitrefs + implicitrefs - explicitunrefs);
 		gok_log("explicit accessible references   [%d]",explicitrefs);
 		gok_log("explicit accessible dereferences [%d]",explicitunrefs);
 		gok_log("implicit accessible references   [%d]",implicitrefs);
+#endif
 
 		gok_log("eventQueue->length = %d", eventQueue->length);
 

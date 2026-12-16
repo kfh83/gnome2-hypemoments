@@ -39,7 +39,6 @@ static void e_text_event_processor_get_property (GObject *object,
 						 GParamSpec *pspec);
 
 #define PARENT_TYPE G_TYPE_OBJECT
-static GObjectClass *parent_class = NULL;
 
 /* The arguments we take */
 enum {
@@ -68,7 +67,7 @@ e_text_event_processor_class_init (ETextEventProcessorClass *klass)
 
 	object_class = (GObjectClass*) klass;
 
-	parent_class = g_type_class_ref (PARENT_TYPE);
+	(void) g_type_class_ref (PARENT_TYPE);
 
 	object_class->set_property = e_text_event_processor_set_property;
 	object_class->get_property = e_text_event_processor_get_property;

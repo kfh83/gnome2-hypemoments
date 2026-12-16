@@ -29,9 +29,6 @@
 #define EP_CLASS(e) ((EPrintableClass *)((GtkObject *)e)->klass)
 
 #define PARENT_TYPE GTK_TYPE_OBJECT
-					  
-
-static GtkObjectClass *e_printable_parent_class;
 
 enum {
 	PRINT_PAGE,
@@ -48,7 +45,7 @@ static void
 e_printable_class_init (GtkObjectClass *object_class)
 {
 	EPrintableClass *klass = E_PRINTABLE_CLASS(object_class);
-	e_printable_parent_class = g_type_class_ref (PARENT_TYPE);
+	(void) g_type_class_ref (PARENT_TYPE);
 	
 	e_printable_signals [PRINT_PAGE] =
 		g_signal_new ("print_page",

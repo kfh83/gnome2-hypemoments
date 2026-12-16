@@ -1161,9 +1161,11 @@ class_init (EStorageSetViewClass *klass)
 				e_shell_marshal_NONE__NONE,
 				G_TYPE_NONE, 0);
 
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	checks [0] = gdk_pixbuf_new_from_xpm_data (check_empty_xpm);
 	checks [1] = gdk_pixbuf_new_from_xpm_data (check_filled_xpm);
 	checks [2] = gdk_pixbuf_new_from_xpm_data (check_missing_xpm);
+	G_GNUC_END_IGNORE_DEPRECATIONS
 }
 
 static void

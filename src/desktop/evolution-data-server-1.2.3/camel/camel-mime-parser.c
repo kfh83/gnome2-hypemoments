@@ -192,12 +192,10 @@ static char *states[] = {
 };
 #endif
 
-static CamelObjectClass *camel_mime_parser_parent;
 
 static void
 camel_mime_parser_class_init (CamelMimeParserClass *klass)
 {
-	camel_mime_parser_parent = camel_type_get_global_classfuncs (camel_object_get_type ());
 }
 
 static void

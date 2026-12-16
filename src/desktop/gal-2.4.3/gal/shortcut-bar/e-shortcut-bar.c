@@ -517,7 +517,7 @@ e_shortcut_bar_add_group	(EShortcutBar	*shortcut_bar,
 				 gint		 position,
 				 const gchar	*group_name)
 {
-	EShortcutBarGroup *group, tmp_group;
+	EShortcutBarGroup *group, tmp_group = { 0 };
 	gint group_num;
 	GtkWidget *button, *label;
 

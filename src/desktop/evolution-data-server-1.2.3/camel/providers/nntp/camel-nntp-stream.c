@@ -36,7 +36,6 @@
 
 #define dd(x) (camel_debug("nntp:stream")?(x):0)
 
-static CamelObjectClass *parent_class = NULL;
 
 /* Returns the class for a CamelStream */
 #define CS_CLASS(so) CAMEL_NNTP_STREAM_CLASS(CAMEL_OBJECT_GET_CLASS(so))
@@ -184,7 +183,6 @@ camel_nntp_stream_class_init (CamelStreamClass *camel_nntp_stream_class)
 {
 	CamelStreamClass *camel_stream_class = (CamelStreamClass *)camel_nntp_stream_class;
 
-	parent_class = camel_type_get_global_classfuncs( CAMEL_OBJECT_TYPE );
 
 	/* virtual method definition */
 	camel_stream_class->read = stream_read;

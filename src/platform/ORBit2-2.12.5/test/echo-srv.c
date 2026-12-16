@@ -31,7 +31,6 @@
 **/
 
 static Echo			the_echo_client;
-static CORBA_ORB		the_orb;
 static PortableServer_POA	the_poa;
 static PortableServer_ObjectId*	the_objid;
 
@@ -68,7 +67,6 @@ echo_srv_start_poa (CORBA_ORB orb, CORBA_Environment *ev)
 {
 	PortableServer_POAManager mgr;
 
-	the_orb = orb;
 	the_poa = (PortableServer_POA)
 		CORBA_ORB_resolve_initial_references(orb,
 						     "RootPOA", ev);

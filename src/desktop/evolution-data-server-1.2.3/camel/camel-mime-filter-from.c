@@ -32,7 +32,6 @@
 static void camel_mime_filter_from_class_init (CamelMimeFilterFromClass *klass);
 static void camel_mime_filter_from_init       (CamelMimeFilterFrom *obj, CamelObjectClass *klass);
 
-static CamelMimeFilterClass *camel_mime_filter_from_parent;
 
 CamelType
 camel_mime_filter_from_get_type (void)
@@ -156,7 +155,6 @@ camel_mime_filter_from_class_init (CamelMimeFilterFromClass *klass)
 {
 	CamelMimeFilterClass *filter_class = (CamelMimeFilterClass *) klass;
 	
-	camel_mime_filter_from_parent = CAMEL_MIME_FILTER_CLASS (camel_type_get_global_classfuncs (camel_mime_filter_get_type ()));
 
 	filter_class->filter = filter;
 	filter_class->complete = complete;

@@ -42,8 +42,6 @@
 
 #define d(x)
 
-static GObjectClass *parent_class;
-
 enum {
 	PRE_CHANGE,
 	NO_CHANGE,
@@ -64,8 +62,6 @@ static void
 e_tree_model_class_init (GObjectClass *klass)
 {
 	ETreeModelClass *tree_class = (ETreeModelClass *) klass;
-
-	parent_class = g_type_class_peek_parent (klass);
 
 	e_tree_model_signals [PRE_CHANGE] =
 		g_signal_new ("pre_change",

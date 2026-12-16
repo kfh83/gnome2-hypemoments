@@ -72,7 +72,6 @@ static gulong mask32[] = {
 static BRLDevCallback		client_callback = NULL;
 static ALVADeviceType		alva_dev_type = ALVADT_GENERIC;
 static AIPStates		aip_state = AIPS_IDLE;
-static gshort			aip_index = 0;
 static ALVADeviceData		alvadd;
 
 /* Functions */
@@ -85,7 +84,6 @@ alva_clear_device_data (ALVADeviceData *add)
 static void 
 alva_reset_aip ()
 {
-    aip_index = 0;
     aip_state = AIPS_IDLE;
     alva_clear_device_data (&alvadd);
 }

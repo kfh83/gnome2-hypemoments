@@ -34,7 +34,6 @@ static void   nntp_remove		(CamelAddress *, int index);
 static void camel_nntp_address_class_init (CamelNNTPAddressClass *klass);
 static void camel_nntp_address_init       (CamelNNTPAddress *obj, CamelObjectClass *klass);
 
-static CamelAddressClass *camel_nntp_address_parent;
 
 struct _address {
 	char *name;
@@ -46,7 +45,6 @@ camel_nntp_address_class_init(CamelNNTPAddressClass *klass)
 {
 	CamelAddressClass *address = (CamelAddressClass *) klass;
 
-	camel_nntp_address_parent = CAMEL_ADDRESS_CLASS(camel_type_get_global_classfuncs(camel_address_get_type()));
 
 	address->decode = nntp_decode;
 	address->encode = nntp_encode;

@@ -25,7 +25,9 @@ static void radar_received (const char *contents, gsize length, const char *reas
     loader = gdk_pixbuf_loader_new ();
     if (gdk_pixbuf_loader_write (loader, (const guchar *) contents, length, &error)
         && gdk_pixbuf_loader_close (loader, &error)) {
+        G_GNUC_BEGIN_IGNORE_DEPRECATIONS
         info->radar = g_object_ref (gdk_pixbuf_loader_get_animation (loader));
+        G_GNUC_END_IGNORE_DEPRECATIONS
     } else {
         g_warning (_("[!] Failed to read the radar map: %s"), error->message);
         g_error_free (error);

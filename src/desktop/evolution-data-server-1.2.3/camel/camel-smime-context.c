@@ -70,7 +70,6 @@ struct _CamelSMIMEContextPrivate {
 	unsigned int send_encrypt_key_prefs:1;
 };
 
-static CamelCipherContextClass *parent_class = NULL;
 
 /* used for decode content callback, for streaming decode */
 static void
@@ -996,7 +995,6 @@ camel_smime_context_class_init(CamelSMIMEContextClass *klass)
 {
 	CamelCipherContextClass *cipher_class = CAMEL_CIPHER_CONTEXT_CLASS(klass);
 	
-	parent_class = CAMEL_CIPHER_CONTEXT_CLASS(camel_type_get_global_classfuncs(camel_cipher_context_get_type()));
 	
 	cipher_class->hash_to_id = sm_hash_to_id;
 	cipher_class->id_to_hash = sm_id_to_hash;

@@ -308,5 +308,7 @@ void
 brl_in_xml_parse (gchar *buffer, 
 		  gint  len)
 {
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
     xmlSAXParseMemory (brl_in_ctx, buffer, len, 0);
+    G_GNUC_END_IGNORE_DEPRECATIONS
 }

@@ -5,11 +5,9 @@
 #include "orbit-debug.h"
 #include "orb-core-private.h"
 
+#ifdef G_ENABLE_DEBUG
 static glong alive_root_objects = 0;
 static glong total_refs = 0;
-
-
-#ifdef G_ENABLE_DEBUG
 static GHashTable *object_hash = NULL;
 
 #define TYPE_CASE(e,n) \
@@ -100,10 +98,10 @@ void
 ORBit_RootObject_init (ORBit_RootObject obj,
 		       const ORBit_RootObject_Interface *interface)
 {
+#ifdef G_ENABLE_DEBUG
 	if (!ORBit_RootObject_lifecycle_lock) /* No locking */
 		alive_root_objects++;
 
-#ifdef G_ENABLE_DEBUG
 	if (!object_hash)
 		object_hash = g_hash_table_new (NULL, NULL);
 
@@ -123,7 +121,9 @@ ORBit_RootObject_duplicate (gpointer obj)
 	if (robj && robj->refs != ORBIT_REFCOUNT_STATIC) {
 		LINK_MUTEX_LOCK   (ORBit_RootObject_lifecycle_lock);
 		robj->refs++;
+#ifdef G_ENABLE_DEBUG
 		total_refs++;
+#endif
 		LINK_MUTEX_UNLOCK (ORBit_RootObject_lifecycle_lock);
 	}
 
@@ -137,7 +137,9 @@ ORBit_RootObject_duplicate_T (gpointer obj)
 
 	if (robj && robj->refs != ORBIT_REFCOUNT_STATIC) {
 		robj->refs++;
+#ifdef G_ENABLE_DEBUG
 		total_refs++;
+#endif
 	}
 
 	return obj;
@@ -149,12 +151,14 @@ do_unref (ORBit_RootObject robj)
 	g_assert (robj->refs < ORBIT_REFCOUNT_MAX && robj->refs > 0);
 
 	robj->refs--;
+#ifdef G_ENABLE_DEBUG
 	total_refs--;
+#endif
 
 	if (robj->refs == 0) {
+#ifdef G_ENABLE_DEBUG
 		if (!ORBit_RootObject_lifecycle_lock) /* No locking */
 			alive_root_objects--;
-#ifdef G_ENABLE_DEBUG
 		if (_orbit_debug_flags & ORBIT_DEBUG_REFS)
 			g_hash_table_remove (object_hash, robj);
 #endif

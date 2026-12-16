@@ -25,8 +25,6 @@
 #define SYSTEM_TRAY_REQUEST_DOCK    0
 #define SYSTEM_TRAY_BEGIN_MESSAGE   1
 #define SYSTEM_TRAY_CANCEL_MESSAGE  2
-         
-static GtkPlugClass *parent_class = NULL;
 
 static void egg_tray_icon_init (GTypeInstance *instance, gpointer g_class);
 static void egg_tray_icon_class_init (gpointer g_class, gpointer class_data);
@@ -72,7 +70,6 @@ egg_tray_icon_init (GTypeInstance *instance, gpointer g_class)
 static void
 egg_tray_icon_class_init (gpointer g_class, gpointer class_data)
 {
-  parent_class = g_type_class_peek_parent (g_class);
 }
 
 static GdkFilterReturn

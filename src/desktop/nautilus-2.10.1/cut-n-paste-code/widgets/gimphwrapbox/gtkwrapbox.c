@@ -80,10 +80,6 @@ static void gtk_wrap_box_forall        (GtkContainer       *container,
 static GtkType gtk_wrap_box_child_type (GtkContainer       *container);
 
 
-/* --- variables --- */
-static gpointer parent_class = NULL;
-
-
 /* --- functions --- */
 G_DEFINE_TYPE (GtkWrapBox, gtk_wrap_box, GTK_TYPE_CONTAINER)
 
@@ -97,8 +93,6 @@ gtk_wrap_box_class_init (GtkWrapBoxClass *class)
   object_class = GTK_OBJECT_CLASS (class);
   widget_class = GTK_WIDGET_CLASS (class);
   container_class = GTK_CONTAINER_CLASS (class);
-  
-  parent_class = g_type_class_peek_parent (class);
   
   object_class->set_arg = gtk_wrap_box_set_arg;
   object_class->get_arg = gtk_wrap_box_get_arg;

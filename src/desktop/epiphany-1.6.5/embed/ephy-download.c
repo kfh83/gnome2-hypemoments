@@ -46,8 +46,6 @@ struct _EphyDownloadPrivate
 	gint64 remaining_time;
 };
 
-static GObjectClass *parent_class = NULL;
-
 static guint ephy_download_signals[LAST_SIGNAL] = { 0 };
 
 GType
@@ -85,8 +83,6 @@ static void
 ephy_download_class_init (gpointer g_class, gpointer class_data){
 	EphyDownloadClass *klass = (EphyDownloadClass *) g_class;
         GObjectClass *object_class = G_OBJECT_CLASS (klass);
-
-        parent_class = g_type_class_peek_parent (klass);
 
 	ephy_download_signals[CHANGED] =
                 g_signal_new ("changed",

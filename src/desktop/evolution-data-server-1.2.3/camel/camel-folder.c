@@ -1448,7 +1448,7 @@ camel_folder_delete (CamelFolder *folder)
 static void
 folder_rename (CamelFolder *folder, const char *new)
 {
-	char *tmp;
+	const char *tmp;
 
 	printf("CamelFolder:rename('%s')\n", new);
 

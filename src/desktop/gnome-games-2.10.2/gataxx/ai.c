@@ -26,9 +26,6 @@
 #include "properties.h"
 
 
-static int steps;
-
-
 static int alphabeta(GtkGridBoard * gridboard, int alpha, int beta, int mode, int me, int depth);
 static int get_possible_moves_size(move *pm);
 static move * get_possible_moves(GtkGridBoard *gridboard, int turn);
@@ -61,7 +58,6 @@ static move computer_move_easy(GtkGridBoard * gridboard, int turn) {
 	move * pm;
 	move bm={ {0, 0, 0}, {0, 0, 0} };
 	int i, size, h, maxh=-100;
-	steps=0;
 
 	pm=get_possible_moves(gridboard, turn);
 	size=get_possible_moves_size(pm);
@@ -90,7 +86,6 @@ static move computer_move_ab(GtkGridBoard * gridboard, int turn, int depth) {
 	move * gm; 				/* good moves */
 	int i, pmsize, gmsize=0;
 	int h, maxh=-100;			/* heuristic values */
-	steps=0;				/* FIXME: debug var */
 
 	pm=get_possible_moves(gridboard, turn);
 	pmsize=get_possible_moves_size(pm);
@@ -143,8 +138,6 @@ static int alphabeta(GtkGridBoard * gridboard, int alpha, int beta, int mode, in
 	int size, i, h;
 	int notme=(me==WHITE ? BLACK : WHITE);
 	int mec, notmec;
-
-	steps++;
 
 	if (depth==0) {
 		mec=gtk_gridboard_count_pieces(GTK_GRIDBOARD (gridboard), me);

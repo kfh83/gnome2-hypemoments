@@ -341,7 +341,7 @@ accessx_status_applet_init_modifiers (AccessxStatusApplet *sapplet)
 	}
 }
 
-static guint _sk_timeout = 0, _bk_timeout = 0;
+static guint _sk_timeout = 0;
 
 static gboolean
 timer_reset_slowkeys_image (gpointer user_data)
@@ -520,10 +520,10 @@ accessx_status_applet_bouncekeys_image (AccessxStatusApplet *sapplet, XkbAccessX
 		switch (event->detail) {
 		case XkbAXN_BKReject:
 			stock_id = SLOWKEYS_REJECT_ICON;
-			_bk_timeout = g_timeout_add_full (G_PRIORITY_HIGH_IDLE, 
-							  MAX (event->debounce_delay, 150),
-							  timer_reset_bouncekeys_image, 
-							  sapplet->bouncefoo, NULL); 
+			g_timeout_add_full (G_PRIORITY_HIGH_IDLE, 
+					    MAX (event->debounce_delay, 150),
+					    timer_reset_bouncekeys_image, 
+					    sapplet->bouncefoo, NULL); 
 			break;
 		default:
 			stock_id = ACCESSX_BASE_ICON;

@@ -82,7 +82,6 @@ enum {
 };
 
 static gboolean GdmBrowser;
-static gboolean GdmDebug;
 static gboolean GdmQuiver;
 static gboolean GdmSystemMenu;
 static gboolean GdmSystemMenuReal;
@@ -116,7 +115,6 @@ enum {
 };
 static gchar *GdmGtkRC;
 static gchar *GdmLocaleFile;
-static gchar *GdmGlobalFaceDir;
 static gchar *GdmDefaultFace;
 static gboolean GdmTimedLoginEnable;
 static gboolean GdmUse24Clock;
@@ -957,9 +955,7 @@ gdm_login_parse_config (void)
     GdmInclude = ve_config_get_string (config, GDM_KEY_INCLUDE);
     GdmExclude = ve_config_get_string (config, GDM_KEY_EXCLUDE);
     GdmMinimalUID = ve_config_get_int (config, GDM_KEY_MINIMALUID);
-    GdmGlobalFaceDir = ve_config_get_string (config, GDM_KEY_FACEDIR);
     GdmDefaultFace = ve_config_get_string (config, GDM_KEY_FACE);
-    GdmDebug = ve_config_get_bool (config, GDM_KEY_DEBUG);
     GdmIconMaxWidth = ve_config_get_int (config, GDM_KEY_ICONWIDTH);
     GdmIconMaxHeight = ve_config_get_int (config, GDM_KEY_ICONHEIGHT);
     GdmXineramaScreen = ve_config_get_int (config, GDM_KEY_XINERAMASCREEN);

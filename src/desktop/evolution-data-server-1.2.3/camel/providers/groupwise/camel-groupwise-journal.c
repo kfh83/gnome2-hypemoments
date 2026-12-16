@@ -58,7 +58,6 @@ static int groupwise_entry_write (CamelOfflineJournal *journal, EDListNode *entr
 static int groupwise_entry_play (CamelOfflineJournal *journal, EDListNode *entry, CamelException *ex);
 
 
-static CamelOfflineJournalClass *parent_class = NULL;
 
 
 CamelType
@@ -85,7 +84,6 @@ camel_groupwise_journal_class_init (CamelGroupwiseJournalClass *klass)
 {
 	CamelOfflineJournalClass *journal_class = (CamelOfflineJournalClass *) klass;
 	
-	parent_class = (CamelOfflineJournalClass *) camel_type_get_global_classfuncs (CAMEL_TYPE_OFFLINE_JOURNAL);
 	
 	journal_class->entry_free = groupwise_entry_free;
 	journal_class->entry_load = groupwise_entry_load;

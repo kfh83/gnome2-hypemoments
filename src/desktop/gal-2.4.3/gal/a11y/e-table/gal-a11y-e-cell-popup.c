@@ -34,7 +34,6 @@
 #include <gtk/gtkwidget.h>
 #include <glib/gi18n.h>
 
-static AtkObjectClass *parent_class = NULL;
 #define PARENT_TYPE (gal_a11y_e_cell_get_type ())
 
 static void gal_a11y_e_cell_popup_class_init (gpointer g_class, gpointer class_data);
@@ -79,7 +78,7 @@ gal_a11y_e_cell_popup_get_type (void)
 static void
 gal_a11y_e_cell_popup_class_init (gpointer g_class, gpointer class_data)
 {
-	parent_class = g_type_class_ref (PARENT_TYPE);
+	(void) g_type_class_ref (PARENT_TYPE);
 }
 
 AtkObject *

@@ -13,7 +13,6 @@
 #include <gal/e-table/e-table-item.h>
 
 #define CS_CLASS(a11y) (G_TYPE_INSTANCE_GET_CLASS ((a11y), C_TYPE_STREAM, GalA11yETreeClass))
-static AtkObjectClass *parent_class;
 static GType parent_type;
 static gint priv_offset;
 #define GET_PRIVATE(object) ((GalA11yETreePrivate *) (((char *) object) + priv_offset))
@@ -82,7 +81,7 @@ et_class_init (gpointer g_class, gpointer class_data)
 {
 	AtkObjectClass *atk_object_class = ATK_OBJECT_CLASS (g_class);
 
-	parent_class                              = g_type_class_ref (PARENT_TYPE);
+	(void) g_type_class_ref (PARENT_TYPE);
 
 	atk_object_class->get_n_children          = et_get_n_children;
 	atk_object_class->ref_child               = et_ref_child;

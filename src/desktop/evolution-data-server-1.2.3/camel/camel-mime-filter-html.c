@@ -38,7 +38,6 @@ static void camel_mime_filter_html_class_init (CamelMimeFilterHTMLClass *klass);
 static void camel_mime_filter_html_init       (CamelObject *o, CamelObjectClass *klass);
 static void camel_mime_filter_html_finalize   (CamelObject *o);
 
-static CamelMimeFilterClass *camel_mime_filter_html_parent;
 
 struct _CamelMimeFilterHTMLPrivate {
 	CamelHTMLParser *ctxt;
@@ -178,7 +177,6 @@ camel_mime_filter_html_class_init (CamelMimeFilterHTMLClass *klass)
 {
 	CamelMimeFilterClass *filter_class = (CamelMimeFilterClass *) klass;
 	
-	camel_mime_filter_html_parent = CAMEL_MIME_FILTER_CLASS (camel_type_get_global_classfuncs (camel_mime_filter_get_type ()));
 
 	filter_class->reset = reset;
 	filter_class->filter = filter;

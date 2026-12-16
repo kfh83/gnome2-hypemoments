@@ -1876,10 +1876,11 @@ get_folder_online (CamelStore *store, const char *folder_name, guint32 flags, Ca
 			return NULL;
 		}
 		
-		if ((parent_name = strrchr (folder_name, '/'))) {
-			parent_name = g_strndup (folder_name, parent_name - folder_name);
+		if ((c = strrchr (folder_name, '/'))) {
+			parent_name = g_strndup (folder_name, c - folder_name);
 			parent_real = camel_imap_store_summary_path_to_full (imap_store->summary, parent_name, imap_store->dir_sep);
 		} else {
+			parent_name = NULL;
 			parent_real = NULL;
 		}
 		

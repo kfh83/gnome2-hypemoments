@@ -45,8 +45,6 @@ enum
 	BOOKMARKS_GROUP
 };
 
-static GObjectClass *parent_class = NULL;
-
 GType
 ephy_completion_model_get_type (void)
 {
@@ -94,8 +92,6 @@ static void
 ephy_completion_model_class_init (gpointer g_class, gpointer class_data){
 	EphyCompletionModelClass *klass = (EphyCompletionModelClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
-
-	parent_class = g_type_class_peek_parent (klass);
 
 	if (EphyCompletionModelPrivate_offset != 0)
 		g_type_class_adjust_private_offset (object_class, &EphyCompletionModelPrivate_offset);

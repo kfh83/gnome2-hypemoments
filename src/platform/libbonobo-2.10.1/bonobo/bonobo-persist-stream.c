@@ -16,9 +16,6 @@
 
 #define PARENT_TYPE BONOBO_TYPE_PERSIST
 
-/* Parent GTK object class */
-static BonoboPersistClass *bonobo_persist_stream_parent_class;
-
 static void
 impl_load (PortableServer_Servant servant,
 	   Bonobo_Stream          stream,
@@ -86,8 +83,6 @@ bonobo_persist_stream_class_init (BonoboPersistStreamClass *klass)
 {
 	BonoboPersistClass *persist_class = BONOBO_PERSIST_CLASS (klass);
 	POA_Bonobo_PersistStream__epv *epv = &klass->epv;
-
-	bonobo_persist_stream_parent_class = g_type_class_peek_parent (klass);
 
 	/* Override and initialize methods */
 	klass->save = NULL;

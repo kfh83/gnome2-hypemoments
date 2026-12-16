@@ -124,7 +124,6 @@ static guint ping_try_handler = 0;
 
 /* set in the main function */
 static char **stored_argv = NULL;
-static int stored_argc = 0;
 
 /* Fixetyfix */
 int XdmcpReallocARRAY8 (ARRAY8Ptr array, int length);
@@ -183,7 +182,7 @@ enum {
 };
 
 static GladeXML *chooser_app;
-static GtkWidget *chooser, *manage, *rescan, *cancel, *add_entry, *add_button;
+static GtkWidget *chooser, *manage, *rescan, *add_entry, *add_button;
 static GtkWidget *status_label;
 
 static GIOChannel *channel;
@@ -1739,8 +1738,8 @@ gdm_chooser_gui_init (void)
 			       GTK_TYPE_BUTTON);
     rescan = glade_helper_get (chooser_app, "rescan_button",
 			       GTK_TYPE_BUTTON);
-    cancel = glade_helper_get (chooser_app, "quit_button",
-			       GTK_TYPE_BUTTON);
+    glade_helper_get (chooser_app, "quit_button",
+		      GTK_TYPE_BUTTON);
     status_label = glade_helper_get (chooser_app, "status_label",
 				     GTK_TYPE_LABEL);
     add_entry = glade_helper_get (chooser_app, "add_entry",
@@ -2000,7 +1999,6 @@ main (int argc, char *argv[])
     for (i = 0; i < argc; i++)
 	    stored_argv[i] = g_strdup (argv[i]);
     stored_argv[i] = NULL;
-    stored_argc = argc;
 
     if (g_getenv ("RUNNING_UNDER_GDM") != NULL)
 	    RUNNING_UNDER_GDM = TRUE;

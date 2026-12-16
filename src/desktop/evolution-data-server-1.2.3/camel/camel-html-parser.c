@@ -40,7 +40,6 @@ static void camel_html_parser_class_init (CamelHTMLParserClass *klass);
 static void camel_html_parser_init       (CamelObject *o, CamelObjectClass *klass);
 static void camel_html_parser_finalize   (CamelObject *o);
 
-static CamelObjectClass *camel_html_parser_parent;
 
 /* Parser definitions, see below object code for details */
 
@@ -107,7 +106,6 @@ camel_html_parser_init       (CamelObject *o, CamelObjectClass *klass)
 static void
 camel_html_parser_class_init (CamelHTMLParserClass *klass)
 {
-	camel_html_parser_parent = CAMEL_OBJECT_CLASS (camel_type_get_global_classfuncs (camel_object_get_type ()));
 
 	tokenise_setup();
 }

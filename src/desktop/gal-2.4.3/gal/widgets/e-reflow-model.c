@@ -31,9 +31,6 @@
 
 d(static gint depth = 0;)
 
-
-static GObjectClass *e_reflow_model_parent_class;
-
 enum {
 	MODEL_CHANGED,
 	COMPARISON_CHANGED,
@@ -148,7 +145,7 @@ static void
 e_reflow_model_class_init (GObjectClass *object_class)
 {
 	EReflowModelClass *klass = E_REFLOW_MODEL_CLASS(object_class);
-	e_reflow_model_parent_class = g_type_class_ref (PARENT_TYPE);
+	(void) g_type_class_ref (PARENT_TYPE);
 
 	e_reflow_model_signals [MODEL_CHANGED] =
 		g_signal_new ("model_changed",

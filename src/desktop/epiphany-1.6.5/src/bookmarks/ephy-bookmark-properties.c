@@ -73,8 +73,6 @@ enum
 	PROP_BOOKMARK
 };
 
-static GObjectClass *parent_class = NULL;
-
 GType
 ephy_bookmark_properties_get_type (void)
 {
@@ -111,8 +109,6 @@ static void
 ephy_bookmark_properties_class_init (gpointer g_class, gpointer class_data){
 	EphyBookmarkPropertiesClass *klass = (EphyBookmarkPropertiesClass *) g_class;
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
-
-	parent_class = g_type_class_peek_parent (klass);
 
 	object_class->set_property = ephy_bookmark_properties_set_property;
 	object_class->get_property = ephy_bookmark_properties_get_property;

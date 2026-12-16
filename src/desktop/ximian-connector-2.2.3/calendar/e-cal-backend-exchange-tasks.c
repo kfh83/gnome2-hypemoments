@@ -1247,6 +1247,7 @@ receive_task_objects (ECalBackendSync *backend, EDataCal *cal,
                                                                                 
                 if (get_exchange_comp (E_CAL_BACKEND_EXCHANGE (ecalbextask), uid)) {
                         char *old_object;
+			calobj = (char *) icalcomponent_as_ical_string (subcomp);
                         status = modify_task_object (backend, cal, calobj, CALOBJ_MOD_THIS, &old_object, NULL);
                         if (status != GNOME_Evolution_Calendar_Success)
                                 goto error;

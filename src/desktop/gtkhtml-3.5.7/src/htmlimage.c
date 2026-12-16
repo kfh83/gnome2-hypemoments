@@ -95,6 +95,7 @@ html_image_get_actual_width (HTMLImage *image, HTMLPainter *painter)
 	} else if (image->image_ptr == NULL || anim == NULL) {
 		width = DEFAULT_SIZE * pixel_size;
 	} else {
+		G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 		width = gdk_pixbuf_animation_get_width (anim) * pixel_size;
 
 		if (image->specified_height > 0 || image->percent_height) {
@@ -105,6 +106,7 @@ html_image_get_actual_width (HTMLImage *image, HTMLPainter *painter)
 			
 			width *= scale;
 		}
+		G_GNUC_END_IGNORE_DEPRECATIONS
 
 	}
 
@@ -128,6 +130,7 @@ html_image_get_actual_height (HTMLImage *image, HTMLPainter *painter)
 	} else if (image->image_ptr == NULL || anim == NULL) {
 		height = DEFAULT_SIZE * pixel_size;
 	} else {
+		G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 		height = gdk_pixbuf_animation_get_height (anim) * pixel_size;
 
 		if (image->specified_width > 0 || image->percent_width) {
@@ -138,6 +141,7 @@ html_image_get_actual_height (HTMLImage *image, HTMLPainter *painter)
 			
 			height *= scale;
 		} 
+		G_GNUC_END_IGNORE_DEPRECATIONS
 	}
 
 	return height;
@@ -448,11 +452,13 @@ draw (HTMLObject *o,
 	image->animation_active = TRUE;
 
 	if (ip->animation) {
+		G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 		if (HTML_IS_GDK_PAINTER (painter) && !gdk_pixbuf_animation_is_static_image (ip->animation)) {
 			pixbuf = gdk_pixbuf_animation_iter_get_pixbuf (ip->iter);
 		} else {
 			pixbuf = gdk_pixbuf_animation_get_static_image (ip->animation);
 		}
+		G_GNUC_END_IGNORE_DEPRECATIONS
 	} else {
 		pixbuf = NULL;
 	}
@@ -1084,7 +1090,9 @@ html_image_factory_end_pixbuf (GtkHTMLStream *stream,
 	gdk_pixbuf_loader_close (ip->loader, NULL);
 
 	if (!ip->animation) {
+		G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 		ip->animation = gdk_pixbuf_loader_get_animation (ip->loader);
+		G_GNUC_END_IGNORE_DEPRECATIONS
 
 		if (ip->animation)
 			g_object_ref (ip->animation);
@@ -1121,8 +1129,10 @@ html_image_pointer_queue_animation (HTMLImagePointer *ip)
 	if (!ip->animation_timeout && ip->factory && ip->factory->animate) {
 		gint delay; 
 		
+		G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 		gdk_pixbuf_animation_iter_advance (ip->iter, NULL);
 		delay = gdk_pixbuf_animation_iter_get_delay_time (ip->iter);
+		G_GNUC_END_IGNORE_DEPRECATIONS
 		
 		ip->animation_timeout = g_timeout_add (delay, 
 						       (GtkFunction) html_image_pointer_update, 
@@ -1159,12 +1169,14 @@ html_image_pointer_update (HTMLImagePointer *ip)
 static void
 html_image_pointer_start_animation (HTMLImagePointer *ip)
 {
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	if (ip->animation && !gdk_pixbuf_animation_is_static_image (ip->animation)) {
 		if (!ip->iter)
 			ip->iter = gdk_pixbuf_animation_get_iter (ip->animation, NULL);
 
 		html_image_pointer_queue_animation (ip);
 	}
+	G_GNUC_END_IGNORE_DEPRECATIONS
 }
 
 static void
@@ -1188,7 +1200,9 @@ static void
 html_image_factory_area_prepared (GdkPixbufLoader *loader, HTMLImagePointer *ip)
 {
 	if (!ip->animation) {
+		G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 		ip->animation = gdk_pixbuf_loader_get_animation (loader);
+		G_GNUC_END_IGNORE_DEPRECATIONS
 		g_object_ref (ip->animation);
 		
 		html_image_pointer_start_animation (ip);

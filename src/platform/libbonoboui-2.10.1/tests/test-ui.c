@@ -478,7 +478,10 @@ main (int argc, char **argv)
 	}
 	{
 		GtkWidget *widget;
-		GdkPixbuf *pixbuf = gdk_pixbuf_new_from_xpm_data (tame_xpm);
+		GdkPixbuf *pixbuf;
+		G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+		pixbuf = gdk_pixbuf_new_from_xpm_data (tame_xpm);
+		G_GNUC_END_IGNORE_DEPRECATIONS
 		widget = bonobo_ui_toolbar_button_item_new (pixbuf, "Test Control");
 		gtk_widget_show (widget);
 		bonobo_ui_component_widget_set (componenta,
