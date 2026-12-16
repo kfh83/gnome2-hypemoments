@@ -57,7 +57,8 @@ main (int argc, char **argv)
 	int result;
 
 	g_test_init (&argc, &argv, NULL);
-	write_file ("etc/sound/events/gtk-events-2.soundlist", "[clicked]\nfile=click.wav\n", -1);
+	write_file ("etc/sound/events/gtk-events-2.soundlist",
+		    "[__section_info__]\ndescription=User interface events\n\n[clicked]\nfile=click.wav\n", -1);
 	write_file ("etc/sound/events/gnome-2.soundlist", "[warning]\nfile=warning.wav\n", -1);
 	write_wav ("share/sounds/click.wav", 100);
 	write_wav ("share/sounds/warning.wav", 200);

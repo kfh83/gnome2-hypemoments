@@ -429,6 +429,12 @@ initialize_gtk_signal_relay (void)
 		int nsigs, i;
 		gboolean used_signame;
 
+		/* Skip the soundlist metadata section, which is not a GTK signal. */
+		if (!strcmp (signame, "__section_info__")) {
+			g_free (signame);
+			continue;
+		}
+
 		/*
 		 * XXX this is an incredible hack based on a compile-time
 		 * knowledge of what gtk widgets do what, rather than
