@@ -194,6 +194,13 @@ COMPONENTS: Tuple[Component, ...] = (
         (),
     ),
     Component(
+        "gnome-audio",
+        "GNOME Audio",
+        "themes",
+        "Default GNOME 2 system and GTK event sound effects (startup, shutdown, alerts).",
+        (),
+    ),
+    Component(
         "gnome-menus",
         "GNOME Desktop Menus",
         "core",
@@ -670,6 +677,7 @@ _PLATFORM_SET: Tuple[str, ...] = (
 _MINIMAL_DESKTOP: Tuple[str, ...] = (
     "gnome-themes",
     "gnome-backgrounds",
+    "gnome-audio",
     "gnome-panel",
     "gnome-session",
     "gnome-terminal",

@@ -37,6 +37,7 @@ all_components = [
 	'gnome-desktop',
 	'libwnck',
 	'gnome-backgrounds',
+	'gnome-audio',
 	'gnome-menus',
 	'gnome-panel',
 	'gnome-session',

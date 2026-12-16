@@ -16,6 +16,7 @@ bb8c20548d8b17289ed4483a26cd884164a7e46bd8c0831ede16edfb2845fcc1 desktop https:/
 a5b43096686408fd74cdacbce21fc2958c611450baabae655278ffb3aaa60324 desktop https://download.gnome.org/sources/gedit/2.10/gedit-2.10.5.tar.bz2
 b5a2dc7ab7f2ab986a9f7510bbdd6c8162101896fbe3a4f401ef7ca240452642 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/ggv-2.8.5.tar.bz2
 c0131018cb738a04be737b9979114a380429be5c407f583c6f84add6662f0512 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/gnome-applets-2.10.1.tar.bz2
+b1587b720056f44c2c472f1157fa73b10a7ffe0fd2f68cf105b39b93bcf280f8 desktop https://download.gnome.org/sources/gnome-audio/2.0/gnome-audio-2.0.0.tar.bz2
 59cb1300fae78775483f9872ebb89d494e5a41816349a3ee258b11b4fbb34ef5 desktop https://download.gnome.org/sources/gnome-backgrounds/2.10/gnome-backgrounds-2.10.2.tar.bz2
 de8ba10bf7321b70ba5b3bdd45b61411b5a9fbd401fbe639041a875be01bd8f4 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/gnome-desktop-2.10.2.tar.bz2
 65cbdfb8fd4f40623f11e5c83263bbdbb6156c8c636e16a4447811e0f1db8124 desktop https://download.gnome.org/sources/gnome-doc-utils/0.2/gnome-doc-utils-0.2.2.tar.bz2
