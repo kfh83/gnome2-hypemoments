@@ -400,6 +400,63 @@ reload_xinerama_infos (MetaScreen *screen)
 
           if (n_infos > 0)
             {
+              /* Put the RandR primary output's CRTC at index 0 if set */
+              if (display->randr_major_version > 1 ||
+                  display->randr_minor_version >= 3)
+                {
+                  RROutput primary_output;
+
+                  meta_error_trap_push (display);
+                  primary_output = XRRGetOutputPrimary (display->xdisplay,
+                                                        screen->xroot);
+                  meta_error_trap_pop (display, FALSE);
+
+                  if (primary_output != None)
+                    {
+                      XRROutputInfo *output_info;
+
+                      meta_error_trap_push (display);
+                      output_info = XRRGetOutputInfo (display->xdisplay,
+                                                      resources,
+                                                      primary_output);
+                      meta_error_trap_pop (display, FALSE);
+
+                      if (output_info != NULL && output_info->crtc != None)
+                        {
+                          XRRCrtcInfo *primary_crtc;
+
+                          meta_error_trap_push (display);
+                          primary_crtc = XRRGetCrtcInfo (display->xdisplay,
+                                                         resources,
+                                                         output_info->crtc);
+                          meta_error_trap_pop (display, FALSE);
+
+                          if (primary_crtc != NULL && primary_crtc->mode != None)
+                            {
+                              for (i = 1; i < n_infos; ++i)
+                                {
+                                  if (infos[i].x_origin == primary_crtc->x &&
+                                      infos[i].y_origin == primary_crtc->y &&
+                                      infos[i].width == (int) primary_crtc->width &&
+                                      infos[i].height == (int) primary_crtc->height)
+                                    {
+                                      MetaXineramaScreenInfo tmp = infos[0];
+                                      infos[0] = infos[i];
+                                      infos[i] = tmp;
+                                      infos[0].number = 0;
+                                      infos[i].number = i;
+                                      break;
+                                    }
+                                }
+                              XRRFreeCrtcInfo (primary_crtc);
+                            }
+                        }
+
+                      if (output_info != NULL)
+                        XRRFreeOutputInfo (output_info);
+                    }
+                }
+
               screen->xinerama_infos = infos;
               screen->n_xinerama_infos = n_infos;
             }
@@ -1534,20 +1591,20 @@ meta_screen_get_xinerama_neighbor (MetaScreen         *screen,
 
       if (((direction == META_SCREEN_RIGHT) && 
            (current->x_origin == input->x_origin + input->width) &&
-           (current->y_origin >= input->y_origin) &&
-           (current->y_origin <= input->y_origin+input->height)) ||
+           (current->y_origin < input->y_origin + input->height) &&
+           (current->y_origin + current->height > input->y_origin)) ||
           ((direction == META_SCREEN_LEFT) && 
            (input->x_origin == current->x_origin + current->width) &&
-           (current->y_origin >= input->y_origin) &&
-           (current->y_origin <= input->y_origin + input->height)) ||
+           (current->y_origin < input->y_origin + input->height) &&
+           (current->y_origin + current->height > input->y_origin)) ||
           ((direction == META_SCREEN_UP) && 
            (input->y_origin == current->y_origin + current->height) &&
-           (current->x_origin >= input->x_origin) &&
-           (current->x_origin <= input->x_origin + input->width)) ||
+           (current->x_origin < input->x_origin + input->width) &&
+           (current->x_origin + current->width > input->x_origin)) ||
           ((direction == META_SCREEN_DOWN) && 
            (current->y_origin == input->y_origin + input->height) &&
-           (current->x_origin >= input->x_origin) &&
-           (current->x_origin <= input->x_origin + input->width)))
+           (current->x_origin < input->x_origin + input->width) &&
+           (current->x_origin + current->width > input->x_origin)))
         {
           return current;
         }
@@ -2291,16 +2348,54 @@ meta_screen_free_workspace_layout (MetaWorkspaceLayout *layout)
   g_free (layout->grid);
 }
 
+static gboolean
+rect_intersects_any_xinerama (MetaScreen    *screen,
+                              MetaRectangle *rect)
+{
+  int i;
+
+  for (i = 0; i < screen->n_xinerama_infos; ++i)
+    {
+      if (meta_screen_rect_intersects_xinerama (screen, rect, i))
+        return TRUE;
+    }
+
+  return FALSE;
+}
+
 static void
 meta_screen_resize_func (MetaScreen *screen,
                          MetaWindow *window,
                          void       *user_data)
 {
+  const MetaXineramaScreenInfo *primary = &screen->xinerama_infos[0];
+
   if (window->struts)
     {
       meta_window_update_struts (window);
     }
   meta_window_revalidate_fullscreen_monitors (window);
+
+  if (window->saved_rect.width > 0 && window->saved_rect.height > 0 &&
+      !rect_intersects_any_xinerama (screen, &window->saved_rect))
+    {
+      window->saved_rect.x = primary->x_origin;
+      window->saved_rect.y = primary->y_origin;
+      window->saved_rect.width = MIN (window->saved_rect.width, primary->width);
+      window->saved_rect.height = MIN (window->saved_rect.height, primary->height);
+    }
+
+  if (window->type == META_WINDOW_NORMAL &&
+      !window->fullscreen &&
+      !window->maximized)
+    {
+      MetaRectangle outer;
+
+      meta_window_get_outer_rect (window, &outer);
+      if (!rect_intersects_any_xinerama (screen, &outer))
+        meta_window_move (window, FALSE, primary->x_origin, primary->y_origin);
+    }
+
   meta_window_queue_move_resize (window);
 }
 

@@ -260,10 +260,10 @@ find_most_freespace (MetaWindow *window,
   /* Find the areas of choosing the various sides of the focus window */
   max_width  = MIN (avoid.width, outer.width);
   max_height = MIN (avoid.height, outer.height);
-  left   = MIN (avoid.x, outer.width);
-  right  = MIN (work_area.width - (avoid.x + avoid.width), outer.width);
-  top    = MIN (avoid.y, outer.height);
-  bottom = MIN (work_area.height - (avoid.y + avoid.height), outer.height);
+  left   = MIN (avoid.x - work_area.x, outer.width);
+  right  = MIN ((work_area.x + work_area.width) - (avoid.x + avoid.width), outer.width);
+  top    = MIN (avoid.y - work_area.y, outer.height);
+  bottom = MIN ((work_area.y + work_area.height) - (avoid.y + avoid.height), outer.height);
 
   /* Find out which side of the focus_window can show the most of the window */
   side = META_LEFT;
@@ -903,7 +903,7 @@ meta_window_place (MetaWindow        *window,
             {
               x += work_area.x;
               y += work_area.y;
-              placed_on = i;
+              placed_on = xineramas_list[i];
               break;
             }
         }
@@ -929,7 +929,7 @@ meta_window_place (MetaWindow        *window,
       MetaRectangle outer;
 
       meta_window_get_work_area_for_xinerama (window,
-                                              xineramas_list[placed_on],
+                                              placed_on,
                                               &workarea);      
       meta_window_get_outer_rect (window, &outer);
       
@@ -1084,7 +1084,7 @@ get_vertical_edges (MetaWindow *window,
 
   i = 0;
   /* 4 = workspace/screen edges */
-  n_edges = n_windows * 2 + 4 + window->screen->n_xinerama_infos - 1; 
+  n_edges = n_windows * 2 + 4 + window->screen->n_xinerama_infos * 2;
 
   edges = g_new (int, n_edges);
 
@@ -1103,10 +1103,10 @@ get_vertical_edges (MetaWindow *window,
   g_assert (i == 4);
 
   /* Now get the xinerama screen edges */
-  for (j = 0; j < window->screen->n_xinerama_infos - 1; j++) {
-    edges[i] = window->screen->xinerama_infos[j].x_origin +
+  for (j = 0; j < window->screen->n_xinerama_infos; j++) {
+    edges[i++] = window->screen->xinerama_infos[j].x_origin;
+    edges[i++] = window->screen->xinerama_infos[j].x_origin +
       window->screen->xinerama_infos[j].width;
-    ++i;
   }
   
   meta_window_get_outer_rect (window, &rect);
@@ -1156,7 +1156,7 @@ get_horizontal_edges (MetaWindow *window,
   windows = get_windows_on_same_workspace (window, &n_windows);
 
   i = 0;
-  n_edges = n_windows * 2 + 4 + window->screen->n_xinerama_infos - 1; /* 4 = workspace/screen edges */
+  n_edges = n_windows * 2 + 4 + window->screen->n_xinerama_infos * 2; /* 4 = workspace/screen edges */
   edges = g_new (int, n_edges);
 
   /* workspace/screen edges */
@@ -1174,10 +1174,10 @@ get_horizontal_edges (MetaWindow *window,
   g_assert (i == 4);
   
   /* Now get the xinerama screen edges */
-  for (j = 0; j < window->screen->n_xinerama_infos - 1; j++) {
-    edges[i] = window->screen->xinerama_infos[j].y_origin +
+  for (j = 0; j < window->screen->n_xinerama_infos; j++) {
+    edges[i++] = window->screen->xinerama_infos[j].y_origin;
+    edges[i++] = window->screen->xinerama_infos[j].y_origin +
       window->screen->xinerama_infos[j].height;
-    ++i;
   }
 
   meta_window_get_outer_rect (window, &rect);

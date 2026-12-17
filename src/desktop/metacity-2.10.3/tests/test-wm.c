@@ -494,6 +494,10 @@ test_fullscreen_monitors_multihead (void)
 	g_assert_true (window_has_atom_in_prop (wm.display, DefaultRootWindow (wm.display),
 	                                        supported_atom, fs_monitors_atom));
 
+	/* Put the pointer on monitor 0 so the window opens on monitor 0. */
+	XWarpPointer (wm.display, None, DefaultRootWindow (wm.display), 0, 0, 0, 0, 10, 10);
+	XSync (wm.display, False);
+
 	window = XCreateSimpleWindow (wm.display, DefaultRootWindow (wm.display),
 	                              10, 10, 200, 150, 0, 0, 0);
 	XMapWindow (wm.display, window);
@@ -620,6 +624,112 @@ test_fullscreen_focus_with_stale_timestamp (void)
 	g_free (wm_stop (&wm));
 }
 
+static void
+test_internal_edge_strut_does_not_corrupt_adjacent_monitor (void)
+{
+	Wm wm;
+	char **envp;
+	Window panel, win0;
+	Atom type_atom, dock_atom, strut_partial_atom, state_atom, max_h_atom, max_v_atom;
+	unsigned long strut[12] = { 0 };
+	int screen_w, screen_h, mon0_w;
+	int x = 0, y = 0, w = 0, h = 0;
+
+	envp = g_get_environ ();
+	envp = g_environ_setenv (envp, "METACITY_DEBUG_XINERAMA", "1", TRUE);
+	wm_start_env (&wm, envp);
+	g_strfreev (envp);
+
+	screen_w = DisplayWidth (wm.display, DefaultScreen (wm.display));
+	screen_h = DisplayHeight (wm.display, DefaultScreen (wm.display));
+	mon0_w = screen_w / 2;
+
+	type_atom = XInternAtom (wm.display, "_NET_WM_WINDOW_TYPE", False);
+	dock_atom = XInternAtom (wm.display, "_NET_WM_WINDOW_TYPE_DOCK", False);
+	strut_partial_atom = XInternAtom (wm.display, "_NET_WM_STRUT_PARTIAL", False);
+	state_atom = XInternAtom (wm.display, "_NET_WM_STATE", False);
+	max_h_atom = XInternAtom (wm.display, "_NET_WM_STATE_MAXIMIZED_HORZ", False);
+	max_v_atom = XInternAtom (wm.display, "_NET_WM_STATE_MAXIMIZED_VERT", False);
+
+	/* Panel on the left edge of monitor 1 (internal seam): left = mon0_w + 32. */
+	panel = XCreateSimpleWindow (wm.display, DefaultRootWindow (wm.display),
+	                             mon0_w, 0, 32, (unsigned int) screen_h, 0, 0, 0);
+	XChangeProperty (wm.display, panel, type_atom, XA_ATOM, 32, PropModeReplace,
+	                 (unsigned char *) &dock_atom, 1);
+	strut[0] = (unsigned long) (mon0_w + 32); /* left */
+	strut[4] = 0;
+	strut[5] = (unsigned long) (screen_h - 1);
+	XChangeProperty (wm.display, panel, strut_partial_atom, XA_CARDINAL, 32, PropModeReplace,
+	                 (unsigned char *) strut, 12);
+	XMapWindow (wm.display, panel);
+	XSync (wm.display, False);
+	wait_until_managed (wm.display, panel);
+
+	/* Put pointer on monitor 0 so win0 is placed on monitor 0. */
+	XWarpPointer (wm.display, None, DefaultRootWindow (wm.display), 0, 0, 0, 0, 10, 10);
+	XSync (wm.display, False);
+
+	/* Map and maximize a window on monitor 0: it must fill monitor 0, not shrink to 100px! */
+	win0 = XCreateSimpleWindow (wm.display, DefaultRootWindow (wm.display),
+	                            10, 10, 200, 150, 0, 0, 0);
+	XMapWindow (wm.display, win0);
+	XSync (wm.display, False);
+	wait_until_framed (wm.display, win0);
+
+	send_client_message (wm.display, win0, state_atom, 1, (long) max_h_atom, (long) max_v_atom, 1, 0);
+
+	{
+		gint64 end = g_get_monotonic_time () + WAIT_MICROSECONDS;
+		while (g_get_monotonic_time () < end) {
+			if (get_window_root_geometry (wm.display, win0, &x, &y, &w, &h) &&
+			    w > mon0_w - 64)
+				break;
+			g_usleep (10000);
+		}
+		g_assert_cmpint (w, >, mon0_w - 64);
+	}
+
+	g_free (wm_stop (&wm));
+}
+
+static void
+test_initial_fullscreen_opens_on_pointer_monitor (void)
+{
+	Wm wm;
+	char **envp;
+	Window window;
+	Atom state_atom, fs_atom;
+	int screen_w, screen_h, mon0_w;
+
+	envp = g_get_environ ();
+	envp = g_environ_setenv (envp, "METACITY_DEBUG_XINERAMA", "1", TRUE);
+	wm_start_env (&wm, envp);
+	g_strfreev (envp);
+
+	screen_w = DisplayWidth (wm.display, DefaultScreen (wm.display));
+	screen_h = DisplayHeight (wm.display, DefaultScreen (wm.display));
+	mon0_w = screen_w / 2;
+
+	/* Place pointer on monitor 1 (right half). */
+	XWarpPointer (wm.display, None, DefaultRootWindow (wm.display),
+	              0, 0, 0, 0, mon0_w + 50, 50);
+	XSync (wm.display, False);
+
+	state_atom = XInternAtom (wm.display, "_NET_WM_STATE", False);
+	fs_atom = XInternAtom (wm.display, "_NET_WM_STATE_FULLSCREEN", False);
+
+	window = XCreateSimpleWindow (wm.display, DefaultRootWindow (wm.display),
+	                              0, 0, 320, 240, 0, 0, 0);
+	XChangeProperty (wm.display, window, state_atom, XA_ATOM, 32, PropModeReplace,
+	                 (unsigned char *) &fs_atom, 1);
+	XMapWindow (wm.display, window);
+	XSync (wm.display, False);
+
+	wait_for_window_geometry (wm.display, window, mon0_w, 0, screen_w - mon0_w, screen_h);
+
+	g_free (wm_stop (&wm));
+}
+
 /* Metacity's default theme is Atlanta, which it finds in the home folder's themes. */
 static void
 install_theme (void)
@@ -648,6 +758,8 @@ main (int argc, char **argv)
 	g_test_add_func ("/wm/borderless-fullscreen-ignores-panel-strut", test_borderless_fullscreen_ignores_panel_strut);
 	g_test_add_func ("/wm/fullscreen-monitors-multihead", test_fullscreen_monitors_multihead);
 	g_test_add_func ("/wm/fullscreen-focus-with-stale-timestamp", test_fullscreen_focus_with_stale_timestamp);
+	g_test_add_func ("/wm/internal-edge-strut-does-not-corrupt-adjacent-monitor", test_internal_edge_strut_does_not_corrupt_adjacent_monitor);
+	g_test_add_func ("/wm/initial-fullscreen-opens-on-pointer-monitor", test_initial_fullscreen_opens_on_pointer_monitor);
 
 	return g_test_run ();
 }

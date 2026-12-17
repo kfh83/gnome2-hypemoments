@@ -525,68 +525,124 @@ ensure_work_areas_validated (MetaWorkspace *workspace)
 
               if ((i == 0) && (w->struts->left.width > 0))
                 {
-                  workspace->left_struts = g_slist_prepend (workspace->left_struts,
-                                                            &w->struts->left);
+                  gboolean covers_other_monitor = FALSE;
+                  int j;
+                  for (j = 0; j < workspace->screen->n_xinerama_infos; ++j)
+                    {
+                      const MetaXineramaScreenInfo *xj = &workspace->screen->xinerama_infos[j];
+                      if (meta_screen_rect_intersects_xinerama (w->screen, &w->struts->left, j) &&
+                          w->struts->left.width >= xj->x_origin + xj->width)
+                        {
+                          covers_other_monitor = TRUE;
+                          break;
+                        }
+                    }
+                  if (!covers_other_monitor)
+                    workspace->left_struts = g_slist_prepend (workspace->left_struts,
+                                                              &w->struts->left);
                 }
 
               if (meta_screen_rect_intersects_xinerama (w->screen,
                                                         &w->struts->left,
-                                                        i))
+                                                        i) &&
+                  w->struts->left.width <
+                  workspace->screen->xinerama_infos[i].x_origin +
+                  workspace->screen->xinerama_infos[i].width)
                 {
                   left_strut = MAX (left_strut, 
                                     w->struts->left.width - 
                                     workspace->screen->xinerama_infos[i].x_origin);
-                  all_left_strut = MAX (all_left_strut, w->struts->left.width);
                 }
 
               if ((i == 0) && (w->struts->right.width > 0))
                 {
-                  workspace->right_struts = g_slist_prepend (workspace->right_struts,
-                                                             &w->struts->right);
+                  gboolean covers_other_monitor = FALSE;
+                  int j;
+                  for (j = 0; j < workspace->screen->n_xinerama_infos; ++j)
+                    {
+                      const MetaXineramaScreenInfo *xj = &workspace->screen->xinerama_infos[j];
+                      if (meta_screen_rect_intersects_xinerama (w->screen, &w->struts->right, j) &&
+                          w->struts->right.x <= xj->x_origin)
+                        {
+                          covers_other_monitor = TRUE;
+                          break;
+                        }
+                    }
+                  if (!covers_other_monitor)
+                    workspace->right_struts = g_slist_prepend (workspace->right_struts,
+                                                               &w->struts->right);
                 }
 
               if (meta_screen_rect_intersects_xinerama (w->screen,
                                                         &w->struts->right,
-                                                        i))
+                                                        i) &&
+                  w->struts->right.x > workspace->screen->xinerama_infos[i].x_origin)
                 {
                   right_strut = MAX (right_strut, w->struts->right.width - 
                                      workspace->screen->width + 
                                      workspace->screen->xinerama_infos[i].width +
                                      workspace->screen->xinerama_infos[i].x_origin);
-                  all_right_strut = MAX (all_right_strut, w->struts->right.width);
                 }
 
               if ((i == 0) && (w->struts->top.height > 0))
                 {
-                  workspace->top_struts = g_slist_prepend (workspace->top_struts,
-                                                           &w->struts->top);
+                  gboolean covers_other_monitor = FALSE;
+                  int j;
+                  for (j = 0; j < workspace->screen->n_xinerama_infos; ++j)
+                    {
+                      const MetaXineramaScreenInfo *xj = &workspace->screen->xinerama_infos[j];
+                      if (meta_screen_rect_intersects_xinerama (w->screen, &w->struts->top, j) &&
+                          w->struts->top.height >= xj->y_origin + xj->height)
+                        {
+                          covers_other_monitor = TRUE;
+                          break;
+                        }
+                    }
+                  if (!covers_other_monitor)
+                    workspace->top_struts = g_slist_prepend (workspace->top_struts,
+                                                             &w->struts->top);
                 }
 
               if (meta_screen_rect_intersects_xinerama (w->screen,
                                                         &w->struts->top,
-                                                        i))
+                                                        i) &&
+                  w->struts->top.height <
+                  workspace->screen->xinerama_infos[i].y_origin +
+                  workspace->screen->xinerama_infos[i].height)
                 {
                   top_strut = MAX (top_strut,
                                    w->struts->top.height - 
                                    workspace->screen->xinerama_infos[i].y_origin);
-                  all_top_strut = MAX (all_top_strut, w->struts->top.height);
                 }
 
               if ((i == 0) && (w->struts->bottom.height > 0))
                 {
-                  workspace->bottom_struts = g_slist_prepend (workspace->bottom_struts,
-                                                              &w->struts->bottom);
+                  gboolean covers_other_monitor = FALSE;
+                  int j;
+                  for (j = 0; j < workspace->screen->n_xinerama_infos; ++j)
+                    {
+                      const MetaXineramaScreenInfo *xj = &workspace->screen->xinerama_infos[j];
+                      if (meta_screen_rect_intersects_xinerama (w->screen, &w->struts->bottom, j) &&
+                          w->struts->bottom.y <= xj->y_origin)
+                        {
+                          covers_other_monitor = TRUE;
+                          break;
+                        }
+                    }
+                  if (!covers_other_monitor)
+                    workspace->bottom_struts = g_slist_prepend (workspace->bottom_struts,
+                                                                &w->struts->bottom);
                 }
 
               if (meta_screen_rect_intersects_xinerama (w->screen,
                                                         &w->struts->bottom,
-                                                        i))
+                                                        i) &&
+                  w->struts->bottom.y > workspace->screen->xinerama_infos[i].y_origin)
                 {
                   bottom_strut = MAX (bottom_strut, w->struts->bottom.height - 
                                      workspace->screen->height + 
                                      workspace->screen->xinerama_infos[i].height +
                                      workspace->screen->xinerama_infos[i].y_origin);
-                  all_bottom_strut = MAX (all_bottom_strut, w->struts->bottom.height);
                 }
             }
           
@@ -628,6 +684,17 @@ ensure_work_areas_validated (MetaWorkspace *workspace)
       workspace->work_areas[i].height = 
         workspace->screen->xinerama_infos[i].height - 
         top_strut - bottom_strut;
+
+      if (workspace->screen->xinerama_infos[i].x_origin == 0)
+        all_left_strut = MAX (all_left_strut, left_strut);
+      if (workspace->screen->xinerama_infos[i].x_origin +
+          workspace->screen->xinerama_infos[i].width == workspace->screen->width)
+        all_right_strut = MAX (all_right_strut, right_strut);
+      if (workspace->screen->xinerama_infos[i].y_origin == 0)
+        all_top_strut = MAX (all_top_strut, top_strut);
+      if (workspace->screen->xinerama_infos[i].y_origin +
+          workspace->screen->xinerama_infos[i].height == workspace->screen->height)
+        all_bottom_strut = MAX (all_bottom_strut, bottom_strut);
 
       meta_topic (META_DEBUG_WORKAREA,
                   "Computed work area for workspace %d "

@@ -1276,8 +1276,15 @@ meta_window_constrain (MetaWindow          *window,
   meta_window_get_work_area_all_xineramas (window, &info.work_area_screen);
 
   info.window = window;
-  info.xinerama = meta_screen_get_xinerama_for_window (window->screen,
-                                                       window);
+  if (!window->placed &&
+      window->calc_placement &&
+      window->fullscreen &&
+      !window->has_fullscreen_monitors &&
+      !(window->size_hints.flags & (USPosition | PPosition)))
+    info.xinerama = meta_screen_get_current_xinerama (window->screen);
+  else
+    info.xinerama = meta_screen_get_xinerama_for_window (window->screen,
+                                                         window);
   /* Init info->nw_x etc. */
   update_position_limits (window, &info);
 

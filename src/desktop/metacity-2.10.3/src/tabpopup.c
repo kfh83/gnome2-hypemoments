@@ -203,10 +203,24 @@ meta_ui_tab_popup_new (const MetaTabEntry *entries,
   popup->current_selected_entry = NULL;
   popup->outline = outline;
 
-  /* make max title size some random relationship to the screen,
+  /* make max title size some random relationship to the current monitor,
    * avg char width of our font would be a better number.
    */
-  max_chars_per_title = gdk_screen_get_width (screen) / 15; 
+  {
+    GdkScreen *pointer_screen = NULL;
+    GdkRectangle monitor;
+    int px = 0, py = 0;
+    int monitor_num;
+
+    gdk_display_get_pointer (gdk_screen_get_display (screen),
+                             &pointer_screen, &px, &py, NULL);
+    if (pointer_screen == screen)
+      monitor_num = gdk_screen_get_monitor_at_point (screen, px, py);
+    else
+      monitor_num = gdk_screen_get_primary_monitor (screen);
+    gdk_screen_get_monitor_geometry (screen, monitor_num, &monitor);
+    max_chars_per_title = monitor.width / 15;
+  }
 
   tab_entries = NULL;
   for (i = 0; i < entry_count; ++i)
