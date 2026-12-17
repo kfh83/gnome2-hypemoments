@@ -796,6 +796,80 @@ test_alt_tab_while_pointer_grabbed (void)
 	g_free (wm_stop (&wm));
 }
 
+static void
+test_alt_tab_delivers_normal_focus_in (void)
+{
+	Wm wm;
+	Window other, game;
+	Atom state_atom, fs_atom;
+	KeyCode alt_kc, tab_kc;
+	gboolean got_normal_focus_in = FALSE;
+	gint64 end;
+
+	set_gconf_string ("/apps/metacity/global_keybindings/switch_windows", "<Alt>Tab");
+	wm_start (&wm);
+
+	other = map_window (wm.display, FALSE);
+	wait_until_framed (wm.display, other);
+	wait_for_active_window (wm.display, other);
+
+	state_atom = XInternAtom (wm.display, "_NET_WM_STATE", False);
+	fs_atom = XInternAtom (wm.display, "_NET_WM_STATE_FULLSCREEN", False);
+	game = XCreateSimpleWindow (wm.display, DefaultRootWindow (wm.display),
+	                            0, 0, 320, 240, 0, 0, 0);
+	XChangeProperty (wm.display, game, state_atom, XA_ATOM, 32, PropModeReplace,
+	                 (unsigned char *) &fs_atom, 1);
+	XSelectInput (wm.display, game, FocusChangeMask);
+	XMapWindow (wm.display, game);
+	XSync (wm.display, False);
+	wait_for_active_window (wm.display, game);
+
+	/* Minimize game (as SDL2 does on focus loss) and activate other. */
+	XIconifyWindow (wm.display, game, DefaultScreen (wm.display));
+	XSync (wm.display, False);
+	wait_for_active_window (wm.display, other);
+
+	/* Drain any prior FocusIn/FocusOut events. */
+	XSync (wm.display, False);
+	while (XPending (wm.display)) {
+		XEvent ev;
+		XNextEvent (wm.display, &ev);
+	}
+
+	/* Alt+Tab back to game and verify it receives FocusIn with NotifyNormal
+	 * (not only NotifyWhileGrabbed/NotifyUngrab, which SDL2 ignores). */
+	alt_kc = XKeysymToKeycode (wm.display, XK_Alt_L);
+	tab_kc = XKeysymToKeycode (wm.display, XK_Tab);
+	XTestFakeKeyEvent (wm.display, alt_kc, True, CurrentTime);
+	XTestFakeKeyEvent (wm.display, tab_kc, True, CurrentTime);
+	XTestFakeKeyEvent (wm.display, tab_kc, False, CurrentTime);
+	XSync (wm.display, False);
+	g_usleep (100000);
+	XTestFakeKeyEvent (wm.display, alt_kc, False, CurrentTime);
+	XSync (wm.display, False);
+
+	wait_for_active_window (wm.display, game);
+
+	end = g_get_monotonic_time () + 2 * G_USEC_PER_SEC;
+	while (g_get_monotonic_time () < end && !got_normal_focus_in) {
+		while (XPending (wm.display)) {
+			XEvent ev;
+			XNextEvent (wm.display, &ev);
+			if (ev.type == FocusIn &&
+			    ev.xfocus.window == game &&
+			    ev.xfocus.mode == NotifyNormal) {
+				got_normal_focus_in = TRUE;
+				break;
+			}
+		}
+		if (!got_normal_focus_in)
+			g_usleep (10000);
+	}
+
+	g_assert_true (got_normal_focus_in);
+	g_free (wm_stop (&wm));
+}
+
 /* Metacity's default theme is Atlanta, which it finds in the home folder's themes. */
 static void
 install_theme (void)
@@ -827,6 +901,7 @@ main (int argc, char **argv)
 	g_test_add_func ("/wm/internal-edge-strut-does-not-corrupt-adjacent-monitor", test_internal_edge_strut_does_not_corrupt_adjacent_monitor);
 	g_test_add_func ("/wm/initial-fullscreen-opens-on-pointer-monitor", test_initial_fullscreen_opens_on_pointer_monitor);
 	g_test_add_func ("/wm/alt-tab-while-pointer-grabbed", test_alt_tab_while_pointer_grabbed);
+	g_test_add_func ("/wm/alt-tab-delivers-normal-focus-in", test_alt_tab_delivers_normal_focus_in);
 
 	return g_test_run ();
 }

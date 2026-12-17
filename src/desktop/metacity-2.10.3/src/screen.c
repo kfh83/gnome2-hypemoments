@@ -200,120 +200,6 @@ reload_xinerama_infos (MetaScreen *screen)
   screen->last_xinerama_index = 0;
 
   screen->display->xinerama_cache_invalidated = TRUE;
-  
-#ifdef HAVE_XFREE_XINERAMA
-  if (!g_getenv ("METACITY_DEBUG_XINERAMA") &&
-      XineramaIsActive (display->xdisplay))
-    {
-      XineramaScreenInfo *infos;
-      int n_infos;
-      int i;
-      
-      n_infos = 0;
-      infos = XineramaQueryScreens (display->xdisplay, &n_infos);
-
-      meta_topic (META_DEBUG_XINERAMA,
-                  "Found %d Xinerama screens on display %s\n",
-                  n_infos, display->name);
-
-      if (n_infos > 0)
-        {
-          screen->xinerama_infos = g_new (MetaXineramaScreenInfo, n_infos);
-          screen->n_xinerama_infos = n_infos;
-          
-          i = 0;
-          while (i < n_infos)
-            {
-              screen->xinerama_infos[i].number = infos[i].screen_number;
-              screen->xinerama_infos[i].x_origin = infos[i].x_org;
-              screen->xinerama_infos[i].y_origin = infos[i].y_org;
-              screen->xinerama_infos[i].width = infos[i].width;
-              screen->xinerama_infos[i].height = infos[i].height;
-
-              meta_topic (META_DEBUG_XINERAMA,
-                          "Xinerama %d is %d,%d %d x %d\n",
-                          screen->xinerama_infos[i].number,
-                          screen->xinerama_infos[i].x_origin,
-                          screen->xinerama_infos[i].y_origin,
-                          screen->xinerama_infos[i].width,
-                          screen->xinerama_infos[i].height);              
-              
-              ++i;
-            }
-        }
-      
-      meta_XFree (infos);
-    }
-  else
-    {
-      meta_topic (META_DEBUG_XINERAMA,
-                  "No XFree86 Xinerama extension or XFree86 Xinerama inactive on display %s\n",
-                  display->name);
-    }
-#else
-  meta_topic (META_DEBUG_XINERAMA,
-              "Metacity compiled without XFree86 Xinerama support\n");
-#endif /* HAVE_XFREE_XINERAMA */
-
-#ifdef HAVE_SOLARIS_XINERAMA
-  /* This code from GDK, Copyright (C) 2002 Sun Microsystems */
-  if (screen->n_xinerama_infos == 0 &&
-      !g_getenv ("METACITY_DEBUG_XINERAMA") &&
-      XineramaGetState (screen->display->xdisplay,
-                        screen->number))
-    {
-      XRectangle monitors[MAXFRAMEBUFFERS];
-      unsigned char hints[16];
-      int result;
-      int n_monitors;
-      int i;
-
-      n_monitors = 0;
-      result = XineramaGetInfo (screen->display->xdisplay,
-                                screen->number,
-				monitors, hints,
-                                &n_monitors);
-      /* Yes I know it should be Success but the current implementation 
-       * returns the num of monitor
-       */
-      if (result > 0)
-	{
-          g_assert (n_monitors > 0);
-          
-          screen->xinerama_infos = g_new (MetaXineramaScreenInfo, n_monitors);
-          screen->n_xinerama_infos = n_monitors;
-          
-          i = 0;
-          while (i < n_monitors)
-            {
-              screen->xinerama_infos[i].number = i;
-              screen->xinerama_infos[i].x_origin = monitors[i].x;
-	      screen->xinerama_infos[i].y_origin = monitors[i].y;
-	      screen->xinerama_infos[i].width = monitors[i].width;
-	      screen->xinerama_infos[i].height = monitors[i].height;
-
-              meta_topic (META_DEBUG_XINERAMA,
-                          "Xinerama %d is %d,%d %d x %d\n",
-                          screen->xinerama_infos[i].number,
-                          screen->xinerama_infos[i].x_origin,
-                          screen->xinerama_infos[i].y_origin,
-                          screen->xinerama_infos[i].width,
-                          screen->xinerama_infos[i].height);              
-              
-              ++i;
-            }
-	}
-    }
-  else if (screen->n_xinerama_infos == 0)
-    {
-      meta_topic (META_DEBUG_XINERAMA,
-                  "No Solaris Xinerama extension or Solaris Xinerama inactive on display %s\n",
-                  display->name);
-    }
-#else
-  meta_topic (META_DEBUG_XINERAMA,
-              "Metacity compiled without Solaris Xinerama support\n");
-#endif /* HAVE_SOLARIS_XINERAMA */
 
 #ifdef HAVE_RANDR
   if (screen->n_xinerama_infos == 0 &&
@@ -470,8 +356,122 @@ reload_xinerama_infos (MetaScreen *screen)
         XRRFreeScreenResources (resources);
     }
 #endif /* HAVE_RANDR */
-
   
+#ifdef HAVE_XFREE_XINERAMA
+  if (screen->n_xinerama_infos == 0 &&
+      !g_getenv ("METACITY_DEBUG_XINERAMA") &&
+      XineramaIsActive (display->xdisplay))
+    {
+      XineramaScreenInfo *infos;
+      int n_infos;
+      int i;
+      
+      n_infos = 0;
+      infos = XineramaQueryScreens (display->xdisplay, &n_infos);
+
+      meta_topic (META_DEBUG_XINERAMA,
+                  "Found %d Xinerama screens on display %s\n",
+                  n_infos, display->name);
+
+      if (n_infos > 0)
+        {
+          screen->xinerama_infos = g_new (MetaXineramaScreenInfo, n_infos);
+          screen->n_xinerama_infos = n_infos;
+          
+          i = 0;
+          while (i < n_infos)
+            {
+              screen->xinerama_infos[i].number = infos[i].screen_number;
+              screen->xinerama_infos[i].x_origin = infos[i].x_org;
+              screen->xinerama_infos[i].y_origin = infos[i].y_org;
+              screen->xinerama_infos[i].width = infos[i].width;
+              screen->xinerama_infos[i].height = infos[i].height;
+
+              meta_topic (META_DEBUG_XINERAMA,
+                          "Xinerama %d is %d,%d %d x %d\n",
+                          screen->xinerama_infos[i].number,
+                          screen->xinerama_infos[i].x_origin,
+                          screen->xinerama_infos[i].y_origin,
+                          screen->xinerama_infos[i].width,
+                          screen->xinerama_infos[i].height);              
+              
+              ++i;
+            }
+        }
+      
+      meta_XFree (infos);
+    }
+  else
+    {
+      meta_topic (META_DEBUG_XINERAMA,
+                  "No XFree86 Xinerama extension or XFree86 Xinerama inactive on display %s\n",
+                  display->name);
+    }
+#else
+  meta_topic (META_DEBUG_XINERAMA,
+              "Metacity compiled without XFree86 Xinerama support\n");
+#endif /* HAVE_XFREE_XINERAMA */
+
+#ifdef HAVE_SOLARIS_XINERAMA
+  /* This code from GDK, Copyright (C) 2002 Sun Microsystems */
+  if (screen->n_xinerama_infos == 0 &&
+      !g_getenv ("METACITY_DEBUG_XINERAMA") &&
+      XineramaGetState (screen->display->xdisplay,
+                        screen->number))
+    {
+      XRectangle monitors[MAXFRAMEBUFFERS];
+      unsigned char hints[16];
+      int result;
+      int n_monitors;
+      int i;
+
+      n_monitors = 0;
+      result = XineramaGetInfo (screen->display->xdisplay,
+                                screen->number,
+				monitors, hints,
+                                &n_monitors);
+      /* Yes I know it should be Success but the current implementation 
+       * returns the num of monitor
+       */
+      if (result > 0)
+	{
+          g_assert (n_monitors > 0);
+          
+          screen->xinerama_infos = g_new (MetaXineramaScreenInfo, n_monitors);
+          screen->n_xinerama_infos = n_monitors;
+          
+          i = 0;
+          while (i < n_monitors)
+            {
+              screen->xinerama_infos[i].number = i;
+              screen->xinerama_infos[i].x_origin = monitors[i].x;
+	      screen->xinerama_infos[i].y_origin = monitors[i].y;
+	      screen->xinerama_infos[i].width = monitors[i].width;
+	      screen->xinerama_infos[i].height = monitors[i].height;
+
+              meta_topic (META_DEBUG_XINERAMA,
+                          "Xinerama %d is %d,%d %d x %d\n",
+                          screen->xinerama_infos[i].number,
+                          screen->xinerama_infos[i].x_origin,
+                          screen->xinerama_infos[i].y_origin,
+                          screen->xinerama_infos[i].width,
+                          screen->xinerama_infos[i].height);              
+              
+              ++i;
+            }
+	}
+    }
+  else if (screen->n_xinerama_infos == 0)
+    {
+      meta_topic (META_DEBUG_XINERAMA,
+                  "No Solaris Xinerama extension or Solaris Xinerama inactive on display %s\n",
+                  display->name);
+    }
+#else
+  meta_topic (META_DEBUG_XINERAMA,
+              "Metacity compiled without Solaris Xinerama support\n");
+#endif /* HAVE_SOLARIS_XINERAMA */
+
   /* If no Xinerama, fill in the single screen info so
    * we can use the field unconditionally
    */
