@@ -510,6 +510,122 @@ test_dialog_restart (void)
 	log_out_with_dialog (XK_r, "logind Reboot");
 }
 
+/* The logout dialog that a window manager handles, or None */
+static Window
+managed_dialog (void)
+{
+	Window root, parent, *children, dialog = None;
+	unsigned int count, i;
+
+	XQueryTree (display, DefaultRootWindow (display), &root, &parent, &children, &count);
+	for (i = 0; i < count; i++) {
+		XWindowAttributes window;
+		char *name = NULL;
+
+		/* The settings daemon can have messages open as well. */
+		if (XGetWindowAttributes (display, children[i], &window) && window.map_state == IsViewable &&
+		    !window.override_redirect && window.width > 100 && window.height > 100 &&
+		    XFetchName (display, children[i], &name) && g_str_equal (name, "gnome-session"))
+			dialog = children[i];
+		XFree (name);
+	}
+	XFree (children);
+	return dialog;
+}
+
+static Window
+wait_for_managed_dialog (gboolean open)
+{
+	gint64 end = g_get_monotonic_time () + TIMEOUT;
+
+	for (; g_get_monotonic_time () < end; g_usleep (50000)) {
+		Window dialog = managed_dialog ();
+
+		if ((dialog != None) == open) {
+			g_usleep (300000);
+			return dialog;
+		}
+	}
+	g_error ("The logout dialog didn't %s", open ? "open" : "close");
+}
+
+/* Returns the values of a property with 32-bit items. Free them with XFree. */
+static unsigned long *
+get_property (Window window, const char *name, unsigned long *count)
+{
+	unsigned char *data = NULL;
+	unsigned long left;
+	Atom type;
+	int format;
+
+	XGetWindowProperty (display, window, XInternAtom (display, name, False), 0, 64, False, AnyPropertyType,
+	                    &type, &format, count, &left, &data);
+	return (unsigned long *) data;
+}
+
+static gboolean
+has_state (Window window, const char *name)
+{
+	Atom state = XInternAtom (display, name, False);
+	unsigned long count, i, *states = get_property (window, "_NET_WM_STATE", &count);
+	gboolean found = FALSE;
+
+	for (i = 0; i < count; i++)
+		found |= states[i] == state;
+	XFree (states);
+	return found;
+}
+
+static Time
+server_time (void)
+{
+	Window window = XCreateSimpleWindow (display, DefaultRootWindow (display), 0, 0, 1, 1, 0, 0, 0);
+	XEvent event;
+
+	XSelectInput (display, window, PropertyChangeMask);
+	XChangeProperty (display, window, XA_WM_NAME, XA_STRING, 8, PropModeReplace, NULL, 0);
+	XWindowEvent (display, window, PropertyChangeMask, &event);
+	XDestroyWindow (display, window);
+	return event.xproperty.time;
+}
+
+/* With accessibility the window manager places the dialog. It must not end up behind a window that was used later
+ * than the last dialog, because the session waits for the answer. */
+static void
+test_dialog_accessible (void)
+{
+	XErrorHandler handler = XSetErrorHandler (ignore_error);
+	unsigned long count, *user_time;
+	Window dialog;
+	Time asked;
+
+	set_option ("logout_prompt", TRUE);
+	g_setenv ("GTK_MODULES", "gail", TRUE);
+	start_session ("");
+	g_unsetenv ("GTK_MODULES");
+	save_command_without_waiting ();
+	dialog = wait_for_managed_dialog (TRUE);
+	XSetInputFocus (display, dialog, RevertToPointerRoot, CurrentTime);
+	press (XK_Escape, TRUE);
+	press (XK_Escape, FALSE);
+	wait_for_managed_dialog (FALSE);
+
+	asked = server_time ();
+	save_command_without_waiting ();
+	dialog = wait_for_managed_dialog (TRUE);
+	user_time = get_property (dialog, "_NET_WM_USER_TIME", &count);
+	g_assert_cmpuint (count, ==, 1);
+	g_assert_cmpuint (user_time[0], >=, asked);
+	XFree (user_time);
+	g_assert_true (has_state (dialog, "_NET_WM_STATE_ABOVE"));
+	g_assert_true (has_state (dialog, "_NET_WM_STATE_STICKY"));
+
+	XSetInputFocus (display, dialog, RevertToPointerRoot, CurrentTime);
+	press_with_alt (XK_o);
+	end_session ();
+	XSetErrorHandler (handler);
+}
+
 int
 main (int argc, char **argv)
 {
@@ -541,6 +657,7 @@ main (int argc, char **argv)
 	g_test_add_func ("/session/dialog/log-out", test_dialog_log_out);
 	g_test_add_func ("/session/dialog/shut-down", test_dialog_shut_down);
 	g_test_add_func ("/session/dialog/restart", test_dialog_restart);
+	g_test_add_func ("/session/dialog/accessible", test_dialog_accessible);
 	result = g_test_run ();
 
 	fake_logind_leave ();

@@ -346,6 +346,10 @@ display_gui (GsmPowerAction *power_action)
       box = gtk_dialog_new ();
       atk_object_set_role (gtk_widget_get_accessible (box), ATK_ROLE_ALERT);
       gtk_window_set_decorated (GTK_WINDOW (box), FALSE);
+
+      /* New programs can't join the session until the dialog is answered, so it must stay in sight. */
+      gtk_window_set_keep_above (GTK_WINDOW (box), TRUE);
+      gtk_window_stick (GTK_WINDOW (box));
     }
 
   gtk_dialog_set_has_separator (GTK_DIALOG (box), FALSE);
@@ -444,6 +448,14 @@ display_gui (GsmPowerAction *power_action)
     {
       XGrabServer (GDK_DISPLAY ());
       gsm_foreach_screen (fadeout_screen);
+    }
+  else
+    {
+      /* The request comes from another program. Without its time the window manager compares the last use of
+       * this one with the active window, and opens the dialog behind it. */
+      gtk_widget_add_events (box, GDK_PROPERTY_CHANGE_MASK);
+      gtk_widget_realize (box);
+      gdk_x11_window_set_user_time (box->window, gdk_x11_get_server_time (box->window));
     }
 
   gtk_widget_show_all (box);
