@@ -217,6 +217,24 @@ add_compress_arg (FRCommand *comm)
 		fr_process_add_arg (comm->process,
 				    "--use-compress-program=zstd");
 		break;
+
+	case FR_COMPRESS_PROGRAM_LZMA:
+		fr_process_add_arg (comm->process, "--lzma");
+		break;
+
+	case FR_COMPRESS_PROGRAM_LZIP:
+		fr_process_add_arg (comm->process, "--lzip");
+		break;
+
+	case FR_COMPRESS_PROGRAM_LZ4:
+		fr_process_add_arg (comm->process,
+				    "--use-compress-program=lz4");
+		break;
+
+	case FR_COMPRESS_PROGRAM_BROTLI:
+		fr_process_add_arg (comm->process,
+				    "--use-compress-program=brotli");
+		break;
 	}
 }
 
@@ -574,6 +592,92 @@ fr_command_tar_recompress (FRCommand     *comm,
 
 		new_name = g_strconcat (c_tar->uncomp_filename, ".zst", NULL);
 		break;
+
+	case FR_COMPRESS_PROGRAM_LZMA:
+		fr_process_begin_command (comm->process, "lzma");
+		fr_process_set_sticky (comm->process, TRUE);
+		fr_process_set_begin_func (comm->process, begin_func__recompress, comm);
+		switch (compression) {
+		case FR_COMPRESSION_VERY_FAST:
+			fr_process_add_arg (comm->process, "-1"); break;
+		case FR_COMPRESSION_FAST:
+			fr_process_add_arg (comm->process, "-3"); break;
+		case FR_COMPRESSION_NORMAL:
+			fr_process_add_arg (comm->process, "-6"); break;
+		case FR_COMPRESSION_MAXIMUM:
+			fr_process_add_arg (comm->process, "-9"); break;
+		}
+		fr_process_add_arg (comm->process, "-f");
+		fr_process_add_arg (comm->process, c_tar->uncomp_filename);
+		fr_process_end_command (comm->process);
+
+		new_name = g_strconcat (c_tar->uncomp_filename, ".lzma", NULL);
+		break;
+
+	case FR_COMPRESS_PROGRAM_LZIP:
+		fr_process_begin_command (comm->process, "lzip");
+		fr_process_set_sticky (comm->process, TRUE);
+		fr_process_set_begin_func (comm->process, begin_func__recompress, comm);
+		switch (compression) {
+		case FR_COMPRESSION_VERY_FAST:
+			fr_process_add_arg (comm->process, "-1"); break;
+		case FR_COMPRESSION_FAST:
+			fr_process_add_arg (comm->process, "-3"); break;
+		case FR_COMPRESSION_NORMAL:
+			fr_process_add_arg (comm->process, "-6"); break;
+		case FR_COMPRESSION_MAXIMUM:
+			fr_process_add_arg (comm->process, "-9"); break;
+		}
+		fr_process_add_arg (comm->process, "-f");
+		fr_process_add_arg (comm->process, c_tar->uncomp_filename);
+		fr_process_end_command (comm->process);
+
+		new_name = g_strconcat (c_tar->uncomp_filename, ".lz", NULL);
+		break;
+
+	case FR_COMPRESS_PROGRAM_LZ4:
+		fr_process_begin_command (comm->process, "lz4");
+		fr_process_set_sticky (comm->process, TRUE);
+		fr_process_set_begin_func (comm->process, begin_func__recompress, comm);
+		switch (compression) {
+		case FR_COMPRESSION_VERY_FAST:
+			fr_process_add_arg (comm->process, "-1"); break;
+		case FR_COMPRESSION_FAST:
+			fr_process_add_arg (comm->process, "-3"); break;
+		case FR_COMPRESSION_NORMAL:
+			fr_process_add_arg (comm->process, "-6"); break;
+		case FR_COMPRESSION_MAXIMUM:
+			fr_process_add_arg (comm->process, "-9"); break;
+		}
+		fr_process_add_arg (comm->process, "-f");
+		fr_process_add_arg (comm->process, "--rm");
+		fr_process_add_arg (comm->process, c_tar->uncomp_filename);
+		fr_process_end_command (comm->process);
+
+		new_name = g_strconcat (c_tar->uncomp_filename, ".lz4", NULL);
+		break;
+
+	case FR_COMPRESS_PROGRAM_BROTLI:
+		fr_process_begin_command (comm->process, "brotli");
+		fr_process_set_sticky (comm->process, TRUE);
+		fr_process_set_begin_func (comm->process, begin_func__recompress, comm);
+		switch (compression) {
+		case FR_COMPRESSION_VERY_FAST:
+			fr_process_add_arg (comm->process, "-1"); break;
+		case FR_COMPRESSION_FAST:
+			fr_process_add_arg (comm->process, "-4"); break;
+		case FR_COMPRESSION_NORMAL:
+			fr_process_add_arg (comm->process, "-6"); break;
+		case FR_COMPRESSION_MAXIMUM:
+			fr_process_add_arg (comm->process, "-11"); break;
+		}
+		fr_process_add_arg (comm->process, "-f");
+		fr_process_add_arg (comm->process, "--rm");
+		fr_process_add_arg (comm->process, c_tar->uncomp_filename);
+		fr_process_end_command (comm->process);
+
+		new_name = g_strconcat (c_tar->uncomp_filename, ".br", NULL);
+		break;
 	}
 
 	if (c_tar->name_modified) {
@@ -682,6 +786,34 @@ get_uncompressed_name (FRCommandTar *c_tar,
 			new_name[l - 1] = 0;
 		} else if (file_extension_is (e_filename, ".tar.zst"))
 			new_name[l - 4] = 0;
+		break;
+
+	case FR_COMPRESS_PROGRAM_LZMA:
+		/* X.tlz      -->  X.tar
+		 * X.tar.lzma -->  X.tar */
+		if (file_extension_is (e_filename, ".tlz")) {
+			new_name[l - 2] = 'a';
+			new_name[l - 1] = 'r';
+		} else if (file_extension_is (e_filename, ".tar.lzma"))
+			new_name[l - 5] = 0;
+		break;
+
+	case FR_COMPRESS_PROGRAM_LZIP:
+		/* X.tar.lz -->  X.tar */
+		if (file_extension_is (e_filename, ".tar.lz"))
+			new_name[l - 3] = 0;
+		break;
+
+	case FR_COMPRESS_PROGRAM_LZ4:
+		/* X.tar.lz4 -->  X.tar */
+		if (file_extension_is (e_filename, ".tar.lz4"))
+			new_name[l - 4] = 0;
+		break;
+
+	case FR_COMPRESS_PROGRAM_BROTLI:
+		/* X.tar.br -->  X.tar */
+		if (file_extension_is (e_filename, ".tar.br"))
+			new_name[l - 3] = 0;
 		break;
 	}
 	
@@ -825,6 +957,52 @@ fr_command_tar_uncompress (FRCommand *comm)
 	case FR_COMPRESS_PROGRAM_ZSTD:
 		if (path_is_file (comm->filename)) {
 			fr_process_begin_command (comm->process, "zstd");
+			fr_process_set_begin_func (comm->process, begin_func__uncompress, comm);
+			fr_process_add_arg (comm->process, "-f");
+			fr_process_add_arg (comm->process, "-d");
+			fr_process_add_arg (comm->process, "--rm");
+			fr_process_add_arg (comm->process, tmp_name);
+			fr_process_end_command (comm->process);
+		}
+		break;
+
+	case FR_COMPRESS_PROGRAM_LZMA:
+		if (path_is_file (comm->filename)) {
+			fr_process_begin_command (comm->process, "lzma");
+			fr_process_set_begin_func (comm->process, begin_func__uncompress, comm);
+			fr_process_add_arg (comm->process, "-f");
+			fr_process_add_arg (comm->process, "-d");
+			fr_process_add_arg (comm->process, tmp_name);
+			fr_process_end_command (comm->process);
+		}
+		break;
+
+	case FR_COMPRESS_PROGRAM_LZIP:
+		if (path_is_file (comm->filename)) {
+			fr_process_begin_command (comm->process, "lzip");
+			fr_process_set_begin_func (comm->process, begin_func__uncompress, comm);
+			fr_process_add_arg (comm->process, "-f");
+			fr_process_add_arg (comm->process, "-d");
+			fr_process_add_arg (comm->process, tmp_name);
+			fr_process_end_command (comm->process);
+		}
+		break;
+
+	case FR_COMPRESS_PROGRAM_LZ4:
+		if (path_is_file (comm->filename)) {
+			fr_process_begin_command (comm->process, "lz4");
+			fr_process_set_begin_func (comm->process, begin_func__uncompress, comm);
+			fr_process_add_arg (comm->process, "-f");
+			fr_process_add_arg (comm->process, "-d");
+			fr_process_add_arg (comm->process, "--rm");
+			fr_process_add_arg (comm->process, tmp_name);
+			fr_process_end_command (comm->process);
+		}
+		break;
+
+	case FR_COMPRESS_PROGRAM_BROTLI:
+		if (path_is_file (comm->filename)) {
+			fr_process_begin_command (comm->process, "brotli");
 			fr_process_set_begin_func (comm->process, begin_func__uncompress, comm);
 			fr_process_add_arg (comm->process, "-f");
 			fr_process_add_arg (comm->process, "-d");
@@ -1002,6 +1180,26 @@ fr_command_tar_new (FRProcess         *process,
 
         if ((prog == FR_COMPRESS_PROGRAM_ZSTD) &&
             (!is_program_in_path("zstd"))) {
+                return NULL;
+        }
+
+        if ((prog == FR_COMPRESS_PROGRAM_LZMA) &&
+            (!is_program_in_path("lzma"))) {
+                return NULL;
+        }
+
+        if ((prog == FR_COMPRESS_PROGRAM_LZIP) &&
+            (!is_program_in_path("lzip"))) {
+                return NULL;
+        }
+
+        if ((prog == FR_COMPRESS_PROGRAM_LZ4) &&
+            (!is_program_in_path("lz4"))) {
+                return NULL;
+        }
+
+        if ((prog == FR_COMPRESS_PROGRAM_BROTLI) &&
+            (!is_program_in_path("brotli"))) {
                 return NULL;
         }
 

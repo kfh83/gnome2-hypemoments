@@ -60,15 +60,20 @@ mktime_from_string (char *date_s,
 	struct tm   tm = {0, };
 	char      **fields;
 
-	/* date */
+	tm.tm_isdst = -1;
+
+	/* date: RAR 5+ uses YYYY-MM-DD, RAR 3.x uses DD-MM-YY */
 
 	fields = g_strsplit (date_s, "-", 3);
-	if (fields[0] != NULL) {
-		tm.tm_mday = atoi (fields[0]);
-		if (fields[1] != NULL) {
+	if (fields[0] != NULL && fields[1] != NULL && fields[2] != NULL) {
+		if (strlen (fields[0]) == 4) {
+			tm.tm_year = atoi (fields[0]) - 1900;
 			tm.tm_mon = atoi (fields[1]) - 1;
-			if (fields[2] != NULL)
-				tm.tm_year = 100 + atoi (fields[2]);
+			tm.tm_mday = atoi (fields[2]);
+		} else {
+			tm.tm_mday = atoi (fields[0]);
+			tm.tm_mon = atoi (fields[1]) - 1;
+			tm.tm_year = 100 + atoi (fields[2]);
 		}
 	}
 	g_strfreev (fields);
@@ -77,7 +82,7 @@ mktime_from_string (char *date_s,
 
 	fields = g_strsplit (time_s, ":", 2);
 	if (fields[0] != NULL) {
-		tm.tm_hour = atoi (fields[0]) - 1;
+		tm.tm_hour = atoi (fields[0]);
 		if (fields[1] != NULL) 
 			tm.tm_min = atoi (fields[1]);
 	}
@@ -99,7 +104,12 @@ process_line (char     *line,
 	g_return_if_fail (line != NULL);
 
 	if (! rar_comm->list_started) {
-		if (strncmp (line, "--------", 8) == 0) {
+		if (strstr (line, "Attributes") != NULL &&
+		    strstr (line, "Checksum") != NULL) {
+			rar_comm->rar5_format = TRUE;
+		} else if (strncmp (line, "--------", 8) == 0) {
+			if (strchr (line, ' ') != NULL)
+				rar_comm->rar5_format = TRUE;
 			rar_comm->list_started = TRUE;
 			rar_comm->odd_line = TRUE;
 		}
@@ -108,6 +118,50 @@ process_line (char     *line,
 
 	if (strncmp (line, "--------", 8) == 0) {
 		rar_comm->list_started = FALSE;
+		return;
+	}
+
+	if (rar_comm->rar5_format) {
+		FileData *fdata;
+
+		fields = split_line (line, 7);
+		if (fields == NULL || fields[0] == NULL || fields[1] == NULL ||
+		    fields[4] == NULL || fields[5] == NULL) {
+			g_strfreev (fields);
+			return;
+		}
+
+		if (fields[0][0] == 'd' || strchr (fields[0], 'D') != NULL) {
+			g_strfreev (fields);
+			return;
+		}
+
+		name_field = get_last_field (line, 8);
+		if (name_field == NULL || *name_field == '\0') {
+			g_strfreev (fields);
+			return;
+		}
+
+		fdata = file_data_new ();
+		if (*name_field == '/') {
+			fdata->full_path = g_strdup (name_field);
+			fdata->original_path = fdata->full_path;
+		} else {
+			fdata->full_path = g_strconcat ("/", name_field, NULL);
+			fdata->original_path = fdata->full_path + 1;
+		}
+		fdata->link = NULL;
+		fdata->name = g_strdup (file_name_from_path (fdata->full_path));
+		fdata->path = remove_level_from_path (fdata->full_path);
+		fdata->type = gnome_vfs_mime_type_from_name_or_default (fdata->name, GNOME_VFS_MIME_TYPE_UNKNOWN);
+		fdata->size = atol (fields[1]);
+		fdata->modified = mktime_from_string (fields[4], fields[5]);
+		g_strfreev (fields);
+
+		if (fdata->name == NULL || *fdata->name == '\0')
+			file_data_free (fdata);
+		else
+			comm->file_list = g_list_prepend (comm->file_list, fdata);
 		return;
 	}
 
@@ -189,6 +243,7 @@ static void
 fr_command_rar_list (FRCommand *comm)
 {
 	FR_COMMAND_RAR (comm)->list_started = FALSE;
+	FR_COMMAND_RAR (comm)->rar5_format = FALSE;
 
 	fr_process_set_out_line_func (FR_COMMAND (comm)->process, 
 				      process_line,
@@ -448,6 +503,7 @@ fr_command_rar_new (FRProcess  *process,
 		return NULL;
 
 	comm = FR_COMMAND (g_object_new (FR_TYPE_COMMAND_RAR, NULL));
+	comm->propCanModify = have_rar ();
 	fr_command_construct (comm, process, filename);
 
 	return comm;

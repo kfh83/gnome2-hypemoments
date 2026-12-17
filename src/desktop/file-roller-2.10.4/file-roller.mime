@@ -32,6 +32,49 @@ application/zstd
 application/x-7z-compressed
 	ext: 7z
 
+application/x-lzma-compressed-tar
+	regex,2: \.tar\.lzma$
+	ext,2: tlz
+
+application/x-lzip-compressed-tar
+	regex,2: \.tar\.lz$
+
+application/x-lz4-compressed-tar
+	regex,2: \.tar\.lz4$
+
+application/x-lzma
+	ext: lzma
+
+application/x-lzip
+	ext: lz
+
+application/x-lz4
+	ext: lz4
+
+application/x-brotli
+	ext: br
+
+application/x-cpio
+	ext: cpio
+
+application/vnd.rar
+	ext: rar
+
+application/vnd.ms-cab-compressed
+	ext: cab
+
+application/vnd.comicbook+zip
+	ext: cbz
+
+application/vnd.comicbook-rar
+	ext: cbr
+
+application/x-cb7
+	ext: cb7
+
+application/x-cbt
+	ext: cbt
+
 application/x-arj
 	ext: arj
 

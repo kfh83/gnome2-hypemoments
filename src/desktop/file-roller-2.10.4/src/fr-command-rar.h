@@ -44,6 +44,7 @@ struct _FRCommandRar
 
 	gboolean list_started;
 	gboolean odd_line;
+	gboolean rar5_format;
 	FileData *fdata;
 };
 

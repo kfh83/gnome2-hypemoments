@@ -301,6 +301,40 @@ fr_command_cfile_add (FRCommand     *comm,
 		fr_process_add_arg (comm->process, filename);
 		fr_process_end_command (comm->process);
 		break;
+
+	case FR_COMPRESS_PROGRAM_LZMA:
+		fr_process_begin_command (comm->process, "lzma");
+		fr_process_set_working_dir (comm->process, temp_dir);
+		fr_process_add_arg (comm->process, "-f");
+		fr_process_add_arg (comm->process, filename);
+		fr_process_end_command (comm->process);
+		break;
+
+	case FR_COMPRESS_PROGRAM_LZIP:
+		fr_process_begin_command (comm->process, "lzip");
+		fr_process_set_working_dir (comm->process, temp_dir);
+		fr_process_add_arg (comm->process, "-f");
+		fr_process_add_arg (comm->process, filename);
+		fr_process_end_command (comm->process);
+		break;
+
+	case FR_COMPRESS_PROGRAM_LZ4:
+		fr_process_begin_command (comm->process, "lz4");
+		fr_process_set_working_dir (comm->process, temp_dir);
+		fr_process_add_arg (comm->process, "-f");
+		fr_process_add_arg (comm->process, "--rm");
+		fr_process_add_arg (comm->process, filename);
+		fr_process_end_command (comm->process);
+		break;
+
+	case FR_COMPRESS_PROGRAM_BROTLI:
+		fr_process_begin_command (comm->process, "brotli");
+		fr_process_set_working_dir (comm->process, temp_dir);
+		fr_process_add_arg (comm->process, "-f");
+		fr_process_add_arg (comm->process, "--rm");
+		fr_process_add_arg (comm->process, filename);
+		fr_process_end_command (comm->process);
+		break;
 	}
 
       	/* copy compressed file to the dest dir */
@@ -428,6 +462,40 @@ fr_command_cfile_extract (FRCommand  *comm,
 
 	case FR_COMPRESS_PROGRAM_ZSTD:
 		fr_process_begin_command (comm->process, "zstd");
+		fr_process_add_arg (comm->process, "-f");
+		fr_process_add_arg (comm->process, "-d");
+		fr_process_add_arg (comm->process, "--rm");
+		fr_process_add_arg (comm->process, temp_file);
+		fr_process_end_command (comm->process);
+		break;
+
+	case FR_COMPRESS_PROGRAM_LZMA:
+		fr_process_begin_command (comm->process, "lzma");
+		fr_process_add_arg (comm->process, "-f");
+		fr_process_add_arg (comm->process, "-d");
+		fr_process_add_arg (comm->process, temp_file);
+		fr_process_end_command (comm->process);
+		break;
+
+	case FR_COMPRESS_PROGRAM_LZIP:
+		fr_process_begin_command (comm->process, "lzip");
+		fr_process_add_arg (comm->process, "-f");
+		fr_process_add_arg (comm->process, "-d");
+		fr_process_add_arg (comm->process, temp_file);
+		fr_process_end_command (comm->process);
+		break;
+
+	case FR_COMPRESS_PROGRAM_LZ4:
+		fr_process_begin_command (comm->process, "lz4");
+		fr_process_add_arg (comm->process, "-f");
+		fr_process_add_arg (comm->process, "-d");
+		fr_process_add_arg (comm->process, "--rm");
+		fr_process_add_arg (comm->process, temp_file);
+		fr_process_end_command (comm->process);
+		break;
+
+	case FR_COMPRESS_PROGRAM_BROTLI:
+		fr_process_begin_command (comm->process, "brotli");
 		fr_process_add_arg (comm->process, "-f");
 		fr_process_add_arg (comm->process, "-d");
 		fr_process_add_arg (comm->process, "--rm");
@@ -592,6 +660,26 @@ fr_command_cfile_new (FRProcess         *process,
 
 	if ((prog == FR_COMPRESS_PROGRAM_ZSTD) &&
 	    (!is_program_in_path("zstd"))) {
+		return NULL;
+	}
+
+	if ((prog == FR_COMPRESS_PROGRAM_LZMA) &&
+	    (!is_program_in_path("lzma"))) {
+		return NULL;
+	}
+
+	if ((prog == FR_COMPRESS_PROGRAM_LZIP) &&
+	    (!is_program_in_path("lzip"))) {
+		return NULL;
+	}
+
+	if ((prog == FR_COMPRESS_PROGRAM_LZ4) &&
+	    (!is_program_in_path("lz4"))) {
+		return NULL;
+	}
+
+	if ((prog == FR_COMPRESS_PROGRAM_BROTLI) &&
+	    (!is_program_in_path("brotli"))) {
 		return NULL;
 	}
 

@@ -27,6 +27,7 @@ fr_core_sources = [
 	'fr-command-ar.c',
 	'fr-command-arj.c',
 	'fr-command-cfile.c',
+	'fr-command-cpio.c',
 	'fr-command-iso.c',
 	'fr-command-lha.c',
 	'fr-command-rar.c',

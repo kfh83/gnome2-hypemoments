@@ -24,6 +24,7 @@
 #define FR_COMMAND_7Z_H
 
 #include <glib.h>
+#include "file-data.h"
 #include "fr-command.h"
 #include "fr-process.h"
 
@@ -41,6 +42,8 @@ struct _FRCommand7z
 {
 	FRCommand  __parent;
 	gboolean  list_started;
+	gboolean  is_dir;
+	FileData *cur_fdata;
 };
 
 struct _FRCommand7zClass

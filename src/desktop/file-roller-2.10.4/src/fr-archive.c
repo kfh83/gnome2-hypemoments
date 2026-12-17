@@ -36,6 +36,7 @@
 #include "fr-command-ar.h"
 #include "fr-command-arj.h"
 #include "fr-command-cfile.h"
+#include "fr-command-cpio.h"
 #include "fr-command-iso.h"
 #include "fr-command-lha.h"
 #include "fr-command-rar.h"
@@ -256,7 +257,8 @@ create_command_from_mime_type (FRArchive  *archive,
 {
 	archive->is_compressed_file = FALSE;
 
-	if (is_mime_type (mime_type, "application/x-tar")) {
+	if (is_mime_type (mime_type, "application/x-tar") ||
+	    is_mime_type (mime_type, "application/x-cbt")) {
 		archive->command = fr_command_tar_new (archive->process, 
 						       filename, 
 						       FR_COMPRESS_PROGRAM_NONE);
@@ -276,16 +278,40 @@ create_command_from_mime_type (FRArchive  *archive,
 		archive->command = fr_command_tar_new (archive->process,
 						       filename,
 						       FR_COMPRESS_PROGRAM_ZSTD);
+	} else if (is_mime_type (mime_type, "application/x-lzma-compressed-tar")) {
+		archive->command = fr_command_tar_new (archive->process,
+						       filename,
+						       FR_COMPRESS_PROGRAM_LZMA);
+	} else if (is_mime_type (mime_type, "application/x-lzip-compressed-tar")) {
+		archive->command = fr_command_tar_new (archive->process,
+						       filename,
+						       FR_COMPRESS_PROGRAM_LZIP);
+	} else if (is_mime_type (mime_type, "application/x-lz4-compressed-tar")) {
+		archive->command = fr_command_tar_new (archive->process,
+						       filename,
+						       FR_COMPRESS_PROGRAM_LZ4);
 	} else if (is_mime_type (mime_type, "application/zip") ||
-		   is_mime_type (mime_type, "application/x-zip")) {
+		   is_mime_type (mime_type, "application/x-zip") ||
+		   is_mime_type (mime_type, "application/vnd.comicbook+zip") ||
+		   is_mime_type (mime_type, "application/x-cbz")) {
 		archive->command = fr_command_zip_new (archive->process, 
 						       filename);
+		if (archive->command == NULL)
+			archive->command = fr_command_7z_new (archive->process,
+							      filename);
 	} else if (is_mime_type (mime_type, "application/x-zoo")) {
 		archive->command = fr_command_zoo_new (archive->process,
 						       filename);
-	} else if (is_mime_type (mime_type, "application/x-rar")) {
+	} else if (is_mime_type (mime_type, "application/x-rar") ||
+		   is_mime_type (mime_type, "application/x-rar-compressed") ||
+		   is_mime_type (mime_type, "application/vnd.rar") ||
+		   is_mime_type (mime_type, "application/vnd.comicbook-rar") ||
+		   is_mime_type (mime_type, "application/x-cbr")) {
 		archive->command = fr_command_rar_new (archive->process, 
 						       filename);
+		if (archive->command == NULL)
+			archive->command = fr_command_7z_new (archive->process,
+							      filename);
 	} else if (is_mime_type (mime_type, "application/x-arj")) {
 		archive->command = fr_command_arj_new (archive->process, 
 						       filename);
@@ -295,15 +321,25 @@ create_command_from_mime_type (FRArchive  *archive,
 	} else if (is_mime_type (mime_type, "application/x-rpm")) {
 		archive->command = fr_command_rpm_new (archive->process,
 						       filename);
+	} else if (is_mime_type (mime_type, "application/x-cpio")) {
+		archive->command = fr_command_cpio_new (archive->process,
+							filename);
 	} else if (is_mime_type (mime_type, "application/x-cd-image")) {
 		archive->command = fr_command_iso_new (archive->process,
 						       filename);
+		if (archive->command == NULL)
+			archive->command = fr_command_7z_new (archive->process,
+							      filename);
+	} else if (is_mime_type (mime_type, "application/vnd.ms-cab-compressed")) {
+		archive->command = fr_command_7z_new (archive->process,
+						      filename);
 	} else if (is_mime_type (mime_type, "application/x-deb") ||
 		   is_mime_type (mime_type, "application/x-ar")) {
 		archive->command = fr_command_ar_new (archive->process, 
 						      filename);
 	} else if (is_mime_type (mime_type, "application/x-7zip") ||
-		   is_mime_type (mime_type, "application/x-7z-compressed")) {
+		   is_mime_type (mime_type, "application/x-7z-compressed") ||
+		   is_mime_type (mime_type, "application/x-cb7")) {
 		archive->command = fr_command_7z_new (archive->process,
 						      filename);
 	} else 
@@ -448,8 +484,38 @@ create_command_from_filename (FRArchive  *archive,
 						       FR_COMPRESS_PROGRAM_ZSTD);
 		return (archive->command != NULL);
 	} 
+
+	if (file_extension_is (filename, ".tar.lzma")
+	    || file_extension_is (filename, ".tlz")) {
+		archive->command = fr_command_tar_new (archive->process,
+						       filename,
+						       FR_COMPRESS_PROGRAM_LZMA);
+		return (archive->command != NULL);
+	}
+
+	if (file_extension_is (filename, ".tar.lz")) {
+		archive->command = fr_command_tar_new (archive->process,
+						       filename,
+						       FR_COMPRESS_PROGRAM_LZIP);
+		return (archive->command != NULL);
+	}
+
+	if (file_extension_is (filename, ".tar.lz4")) {
+		archive->command = fr_command_tar_new (archive->process,
+						       filename,
+						       FR_COMPRESS_PROGRAM_LZ4);
+		return (archive->command != NULL);
+	}
+
+	if (file_extension_is (filename, ".tar.br")) {
+		archive->command = fr_command_tar_new (archive->process,
+						       filename,
+						       FR_COMPRESS_PROGRAM_BROTLI);
+		return (archive->command != NULL);
+	}
 	
-	if (file_extension_is (filename, ".tar")) {
+	if (file_extension_is (filename, ".tar")
+	    || file_extension_is (filename, ".cbt")) {
 		archive->command = fr_command_tar_new (archive->process, 
 						       filename, 
 						       FR_COMPRESS_PROGRAM_NONE);
@@ -457,11 +523,15 @@ create_command_from_filename (FRArchive  *archive,
 	} 
 
 	if (file_extension_is (filename, ".zip")
+	    || file_extension_is (filename, ".cbz")
 	    || file_extension_is (filename, ".ear")
 	    || file_extension_is (filename, ".jar")
 	    || file_extension_is (filename, ".war")) {
 		archive->command = fr_command_zip_new (archive->process, 
 						       filename);
+		if (archive->command == NULL)
+			archive->command = fr_command_7z_new (archive->process,
+							      filename);
 		return (archive->command != NULL);
 	} 
 	
@@ -478,9 +548,13 @@ create_command_from_filename (FRArchive  *archive,
 		return (archive->command != NULL);
 	} 
 	
-	if (file_extension_is (filename, ".rar")) {
+	if (file_extension_is (filename, ".rar")
+	    || file_extension_is (filename, ".cbr")) {
 		archive->command = fr_command_rar_new (archive->process, 
 						       filename);
+		if (archive->command == NULL)
+			archive->command = fr_command_7z_new (archive->process,
+							      filename);
 		return (archive->command != NULL);
 	} 
 
@@ -496,7 +570,8 @@ create_command_from_filename (FRArchive  *archive,
 		return (archive->command != NULL);
 	} 
 
-	if (file_extension_is (filename, ".7z")) {
+	if (file_extension_is (filename, ".7z")
+	    || file_extension_is (filename, ".cb7")) {
 		archive->command = fr_command_7z_new (archive->process,
 						      filename);
 		return (archive->command != NULL);
@@ -541,9 +616,44 @@ create_command_from_filename (FRArchive  *archive,
 			archive->is_compressed_file = TRUE;
 			return (archive->command != NULL);
 		} 
+
+		if (file_extension_is (filename, ".lzma")) {
+			archive->command = fr_command_cfile_new (archive->process, filename, FR_COMPRESS_PROGRAM_LZMA);
+			archive->is_compressed_file = TRUE;
+			return (archive->command != NULL);
+		}
+
+		if (file_extension_is (filename, ".lz")) {
+			archive->command = fr_command_cfile_new (archive->process, filename, FR_COMPRESS_PROGRAM_LZIP);
+			archive->is_compressed_file = TRUE;
+			return (archive->command != NULL);
+		}
+
+		if (file_extension_is (filename, ".lz4")) {
+			archive->command = fr_command_cfile_new (archive->process, filename, FR_COMPRESS_PROGRAM_LZ4);
+			archive->is_compressed_file = TRUE;
+			return (archive->command != NULL);
+		}
+
+		if (file_extension_is (filename, ".br")) {
+			archive->command = fr_command_cfile_new (archive->process, filename, FR_COMPRESS_PROGRAM_BROTLI);
+			archive->is_compressed_file = TRUE;
+			return (archive->command != NULL);
+		}
 	} 
 
 	if (loading) {
+		if (file_extension_is (filename, ".cpio")) {
+			archive->command = fr_command_cpio_new (archive->process,
+								filename);
+			return (archive->command != NULL);
+		}
+
+		if (file_extension_is (filename, ".cab")) {
+			archive->command = fr_command_7z_new (archive->process,
+							      filename);
+			return (archive->command != NULL);
+		}
 		
 		if (file_extension_is (filename, ".bin")
 		    || file_extension_is (filename, ".sit")) {
@@ -561,6 +671,9 @@ create_command_from_filename (FRArchive  *archive,
 		if (file_extension_is (filename, ".iso")) {
 			archive->command = fr_command_iso_new (archive->process,
 							       filename);
+			if (archive->command == NULL)
+				archive->command = fr_command_7z_new (archive->process,
+								      filename);
 			return (archive->command != NULL);
 		} 
 		
@@ -1853,14 +1966,24 @@ fr_archive_utils__get_file_name_ext (const char *filename)
 		".ar",
 		".arj",
 		".bin",
+		".br",
 		".bz", 
 		".bz2", 
+		".cab",
+		".cb7",
+		".cbr",
+		".cbt",
+		".cbz",
+		".cpio",
 		".deb",
 		".ear",
 		".gz", 
 		".iso",
 		".jar",
+		".lz",
+		".lz4",
 		".lzh",
+		".lzma",
 		".lzo",
 		".rar",
 		".rpm",
@@ -1872,6 +1995,10 @@ fr_archive_utils__get_file_name_ext (const char *filename)
 		".tar.bz2", 
 		".tar.gz", 
 		".tar.lzo",
+		".tar.br",
+		".tar.lz",
+		".tar.lz4",
+		".tar.lzma",
 		".tar.xz",
 		".tar.zst",
 		".tar.Z", 
@@ -1881,6 +2008,7 @@ fr_archive_utils__get_file_name_ext (const char *filename)
 		".tgz", 
 		".tzo",
 		".txz",
+		".tlz",
 		".tzst",
 		".war",
 		".z", 

@@ -123,3 +123,87 @@ application/zstd
 	short_list_application_ids_for_novice_user_level=file-roller
 	short_list_application_ids_for_intermediate_user_level=file-roller
 	short_list_application_ids_for_advanced_user_level=file-roller
+
+application/x-lzma-compressed-tar
+	icon_filename=gnome-compressed
+	short_list_application_ids_for_novice_user_level=file-roller
+	short_list_application_ids_for_intermediate_user_level=file-roller
+	short_list_application_ids_for_advanced_user_level=file-roller
+
+application/x-lzma
+	icon_filename=gnome-compressed
+	short_list_application_ids_for_novice_user_level=file-roller
+	short_list_application_ids_for_intermediate_user_level=file-roller
+	short_list_application_ids_for_advanced_user_level=file-roller
+
+application/x-lzip-compressed-tar
+	icon_filename=gnome-compressed
+	short_list_application_ids_for_novice_user_level=file-roller
+	short_list_application_ids_for_intermediate_user_level=file-roller
+	short_list_application_ids_for_advanced_user_level=file-roller
+
+application/x-lzip
+	icon_filename=gnome-compressed
+	short_list_application_ids_for_novice_user_level=file-roller
+	short_list_application_ids_for_intermediate_user_level=file-roller
+	short_list_application_ids_for_advanced_user_level=file-roller
+
+application/x-lz4-compressed-tar
+	icon_filename=gnome-compressed
+	short_list_application_ids_for_novice_user_level=file-roller
+	short_list_application_ids_for_intermediate_user_level=file-roller
+	short_list_application_ids_for_advanced_user_level=file-roller
+
+application/x-lz4
+	icon_filename=gnome-compressed
+	short_list_application_ids_for_novice_user_level=file-roller
+	short_list_application_ids_for_intermediate_user_level=file-roller
+	short_list_application_ids_for_advanced_user_level=file-roller
+
+application/x-brotli
+	icon_filename=gnome-compressed
+	short_list_application_ids_for_novice_user_level=file-roller
+	short_list_application_ids_for_intermediate_user_level=file-roller
+	short_list_application_ids_for_advanced_user_level=file-roller
+
+application/x-cpio
+	icon_filename=gnome-compressed
+	short_list_application_ids_for_novice_user_level=file-roller
+	short_list_application_ids_for_intermediate_user_level=file-roller
+	short_list_application_ids_for_advanced_user_level=file-roller
+
+application/vnd.rar
+	icon_filename=gnome-compressed
+	short_list_application_ids_for_novice_user_level=file-roller
+	short_list_application_ids_for_intermediate_user_level=file-roller
+	short_list_application_ids_for_advanced_user_level=file-roller
+
+application/vnd.ms-cab-compressed
+	icon_filename=gnome-compressed
+	short_list_application_ids_for_novice_user_level=file-roller
+	short_list_application_ids_for_intermediate_user_level=file-roller
+	short_list_application_ids_for_advanced_user_level=file-roller
+
+application/vnd.comicbook+zip
+	icon_filename=gnome-compressed
+	short_list_application_ids_for_novice_user_level=file-roller
+	short_list_application_ids_for_intermediate_user_level=file-roller
+	short_list_application_ids_for_advanced_user_level=file-roller
+
+application/vnd.comicbook-rar
+	icon_filename=gnome-compressed
+	short_list_application_ids_for_novice_user_level=file-roller
+	short_list_application_ids_for_intermediate_user_level=file-roller
+	short_list_application_ids_for_advanced_user_level=file-roller
+
+application/x-cb7
+	icon_filename=gnome-compressed
+	short_list_application_ids_for_novice_user_level=file-roller
+	short_list_application_ids_for_intermediate_user_level=file-roller
+	short_list_application_ids_for_advanced_user_level=file-roller
+
+application/x-cbt
+	icon_filename=gnome-compressed
+	short_list_application_ids_for_novice_user_level=file-roller
+	short_list_application_ids_for_intermediate_user_level=file-roller
+	short_list_application_ids_for_advanced_user_level=file-roller

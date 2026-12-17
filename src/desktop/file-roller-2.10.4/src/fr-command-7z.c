@@ -108,14 +108,39 @@ eat_trailing_spaces (char *name)
 
 
 static void
+flush_cur_fdata (FRCommand7z *p7z_comm)
+{
+	FRCommand *comm = FR_COMMAND (p7z_comm);
+
+	if (p7z_comm->cur_fdata == NULL)
+		return;
+
+	if (p7z_comm->is_dir ||
+	    p7z_comm->cur_fdata->name == NULL ||
+	    *p7z_comm->cur_fdata->name == '\0') {
+		file_data_free (p7z_comm->cur_fdata);
+	} else {
+		comm->file_list = g_list_prepend (comm->file_list, p7z_comm->cur_fdata);
+	}
+
+	p7z_comm->cur_fdata = NULL;
+	p7z_comm->is_dir = FALSE;
+}
+
+
+static void
+list__end_func (gpointer data)
+{
+	flush_cur_fdata (FR_COMMAND_7Z (data));
+}
+
+
+static void
 list__process_line (char     *line, 
 		    gpointer  data)
 {
 	FRCommand   *comm = FR_COMMAND (data);
 	FRCommand7z *p7z_comm = FR_COMMAND_7Z (comm);
-	FileData    *fdata;
-	char        *name_field;
-	char       **fields;
 
 	g_return_if_fail (line != NULL);
 
@@ -126,68 +151,90 @@ list__process_line (char     *line,
 		return;
 	}
 
-	if (strncmp (line, "--------", 8) == 0) {
-		p7z_comm->list_started = FALSE;
+	if (*line == '\0') {
+		flush_cur_fdata (p7z_comm);
 		return;
 	}
 
-	fdata = file_data_new ();
+	if (strncmp (line, "Path = ", 7) == 0) {
+		char *name_field;
+		FileData *fdata;
 
-	fields = split_line (line, 5);
+		flush_cur_fdata (p7z_comm);
 
-	if (fields[2][0] == 'D') { /* skip directories */
-		g_strfreev (fields);
-		file_data_free (fdata);
-		return;
+		fdata = file_data_new ();
+		name_field = g_strdup (line + 7);
+		eat_trailing_spaces (name_field);
+		change_to_unix_dir_separator (name_field);
+
+		if (*name_field == '/') {
+			fdata->full_path = g_strdup (name_field);
+			fdata->original_path = fdata->full_path;
+		} else {
+			fdata->full_path = g_strconcat ("/", name_field, NULL);
+			fdata->original_path = fdata->full_path + 1;
+		}
+		g_free (name_field);
+
+		fdata->link = NULL;
+		fdata->name = g_strdup (file_name_from_path (fdata->full_path));
+		fdata->path = remove_level_from_path (fdata->full_path);
+		fdata->type = gnome_vfs_mime_type_from_name_or_default (fdata->name, GNOME_VFS_MIME_TYPE_UNKNOWN);
+
+		p7z_comm->cur_fdata = fdata;
+		p7z_comm->is_dir = FALSE;
+	} else if (p7z_comm->cur_fdata != NULL) {
+		if (strncmp (line, "Folder = ", 9) == 0) {
+			if (line[9] == '+')
+				p7z_comm->is_dir = TRUE;
+		} else if (strncmp (line, "Attributes = ", 13) == 0) {
+			if (line[13] == 'D' || strstr (line + 13, " d") != NULL)
+				p7z_comm->is_dir = TRUE;
+		} else if (strncmp (line, "Size = ", 7) == 0) {
+			p7z_comm->cur_fdata->size = atol (line + 7);
+		} else if (strncmp (line, "Modified = ", 11) == 0) {
+			char **parts = g_strsplit (line + 11, " ", 2);
+			if (parts != NULL && parts[0] != NULL && parts[1] != NULL) {
+				p7z_comm->cur_fdata->modified = mktime_from_string (parts[0], parts[1]);
+			}
+			g_strfreev (parts);
+		}
 	}
-
-	fdata->size = atol (fields[3]);
-	fdata->modified = mktime_from_string (fields[0], fields[1]); 
-	g_strfreev (fields);
-
-	name_field = g_strdup (get_last_field (line, 6));
-	eat_trailing_spaces (name_field);
-
-	change_to_unix_dir_separator (name_field);
-	
-	if (*name_field == '/') {
-		fdata->full_path = g_strdup (name_field);
-		fdata->original_path = fdata->full_path;
-	} else {
-		fdata->full_path = g_strconcat ("/", name_field, NULL);
-		fdata->original_path = fdata->full_path + 1;
-	}
-	g_free (name_field);
-
-	fdata->link = NULL;
-		
-	fdata->name = g_strdup (file_name_from_path (fdata->full_path));
-	fdata->path = remove_level_from_path (fdata->full_path);
-	fdata->type = gnome_vfs_mime_type_from_name_or_default (fdata->name, GNOME_VFS_MIME_TYPE_UNKNOWN);
-
-	comm->file_list = g_list_prepend (comm->file_list, fdata);
 }
 
 
 static void
 fr_command_7z_begin_command (FRCommand *comm)
 {
-	if (is_program_in_path ("7za"))
-		fr_process_begin_command (comm->process, "7za");
-	else
+	if (is_program_in_path ("7z"))
 		fr_process_begin_command (comm->process, "7z");
+	else if (is_program_in_path ("7zz"))
+		fr_process_begin_command (comm->process, "7zz");
+	else
+		fr_process_begin_command (comm->process, "7za");
 }
 
 
 static void
 fr_command_7z_list (FRCommand *comm)
 {
+	FRCommand7z *p7z_comm = FR_COMMAND_7Z (comm);
+
+	p7z_comm->list_started = FALSE;
+	p7z_comm->is_dir = FALSE;
+	if (p7z_comm->cur_fdata != NULL) {
+		file_data_free (p7z_comm->cur_fdata);
+		p7z_comm->cur_fdata = NULL;
+	}
+
 	fr_process_set_out_line_func (FR_COMMAND (comm)->process, 
 				      list__process_line,
 				      comm);
 
 	fr_command_7z_begin_command (comm);
+	fr_process_set_end_func (comm->process, list__end_func, comm);
 	fr_process_add_arg (comm->process, "l");
+	fr_process_add_arg (comm->process, "-slt");
 	fr_process_add_arg (comm->process, "-bd");
 	fr_process_add_arg (comm->process, "-y");
 	fr_process_add_arg (comm->process, comm->e_filename);
@@ -357,8 +404,16 @@ fr_command_7z_init (GTypeInstance *instance,
 static void 
 fr_command_7z_finalize (GObject *object)
 {
+	FRCommand7z *p7z_comm;
+
         g_return_if_fail (object != NULL);
         g_return_if_fail (FR_IS_COMMAND_7Z (object));
+
+	p7z_comm = FR_COMMAND_7Z (object);
+	if (p7z_comm->cur_fdata != NULL) {
+		file_data_free (p7z_comm->cur_fdata);
+		p7z_comm->cur_fdata = NULL;
+	}
 
 	/* Chain up */
         if (G_OBJECT_CLASS (parent_class)->finalize)
@@ -403,12 +458,19 @@ fr_command_7z_new (FRProcess  *process,
 {
 	FRCommand *comm;
 
-	if ((!is_program_in_path("7za")) &&
-	    (!is_program_in_path("7z"))) {
+	if ((!is_program_in_path ("7z")) &&
+	    (!is_program_in_path ("7zz")) &&
+	    (!is_program_in_path ("7za"))) {
 		return NULL;
 	}
 
 	comm = FR_COMMAND (g_object_new (FR_TYPE_COMMAND_7Z, NULL));
+	if (file_extension_is (filename, ".iso") ||
+	    file_extension_is (filename, ".cab") ||
+	    file_extension_is (filename, ".rar") ||
+	    file_extension_is (filename, ".cbr")) {
+		comm->propCanModify = FALSE;
+	}
 	fr_command_construct (comm, process, filename);
 
 	return comm;
