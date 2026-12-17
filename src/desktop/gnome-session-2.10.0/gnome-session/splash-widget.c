@@ -27,6 +27,7 @@
 
 #include "headers.h"
 #include "splash-widget.h"
+#include "gsm-multiscreen.h"
 
 GNOME_CLASS_BOILERPLATE (SplashWidget,
 			 splash_widget,
@@ -576,7 +577,13 @@ splash_start (void)
                                       "type_hint",
                                       GDK_WINDOW_TYPE_HINT_SPLASHSCREEN,
                                       NULL);
-        gtk_window_set_decorated (GTK_WINDOW (global_splash), FALSE);
+	gtk_window_set_decorated (GTK_WINDOW (global_splash), FALSE);
+	{
+		GdkScreen *screen = gtk_window_get_screen (GTK_WINDOW (global_splash));
+		gsm_center_window_on_screen (GTK_WINDOW (global_splash),
+					     screen,
+					     gdk_screen_get_primary_monitor (screen));
+	}
 	gtk_widget_show_now (GTK_WIDGET (global_splash));
 }
 

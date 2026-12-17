@@ -154,17 +154,32 @@ fadeout_screen (GdkScreen *screen,
   GdkWindowAttr attr;
   int attr_mask;
   GdkGCValues values;
+  GdkRectangle area;
+  GList *l;
   FadeoutData *fadeout;
+
+  area.x = gsm_screen_get_x (screen, monitor);
+  area.y = gsm_screen_get_y (screen, monitor);
+  area.width = gsm_screen_get_width (screen, monitor);
+  area.height = gsm_screen_get_height (screen, monitor);
+
+  /* Skip cloned/overlapping monitor rectangles so duplicate fadeout windows
+   * don't capture or fight each other. */
+  for (l = fadeouts; l; l = l->next)
+    {
+      FadeoutData *existing = l->data;
+      GdkRectangle inter;
+      if (existing->screen == screen &&
+          gdk_rectangle_intersect (&existing->area, &area, &inter) &&
+          inter.width == area.width && inter.height == area.height)
+        return;
+    }
 
   fadeout = g_new (FadeoutData, 1);
 
   fadeout->screen = screen;
   fadeout->monitor = monitor;
-
-  fadeout->area.x = gsm_screen_get_x (screen, monitor);
-  fadeout->area.y = gsm_screen_get_y (screen, monitor);
-  fadeout->area.width = gsm_screen_get_width (screen, monitor);
-  fadeout->area.height = gsm_screen_get_height (screen, monitor);
+  fadeout->area = area;
 
   fadeout->root_window = gdk_screen_get_root_window (screen);
   attr.window_type = GDK_WINDOW_CHILD;
