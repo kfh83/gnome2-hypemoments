@@ -82,6 +82,10 @@ static guint save_struts[4] = {0, 0, 0, 0};
 void 
 gdm_wm_screen_init (int cur_screen_num)
 {
+	g_free (gdm_wm_allscreens);
+	gdm_wm_allscreens = NULL;
+	gdm_wm_screens = 0;
+
 	if (g_getenv ("FAKE_XINERAMA_GDM") != NULL) {
 	/* for testing Xinerama support on non-xinerama setups */
 		gdm_wm_screen.x = 100;
@@ -131,7 +135,7 @@ gdm_wm_screen_init (int cur_screen_num)
 			return;
 		}
 
-		if (screen_num <= cur_screen_num)
+		if (cur_screen_num < 0 || screen_num <= cur_screen_num)
 			cur_screen_num = 0;
 
 		gdm_wm_allscreens = g_new0 (GdkRectangle, screen_num);
@@ -193,7 +197,7 @@ gdm_wm_screen_init (int cur_screen_num)
 			return;
 		}
 
-		if (n_monitors <= cur_screen_num)
+		if (cur_screen_num < 0 || n_monitors <= cur_screen_num)
 			cur_screen_num = 0;
 
 		gdm_wm_allscreens = g_new0 (GdkRectangle, n_monitors);
@@ -583,9 +587,9 @@ constrain_window (GdmWindow *gw)
 	if (y < screen_y)
 	    y = screen_y;
 	if ((x - screen_x + width) > screen_width)
-	    x = screen_width - width;
+	    x = screen_x + screen_width - width;
 	if ((y - screen_y + height) > screen_height)
-	    y = screen_height - height;
+	    y = screen_y + screen_height - height;
 
 	XMoveResizeWindow (wm_disp, gw->deco, x, y, width, height);
 

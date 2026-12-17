@@ -169,6 +169,9 @@ update_view (NavWindow *nav_win)
 	gint             w, h;
 	gdouble          factor;
 	gint             gdk_width, gdk_height;
+	GdkScreen       *screen;
+	GdkRectangle     monitor;
+	gint             monitor_num;
 
 	w = nav_win->image_width * image_viewer_get_zoom (viewer);
 	h = nav_win->image_height * image_viewer_get_zoom (viewer);
@@ -209,14 +212,25 @@ update_view (NavWindow *nav_win)
 
 	/* Popup window position. */
 
-	popup_x = MIN ((gint) nav_win->x_root - nav_win->sqr_x 
-		       - B 
-		       - nav_win->sqr_width / 2,
-		       gdk_screen_width () - popup_width - B2);
-	popup_y = MIN ((gint) nav_win->y_root - nav_win->sqr_y 
-		       - B
-		       - nav_win->sqr_height / 2,
-		       gdk_screen_height () - popup_height - B2);
+	screen = gtk_widget_get_screen (GTK_WIDGET (viewer));
+	monitor_num = gdk_screen_get_monitor_at_point (screen,
+						       (gint) nav_win->x_root,
+						       (gint) nav_win->y_root);
+	gdk_screen_get_monitor_geometry (screen, monitor_num, &monitor);
+
+	popup_x = (gint) nav_win->x_root - nav_win->sqr_x
+		  - B
+		  - nav_win->sqr_width / 2;
+	popup_y = (gint) nav_win->y_root - nav_win->sqr_y
+		  - B
+		  - nav_win->sqr_height / 2;
+
+	popup_x = CLAMP (popup_x,
+			 monitor.x,
+			 MAX (monitor.x, monitor.x + monitor.width - popup_width - B2));
+	popup_y = CLAMP (popup_y,
+			 monitor.y,
+			 MAX (monitor.y, monitor.y + monitor.height - popup_height - B2));
 
 	nav_win->popup_x = popup_x;
 	nav_win->popup_y = popup_y;

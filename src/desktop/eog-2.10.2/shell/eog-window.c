@@ -473,6 +473,7 @@ verb_FullScreen_cb (GtkAction *action, gpointer data)
 
 	if (list != NULL) {
 		fs = eog_full_screen_new (list, start_image);
+		eog_full_screen_set_parent (EOG_FULL_SCREEN (fs), GTK_WINDOW (data));
 		g_signal_connect (G_OBJECT (fs), "hide", G_CALLBACK (slideshow_hide_cb), EOG_WINDOW (data));
 
 		gtk_widget_show_all (fs);
@@ -2671,6 +2672,9 @@ adapt_window_size (EogWindow *window, int width, int height)
 	int new_height;
 	int new_width;
 	int sw, sh;
+	GdkScreen *screen;
+	GdkRectangle monitor;
+	int monitor_num = 0;
 
 	new_width = GTK_WIDGET (window)->allocation.width - 
 		GTK_WIDGET (window->priv->scroll_view)->allocation.width +
@@ -2680,8 +2684,13 @@ adapt_window_size (EogWindow *window, int width, int height)
 		GTK_WIDGET (window->priv->scroll_view)->allocation.height + 
 		height;
 
-	sw = gdk_screen_width (); /* FIXME: Multihead issue? */
-	sh = gdk_screen_height ();
+	screen = gtk_widget_get_screen (GTK_WIDGET (window));
+	if (GTK_WIDGET (window)->window != NULL)
+		monitor_num = gdk_screen_get_monitor_at_window (screen, GTK_WIDGET (window)->window);
+	gdk_screen_get_monitor_geometry (screen, monitor_num, &monitor);
+
+	sw = monitor.width;
+	sh = monitor.height;
 	
 	if ((new_width >= sw) || (new_height >= sh)) {
 		double factor;

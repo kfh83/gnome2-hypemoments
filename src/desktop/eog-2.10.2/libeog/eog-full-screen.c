@@ -506,13 +506,15 @@ eog_full_screen_instance_init (EogFullScreen *fs)
 	EogFullScreenPrivate *priv;
 	GdkScreen *screen;
 	GdkRectangle geometry;
-	int monitor;
+	int monitor = 0;
+	int x, y;
 
 	priv = g_new0 (EogFullScreenPrivate, 1);
 	fs->priv = priv;
 
 	screen = gtk_window_get_screen (GTK_WINDOW (fs));
-	monitor = gdk_screen_get_monitor_at_window (screen, GTK_WIDGET (fs)->window);
+	gdk_display_get_pointer (gdk_screen_get_display (screen), NULL, &x, &y, NULL);
+	monitor = gdk_screen_get_monitor_at_point (screen, x, y);
 	gdk_screen_get_monitor_geometry (screen, monitor, &geometry);
 
 	gtk_window_set_default_size (GTK_WINDOW (fs),
@@ -661,6 +663,33 @@ prepare_data (EogFullScreen *fs, EogImageList *image_list, EogImage *start_image
 		priv->first_image = TRUE;
 		prepare_load_image (fs, priv->current);
 	}
+}
+
+void
+eog_full_screen_set_parent (EogFullScreen *fs, GtkWindow *parent)
+{
+	GdkScreen *screen;
+	GdkRectangle geometry;
+	int monitor = 0;
+
+	g_return_if_fail (EOG_IS_FULL_SCREEN (fs));
+	g_return_if_fail (GTK_IS_WINDOW (parent));
+
+	screen = gtk_window_get_screen (parent);
+	gtk_window_set_screen (GTK_WINDOW (fs), screen);
+
+	if (GTK_WIDGET (parent)->window != NULL) {
+		monitor = gdk_screen_get_monitor_at_window (screen, GTK_WIDGET (parent)->window);
+	} else {
+		int x, y;
+		gdk_display_get_pointer (gdk_screen_get_display (screen), NULL, &x, &y, NULL);
+		monitor = gdk_screen_get_monitor_at_point (screen, x, y);
+	}
+
+	gdk_screen_get_monitor_geometry (screen, monitor, &geometry);
+	gtk_window_set_default_size (GTK_WINDOW (fs), geometry.width, geometry.height);
+	gtk_window_resize (GTK_WINDOW (fs), geometry.width, geometry.height);
+	gtk_window_move (GTK_WINDOW (fs), geometry.x, geometry.y);
 }
 
 GtkWidget *

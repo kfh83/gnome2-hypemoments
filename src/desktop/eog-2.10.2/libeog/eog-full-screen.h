@@ -60,6 +60,7 @@ struct _EogFullScreenClass {
 
 GType      eog_full_screen_get_type (void);
 GtkWidget *eog_full_screen_new (EogImageList *list, EogImage *start_image);
+void       eog_full_screen_set_parent (EogFullScreen *fs, GtkWindow *parent);
 
 gboolean   eog_full_screen_enable_SunF36 (void);
 

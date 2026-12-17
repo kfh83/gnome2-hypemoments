@@ -266,6 +266,7 @@ show_comment_on_image (GThumbWindow *window,
 	GdkPixbuf      *icon;
 	int             icon_x, icon_y, icon_w, icon_h;
 	int             max_text_width;
+	int             view_w, view_h;
 
 	if (comment_visible) 
 		return;
@@ -336,7 +337,20 @@ show_comment_on_image (GThumbWindow *window,
 	icon_w = gdk_pixbuf_get_width (icon);
 	icon_h = gdk_pixbuf_get_height (icon);
 
-	max_text_width = ((gdk_screen_width () * 3 / 4) 
+	view_w = GTK_WIDGET (viewer)->allocation.width;
+	view_h = GTK_WIDGET (viewer)->allocation.height;
+	if (view_w <= 1 || view_h <= 1) {
+		GdkScreen *screen = gtk_widget_get_screen (GTK_WIDGET (viewer));
+		GdkRectangle mon;
+		int mon_num = 0;
+		if (GTK_WIDGET (viewer)->window != NULL)
+			mon_num = gdk_screen_get_monitor_at_window (screen, GTK_WIDGET (viewer)->window);
+		gdk_screen_get_monitor_geometry (screen, mon_num, &mon);
+		view_w = mon.width;
+		view_h = mon.height;
+	}
+
+	max_text_width = ((view_w * 3 / 4) 
 			  - icon_w 
 			  - (X_PADDING * 3) 
 			  - (X_PADDING * 2));
@@ -346,11 +360,11 @@ show_comment_on_image (GThumbWindow *window,
 
 	bounds.width += (2 * X_PADDING) + (icon_w + X_PADDING);
 	bounds.height += 2 * Y_PADDING;
-	bounds.height = MIN (gdk_screen_height () - icon_h - (Y_PADDING * 2), 
+	bounds.height = MIN (view_h - icon_h - (Y_PADDING * 2), 
 			     bounds.height);
 
-	bounds.x = (gdk_screen_width () - bounds.width) / 2;
-	bounds.y = gdk_screen_height () - bounds.height - (Y_PADDING * 3);
+	bounds.x = (view_w - bounds.width) / 2;
+	bounds.y = view_h - bounds.height - (Y_PADDING * 3);
 	bounds.x = MAX (bounds.x, 0);
 	bounds.y = MAX (bounds.y, 0);
 
@@ -636,12 +650,12 @@ static gboolean
 hide_mouse_pointer_cb (gpointer data)
 {
         FullScreen *fullscreen = data;
-	int         x, y, w, h, px, py;
+	int         w, h, px, py;
 
 	gdk_window_get_pointer (popup_window->window, &px, &py, 0);
-	gdk_window_get_geometry (popup_window->window, &x, &y, &w, &h, NULL);
+	gdk_window_get_geometry (popup_window->window, NULL, NULL, &w, &h, NULL);
 
-	if ((px >= x) && (px <= x + w) && (py >= y) && (py <= y + h)) 
+	if ((px >= 0) && (px <= w) && (py >= 0) && (py <= h)) 
 		return TRUE;
 
 	gtk_widget_hide (popup_window);
@@ -679,6 +693,14 @@ fs_motion_notify_cb (GtkWidget      *widget,
 	if ((abs (last_px - px) > MOTION_THRESHOLD) 
 	    || (abs (last_py - py) > MOTION_THRESHOLD)) 
 		if (! GTK_WIDGET_VISIBLE (popup_window)) {
+			GdkScreen *screen = gtk_widget_get_screen (fullscreen->window);
+			if (fullscreen->window->window != NULL) {
+				GdkRectangle rect;
+				int mon = gdk_screen_get_monitor_at_window (screen, fullscreen->window->window);
+				gdk_screen_get_monitor_geometry (screen, mon, &rect);
+				gtk_window_set_screen (GTK_WINDOW (popup_window), screen);
+				gtk_window_move (GTK_WINDOW (popup_window), rect.x, rect.y);
+			}
 			gtk_widget_show (popup_window);
 			image_viewer_show_cursor (IMAGE_VIEWER (fullscreen->viewer));
 			if (! fullscreen->wm_state_fullscreen_support) 
@@ -1018,6 +1040,7 @@ void
 fullscreen_start (FullScreen   *fullscreen,
 		  GThumbWindow *window)
 {
+	GdkScreen   *screen;
 	int          monitor;
 	GdkRectangle rect;
 
@@ -1031,12 +1054,17 @@ fullscreen_start (FullScreen   *fullscreen,
 
 	current_fullscreen = fullscreen;
 
-	monitor = gdk_screen_get_monitor_at_window (gdk_screen_get_default (), GTK_WIDGET (window->app)->window);
-	gdk_screen_get_monitor_geometry (gdk_screen_get_default (), monitor, &rect);
+	screen = gtk_widget_get_screen (window->app);
+	monitor = gdk_screen_get_monitor_at_window (screen, GTK_WIDGET (window->app)->window);
+	gdk_screen_get_monitor_geometry (screen, monitor, &rect);
 	gtk_window_set_default_size (GTK_WINDOW (fullscreen->window), rect.width, rect.height);
 	gtk_window_move (GTK_WINDOW (fullscreen->window), rect.x, rect.y);
 	
-	gtk_window_set_screen (GTK_WINDOW (fullscreen->window), gtk_widget_get_screen (window->app));
+	gtk_window_set_screen (GTK_WINDOW (fullscreen->window), screen);
+	if (popup_window != NULL) {
+		gtk_window_set_screen (GTK_WINDOW (popup_window), screen);
+		gtk_window_move (GTK_WINDOW (popup_window), rect.x, rect.y);
+	}
 	gtk_window_present (GTK_WINDOW (fullscreen->window));
 
 	window->fullscreen = TRUE;

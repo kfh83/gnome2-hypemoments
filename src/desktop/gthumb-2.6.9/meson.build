@@ -47,13 +47,13 @@ libexif_dep = dependency('libexif', include_type: 'system')
 libgphoto2_dep = dependency('libgphoto2', required: false, include_type: 'system')
 m_dep = cc.find_library('m', required: false)
 
-gconf_dep = dependency('gconf-2.0')
-libgnome_dep = dependency('libgnome-2.0')
-libgnomeui_dep = dependency('libgnomeui-2.0')
-gnome_vfs_dep = dependency('gnome-vfs-2.0')
-gnome_vfs_module_dep = dependency('gnome-vfs-module-2.0')
-libgnomeprint_dep = dependency('libgnomeprint-2.2')
-libgnomeprintui_dep = dependency('libgnomeprintui-2.2')
+gconf_dep = dependency('gconf-2.0', include_type: 'system')
+libgnome_dep = dependency('libgnome-2.0', include_type: 'system')
+libgnomeui_dep = dependency('libgnomeui-2.0', include_type: 'system')
+gnome_vfs_dep = dependency('gnome-vfs-2.0', include_type: 'system')
+gnome_vfs_module_dep = dependency('gnome-vfs-module-2.0', include_type: 'system')
+libgnomeprint_dep = dependency('libgnomeprint-2.2', include_type: 'system')
+libgnomeprintui_dep = dependency('libgnomeprintui-2.2', include_type: 'system')
 
 gthumb_deps = [
 	glib_dep,

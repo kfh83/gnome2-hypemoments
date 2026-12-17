@@ -997,7 +997,7 @@ gdm_screen_init (GdmDisplay *display)
 		if G_UNLIKELY (screen_num <= 0)
 			gdm_fail ("Xinerama active, but <= 0 screens?");
 
-		if (screen_num <= GdmXineramaScreen)
+		if (GdmXineramaScreen < 0 || screen_num <= GdmXineramaScreen)
 			GdmXineramaScreen = 0;
 
 		display->screenx = xscreens[GdmXineramaScreen].x_org;

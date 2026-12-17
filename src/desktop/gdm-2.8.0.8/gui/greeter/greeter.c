@@ -1203,6 +1203,28 @@ gdm_event (GSignalInvocationHint *ihint,
         return TRUE;
 }
 
+static void
+on_screen_changed (GdkScreen *screen, gpointer data)
+{
+  gdm_wm_screen_init (GdmXineramaScreen);
+
+  if (canvas != NULL)
+    gnome_canvas_set_scroll_region (GNOME_CANVAS (canvas),
+				    0.0, 0.0,
+				    (double) gdm_wm_screen.width,
+				    (double) gdm_wm_screen.height);
+
+  if (window != NULL)
+    {
+      gtk_window_resize (GTK_WINDOW (window),
+			 gdm_wm_screen.width,
+			 gdm_wm_screen.height);
+      gtk_window_move (GTK_WINDOW (window),
+		       gdm_wm_screen.x,
+		       gdm_wm_screen.y);
+    }
+}
+
 int
 main (int argc, char *argv[])
 {
@@ -1256,6 +1278,10 @@ main (int argc, char *argv[])
   }
 
   gdm_wm_screen_init (GdmXineramaScreen);
+  g_signal_connect (gdk_screen_get_default (), "size-changed",
+		    G_CALLBACK (on_screen_changed), NULL);
+  g_signal_connect (gdk_screen_get_default (), "monitors-changed",
+		    G_CALLBACK (on_screen_changed), NULL);
   
   r = verify_gdm_version ();
   if (r != 0)

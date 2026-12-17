@@ -460,7 +460,7 @@ static gboolean
 window_state_event_cb (GtkWidget *window, GdkEventWindowState *event,
 		Totem *totem)
 {
-	if (event->changed_mask != GDK_WINDOW_STATE_FULLSCREEN) {
+	if (!(event->changed_mask & GDK_WINDOW_STATE_FULLSCREEN)) {
 		return FALSE;
 	}
 
@@ -2435,12 +2435,12 @@ static void
 update_fullscreen_size (Totem *totem)
 {
 	GdkScreen *screen;
+	int monitor = 0;
 
 	screen = gtk_window_get_screen (GTK_WINDOW (totem->win));
-	gdk_screen_get_monitor_geometry (screen,
-			gdk_screen_get_monitor_at_window
-			(screen, totem->win->window),
-			&totem->fullscreen_rect);
+	if (totem->win->window != NULL)
+		monitor = gdk_screen_get_monitor_at_window (screen, totem->win->window);
+	gdk_screen_get_monitor_geometry (screen, monitor, &totem->fullscreen_rect);
 }
 
 static gboolean
@@ -2473,7 +2473,7 @@ move_popups (Totem *totem)
 				totem->fullscreen_rect.x,
 				totem->fullscreen_rect.y);
 		gtk_window_move (GTK_WINDOW (totem->control_popup),
-				totem->fullscreen_rect.width - control_width,
+				totem->fullscreen_rect.x + totem->fullscreen_rect.width - control_width,
 				totem->fullscreen_rect.height + totem->fullscreen_rect.y - control_height);
 	} else {
 		gtk_window_move (GTK_WINDOW (totem->exit_popup),
@@ -3153,8 +3153,10 @@ totem_callback_connect (Totem *totem)
 			G_CALLBACK (window_state_event_cb), totem);
 
 	/* Screen size and Theme changes */
-	g_signal_connect (G_OBJECT (gdk_screen_get_default ()),
+	g_signal_connect (G_OBJECT (gtk_window_get_screen (GTK_WINDOW (totem->win))),
 			"size-changed", G_CALLBACK (size_changed_cb), totem);
+	g_signal_connect (G_OBJECT (gtk_window_get_screen (GTK_WINDOW (totem->win))),
+			"monitors-changed", G_CALLBACK (size_changed_cb), totem);
 	g_signal_connect (G_OBJECT (gtk_icon_theme_get_default ()),
 			"changed", G_CALLBACK (theme_changed_cb), totem);
 

@@ -608,9 +608,9 @@ set_screen_pos (GtkWidget *widget, int x, int y)
 
 	/* allow negative values, to be like standard X geometry ones */
 	if (x < 0)
-		x = gdm_wm_screen.width + x - width;
+		x = gdm_wm_screen.x + gdm_wm_screen.width + x - width;
 	if (y < 0)
-		y = gdm_wm_screen.height + y - height;
+		y = gdm_wm_screen.y + gdm_wm_screen.height + y - height;
 
 	if (x < gdm_wm_screen.x)
 		x = gdm_wm_screen.x;
@@ -3524,6 +3524,15 @@ gdm_reread_config (int sig, gpointer data)
 	return TRUE;
 }
 
+static void
+on_screen_changed (GdkScreen *screen, gpointer data)
+{
+	gdm_wm_screen_init (GdmXineramaScreen);
+	setup_background ();
+	if (login != NULL)
+		login_window_resize (TRUE /* force */);
+}
+
 int 
 main (int argc, char *argv[])
 {
@@ -3557,6 +3566,10 @@ main (int argc, char *argv[])
     setlocale (LC_ALL, "");
 
     gdm_wm_screen_init (GdmXineramaScreen);
+    g_signal_connect (gdk_screen_get_default (), "size-changed",
+		      G_CALLBACK (on_screen_changed), NULL);
+    g_signal_connect (gdk_screen_get_default (), "monitors-changed",
+		      G_CALLBACK (on_screen_changed), NULL);
 
     gdm_version = g_getenv ("GDM_VERSION");
     gdm_protocol_version = g_getenv ("GDM_GREETER_PROTOCOL_VERSION");
