@@ -9,6 +9,7 @@
 static XRRScreenSize sizes[] = { { 1024, 768, 0, 0 }, { 800, 600, 0, 0 }, { 640, 480, 0, 0 } };
 static short rates[] = { 60, 75 };
 static int chosen_size, chosen_rate;
+static int minor_version = 1;
 
 Bool
 XRRQueryExtension (Display *display, int *event_base, int *error_base)
@@ -20,7 +21,7 @@ Status
 XRRQueryVersion (Display *display, int *major, int *minor)
 {
 	*major = 1;
-	*minor = 6;
+	*minor = minor_version;
 	return 1;
 }
 
@@ -121,10 +122,21 @@ test_settings (void)
 	expect (2, 75);
 }
 
+/* From 1.2 on each monitor has its own mode, and setting one size for the whole screen would undo that. */
+static void
+test_monitors (void)
+{
+	set_screen ("default", "800x600", 75);
+	minor_version = 6;
+	expect (-1, -1);
+	minor_version = 1;
+}
+
 int
 main (int argc, char **argv)
 {
 	gtk_test_init (&argc, &argv, NULL);
 	g_test_add_func ("/screen/settings", test_settings);
+	g_test_add_func ("/screen/monitors", test_monitors);
 	return g_test_run ();
 }

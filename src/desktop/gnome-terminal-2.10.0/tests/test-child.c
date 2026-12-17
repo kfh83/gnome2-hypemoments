@@ -13,8 +13,8 @@ test_environment (void)
 	lines = g_strsplit (text, "\n", -1);
 	g_assert_cmpuint (g_strv_length (lines), >=, 5);
 	g_assert_cmpstr (lines[0], ==, "/usr/share");
-	g_assert_cmpstr (lines[1], ==, "gnome-terminal");
-	g_assert_cmpstr (lines[2], ==, "xterm");
+	g_assert_cmpstr (lines[1], ==, "truecolor");
+	g_assert_cmpstr (lines[2], ==, "xterm-256color");
 	g_assert_cmpstr (lines[3], ==, window);
 }
 

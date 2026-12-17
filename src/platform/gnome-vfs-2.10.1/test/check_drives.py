@@ -252,13 +252,13 @@ class DrivesTest(VfsTest):
 
 		self.assertEqual(events(1), [("ready",)])
 		self.service.send("add-stick")
-		self.assertEqual(sorted(events(2)), [("connected", "Photos-2005"), ("connected", UNNAMED)])
+		self.assertEqual(sorted(events(2)), [("connected", UNNAMED), ("connected", "Photos-2005")])
 		self.run_drive("mount", "Photos-2005")
 		self.assertEqual(events(1), [("mounted", "Photos-2005")])
 		self.run_drive("unmount", "Photos-2005")
 		self.assertEqual(events(1), [("unmounted", "Photos-2005")])
 		self.service.send("remove-stick")
-		self.assertEqual(sorted(events(2)), [("disconnected", "Photos-2005"), ("disconnected", UNNAMED)])
+		self.assertEqual(sorted(events(2)), [("disconnected", UNNAMED), ("disconnected", "Photos-2005")])
 
 
 if __name__ == "__main__":
