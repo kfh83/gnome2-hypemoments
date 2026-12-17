@@ -828,8 +828,11 @@ cb_show_details (GtkWidget *button,
 		dpi_spinner = WID ("dpi_spinner");
 
 		/* pick a sensible maximum dpi */
-		dpi = floor ((gdk_screen_width () / gdk_screen_width_mm () +
-			      gdk_screen_height () / gdk_screen_height_mm ()) * 25.4 / 2. + .5);
+		if (gdk_screen_width_mm () > 0 && gdk_screen_height_mm () > 0)
+			dpi = floor (((double) gdk_screen_width () / gdk_screen_width_mm () +
+				      (double) gdk_screen_height () / gdk_screen_height_mm ()) * 25.4 / 2. + .5);
+		else
+			dpi = 96;
 		if (dpi < 50)
 			 dpi = 50; /* be extra careful */
 		adjustment = gtk_spin_button_get_adjustment (GTK_SPIN_BUTTON (dpi_spinner));

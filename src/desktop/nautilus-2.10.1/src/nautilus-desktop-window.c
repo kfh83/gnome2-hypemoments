@@ -349,6 +349,8 @@ realize (GtkWidget *widget)
 
 	g_signal_connect (gtk_window_get_screen (GTK_WINDOW (window)), "size_changed",
 			  G_CALLBACK (nautilus_desktop_window_screen_size_changed), window);
+	g_signal_connect (gtk_window_get_screen (GTK_WINDOW (window)), "monitors-changed",
+			  G_CALLBACK (nautilus_desktop_window_screen_size_changed), window);
 }
 
 static void

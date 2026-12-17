@@ -32,8 +32,11 @@ gnome_wp_xml_resolve_background_xml (const gchar *xml_filename)
   gdouble best_score = G_MAXDOUBLE;
 
   if (gdk_screen_get_default () != NULL) {
-    screen_w = gdk_screen_get_width (gdk_screen_get_default ());
-    screen_h = gdk_screen_get_height (gdk_screen_get_default ());
+    GdkScreen *screen = gdk_screen_get_default ();
+    GdkRectangle monitor;
+    gdk_screen_get_monitor_geometry (screen, gdk_screen_get_primary_monitor (screen), &monitor);
+    screen_w = monitor.width;
+    screen_h = monitor.height;
     if (screen_h > 0)
       screen_ratio = (gdouble) screen_w / (gdouble) screen_h;
   }

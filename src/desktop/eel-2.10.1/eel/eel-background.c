@@ -154,8 +154,9 @@ struct EelBackgroundDetails {
 	gboolean is_desktop;
 	/* Desktop background swap */
 	gulong swap_timeout;
-	/* Desktop screen size watcher */
+	/* Desktop screen size / monitor watcher */
 	gulong screen_size_handler;
+	gulong monitors_changed_handler;
 	/* Can we use common pixmap for root window and desktop window */
 	gboolean use_common_pixmap;
 };
@@ -634,6 +635,14 @@ eel_background_ensure_image_scaled (EelBackground *background, int dest_width, i
 		reload_image = FALSE;
 		scaled_pixbuf = NULL;
 	
+		if (dest_width <= 0 || dest_height <= 0) {
+			background->details->image_rect_x = 0;
+			background->details->image_rect_y = 0;
+			background->details->image_rect_width = 0;
+			background->details->image_rect_height = 0;
+			return;
+		}
+
 		switch (background->details->image_placement) {
 		case EEL_BACKGROUND_TILED:
 		case EEL_BACKGROUND_CENTERED:
@@ -645,10 +654,12 @@ eel_background_ensure_image_scaled (EelBackground *background, int dest_width, i
 					reload_image = TRUE;
 				} else {
 					scaled_pixbuf = gdk_pixbuf_scale_simple (background->details->image, dest_width, dest_height, GDK_INTERP_BILINEAR);
-					g_object_unref (background->details->image);
-					background->details->image = scaled_pixbuf;
-					image_width = gdk_pixbuf_get_width (scaled_pixbuf);
-					image_height = gdk_pixbuf_get_height (scaled_pixbuf);
+					if (scaled_pixbuf != NULL) {
+						g_object_unref (background->details->image);
+						background->details->image = scaled_pixbuf;
+						image_width = gdk_pixbuf_get_width (scaled_pixbuf);
+						image_height = gdk_pixbuf_get_height (scaled_pixbuf);
+					}
 				}
 			}
 			break;
@@ -662,10 +673,12 @@ eel_background_ensure_image_scaled (EelBackground *background, int dest_width, i
 					reload_image = TRUE;
 				} else {
 					scaled_pixbuf = eel_gdk_pixbuf_scale_to_fit (background->details->image, dest_width, dest_height);
-					g_object_unref (background->details->image);
-					background->details->image = scaled_pixbuf;
-					image_width = gdk_pixbuf_get_width (scaled_pixbuf);
-					image_height = gdk_pixbuf_get_height (scaled_pixbuf);
+					if (scaled_pixbuf != NULL) {
+						g_object_unref (background->details->image);
+						background->details->image = scaled_pixbuf;
+						image_width = gdk_pixbuf_get_width (scaled_pixbuf);
+						image_height = gdk_pixbuf_get_height (scaled_pixbuf);
+					}
 				}
 			}
 			break;
@@ -795,6 +808,10 @@ make_root_pixmap (GdkScreen *screen, gint width, gint height)
 	GdkPixmap *gdk_pixmap;
 	int screen_num;
 
+	if (width <= 0 || height <= 0) {
+		return NULL;
+	}
+
 	screen_num = gdk_screen_get_number (screen);
 
 	gdk_flush ();
@@ -822,11 +839,84 @@ make_root_pixmap (GdkScreen *screen, gint width, gint height)
 
 	XCloseDisplay (display);
 
-	gdk_pixmap = gdk_pixmap_foreign_new (result);
-	gdk_drawable_set_colormap (GDK_DRAWABLE (gdk_pixmap),
-				   gdk_drawable_get_colormap (gdk_screen_get_root_window (screen)));
+	gdk_pixmap = gdk_pixmap_foreign_new_for_display (gdk_screen_get_display (screen), result);
+	if (gdk_pixmap != NULL) {
+		gdk_drawable_set_colormap (GDK_DRAWABLE (gdk_pixmap),
+					   gdk_drawable_get_colormap (gdk_screen_get_root_window (screen)));
+	}
 
 	return gdk_pixmap;
+}
+
+static void
+eel_background_draw_for_screen (EelBackground *background,
+				GdkScreen     *screen,
+				GdkDrawable   *drawable,
+				GdkGC         *gc,
+				int            entire_width,
+				int            entire_height,
+				int            pixmap_width,
+				int            pixmap_height)
+{
+	int n_monitors;
+
+	n_monitors = (screen != NULL) ? gdk_screen_get_n_monitors (screen) : 1;
+
+	if (background->details->is_desktop &&
+	    n_monitors > 1 &&
+	    background->details->image != NULL &&
+	    background->details->image_placement != EEL_BACKGROUND_TILED &&
+	    pixmap_width == entire_width &&
+	    pixmap_height == entire_height) {
+		GdkPixbuf *orig_image;
+		int i;
+
+		/* Fill dead zones with solid background color first. */
+		gdk_gc_set_rgb_fg_color (gc, &background->details->background_color);
+		gdk_draw_rectangle (drawable, gc, TRUE, 0, 0, pixmap_width, pixmap_height);
+
+		orig_image = g_object_ref (background->details->image);
+		if (gdk_pixbuf_get_width (orig_image) != background->details->image_width_unscaled ||
+		    gdk_pixbuf_get_height (orig_image) != background->details->image_height_unscaled) {
+			/* Trigger reload of unscaled source; render solid/gradient meanwhile. */
+			g_object_unref (orig_image);
+			eel_background_pre_draw (background, entire_width, entire_height);
+			eel_background_draw (background, drawable, gc,
+					     0, 0, 0, 0,
+					     pixmap_width, pixmap_height);
+			return;
+		}
+
+		for (i = 0; i < n_monitors; ++i) {
+			GdkRectangle mon;
+
+			gdk_screen_get_monitor_geometry (screen, i, &mon);
+			if (mon.width <= 0 || mon.height <= 0)
+				continue;
+
+			if (background->details->image != NULL)
+				g_object_unref (background->details->image);
+			background->details->image = g_object_ref (orig_image);
+
+			eel_background_pre_draw (background, mon.width, mon.height);
+			eel_background_draw (background, drawable, gc,
+					     0, 0,
+					     mon.x, mon.y,
+					     mon.width, mon.height);
+		}
+
+		/* Keep the unscaled source image so subsequent monitor resizes
+		 * don't force an async reload flash. */
+		if (background->details->image != NULL)
+			g_object_unref (background->details->image);
+		background->details->image = orig_image;
+		return;
+	}
+
+	eel_background_pre_draw (background, entire_width, entire_height);
+	eel_background_draw (background, drawable, gc,
+			     0, 0, 0, 0,
+			     pixmap_width, pixmap_height);
 }
 
 /* Set the root pixmap, and properties pointing to it. We
@@ -947,22 +1037,25 @@ eel_background_ensure_realized (EelBackground *background, GdkWindow *window,
 
 	changed = FALSE;
 	if (get_pixmap_size (background, entire_width, entire_height,
-			      &pixmap_width, &pixmap_height, &background->details->background_changes_with_size)) {
+			      &pixmap_width, &pixmap_height, &background->details->background_changes_with_size) &&
+	    pixmap_width > 0 && pixmap_height > 0) {
+		GdkScreen *screen = gdk_drawable_get_screen (window);
 		
 		if (background->details->is_desktop && background->details->use_common_pixmap) {
-			pixmap = make_root_pixmap (gdk_drawable_get_screen(window), pixmap_width, pixmap_height);
+			pixmap = make_root_pixmap (screen, pixmap_width, pixmap_height);
                 } else {                    
 			pixmap = gdk_pixmap_new (window, pixmap_width, pixmap_height, -1);
                 }
 		
-		gc = gdk_gc_new (pixmap);
-		eel_background_pre_draw (background,  entire_width, entire_height);
-		eel_background_draw (background, pixmap, gc,
-				     0, 0, 0, 0,
-				     pixmap_width, pixmap_height);
-		g_object_unref (gc);
-		background->details->background_pixmap = pixmap;
-		changed = TRUE;
+		if (pixmap != NULL) {
+			gc = gdk_gc_new (pixmap);
+			eel_background_draw_for_screen (background, screen, pixmap, gc,
+							entire_width, entire_height,
+							pixmap_width, pixmap_height);
+			g_object_unref (gc);
+			background->details->background_pixmap = pixmap;
+			changed = TRUE;
+		}
 	}
 
 	background->details->background_entire_width = entire_width;
@@ -1745,16 +1838,19 @@ eel_background_set_up_widget (EelBackground *background, GtkWidget *widget)
 			}
 		} else {
 			if (get_pixmap_size (background, window_width, window_height,
-				      &pixmap_width, &pixmap_height, &background->details->background_changes_with_size)) {
+				      &pixmap_width, &pixmap_height, &background->details->background_changes_with_size) &&
+			    pixmap_width > 0 && pixmap_height > 0) {
+				GdkScreen *root_screen = gdk_drawable_get_screen (window);
 
-      				root_pixmap = make_root_pixmap (gdk_drawable_get_screen(window), pixmap_width, pixmap_height);		
+      				root_pixmap = make_root_pixmap (root_screen, pixmap_width, pixmap_height);
 
-				gc = gdk_gc_new (root_pixmap);
-				eel_background_pre_draw (background,  window_width, window_height);
-				eel_background_draw (background, root_pixmap, gc,
-						     0, 0, 0, 0,
-						     pixmap_width, pixmap_height);
-				g_object_unref (gc);
+				if (root_pixmap != NULL) {
+					gc = gdk_gc_new (root_pixmap);
+					eel_background_draw_for_screen (background, root_screen, root_pixmap, gc,
+									window_width, window_height,
+									pixmap_width, pixmap_height);
+					g_object_unref (gc);
+				}
 			}
 		}	
 		
@@ -1815,9 +1911,16 @@ widget_realized_setup (GtkWidget *widget, gpointer data)
 		        g_signal_handler_disconnect (screen,
 				                     background->details->screen_size_handler);
 		}
+		if (background->details->monitors_changed_handler > 0) {
+		        g_signal_handler_disconnect (screen,
+				                     background->details->monitors_changed_handler);
+		}
 	
 		background->details->screen_size_handler = 
 			g_signal_connect (screen, "size_changed",
+            				  G_CALLBACK (screen_size_changed), background);
+		background->details->monitors_changed_handler = 
+			g_signal_connect (screen, "monitors-changed",
             				  G_CALLBACK (screen_size_changed), background);
 
 		root_window = gdk_screen_get_root_window(screen);			
@@ -1853,6 +1956,11 @@ widget_unrealize_cb (GtkWidget *widget, gpointer data)
 		        g_signal_handler_disconnect (gtk_widget_get_screen (GTK_WIDGET (widget)),
 				                     background->details->screen_size_handler);
 			background->details->screen_size_handler = 0;
+	}
+	if (background->details->monitors_changed_handler > 0) {
+		        g_signal_handler_disconnect (gtk_widget_get_screen (GTK_WIDGET (widget)),
+				                     background->details->monitors_changed_handler);
+			background->details->monitors_changed_handler = 0;
 	}
 	background->details->use_common_pixmap = FALSE;
 }

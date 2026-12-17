@@ -385,7 +385,9 @@ nautilus_window_zoom_to_default (NautilusWindow *window)
 static guint
 get_max_forced_height (GdkScreen *screen)
 {
-	return (gdk_screen_get_height (screen) * 90) / 100;
+	GdkRectangle monitor;
+	gdk_screen_get_monitor_geometry (screen, gdk_screen_get_primary_monitor (screen), &monitor);
+	return (monitor.height * 90) / 100;
 }
 
 /* Code should never force the window wider than this size.
@@ -394,7 +396,9 @@ get_max_forced_height (GdkScreen *screen)
 static guint
 get_max_forced_width (GdkScreen *screen)
 {
-	return (gdk_screen_get_width (screen) * 90) / 100;
+	GdkRectangle monitor;
+	gdk_screen_get_monitor_geometry (screen, gdk_screen_get_primary_monitor (screen), &monitor);
+	return (monitor.width * 90) / 100;
 }
 
 /* This must be called when construction of NautilusWindow is finished,

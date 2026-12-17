@@ -284,23 +284,20 @@ icon_set_position (NautilusIcon *icon,
 	}
 
 	if (nautilus_icon_container_get_is_fixed_size (container)) {
-		/*  FIXME: This should be:
-		    
-		container_x = GTK_WIDGET (container)->allocation.x;
-		container_y = GTK_WIDGET (container)->allocation.y;
-		container_width = GTK_WIDGET (container)->allocation.width;
-		container_height = GTK_WIDGET (container)->allocation.height;
+		GdkScreen *screen;
 
-		But for some reason the widget allocation is sometimes not done
-		at startup, and the allocation is then only 45x60. which is
-		really bad.
+		screen = gtk_widget_has_screen (GTK_WIDGET (container))
+			? gtk_widget_get_screen (GTK_WIDGET (container))
+			: gdk_screen_get_default ();
 
-		For now, we have a cheesy workaround:
-		*/
 		container_x = 0;
 		container_y = 0;
-		container_width = gdk_screen_width ();
-		container_height = gdk_screen_height ();
+		container_width = MAX (1, gdk_screen_get_width (screen)
+				       - container->details->left_margin
+				       - container->details->right_margin);
+		container_height = MAX (1, gdk_screen_get_height (screen)
+					- container->details->top_margin
+					- container->details->bottom_margin);
 		pixels_per_unit = EEL_CANVAS (container)->pixels_per_unit;
 		/* Clip the position of the icon within our desktop bounds */
 		left = container_x / pixels_per_unit;
@@ -322,7 +319,41 @@ icon_set_position (NautilusIcon *icon,
 		}
 		if (y < top) {
 			y = top;
-		}		
+		}
+
+		/* Ensure icon does not fall inside a non-rectangular dead zone. */
+		if (screen != NULL && gdk_screen_get_n_monitors (screen) > 1) {
+			int root_x = (int) (x * pixels_per_unit) + container->details->left_margin;
+			int root_y = (int) (y * pixels_per_unit) + container->details->top_margin;
+			int n_monitors = gdk_screen_get_n_monitors (screen);
+			int m;
+			gboolean on_monitor = FALSE;
+
+			for (m = 0; m < n_monitors; ++m) {
+				GdkRectangle mon;
+				gdk_screen_get_monitor_geometry (screen, m, &mon);
+				if (root_x >= mon.x && root_x < mon.x + mon.width &&
+				    root_y >= mon.y && root_y < mon.y + mon.height) {
+					on_monitor = TRUE;
+					break;
+				}
+			}
+
+			if (!on_monitor) {
+				GdkRectangle pri;
+				int pri_idx = gdk_screen_get_primary_monitor (screen);
+				double pri_left, pri_top, pri_right, pri_bottom;
+
+				gdk_screen_get_monitor_geometry (screen, pri_idx, &pri);
+				pri_left = MAX (left, (pri.x - container->details->left_margin) / pixels_per_unit);
+				pri_top = MAX (top, (pri.y - container->details->top_margin) / pixels_per_unit);
+				pri_right = MIN (right, (pri.x + pri.width - container->details->left_margin) / pixels_per_unit);
+				pri_bottom = MIN (bottom, (pri.y + pri.height - container->details->top_margin) / pixels_per_unit);
+
+				x = CLAMP (x, pri_left, MAX (pri_left, pri_right - DESKTOP_ICON_SAFETY_PAD));
+				y = CLAMP (y, pri_top, MAX (pri_top, pri_bottom - DESKTOP_ICON_SAFETY_PAD));
+			}
+		}
 	}
 
 	if (icon->x == ICON_UNPOSITIONED_VALUE) {
@@ -1201,6 +1232,47 @@ placement_grid_new (NautilusIconContainer *container, gboolean tight)
 	
 	for (i = 0; i < num_columns; i++) {
 		grid->icon_grid[i] = grid->grid_memory + (i * num_rows);
+	}
+
+	/* On fixed-size desktop containers with multiple monitors, mark cells
+	 * falling outside all active monitors (non-rectangular dead zones) as
+	 * occupied so auto-placement never puts icons off-screen. */
+	if (nautilus_icon_container_get_is_fixed_size (container) &&
+	    gtk_widget_has_screen (GTK_WIDGET (container))) {
+		GdkScreen *screen = gtk_widget_get_screen (GTK_WIDGET (container));
+		int n_monitors = gdk_screen_get_n_monitors (screen);
+
+		if (n_monitors > 1) {
+			GdkRectangle *mons = g_new (GdkRectangle, n_monitors);
+			double ppu = EEL_CANVAS (container)->pixels_per_unit;
+			int col, row, m;
+
+			for (m = 0; m < n_monitors; ++m)
+				gdk_screen_get_monitor_geometry (screen, m, &mons[m]);
+
+			for (col = 0; col < num_columns; ++col) {
+				int cx = (int) ((col * SNAP_SIZE_X + SNAP_SIZE_X / 2) * ppu)
+					+ container->details->left_margin;
+				for (row = 0; row < num_rows; ++row) {
+					int cy = (int) ((row * SNAP_SIZE_Y + SNAP_SIZE_Y / 2) * ppu)
+						+ container->details->top_margin;
+					gboolean visible = FALSE;
+
+					for (m = 0; m < n_monitors; ++m) {
+						if (cx >= mons[m].x && cx < mons[m].x + mons[m].width &&
+						    cy >= mons[m].y && cy < mons[m].y + mons[m].height) {
+							visible = TRUE;
+							break;
+						}
+					}
+
+					if (!visible)
+						grid->icon_grid[col][row] = 1;
+				}
+			}
+
+			g_free (mons);
+		}
 	}
 	
 	return grid;
@@ -3068,7 +3140,8 @@ size_allocate (GtkWidget *widget,
 
 	need_layout_redone = !container->details->has_been_allocated;
 
-	if (allocation->width != widget->allocation.width) {
+	if (allocation->width != widget->allocation.width ||
+	    allocation->height != widget->allocation.height) {
 		need_layout_redone = TRUE;
 	}
 

@@ -177,12 +177,16 @@ GdkPixbuf * gnome_wp_item_get_thumbnail (GnomeWPItem * item,
   sw = sh = bw = bh = pw = ph = tw = th = 0;
 
   /*
-     Get the size of the screen and calculate our aspect ratio divisor
-     We do this, so that images are thumbnailed as they would look on
-     the screen in reality
+     Get the size of the primary monitor and calculate our aspect ratio divisor
+     so thumbnails match a single monitor instead of stretching across all monitors
   */
-  sw = gdk_screen_get_width (gdk_screen_get_default ());
-  sh = gdk_screen_get_height (gdk_screen_get_default ());
+  {
+    GdkScreen *screen = gdk_screen_get_default ();
+    GdkRectangle monitor;
+    gdk_screen_get_monitor_geometry (screen, gdk_screen_get_primary_monitor (screen), &monitor);
+    sw = monitor.width;
+    sh = monitor.height;
+  }
   ratio = (gdouble) sw / (gdouble) LIST_IMAGE_WIDTH;
   bw = sw / ratio;
   bh = sh / ratio;

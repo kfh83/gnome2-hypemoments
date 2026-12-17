@@ -327,16 +327,22 @@ fm_desktop_icon_view_handle_middle_click (NautilusIconContainer *icon_container,
 	gdk_pointer_ungrab (GDK_CURRENT_TIME);
 	gdk_keyboard_ungrab (GDK_CURRENT_TIME);
 
+	GdkScreen *screen;
+	GdkWindow *root_window;
+
 	/* Stop the event because we don't want anyone else dealing with it. */	
 	gdk_flush ();
 	g_signal_stop_emission_by_name (icon_container, "middle_click");
 
+	screen = gtk_widget_get_screen (GTK_WIDGET (icon_container));
+	root_window = gdk_screen_get_root_window (screen);
+
 	/* build an X event to represent the middle click. */
 	x_event.type = ButtonPress;
 	x_event.send_event = True;
-	x_event.display = GDK_DISPLAY ();
-	x_event.window = GDK_ROOT_WINDOW ();
-	x_event.root = GDK_ROOT_WINDOW ();
+	x_event.display = GDK_DISPLAY_XDISPLAY (gdk_screen_get_display (screen));
+	x_event.window = GDK_WINDOW_XWINDOW (root_window);
+	x_event.root = GDK_WINDOW_XWINDOW (root_window);
 	x_event.subwindow = 0;
 	x_event.time = event->time;
 	x_event.x = event->x;
@@ -348,14 +354,30 @@ fm_desktop_icon_view_handle_middle_click (NautilusIconContainer *icon_container,
 	x_event.same_screen = True;
 	
 	/* Send it to the root window, the window manager will handle it. */
-	XSendEvent (GDK_DISPLAY (), GDK_ROOT_WINDOW (), True,
+	XSendEvent (x_event.display, x_event.root, True,
 		    ButtonPressMask, (XEvent *) &x_event);
+}
+
+static void
+desktop_screen_changed_callback (GdkScreen         *screen,
+				 FMDesktopIconView *desktop_icon_view)
+{
+	if (desktop_icon_view->details->root_window != NULL) {
+		net_workarea_changed (desktop_icon_view, desktop_icon_view->details->root_window);
+	}
 }
 
 static void
 unrealized_callback (GtkWidget *widget, FMDesktopIconView *desktop_icon_view)
 {
+	GdkScreen *screen;
+
 	g_return_if_fail (desktop_icon_view->details->root_window != NULL);
+
+	screen = gtk_widget_get_screen (widget);
+	g_signal_handlers_disconnect_by_func (screen,
+					      G_CALLBACK (desktop_screen_changed_callback),
+					      desktop_icon_view);
 
 	/* Remove the property filter */
 	gdk_window_remove_filter (desktop_icon_view->details->root_window,
@@ -400,6 +422,11 @@ realized_callback (GtkWidget *widget, FMDesktopIconView *desktop_icon_view)
 	gdk_window_add_filter (root_window,
 			       desktop_icon_view_property_filter,
 			       desktop_icon_view);
+
+	g_signal_connect (screen, "size-changed",
+			  G_CALLBACK (desktop_screen_changed_callback), desktop_icon_view);
+	g_signal_connect (screen, "monitors-changed",
+			  G_CALLBACK (desktop_screen_changed_callback), desktop_icon_view);
 }
 
 static NautilusZoomLevel

@@ -109,7 +109,8 @@ struct _BGApplierPrivate
 						* render the background */
 	GdkScreen          *screen;            /* Screen on which to render
 						* the background */
-	guint               size_changed_cb_id; /* Signal connection id. */
+	guint               size_changed_cb_id;     /* Signal connection id. */
+	guint               monitors_changed_cb_id; /* Signal connection id. */
 };
 
 static GObjectClass *parent_class;
@@ -237,6 +238,7 @@ bg_applier_init (GTypeInstance *instance, gpointer g_class)
 	bg_applier->p->root_window       = gdk_screen_get_root_window (bg_applier->p->screen);
 
 	bg_applier->p->size_changed_cb_id = 0;
+	bg_applier->p->monitors_changed_cb_id = 0;
 }
 
 static void
@@ -319,6 +321,9 @@ bg_applier_set_prop (GObject *object, guint prop_id, const GValue *value, GParam
 			if (bg_applier->p->size_changed_cb_id == 0)
 				bg_applier->p->size_changed_cb_id = g_signal_connect (bg_applier->p->screen, "size_changed",
 										      G_CALLBACK (size_changed_cb), bg_applier);
+			if (bg_applier->p->monitors_changed_cb_id == 0)
+				bg_applier->p->monitors_changed_cb_id = g_signal_connect (bg_applier->p->screen, "monitors-changed",
+											  G_CALLBACK (size_changed_cb), bg_applier);
 			break;
 
 		case BG_APPLIER_PREVIEW:
@@ -326,6 +331,10 @@ bg_applier_set_prop (GObject *object, guint prop_id, const GValue *value, GParam
 				g_signal_handler_disconnect (bg_applier->p->screen,
 							     bg_applier->p->size_changed_cb_id);
 			bg_applier->p->size_changed_cb_id = 0;
+			if (bg_applier->p->monitors_changed_cb_id)
+				g_signal_handler_disconnect (bg_applier->p->screen,
+							     bg_applier->p->monitors_changed_cb_id);
+			bg_applier->p->monitors_changed_cb_id = 0;
 			bg_applier->p->render_geom.x = MONITOR_CONTENTS_X;
 			bg_applier->p->render_geom.y = MONITOR_CONTENTS_Y;
 			
@@ -359,12 +368,17 @@ bg_applier_set_prop (GObject *object, guint prop_id, const GValue *value, GParam
 			if (bg_applier->p->size_changed_cb_id)
 				g_signal_handler_disconnect (bg_applier->p->screen,
 							     bg_applier->p->size_changed_cb_id);
+			if (bg_applier->p->monitors_changed_cb_id)
+				g_signal_handler_disconnect (bg_applier->p->screen,
+							     bg_applier->p->monitors_changed_cb_id);
 			bg_applier->p->screen            = g_value_get_object (value);
 			bg_applier->p->root_window       = gdk_screen_get_root_window (bg_applier->p->screen);
 			bg_applier->p->render_geom.width = gdk_screen_get_width (bg_applier->p->screen);
 			bg_applier->p->render_geom.height = gdk_screen_get_height (bg_applier->p->screen);
 			bg_applier->p->size_changed_cb_id = g_signal_connect (bg_applier->p->screen, "size_changed",
 									      G_CALLBACK (size_changed_cb), bg_applier);
+			bg_applier->p->monitors_changed_cb_id = g_signal_connect (bg_applier->p->screen, "monitors-changed",
+										  G_CALLBACK (size_changed_cb), bg_applier);
 		}
 		break;
 		
@@ -423,6 +437,16 @@ bg_applier_dispose (GObject *object)
 		g_signal_handler_disconnect (bg_applier->p->screen,
 					     bg_applier->p->size_changed_cb_id);
 	bg_applier->p->size_changed_cb_id = 0;
+
+	if (bg_applier->p->monitors_changed_cb_id)
+		g_signal_handler_disconnect (bg_applier->p->screen,
+					     bg_applier->p->monitors_changed_cb_id);
+	bg_applier->p->monitors_changed_cb_id = 0;
+
+	if (bg_applier->p->type == BG_APPLIER_ROOT && bg_applier->p->pixmap != NULL) {
+		g_object_unref (bg_applier->p->pixmap);
+		bg_applier->p->pixmap = NULL;
+	}
 
 	parent_class->dispose (object);
 }
@@ -956,7 +980,57 @@ render_wallpaper (BGApplier *bg_applier, const BGPreferences *prefs)
 			alpha = 255;
 		}
 
-		if (prefs->wallpaper_type == WPTYPE_TILED)
+		if (bg_applier->p->type == BG_APPLIER_ROOT &&
+		    prefs->wallpaper_type != WPTYPE_TILED &&
+		    gdk_screen_get_n_monitors (bg_applier->p->screen) > 1 &&
+		    bg_applier->p->render_geom.width > 0 &&
+		    bg_applier->p->render_geom.height > 0) {
+			int n_monitors = gdk_screen_get_n_monitors (bg_applier->p->screen);
+			int i;
+
+			if (bg_applier->p->pixbuf == NULL) {
+				guint32 fill_pixel =
+					(((guint32) (prefs->color1->red >> 8)) << 24) |
+					(((guint32) (prefs->color1->green >> 8)) << 16) |
+					(((guint32) (prefs->color1->blue >> 8)) << 8) |
+					0xffu;
+
+				bg_applier->p->pixbuf = gdk_pixbuf_new (GDK_COLORSPACE_RGB, FALSE, 8,
+									bg_applier->p->render_geom.width,
+									bg_applier->p->render_geom.height);
+				if (bg_applier->p->pixbuf != NULL) {
+					gdk_pixbuf_fill (bg_applier->p->pixbuf, fill_pixel);
+					bg_applier->p->pixbuf_render_geom = bg_applier->p->render_geom;
+				}
+			}
+
+			if (bg_applier->p->pixbuf != NULL) {
+				for (i = 0; i < n_monitors; ++i) {
+					GdkRectangle mon, mon_field, m_dest = { 0, }, m_src = { 0, };
+
+					gdk_screen_get_monitor_geometry (bg_applier->p->screen, i, &mon);
+					if (mon.width <= 0 || mon.height <= 0)
+						continue;
+
+					mon_field.x = 0;
+					mon_field.y = 0;
+					mon_field.width = mon.width;
+					mon_field.height = mon.height;
+
+					get_geometry (prefs->wallpaper_type,
+						      bg_applier->p->wallpaper_pixbuf,
+						      &mon_field, &mon_field,
+						      &m_dest, &m_src);
+					m_dest.x += mon.x;
+					m_dest.y += mon.y;
+
+					bg_applier->p->pixbuf = place_pixbuf (bg_applier->p->pixbuf,
+									      bg_applier->p->wallpaper_pixbuf,
+									      &m_dest, &m_src,
+									      alpha, prefs->color1);
+				}
+			}
+		} else if (prefs->wallpaper_type == WPTYPE_TILED)
 			bg_applier->p->pixbuf = tile_pixbuf (bg_applier->p->pixbuf,
 							  prescaled_pixbuf,
 							  &(bg_applier->p->render_geom),
@@ -1095,6 +1169,11 @@ create_pixmap (BGApplier *bg_applier, const BGPreferences *prefs)
 		} else {
 			width = bg_applier->p->render_geom.width;
 			height = bg_applier->p->render_geom.height;
+		}
+
+		if (bg_applier->p->pixmap != NULL) {
+			g_object_unref (bg_applier->p->pixmap);
+			bg_applier->p->pixmap = NULL;
 		}
 
 		bg_applier->p->pixmap = make_root_pixmap (bg_applier->p->screen, width, height);
@@ -1501,7 +1580,25 @@ need_root_pixmap_p (const BGApplier *bg_applier, const BGPreferences *prefs)
 {
 	if (bg_applier->p->pixmap == NULL)
 		return TRUE;
-	else if (prefs->wallpaper_enabled == FALSE && prefs->gradient_enabled == FALSE)
+
+	if (bg_applier->p->type == BG_APPLIER_ROOT) {
+		gint pw = 0, ph = 0;
+		gint expected_w, expected_h;
+
+		if (prefs->gradient_enabled && !prefs->wallpaper_enabled) {
+			expected_w = bg_applier->p->grad_geom.x;
+			expected_h = bg_applier->p->grad_geom.y;
+		} else {
+			expected_w = bg_applier->p->render_geom.width;
+			expected_h = bg_applier->p->render_geom.height;
+		}
+
+		gdk_drawable_get_size (GDK_DRAWABLE (bg_applier->p->pixmap), &pw, &ph);
+		if (pw != expected_w || ph != expected_h)
+			return TRUE;
+	}
+
+	if (prefs->wallpaper_enabled == FALSE && prefs->gradient_enabled == FALSE)
 		return FALSE;
 	else if (bg_applier->p->last_prefs == NULL)
 		return TRUE;
@@ -1582,11 +1679,14 @@ make_root_pixmap (GdkScreen *screen, gint width, gint height)
 	GdkPixmap *gdk_pixmap;
 	int screen_num;
 
+	if (width <= 0 || height <= 0)
+		return NULL;
+
 	screen_num = gdk_screen_get_number (screen);
 
 	gdk_flush ();
 
-	display_name = DisplayString (GDK_DISPLAY_XDISPLAY (gdk_display_get_default ()));
+	display_name = DisplayString (GDK_DISPLAY_XDISPLAY (gdk_screen_get_display (screen)));
 
 	display = XOpenDisplay (display_name);
 
@@ -1605,9 +1705,10 @@ make_root_pixmap (GdkScreen *screen, gint width, gint height)
 
 	XCloseDisplay (display);
 
-	gdk_pixmap = gdk_pixmap_foreign_new (result);
-	gdk_drawable_set_colormap (GDK_DRAWABLE (gdk_pixmap),
-				   gdk_drawable_get_colormap (gdk_screen_get_root_window (screen)));
+	gdk_pixmap = gdk_pixmap_foreign_new_for_display (gdk_screen_get_display (screen), result);
+	if (gdk_pixmap != NULL)
+		gdk_drawable_set_colormap (GDK_DRAWABLE (gdk_pixmap),
+					   gdk_drawable_get_colormap (gdk_screen_get_root_window (screen)));
 
 	return gdk_pixmap;
 }
@@ -1642,7 +1743,7 @@ set_root_pixmap (GdkPixmap *pixmap, GdkScreen *screen)
 	else
 		pixmap_id = 0;
 
-	display = GDK_DISPLAY_XDISPLAY (gdk_display_get_default ());
+	display = GDK_DISPLAY_XDISPLAY (gdk_screen_get_display (screen));
 
 	XGrabServer (display);
 
@@ -1658,9 +1759,12 @@ set_root_pixmap (GdkPixmap *pixmap, GdkScreen *screen)
 
 			old_pixmap = *((Pixmap *) data_esetroot);
 
-			if (pixmap != NULL && old_pixmap != pixmap_id)
+			if (pixmap != NULL && old_pixmap != pixmap_id) {
+				gdk_error_trap_push ();
 				XKillClient (display, old_pixmap);
-			else if (pixmap == NULL)
+				gdk_flush ();
+				gdk_error_trap_pop ();
+			} else if (pixmap == NULL)
 				pixmap_id = old_pixmap;
 		}
 
