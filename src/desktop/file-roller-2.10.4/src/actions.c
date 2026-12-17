@@ -95,9 +95,9 @@ typedef struct {
 
 /* these arrays need to increase in size if new types are introduced */
 
-static FileTypeDescription write_type_desc[18]; 
-static char * save_mime_type[19];
-static char *open_mime_type[24];
+static FileTypeDescription write_type_desc[24]; 
+static char * save_mime_type[28];
+static char *open_mime_type[34];
 
 
 void 
@@ -198,6 +198,20 @@ get_supported_archive_types (void)
                 oi++;
         }
 
+	if (is_program_in_path ("xz")) {
+		save_mime_type[si] = g_strdup("application/x-xz");
+		si++;
+		open_mime_type[oi] = g_strdup("application/x-xz");
+		oi++;
+	}
+
+	if (is_program_in_path ("zstd")) {
+		save_mime_type[si] = g_strdup("application/zstd");
+		si++;
+		open_mime_type[oi] = g_strdup("application/zstd");
+		oi++;
+	}
+
 	if (is_program_in_path ("rar")) {
                 write_type_desc[wi].name = g_strdup(N_("Rar (.rar)"));
 		write_type_desc[wi].ext = g_strdup(".rar");
@@ -256,6 +270,26 @@ get_supported_archive_types (void)
 			oi++;
                 }
 
+		if (is_program_in_path ("xz")) {
+			write_type_desc[wi].name = g_strdup(N_("Tar compressed with xz (.tar.xz)"));
+			write_type_desc[wi].ext = g_strdup(".tar.xz");
+			wi++;
+			save_mime_type[si] = g_strdup("application/x-xz-compressed-tar");
+			si++;
+			open_mime_type[oi] = g_strdup("application/x-xz-compressed-tar");
+			oi++;
+		}
+
+		if (is_program_in_path ("zstd")) {
+			write_type_desc[wi].name = g_strdup(N_("Tar compressed with zstd (.tar.zst)"));
+			write_type_desc[wi].ext = g_strdup(".tar.zst");
+			wi++;
+			save_mime_type[si] = g_strdup("application/x-zstd-compressed-tar");
+			si++;
+			open_mime_type[oi] = g_strdup("application/x-zstd-compressed-tar");
+			oi++;
+		}
+
 		if (is_program_in_path ("compress")) {
                         write_type_desc[wi].name = g_strdup(N_("Tar compressed with compress (.tar.Z)"));
                         write_type_desc[wi].ext = g_strdup(".tar.Z");
@@ -300,7 +334,7 @@ get_supported_archive_types (void)
 
 	if (is_program_in_path ("zoo")) {
                 write_type_desc[wi].name = g_strdup(N_("Zoo (.zoo)"));
-		write_type_desc[wi].ext = g_strdup(".7z");
+		write_type_desc[wi].ext = g_strdup(".zoo");
                 wi++;
 		save_mime_type[si] = g_strdup("application/x-zoo");
 		si++;
@@ -308,21 +342,16 @@ get_supported_archive_types (void)
 		oi++;
         }
 
-	if (is_program_in_path ("7za")) {
-                write_type_desc[wi].name = g_strdup(N_("7-Zip (.7z)"));
-		write_type_desc[wi].ext = g_strdup(".zoo");
-                wi++;
-		save_mime_type[si] = g_strdup("application/x-7zip");
-		si++;
-		open_mime_type[oi] = g_strdup("application/x-7zip");
-		oi++;	
-
-        } else if (is_program_in_path ("7z")) {
+	if (is_program_in_path ("7za") || is_program_in_path ("7z")) {
 		write_type_desc[wi].name = g_strdup(N_("7-Zip (.7z)"));
 		write_type_desc[wi].ext = g_strdup(".7z");
 		wi++;
+		save_mime_type[si] = g_strdup("application/x-7z-compressed");
+		si++;
 		save_mime_type[si] = g_strdup("application/x-7zip");
 		si++;
+		open_mime_type[oi] = g_strdup("application/x-7z-compressed");
+		oi++;
 		open_mime_type[oi] = g_strdup("application/x-7zip");
 		oi++;
 	}

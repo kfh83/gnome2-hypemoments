@@ -93,3 +93,33 @@ application/x-7zip
 	short_list_application_ids_for_novice_user_level=file-roller
 	short_list_application_ids_for_intermediate_user_level=file-roller
 	short_list_application_ids_for_advanced_user_level=file-roller
+
+application/x-7z-compressed
+	icon_filename=gnome-compressed
+	short_list_application_ids_for_novice_user_level=file-roller
+	short_list_application_ids_for_intermediate_user_level=file-roller
+	short_list_application_ids_for_advanced_user_level=file-roller
+
+application/x-xz-compressed-tar
+	icon_filename=gnome-compressed
+	short_list_application_ids_for_novice_user_level=file-roller
+	short_list_application_ids_for_intermediate_user_level=file-roller
+	short_list_application_ids_for_advanced_user_level=file-roller
+
+application/x-xz
+	icon_filename=gnome-compressed
+	short_list_application_ids_for_novice_user_level=file-roller
+	short_list_application_ids_for_intermediate_user_level=file-roller
+	short_list_application_ids_for_advanced_user_level=file-roller
+
+application/x-zstd-compressed-tar
+	icon_filename=gnome-compressed
+	short_list_application_ids_for_novice_user_level=file-roller
+	short_list_application_ids_for_intermediate_user_level=file-roller
+	short_list_application_ids_for_advanced_user_level=file-roller
+
+application/zstd
+	icon_filename=gnome-compressed
+	short_list_application_ids_for_novice_user_level=file-roller
+	short_list_application_ids_for_intermediate_user_level=file-roller
+	short_list_application_ids_for_advanced_user_level=file-roller

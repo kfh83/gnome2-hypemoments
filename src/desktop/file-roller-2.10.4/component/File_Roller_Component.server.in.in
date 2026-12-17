@@ -15,7 +15,13 @@
 		<item value="application/x-tar"/>
 		<item value="application/x-compressed-tar"/>
 		<item value="application/x-bzip-compressed-tar"/>
+		<item value="application/x-xz-compressed-tar"/>
+		<item value="application/x-zstd-compressed-tar"/>
 		<item value="application/x-lzop-compressed-tar"/>
+		<item value="application/x-7z-compressed"/>
+		<item value="application/x-7zip"/>
+		<item value="application/x-xz"/>
+		<item value="application/zstd"/>
 		<item value="application/zip"/>
 		<item value="application/x-arj"/>
 		<item value="application/x-zip"/>

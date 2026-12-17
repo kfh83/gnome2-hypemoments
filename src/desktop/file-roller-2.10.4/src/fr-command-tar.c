@@ -207,6 +207,16 @@ add_compress_arg (FRCommand *comm)
 		fr_process_add_arg (comm->process, 
 				    "--use-compress-program=lzop");
 		break;
+
+	case FR_COMPRESS_PROGRAM_XZ:
+		fr_process_add_arg (comm->process,
+				    "--use-compress-program=xz");
+		break;
+
+	case FR_COMPRESS_PROGRAM_ZSTD:
+		fr_process_add_arg (comm->process,
+				    "--use-compress-program=zstd");
+		break;
 	}
 }
 
@@ -521,6 +531,49 @@ fr_command_tar_recompress (FRCommand     *comm,
 
 		new_name = g_strconcat (c_tar->uncomp_filename, ".lzo", NULL);
 		break;
+
+	case FR_COMPRESS_PROGRAM_XZ:
+		fr_process_begin_command (comm->process, "xz");
+		fr_process_set_sticky (comm->process, TRUE);
+		fr_process_set_begin_func (comm->process, begin_func__recompress, comm);
+		switch (compression) {
+		case FR_COMPRESSION_VERY_FAST:
+			fr_process_add_arg (comm->process, "-1"); break;
+		case FR_COMPRESSION_FAST:
+			fr_process_add_arg (comm->process, "-3"); break;
+		case FR_COMPRESSION_NORMAL:
+			fr_process_add_arg (comm->process, "-6"); break;
+		case FR_COMPRESSION_MAXIMUM:
+			fr_process_add_arg (comm->process, "-9"); break;
+		}
+		fr_process_add_arg (comm->process, "-f");
+		fr_process_add_arg (comm->process, c_tar->uncomp_filename);
+		fr_process_end_command (comm->process);
+
+		new_name = g_strconcat (c_tar->uncomp_filename, ".xz", NULL);
+		break;
+
+	case FR_COMPRESS_PROGRAM_ZSTD:
+		fr_process_begin_command (comm->process, "zstd");
+		fr_process_set_sticky (comm->process, TRUE);
+		fr_process_set_begin_func (comm->process, begin_func__recompress, comm);
+		switch (compression) {
+		case FR_COMPRESSION_VERY_FAST:
+			fr_process_add_arg (comm->process, "-1"); break;
+		case FR_COMPRESSION_FAST:
+			fr_process_add_arg (comm->process, "-3"); break;
+		case FR_COMPRESSION_NORMAL:
+			fr_process_add_arg (comm->process, "-9"); break;
+		case FR_COMPRESSION_MAXIMUM:
+			fr_process_add_arg (comm->process, "-19"); break;
+		}
+		fr_process_add_arg (comm->process, "-f");
+		fr_process_add_arg (comm->process, "--rm");
+		fr_process_add_arg (comm->process, c_tar->uncomp_filename);
+		fr_process_end_command (comm->process);
+
+		new_name = g_strconcat (c_tar->uncomp_filename, ".zst", NULL);
+		break;
 	}
 
 	if (c_tar->name_modified) {
@@ -607,6 +660,27 @@ get_uncompressed_name (FRCommandTar *c_tar,
 			new_name[l - 2] = 'a';
 			new_name[l - 1] = 'r';
 		} else if (file_extension_is (e_filename, ".tar.lzo")) 
+			new_name[l - 4] = 0;
+		break;
+
+	case FR_COMPRESS_PROGRAM_XZ:
+		/* X.txz    -->  X.tar
+		 * X.tar.xz -->  X.tar */
+		if (file_extension_is (e_filename, ".txz")) {
+			new_name[l - 2] = 'a';
+			new_name[l - 1] = 'r';
+		} else if (file_extension_is (e_filename, ".tar.xz"))
+			new_name[l - 3] = 0;
+		break;
+
+	case FR_COMPRESS_PROGRAM_ZSTD:
+		/* X.tzst    -->  X.tar
+		 * X.tar.zst -->  X.tar */
+		if (file_extension_is (e_filename, ".tzst")) {
+			new_name[l - 3] = 'a';
+			new_name[l - 2] = 'r';
+			new_name[l - 1] = 0;
+		} else if (file_extension_is (e_filename, ".tar.zst"))
 			new_name[l - 4] = 0;
 		break;
 	}
@@ -732,6 +806,29 @@ fr_command_tar_uncompress (FRCommand *comm)
 			fr_process_set_begin_func (comm->process, begin_func__uncompress, comm);
 			fr_process_add_arg (comm->process, "-dfU");
 			fr_process_add_arg (comm->process, "--no-stdin");
+			fr_process_add_arg (comm->process, tmp_name);
+			fr_process_end_command (comm->process);
+		}
+		break;
+
+	case FR_COMPRESS_PROGRAM_XZ:
+		if (path_is_file (comm->filename)) {
+			fr_process_begin_command (comm->process, "xz");
+			fr_process_set_begin_func (comm->process, begin_func__uncompress, comm);
+			fr_process_add_arg (comm->process, "-f");
+			fr_process_add_arg (comm->process, "-d");
+			fr_process_add_arg (comm->process, tmp_name);
+			fr_process_end_command (comm->process);
+		}
+		break;
+
+	case FR_COMPRESS_PROGRAM_ZSTD:
+		if (path_is_file (comm->filename)) {
+			fr_process_begin_command (comm->process, "zstd");
+			fr_process_set_begin_func (comm->process, begin_func__uncompress, comm);
+			fr_process_add_arg (comm->process, "-f");
+			fr_process_add_arg (comm->process, "-d");
+			fr_process_add_arg (comm->process, "--rm");
 			fr_process_add_arg (comm->process, tmp_name);
 			fr_process_end_command (comm->process);
 		}
@@ -895,6 +992,16 @@ fr_command_tar_new (FRProcess         *process,
 
         if ((prog == FR_COMPRESS_PROGRAM_LZOP) &&
             (!is_program_in_path("lzop"))) {
+                return NULL;
+        }
+
+        if ((prog == FR_COMPRESS_PROGRAM_XZ) &&
+            (!is_program_in_path("xz"))) {
+                return NULL;
+        }
+
+        if ((prog == FR_COMPRESS_PROGRAM_ZSTD) &&
+            (!is_program_in_path("zstd"))) {
                 return NULL;
         }
 

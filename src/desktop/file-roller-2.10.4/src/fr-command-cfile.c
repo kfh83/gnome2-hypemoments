@@ -284,6 +284,23 @@ fr_command_cfile_add (FRCommand     *comm,
 		fr_process_add_arg (comm->process, filename);
 		fr_process_end_command (comm->process);
 		break;
+
+	case FR_COMPRESS_PROGRAM_XZ:
+		fr_process_begin_command (comm->process, "xz");
+		fr_process_set_working_dir (comm->process, temp_dir);
+		fr_process_add_arg (comm->process, "-f");
+		fr_process_add_arg (comm->process, filename);
+		fr_process_end_command (comm->process);
+		break;
+
+	case FR_COMPRESS_PROGRAM_ZSTD:
+		fr_process_begin_command (comm->process, "zstd");
+		fr_process_set_working_dir (comm->process, temp_dir);
+		fr_process_add_arg (comm->process, "-f");
+		fr_process_add_arg (comm->process, "--rm");
+		fr_process_add_arg (comm->process, filename);
+		fr_process_end_command (comm->process);
+		break;
 	}
 
       	/* copy compressed file to the dest dir */
@@ -397,6 +414,23 @@ fr_command_cfile_extract (FRCommand  *comm,
 		fr_process_add_arg (comm->process, "-d");
 		fr_process_add_arg (comm->process, "-fU");
 		fr_process_add_arg (comm->process, "--no-stdin");
+		fr_process_add_arg (comm->process, temp_file);
+		fr_process_end_command (comm->process);
+		break;
+
+	case FR_COMPRESS_PROGRAM_XZ:
+		fr_process_begin_command (comm->process, "xz");
+		fr_process_add_arg (comm->process, "-f");
+		fr_process_add_arg (comm->process, "-d");
+		fr_process_add_arg (comm->process, temp_file);
+		fr_process_end_command (comm->process);
+		break;
+
+	case FR_COMPRESS_PROGRAM_ZSTD:
+		fr_process_begin_command (comm->process, "zstd");
+		fr_process_add_arg (comm->process, "-f");
+		fr_process_add_arg (comm->process, "-d");
+		fr_process_add_arg (comm->process, "--rm");
 		fr_process_add_arg (comm->process, temp_file);
 		fr_process_end_command (comm->process);
 		break;
@@ -548,6 +582,16 @@ fr_command_cfile_new (FRProcess         *process,
 
 	if ((prog == FR_COMPRESS_PROGRAM_LZOP) &&
 	    (!is_program_in_path("lzop"))) {
+		return NULL;
+	}
+
+	if ((prog == FR_COMPRESS_PROGRAM_XZ) &&
+	    (!is_program_in_path("xz"))) {
+		return NULL;
+	}
+
+	if ((prog == FR_COMPRESS_PROGRAM_ZSTD) &&
+	    (!is_program_in_path("zstd"))) {
 		return NULL;
 	}
 

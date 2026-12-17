@@ -24,16 +24,16 @@ add_project_arguments(
 	language: 'c',
 )
 
-glib_dep = dependency('glib-2.0', version: '>= 2.6.0')
-gthread_dep = dependency('gthread-2.0')
+glib_dep = dependency('glib-2.0', version: '>= 2.6.0', include_type: 'system')
+gthread_dep = dependency('gthread-2.0', include_type: 'system')
 gtk_dep = dependency('gtk+-2.0', version: '>= 2.6.0', include_type: 'system')
-libgnome_dep = dependency('libgnome-2.0', version: '>= 2.6.0')
-libgnomeui_dep = dependency('libgnomeui-2.0', version: '>= 2.6.0')
-gnome_vfs_dep = dependency('gnome-vfs-2.0', version: '>= 2.9.0')
-gnome_vfs_module_dep = dependency('gnome-vfs-module-2.0')
-libglade_dep = dependency('libglade-2.0', version: '>= 2.4.0')
-bonobo_activation_dep = dependency('bonobo-activation-2.0', version: '>= 1.0.0')
-nautilus_ext_dep = dependency('libnautilus-extension', version: '>= 2.9.0')
+libgnome_dep = dependency('libgnome-2.0', version: '>= 2.6.0', include_type: 'system')
+libgnomeui_dep = dependency('libgnomeui-2.0', version: '>= 2.6.0', include_type: 'system')
+gnome_vfs_dep = dependency('gnome-vfs-2.0', version: '>= 2.9.0', include_type: 'system')
+gnome_vfs_module_dep = dependency('gnome-vfs-module-2.0', include_type: 'system')
+libglade_dep = dependency('libglade-2.0', version: '>= 2.4.0', include_type: 'system')
+bonobo_activation_dep = dependency('bonobo-activation-2.0', version: '>= 1.0.0', include_type: 'system')
+nautilus_ext_dep = dependency('libnautilus-extension', version: '>= 2.9.0', include_type: 'system')
 
 fr_deps = [
 	glib_dep,

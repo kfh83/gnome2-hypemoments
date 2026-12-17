@@ -268,6 +268,14 @@ create_command_from_mime_type (FRArchive  *archive,
 		archive->command = fr_command_tar_new (archive->process, 
 						       filename, 
 						       FR_COMPRESS_PROGRAM_BZIP2);
+	} else if (is_mime_type (mime_type, "application/x-xz-compressed-tar")) {
+		archive->command = fr_command_tar_new (archive->process,
+						       filename,
+						       FR_COMPRESS_PROGRAM_XZ);
+	} else if (is_mime_type (mime_type, "application/x-zstd-compressed-tar")) {
+		archive->command = fr_command_tar_new (archive->process,
+						       filename,
+						       FR_COMPRESS_PROGRAM_ZSTD);
 	} else if (is_mime_type (mime_type, "application/zip") ||
 		   is_mime_type (mime_type, "application/x-zip")) {
 		archive->command = fr_command_zip_new (archive->process, 
@@ -294,7 +302,8 @@ create_command_from_mime_type (FRArchive  *archive,
 		   is_mime_type (mime_type, "application/x-ar")) {
 		archive->command = fr_command_ar_new (archive->process, 
 						      filename);
-	} else if (is_mime_type (mime_type, "application/x-7zip")) {
+	} else if (is_mime_type (mime_type, "application/x-7zip") ||
+		   is_mime_type (mime_type, "application/x-7z-compressed")) {
 		archive->command = fr_command_7z_new (archive->process,
 						      filename);
 	} else 
@@ -423,6 +432,22 @@ create_command_from_filename (FRArchive  *archive,
 						       FR_COMPRESS_PROGRAM_LZOP);
 		return (archive->command != NULL);
 	} 
+
+	if (file_extension_is (filename, ".tar.xz")
+	    || file_extension_is (filename, ".txz")) {
+		archive->command = fr_command_tar_new (archive->process,
+						       filename,
+						       FR_COMPRESS_PROGRAM_XZ);
+		return (archive->command != NULL);
+	}
+
+	if (file_extension_is (filename, ".tar.zst")
+	    || file_extension_is (filename, ".tzst")) {
+		archive->command = fr_command_tar_new (archive->process,
+						       filename,
+						       FR_COMPRESS_PROGRAM_ZSTD);
+		return (archive->command != NULL);
+	} 
 	
 	if (file_extension_is (filename, ".tar")) {
 		archive->command = fr_command_tar_new (archive->process, 
@@ -501,6 +526,18 @@ create_command_from_filename (FRArchive  *archive,
 
 		if (file_extension_is (filename, ".lzo")) {
 			archive->command = fr_command_cfile_new (archive->process, filename, FR_COMPRESS_PROGRAM_LZOP);
+			archive->is_compressed_file = TRUE;
+			return (archive->command != NULL);
+		} 
+
+		if (file_extension_is (filename, ".xz")) {
+			archive->command = fr_command_cfile_new (archive->process, filename, FR_COMPRESS_PROGRAM_XZ);
+			archive->is_compressed_file = TRUE;
+			return (archive->command != NULL);
+		}
+
+		if (file_extension_is (filename, ".zst")) {
+			archive->command = fr_command_cfile_new (archive->process, filename, FR_COMPRESS_PROGRAM_ZSTD);
 			archive->is_compressed_file = TRUE;
 			return (archive->command != NULL);
 		} 
@@ -1812,6 +1849,7 @@ fr_archive_utils__get_file_name_ext (const char *filename)
 {
 	static char * ext[] = {
 		".7z",
+		".7z",
 		".ar",
 		".arj",
 		".bin",
@@ -1827,17 +1865,23 @@ fr_archive_utils__get_file_name_ext (const char *filename)
 		".rar",
 		".rpm",
 		".sit",
+		".xz",
+		".zst",
 		".tar", 
 		".tar.bz", 
 		".tar.bz2", 
 		".tar.gz", 
 		".tar.lzo",
+		".tar.xz",
+		".tar.zst",
 		".tar.Z", 
 		".taz", 
 		".tbz",
 		".tbz2",
 		".tgz", 
 		".tzo",
+		".txz",
+		".tzst",
 		".war",
 		".z", 
 		".zip",
