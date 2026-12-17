@@ -56,25 +56,25 @@ serverdir = libdir / 'bonobo/servers'
 schemadir = sysconfdir / 'gconf/schemas'
 desktopdir = datadir / 'applications'
 
-glib_dep = dependency('glib-2.0')
-gobject_dep = dependency('gobject-2.0')
-gmodule_dep = dependency('gmodule-2.0')
-pango_dep = dependency('pango')
-gtk_dep = dependency('gtk+-2.0')
-libxml_dep = dependency('libxml-2.0')
-libxslt_dep = dependency('libxslt')
-libgnome_dep = dependency('libgnome-2.0')
-libgnomeui_dep = dependency('libgnomeui-2.0')
-libglade_dep = dependency('libglade-2.0')
-bonobo_activation_dep = dependency('bonobo-activation-2.0')
-libbonobo_dep = dependency('libbonobo-2.0')
-orbit_dep = dependency('ORBit-2.0')
-gnome_vfs_dep = dependency('gnome-vfs-2.0')
-gnome_vfs_module_dep = dependency('gnome-vfs-module-2.0')
-gconf_dep = dependency('gconf-2.0')
-gnome_desktop_dep = dependency('gnome-desktop-2.0')
-sn_dep = dependency('libstartup-notification-1.0', required: false)
-x11_dep = dependency('x11')
+glib_dep = dependency('glib-2.0', include_type: 'system')
+gobject_dep = dependency('gobject-2.0', include_type: 'system')
+gmodule_dep = dependency('gmodule-2.0', include_type: 'system')
+pango_dep = dependency('pango', include_type: 'system')
+gtk_dep = dependency('gtk+-2.0', include_type: 'system')
+libxml_dep = dependency('libxml-2.0', include_type: 'system')
+libxslt_dep = dependency('libxslt', include_type: 'system')
+libgnome_dep = dependency('libgnome-2.0', include_type: 'system')
+libgnomeui_dep = dependency('libgnomeui-2.0', include_type: 'system')
+libglade_dep = dependency('libglade-2.0', include_type: 'system')
+bonobo_activation_dep = dependency('bonobo-activation-2.0', include_type: 'system')
+libbonobo_dep = dependency('libbonobo-2.0', include_type: 'system')
+orbit_dep = dependency('ORBit-2.0', include_type: 'system')
+gnome_vfs_dep = dependency('gnome-vfs-2.0', include_type: 'system')
+gnome_vfs_module_dep = dependency('gnome-vfs-module-2.0', include_type: 'system')
+gconf_dep = dependency('gconf-2.0', include_type: 'system')
+gnome_desktop_dep = dependency('gnome-desktop-2.0', include_type: 'system')
+sn_dep = dependency('libstartup-notification-1.0', required: false, include_type: 'system')
+x11_dep = dependency('x11', include_type: 'system')
 m_dep = cc.find_library('m', required: false)
 
 mozilla_xpcom_dep = dependency('mozilla-xpcom')
@@ -164,6 +164,51 @@ subdir('po')
 subdir('tests')
 
 install_man('doc/epiphany.1')
+
+ephy_public_headers = [
+	ephy_lib_type_builtins_h,
+	ephy_embed_type_builtins_h,
+	ephy_type_builtins_h,
+	ephy_bookmarks_type_builtins_h,
+]
+foreach h : lib_inst_h
+	ephy_public_headers += files('lib' / h)
+endforeach
+foreach h : embed_inst_h
+	ephy_public_headers += files('embed' / h)
+endforeach
+foreach h : src_inst_h
+	ephy_public_headers += files('src' / h)
+endforeach
+ephy_public_headers += files('src/bookmarks/ephy-bookmarks.h')
+
+ephy_staged_incdir = meson.current_build_dir() / 'staged-headers'
+ephy_staged_headers = custom_target('epiphany-staged-headers',
+	input: ephy_public_headers,
+	output: 'epiphany-headers.stamp',
+	command: [
+		python3, '-c',
+		'import os, shutil, sys; out_dir = sys.argv[1]; stamp = sys.argv[2]; os.makedirs(out_dir, exist_ok=True); [shutil.copy2(f, os.path.join(out_dir, os.path.basename(f))) for f in sys.argv[3:]]; open(stamp, "w").close()',
+		ephy_staged_incdir / 'epiphany',
+		'@OUTPUT@',
+		'@INPUT@',
+	],
+)
+
+epiphany_dep = declare_dependency(
+	sources: [ephy_staged_headers],
+	compile_args: ['-isystem', ephy_staged_incdir],
+	dependencies: [
+		gtk_dep, libxml_dep, libgnomeui_dep, bonobo_activation_dep,
+		orbit_dep, libglade_dep, gnome_vfs_dep, gnome_vfs_module_dep, gconf_dep,
+	],
+	version: meson.project_version(),
+	variables: {
+		'extensionsdir': extensionsdir,
+		'loaderdir': loaderdir,
+	},
+)
+meson.override_dependency('epiphany-' + epiphany_major, epiphany_dep)
 
 pkgconfig.generate(
 	filebase: 'epiphany-' + epiphany_major,

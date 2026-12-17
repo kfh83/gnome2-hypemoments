@@ -41,14 +41,15 @@ ephy_lib_type_builtins_c = custom_target('ephy-lib-type-builtins.c',
 	capture: true,
 )
 
-install_headers(
+lib_inst_h = [
 	'ephy-dialog.h',
 	'ephy-loader.h',
 	'ephy-node.h',
 	'ephy-node-db.h',
 	'ephy-state.h',
-	install_dir: headerdir,
-)
+]
+
+install_headers(lib_inst_h, install_dir: headerdir)
 
 libephymisc = static_library('ephymisc',
 	[
