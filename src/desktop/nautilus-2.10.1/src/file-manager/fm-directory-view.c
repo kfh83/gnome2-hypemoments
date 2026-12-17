@@ -260,11 +260,13 @@ typedef struct {
 
 enum {
 	GNOME_COPIED_FILES,
+	URI_LIST,
 	UTF8_STRING
 };
 
 static const GtkTargetEntry clipboard_targets[] = {
 	{ "x-special/gnome-copied-files", 0, GNOME_COPIED_FILES },
+	{ "text/uri-list", 0, URI_LIST },
 	{ "UTF8_STRING", 0, UTF8_STRING }
 };
 
@@ -5128,6 +5130,22 @@ get_clipboard_callback (GtkClipboard     *clipboard,
 {
 	ClipboardInfo *clipboard_info = user_data_or_owner;
 	char *str;
+
+	if (info == URI_LIST) {
+		GList *l;
+		char **uris;
+		int i = 0;
+
+		uris = g_new (char *, g_list_length (clipboard_info->file_uris) + 1);
+		for (l = clipboard_info->file_uris; l != NULL; l = l->next) {
+			uris[i++] = l->data;
+		}
+		uris[i] = NULL;
+
+		gtk_selection_data_set_uris (selection_data, uris);
+		g_free (uris);
+		return;
+	}
 
 	str = convert_file_list_to_string (clipboard_info->file_uris,
 					   info == UTF8_STRING,

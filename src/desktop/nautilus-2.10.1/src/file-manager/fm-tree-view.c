@@ -120,11 +120,15 @@ typedef struct {
 static GdkAtom copied_files_atom;
 
 enum {
-	GNOME_COPIED_FILES
+	GNOME_COPIED_FILES,
+	URI_LIST,
+	UTF8_STRING
 };
 
 static const GtkTargetEntry clipboard_targets[] = {
 	{ "x-special/gnome-copied-files", 0, GNOME_COPIED_FILES },
+	{ "text/uri-list", 0, URI_LIST },
+	{ "UTF8_STRING", 0, UTF8_STRING }
 };
 
 static void  fm_tree_view_iface_init        (NautilusSidebarIface         *iface);
@@ -838,7 +842,38 @@ get_clipboard_callback (GtkClipboard	 *clipboard,
 			gpointer	  user_data_or_owner)
 {
 	char *str = user_data_or_owner;
-	
+	char *newline;
+
+	if (info == URI_LIST) {
+		newline = strchr (str, '\n');
+		if (newline != NULL && newline[1] != '\0') {
+			char *uris[2];
+			uris[0] = newline + 1;
+			uris[1] = NULL;
+			gtk_selection_data_set_uris (selection_data, uris);
+		}
+		return;
+	}
+
+	if (info == UTF8_STRING) {
+		char *text;
+
+		newline = strchr (str, '\n');
+		if (newline != NULL && newline[1] != '\0') {
+			text = eel_format_uri_for_display (newline + 1);
+			if (text == NULL) {
+				text = g_strdup (newline + 1);
+			}
+			gtk_selection_data_set (selection_data,
+						selection_data->target,
+						8,
+						(const guchar *) text,
+						strlen (text));
+			g_free (text);
+		}
+		return;
+	}
+
 	gtk_selection_data_set (selection_data,
 				copied_files_atom,
 				8,
