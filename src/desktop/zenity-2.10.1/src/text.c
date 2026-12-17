@@ -146,6 +146,9 @@ zenity_text (ZenityData *data, ZenityTextData *text_data)
   else
     gtk_window_set_default_size (GTK_WINDOW (dialog), 300, 400); 
 
+  zenity_util_set_button_label (glade_xml_get_widget (glade_dialog, "zenity_text_close_button"),
+                                data->ok_label);
+  zenity_util_setup_dialog_options (dialog, data);
   zenity_util_show_dialog (dialog);
 
   if (glade_dialog)

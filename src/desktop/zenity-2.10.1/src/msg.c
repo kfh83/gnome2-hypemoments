@@ -33,30 +33,43 @@ zenity_msg (ZenityData *data, ZenityMsgData *msg_data)
   GladeXML *glade_dialog;
   GtkWidget *dialog;
   GtkWidget *text;
+  GtkWidget *image = NULL;
+  GtkWidget *ok_button = NULL;
+  GtkWidget *cancel_button = NULL;
 
   switch (msg_data->mode) {
     case ZENITY_MSG_WARNING:
       glade_dialog = zenity_util_load_glade_file ("zenity_warning_dialog");
       dialog = glade_xml_get_widget (glade_dialog, "zenity_warning_dialog");
       text = glade_xml_get_widget (glade_dialog, "zenity_warning_text");
+      image = glade_xml_get_widget (glade_dialog, "image1");
+      ok_button = glade_xml_get_widget (glade_dialog, "zenity_warning_ok_button");
+      cancel_button = glade_xml_get_widget (glade_dialog, "zenity_warning_cancel_button");
       break;
 
     case ZENITY_MSG_QUESTION:
       glade_dialog = zenity_util_load_glade_file ("zenity_question_dialog");
       dialog = glade_xml_get_widget (glade_dialog, "zenity_question_dialog");
       text = glade_xml_get_widget (glade_dialog, "zenity_question_text");
+      image = glade_xml_get_widget (glade_dialog, "image2");
+      ok_button = glade_xml_get_widget (glade_dialog, "zenity_question_ok_button");
+      cancel_button = glade_xml_get_widget (glade_dialog, "zenity_question_cancel_button");
       break;
 
     case ZENITY_MSG_ERROR:
       glade_dialog = zenity_util_load_glade_file ("zenity_error_dialog");
       dialog = glade_xml_get_widget (glade_dialog, "zenity_error_dialog");
       text = glade_xml_get_widget (glade_dialog, "zenity_error_text");
+      image = glade_xml_get_widget (glade_dialog, "image3");
+      ok_button = glade_xml_get_widget (glade_dialog, "zenity_error_ok_button");
       break;
 
     case ZENITY_MSG_INFO:
       glade_dialog = zenity_util_load_glade_file ("zenity_info_dialog");
       dialog= glade_xml_get_widget (glade_dialog, "zenity_info_dialog");
       text = glade_xml_get_widget (glade_dialog, "zenity_info_text");
+      image = glade_xml_get_widget (glade_dialog, "image3");
+      ok_button = glade_xml_get_widget (glade_dialog, "zenity_info_ok_button");
       break;
 		
     default:
@@ -83,21 +96,44 @@ zenity_msg (ZenityData *data, ZenityMsgData *msg_data)
   if (data->dialog_title)
     gtk_window_set_title (GTK_WINDOW (dialog), data->dialog_title);
 
+  zenity_util_set_button_label (ok_button, data->ok_label);
+  zenity_util_set_button_label (cancel_button, data->cancel_label);
+
+  if (msg_data->mode == ZENITY_MSG_QUESTION && msg_data->default_cancel && cancel_button != NULL) {
+    gtk_dialog_set_default_response (GTK_DIALOG (dialog), GTK_RESPONSE_CANCEL);
+    gtk_widget_grab_focus (cancel_button);
+  }
+
+  if (msg_data->icon_name != NULL && image != NULL) {
+    if (g_file_test (msg_data->icon_name, G_FILE_TEST_EXISTS))
+      gtk_image_set_from_file (GTK_IMAGE (image), msg_data->icon_name);
+    else
+      gtk_image_set_from_icon_name (GTK_IMAGE (image), msg_data->icon_name, GTK_ICON_SIZE_DIALOG);
+  }
+
   switch (msg_data->mode) {
     case ZENITY_MSG_WARNING:
-      zenity_util_set_window_icon_from_stock (dialog, data->window_icon, GTK_STOCK_DIALOG_WARNING);
+      zenity_util_set_window_icon_from_stock (dialog,
+                                              data->window_icon ? data->window_icon : msg_data->icon_name,
+                                              GTK_STOCK_DIALOG_WARNING);
       break;
 
     case ZENITY_MSG_QUESTION:
-      zenity_util_set_window_icon_from_stock (dialog, data->window_icon, GTK_STOCK_DIALOG_QUESTION);
+      zenity_util_set_window_icon_from_stock (dialog,
+                                              data->window_icon ? data->window_icon : msg_data->icon_name,
+                                              GTK_STOCK_DIALOG_QUESTION);
       break;
       
     case ZENITY_MSG_ERROR:
-      zenity_util_set_window_icon_from_stock (dialog, data->window_icon, GTK_STOCK_DIALOG_ERROR);
+      zenity_util_set_window_icon_from_stock (dialog,
+                                              data->window_icon ? data->window_icon : msg_data->icon_name,
+                                              GTK_STOCK_DIALOG_ERROR);
       break;
       
     case ZENITY_MSG_INFO:
-      zenity_util_set_window_icon_from_stock (dialog, data->window_icon, GTK_STOCK_DIALOG_INFO);
+      zenity_util_set_window_icon_from_stock (dialog,
+                                              data->window_icon ? data->window_icon : msg_data->icon_name,
+                                              GTK_STOCK_DIALOG_INFO);
       break;
   
     default:
@@ -107,9 +143,20 @@ zenity_msg (ZenityData *data, ZenityMsgData *msg_data)
   if (data->width > -1 || data->height > -1)
     gtk_window_set_default_size (GTK_WINDOW (dialog), data->width, data->height);
         
-  if (msg_data->dialog_text)
-    gtk_label_set_markup (GTK_LABEL (text), msg_data->dialog_text);
+  if (msg_data->no_wrap)
+    gtk_label_set_line_wrap (GTK_LABEL (text), FALSE);
 
+  if (msg_data->ellipsize)
+    gtk_label_set_ellipsize (GTK_LABEL (text), PANGO_ELLIPSIZE_END);
+
+  if (msg_data->dialog_text) {
+    if (msg_data->no_markup)
+      gtk_label_set_text (GTK_LABEL (text), msg_data->dialog_text);
+    else
+      gtk_label_set_markup (GTK_LABEL (text), msg_data->dialog_text);
+  }
+
+  zenity_util_setup_dialog_options (dialog, data);
   zenity_util_show_dialog (dialog);
   gtk_main ();
 }

@@ -66,6 +66,11 @@ zenity_entry (ZenityData *data, ZenityEntryData *entry_data)
 
   entry = glade_xml_get_widget (glade_dialog, "zenity_entry_input");
 	
+  zenity_util_set_button_label (glade_xml_get_widget (glade_dialog, "zenity_entry_ok_button"),
+                                data->ok_label);
+  zenity_util_set_button_label (glade_xml_get_widget (glade_dialog, "zenity_entry_cancel_button"),
+                                data->cancel_label);
+
   if (glade_dialog)
     g_object_unref (glade_dialog);
 
@@ -77,6 +82,7 @@ zenity_entry (ZenityData *data, ZenityEntryData *entry_data)
 
   gtk_label_set_mnemonic_widget (GTK_LABEL (text), entry);
 
+  zenity_util_setup_dialog_options (dialog, data);
   zenity_util_show_dialog (dialog);
   gtk_main ();
 }

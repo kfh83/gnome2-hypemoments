@@ -70,6 +70,11 @@ zenity_calendar (ZenityData *data, ZenityCalendarData *cal_data)
 
   calendar = glade_xml_get_widget (glade_dialog, "zenity_calendar");
 	
+  zenity_util_set_button_label (glade_xml_get_widget (glade_dialog, "zenity_calendar_ok_button"),
+                                data->ok_label);
+  zenity_util_set_button_label (glade_xml_get_widget (glade_dialog, "zenity_calendar_cancel_button"),
+                                data->cancel_label);
+
   if (glade_dialog)
     g_object_unref (glade_dialog);
 
@@ -79,6 +84,7 @@ zenity_calendar (ZenityData *data, ZenityCalendarData *cal_data)
     gtk_calendar_select_day (GTK_CALENDAR (calendar), cal_data->day);
 
   gtk_label_set_mnemonic_widget (GTK_LABEL (text), calendar);
+  zenity_util_setup_dialog_options (dialog, data);
   zenity_util_show_dialog (dialog);
   gtk_main ();
 }

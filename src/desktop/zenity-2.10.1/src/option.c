@@ -28,9 +28,18 @@
 /* General Options */
 gchar   *zenity_general_dialog_title;
 gchar   *zenity_general_window_icon;
+gchar   *zenity_general_ok_button;
+gchar   *zenity_general_cancel_button;
+gboolean zenity_general_modal;
+int      zenity_general_timeout_delay;
+gchar   *zenity_general_attach;
 int      zenity_general_width;
 int      zenity_general_height;
 gchar   *zenity_general_dialog_text;
+gchar   *zenity_general_icon_name;
+gboolean zenity_general_no_wrap;
+gboolean zenity_general_no_markup;
+gboolean zenity_general_ellipsize;
 gchar   *zenity_general_separator;
 gboolean zenity_general_editable;
 gchar   *zenity_general_uri;
@@ -75,9 +84,13 @@ gboolean zenity_progress_active;
 int      zenity_progress_percentage;
 gboolean zenity_progress_pulsate;
 gboolean zenity_progress_auto_close;
+gboolean zenity_progress_auto_kill;
+gboolean zenity_progress_no_cancel;
+gboolean zenity_progress_time_remaining;
 
 /* Question Dialog Options */
 gboolean zenity_question_active;
+gboolean zenity_question_default_cancel;
 
 /* Text Dialog Options */
 gboolean zenity_text_active;
@@ -125,6 +138,51 @@ GOptionEntry general_options[] = {
     &zenity_general_height,
     N_("Set the height"),
     N_("HEIGHT")
+  },
+  {
+    "timeout",
+    '\0',
+    0,
+    G_OPTION_ARG_INT,
+    &zenity_general_timeout_delay,
+    N_("Set dialog timeout in seconds"),
+    N_("TIMEOUT")
+  },
+  {
+    "ok-label",
+    '\0',
+    0,
+    G_OPTION_ARG_STRING,
+    &zenity_general_ok_button,
+    N_("Set the label of the OK button"),
+    N_("TEXT")
+  },
+  {
+    "cancel-label",
+    '\0',
+    0,
+    G_OPTION_ARG_STRING,
+    &zenity_general_cancel_button,
+    N_("Set the label of the Cancel button"),
+    N_("TEXT")
+  },
+  {
+    "modal",
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    &zenity_general_modal,
+    N_("Set the modal hint"),
+    NULL
+  },
+  {
+    "attach",
+    '\0',
+    0,
+    G_OPTION_ARG_STRING,
+    &zenity_general_attach,
+    N_("Set the parent window to attach to"),
+    N_("WINDOW")
   },
   {
     NULL,
@@ -271,6 +329,51 @@ GOptionEntry error_options[] = {
     N_("Set the dialog text"),
     NULL
   },
+  {
+    "icon-name",
+    '\0',
+    0,
+    G_OPTION_ARG_STRING,
+    &zenity_general_icon_name,
+    N_("Set the dialog icon"),
+    N_("ICON-NAME")
+  },
+  {
+    "icon",
+    '\0',
+    0,
+    G_OPTION_ARG_STRING,
+    &zenity_general_icon_name,
+    N_("Set the dialog icon"),
+    N_("ICON-NAME")
+  },
+  {
+    "no-wrap",
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    &zenity_general_no_wrap,
+    N_("Do not enable text wrapping"),
+    NULL
+  },
+  {
+    "no-markup",
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    &zenity_general_no_markup,
+    N_("Do not enable Pango markup"),
+    NULL
+  },
+  {
+    "ellipsize",
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    &zenity_general_ellipsize,
+    N_("Enable ellipsizing in the dialog text"),
+    NULL
+  },
   { 
     NULL,
     '\0',
@@ -299,6 +402,51 @@ GOptionEntry info_options[] = {
     G_OPTION_ARG_STRING,
     &zenity_general_dialog_text,
     N_("Set the dialog text"),
+    NULL
+  },
+  {
+    "icon-name",
+    '\0',
+    0,
+    G_OPTION_ARG_STRING,
+    &zenity_general_icon_name,
+    N_("Set the dialog icon"),
+    N_("ICON-NAME")
+  },
+  {
+    "icon",
+    '\0',
+    0,
+    G_OPTION_ARG_STRING,
+    &zenity_general_icon_name,
+    N_("Set the dialog icon"),
+    N_("ICON-NAME")
+  },
+  {
+    "no-wrap",
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    &zenity_general_no_wrap,
+    N_("Do not enable text wrapping"),
+    NULL
+  },
+  {
+    "no-markup",
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    &zenity_general_no_markup,
+    N_("Do not enable Pango markup"),
+    NULL
+  },
+  {
+    "ellipsize",
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    &zenity_general_ellipsize,
+    N_("Enable ellipsizing in the dialog text"),
     NULL
   },
   { 
@@ -490,6 +638,24 @@ GOptionEntry notification_options[] = {
     N_("Listen for commands on stdin"),
     NULL
   },
+  {
+    "icon-name",
+    '\0',
+    0,
+    G_OPTION_ARG_STRING,
+    &zenity_general_icon_name,
+    N_("Set the notification icon"),
+    N_("ICON-NAME")
+  },
+  {
+    "icon",
+    '\0',
+    0,
+    G_OPTION_ARG_STRING,
+    &zenity_general_icon_name,
+    N_("Set the notification icon"),
+    N_("ICON-NAME")
+  },
   { 
     NULL,
     '\0',
@@ -548,6 +714,34 @@ GOptionEntry progress_options[] = {
     N_("Dismiss the dialog when 100% has been reached"),
     NULL
   },
+  {
+    "auto-kill",
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    &zenity_progress_auto_kill,
+    N_("Kill parent process if Cancel button is pressed"),
+    NULL
+  },
+  {
+    "no-cancel",
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    &zenity_progress_no_cancel,
+    N_("Hide Cancel button"),
+    NULL
+  },
+  {
+    "time-remaining",
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    &zenity_progress_time_remaining,
+    /* xgettext: no-c-format */
+    N_("Estimate when progress will reach 100%"),
+    NULL
+  },
   { 
     NULL,
     '\0',
@@ -576,6 +770,60 @@ GOptionEntry question_options[] = {
     G_OPTION_ARG_STRING,
     &zenity_general_dialog_text,
     N_("Set the dialog text"),
+    NULL
+  },
+  {
+    "icon-name",
+    '\0',
+    0,
+    G_OPTION_ARG_STRING,
+    &zenity_general_icon_name,
+    N_("Set the dialog icon"),
+    N_("ICON-NAME")
+  },
+  {
+    "icon",
+    '\0',
+    0,
+    G_OPTION_ARG_STRING,
+    &zenity_general_icon_name,
+    N_("Set the dialog icon"),
+    N_("ICON-NAME")
+  },
+  {
+    "no-wrap",
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    &zenity_general_no_wrap,
+    N_("Do not enable text wrapping"),
+    NULL
+  },
+  {
+    "no-markup",
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    &zenity_general_no_markup,
+    N_("Do not enable Pango markup"),
+    NULL
+  },
+  {
+    "default-cancel",
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    &zenity_question_default_cancel,
+    N_("Give Cancel button focus by default"),
+    NULL
+  },
+  {
+    "ellipsize",
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    &zenity_general_ellipsize,
+    N_("Enable ellipsizing in the dialog text"),
     NULL
   },
   { 
@@ -647,6 +895,51 @@ GOptionEntry warning_options[] = {
     N_("Set the dialog text"),
     NULL
   },
+  {
+    "icon-name",
+    '\0',
+    0,
+    G_OPTION_ARG_STRING,
+    &zenity_general_icon_name,
+    N_("Set the dialog icon"),
+    N_("ICON-NAME")
+  },
+  {
+    "icon",
+    '\0',
+    0,
+    G_OPTION_ARG_STRING,
+    &zenity_general_icon_name,
+    N_("Set the dialog icon"),
+    N_("ICON-NAME")
+  },
+  {
+    "no-wrap",
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    &zenity_general_no_wrap,
+    N_("Do not enable text wrapping"),
+    NULL
+  },
+  {
+    "no-markup",
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    &zenity_general_no_markup,
+    N_("Do not enable Pango markup"),
+    NULL
+  },
+  {
+    "ellipsize",
+    '\0',
+    0,
+    G_OPTION_ARG_NONE,
+    &zenity_general_ellipsize,
+    N_("Enable ellipsizing in the dialog text"),
+    NULL
+  },
   { 
     NULL,
     '\0',
@@ -711,26 +1004,22 @@ zenity_option_init (void) {
 
 void
 zenity_option_free (void) {
-  if (zenity_general_dialog_title)
-    g_free (zenity_general_dialog_title);
-  if (zenity_general_window_icon)
-    g_free (zenity_general_window_icon);
-  if (zenity_general_dialog_text)
-    g_free (zenity_general_dialog_text);
-  if (zenity_general_uri)
-    g_free (zenity_general_uri);
-  g_free (zenity_general_separator);
+  g_clear_pointer (&zenity_general_dialog_title, g_free);
+  g_clear_pointer (&zenity_general_window_icon, g_free);
+  g_clear_pointer (&zenity_general_ok_button, g_free);
+  g_clear_pointer (&zenity_general_cancel_button, g_free);
+  g_clear_pointer (&zenity_general_attach, g_free);
+  g_clear_pointer (&zenity_general_dialog_text, g_free);
+  g_clear_pointer (&zenity_general_icon_name, g_free);
+  g_clear_pointer (&zenity_general_uri, g_free);
+  g_clear_pointer (&zenity_general_separator, g_free);
 
-  if (zenity_calendar_date_format)
-    g_free (zenity_calendar_date_format);
+  g_clear_pointer (&zenity_calendar_date_format, g_free);
 
-  if (zenity_entry_entry_text)
-    g_free (zenity_entry_entry_text);
+  g_clear_pointer (&zenity_entry_entry_text, g_free);
 
-  if (zenity_list_columns)
-    g_strfreev (zenity_list_columns);
-  if (zenity_list_print_column)
-    g_free (zenity_list_print_column);
+  g_clear_pointer (&zenity_list_columns, g_strfreev);
+  g_clear_pointer (&zenity_list_print_column, g_free);
 
   g_option_context_free (ctx);
 }
@@ -777,9 +1066,18 @@ zenity_general_pre_callback (GOptionContext *context,
 {
   zenity_general_dialog_title = NULL;
   zenity_general_window_icon = NULL;
+  zenity_general_ok_button = NULL;
+  zenity_general_cancel_button = NULL;
+  zenity_general_modal = FALSE;
+  zenity_general_timeout_delay = -1;
+  zenity_general_attach = NULL;
   zenity_general_width = -1;
   zenity_general_height = -1;
   zenity_general_dialog_text = NULL;
+  zenity_general_icon_name = NULL;
+  zenity_general_no_wrap = FALSE;
+  zenity_general_no_markup = FALSE;
+  zenity_general_ellipsize = FALSE;
   zenity_general_separator = g_strdup ("|");
   zenity_general_editable = FALSE;
   zenity_general_uri = NULL;
@@ -888,6 +1186,9 @@ zenity_progress_pre_callback (GOptionContext *context,
   zenity_progress_percentage = 0;
   zenity_progress_pulsate = FALSE;
   zenity_progress_auto_close = FALSE;
+  zenity_progress_auto_kill = FALSE;
+  zenity_progress_no_cancel = FALSE;
+  zenity_progress_time_remaining = FALSE;
 
   return TRUE;
 }
@@ -899,6 +1200,7 @@ zenity_question_pre_callback (GOptionContext *context,
 		              GError        **error)
 {
   zenity_question_active = FALSE;
+  zenity_question_default_cancel = FALSE;
 
   return TRUE;
 }
@@ -948,6 +1250,10 @@ zenity_general_post_callback (GOptionContext *context,
 {
   results->data->dialog_title = zenity_general_dialog_title;
   results->data->window_icon = zenity_general_window_icon;
+  results->data->ok_label = zenity_general_ok_button;
+  results->data->cancel_label = zenity_general_cancel_button;
+  results->data->modal = zenity_general_modal;
+  results->data->timeout_delay = zenity_general_timeout_delay;
   results->data->width = zenity_general_width;
   results->data->height = zenity_general_height;
 
@@ -1041,6 +1347,10 @@ zenity_error_post_callback (GOptionContext *context,
 
   if (results->mode == MODE_ERROR) {
     results->msg_data->dialog_text = zenity_general_dialog_text;
+    results->msg_data->icon_name = zenity_general_icon_name;
+    results->msg_data->no_wrap = zenity_general_no_wrap;
+    results->msg_data->no_markup = zenity_general_no_markup;
+    results->msg_data->ellipsize = zenity_general_ellipsize;
     results->msg_data->mode = ZENITY_MSG_ERROR; 
   }
     
@@ -1057,6 +1367,10 @@ zenity_info_post_callback (GOptionContext *context,
 
   if (results->mode == MODE_INFO) {
     results->msg_data->dialog_text = zenity_general_dialog_text;
+    results->msg_data->icon_name = zenity_general_icon_name;
+    results->msg_data->no_wrap = zenity_general_no_wrap;
+    results->msg_data->no_markup = zenity_general_no_markup;
+    results->msg_data->ellipsize = zenity_general_ellipsize;
     results->msg_data->mode = ZENITY_MSG_INFO; 
   }
   
@@ -1153,6 +1467,8 @@ zenity_notification_post_callback (GOptionContext *context,
   if (results->mode == MODE_NOTIFICATION) {
     results->notification_data->notification_text = zenity_general_dialog_text;
     results->notification_data->listen = zenity_notification_listen;
+    if (results->data->window_icon == NULL && zenity_general_icon_name != NULL)
+      results->data->window_icon = zenity_general_icon_name;
   } else {
     if (zenity_notification_listen)
       zenity_option_error (zenity_option_get_name (notification_options, &zenity_notification_listen),
@@ -1174,6 +1490,9 @@ zenity_progress_post_callback (GOptionContext *context,
     results->progress_data->dialog_text = zenity_general_dialog_text;
     results->progress_data->pulsate = zenity_progress_pulsate;
     results->progress_data->autoclose = zenity_progress_auto_close;
+    results->progress_data->auto_kill = zenity_progress_auto_kill;
+    results->progress_data->no_cancel = zenity_progress_no_cancel;
+    results->progress_data->time_remaining = zenity_progress_time_remaining;
     results->progress_data->percentage = zenity_progress_percentage;
   } else {
     if (zenity_progress_pulsate)
@@ -1186,6 +1505,18 @@ zenity_progress_post_callback (GOptionContext *context,
 
     if (zenity_progress_auto_close)
       zenity_option_error (zenity_option_get_name (progress_options, &zenity_progress_auto_close),
+                           ERROR_SUPPORT);
+
+    if (zenity_progress_auto_kill)
+      zenity_option_error (zenity_option_get_name (progress_options, &zenity_progress_auto_kill),
+                           ERROR_SUPPORT);
+
+    if (zenity_progress_no_cancel)
+      zenity_option_error (zenity_option_get_name (progress_options, &zenity_progress_no_cancel),
+                           ERROR_SUPPORT);
+
+    if (zenity_progress_time_remaining)
+      zenity_option_error (zenity_option_get_name (progress_options, &zenity_progress_time_remaining),
                            ERROR_SUPPORT);
   }
     
@@ -1203,7 +1534,16 @@ zenity_question_post_callback (GOptionContext *context,
 
   if (results->mode == MODE_QUESTION) {
     results->msg_data->dialog_text = zenity_general_dialog_text;
+    results->msg_data->icon_name = zenity_general_icon_name;
+    results->msg_data->no_wrap = zenity_general_no_wrap;
+    results->msg_data->no_markup = zenity_general_no_markup;
+    results->msg_data->ellipsize = zenity_general_ellipsize;
+    results->msg_data->default_cancel = zenity_question_default_cancel;
     results->msg_data->mode = ZENITY_MSG_QUESTION;
+  } else {
+    if (zenity_question_default_cancel)
+      zenity_option_error (zenity_option_get_name (question_options, &zenity_question_default_cancel),
+                           ERROR_SUPPORT);
   }
 
   return TRUE;
@@ -1235,6 +1575,10 @@ zenity_warning_post_callback (GOptionContext *context,
 
   if (results->mode == MODE_WARNING) {
     results->msg_data->dialog_text = zenity_general_dialog_text;
+    results->msg_data->icon_name = zenity_general_icon_name;
+    results->msg_data->no_wrap = zenity_general_no_wrap;
+    results->msg_data->no_markup = zenity_general_no_markup;
+    results->msg_data->ellipsize = zenity_general_ellipsize;
     results->msg_data->mode = ZENITY_MSG_WARNING;
   }
 

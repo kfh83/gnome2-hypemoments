@@ -327,10 +327,17 @@ zenity_tree (ZenityData *data, ZenityTreeData *tree_data)
   if (tree_data->dialog_text)
   gtk_label_set_text (GTK_LABEL (text), tree_data->dialog_text);
 
+  zenity_util_set_button_label (glade_xml_get_widget (glade_dialog, "zenity_tree_ok_button"),
+                                data->ok_label);
+  zenity_util_set_button_label (glade_xml_get_widget (glade_dialog, "zenity_tree_cancel_button"),
+                                data->cancel_label);
+
   zenity_util_set_window_icon (dialog, data->window_icon, ZENITY_IMAGE_FULLPATH ("zenity-list.png"));
 
   if (data->width > -1 || data->height > -1)
     gtk_window_set_default_size (GTK_WINDOW (dialog), data->width, data->height);
+
+  zenity_util_setup_dialog_options (dialog, data);
 
   tree_view = glade_xml_get_widget (glade_dialog, "zenity_tree_view");
 

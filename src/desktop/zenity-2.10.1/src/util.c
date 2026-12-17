@@ -45,6 +45,7 @@
 #define ZENITY_ESC_DEFAULT	1
 #define ZENITY_ERROR_DEFAULT	-1
 #define ZENITY_EXTRA_DEFAULT	127
+#define ZENITY_TIMEOUT_DEFAULT	5
 
 GladeXML*
 zenity_util_load_glade_file (const gchar *widget_root) 
@@ -154,8 +155,12 @@ zenity_util_pixbuf_new_from_file (GtkWidget *widget, gchar *filename)
       return gtk_widget_render_icon (widget, GTK_STOCK_DIALOG_QUESTION, GTK_ICON_SIZE_BUTTON, NULL);
     if (!strcasecmp (filename, "error"))
       return gtk_widget_render_icon (widget, GTK_STOCK_DIALOG_ERROR, GTK_ICON_SIZE_BUTTON, NULL);
-    else
-      return gdk_pixbuf_new_from_file (filename, NULL);
+    else {
+      GdkPixbuf *pixbuf = gdk_pixbuf_new_from_file (filename, NULL);
+      if (pixbuf == NULL && strchr (filename, '/') == NULL)
+        pixbuf = gtk_icon_theme_load_icon (gtk_icon_theme_get_default (), filename, 24, 0, NULL);
+      return pixbuf;
+    }
 }
 
 void
@@ -251,6 +256,14 @@ zenity_util_return_exit_code ( ZenityExitCode value )
           env_var = g_getenv("DIALOG_ERROR");
     if (! env_var) 
           retval = ZENITY_ERROR_DEFAULT;
+    break;
+
+  case ZENITY_TIMEOUT:
+    env_var = g_getenv("ZENITY_TIMEOUT");
+    if (! env_var)
+          env_var = g_getenv("DIALOG_TIMEOUT");
+    if (! env_var)
+          retval = ZENITY_TIMEOUT_DEFAULT;
     break;
     
   default:
@@ -355,5 +368,36 @@ zenity_util_show_dialog (GtkWidget *dialog)
   zenity_util_make_transient (dialog->window);
 #endif
   gtk_widget_show (dialog);
+}
+
+void
+zenity_util_set_button_label (GtkWidget *button, const gchar *label)
+{
+  if (button == NULL || label == NULL)
+    return;
+
+  gtk_button_set_use_stock (GTK_BUTTON (button), FALSE);
+  gtk_button_set_use_underline (GTK_BUTTON (button), TRUE);
+  gtk_button_set_label (GTK_BUTTON (button), label);
+}
+
+static gboolean
+zenity_util_timeout_cb (gpointer user_data)
+{
+  ZenityData *data = user_data;
+
+  data->exit_code = zenity_util_return_exit_code (ZENITY_TIMEOUT);
+  gtk_main_quit ();
+  return FALSE;
+}
+
+void
+zenity_util_setup_dialog_options (GtkWidget *dialog, ZenityData *data)
+{
+  if (data->modal)
+    gtk_window_set_modal (GTK_WINDOW (dialog), TRUE);
+
+  if (data->timeout_delay > 0)
+    g_timeout_add_seconds ((guint) data->timeout_delay, zenity_util_timeout_cb, data);
 }
 

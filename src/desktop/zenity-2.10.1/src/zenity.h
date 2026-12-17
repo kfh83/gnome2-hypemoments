@@ -24,11 +24,15 @@ G_BEGIN_DECLS
 #endif
 
 typedef struct {
-  gchar *dialog_title;
-  gchar *window_icon;
-  gint   width;
-  gint   height;
-  gint   exit_code;
+  gchar   *dialog_title;
+  gchar   *window_icon;
+  gchar   *ok_label;
+  gchar   *cancel_label;
+  gboolean modal;
+  gint     timeout_delay;
+  gint     width;
+  gint     height;
+  gint     exit_code;
 } ZenityData;
 
 typedef enum {
@@ -36,7 +40,8 @@ typedef enum {
   ZENITY_CANCEL,
   ZENITY_ESC,
   ZENITY_ERROR,
-  ZENITY_EXTRA
+  ZENITY_EXTRA,
+  ZENITY_TIMEOUT
 } ZenityExitCode;
 
 typedef struct {
@@ -56,7 +61,12 @@ typedef enum {
 
 typedef struct {
   gchar   *dialog_text;
+  gchar   *icon_name;
   MsgMode  mode;
+  gboolean no_wrap;
+  gboolean no_markup;
+  gboolean ellipsize;
+  gboolean default_cancel;
 } ZenityMsgData;
 
 typedef struct {
@@ -78,6 +88,9 @@ typedef struct {
   gchar   *entry_text;
   gboolean pulsate;
   gboolean autoclose;
+  gboolean auto_kill;
+  gboolean no_cancel;
+  gboolean time_remaining;
   gdouble  percentage;
 } ZenityProgressData;
 

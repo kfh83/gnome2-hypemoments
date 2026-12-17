@@ -50,8 +50,8 @@ void zenity_fileselection (ZenityData *data, ZenityFileData *file_data)
 
   dialog = gtk_file_chooser_dialog_new (NULL, NULL,
 		  			action,
-					GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
-					GTK_STOCK_OK, GTK_RESPONSE_OK,
+					data->cancel_label ? data->cancel_label : GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
+					data->ok_label ? data->ok_label : GTK_STOCK_OK, GTK_RESPONSE_OK,
 					NULL);
 
   g_signal_connect (G_OBJECT (dialog), "response", 
@@ -76,6 +76,7 @@ void zenity_fileselection (ZenityData *data, ZenityFileData *file_data)
   if (file_data->multi)
     gtk_file_chooser_set_select_multiple (GTK_FILE_CHOOSER (dialog), TRUE);
 
+  zenity_util_setup_dialog_options (dialog, data);
   zenity_util_show_dialog (dialog);
   gtk_main ();
 }

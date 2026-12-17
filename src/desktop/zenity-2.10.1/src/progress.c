@@ -33,6 +33,7 @@
 
 static GladeXML *glade_dialog;
 static ZenityData *zen_data;
+static ZenityProgressData *zen_progress_data;
 static GIOChannel *channel;
 
 gint zenity_progress_timeout (gpointer data);
@@ -179,6 +180,7 @@ zenity_progress (ZenityData *data, ZenityProgressData *progress_data)
   GtkWidget *progress_bar;
 
   zen_data = data;
+  zen_progress_data = progress_data;
   glade_dialog = zenity_util_load_glade_file ("zenity_progress_dialog");
 
   if (glade_dialog == NULL) {
@@ -210,6 +212,18 @@ zenity_progress (ZenityData *data, ZenityProgressData *progress_data)
     gtk_progress_bar_set_fraction (GTK_PROGRESS_BAR (progress_bar), 
                                    progress_data->percentage/100.0);
 
+  zenity_util_set_button_label (glade_xml_get_widget (glade_dialog, "zenity_progress_ok_button"),
+                                data->ok_label);
+  zenity_util_set_button_label (glade_xml_get_widget (glade_dialog, "zenity_progress_cancel_button"),
+                                data->cancel_label);
+
+  if (progress_data->no_cancel) {
+    GtkWidget *cancel_button = glade_xml_get_widget (glade_dialog, "zenity_progress_cancel_button");
+    if (cancel_button != NULL)
+      gtk_widget_hide (cancel_button);
+  }
+
+  zenity_util_setup_dialog_options (dialog, data);
   zenity_util_show_dialog (dialog);
   zenity_progress_read_info (progress_data);
 
@@ -225,11 +239,8 @@ zenity_progress_dialog_response (GtkWidget *widget, int response, gpointer data)
       break;
 		
     case GTK_RESPONSE_CANCEL:
-      /* FIXME: This should kill off the parent process nicely and return an error code
-       * I'm pretty sure there is a nice way to do this, but I'm clueless about this
-       * stuff. Should be using SIGHUP instead of 1 though.
-       */
-      kill (getppid (), 1);
+      if (zen_progress_data && zen_progress_data->auto_kill)
+        kill (getppid (), SIGTERM);
       zen_data->exit_code = zenity_util_return_exit_code (ZENITY_CANCEL);
       break;
   

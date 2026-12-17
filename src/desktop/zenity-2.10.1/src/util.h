@@ -26,6 +26,10 @@ GdkPixbuf *	zenity_util_pixbuf_new_from_file	  (GtkWidget	  *widget,
 void		zenity_util_show_help                     (GError        **error);
 gint		zenity_util_return_exit_code 		  (ZenityExitCode value);                      
 void            zenity_util_show_dialog                   (GtkWidget      *widget);
+void            zenity_util_set_button_label              (GtkWidget      *button,
+                                                           const gchar    *label);
+void            zenity_util_setup_dialog_options          (GtkWidget      *dialog,
+                                                           ZenityData     *data);
                                
 G_END_DECLS
 
