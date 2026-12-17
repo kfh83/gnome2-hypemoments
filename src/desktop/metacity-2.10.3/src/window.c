@@ -4862,6 +4862,13 @@ process_property_notify (MetaWindow     *window,
                                         event->atom);
       meta_window_queue_update_icon (window);
     }
+  else if (event->atom == XA_WM_CLASS)
+    {
+      meta_icon_cache_property_changed (&window->icon_cache,
+                                        window->display,
+                                        event->atom);
+      meta_window_queue_update_icon (window);
+    }
   else if (event->atom == window->display->atom_kwm_win_icon)
     {
       meta_verbose ("Property notify on %s for KWM_WIN_ICON\n", window->desc);

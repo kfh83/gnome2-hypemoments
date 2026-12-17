@@ -33,6 +33,7 @@ struct _MetaIconCache
   Pixmap prev_mask;
   guint want_fallback : 1;
   /* TRUE if these props have changed */
+  guint desktop_icon_dirty : 1;
   guint wm_hints_dirty : 1;
   guint kwm_win_icon_dirty : 1;
   guint net_wm_icon_dirty : 1;

@@ -1568,6 +1568,8 @@ _wnck_window_process_property_notify (WnckWindow *window,
   else if (xevent->xproperty.atom == XA_WM_CLASS)
     {
       window->priv->need_update_wmclass = TRUE;
+      _wnck_icon_cache_property_changed (window->priv->icon_cache,
+                                         xevent->xproperty.atom);
       queue_update (window);
     }
   else if (xevent->xproperty.atom ==
@@ -1575,7 +1577,9 @@ _wnck_window_process_property_notify (WnckWindow *window,
            xevent->xproperty.atom ==
            _wnck_atom_get ("KWM_WIN_ICON") ||
            xevent->xproperty.atom ==
-           _wnck_atom_get ("WM_HINTS"))
+           _wnck_atom_get ("WM_HINTS") ||
+           xevent->xproperty.atom ==
+           _wnck_atom_get ("_GTK_APPLICATION_ID"))
     {
       _wnck_icon_cache_property_changed (window->priv->icon_cache,
                                          xevent->xproperty.atom);

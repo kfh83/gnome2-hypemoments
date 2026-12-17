@@ -24,7 +24,10 @@
 #include "ui.h"
 #include "errors.h"
 
+#include <string.h>
+#include <gtk/gtk.h>
 #include <X11/Xatom.h>
+#include <X11/Xutil.h>
 
 /* The icon-reading code is also in libwnck, please sync bugfixes */
 
@@ -505,6 +508,7 @@ typedef enum
    */
   USING_NO_ICON,
   USING_FALLBACK_ICON,
+  USING_DESKTOP_ICON,
   USING_KWM_WIN_ICON,
   USING_WM_HINTS,
   USING_NET_WM_ICON
@@ -527,6 +531,7 @@ meta_icon_cache_init (MetaIconCache *icon_cache)
   icon_cache->ideal_mini_height = -1;
 #endif
   icon_cache->want_fallback = TRUE;
+  icon_cache->desktop_icon_dirty = TRUE;
   icon_cache->wm_hints_dirty = TRUE;
   icon_cache->kwm_win_icon_dirty = TRUE;
   icon_cache->net_wm_icon_dirty = TRUE;
@@ -550,6 +555,7 @@ clear_icon_cache (MetaIconCache *icon_cache,
 
   if (dirty_all)
     {
+      icon_cache->desktop_icon_dirty = TRUE;
       icon_cache->wm_hints_dirty = TRUE;
       icon_cache->kwm_win_icon_dirty = TRUE;
       icon_cache->net_wm_icon_dirty = TRUE;
@@ -573,13 +579,18 @@ meta_icon_cache_property_changed (MetaIconCache *icon_cache,
     icon_cache->kwm_win_icon_dirty = TRUE;
   else if (atom == XA_WM_HINTS)
     icon_cache->wm_hints_dirty = TRUE;
+  else if (atom == XA_WM_CLASS)
+    icon_cache->desktop_icon_dirty = TRUE;
 }
 
 gboolean
 meta_icon_cache_get_icon_invalidated (MetaIconCache *icon_cache)
 {
-  if (icon_cache->origin <= USING_KWM_WIN_ICON &&
-      icon_cache->kwm_win_icon_dirty)
+  if (icon_cache->origin <= USING_DESKTOP_ICON &&
+      icon_cache->desktop_icon_dirty)
+    return TRUE;
+  else if (icon_cache->origin <= USING_KWM_WIN_ICON &&
+           icon_cache->kwm_win_icon_dirty)
     return TRUE;
   else if (icon_cache->origin <= USING_WM_HINTS &&
            icon_cache->wm_hints_dirty)
@@ -676,6 +687,318 @@ scaled_from_pixdata (guchar *pixdata,
     }
 
   return dest;
+}
+
+static GdkPixbuf *
+load_themed_or_file_icon (GtkIconTheme *theme,
+                          const char   *icon_name,
+                          int           ideal_width,
+                          int           ideal_height)
+{
+  GdkPixbuf *pixbuf = NULL;
+  int size;
+
+  if (icon_name == NULL || *icon_name == '\0')
+    return NULL;
+
+  size = MAX (ideal_width, ideal_height);
+  if (size <= 0)
+    size = 32;
+
+  if (g_path_is_absolute (icon_name))
+    {
+      pixbuf = gdk_pixbuf_new_from_file_at_size (icon_name,
+                                                 ideal_width > 0 ? ideal_width : size,
+                                                 ideal_height > 0 ? ideal_height : size,
+                                                 NULL);
+    }
+  else if (theme != NULL)
+    {
+      pixbuf = gtk_icon_theme_load_icon (theme,
+                                         icon_name,
+                                         size,
+                                         GTK_ICON_LOOKUP_USE_BUILTIN | GTK_ICON_LOOKUP_FORCE_SIZE,
+                                         NULL);
+      if (pixbuf == NULL)
+        {
+          const char *dot = strrchr (icon_name, '.');
+          if (dot != NULL &&
+              (g_ascii_strcasecmp (dot, ".png") == 0 ||
+               g_ascii_strcasecmp (dot, ".svg") == 0 ||
+               g_ascii_strcasecmp (dot, ".xpm") == 0))
+            {
+              char *stem = g_strndup (icon_name, (gsize) (dot - icon_name));
+              pixbuf = gtk_icon_theme_load_icon (theme,
+                                                 stem,
+                                                 size,
+                                                 GTK_ICON_LOOKUP_USE_BUILTIN | GTK_ICON_LOOKUP_FORCE_SIZE,
+                                                 NULL);
+              g_free (stem);
+            }
+        }
+
+      if (pixbuf == NULL)
+        {
+          char *pixmap_path = g_build_filename ("/usr/share/pixmaps", icon_name, NULL);
+          if (g_file_test (pixmap_path, G_FILE_TEST_IS_REGULAR))
+            pixbuf = gdk_pixbuf_new_from_file_at_size (pixmap_path,
+                                                       ideal_width > 0 ? ideal_width : size,
+                                                       ideal_height > 0 ? ideal_height : size,
+                                                       NULL);
+          g_free (pixmap_path);
+        }
+    }
+
+  if (pixbuf != NULL && ideal_width > 0 && ideal_height > 0 &&
+      (gdk_pixbuf_get_width (pixbuf) != ideal_width ||
+       gdk_pixbuf_get_height (pixbuf) != ideal_height))
+    {
+      GdkPixbuf *scaled = gdk_pixbuf_scale_simple (pixbuf,
+                                                   ideal_width,
+                                                   ideal_height,
+                                                   GDK_INTERP_BILINEAR);
+      g_object_unref (pixbuf);
+      pixbuf = scaled;
+    }
+
+  return pixbuf;
+}
+
+static char *
+read_icon_key_from_desktop_file (const char *path,
+                                 const char *match_a,
+                                 const char *match_b,
+                                 gboolean    require_wmclass_match)
+{
+  GKeyFile *kf;
+  char *icon = NULL;
+
+  kf = g_key_file_new ();
+  if (g_key_file_load_from_file (kf, path, G_KEY_FILE_NONE, NULL))
+    {
+      gboolean matched = !require_wmclass_match;
+
+      if (require_wmclass_match)
+        {
+          char *wmclass = g_key_file_get_string (kf, "Desktop Entry", "StartupWMClass", NULL);
+          if (wmclass != NULL)
+            {
+              if ((match_a != NULL && g_ascii_strcasecmp (wmclass, match_a) == 0) ||
+                  (match_b != NULL && g_ascii_strcasecmp (wmclass, match_b) == 0))
+                matched = TRUE;
+              g_free (wmclass);
+            }
+        }
+
+      if (matched)
+        icon = g_key_file_get_string (kf, "Desktop Entry", "Icon", NULL);
+    }
+
+  g_key_file_free (kf);
+  return icon;
+}
+
+static char *
+find_icon_name_from_desktop_files (const char *app_id,
+                                   const char *res_name,
+                                   const char *res_class)
+{
+  const char *const *sys_dirs;
+  GPtrArray *app_dirs;
+  const char *candidates[5];
+  char *lower_name = NULL;
+  char *lower_class = NULL;
+  int n_cand = 0;
+  guint d;
+  int c;
+  char *icon = NULL;
+
+  if (app_id && *app_id)
+    candidates[n_cand++] = app_id;
+  if (res_name && *res_name)
+    {
+      candidates[n_cand++] = res_name;
+      lower_name = g_ascii_strdown (res_name, -1);
+      if (strcmp (lower_name, res_name) != 0)
+        candidates[n_cand++] = lower_name;
+    }
+  if (res_class && *res_class)
+    {
+      candidates[n_cand++] = res_class;
+      lower_class = g_ascii_strdown (res_class, -1);
+      if (strcmp (lower_class, res_class) != 0)
+        candidates[n_cand++] = lower_class;
+    }
+
+  app_dirs = g_ptr_array_new ();
+  g_ptr_array_add (app_dirs, g_build_filename (g_get_user_data_dir (), "applications", NULL));
+  sys_dirs = g_get_system_data_dirs ();
+  for (d = 0; sys_dirs != NULL && sys_dirs[d] != NULL; d++)
+    g_ptr_array_add (app_dirs, g_build_filename (sys_dirs[d], "applications", NULL));
+  g_ptr_array_add (app_dirs, g_strdup ("/var/lib/flatpak/exports/share/applications"));
+
+  for (d = 0; d < app_dirs->len && icon == NULL; d++)
+    {
+      const char *dir = g_ptr_array_index (app_dirs, d);
+      for (c = 0; c < n_cand && icon == NULL; c++)
+        {
+          char *fname = g_strconcat (candidates[c], ".desktop", NULL);
+          char *path = g_build_filename (dir, fname, NULL);
+          if (g_file_test (path, G_FILE_TEST_IS_REGULAR))
+            icon = read_icon_key_from_desktop_file (path, NULL, NULL, FALSE);
+          g_free (path);
+          g_free (fname);
+        }
+    }
+
+  for (d = 0; d < app_dirs->len && icon == NULL; d++)
+    {
+      const char *dir_path = g_ptr_array_index (app_dirs, d);
+      GDir *gdir = g_dir_open (dir_path, 0, NULL);
+      const char *entry;
+
+      if (gdir == NULL)
+        continue;
+
+      while ((entry = g_dir_read_name (gdir)) != NULL && icon == NULL)
+        {
+          char *path;
+          if (!g_str_has_suffix (entry, ".desktop"))
+            continue;
+          path = g_build_filename (dir_path, entry, NULL);
+          icon = read_icon_key_from_desktop_file (path, res_class, res_name, TRUE);
+          g_free (path);
+        }
+
+      g_dir_close (gdir);
+    }
+
+  for (d = 0; d < app_dirs->len; d++)
+    g_free (g_ptr_array_index (app_dirs, d));
+  g_ptr_array_free (app_dirs, TRUE);
+  g_free (lower_name);
+  g_free (lower_class);
+
+  return icon;
+}
+
+static gboolean
+try_desktop_icon (MetaDisplay *display,
+                  Window       xwindow,
+                  GdkPixbuf  **iconp,
+                  int          ideal_width,
+                  int          ideal_height,
+                  GdkPixbuf  **mini_iconp,
+                  int          ideal_mini_width,
+                  int          ideal_mini_height)
+{
+  GtkIconTheme *theme;
+  XClassHint ch;
+  Atom app_id_atom;
+  Atom actual_type = None;
+  int actual_format = 0;
+  unsigned long n_items = 0, bytes_after = 0;
+  unsigned char *prop = NULL;
+  char *app_id = NULL;
+  char *res_name = NULL;
+  char *res_class = NULL;
+  char *lower_name = NULL;
+  char *lower_class = NULL;
+  char *icon_name = NULL;
+  const char *candidates[5];
+  int n_cand = 0;
+  int i;
+  GdkPixbuf *icon = NULL;
+  GdkPixbuf *mini_icon = NULL;
+
+  theme = gtk_icon_theme_get_default ();
+  if (theme == NULL)
+    return FALSE;
+
+  app_id_atom = XInternAtom (display->xdisplay, "_GTK_APPLICATION_ID", False);
+  meta_error_trap_push (display);
+  if (XGetWindowProperty (display->xdisplay, xwindow, app_id_atom,
+                          0, 256, False, AnyPropertyType,
+                          &actual_type, &actual_format,
+                          &n_items, &bytes_after, &prop) == Success &&
+      prop != NULL && actual_format == 8 && n_items > 0)
+    {
+      app_id = g_strndup ((const char *) prop, n_items);
+    }
+  if (prop != NULL)
+    XFree (prop);
+
+  ch.res_name = NULL;
+  ch.res_class = NULL;
+  if (XGetClassHint (display->xdisplay, xwindow, &ch))
+    {
+      res_name = ch.res_name ? g_strdup (ch.res_name) : NULL;
+      res_class = ch.res_class ? g_strdup (ch.res_class) : NULL;
+      if (ch.res_name)
+        XFree (ch.res_name);
+      if (ch.res_class)
+        XFree (ch.res_class);
+    }
+  meta_error_trap_pop (display, FALSE);
+
+  if (app_id && *app_id)
+    candidates[n_cand++] = app_id;
+  if (res_name && *res_name)
+    {
+      candidates[n_cand++] = res_name;
+      lower_name = g_ascii_strdown (res_name, -1);
+      if (strcmp (lower_name, res_name) != 0)
+        candidates[n_cand++] = lower_name;
+    }
+  if (res_class && *res_class)
+    {
+      candidates[n_cand++] = res_class;
+      lower_class = g_ascii_strdown (res_class, -1);
+      if (strcmp (lower_class, res_class) != 0)
+        candidates[n_cand++] = lower_class;
+    }
+
+  if (n_cand == 0)
+    goto out;
+
+  for (i = 0; i < n_cand; i++)
+    {
+      if (gtk_icon_theme_has_icon (theme, candidates[i]))
+        {
+          icon_name = g_strdup (candidates[i]);
+          break;
+        }
+    }
+
+  if (icon_name == NULL)
+    icon_name = find_icon_name_from_desktop_files (app_id, res_name, res_class);
+
+  if (icon_name != NULL)
+    {
+      icon = load_themed_or_file_icon (theme, icon_name, ideal_width, ideal_height);
+      mini_icon = load_themed_or_file_icon (theme, icon_name, ideal_mini_width, ideal_mini_height);
+    }
+
+out:
+  g_free (app_id);
+  g_free (res_name);
+  g_free (res_class);
+  g_free (lower_name);
+  g_free (lower_class);
+  g_free (icon_name);
+
+  if (icon != NULL && mini_icon != NULL)
+    {
+      *iconp = icon;
+      *mini_iconp = mini_icon;
+      return TRUE;
+    }
+
+  if (icon != NULL)
+    g_object_unref (icon);
+  if (mini_icon != NULL)
+    g_object_unref (mini_icon);
+  return FALSE;
 }
 
 gboolean
@@ -822,6 +1145,21 @@ meta_read_icons (MetaScreen     *screen,
 
               return TRUE;
             }
+        }
+    }
+
+  if (icon_cache->origin <= USING_DESKTOP_ICON &&
+      icon_cache->desktop_icon_dirty)
+    {
+      icon_cache->desktop_icon_dirty = FALSE;
+
+      if (try_desktop_icon (screen->display, xwindow,
+                            iconp, ideal_width, ideal_height,
+                            mini_iconp, ideal_mini_width, ideal_mini_height))
+        {
+          replace_cache (icon_cache, USING_DESKTOP_ICON,
+                         *iconp, *mini_iconp);
+          return TRUE;
         }
     }
 
