@@ -4,36 +4,54 @@ This repository builds the GNOME 2.10 desktop with Clang, Meson, and Ninja on mo
 
 Supported distributions include Debian, Devuan, Fedora, Arch, Artix, Void on glibc or musl, and Alpine. Supported init systems include systemd, sysvinit, runit, and OpenRC.
 
-## Install dependencies
+## Quick start
 
-Run the dependency installer from the repository root. It detects your distribution from `/etc/os-release`, installs the packages from the matching list under `docs/`, and builds any legacy GNOME 2 base libraries that the distribution does not package into your install prefix.
+Build and install the full GNOME 2.10 desktop in one command:
 
 ```sh
-python3 tools/install_deps.py --dry-run
+./install.sh
+```
+
+To also install and enable GDM as your display manager:
+
+```sh
+./install.sh --enable-gdm
+```
+
+Useful options:
+
+```sh
+./install.sh --dry-run                           # Preview every step without changing the system
+./install.sh --menu                              # Pick components interactively before building
+./install.sh --list-presets                      # Show available presets
+./install.sh --preset minimal                    # Build a smaller preset
+./install.sh --prefix /opt/gnome-2.10            # Install into /opt/gnome-2.10 instead of /usr/local
+./install.sh --no-deps                           # Skip distro package installation
+./install.sh --build-only                        # Build without installing
+./install.sh --help                              # Full list of options
+```
+
+`./install.sh` automatically detects your distribution and init system, installs dependencies (bootstrapping any missing legacy GTK 2/GNOME 2 base libraries), configures Meson (including musl thread-stack flags on musl systems), builds with `ninja`, installs into the prefix, registers shared libraries and X sessions, and optionally enables GDM.
+
+If you include Mozilla, Yelp, or Epiphany, the build downloads and verifies the Mozilla 1.7.13 source tarball automatically during compilation using `manifests/mozilla-1.7.13.txt`.
+
+The CPU frequency applet requires `/usr/local` or `/usr` because D-Bus and polkit read system service files only from standard system prefixes.
+
+## Step-by-step / manual build
+
+If you prefer to run each step by hand:
+
+1. **Install dependencies:**
+
+```sh
 python3 tools/install_deps.py
 ```
 
-The default install prefix is `/usr/local`. Pass `--prefix /opt/gnome-2.10` if you prefer an isolated prefix under `/opt`, `--distro <name>` to override distribution detection, or `--non-systemd` on non-systemd Arch derivatives such as Artix.
-
-## Configure the build
-
-Run `./configure --setup` to configure a full build of all 72 components. It selects `meson/clang.ini` on glibc systems or `meson/clang-musl.ini` on musl systems, passes any bootstrapped prefix `pkgconfig` directory, and saves your selections to `.config`.
+2. **Configure the build** (interactively with `./configure`, from a preset with `./configure --preset minimal --setup`, or directly with Meson):
 
 ```sh
 ./configure --setup
-```
-
-To pick components interactively in a menu, run `./configure` without arguments. To configure non-interactively from a preset, pass `--preset`:
-
-```sh
-./configure --list-presets
-./configure --preset minimal --setup
-./configure --preset desktop-web --prefix /opt/gnome-2.10 --setup
-```
-
-You can also run Meson directly:
-
-```sh
+# or directly:
 meson setup build --native-file meson/clang.ini
 ```
 
@@ -41,41 +59,20 @@ On musl systems, pass `--native-file meson/clang-musl.ini` so binaries receive a
 
 Meson detects the host init system and GDM PAM layout automatically. To override them at configure time, pass `-Dinit_system=<systemd|sysvinit|runit|openrc|none>` and `-Dpam_distro=<debian|redhat|arch|void|alpine|generic>`.
 
-## Build and test
-
-Build with Ninja under a memory cap so parallel Clang jobs do not exhaust system memory. On systemd systems:
+3. **Build and test:**
 
 ```sh
-systemd-run --user --scope -p MemoryMax=3G -p MemorySwapMax=0 ninja -j4 -C build
-```
-
-On systems without systemd:
-
-```sh
-ninja -j4 -C build
-```
-
-If you include Mozilla, Yelp, or Epiphany, the build downloads and verifies the Mozilla 1.7.13 source tarball automatically during compilation using `manifests/mozilla-1.7.13.txt`.
-
-To run the test suite for all enabled components or a single component:
-
-```sh
+ninja -C build
 meson test -C build
-meson test -C build --suite gnome-vfs
 ```
 
-## Install and start the desktop
-
-Run the desktop installer to install the build, register shared libraries with the dynamic linker, link the X session entry for display managers, and optionally install and enable GDM:
+4. **Install and register the desktop:**
 
 ```sh
-python3 tools/install_desktop.py -C build --enable-gdm --dry-run
 sudo python3 tools/install_desktop.py -C build --enable-gdm
 ```
 
 Omit `--enable-gdm` if you prefer to keep your existing display manager and choose the "GNOME 2.10" session from its login screen. Pass `--init <systemd|sysvinit|runit|openrc>` to override init system detection.
-
-The CPU frequency applet requires `/usr/local` or `/usr` because D-Bus and polkit read system service files only from standard system prefixes.
 
 ## Modern icon themes
 

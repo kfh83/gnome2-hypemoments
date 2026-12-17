@@ -1882,8 +1882,8 @@ def run_meson_setup(config: BuildConfig, repo_root: pathlib.Path = REPO_ROOT) ->
     res = subprocess.run(cmd, cwd=repo_root)
     if res.returncode == 0:
         print("")
-        print("Next step to build under the recommended 3 GiB memory cap:")
-        print(f"  systemd-run --user --scope -p MemoryMax=3G -p MemorySwapMax=0 ninja -j4 -C {shlex.quote(config.build_dir)}")
+        print("Next step to build:")
+        print(f"  ninja -C {shlex.quote(config.build_dir)}")
     return res.returncode
 
 
