@@ -274,8 +274,8 @@ panel_toplevel_get_effective_monitor (PanelToplevel *toplevel)
 	if (monitor >= 0 && monitor < n_monitors)
 		return monitor;
 
-	monitor = gdk_screen_get_primary_monitor (screen);
-	return CLAMP (monitor, 0, MAX (0, n_monitors - 1));
+	/* Monitor 0 is always the primary monitor in panel_multiscreen. */
+	return 0;
 }
 
 static GdkScreen *
@@ -596,7 +596,7 @@ panel_toplevel_calc_new_orientation (PanelToplevel *toplevel,
 
 	screen = gtk_window_get_screen (GTK_WINDOW (toplevel));
 
-	monitor = gdk_screen_get_monitor_at_point (screen, pointer_x, pointer_y);
+	monitor = panel_multiscreen_get_monitor_at_point (screen, pointer_x, pointer_y);
 
 	if (toplevel->priv->orientation & PANEL_HORIZONTAL_MASK)
 		vborder = hborder = (3 * toplevel->priv->geometry.height) >> 1;
@@ -686,7 +686,7 @@ panel_toplevel_move_to (PanelToplevel *toplevel,
 
 	snap_tolerance = toplevel->priv->snap_tolerance;
 
-	new_monitor = gdk_screen_get_monitor_at_point (screen, new_x, new_y);
+	new_monitor = panel_multiscreen_get_monitor_at_point (screen, new_x, new_y);
 	new_monitor = CLAMP (new_monitor, 0, MAX (0, panel_multiscreen_monitors (screen) - 1));
 
 	monitor_x      = panel_multiscreen_x      (screen, new_monitor);

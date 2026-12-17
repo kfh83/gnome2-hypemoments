@@ -823,14 +823,14 @@ nautilus_icon_container_update_scroll_region (NautilusIconContainer *container)
 		allocation = &GTK_WIDGET (container)->allocation;
 		eel_canvas_set_scroll_region
 			(EEL_CANVAS (container),
-			 (double) - container->details->left_margin,
-			 (double) - container->details->top_margin,
-			 (double) (allocation->width - 1) / pixels_per_unit
-			 - container->details->left_margin
-			 - container->details->right_margin,
-			 (double) (allocation->height - 1) / pixels_per_unit
-			 - container->details->top_margin
-			 - container->details->bottom_margin);
+			 (double) -container->details->left_margin / pixels_per_unit,
+			 (double) -container->details->top_margin / pixels_per_unit,
+			 (double) (allocation->width - 1
+				   - container->details->left_margin
+				   - container->details->right_margin) / pixels_per_unit,
+			 (double) (allocation->height - 1
+				   - container->details->top_margin
+				   - container->details->bottom_margin) / pixels_per_unit);
 		return;
 	}
 
@@ -6583,6 +6583,13 @@ nautilus_icon_container_set_margins (NautilusIconContainer *container,
 {
 	g_return_if_fail (NAUTILUS_IS_ICON_CONTAINER (container));
 
+	if (container->details->left_margin == left_margin &&
+	    container->details->right_margin == right_margin &&
+	    container->details->top_margin == top_margin &&
+	    container->details->bottom_margin == bottom_margin) {
+		return;
+	}
+
 	container->details->left_margin = left_margin;
 	container->details->right_margin = right_margin;
 	container->details->top_margin = top_margin;
@@ -6590,6 +6597,7 @@ nautilus_icon_container_set_margins (NautilusIconContainer *container,
 
 	/* redo layout of icons as the margins have changed */
 	schedule_redo_layout (container);
+	gtk_widget_queue_draw (GTK_WIDGET (container));
 }
 
 void

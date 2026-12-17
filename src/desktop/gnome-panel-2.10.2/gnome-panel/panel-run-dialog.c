@@ -1285,9 +1285,9 @@ panel_run_dialog_setup_entry (PanelRunDialog *dialog,
 	gdk_display_get_pointer (gdk_screen_get_display (screen),
 				 &pointer_screen, &px, &py, NULL);
 	if (pointer_screen == screen)
-		monitor = gdk_screen_get_monitor_at_point (screen, px, py);
+		monitor = panel_multiscreen_get_monitor_at_point (screen, px, py);
 	else
-		monitor = gdk_screen_get_primary_monitor (screen);
+		monitor = 0;
 	monitor = CLAMP (monitor, 0, MAX (0, panel_multiscreen_monitors (screen) - 1));
 
         /* 1/4 the width of the current monitor should be a good value */

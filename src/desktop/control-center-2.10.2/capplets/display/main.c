@@ -450,6 +450,30 @@ read_randr_outputs (DisplayApp *app, gboolean force_probe)
   app->outputs = (OutputItem *) g_array_free (list, FALSE);
   XRRFreeScreenResources (res);
 
+  /* Ensure one enabled output is always marked primary if XRandR had none set. */
+  {
+    gboolean have_primary = FALSE;
+    int origin_idx = -1;
+    int first_enabled = -1;
+    for (i = 0; i < app->n_outputs; i++)
+      {
+        if (!app->outputs[i].enabled)
+          continue;
+        if (first_enabled < 0)
+          first_enabled = i;
+        if (app->outputs[i].x == 0 && app->outputs[i].y == 0 && origin_idx < 0)
+          origin_idx = i;
+        if (app->outputs[i].primary)
+          have_primary = TRUE;
+      }
+    if (!have_primary)
+      {
+        int def = (origin_idx >= 0) ? origin_idx : first_enabled;
+        if (def >= 0)
+          app->outputs[def].primary = TRUE;
+      }
+  }
+
   /* Detect clone mode (2+ enabled outputs at identical origin). */
   app->clone = FALSE;
   if (count_enabled_outputs (app) >= 2)
@@ -707,6 +731,19 @@ apply_randr_configuration (DisplayApp *app, char **error_out)
         total_h = o->y + eff_h;
       if (o->primary)
         primary_out = o->id;
+    }
+
+  if (primary_out == None)
+    {
+      for (i = 0; i < app->n_outputs; i++)
+        {
+          if (app->outputs[i].enabled)
+            {
+              app->outputs[i].primary = TRUE;
+              primary_out = app->outputs[i].id;
+              break;
+            }
+        }
     }
 
   if (total_w < app->min_screen_w)
@@ -1896,7 +1933,7 @@ dialog_response_cb (GtkDialog *dialog, int response, DisplayApp *app)
     {
       GError *err = NULL;
       gnome_help_display_desktop_on_screen (NULL, "user-guide", "user-guide.xml",
-                                            "prefs-display", app->screen, &err);
+                                            "goscustdesk-70", app->screen, &err);
       if (err)
         g_error_free (err);
     }

@@ -65,9 +65,26 @@ panel_multiscreen_init (void)
 		monitors   [i] = gdk_screen_get_n_monitors (screen);
 		geometries [i] = g_new0 (GdkRectangle, monitors [i]);
 
-		for (j = 0; j < monitors [i]; j++)
+		if (monitors [i] > 0) {
+			int primary = gdk_screen_get_primary_monitor (screen);
+			int k = 1;
+
+			if (primary < 0 || primary >= monitors [i])
+				primary = 0;
+
+			/* Always place the primary monitor at index 0 so default
+			 * panels (monitor=0) stay on the primary display even when
+			 * a non-primary monitor is placed to its left or above it. */
 			gdk_screen_get_monitor_geometry (
-				screen, j, &geometries [i][j]);
+				screen, primary, &geometries [i][0]);
+
+			for (j = 0; j < monitors [i]; j++) {
+				if (j == primary)
+					continue;
+				gdk_screen_get_monitor_geometry (
+					screen, j, &geometries [i][k++]);
+			}
+		}
 	}
 
 	initialized = TRUE;
@@ -204,6 +221,49 @@ panel_multiscreen_locate_widget_monitor (GtkWidget *widget)
 	g_object_get (toplevel, "monitor", &retval, NULL);
 
 	return retval;
+}
+
+int
+panel_multiscreen_get_monitor_at_point (GdkScreen *screen,
+					int        x,
+					int        y)
+{
+	int n_screen;
+	int i;
+	int best = 0;
+	int best_dist = G_MAXINT;
+
+	g_return_val_if_fail (GDK_IS_SCREEN (screen), 0);
+
+	n_screen = gdk_screen_get_number (screen);
+	g_return_val_if_fail (n_screen >= 0 && n_screen < screens, 0);
+
+	for (i = 0; i < monitors [n_screen]; i++) {
+		GdkRectangle *r = &geometries [n_screen][i];
+		int dx = 0, dy = 0, dist;
+
+		if (x >= r->x && x < r->x + r->width &&
+		    y >= r->y && y < r->y + r->height)
+			return i;
+
+		if (x < r->x)
+			dx = r->x - x;
+		else if (x >= r->x + r->width)
+			dx = x - (r->x + r->width - 1);
+
+		if (y < r->y)
+			dy = r->y - y;
+		else if (y >= r->y + r->height)
+			dy = y - (r->y + r->height - 1);
+
+		dist = dx + dy;
+		if (dist < best_dist) {
+			best_dist = dist;
+			best = i;
+		}
+	}
+
+	return best;
 }
 
 typedef struct {

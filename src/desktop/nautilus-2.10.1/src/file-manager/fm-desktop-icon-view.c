@@ -126,12 +126,23 @@ icon_container_set_workarea (NautilusIconContainer *icon_container,
 {
 	int left, right, top, bottom;
 	int screen_width, screen_height;
+	int primary;
+	GdkRectangle pri;
+	int wa_left, wa_right, wa_top, wa_bottom;
 	int i;
-
-	left = right = top = bottom = 0;
 
 	screen_width  = gdk_screen_get_width (screen);
 	screen_height = gdk_screen_get_height (screen);
+
+	primary = gdk_screen_get_primary_monitor (screen);
+	if (primary < 0 || primary >= gdk_screen_get_n_monitors (screen))
+		primary = 0;
+	gdk_screen_get_monitor_geometry (screen, primary, &pri);
+
+	wa_left   = 0;
+	wa_top    = 0;
+	wa_right  = screen_width;
+	wa_bottom = screen_height;
 
 	for (i = 0; i < n_items; i += 4) {
 		int x      = workareas [i];
@@ -142,10 +153,24 @@ icon_container_set_workarea (NautilusIconContainer *icon_container,
 		if ((x + width) > screen_width || (y + height) > screen_height)
 			continue;
 
-		left   = MAX (left, x);
-		right  = MAX (right, screen_width - width - x);
-		top    = MAX (top, y);
-		bottom = MAX (bottom, screen_height - height - y);
+		wa_left   = MAX (wa_left, x);
+		wa_top    = MAX (wa_top, y);
+		wa_right  = MIN (wa_right, x + width);
+		wa_bottom = MIN (wa_bottom, y + height);
+	}
+
+	/* Keep desktop icons anchored to the primary monitor's workarea so
+	 * placing a non-primary monitor to the left or above does not steal them. */
+	left   = MAX (pri.x, wa_left);
+	top    = MAX (pri.y, wa_top);
+	right  = screen_width  - MIN (pri.x + pri.width,  wa_right);
+	bottom = screen_height - MIN (pri.y + pri.height, wa_bottom);
+
+	if (left + right >= screen_width || top + bottom >= screen_height) {
+		left   = pri.x;
+		top    = pri.y;
+		right  = screen_width  - (pri.x + pri.width);
+		bottom = screen_height - (pri.y + pri.height);
 	}
 
 	nautilus_icon_container_set_margins (icon_container,
@@ -219,8 +244,8 @@ net_workarea_changed (FMDesktopIconView *icon_view,
 	    || ((*nworkareas) * 4 * sizeof(long)) != (gsize) length_returned
 	    || format_returned != 32) {
 		g_warning("Can not determine workarea, guessing at layout");
-		nautilus_icon_container_set_margins (icon_container,
-						     0, 0, 0, 0);
+		screen = gdk_drawable_get_screen (GDK_DRAWABLE (window));
+		icon_container_set_workarea (icon_container, screen, NULL, 0);
 	} else {
 		screen = gdk_drawable_get_screen (GDK_DRAWABLE (window));
 
