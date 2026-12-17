@@ -46,9 +46,12 @@ display_popup_window (GdkScreen *screen)
 	GtkWidget *retval;
 	GtkWidget *vbox;
 	GtkWidget *image;
-	GtkWidget *frame;
-	GtkWidget *label;
-	int        screen_width, screen_height;
+	GtkWidget    *frame;
+	GtkWidget    *label;
+	GdkScreen    *pointer_screen = NULL;
+	GdkRectangle  monitor;
+	int           px = 0, py = 0;
+	int           monitor_num;
 
 	retval = gtk_window_new (GTK_WINDOW_POPUP);
 	atk_object_set_role (gtk_widget_get_accessible (retval), ATK_ROLE_ALERT);
@@ -81,12 +84,17 @@ display_popup_window (GdkScreen *screen)
 
 	gtk_widget_realize (retval);
 
-	screen_width  = gdk_screen_get_width  (screen);
-	screen_height = gdk_screen_get_height (screen);
+	gdk_display_get_pointer (gdk_screen_get_display (screen),
+				 &pointer_screen, &px, &py, NULL);
+	if (pointer_screen == screen)
+		monitor_num = gdk_screen_get_monitor_at_point (screen, px, py);
+	else
+		monitor_num = gdk_screen_get_primary_monitor (screen);
+	gdk_screen_get_monitor_geometry (screen, monitor_num, &monitor);
 
 	gtk_window_move (GTK_WINDOW (retval),
-			 (screen_width  - retval->allocation.width) / 2,
-			 (screen_height - retval->allocation.height) / 2);
+			 monitor.x + (monitor.width  - retval->allocation.width) / 2,
+			 monitor.y + (monitor.height - retval->allocation.height) / 2);
 
 	gtk_widget_show (GTK_WIDGET (retval));
 

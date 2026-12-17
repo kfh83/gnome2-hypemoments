@@ -59,6 +59,8 @@ panel_multiscreen_init (void)
 
 		g_signal_connect (screen, "size-changed",
 				  G_CALLBACK (panel_multiscreen_reinit), NULL);
+		g_signal_connect (screen, "monitors-changed",
+				  G_CALLBACK (panel_multiscreen_reinit), NULL);
 
 		monitors   [i] = gdk_screen_get_n_monitors (screen);
 		geometries [i] = g_new0 (GdkRectangle, monitors [i]);
@@ -142,7 +144,7 @@ panel_multiscreen_x (GdkScreen *screen,
 	n_screen = gdk_screen_get_number (screen);
 
 	g_return_val_if_fail (n_screen >= 0 && n_screen < screens, 0);
-	g_return_val_if_fail (monitor >= 0 || monitor < monitors [n_screen], 0);
+	g_return_val_if_fail (monitor >= 0 && monitor < monitors [n_screen], 0);
 
 	return geometries [n_screen][monitor].x;
 }
@@ -156,7 +158,7 @@ panel_multiscreen_y (GdkScreen *screen,
 	n_screen = gdk_screen_get_number (screen);
 
 	g_return_val_if_fail (n_screen >= 0 && n_screen < screens, 0);
-	g_return_val_if_fail (monitor >= 0 || monitor < monitors [n_screen], 0);
+	g_return_val_if_fail (monitor >= 0 && monitor < monitors [n_screen], 0);
 
 	return geometries [n_screen][monitor].y;
 }
@@ -170,7 +172,7 @@ panel_multiscreen_width (GdkScreen *screen,
 	n_screen = gdk_screen_get_number (screen);
 
 	g_return_val_if_fail (n_screen >= 0 && n_screen < screens, 0);
-	g_return_val_if_fail (monitor >= 0 || monitor < monitors [n_screen], 0);
+	g_return_val_if_fail (monitor >= 0 && monitor < monitors [n_screen], 0);
 
 	return geometries [n_screen][monitor].width;
 }
@@ -184,7 +186,7 @@ panel_multiscreen_height (GdkScreen *screen,
 	n_screen = gdk_screen_get_number (screen);
 
 	g_return_val_if_fail (n_screen >= 0 && n_screen < screens, 0);
-	g_return_val_if_fail (monitor >= 0 || monitor < monitors [n_screen], 0);
+	g_return_val_if_fail (monitor >= 0 && monitor < monitors [n_screen], 0);
 
 	return geometries [n_screen][monitor].height;
 }
@@ -217,7 +219,7 @@ get_monitor_bounds (int            n_screen,
 		    MonitorBounds *bounds)
 {
 	g_assert (n_screen >= 0 && n_screen < screens);
-	g_assert (n_monitor >= 0 || n_monitor < monitors [n_screen]);
+	g_assert (n_monitor >= 0 && n_monitor < monitors [n_screen]);
 	g_assert (bounds != NULL);
 
 	bounds->x0 = geometries [n_screen][n_monitor].x;
@@ -248,7 +250,7 @@ panel_multiscreen_is_at_visible_extreme (GdkScreen *screen,
 	*bottommost = TRUE;
 
 	g_return_if_fail (n_screen >= 0 && n_screen < screens);
-	g_return_if_fail (n_monitor >= 0 || n_monitor < monitors [n_screen]);
+	g_return_if_fail (n_monitor >= 0 && n_monitor < monitors [n_screen]);
 
 	get_monitor_bounds (n_screen, n_monitor, &monitor);
 	
@@ -263,16 +265,14 @@ panel_multiscreen_is_at_visible_extreme (GdkScreen *screen,
 
 		get_monitor_bounds (n_screen, i, &iter);
 
-		if ((iter.y0 >= monitor.y0 && iter.y0 <  monitor.y1) ||
-		    (iter.y1 >  monitor.y0 && iter.y1 <= monitor.y1)) {
+		if (iter.y0 < monitor.y1 && iter.y1 > monitor.y0) {
 			if (iter.x0 < monitor.x0)
 				*leftmost = FALSE;
 			if (iter.x1 > monitor.x1)
 				*rightmost = FALSE;
 		}
 
-		if ((iter.x0 >= monitor.x0 && iter.x0 <  monitor.x1) ||
-		    (iter.x1 >  monitor.x0 && iter.x1 <= monitor.x1)) {
+		if (iter.x0 < monitor.x1 && iter.x1 > monitor.x0) {
 			if (iter.y0 < monitor.y0)
 				*topmost = FALSE;
 			if (iter.y1 > monitor.y1)

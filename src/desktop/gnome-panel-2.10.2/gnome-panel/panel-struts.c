@@ -143,7 +143,7 @@ panel_struts_allocation_overlapped (PanelStrut   *strut,
 			break;
 		case PANEL_ORIENTATION_RIGHT:
 			geometry->x = overlap_x1 - geometry->width;
-			strut->allocated_strut_size = old_x - geometry->x;
+			strut->allocated_strut_size += old_x - geometry->x;
 			break;
 		default:
 			g_assert_not_reached ();
@@ -405,21 +405,57 @@ panel_struts_register_strut (PanelToplevel    *toplevel,
 			     int               strut_start,
 			     int               strut_end)
 {
-	PanelStrut *strut;
-	gboolean    new_strut = FALSE;
-	int         monitor_x, monitor_y, monitor_width, monitor_height;
+	PanelStrut  *strut;
+	GdkRectangle new_geometry = { 0, 0, 0, 0 };
+	gboolean     new_strut = FALSE;
+	int          monitor_x, monitor_y, monitor_width, monitor_height;
+
+	panel_struts_get_monitor_geometry (screen, monitor,
+					   &monitor_x, &monitor_y,
+					   &monitor_width, &monitor_height);
+
+	switch (orientation) {
+	case PANEL_ORIENTATION_TOP:
+		new_geometry.x      = strut_start;
+		new_geometry.y      = monitor_y;
+		new_geometry.width  = strut_end - strut_start + 1;
+		new_geometry.height = strut_size;
+		break;
+	case PANEL_ORIENTATION_BOTTOM:
+		new_geometry.x      = strut_start;
+		new_geometry.y      = monitor_y + monitor_height - strut_size;
+		new_geometry.width  = strut_end - strut_start + 1;
+		new_geometry.height = strut_size;
+		break;
+	case PANEL_ORIENTATION_LEFT:
+		new_geometry.x      = monitor_x;
+		new_geometry.y      = strut_start;
+		new_geometry.width  = strut_size;
+		new_geometry.height = strut_end - strut_start + 1;
+		break;
+	case PANEL_ORIENTATION_RIGHT:
+		new_geometry.x      = monitor_x + monitor_width - strut_size;
+		new_geometry.y      = strut_start;
+		new_geometry.width  = strut_size;
+		new_geometry.height = strut_end - strut_start + 1;
+		break;
+	}
 
 	if (!(strut = panel_struts_find_strut (toplevel))) {
 		strut = g_new0 (PanelStrut, 1);
 		new_strut = TRUE;
 
-	} else if (strut->toplevel    == toplevel    &&
-		   strut->orientation == orientation &&
-		   strut->screen      == screen      &&
-		   strut->monitor     == monitor     &&
-		   strut->strut_size  == strut_size  &&
-		   strut->strut_start == strut_start &&
-		   strut->strut_end   == strut_end)
+	} else if (strut->toplevel        == toplevel            &&
+		   strut->orientation     == orientation         &&
+		   strut->screen          == screen              &&
+		   strut->monitor         == monitor             &&
+		   strut->strut_size      == strut_size          &&
+		   strut->strut_start     == strut_start         &&
+		   strut->strut_end       == strut_end           &&
+		   strut->geometry.x      == new_geometry.x      &&
+		   strut->geometry.y      == new_geometry.y      &&
+		   strut->geometry.width  == new_geometry.width  &&
+		   strut->geometry.height == new_geometry.height)
 		return FALSE;
 
 	strut->toplevel    = toplevel;
@@ -429,37 +465,7 @@ panel_struts_register_strut (PanelToplevel    *toplevel,
 	strut->strut_size  = strut_size;
 	strut->strut_start = strut_start;
 	strut->strut_end   = strut_end;
-	
-	panel_struts_get_monitor_geometry (screen, monitor,
-					   &monitor_x, &monitor_y,
-					   &monitor_width, &monitor_height);
-
-	switch (strut->orientation) {
-	case PANEL_ORIENTATION_TOP:
-		strut->geometry.x      = strut->strut_start;
-		strut->geometry.y      = monitor_y;
-		strut->geometry.width  = strut->strut_end - strut->strut_start + 1;
-		strut->geometry.height = strut->strut_size;
-		break;
-	case PANEL_ORIENTATION_BOTTOM:
-		strut->geometry.x      = strut->strut_start;
-		strut->geometry.y      = monitor_y + monitor_height - strut->strut_size;
-		strut->geometry.width  = strut->strut_end - strut->strut_start + 1;
-		strut->geometry.height = strut->strut_size;
-		break;
-	case PANEL_ORIENTATION_LEFT:
-		strut->geometry.x      = monitor_x;
-		strut->geometry.y      = strut->strut_start;
-		strut->geometry.width  = strut->strut_size;
-		strut->geometry.height = strut->strut_end - strut->strut_start + 1;
-		break;
-	case PANEL_ORIENTATION_RIGHT:
-		strut->geometry.x      = monitor_x + monitor_width - strut->strut_size;
-		strut->geometry.y      = strut->strut_start;
-		strut->geometry.width  = strut->strut_size;
-		strut->geometry.height = strut->strut_end - strut->strut_start + 1;
-		break;
-	}
+	strut->geometry    = new_geometry;
 
 	if (new_strut)
 		panel_struts_list = g_slist_append (panel_struts_list, strut);

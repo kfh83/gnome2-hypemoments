@@ -299,7 +299,10 @@ mc_show_history (GtkWidget *widget,
      GtkRequisition  req;
      gchar *command_list[1];
      int i, j;
-     gint x, y, width, height, screen_width, screen_height;
+     GdkScreen *screen;
+     GdkRectangle monitor;
+     gint monitor_num;
+     gint x, y, width, height;
 
      /* count commands stored in history list */
      for(i = 0, j = 0; i < MC_HISTORY_LIST_LENGTH; i++)
@@ -407,10 +410,13 @@ mc_show_history (GtkWidget *widget,
 	break;
      }
 
-     screen_width = gdk_screen_width ();
-     screen_height = gdk_screen_height ();
-     x = CLAMP (x - 2, 0, MAX (0, screen_width - req.width));
-     y = CLAMP (y - 2, 0, MAX (0, screen_height - req.height));
+     screen = gtk_widget_get_screen (GTK_WIDGET (mc->applet));
+     monitor_num = gdk_screen_get_monitor_at_window (screen, GTK_WIDGET (mc->applet)->window);
+     gdk_screen_get_monitor_geometry (screen, monitor_num, &monitor);
+     x = CLAMP (x - 2, monitor.x,
+                MAX (monitor.x, monitor.x + monitor.width - req.width));
+     y = CLAMP (y - 2, monitor.y,
+                MAX (monitor.y, monitor.y + monitor.height - req.height));
      gtk_window_move (GTK_WINDOW (window), x, y);
      gtk_widget_show(window);
 

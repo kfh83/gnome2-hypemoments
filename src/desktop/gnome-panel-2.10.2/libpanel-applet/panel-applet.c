@@ -589,6 +589,8 @@ panel_applet_position_menu (GtkMenu   *menu,
 	PanelApplet    *applet;
 	GtkRequisition  requisition;
 	GdkScreen      *screen;
+	GdkRectangle    monitor;
+	int             monitor_num;
 	int             menu_x = 0;
 	int             menu_y = 0;
 	int             pointer_x;
@@ -599,6 +601,9 @@ panel_applet_position_menu (GtkMenu   *menu,
 	applet = PANEL_APPLET (widget);
 
 	screen = gtk_widget_get_screen (widget);
+	monitor_num = gdk_screen_get_monitor_at_window (screen, widget->window);
+	gdk_screen_get_monitor_geometry (screen, monitor_num, &monitor);
+	gtk_menu_set_monitor (menu, monitor_num);
 
 	gtk_widget_size_request (GTK_WIDGET (menu), &requisition);
 
@@ -612,22 +617,27 @@ panel_applet_position_menu (GtkMenu   *menu,
 	    applet->priv->orient == PANEL_APPLET_ORIENT_DOWN) {
 		if (requisition.width < pointer_x)
 			menu_x += MIN (pointer_x, widget->allocation.width - requisition.width);
-		menu_x = MIN (menu_x, gdk_screen_get_width (screen) - requisition.width);
+		menu_x = CLAMP (menu_x, monitor.x,
+				MAX (monitor.x, monitor.x + monitor.width - requisition.width));
 
-		if (menu_y > gdk_screen_get_height (screen) / 2)
+		if (applet->priv->orient == PANEL_APPLET_ORIENT_UP)
 			menu_y -= requisition.height;
 		else
 			menu_y += widget->allocation.height;
-	} else  {
+		menu_y = CLAMP (menu_y, monitor.y,
+				MAX (monitor.y, monitor.y + monitor.height - requisition.height));
+	} else {
 		if (requisition.height < pointer_y)
 			menu_y += MIN (pointer_y, widget->allocation.height - requisition.height);
-		menu_y = MIN (menu_y, gdk_screen_get_height (screen) - requisition.height);
+		menu_y = CLAMP (menu_y, monitor.y,
+				MAX (monitor.y, monitor.y + monitor.height - requisition.height));
 
-		if (menu_x > gdk_screen_get_width (screen) / 2)
+		if (applet->priv->orient == PANEL_APPLET_ORIENT_LEFT)
 			menu_x -= requisition.width;
 		else
 			menu_x += widget->allocation.width;
-
+		menu_x = CLAMP (menu_x, monitor.x,
+				MAX (monitor.x, monitor.x + monitor.width - requisition.width));
 	}
 
 	*x = menu_x;

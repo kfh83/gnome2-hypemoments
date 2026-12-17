@@ -583,6 +583,8 @@ panel_applet_position_menu (GtkMenu   *menu,
 {
 	GtkRequisition  requisition;
 	GdkScreen      *screen;
+	GdkRectangle    monitor;
+	int             monitor_num;
 	int             menu_x = 0;
 	int             menu_y = 0;
 	int             pointer_x;
@@ -591,6 +593,9 @@ panel_applet_position_menu (GtkMenu   *menu,
 	g_return_if_fail (PANEL_IS_WIDGET (applet->parent));
 
 	screen = gtk_widget_get_screen (applet);
+	monitor_num = gdk_screen_get_monitor_at_window (screen, applet->window);
+	gdk_screen_get_monitor_geometry (screen, monitor_num, &monitor);
+	gtk_menu_set_monitor (menu, monitor_num);
 
 	gtk_widget_size_request (GTK_WIDGET (menu), &requisition);
 
@@ -605,21 +610,27 @@ panel_applet_position_menu (GtkMenu   *menu,
 	if (PANEL_WIDGET (applet->parent)->orient == GTK_ORIENTATION_HORIZONTAL) {
 		if (requisition.width < pointer_x)
 			menu_x += MIN (pointer_x, applet->allocation.width - requisition.width);
-		menu_x = MIN (menu_x, gdk_screen_get_width (screen) - requisition.width);
+		menu_x = CLAMP (menu_x, monitor.x,
+				MAX (monitor.x, monitor.x + monitor.width - requisition.width));
 
-		if (menu_y > gdk_screen_get_height (screen) / 2)
+		if (menu_y > monitor.y + monitor.height / 2)
 			menu_y -= requisition.height;
 		else
 			menu_y += applet->allocation.height;
+		menu_y = CLAMP (menu_y, monitor.y,
+				MAX (monitor.y, monitor.y + monitor.height - requisition.height));
 	} else {
 		if (requisition.height < pointer_y)
 			menu_y += MIN (pointer_y, applet->allocation.height - requisition.height);
-		menu_y = MIN (menu_y, gdk_screen_get_height (screen) - requisition.height);
+		menu_y = CLAMP (menu_y, monitor.y,
+				MAX (monitor.y, monitor.y + monitor.height - requisition.height));
 
-		if (menu_x > gdk_screen_get_width (screen) / 2)
+		if (menu_x > monitor.x + monitor.width / 2)
 			menu_x -= requisition.width;
 		else
 			menu_x += applet->allocation.width;
+		menu_x = CLAMP (menu_x, monitor.x,
+				MAX (monitor.x, monitor.x + monitor.width - requisition.width));
 	}
 
 	*x = menu_x;

@@ -57,7 +57,7 @@
 #define SNAP_TOLERANCE_FACTOR     6
 #define DEFAULT_ARROW_SIZE        20
 #define HANDLE_SIZE               10
-#define N_ATTACH_TOPLEVEL_SIGNALS 5
+#define N_ATTACH_TOPLEVEL_SIGNALS 6
 #define N_ATTACH_WIDGET_SIGNALS   5
 
 typedef enum {
@@ -260,6 +260,24 @@ panel_toplevel_get_screen_geometry (PanelToplevel *toplevel,
 	return screen;
 }
 
+static int
+panel_toplevel_get_effective_monitor (PanelToplevel *toplevel)
+{
+	GdkScreen *screen;
+	int        n_monitors;
+	int        monitor;
+
+	screen = gtk_window_get_screen (GTK_WINDOW (toplevel));
+	n_monitors = panel_multiscreen_monitors (screen);
+	monitor = toplevel->priv->monitor;
+
+	if (monitor >= 0 && monitor < n_monitors)
+		return monitor;
+
+	monitor = gdk_screen_get_primary_monitor (screen);
+	return CLAMP (monitor, 0, MAX (0, n_monitors - 1));
+}
+
 static GdkScreen *
 panel_toplevel_get_monitor_geometry (PanelToplevel *toplevel,
 				     int           *x,
@@ -268,17 +286,19 @@ panel_toplevel_get_monitor_geometry (PanelToplevel *toplevel,
 				     int           *height)
 {
 	GdkScreen *screen;
+	int        monitor;
 
 	g_return_val_if_fail (PANEL_IS_TOPLEVEL (toplevel), NULL);
 	g_return_val_if_fail (width != NULL && height != NULL, NULL);
 
 	screen = gtk_window_get_screen (GTK_WINDOW (toplevel));
+	monitor = panel_toplevel_get_effective_monitor (toplevel);
 
-	if (x) *x = panel_multiscreen_x (screen, toplevel->priv->monitor);
-	if (y) *y = panel_multiscreen_y (screen, toplevel->priv->monitor);
+	if (x) *x = panel_multiscreen_x (screen, monitor);
+	if (y) *y = panel_multiscreen_y (screen, monitor);
 
-	if (width)  *width  = panel_multiscreen_width  (screen, toplevel->priv->monitor);
-	if (height) *height = panel_multiscreen_height (screen, toplevel->priv->monitor);
+	if (width)  *width  = panel_multiscreen_width  (screen, monitor);
+	if (height) *height = panel_multiscreen_height (screen, monitor);
 
 	return screen;
 }
@@ -652,65 +672,64 @@ panel_toplevel_move_to (PanelToplevel *toplevel,
 	GdkScreen        *screen;
 	PanelOrientation  new_orientation;
 	gboolean          x_centered, y_centered;
-	int               screen_width, screen_height;
+	int               monitor_x, monitor_y;
 	int               monitor_width, monitor_height;
 	int               width, height;
 	int               new_monitor;
 	int               x, y;
 	int               snap_tolerance;
 
-	screen = panel_toplevel_get_screen_geometry (
-			toplevel, &screen_width, &screen_height);
+	screen = gtk_window_get_screen (GTK_WINDOW (toplevel));
 
 	width  = toplevel->priv->geometry.width;
 	height = toplevel->priv->geometry.height;
 
 	snap_tolerance = toplevel->priv->snap_tolerance;
 
-	new_x = CLAMP (new_x, 0, screen_width  - width);
-	new_y = CLAMP (new_y, 0, screen_height - height);
+	new_monitor = gdk_screen_get_monitor_at_point (screen, new_x, new_y);
+	new_monitor = CLAMP (new_monitor, 0, MAX (0, panel_multiscreen_monitors (screen) - 1));
+
+	monitor_x      = panel_multiscreen_x      (screen, new_monitor);
+	monitor_y      = panel_multiscreen_y      (screen, new_monitor);
+	monitor_width  = panel_multiscreen_width  (screen, new_monitor);
+	monitor_height = panel_multiscreen_height (screen, new_monitor);
+
+	x = CLAMP (new_x - monitor_x, 0, MAX (0, monitor_width  - width));
+	y = CLAMP (new_y - monitor_y, 0, MAX (0, monitor_height - height));
 
 	new_orientation = toplevel->priv->orientation;
 
-	if (new_x <= snap_tolerance &&
+	if (x <= snap_tolerance &&
 	    toplevel->priv->orientation & PANEL_VERTICAL_MASK)
 		new_orientation = PANEL_ORIENTATION_LEFT;
 
-	else if ((new_x + width) >= (screen_width - snap_tolerance) &&
+	else if ((x + width) >= (monitor_width - snap_tolerance) &&
 		 toplevel->priv->orientation & PANEL_VERTICAL_MASK)
 		new_orientation = PANEL_ORIENTATION_RIGHT;
 
-	if (new_y <= snap_tolerance &&
+	if (y <= snap_tolerance &&
 	    toplevel->priv->orientation & PANEL_HORIZONTAL_MASK)
 		new_orientation = PANEL_ORIENTATION_TOP;
 
-	else if ((new_y + height) >= (screen_height - snap_tolerance) &&
+	else if ((y + height) >= (monitor_height - snap_tolerance) &&
 		 toplevel->priv->orientation & PANEL_HORIZONTAL_MASK)
 		new_orientation = PANEL_ORIENTATION_BOTTOM;
-
-	new_monitor = gdk_screen_get_monitor_at_point (screen, new_x, new_y);
-
-	panel_toplevel_get_monitor_geometry (
-			toplevel, NULL, NULL, &monitor_width, &monitor_height);
 
 	x_centered = toplevel->priv->x_centered;
 	y_centered = toplevel->priv->y_centered;
 
-	x = new_x - panel_multiscreen_x (screen, new_monitor);
-	y = new_y - panel_multiscreen_y (screen, new_monitor);
-
 	if (toplevel->priv->orientation & PANEL_HORIZONTAL_MASK) {
 		y_centered = FALSE;
-		if (new_y <= snap_tolerance ||
-		    new_y + height >= screen_height - snap_tolerance)
+		if (y <= snap_tolerance ||
+		    y + height >= monitor_height - snap_tolerance)
 			x_centered = abs (x - ((monitor_width - width) / 2))
 								<= snap_tolerance;
 		else
 			x_centered = FALSE;
 	} else {
 		x_centered = FALSE;
-		if (new_x <= snap_tolerance ||
-		    new_x + width >= screen_width - snap_tolerance)
+		if (x <= snap_tolerance ||
+		    x + width >= monitor_width - snap_tolerance)
 			y_centered = abs (y - ((monitor_height - height) / 2))
 								<= snap_tolerance;
 		else
@@ -997,29 +1016,28 @@ panel_toplevel_handle_grab_op_motion_event (PanelToplevel  *toplevel,
 static void
 panel_toplevel_calc_floating (PanelToplevel *toplevel)
 {
-	GdkScreen *screen;
-	int        screen_width, screen_height;
-	int        x, y;
-	int        snap_tolerance;
+	int monitor_width, monitor_height;
+	int x, y;
+	int snap_tolerance;
 
 	if (toplevel->priv->expand) {
 		toplevel->priv->floating = FALSE;
 		return;
 	}
 
-	screen = panel_toplevel_get_screen_geometry (
-			toplevel, &screen_width, &screen_height);
+	panel_toplevel_get_monitor_geometry (
+			toplevel, NULL, NULL, &monitor_width, &monitor_height);
 
-	x = panel_multiscreen_x (screen, toplevel->priv->monitor) + toplevel->priv->x;
-	y = panel_multiscreen_y (screen, toplevel->priv->monitor) + toplevel->priv->y;
+	x = toplevel->priv->x;
+	y = toplevel->priv->y;
 	snap_tolerance = toplevel->priv->snap_tolerance;
 
 	if (toplevel->priv->orientation & PANEL_HORIZONTAL_MASK)
 		toplevel->priv->floating =
-			(y > snap_tolerance) && (y < (screen_height - toplevel->priv->geometry.height - snap_tolerance));
+			(y > snap_tolerance) && (y < (monitor_height - toplevel->priv->geometry.height - snap_tolerance));
 	else
 		toplevel->priv->floating =
-			(x > snap_tolerance) && (x < (screen_width - toplevel->priv->geometry.width - snap_tolerance));
+			(x > snap_tolerance) && (x < (monitor_width - toplevel->priv->geometry.width - snap_tolerance));
 }
 
 void 
@@ -1322,8 +1340,8 @@ panel_toplevel_update_struts (PanelToplevel *toplevel, gboolean end_of_animation
 	if (end_of_animation) {
 		x = toplevel->priv->animation_end_x;
 		y = toplevel->priv->animation_end_y;
-		x += panel_multiscreen_x (screen, toplevel->priv->monitor);
-		x += panel_multiscreen_y (screen, toplevel->priv->monitor);
+		x += monitor_x;
+		y += monitor_y;
 		if (toplevel->priv->animation_end_width != -1)
 			width = toplevel->priv->animation_end_width;
 		else
@@ -1383,7 +1401,7 @@ panel_toplevel_update_struts (PanelToplevel *toplevel, gboolean end_of_animation
 	if (strut > 0)
 		geometry_changed = panel_struts_register_strut (toplevel,
 								screen,
-								toplevel->priv->monitor,
+								panel_toplevel_get_effective_monitor (toplevel),
 								orientation,
 								strut,
 								strut_start,
@@ -1409,6 +1427,7 @@ panel_toplevel_update_edges (PanelToplevel *toplevel)
 	PanelFrameEdge   inner_edges;
 	PanelFrameEdge   outer_edges;
 	PanelBackground *background;
+	int              monitor_x, monitor_y;
 	int              monitor_width, monitor_height;
 	int              width, height;
 	gboolean         inner_frame = FALSE;
@@ -1416,7 +1435,7 @@ panel_toplevel_update_edges (PanelToplevel *toplevel)
 	widget = GTK_WIDGET (toplevel);
 
 	panel_toplevel_get_monitor_geometry (
-			toplevel, NULL, NULL, &monitor_width, &monitor_height);
+			toplevel, &monitor_x, &monitor_y, &monitor_width, &monitor_height);
 
 	width  = toplevel->priv->geometry.width;
 	height = toplevel->priv->geometry.height;
@@ -1427,16 +1446,19 @@ panel_toplevel_update_edges (PanelToplevel *toplevel)
 
 	/* We don't want any bevels with a color/image background */
 	if (panel_background_effective_type (background) == PANEL_BACK_NONE) {
-		if (toplevel->priv->geometry.y > 0)
+		int rel_x = toplevel->priv->geometry.x - monitor_x;
+		int rel_y = toplevel->priv->geometry.y - monitor_y;
+
+		if (rel_y > 0)
 			edges |= PANEL_EDGE_TOP;
 
-		if (toplevel->priv->geometry.x > 0)
+		if (rel_x > 0)
 			edges |= PANEL_EDGE_LEFT;
 
-		if (toplevel->priv->geometry.y < (monitor_height - height))
+		if (rel_y < (monitor_height - height))
 			edges |= PANEL_EDGE_BOTTOM;
 
-		if (toplevel->priv->geometry.x < (monitor_width - width))
+		if (rel_x < (monitor_width - width))
 			edges |= PANEL_EDGE_RIGHT;
 
 		/* There is a conflict in the position algorithm when a
@@ -1919,8 +1941,8 @@ panel_toplevel_update_animating_position (PanelToplevel *toplevel)
 
 	screen = gtk_window_get_screen (GTK_WINDOW (toplevel));
 
-	monitor_offset_x = panel_multiscreen_x (screen, toplevel->priv->monitor);
-	monitor_offset_y = panel_multiscreen_y (screen, toplevel->priv->monitor);
+	monitor_offset_x = panel_multiscreen_x (screen, panel_toplevel_get_effective_monitor (toplevel));
+	monitor_offset_y = panel_multiscreen_y (screen, panel_toplevel_get_effective_monitor (toplevel));
 
 	if (toplevel->priv->animation_end_width != -1)
 		deltaw = get_delta (toplevel->priv->geometry.width,
@@ -1978,7 +2000,6 @@ panel_toplevel_update_expanded_position (PanelToplevel *toplevel)
 {
 	GdkScreen *screen;
 	int        monitor_width, monitor_height;
-	int        screen_width, screen_height;
 	int        monitor_x, monitor_y;
 	int        x, y;
 	int        monitor;
@@ -1986,14 +2007,8 @@ panel_toplevel_update_expanded_position (PanelToplevel *toplevel)
 	if (!toplevel->priv->expand)
 		return;
 
-	screen = panel_toplevel_get_screen_geometry (
-			toplevel, &screen_width, &screen_height);
-
-	panel_toplevel_get_monitor_geometry (
-		toplevel, NULL, NULL, &monitor_width, &monitor_height);
-
-	monitor_x = panel_multiscreen_x (screen, toplevel->priv->monitor);
-	monitor_y = panel_multiscreen_y (screen, toplevel->priv->monitor);
+	screen = panel_toplevel_get_monitor_geometry (
+		toplevel, &monitor_x, &monitor_y, &monitor_width, &monitor_height);
 
 	x = monitor_x + toplevel->priv->x;
 	y = monitor_y + toplevel->priv->y;
@@ -2020,9 +2035,7 @@ panel_toplevel_update_expanded_position (PanelToplevel *toplevel)
 		break;
 	}
 
-	monitor = gdk_screen_get_monitor_at_point (screen, x, y);
-
-	panel_toplevel_set_monitor (toplevel, monitor);
+	monitor = panel_toplevel_get_effective_monitor (toplevel);
 
 	x -= panel_multiscreen_x (screen, monitor);
 	y -= panel_multiscreen_y (screen, monitor);
@@ -2147,8 +2160,8 @@ panel_toplevel_update_position (PanelToplevel *toplevel)
 			y = max_size;
 	}
 
-	x += panel_multiscreen_x (screen, toplevel->priv->monitor);
-	y += panel_multiscreen_y (screen, toplevel->priv->monitor);
+	x += panel_multiscreen_x (screen, panel_toplevel_get_effective_monitor (toplevel));
+	y += panel_multiscreen_y (screen, panel_toplevel_get_effective_monitor (toplevel));
 
 	toplevel->priv->geometry.x = x;
 	toplevel->priv->geometry.y = y;
@@ -2427,6 +2440,17 @@ panel_toplevel_disconnect_attached (PanelToplevel *toplevel)
 }
 
 static void
+panel_toplevel_update_attach_monitor (PanelToplevel *toplevel)
+{
+	if (!toplevel->priv->attached || !toplevel->priv->attach_toplevel)
+		return;
+
+	panel_toplevel_set_monitor (
+		toplevel,
+		panel_toplevel_get_monitor (toplevel->priv->attach_toplevel));
+}
+
+static void
 panel_toplevel_connect_attached (PanelToplevel *toplevel)
 {
 	gulong *signals;
@@ -2440,6 +2464,9 @@ panel_toplevel_connect_attached (PanelToplevel *toplevel)
 	signals [i++] = g_signal_connect_swapped (
 		toplevel->priv->attach_toplevel, "notify::orientation",
 		G_CALLBACK (panel_toplevel_update_attach_orientation), toplevel);
+	signals [i++] = g_signal_connect_swapped (
+		toplevel->priv->attach_toplevel, "notify::monitor",
+		G_CALLBACK (panel_toplevel_update_attach_monitor), toplevel);
 	signals [i++] = g_signal_connect_swapped (
 		toplevel->priv->attach_toplevel, "configure-event",
 		G_CALLBACK (panel_toplevel_attach_widget_configure), toplevel);
@@ -2496,6 +2523,7 @@ panel_toplevel_attach_to_widget (PanelToplevel *toplevel,
 	panel_toplevel_reverse_arrows (toplevel);
 	panel_toplevel_set_expand (toplevel, FALSE);
 	panel_toplevel_update_attach_orientation (toplevel);
+	panel_toplevel_update_attach_monitor (toplevel);
 	panel_toplevel_update_hide_buttons (toplevel);
 
 	gtk_window_set_screen (GTK_WINDOW (toplevel),
@@ -3134,8 +3162,8 @@ panel_toplevel_start_animation (PanelToplevel *toplevel)
 
 	gdk_window_get_origin (GTK_WIDGET (toplevel)->window, &cur_x, &cur_y);
 
-	cur_x -= panel_multiscreen_x (screen, toplevel->priv->monitor);
-	cur_y -= panel_multiscreen_y (screen, toplevel->priv->monitor);
+	cur_x -= panel_multiscreen_x (screen, panel_toplevel_get_effective_monitor (toplevel));
+	cur_y -= panel_multiscreen_y (screen, panel_toplevel_get_effective_monitor (toplevel));
 
 	deltax = toplevel->priv->animation_end_x - cur_x;
 	deltay = toplevel->priv->animation_end_y - cur_y;

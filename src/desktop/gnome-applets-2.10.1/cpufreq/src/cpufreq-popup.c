@@ -35,44 +35,54 @@ static GtkWidget *cpufreq_popup_new                   (CPUFreqApplet *applet, GL
 
 static void
 cpufreq_popup_position_menu (GtkMenu *menu, int *x, int *y,
-					    gboolean *push_in, gpointer  gdata)
+                             gboolean *push_in, gpointer gdata)
 {
-	   GtkWidget      *widget;
-	   GtkRequisition  requisition;
-	   gint            menu_xpos;
-	   gint            menu_ypos;
+	GtkWidget      *widget;
+	GdkScreen      *screen;
+	GdkRectangle    monitor;
+	gint            monitor_num;
+	GtkRequisition  requisition;
+	gint            menu_xpos;
+	gint            menu_ypos;
 
-	   widget = GTK_WIDGET (gdata);
+	widget = GTK_WIDGET (gdata);
+	screen = gtk_widget_get_screen (widget);
+	monitor_num = gdk_screen_get_monitor_at_window (screen, widget->window);
+	gdk_screen_get_monitor_geometry (screen, monitor_num, &monitor);
+	gtk_menu_set_monitor (menu, monitor_num);
 
-	   gtk_widget_size_request (GTK_WIDGET (menu), &requisition);
+	gtk_widget_size_request (GTK_WIDGET (menu), &requisition);
 
-	   gdk_window_get_origin (widget->window, &menu_xpos, &menu_ypos);
+	gdk_window_get_origin (widget->window, &menu_xpos, &menu_ypos);
 
-	   menu_xpos += widget->allocation.x;
-	   menu_ypos += widget->allocation.y;
+	menu_xpos += widget->allocation.x;
+	menu_ypos += widget->allocation.y;
 
-	   switch (panel_applet_get_orient (PANEL_APPLET (widget))) {
-	   case PANEL_APPLET_ORIENT_DOWN:
-	   case PANEL_APPLET_ORIENT_UP:
-			 if (menu_ypos > gdk_screen_get_height (gtk_widget_get_screen (widget)) / 2)
-				    menu_ypos -= requisition.height;
-			 else
-				    menu_ypos += widget->allocation.height;
-			 break;
-	   case PANEL_APPLET_ORIENT_RIGHT:
-	   case PANEL_APPLET_ORIENT_LEFT:
-			 if (menu_xpos > gdk_screen_get_width (gtk_widget_get_screen (widget)) / 2)
-				    menu_xpos -= requisition.width;
-			 else
-				    menu_xpos += widget->allocation.width;
-			 break;
-	   default:
-			 g_assert_not_reached ();
-	   }
-	   
-	   *x = menu_xpos;
-	   *y = menu_ypos;
-	   *push_in = TRUE;
+	switch (panel_applet_get_orient (PANEL_APPLET (widget))) {
+	case PANEL_APPLET_ORIENT_DOWN:
+		menu_ypos += widget->allocation.height;
+		break;
+	case PANEL_APPLET_ORIENT_UP:
+		menu_ypos -= requisition.height;
+		break;
+	case PANEL_APPLET_ORIENT_RIGHT:
+		menu_xpos += widget->allocation.width;
+		break;
+	case PANEL_APPLET_ORIENT_LEFT:
+		menu_xpos -= requisition.width;
+		break;
+	default:
+		g_assert_not_reached ();
+	}
+
+	menu_xpos = CLAMP (menu_xpos, monitor.x,
+	                   MAX (monitor.x, monitor.x + monitor.width - requisition.width));
+	menu_ypos = CLAMP (menu_ypos, monitor.y,
+	                   MAX (monitor.y, monitor.y + monitor.height - requisition.height));
+
+	*x = menu_xpos;
+	*y = menu_ypos;
+	*push_in = TRUE;
 }
 
 gboolean 

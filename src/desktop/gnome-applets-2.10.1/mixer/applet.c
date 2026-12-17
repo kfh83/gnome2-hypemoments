@@ -307,39 +307,49 @@ gnome_volume_applet_get_dock_position (GnomeVolumeApplet *applet,
 				       gint *_x, gint *_y)
 {
   GtkWidget *widget = GTK_WIDGET (applet);
+  GdkScreen *screen;
+  GdkRectangle monitor;
+  gint monitor_num;
+  gint dock_w, dock_h;
   gint x, y;
 
   gdk_window_get_origin (widget->window, &x, &y);
+  dock_w = GTK_WIDGET (applet->dock)->allocation.width;
+  dock_h = GTK_WIDGET (applet->dock)->allocation.height;
+
   switch (panel_applet_get_orient (PANEL_APPLET (applet))) {
     case PANEL_APPLET_ORIENT_DOWN:
       x += widget->allocation.x;
-      x -= (GTK_WIDGET (applet->dock)->allocation.width -
-          widget->allocation.width) / 2;
+      x -= (dock_w - widget->allocation.width) / 2;
       y += widget->allocation.height + widget->allocation.y;
       break;
     case PANEL_APPLET_ORIENT_UP:
       x += widget->allocation.x;
-      x -= (GTK_WIDGET (applet->dock)->allocation.width -
-          widget->allocation.width) / 2;
+      x -= (dock_w - widget->allocation.width) / 2;
       y += widget->allocation.y;
-      y -= GTK_WIDGET (applet->dock)->allocation.height;
+      y -= dock_h;
       break;
     case PANEL_APPLET_ORIENT_RIGHT:
       x += widget->allocation.width + widget->allocation.x;
       y += widget->allocation.y;
-      y -= (GTK_WIDGET (applet->dock)->allocation.height -
-          widget->allocation.height) / 2;
+      y -= (dock_h - widget->allocation.height) / 2;
       break;
     case PANEL_APPLET_ORIENT_LEFT:
       x += widget->allocation.x;
-      x -= GTK_WIDGET (applet->dock)->allocation.width;
+      x -= dock_w;
       y += widget->allocation.y;
-      y -= (GTK_WIDGET (applet->dock)->allocation.height -
-          widget->allocation.height) / 2;
+      y -= (dock_h - widget->allocation.height) / 2;
       break;
     default:
       g_assert_not_reached ();
   }
+
+  screen = gtk_widget_get_screen (widget);
+  monitor_num = gdk_screen_get_monitor_at_window (screen, widget->window);
+  gdk_screen_get_monitor_geometry (screen, monitor_num, &monitor);
+
+  x = CLAMP (x, monitor.x, MAX (monitor.x, monitor.x + monitor.width - dock_w));
+  y = CLAMP (y, monitor.y, MAX (monitor.y, monitor.y + monitor.height - dock_h));
 
   *_x = x;
   *_y = y;

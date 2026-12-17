@@ -69,7 +69,7 @@ position_menu (GtkMenu *menu, gint *x, gint *y,
 	else if ((ty - theight) >= monitor.y)
 	    ty -= theight;
 	else if (monitor.y + monitor.height -
-			(ty + widget->allocation.height) > ty)
+			(ty + widget->allocation.height) > (ty - monitor.y))
 		ty += widget->allocation.height;
 	else
 	    ty -= theight;

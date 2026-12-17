@@ -1372,7 +1372,9 @@ panel_profile_find_empty_spot (GdkScreen *screen,
 	*monitor = 0;
 	*orientation = PANEL_ORIENTATION_TOP;
 
-	filled_spots = g_new0 (int, panel_multiscreen_monitors (screen));
+	int n_monitors = panel_multiscreen_monitors (screen);
+
+	filled_spots = g_new0 (int, n_monitors);
 
 	for (li = panel_toplevel_list_toplevels (); li != NULL; li = li->next) {
 		PanelToplevel *toplevel = li->data;
@@ -1381,7 +1383,8 @@ panel_profile_find_empty_spot (GdkScreen *screen,
 
 		if (toplevel_screen != screen ||
 		    panel_toplevel_get_is_attached (toplevel) ||
-		    toplevel_monitor < 0)
+		    toplevel_monitor < 0 ||
+		    toplevel_monitor >= n_monitors)
 			continue;
 
 		filled_spots[toplevel_monitor] |= panel_toplevel_get_orientation (toplevel);

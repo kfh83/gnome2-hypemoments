@@ -228,6 +228,8 @@ static void     wnck_tasklist_window_removed           (WnckScreen   *screen,
 							WnckTasklist *tasklist);
 static void     wnck_tasklist_viewports_changed        (WnckScreen   *screen,
 							WnckTasklist *tasklist);
+static void     wnck_tasklist_monitors_changed         (GdkScreen    *screen,
+							WnckTasklist *tasklist);
 static void     wnck_tasklist_connect_window           (WnckTasklist *tasklist,
 							WnckWindow   *window);
 
@@ -1298,6 +1300,14 @@ wnck_tasklist_connect_screen (WnckTasklist *tasklist,
   g_signal_connect_object (G_OBJECT (screen), "viewports_changed",
                            G_CALLBACK (wnck_tasklist_viewports_changed),
                            tasklist, 0);
+  g_signal_connect_object (G_OBJECT (_wnck_screen_get_gdk_screen (screen)),
+                           "size-changed",
+                           G_CALLBACK (wnck_tasklist_monitors_changed),
+                           tasklist, 0);
+  g_signal_connect_object (G_OBJECT (_wnck_screen_get_gdk_screen (screen)),
+                           "monitors-changed",
+                           G_CALLBACK (wnck_tasklist_monitors_changed),
+                           tasklist, 0);
 
   windows = wnck_screen_get_windows (screen);
   while (windows != NULL)
@@ -1312,7 +1322,12 @@ wnck_tasklist_disconnect_screen (WnckTasklist *tasklist)
 {
   /* GLib may have removed the handlers already, as they end with the tasklist. */
   if (tasklist->priv->screen)
-    g_signal_handlers_disconnect_by_data (tasklist->priv->screen, tasklist);
+    {
+      GdkScreen *gdk_screen = _wnck_screen_get_gdk_screen (tasklist->priv->screen);
+      g_signal_handlers_disconnect_by_data (tasklist->priv->screen, tasklist);
+      if (gdk_screen)
+        g_signal_handlers_disconnect_by_data (gdk_screen, tasklist);
+    }
 
   if (tasklist->priv->startup_sequence_timeout != 0)
     {
@@ -1459,18 +1474,16 @@ wnck_tasklist_update_lists (WnckTasklist *tasklist)
         }
       else
 	{
+	  GdkScreen *gdk_screen = _wnck_screen_get_gdk_screen (tasklist->priv->screen);
 	  int monitor_num;
 
-	  monitor_num = gdk_screen_get_monitor_at_window (_wnck_screen_get_gdk_screen (tasklist->priv->screen),
+	  monitor_num = gdk_screen_get_monitor_at_window (gdk_screen,
 							  GTK_WIDGET (tasklist)->window);
 
-	  if (monitor_num != tasklist->priv->monitor_num)
-	    {
-	      tasklist->priv->monitor_num = monitor_num;
-	      gdk_screen_get_monitor_geometry (_wnck_screen_get_gdk_screen (tasklist->priv->screen),
-					       tasklist->priv->monitor_num,
-					       &tasklist->priv->monitor_geometry);
-	    }
+	  tasklist->priv->monitor_num = monitor_num;
+	  gdk_screen_get_monitor_geometry (gdk_screen,
+					   tasklist->priv->monitor_num,
+					   &tasklist->priv->monitor_geometry);
 	}
     }
  
@@ -1775,6 +1788,14 @@ wnck_tasklist_viewports_changed (WnckScreen   *screen,
 }
 
 static void
+wnck_tasklist_monitors_changed (GdkScreen    *screen,
+                                WnckTasklist *tasklist)
+{
+  wnck_tasklist_update_lists (tasklist);
+  gtk_widget_queue_resize (GTK_WIDGET (tasklist));
+}
+
+static void
 wnck_task_position_menu (GtkMenu   *menu,
 			 gint      *x,
 			 gint      *y,
@@ -1782,12 +1803,20 @@ wnck_task_position_menu (GtkMenu   *menu,
 			 gpointer   user_data)
 {
   GtkWidget *widget = GTK_WIDGET (user_data);
+  GdkScreen *screen;
+  GdkRectangle monitor;
+  gint monitor_num;
   GtkRequisition requisition;
   gint menu_xpos;
   gint menu_ypos;
   gint pointer_x;
   gint pointer_y;
-  
+
+  screen = gtk_widget_get_screen (widget);
+  monitor_num = gdk_screen_get_monitor_at_window (screen, widget->window);
+  gdk_screen_get_monitor_geometry (screen, monitor_num, &monitor);
+  gtk_menu_set_monitor (menu, monitor_num);
+
   gtk_widget_size_request (GTK_WIDGET (menu), &requisition);
 
   gdk_window_get_origin (widget->window, &menu_xpos, &menu_ypos);
@@ -1795,7 +1824,7 @@ wnck_task_position_menu (GtkMenu   *menu,
   menu_xpos += widget->allocation.x;
   menu_ypos += widget->allocation.y;
 
-  if (menu_ypos >  gdk_screen_height () / 2)
+  if (menu_ypos > monitor.y + monitor.height / 2)
     menu_ypos -= requisition.height;
   else
     menu_ypos += widget->allocation.height;
@@ -1803,6 +1832,11 @@ wnck_task_position_menu (GtkMenu   *menu,
   gtk_widget_get_pointer (widget, &pointer_x, &pointer_y);
   if (requisition.width < pointer_x)
     menu_xpos += MIN (pointer_x, widget->allocation.width - requisition.width);
+
+  menu_xpos = CLAMP (menu_xpos, monitor.x,
+                     MAX (monitor.x, monitor.x + monitor.width - requisition.width));
+  menu_ypos = CLAMP (menu_ypos, monitor.y,
+                     MAX (monitor.y, monitor.y + monitor.height - requisition.height));
 
   *x = menu_xpos;
   *y = menu_ypos;

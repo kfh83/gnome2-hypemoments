@@ -42,6 +42,7 @@
 #include "panel-util.h"
 #include "panel-profile.h"
 #include "panel-addto.h"
+#include "panel-multiscreen.h"
 
 typedef struct {
 	PanelWidget *panel_widget;
@@ -1248,7 +1249,10 @@ panel_addto_present (GtkMenuItem *item,
 				     panel_addto_dialog_quark);
 
 	screen = gtk_window_get_screen (GTK_WINDOW (toplevel));
-	screen_height = gdk_screen_get_height (screen);
+	screen_height = panel_multiscreen_height (
+		screen,
+		CLAMP (panel_toplevel_get_monitor (toplevel),
+		       0, MAX (0, panel_multiscreen_monitors (screen) - 1)));
 	height = MIN (MAX_ADDTOPANEL_HEIGHT, 3 * (screen_height / 4));
 
 	if (!dialog) {

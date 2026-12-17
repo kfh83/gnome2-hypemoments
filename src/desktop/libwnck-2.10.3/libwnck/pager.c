@@ -263,7 +263,9 @@ wnck_pager_size_request  (GtkWidget      *widget,
  
   if (pager->priv->orientation == GTK_ORIENTATION_VERTICAL)
     {
-      screen_aspect = (double) gdk_screen_height () / (double) gdk_screen_width ();
+      screen_aspect =
+        (double) wnck_screen_get_height (pager->priv->screen) /
+        (double) wnck_screen_get_width (pager->priv->screen);
 
       /* TODO: Handle WNCK_PAGER_DISPLAY_NAME for this case */
 

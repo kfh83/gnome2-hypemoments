@@ -23,8 +23,6 @@
 
 static GtkWidget *tip = NULL;
 static GtkWidget *label = NULL;
-static int screen_width = 0;
-static int screen_height = 0;
 
 static gboolean
 button_press_handler (GtkWidget *tip,
@@ -54,21 +52,18 @@ fixed_tip_show (int screen_number,
                 int strut,
                 const char *markup_text)
 {
+  GdkScreen *gdk_screen;
+  GdkRectangle monitor;
+  int monitor_num;
   int w, h;
-  
+
+  gdk_screen = gdk_display_get_screen (gdk_display_get_default (),
+                                       screen_number);
+
   if (tip == NULL)
     {      
       tip = gtk_window_new (GTK_WINDOW_POPUP);
-      {
-        GdkScreen *gdk_screen;
-
-        gdk_screen = gdk_display_get_screen (gdk_display_get_default (),
-                                             screen_number);
-        gtk_window_set_screen (GTK_WINDOW (tip),
-                               gdk_screen);
-        screen_width = gdk_screen_get_width (gdk_screen);
-        screen_height = gdk_screen_get_height (gdk_screen);
-      }
+      gtk_window_set_screen (GTK_WINDOW (tip), gdk_screen);
       
       gtk_widget_set_app_paintable (tip, TRUE);
       gtk_window_set_resizable (GTK_WINDOW (tip), FALSE);
@@ -93,12 +88,16 @@ fixed_tip_show (int screen_number,
       g_signal_connect (tip, "destroy",
 			G_CALLBACK (gtk_widget_destroyed), &tip);
     }
+  else
+    {
+      gtk_window_set_screen (GTK_WINDOW (tip), gdk_screen);
+    }
 
   gtk_label_set_markup (GTK_LABEL (label), markup_text);
-  
-  /* FIXME should also handle Xinerama here, just to be
-   * really cool
-   */
+
+  monitor_num = gdk_screen_get_monitor_at_point (gdk_screen, root_x, root_y);
+  gdk_screen_get_monitor_geometry (gdk_screen, monitor_num, &monitor);
+
   gtk_window_get_size (GTK_WINDOW (tip), &w, &h);
 
   /* pad between panel and message window */
@@ -123,12 +122,11 @@ fixed_tip_show (int screen_number,
       root_x -= w / 2;
     }
 
-  /* Push onscreen */
-  if ((root_x + w) > screen_width)
-    root_x -= (root_x + w) - screen_width;
-
-  if ((root_y + h) > screen_height)
-    root_y -= (root_y + h) - screen_height;
+  /* Keep within the active monitor */
+  root_x = CLAMP (root_x, monitor.x,
+                  MAX (monitor.x, monitor.x + monitor.width - w));
+  root_y = CLAMP (root_y, monitor.y,
+                  MAX (monitor.y, monitor.y + monitor.height - h));
   
   gtk_window_move (GTK_WINDOW (tip), root_x, root_y);
 

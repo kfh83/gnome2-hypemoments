@@ -1395,8 +1395,7 @@ position_calendar_popup (ClockData *cd,
 	int             button_w, button_h;
 	int             x, y;
 	int             w, h;
-	int             i, n;
-	gboolean        found_monitor = FALSE;
+	int             monitor_num;
 
 	/* Get root origin of the toggle button, and position above that. */
 	gdk_window_get_origin (button->window, &x, &y);
@@ -1410,26 +1409,9 @@ position_calendar_popup (ClockData *cd,
 	button_h = button->allocation.height;
 
 	screen = gtk_window_get_screen (GTK_WINDOW (window));
+	monitor_num = gdk_screen_get_monitor_at_window (screen, button->window);
+	gdk_screen_get_monitor_geometry (screen, monitor_num, &monitor);
 
-	n = gdk_screen_get_n_monitors (screen);
-	for (i = 0; i < n; i++) {
-		gdk_screen_get_monitor_geometry (screen, i, &monitor);
-		if (x >= monitor.x && x <= monitor.x + monitor.width &&
-		    y >= monitor.y && y <= monitor.y + monitor.height) {
-			found_monitor = TRUE;
-			break;
-		}
-	}
-
-	if ( ! found_monitor) {
-		/* eek, we should be on one of those xinerama
-		   monitors */
-		monitor.x = 0;
-		monitor.y = 0;
-		monitor.width = gdk_screen_get_width (screen);
-		monitor.height = gdk_screen_get_height (screen);
-	}
-		
 	/* Based on panel orientation, position the popup.
 	 * Ignore window gravity since the window is undecorated.
 	 * The orientations are all named backward from what
@@ -1441,7 +1423,7 @@ position_calendar_popup (ClockData *cd,
 		if ((y + h) > monitor.y + monitor.height)
 			y -= (y + h) - (monitor.y + monitor.height);
 
-		if ((y + h) > (monitor.height / 2))
+		if ((y + h) > (monitor.y + monitor.height / 2))
 			gravity = GDK_GRAVITY_SOUTH_WEST;
 		else
 			gravity = GDK_GRAVITY_NORTH_WEST;
@@ -1452,7 +1434,7 @@ position_calendar_popup (ClockData *cd,
 		if ((y + h) > monitor.y + monitor.height)
 			y -= (y + h) - (monitor.y + monitor.height);
 
-		if ((y + h) > (monitor.height / 2))
+		if ((y + h) > (monitor.y + monitor.height / 2))
 			gravity = GDK_GRAVITY_SOUTH_EAST;
 		else
 			gravity = GDK_GRAVITY_NORTH_EAST;
@@ -1475,7 +1457,10 @@ position_calendar_popup (ClockData *cd,
 
 		break;
 	}
-		
+
+	x = CLAMP (x, monitor.x, MAX (monitor.x, monitor.x + monitor.width - w));
+	y = CLAMP (y, monitor.y, MAX (monitor.y, monitor.y + monitor.height - h));
+
 	gtk_window_move (GTK_WINDOW (window), x, y);
 	gtk_window_set_gravity (GTK_WINDOW (window), gravity);
 }

@@ -1272,6 +1272,9 @@ panel_run_dialog_setup_entry (PanelRunDialog *dialog,
 			      GladeXML       *gui)
 {
 	GdkScreen             *screen;
+	GdkScreen             *pointer_screen = NULL;
+	int                    px = 0, py = 0;
+	int                    monitor;
 	int                    width_request;
 	
 	dialog->gnome_entry = glade_xml_get_widget (gui, "gnome_entry");
@@ -1279,8 +1282,16 @@ panel_run_dialog_setup_entry (PanelRunDialog *dialog,
 
 	screen = gtk_window_get_screen (GTK_WINDOW (dialog->run_dialog));
 
-        /* 1/4 the width of the first monitor should be a good value */
-	width_request = panel_multiscreen_width (screen, 0) / 4;
+	gdk_display_get_pointer (gdk_screen_get_display (screen),
+				 &pointer_screen, &px, &py, NULL);
+	if (pointer_screen == screen)
+		monitor = gdk_screen_get_monitor_at_point (screen, px, py);
+	else
+		monitor = gdk_screen_get_primary_monitor (screen);
+	monitor = CLAMP (monitor, 0, MAX (0, panel_multiscreen_monitors (screen) - 1));
+
+        /* 1/4 the width of the current monitor should be a good value */
+	width_request = panel_multiscreen_width (screen, monitor) / 4;
 	g_object_set (G_OBJECT (dialog->gnome_entry),
 		      "width_request", width_request,
 		      NULL);

@@ -267,33 +267,43 @@ static void
 get_menu_pos (GtkMenu *menu, gint *x, gint *y, gboolean *push_in, gpointer data)
 {
 	charpick_data *curr_data = data;
+	GtkWidget      *applet = GTK_WIDGET (curr_data->applet);
+	GdkScreen      *screen;
+	GdkRectangle    monitor;
+	gint            monitor_num;
 	GtkRequisition  reqmenu;
 	gint tempx, tempy, width, height;
-	gint screen_width, screen_height;
 	
 	gtk_widget_size_request (GTK_WIDGET (menu), &reqmenu);
-	gdk_window_get_origin (GTK_WIDGET (curr_data->applet)->window, &tempx, &tempy);
-     	gdk_window_get_geometry (GTK_WIDGET (curr_data->applet)->window, NULL, NULL,
-     			      &width, &height, NULL);
-     			      
-     	switch (panel_applet_get_orient (PANEL_APPLET (curr_data->applet))) {
-     	case PANEL_APPLET_ORIENT_DOWN:
-        	tempy += height;
-     		break;
-     	case PANEL_APPLET_ORIENT_UP:
-        	tempy -= reqmenu.height;
-     		break;
-     	case PANEL_APPLET_ORIENT_LEFT:
-     		tempx -= reqmenu.width;
+	gdk_window_get_origin (applet->window, &tempx, &tempy);
+	gdk_window_get_geometry (applet->window, NULL, NULL,
+				 &width, &height, NULL);
+
+	switch (panel_applet_get_orient (PANEL_APPLET (curr_data->applet))) {
+	case PANEL_APPLET_ORIENT_DOWN:
+		tempy += height;
 		break;
-     	case PANEL_APPLET_ORIENT_RIGHT:
-     		tempx += width;
+	case PANEL_APPLET_ORIENT_UP:
+		tempy -= reqmenu.height;
 		break;
-     	}
-	screen_width = gdk_screen_width ();
-     	screen_height = gdk_screen_height ();
-     	*x = CLAMP (tempx, 0, MAX (0, screen_width - reqmenu.width));
-     	*y = CLAMP (tempy, 0, MAX (0, screen_height - reqmenu.height));
+	case PANEL_APPLET_ORIENT_LEFT:
+		tempx -= reqmenu.width;
+		break;
+	case PANEL_APPLET_ORIENT_RIGHT:
+		tempx += width;
+		break;
+	}
+
+	screen = gtk_widget_get_screen (applet);
+	monitor_num = gdk_screen_get_monitor_at_window (screen, applet->window);
+	gdk_screen_get_monitor_geometry (screen, monitor_num, &monitor);
+	gtk_menu_set_monitor (menu, monitor_num);
+
+	*x = CLAMP (tempx, monitor.x,
+		    MAX (monitor.x, monitor.x + monitor.width - reqmenu.width));
+	*y = CLAMP (tempy, monitor.y,
+		    MAX (monitor.y, monitor.y + monitor.height - reqmenu.height));
+	*push_in = TRUE;
 }
 
 static void
