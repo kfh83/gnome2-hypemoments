@@ -240,6 +240,17 @@ window_has_atom_in_prop (Display *display, Window window, Atom prop, Atom target
 	return found;
 }
 
+static void
+wait_for_atom_in_prop (Display *display, Window window, Atom prop, Atom target, gboolean present)
+{
+	gint64 end = g_get_monotonic_time () + WAIT_MICROSECONDS;
+
+	while (window_has_atom_in_prop (display, window, prop, target) != present) {
+		g_assert_cmpint (g_get_monotonic_time (), <, end);
+		g_usleep (10000);
+	}
+}
+
 static gboolean
 get_window_root_geometry (Display *display, Window window, int *x, int *y, int *width, int *height)
 {
@@ -376,7 +387,6 @@ test_fixed_size_window_fullscreen (void)
 	XSizeHints *hints;
 	Atom state_atom, fs_atom;
 	int screen_w, screen_h;
-	gint64 end;
 
 	wm_start (&wm);
 	screen_w = DisplayWidth (wm.display, DefaultScreen (wm.display));
@@ -402,12 +412,35 @@ test_fixed_size_window_fullscreen (void)
 	send_client_message (wm.display, window, state_atom, 1 /* _NET_WM_STATE_ADD */,
 	                     (long) fs_atom, 0, 1, 0);
 
-	end = g_get_monotonic_time () + WAIT_MICROSECONDS;
-	while (!window_has_atom_in_prop (wm.display, window, state_atom, fs_atom)) {
-		g_assert_cmpint (g_get_monotonic_time (), <, end);
-		g_usleep (10000);
-	}
+	wait_for_atom_in_prop (wm.display, window, state_atom, fs_atom, TRUE);
 	wait_for_window_geometry (wm.display, window, 0, 0, screen_w, screen_h);
+
+	g_free (wm_stop (&wm));
+}
+
+static void
+test_fullscreen_window_still_allows_fullscreen (void)
+{
+	Wm wm;
+	Window window;
+	Atom actions, resize, fullscreen;
+
+	wm_start (&wm);
+	actions = XInternAtom (wm.display, "_NET_WM_ALLOWED_ACTIONS", False);
+	resize = XInternAtom (wm.display, "_NET_WM_ACTION_RESIZE", False);
+	fullscreen = XInternAtom (wm.display, "_NET_WM_ACTION_FULLSCREEN", False);
+
+	window = map_window (wm.display, FALSE);
+	wait_until_framed (wm.display, window);
+	wait_for_atom_in_prop (wm.display, window, actions, resize, TRUE);
+	g_assert_true (window_has_atom_in_prop (wm.display, window, actions, fullscreen));
+
+	send_client_message (wm.display, window, XInternAtom (wm.display, "_NET_WM_STATE", False), 1 /* _NET_WM_STATE_ADD */,
+	                     (long) XInternAtom (wm.display, "_NET_WM_STATE_FULLSCREEN", False), 0, 1, 0);
+
+	/* A fullscreen window can't be resized, so this shows that Metacity updated the actions. */
+	wait_for_atom_in_prop (wm.display, window, actions, resize, FALSE);
+	g_assert_true (window_has_atom_in_prop (wm.display, window, actions, fullscreen));
 
 	g_free (wm_stop (&wm));
 }
@@ -895,6 +928,7 @@ main (int argc, char **argv)
 	g_test_add_func ("/wm/close-and-reopen-window", test_close_and_reopen_window);
 	g_test_add_func ("/wm/accessibility-modules-load-when-found", test_accessibility_modules_load_when_found);
 	g_test_add_func ("/wm/fixed-size-window-fullscreen", test_fixed_size_window_fullscreen);
+	g_test_add_func ("/wm/fullscreen-window-still-allows-fullscreen", test_fullscreen_window_still_allows_fullscreen);
 	g_test_add_func ("/wm/borderless-fullscreen-ignores-panel-strut", test_borderless_fullscreen_ignores_panel_strut);
 	g_test_add_func ("/wm/fullscreen-monitors-multihead", test_fullscreen_monitors_multihead);
 	g_test_add_func ("/wm/fullscreen-focus-with-stale-timestamp", test_fullscreen_focus_with_stale_timestamp);

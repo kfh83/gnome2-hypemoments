@@ -69,6 +69,7 @@ static void     update_net_wm_type        (MetaWindow     *window);
 static void     update_net_frame_extents  (MetaWindow     *window);
 static void     recalc_window_type        (MetaWindow     *window);
 static void     recalc_window_features    (MetaWindow     *window);
+static void     set_allowed_actions_hint  (MetaWindow     *window);
 static void     invalidate_work_areas     (MetaWindow     *window);
 static void     set_wm_state              (MetaWindow     *window,
                                            int             state);
@@ -686,6 +687,9 @@ meta_window_new_with_attrs (MetaDisplay       *display,
   
   /* for the various on_all_workspaces = TRUE possible above */
   meta_window_set_current_workspace_hint (window);
+
+  /* Later updates write the hint only when a feature changes */
+  set_allowed_actions_hint (window);
   
   meta_window_update_struts (window);
 
@@ -6042,6 +6046,9 @@ set_allowed_actions_hint (MetaWindow *window)
     {
       data[i] = window->display->atom_net_wm_action_resize;
       ++i;
+    }
+  if (window->has_fullscreen_func)
+    {
       data[i] = window->display->atom_net_wm_action_fullscreen;
       ++i;
     }
@@ -6101,6 +6108,8 @@ recalc_window_features (MetaWindow *window)
   gboolean old_has_move_func;
   gboolean old_has_resize_func;
   gboolean old_has_shade_func;
+  gboolean old_has_maximize_func;
+  gboolean old_has_fullscreen_func;
   gboolean old_always_sticky;
 
   old_has_close_func = window->has_close_func;
@@ -6108,6 +6117,8 @@ recalc_window_features (MetaWindow *window)
   old_has_move_func = window->has_move_func;
   old_has_resize_func = window->has_resize_func;
   old_has_shade_func = window->has_shade_func;
+  old_has_maximize_func = window->has_maximize_func;
+  old_has_fullscreen_func = window->has_fullscreen_func;
   old_always_sticky = window->always_sticky;
 
   /* Use MWM hints initially */
@@ -6275,6 +6286,8 @@ recalc_window_features (MetaWindow *window)
       old_has_move_func != window->has_move_func         ||
       old_has_resize_func != window->has_resize_func     ||
       old_has_shade_func != window->has_shade_func       ||
+      old_has_maximize_func != window->has_maximize_func ||
+      old_has_fullscreen_func != window->has_fullscreen_func ||
       old_always_sticky != window->always_sticky)
     set_allowed_actions_hint (window);
     
