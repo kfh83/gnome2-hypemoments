@@ -3,6 +3,8 @@
 #include <X11/Xlib.h>
 #include <X11/Xatom.h>
 #include <X11/Xutil.h>
+#include <X11/keysym.h>
+#include <X11/extensions/XTest.h>
 #include <signal.h>
 #include <string.h>
 #include <sys/wait.h>
@@ -730,6 +732,70 @@ test_initial_fullscreen_opens_on_pointer_monitor (void)
 	g_free (wm_stop (&wm));
 }
 
+static void
+set_gconf_string (const char *key, const char *value)
+{
+	const char *argv[] = { g_getenv ("TEST_GCONFTOOL"), "--type", "string", "--set",
+	                       key, value, NULL };
+	gint status;
+
+	g_assert_true (g_spawn_sync (NULL, (char **) argv, NULL, G_SPAWN_DEFAULT, NULL, NULL, NULL, NULL, &status, NULL));
+	g_assert_true (g_spawn_check_wait_status (status, NULL));
+}
+
+static void
+test_alt_tab_while_pointer_grabbed (void)
+{
+	Wm wm;
+	Window other, game;
+	Atom state_atom, fs_atom;
+	KeyCode alt_kc, tab_kc;
+	int status;
+
+	set_gconf_string ("/apps/metacity/global_keybindings/switch_windows", "<Alt>Tab");
+	wm_start (&wm);
+
+	other = map_window (wm.display, FALSE);
+	wait_until_framed (wm.display, other);
+	wait_for_active_window (wm.display, other);
+
+	state_atom = XInternAtom (wm.display, "_NET_WM_STATE", False);
+	fs_atom = XInternAtom (wm.display, "_NET_WM_STATE_FULLSCREEN", False);
+	game = XCreateSimpleWindow (wm.display, DefaultRootWindow (wm.display),
+	                            0, 0, 320, 240, 0, 0, 0);
+	XChangeProperty (wm.display, game, state_atom, XA_ATOM, 32, PropModeReplace,
+	                 (unsigned char *) &fs_atom, 1);
+	XMapWindow (wm.display, game);
+	XSync (wm.display, False);
+	wait_for_active_window (wm.display, game);
+
+	/* Simulate a fullscreen game locking the mouse pointer via XGrabPointer. */
+	status = XGrabPointer (wm.display, game, False,
+	                       ButtonPressMask | ButtonReleaseMask | PointerMotionMask,
+	                       GrabModeAsync, GrabModeAsync, game, None, CurrentTime);
+	g_assert_cmpint (status, ==, GrabSuccess);
+	XSync (wm.display, False);
+
+	alt_kc = XKeysymToKeycode (wm.display, XK_Alt_L);
+	tab_kc = XKeysymToKeycode (wm.display, XK_Tab);
+	g_assert_cmpuint (alt_kc, !=, 0);
+	g_assert_cmpuint (tab_kc, !=, 0);
+
+	XTestFakeKeyEvent (wm.display, alt_kc, True, CurrentTime);
+	XTestFakeKeyEvent (wm.display, tab_kc, True, CurrentTime);
+	XTestFakeKeyEvent (wm.display, tab_kc, False, CurrentTime);
+	XSync (wm.display, False);
+	g_usleep (100000);
+	XTestFakeKeyEvent (wm.display, alt_kc, False, CurrentTime);
+	XSync (wm.display, False);
+
+	wait_for_active_window (wm.display, other);
+
+	XUngrabPointer (wm.display, CurrentTime);
+	XSync (wm.display, False);
+	g_free (wm_stop (&wm));
+}
+
 /* Metacity's default theme is Atlanta, which it finds in the home folder's themes. */
 static void
 install_theme (void)
@@ -760,6 +826,7 @@ main (int argc, char **argv)
 	g_test_add_func ("/wm/fullscreen-focus-with-stale-timestamp", test_fullscreen_focus_with_stale_timestamp);
 	g_test_add_func ("/wm/internal-edge-strut-does-not-corrupt-adjacent-monitor", test_internal_edge_strut_does_not_corrupt_adjacent_monitor);
 	g_test_add_func ("/wm/initial-fullscreen-opens-on-pointer-monitor", test_initial_fullscreen_opens_on_pointer_monitor);
+	g_test_add_func ("/wm/alt-tab-while-pointer-grabbed", test_alt_tab_while_pointer_grabbed);
 
 	return g_test_run ();
 }

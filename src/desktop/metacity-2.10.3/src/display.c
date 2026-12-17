@@ -3271,6 +3271,7 @@ meta_display_begin_grab_op (MetaDisplay *display,
     grab_xwindow = screen->xroot;
 
   display->grab_have_pointer = FALSE;
+  display->grab_have_keyboard = FALSE;
   
   if (pointer_already_grabbed)
     display->grab_have_pointer = TRUE;
@@ -3278,7 +3279,12 @@ meta_display_begin_grab_op (MetaDisplay *display,
   meta_display_set_grab_op_cursor (display, screen, op, FALSE, grab_xwindow,
                                    timestamp);
 
-  if (!display->grab_have_pointer)
+  /* Pure keyboard switchers (Alt+Tab, Alt+Esc, workspace switching) still try
+   * to grab the pointer for click-to-cancel and sloppy-focus protection, but
+   * must not fail when a fullscreen game or other client holds XGrabPointer.
+   */
+  if (!display->grab_have_pointer &&
+      (!grab_op_is_keyboard (op) || grab_op_is_mouse (op)))
     {
       meta_topic (META_DEBUG_WINDOW_OPS,
                   "XGrabPointer() failed\n");
@@ -3297,10 +3303,13 @@ meta_display_begin_grab_op (MetaDisplay *display,
       
       if (!display->grab_have_keyboard)
         {
-          meta_topic (META_DEBUG_WINDOW_OPS,
-                      "grabbing all keys failed, ungrabbing pointer\n");
-          XUngrabPointer (display->xdisplay, CurrentTime);
-	  display->grab_have_pointer = FALSE;
+          if (display->grab_have_pointer)
+            {
+              meta_topic (META_DEBUG_WINDOW_OPS,
+                          "grabbing all keys failed, ungrabbing pointer\n");
+              XUngrabPointer (display->xdisplay, CurrentTime);
+              display->grab_have_pointer = FALSE;
+            }
           return FALSE;
         }
     }
@@ -3513,6 +3522,7 @@ meta_display_end_grab_op (MetaDisplay *display,
                   "Ungrabbing pointer with timestamp %lu\n",
                   timestamp);
       XUngrabPointer (display->xdisplay, timestamp);
+      display->grab_have_pointer = FALSE;
     }
 
   if (display->grab_have_keyboard)
@@ -3523,6 +3533,7 @@ meta_display_end_grab_op (MetaDisplay *display,
         meta_window_ungrab_all_keys (display->grab_window);
       else
         meta_screen_ungrab_all_keys (display->grab_screen);
+      display->grab_have_keyboard = FALSE;
     }
 
 #ifdef HAVE_XSYNC

@@ -23,10 +23,12 @@ endif
 gconfd = find_program('gconfd-2')
 gconftool = find_program('gconftool-2')
 
+xtst_dep = dependency('xtst', include_type: 'system')
+
 test_wm = executable('test-wm', 'test-wm.c',
 	c_args: test_args + ['-DMETACITY_PATH="@0@"'.format(metacity_program.full_path())],
 	include_directories: root_inc,
-	dependencies: [glib_dep, x11_deps],
+	dependencies: [glib_dep, x11_deps, xtst_dep],
 )
 test('wm', with_display,
 	args: [python, '--', run_gconf.full_path(), gconfd.full_path(), gconftool.full_path(), test_wm.full_path()],
