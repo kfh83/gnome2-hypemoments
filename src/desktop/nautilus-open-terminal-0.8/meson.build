@@ -1,7 +1,7 @@
 project('nautilus-open-terminal', 'c',
 	version: '0.8',
 	meson_version: '>= 1.6.0',
-	default_options: ['buildtype=debugoptimized', 'c_std=gnu17', 'warning_level=2', 'werror=true'],
+	default_options: ['buildtype=release', 'c_std=gnu17', 'warning_level=2', 'werror=true'],
 )
 
 i18n = import('i18n')

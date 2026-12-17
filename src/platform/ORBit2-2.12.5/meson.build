@@ -1,7 +1,7 @@
 project('ORBit2', 'c',
 	version: '2.12.5',
 	meson_version: '>= 1.3.0',
-	default_options: ['buildtype=debugoptimized', 'c_std=gnu17', 'warning_level=2', 'werror=true'],
+	default_options: ['buildtype=release', 'c_std=gnu17', 'warning_level=2', 'werror=true'],
 )
 
 # Raise this when the IDL compiler gains a feature that needs help from the libraries.

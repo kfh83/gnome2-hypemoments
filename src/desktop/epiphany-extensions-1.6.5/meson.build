@@ -2,7 +2,7 @@ project('epiphany-extensions', 'c', 'cpp',
 	version: '1.6.5',
 	meson_version: '>= 1.6.0',
 	default_options: [
-		'buildtype=debugoptimized',
+		'buildtype=release',
 		'c_std=gnu17',
 		'cpp_std=gnu++98',
 		'warning_level=2',

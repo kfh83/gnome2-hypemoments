@@ -1,7 +1,7 @@
 project('gnome-2.10', 'c',
 	version: '2.10.2',
 	meson_version: '>= 1.3.0',
-	default_options: ['buildtype=debugoptimized', 'prefix=/usr/local'],
+	default_options: ['buildtype=release', 'prefix=/usr/local'],
 )
 
 # Runs a test with TEST_FOLDER set to a temporary folder, which it deletes afterwards.

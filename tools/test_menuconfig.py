@@ -60,6 +60,11 @@ class MenuconfigTests(unittest.TestCase):
         self.assertNotIn("mozilla", cfg.resolved_set())
         self.assertNotIn("epiphany", cfg.resolved_set())
 
+    def test_defaults(self) -> None:
+        cfg = menuconfig.BuildConfig()
+        self.assertEqual(cfg.prefix, "/usr/local")
+        self.assertEqual(cfg.buildtype, "release")
+
     def test_config_roundtrip_and_backup(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             cfg_path = pathlib.Path(tmp) / ".config"
@@ -67,7 +72,7 @@ class MenuconfigTests(unittest.TestCase):
             cfg.apply_preset("minimal")
             cfg.prefix = "/usr/local"
             cfg.build_dir = "build-min"
-            cfg.buildtype = "release"
+            cfg.buildtype = "debugoptimized"
             cfg.sanitize = "address,undefined"
             cfg.werror = False
             cfg.save(cfg_path)
@@ -82,7 +87,7 @@ class MenuconfigTests(unittest.TestCase):
             self.assertTrue(loaded.load(cfg_path))
             self.assertEqual(loaded.prefix, "/usr/local")
             self.assertEqual(loaded.build_dir, "build-min")
-            self.assertEqual(loaded.buildtype, "release")
+            self.assertEqual(loaded.buildtype, "debugoptimized")
             self.assertEqual(loaded.sanitize, "address,undefined")
             self.assertFalse(loaded.werror)
             self.assertIn("gedit", loaded.explicit)

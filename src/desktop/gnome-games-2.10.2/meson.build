@@ -2,7 +2,7 @@ project('gnome-games', 'c', 'cpp',
 	version: '2.10.2',
 	meson_version: '>= 1.6.0',
 	default_options: [
-		'buildtype=debugoptimized',
+		'buildtype=release',
 		'c_std=gnu17',
 		'cpp_std=gnu++14',
 		'warning_level=2',

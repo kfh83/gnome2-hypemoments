@@ -683,7 +683,7 @@ COMPONENT_MAP: Dict[str, Component] = {c.name: c for c in COMPONENTS}
 COMPONENT_ORDER: Tuple[str, ...] = tuple(c.name for c in COMPONENTS)
 CATEGORY_MAP: Dict[str, str] = dict(CATEGORIES)
 
-BUILDTYPES: Tuple[str, ...] = ("debugoptimized", "release", "debug", "plain")
+BUILDTYPES: Tuple[str, ...] = ("release", "debugoptimized", "debug", "plain")
 SANITIZE_MODES: Tuple[str, ...] = ("none", "address,undefined")
 
 
@@ -810,7 +810,7 @@ class BuildConfig:
     def __init__(self) -> None:
         self.prefix: str = "/usr/local"
         self.build_dir: str = "build"
-        self.buildtype: str = "debugoptimized"
+        self.buildtype: str = "release"
         self.native_file: str = default_native_file()
         self.sanitize: str = "none"
         self.werror: bool = True
@@ -1529,7 +1529,7 @@ class MenuconfigUI:
             opt_help = {
                 "prefix": "Installation prefix passed to Meson (--prefix). Default is /usr/local; /opt/gnome-2.10 is also supported.",
                 "build_dir": "Build directory passed to meson setup (for example, build).",
-                "buildtype": "Meson buildtype: debugoptimized, release, debug, or plain.",
+                "buildtype": "Meson buildtype: release (default), debugoptimized, debug, or plain.",
                 "native_file": "Meson native file defining the compiler (default meson/clang.ini). Leave empty to use the system default compiler.",
                 "sanitize": "Enable Clang AddressSanitizer and UndefinedBehaviorSanitizer (none or address,undefined).",
                 "werror": "Treat compiler warnings as errors (recommended y for development builds).",

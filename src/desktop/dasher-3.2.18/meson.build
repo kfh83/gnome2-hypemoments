@@ -2,7 +2,7 @@ project('dasher', 'c', 'cpp',
 	version: '3.2.18',
 	meson_version: '>= 1.3.0',
 	default_options: [
-		'buildtype=debugoptimized',
+		'buildtype=release',
 		'c_std=gnu17',
 		'cpp_std=gnu++14',
 		'warning_level=2',

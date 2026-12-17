@@ -1,7 +1,7 @@
 project('yelp', 'c', 'cpp',
 	version: '2.10.0',
 	meson_version: '>= 1.6.0',
-	default_options: ['buildtype=debugoptimized', 'c_std=gnu17', 'cpp_std=gnu++98', 'warning_level=2', 'werror=true'],
+	default_options: ['buildtype=release', 'c_std=gnu17', 'cpp_std=gnu++98', 'warning_level=2', 'werror=true'],
 )
 
 i18n = import('i18n')
