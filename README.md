@@ -74,6 +74,24 @@ sudo python3 tools/install_desktop.py -C build --enable-gdm
 
 Omit `--enable-gdm` if you prefer to keep your existing display manager and choose the "GNOME 2.10" session from its login screen. Pass `--init <systemd|sysvinit|runit|openrc>` to override init system detection.
 
+## Uninstalling
+
+Remove an installed GNOME 2.10 desktop and its OS integration (works both with a build directory and on already-installed environments without one):
+
+```sh
+./uninstall.sh
+```
+
+Useful options:
+
+```sh
+./uninstall.sh --dry-run                         # Preview every removal without changing the system
+./uninstall.sh --prefix /opt/gnome-2.10          # Uninstall from a custom prefix
+./uninstall.sh --keep-gdm                        # Leave GDM service and PAM files untouched
+./uninstall.sh --purge                           # Also remove the system 'gdm' user and group
+./uninstall.sh -y                                # Skip confirmation prompt
+```
+
 ## Modern icon themes
 
 GNOME 2.10 applications look up older icon names than modern icon themes ship. To generate a compatibility bridge for a modern theme such as Breeze, run the bridge tool and select the printed theme name in Theme Preferences:

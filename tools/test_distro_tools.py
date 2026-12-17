@@ -12,6 +12,7 @@ import bootstrap_deps
 import install_deps
 import install_desktop
 import merge_xml
+import uninstall_desktop
 import update_desktop_cache
 
 
@@ -226,6 +227,153 @@ class TestMergeXml(unittest.TestCase):
                 ("name-fr", "Moniteur reseau", False),
             ],
         )
+
+
+class TestUninstallDesktop(unittest.TestCase):
+    def test_uninstall_already_installed_environment_without_build_dir(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = root / "installed-paths.txt"
+            manifest.write_text(
+                "\n".join(
+                    [
+                        "dir:etc/gconf/gconf.xml.defaults",
+                        "dir:{libdir}/mozilla-1.7.13",
+                        "dir:{localstatedir}/lib/scrollkeeper",
+                        "abs:/etc/dbus-1/system.d/org.gnome.CPUFreqSelector.conf",
+                        "bin/metacity",
+                        "etc/pam.d/gdm",
+                        "{libdir}/libgnome-2.so.0",
+                        "share/pixmaps/gnome-logo.png",
+                        "share/applications/gedit.desktop",
+                        "{localstatedir}/log/scrollkeeper.log",
+                    ]
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+
+            # Simulate an already-installed /usr/local environment with multiarch libdir,
+            # unrelated user files in /usr/local, and our GDM systemd unit + PAM file.
+            def touch(rel: str, content: str = "x") -> Path:
+                p = root / rel.lstrip("/")
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(content, encoding="utf-8")
+                return p
+
+            touch("/usr/local/bin/metacity")
+            touch("/usr/local/bin/my-custom-tool")
+            touch("/usr/local/lib/x86_64-linux-gnu/libgnome-2.so.0")
+            touch("/usr/local/lib/x86_64-linux-gnu/mozilla-1.7.13/libxpcom.so")
+            touch("/usr/local/etc/gconf/gconf.xml.defaults/%gconf-tree.xml")
+            touch("/usr/local/etc/pam.d/gdm", "auth required pam_unix.so\n")
+            touch("/usr/local/share/pixmaps/gnome-logo.png")
+            touch("/usr/local/share/pixmaps/custom-app.png")
+            touch("/usr/local/share/applications/gedit.desktop", "[Desktop Entry]\nName=gedit\n")
+            touch("/usr/local/share/applications/mimeinfo.cache", "[MIME Cache]\n")
+            touch("/var/local/lib/scrollkeeper/scrollkeeper_docs")
+            touch("/var/local/log/scrollkeeper.log")
+            touch("/etc/dbus-1/system.d/org.gnome.CPUFreqSelector.conf")
+            touch("/etc/ld.so.conf.d/gnome-2.10.conf", "/usr/local/lib/x86_64-linux-gnu\n")
+            touch(
+                "/etc/systemd/system/gdm.service",
+                "[Service]\nExecStart=/usr/local/sbin/gdm-binary --nodaemon\n",
+            )
+            touch("/etc/pam.d/gdm", "auth required pam_unix.so\n")
+
+            # Dry-run must not modify anything.
+            dry = uninstall_desktop.uninstall_gnome(
+                prefix=Path("/usr/local"),
+                build_dir=None,
+                manifest_path=manifest,
+                init_system="systemd",
+                dry_run=True,
+                root=root,
+            )
+            self.assertGreater(dry["files"], 0)
+            self.assertTrue((root / "usr/local/bin/metacity").exists())
+
+            # Real uninstall against fake root.
+            counts = uninstall_desktop.uninstall_gnome(
+                prefix=Path("/usr/local"),
+                build_dir=None,
+                manifest_path=manifest,
+                init_system="systemd",
+                dry_run=False,
+                root=root,
+            )
+            self.assertGreaterEqual(counts["files"], 7)
+            self.assertFalse((root / "usr/local/bin/metacity").exists())
+            self.assertFalse((root / "usr/local/lib/x86_64-linux-gnu/libgnome-2.so.0").exists())
+            self.assertFalse((root / "usr/local/lib/x86_64-linux-gnu/mozilla-1.7.13").exists())
+            self.assertFalse((root / "usr/local/etc/gconf/gconf.xml.defaults").exists())
+            self.assertFalse((root / "var/local/lib/scrollkeeper").exists())
+            self.assertFalse((root / "var/local/log/scrollkeeper.log").exists())
+            self.assertFalse((root / "etc/dbus-1/system.d/org.gnome.CPUFreqSelector.conf").exists())
+            self.assertFalse((root / "etc/ld.so.conf.d/gnome-2.10.conf").exists())
+            self.assertFalse((root / "etc/systemd/system/gdm.service").exists())
+            self.assertFalse((root / "etc/pam.d/gdm").exists())
+            self.assertFalse((root / "usr/local/share/applications/mimeinfo.cache").exists())
+
+            # Unrelated user files and shared FHS roots must be preserved.
+            self.assertTrue((root / "usr/local/bin/my-custom-tool").exists())
+            self.assertTrue((root / "usr/local/share/pixmaps/custom-app.png").exists())
+            self.assertTrue((root / "usr/local/bin").is_dir())
+
+    def test_uninstall_preserves_distro_gdm3_and_cleans_musl_and_runit(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = root / "installed-paths.txt"
+            manifest.write_text("bin/gnome-session\n", encoding="utf-8")
+
+            # Distro GDM3 service (no gdm-binary) must NOT be deleted.
+            sys_gdm = root / "etc/systemd/system/gdm.service"
+            sys_gdm.parent.mkdir(parents=True, exist_ok=True)
+            sys_gdm.write_text("[Service]\nExecStart=/usr/sbin/gdm3\n", encoding="utf-8")
+            distro_pam = root / "etc/pam.d/gdm"
+            distro_pam.parent.mkdir(parents=True, exist_ok=True)
+            distro_pam.write_text("# distro gdm3 pam\n", encoding="utf-8")
+
+            # Isolated prefix /opt/gnome-2.10 + musl path + xsession symlink + runit service.
+            (root / "lib").mkdir(parents=True, exist_ok=True)
+            (root / "lib/ld-musl-x86_64.so.1").write_text("", encoding="utf-8")
+            arch = platform.machine()
+            musl_path = root / "etc" / f"ld-musl-{arch}.path"
+            musl_path.write_text("/opt/gnome-2.10/lib\n/lib\n/usr/local/lib\n/usr/lib\n", encoding="utf-8")
+
+            xsess = root / "usr/local/share/xsessions/gnome-2.10.desktop"
+            xsess.parent.mkdir(parents=True, exist_ok=True)
+            xsess.symlink_to("/opt/gnome-2.10/share/xsessions/gnome-2.10.desktop")
+
+            runit_run = root / "etc/sv/gdm/run"
+            runit_run.parent.mkdir(parents=True, exist_ok=True)
+            runit_run.write_text("#!/bin/sh\nexec /opt/gnome-2.10/sbin/gdm-binary --nodaemon\n", encoding="utf-8")
+            runit_link = root / "var/service/gdm"
+            runit_link.parent.mkdir(parents=True, exist_ok=True)
+            runit_link.symlink_to("/etc/sv/gdm")
+
+            gs = root / "opt/gnome-2.10/bin/gnome-session"
+            gs.parent.mkdir(parents=True, exist_ok=True)
+            gs.write_text("x", encoding="utf-8")
+
+            uninstall_desktop.uninstall_gnome(
+                prefix=Path("/opt/gnome-2.10"),
+                build_dir=None,
+                manifest_path=manifest,
+                init_system="runit",
+                dry_run=False,
+                root=root,
+            )
+
+            self.assertTrue(sys_gdm.exists())
+            self.assertFalse((root / "etc/sv/gdm").exists())
+            self.assertFalse(runit_link.is_symlink())
+            self.assertFalse(xsess.is_symlink())
+            self.assertEqual(
+                musl_path.read_text(encoding="utf-8").splitlines(),
+                ["/lib", "/usr/local/lib", "/usr/lib"],
+            )
+            self.assertFalse((root / "opt/gnome-2.10").exists())
 
 
 if __name__ == "__main__":

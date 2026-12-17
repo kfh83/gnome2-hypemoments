@@ -307,6 +307,27 @@ def install_gdm_service(
         raise ValueError(f"Unsupported init system: {init_system}")
 
 
+def write_install_manifest(build_dir: Path, datadir: Path, dry_run: bool) -> None:
+    log_path = build_dir / "meson-logs" / "install-log.txt"
+    manifest_path = datadir / "gnome-2.10" / "installed-files.txt"
+    if dry_run:
+        print(f"  write {manifest_path}")
+        return
+    if not log_path.is_file():
+        return
+    entries: list[str] = []
+    seen: set[str] = set()
+    for raw in log_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or not line.startswith("/"):
+            continue
+        if line not in seen:
+            seen.add(line)
+            entries.append(line)
+    if entries:
+        write_text_file(manifest_path, "\n".join(entries) + "\n", dry_run=False)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Install GNOME 2.10 from a Meson build directory and configure system integration."
@@ -374,6 +395,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.skip_mozilla:
         install_cmd.extend(["--skip-subprojects", "mozilla"])
     run_cmd(install_cmd, args.dry_run)
+    write_install_manifest(build_dir, datadir, dry_run=args.dry_run)
 
     configure_dynamic_linker(prefix, libdir, musl=musl, dry_run=args.dry_run)
     register_xsessions(datadir, dry_run=args.dry_run)
