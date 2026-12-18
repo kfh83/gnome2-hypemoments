@@ -63,7 +63,7 @@ struct FileDateTracker {
 
 #ifdef G_THREADS_ENABLED
 
-/* We lock this mutex whenever we modify global state in this module.  */
+/* Every use of the MIME database takes this mutex, because any of them can load or reload it. */
 G_LOCK_DEFINE_STATIC (mime_mutex);
 
 #endif /* G_LOCK_DEFINE_STATIC */
@@ -167,7 +167,9 @@ _gnome_vfs_read_mime_from_buffer (GnomeVFSMimeSniffBuffer *buffer)
 	GnomeVFSResult result = GNOME_VFS_OK;
 	const char *mime_type;
 
+	G_LOCK (mime_mutex);
 	max_extents = xdg_mime_get_max_buffer_extents ();
+	G_UNLOCK (mime_mutex);
 	max_extents = CLAMP (max_extents, 0, MAX_SNIFF_BUFFER_ALLOWED);
 
 	if (!buffer->read_whole_file) {
@@ -589,12 +591,16 @@ gboolean
 gnome_vfs_mime_type_is_equal (const char *a,
 			      const char *b)
 {
+	gboolean equal;
+
 	g_return_val_if_fail (a != NULL, FALSE);
 	g_return_val_if_fail (b != NULL, FALSE);
 
-	xdg_mime_mime_type_equal (a, b);
+	G_LOCK (mime_mutex);
+	equal = xdg_mime_mime_type_equal (a, b);
+	G_UNLOCK (mime_mutex);
 
-	return FALSE;
+	return equal;
 }
 
 /**
@@ -624,13 +630,45 @@ gnome_vfs_mime_type_get_equivalence (const char *mime_type,
 	g_return_val_if_fail (mime_type != NULL, GNOME_VFS_MIME_UNRELATED);
 	g_return_val_if_fail (base_mime_type != NULL, GNOME_VFS_MIME_UNRELATED);
 
+	gboolean subclass;
+
 	if (gnome_vfs_mime_type_is_equal (mime_type, base_mime_type)) {
 		return GNOME_VFS_MIME_IDENTICAL;
-	} else if (xdg_mime_mime_type_subclass (mime_type, base_mime_type)) {
-		return GNOME_VFS_MIME_PARENT;
 	}
 
-	return GNOME_VFS_MIME_UNRELATED;
+	G_LOCK (mime_mutex);
+	subclass = xdg_mime_mime_type_subclass (mime_type, base_mime_type);
+	G_UNLOCK (mime_mutex);
+
+	return subclass ? GNOME_VFS_MIME_PARENT : GNOME_VFS_MIME_UNRELATED;
+}
+
+/* Returns the type that the database lists the given one under. */
+const char *
+_gnome_vfs_mime_unalias (const char *mime_type)
+{
+	const char *unaliased;
+
+	G_LOCK (mime_mutex);
+	unaliased = xdg_mime_unalias_mime_type (mime_type);
+	G_UNLOCK (mime_mutex);
+
+	return unaliased;
+}
+
+/* Returns copies of the parent types of the given one, direct parents first. Free them with g_strfreev(). */
+char **
+_gnome_vfs_mime_dup_parents (const char *mime_type)
+{
+	const char **parents;
+	char **copy;
+
+	G_LOCK (mime_mutex);
+	parents = xdg_mime_get_mime_parents (mime_type);
+	copy = parents != NULL ? g_strdupv ((char **) parents) : g_new0 (char *, 1);
+	G_UNLOCK (mime_mutex);
+
+	return copy;
 }
 
 

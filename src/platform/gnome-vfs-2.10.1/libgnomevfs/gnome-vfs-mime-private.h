@@ -42,6 +42,8 @@ void             _gnome_vfs_mime_info_mark_gnome_mime_dir_dirty  (void);
 void             _gnome_vfs_mime_info_mark_user_mime_dir_dirty   (void);
 
 char * _gnome_vfs_get_slow_mime_type (const char *text_uri);
+const char *_gnome_vfs_mime_unalias (const char *mime_type);
+char **_gnome_vfs_mime_dup_parents (const char *mime_type);
 
 
 /* Should be exported, but we're in API freeze */

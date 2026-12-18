@@ -34,7 +34,6 @@
 #include "gnome-vfs-mime-private.h"
 #include "gnome-vfs-mime.h"
 #include "gnome-vfs-private-utils.h"
-#include "xdgmime.h"
 #include <libgnomevfs/gnome-vfs-i18n.h>
 
 #include <libxml/xmlreader.h>
@@ -484,7 +483,7 @@ get_entry (const char *mime_type)
 	MimeEntry *entry;
 	char *path;
 
-	umime =	xdg_mime_unalias_mime_type (mime_type);
+	umime = _gnome_vfs_mime_unalias (mime_type);
 
 	entry = g_hash_table_lookup (mime_entries, umime);
 	

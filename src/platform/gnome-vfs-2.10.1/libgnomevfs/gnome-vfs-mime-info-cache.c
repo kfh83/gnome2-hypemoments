@@ -34,7 +34,7 @@
 #include "gnome-vfs-monitor.h"
 #include "gnome-vfs-ops.h"
 #include "gnome-vfs-utils.h"
-#include "xdgmime.h"
+#include "gnome-vfs-mime-private.h"
 
 typedef struct {
 	char *path;
@@ -666,19 +666,17 @@ gnome_vfs_mime_info_cache_reload (const char *dir)
 static GList *
 get_all_parent_types (const char *mime_type)
 {
-	const char *umime;
-	const char **parents;
+	char **parents;
 	GList *l = NULL;
 	int i;
 
-	umime = xdg_mime_unalias_mime_type (mime_type);
-	l = g_list_prepend (l, g_strdup (umime));
+	l = g_list_prepend (l, g_strdup (_gnome_vfs_mime_unalias (mime_type)));
 
-	parents = xdg_mime_get_mime_parents (mime_type);
-
-	for (i = 0; parents && parents[i] != NULL; i++) {
-		l = g_list_prepend (l, g_strdup (parents[i]));
+	parents = _gnome_vfs_mime_dup_parents (mime_type);
+	for (i = 0; parents[i] != NULL; i++) {
+		l = g_list_prepend (l, parents[i]);
 	}
+	g_free (parents);
 
 	return g_list_reverse (l);
 }
