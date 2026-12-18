@@ -526,6 +526,14 @@ def patch_tree(src: pathlib.Path) -> None:
         )
         p.write_text(s)
 
+    # Clang reports itself as GCC 4.2, and a fortified libc needs __attribute__ in its headers
+    p = src / "dbm/include/cdefs.h"
+    s = p.read_text()
+    old = "#if !defined(__GNUC__) || __GNUC__ < 2 || __GNUC_MINOR__ < 5\n"
+    new = "#if !defined(__GNUC__) || __GNUC__ < 2 || (__GNUC__ == 2 && __GNUC_MINOR__ < 5)\n"
+    if old in s:
+        p.write_text(s.replace(old, new))
+
 
 def main() -> None:
     repo_root = pathlib.Path(sys.argv[1])
