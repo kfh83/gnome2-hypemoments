@@ -345,6 +345,281 @@ test_images_sixel_kitty_iterm2 (void)
 	pump_events ();
 }
 
+/* A Kitty image that covers 4 columns and 2 rows from the cursor, which stays where it was. */
+#define IMAGE_4X2 "\033_Ga=T,f=32,s=2,v=2,c=4,r=2,C=1;/////////////////////w==\033\\"
+
+static void
+test_image_erased_with_its_cells (void)
+{
+	GtkWidget *win = NULL;
+	GtkWidget *term = create_terminal (&win);
+
+	feed_and_pump (term, "\033[H" IMAGE_4X2, -1);
+	g_assert_cmpuint (vte_terminal_get_image_count (VTE_TERMINAL (term)), ==, 1);
+
+	/* Erasing cells beside the image leaves it alone. */
+	feed_and_pump (term, "\033[1;5H\033[K\033[3;1H\033[2K\033[J", -1);
+	g_assert_cmpuint (vte_terminal_get_image_count (VTE_TERMINAL (term)), ==, 1);
+
+	/* Erasing one of its two rows leaves the other row. */
+	feed_and_pump (term, "\033[1;1H\033[K", -1);
+	g_assert_cmpuint (vte_terminal_get_image_count (VTE_TERMINAL (term)), ==, 1);
+
+	feed_and_pump (term, "\033[2;1H\033[4X", -1);
+	g_assert_cmpuint (vte_terminal_get_image_count (VTE_TERMINAL (term)), ==, 0);
+
+	gtk_widget_destroy (win);
+	pump_events ();
+}
+
+static void
+test_image_overwritten_by_text (void)
+{
+	GtkWidget *win = NULL;
+	GtkWidget *term = create_terminal (&win);
+
+	feed_and_pump (term, "\033[H" IMAGE_4X2, -1);
+
+	/* Text beside and below the image leaves it alone. */
+	feed_and_pump (term, "\033[1;5Hbeside\033[3;1Hbelow", -1);
+	g_assert_cmpuint (vte_terminal_get_image_count (VTE_TERMINAL (term)), ==, 1);
+
+	feed_and_pump (term, "\033[1;1Habcd", -1);
+	g_assert_cmpuint (vte_terminal_get_image_count (VTE_TERMINAL (term)), ==, 1);
+
+	feed_and_pump (term, "\033[2;1Hab\033[2;3Hcd", -1);
+	g_assert_cmpuint (vte_terminal_get_image_count (VTE_TERMINAL (term)), ==, 0);
+
+	gtk_widget_destroy (win);
+	pump_events ();
+}
+
+static void
+test_image_scrolls_with_its_rows (void)
+{
+	GtkWidget *win = NULL;
+	GtkWidget *term = create_terminal (&win);
+
+	feed_and_pump (term, "\033[5;1H" IMAGE_4X2, -1);
+
+	/* Scrolling a region below the image leaves it alone. */
+	feed_and_pump (term, "\033[10;20r\033[10;1H\033[11S", -1);
+	g_assert_cmpuint (vte_terminal_get_image_count (VTE_TERMINAL (term)), ==, 1);
+
+	/* Three lines up inside a region moves the image from rows 5 and 6 to rows 2 and 3. */
+	feed_and_pump (term, "\033[1;23r\033[3S\033[4;1H\033[J", -1);
+	g_assert_cmpuint (vte_terminal_get_image_count (VTE_TERMINAL (term)), ==, 1);
+	feed_and_pump (term, "\033[2;1H\033[K", -1);
+	g_assert_cmpuint (vte_terminal_get_image_count (VTE_TERMINAL (term)), ==, 1);
+
+	/* One more line leaves its last row on row 2, and the next line scrolls that row out of the region. */
+	feed_and_pump (term, "\033[S", -1);
+	g_assert_cmpuint (vte_terminal_get_image_count (VTE_TERMINAL (term)), ==, 1);
+	feed_and_pump (term, "\033[S\033[S", -1);
+	g_assert_cmpuint (vte_terminal_get_image_count (VTE_TERMINAL (term)), ==, 0);
+
+	gtk_widget_destroy (win);
+	pump_events ();
+}
+
+static void
+test_image_replaced_by_image (void)
+{
+	GtkWidget *win = NULL;
+	GtkWidget *term = create_terminal (&win);
+
+	feed_and_pump (term, "\033[H" IMAGE_4X2 "\033[H" IMAGE_4X2, -1);
+	g_assert_cmpuint (vte_terminal_get_image_count (VTE_TERMINAL (term)), ==, 1);
+
+	gtk_widget_destroy (win);
+	pump_events ();
+}
+
+/* Whether the middle of the cell at the given column and row is drawn in anything but black. */
+static gboolean
+cell_is_lit (GtkWidget *term, glong col, glong row)
+{
+	GtkBorder *border = NULL;
+	GdkPixbuf *pixbuf;
+	const guchar *pixel;
+	gboolean lit;
+	gint x, y;
+
+	gtk_widget_style_get (term, "inner-border", &border, NULL);
+	x = (border != NULL ? border->left : 0) + (gint) (col * vte_terminal_get_char_width (VTE_TERMINAL (term))) +
+	    (gint) vte_terminal_get_char_width (VTE_TERMINAL (term)) / 2;
+	y = (border != NULL ? border->top : 0) + (gint) (row * vte_terminal_get_char_height (VTE_TERMINAL (term))) +
+	    (gint) vte_terminal_get_char_height (VTE_TERMINAL (term)) / 2;
+	gtk_border_free (border);
+
+	gdk_window_process_updates (gtk_widget_get_window (term), TRUE);
+	pixbuf = gdk_pixbuf_get_from_drawable (NULL, gtk_widget_get_window (term), NULL, x, y, 0, 0, 1, 1);
+	g_assert_nonnull (pixbuf);
+	pixel = gdk_pixbuf_get_pixels (pixbuf);
+	lit = pixel[0] != 0 || pixel[1] != 0 || pixel[2] != 0;
+	g_object_unref (pixbuf);
+	return lit;
+}
+
+static void
+test_image_painted_in_its_cells (void)
+{
+	GtkWidget *win = NULL;
+	GtkWidget *term = create_terminal (&win);
+	GdkColor black = { 0, 0, 0, 0 };
+
+	vte_terminal_set_color_background (VTE_TERMINAL (term), &black);
+
+	/* On a black background, the white image covers columns 0 to 3 of rows 0 and 1. */
+	feed_and_pump (term, "\033[H" IMAGE_4X2 "\033[10;1H", -1);
+	g_assert_true (cell_is_lit (term, 0, 0));
+	g_assert_true (cell_is_lit (term, 3, 1));
+	g_assert_false (cell_is_lit (term, 4, 0));
+	g_assert_false (cell_is_lit (term, 0, 2));
+
+	/* Erasing two cells of the first row uncovers those two only. */
+	feed_and_pump (term, "\033[1;2H\033[2X\033[10;1H", -1);
+	g_assert_true (cell_is_lit (term, 0, 0));
+	g_assert_false (cell_is_lit (term, 1, 0));
+	g_assert_false (cell_is_lit (term, 2, 0));
+	g_assert_true (cell_is_lit (term, 3, 0));
+	g_assert_true (cell_is_lit (term, 1, 1));
+
+	/* Scrolled one line up, the second row of the image is drawn on the first row. */
+	feed_and_pump (term, "\033[1;23r\033[S\033[10;1H", -1);
+	g_assert_true (cell_is_lit (term, 1, 0));
+	g_assert_false (cell_is_lit (term, 1, 1));
+
+	gtk_widget_destroy (win);
+	pump_events ();
+}
+
+#define MODEL_ROWS 24
+#define MODEL_COLS 80
+
+static void
+model_clear (gboolean model[MODEL_ROWS][MODEL_COLS], gint row, gint start_col, gint end_col)
+{
+	gint col;
+
+	for (col = MAX (start_col, 0); col < MIN (end_col, MODEL_COLS); col++)
+		model[row][col] = FALSE;
+}
+
+/* Moves rows top to bottom by the given number of rows, down when it is positive, and blanks the rows that open up. */
+static void
+model_scroll (gboolean model[MODEL_ROWS][MODEL_COLS], gint top, gint bottom, gint by)
+{
+	gint row;
+
+	for (row = (by < 0 ? top : bottom); row >= top && row <= bottom; row += (by < 0 ? 1 : -1)) {
+		gint from = row - by;
+		if (from >= top && from <= bottom)
+			memcpy (model[row], model[from], sizeof (model[row]));
+		else
+			model_clear (model, row, 0, MODEL_COLS);
+	}
+}
+
+/* Random erases, writes, scrolls and placements, compared cell by cell with a grid of flags. */
+static void
+test_image_cells_follow_a_model (void)
+{
+	GtkWidget *win = NULL;
+	GtkWidget *term = create_terminal (&win);
+	GdkColor black = { 0, 0, 0, 0 };
+	gboolean model[MODEL_ROWS][MODEL_COLS];
+	gint round, step, row, col, i;
+
+	memset (model, 0, sizeof (model));
+	vte_terminal_set_color_background (VTE_TERMINAL (term), &black);
+	feed_and_pump (term, "\033[?25l", -1); /* the cursor would light its cell */
+
+	for (round = 0; round < 40; round++) {
+		GString *feed = g_string_new (NULL);
+
+		for (step = 0; step < 8; step++) {
+			gint r = g_test_rand_int_range (0, MODEL_ROWS);
+			gint c = g_test_rand_int_range (0, MODEL_COLS);
+			gint n = g_test_rand_int_range (1, 6);
+
+			g_string_append_printf (feed, "\033[%d;%dH", r + 1, c + 1);
+			switch (g_test_rand_int_range (0, 12)) {
+			case 0:
+			case 1:
+			case 2: { /* an image n rows high and twice as wide */
+				g_string_append_printf (feed, "\033_Ga=T,f=32,s=2,v=2,c=%d,r=%d,C=1;/////////////////////w==\033\\",
+							2 * n, n);
+				for (i = r; i < MIN (r + n, MODEL_ROWS); i++)
+					for (col = c; col < MIN (c + 2 * n, MODEL_COLS); col++)
+						model[i][col] = TRUE;
+				break;
+			}
+			case 3: /* erase to the end of the line */
+				g_string_append (feed, "\033[K");
+				model_clear (model, r, c, MODEL_COLS);
+				break;
+			case 4: /* erase to the start of the line */
+				g_string_append (feed, "\033[1K");
+				model_clear (model, r, 0, c + 1);
+				break;
+			case 5: /* erase characters */
+				g_string_append_printf (feed, "\033[%dX", n);
+				model_clear (model, r, c, c + n);
+				break;
+			case 6: /* erase below */
+				g_string_append (feed, "\033[J");
+				model_clear (model, r, c, MODEL_COLS);
+				for (i = r + 1; i < MODEL_ROWS; i++)
+					model_clear (model, i, 0, MODEL_COLS);
+				break;
+			case 7: /* erase above */
+				g_string_append (feed, "\033[1J");
+				model_clear (model, r, 0, c + 1);
+				for (i = 0; i < r; i++)
+					model_clear (model, i, 0, MODEL_COLS);
+				break;
+			case 8: /* text, kept on the line */
+				n = MIN (n, MODEL_COLS - c);
+				g_string_append_len (feed, "      ", n);
+				model_clear (model, r, c, c + n);
+				break;
+			case 9: { /* scroll a region of two or more rows up or down */
+				gint top = MIN (r, MODEL_ROWS - 2);
+				gint bottom = g_test_rand_int_range (top + 1, MODEL_ROWS);
+				gboolean up = g_test_rand_bit ();
+				g_string_append_printf (feed, "\033[%d;%dr\033[%d%c\033[r", top + 1, bottom + 1, n, up ? 'S' : 'T');
+				model_scroll (model, top, bottom, up ? -n : n);
+				break;
+			}
+			case 10: { /* insert or delete lines */
+				gboolean insert = g_test_rand_bit ();
+				g_string_append_printf (feed, "\033[%d%c", n, insert ? 'L' : 'M');
+				model_scroll (model, r, MODEL_ROWS - 1, insert ? n : -n);
+				break;
+			}
+			default: /* delete characters, which moves the rest of the line */
+				g_string_append_printf (feed, "\033[%dP", n);
+				model_clear (model, r, c, MODEL_COLS);
+				break;
+			}
+		}
+		feed_and_pump (term, feed->str, feed->len);
+		g_string_free (feed, TRUE);
+
+		for (row = 0; row < MODEL_ROWS; row++) {
+			for (col = 0; col < MODEL_COLS; col++) {
+				if (cell_is_lit (term, col, row) != model[row][col])
+					g_error ("round %d: the cell at column %d, row %d %s an image",
+						 round, col, row, model[row][col] ? "lost" : "shows");
+			}
+		}
+	}
+
+	gtk_widget_destroy (win);
+	pump_events ();
+}
+
 static void
 test_focus_reporting_1004 (void)
 {
@@ -604,6 +879,12 @@ main (int argc, char **argv)
 	g_test_add_func ("/vte/decscusr-da1", test_decscusr_and_da1);
 	g_test_add_func ("/vte/unicode-fe0f-emoji", test_unicode_fe0f_and_emoji);
 	g_test_add_func ("/vte/images", test_images_sixel_kitty_iterm2);
+	g_test_add_func ("/vte/image-erased-with-its-cells", test_image_erased_with_its_cells);
+	g_test_add_func ("/vte/image-overwritten-by-text", test_image_overwritten_by_text);
+	g_test_add_func ("/vte/image-scrolls-with-its-rows", test_image_scrolls_with_its_rows);
+	g_test_add_func ("/vte/image-replaced-by-image", test_image_replaced_by_image);
+	g_test_add_func ("/vte/image-painted-in-its-cells", test_image_painted_in_its_cells);
+	g_test_add_func ("/vte/image-cells-follow-a-model", test_image_cells_follow_a_model);
 	g_test_add_func ("/vte/focus-1004", test_focus_reporting_1004);
 	g_test_add_func ("/vte/osc8-hyperlinks", test_osc8_hyperlinks_and_underline_styles);
 	g_test_add_func ("/vte/nerd-font-glyphs", test_nerd_font_glyphs);

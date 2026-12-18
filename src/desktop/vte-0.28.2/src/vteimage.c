@@ -26,16 +26,27 @@
 #define VTE_IMAGE_MAX_CACHED     32
 #define VTE_IMAGE_MAX_BYTES      (32U * 1024U * 1024U)
 
+/* One row of a placed image, or the part of it whose cells still show the image. */
 typedef struct {
 	cairo_surface_t *surface;
-	glong            start_row;
-	glong            start_col;
-	gint             cols;
-	gint             rows;
-	gint             pixel_width;
-	gint             pixel_height;
 	guint32          image_id;
-} VteImagePlacement;
+	guint            placement;     /* serial number of the placement this was cut from */
+	glong            row;
+	glong            col;
+	gint             cols;
+	gint             row_index;     /* cell offset inside the placement */
+	gint             col_index;
+	gint             pixel_width;   /* size of the whole placement at the cell size below */
+	gint             pixel_height;
+	gint             cell_width;
+	gint             cell_height;
+} VteImageStrip;
+
+struct _VteScreenImages {
+	GPtrArray *strips;
+	glong      max_row;         /* no strip lies below this row */
+	guint      next_placement;
+};
 
 struct _VteImageStore {
 	GHashTable *cache; /* guint32 id -> cairo_surface_t* */
@@ -58,14 +69,43 @@ struct _VteImageStore {
 };
 
 static void
-placement_free (gpointer data)
+strip_free (gpointer data)
 {
-	VteImagePlacement *p = data;
-	if (p == NULL)
+	VteImageStrip *strip = data;
+	cairo_surface_destroy (strip->surface);
+	g_slice_free (VteImageStrip, strip);
+}
+
+static VteScreenImages *
+screen_images_ensure (VteScreen *screen)
+{
+	if (screen->images == NULL) {
+		screen->images = g_slice_new0 (VteScreenImages);
+		screen->images->strips = g_ptr_array_new_with_free_func (strip_free);
+		screen->images->max_row = -1;
+	}
+	return screen->images;
+}
+
+static void
+screen_images_update_max_row (VteScreenImages *images)
+{
+	guint i;
+
+	images->max_row = -1;
+	for (i = 0; i < images->strips->len; i++) {
+		VteImageStrip *strip = g_ptr_array_index (images->strips, i);
+		images->max_row = MAX (images->max_row, strip->row);
+	}
+}
+
+void
+_vte_screen_images_free (VteScreenImages *images)
+{
+	if (images == NULL)
 		return;
-	if (p->surface != NULL)
-		cairo_surface_destroy (p->surface);
-	g_slice_free (VteImagePlacement, p);
+	g_ptr_array_unref (images->strips);
+	g_slice_free (VteScreenImages, images);
 }
 
 VteImageStore *
@@ -127,7 +167,8 @@ _vte_screen_images_clear (VteTerminal *terminal, gpointer screen_ptr)
 	VteScreen *screen = screen_ptr;
 	if (screen == NULL || screen->images == NULL)
 		return;
-	g_ptr_array_set_size (screen->images, 0);
+	g_ptr_array_set_size (screen->images->strips, 0);
+	screen->images->max_row = -1;
 	if (terminal != NULL)
 		_vte_invalidate_all (terminal);
 }
@@ -141,14 +182,135 @@ _vte_screen_images_prune (gpointer screen_ptr, glong min_row)
 	if (screen == NULL || screen->images == NULL)
 		return;
 
-	for (i = 0; i < screen->images->len; ) {
-		VteImagePlacement *p = g_ptr_array_index (screen->images, i);
-		if (p->start_row + p->rows <= min_row) {
-			g_ptr_array_remove_index (screen->images, i);
+	for (i = 0; i < screen->images->strips->len; ) {
+		VteImageStrip *strip = g_ptr_array_index (screen->images->strips, i);
+		if (strip->row < min_row) {
+			g_ptr_array_remove_index_fast (screen->images->strips, i);
 		} else {
 			i++;
 		}
 	}
+	screen_images_update_max_row (screen->images);
+}
+
+/* Stops showing images in the cells of one row from start_col up to, but not including, end_col. */
+void
+_vte_screen_images_erase_cells (VteTerminal *terminal, gpointer screen_ptr,
+				glong row, glong start_col, glong end_col)
+{
+	VteScreen *screen = screen_ptr;
+	VteScreenImages *images = screen->images;
+	gboolean removed_any = FALSE;
+	guint i;
+
+	if (images == NULL || row > images->max_row || start_col >= end_col)
+		return;
+
+	for (i = 0; i < images->strips->len; ) {
+		VteImageStrip *strip = g_ptr_array_index (images->strips, i);
+		glong strip_end = strip->col + strip->cols;
+
+		if (strip->row != row || strip->col >= end_col || strip_end <= start_col) {
+			i++;
+			continue;
+		}
+		_vte_invalidate_cells (terminal, strip->col, strip->cols, row, 1);
+		if (strip_end > end_col) {
+			/* The cells right of the erased range keep the image. */
+			VteImageStrip *right = g_slice_dup (VteImageStrip, strip);
+			cairo_surface_reference (right->surface);
+			right->col_index += (gint) (end_col - strip->col);
+			right->cols = (gint) (strip_end - end_col);
+			right->col = end_col;
+			g_ptr_array_add (images->strips, right);
+		}
+		if (strip->col < start_col) {
+			strip->cols = (gint) (start_col - strip->col);
+			i++;
+		} else {
+			g_ptr_array_remove_index_fast (images->strips, i);
+			removed_any = TRUE;
+		}
+	}
+	if (removed_any)
+		screen_images_update_max_row (images);
+}
+
+/* Moves the images along when a row is inserted at position and the rows from there on move down. */
+void
+_vte_screen_images_row_inserted (gpointer screen_ptr, glong position)
+{
+	VteScreen *screen = screen_ptr;
+	VteScreenImages *images = screen->images;
+	guint i;
+
+	if (images == NULL || position > images->max_row)
+		return;
+
+	for (i = 0; i < images->strips->len; i++) {
+		VteImageStrip *strip = g_ptr_array_index (images->strips, i);
+		if (strip->row >= position)
+			strip->row++;
+	}
+	images->max_row++;
+}
+
+/* Moves the images along when the row at position is removed and the rows below it move up. */
+void
+_vte_screen_images_row_removed (gpointer screen_ptr, glong position)
+{
+	VteScreen *screen = screen_ptr;
+	VteScreenImages *images = screen->images;
+	guint i;
+
+	if (images == NULL || position > images->max_row)
+		return;
+
+	for (i = 0; i < images->strips->len; ) {
+		VteImageStrip *strip = g_ptr_array_index (images->strips, i);
+		if (strip->row == position) {
+			g_ptr_array_remove_index_fast (images->strips, i);
+			continue;
+		}
+		if (strip->row > position)
+			strip->row--;
+		i++;
+	}
+	screen_images_update_max_row (images);
+}
+
+static void
+screen_images_remove_placement (VteScreenImages *images, guint placement)
+{
+	guint i;
+
+	for (i = 0; i < images->strips->len; ) {
+		VteImageStrip *strip = g_ptr_array_index (images->strips, i);
+		if (strip->placement == placement)
+			g_ptr_array_remove_index_fast (images->strips, i);
+		else
+			i++;
+	}
+	screen_images_update_max_row (images);
+}
+
+/* Counts the placements that still show in at least one cell, and finds the oldest of them. */
+static guint
+screen_images_count_placements (VteScreenImages *images, guint *oldest)
+{
+	GHashTable *seen = g_hash_table_new (g_direct_hash, g_direct_equal);
+	guint i, count;
+
+	for (i = 0; i < images->strips->len; i++) {
+		VteImageStrip *strip = g_ptr_array_index (images->strips, i);
+		if (g_hash_table_add (seen, GUINT_TO_POINTER (strip->placement)) &&
+		    oldest != NULL &&
+		    (g_hash_table_size (seen) == 1 || strip->placement < *oldest))
+			*oldest = strip->placement;
+	}
+	count = g_hash_table_size (seen);
+	g_hash_table_destroy (seen);
+	return count;
 }
 
 guint
@@ -157,7 +319,7 @@ _vte_screen_images_count (gpointer screen_ptr)
 	VteScreen *screen = screen_ptr;
 	if (screen == NULL || screen->images == NULL)
 		return 0;
-	return screen->images->len;
+	return screen_images_count_placements (screen->images, NULL);
 }
 
 void
@@ -169,7 +331,7 @@ _vte_screen_images_paint (VteTerminal *terminal, gpointer screen_ptr,
 	glong scroll_delta;
 	gint cw, ch, left, top;
 
-	if (screen == NULL || screen->images == NULL || screen->images->len == 0)
+	if (screen == NULL || screen->images == NULL || screen->images->strips->len == 0)
 		return;
 
 	scroll_delta = screen->scroll_delta;
@@ -178,21 +340,30 @@ _vte_screen_images_paint (VteTerminal *terminal, gpointer screen_ptr,
 	left = terminal->pvt->inner_border.left;
 	top = terminal->pvt->inner_border.top;
 
-	for (i = 0; i < screen->images->len; i++) {
-		VteImagePlacement *p = g_ptr_array_index (screen->images, i);
-		gint x = left + (gint) (p->start_col * cw);
-		gint y = top + (gint) ((p->start_row - scroll_delta) * ch);
-		gint w = p->pixel_width;
-		gint h = p->pixel_height;
+	for (i = 0; i < screen->images->strips->len; i++) {
+		VteImageStrip *strip = g_ptr_array_index (screen->images->strips, i);
+		GdkRectangle cells;
+		gint x, y, w, h;
+
+		cells.x = left + (gint) (strip->col * cw);
+		cells.y = top + (gint) ((strip->row - scroll_delta) * ch);
+		cells.width = strip->cols * cw;
+		cells.height = ch;
 
 		if (area != NULL) {
-			if (x + w <= area->x || y + h <= area->y ||
-			    x >= area->x + area->width || y >= area->y + area->height) {
+			if (cells.x + cells.width <= area->x || cells.y + cells.height <= area->y ||
+			    cells.x >= area->x + area->width || cells.y >= area->y + area->height) {
 				continue;
 			}
 		}
 
-		_vte_draw_surface (terminal->pvt->draw, p->surface, x, y, w, h);
+		/* The whole placement, scaled along with the cells, of which only this strip's cells are drawn. */
+		x = cells.x - strip->col_index * cw;
+		y = cells.y - strip->row_index * ch;
+		w = (gint) ((double) strip->pixel_width * (double) cw / (double) strip->cell_width + 0.5);
+		h = (gint) ((double) strip->pixel_height * (double) ch / (double) strip->cell_height + 0.5);
+
+		_vte_draw_surface (terminal->pvt->draw, strip->surface, x, y, w, h, &cells);
 	}
 }
 
@@ -205,7 +376,9 @@ place_surface (VteTerminal     *terminal,
 	       gboolean         move_cursor)
 {
 	VteScreen *screen = terminal->pvt->screen;
-	VteImagePlacement *p;
+	VteScreenImages *images;
+	guint placement, oldest = 0;
+	glong col = screen->cursor_current.col;
 	gint sw, sh, cw, ch, cols, rows, pw, ph, i;
 
 	if (surface == NULL || screen == NULL)
@@ -246,32 +419,49 @@ place_surface (VteTerminal     *terminal,
 		rows = MAX (1, (ph + ch - 1) / ch);
 	}
 
-	if (screen->images == NULL) {
-		screen->images = g_ptr_array_new_with_free_func (placement_free);
-	}
-	while (screen->images->len >= VTE_IMAGE_MAX_PLACEMENTS) {
-		g_ptr_array_remove_index (screen->images, 0);
-	}
-
-	p = g_slice_new0 (VteImagePlacement);
-	p->surface = cairo_surface_reference (surface);
-	p->start_row = screen->cursor_current.row;
-	p->start_col = screen->cursor_current.col;
-	p->cols = cols;
-	p->rows = rows;
-	p->pixel_width = pw;
-	p->pixel_height = ph;
-	p->image_id = image_id;
-	g_ptr_array_add (screen->images, p);
-
-	if (move_cursor) {
-		for (i = 0; i < rows; i++) {
-			_vte_terminal_cursor_down (terminal);
-		}
-		screen->cursor_current.col = 0;
-	}
-
+	images = screen_images_ensure (screen);
 	_vte_screen_images_prune (screen, _vte_ring_delta (screen->row_data));
+	while (screen_images_count_placements (images, &oldest) >= VTE_IMAGE_MAX_PLACEMENTS) {
+		screen_images_remove_placement (images, oldest);
+	}
+
+	placement = images->next_placement++;
+	for (i = 0; i < rows; i++) {
+		VteImageStrip *strip;
+		glong row = screen->cursor_current.row;
+
+		if (!move_cursor) {
+			/* Without the cursor nothing scrolls, so the image ends at the bottom of the screen. */
+			row += i;
+			if (row >= screen->insert_delta + terminal->row_count)
+				break;
+		}
+
+		/* The new image replaces whatever these cells showed. */
+		_vte_screen_images_erase_cells (terminal, screen, row, col, col + cols);
+
+		strip = g_slice_new0 (VteImageStrip);
+		strip->surface = cairo_surface_reference (surface);
+		strip->image_id = image_id;
+		strip->placement = placement;
+		strip->row = row;
+		strip->col = col;
+		strip->cols = cols;
+		strip->row_index = i;
+		strip->pixel_width = pw;
+		strip->pixel_height = ph;
+		strip->cell_width = cw;
+		strip->cell_height = ch;
+		g_ptr_array_add (images->strips, strip);
+		images->max_row = MAX (images->max_row, row);
+
+		/* Each row is placed before the cursor leaves it, so a scroll at the bottom takes the row along. */
+		if (move_cursor)
+			_vte_terminal_cursor_down (terminal);
+	}
+	if (move_cursor)
+		screen->cursor_current.col = 0;
+
 	_vte_invalidate_all (terminal);
 }
 
@@ -776,13 +966,14 @@ kitty_delete (VteTerminal *terminal, char d_mode, guint32 id)
 	}
 	if ((d_mode == 'i' || d_mode == 'I') && id != 0) {
 		if (screen != NULL && screen->images != NULL) {
-			for (i = 0; i < screen->images->len; ) {
-				VteImagePlacement *p = g_ptr_array_index (screen->images, i);
-				if (p->image_id == id)
-					g_ptr_array_remove_index (screen->images, i);
+			for (i = 0; i < screen->images->strips->len; ) {
+				VteImageStrip *strip = g_ptr_array_index (screen->images->strips, i);
+				if (strip->image_id == id)
+					g_ptr_array_remove_index_fast (screen->images->strips, i);
 				else
 					i++;
 			}
+			screen_images_update_max_row (screen->images);
 			_vte_invalidate_all (terminal);
 		}
 		if (d_mode == 'I' && store != NULL) {
@@ -795,13 +986,13 @@ kitty_delete (VteTerminal *terminal, char d_mode, guint32 id)
 		glong crow = screen->cursor_current.row;
 		glong ccol = screen->cursor_current.col;
 		if (screen != NULL && screen->images != NULL) {
-			for (i = 0; i < screen->images->len; ) {
-				VteImagePlacement *p = g_ptr_array_index (screen->images, i);
-				if (crow >= p->start_row && crow < p->start_row + p->rows &&
-				    ccol >= p->start_col && ccol < p->start_col + p->cols)
-					g_ptr_array_remove_index (screen->images, i);
-				else
-					i++;
+			for (i = 0; i < screen->images->strips->len; i++) {
+				VteImageStrip *strip = g_ptr_array_index (screen->images->strips, i);
+				if (crow == strip->row &&
+				    ccol >= strip->col && ccol < strip->col + strip->cols) {
+					screen_images_remove_placement (screen->images, strip->placement);
+					break;
+				}
 			}
 			_vte_invalidate_all (terminal);
 		}

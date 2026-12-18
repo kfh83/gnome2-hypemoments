@@ -18,12 +18,18 @@
 G_BEGIN_DECLS
 
 typedef struct _VteImageStore VteImageStore;
+typedef struct _VteScreenImages VteScreenImages;
 
 void _vte_screen_images_clear  (VteTerminal *terminal, gpointer screen_ptr);
 void _vte_screen_images_prune  (gpointer screen_ptr, glong min_row);
 void _vte_screen_images_paint  (VteTerminal *terminal, gpointer screen_ptr,
 				const GdkRectangle *area);
 guint _vte_screen_images_count (gpointer screen_ptr);
+void _vte_screen_images_erase_cells  (VteTerminal *terminal, gpointer screen_ptr,
+				      glong row, glong start_col, glong end_col);
+void _vte_screen_images_row_inserted (gpointer screen_ptr, glong position);
+void _vte_screen_images_row_removed  (gpointer screen_ptr, glong position);
+void _vte_screen_images_free         (VteScreenImages *images);
 
 VteImageStore *_vte_image_store_new  (void);
 void           _vte_image_store_free (VteImageStore *store);

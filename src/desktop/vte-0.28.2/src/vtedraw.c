@@ -1409,7 +1409,8 @@ _vte_draw_dashed_underline (struct _vte_draw *draw,
 void
 _vte_draw_surface (struct _vte_draw *draw,
 		   cairo_surface_t *surface,
-		   gint x, gint y, gint width, gint height)
+		   gint x, gint y, gint width, gint height,
+		   const GdkRectangle *clip)
 {
 	int sw, sh;
 
@@ -1422,6 +1423,8 @@ _vte_draw_surface (struct _vte_draw *draw,
 		return;
 
 	cairo_save (draw->cr);
+	cairo_rectangle (draw->cr, clip->x, clip->y, clip->width, clip->height);
+	cairo_clip (draw->cr);
 	cairo_set_operator (draw->cr, CAIRO_OPERATOR_OVER);
 	cairo_translate (draw->cr, x, y);
 	if (sw != width || sh != height) {

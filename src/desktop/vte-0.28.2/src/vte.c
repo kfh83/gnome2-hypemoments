@@ -337,21 +337,27 @@ _vte_terminal_ring_insert (VteTerminal *terminal, glong position, gboolean fill)
 		_vte_row_data_fill (row, &terminal->pvt->screen->fill_defaults, terminal->column_count);
 	}
 	row = _vte_ring_insert (ring, position);
+	_vte_screen_images_row_inserted (terminal->pvt->screen, position);
 	if (fill)
 		_vte_row_data_fill (row, &terminal->pvt->screen->fill_defaults, terminal->column_count);
 	return row;
 }
 
+/* Adds the row after the last one the ring holds.  No row moves, so images stay where they are. */
 VteRowData *
 _vte_terminal_ring_append (VteTerminal *terminal, gboolean fill)
 {
-	return _vte_terminal_ring_insert (terminal, _vte_ring_next (terminal->pvt->screen->row_data), fill);
+	VteRowData *row = _vte_ring_append (terminal->pvt->screen->row_data);
+	if (fill)
+		_vte_row_data_fill (row, &terminal->pvt->screen->fill_defaults, terminal->column_count);
+	return row;
 }
 
 void
 _vte_terminal_ring_remove (VteTerminal *terminal, glong position)
 {
 	_vte_ring_remove (terminal->pvt->screen->row_data, position);
+	_vte_screen_images_row_removed (terminal->pvt->screen, position);
 }
 
 /* Reset defaults for character insertion. */
@@ -3416,6 +3422,10 @@ _vte_terminal_insert_char(VteTerminal *terminal, gunichar c,
 	g_assert(row != NULL);
 
 	_vte_terminal_cleanup_tab_fragments_at_cursor (terminal);
+
+	/* An inserted character moves the rest of the line, so no cell from here on keeps its image. */
+	_vte_screen_images_erase_cells (terminal, screen, screen->cursor_current.row, col,
+					insert ? G_MAXLONG : col + columns);
 
 	if (insert) {
 		for (i = 0; i < columns; i++)
@@ -9682,14 +9692,10 @@ vte_terminal_finalize(GObject *object)
 		g_source_remove (terminal->pvt->sync_output_timeout_tag);
 		terminal->pvt->sync_output_timeout_tag = 0;
 	}
-	if (terminal->pvt->normal_screen.images != NULL) {
-		g_ptr_array_unref (terminal->pvt->normal_screen.images);
-		terminal->pvt->normal_screen.images = NULL;
-	}
-	if (terminal->pvt->alternate_screen.images != NULL) {
-		g_ptr_array_unref (terminal->pvt->alternate_screen.images);
-		terminal->pvt->alternate_screen.images = NULL;
-	}
+	_vte_screen_images_free (terminal->pvt->normal_screen.images);
+	terminal->pvt->normal_screen.images = NULL;
+	_vte_screen_images_free (terminal->pvt->alternate_screen.images);
+	terminal->pvt->alternate_screen.images = NULL;
 	if (terminal->pvt->image_store != NULL) {
 		_vte_image_store_free (terminal->pvt->image_store);
 		terminal->pvt->image_store = NULL;

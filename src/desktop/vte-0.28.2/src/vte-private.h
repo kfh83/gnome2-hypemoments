@@ -238,7 +238,7 @@ struct _VteTerminalPrivate {
 		gboolean status_line;
 		GString *status_line_contents;
 		gboolean status_line_changed;
-		GPtrArray *images;
+		VteScreenImages *images;
 	} normal_screen, alternate_screen, *screen;
 
 	/* Selection information. */

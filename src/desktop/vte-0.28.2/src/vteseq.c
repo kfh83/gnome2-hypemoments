@@ -297,6 +297,7 @@ _vte_terminal_clear_current_line (VteTerminal *terminal)
 	VteScreen *screen;
 
 	screen = terminal->pvt->screen;
+	_vte_screen_images_erase_cells (terminal, screen, screen->cursor_current.row, 0, G_MAXLONG);
 
 	/* If the cursor is actually on the screen, clear data in the row
 	 * which corresponds to the cursor. */
@@ -330,6 +331,7 @@ _vte_terminal_clear_above_current (VteTerminal *terminal)
 	/* If the cursor is actually on the screen, clear data in the row
 	 * which corresponds to the cursor. */
 	for (i = screen->insert_delta; i < screen->cursor_current.row; i++) {
+		_vte_screen_images_erase_cells (terminal, screen, i, 0, G_MAXLONG);
 		if (_vte_ring_next(screen->row_data) > i) {
 			/* Get the data for the row we're erasing. */
 			rowdata = _vte_ring_index_writable (screen->row_data, i);
@@ -1111,6 +1113,7 @@ vte_sequence_handler_cb (VteTerminal *terminal, GValueArray *params)
 		return;
 	/* Clean up any wide character or smart tab split at the right boundary. */
 	vte_row_cleanup_fragments_at (rowdata, end_col + 1);
+	_vte_screen_images_erase_cells (terminal, screen, screen->cursor_current.row, 0, end_col + 1);
 	/* Clear the data up to the current column with the default
 	 * attributes.  If there is no such character cell, we need
 	 * to add one. */
@@ -1166,6 +1169,9 @@ vte_sequence_handler_cd (VteTerminal *terminal, GValueArray *params)
 	for (i = screen->cursor_current.row;
 	     i < screen->insert_delta + terminal->row_count;
 	     i++) {
+		_vte_screen_images_erase_cells (terminal, screen, i,
+						i == screen->cursor_current.row ? screen->cursor_current.col : 0,
+						G_MAXLONG);
 		/* Retrieve the row's data, creating it if necessary. */
 		if (_vte_ring_contains (screen->row_data, i)) {
 			rowdata = _vte_ring_index_writable (screen->row_data, i);
@@ -1197,6 +1203,7 @@ vte_sequence_handler_ce (VteTerminal *terminal, GValueArray *params)
 	/* Get the data for the row which the cursor points to. */
 	rowdata = _vte_terminal_ensure_row(terminal);
 	g_assert(rowdata != NULL);
+	_vte_screen_images_erase_cells (terminal, screen, screen->cursor_current.row, screen->cursor_current.col, G_MAXLONG);
 	/* Remove the data at the end of the array until the current column
 	 * is the end of the array. */
 	if ((glong) _vte_row_data_length (rowdata) > screen->cursor_current.col) {
@@ -1456,6 +1463,10 @@ vte_sequence_handler_dc (VteTerminal *terminal, GValueArray *params)
 
 	screen = terminal->pvt->screen;
 
+	/* The rest of the line moves left, so none of its cells keeps its image. */
+	_vte_screen_images_erase_cells (terminal, screen, screen->cursor_current.row,
+					screen->cursor_current.col, G_MAXLONG);
+
 	if (_vte_ring_next(screen->row_data) > screen->cursor_current.row) {
 		long len;
 		/* Get the data for the row which the cursor points to. */
@@ -1607,6 +1618,8 @@ vte_sequence_handler_ec (VteTerminal *terminal, GValueArray *params)
 	count = end_col - start_col;
 	if (count <= 0)
 		return;
+
+	_vte_screen_images_erase_cells (terminal, screen, screen->cursor_current.row, start_col, end_col);
 
 	/* Clear out the given number of characters. */
 	rowdata = _vte_terminal_ensure_row(terminal);
@@ -3283,6 +3296,7 @@ vte_sequence_handler_screen_alignment_test (VteTerminal *terminal, GValueArray *
 	for (row = terminal->pvt->screen->insert_delta;
 	     row < terminal->pvt->screen->insert_delta + terminal->row_count;
 	     row++) {
+		_vte_screen_images_erase_cells (terminal, screen, row, 0, G_MAXLONG);
 		/* Find this row. */
 		while (_vte_ring_next(screen->row_data) <= row)
 			_vte_terminal_ring_append (terminal, FALSE);
