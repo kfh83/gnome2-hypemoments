@@ -23,9 +23,6 @@
 #include <sys/types.h>
 #include <sys/param.h>
 #include <sys/stat.h>
-#ifdef HAVE_SYS_TERMIOS_H
-#include <sys/termios.h>
-#endif
 #include <sys/time.h>
 #include <errno.h>
 #include <fcntl.h>

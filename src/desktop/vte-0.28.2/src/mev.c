@@ -18,9 +18,6 @@
 
 #include <config.h>
 #include <sys/types.h>
-#ifdef HAVE_SYS_TERMIOS_H
-#include <sys/termios.h>
-#endif
 #include <sys/time.h>
 #include <stdio.h>
 #include <fcntl.h>

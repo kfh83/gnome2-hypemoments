@@ -82,7 +82,6 @@ endif
 foreach hdr : [
 	'sys/select.h',
 	'sys/syslimits.h',
-	'sys/termios.h',
 	'sys/un.h',
 	'sys/wait.h',
 	'stropts.h',
