@@ -38,6 +38,8 @@ int _vte_pty_open(pid_t *child, char **env_add,
  * with errno set to defined return codes from ioctl(). */
 int _vte_pty_get_size(int master, int *columns, int *rows);
 int _vte_pty_set_size(int master, int columns, int rows);
+gboolean _vte_pty_set_size_with_cells(VtePty *pty, int rows, int columns,
+				      int cell_width, int cell_height, GError **error);
 
 /* Try to let the kernel know that the terminal is or is not UTF-8. */
 void _vte_pty_set_utf8(int pty, gboolean utf8);

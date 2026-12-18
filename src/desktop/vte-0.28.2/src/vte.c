@@ -8577,6 +8577,12 @@ vte_terminal_apply_metrics(VteTerminal *terminal,
 			gtk_widget_queue_resize_no_redraw(&terminal->widget);
 		}
 	}
+	/* The pty reports its size in pixels too, which follows the cell size. */
+	if (cresize && terminal->pvt->pty != NULL) {
+		_vte_pty_set_size_with_cells(terminal->pvt->pty,
+					     terminal->row_count, terminal->column_count,
+					     terminal->char_width, terminal->char_height, NULL);
+	}
 	/* Emit a signal that the font changed. */
 	if (cresize) {
 		vte_terminal_emit_char_size_changed(terminal,
@@ -8840,7 +8846,9 @@ vte_terminal_set_size(VteTerminal *terminal, glong columns, glong rows)
 		/* Try to set the terminal size, and read it back,
 		 * in case something went awry.
                  */
-		if (!vte_pty_set_size(terminal->pvt->pty, rows, columns, &error)) {
+		if (!_vte_pty_set_size_with_cells(terminal->pvt->pty, rows, columns,
+						  terminal->char_width, terminal->char_height,
+						  &error)) {
 			g_warning("%s\n", error->message);
                         g_error_free(error);
 		}

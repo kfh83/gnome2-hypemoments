@@ -632,6 +632,20 @@ vte_pty_set_size(VtePty *pty,
                  int columns,
                  GError **error)
 {
+	return _vte_pty_set_size_with_cells(pty, rows, columns, 0, 0, error);
+}
+
+/* Sets the window size along with its size in pixels, which is the number of
+ * rows and columns times the size of a cell.  A cell size of 0 reports no
+ * pixel size. */
+gboolean
+_vte_pty_set_size_with_cells(VtePty *pty,
+                             int rows,
+                             int columns,
+                             int cell_width,
+                             int cell_height,
+                             GError **error)
+{
 	struct winsize size;
         int master;
 	int ret;
@@ -643,6 +657,8 @@ vte_pty_set_size(VtePty *pty,
 	memset(&size, 0, sizeof(size));
 	size.ws_row = rows > 0 ? rows : 24;
 	size.ws_col = columns > 0 ? columns : 80;
+	size.ws_xpixel = (unsigned short) MIN(size.ws_col * MAX(cell_width, 0), G_MAXUSHORT);
+	size.ws_ypixel = (unsigned short) MIN(size.ws_row * MAX(cell_height, 0), G_MAXUSHORT);
 	_vte_debug_print(VTE_DEBUG_PTY,
 			"Setting size on fd %d to (%d,%d).\n",
 			master, columns, rows);

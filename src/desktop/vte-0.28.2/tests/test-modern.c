@@ -12,6 +12,8 @@
  */
 
 #include <string.h>
+#include <sys/ioctl.h>
+#include <termios.h>
 #include <gtk/gtk.h>
 #include <vte/vte.h>
 
@@ -672,6 +674,38 @@ test_image_kitty_reply_needs_id (void)
 	pump_events ();
 }
 
+/* Programs size images from the pixel size the pty reports. */
+static void
+test_pty_reports_pixel_size (void)
+{
+	GtkWidget *win = NULL;
+	GtkWidget *term = create_terminal (&win);
+	VtePty *pty = vte_terminal_pty_new (VTE_TERMINAL (term), VTE_PTY_DEFAULT, NULL);
+	PangoFontDescription *font;
+	struct winsize size;
+
+	g_assert_nonnull (pty);
+	vte_terminal_set_pty_object (VTE_TERMINAL (term), pty);
+
+	g_assert_cmpint (ioctl (vte_pty_get_fd (pty), TIOCGWINSZ, &size), ==, 0);
+	g_assert_cmpint (size.ws_col, ==, 80);
+	g_assert_cmpint (size.ws_xpixel, ==, 80 * vte_terminal_get_char_width (VTE_TERMINAL (term)));
+	g_assert_cmpint (size.ws_ypixel, ==, 24 * vte_terminal_get_char_height (VTE_TERMINAL (term)));
+
+	/* A new font changes the pixel size even when the rows and columns stay. */
+	font = pango_font_description_from_string ("monospace 30");
+	vte_terminal_set_font (VTE_TERMINAL (term), font);
+	pango_font_description_free (font);
+	pump_events ();
+	g_assert_cmpint (ioctl (vte_pty_get_fd (pty), TIOCGWINSZ, &size), ==, 0);
+	g_assert_cmpint (size.ws_xpixel, ==, size.ws_col * vte_terminal_get_char_width (VTE_TERMINAL (term)));
+	g_assert_cmpint (size.ws_ypixel, ==, size.ws_row * vte_terminal_get_char_height (VTE_TERMINAL (term)));
+
+	g_object_unref (pty);
+	gtk_widget_destroy (win);
+	pump_events ();
+}
+
 static void
 test_focus_reporting_1004 (void)
 {
@@ -939,6 +973,7 @@ main (int argc, char **argv)
 	g_test_add_func ("/vte/image-cells-follow-a-model", test_image_cells_follow_a_model);
 	g_test_add_func ("/vte/image-sixel-long", test_image_sixel_long);
 	g_test_add_func ("/vte/image-kitty-reply-needs-id", test_image_kitty_reply_needs_id);
+	g_test_add_func ("/vte/pty-reports-pixel-size", test_pty_reports_pixel_size);
 	g_test_add_func ("/vte/focus-1004", test_focus_reporting_1004);
 	g_test_add_func ("/vte/osc8-hyperlinks", test_osc8_hyperlinks_and_underline_styles);
 	g_test_add_func ("/vte/nerd-font-glyphs", test_nerd_font_glyphs);
