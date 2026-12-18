@@ -14,6 +14,14 @@ meson.override_find_program('merge-xml', files('tools/merge_xml.py'))
 # Loads installed schemas into the system-wide GConf defaults.
 meson.override_find_program('install-schemas', files('tools/install_schemas.py'))
 
+if get_option('b_sanitize') != 'none'
+	# GLib-style code calls callbacks through pointers of another function type on purpose.
+	add_global_arguments('-fno-sanitize=function', language: ['c', 'cpp'])
+	# A sanitized shared library gets the sanitizer runtime from the program that loads it, so its references to
+	# the runtime stay undefined at link time.
+	add_global_link_arguments('-Wl,-z,undefs', language: ['c', 'cpp'])
+endif
+
 # Each entry under subprojects/ links to a component in src/, or to a library of this project in lib/. A component
 # comes after the ones it uses.
 all_components = [
