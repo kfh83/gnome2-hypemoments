@@ -138,7 +138,7 @@ gst-plugins-bad
 gst-plugins-base
 gst-plugins-good
 iproute2
-notification-daemon
+mate-notification-daemon
 openssh-client
 openssl
 pipewire
