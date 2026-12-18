@@ -1,3 +1,4 @@
+# A package marked ? is missing from some releases. tools/bootstrap_deps.py builds what it provides.
 
 # Accessibility modules that programs load
 avahi-daemon
@@ -33,7 +34,7 @@ intltool
 iproute2
 iso-codes
 # Lets ScrollKeeper read SGML manuals
-libart-2.0-dev
+?libart-2.0-dev
 libasound2-dev
 libatk-adaptor
 libatspi2.0-dev
@@ -44,7 +45,7 @@ libbz2-dev
 libcanberra-dev
 libcanberra-pulse
 libcdparanoia-dev
-libclang-rt-19-dev
+libclang-rt-dev
 libcups2-dev
 libdb-dev
 libdbus-1-dev
@@ -58,16 +59,15 @@ libfreetype-dev
 libgail-common
 libgail-dev
 libgcrypt20-dev
-libgdk-pixbuf-xlib-2.0-dev
 libglib2.0-dev
-libgnomecanvas2-dev
+?libgnomecanvas2-dev
 libgnutls28-dev
 libgstreamer1.0-dev
 libgstreamer-plugins-base1.0-dev
 libgtk2.0-dev
 libgtop2-dev
 libice-dev
-libidl-dev
+?libidl-dev
 libjpeg-dev
 libjson-glib-dev
 libkrb5-dev

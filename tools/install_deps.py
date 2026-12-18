@@ -77,15 +77,38 @@ def is_musl_system(lib_dir: str = "/lib") -> bool:
     return bool(glob.glob(os.path.join(lib_dir, "ld-musl-*.so.1")))
 
 
+OPTIONAL_MARK = "?"
+
+
+def read_manifest(distro: str) -> list[str]:
+    lines = DISTRO_MANIFESTS[distro].read_text(encoding="utf-8").splitlines()
+    return [line.strip() for line in lines if line.strip() and not line.strip().startswith("#")]
+
+
+def optional_packages(distro: str) -> set[str]:
+    """Packages marked with "?": a release may lack them, and bootstrap_deps.py builds what they provide."""
+    return {line[1:] for line in read_manifest(distro) if line.startswith(OPTIONAL_MARK)}
+
+
+def apt_policy_has_candidate(policy_output: str) -> bool:
+    for line in policy_output.splitlines():
+        key, _, value = line.strip().partition(":")
+        if key == "Candidate":
+            return value.strip() not in ("", "(none)")
+    return False
+
+
+def apt_has_candidate(package: str) -> bool:
+    result = subprocess.run(["apt-cache", "policy", package], capture_output=True, text=True, check=False)
+    return apt_policy_has_candidate(result.stdout)
+
+
 def load_packages(distro: str, non_systemd: bool = False, musl: bool | None = None) -> list[str]:
-    manifest = DISTRO_MANIFESTS[distro]
     if musl is None:
         musl = is_musl_system()
     packages: list[str] = []
-    for raw in manifest.read_text(encoding="utf-8").splitlines():
-        line = raw.strip()
-        if not line or line.startswith("#"):
-            continue
+    for line in read_manifest(distro):
+        line = line.removeprefix(OPTIONAL_MARK)
         if non_systemd and distro == "arch" and line == "systemd-libs":
             continue
         if musl and distro == "void" and line == "glibc-locales":
@@ -208,10 +231,19 @@ def main(argv: list[str] | None = None) -> int:
         print("  " + shlex.join(cmd))
 
     if not args.dry_run:
+        optional = optional_packages(distro)
+        if optional:
+            # The package index has to be current before it can say what the release has.
+            subprocess.run(commands[0], check=True)
+            absent = sorted(pkg for pkg in optional if not apt_has_candidate(pkg))
+            if absent:
+                print("Not in this release, built from source instead when needed: " + ", ".join(absent))
+            packages = [pkg for pkg in packages if pkg not in absent]
+            commands = build_install_commands(distro, packages, assume_yes=args.yes, use_sudo=use_sudo)[1:]
         for cmd in commands:
             subprocess.run(cmd, check=True)
 
-    if not args.skip_bootstrap and distro in {"arch", "void", "alpine"}:
+    if not args.skip_bootstrap:
         bootstrap_cmd = [
             sys.executable,
             str(REPO_ROOT / "tools" / "bootstrap_deps.py"),

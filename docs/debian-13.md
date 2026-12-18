@@ -3,7 +3,7 @@
 Install the build dependencies from the repository root:
 
 ```sh
-grep -v '^#' docs/debian-13-packages.txt | xargs sudo apt-get install --no-install-recommends
+python3 tools/install_deps.py
 ```
 
 Then download, verify and extract the upstream sources. A git checkout already has the trees under `src/`, and the script leaves existing trees alone.

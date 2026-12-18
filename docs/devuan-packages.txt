@@ -1,3 +1,4 @@
+# A package marked ? is missing from some releases. tools/bootstrap_deps.py builds what it provides.
 # Verified build and runtime dependencies for Devuan Excalibur (sysvinit / runit / OpenRC).
 # Install with: python3 tools/install_deps.py --distro devuan
 
@@ -9,7 +10,7 @@ gcc
 gettext
 gperf
 intltool
-libclang-rt-19-dev
+libclang-rt-dev
 libxml-parser-perl
 lld
 llvm
@@ -36,7 +37,7 @@ xsltproc
 guile-3.0-dev
 hicolor-icon-theme
 iso-codes
-libart-2.0-dev
+?libart-2.0-dev
 libasound2-dev
 libatk-adaptor
 libatspi2.0-dev
@@ -61,15 +62,14 @@ libfreetype-dev
 libgail-common
 libgail-dev
 libgcrypt20-dev
-libgdk-pixbuf-xlib-2.0-dev
 libglib2.0-dev
-libgnomecanvas2-dev
+?libgnomecanvas2-dev
 libgnutls28-dev
 libgstreamer1.0-dev
 libgstreamer-plugins-base1.0-dev
 libgtk2.0-dev
 libgtop2-dev
-libidl-dev
+?libidl-dev
 libjpeg-dev
 libjson-glib-dev
 libkrb5-dev

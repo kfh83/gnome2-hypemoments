@@ -57,6 +57,22 @@ class TestInstallDeps(unittest.TestCase):
         self.assertIn("glibc-locales", glibc_pkgs)
         self.assertNotIn("glibc-locales", musl_pkgs)
 
+    def test_optional_packages_are_listed_without_their_mark(self) -> None:
+        optional = install_deps.optional_packages("debian")
+        self.assertIn("libidl-dev", optional)
+        self.assertNotIn("clang", optional)
+        self.assertIn("libidl-dev", install_deps.load_packages("debian"))
+
+    def test_only_apt_manifests_mark_optional_packages(self) -> None:
+        for distro in install_deps.DISTRO_MANIFESTS:
+            if distro not in ("debian", "devuan"):
+                self.assertEqual(install_deps.optional_packages(distro), set(), distro)
+
+    def test_apt_policy_has_candidate(self) -> None:
+        self.assertTrue(install_deps.apt_policy_has_candidate("clang:\n  Installed: (none)\n  Candidate: 1:19.0-63\n"))
+        self.assertFalse(install_deps.apt_policy_has_candidate("libidl-dev:\n  Installed: (none)\n  Candidate: (none)\n"))
+        self.assertFalse(install_deps.apt_policy_has_candidate(""))
+
     def test_build_install_commands(self) -> None:
         cmds = install_deps.build_install_commands("devuan", ["clang", "meson"], assume_yes=True, use_sudo=False)
         self.assertEqual(cmds[0], ["apt-get", "update"])
