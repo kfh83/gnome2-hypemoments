@@ -620,6 +620,58 @@ test_image_cells_follow_a_model (void)
 	pump_events ();
 }
 
+/* A Sixel image far longer than one block of terminal input. */
+static void
+test_image_sixel_long (void)
+{
+	GtkWidget *win = NULL;
+	GtkWidget *term = create_terminal (&win);
+	GString *feed = g_string_new ("\033Pq\"1;1;100;1200#1;2;100;0;0#1");
+	char *text;
+	gint band;
+
+	for (band = 0; band < 200; band++) {
+		g_string_append_printf (feed, "%0100d-", 0);
+		memset (feed->str + feed->len - 101, '~', 100);
+	}
+	g_string_append (feed, "\033\\");
+	g_assert_cmpuint (feed->len, >, 20000);
+
+	feed_and_pump (term, feed->str, feed->len);
+	g_assert_cmpuint (vte_terminal_get_image_count (VTE_TERMINAL (term)), ==, 1);
+
+	/* None of it was printed as text. */
+	text = vte_terminal_get_text (VTE_TERMINAL (term), NULL, NULL, NULL);
+	g_assert_null (strchr (text, '~'));
+	g_free (text);
+
+	g_string_free (feed, TRUE);
+	gtk_widget_destroy (win);
+	pump_events ();
+}
+
+/* The Kitty protocol only answers commands that carry an image id. */
+static void
+test_image_kitty_reply_needs_id (void)
+{
+	GtkWidget *win = NULL;
+	GtkWidget *term = create_terminal (&win);
+	GString *replies = g_string_new (NULL);
+
+	g_signal_connect (term, "commit", G_CALLBACK (on_commit_collect), replies);
+
+	feed_and_pump (term, IMAGE_4X2, -1);
+	g_assert_cmpuint (vte_terminal_get_image_count (VTE_TERMINAL (term)), ==, 1);
+	g_assert_cmpstr (replies->str, ==, "");
+
+	feed_and_pump (term, "\033_Gi=9,a=T,f=32,s=2,v=2;/////////////////////w==\033\\", -1);
+	g_assert_cmpstr (replies->str, ==, "\033_Gi=9;OK\033\\");
+
+	g_string_free (replies, TRUE);
+	gtk_widget_destroy (win);
+	pump_events ();
+}
+
 static void
 test_focus_reporting_1004 (void)
 {
@@ -885,6 +937,8 @@ main (int argc, char **argv)
 	g_test_add_func ("/vte/image-replaced-by-image", test_image_replaced_by_image);
 	g_test_add_func ("/vte/image-painted-in-its-cells", test_image_painted_in_its_cells);
 	g_test_add_func ("/vte/image-cells-follow-a-model", test_image_cells_follow_a_model);
+	g_test_add_func ("/vte/image-sixel-long", test_image_sixel_long);
+	g_test_add_func ("/vte/image-kitty-reply-needs-id", test_image_kitty_reply_needs_id);
 	g_test_add_func ("/vte/focus-1004", test_focus_reporting_1004);
 	g_test_add_func ("/vte/osc8-hyperlinks", test_osc8_hyperlinks_and_underline_styles);
 	g_test_add_func ("/vte/nerd-font-glyphs", test_nerd_font_glyphs);

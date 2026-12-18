@@ -940,12 +940,10 @@ kitty_send_reply (VteTerminal *terminal, guint32 id, int quiet, const char *msg)
 	char buf[128];
 	gboolean is_ok = (strcmp (msg, "OK") == 0);
 
-	if (quiet >= 2 || (quiet == 1 && is_ok))
+	/* A command without an image id gets no answer: the program is not waiting for one. */
+	if (id == 0 || quiet >= 2 || (quiet == 1 && is_ok))
 		return;
-	if (id != 0)
-		g_snprintf (buf, sizeof (buf), "\e_Gi=%u;%s\e\\", id, msg);
-	else
-		g_snprintf (buf, sizeof (buf), "\e_G;%s\e\\", msg);
+	g_snprintf (buf, sizeof (buf), "\e_Gi=%u;%s\e\\", id, msg);
 	vte_terminal_feed_child (terminal, buf, -1);
 }
 

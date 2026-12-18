@@ -945,22 +945,11 @@ _vte_iso2022_sequence_length(const unsigned char *nextctl, gsize length)
 				 * terminator. */
 #endif
 			case 'P':
-				/* ESC P, the DCS.  Search for a string
-				 * terminator. */
-				for (i = 2; i < length - 1; i++) {
-					if ((nextctl[i] == '\033') &&
-					    (nextctl[i + 1] == '\\')) {
-						break;
-					}
-				}
-				if (i < length - 1) {
-					/* Return the length of this
-					 * sequence. */
-					sequence_length = i + 1;
-				} else {
-					/* Inconclusive. */
-					sequence_length = 0;
-				}
+				/* ESC P, the DCS.  Only the introducer is a
+				 * unit here: the string after it can be longer
+				 * than one block of input, so it passes through
+				 * like the string of an OSC. */
+				sequence_length = 2;
 				break;
 			case 'N':
 			case 'O':
