@@ -92,6 +92,7 @@ vte_sources = [
 	'vteconv.c',
 	'vtedraw.c',
 	'vteimage.c',
+	'vteplaceholder.c',
 	'vteregex.c',
 	'vterowdata.c',
 	'vteseq.c',

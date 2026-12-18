@@ -11566,6 +11566,7 @@ vte_terminal_draw_rows(VteTerminal *terminal,
 				goto fg_skip_row;
 			}
 			while (cell->c == 0 || cell->attr.invisible ||
+					_vte_image_is_placeholder (cell->c) ||
 					(cell->c == ' ' &&
 					 !cell->attr.underline &&
 					 !cell->attr.overline &&
@@ -11636,7 +11637,8 @@ vte_terminal_draw_rows(VteTerminal *terminal,
 					/* Don't render blank cells or fragments of multicolumn characters
 					 * which have the same attributes as the initial
 					 * portions.  Don't render invisible cells */
-					if (cell->attr.fragment || cell->attr.invisible) {
+					if (cell->attr.fragment || cell->attr.invisible ||
+					    _vte_image_is_placeholder (cell->c)) {
 						j++;
 						continue;
 					}
@@ -12169,6 +12171,10 @@ vte_terminal_paint(GtkWidget *widget, GdkRegion *region)
 		for (n = 0; n < n_rectangles; n++) {
 			_vte_screen_images_paint (terminal, terminal->pvt->screen,
 						  rectangles + n);
+		}
+		for (n = 0; n < n_rectangles; n++) {
+			_vte_screen_placeholders_paint (terminal, terminal->pvt->screen,
+							rectangles + n);
 		}
 		g_free (rectangles);
 	}

@@ -48,8 +48,16 @@ struct _VteScreenImages {
 	guint      next_placement;
 };
 
+/* An image a program gave an id to. */
+typedef struct {
+	cairo_surface_t *surface;
+	/* The box of cells that placeholder cells show the image in, or 0 when it has none. */
+	gint             virtual_cols;
+	gint             virtual_rows;
+} VteStoredImage;
+
 struct _VteImageStore {
-	GHashTable *cache; /* guint32 id -> cairo_surface_t* */
+	GHashTable *cache; /* guint32 id -> VteStoredImage* */
 	GQueue     *lru;   /* guint32 ids in insertion/LRU order */
 
 	/* In-progress chunked Kitty transmission */
@@ -64,6 +72,7 @@ struct _VteImageStore {
 	int         chunk_rows;
 	int         chunk_quiet;
 	int         chunk_no_move;
+	int         chunk_virtual;
 	guint32     chunk_id;
 	GByteArray *chunk_data;
 };
@@ -108,13 +117,20 @@ _vte_screen_images_free (VteScreenImages *images)
 	g_slice_free (VteScreenImages, images);
 }
 
+static void
+stored_image_free (gpointer data)
+{
+	VteStoredImage *image = data;
+	cairo_surface_destroy (image->surface);
+	g_slice_free (VteStoredImage, image);
+}
+
 VteImageStore *
 _vte_image_store_new (void)
 {
 	VteImageStore *store = g_slice_new0 (VteImageStore);
 	store->cache = g_hash_table_new_full (g_direct_hash, g_direct_equal,
-					      NULL,
-					      (GDestroyNotify) cairo_surface_destroy);
+					      NULL, stored_image_free);
 	store->lru = g_queue_new ();
 	return store;
 }
@@ -147,6 +163,8 @@ _vte_image_store_free (VteImageStore *store)
 static void
 image_store_put (VteImageStore *store, guint32 id, cairo_surface_t *surface)
 {
+	VteStoredImage *image;
+
 	if (store == NULL || id == 0 || surface == NULL)
 		return;
 
@@ -156,9 +174,56 @@ image_store_put (VteImageStore *store, guint32 id, cairo_surface_t *surface)
 		gpointer oldest = g_queue_pop_head (store->lru);
 		g_hash_table_remove (store->cache, oldest);
 	}
-	g_hash_table_replace (store->cache, GUINT_TO_POINTER (id),
-			      cairo_surface_reference (surface));
+	image = g_slice_new0 (VteStoredImage);
+	image->surface = cairo_surface_reference (surface);
+	g_hash_table_replace (store->cache, GUINT_TO_POINTER (id), image);
 	g_queue_push_tail (store->lru, GUINT_TO_POINTER (id));
+}
+
+gboolean
+_vte_image_store_has_images (VteImageStore *store)
+{
+	return store != NULL && g_hash_table_size (store->cache) > 0;
+}
+
+/* Finds the image that placeholder cells with this id show, and the box of cells they show it in. */
+gboolean
+_vte_image_store_get_virtual (VteImageStore *store, guint32 id, cairo_surface_t **surface,
+			      gint *cols, gint *rows)
+{
+	VteStoredImage *image = g_hash_table_lookup (store->cache, GUINT_TO_POINTER (id));
+
+	if (image == NULL || image->virtual_cols <= 0)
+		return FALSE;
+	*surface = image->surface;
+	*cols = image->virtual_cols;
+	*rows = image->virtual_rows;
+	return TRUE;
+}
+
+/* Gives a stored image the box of cells that placeholder cells show it in.  Without a size from the program the box
+ * is as many cells as the image covers at its own size. */
+static void
+stored_image_set_virtual (VteTerminal *terminal, VteStoredImage *image, gint cols, gint rows)
+{
+	gint cw = MAX (1, terminal->char_width);
+	gint ch = MAX (1, terminal->char_height);
+	gint surface_w = cairo_image_surface_get_width (image->surface);
+	gint surface_h = cairo_image_surface_get_height (image->surface);
+
+	if (cols <= 0 && rows <= 0) {
+		cols = (surface_w + cw - 1) / cw;
+		rows = (surface_h + ch - 1) / ch;
+	} else if (cols <= 0) {
+		cols = (gint) (((double) surface_w * (double) (rows * ch) / (double) surface_h + cw - 1) / cw);
+	} else if (rows <= 0) {
+		rows = (gint) (((double) surface_h * (double) (cols * cw) / (double) surface_w + ch - 1) / ch);
+	}
+	image->virtual_cols = CLAMP (cols, 1, VTE_IMAGE_MAX_DIM);
+	image->virtual_rows = CLAMP (rows, 1, VTE_IMAGE_MAX_DIM);
+
+	/* Placeholder cells for it may already be on screen. */
+	_vte_invalidate_all (terminal);
 }
 
 void
@@ -972,12 +1037,18 @@ kitty_delete (VteTerminal *terminal, char d_mode, guint32 id)
 					i++;
 			}
 			screen_images_update_max_row (screen->images);
-			_vte_invalidate_all (terminal);
+		}
+		if (store != NULL) {
+			/* Deleting an image's placements takes its virtual placement along. */
+			VteStoredImage *image = g_hash_table_lookup (store->cache, GUINT_TO_POINTER (id));
+			if (image != NULL)
+				image->virtual_cols = image->virtual_rows = 0;
 		}
 		if (d_mode == 'I' && store != NULL) {
 			g_hash_table_remove (store->cache, GUINT_TO_POINTER (id));
 			g_queue_remove (store->lru, GUINT_TO_POINTER (id));
 		}
+		_vte_invalidate_all (terminal);
 		return;
 	}
 	if (d_mode == 'c' || d_mode == 'C') {
@@ -1010,7 +1081,7 @@ _vte_image_handle_kitty (VteTerminal *terminal, const char *payload, gsize len)
 	char compression = '\0';
 	char delete_mode = '\0';
 	int src_w = 0, src_h = 0, cols = 0, rows = 0;
-	int more = 0, quiet = 0, no_move = 0;
+	int more = 0, quiet = 0, no_move = 0, virtual = 0;
 	guint32 id = 0;
 	guchar *decoded = NULL;
 	gsize decoded_len = 0;
@@ -1055,6 +1126,7 @@ _vte_image_handle_kitty (VteTerminal *terminal, const char *payload, gsize len)
 		case 'm': more = atoi (val_start); break;
 		case 'q': quiet = atoi (val_start); break;
 		case 'C': no_move = atoi (val_start); break;
+		case 'U': virtual = atoi (val_start); break;
 		case 'i': id = (guint32) strtoul (val_start, NULL, 10); break;
 		default: break;
 		}
@@ -1071,11 +1143,14 @@ _vte_image_handle_kitty (VteTerminal *terminal, const char *payload, gsize len)
 	}
 
 	if (action == 'p') {
-		cairo_surface_t *cached = (id != 0)
+		VteStoredImage *cached = (id != 0)
 			? g_hash_table_lookup (store->cache, GUINT_TO_POINTER (id))
 			: NULL;
 		if (cached != NULL) {
-			place_surface (terminal, cached, id, cols, rows, no_move == 0);
+			if (virtual != 0)
+				stored_image_set_virtual (terminal, cached, cols, rows);
+			else
+				place_surface (terminal, cached->surface, id, cols, rows, no_move == 0);
 			kitty_send_reply (terminal, id, quiet, "OK");
 		} else {
 			kitty_send_reply (terminal, id, quiet, "ENOENT:image not found");
@@ -1112,6 +1187,7 @@ _vte_image_handle_kitty (VteTerminal *terminal, const char *payload, gsize len)
 		rows = store->chunk_rows;
 		quiet = store->chunk_quiet;
 		no_move = store->chunk_no_move;
+		virtual = store->chunk_virtual;
 		id = store->chunk_id;
 		decoded_len = store->chunk_data->len;
 		decoded = g_byte_array_free (store->chunk_data, FALSE);
@@ -1130,6 +1206,7 @@ _vte_image_handle_kitty (VteTerminal *terminal, const char *payload, gsize len)
 		store->chunk_rows = rows;
 		store->chunk_quiet = quiet;
 		store->chunk_no_move = no_move;
+		store->chunk_virtual = virtual;
 		store->chunk_id = id;
 		store->chunk_data = g_byte_array_new ();
 		if (decoded != NULL && decoded_len > 0 && decoded_len <= VTE_IMAGE_MAX_BYTES)
@@ -1193,8 +1270,14 @@ _vte_image_handle_kitty (VteTerminal *terminal, const char *payload, gsize len)
 		if (id != 0)
 			image_store_put (store, id, surface);
 
-		if (action == 'T' || action == '\0')
-			place_surface (terminal, surface, id, cols, rows, no_move == 0);
+		if (action == 'T' || action == '\0') {
+			VteStoredImage *stored = g_hash_table_lookup (store->cache, GUINT_TO_POINTER (id));
+			/* A virtual placement shows nothing itself: placeholder cells show the image. */
+			if (virtual == 0)
+				place_surface (terminal, surface, id, cols, rows, no_move == 0);
+			else if (id != 0 && stored != NULL)
+				stored_image_set_virtual (terminal, stored, cols, rows);
+		}
 
 		cairo_surface_destroy (surface);
 		kitty_send_reply (terminal, id, quiet, "OK");

@@ -437,14 +437,12 @@ test_image_replaced_by_image (void)
 	pump_events ();
 }
 
-/* Whether the middle of the cell at the given column and row is drawn in anything but black. */
-static gboolean
-cell_is_lit (GtkWidget *term, glong col, glong row)
+/* Reads the color drawn in the middle of the cell at the given column and row. */
+static void
+cell_color (GtkWidget *term, glong col, glong row, guchar rgb[3])
 {
 	GtkBorder *border = NULL;
 	GdkPixbuf *pixbuf;
-	const guchar *pixel;
-	gboolean lit;
 	gint x, y;
 
 	gtk_widget_style_get (term, "inner-border", &border, NULL);
@@ -457,10 +455,18 @@ cell_is_lit (GtkWidget *term, glong col, glong row)
 	gdk_window_process_updates (gtk_widget_get_window (term), TRUE);
 	pixbuf = gdk_pixbuf_get_from_drawable (NULL, gtk_widget_get_window (term), NULL, x, y, 0, 0, 1, 1);
 	g_assert_nonnull (pixbuf);
-	pixel = gdk_pixbuf_get_pixels (pixbuf);
-	lit = pixel[0] != 0 || pixel[1] != 0 || pixel[2] != 0;
+	memcpy (rgb, gdk_pixbuf_get_pixels (pixbuf), 3);
 	g_object_unref (pixbuf);
-	return lit;
+}
+
+/* Whether the middle of the cell at the given column and row is drawn in anything but black. */
+static gboolean
+cell_is_lit (GtkWidget *term, glong col, glong row)
+{
+	guchar rgb[3];
+
+	cell_color (term, col, row, rgb);
+	return rgb[0] != 0 || rgb[1] != 0 || rgb[2] != 0;
 }
 
 static void
@@ -702,6 +708,146 @@ test_pty_reports_pixel_size (void)
 	g_assert_cmpint (size.ws_ypixel, ==, size.ws_row * vte_terminal_get_char_height (VTE_TERMINAL (term)));
 
 	g_object_unref (pty);
+	gtk_widget_destroy (win);
+	pump_events ();
+}
+
+#define PLACEHOLDER "\xf4\x8e\xbb\xae" /* U+10EEEE */
+#define MARK_0 "\xcc\x85"               /* U+0305, the diacritic for 0 */
+#define MARK_1 "\xcc\x8d"               /* U+030D, the diacritic for 1 */
+
+/* Stores image 5 for placeholders of 2 by 2 cells.  It is as large as those cells, so that each cell shows one
+ * plain color: red and green above blue and white. */
+static void
+feed_quad_image (GtkWidget *term)
+{
+	gint cw = (gint) vte_terminal_get_char_width (VTE_TERMINAL (term));
+	gint ch = (gint) vte_terminal_get_char_height (VTE_TERMINAL (term));
+	static const guchar colors[2][2][3] = { { { 255, 0, 0 }, { 0, 255, 0 } }, { { 0, 0, 255 }, { 255, 255, 255 } } };
+	guchar *pixels = g_malloc ((gsize) (2 * cw) * (gsize) (2 * ch) * 3);
+	char *encoded, *command;
+	gint x, y;
+
+	for (y = 0; y < 2 * ch; y++)
+		for (x = 0; x < 2 * cw; x++)
+			memcpy (pixels + ((gsize) y * (gsize) (2 * cw) + (gsize) x) * 3, colors[y / ch][x / cw], 3);
+	encoded = g_base64_encode (pixels, (gsize) (2 * cw) * (gsize) (2 * ch) * 3);
+	command = g_strdup_printf ("\033_Ga=T,U=1,q=2,i=5,f=24,s=%d,v=%d,c=2,r=2;%s\033\\", 2 * cw, 2 * ch, encoded);
+	feed_and_pump (term, command, -1);
+	g_free (command);
+	g_free (encoded);
+	g_free (pixels);
+}
+
+static void
+assert_cell_color (GtkWidget *term, glong col, glong row, guchar red, guchar green, guchar blue)
+{
+	guchar rgb[3];
+
+	cell_color (term, col, row, rgb);
+	g_assert_cmpuint (rgb[0], ==, red);
+	g_assert_cmpuint (rgb[1], ==, green);
+	g_assert_cmpuint (rgb[2], ==, blue);
+}
+
+static GtkWidget *
+create_black_terminal (GtkWidget **win)
+{
+	GtkWidget *term = create_terminal (win);
+	GdkColor black = { 0, 0, 0, 0 };
+
+	vte_terminal_set_color_background (VTE_TERMINAL (term), &black);
+	feed_and_pump (term, "\033[?25l", -1);
+	return term;
+}
+
+static void
+test_image_placeholder_cells (void)
+{
+	GtkWidget *win = NULL;
+	GtkWidget *term = create_black_terminal (&win);
+
+	/* The image alone shows nowhere. */
+	feed_quad_image (term);
+	g_assert_cmpuint (vte_terminal_get_image_count (VTE_TERMINAL (term)), ==, 0);
+	g_assert_false (cell_is_lit (term, 0, 0));
+
+	/* Each placeholder shows the part of the image its row and column marks name. */
+	feed_and_pump (term,
+		"\033[38;5;5m"
+		"\033[1;1H" PLACEHOLDER MARK_0 MARK_0 PLACEHOLDER MARK_0 MARK_1
+		"\033[2;1H" PLACEHOLDER MARK_1 MARK_0 PLACEHOLDER MARK_1 MARK_1
+		"\033[5;10H" PLACEHOLDER MARK_1 MARK_0,
+		-1);
+	assert_cell_color (term, 0, 0, 255, 0, 0);
+	assert_cell_color (term, 1, 0, 0, 255, 0);
+	assert_cell_color (term, 0, 1, 0, 0, 255);
+	assert_cell_color (term, 1, 1, 255, 255, 255);
+	assert_cell_color (term, 9, 4, 0, 0, 255);
+	g_assert_false (cell_is_lit (term, 2, 0));
+
+	/* A placeholder for an image that does not exist shows nothing. */
+	feed_and_pump (term, "\033[38;5;6m\033[8;1H" PLACEHOLDER MARK_0 MARK_0, -1);
+	g_assert_false (cell_is_lit (term, 0, 7));
+
+	/* Without its image a placeholder shows nothing. */
+	feed_and_pump (term, "\033_Ga=d,d=I,i=5\033\\", -1);
+	g_assert_false (cell_is_lit (term, 0, 0));
+	g_assert_false (cell_is_lit (term, 9, 4));
+
+	gtk_widget_destroy (win);
+	pump_events ();
+}
+
+static void
+test_image_placeholder_inherits (void)
+{
+	GtkWidget *win = NULL;
+	GtkWidget *term = create_black_terminal (&win);
+
+	feed_quad_image (term);
+	feed_and_pump (term, "\033[38;5;5m", -1);
+
+	/* With a row mark only, the column counts up from the placeholder on the left. */
+	feed_and_pump (term, "\033[1;1H" PLACEHOLDER MARK_1 PLACEHOLDER MARK_1, -1);
+	assert_cell_color (term, 0, 0, 0, 0, 255);
+	assert_cell_color (term, 1, 0, 255, 255, 255);
+
+	/* With no marks, the row is that of the placeholder on the left too. */
+	feed_and_pump (term, "\033[3;1H" PLACEHOLDER MARK_1 PLACEHOLDER, -1);
+	assert_cell_color (term, 1, 2, 255, 255, 255);
+	feed_and_pump (term, "\033[5;1H" PLACEHOLDER PLACEHOLDER, -1);
+	assert_cell_color (term, 0, 4, 255, 0, 0);
+	assert_cell_color (term, 1, 4, 0, 255, 0);
+
+	/* A placeholder of another image on the left passes nothing on. */
+	feed_and_pump (term, "\033[7;1H\033[38;5;6m" PLACEHOLDER MARK_1 MARK_0 "\033[38;5;5m" PLACEHOLDER, -1);
+	assert_cell_color (term, 1, 6, 255, 0, 0);
+
+	gtk_widget_destroy (win);
+	pump_events ();
+}
+
+/* A square image in a box 6 cells wide and 1 high keeps its shape in the middle of the box. */
+static void
+test_image_placeholder_keeps_aspect (void)
+{
+	GtkWidget *win = NULL;
+	GtkWidget *term = create_black_terminal (&win);
+
+	g_assert_cmpint (vte_terminal_get_char_height (VTE_TERMINAL (term)), <,
+			 4 * vte_terminal_get_char_width (VTE_TERMINAL (term)));
+
+	feed_and_pump (term,
+		"\033_Ga=T,U=1,q=2,i=5,f=32,s=2,v=2,c=6,r=1;/////////////////////w==\033\\"
+		"\033[38;5;5m\033[1;1H" PLACEHOLDER MARK_0
+		PLACEHOLDER PLACEHOLDER PLACEHOLDER PLACEHOLDER PLACEHOLDER,
+		-1);
+	g_assert_false (cell_is_lit (term, 0, 0));
+	g_assert_true (cell_is_lit (term, 2, 0));
+	g_assert_true (cell_is_lit (term, 3, 0));
+	g_assert_false (cell_is_lit (term, 5, 0));
+
 	gtk_widget_destroy (win);
 	pump_events ();
 }
@@ -974,6 +1120,9 @@ main (int argc, char **argv)
 	g_test_add_func ("/vte/image-sixel-long", test_image_sixel_long);
 	g_test_add_func ("/vte/image-kitty-reply-needs-id", test_image_kitty_reply_needs_id);
 	g_test_add_func ("/vte/pty-reports-pixel-size", test_pty_reports_pixel_size);
+	g_test_add_func ("/vte/image-placeholder-cells", test_image_placeholder_cells);
+	g_test_add_func ("/vte/image-placeholder-inherits", test_image_placeholder_inherits);
+	g_test_add_func ("/vte/image-placeholder-keeps-aspect", test_image_placeholder_keeps_aspect);
 	g_test_add_func ("/vte/focus-1004", test_focus_reporting_1004);
 	g_test_add_func ("/vte/osc8-hyperlinks", test_osc8_hyperlinks_and_underline_styles);
 	g_test_add_func ("/vte/nerd-font-glyphs", test_nerd_font_glyphs);
