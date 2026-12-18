@@ -29,7 +29,7 @@ def run(command, response):
 		CRASH_RESPONSE=str(response), GNOME_DEBUGGER="test-debugger", GNOME_DISABLE_CRASH_DIALOG="0")
 	if os.path.exists(log):
 		os.remove(log)
-	result = subprocess.run(command, env=env, stdout=subprocess.PIPE, text=True, timeout=60)
+	result = subprocess.run(command, env=env, stdout=subprocess.PIPE, text=True, timeout=20)
 	return result
 
 
@@ -69,5 +69,10 @@ assert wait_for_log() == [program]
 # A program that crashes opens the dialog.
 os.symlink(segv, os.path.join(bin_folder, "gnome_segv2"))
 result = run([crashes], RESPONSE_CLOSE)
+assert result.returncode == 1, result
+assert '"crashes"' in result.stdout, result
+
+# A crash can come while the display doesn't answer, and the program must still end.
+result = run([crashes, "silent-display"], RESPONSE_CLOSE)
 assert result.returncode == 1, result
 assert '"crashes"' in result.stdout, result

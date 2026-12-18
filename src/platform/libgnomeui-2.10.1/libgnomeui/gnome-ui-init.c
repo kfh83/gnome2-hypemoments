@@ -26,6 +26,11 @@
 
 /* Blame Elliot for most of this stuff*/
 
+/* for _Fork() */
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
+#endif
+
 #include <config.h>
 
 #include <errno.h>
@@ -56,6 +61,7 @@
 
 #include "libgnomeuiP.h"
 
+#include <gdk/gdkx.h>
 #include <gtk/gtkversion.h>
 #include <gtk/gtkmain.h>
 #include <gtk/gtkaccelmap.h>
@@ -655,6 +661,12 @@ libgnomeui_rc_parse (GnomeProgram *program, const gchar *command)
 /* crash handler */
 static void libgnomeui_segv_handle(int signum);
 
+/* What the handler needs, made ready here because a signal handler can't allocate or take locks */
+static char *crash_program_name = NULL;
+static char *crash_program_version = NULL;
+static const char *crash_message_repeated = NULL;
+static const char *crash_message_no_dialog = NULL;
+
 static void
 libgnomeui_segv_setup (GnomeProgram *program, gboolean post_arg_parse)
 {
@@ -669,6 +681,14 @@ libgnomeui_segv_setup (GnomeProgram *program, gboolean post_arg_parse)
         g_value_unset (&value);
 
         if(do_crash_dialog) {
+                g_free (crash_program_name);
+                crash_program_name = g_strdup (g_get_prgname ());
+                g_free (crash_program_version);
+                g_object_get (G_OBJECT (program), GNOME_PARAM_APP_VERSION, &crash_program_version, NULL);
+                crash_message_repeated = _("Multiple segmentation faults occurred; can't display error dialog\n");
+                crash_message_no_dialog = _("Segmentation fault!\n"
+                                            "Cannot display crash dialog\n");
+
                 memset(&sa, 0, sizeof(sa));
                 sa.sa_handler = libgnomeui_segv_handle;
 
@@ -681,82 +701,89 @@ libgnomeui_segv_setup (GnomeProgram *program, gboolean post_arg_parse)
 
 }
 
+static void
+crash_write (const char *message)
+{
+	if (write (STDERR_FILENO, message, strlen (message)) < 0) {
+		/* nobody is left to tell */
+	}
+}
+
+/* Ends the program, with a core file when the user asked for one. */
+static void
+crash_exit (void)
+{
+	struct sigaction sa;
+
+	if (getenv ("GNOME_DUMP_CORE")) {
+		/* Reset SIGABRT so we don't get called again. */
+		memset (&sa, 0, sizeof (sa));
+		sa.sa_handler = SIG_DFL;
+		sigaction (SIGABRT, &sa, NULL);
+		abort ();
+	}
+
+	_exit (1);
+}
+
+/* The crash can have come inside malloc() or Xlib, with their locks held. Every step here is one that
+ * signal-safety(7) allows, so the program always ends. */
 static void libgnomeui_segv_handle(int signum)
 {
-	static int in_segv = 0;
-        struct sigaction sa;
+	static volatile sig_atomic_t in_segv = 0;
+	GdkDisplay *display;
+	char buf[16];
+	char *digit;
 	pid_t pid;
-	
-	memset (&sa, 0, sizeof (sa));
+
 	in_segv++;
 
         if (in_segv > 2) {
-                /* The fprintf() was segfaulting, we are just totally hosed */
+                /* Writing the message crashed as well */
                 _exit(1);
         } else if (in_segv > 1) {
                 /* dialog display isn't working out */
-                fprintf(stderr, _("Multiple segmentation faults occurred; can't display error dialog\n"));
+                crash_write (crash_message_repeated);
                 _exit(1);
         }
 
-        /* Make sure we release grabs */
-        gdk_pointer_ungrab(GDK_CURRENT_TIME);
-        gdk_keyboard_ungrab(GDK_CURRENT_TIME);
+	/* Without its connection the X server ends the grabs of this program, so the dialog gets the pointer and the
+	 * keyboard. GTK has made the display long before any code can crash, so this only reads a pointer. */
+	display = gdk_display_get_default ();
+	if (display != NULL)
+		close (ConnectionNumber (GDK_DISPLAY_XDISPLAY (display)));
 
-        gdk_flush();
-        
-	pid = fork();
+	digit = buf + sizeof (buf) - 1;
+	*digit = '\0';
+	do {
+		*--digit = '0' + signum % 10;
+		signum /= 10;
+	} while (signum > 0);
+
+	/* fork() would wait for the lock of malloc(). */
+	pid = _Fork ();
 
 	if (pid < 0) {
 		/* Eeeek! Can't show dialog */
-                fprintf (stderr, _("Segmentation fault!\n"
-				   "Cannot display crash dialog\n"));
-
-                /* Don't use app attributes here - a lot of things are probably hosed */
-		if (g_getenv ("GNOME_DUMP_CORE")) {
-                        /* Reset SIGABRT so we don't get called again. */
-                        sa.sa_handler = SIG_DFL;
-                        sigaction (SIGABRT, &sa, NULL);
-	                abort ();
-                }
-
-		_exit(1);
+		crash_write (crash_message_no_dialog);
+		crash_exit ();
 	} else if (pid > 0) {
                 /* Wait for user to see the dialog, then exit. */
                 /* Why wait at all? Because we want to allow people to attach to the
 		   process */
-		waitpid(pid, NULL, 0);
-
-                /* Don't use app attributes here - a lot of things are probably hosed */
-		if(g_getenv("GNOME_DUMP_CORE")) {
-                        /* Reset SIGABRT so we don't get called again. */
-                        sa.sa_handler = SIG_DFL;
-                        sigaction (SIGABRT, &sa, NULL);
-	                abort ();
-                }
-
-		_exit(1);
+		while (waitpid (pid, NULL, 0) < 0 && errno == EINTR)
+			;
+		crash_exit ();
 	} else /* pid == 0 */ {
-                GnomeProgram *program;
-		char buf[32];
-
-		g_snprintf(buf, sizeof(buf), "%d", signum);
-
-                program = gnome_program_get();
-
 		/* Child process */
 		execl (GNOMEUISERVERDIR "/gnome_segv2", GNOMEUISERVERDIR "/gnome_segv",
-		       g_get_prgname (), buf,
-		       gnome_program_get_app_version (program), NULL);
+		       crash_program_name, digit, crash_program_version, NULL);
 
                 execlp ("gnome_segv2", "gnome_segv2",
-			g_get_prgname (), buf,
-			gnome_program_get_app_version (program), NULL);
+			crash_program_name, digit, crash_program_version, NULL);
 
                 _exit(99);
 	}
-
-	in_segv--;
 }
 
 /* #warning "Solve the sound events situation" */
