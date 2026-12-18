@@ -26,8 +26,6 @@ static void rb_random_play_order_equal_weights_class_init (RBRandomPlayOrderEqua
 static double rb_random_equal_weights_get_entry_weight (RBRandomPlayOrder *rorder,
 							RhythmDB *db, RhythmDBEntry *entry);
 
-static RBPlayOrderClass *parent_class = NULL;
-
 GType
 rb_random_play_order_equal_weights_get_type (void)
 {
@@ -62,8 +60,6 @@ static void
 rb_random_play_order_equal_weights_class_init (RBRandomPlayOrderEqualWeightsClass *klass)
 {
 	RBRandomPlayOrderClass *rorder;
-
-	parent_class = g_type_class_peek_parent (klass);
 
 	rorder = RB_RANDOM_PLAY_ORDER_CLASS (klass);
 	rorder->get_entry_weight = rb_random_equal_weights_get_entry_weight;

@@ -230,6 +230,7 @@ thumb_loader_get_type ()
 }
 
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 static GdkPixbufAnimation*
 thumb_loader (const char  *path,
 	      GError     **error,
@@ -275,6 +276,7 @@ thumb_loader (const char  *path,
 	
 	return animation;
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 
 GObject*     
@@ -542,6 +544,7 @@ thumb_loader_stop (ThumbLoader *tl,
 }
 
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 int 
 thumb_from_xpm_d (const char **data, 
 		  int          max_w, 
@@ -570,6 +573,7 @@ thumb_from_xpm_d (const char **data,
 
 	return w;
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 
 

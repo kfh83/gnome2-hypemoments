@@ -36,7 +36,6 @@ enum {
 };
 
 static guint file_view_signals[LAST_SIGNAL] = { 0 };
-static GObjectClass *parent_class;
 
 
 static void
@@ -471,7 +470,6 @@ gth_file_view_class_init (GthFileViewClass *file_view_class)
 {
 	GObjectClass *gobject_class;
 
-	parent_class = g_type_class_peek_parent (file_view_class);
 	gobject_class = (GObjectClass*) file_view_class;
 
 	/* Methods */

@@ -1561,7 +1561,7 @@ paint_rubberband (GthImageList *image_list,
 		Display                  *dpy;
 		Picture                   pict;
 		guchar                    r, g, b, a;
-		XRenderPictureAttributes  attributes;
+		XRenderPictureAttributes  attributes = { 0 };
 		XRenderColor              color;
 		
 		gdk_window_get_internal_paint_info (priv->bin_window, 

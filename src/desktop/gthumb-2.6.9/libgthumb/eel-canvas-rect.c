@@ -498,7 +498,7 @@ render_rect_alpha (EelCanvasRect *rect,
 	if (details->use_render) {
 		Display *dpy;
 		Picture  pict;
-		XRenderPictureAttributes attributes;
+		XRenderPictureAttributes attributes = { 0 };
 		XRenderColor color;
 	
 		dpy = gdk_x11_drawable_get_xdisplay (drawable);

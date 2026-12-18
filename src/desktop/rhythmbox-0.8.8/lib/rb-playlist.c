@@ -834,7 +834,7 @@ rb_playlist_add_asx (RBPlaylist *playlist, const char *url,
 
 	doc = xmlParseMemory (contents, size);
 	if (doc == NULL)
-		doc = xmlRecoverMemory (contents, size);
+		doc = xmlReadMemory (contents, size, NULL, NULL, XML_PARSE_RECOVER);
 	g_free (contents);
 
 	/* If the document has no root, or no name */
@@ -969,7 +969,7 @@ rb_playlist_add_smil (RBPlaylist *playlist, const char *url,
 
 	doc = xmlParseMemory (contents, size);
 	if (doc == NULL)
-		doc = xmlRecoverMemory (contents, size);
+		doc = xmlReadMemory (contents, size, NULL, NULL, XML_PARSE_RECOVER);
 	g_free (contents);
 
 	/* If the document has no root, or no name */

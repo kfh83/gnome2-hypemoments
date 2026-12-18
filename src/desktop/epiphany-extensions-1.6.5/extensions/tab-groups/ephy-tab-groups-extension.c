@@ -32,8 +32,6 @@ static void ephy_tab_groups_extension_class_init (gpointer g_class, gpointer cla
 static void ephy_tab_groups_extension_iface_init (gpointer g_iface, gpointer iface_data);
 static void ephy_tab_groups_extension_init	 (GTypeInstance *instance, gpointer g_class);
 
-static GObjectClass *parent_class = NULL;
-
 static GType type = 0;
 
 GType
@@ -118,5 +116,4 @@ ephy_tab_groups_extension_iface_init (gpointer g_iface, gpointer iface_data)
 static void
 ephy_tab_groups_extension_class_init (gpointer g_class, gpointer class_data)
 {
-	parent_class = (GObjectClass *) g_type_class_peek_parent (g_class);
 }

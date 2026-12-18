@@ -34,7 +34,7 @@
 #include <libgnome/gnome-i18n.h>
 #include <gtk/gtkliststore.h>
 #include <libxml/entities.h>
-#include <libxml/SAX.h>
+#include <libxml/parser.h>
 #include <libxml/parserInternals.h>
 
 #include "rhythmdb-tree.h"

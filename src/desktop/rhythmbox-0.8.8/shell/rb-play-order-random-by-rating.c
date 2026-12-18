@@ -30,8 +30,6 @@ static void rb_random_play_order_by_rating_class_init (RBRandomPlayOrderByRating
 static double rb_random_by_rating_get_entry_weight (RBRandomPlayOrder *rorder,
 						 RhythmDB *db, RhythmDBEntry *entry);
 
-static RBPlayOrderClass *parent_class = NULL;
-
 GType
 rb_random_play_order_by_rating_get_type (void)
 {
@@ -66,8 +64,6 @@ static void
 rb_random_play_order_by_rating_class_init (RBRandomPlayOrderByRatingClass *klass)
 {
 	RBRandomPlayOrderClass *rorder;
-
-	parent_class = g_type_class_peek_parent (klass);
 
 	rorder = RB_RANDOM_PLAY_ORDER_CLASS (klass);
 	rorder->get_entry_weight = rb_random_by_rating_get_entry_weight;

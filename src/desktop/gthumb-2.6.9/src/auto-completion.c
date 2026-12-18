@@ -58,7 +58,6 @@ static GList        *ac_alternatives       = NULL;
 static gboolean      ac_change_to_hidden   = FALSE;
 
 static GtkWidget    *ac_window             = NULL;
-static GtkWidget    *ac_scrolled_window    = NULL;
 static GtkWidget    *ac_list_view          = NULL;
 static GtkListStore *ac_list_store         = NULL;
 static GtkWidget    *ac_entry              = NULL;
@@ -414,7 +413,6 @@ auto_compl_show_alternatives (GThumbWindow *window,
 		add_columns (GTK_TREE_VIEW (ac_list_view));
 
 		scroll = gtk_scrolled_window_new (NULL, NULL);
-		ac_scrolled_window = scroll;
 		gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scroll),
 						GTK_POLICY_AUTOMATIC,
 						GTK_POLICY_AUTOMATIC);

@@ -103,6 +103,7 @@ create_empty_image_widget (void)
 	return image_widget;
 }
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 static GtkWidget *
 create_arrow_image_widget (void)
 {
@@ -115,6 +116,7 @@ create_arrow_image_widget (void)
 
 	return image_widget;
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 static void
 set_icon (EComboButton *combo_button,

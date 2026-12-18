@@ -1037,6 +1037,7 @@ image_viewer_motion_notify (GtkWidget *widget,
 }
 
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 static void
 create_pixbuf_from_iter (ImageViewer *viewer)
 {
@@ -1044,6 +1045,7 @@ create_pixbuf_from_iter (ImageViewer *viewer)
 	viewer->frame_pixbuf = gdk_pixbuf_animation_iter_get_pixbuf (iter);
 	viewer->frame_delay = gdk_pixbuf_animation_iter_get_delay_time (iter);
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 
 static void
@@ -1690,6 +1692,7 @@ image_viewer_get_image_filename (ImageViewer *viewer)
 }
 
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 gint
 image_viewer_get_image_width (ImageViewer *viewer)
 {
@@ -1706,8 +1709,10 @@ image_viewer_get_image_width (ImageViewer *viewer)
 
 	return 0;
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 gint
 image_viewer_get_image_height (ImageViewer *viewer)
 {
@@ -1724,8 +1729,10 @@ image_viewer_get_image_height (ImageViewer *viewer)
 
 	return 0;
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 gint
 image_viewer_get_image_bps (ImageViewer *viewer)
 {
@@ -1743,8 +1750,10 @@ image_viewer_get_image_bps (ImageViewer *viewer)
 
 	return 0;
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 gboolean
 image_viewer_get_has_alpha (ImageViewer *viewer)
 {
@@ -1762,6 +1771,7 @@ image_viewer_get_has_alpha (ImageViewer *viewer)
 
 	return FALSE;
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 
 static void
@@ -1859,6 +1869,7 @@ image_error (ImageLoader *il,
 }
 
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 static void
 image_loaded (ImageLoader *il,
 	      gpointer data)
@@ -1908,6 +1919,7 @@ image_loaded (ImageLoader *il,
 		       image_viewer_signals[IMAGE_LOADED], 
 		       0);
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 
 void

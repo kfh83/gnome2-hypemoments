@@ -38,8 +38,6 @@ static void ephy_select_stylesheet_extension_class_init	(gpointer g_class, gpoin
 static void ephy_select_stylesheet_extension_iface_init	(gpointer g_iface, gpointer iface_data);
 static void ephy_select_stylesheet_extension_init	(GTypeInstance *instance, gpointer g_class);
 
-static GObjectClass *parent_class = NULL;
-
 static GType type = 0;
 
 GType
@@ -94,7 +92,6 @@ ephy_select_stylesheet_extension_init (GTypeInstance *instance, gpointer g_class
 static void
 ephy_select_stylesheet_extension_class_init (gpointer g_class, gpointer class_data)
 {
-	parent_class = g_type_class_peek_parent (g_class);
 }
 
 static void

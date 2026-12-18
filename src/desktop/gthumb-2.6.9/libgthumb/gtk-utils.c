@@ -30,6 +30,7 @@
 #define REQUEST_ENTRY_WIDTH 220
 
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 GtkWidget *
 _gtk_image_new_from_xpm_data (char * xpm_data[])
 {
@@ -42,6 +43,7 @@ _gtk_image_new_from_xpm_data (char * xpm_data[])
 
 	return image;
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 
 GtkWidget *

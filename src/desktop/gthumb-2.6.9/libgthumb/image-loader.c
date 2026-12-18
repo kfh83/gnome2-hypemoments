@@ -401,6 +401,7 @@ image_loader_set_pixbuf (ImageLoader *il,
 }
 
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 static void 
 image_loader_sync_pixbuf (ImageLoader *il)
 {
@@ -444,8 +445,10 @@ image_loader_sync_pixbuf (ImageLoader *il)
 
 	g_mutex_unlock (&priv->yes_or_no);
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 static void 
 image_loader_sync_pixbuf_from_loader (ImageLoader     *il,
 				      GdkPixbufLoader *pb_loader)
@@ -497,6 +500,7 @@ image_loader_sync_pixbuf_from_loader (ImageLoader     *il,
 
 	g_mutex_unlock (&priv->yes_or_no);
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 
 static void 
@@ -541,6 +545,7 @@ image_loader_error (ImageLoader *il)
 }
 
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 static void *
 load_image_thread (void *thread_data)
 {
@@ -615,6 +620,7 @@ load_image_thread (void *thread_data)
 
 	return NULL;
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 
 static void

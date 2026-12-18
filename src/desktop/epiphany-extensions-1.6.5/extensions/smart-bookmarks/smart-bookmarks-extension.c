@@ -76,8 +76,6 @@ static void smart_bookmarks_extension_class_init (gpointer g_class, gpointer cla
 static void smart_bookmarks_extension_iface_init (gpointer g_iface, gpointer iface_data);
 static void smart_bookmarks_extension_init       (GTypeInstance *instance, gpointer g_class);
 
-static GObjectClass *parent_class = NULL;
-
 static GType type = 0;
 
 GType
@@ -703,10 +701,6 @@ smart_bookmarks_extension_init (GTypeInstance *instance, gpointer g_class)
 static void
 smart_bookmarks_extension_class_init (gpointer g_class, gpointer class_data)
 {
-	SmartBookmarksExtensionClass *klass = (SmartBookmarksExtensionClass *) g_class;
-
-	parent_class = g_type_class_peek_parent (klass);
-
 	if (SmartBookmarksExtensionPrivate_offset != 0)
 		g_type_class_adjust_private_offset (g_class, &SmartBookmarksExtensionPrivate_offset);
 }

@@ -66,8 +66,6 @@ static void gnome_print_font_dialog_init (GnomePrintFontDialog *fontseldiag);
 
 static void gfsd_update_preview (GnomeFontSelection * fs, GnomeFont * font, GnomePrintFontDialog * gfsd);
 
-static GtkDialogClass *gfsd_parent_class = NULL;
-
 GType
 gnome_print_font_dialog_get_type (void)
 {
@@ -156,7 +154,6 @@ gfsd_modify_preview_phrase (GtkButton *button, GnomePrintFontDialog *fontseldiag
 static void
 gnome_print_font_dialog_class_init (GnomePrintFontDialogClass *klass)
 {
-	gfsd_parent_class = gtk_type_class (GTK_TYPE_DIALOG);
 }
 
 static GtkWidget*

@@ -213,6 +213,7 @@ _gdk_pixbuf_copy_mirror (GdkPixbuf *src,
 }
 
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 void
 pixmap_from_xpm (const char **data, 
 		 GdkPixmap **pixmap, 
@@ -224,6 +225,7 @@ pixmap_from_xpm (const char **data,
 	gdk_pixbuf_render_pixmap_and_mask (pixbuf, pixmap, mask, 127);
 	g_object_unref (pixbuf);
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 
 void
